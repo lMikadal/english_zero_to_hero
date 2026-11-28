@@ -7911,18 +7911,6 @@
     "forms": { "comparative": "stronger", "superlative": "strongest" }
   },
   {
-    "id": "v-high",
-    "word": "high",
-    "pos": "adjective",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/haɪ/", "uk": "/haɪ/" },
-    "th": "สูง (ภูเขา ตึก ที่อยู่สูงจากพื้น)",
-    "topics": ["places_city"],
-    "examples": [{ "en": "The mountain is high.", "th": "ภูเขาสูง" }, { "en": "The mountain is higher than the hotel.", "th": "ภูเขาสูงกว่าโรงแรม" }],
-    "collocations": ["a high mountain"],
-    "forms": { "comparative": "higher", "superlative": "highest" }
-  },
-  {
     "id": "v-loud",
     "word": "loud",
     "pos": "adjective",
@@ -8384,5 +8372,17 @@
     "examples": [{ "en": "The apartment has a balcony.", "th": "อพาร์ตเมนต์มีระเบียง" }, { "en": "The balcony is small.", "th": "ระเบียงเล็ก" }],
     "collocations": ["a small balcony"],
     "forms": { "plural": "balconies" }
+  },
+  {
+    "id": "v-high",
+    "word": "high",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/haɪ/", "uk": "/haɪ/" },
+    "th": "สูงจากพื้น (ภูเขา ตึก)",
+    "topics": ["places_city"],
+    "examples": [{ "en": "The mountain is high.", "th": "ภูเขาสูง" }, { "en": "The mountain is higher than the hotel.", "th": "ภูเขาสูงกว่าโรงแรม" }],
+    "collocations": ["a high mountain"],
+    "forms": { "comparative": "higher", "superlative": "highest" }
   }
 ]
