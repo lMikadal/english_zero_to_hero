@@ -97,6 +97,15 @@ describe("check-env.sh", () => {
     expect(run("check-env.sh", [envFile(GOOD + "BACKUP_KEEP=14\n")]).code).toBe(0);
   });
 
+  it("refuses an env file that sets APP_STACK (which stack this is comes from make, never from a file that can be copied)", () => {
+    for (const line of ["APP_STACK=real", "APP_STACK=stage", " APP_STACK = real", "APP_STACK="]) {
+      const r = run("check-env.sh", [envFile(`${GOOD}${line}\n`)]);
+      expect(r.code, line).toBe(1);
+      expect(r.err, line).toMatch(/APP_STACK/);
+    }
+    expect(run("check-env.sh", [envFile(`${GOOD}# APP_STACK=real\n`)]).code).toBe(0);
+  });
+
   it("refuses a database name that belongs to dev", () => {
     const r = run("check-env.sh", [envFile(GOOD + "POSTGRES_DB=english_zero_to_hero_dev\n")]);
     expect(r.code).not.toBe(0);
