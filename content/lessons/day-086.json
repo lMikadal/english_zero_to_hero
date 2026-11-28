@@ -1,0 +1,385 @@
+{
+  "day": 86,
+  "phase": 2,
+  "week": 13,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Can I ...? Could you ..., please?",
+    "th": "ขออนุญาตและขอร้อง: Can I ...? Could you ..., please?"
+  },
+  "objectives": [
+    {
+      "en": "Ask permission and ask for things with Can I ...? and Could I have ...?",
+      "th": "ขออนุญาตและขอสิ่งของด้วย Can I ...? และ Could I have ...? ได้"
+    },
+    {
+      "en": "Ask someone to help with Can you / Could you ..., please?",
+      "th": "ขอให้คนช่วยด้วย Can you / Could you ..., please? ได้"
+    },
+    {
+      "en": "Answer politely: Sure! or Sorry, I can't",
+      "th": "ตอบอย่างสุภาพได้: Sure! หรือ Sorry, I can't"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-could",
+    "v-me",
+    "v-excuse",
+    "v-sorry",
+    "v-pass",
+    "v-borrow",
+    "v-again",
+    "v-sure"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Polite requests",
+        "th": "คำขอร้องสุภาพ"
+      },
+      "exercises": [
+        {
+          "id": "d086-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม could you ต่อกันเป็น 'คุด-จู' ไม่หยุดระหว่างคำ และลงท้ายด้วย please"
+          },
+          "text": "Could you open the door, please?",
+          "ipa": "/kʊd ju ˈoʊpən ðə dɔːr pliːz/"
+        },
+        {
+          "id": "d086-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม can ในประโยคถามไม่เน้น"
+          },
+          "text": "Can I have the menu, please?",
+          "ipa": "/kæn aɪ hæv ðə ˈmenju pliːz/"
+        },
+        {
+          "id": "d086-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม excuse me ต่อกัน เน้นพยางค์ -cuse"
+          },
+          "text": "Excuse me, can you pass me the salt?",
+          "ipa": "/ɪkˈskjuːz mi kən ju pæs mi ðə sɔːlt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: asking politely",
+        "th": "ฟัง: ขออย่างสุภาพ"
+      },
+      "exercises": [
+        {
+          "id": "d086-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ขออนุญาตและขอร้อง: Can I ...? Could you ...?",
+          "bodyTh": "ขออนุญาต: Can I / Could I + กริยาเดิม (Can I open the window?) ขอสิ่งของ: Can I have ...? ขอให้ช่วย: Can you / Could you + กริยาเดิม + please Could สุภาพกว่า can ใช้กับคนที่ไม่สนิท\nตอบรับ: Sure! ปฏิเสธสุภาพ: Sorry, I can't.\nผิดบ่อย: Can I to sit here? ✗ → Can I open the window? ✓ และ Could you helps me? ✗ → Could you help me, please? ✓",
+          "examples": [
+            {
+              "en": "Can I open the window?",
+              "th": "ฉันเปิดหน้าต่างได้ไหม"
+            },
+            {
+              "en": "Could I have the menu, please?",
+              "th": "ขอเมนูได้ไหมครับ"
+            },
+            {
+              "en": "Can you pass me the salt, please?",
+              "th": "ช่วยส่งเกลือให้หน่อยได้ไหม"
+            },
+            {
+              "en": "Sure! / Sorry, I can't.",
+              "th": "ได้เลย / ขอโทษ ฉันทำไม่ได้"
+            }
+          ],
+          "structures": [
+            "can-request"
+          ],
+          "table": [
+            [
+              "ใช้เมื่อ",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ขออนุญาต",
+              "Can / Could I + กริยา",
+              "Can I open the window?"
+            ],
+            [
+              "ขอสิ่งของ",
+              "Can / Could I have ...",
+              "Could I have the menu?"
+            ],
+            [
+              "ขอให้ช่วย",
+              "Can / Could you + กริยา + please",
+              "Could you open the door, please?"
+            ],
+            [
+              "ตอบ",
+              "Sure! / Sorry, I can't.",
+              "Sure!"
+            ]
+          ]
+        },
+        {
+          "id": "d086-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลีโอยืมอะไร"
+          },
+          "audioText": "Leo: Excuse me, Nan. Can I borrow your pen? Nan: Sure! Leo: Sorry, can you say it again? Nan: Sure.",
+          "question": {
+            "en": "What does Leo borrow?",
+            "th": "ลีโอยืมอะไร"
+          },
+          "choices": [
+            "A pen",
+            "A book",
+            "A phone"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d086-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-could"
+            },
+            {
+              "vocabId": "v-me"
+            },
+            {
+              "vocabId": "v-excuse"
+            },
+            {
+              "vocabId": "v-sorry"
+            },
+            {
+              "vocabId": "v-pass"
+            },
+            {
+              "vocabId": "v-borrow"
+            },
+            {
+              "vocabId": "v-again"
+            },
+            {
+              "vocabId": "v-sure"
+            }
+          ]
+        },
+        {
+          "id": "d086-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอทำอะไรไม่ได้"
+          },
+          "audioText": "Rose: Leo, could you open the door, please? Leo: Sure! Rose: Can you pass me the salt? Leo: Sorry, I can't. I am busy.",
+          "question": {
+            "en": "What can't Leo do?",
+            "th": "ลีโอทำอะไรไม่ได้"
+          },
+          "choices": [
+            "Open the door",
+            "Pass the salt",
+            "Say it again"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d086-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Excuse me. Could I have the menu, please? Sure!"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: ask and answer politely",
+        "th": "พูด: ขอและตอบอย่างสุภาพ"
+      },
+      "exercises": [
+        {
+          "id": "d086-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Excuse me.",
+            "Sorry, I can't.",
+            "Can I open the window?",
+            "Sure!",
+            "Could you say it again, please?",
+            "Can you pass me the salt, please?",
+            "Can I borrow your pen?",
+            "Could I have the menu, please?"
+          ]
+        },
+        {
+          "id": "d086-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "มีคนถามว่า Can I borrow your pen? ตอบอย่างสุภาพ"
+          },
+          "prompt": "Can I borrow your pen?",
+          "sampleAnswer": "Sure! You can borrow it.",
+          "keywords": [
+            "sure"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: at school",
+        "th": "อ่าน: ที่โรงเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d086-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "At school Leo says: \"Excuse me, Nan. Can I borrow your pen?\" Nan says: \"Sure!\" Then Leo says: \"Sorry, could you say it again, please?\" Nan says it again. Leo says: \"Can you pass me the book, please?\" Nan says: \"Sorry, I can't. The book is under my bag.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Leo borrow?",
+                "th": "ลีโอยืมอะไร"
+              },
+              "choices": [
+                "A pen",
+                "A book",
+                "A bag"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Can Nan pass the book?",
+                "th": "แนนส่งหนังสือให้ได้ไหม"
+              },
+              "choices": [
+                "Yes, she can",
+                "No, she can't"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who says it again?",
+                "th": "ใครพูดอีกครั้ง"
+              },
+              "choices": [
+                "Leo",
+                "Nan"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: polite requests",
+        "th": "เขียน: คำขอร้อง"
+      },
+      "exercises": [
+        {
+          "id": "d086-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Can",
+            "I",
+            "borrow",
+            "your",
+            "pen"
+          ],
+          "answer": "Can I borrow your pen"
+        },
+        {
+          "id": "d086-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (me ใช้เป็นกรรม)"
+          },
+          "text": "Excuse ___. Could you pass ___ the salt, please?",
+          "answer": [
+            "me",
+            "me"
+          ]
+        },
+        {
+          "id": "d086-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ขอยืมปากกาของคุณได้ไหม",
+          "accept": [
+            "Can I borrow your pen",
+            "Could I borrow your pen",
+            "Can I borrow your pen, please",
+            "Could I borrow your pen, please"
+          ]
+        },
+        {
+          "id": "d086-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ช่วยพูดอีกครั้งได้ไหมครับ",
+          "accept": [
+            "Could you say it again, please",
+            "Can you say it again, please",
+            "Could you say it again",
+            "Can you say it again"
+          ]
+        },
+        {
+          "id": "d086-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ขอโทษ ฉันทำไม่ได้",
+          "accept": [
+            "Sorry, I can't",
+            "Sorry, I cannot",
+            "Sorry, I can not"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -7464,28 +7464,6 @@
     "collocations": ["could you"]
   },
   {
-    "id": "v-me",
-    "word": "me",
-    "pos": "pronoun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/miː/", "uk": "/miː/" },
-    "th": "ฉัน, ผม (ใช้เป็นกรรม เช่น help me)",
-    "topics": ["people_family"],
-    "examples": [{ "en": "Please help me.", "th": "ช่วยฉันหน่อย" }, { "en": "Leo gave me a gift.", "th": "ลีโอให้ของขวัญฉัน" }],
-    "collocations": ["help me"]
-  },
-  {
-    "id": "v-excuse",
-    "word": "excuse",
-    "pos": "verb",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ɪkˈskjuːz/", "uk": "/ɪkˈskjuːz/" },
-    "th": "ขอโทษ, ขอทาง (Excuse me)",
-    "topics": ["greetings"],
-    "examples": [{ "en": "Excuse me, where is the station?", "th": "ขอโทษครับ สถานีอยู่ที่ไหน" }, { "en": "Excuse me, Rose.", "th": "ขอโทษนะ โรส" }],
-    "collocations": ["Excuse me"]
-  },
-  {
     "id": "v-sorry",
     "word": "sorry",
     "pos": "exclamation",
@@ -7528,18 +7506,6 @@
     "topics": ["communication"],
     "examples": [{ "en": "Please say it again.", "th": "กรุณาพูดอีกครั้ง" }, { "en": "Can you help me again?", "th": "ช่วยฉันอีกครั้งได้ไหม" }],
     "collocations": ["once again"]
-  },
-  {
-    "id": "v-sure",
-    "word": "sure",
-    "pos": "adjective",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ʃʊr/", "uk": "/ʃɔː/" },
-    "th": "แน่ใจ, ได้เลย (Sure! = ได้เลย)",
-    "topics": ["communication"],
-    "examples": [{ "en": "Can I sit here? Sure!", "th": "ฉันนั่งที่นี่ได้ไหม ได้เลย" }, { "en": "I am sure it is Leo.", "th": "ฉันแน่ใจว่าเป็นลีโอ" }],
-    "collocations": ["Sure!"],
-    "forms": { "gradable": "no" }
   },
   {
     "id": "v-spicy",
@@ -7874,5 +7840,39 @@
     "topics": ["function_words"],
     "examples": [{ "en": "Rose can also drive.", "th": "โรสขับรถเป็นด้วย" }, { "en": "Leo can swim and he can also run.", "th": "ลีโอว่ายน้ำได้และวิ่งได้ด้วย" }],
     "collocations": ["can also"]
+  },
+  {
+    "id": "v-me",
+    "word": "me",
+    "pos": "pronoun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/miː/", "uk": "/miː/" },
+    "th": "ฉัน (ใช้เป็นกรรม เช่น help me)",
+    "topics": ["people_family"],
+    "examples": [{ "en": "Please help me.", "th": "ช่วยฉันหน่อย" }, { "en": "Leo gave me a gift.", "th": "ลีโอให้ของขวัญฉัน" }],
+    "collocations": ["help me"]
+  },
+  {
+    "id": "v-excuse",
+    "word": "excuse",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ɪkˈskjuːz/", "uk": "/ɪkˈskjuːz/" },
+    "th": "ขอทาง, ขอพูดแทรก (Excuse me)",
+    "topics": ["greetings"],
+    "examples": [{ "en": "Excuse me, where is the station?", "th": "ขอโทษครับ สถานีอยู่ที่ไหน" }, { "en": "Excuse me, Rose.", "th": "ขอโทษนะ โรส" }],
+    "collocations": ["Excuse me"]
+  },
+  {
+    "id": "v-sure",
+    "word": "sure",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ʃʊr/", "uk": "/ʃɔː/" },
+    "th": "แน่ใจ, ได้เลย (Sure! = ได้เลย)",
+    "topics": ["communication"],
+    "examples": [{ "en": "Can I open the window? Sure!", "th": "ฉันเปิดหน้าต่างได้ไหม ได้เลย" }, { "en": "I am sure it is Leo.", "th": "ฉันแน่ใจว่าเป็นลีโอ" }],
+    "collocations": ["Sure!"],
+    "forms": { "gradable": "no" }
   }
 ]
