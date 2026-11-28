@@ -29,7 +29,10 @@ export function CheckpointIntro({
   // The first listening exercise stands for "does this device have English sound?" (the same check the exercises make).
   const sample = checkpoint.sections.flatMap((s) => s.exercises).map((e) => (e.type === "listen_choose" ? e.audioText : e.type === "dictation" ? e.audioText : null)).find((t) => t !== null) ?? "Hello";
   const audio = useExerciseAudio(sample);
-  const label = resume ? `ทำต่อ (ข้อ ${resumeNumber(checkpoint, resume.answered)} / ${total})` : last ? "สอบอีกครั้ง" : "เริ่มแบบทดสอบ";
+  // An open sitting with nothing left to ask (all answered or skipped, completion not confirmed yet): the button completes it
+  // and shows the result, so it says so; a number above n is never shown.
+  const next = resume ? resumeNumber(checkpoint, resume.answered) : 0;
+  const label = resume ? (next > total ? "ดูผล" : `ทำต่อ (ข้อ ${next} / ${total})`) : last ? "สอบอีกครั้ง" : "เริ่มแบบทดสอบ";
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-5 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-14">
       <header className="flex flex-col gap-2">
