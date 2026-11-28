@@ -5,8 +5,9 @@
 //   found by its number: the player shows "ข้อ x / n" counted in the whole file, also after a resume.
 // - Nothing on screen says right or wrong, so "it was stored" is read from the bar ("บันทึกคำตอบแล้ว") and from the answers of
 //   POST /api/attempts (watchAttempts), never from feedback.
-// - A device with no English voice shows "ข้าม" on the sound exercises; a skipped exercise stores nothing, so after a reload
-//   the player asks it again. Both modes are played (headless Chromium on CI has no voice).
+// - A device with no English voice shows "ข้าม" on the sound exercises; a skipped exercise stores nothing on the server, but the
+//   device remembers it for the sitting (localStorage), so after a reload the player does NOT ask it again. Both modes are
+//   played (headless Chromium on CI has no voice).
 import fs from "node:fs";
 import path from "node:path";
 import { expect, type Locator, type Page } from "@playwright/test";
@@ -198,7 +199,8 @@ export type SittingRun = {
 
 /**
  * Plays the checkpoint player that is open, from the exercise it must be on, and returns what it did.
- * - `alreadyStored`: ids the server had before this page load (a resumed sitting): the player must step over them.
+ * - `alreadyStored`: ids done before this page load (a resumed sitting: answers the server has AND exercises skipped on this
+ *   device): the player must step over them.
  * - `wrong`: ids to answer wrongly on purpose.
  * - `stopAfter`: return once this exercise is done and the NEXT one is on screen (to reload in the middle); without it the
  *   run ends when the last exercise is done (the caller then waits for the result screen).
@@ -244,8 +246,8 @@ export async function playSitting(
   return run;
 }
 
-/** 1-based number the intro shows in "ทำต่อ (ข้อ x / n)": the first exercise of the file with no stored answer. */
-export function resumeNumber(cp: CheckpointFile, stored: ReadonlySet<string>): number {
-  const i = exercisesOf(cp).findIndex((e) => !stored.has(e.id));
+/** 1-based number the intro shows in "ทำต่อ (ข้อ x / n)": the first exercise of the file that was neither answered nor skipped (`done` = both). */
+export function resumeNumber(cp: CheckpointFile, done: ReadonlySet<string>): number {
+  const i = exercisesOf(cp).findIndex((e) => !done.has(e.id));
   return i < 0 ? exercisesOf(cp).length + 1 : i + 1;
 }

@@ -11,8 +11,9 @@
 //
 // Setup does not depend on the other specs having run: days already finished are simply reported as done by the API.
 //
-// No audio is needed: headless Chromium has no English voice, the sound exercises then show "ข้าม" and store nothing; when a
-// voice exists they are answered instead. Scores are NOT asserted (they depend on that; the integration tests cover them),
+// No audio is needed: headless Chromium has no English voice, the sound exercises then show "ข้าม" and store nothing on the
+// server (the device remembers them, so the resume after the reload must not ask them again); when a voice exists they are
+// answered instead. Scores are NOT asserted (they depend on that; the integration tests cover them),
 // only that the numbers of answered exercises on the result are the ones this test stored, and that every page agrees with
 // the result screen about pass / not passed and the percentage.
 import { expect, request, test, type Page } from "@playwright/test";
@@ -143,25 +144,31 @@ test("one sitting: intro, every exercise with no right or wrong shown, reload an
   expect(first.answered, "the reading exercise before the reload was answered").toContain(RELOAD_AFTER);
   await expectStored(watch, first.answered, "before the reload");
 
-  // reload: the sitting is still open, the button says where it goes on
-  const storedBeforeReload = new Set(first.answered);
+  // reload: the sitting is still open, the button says where it goes on: after everything answered AND everything skipped
+  // (a skipped exercise is on no server, the device remembers it), i.e. the exercise after the reload point
+  const doneBeforeReload = new Set([...first.answered, ...first.skipped]);
+  const resumeAt = resumeNumber(checkpoint, doneBeforeReload);
+  expect(resumeAt, "the resume number is the exercise after the reload point").toBe(all.findIndex((e) => e.id === RELOAD_AFTER) + 2);
   await page.reload();
-  const resume = page.getByRole("button", { name: `ทำต่อ (ข้อ ${resumeNumber(checkpoint, storedBeforeReload)} / ${TOTAL})`, exact: true });
+  const resumeLabel = `ทำต่อ (ข้อ ${resumeAt} / ${TOTAL})`;
+  const resume = page.getByRole("button", { name: resumeLabel, exact: true });
   await expect(resume).toBeVisible(SLOW);
   await expect(page.getByRole("button", { name: "เริ่มแบบทดสอบ", exact: true })).toHaveCount(0);
   await expectNoHorizontalScroll(page, "checkpoint intro with a sitting left open");
 
-  // second part: the player steps over what the server already has (playSitting fails if an answered exercise comes back)
+  // second part: the player steps over what was answered or skipped before the reload (playSitting fails if one comes back)
   await resume.click();
-  const second = await playSitting(page, checkpoint, { alreadyStored: storedBeforeReload, wrong: WRONG });
+  const second = await playSitting(page, checkpoint, { alreadyStored: doneBeforeReload, wrong: WRONG });
   for (const id of second.answered) {
     expect(answered.has(id), `${id} was asked a second time after the resume`).toBe(false);
     answered.add(id);
   }
+  const skipped = [...first.skipped, ...second.skipped];
+  expect(new Set(skipped).size, "no exercise was skipped twice").toBe(skipped.length);
   expect([...answered].filter((id) => WRONG.has(id)).sort(), "both wrong answers were given").toEqual([...WRONG].sort());
   // every exercise was either answered once or skipped for want of a voice; the run's log says which mode it was
-  expect(answered.size + second.skipped.length, "answered + skipped").toBe(TOTAL);
-  console.log(`checkpoint sitting: ${answered.size} of ${TOTAL} answered, ${second.skipped.length} skipped (no English voice on this device)`);
+  expect(answered.size + skipped.length, "answered + skipped").toBe(TOTAL);
+  console.log(`checkpoint sitting: ${answered.size} of ${TOTAL} answered, ${skipped.length} skipped (no English voice on this device; ${first.skipped.length} of them before the reload); resume label after the reload: "${resumeLabel}"`);
 
   // the result: the server's answer
   await expect(resultHeading(page, K)).toBeVisible(SLOW);
@@ -241,6 +248,7 @@ test("after the sitting: day 31 is today's lesson, the result is kept, a second 
   await expectNoHorizontalScroll(page, "stored checkpoint result");
 
   // the server refuses a second sitting of the same day, even one that has an answer stored
+  // (local-midnight edge: a run that crosses midnight in the learner's zone between the sitting and here gets 200, not 409)
   const sessionId = crypto.randomUUID();
   const reading = all.find((e) => e.id === RELOAD_AFTER)!;
   const attempt = {
