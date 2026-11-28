@@ -1,0 +1,1028 @@
+{
+  "afterDay": 60,
+  "cefr": "A1",
+  "title": {
+    "en": "Checkpoint 2: days 31–60",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 2: วันที่ 31–60"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        34,
+        41,
+        48,
+        55
+      ],
+      "exercises": [
+        {
+          "id": "c060-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "fan",
+              "b": "van",
+              "answer": "b"
+            },
+            {
+              "a": "ferry",
+              "b": "very",
+              "answer": "a"
+            },
+            {
+              "a": "safe",
+              "b": "save",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "f",
+            "v"
+          ]
+        },
+        {
+          "id": "c060-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "bill",
+              "b": "bin",
+              "answer": "a"
+            },
+            {
+              "a": "file",
+              "b": "fine",
+              "answer": "b"
+            },
+            {
+              "a": "bowl",
+              "b": "bone",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "l",
+            "n"
+          ]
+        },
+        {
+          "id": "c060-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "rip",
+              "b": "rib",
+              "answer": "b"
+            },
+            {
+              "a": "lab",
+              "b": "lap",
+              "answer": "b"
+            },
+            {
+              "a": "mop",
+              "b": "mob",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "p",
+            "b"
+          ]
+        },
+        {
+          "id": "c060-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "show",
+              "b": "so",
+              "answer": "a"
+            },
+            {
+              "a": "sell",
+              "b": "shell",
+              "answer": "b"
+            },
+            {
+              "a": "shine",
+              "b": "sign",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "sh",
+            "s"
+          ]
+        },
+        {
+          "id": "c060-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "shop",
+              "b": "chop",
+              "answer": "b"
+            },
+            {
+              "a": "witch",
+              "b": "wish",
+              "answer": "b"
+            },
+            {
+              "a": "rich",
+              "b": "ridge",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "sh",
+            "ch",
+            "jh"
+          ]
+        },
+        {
+          "id": "c060-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "jet",
+              "b": "yet",
+              "answer": "b"
+            },
+            {
+              "a": "year",
+              "b": "jeer",
+              "answer": "a"
+            },
+            {
+              "a": "yam",
+              "b": "jam",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "jh",
+            "y"
+          ]
+        },
+        {
+          "id": "c060-pron-07",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงต้นคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "steam",
+              "b": "team",
+              "answer": "a"
+            },
+            {
+              "a": "pin",
+              "b": "spin",
+              "answer": "b"
+            },
+            {
+              "a": "scar",
+              "b": "car",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "st",
+            "sp",
+            "sk"
+          ]
+        },
+        {
+          "id": "c060-pron-08",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงต้นคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "slip",
+              "b": "lip",
+              "answer": "a"
+            },
+            {
+              "a": "mile",
+              "b": "smile",
+              "answer": "b"
+            },
+            {
+              "a": "snail",
+              "b": "nail",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "sl",
+            "sm",
+            "sn"
+          ]
+        },
+        {
+          "id": "c060-pron-09",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงต้นคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "strap",
+              "b": "trap",
+              "answer": "a"
+            },
+            {
+              "a": "print",
+              "b": "sprint",
+              "answer": "b"
+            },
+            {
+              "a": "screw",
+              "b": "crew",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "str",
+            "spr",
+            "skr"
+          ]
+        },
+        {
+          "id": "c060-pron-10",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "desk",
+              "b": "deck",
+              "answer": "a"
+            },
+            {
+              "a": "guess",
+              "b": "guest",
+              "answer": "b"
+            },
+            {
+              "a": "west",
+              "b": "wet",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "sk",
+            "st"
+          ]
+        },
+        {
+          "id": "c060-pron-11",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "film",
+              "b": "fill",
+              "answer": "a"
+            },
+            {
+              "a": "mill",
+              "b": "milk",
+              "answer": "b"
+            },
+            {
+              "a": "silk",
+              "b": "sill",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "lm",
+            "lk"
+          ]
+        },
+        {
+          "id": "c060-pron-12",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "place",
+              "b": "plays",
+              "answer": "b"
+            },
+            {
+              "a": "buzz",
+              "b": "bus",
+              "answer": "b"
+            },
+            {
+              "a": "race",
+              "b": "rays",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "s",
+            "z"
+          ]
+        },
+        {
+          "id": "c060-pron-13",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่าท้ายคำมี -es หรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "wash",
+              "b": "washes",
+              "answer": "b"
+            },
+            {
+              "a": "watches",
+              "b": "watch",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "iz"
+          ]
+        },
+        {
+          "id": "c060-pron-14",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่าท้ายคำมี -ed หรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "wanted",
+              "b": "want",
+              "answer": "a"
+            },
+            {
+              "a": "cook",
+              "b": "cooked",
+              "answer": "b"
+            },
+            {
+              "a": "cleaned",
+              "b": "clean",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "id",
+            "t",
+            "d"
+          ]
+        },
+        {
+          "id": "c060-pron-15",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังคำนี้แล้วตอบว่าพยางค์ไหนออกเสียงแรงที่สุด"
+          },
+          "audioText": "computer.",
+          "question": {
+            "en": "Which part of the word is the strongest?",
+            "th": "พยางค์ไหนของคำนี้ออกเสียงแรงที่สุด"
+          },
+          "choices": [
+            "พยางค์แรก",
+            "พยางค์ที่สอง",
+            "พยางค์ที่สาม"
+          ],
+          "answer": 1,
+          "phonemes": [
+            "stress"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        41,
+        48,
+        55
+      ],
+      "exercises": [
+        {
+          "id": "c060-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Does Leo like vegetables, Rose? Rose: No, he doesn't. He likes chicken and rice. Nan: Does he drink coffee? Rose: No, he doesn't. He drinks milk and orange juice.",
+          "question": {
+            "en": "What does Leo drink?",
+            "th": "ลีโอดื่มอะไร"
+          },
+          "choices": [
+            "Coffee",
+            "Milk and orange juice",
+            "Tea"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c060-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "I am Nan. I usually go to school by train. I sometimes take the bus. I never take a taxi. After school I often watch a film at home.",
+          "question": {
+            "en": "How often does Nan take the bus?",
+            "th": "แนนนั่งรถเมล์บ่อยแค่ไหน"
+          },
+          "choices": [
+            "Sometimes",
+            "Usually",
+            "Never"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c060-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo has a football game on Saturday. He gets up at seven o'clock. He leaves home at half past eight. The game starts at nine o'clock and finishes at half past ten.",
+          "question": {
+            "en": "What time does the game start?",
+            "th": "เกมฟุตบอลเริ่มกี่โมง"
+          },
+          "choices": [
+            "At half past eight",
+            "At half past ten",
+            "At nine o'clock"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c060-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Next week Dan is busy. On Monday he has a meeting in the hospital. On Tuesday and Thursday he works late. On Friday he is free. He goes to the cinema with Rose in the evening.",
+          "question": {
+            "en": "When is Dan free?",
+            "th": "แดนว่างวันไหน"
+          },
+          "choices": [
+            "On Monday",
+            "On Friday",
+            "On Thursday"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c060-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "Nan doesn't eat meat. She has rice and vegetables at school."
+        },
+        {
+          "id": "c060-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "Rose usually goes to the market on Saturday. She buys fruit and bread."
+        },
+        {
+          "id": "c060-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "The film starts at eight o'clock. We leave home at half past seven."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        42,
+        49,
+        56
+      ],
+      "exercises": [
+        {
+          "id": "c060-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด คำถามที่ขึ้นต้นด้วย What เสียงท้ายประโยคลง คำถามที่ตอบ Yes/No เสียงท้ายประโยคขึ้น (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "What time do you get up?",
+            "I get up at half past six every day.",
+            "Do you take the bus to work?",
+            "Yes, I do. I leave home at eight o'clock."
+          ],
+          "phonemes": [
+            "intonation"
+          ]
+        },
+        {
+          "id": "c060-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียงท้ายคำ watches และ sandwiches ให้ครบพยางค์ (ส่วนพูดไม่นับคะแนน)"
+          },
+          "text": "She watches a film and eats cheese sandwiches.",
+          "ipa": "/ʃiː ˈwɑːtʃɪz ə fɪlm ənd iːts tʃiːz ˈsænwɪtʃɪz/",
+          "phonemes": [
+            "sh",
+            "ch",
+            "iz",
+            "lm"
+          ]
+        },
+        {
+          "id": "c060-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What time do you get up? How do you go to work or school?",
+          "sampleAnswer": "I get up at six o'clock. I go to work by bus.",
+          "keywords": [
+            "get",
+            "go"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        41,
+        48,
+        55
+      ],
+      "exercises": [
+        {
+          "id": "c060-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan is a teacher. She gets up at six o'clock every day. She has a shower and eats bread and cheese. She doesn't eat meat. She leaves home at half past six and takes the train to school. The train takes an hour. After school she usually goes home and cooks dinner. On Wednesday she has a dance class. She never goes to bed late.",
+          "questions": [
+            {
+              "question": {
+                "en": "What time does Nan leave home?",
+                "th": "แนนออกจากบ้านกี่โมง"
+              },
+              "choices": [
+                "At six o'clock",
+                "At half past six",
+                "At half past seven"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "How does Nan go to school?",
+                "th": "แนนไปโรงเรียนอย่างไร"
+              },
+              "choices": [
+                "By train",
+                "By bus",
+                "By bike"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Nan do on Wednesday?",
+                "th": "วันพุธแนนทำอะไร"
+              },
+              "choices": [
+                "She goes shopping",
+                "She cooks lunch at school",
+                "She has a dance class"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c060-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านบทสนทนาในร้านอาหารแล้วตอบคำถาม"
+          },
+          "text": "It is Saturday evening. Rose, Dan and Leo are in a restaurant near the cinema.\nWaiter: Good evening! What do you want?\nRose: I want fish and rice, please. And a cup of tea.\nDan: Do you have chicken soup?\nWaiter: Yes, we do.\nDan: A bowl of chicken soup and some bread, please.\nLeo: I don't want soup. I want a cheese pizza and a glass of milk.\nAfter dinner Dan pays the bill.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Rose want?",
+                "th": "โรสต้องการอะไร"
+              },
+              "choices": [
+                "Chicken soup and bread",
+                "Fish, rice and tea",
+                "Pizza and milk"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Does Leo want soup?",
+                "th": "ลีโอต้องการซุปไหม"
+              },
+              "choices": [
+                "Yes, he does",
+                "No, he doesn't"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who pays the bill?",
+                "th": "ใครจ่ายเงินค่าอาหาร"
+              },
+              "choices": [
+                "Dan",
+                "Rose",
+                "The waiter"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "c060-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Mali lives in Chiang Mai. Her house is small. It has a kitchen and a bathroom downstairs. Her bedroom is upstairs. Mali likes her garden. The market is near her house. She walks to the market on Tuesday and Friday. Her birthday is in April. In April the weather is very hot. In December it is cold and dry, and Mali wears her yellow jacket. The family visits Mali in December.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where is Mali's bedroom?",
+                "th": "ห้องนอนของมาลีอยู่ที่ไหน"
+              },
+              "choices": [
+                "Downstairs",
+                "In the garden",
+                "Upstairs"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "When is Mali's birthday?",
+                "th": "วันเกิดของมาลีคือเมื่อไร"
+              },
+              "choices": [
+                "In April",
+                "In December",
+                "On Friday"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is the weather in Chiang Mai in December?",
+                "th": "เดือนธันวาคมที่เชียงใหม่อากาศเป็นอย่างไร"
+              },
+              "choices": [
+                "Very hot",
+                "Cold and dry",
+                "Rainy and wet"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        41,
+        48,
+        55
+      ],
+      "exercises": [
+        {
+          "id": "c060-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "does",
+            "What",
+            "time",
+            "the",
+            "bank",
+            "open"
+          ],
+          "answer": "What time does the bank open"
+        },
+        {
+          "id": "c060-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "never",
+            "My",
+            "sister",
+            "eats",
+            "meat"
+          ],
+          "answer": "My sister never eats meat"
+        },
+        {
+          "id": "c060-write-03",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "do",
+            "They",
+            "not",
+            "go",
+            "to",
+            "school",
+            "on",
+            "Sunday"
+          ],
+          "answer": "They do not go to school on Sunday",
+          "accept": [
+            "On Sunday they do not go to school"
+          ]
+        },
+        {
+          "id": "c060-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในวงเล็บให้ถูกรูป"
+          },
+          "text": "Dan ___ (have) a car. He ___ (drive) to work. Rose ___ (go) to school by bus.",
+          "answer": [
+            "has",
+            "drives",
+            "goes"
+          ]
+        },
+        {
+          "id": "c060-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม do, does, don't หรือ doesn't"
+          },
+          "text": "___ you like coffee? No, I ___. My father ___ like tea. He always drinks coffee.",
+          "answer": [
+            "Do",
+            "don't",
+            "doesn't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "c060-write-06",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม at, on หรือ in"
+          },
+          "text": "The meeting is ___ Monday ___ nine o'clock. My birthday is ___ June.",
+          "answer": [
+            "on",
+            "at",
+            "in"
+          ]
+        },
+        {
+          "id": "c060-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หนังเริ่มหนึ่งทุ่มครึ่ง",
+          "accept": [
+            "The film starts at half past seven",
+            "The film starts at half past seven in the evening",
+            "The film starts at half past seven at night",
+            "The film starts at half past seven pm",
+            "The film starts at half past seven p.m.",
+            "The film starts at half past seven p m",
+            "In the evening the film starts at half past seven",
+            "At night the film starts at half past seven",
+            "The film starts at half past 7",
+            "The film starts at half past 7 in the evening",
+            "The film starts at half past 7 at night",
+            "The film starts at half past 7 pm",
+            "The film starts at half past 7 p.m.",
+            "The film starts at half past 7 p m",
+            "The film starts at half past 7pm",
+            "The film starts at half past 7p.m.",
+            "In the evening the film starts at half past 7",
+            "At night the film starts at half past 7",
+            "The film starts at seven thirty",
+            "The film starts at seven thirty in the evening",
+            "The film starts at seven thirty at night",
+            "The film starts at seven thirty pm",
+            "The film starts at seven thirty p.m.",
+            "The film starts at seven thirty p m",
+            "In the evening the film starts at seven thirty",
+            "At night the film starts at seven thirty",
+            "The film starts at seven-thirty",
+            "The film starts at seven-thirty in the evening",
+            "The film starts at seven-thirty at night",
+            "The film starts at seven-thirty pm",
+            "The film starts at seven-thirty p.m.",
+            "The film starts at seven-thirty p m",
+            "In the evening the film starts at seven-thirty",
+            "At night the film starts at seven-thirty",
+            "The film starts at 7:30",
+            "The film starts at 7:30 in the evening",
+            "The film starts at 7:30 at night",
+            "The film starts at 7:30 pm",
+            "The film starts at 7:30 p.m.",
+            "The film starts at 7:30 p m",
+            "The film starts at 7:30pm",
+            "The film starts at 7:30p.m.",
+            "In the evening the film starts at 7:30",
+            "At night the film starts at 7:30",
+            "The film starts at 7.30",
+            "The film starts at 7.30 in the evening",
+            "The film starts at 7.30 at night",
+            "The film starts at 7.30 pm",
+            "The film starts at 7.30 p.m.",
+            "The film starts at 7.30 p m",
+            "The film starts at 7.30pm",
+            "The film starts at 7.30p.m.",
+            "In the evening the film starts at 7.30",
+            "At night the film starts at 7.30",
+            "The film starts at 7 30",
+            "The film starts at 7 30 in the evening",
+            "The film starts at 7 30 at night",
+            "The film starts at 7 30 pm",
+            "The film starts at 7 30 p.m.",
+            "The film starts at 7 30 p m",
+            "The film starts at 7 30pm",
+            "The film starts at 7 30p.m.",
+            "In the evening the film starts at 7 30",
+            "At night the film starts at 7 30",
+            "The film starts at 19:30",
+            "The film starts at 19.30",
+            "The film starts at 19 30"
+          ],
+          "strict": true
+        },
+        {
+          "id": "c060-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แม่ของฉันดื่มชาทุกเช้า เธอไม่ดื่มกาแฟ",
+          "accept": [
+            "My mother drinks tea every morning. She does not drink coffee",
+            "My mother drinks tea every morning. She never drinks coffee",
+            "My mother drinks tea every morning and she does not drink coffee",
+            "My mother drinks tea every morning and she never drinks coffee",
+            "My mother drinks tea every morning but she does not drink coffee",
+            "My mother drinks tea every morning but she never drinks coffee",
+            "Every morning my mother drinks tea. She does not drink coffee",
+            "Every morning my mother drinks tea. She never drinks coffee",
+            "Every morning my mother drinks tea and she does not drink coffee",
+            "Every morning my mother drinks tea and she never drinks coffee",
+            "Every morning my mother drinks tea but she does not drink coffee",
+            "Every morning my mother drinks tea but she never drinks coffee",
+            "My mother has tea every morning. She does not drink coffee",
+            "My mother has tea every morning. She never drinks coffee",
+            "My mother has tea every morning and she does not drink coffee",
+            "My mother has tea every morning and she never drinks coffee",
+            "My mother has tea every morning but she does not drink coffee",
+            "My mother has tea every morning but she never drinks coffee",
+            "Every morning my mother has tea. She does not drink coffee",
+            "Every morning my mother has tea. She never drinks coffee",
+            "Every morning my mother has tea and she does not drink coffee",
+            "Every morning my mother has tea and she never drinks coffee",
+            "Every morning my mother has tea but she does not drink coffee",
+            "Every morning my mother has tea but she never drinks coffee"
+          ]
+        },
+        {
+          "id": "c060-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-breakfast"
+            },
+            {
+              "vocabId": "v-vegetable"
+            },
+            {
+              "vocabId": "v-thirsty"
+            },
+            {
+              "vocabId": "v-knife"
+            },
+            {
+              "vocabId": "v-kitchen"
+            }
+          ]
+        },
+        {
+          "id": "c060-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-wednesday"
+            },
+            {
+              "vocabId": "v-autumn"
+            },
+            {
+              "vocabId": "v-cloudy"
+            },
+            {
+              "vocabId": "v-hospital"
+            },
+            {
+              "vocabId": "v-upstairs"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
