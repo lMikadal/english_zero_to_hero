@@ -91,7 +91,7 @@ jobs:
   # Playwright E2E at 360px, against a PRODUCTION build (the real image) in a throwaway stack: `make e2e` starts it as the
   # project ezh_e2e with its own database, runs Playwright in the mcr.microsoft.com/playwright container and removes the
   # stack. The dev server (Fast Refresh, on-demand compilation) is not in this path. First seen green on CI on 2026-11-25
-  # (PR #9); it blocks merging. The developer machine cannot pull the Playwright image, so CI is where E2E runs.
+  # (PR #9); it blocks merging. Since 2026-11-28 the developer machine can also run `make e2e` (the Playwright image pulls there now); this job is what gates the merge.
   e2e:
     name: e2e (Playwright, 360px)
     runs-on: ubuntu-latest
