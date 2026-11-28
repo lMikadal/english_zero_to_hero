@@ -217,6 +217,19 @@ describe("CheckpointPlayer", () => {
     expect(new Set(sent.map((a) => a.sessionId))).toEqual(new Set([SESSION]));
   });
 
+  it("queued, then refused 409 retake_tomorrow when the queue empties (another tab finished a sitting today): the retake line, never 'no answers', home only", async () => {
+    const fake = setup({}, { status: "queued" });
+    await playAll(0);
+    await screen.findByText("จะแสดงผลเมื่อออนไลน์");
+    fake.sink.completeCheckpoint.mockResolvedValue({ status: "rejected", code: 409, error: "retake_tomorrow" });
+    await act(async () => { fake.notify(); });
+    expect(await screen.findByRole("alert")).toHaveTextContent("สอบอีกครั้งได้ตั้งแต่พรุ่งนี้");
+    expect(screen.queryByText(/ไม่มีคำตอบของรอบนี้/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "เริ่มทำใหม่" })).toBeNull();
+    expect(screen.getByRole("link", { name: "กลับหน้าแรก" })).toHaveAttribute("href", "/");
+    expect(fake.props.onRestart).not.toHaveBeenCalled();
+  });
+
   it("never grades on the device: the player does not import the grader and does not branch on a grade", () => {
     const code = fs.readFileSync(path.resolve(import.meta.dirname, "CheckpointPlayer.tsx"), "utf8");
     expect(code).not.toMatch(/gradeExercise|answers\/grade|isRetryable|correctAnswerText|\.correct\b/);
