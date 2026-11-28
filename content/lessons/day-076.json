@@ -51,8 +51,8 @@
           "instruction": {
             "th": "ฟังแล้วพูดตาม stayed ลงท้าย /d/ jumped ลงท้าย /t/ visited ลงท้าย /ɪd/"
           },
-          "text": "We stayed, jumped and visited.",
-          "ipa": "/wi steɪd dʒʌmpt ænd ˈvɪzɪtɪd/",
+          "text": "We stayed at home, jumped and visited Mali.",
+          "ipa": "/wi steɪd æt hoʊm dʒʌmpt ænd ˈvɪzɪtɪd ˈmɑːli/",
           "phonemes": [
             "t",
             "d",
@@ -122,7 +122,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าครอบครัวเดินทางไปเกาะอย่างไร"
           },
-          "audioText": "Last year Leo and Dan camped near a lake. They climbed a mountain and walked near a river. In March the family travelled to an island by boat. The sea was warm and the beach was white.",
+          "audioText": "Last year Leo and Dan camped near a lake. They climbed a mountain and walked near a river. Last March the family travelled to an island by boat. The sea was warm and the beach was white.",
           "question": {
             "en": "How did the family travel to the island?",
             "th": "ครอบครัวเดินทางไปเกาะอย่างไร"
@@ -327,9 +327,9 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "คุณหัวเราะเมื่อไร",
+          "th": "เมื่อวานคุณหัวเราะเมื่อไร",
           "accept": [
-            "When did you laugh"
+            "When did you laugh yesterday"
           ]
         },
         {

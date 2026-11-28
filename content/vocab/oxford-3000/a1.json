@@ -6832,18 +6832,6 @@
     "collocations": ["yesterday morning"]
   },
   {
-    "id": "v-last",
-    "word": "last",
-    "pos": "adjective",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/læst/", "uk": "/læst/" },
-    "th": "ที่แล้ว, ล่าสุด (last week = สัปดาห์ที่แล้ว)",
-    "topics": ["time_dates"],
-    "examples": [{ "en": "Rose was at the market last Saturday.", "th": "โรสอยู่ที่ตลาดเมื่อวันเสาร์ที่แล้ว" }, { "en": "Last night Leo was tired.", "th": "เมื่อคืนลีโอเหนื่อย" }],
-    "collocations": ["last week"],
-    "forms": { "gradable": "no" }
-  },
-  {
     "id": "v-ago",
     "word": "ago",
     "pos": "adverb",
@@ -7225,5 +7213,17 @@
     "topics": ["feelings"],
     "examples": [{ "en": "We laughed at the film.", "th": "เราหัวเราะกับหนังเรื่องนี้" }, { "en": "Leo laughs at the film.", "th": "ลีโอหัวเราะกับหนัง" }],
     "collocations": ["laugh at a film"]
+  },
+  {
+    "id": "v-last",
+    "word": "last",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/læst/", "uk": "/lɑːst/" },
+    "th": "ที่แล้ว, ล่าสุด (last week = สัปดาห์ที่แล้ว)",
+    "topics": ["time_dates"],
+    "examples": [{ "en": "Rose was at the market last Saturday.", "th": "โรสอยู่ที่ตลาดเมื่อวันเสาร์ที่แล้ว" }, { "en": "Last night Leo was tired.", "th": "เมื่อคืนลีโอเหนื่อย" }],
+    "collocations": ["last week"],
+    "forms": { "gradable": "no" }
   }
 ]

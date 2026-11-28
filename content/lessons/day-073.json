@@ -102,7 +102,7 @@
             },
             {
               "en": "Yes, I did.",
-              "th": "ไปครับ"
+              "th": "ไป (ใช่ ฉันไป)"
             },
             {
               "en": "I didn't stay at a hotel.",
@@ -191,10 +191,10 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าทำไมมาลีอยู่บ้าน"
           },
-          "audioText": "Dan: When did you arrive, Mali? Mali: I arrived on Friday. Dan: Why did you stay at home? Mali: Because I was sick.",
+          "audioText": "Dan: When did you arrive in Bangkok, Mali? Mali: I arrived on Friday. Dan: Why did you stay at our house? Mali: Because I was sick.",
           "question": {
-            "en": "Why did Mali stay at home?",
-            "th": "ทำไมมาลีอยู่บ้าน"
+            "en": "Why did Mali stay at Dan's house?",
+            "th": "ทำไมมาลีพักที่บ้านของแดน"
           },
           "choices": [
             "She was sick",
@@ -345,9 +345,9 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "คุณมาถึงเมื่อไร",
+          "th": "เมื่อวานคุณมาถึงเมื่อไร",
           "accept": [
-            "When did you arrive"
+            "When did you arrive yesterday"
           ]
         },
         {
@@ -356,12 +356,14 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ฉันไม่ได้พักที่โรงแรม",
+          "th": "ปีที่แล้วฉันไม่ได้พักที่โรงแรม",
           "accept": [
-            "I didn't stay at a hotel",
-            "I did not stay at a hotel",
-            "I didn't stay at the hotel",
-            "I did not stay at the hotel"
+            "I didn't stay at a hotel last year",
+            "I did not stay at a hotel last year",
+            "I didn't stay at the hotel last year",
+            "I did not stay at the hotel last year",
+            "Last year I didn't stay at a hotel",
+            "Last year I did not stay at a hotel"
           ]
         },
         {
@@ -370,9 +372,10 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ฉันอยู่บ้านเพราะฉันป่วย",
+          "th": "เมื่อวานฉันอยู่บ้านเพราะฉันป่วย",
           "accept": [
-            "I stayed at home because I was sick"
+            "I stayed at home yesterday because I was sick",
+            "Yesterday I stayed at home because I was sick"
           ]
         }
       ]

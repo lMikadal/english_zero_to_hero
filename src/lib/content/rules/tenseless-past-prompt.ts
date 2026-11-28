@@ -1,0 +1,37 @@
+// Rule "tenseless-past-prompt" (WARNING): Thai verbs have no tense. A translate_th_en whose model answer (accept[0]) is in the
+// Past Simple but whose Thai prompt carries no past marker is ambiguous: a learner who writes the correct Present Simple
+// translation is marked wrong ("เราสนุกกับหนังเรื่องนี้" = We enjoyed / We enjoy the film). Put a past time word in the Thai
+// (and the matching word in the accepts), do not accept the present: the day exists to practise the past form.
+// The model answer is past when it uses a gated past form (was / were / did / the -ed form of a bank verb / the irregular list).
+import type { Problem } from "../loader";
+import type { RuleContext } from "./context";
+import { grammarGates, usedForms } from "./grammar-not-yet";
+
+export const TENSELESS_PAST_PROMPT_RULE = "tenseless-past-prompt";
+
+/**
+ * Thai past markers: เมื่อวาน (also เมื่อวานนี้), เมื่อคืน, เมื่อก่อน, ที่แล้ว (ปีที่แล้ว, สัปดาห์ที่แล้ว, ครั้งที่แล้ว), X-ก่อน
+ * counted back in time (วันก่อน, สัปดาห์ก่อน, เดือนก่อน, ปีก่อน, ชั่วโมงก่อน) and the completion particle แล้ว. A bare "ก่อน" and a
+ * bare "เมื่อ" are NOT markers (ก่อน = before, เมื่อไร = when).
+ */
+export const PAST_MARKERS: readonly string[] = ["เมื่อวาน", "เมื่อคืน", "เมื่อก่อน", "ที่แล้ว", "วันก่อน", "สัปดาห์ก่อน", "เดือนก่อน", "ปีก่อน", "ชั่วโมงก่อน", "คืนก่อน", "แล้ว"];
+const PAST_STRUCTURES = new Set(["past-be", "past-regular", "past-did", "past-irregular"]);
+
+export function checkTenselessPastPrompt(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  const gate = grammarGates(ctx);
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type !== "translate_th_en") continue;
+        const past = usedForms(ex.accept[0], gate).filter((f) => PAST_STRUCTURES.has(gate.get(f)!.structure));
+        if (past.length === 0 || PAST_MARKERS.some((m) => ex.th.includes(m))) continue;
+        problems.push({
+          rule: TENSELESS_PAST_PROMPT_RULE, file, id: ex.id, severity: "warning",
+          message: `the model answer "${ex.accept[0]}" is in the past ("${past[0]}") but the Thai prompt "${ex.th}" has no past marker (เมื่อวาน, ปีที่แล้ว, สัปดาห์ที่แล้ว, เมื่อ...ก่อน, แล้ว), so a correct Present Simple translation would be marked wrong. Add a past time word to the Thai and the matching word to the accepted answers.`,
+        });
+      }
+    }
+  }
+  return problems;
+}

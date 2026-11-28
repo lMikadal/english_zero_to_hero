@@ -164,6 +164,11 @@ ERROR content/lessons/day-036.json [d036-read-01]: structures: "third-person" is
 - `stative-continuous` (warning): กริยาสถานะ/สำเร็จ (find, know, like, want, need, love, hate, cost, understand, believe) ไม่ใช้กับ am/is/are + -ing (ไม่รวม have เพราะกำกวม)
 - `grammar-note-length`: `bodyTh` เกิน 400 ตัวอักษรเป็น **error** (เดิม warning); ตารางเกิน 6 แถวและ "ผิดบ่อย" ที่ไม่มี ✓ ยังเป็น warning
 
+### กฎเพิ่มจากรีวิวสัปดาห์ 11 (PR #65)
+- `tenseless-past-prompt` (warning): `translate_th_en` ที่เฉลยแรก (`accept[0]`) เป็นอดีต (was/were/did/รูป -ed/รูปอดีตไม่ปกติ) แต่คำสั่งภาษาไทยไม่มีคำบอกอดีต (`PAST_MARKERS`: เมื่อวาน, เมื่อคืน, เมื่อก่อน, ที่แล้ว, วันก่อน/สัปดาห์ก่อน/เดือนก่อน/ปีก่อน, แล้ว) ภาษาไทยไม่มีกาล ผู้เรียนที่แปลเป็นปัจจุบันถูกต้องจะถูกตัดผิด ให้ใส่คำบอกอดีตในประโยคไทยและคำบอกเวลาที่ตรงกันในเฉลย ไม่ใช่รับคำตอบปัจจุบัน
+- `bath-vowel` (error): คำชุด BATH (last, class, glass, pass, past, bath, path, ask, answer, after, afternoon, dance, chance, plant, half, laugh, aunt, fast ...) ต้องมี /ɑː/ ใน `ipa.uk` ไม่ใช่ /æ/ (สำเนียงอเมริกันคง /æ/)
+- `grammar-not-yet` ตรวจ `title.en` และ `objectives[].en` ของบทเรียนด้วย (บทเรียนที่มีการ์ดของโครงสร้างนั้นใช้รูปนั้นในวัตถุประสงค์ได้) รายการคำคั่นด้วยจุลภาค/ขีดหลังเครื่องหมาย `:` ที่มีตั้งแต่ 3 ตัวคั่นขึ้นไป ("Say the -ed endings: walked, played, called, looked") ถือเป็นคำฝึกเสียง ไม่ตรวจ
+
 ### `grammar-note-required` (warning ตอนนี้): วันแรกที่ใช้รูปไวยากรณ์ต้องมีการ์ด
 ในบทแรกที่ **ใช้** โครงสร้างที่มีประตูใน `grammar-not-yet` (ข้อความอังกฤษที่ผู้เรียนเห็น ไม่นับข้อความในการ์ดเอง) บทนั้นต้องมี `grammar_note` ที่ `structures` มีโครงสร้างนั้น เป็น **warning** เพราะวัน 29–35 ยังไม่มีการ์ด (ไม่ขวางของเดิม) จะเปลี่ยนเป็น error ได้ด้วยการแก้ค่าเดียว `GRAMMAR_NOTE_REQUIRED_SEVERITY` ใน `src/lib/content/rules/grammar-note.ts` บทหลังจากนั้นที่ใช้ซ้ำไม่ต้องมีการ์ด
 

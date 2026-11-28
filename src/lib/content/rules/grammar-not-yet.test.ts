@@ -327,6 +327,11 @@ describe("lesson titles and objectives are checked by the grammar gates", () => 
     const t = check([lessonWith(70, "Hello", "We went home")], bank);
     expect(t.some((p) => p.message.includes("title.en"))).toBe(true);
   });
+  it("a sound-word list after a colon in an objective is a drill (week 2-8 objectives), a sentence is not", () => {
+    expect(check([lessonWith(52, "Say the -ed endings: walked, played, called, looked")], bank)).toEqual([]);
+    expect(check([lessonWith(25, "Say /z/ at the end of words: keys, chairs; hear place–plays, sip–zip")], bank)).toEqual([]);
+    expect(check([lessonWith(52, "Say what you did: I walked home")], bank).length).toBeGreaterThan(0);
+  });
   it("is quiet from the first allowed day", () => {
     expect(check([lessonWith(78, "Say where you went")], bank)).toEqual([]);
   });

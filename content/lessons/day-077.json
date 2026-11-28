@@ -83,7 +83,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่ามาลีสนุกกับอะไร"
           },
-          "audioText": "I am Mali. Last December Leo and Rose visited my house in Chiang Mai. They travelled by train. We cooked rice and chicken. We climbed a mountain and we walked near a river. It was a great trip.",
+          "audioText": "I am Mali. Last December Rose, Dan and Leo visited my house in Chiang Mai. They travelled by train. We cooked rice and chicken. We climbed a mountain and we walked near a river. I enjoyed the trip. It was a great trip.",
           "question": {
             "en": "What did Mali enjoy?",
             "th": "มาลีสนุกกับอะไร"
@@ -157,7 +157,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Mali writes a message to Rose: \"Hello Rose! Leo was great last week. He stayed in my small room. We cooked rice and chicken. He climbed the mountain and laughed. Dan called on Sunday. The weather was cold and dry. We enjoyed the trip.\"",
+          "text": "Mali writes a message to Nan: \"Hello Nan! Last December Rose, Dan and Leo visited my house. Leo stayed in my small room. We cooked rice and chicken. Leo climbed the mountain and laughed. Ray called on Sunday. The weather was cold and dry. We enjoyed the trip.\"",
           "questions": [
             {
               "question": {
@@ -193,7 +193,7 @@
                 "Nan",
                 "Ray"
               ],
-              "answer": 0
+              "answer": 2
             }
           ]
         }

@@ -10,7 +10,7 @@
   },
   "objectives": [
     {
-      "en": "Tell about a trip in the past: where you went and what you did",
+      "en": "Tell about a trip in the past: where you travelled and what you did",
       "th": "เล่าเรื่องทริปในอดีตได้: ไปที่ไหนและทำอะไร"
     },
     {
@@ -49,7 +49,7 @@
           },
           "phoneme": "r",
           "ipa": "/r/ /l/",
-          "tipTh": "river ขึ้นต้นด้วย /r/ ม้วนลิ้นขึ้นโดยไม่แตะเพดาน ส่วน lake ขึ้นต้นด้วย /l/ ปลายลิ้นแตะเหงือกบน คนไทยมักสลับสองเสียงนี้ ทำให้ river ฟังเป็น 'ลิเวอร์' และ lake ฟังเป็น 'เรก' ฝึกให้ลิ้นเริ่มต่างกันตั้งแต่ต้นคำ",
+          "tipTh": "river ขึ้นต้นด้วย /r/ ม้วนลิ้นขึ้นโดยไม่แตะเพดาน ส่วน lake ขึ้นต้นด้วย /l/ ปลายลิ้นแตะเหงือกบน คนไทยมักสลับสองเสียงนี้ ทำให้ river ฟังเป็น 'ลิเวอร์' และ lake ฟังเป็น 'เรก' ฝึกให้ลิ้นเริ่มต่างกันตั้งแต่ต้นคำ อีกคำที่ควรจำคือ island ตัว s ไม่ออกเสียง (/ˈaɪlənd/)",
           "examples": [
             "river",
             "lake",
@@ -96,7 +96,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าครอบครัวเดินทางไปเกาะอย่างไร"
           },
-          "audioText": "I am Leo. Two years ago we travelled to an island by boat. The island was small. We stayed at a hotel near the beach. The sea was warm and the beach was white. We played on the beach.",
+          "audioText": "I am Leo. Last March we travelled to an island by boat. The island was small. We stayed at a hotel near the beach. The sea was warm and the beach was white. We played on the beach.",
           "question": {
             "en": "How did the family travel to the island?",
             "th": "ครอบครัวเดินทางไปเกาะอย่างไร"
@@ -220,7 +220,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Last year Leo and Dan camped near a lake in Chiang Mai. They climbed a mountain and walked near a river. The river was cold. Leo laughed and Dan smiled. In March the family travelled to an island by boat. They stayed at a hotel near the beach. The sea was warm. It was a great trip.",
+          "text": "Last year Leo and Dan camped near a lake in Chiang Mai. They climbed a mountain and walked near a river. The river was cold. Leo laughed and Dan smiled. Last March the family travelled to an island by boat. They stayed at a hotel near the beach. The sea was warm. It was a great trip.",
           "questions": [
             {
               "question": {
@@ -305,9 +305,12 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "เราตั้งแคมป์ใกล้ทะเลสาบ",
+          "th": "ปีที่แล้วเราตั้งแคมป์ใกล้ทะเลสาบ",
           "accept": [
-            "We camped near a lake"
+            "We camped near a lake last year",
+            "Last year we camped near a lake",
+            "We camped near the lake last year",
+            "Last year we camped near the lake"
           ]
         },
         {
@@ -316,9 +319,12 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "เราปีนภูเขา",
+          "th": "ปีที่แล้วเราปีนภูเขา",
           "accept": [
-            "We climbed a mountain"
+            "We climbed a mountain last year",
+            "Last year we climbed a mountain",
+            "We climbed the mountain last year",
+            "Last year we climbed the mountain"
           ]
         },
         {
@@ -327,9 +333,10 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "แม่น้ำเย็น",
+          "th": "ปีที่แล้วแม่น้ำเย็น",
           "accept": [
-            "The river was cold"
+            "The river was cold last year",
+            "Last year the river was cold"
           ]
         }
       ]

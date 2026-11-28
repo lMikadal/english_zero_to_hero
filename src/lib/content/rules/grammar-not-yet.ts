@@ -234,6 +234,20 @@ export function checkGrammarNotYet(ctx: RuleContext): Problem[] {
       if (forms.length) report(entry.file, id, day, `examples[${i}] "${ex.en}"`, forms);
     });
   }
+  // lesson titles and objectives are English the learner reads too; a lesson may name the structures its own cards teach
+  for (const { file, lesson } of ctx.lessons) {
+    const own = new Set(lesson.sections.flatMap((sec) => sec.exercises).flatMap((ex) => (ex.type === "grammar_note" ? ex.structures : [])));
+    const fields: [string, string][] = [["title.en", lesson.title.en], ...lesson.objectives.map((o, i): [string, string] => [`objectives[${i}].en`, o.en])];
+    for (const [field, raw] of fields) {
+      // "Say the -ed endings: walked, played, called, looked": a sound-word list after a colon is a drill, only the part before it is read
+      const at = raw.indexOf(":");
+      const tail = at >= 0 ? raw.slice(at + 1) : "";
+      const isList = /^[A-Za-z' ,;–\-/]+$/.test(tail) && (tail.match(/[,;–]/g) ?? []).length >= 3;
+      const text = isList ? raw.slice(0, at) : raw;
+      const forms = early(text, lesson.day, gate, new Set(), own);
+      if (forms.length) report(file, `d${String(lesson.day).padStart(3, "0")}`, lesson.day, `${field} "${text}"`, forms);
+    }
+  }
   for (const { file, day, sections } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) {
