@@ -40,8 +40,24 @@ export const PAST_REGULAR_DAY = 72;
 export const PAST_DID_DAY = 73;
 export const PAST_IRREGULAR_DAY = 78;
 
-/** Irregular Past Simple forms of bank verbs (put, cost, cut, read keep their spelling and are not listed; "left" is also the adjective). */
-export const IRREGULAR_PAST: readonly string[] = ["met", "sat", "saw", "came", "had", "stood", "said", "ate", "drank", "went", "bought", "paid", "took", "gave", "got", "slept", "drove", "swam", "wrote", "sang", "wore", "ran", "rode", "drew", "sold", "taught", "spoke", "made", "found", "woke"];
+/**
+ * Irregular Past Simple forms of bank verbs and the first day each is allowed (week 12 teaches them in sets; a form of a set not yet
+ * taught stays gated). put / cost / cut / read keep their spelling (see SAME_FORM_PAST) and "left" is also the adjective, so they are
+ * not here. Forms at 85 are NOT taught in week 12 (placeholder day: the plan for week 13+ decides).
+ */
+export const IRREGULAR_PAST_DAYS: Readonly<Record<string, number>> = {
+  went: 78, had: 78, saw: 78, came: 78, ate: 78, drank: 78, took: 78, bought: 78,
+  made: 79, gave: 79, wrote: 79, met: 79, ran: 79, swam: 79, said: 79, paid: 79,
+  drove: 81, rode: 81, slept: 81, sat: 81, stood: 81,
+  found: 82, wore: 82, sang: 82,
+  got: 85, woke: 85, drew: 85, sold: 85, taught: 85, spoke: 85,
+};
+export const IRREGULAR_PAST: readonly string[] = Object.keys(IRREGULAR_PAST_DAYS);
+
+/** Verbs whose past looks like the base: only a past time word in the same sentence shows the past use. Taught on day 79 (read /red/). */
+export const SAME_FORM_PAST: readonly string[] = ["read", "put", "cost"];
+export const SAME_FORM_PAST_DAY = 79;
+const PAST_TIME_WORDS = new Set(["yesterday", "last", "ago"]);
 
 /**
  * The grammar structures a grammar_note can explain (`structures` ids) and the first day each is allowed. Every gate below
@@ -104,8 +120,12 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
   was: { structure: "past-be", day: PAST_BE_DAY, what: 'the Past Simple of be ("was")', fix: `Use "am" / "is" / "are" (the present), or explain "was" in the \`glossary\` of a read_passage.` },
   were: { structure: "past-be", day: PAST_BE_DAY, what: 'the Past Simple of be ("were")', fix: `Use "am" / "is" / "are" (the present), or explain "were" in the \`glossary\` of a read_passage.` },
   did: { structure: "past-did", day: PAST_DID_DAY, what: 'the Past Simple helper "did" (Did you ...? / didn\'t)', fix: `Use "do" / "does" (the present), or explain "did" in the \`glossary\` of a read_passage.` },
-  ...Object.fromEntries(IRREGULAR_PAST.map((w) => [w, {
-    structure: "past-irregular", day: PAST_IRREGULAR_DAY, what: `the irregular Past Simple form "${w}" (taught from week 12)`,
+  ...Object.fromEntries(SAME_FORM_PAST.map((w) => [`${w} (past)`, {
+    structure: "past-irregular", day: SAME_FORM_PAST_DAY, what: `the past "${w}" (spelled like the present: "Yesterday I ${w}...")`,
+    fix: `Rewrite the sentence in the present, or explain "${w}" in the \`glossary\` of a read_passage.`,
+  } satisfies GrammarGate])),
+  ...Object.fromEntries(Object.entries(IRREGULAR_PAST_DAYS).map(([w, day]) => [w, {
+    structure: "past-irregular", day, what: `the irregular Past Simple form "${w}" (first taught on day ${day})`,
     fix: `Rewrite the sentence in the present, or with a regular verb in the past ("walked", "played"), or explain "${w}" in the \`glossary\` of a read_passage.`,
   } satisfies GrammarGate])),
   ...Object.fromEntries(["raining", "snowing"].map((w) => [w, {
@@ -197,6 +217,16 @@ type Gates = Map<string, GrammarGate & { base?: string }>;
 export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string> = new Set(), allowedStructures: ReadonlySet<string> = new Set()): string[] {
   const tokens = tokenize(text);
   const found: string[] = [];
+  // read / put / cost with a past time word in the same sentence are the past forms (spelled like the present)
+  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+    const t = tokenize(sentence);
+    if (!t.some((w) => PAST_TIME_WORDS.has(w))) continue;
+    for (const w of SAME_FORM_PAST) {
+      const key = `${w} (past)`;
+      const g = gate.get(key);
+      if (g && t.includes(w) && !allowed.has(w) && !allowedStructures.has(g.structure) && !found.includes(key)) found.push(key);
+    }
+  }
   tokens.forEach((word, i) => {
     const t = word === "do" && tokens[i + 1] === "not" ? "do not" : word; // the one two-word gate
     const g = gate.get(t);
