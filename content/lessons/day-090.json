@@ -1,0 +1,310 @@
+{
+  "day": 90,
+  "phase": 2,
+  "week": 13,
+  "type": "review",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 13 review: can, could, the restaurant and the doctor",
+    "th": "ทบทวนสัปดาห์ที่ 13: can, could, ร้านอาหาร และหาหมอ"
+  },
+  "objectives": [
+    {
+      "en": "Use can, can't and could to say what you can do and to ask politely",
+      "th": "ใช้ can, can't และ could บอกสิ่งที่ทำได้และขออย่างสุภาพได้"
+    },
+    {
+      "en": "Talk about the restaurant, health and people you know",
+      "th": "พูดเรื่องร้านอาหาร สุขภาพ และคนที่รู้จักได้"
+    },
+    {
+      "en": "Use the irregular past forms taught this week and last",
+      "th": "ใช้รูปอดีตไม่ปกติที่เรียนในสัปดาห์นี้และสัปดาห์ก่อนได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d090-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม could you ต่อกัน"
+          },
+          "text": "Excuse me, could you say it again?",
+          "ipa": "/ɪkˈskjuːz mi kʊd ju seɪ ɪt əˈɡen/"
+        },
+        {
+          "id": "d090-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม can เบา /kən/ และ can't เต็มเสียง"
+          },
+          "text": "I can swim. I can't cook.",
+          "ipa": "/aɪ kən swɪm aɪ kænt kʊk/"
+        },
+        {
+          "id": "d090-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม sold และ old ลงท้ายด้วย /ld/"
+          },
+          "text": "She sold her old car.",
+          "ipa": "/ʃi soʊld hɜːr oʊld kɑːr/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d090-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนจ่ายอย่างไร"
+          },
+          "audioText": "Last Sunday the family went to a restaurant. Leo ordered a burger and Rose ordered pasta. Dan ordered spicy noodles. The food was fresh. They ate ice cream. The ice cream was their dessert. Dan paid cash. The waiter gave Dan the change and Dan left a tip.",
+          "question": {
+            "en": "How did Dan pay?",
+            "th": "แดนจ่ายอย่างไร"
+          },
+          "choices": [
+            "Cash",
+            "By card"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d090-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรเจ็บ"
+          },
+          "audioText": "Leo was ill yesterday. His stomach hurt and he had a headache. Rose had a cough and her tooth hurt too. Dan said, \"Rest and take the medicine.\" Today Leo is better.",
+          "question": {
+            "en": "What hurt Leo yesterday?",
+            "th": "เมื่อวานลีโอเจ็บตรงไหน"
+          },
+          "choices": [
+            "His stomach",
+            "His ear",
+            "His leg"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d090-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลูกพี่ลูกน้องเป็นคนอย่างไร"
+          },
+          "audioText": "Our neighbour is kind and friendly. My cousin is funny and a little shy. Yesterday he was lazy. It was a strange day. We were lucky.",
+          "question": {
+            "en": "Who is shy?",
+            "th": "ใครขี้อาย"
+          },
+          "choices": [
+            "The neighbour",
+            "My cousin",
+            "Rose"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d090-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "We can also play together. It is easy."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d090-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Excuse me, could you say it again?",
+            "Can I borrow your pen? Sure!",
+            "Sorry, I can't pass it.",
+            "Can you pass me the salt?",
+            "I can speak a new language well.",
+            "It is easy and not difficult.",
+            "We can also play together.",
+            "I can only swim.",
+            "The dessert is fresh."
+          ]
+        },
+        {
+          "id": "d090-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ขอของอย่างสุภาพ แล้วบอกสิ่งที่คุณทำไม่ได้"
+          },
+          "prompt": "Could I have noodles, please? What can't you do?",
+          "sampleAnswer": "Could I have noodles, please? I can't eat spicy food.",
+          "keywords": [
+            "could"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d090-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Yesterday Rose had a headache. Dan is a doctor. He said, \"Rest at home and take the medicine.\" Rose rested. In the evening she was better. The family went to a restaurant. Leo said to the waiter, \"Could I have a burger, please?\" The waiter said, \"Sure!\" Dan paid cash.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Rose have?",
+                "th": "โรสเป็นอะไร"
+              },
+              "choices": [
+                "A cough",
+                "A headache",
+                "Her tooth hurt"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who said, \"Rest at home\"?",
+                "th": "ใครพูดว่า Rest at home"
+              },
+              "choices": [
+                "Dan",
+                "Leo",
+                "The neighbour"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How did Dan pay?",
+                "th": "แดนจ่ายอย่างไร"
+              },
+              "choices": [
+                "By card",
+                "Cash"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d090-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "can",
+            "My",
+            "cousin",
+            "swim",
+            "well"
+          ],
+          "answer": "My cousin can swim well",
+          "statementOnly": true
+        },
+        {
+          "id": "d090-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ขอแบบสุภาพที่สุด; ได้เลย)"
+          },
+          "text": "___ I have a dessert, please? ___!",
+          "answer": [
+            "Could",
+            "Sure"
+          ]
+        },
+        {
+          "id": "d090-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานฉันปวดหัวและไอ",
+          "accept": [
+            "I had a headache and a cough yesterday",
+            "Yesterday I had a headache and a cough"
+          ]
+        },
+        {
+          "id": "d090-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานเพื่อนบ้านขายรถ",
+          "accept": [
+            "Our neighbour sold her car yesterday",
+            "Yesterday our neighbour sold her car",
+            "The neighbour sold her car yesterday",
+            "Yesterday the neighbour sold her car",
+            "Our neighbour sold the car yesterday",
+            "Yesterday our neighbour sold the car",
+            "The neighbour sold the car yesterday",
+            "Yesterday the neighbour sold the car"
+          ]
+        },
+        {
+          "id": "d090-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ขอโทษ ฉันทำไม่ได้",
+          "accept": [
+            "Sorry, I can't",
+            "Sorry, I cannot",
+            "Sorry, I can not",
+            "I'm sorry, I can't",
+            "I am sorry, I can't"
+          ]
+        }
+      ]
+    }
+  ]
+}

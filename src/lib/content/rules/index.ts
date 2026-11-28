@@ -25,6 +25,11 @@ import { checkTenselessPastPrompt } from "./tenseless-past-prompt";
 import { checkBathVowel } from "./bath-vowel";
 import { checkDidPast } from "./did-past";
 import { checkLiteralEscape } from "./literal-escape";
+import { checkModalBase } from "./modal-base";
+import { checkCardPairMismatch } from "./card-pair-mismatch";
+import { checkPossessiveAccept, checkTimeOfDayAccept } from "./translate-variants";
+import { checkWeakFormIpa } from "./weak-form-ipa";
+import { checkRequestFillBlank } from "./request-fill-blank";
 import { checkCastFixedFacts } from "./cast-fixed-facts";
 import { checkIrregularFormPractice } from "./irregular-form-practice";
 import { checkWrongPastForm } from "./wrong-past-form";
@@ -38,5 +43,5 @@ import { checkTaughtWords, checkVocabUsedOnItsDay } from "./taught-words";
 
 export function checkContentRules(data: ContentData): Problem[] {
   const ctx = buildContext(data);
-  return [...checkTaughtWords(ctx), ...checkGrammarNotYet(ctx), ...checkGrammarNote(ctx), ...checkGrammarNoteRequired(ctx), ...checkGrammarNoteLength(ctx), ...checkWordBlocklist(ctx), ...checkFrontedVariant(ctx), ...checkMinimalPairAccents(ctx), ...checkStressClaims(ctx), ...checkVocabUsedOnItsDay(ctx), ...checkGlossUniqueness(ctx), ...checkPronunciation(ctx), ...checkSoundWords(ctx), ...checkPhonemeTags(ctx), ...checkPhonemeTagSounds(ctx), ...checkPhraseLint(ctx), ...checkTryOn(ctx), ...checkStativeContinuous(ctx), ...checkStrictContraction(ctx), ...checkTenselessPastPrompt(ctx), ...checkBathVowel(ctx), ...checkWrongPastForm(ctx), ...checkDidPast(ctx), ...checkLiteralEscape(ctx), ...checkCastFixedFacts(ctx), ...checkIrregularFormPractice(ctx), ...checkArrangeWords(ctx), ...checkArrangeQuestion(ctx), ...checkAnswerForms(ctx), ...checkCast(ctx), ...checkCastProps(ctx), ...checkCastFacts(ctx), ...checkThaiNames(ctx), ...checkVocabForms(ctx), ...checkVocabSpelling(ctx), ...checkWordExposure(ctx), ...checkWeekRecycle(ctx), ...checkVocabMatch(ctx), ...checkNewWordsPerDay(ctx), ...checkCheckpoints(ctx)];
+  return [...checkTaughtWords(ctx), ...checkGrammarNotYet(ctx), ...checkGrammarNote(ctx), ...checkGrammarNoteRequired(ctx), ...checkGrammarNoteLength(ctx), ...checkWordBlocklist(ctx), ...checkFrontedVariant(ctx), ...checkMinimalPairAccents(ctx), ...checkStressClaims(ctx), ...checkVocabUsedOnItsDay(ctx), ...checkGlossUniqueness(ctx), ...checkPronunciation(ctx), ...checkSoundWords(ctx), ...checkPhonemeTags(ctx), ...checkPhonemeTagSounds(ctx), ...checkPhraseLint(ctx), ...checkTryOn(ctx), ...checkStativeContinuous(ctx), ...checkStrictContraction(ctx), ...checkTenselessPastPrompt(ctx), ...checkBathVowel(ctx), ...checkWrongPastForm(ctx), ...checkDidPast(ctx), ...checkLiteralEscape(ctx), ...checkModalBase(ctx), ...checkCardPairMismatch(ctx), ...checkTimeOfDayAccept(ctx), ...checkPossessiveAccept(ctx), ...checkWeakFormIpa(ctx), ...checkRequestFillBlank(ctx), ...checkCastFixedFacts(ctx), ...checkIrregularFormPractice(ctx), ...checkArrangeWords(ctx), ...checkArrangeQuestion(ctx), ...checkAnswerForms(ctx), ...checkCast(ctx), ...checkCastProps(ctx), ...checkCastFacts(ctx), ...checkThaiNames(ctx), ...checkVocabForms(ctx), ...checkVocabSpelling(ctx), ...checkWordExposure(ctx), ...checkWeekRecycle(ctx), ...checkVocabMatch(ctx), ...checkNewWordsPerDay(ctx), ...checkCheckpoints(ctx)];
 }
