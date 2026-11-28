@@ -1,0 +1,338 @@
+{
+  "day": 95,
+  "phase": 2,
+  "week": 14,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Weather and seasons: wind, storm, temperature",
+    "th": "อากาศและฤดู: ลม พายุ อุณหภูมิ"
+  },
+  "objectives": [
+    {
+      "en": "Talk about the weather: wind, storm, ice, sky, sunshine, temperature",
+      "th": "พูดเรื่องอากาศได้: wind, storm, ice, sky, sunshine, temperature"
+    },
+    {
+      "en": "Compare places and days: Chiang Mai is cooler than Bangkok",
+      "th": "เปรียบเทียบสถานที่และวันได้: Chiang Mai is cooler than Bangkok"
+    },
+    {
+      "en": "Say the sound /ð/ in weather and than",
+      "th": "ออกเสียง /ð/ ใน weather และ than ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-wind",
+    "v-storm",
+    "v-ice",
+    "v-temperature",
+    "v-degree",
+    "v-sky",
+    "v-sunshine",
+    "v-cool"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /ð/ in weather and than",
+        "th": "เสียง /ð/ ใน weather และ than"
+      },
+      "exercises": [
+        {
+          "id": "d095-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "dh",
+          "ipa": "/ð/",
+          "tipTh": "weather, than, this และ that มีเสียง /ð/ วางปลายลิ้นเบา ๆ ระหว่างฟันแล้วให้คอสั่น ไม่ใช่ 'เว-เธอ' หรือ 'แดน' (ด) คำเปรียบเทียบ than ต้องมี /ð/ ต้นคำเสมอ เสียงเดียวกันอยู่ในคำเหล่านี้",
+          "examples": [
+            "weather",
+            "than",
+            "this",
+            "that"
+          ]
+        },
+        {
+          "id": "d095-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม weather และ than มีเสียง /ð/"
+          },
+          "text": "The weather is worse than yesterday.",
+          "ipa": "/ðə ˈweðər ɪz wɜːrs ðən ˈjestərdeɪ/",
+          "phonemes": [
+            "dh"
+          ]
+        },
+        {
+          "id": "d095-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม this, than และ that มีเสียง /ð/"
+          },
+          "text": "This is cooler than that.",
+          "ipa": "/ðɪs ɪz ˈkuːlər ðæn ðæt/",
+          "phonemes": [
+            "dh"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the weather",
+        "th": "ฟัง: อากาศ"
+      },
+      "exercises": [
+        {
+          "id": "d095-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าที่ไหนเย็นกว่า"
+          },
+          "audioText": "In July it is rainy in Bangkok. The temperature is thirty degrees. In December Chiang Mai is cold and dry. The temperature is fifteen degrees. Chiang Mai is cooler than Bangkok.",
+          "question": {
+            "en": "Which place is cooler?",
+            "th": "ที่ไหนเย็นกว่า"
+          },
+          "choices": [
+            "Chiang Mai",
+            "Bangkok"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d095-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-wind"
+            },
+            {
+              "vocabId": "v-storm"
+            },
+            {
+              "vocabId": "v-ice"
+            },
+            {
+              "vocabId": "v-temperature"
+            },
+            {
+              "vocabId": "v-degree"
+            },
+            {
+              "vocabId": "v-sky"
+            },
+            {
+              "vocabId": "v-sunshine"
+            },
+            {
+              "vocabId": "v-cool"
+            }
+          ]
+        },
+        {
+          "id": "d095-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเช้านี้ท้องฟ้าเป็นอย่างไร"
+          },
+          "audioText": "Last night the storm was terrible. The wind was strong and the sky was dark. This morning the sky is blue and the sunshine is wonderful. Today is better than yesterday.",
+          "question": {
+            "en": "How is the sky this morning?",
+            "th": "เช้านี้ท้องฟ้าเป็นอย่างไร"
+          },
+          "choices": [
+            "Blue",
+            "Dark"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d095-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The sky is blue. Leo drinks juice with ice. The temperature is thirty degrees."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: the weather",
+        "th": "พูด: อากาศ"
+      },
+      "exercises": [
+        {
+          "id": "d095-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "It is thirty degrees.",
+            "The sky is blue.",
+            "The sunshine is wonderful.",
+            "The wind is cold.",
+            "The storm was terrible.",
+            "The evening is cool.",
+            "Leo drinks juice with ice.",
+            "Chiang Mai is cooler than Bangkok."
+          ]
+        },
+        {
+          "id": "d095-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าท้องฟ้าและอุณหภูมิวันนี้เป็นอย่างไร ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "What is the weather today?",
+          "sampleAnswer": "The sky is blue. It is thirty degrees.",
+          "keywords": [
+            "sky"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: two places, two seasons",
+        "th": "อ่าน: สองที่ สองฤดู"
+      },
+      "exercises": [
+        {
+          "id": "d095-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Mali lives in Chiang Mai. In December the weather is cool and the sky is blue. The temperature is fifteen degrees in the morning. In July Bangkok is rainy and the temperature is thirty degrees. Leo lives in Bangkok. He drinks juice with ice. The storm in July was terrible. The sunshine in December was wonderful.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is the temperature in Chiang Mai in the morning?",
+                "th": "อุณหภูมิที่เชียงใหม่ตอนเช้าเป็นเท่าไร"
+              },
+              "choices": [
+                "Fifteen degrees",
+                "Thirty degrees"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo drink with ice?",
+                "th": "ลีโอดื่มอะไรใส่น้ำแข็ง"
+              },
+              "choices": [
+                "Tea",
+                "Coffee",
+                "Juice"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "Where does Mali live?",
+                "th": "มาลีอยู่ที่ไหน"
+              },
+              "choices": [
+                "In Bangkok",
+                "In Chiang Mai"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: weather and comparing",
+        "th": "เขียน: อากาศและเปรียบเทียบ"
+      },
+      "exercises": [
+        {
+          "id": "d095-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "The",
+            "evening",
+            "cooler",
+            "than",
+            "the",
+            "afternoon"
+          ],
+          "answer": "The evening is cooler than the afternoon",
+          "statementOnly": true
+        },
+        {
+          "id": "d095-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ท้องฟ้า; องศา)"
+          },
+          "text": "The ___ is blue. It is thirty ___.",
+          "answer": [
+            "sky",
+            "degrees"
+          ]
+        },
+        {
+          "id": "d095-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "วันนี้อุณหภูมิสามสิบองศา",
+          "accept": [
+            "The temperature today is thirty degrees",
+            "Today the temperature is thirty degrees",
+            "It is thirty degrees today"
+          ]
+        },
+        {
+          "id": "d095-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เชียงใหม่เย็นกว่ากรุงเทพฯ",
+          "accept": [
+            "Chiang Mai is cooler than Bangkok",
+            "Chiang Mai's cooler than Bangkok"
+          ]
+        },
+        {
+          "id": "d095-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อคืนพายุแย่มากและลมแรง",
+          "accept": [
+            "The storm was terrible and the wind was strong last night",
+            "Last night the storm was terrible and the wind was strong"
+          ]
+        }
+      ]
+    }
+  ]
+}
