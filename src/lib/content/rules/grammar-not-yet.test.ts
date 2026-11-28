@@ -390,7 +390,7 @@ describe("can (week 13): ability on day 85, requests (Can I / Can we / Can you .
   });
   it("the irregular past forms of the last set are gated at day 89, and the extra accepts of day 5 stay exempt", () => {
     for (const w of ["got", "woke", "drew", "sold", "taught", "spoke"]) expect(IRREGULAR_PAST_DAYS[w], w).toBe(89);
-    const tr = { id: exId(5, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["Can you spell your name", "Could you spell your name, please"] } as Exercise;
+    const tr = { id: exId(5, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["Spell your name", "Can you spell your name", "Could you spell your name, please"] } as Exercise;
     expect(check(on(5, tr), bank)).toEqual([]);
   });
 });
