@@ -329,6 +329,9 @@ docker builder prune      # ลบ cache ของการ build
 ชุดทดลองใช้ image ของตัวเอง (`ezh-stage-app`) และโฟลเดอร์ `backups-stage/` ของตัวเอง จึงไม่ทับ image ของแอปจริงและไม่แตะ `backups/`
 ชุดทดลองที่แยกขาด (project `ezh_stage`, ฐานข้อมูล `english_zero_to_hero_stage`, port 3190): `make stage-init`, `make stage-build`, `make stage-up`, `make stage-status`, `make stage-backup`, `make stage-restore FILE=... CONFIRM=english_zero_to_hero_stage`, `make stage-update`, และ `make stage-down` (ลบชุดทดลองพร้อม volume ของมันเท่านั้น) ไม่มีคำสั่ง make ใดที่ลบ volume ของ production
 
+### ป้าย "แอปทดลอง": รู้ได้ทันทีว่าไม่ใช่แอปจริง
+ทุกชุดที่ไม่ใช่แอปจริง (dev port 3000, stage 3190, e2e, ci) มีป้ายเล็กติดขอบบนของทุกหน้า "แอปทดลอง (stage) · ข้อมูลไม่ใช่ของจริง" แอปจริง (`make prod`, project `ezh_prod`, port 3100) **ไม่มีป้าย** ถ้าเห็นป้ายแปลว่าที่เรียนอยู่จะไม่ถูกเก็บในฐานข้อมูลจริง ค่านี้คือ env `APP_STACK` ที่ server อ่านตอนรัน (image เดียวกันใช้ได้ทุกชุด): Makefile ส่ง `real` ให้เฉพาะ project `ezh_prod` ชุดอื่นได้ชื่อของตัวเอง ค่าว่างหรือค่าที่ไม่รู้จัก = ถือเป็นชุดทดลอง (ป้ายเกินบนแอปจริงแค่รำคาญ ป้ายหายบนชุดทดลองคืออันตราย) จึงต้องเปิดแอปจริงผ่าน `make prod-*` เสมอ ถ้าแอปจริงมีป้ายขึ้น แปลว่าไม่ได้เปิดผ่าน make ห้ามใส่ `APP_STACK` ใน `.env.prod` / `.env.stage` (`make` จะปฏิเสธ)
+
 ## 8. สิ่งที่ยังไม่ได้ทำ / ยังไม่ได้ตรวจ
 
 - **PWA** (ติดตั้งลงหน้าจอโฮม, ใช้ออฟไลน์): ยังไม่ได้ทำ ตอนนี้ต้องเปิดเครื่องและ Docker ถึงจะใช้ได้ ตามที่เขียนใน [PLAN.md](PLAN.md)
