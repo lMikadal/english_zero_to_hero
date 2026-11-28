@@ -1,0 +1,428 @@
+{
+  "afterDay": 60,
+  "cefr": "A1",
+  "title": {
+    "en": "Checkpoint 2: days 31–60",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 2: วันที่ 31–60"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        34,
+        41,
+        48,
+        55
+      ],
+      "exercises": [
+        {
+          "id": "c060-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "fan",
+              "b": "van",
+              "answer": "b"
+            },
+            {
+              "a": "ferry",
+              "b": "very",
+              "answer": "a"
+            },
+            {
+              "a": "safe",
+              "b": "save",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "f",
+            "v"
+          ]
+        },
+        {
+          "id": "c060-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "bill",
+              "b": "bin",
+              "answer": "a"
+            },
+            {
+              "a": "file",
+              "b": "fine",
+              "answer": "b"
+            },
+            {
+              "a": "bowl",
+              "b": "bone",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "l",
+            "n"
+          ]
+        },
+        {
+          "id": "c060-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "rip",
+              "b": "rib",
+              "answer": "b"
+            },
+            {
+              "a": "lab",
+              "b": "lap",
+              "answer": "b"
+            },
+            {
+              "a": "mop",
+              "b": "mob",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "p",
+            "b"
+          ]
+        },
+        {
+          "id": "c060-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "show",
+              "b": "so",
+              "answer": "a"
+            },
+            {
+              "a": "sell",
+              "b": "shell",
+              "answer": "b"
+            },
+            {
+              "a": "shine",
+              "b": "sign",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "sh",
+            "s"
+          ]
+        },
+        {
+          "id": "c060-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "shop",
+              "b": "chop",
+              "answer": "b"
+            },
+            {
+              "a": "witch",
+              "b": "wish",
+              "answer": "b"
+            },
+            {
+              "a": "rich",
+              "b": "ridge",
+              "answer": "a"
+            },
+            {
+              "a": "Jerry",
+              "b": "cherry",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "sh",
+            "ch",
+            "jh"
+          ]
+        },
+        {
+          "id": "c060-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "jet",
+              "b": "yet",
+              "answer": "b"
+            },
+            {
+              "a": "year",
+              "b": "jeer",
+              "answer": "a"
+            },
+            {
+              "a": "yam",
+              "b": "jam",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "jh",
+            "y"
+          ]
+        },
+        {
+          "id": "c060-pron-07",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงต้นคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "steam",
+              "b": "team",
+              "answer": "a"
+            },
+            {
+              "a": "pin",
+              "b": "spin",
+              "answer": "b"
+            },
+            {
+              "a": "scar",
+              "b": "car",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "st",
+            "sp",
+            "sk"
+          ]
+        },
+        {
+          "id": "c060-pron-08",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงต้นคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "slip",
+              "b": "lip",
+              "answer": "a"
+            },
+            {
+              "a": "mile",
+              "b": "smile",
+              "answer": "b"
+            },
+            {
+              "a": "snail",
+              "b": "nail",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "sl",
+            "sm",
+            "sn"
+          ]
+        },
+        {
+          "id": "c060-pron-09",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงต้นคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "strap",
+              "b": "trap",
+              "answer": "a"
+            },
+            {
+              "a": "print",
+              "b": "sprint",
+              "answer": "b"
+            },
+            {
+              "a": "screw",
+              "b": "crew",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "str",
+            "spr",
+            "skr"
+          ]
+        },
+        {
+          "id": "c060-pron-10",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "desk",
+              "b": "deck",
+              "answer": "a"
+            },
+            {
+              "a": "guess",
+              "b": "guest",
+              "answer": "b"
+            },
+            {
+              "a": "film",
+              "b": "fill",
+              "answer": "a"
+            },
+            {
+              "a": "mill",
+              "b": "milk",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "sk",
+            "st",
+            "lm",
+            "lk"
+          ]
+        },
+        {
+          "id": "c060-pron-11",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "place",
+              "b": "plays",
+              "answer": "b"
+            },
+            {
+              "a": "buzz",
+              "b": "bus",
+              "answer": "b"
+            },
+            {
+              "a": "race",
+              "b": "rays",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "s",
+            "z"
+          ]
+        },
+        {
+          "id": "c060-pron-12",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่าท้ายคำมี -s / -es หรือ -ed หรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "wash",
+              "b": "washes",
+              "answer": "b"
+            },
+            {
+              "a": "wanted",
+              "b": "want",
+              "answer": "a"
+            },
+            {
+              "a": "cook",
+              "b": "cooked",
+              "answer": "b"
+            },
+            {
+              "a": "cleaned",
+              "b": "clean",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "iz",
+            "id",
+            "t",
+            "d"
+          ]
+        },
+        {
+          "id": "c060-pron-13",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังคำนี้แล้วตอบว่าพยางค์ไหนออกเสียงแรงที่สุด"
+          },
+          "audioText": "computer.",
+          "question": {
+            "en": "Which part of the word is the strongest?",
+            "th": "พยางค์ไหนของคำนี้ออกเสียงแรงที่สุด"
+          },
+          "choices": [
+            "พยางค์แรก",
+            "พยางค์ที่สอง",
+            "พยางค์ที่สาม"
+          ],
+          "answer": 1,
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "c060-pron-14",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังคำนี้แล้วตอบว่าพยางค์ไหนออกเสียงแรงที่สุด"
+          },
+          "audioText": "holiday.",
+          "question": {
+            "en": "Which part of the word is the strongest?",
+            "th": "พยางค์ไหนของคำนี้ออกเสียงแรงที่สุด"
+          },
+          "choices": [
+            "พยางค์แรก",
+            "พยางค์ที่สอง",
+            "พยางค์ที่สาม"
+          ],
+          "answer": 0,
+          "phonemes": [
+            "stress"
+          ]
+        }
+      ]
+    }
+  ]
+}
