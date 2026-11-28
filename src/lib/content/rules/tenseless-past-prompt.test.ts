@@ -17,10 +17,13 @@ describe("tenseless-past-prompt (warning): a past model answer needs a past mark
       expect(out[0]).toMatchObject({ rule: "tenseless-past-prompt", severity: "warning" });
     }
   });
-  it("is quiet with a past marker: เมื่อวาน, เมื่อคืน, ที่แล้ว, วัน/ปี/สัปดาห์ก่อน, แล้ว", () => {
-    for (const th of ["เมื่อวานเราสนุกกับหนัง", "เมื่อคืนฉันเบื่อ", "ปีที่แล้วเราตั้งแคมป์", "เมื่อสองวันก่อนแดนป่วย", "เราสนุกกับหนังแล้ว", "เมื่อวานนี้ฉันอยู่บ้าน"]) {
+  it("is quiet with a past marker: เมื่อวาน, เมื่อคืน, ที่แล้ว, วัน/ปี/สัปดาห์ก่อน", () => {
+    for (const th of ["เมื่อวานเราสนุกกับหนัง", "เมื่อคืนฉันเบื่อ", "ปีที่แล้วเราตั้งแคมป์", "เมื่อสองวันก่อนแดนป่วย", "เมื่อวานนี้ฉันอยู่บ้าน"]) {
       expect(run(tr(th, ["We enjoyed the film yesterday"])), th).toEqual([]);
     }
+  });
+  it("a bare แล้ว (already / and then) is not a marker", () => {
+    expect(run(tr("เราสนุกกับหนังแล้ว", ["We enjoyed the film"]))).toHaveLength(1);
   });
   it("is quiet when the model answer is not in the past", () => {
     expect(run(tr("เราสนุกกับหนัง", ["We enjoy the film"]))).toEqual([]);

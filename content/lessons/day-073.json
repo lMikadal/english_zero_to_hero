@@ -347,7 +347,8 @@
           },
           "th": "เมื่อวานคุณมาถึงเมื่อไร",
           "accept": [
-            "When did you arrive yesterday"
+            "When did you arrive yesterday",
+            "What time did you arrive yesterday"
           ]
         },
         {
@@ -375,7 +376,9 @@
           "th": "เมื่อวานฉันอยู่บ้านเพราะฉันป่วย",
           "accept": [
             "I stayed at home yesterday because I was sick",
-            "Yesterday I stayed at home because I was sick"
+            "Yesterday I stayed at home because I was sick",
+            "I stayed home yesterday because I was sick",
+            "Yesterday I stayed home because I was sick"
           ]
         }
       ]

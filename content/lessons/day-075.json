@@ -333,10 +333,10 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ปีที่แล้วแม่น้ำเย็น",
+          "th": "เมื่อวานแม่น้ำเย็น",
           "accept": [
-            "The river was cold last year",
-            "Last year the river was cold"
+            "The river was cold yesterday",
+            "Yesterday the river was cold"
           ]
         }
       ]
