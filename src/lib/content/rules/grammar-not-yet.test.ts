@@ -397,7 +397,7 @@ describe("can (week 13): ability on day 85, requests (Can I / Can we / Can you .
 
 describe("comparatives (week 14): -er and than on day 92, more + adjective and better / worse on day 93, superlatives not yet (day 99)", () => {
   const adj = (word: string, comparative: string, superlative: string) => vocabItem({ id: `v-${word}`, word, pos: "adjective", forms: { comparative, superlative } });
-  const bank = [...BANK, adj("big", "bigger", "biggest"), adj("easy", "easier", "easiest"), adj("expensive", "more expensive", "most expensive"), adj("good", "better", "best"), adj("cheap", "cheaper", "cheapest")];
+  const bank = [...BANK, adj("big", "bigger", "biggest"), adj("easy", "easier", "easiest"), adj("expensive", "more expensive", "most expensive"), adj("good", "better", "best"), vocabItem({ id: "v-better", word: "better", pos: "adjective", forms: { gradable: "no" } }), adj("cheap", "cheaper", "cheapest")];
   const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
   it("registers the structures and the days", () => {
     expect([COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY]).toEqual([92, 93, 99]);
@@ -421,6 +421,7 @@ describe("comparatives (week 14): -er and than on day 92, more + adjective and b
     }
     expect(at(92, "This bag is better than that bag.").some((p) => p.message.includes("day 93"))).toBe(true);
     expect(at(60, "The food is good. I feel better.")).toEqual([]);
+    expect(at(60, "We need more than one bag.")).toEqual([]);
   });
   it("the superlative (-est, most + adjective, best) is not taught before day 99", () => {
     for (const t of ["It is the biggest dog.", "This is the cheapest bag.", "It is the most expensive bag.", "He is the best player."]) {

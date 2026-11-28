@@ -63,6 +63,11 @@ const PAST_TIME_WORDS = new Set(["yesterday", "last", "ago"]);
 export const CAN_ABILITY_DAY = 85;
 export const CAN_REQUEST_DAY = 86;
 
+/** Week 14 (phase 2): comparatives -er and than on day 92, more + adjective and better / worse on day 93; superlatives are not taught before day 99 (outline docs/CURRICULUM.md). */
+export const COMPARATIVE_DAY = 92;
+export const COMPARATIVE_MORE_DAY = 93;
+export const SUPERLATIVE_DAY = 99;
+
 /**
  * The grammar structures a grammar_note can explain (`structures` ids) and the first day each is allowed. Every gate below
  * names one of them. Add an id here when a new gate is added; rule "grammar-note" rejects any other id in a note.
@@ -84,6 +89,9 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "past-irregular": { day: PAST_IRREGULAR_DAY, what: "irregular Past Simple forms (went, had, saw, bought ...); taught from week 12" },
   "can-ability": { day: CAN_ABILITY_DAY, what: "can / can't + base verb for ability (I can swim. Can you swim? Yes, I can. No, I can't)" },
   "can-request": { day: CAN_REQUEST_DAY, what: 'can / could for requests and permission (Can I have the menu? Can you help me, please? Could you ..., please?)' },
+  comparative: { day: COMPARATIVE_DAY, what: "the comparative with -er and than (bigger than, easier, nicer)" },
+  "comparative-more": { day: COMPARATIVE_MORE_DAY, what: "the comparative with more + a long adjective, and better / worse (more expensive than, better than)" },
+  superlative: { day: SUPERLATIVE_DAY, what: "the superlative (the biggest, the most expensive, the best)" },
   "frequency-adverb": { day: FREQUENCY_ADVERB_DAY, what: "adverbs of frequency (always, usually, often, sometimes, never) and their place before the main verb / after be" },
 };
 
@@ -100,6 +108,8 @@ export type GrammarGate = {
   severity?: "warning";
   /** Only a form right after am / is / are (also after "not"): "is raining", not "I like swimming" or "the morning". */
   afterBe?: true;
+  /** For the synthetic keys "more + adjective" / "most + adjective": the bank adjectives that take them. */
+  adjectives?: ReadonlySet<string>;
 };
 
 const BE_FORMS: ReadonlySet<string> = new Set(["am", "is", "are"]);
@@ -126,6 +136,8 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
   can: { structure: "can-ability", day: CAN_ABILITY_DAY, what: 'the modal "can" / "can\'t" (ability)', fix: `Rewrite the sentence without "can" (for example "I swim" or "I am able" is not A1: use "I swim every day"), or explain "can" in the \`glossary\` of a read_passage.` },
   could: { structure: "can-request", day: CAN_REQUEST_DAY, what: 'the polite request "Could you ...?" / "Could I ...?"', fix: `Rewrite the sentence without "could" (use "please": "Help me, please"), or explain "could" in the \`glossary\` of a read_passage.` },
   "can (request)": { structure: "can-request", day: CAN_REQUEST_DAY, what: 'a request or permission with can ("Can I have ...?", "Can we ...?", "Can you ..., please?")', fix: `Rewrite the sentence as a statement ("I want the menu, please") or explain the request in the \`glossary\` of a read_passage.` },
+  than: { structure: "comparative", day: COMPARATIVE_DAY, what: 'the word "than" of the comparative', fix: `Rewrite the sentence without a comparison (for example "This bag is big"), or explain "than" in the \`glossary\` of a read_passage.` },
+  "better than": { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, what: '"better than" (the comparative of good)', fix: `Rewrite the sentence without "better than", or explain it in the \`glossary\` of a read_passage.` },
   was: { structure: "past-be", day: PAST_BE_DAY, what: 'the Past Simple of be ("was")', fix: `Use "am" / "is" / "are" (the present), or explain "was" in the \`glossary\` of a read_passage.` },
   were: { structure: "past-be", day: PAST_BE_DAY, what: 'the Past Simple of be ("were")', fix: `Use "am" / "is" / "are" (the present), or explain "were" in the \`glossary\` of a read_passage.` },
   did: { structure: "past-did", day: PAST_DID_DAY, what: 'the Past Simple helper "did" (Did you ...? / didn\'t)', fix: `Use "do" / "does" (the present), or explain "did" in the \`glossary\` of a read_passage.` },
@@ -191,6 +203,19 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
       out.set(form, { structure: "past-regular", day: PAST_REGULAR_DAY, base, what: `the regular Past Simple form "${form}" of "${base}"`, fix: `Rewrite the sentence in the present ("I ${base}"), or explain "${form}" in the \`glossary\` of a read_passage.` });
     }
   }
+  // comparatives and superlatives: the listed forms of every adjective of the bank
+  const moreAdj = new Set<string>(), mostAdj = new Set<string>();
+  for (const { item } of ctx.bank.values()) {
+    if (item.pos !== "adjective") continue;
+    const adj = item.word.toLowerCase();
+    const comp = (item.forms?.comparative ?? "").toLowerCase(), sup = (item.forms?.superlative ?? "").toLowerCase();
+    if (/^more\s/.test(comp)) moreAdj.add(adj);
+    else if (comp && !bankWords.has(comp) && !ALWAYS_ALLOWED.has(comp) && !out.has(comp)) out.set(comp, { structure: "comparative", day: COMPARATIVE_DAY, what: `the comparative "${comp}" of "${adj}"`, fix: `Rewrite the sentence without a comparison, or explain "${comp}" in the \`glossary\` of a read_passage.` });
+    if (/^most\s/.test(sup)) mostAdj.add(adj);
+    else if (sup && !bankWords.has(sup) && !ALWAYS_ALLOWED.has(sup) && !out.has(sup)) out.set(sup, { structure: "superlative", day: SUPERLATIVE_DAY, what: `the superlative "${sup}" of "${adj}" (superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "${sup}" in the \`glossary\` of a read_passage.` });
+  }
+  out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
+  out.set("most + adjective", { structure: "superlative", day: SUPERLATIVE_DAY, adjectives: mostAdj, what: `the superlative with "most" + a long adjective (the most expensive; superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "most" in the \`glossary\` of a read_passage.` });
   return out;
 }
 
@@ -231,6 +256,16 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
     const g = gate.get("can (request)");
     if (g && !found.includes("can (request)") && !allowedStructures.has(g.structure) && (/\bcan\s+(i|we)\b/i.test(sentence) || (/\bcan\s+you\b/i.test(sentence) && /\bplease\b/i.test(sentence)))) found.push("can (request)");
   }
+  // more / most + a bank adjective, and "better than": sentence-level keys
+  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+    const t = tokenize(sentence);
+    for (const [key, head] of [["more + adjective", "more"], ["most + adjective", "most"]] as const) {
+      const g = gate.get(key);
+      if (g && !found.includes(key) && !allowedStructures.has(g.structure) && t.some((w, i) => w === head && g.adjectives?.has(t[i + 1] ?? ""))) found.push(key);
+    }
+    const bt = gate.get("better than");
+    if (bt && !found.includes("better than") && !allowedStructures.has(bt.structure) && t.some((w, i) => w === "better" && t[i + 1] === "than")) found.push("better than");
+  }
   // read / put / cost with a past time word in the same sentence are the past forms (spelled like the present)
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {
     const t = tokenize(sentence);
@@ -245,6 +280,7 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
     const t = word === "do" && tokens[i + 1] === "not" ? "do not" : word; // the one two-word gate
     const g = gate.get(t);
     if (!g || allowed.has(t) || allowedStructures.has(g.structure) || found.includes(t)) return;
+    if (t === "than" && tokens[i - 1] === "more" && /^(one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|hundred)$/.test(tokens[i + 1] ?? "")) return; // "more than one" is a quantity, not a comparison
     if (g.afterBe && !(BE_FORMS.has(tokens[i - 1] ?? "") || (tokens[i - 1] === "not" && BE_FORMS.has(tokens[i - 2] ?? "")))) return;
     if (g.base !== undefined && !g.afterBe && i > 0 && NOUN_CONTEXT.has(tokens[i - 1])) return;
     found.push(t);
