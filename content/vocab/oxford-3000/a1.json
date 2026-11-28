@@ -7622,29 +7622,6 @@
     "collocations": ["have a headache"]
   },
   {
-    "id": "v-stomach",
-    "word": "stomach",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈstʌmək/", "uk": "/ˈstʌmək/" },
-    "th": "ท้อง, กระเพาะ",
-    "topics": ["body_health"],
-    "examples": [{ "en": "My stomach hurts.", "th": "ฉันปวดท้อง" }, { "en": "Leo has a stomach ache.", "th": "ลีโอปวดท้อง" }],
-    "collocations": ["stomach ache"]
-  },
-  {
-    "id": "v-tooth",
-    "word": "tooth",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/tuːθ/", "uk": "/tuːθ/" },
-    "th": "ฟัน (ซี่เดียว)",
-    "topics": ["body_health"],
-    "examples": [{ "en": "Leo has a bad tooth.", "th": "ลีโอมีฟันที่ไม่ดี" }, { "en": "My tooth hurts.", "th": "ฟันของฉันปวด" }],
-    "collocations": ["a tooth"],
-    "forms": { "plural": "teeth" }
-  },
-  {
     "id": "v-cough",
     "word": "cough",
     "pos": "noun",
@@ -7666,18 +7643,6 @@
     "examples": [{ "en": "My head hurts.", "th": "ฉันปวดหัว" }, { "en": "Does your leg hurt?", "th": "ขาของคุณเจ็บไหม" }],
     "collocations": ["my head hurts"],
     "forms": { "past": "hurt", "pastParticiple": "hurt" }
-  },
-  {
-    "id": "v-better",
-    "word": "better",
-    "pos": "adjective",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈbetər/", "uk": "/ˈbetə/" },
-    "th": "ดีขึ้น, สบายขึ้น (feel better)",
-    "topics": ["body_health"],
-    "examples": [{ "en": "I feel better today.", "th": "วันนี้ฉันรู้สึกดีขึ้น" }, { "en": "Is Rose better?", "th": "โรสดีขึ้นไหม" }],
-    "collocations": ["feel better"],
-    "forms": { "gradable": "no" }
   },
   {
     "id": "v-rest",
@@ -7874,5 +7839,40 @@
     "topics": ["numbers_money"],
     "examples": [{ "en": "The waiter gave Dan the change.", "th": "พนักงานทอนเงินให้แดน" }, { "en": "The waiter gave me change.", "th": "พนักงานทอนเงินให้ฉัน" }],
     "collocations": ["the change"]
+  },
+  {
+    "id": "v-stomach",
+    "word": "stomach",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈstʌmək/", "uk": "/ˈstʌmək/" },
+    "th": "ท้อง, กระเพาะ",
+    "topics": ["body_health"],
+    "examples": [{ "en": "My stomach hurts.", "th": "ฉันปวดท้อง" }, { "en": "Leo's stomach hurts.", "th": "ท้องของลีโอปวด" }],
+    "collocations": ["my stomach"]
+  },
+  {
+    "id": "v-better",
+    "word": "better",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈbetər/", "uk": "/ˈbetə/" },
+    "th": "ดีขึ้น, สบายขึ้น (feel better)",
+    "topics": ["body_health"],
+    "examples": [{ "en": "Rose is better today.", "th": "วันนี้โรสดีขึ้น" }, { "en": "Is Leo better?", "th": "ลีโอดีขึ้นไหม" }],
+    "collocations": ["get better"],
+    "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-tooth",
+    "word": "tooth",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/tuːθ/", "uk": "/tuːθ/" },
+    "th": "ฟัน (ซี่เดียว)",
+    "topics": ["body_health"],
+    "examples": [{ "en": "Leo's tooth hurts.", "th": "ฟันของลีโอปวด" }, { "en": "My tooth hurts.", "th": "ฟันของฉันปวด" }],
+    "collocations": ["a tooth"],
+    "forms": { "plural": "teeth" }
   }
 ]
