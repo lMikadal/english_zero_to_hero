@@ -2,7 +2,7 @@ import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fakeAudio, renderWithAudio } from "@/components/exercises/test-helpers";
 import { checkpointFixture } from "@/lib/answers/test-content";
 import { attemptInputSchema } from "@/lib/attempts/contract";
@@ -12,6 +12,12 @@ import { confirm, DONE_RESPONSE, fakeCheckpointSink, fillIn, fixtureVocab, nextB
 import { exerciseIds } from "./view";
 
 vi.spyOn(window, "scrollTo").mockImplementation(() => {}); // jsdom has no layout
+
+beforeEach(() => localStorage.clear());
+afterEach(() => { vi.restoreAllMocks(); vi.spyOn(window, "scrollTo").mockImplementation(() => {}); });
+
+const SKIPPED_KEY = `checkpoint-skipped:30:${SESSION}`;
+const skipButton = () => screen.findByRole("button", { name: "ข้าม" });
 
 const all: Exercise[] = checkpointFixture.sections.flatMap((s) => s.exercises);
 
@@ -136,6 +142,50 @@ describe("CheckpointPlayer", () => {
     await user.click(screen.getByRole("button", { name: "ข้าม" }));
     expect(sent).toHaveLength(0);
     expect(screen.getByText("ข้อ 2 / 16")).toBeInTheDocument();
+  });
+
+  it("ข้าม remembers the exercise on this device under the sitting's session id (nothing goes to the server)", async () => {
+    const { sent } = setup({}, undefined, false);
+    const ids = exerciseIds(checkpointFixture);
+    expect(localStorage.getItem(SKIPPED_KEY)).toBeNull();
+    await userEvent.click(await skipButton());
+    expect(JSON.parse(localStorage.getItem(SKIPPED_KEY)!)).toEqual([ids[0]]);
+    await userEvent.click(await skipButton());
+    expect(JSON.parse(localStorage.getItem(SKIPPED_KEY)!)).toEqual([ids[0], ids[1]]);
+    expect(sent).toHaveLength(0);
+  });
+
+  it("ข้าม adds to a list already stored for the sitting (skips before a reload are kept)", async () => {
+    const ids = exerciseIds(checkpointFixture);
+    localStorage.setItem(SKIPPED_KEY, JSON.stringify([ids[0]]));
+    setup({ skipIds: new Set([ids[0]]) }, undefined, false);
+    await userEvent.click(await skipButton());
+    expect(JSON.parse(localStorage.getItem(SKIPPED_KEY)!)).toEqual([ids[0], ids[1]]);
+  });
+
+  it("ข้าม still moves on when the device's storage refuses the write", async () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("quota"); });
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("denied"); });
+    setup({}, undefined, false);
+    await userEvent.click(await skipButton());
+    expect(screen.getByText("ข้อ 2 / 16")).toBeInTheDocument();
+  });
+
+  it("the remembered skips are removed once the server has completed the sitting", async () => {
+    setup({}, undefined, false);
+    for (let i = 0; i < 8; i++) await userEvent.click(await skipButton());
+    expect(JSON.parse(localStorage.getItem(SKIPPED_KEY)!)).toHaveLength(8);
+    await playAll(8);
+    await screen.findByText("คะแนนรวม 78%");
+    await waitFor(() => expect(localStorage.getItem(SKIPPED_KEY)).toBeNull());
+  });
+
+  it("the remembered skips are kept while the completion is only queued (a reload must still resume after them)", async () => {
+    setup({}, { status: "queued" }, false);
+    for (let i = 0; i < 8; i++) await userEvent.click(await skipButton());
+    await playAll(8);
+    await screen.findByText("จะแสดงผลเมื่อออนไลน์");
+    expect(JSON.parse(localStorage.getItem(SKIPPED_KEY)!)).toHaveLength(8);
   });
 
   it("a queued completion shows the waiting message and turns into the result when the queue is empty", async () => {
