@@ -1,0 +1,393 @@
+{
+  "day": 85,
+  "phase": 2,
+  "week": 13,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "I can swim: can and can't",
+    "th": "ฉันว่ายน้ำได้: can และ can't"
+  },
+  "objectives": [
+    {
+      "en": "Say what you can and can't do with can + base verb",
+      "th": "บอกสิ่งที่ทำได้และทำไม่ได้ด้วย can + กริยาเดิมได้"
+    },
+    {
+      "en": "Ask and answer: Can you swim? Yes, I can. No, I can't",
+      "th": "ถามและตอบได้: Can you swim? Yes, I can. No, I can't"
+    },
+    {
+      "en": "Say weak can /kən/ and strong can't",
+      "th": "ออกเสียง can เบา /kən/ และ can't เต็มเสียงได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-can",
+    "v-well",
+    "v-easy",
+    "v-difficult",
+    "v-also",
+    "v-only",
+    "v-language",
+    "v-together"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak can and strong can't",
+        "th": "can เบา และ can't เต็มเสียง"
+      },
+      "exercises": [
+        {
+          "id": "d085-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/kən/",
+          "tipTh": "ในประโยคบอกเล่า can ไม่เน้น ออกเสียงเบาและสั้นเป็น /kən/ (I can swim = ไอ-เคิน-สวิม) แต่ can't ออกเสียงเต็ม /kænt/ (อเมริกัน อังกฤษออกสระยาว) และมีเสียง t ท้ายคำ ฟังความต่างนี้ให้ออก เพราะ can กับ can't ความหมายตรงข้ามกัน เสียง /ə/ เบาแบบเดียวกันอยู่ในคำเหล่านี้",
+          "examples": [
+            "teacher",
+            "computer",
+            "doctor",
+            "together"
+          ]
+        },
+        {
+          "id": "d085-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม can ออกเสียงเบา (/kən/) เน้นที่ swim"
+          },
+          "text": "I can swim.",
+          "ipa": "/aɪ kən swɪm/",
+          "phonemes": [
+            "schwa"
+          ]
+        },
+        {
+          "id": "d085-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม can't ออกเสียงเต็มและเน้นหนัก มีเสียง t ท้ายคำ (อังกฤษออกสระยาว)"
+          },
+          "text": "I can't swim.",
+          "ipa": "/aɪ kænt swɪm/",
+          "phonemes": [
+            "ae"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: what can you do?",
+        "th": "ฟัง: คุณทำอะไรได้"
+      },
+      "exercises": [
+        {
+          "id": "d085-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "can / can't: ความสามารถ",
+          "bodyTh": "ใช้บอกว่าทำอะไรได้หรือไม่ได้: ประธาน + can + กริยาเดิม ใช้เหมือนกันทุกประธาน (ไม่เติม s ไม่มี to) I can swim. Leo can swim.\nปฏิเสธ can't (can not, cannot) ถามย้าย can ไปหน้าประธาน: Can you swim? Yes, I can. / No, I can't.\nผิดบ่อย: She can swims ✗ → She can swim ✓ และ I can to swim ✗ → I can swim ✓",
+          "examples": [
+            {
+              "en": "I can swim.",
+              "th": "ฉันว่ายน้ำได้"
+            },
+            {
+              "en": "Leo can't cook.",
+              "th": "ลีโอทำอาหารไม่เป็น"
+            },
+            {
+              "en": "Can you speak English? Yes, I can.",
+              "th": "คุณพูดภาษาอังกฤษได้ไหม ได้"
+            },
+            {
+              "en": "Nan can sing well.",
+              "th": "แนนร้องเพลงเก่ง"
+            }
+          ],
+          "structures": [
+            "can-ability"
+          ],
+          "table": [
+            [
+              "ประธาน",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "I / you / we / they",
+              "can",
+              "We can cook"
+            ],
+            [
+              "he / she / it / ชื่อคน",
+              "can (ไม่เติม s)",
+              "Leo can swim"
+            ],
+            [
+              "ปฏิเสธ",
+              "can't / cannot",
+              "I can't swim"
+            ],
+            [
+              "ถาม",
+              "Can + ประธาน + กริยา",
+              "Can you swim?"
+            ]
+          ]
+        },
+        {
+          "id": "d085-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครทำอาหารเก่ง"
+          },
+          "audioText": "Hi, I am Leo. I can swim and I can run. I can't cook. My mother Rose can cook well and she can also speak a new language. My father Dan can drive.",
+          "question": {
+            "en": "Who can cook well?",
+            "th": "ใครทำอาหารเก่ง"
+          },
+          "choices": [
+            "Rose",
+            "Leo",
+            "Dan"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d085-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-can"
+            },
+            {
+              "vocabId": "v-well"
+            },
+            {
+              "vocabId": "v-easy"
+            },
+            {
+              "vocabId": "v-difficult"
+            },
+            {
+              "vocabId": "v-also"
+            },
+            {
+              "vocabId": "v-only"
+            },
+            {
+              "vocabId": "v-language"
+            },
+            {
+              "vocabId": "v-together"
+            }
+          ]
+        },
+        {
+          "id": "d085-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลีโอเล่นเปียโนได้ไหม"
+          },
+          "audioText": "Nan: Can you play the piano, Leo? Leo: No, I can't. It is difficult. Nan: I can play the piano. It is easy! We can play together.",
+          "question": {
+            "en": "Can Leo play the piano?",
+            "th": "ลีโอเล่นเปียโนได้ไหม"
+          },
+          "choices": [
+            "Yes, he can",
+            "No, he can't"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d085-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The game is easy. The piano is difficult. I can only play the game."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: I can, I can't",
+        "th": "พูด: ฉันทำได้ ฉันทำไม่ได้"
+      },
+      "exercises": [
+        {
+          "id": "d085-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I can swim.",
+            "She can't cook.",
+            "Can you speak a new language?",
+            "The piano is difficult.",
+            "It is not easy.",
+            "Ray can only walk.",
+            "Nan can also sing.",
+            "We can play together."
+          ]
+        },
+        {
+          "id": "d085-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบว่าคุณว่ายน้ำได้ไหม ตอบ Yes, I can. หรือ No, I can't. แล้วพูดต่ออีกหนึ่งประโยค"
+          },
+          "prompt": "Can you swim?",
+          "sampleAnswer": "Yes, I can. I can swim well.",
+          "keywords": [
+            "can"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: what can they do?",
+        "th": "อ่าน: พวกเขาทำอะไรได้"
+      },
+      "exercises": [
+        {
+          "id": "d085-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo can swim and run. He can't cook. Rose can cook well and she can also speak a new language. Ray is seventy. He can't run. He can only walk and ride his slow bike. Nan can play the piano. Leo can't play it. He says it is difficult. They can play together.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who can cook well?",
+                "th": "ใครทำอาหารเก่ง"
+              },
+              "choices": [
+                "Leo",
+                "Rose",
+                "Ray"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What can Ray do?",
+                "th": "เรย์ทำอะไรได้"
+              },
+              "choices": [
+                "Run and swim",
+                "Cook and drive",
+                "Walk and ride a bike"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "Can Leo play the piano?",
+                "th": "ลีโอเล่นเปียโนได้ไหม"
+              },
+              "choices": [
+                "Yes, he can",
+                "No, he can't"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: can and can't",
+        "th": "เขียน: can และ can't"
+      },
+      "exercises": [
+        {
+          "id": "d085-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "can",
+            "My",
+            "mother",
+            "cook",
+            "well"
+          ],
+          "answer": "My mother can cook well",
+          "statementOnly": true
+        },
+        {
+          "id": "d085-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (can ใช้ถามและตอบ)"
+          },
+          "text": "___ you swim? Yes, I ___.",
+          "answer": [
+            "Can",
+            "can"
+          ]
+        },
+        {
+          "id": "d085-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันว่ายน้ำได้ดี",
+          "accept": [
+            "I can swim well"
+          ]
+        },
+        {
+          "id": "d085-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอทำอาหารไม่เป็น",
+          "accept": [
+            "Leo can't cook",
+            "Leo cannot cook",
+            "Leo can not cook"
+          ]
+        },
+        {
+          "id": "d085-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณพูดภาษาอังกฤษได้ไหม",
+          "accept": [
+            "Can you speak English"
+          ]
+        }
+      ]
+    }
+  ]
+}

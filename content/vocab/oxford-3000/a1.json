@@ -7420,17 +7420,6 @@
     "forms": { "comparative": "more difficult", "superlative": "most difficult" }
   },
   {
-    "id": "v-also",
-    "word": "also",
-    "pos": "adverb",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈɔːlsoʊ/", "uk": "/ˈɔːlsəʊ/" },
-    "th": "ด้วย, อีกทั้ง",
-    "topics": ["function_words"],
-    "examples": [{ "en": "Rose can also drive.", "th": "โรสขับรถเป็นด้วย" }, { "en": "Leo can swim and he can also run.", "th": "ลีโอว่ายน้ำได้และวิ่งได้ด้วย" }],
-    "collocations": ["can also"]
-  },
-  {
     "id": "v-only",
     "word": "only",
     "pos": "adverb",
@@ -7874,5 +7863,16 @@
     "topics": ["daily_routine"],
     "examples": [{ "en": "Nan can sing well.", "th": "แนนร้องเพลงเก่ง" }, { "en": "Mali can't swim well.", "th": "มาลีว่ายน้ำไม่เก่ง" }],
     "collocations": ["swim well"]
+  },
+  {
+    "id": "v-also",
+    "word": "also",
+    "pos": "adverb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈɔːlsoʊ/", "uk": "/ˈɔːlsəʊ/" },
+    "th": "นอกจากนั้นยัง, อีกทั้ง",
+    "topics": ["function_words"],
+    "examples": [{ "en": "Rose can also drive.", "th": "โรสขับรถเป็นด้วย" }, { "en": "Leo can swim and he can also run.", "th": "ลีโอว่ายน้ำได้และวิ่งได้ด้วย" }],
+    "collocations": ["can also"]
   }
 ]
