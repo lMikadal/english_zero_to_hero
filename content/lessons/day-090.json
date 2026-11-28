@@ -74,7 +74,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าแดนจ่ายอย่างไร"
           },
-          "audioText": "Last Sunday the family went to a restaurant. Leo ordered a burger and Rose ordered pasta. Dan ordered spicy noodles. The food was fresh. They ate a dessert. Dan paid cash and left a tip. The waiter gave Dan the change.",
+          "audioText": "Last Sunday the family went to a restaurant. Leo ordered a burger and Rose ordered pasta. Dan ordered spicy noodles. The food was fresh. They ate ice cream. The ice cream was their dessert. Dan paid cash. The waiter gave Dan the change and Dan left a tip.",
           "question": {
             "en": "How did Dan pay?",
             "th": "แดนจ่ายอย่างไร"
@@ -93,8 +93,8 @@
           },
           "audioText": "Leo was ill yesterday. His stomach hurt and he had a headache. Rose had a cough and her tooth hurt too. Dan said, \"Rest and take the medicine.\" Today Leo is better.",
           "question": {
-            "en": "What hurt Leo's body yesterday?",
-            "th": "เมื่อวานลีโอเจ็บตรงไหน"
+            "en": "What hurt yesterday?",
+            "th": "เมื่อวานเจ็บตรงไหน"
           },
           "choices": [
             "His stomach",
@@ -183,7 +183,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Yesterday Rose had a headache. Dan is a doctor. He said, \"Rest at home and take the medicine.\" Rose rested. In the evening she was better. Then Leo said, \"Could I have a burger, please?\" Rose said, \"Sure! Can you pay cash?\" Leo paid cash.",
+          "text": "Yesterday Rose had a headache. Dan is a doctor. He said, \"Rest at home and take the medicine.\" Rose rested. In the evening she was better. The family went to a restaurant. Leo said to the waiter, \"Could I have a burger, please?\" The waiter said, \"Sure!\" Dan paid cash.",
           "questions": [
             {
               "question": {
@@ -193,7 +193,7 @@
               "choices": [
                 "A cough",
                 "A headache",
-                "A tooth"
+                "Her tooth hurt"
               ],
               "answer": 1
             },
@@ -211,8 +211,8 @@
             },
             {
               "question": {
-                "en": "How did Leo pay?",
-                "th": "ลีโอจ่ายอย่างไร"
+                "en": "How did Dan pay?",
+                "th": "แดนจ่ายอย่างไร"
               },
               "choices": [
                 "By card",
@@ -251,7 +251,7 @@
           "id": "d090-write-02",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมคำ (ขอ; ได้เลย)"
+            "th": "เติมคำ (ขอแบบสุภาพที่สุด; ได้เลย)"
           },
           "text": "___ I have a dessert, please? ___!",
           "answer": [
@@ -282,7 +282,11 @@
             "Our neighbour sold her car yesterday",
             "Yesterday our neighbour sold her car",
             "The neighbour sold her car yesterday",
-            "Yesterday the neighbour sold her car"
+            "Yesterday the neighbour sold her car",
+            "Our neighbour sold the car yesterday",
+            "Yesterday our neighbour sold the car",
+            "The neighbour sold the car yesterday",
+            "Yesterday the neighbour sold the car"
           ]
         },
         {
@@ -295,7 +299,9 @@
           "accept": [
             "Sorry, I can't",
             "Sorry, I cannot",
-            "Sorry, I can not"
+            "Sorry, I can not",
+            "I'm sorry, I can't",
+            "I am sorry, I can't"
           ]
         }
       ]

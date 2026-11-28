@@ -104,8 +104,8 @@
           },
           "choices": [
             "A headache and a cough",
-            "A headache and a stomach",
-            "A cough and a tooth"
+            "Her tooth hurt",
+            "Her stomach hurt"
           ],
           "answer": 0
         },
@@ -316,7 +316,9 @@
           "th": "เมื่อวานลีโอป่วย",
           "accept": [
             "Leo was ill yesterday",
-            "Yesterday Leo was ill"
+            "Yesterday Leo was ill",
+            "Leo was sick yesterday",
+            "Yesterday Leo was sick"
           ]
         },
         {
@@ -327,7 +329,8 @@
           },
           "th": "ฟันของฉันปวด",
           "accept": [
-            "My tooth hurts"
+            "My tooth hurts",
+            "I have a toothache"
           ]
         },
         {

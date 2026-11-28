@@ -360,7 +360,8 @@
           },
           "th": "ฉันว่ายน้ำได้ดี",
           "accept": [
-            "I can swim well"
+            "I can swim well",
+            "I swim well"
           ]
         },
         {
@@ -384,7 +385,8 @@
           },
           "th": "คุณพูดภาษาอังกฤษได้ไหม",
           "accept": [
-            "Can you speak English"
+            "Can you speak English",
+            "Do you speak English"
           ]
         }
       ]

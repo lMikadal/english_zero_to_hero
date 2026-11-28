@@ -178,7 +178,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "Mali spoke to the neighbour and the neighbour sold her car."
+          "audioText": "Rose spoke to the neighbour. The neighbour sold her car."
         }
       ]
     },
@@ -233,7 +233,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Last Sunday Leo's cousin visited the family. He is funny and a little shy. He woke up late and he was lazy. He got up at nine. He drew a strange picture of the cat. The neighbour is kind and friendly. She spoke to Rose and sold her car. She was lucky because a man bought it in one day.",
+          "text": "Last Sunday Leo's cousin visited the family. He is funny and a little shy. He woke up late and he was lazy. He got up at nine. He drew a strange picture of the cat. The neighbour is kind and friendly. She spoke to Rose. She sold her car last week. She was lucky because a man bought it in one day.",
           "questions": [
             {
               "question": {
@@ -319,7 +319,9 @@
           "th": "เมื่อวานลีโอตื่นสายและลุกจากเตียงตอนเก้าโมง",
           "accept": [
             "Leo woke up late and got up at nine yesterday",
-            "Yesterday Leo woke up late and got up at nine"
+            "Yesterday Leo woke up late and got up at nine",
+            "Leo woke up late and got up at nine o'clock yesterday",
+            "Yesterday Leo woke up late and got up at nine o'clock"
           ]
         },
         {
@@ -345,7 +347,11 @@
             "Our neighbour sold her car last week",
             "Last week our neighbour sold her car",
             "The neighbour sold her car last week",
-            "Last week the neighbour sold her car"
+            "Last week the neighbour sold her car",
+            "Our neighbour sold the car last week",
+            "Last week our neighbour sold the car",
+            "The neighbour sold the car last week",
+            "Last week the neighbour sold the car"
           ]
         }
       ]

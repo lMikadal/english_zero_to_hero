@@ -7408,18 +7408,6 @@
     "forms": { "comparative": "easier", "superlative": "easiest" }
   },
   {
-    "id": "v-difficult",
-    "word": "difficult",
-    "pos": "adjective",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈdɪfɪkəlt/", "uk": "/ˈdɪfɪkəlt/" },
-    "th": "ยาก",
-    "topics": ["feelings"],
-    "examples": [{ "en": "The film is difficult.", "th": "หนังเรื่องนี้เข้าใจยาก" }, { "en": "I can't read it. It is difficult.", "th": "ฉันอ่านไม่ได้ มันยาก" }],
-    "collocations": ["a difficult word"],
-    "forms": { "comparative": "more difficult", "superlative": "most difficult" }
-  },
-  {
     "id": "v-only",
     "word": "only",
     "pos": "adverb",
@@ -7874,5 +7862,17 @@
     "examples": [{ "en": "Leo's tooth hurts.", "th": "ฟันของลีโอปวด" }, { "en": "My tooth hurts.", "th": "ฟันของฉันปวด" }],
     "collocations": ["a tooth"],
     "forms": { "plural": "teeth" }
+  },
+  {
+    "id": "v-difficult",
+    "word": "difficult",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈdɪfɪkəlt/", "uk": "/ˈdɪfɪkəlt/" },
+    "th": "ยาก",
+    "topics": ["feelings"],
+    "examples": [{ "en": "The exam is difficult.", "th": "ข้อสอบยาก" }, { "en": "I can't read it. It is difficult.", "th": "ฉันอ่านไม่ได้ มันยาก" }],
+    "collocations": ["a difficult word"],
+    "forms": { "comparative": "more difficult", "superlative": "most difficult" }
   }
 ]

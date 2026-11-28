@@ -65,7 +65,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าโรสสั่งอะไร"
           },
-          "audioText": "Waiter: Welcome! Rose: Could I have the menu, please? Waiter: Sure! Rose: Can I have pasta and fresh juice? Waiter: Yes, you can. Rose: Sorry, can you say it again? Waiter: Sure.",
+          "audioText": "Waiter: Welcome! Rose: Could I have the menu, please? Waiter: Sure! Rose: Can I have pasta and fresh juice? Waiter: Yes, you can.",
           "question": {
             "en": "What does Rose order?",
             "th": "โรสสั่งอะไร"
@@ -159,8 +159,8 @@
           "questions": [
             {
               "question": {
-                "en": "Who wrote the note?",
-                "th": "ใครเขียนโน้ต"
+                "en": "Who wrote the message?",
+                "th": "ใครเขียนข้อความ"
               },
               "choices": [
                 "Dan",

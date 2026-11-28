@@ -139,7 +139,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าแดนจ่ายอย่างไร"
           },
-          "audioText": "Waiter: Welcome! Dan: Could I have the bill, please? Waiter: Sure! It is six hundred baht. Dan: Can I pay cash? Waiter: Yes, you can. This is your change. Dan: Thank you. This is a tip.",
+          "audioText": "Waiter: Did you enjoy the food? Dan: Yes, thank you. Could I have the bill, please? Waiter: Sure! It is six hundred baht. Dan: Can I pay cash? Waiter: Yes, you can. This is your change. Dan: Thank you. This is a tip.",
           "question": {
             "en": "How does Dan pay?",
             "th": "แดนจ่ายอย่างไร"
@@ -197,7 +197,7 @@
           },
           "lines": [
             "Could I have the menu, please?",
-            "I want spicy noodles.",
+            "Can I have spicy noodles, please?",
             "Can I have pasta and a burger?",
             "The pasta is fresh.",
             "We ate a dessert.",
@@ -234,7 +234,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Last Sunday the family went to a restaurant. A waiter said, \"Welcome!\" Leo ordered a burger. Rose ordered pasta. Dan ordered spicy noodles. Then they ate ice cream. It was dessert. The bill was six hundred baht. Dan paid cash and left a tip. The waiter gave Dan the change.",
+          "text": "Last Sunday the family went to a restaurant. A waiter said, \"Welcome!\" Leo ordered a burger. Rose ordered pasta. Dan ordered spicy noodles. Then they ate ice cream. The ice cream was their dessert. The bill was six hundred baht. Dan paid cash. The waiter gave Dan the change and Dan left a tip.",
           "questions": [
             {
               "question": {
@@ -344,7 +344,9 @@
           "th": "วันอาทิตย์ที่แล้วแดนจ่ายเงินสด",
           "accept": [
             "Dan paid cash last Sunday",
-            "Last Sunday Dan paid cash"
+            "Last Sunday Dan paid cash",
+            "Dan paid in cash last Sunday",
+            "Last Sunday Dan paid in cash"
           ]
         }
       ]

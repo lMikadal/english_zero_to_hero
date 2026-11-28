@@ -57,7 +57,7 @@
             "th": "ฟังแล้วพูดตาม can ในประโยคถามไม่เน้น"
           },
           "text": "Can I have the menu, please?",
-          "ipa": "/kæn aɪ hæv ðə ˈmenju pliːz/"
+          "ipa": "/kən aɪ hæv ðə ˈmenju pliːz/"
         },
         {
           "id": "d086-pron-03",
@@ -84,7 +84,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "ขออนุญาตและขอร้อง: Can I ...? Could you ...?",
-          "bodyTh": "ขออนุญาต: Can I / Could I + กริยาเดิม (Can I open the window?) ขอสิ่งของ: Can I have ...? ขอให้ช่วย: Can you / Could you + กริยาเดิม + please Could สุภาพกว่า can ใช้กับคนที่ไม่สนิท\nตอบรับ: Sure! ปฏิเสธสุภาพ: Sorry, I can't.\nผิดบ่อย: Can I to sit here? ✗ → Can I open the window? ✓ และ Could you helps me? ✗ → Could you help me, please? ✓",
+          "bodyTh": "ขออนุญาต: Can I / Could I + กริยาเดิม (Can I open the window?) ขอสิ่งของ: Can I have ...? ขอให้ช่วย: Can you / Could you + กริยาเดิม + please Could สุภาพกว่า can ใช้กับคนที่ไม่สนิท\nตอบรับ: Sure! ปฏิเสธสุภาพ: Sorry, I can't.\nผิดบ่อย: Can I to sit here? ✗ → Can I sit here? ✓ และ Could you helps me? ✗ → Could you help me, please? ✓",
           "examples": [
             {
               "en": "Can I open the window?",
@@ -376,7 +376,9 @@
           "accept": [
             "Sorry, I can't",
             "Sorry, I cannot",
-            "Sorry, I can not"
+            "Sorry, I can not",
+            "I'm sorry, I can't",
+            "I am sorry, I can't"
           ]
         }
       ]
