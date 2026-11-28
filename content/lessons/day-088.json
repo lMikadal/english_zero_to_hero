@@ -1,0 +1,351 @@
+{
+  "day": 88,
+  "phase": 2,
+  "week": 13,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "At the doctor: headache, cough, medicine",
+    "th": "ที่หาหมอ: ปวดหัว ไอ ยา"
+  },
+  "objectives": [
+    {
+      "en": "Say what hurts and what is wrong: My head hurts. I have a cough.",
+      "th": "บอกว่าเจ็บตรงไหนและเป็นอะไรได้: My head hurts. I have a cough."
+    },
+    {
+      "en": "Understand a doctor's words: Rest at home and take the medicine",
+      "th": "เข้าใจคำของหมอได้: Rest at home and take the medicine"
+    },
+    {
+      "en": "Say the sound /θ/ in tooth and mouth",
+      "th": "ออกเสียง /θ/ ในคำว่า tooth และ mouth ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-ill",
+    "v-medicine",
+    "v-headache",
+    "v-stomach",
+    "v-tooth",
+    "v-cough",
+    "v-hurt",
+    "v-better",
+    "v-rest"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /θ/ in tooth and mouth",
+        "th": "เสียง /θ/ ใน tooth และ mouth"
+      },
+      "exercises": [
+        {
+          "id": "d088-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "th",
+          "ipa": "/θ/",
+          "tipTh": "tooth และ mouth ลงท้ายด้วย /θ/ วางปลายลิ้นเบา ๆ ระหว่างฟันแล้วเป่าลม ไม่ใช่ 'ทูท' หรือ 'เมาท์' ที่ลงท้ายด้วย ท หรือ ส ถ้าลิ้นไม่โผล่ระหว่างฟัน เสียงจะเปลี่ยนเป็นคำอื่น",
+          "examples": [
+            "tooth",
+            "mouth",
+            "three",
+            "Thursday"
+          ]
+        },
+        {
+          "id": "d088-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม tooth ลงท้ายด้วย /θ/ ปลายลิ้นระหว่างฟัน"
+          },
+          "text": "My tooth hurts.",
+          "ipa": "/maɪ tuːθ hɜːrts/",
+          "phonemes": [
+            "th"
+          ]
+        },
+        {
+          "id": "d088-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม mouth ลงท้ายด้วย /θ/ เช่นกัน"
+          },
+          "text": "Open your mouth.",
+          "ipa": "/ˈoʊpən jɔːr maʊθ/",
+          "phonemes": [
+            "th"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: at the doctor",
+        "th": "ฟัง: ที่หมอ"
+      },
+      "exercises": [
+        {
+          "id": "d088-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสเป็นอะไรเมื่อวาน"
+          },
+          "audioText": "Rose was ill yesterday. She had a headache and a cough. Dan is a doctor. He said, \"Rest and take the medicine.\" Today Rose is better.",
+          "question": {
+            "en": "What did Rose have?",
+            "th": "โรสเป็นอะไร"
+          },
+          "choices": [
+            "A headache and a cough",
+            "Her tooth hurt",
+            "Her stomach hurt"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d088-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-ill"
+            },
+            {
+              "vocabId": "v-medicine"
+            },
+            {
+              "vocabId": "v-headache"
+            },
+            {
+              "vocabId": "v-stomach"
+            },
+            {
+              "vocabId": "v-tooth"
+            }
+          ]
+        },
+        {
+          "id": "d088-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลีโอเจ็บตรงไหน"
+          },
+          "audioText": "Dan: Where does it hurt, Leo? Leo: My stomach hurts. Dan: Can you open your mouth? Leo: Sure! Dan: Rest at home and take this medicine. You can't eat spicy food.",
+          "question": {
+            "en": "Where does it hurt?",
+            "th": "เจ็บตรงไหน"
+          },
+          "choices": [
+            "His stomach",
+            "His head",
+            "His tooth"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d088-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-cough"
+            },
+            {
+              "vocabId": "v-hurt"
+            },
+            {
+              "vocabId": "v-better"
+            },
+            {
+              "vocabId": "v-rest"
+            }
+          ]
+        },
+        {
+          "id": "d088-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "My head hurts. I have a headache and a cough."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what is wrong?",
+        "th": "พูด: เป็นอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d088-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I am ill.",
+            "My head hurts.",
+            "I have a cough.",
+            "My tooth hurts.",
+            "Can you help me, please?",
+            "Could I have some medicine?",
+            "My stomach hurts.",
+            "Rose is better today."
+          ]
+        },
+        {
+          "id": "d088-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าเจ็บตรงไหนหรือเป็นอะไร พูดว่า My ... hurts. หรือ I have a ..."
+          },
+          "prompt": "What hurts?",
+          "sampleAnswer": "My head hurts. I have a headache.",
+          "keywords": [
+            "hurts"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo is ill",
+        "th": "อ่าน: ลีโอป่วย"
+      },
+      "exercises": [
+        {
+          "id": "d088-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Yesterday Leo was ill. His stomach hurt and he had a headache. Dan is a doctor. He said, \"Rest at home and take the medicine.\" Leo rested at home. Today Leo is better.",
+          "questions": [
+            {
+              "question": {
+                "en": "What hurt?",
+                "th": "เจ็บตรงไหน"
+              },
+              "choices": [
+                "His tooth",
+                "His stomach",
+                "His ear"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What did Dan say?",
+                "th": "แดนพูดว่าอะไร"
+              },
+              "choices": [
+                "Rest and take the medicine",
+                "Go to school",
+                "Eat spicy noodles"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Is Leo better today?",
+                "th": "วันนี้ลีโอดีขึ้นไหม"
+              },
+              "choices": [
+                "Yes, he is",
+                "No, he is not"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: health",
+        "th": "เขียน: สุขภาพ"
+      },
+      "exercises": [
+        {
+          "id": "d088-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "hurts",
+            "My",
+            "head"
+          ],
+          "answer": "My head hurts",
+          "statementOnly": true
+        },
+        {
+          "id": "d088-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ยา; บ้าน)"
+          },
+          "text": "Take the ___. Rest at ___.",
+          "answer": [
+            "medicine",
+            "home"
+          ]
+        },
+        {
+          "id": "d088-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานลีโอป่วย",
+          "accept": [
+            "Leo was ill yesterday",
+            "Yesterday Leo was ill",
+            "Leo was sick yesterday",
+            "Yesterday Leo was sick"
+          ]
+        },
+        {
+          "id": "d088-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฟันของฉันปวด",
+          "accept": [
+            "My tooth hurts",
+            "I have a toothache"
+          ]
+        },
+        {
+          "id": "d088-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อคืนแม่ปวดหัวและไอ",
+          "accept": [
+            "My mother had a headache and a cough last night",
+            "Last night my mother had a headache and a cough"
+          ]
+        }
+      ]
+    }
+  ]
+}
