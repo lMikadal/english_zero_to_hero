@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { smallTargets } from "@/components/exercises/touch-target-check";
 import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
 import { fakeAudio, renderWithAudio } from "@/components/exercises/test-helpers";
+import { buttonClass } from "@/components/ui/button-styles";
 import { checkpointFixture } from "@/lib/answers/test-content";
 import { exerciseIds } from "./view";
 import { CheckpointIntro } from "./CheckpointIntro";
@@ -51,6 +52,19 @@ describe("CheckpointIntro (plan 3.3 item 18)", () => {
     show({ resume: { answered: exerciseIds(checkpointFixture).slice(0, 5) } });
     expect(screen.getByRole("button", { name: "ทำต่อ (ข้อ 6 / 16)" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "เริ่มแบบทดสอบ" })).toBeNull();
+  });
+  it("a sitting left open with one exercise left: the number is n, never above it", () => {
+    show({ resume: { answered: exerciseIds(checkpointFixture).slice(0, 15) } });
+    expect(screen.getByRole("button", { name: "ทำต่อ (ข้อ 16 / 16)" })).toBeInTheDocument();
+  });
+  it("a sitting left open with nothing left to ask: the one primary button reads ดูผล (no number above n) and still starts", async () => {
+    const { onStart } = show({ resume: { answered: exerciseIds(checkpointFixture) }, last: { score: 0.5, passed: false } });
+    const button = screen.getByRole("button", { name: "ดูผล" });
+    expect(button.className).toBe(buttonClass("primary")); // the same primary button as every other label
+    expect(screen.queryByRole("button", { name: /ทำต่อ|เริ่มแบบทดสอบ|สอบอีกครั้ง/ })).toBeNull();
+    expect(document.body.textContent).not.toContain("17 / 16");
+    await userEvent.click(button);
+    expect(onStart).toHaveBeenCalledTimes(1);
   });
   it("an earlier sitting on another day: the last score and สอบอีกครั้ง", () => {
     show({ last: { score: 0.62, passed: false } });

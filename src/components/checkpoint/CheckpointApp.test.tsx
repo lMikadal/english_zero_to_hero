@@ -1,8 +1,11 @@
 import { act, screen, waitFor } from "@testing-library/react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fakeAudio, renderWithAudio } from "@/components/exercises/test-helpers";
 import { checkpointFixture } from "@/lib/answers/test-content";
+import { AudioProvider } from "@/lib/audio/context";
 import { CheckpointApp } from "./CheckpointApp";
 import { confirm, DONE_RESPONSE, fakeCheckpointSink, fillIn, fixtureVocab, nextButton } from "./test-support";
 import { displayFromResponse, exerciseIds } from "./view";
@@ -173,11 +176,38 @@ describe("CheckpointApp", () => {
     it("everything that is left was skipped: resume goes straight to the result, one completion for the stored session", async () => {
       localStorage.setItem(key(OPEN), JSON.stringify(SOUND));
       mount({ resume: { sessionId: OPEN, answered: ids.slice(8) } });
-      await userEvent.click(screen.getByRole("button", { name: /^ทำต่อ/ }));
+      expect(screen.queryByRole("button", { name: /^ทำต่อ/ })).toBeNull(); // never "ข้อ 17 / 16"
+      await userEvent.click(screen.getByRole("button", { name: "ดูผล" }));
       await screen.findByText("คะแนนรวม 78%");
       expect(fake.current!.sink.completeCheckpoint).toHaveBeenCalledTimes(1);
       expect(fake.current!.sink.completeCheckpoint).toHaveBeenCalledWith({ afterDay: 30, sessionId: OPEN, completedAt: expect.any(String) });
       expect(fake.current!.sent).toHaveLength(0);
+    });
+
+    it("every exercise answered, completion not confirmed yet: ดูผล completes the stored sitting and shows the result", async () => {
+      mount({ resume: { sessionId: OPEN, answered: ids } });
+      expect(screen.queryByRole("button", { name: /^ทำต่อ/ })).toBeNull();
+      await userEvent.click(screen.getByRole("button", { name: "ดูผล" }));
+      await screen.findByText("คะแนนรวม 78%");
+      expect(fake.current!.sink.completeCheckpoint).toHaveBeenCalledTimes(1);
+      expect(fake.current!.sink.completeCheckpoint).toHaveBeenCalledWith({ afterDay: 30, sessionId: OPEN, completedAt: expect.any(String) });
+    });
+
+    it("hydration: the server render cannot see the device's skips (a ทำต่อ number), the browser corrects the button to ดูผล", async () => {
+      localStorage.setItem(key(OPEN), JSON.stringify(SOUND));
+      const app = <AudioProvider source={fakeAudio(true)}><CheckpointApp {...base} resume={{ sessionId: OPEN, answered: ids.slice(8) }} /></AudioProvider>;
+      const host = document.createElement("div");
+      document.body.append(host);
+      host.innerHTML = renderToString(app);
+      expect(host.textContent).toContain("ทำต่อ (ข้อ 1 / 16)"); // what the server sends: stored answers only
+      const errors = vi.spyOn(console, "error");
+      let root: ReturnType<typeof hydrateRoot>;
+      await act(async () => { root = hydrateRoot(host, app); });
+      expect(screen.getByRole("button", { name: "ดูผล" })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: /^ทำต่อ/ })).toBeNull();
+      expect(errors).not.toHaveBeenCalled(); // no hydration mismatch
+      await act(async () => { root.unmount(); });
+      host.remove();
     });
 
     it("no sitting to resume (never answered, or older than 24 hours): a new sitting asks everything, and the old lists of this checkpoint are dropped", async () => {
@@ -206,7 +236,7 @@ describe("CheckpointApp", () => {
       fake.current = fakeCheckpointSink({ status: "rejected", code: 409 });
       localStorage.setItem(key(OPEN), JSON.stringify(SOUND));
       mount({ resume: { sessionId: OPEN, answered: ids.slice(8) } });
-      await userEvent.click(screen.getByRole("button", { name: /^ทำต่อ/ }));
+      await userEvent.click(screen.getByRole("button", { name: "ดูผล" }));
       await userEvent.click(await screen.findByRole("button", { name: "เริ่มทำใหม่" }));
       expect(screen.getByText("ข้อ 1 / 16")).toBeInTheDocument();
       expect(localStorage.getItem(key(OPEN))).toBeNull();
