@@ -4,7 +4,7 @@
 // refreshes (router.refresh()) and the server sends new props (a stored result, "taken today"): the screen must not move
 // because of them, so none of that state is a React key (the same risk as the replay player, plan R1).
 import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
 import type { VocabLookup } from "@/components/exercises/types";
 import { UnsavedGuard } from "@/components/player/UnsavedNote";
 import { newId } from "@/lib/attempts/contract";
@@ -13,7 +13,8 @@ import { getSyncSink } from "@/lib/offline/http-sink";
 import { CheckpointIntro } from "./CheckpointIntro";
 import { CheckpointPlayer } from "./CheckpointPlayer";
 import { CheckpointResult } from "./CheckpointResult";
-import type { ResultDisplay } from "./view";
+import { parseSkipped, pruneSkipped, readSkippedRaw } from "./skipped-store";
+import { exerciseIds, type ResultDisplay } from "./view";
 
 export type CheckpointAppProps = {
   checkpoint: Checkpoint;
@@ -30,6 +31,8 @@ export type CheckpointAppProps = {
   practised: string[];
 };
 
+const noSubscription = () => () => {};
+
 type Screen =
   | { kind: "intro" }
   | { kind: "playing"; sessionId: string; skip: ReadonlySet<string> }
@@ -42,15 +45,27 @@ export function CheckpointApp({ checkpoint, vocab, resume, last, completedToday,
   const refresh = useCallback(() => router.refresh(), [router]);
   const ticks = new Set(practised);
 
-  const start = () =>
-    setScreen(resume ? { kind: "playing", sessionId: resume.sessionId, skip: new Set(resume.answered) } : { kind: "playing", sessionId: newId(), skip: new Set() });
+  // Exercises skipped on THIS device in the open sitting (skipped-store.ts): the server stores nothing for them, so they are
+  // merged in here. Read through useSyncExternalStore because the server render cannot see the device's storage (it renders
+  // the label without them, the browser corrects it after hydration). The list belongs to `resume.sessionId` only: when the
+  // server offers no resume (nothing answered, or the 24 hours are over) no list is read at all.
+  const { afterDay } = checkpoint;
+  const resumeSession = resume?.sessionId ?? null;
+  const skippedRaw = useSyncExternalStore(noSubscription, () => (resumeSession === null ? null : readSkippedRaw(afterDay, resumeSession)), () => null);
+  const notAskedAgain = resume ? [...resume.answered, ...parseSkipped(skippedRaw, exerciseIds(checkpoint))] : [];
+
+  const play = useCallback((sessionId: string, skip: readonly string[]) => {
+    pruneSkipped(afterDay, sessionId); // lists of this checkpoint's other sittings can never be resumed
+    setScreen({ kind: "playing", sessionId, skip: new Set(skip) });
+  }, [afterDay]);
+  const start = () => (resume ? play(resume.sessionId, notAskedAgain) : play(newId(), []));
   // The server has no answers for this sitting: a NEW one, from the first exercise, under a new session id.
-  const restart = useCallback(() => setScreen({ kind: "playing", sessionId: newId(), skip: new Set() }), []);
+  const restart = useCallback(() => play(newId(), []), [play]);
 
   return (
     <>
       <UnsavedGuard />
-      {screen.kind === "intro" && <CheckpointIntro checkpoint={checkpoint} resume={resume} last={last} onStart={start} />}
+      {screen.kind === "intro" && <CheckpointIntro checkpoint={checkpoint} resume={resume && { answered: notAskedAgain }} last={last} onStart={start} />}
       {screen.kind === "playing" && (
         <CheckpointPlayer
           key={screen.sessionId} checkpoint={checkpoint} vocab={vocab} sink={sink} sessionId={screen.sessionId} skipIds={screen.skip}

@@ -7,7 +7,7 @@ import type { CompleteResult } from "@/lib/offline/sink";
 export const exerciseIds = (cp: Checkpoint): string[] => cp.sections.flatMap((s) => s.exercises.map((e) => e.id));
 export const totalExercises = (cp: Checkpoint): number => exerciseIds(cp).length;
 
-/** 1-based number of the first exercise with no stored answer, counted in the whole set (the label "ทำต่อ (ข้อ x / n)"). */
+/** 1-based number of the first exercise not in `answered` (stored answers + the ones skipped on this device), counted in the whole set (the label "ทำต่อ (ข้อ x / n)"). */
 export function resumeNumber(cp: Checkpoint, answered: readonly string[]): number {
   const done = new Set(answered);
   const ids = exerciseIds(cp);

@@ -20,7 +20,7 @@ const NO_SOUND = "อุปกรณ์นี้ยังเล่นเสี�
 
 /**
  * Before the test (docs/plans/checkpoint-plan.md 3.3 item 18): what it is, the rules, what is in it, one button.
- * `resume` = a sitting left open (its stored answers); `last` = the latest finished sitting of an earlier day.
+ * `resume` = a sitting left open (`answered`: the exercises not asked again, i.e. stored answers and the ones skipped on this device); `last` = the latest finished sitting of an earlier day.
  */
 export function CheckpointIntro({
   checkpoint, resume, last, onStart,
