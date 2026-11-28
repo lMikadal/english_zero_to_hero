@@ -11,7 +11,7 @@ const run = (ex: Exercise) => checkWeakFormIpa(buildContext(data([lessonFile(86,
 describe("weak-form-ipa (error): an instruction that says a word is weak needs the weak form in the IPA", () => {
   it("flags can / was / were / are said to be weak (เบา, ไม่เน้น) while the IPA has the strong form", () => {
     for (const [th, text, ipa] of [
-      ["ฟังแล้วพูดตาม can ในประโยคถามไม่เน้น", "Can I have the menu, please?", "/kæn aɪ hæv ðə ˈmenju pliːz/"],
+      ["ฟังแล้วพูดตาม can ไม่เน้นในประโยคถาม", "Can I have the menu, please?", "/kæn aɪ hæv ðə ˈmenju pliːz/"],
       ["ฟังแล้วพูดตาม was ออกเสียงเบา", "I was at home.", "/aɪ wɑːz ət hoʊm/"],
       ["ฟังแล้วพูดตาม were ออกเสียงเบา (/wər/)", "They were here.", "/ðeɪ wɜːr hɪr/"],
       ["are ออกเสียงเบามาก", "What are you doing?", "/wʌt ɑːr ju ˈduːɪŋ/"],
@@ -22,7 +22,10 @@ describe("weak-form-ipa (error): an instruction that says a word is weak needs t
     }
   });
   it("is quiet with the weak form in the IPA, or when the instruction does not call the word weak", () => {
-    expect(run(rep("ฟังแล้วพูดตาม can ในประโยคถามไม่เน้น", "Can I have the menu?", "/kən aɪ hæv ðə ˈmenju/"))).toEqual([]);
+    expect(run(rep("ฟังแล้วพูดตาม can ไม่เน้นในประโยคถาม", "Can I have the menu?", "/kən aɪ hæv ðə ˈmenju/"))).toEqual([]);
+    // "เบา ๆ" also means "lightly": it is only a weak cue when it follows the named word
+    expect(run(rep("ฟังแล้วพูดตาม was แตะลิ้นเบา ๆ ที่ฟัน", "I was at home.", "/aɪ wɑːz ət hoʊm/"))).toEqual([]);
+    expect(run(rep("ฟังแล้วพูดตาม can ในประโยคถามเบา ๆ", "Can I go?", "/kæn aɪ ɡoʊ/"))).toEqual([]);
     expect(run(rep("ฟังแล้วพูดตาม was ออกเสียงเบา (/wəz/)", "I was at home.", "/aɪ wəz ət hoʊm/"))).toEqual([]);
     expect(run(rep("ฟังแล้วพูดตาม can't ออกเสียงเต็มและเน้นหนัก", "I can't swim.", "/aɪ kænt swɪm/"))).toEqual([]);
     expect(run(rep("ฟังแล้วพูดตาม", "Can I have it?", "/kæn aɪ hæv ɪt/"))).toEqual([]);

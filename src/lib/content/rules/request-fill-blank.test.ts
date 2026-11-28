@@ -15,8 +15,12 @@ describe("request-fill-blank (warning): a request with a blank for can / could n
     expect(out[0]).toMatchObject({ rule: "request-fill-blank", severity: "warning" });
     expect(run(fb("เติมคำ", "___ you pass me the salt, please?", ["Can"]))).toHaveLength(1);
   });
-  it("is quiet when the hint says สุภาพ, for an ability question, and for other answers", () => {
+  it("a bare สุภาพ is not the cue (it does not say which of Can and Could)", () => {
+    expect(run(fb("เติมคำ (ขอแบบสุภาพ; ได้เลย)", "___ I have a dessert, please? Sure!", ["Could"]))).toHaveLength(1);
+  });
+  it("is quiet when the hint says สุภาพที่สุด or names Could, for an ability question, and for other answers", () => {
     expect(run(fb("เติมคำ (ขอแบบสุภาพที่สุด; ได้เลย)", "___ I have a dessert, please? Sure!", ["Could"]))).toEqual([]);
+    expect(run(fb("เติมคำ (Could สุภาพกว่า)", "___ I have a dessert, please? Sure!", ["Could"]))).toEqual([]);
     expect(run(fb("เติมคำ (can ใช้ถามและตอบ)", "___ you swim? Yes, I ___.", ["Can", "can"]))).toEqual([]);
     expect(run(fb("เติมคำ", "Excuse ___. Could you pass ___ the salt, please?", ["me", "me"]))).toEqual([]);
   });
