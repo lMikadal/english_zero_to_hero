@@ -340,8 +340,8 @@ describe("lesson titles and objectives are checked by the grammar gates", () => 
 describe("irregular past forms are gated per form, by the day each is taught (week 12)", () => {
   const bank = [...BANK, verb("go"), verb("make"), verb("drive"), verb("find"), verb("draw"), verb("read"), verb("put")];
   const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
-  it("set 1 on day 78, set 2 on day 79, travel verbs on day 81, story verbs on day 82, the rest not in week 12 (day 85)", () => {
-    for (const [t, day] of [["We went home.", 78], ["She made a cake.", 79], ["He drove to work.", 81], ["I found my key.", 82], ["Leo drew a picture.", 85]] as const) {
+  it("set 1 on day 78, set 2 on day 79, travel verbs on day 81, story verbs on day 82, the last six on day 89", () => {
+    for (const [t, day] of [["We went home.", 78], ["She made a cake.", 79], ["He drove to work.", 81], ["I found my key.", 82], ["Leo drew a picture.", 89]] as const) {
       expect(at(day - 1, t), t).toHaveLength(1);
       expect(at(day - 1, t)[0].message).toContain(`day ${day}`);
       expect(at(day, t), t).toEqual([]);
@@ -352,7 +352,7 @@ describe("irregular past forms are gated per form, by the day each is taught (we
     expect(IRREGULAR_PAST_DAYS.made).toBe(79);
     expect(IRREGULAR_PAST_DAYS.drove).toBe(81);
     expect(IRREGULAR_PAST_DAYS.found).toBe(82);
-    expect(IRREGULAR_PAST_DAYS.drew).toBe(85);
+    expect(IRREGULAR_PAST_DAYS.drew).toBe(89);
     expect(GRAMMAR_NOT_BEFORE.went).toMatchObject({ structure: "past-irregular", day: 78 });
     expect(GRAMMAR_NOT_BEFORE.drove).toMatchObject({ structure: "past-irregular", day: 81 });
   });
@@ -363,5 +363,34 @@ describe("irregular past forms are gated per form, by the day each is taught (we
       expect(at(79, t), t).toEqual([]);
     }
     expect(at(60, "I read a book every day. Put it here. The shirt costs ninety baht.")).toEqual([]);
+  });
+});
+
+describe("can (week 13): ability on day 85, requests (Can I / Can we / Can you ... please / Could) on day 86", () => {
+  const bank = [...BANK, verb("swim"), verb("help")];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  it("registers both structures", () => {
+    expect(GRAMMAR_STRUCTURES["can-ability"]).toMatchObject({ day: 85 });
+    expect(GRAMMAR_STRUCTURES["can-request"]).toMatchObject({ day: 86 });
+  });
+  it("can and can't / cannot are gated at day 85", () => {
+    for (const t of ["I can swim.", "She can't swim.", "We cannot swim.", "Can you swim?", "He can not swim."]) {
+      expect(at(84, t), t).toHaveLength(1);
+      expect(at(84, t)[0].message).toContain("day 85");
+      expect(at(85, t), t).toEqual([]);
+    }
+  });
+  it("a request (Can I / Can we ...? , Can you ... please?, Could ...) is gated at day 86, an ability question is not", () => {
+    for (const t of ["Can I have the menu?", "Can we sit here?", "Can you help me, please?", "Could you help, please?", "Could I have the bill?"]) {
+      expect(at(85, t), t).toHaveLength(1);
+      expect(at(85, t)[0].message).toContain("day 86");
+      expect(at(86, t), t).toEqual([]);
+    }
+    expect(at(85, "Can you swim?")).toEqual([]);
+  });
+  it("the irregular past forms of the last set are gated at day 89, and the extra accepts of day 5 stay exempt", () => {
+    for (const w of ["got", "woke", "drew", "sold", "taught", "spoke"]) expect(IRREGULAR_PAST_DAYS[w], w).toBe(89);
+    const tr = { id: exId(5, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["Can you spell your name", "Could you spell your name, please"] } as Exercise;
+    expect(check(on(5, tr), bank)).toEqual([]);
   });
 });
