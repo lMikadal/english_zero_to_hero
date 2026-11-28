@@ -49,6 +49,10 @@ services:
     restart: unless-stopped
     environment:
       DATABASE_URL: *db-url
+      # Which stack this is (src/lib/stack/stack.ts). The Makefile passes `real` for the project ezh_prod only and the project's
+      # own name (stage, e2e, ci ...) for every other one. No default here on purpose: started without make, the app shows
+      # the "แอปทดลอง" marker rather than pass for the real one.
+      APP_STACK: ${APP_STACK:-}
       # Who may use the app (docs/DEPLOYMENT.md): IPv4/IPv6 addresses and CIDR ranges, empty = every device on the tailnet.
       # Validated by scripts/prod/check-env.sh before anything starts (an invalid value would make every page answer 500).
       ALLOWED_IPS: ${ALLOWED_IPS:-}

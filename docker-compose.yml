@@ -26,6 +26,8 @@ services:
       # dev uses its own database (<POSTGRES_DB>_dev); the real `english_zero_to_hero` is reserved
       # for production and `make db-reset` refuses anything not ending in _dev
       DATABASE_URL: postgres://${POSTGRES_USER:-ezh}:${POSTGRES_PASSWORD:-ezh}@postgres:5432/${POSTGRES_DB:-english_zero_to_hero}_dev
+      # a trial stack: every page shows the "แอปทดลอง" marker (src/lib/stack/stack.ts)
+      APP_STACK: dev
     env_file:
       - path: .env
         required: false

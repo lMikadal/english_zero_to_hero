@@ -19,6 +19,12 @@ if tr -d '\r' < "$file" | grep -Eq '^[[:space:]]*[A-Za-z_][A-Za-z0-9_]*[[:space:
   fail "$file has a value followed by an inline '# comment'. Put comments on their own line (ห้ามเขียน comment ต่อท้ายค่า)"
 fi
 
+# which stack this is (real app or trial) is decided by make from the project name; a line copied between env files must
+# never be able to make a trial stack look like the real app
+if tr -d '\r' < "$file" | grep -Eq '^[[:space:]]*APP_STACK[[:space:]]*='; then
+  fail "$file sets APP_STACK. Remove that line: make decides it from the project (ลบบรรทัด APP_STACK ออก ค่านี้ make เป็นผู้กำหนด)"
+fi
+
 pw=$(get POSTGRES_PASSWORD)
 [ -n "$pw" ] || fail "POSTGRES_PASSWORD is not set in $file (make prod-init writes a random one)"
 case "$pw" in

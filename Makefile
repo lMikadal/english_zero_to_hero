@@ -126,13 +126,16 @@ PROD_PROJECT ?= ezh_prod
 # The image tag and the backup folder come from the project name, so the stage stack can never replace the image that the
 # next prod-up runs, nor prune the real backups: ezh_prod -> ezh-prod-app:latest + backups/, ezh_stage -> ezh-stage-app:latest + backups-stage/
 PROD_IMAGE = ezh-$(subst _,-,$(patsubst ezh_%,%,$(PROD_PROJECT)))-app:latest
+# What the app is told it is (APP_STACK, src/lib/stack/stack.ts): only the project ezh_prod is the real app; every other
+# project gets its own name and shows the "แอปทดลอง" marker on every page (ezh_stage -> stage, ezh_e2e -> e2e, ezh_ci -> ci).
+PROD_STACK = $(if $(filter ezh_prod,$(PROD_PROJECT)),real,$(patsubst ezh_%,%,$(PROD_PROJECT)))
 PROD_BACKUPS = backups$(if $(filter ezh_prod,$(PROD_PROJECT)),,-$(patsubst ezh_%,%,$(PROD_PROJECT)))
 # Each project gets its own /24 (so the gateway the published port arrives from is known, see docker-compose.prod.yml):
 # prod 172.30.10, stage 172.30.20, ci 172.30.30, any other project name a prefix derived from the name.
 PROD_NET_PREFIX = $(if $(filter ezh_prod,$(PROD_PROJECT)),172.30.10,$(if $(filter ezh_stage,$(PROD_PROJECT)),172.30.20,$(if $(filter ezh_ci,$(PROD_PROJECT)),172.30.30,172.30.$(shell echo $$((40 + $$(printf %s '$(PROD_PROJECT)' | cksum | cut -d' ' -f1) % 200))))))
 # the E2E project (make e2e) also publishes its postgres on loopback (docker-compose.e2e-prod.yml); no other project gets that
 PROD_FILES = -f docker-compose.prod.yml$(if $(filter ezh_e2e,$(PROD_PROJECT)), -f docker-compose.e2e-prod.yml)
-PROD := env PROD_IMAGE=$(PROD_IMAGE) PROD_NET_PREFIX=$(PROD_NET_PREFIX) $(COMPOSE) -p $(PROD_PROJECT) $(PROD_FILES) --env-file $(PROD_ENV)
+PROD := env PROD_IMAGE=$(PROD_IMAGE) PROD_NET_PREFIX=$(PROD_NET_PREFIX) APP_STACK=$(PROD_STACK) $(COMPOSE) -p $(PROD_PROJECT) $(PROD_FILES) --env-file $(PROD_ENV)
 # every value is read by the same parser the scripts use: scripts/prod/env-get.sh
 prod_var = $(shell sh scripts/prod/env-get.sh '$(PROD_ENV)' $(1) '$(2)')
 PROD_DB = $(call prod_var,POSTGRES_DB,english_zero_to_hero)
