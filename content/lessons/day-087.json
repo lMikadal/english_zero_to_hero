@@ -1,0 +1,353 @@
+{
+  "day": 87,
+  "phase": 2,
+  "week": 13,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "At the restaurant: order, pay, tip",
+    "th": "ที่ร้านอาหาร: สั่ง จ่าย ทิป"
+  },
+  "objectives": [
+    {
+      "en": "Order food politely: Could I have the menu, please?",
+      "th": "สั่งอาหารอย่างสุภาพได้: Could I have the menu, please?"
+    },
+    {
+      "en": "Talk about food, the bill, cash, change and a tip",
+      "th": "พูดเรื่องอาหาร บิล เงินสด เงินทอน และทิปได้"
+    },
+    {
+      "en": "Say the sound /z/ in dessert and please",
+      "th": "ออกเสียง /z/ ในคำว่า dessert และ please ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-spicy",
+    "v-noodle",
+    "v-burger",
+    "v-pasta",
+    "v-dessert",
+    "v-fresh",
+    "v-cash",
+    "v-change",
+    "v-tip"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /z/ in dessert",
+        "th": "เสียง /z/ ใน dessert"
+      },
+      "exercises": [
+        {
+          "id": "d087-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "z",
+          "ipa": "/z/",
+          "tipTh": "dessert ออกเสียง /dɪˈzɜːrt/ เน้นพยางค์หลัง และตัว ss เป็นเสียง /z/ สั่นที่คอ ไม่ใช่ /s/ ('เดส-เสิร์ต') ลองวางมือที่คอแล้วพูด คอต้องสั่น เสียง /z/ แบบเดียวกันอยู่ท้ายคำ please และ cheese",
+          "examples": [
+            "dessert",
+            "please",
+            "cheese",
+            "size"
+          ]
+        },
+        {
+          "id": "d087-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม dessert และ please มีเสียง /z/"
+          },
+          "text": "Could I have a dessert, please?",
+          "ipa": "/kʊd aɪ hæv ə dɪˈzɜːrt pliːz/",
+          "phonemes": [
+            "z"
+          ]
+        },
+        {
+          "id": "d087-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม cheese และ is ลงท้ายด้วย /z/"
+          },
+          "text": "The pasta is fresh and the cheese is nice.",
+          "ipa": "/ðə ˈpɑːstə ɪz freʃ ænd ðə tʃiːz ɪz naɪs/",
+          "phonemes": [
+            "z"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: in a restaurant",
+        "th": "ฟัง: ในร้านอาหาร"
+      },
+      "exercises": [
+        {
+          "id": "d087-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนสั่งอะไร"
+          },
+          "audioText": "Last Sunday the family went to a restaurant. Leo ordered a burger. Rose ordered pasta. Dan ordered spicy noodles. The noodles were fresh and delicious.",
+          "question": {
+            "en": "What did Dan order?",
+            "th": "แดนสั่งอะไร"
+          },
+          "choices": [
+            "A burger",
+            "Spicy noodles",
+            "Pasta"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d087-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-spicy"
+            },
+            {
+              "vocabId": "v-noodle"
+            },
+            {
+              "vocabId": "v-burger"
+            },
+            {
+              "vocabId": "v-pasta"
+            },
+            {
+              "vocabId": "v-dessert"
+            }
+          ]
+        },
+        {
+          "id": "d087-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าแดนจ่ายอย่างไร"
+          },
+          "audioText": "Waiter: Welcome! Dan: Could I have the bill, please? Waiter: Sure! It is six hundred baht. Dan: Can I pay cash? Waiter: Yes, you can. This is your change. Dan: Thank you. This is a tip.",
+          "question": {
+            "en": "How does Dan pay?",
+            "th": "แดนจ่ายอย่างไร"
+          },
+          "choices": [
+            "By card",
+            "Cash",
+            "By phone"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d087-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-fresh"
+            },
+            {
+              "vocabId": "v-cash"
+            },
+            {
+              "vocabId": "v-change"
+            },
+            {
+              "vocabId": "v-tip"
+            }
+          ]
+        },
+        {
+          "id": "d087-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Could I have a burger, please? The burger is fresh."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at the restaurant",
+        "th": "พูด: ที่ร้านอาหาร"
+      },
+      "exercises": [
+        {
+          "id": "d087-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Could I have the menu, please?",
+            "I want spicy noodles.",
+            "Can I have pasta and a burger?",
+            "The pasta is fresh.",
+            "We ate a dessert.",
+            "Can I pay cash?",
+            "This is a tip.",
+            "The tip was ten baht."
+          ]
+        },
+        {
+          "id": "d087-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "สั่งอาหารอย่างสุภาพ พูดว่า Could I have ..., please?"
+          },
+          "prompt": "What do you order at a restaurant?",
+          "sampleAnswer": "Could I have noodles, please?",
+          "keywords": [
+            "could",
+            "please"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Sunday lunch",
+        "th": "อ่าน: อาหารกลางวันวันอาทิตย์"
+      },
+      "exercises": [
+        {
+          "id": "d087-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last Sunday the family went to a restaurant. A waiter said, \"Welcome!\" Leo ordered a burger. Rose ordered pasta. Dan ordered spicy noodles. Then they ate ice cream. It was dessert. The bill was six hundred baht. Dan paid cash and left a tip. The waiter gave Dan the change.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Rose order?",
+                "th": "โรสสั่งอะไร"
+              },
+              "choices": [
+                "A burger",
+                "Pasta",
+                "Noodles"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "How much was the bill?",
+                "th": "บิลราคาเท่าไร"
+              },
+              "choices": [
+                "Four hundred baht",
+                "Six hundred baht",
+                "Eight hundred baht"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "How did Dan pay?",
+                "th": "แดนจ่ายอย่างไร"
+              },
+              "choices": [
+                "Cash",
+                "By card"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: ordering and paying",
+        "th": "เขียน: การสั่งและการจ่าย"
+      },
+      "exercises": [
+        {
+          "id": "d087-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "ordered",
+            "My",
+            "mother",
+            "pasta"
+          ],
+          "answer": "My mother ordered pasta",
+          "statementOnly": true
+        },
+        {
+          "id": "d087-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (เงินสด; เงินทอน)"
+          },
+          "text": "Can I pay ___? The waiter gave me ___.",
+          "answer": [
+            "cash",
+            "change"
+          ]
+        },
+        {
+          "id": "d087-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ขอเมนูได้ไหมครับ",
+          "accept": [
+            "Could I have the menu, please",
+            "Can I have the menu, please",
+            "Could I have the menu",
+            "Can I have the menu"
+          ]
+        },
+        {
+          "id": "d087-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "วันอาทิตย์ที่แล้วแดนสั่งก๋วยเตี๋ยวเผ็ด",
+          "accept": [
+            "Dan ordered spicy noodles last Sunday",
+            "Last Sunday Dan ordered spicy noodles"
+          ]
+        },
+        {
+          "id": "d087-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "วันอาทิตย์ที่แล้วแดนจ่ายเงินสด",
+          "accept": [
+            "Dan paid cash last Sunday",
+            "Last Sunday Dan paid cash"
+          ]
+        }
+      ]
+    }
+  ]
+}

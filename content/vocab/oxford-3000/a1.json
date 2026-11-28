@@ -7554,17 +7554,6 @@
     "collocations": ["pasta with cheese"]
   },
   {
-    "id": "v-dessert",
-    "word": "dessert",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/dɪˈzɜːrt/", "uk": "/dɪˈzɜːt/" },
-    "th": "ของหวาน",
-    "topics": ["food_drink"],
-    "examples": [{ "en": "Can I have the dessert menu?", "th": "ขอเมนูของหวานได้ไหม" }, { "en": "We ate ice cream for dessert.", "th": "เรากินไอศกรีมเป็นของหวาน" }],
-    "collocations": ["a dessert"]
-  },
-  {
     "id": "v-fresh",
     "word": "fresh",
     "pos": "adjective",
@@ -7586,17 +7575,6 @@
     "topics": ["numbers_money"],
     "examples": [{ "en": "I can pay cash.", "th": "ฉันจ่ายเงินสดได้" }, { "en": "Dan paid cash.", "th": "แดนจ่ายเงินสด" }],
     "collocations": ["pay cash"]
-  },
-  {
-    "id": "v-change",
-    "word": "change",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/tʃeɪndʒ/", "uk": "/tʃeɪndʒ/" },
-    "th": "เงินทอน",
-    "topics": ["numbers_money"],
-    "examples": [{ "en": "Here is your change.", "th": "นี่เงินทอนของคุณ" }, { "en": "The waiter gave me change.", "th": "พนักงานทอนเงินให้ฉัน" }],
-    "collocations": ["keep the change"]
   },
   {
     "id": "v-tip",
@@ -7874,5 +7852,27 @@
     "examples": [{ "en": "Can I open the window? Sure!", "th": "ฉันเปิดหน้าต่างได้ไหม ได้เลย" }, { "en": "I am sure it is Leo.", "th": "ฉันแน่ใจว่าเป็นลีโอ" }],
     "collocations": ["Sure!"],
     "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-dessert",
+    "word": "dessert",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/dɪˈzɜːrt/", "uk": "/dɪˈzɜːt/" },
+    "th": "ของหวาน",
+    "topics": ["food_drink"],
+    "examples": [{ "en": "Can I have the dessert menu?", "th": "ขอเมนูของหวานได้ไหม" }, { "en": "Ice cream is a dessert.", "th": "ไอศกรีมเป็นของหวาน" }],
+    "collocations": ["a dessert"]
+  },
+  {
+    "id": "v-change",
+    "word": "change",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/tʃeɪndʒ/", "uk": "/tʃeɪndʒ/" },
+    "th": "เงินทอน",
+    "topics": ["numbers_money"],
+    "examples": [{ "en": "The waiter gave Dan the change.", "th": "พนักงานทอนเงินให้แดน" }, { "en": "The waiter gave me change.", "th": "พนักงานทอนเงินให้ฉัน" }],
+    "collocations": ["the change"]
   }
 ]
