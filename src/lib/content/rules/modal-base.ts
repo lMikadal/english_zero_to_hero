@@ -11,6 +11,7 @@ export const MODAL_BASE_RULE = "modal-base";
 const MODALS = new Set(["can", "could"]);
 const SUBJECTS = new Set(["i", "you", "he", "she", "it", "we", "they", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 const WH = new Set(["what", "where", "when", "why", "how", "who"]);
+const ADVERBS = new Set(["also", "really", "never", "always", "often", "just", "only", "still", "now", "too", "even", "usually", "sometimes"]);
 const BAD_STRUCTURES = new Set(["third-person-s", "es-ending", "past-regular", "past-irregular"]);
 
 /** The wrong word after a modal in one sentence's tokens, or undefined. */
@@ -20,6 +21,7 @@ export function wrongAfterModal(tokens: string[], badForm: (w: string) => boolea
     let k = i + 1;
     if (tokens[k] === "not") k++;
     if (SUBJECTS.has(tokens[k] ?? "") && (i === 0 || WH.has(tokens[i - 1]))) k++;
+    if (ADVERBS.has(tokens[k] ?? "")) k++;
     const w = tokens[k];
     if (w === undefined) continue;
     if (w === "to" || (w.length > 4 && w.endsWith("ing") && badForm(w)) || badForm(w)) return w;
