@@ -546,6 +546,160 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        69,
+        76,
+        83,
+        90
+      ],
+      "exercises": [
+        {
+          "id": "c090-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "It is Saturday morning. Rose and Leo are in the centre of the town. Rose is buying carrots and tomatoes at the market. Leo is not helping her. He is looking at guitars in a shop near the market. Dan is not with the family. He is working at the hospital today. Nan is sitting in the cafe opposite the bank. She is drinking coffee and waiting.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is Rose doing?",
+                "th": "โรสกำลังทำอะไรอยู่"
+              },
+              "choices": [
+                "Looking at guitars",
+                "Buying carrots and tomatoes",
+                "Drinking coffee"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Where is Dan?",
+                "th": "แดนอยู่ที่ไหน"
+              },
+              "choices": [
+                "At the hospital",
+                "At the market",
+                "In the cafe"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who is waiting in the cafe?",
+                "th": "ใครกำลังรออยู่ในร้านกาแฟ"
+              },
+              "choices": [
+                "Rose",
+                "Leo",
+                "Nan"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c090-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องที่เกิดขึ้นเมื่อสุดสัปดาห์ที่แล้ว แล้วตอบคำถาม"
+          },
+          "text": "Last weekend Nan went to Chiang Mai by train. She stayed at a small hotel. On Saturday she woke up early and walked to the market. She didn't take a taxi because the market was near the hotel. She bought a gift and a postcard. In the afternoon she swam in the hotel pool. In the evening she met Mali. They ate soup and drank tea. On Sunday Nan came home. She was tired and happy.",
+          "questions": [
+            {
+              "question": {
+                "en": "How did Nan go to the market?",
+                "th": "แนนไปตลาดอย่างไร"
+              },
+              "choices": [
+                "She took a taxi",
+                "She went by train",
+                "She walked"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "What did Nan buy?",
+                "th": "แนนซื้ออะไร"
+              },
+              "choices": [
+                "A gift and a postcard",
+                "Soup and tea",
+                "A towel"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When did Nan meet Mali?",
+                "th": "แนนพบมาลีเมื่อไร"
+              },
+              "choices": [
+                "On Saturday morning",
+                "On Saturday evening",
+                "On Sunday"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "c090-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านบทสนทนาในร้านอาหารแล้วตอบคำถาม"
+          },
+          "text": "Nan and Ray are in a restaurant.\nWaiter: Welcome! Can I help you?\nNan: Could we have the menu, please?\nWaiter: Sure!\nRay: I can't eat spicy food. Is the pasta spicy?\nWaiter: No, it isn't.\nRay: Good. Could I have the pasta, please?\nNan: Can I have the noodles and a salad, please?\nWaiter: Sorry, we don't have salad today.\nNan: Then only the noodles, please.\nAfter the meal Ray pays cash and Nan leaves a tip.",
+          "questions": [
+            {
+              "question": {
+                "en": "What can't Ray eat?",
+                "th": "เรย์กินอะไรไม่ได้"
+              },
+              "choices": [
+                "Spicy food",
+                "Pasta",
+                "Noodles"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Nan order?",
+                "th": "แนนสั่งอะไร"
+              },
+              "choices": [
+                "Noodles and a salad",
+                "Only noodles",
+                "Pasta"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who pays the bill?",
+                "th": "ใครจ่ายเงินค่าอาหาร"
+              },
+              "choices": [
+                "Nan",
+                "The waiter",
+                "Ray"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
     }
   ]
 }
