@@ -1,0 +1,354 @@
+{
+  "day": 89,
+  "phase": 2,
+  "week": 13,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "People I know: drew, sold, taught, spoke, woke up, got up",
+    "th": "คนที่ฉันรู้จัก: drew, sold, taught, spoke, woke up, got up"
+  },
+  "objectives": [
+    {
+      "en": "Use the last irregular past forms: got up, woke up, drew, sold, taught, spoke",
+      "th": "ใช้รูปอดีตไม่ปกติชุดสุดท้ายได้: got up, woke up, drew, sold, taught, spoke"
+    },
+    {
+      "en": "Describe people: kind, friendly, funny, lazy, shy, strange, lucky",
+      "th": "บรรยายคนได้: kind, friendly, funny, lazy, shy, strange, lucky"
+    },
+    {
+      "en": "Say the ending /ld/ in sold, old and cold",
+      "th": "ออกเสียงท้ายคำ /ld/ ใน sold, old และ cold ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-neighbour",
+    "v-cousin",
+    "v-friendly",
+    "v-funny",
+    "v-kind",
+    "v-lazy",
+    "v-shy",
+    "v-strange",
+    "v-lucky"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The ending /ld/ in sold",
+        "th": "เสียงท้าย /ld/ ใน sold"
+      },
+      "exercises": [
+        {
+          "id": "d089-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ld",
+          "ipa": "/ld/",
+          "tipTh": "sold, old และ cold ลงท้ายด้วย /ld/ ปลายลิ้นแตะเหงือกบนค้างไว้เป็น l แล้วปล่อยเป็น d คนไทยมักตัดตัวสะกดทิ้ง (sold เป็น 'โซ') ทำให้ฟังเหมือน so ให้ได้ยิน d ท้ายคำทุกครั้ง",
+          "examples": [
+            "sold",
+            "old",
+            "cold",
+            "child"
+          ]
+        },
+        {
+          "id": "d089-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม sold และ old ลงท้ายด้วย /ld/"
+          },
+          "text": "She sold her old car.",
+          "ipa": "/ʃi soʊld hɜːr oʊld kɑːr/",
+          "phonemes": [
+            "ld"
+          ]
+        },
+        {
+          "id": "d089-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม cold และ sold ลงท้ายด้วย /ld/"
+          },
+          "text": "It was cold and the neighbour sold her car.",
+          "ipa": "/ɪt wəz koʊld ænd ðə ˈneɪbər soʊld hɜːr kɑːr/",
+          "phonemes": [
+            "ld"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: people",
+        "th": "ฟัง: ผู้คน"
+      },
+      "exercises": [
+        {
+          "id": "d089-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเพื่อนบ้านขายอะไร"
+          },
+          "audioText": "Our neighbour is kind and friendly. Last year Rose taught her English. Now she speaks English well. Last week she sold her car. She was lucky because a man bought it in one day.",
+          "question": {
+            "en": "What did the neighbour sell?",
+            "th": "เพื่อนบ้านขายอะไร"
+          },
+          "choices": [
+            "Her car",
+            "Her house",
+            "Her bike"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d089-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-neighbour"
+            },
+            {
+              "vocabId": "v-cousin"
+            },
+            {
+              "vocabId": "v-friendly"
+            },
+            {
+              "vocabId": "v-funny"
+            }
+          ]
+        },
+        {
+          "id": "d089-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลูกพี่ลูกน้องวาดอะไร"
+          },
+          "audioText": "I am Leo. My cousin is funny and a little shy. Yesterday he woke up late and he was lazy. He got up at nine. He drew a strange picture of the cat.",
+          "question": {
+            "en": "What did the cousin draw?",
+            "th": "ลูกพี่ลูกน้องวาดอะไร"
+          },
+          "choices": [
+            "A picture of the cat",
+            "A picture of the sea",
+            "A picture of Leo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d089-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-kind"
+            },
+            {
+              "vocabId": "v-lazy"
+            },
+            {
+              "vocabId": "v-shy"
+            },
+            {
+              "vocabId": "v-strange"
+            },
+            {
+              "vocabId": "v-lucky"
+            }
+          ]
+        },
+        {
+          "id": "d089-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Mali spoke to the neighbour and the neighbour sold her car."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: tell about people",
+        "th": "พูด: เล่าเรื่องคน"
+      },
+      "exercises": [
+        {
+          "id": "d089-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Our neighbour is kind and friendly.",
+            "She sold her car last week.",
+            "Rose taught a class yesterday.",
+            "My cousin is funny.",
+            "He woke up late and got up at nine.",
+            "He drew a strange picture.",
+            "Mali spoke to the neighbour.",
+            "My cousin was lazy and shy."
+          ]
+        },
+        {
+          "id": "d089-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคนที่คุณรู้จักเป็นคนอย่างไร พูดว่า My ... is kind / funny / shy"
+          },
+          "prompt": "Who is kind or funny?",
+          "sampleAnswer": "My cousin is funny. My neighbour is kind and lucky.",
+          "keywords": [
+            "is"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Sunday visit",
+        "th": "อ่าน: มาเยี่ยมวันอาทิตย์"
+      },
+      "exercises": [
+        {
+          "id": "d089-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last Sunday Leo's cousin visited the family. He is funny and a little shy. He woke up late and he was lazy. He got up at nine. He drew a strange picture of the cat. The neighbour is kind and friendly. She spoke to Rose and sold her car. She was lucky because a man bought it in one day.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who visited the family?",
+                "th": "ใครมาเยี่ยมครอบครัว"
+              },
+              "choices": [
+                "The neighbour",
+                "Leo's cousin",
+                "Mali"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "When did the cousin get up?",
+                "th": "ลูกพี่ลูกน้องลุกจากเตียงตอนไหน"
+              },
+              "choices": [
+                "At nine",
+                "At six",
+                "At seven"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the neighbour sell?",
+                "th": "เพื่อนบ้านขายอะไร"
+              },
+              "choices": [
+                "Her bike",
+                "Her house",
+                "Her car"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: the last irregular past forms",
+        "th": "เขียน: รูปอดีตไม่ปกติชุดสุดท้าย"
+      },
+      "exercises": [
+        {
+          "id": "d089-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "taught",
+            "My",
+            "mother",
+            "a",
+            "class"
+          ],
+          "answer": "My mother taught a class",
+          "statementOnly": true
+        },
+        {
+          "id": "d089-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (วาด; ขาย) ใช้รูปอดีตไม่ปกติ"
+          },
+          "text": "My cousin ___ a picture. Our neighbour ___ her car.",
+          "answer": [
+            "drew",
+            "sold"
+          ]
+        },
+        {
+          "id": "d089-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานลีโอตื่นสายและลุกจากเตียงตอนเก้าโมง",
+          "accept": [
+            "Leo woke up late and got up at nine yesterday",
+            "Yesterday Leo woke up late and got up at nine"
+          ]
+        },
+        {
+          "id": "d089-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ปีที่แล้วโรสสอนภาษาอังกฤษ",
+          "accept": [
+            "Rose taught English last year",
+            "Last year Rose taught English"
+          ]
+        },
+        {
+          "id": "d089-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สัปดาห์ที่แล้วเพื่อนบ้านขายรถ",
+          "accept": [
+            "Our neighbour sold her car last week",
+            "Last week our neighbour sold her car",
+            "The neighbour sold her car last week",
+            "Last week the neighbour sold her car"
+          ]
+        }
+      ]
+    }
+  ]
+}
