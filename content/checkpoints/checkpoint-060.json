@@ -423,6 +423,117 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        41,
+        48,
+        55
+      ],
+      "exercises": [
+        {
+          "id": "c060-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Does Leo like vegetables, Rose? Rose: No, he doesn't. He likes chicken and rice. Nan: Does he drink coffee? Rose: No, he doesn't. He drinks milk and orange juice.",
+          "question": {
+            "en": "What does Leo drink?",
+            "th": "ลีโอดื่มอะไร"
+          },
+          "choices": [
+            "Coffee",
+            "Milk and orange juice",
+            "Tea"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c060-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "I am Nan. I usually go to school by train. I sometimes take the bus. I never take a taxi. After school I often watch a film at home.",
+          "question": {
+            "en": "How often does Nan take the bus?",
+            "th": "แนนนั่งรถเมล์บ่อยแค่ไหน"
+          },
+          "choices": [
+            "Sometimes",
+            "Usually",
+            "Never"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c060-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo has a football game on Saturday. He gets up at seven o'clock. He leaves home at half past eight. The game starts at nine o'clock and finishes at half past ten.",
+          "question": {
+            "en": "What time does the game start?",
+            "th": "การแข่งขันเริ่มกี่โมง"
+          },
+          "choices": [
+            "At half past eight",
+            "At half past ten",
+            "At nine o'clock"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c060-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Next week Dan is busy. On Monday he has a meeting in the hospital. On Tuesday and Thursday he works late. On Friday he is free. He goes to the cinema with Rose in the evening.",
+          "question": {
+            "en": "When is Dan free?",
+            "th": "แดนว่างวันไหน"
+          },
+          "choices": [
+            "On Monday",
+            "On Friday",
+            "On Thursday"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c060-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "Nan doesn't eat meat. She has rice and vegetables at school."
+        },
+        {
+          "id": "c060-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "Rose usually goes to the market on Saturday. She buys fruit and bread."
+        },
+        {
+          "id": "c060-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "The film starts at eight o'clock. We leave home at half past seven."
+        }
+      ]
     }
   ]
 }
