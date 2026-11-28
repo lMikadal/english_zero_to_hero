@@ -11,7 +11,8 @@ import { newId, type AttemptAnswer, type CompleteCheckpointRequest } from "@/lib
 import type { Checkpoint } from "@/lib/content/checkpoint-schema";
 import type { SyncSink } from "@/lib/offline/sink";
 import { CheckpointResult } from "./CheckpointResult";
-import { completionOf } from "./view";
+import { forgetSkipped, rememberSkipped } from "./skipped-store";
+import { completionOf, exerciseIds } from "./view";
 
 const FEEDBACK_ID = "step-feedback";
 /**
@@ -26,7 +27,7 @@ export type CheckpointPlayerProps = {
   sink: SyncSink;
   /** One per sitting; a resumed sitting passes the stored one. */
   sessionId: string;
-  /** Exercises whose answers the server already has (resume): not asked again, still counted. */
+  /** Exercises not asked again, still counted (resume): the server has their answers, or they were skipped on this device. */
   skipIds?: ReadonlySet<string>;
   /** "<day>:<skill>" of the replay links already played after this sitting (the result screen ticks them). */
   practised: ReadonlySet<string>;
@@ -89,8 +90,9 @@ export function CheckpointPlayer({ checkpoint, vocab, sink, sessionId, skipIds, 
   useEffect(() => {
     if (!done || doneNotified.current) return;
     doneNotified.current = true;
+    forgetSkipped(checkpoint.afterDay, sessionId); // only now: while the completion is queued or failed, a reload still resumes
     onDone?.();
-  }, [done, onDone]);
+  }, [done, onDone, checkpoint.afterDay, sessionId]);
 
   const stepKey = state.phase === "playing" ? currentItem(state).key : null;
   useEffect(() => {
@@ -134,7 +136,12 @@ export function CheckpointPlayer({ checkpoint, vocab, sink, sessionId, skipIds, 
     dispatch({ type: "answer", key: item.key, answer, grade: SAVED, now: clock() });
   };
   const goNext = () => dispatch({ type: "next", key: item.key, now: clock() });
-  const skip = () => dispatch({ type: "skip", key: item.key, now: clock() });
+  // Every "ข้าม" comes through here (no English voice on a sound exercise, an unsupported type). Nothing goes to the server
+  // (0 points, D12), so the device remembers it: a skip holds for the whole sitting and a resume does not ask it again.
+  const skip = () => {
+    rememberSkipped(checkpoint.afterDay, state.sessionId, exercise.id, exerciseIds(checkpoint));
+    dispatch({ type: "skip", key: item.key, now: clock() });
+  };
 
   return (
     <CheckLabelContext.Provider value="ยืนยันคำตอบ">
