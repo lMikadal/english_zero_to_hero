@@ -1,6 +1,6 @@
 import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fakeAudio, renderWithAudio } from "@/components/exercises/test-helpers";
 import { checkpointFixture } from "@/lib/answers/test-content";
 import { CheckpointApp } from "./CheckpointApp";
@@ -17,7 +17,8 @@ const all = checkpointFixture.sections.flatMap((s) => s.exercises);
 const base = { checkpoint: checkpointFixture, vocab: fixtureVocab, resume: null, last: null, completedToday: false, latest: null, practised: [] as string[] };
 const mount = (props: Partial<React.ComponentProps<typeof CheckpointApp>> = {}) => renderWithAudio(<CheckpointApp {...base} {...props} />, fakeAudio(true));
 
-beforeEach(() => { refresh.mockClear(); fake.current = fakeCheckpointSink(); });
+beforeEach(() => { refresh.mockClear(); fake.current = fakeCheckpointSink(); localStorage.clear(); });
+afterEach(() => { vi.restoreAllMocks(); vi.spyOn(window, "scrollTo").mockImplementation(() => {}); });
 
 describe("CheckpointApp", () => {
   it("opens on the intro, and the start button opens the first exercise with the whole-set counter", async () => {
@@ -85,5 +86,130 @@ describe("CheckpointApp", () => {
     await fillIn(all[0]);
     await confirm(all[0]);
     expect(fake.current.sent.at(-1)!.sessionId).not.toBe(firstSession);
+  });
+
+  // Skipped exercises (no English voice, "ข้าม") store nothing on the server: this device remembers them per sitting.
+  describe("resume counts the exercises skipped on this device", () => {
+    const ids = exerciseIds(checkpointFixture);
+    const OPEN = "5e2a6c1e-0b53-4a0e-9c43-7d6f1b8e0099";
+    const key = (sessionId: string, afterDay = 30) => `checkpoint-skipped:${afterDay}:${sessionId}`;
+    const SOUND = ids.slice(0, 8); // pronunciation, listening, shadowing, repeat_after_me: all show "ข้าม" without a voice
+
+    it("skip on a device with no voice, reload: ทำต่อ goes on after the skipped exercises, which are not asked again", async () => {
+      const first = renderWithAudio(<CheckpointApp {...base} />, fakeAudio(false));
+      await userEvent.click(screen.getByRole("button", { name: "เริ่มแบบทดสอบ" }));
+      for (let i = 0; i < SOUND.length; i++) {
+        expect(screen.getByText(`ข้อ ${i + 1} / 16`)).toBeInTheDocument();
+        await userEvent.click(await screen.findByRole("button", { name: "ข้าม" }));
+      }
+      expect(screen.getByText("ข้อ 9 / 16")).toBeInTheDocument();
+      await fillIn(all[8]); // speak_answer needs no sound: the one answer the server has
+      const sessionId = fake.current!.sent[0].sessionId;
+      expect(fake.current!.sent.map((a) => a.exerciseId)).toEqual([ids[8]]);
+      first.unmount();
+
+      // the reload: the server knows one answer, nothing about the eight skipped exercises
+      fake.current = fakeCheckpointSink();
+      renderWithAudio(<CheckpointApp {...base} resume={{ sessionId, answered: [ids[8]] }} />, fakeAudio(false));
+      await userEvent.click(screen.getByRole("button", { name: "ทำต่อ (ข้อ 10 / 16)" }));
+      expect(screen.getByText("ข้อ 10 / 16")).toBeInTheDocument();
+      for (const e of all.slice(9)) { await fillIn(e); await confirm(e); await userEvent.click(nextButton()); }
+      await screen.findByText("คะแนนรวม 78%");
+      expect(fake.current.sent.map((a) => a.exerciseId)).toEqual(ids.slice(9));
+      expect(new Set(fake.current.sent.map((a) => a.sessionId))).toEqual(new Set([sessionId]));
+    });
+
+    it("a skip is a skip for the sitting: not asked again even when the device has a voice after the reload", async () => {
+      localStorage.setItem(key(OPEN), JSON.stringify(SOUND));
+      mount({ resume: { sessionId: OPEN, answered: [ids[8]] } }); // mount() has a voice
+      await userEvent.click(screen.getByRole("button", { name: "ทำต่อ (ข้อ 10 / 16)" }));
+      expect(screen.getByText("ข้อ 10 / 16")).toBeInTheDocument();
+    });
+
+    it("skipped exercises between answered ones: the number is the first exercise neither answered nor skipped", async () => {
+      localStorage.setItem(key(OPEN), JSON.stringify([ids[2], ids[3], ids[6]]));
+      mount({ resume: { sessionId: OPEN, answered: [ids[0], ids[1], ids[4]] } });
+      await userEvent.click(screen.getByRole("button", { name: "ทำต่อ (ข้อ 6 / 16)" }));
+      expect(screen.getByText("ข้อ 6 / 16")).toBeInTheDocument();
+      await fillIn(all[5]); await confirm(all[5]); await userEvent.click(nextButton());
+      expect(screen.getByText("ข้อ 8 / 16")).toBeInTheDocument(); // 7 was skipped before the reload
+    });
+
+    it("ids that are not in the checkpoint file are ignored", async () => {
+      localStorage.setItem(key(OPEN), JSON.stringify(["d001-pron-01", 7, null, ids[5]]));
+      mount({ resume: { sessionId: OPEN, answered: ids.slice(0, 5) } });
+      await userEvent.click(screen.getByRole("button", { name: "ทำต่อ (ข้อ 7 / 16)" }));
+      expect(screen.getByText("ข้อ 7 / 16")).toBeInTheDocument();
+    });
+
+    it.each([
+      ["not JSON", "{oops"],
+      ["JSON that is not a list", JSON.stringify({ [ids[5]]: true })],
+      ["a bare string", JSON.stringify(ids[5])],
+      ["an empty value", ""],
+    ])("a malformed stored value (%s) changes nothing: the skipped exercises are asked again", async (_, value) => {
+      localStorage.setItem(key(OPEN), value);
+      mount({ resume: { sessionId: OPEN, answered: ids.slice(0, 5) } });
+      await userEvent.click(screen.getByRole("button", { name: "ทำต่อ (ข้อ 6 / 16)" }));
+      expect(screen.getByText("ข้อ 6 / 16")).toBeInTheDocument();
+    });
+
+    it("storage that throws changes nothing: resume and a new sitting both still work", async () => {
+      localStorage.setItem(key(OPEN), JSON.stringify([ids[5]]));
+      for (const method of ["getItem", "setItem", "removeItem", "key"] as const) vi.spyOn(Storage.prototype, method).mockImplementation(() => { throw new Error("denied"); });
+      vi.spyOn(Storage.prototype, "length", "get").mockImplementation(() => { throw new Error("denied"); });
+      mount({ resume: { sessionId: OPEN, answered: ids.slice(0, 5) } });
+      await userEvent.click(screen.getByRole("button", { name: "ทำต่อ (ข้อ 6 / 16)" }));
+      expect(screen.getByText("ข้อ 6 / 16")).toBeInTheDocument();
+    });
+
+    it("the list of another sitting is not used", async () => {
+      localStorage.setItem(key("5e2a6c1e-0b53-4a0e-9c43-7d6f1b8e0001"), JSON.stringify([ids[5]]));
+      mount({ resume: { sessionId: OPEN, answered: ids.slice(0, 5) } });
+      await userEvent.click(screen.getByRole("button", { name: "ทำต่อ (ข้อ 6 / 16)" }));
+      expect(screen.getByText("ข้อ 6 / 16")).toBeInTheDocument();
+    });
+
+    it("everything that is left was skipped: resume goes straight to the result, one completion for the stored session", async () => {
+      localStorage.setItem(key(OPEN), JSON.stringify(SOUND));
+      mount({ resume: { sessionId: OPEN, answered: ids.slice(8) } });
+      await userEvent.click(screen.getByRole("button", { name: /^ทำต่อ/ }));
+      await screen.findByText("คะแนนรวม 78%");
+      expect(fake.current!.sink.completeCheckpoint).toHaveBeenCalledTimes(1);
+      expect(fake.current!.sink.completeCheckpoint).toHaveBeenCalledWith({ afterDay: 30, sessionId: OPEN, completedAt: expect.any(String) });
+      expect(fake.current!.sent).toHaveLength(0);
+    });
+
+    it("no sitting to resume (never answered, or older than 24 hours): a new sitting asks everything, and the old lists of this checkpoint are dropped", async () => {
+      localStorage.setItem(key(OPEN), JSON.stringify(ids));
+      localStorage.setItem(key(OPEN, 60), JSON.stringify(["c060-pron-01"]));
+      localStorage.setItem("something-else", "kept");
+      mount({ resume: null });
+      await userEvent.click(screen.getByRole("button", { name: "เริ่มแบบทดสอบ" }));
+      expect(screen.getByText("ข้อ 1 / 16")).toBeInTheDocument();
+      expect(localStorage.getItem(key(OPEN))).toBeNull();
+      expect(localStorage.getItem(key(OPEN, 60))).not.toBeNull(); // another checkpoint's open sitting keeps its list
+      expect(localStorage.getItem("something-else")).toBe("kept");
+    });
+
+    it("resuming drops the lists of other sittings of this checkpoint and keeps its own", async () => {
+      const other = key("5e2a6c1e-0b53-4a0e-9c43-7d6f1b8e0001");
+      localStorage.setItem(other, JSON.stringify([ids[9]]));
+      localStorage.setItem(key(OPEN), JSON.stringify([ids[5]]));
+      mount({ resume: { sessionId: OPEN, answered: ids.slice(0, 5) } });
+      await userEvent.click(screen.getByRole("button", { name: "ทำต่อ (ข้อ 7 / 16)" }));
+      expect(localStorage.getItem(other)).toBeNull();
+      expect(JSON.parse(localStorage.getItem(key(OPEN))!)).toEqual([ids[5]]);
+    });
+
+    it("a fresh start after a 409 drops the list of the refused sitting", async () => {
+      fake.current = fakeCheckpointSink({ status: "rejected", code: 409 });
+      localStorage.setItem(key(OPEN), JSON.stringify(SOUND));
+      mount({ resume: { sessionId: OPEN, answered: ids.slice(8) } });
+      await userEvent.click(screen.getByRole("button", { name: /^ทำต่อ/ }));
+      await userEvent.click(await screen.findByRole("button", { name: "เริ่มทำใหม่" }));
+      expect(screen.getByText("ข้อ 1 / 16")).toBeInTheDocument();
+      expect(localStorage.getItem(key(OPEN))).toBeNull();
+    });
   });
 });
