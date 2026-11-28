@@ -1,0 +1,371 @@
+{
+  "afterDay": 90,
+  "cefr": "A1",
+  "title": {
+    "en": "Checkpoint 3: days 61–90",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 3: วันที่ 61–90"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        69,
+        76,
+        83,
+        90
+      ],
+      "exercises": [
+        {
+          "id": "c090-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "rock",
+              "b": "lock",
+              "answer": "b"
+            },
+            {
+              "a": "grass",
+              "b": "glass",
+              "answer": "a"
+            },
+            {
+              "a": "collect",
+              "b": "correct",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "r",
+            "l"
+          ]
+        },
+        {
+          "id": "c090-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "thick",
+              "b": "sick",
+              "answer": "a"
+            },
+            {
+              "a": "tin",
+              "b": "thin",
+              "answer": "b"
+            },
+            {
+              "a": "path",
+              "b": "pass",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "th",
+            "s",
+            "t"
+          ]
+        },
+        {
+          "id": "c090-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "dish",
+              "b": "ditch",
+              "answer": "a"
+            },
+            {
+              "a": "catch",
+              "b": "cash",
+              "answer": "b"
+            },
+            {
+              "a": "chin",
+              "b": "shin",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "sh",
+            "ch"
+          ]
+        },
+        {
+          "id": "c090-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "zoo",
+              "b": "Sue",
+              "answer": "a"
+            },
+            {
+              "a": "rice",
+              "b": "rise",
+              "answer": "b"
+            },
+            {
+              "a": "zip",
+              "b": "sip",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "z",
+            "s"
+          ]
+        },
+        {
+          "id": "c090-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "saw",
+              "b": "so",
+              "answer": "a"
+            },
+            {
+              "a": "boat",
+              "b": "bought",
+              "answer": "b"
+            },
+            {
+              "a": "walk",
+              "b": "woke",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "or",
+            "ou"
+          ]
+        },
+        {
+          "id": "c090-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "said",
+              "b": "sad",
+              "answer": "a"
+            },
+            {
+              "a": "mat",
+              "b": "met",
+              "answer": "b"
+            },
+            {
+              "a": "pen",
+              "b": "pan",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "eh",
+            "ae"
+          ]
+        },
+        {
+          "id": "c090-pron-07",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "sing",
+              "b": "sin",
+              "answer": "a"
+            },
+            {
+              "a": "ran",
+              "b": "rang",
+              "answer": "b"
+            },
+            {
+              "a": "wing",
+              "b": "win",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "ng",
+            "n"
+          ]
+        },
+        {
+          "id": "c090-pron-08",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "ten",
+              "b": "tent",
+              "answer": "b"
+            },
+            {
+              "a": "went",
+              "b": "when",
+              "answer": "a"
+            },
+            {
+              "a": "pain",
+              "b": "paint",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "nt",
+            "n"
+          ]
+        },
+        {
+          "id": "c090-pron-09",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "cold",
+              "b": "coal",
+              "answer": "a"
+            },
+            {
+              "a": "goal",
+              "b": "gold",
+              "answer": "b"
+            },
+            {
+              "a": "hold",
+              "b": "hole",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "ld",
+            "l"
+          ]
+        },
+        {
+          "id": "c090-pron-10",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่าท้ายคำมี -ed หรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "laugh",
+              "b": "laughed",
+              "answer": "b"
+            },
+            {
+              "a": "smiled",
+              "b": "smile",
+              "answer": "a"
+            },
+            {
+              "a": "start",
+              "b": "started",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "t",
+            "d",
+            "id"
+          ]
+        },
+        {
+          "id": "c090-pron-11",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม ฟังให้ดีว่าพยางค์ไหนของตัวเลขออกเสียงแรง"
+          },
+          "audioText": "The ticket costs sixty baht.",
+          "question": {
+            "en": "How much is the ticket?",
+            "th": "ตั๋วราคาเท่าไร"
+          },
+          "choices": [
+            "16 baht",
+            "60 baht"
+          ],
+          "answer": 1,
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "c090-pron-12",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม ฟังให้ดีว่าพยางค์ไหนของตัวเลขออกเสียงแรง"
+          },
+          "audioText": "The bag costs fifteen pounds.",
+          "question": {
+            "en": "How much is the bag?",
+            "th": "กระเป๋าราคาเท่าไร"
+          },
+          "choices": [
+            "15 pounds",
+            "50 pounds"
+          ],
+          "answer": 0,
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "c090-pron-13",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม ฟังให้ดีว่าได้ยิน can หรือ can't"
+          },
+          "audioText": "I can ride a bike. I can't drive a car.",
+          "question": {
+            "en": "What can the speaker do?",
+            "th": "ผู้พูดทำอะไรได้"
+          },
+          "choices": [
+            "Drive a car",
+            "Ride a bike",
+            "Ride a bike and drive a car"
+          ],
+          "answer": 1,
+          "phonemes": [
+            "schwa",
+            "ae"
+          ]
+        }
+      ]
+    }
+  ]
+}
