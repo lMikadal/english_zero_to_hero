@@ -1,0 +1,221 @@
+{
+  "day": 84,
+  "phase": 2,
+  "week": 12,
+  "type": "challenge",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 12 challenge: a trip in the past",
+    "th": "ภารกิจสัปดาห์ที่ 12: ทริปในอดีต"
+  },
+  "objectives": [
+    {
+      "en": "Understand and tell a trip story with irregular past forms",
+      "th": "เข้าใจและเล่าเรื่องทริปด้วยรูปอดีตไม่ปกติได้"
+    },
+    {
+      "en": "Answer Did questions about the past with a short answer",
+      "th": "ตอบคำถาม Did เกี่ยวกับอดีตด้วยคำตอบสั้นได้"
+    },
+    {
+      "en": "Write about a trip: where you went, what you saw and ate",
+      "th": "เขียนเรื่องทริป: ไปที่ไหน เห็นอะไร กินอะไรได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d084-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม"
+          },
+          "text": "Did you see the view? Yes, I did.",
+          "ipa": "/dɪd ju si ðə vjuː jes aɪ dɪd/"
+        },
+        {
+          "id": "d084-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม went to ต่อกัน และ ate เป็น /eɪt/"
+          },
+          "text": "We went to Chiang Mai and ate soup.",
+          "ipa": "/wi went tə ˈtʃjɑːŋ ˈmaɪ ænd eɪt suːp/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen to two trips",
+        "th": "ฟังสองทริป"
+      },
+      "exercises": [
+        {
+          "id": "d084-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอนอนที่ไหน"
+          },
+          "audioText": "I am Mali. Last December Rose, Dan and Leo came to my house in Chiang Mai. They went by train. Leo slept in my small room. We ate and drank tea. Leo saw my pictures.",
+          "question": {
+            "en": "Where did Leo sleep?",
+            "th": "ลีโอนอนที่ไหน"
+          },
+          "choices": [
+            "In Mali's small room",
+            "At a hotel",
+            "On the train"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d084-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอกับแดนนั่งที่ไหน"
+          },
+          "audioText": "Last year Leo and Dan camped near a lake. It was windy and dark at night. Leo found a small light. They sat near the lake, ate rice and sang.",
+          "question": {
+            "en": "Where did Leo and Dan sit?",
+            "th": "ลีโอกับแดนนั่งที่ไหน"
+          },
+          "choices": [
+            "On a bridge",
+            "Near the lake",
+            "In a pool"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d084-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Did you see the view? Yes, I did. It was wonderful."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Shadow and speak",
+        "th": "พูดตามและพูดเอง"
+      },
+      "exercises": [
+        {
+          "id": "d084-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Last December we went to Chiang Mai.",
+            "We came by train.",
+            "Leo slept in Mali's room.",
+            "Mali made soup.",
+            "We ate and we drank tea.",
+            "Dan didn't drive.",
+            "Did you buy a gift? Yes, I did.",
+            "It was a wonderful trip."
+          ]
+        },
+        {
+          "id": "d084-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าปีที่แล้วคุณไปที่ไหนและเห็นอะไร ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Where did you go last year? What did you see?",
+          "sampleAnswer": "I went to the island. I saw the sea.",
+          "keywords": [
+            "went",
+            "saw"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read a postcard",
+        "th": "อ่านโปสการ์ด"
+      },
+      "exercises": [
+        {
+          "id": "d084-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan wrote a postcard to Mali: \"Hello Mali! Last weekend I went to Chiang Mai by train. I stayed at a small hotel. The room had a wonderful view. In the evening I met you. You made soup and we ate and drank tea. It was a great weekend. Nan\"",
+          "questions": [
+            {
+              "question": {
+                "en": "How did Nan travel?",
+                "th": "แนนเดินทางอย่างไร"
+              },
+              "choices": [
+                "By bus",
+                "By boat",
+                "By train"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "What did Mali make?",
+                "th": "มาลีทำอะไร"
+              },
+              "choices": [
+                "Soup",
+                "A cake",
+                "A gift"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who wrote the postcard?",
+                "th": "ใครเขียนโปสการ์ด"
+              },
+              "choices": [
+                "Mali",
+                "Nan",
+                "Rose"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write about a trip",
+        "th": "เขียนเรื่องทริป"
+      },
+      "exercises": [
+        {
+          "id": "d084-write-01",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5–6 ประโยคเกี่ยวกับทริปในอดีต คุณไปที่ไหน เห็นอะไร กินอะไร ใช้ went, saw, ate และ was หรือ were ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write 5–6 sentences about a trip. Where did you go? What did you see? What did you eat? Was it great?",
+          "minWords": 25
+        }
+      ]
+    }
+  ]
+}

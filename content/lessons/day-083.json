@@ -1,0 +1,353 @@
+{
+  "day": 83,
+  "phase": 2,
+  "week": 12,
+  "type": "review",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 12 review: the irregular past",
+    "th": "ทบทวนสัปดาห์ที่ 12: อดีตไม่ปกติ"
+  },
+  "objectives": [
+    {
+      "en": "Tell stories in the past with irregular and regular verbs",
+      "th": "เล่าเรื่องในอดีตด้วยกริยาไม่ปกติและปกติได้"
+    },
+    {
+      "en": "Ask and answer with did and the base verb",
+      "th": "ถามและตอบด้วย did + กริยาเดิมได้"
+    },
+    {
+      "en": "Say the vowels in saw, said, drove and sang",
+      "th": "ออกเสียงสระใน saw, said, drove และ sang ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up: past forms",
+        "th": "วอร์มอัป: รูปอดีต"
+      },
+      "exercises": [
+        {
+          "id": "d083-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม did you ต่อกัน และ didn't ลงท้าย /nt/"
+          },
+          "text": "Did you go to the pool? No, I didn't.",
+          "ipa": "/dɪd ju ɡoʊ tə ðə puːl noʊ aɪ ˈdɪdnt/"
+        },
+        {
+          "id": "d083-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม saw มีเสียง /ɔː/ ยาว"
+          },
+          "text": "Leo saw a wonderful film.",
+          "ipa": "/ˈliːoʊ sɔː ə ˈwʌndərfl fɪlm/"
+        },
+        {
+          "id": "d083-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม read (อดีต) ออกเสียง /red/ และ sang ลงท้าย /ŋ/"
+          },
+          "text": "I read a book and Nan sang.",
+          "ipa": "/aɪ red ə bʊk ænd næn sæŋ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d083-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอว่ายน้ำที่ไหน"
+          },
+          "audioText": "Last March the family went to an island by boat. A man at the hotel said, Welcome! The hotel had a pool and a wonderful view of the sea. Leo took a towel and swam in the pool. Dan met a tourist. Rose wrote a postcard and bought a gift.",
+          "question": {
+            "en": "Where did Leo swim?",
+            "th": "ลีโอว่ายน้ำที่ไหน"
+          },
+          "choices": [
+            "In the pool",
+            "In the sea",
+            "In a lake"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d083-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-wonderful"
+            },
+            {
+              "vocabId": "v-terrible"
+            },
+            {
+              "vocabId": "v-tourist"
+            },
+            {
+              "vocabId": "v-pool"
+            },
+            {
+              "vocabId": "v-postcard"
+            },
+            {
+              "vocabId": "v-gift"
+            },
+            {
+              "vocabId": "v-towel"
+            },
+            {
+              "vocabId": "v-view"
+            }
+          ]
+        },
+        {
+          "id": "d083-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรแย่มาก"
+          },
+          "audioText": "Last Friday it was windy and dark in the morning. The traffic was terrible. Dan drove to work and stopped on the bridge. The bus driver stopped too.",
+          "question": {
+            "en": "What was terrible?",
+            "th": "อะไรแย่มาก"
+          },
+          "choices": [
+            "The film",
+            "The traffic",
+            "The hotel"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d083-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลีโอซื้อของขวัญไหม"
+          },
+          "audioText": "Nan: Did you buy a gift, Leo? Leo: No, I didn't. Nan: Did you write a postcard? Leo: Yes, I did. I wrote a postcard and I read a book.",
+          "question": {
+            "en": "Did Leo buy a gift?",
+            "th": "ลีโอซื้อของขวัญไหม"
+          },
+          "choices": [
+            "Yes, he did",
+            "No, he did not"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d083-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "We went to the market and bought a gift. Did you see the view?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d083-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "We went to the market.",
+            "Rose bought a gift.",
+            "Leo swam and ran.",
+            "We ate rice and drank tea.",
+            "I read a book.",
+            "Dan drove and the traffic was terrible.",
+            "Leo rode his bike.",
+            "We slept on the train.",
+            "Did you go? No, I didn't."
+          ]
+        },
+        {
+          "id": "d083-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าสุดสัปดาห์ที่แล้วคุณทำอะไร ใช้ went, ate, saw หรือ bought ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "What did you do last weekend?",
+          "sampleAnswer": "I went to the market. I bought a bag. I ate rice.",
+          "keywords": [
+            "went",
+            "bought"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d083-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last Sunday Leo and Dan went to the market. Dan bought Rose a gift. Leo saw a tourist on the bridge. The tourist took a photo of the river. In the evening it was windy and dark. They came home and ate rice. Leo wrote a postcard and read a book.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Dan buy?",
+                "th": "แดนซื้ออะไร"
+              },
+              "choices": [
+                "A bag",
+                "A gift",
+                "A towel"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Where did Leo see the tourist?",
+                "th": "ลีโอเห็นนักท่องเที่ยวที่ไหน"
+              },
+              "choices": [
+                "On the bridge",
+                "At the hotel",
+                "In the pool"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who took a photo?",
+                "th": "ใครถ่ายรูป"
+              },
+              "choices": [
+                "Leo",
+                "Dan",
+                "The tourist"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d083-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "bought",
+            "My",
+            "father",
+            "a",
+            "gift"
+          ],
+          "answer": "My father bought a gift",
+          "statementOnly": true
+        },
+        {
+          "id": "d083-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ว่ายน้ำ; เอาไป) ใช้รูปอดีตไม่ปกติ"
+          },
+          "text": "Leo ___ in the pool. He ___ a towel.",
+          "answer": [
+            "swam",
+            "took"
+          ]
+        },
+        {
+          "id": "d083-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อเดือนมีนาคมที่แล้วเราไปเกาะ",
+          "accept": [
+            "We went to an island last March",
+            "Last March we went to an island"
+          ]
+        },
+        {
+          "id": "d083-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานลีโอไม่ได้ซื้อของขวัญ",
+          "accept": [
+            "Leo didn't buy a gift yesterday",
+            "Leo did not buy a gift yesterday",
+            "Yesterday Leo didn't buy a gift",
+            "Yesterday Leo did not buy a gift"
+          ]
+        },
+        {
+          "id": "d083-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-welcome"
+            },
+            {
+              "vocabId": "v-traffic"
+            },
+            {
+              "vocabId": "v-bridge"
+            },
+            {
+              "vocabId": "v-driver"
+            },
+            {
+              "vocabId": "v-windy"
+            },
+            {
+              "vocabId": "v-dark"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
