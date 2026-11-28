@@ -478,6 +478,74 @@
           "audioText": "Could I have a glass of water, please? The noodles were very spicy."
         }
       ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        70,
+        77,
+        84
+      ],
+      "exercises": [
+        {
+          "id": "c090-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "Excuse me. Could we have the menu, please?",
+            "Can I have the pasta and a glass of water?",
+            "The food was delicious. Could I have the bill, please?",
+            "Can I pay by card?"
+          ]
+        },
+        {
+          "id": "c090-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียงท้ายคำ sold และ old ให้ครบ (ไม่นับคะแนน)"
+          },
+          "text": "She sold the old boat and bought a small car.",
+          "ipa": "/ʃiː soʊld ði oʊld boʊt ənd bɔːt ə smɔːl kɑːr/",
+          "phonemes": [
+            "ld",
+            "ou",
+            "or"
+          ]
+        },
+        {
+          "id": "c090-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What did you do last weekend? Where did you go?",
+          "sampleAnswer": "Last weekend I went to the market. I bought some fruit. Then I stayed at home and watched a film.",
+          "keywords": [
+            "went",
+            "last"
+          ]
+        },
+        {
+          "id": "c090-speak-04",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What can you do well? What can't you do?",
+          "sampleAnswer": "I can cook well. I can also swim. I can't play the piano.",
+          "keywords": [
+            "can",
+            "can't"
+          ]
+        }
+      ]
     }
   ]
 }
