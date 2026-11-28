@@ -1,0 +1,322 @@
+{
+  "day": 97,
+  "phase": 2,
+  "week": 14,
+  "type": "review",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 14 review: comparing things, prices, weather and places",
+    "th": "ทบทวนสัปดาห์ที่ 14: เปรียบเทียบของ ราคา อากาศ และที่อยู่"
+  },
+  "objectives": [
+    {
+      "en": "Compare with -er than, more ... than, better and worse",
+      "th": "เปรียบเทียบด้วย -er than, more ... than, better และ worse ได้"
+    },
+    {
+      "en": "Talk about clothes and prices, the weather and places to live",
+      "th": "พูดเรื่องเสื้อผ้าและราคา อากาศ และที่อยู่ได้"
+    },
+    {
+      "en": "Say the weak ending -er and the sound /ð/ in than",
+      "th": "ออกเสียง -er แบบเบาและ /ð/ ใน than ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d097-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม than เบา (/ðən/) และ weather มี /ð/"
+          },
+          "text": "The weather is worse than yesterday.",
+          "ipa": "/ðə ˈweðər ɪz wɜːrs ðən ˈjestərdeɪ/"
+        },
+        {
+          "id": "d097-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม faster ลงท้ายเบา"
+          },
+          "text": "The lift is faster than the stairs.",
+          "ipa": "/ðə lɪft ɪz ˈfæstər ðən ðə sterz/"
+        },
+        {
+          "id": "d097-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม famous เน้นพยางค์แรก"
+          },
+          "text": "The museum is more famous than the library.",
+          "ipa": "/ðə mjuˈziːəm ɪz mɔːr ˈfeɪməs ðən ðə ˈlaɪbreri/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d097-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครเอากระเป๋าหนัก"
+          },
+          "audioText": "The tourist was rich and the village was poor. Dan took a heavy bag because he is stronger than Leo. The mountain is higher than the hotel. The radio is louder than the guitar. The library is quieter than the cafe.",
+          "question": {
+            "en": "Who took the heavy bag?",
+            "th": "ใครเอากระเป๋าหนัก"
+          },
+          "choices": [
+            "Dan",
+            "Leo",
+            "The tourist"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d097-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรน่าเบื่อ"
+          },
+          "audioText": "The film was boring. The book is more interesting than the film. The museum is famous and the road is dangerous. The hospital is modern and the sofa is comfortable. Yesterday the weather was bad. Today is worse.",
+          "question": {
+            "en": "What was boring?",
+            "th": "อะไรน่าเบื่อ"
+          },
+          "choices": [
+            "The film",
+            "The book",
+            "The museum"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d097-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโออยู่ที่ไหน"
+          },
+          "audioText": "Leo is in a store. The socks and the shorts are on sale. The trousers are more expensive than the jeans. The sweater and the scarf are cheaper than the trousers. Leo has a receipt in his wallet.",
+          "question": {
+            "en": "Where is Leo?",
+            "th": "ลีโออยู่ที่ไหน"
+          },
+          "choices": [
+            "In a store",
+            "In a cafe",
+            "At school"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d097-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรแย่มากเมื่อคืน"
+          },
+          "audioText": "Last night the storm was terrible. The wind was strong and the sky was dark. This morning the sunshine is wonderful. The temperature is thirty degrees and the evening is cool. Leo drinks juice with ice.",
+          "question": {
+            "en": "What was terrible last night?",
+            "th": "เมื่อคืนอะไรแย่มาก"
+          },
+          "choices": [
+            "The storm",
+            "The sunshine",
+            "The ice"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d097-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The city is more crowded than the village."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d097-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Nan has an apartment with a lift and a balcony.",
+            "The neighbourhood is noisy and crowded.",
+            "The lift is faster than the stairs.",
+            "The rent in the city is higher than in the village.",
+            "The countryside is quieter than the city.",
+            "The farm is near the river.",
+            "The store has a sale on shorts and socks.",
+            "The wallet and the receipt are in my bag.",
+            "The trousers are more expensive than the jeans."
+          ]
+        },
+        {
+          "id": "d097-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เปรียบเทียบสองสถานที่หรือสองสิ่ง พูดว่า ... is more ... than ..."
+          },
+          "prompt": "Say: The city is ... than the village.",
+          "sampleAnswer": "The city is more crowded than the village.",
+          "keywords": [
+            "more",
+            "than"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d097-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last December Leo went to Chiang Mai. The temperature was fifteen degrees. Leo wore a warm sweater and a red scarf. The weather was cooler than in Bangkok and the sky was blue. Mali's house was quieter than Nan's apartment.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Leo wear in Chiang Mai?",
+                "th": "ลีโอใส่อะไรที่เชียงใหม่"
+              },
+              "choices": [
+                "A sweater and a scarf",
+                "Shorts and socks",
+                "Jeans and a hat"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How was the weather in Chiang Mai?",
+                "th": "อากาศที่เชียงใหม่เป็นอย่างไร"
+              },
+              "choices": [
+                "Cooler than in Bangkok",
+                "Hotter than in Bangkok"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What was quieter than Nan's apartment?",
+                "th": "อะไรเงียบกว่าอพาร์ตเมนต์ของแนน"
+              },
+              "choices": [
+                "Mali's house",
+                "The market",
+                "The lift"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d097-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "The",
+            "film",
+            "more",
+            "boring",
+            "than",
+            "the",
+            "book"
+          ],
+          "answer": "The film is more boring than the book",
+          "statementOnly": true
+        },
+        {
+          "id": "d097-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (หนักกว่า; ดีกว่า)"
+          },
+          "text": "My bag is ___ than your bag. Today is ___ than yesterday.",
+          "answer": [
+            "heavier",
+            "better"
+          ]
+        },
+        {
+          "id": "d097-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ชนบทเงียบกว่าเมือง",
+          "accept": [
+            "The countryside is quieter than the city"
+          ]
+        },
+        {
+          "id": "d097-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กระเป๋าใบนี้หนักกว่ากระเป๋าใบนั้น",
+          "accept": [
+            "This bag is heavier than that bag"
+          ]
+        },
+        {
+          "id": "d097-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานอากาศแย่กว่าวันนี้",
+          "accept": [
+            "The weather was worse yesterday than today",
+            "Yesterday the weather was worse than today"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "day": 98,
+  "phase": 2,
+  "week": 14,
+  "type": "challenge",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 14 challenge: compare two places",
+    "th": "ภารกิจสัปดาห์ที่ 14: เปรียบเทียบสองที่"
+  },
+  "objectives": [
+    {
+      "en": "Understand a shop talk and a talk about two places",
+      "th": "เข้าใจบทสนทนาในร้านและเรื่องสองสถานที่ได้"
+    },
+    {
+      "en": "Compare with -er than and more ... than in speech and writing",
+      "th": "เปรียบเทียบด้วย -er than และ more ... than ในการพูดและเขียนได้"
+    },
+    {
+      "en": "Write about two places or two things you know",
+      "th": "เขียนเกี่ยวกับสองสถานที่หรือสองสิ่งที่คุณรู้จักได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d098-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม cheaper และ sweater ลงท้ายเบา"
+          },
+          "text": "Is the blue sweater cheaper than the red sweater?",
+          "ipa": "/ɪz ðə bluː ˈswetər ˈtʃiːpər ðən ðə red ˈswetər/"
+        },
+        {
+          "id": "d098-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม cooler และ quieter ลงท้ายเบา"
+          },
+          "text": "Chiang Mai is cooler and quieter than Bangkok.",
+          "ipa": "/ˈtʃjɑːŋ ˈmaɪ ɪz ˈkuːlər ænd ˈkwaɪətər ðæn bæŋˈkɑːk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen to a shop and two places",
+        "th": "ฟังร้านค้าและสองสถานที่"
+      },
+      "exercises": [
+        {
+          "id": "d098-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนอยากได้เสื้อตัวไหน"
+          },
+          "audioText": "Nan: Is the blue sweater cheaper than the red sweater? Man: Yes, it is. The red sweater is more expensive. Nan: Could I have the blue sweater, please? Man: Sure!",
+          "question": {
+            "en": "Which sweater does Nan want?",
+            "th": "แนนอยากได้เสื้อตัวไหน"
+          },
+          "choices": [
+            "The blue sweater",
+            "The red sweater"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d098-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรถูกกว่าในกรุงเทพฯ"
+          },
+          "audioText": "I am Mali. I live in Chiang Mai. Chiang Mai is cooler and quieter than Bangkok. The rent in Chiang Mai is cheaper than in Bangkok. The city is more crowded in Bangkok.",
+          "question": {
+            "en": "What is cheaper than in Bangkok?",
+            "th": "อะไรถูกกว่าที่กรุงเทพฯ"
+          },
+          "choices": [
+            "The rent in Chiang Mai",
+            "The sweater",
+            "The lift"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d098-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Is the lift faster than the stairs? Yes, it is."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Shadow and speak",
+        "th": "พูดตามและพูดเอง"
+      },
+      "exercises": [
+        {
+          "id": "d098-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Is the blue sweater cheaper than the red sweater?",
+            "Yes, it is.",
+            "The red sweater is more expensive.",
+            "Could I have the blue sweater, please?",
+            "Chiang Mai is cooler than Bangkok.",
+            "The countryside is quieter than the city.",
+            "The apartment is more comfortable than the hotel.",
+            "Today is better than yesterday."
+          ]
+        },
+        {
+          "id": "d098-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เปรียบเทียบสองอย่างที่คุณรู้จัก เช่น ร้านสองร้านหรือสองเมือง ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Say: The market is ... than the store.",
+          "sampleAnswer": "The market is cheaper than the store. The store is more modern.",
+          "keywords": [
+            "than"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read a message",
+        "th": "อ่านข้อความ"
+      },
+      "exercises": [
+        {
+          "id": "d098-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan wrote a message to Rose: \"Hello Rose! My apartment in Bangkok is noisier than Mali's house in Chiang Mai. The lift is faster than the stairs, and the balcony is small. Chiang Mai is cooler and quieter. The weather was wonderful last weekend. Nan\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who wrote the message?",
+                "th": "ใครเขียนข้อความ"
+              },
+              "choices": [
+                "Rose",
+                "Nan",
+                "Mali"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What is noisier than Mali's house?",
+                "th": "อะไรเสียงดังกว่าบ้านของมาลี"
+              },
+              "choices": [
+                "Nan's apartment",
+                "The countryside",
+                "The lift"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Is the balcony big?",
+                "th": "ระเบียงใหญ่ไหม"
+              },
+              "choices": [
+                "Yes, it is",
+                "No, it is not"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write about two places",
+        "th": "เขียนเกี่ยวกับสองสถานที่"
+      },
+      "exercises": [
+        {
+          "id": "d098-write-01",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5–6 ประโยคเปรียบเทียบสองสถานที่หรือสองสิ่งที่คุณรู้จัก ใช้ -er than และ more ... than ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write 5–6 sentences. Compare two places or two things. Use -er than and more ... than.",
+          "minWords": 25
+        }
+      ]
+    }
+  ]
+}
