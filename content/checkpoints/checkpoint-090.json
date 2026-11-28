@@ -366,6 +366,118 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        69,
+        76,
+        83,
+        90
+      ],
+      "exercises": [
+        {
+          "id": "c090-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Hello, Rose! What are you doing? Rose: I am making soup. Nan: Is Leo helping you? Rose: No, he isn't. He is playing a game on the computer. Nan: And Dan? Rose: He is sleeping on the sofa.",
+          "question": {
+            "en": "What is Leo doing?",
+            "th": "ลีโอกำลังทำอะไรอยู่"
+          },
+          "choices": [
+            "He is helping Rose",
+            "He is playing a game",
+            "He is sleeping"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c090-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Man: Excuse me. Where is the museum, please? Rose: Go to the market. The library is west of the market. The museum is behind the library. Man: Is it far? Rose: No, it isn't. You can walk.",
+          "question": {
+            "en": "Where is the museum?",
+            "th": "พิพิธภัณฑ์อยู่ที่ไหน"
+          },
+          "choices": [
+            "Opposite the bank",
+            "East of the market",
+            "Behind the library"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c090-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Yesterday Nan went to a shop near the station. She wanted a new jacket. She tried on a blue jacket. It was nine hundred baht. It was expensive. She didn't buy it. She bought a hat.",
+          "question": {
+            "en": "What did Nan buy?",
+            "th": "แนนซื้ออะไร"
+          },
+          "choices": [
+            "A hat",
+            "A blue jacket",
+            "A skirt"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c090-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: Good morning, Ray. Where does it hurt? Ray: My back hurts and I have a cough. Dan: Could you stand up, please? Thank you. Rest at home and take this medicine. You can walk, but you can't ride your bike this week.",
+          "question": {
+            "en": "What can't Ray do this week?",
+            "th": "สัปดาห์นี้เรย์ทำอะไรไม่ได้"
+          },
+          "choices": [
+            "Walk",
+            "Take the medicine",
+            "Ride his bike"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c090-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "My cousin can speak English well. He can't swim."
+        },
+        {
+          "id": "c090-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "We didn't go to the beach yesterday. We stayed at home and watched a film."
+        },
+        {
+          "id": "c090-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "Could I have a glass of water, please? The noodles were very spicy."
+        }
+      ]
     }
   ]
 }
