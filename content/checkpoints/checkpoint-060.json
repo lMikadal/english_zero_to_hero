@@ -614,6 +614,158 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        41,
+        48,
+        55
+      ],
+      "exercises": [
+        {
+          "id": "c060-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan is a teacher. She gets up at six o'clock every day. She has a shower and eats bread and cheese. She doesn't eat meat. She leaves home at half past six and takes the train to school. The train takes an hour. After school she usually goes home and cooks dinner. On Wednesday she has a dance class. She never goes to bed late.",
+          "questions": [
+            {
+              "question": {
+                "en": "What time does Nan leave home?",
+                "th": "แนนออกจากบ้านกี่โมง"
+              },
+              "choices": [
+                "At six o'clock",
+                "At half past six",
+                "At half past seven"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "How does Nan go to school?",
+                "th": "แนนไปโรงเรียนอย่างไร"
+              },
+              "choices": [
+                "By train",
+                "By bus",
+                "By bike"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Nan do on Wednesday?",
+                "th": "วันพุธแนนทำอะไร"
+              },
+              "choices": [
+                "She goes shopping",
+                "She cooks lunch at school",
+                "She has a dance class"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c060-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านบทสนทนาในร้านอาหารแล้วตอบคำถาม"
+          },
+          "text": "It is Saturday evening. Rose, Dan and Leo are in a restaurant near the cinema.\nWaiter: Good evening! What do you want?\nRose: I want fish and rice, please. And a cup of tea.\nDan: Do you have chicken soup?\nWaiter: Yes, we do.\nDan: A bowl of chicken soup and some bread, please.\nLeo: I don't want soup. I want a cheese pizza and a glass of milk.\nAfter dinner Dan pays the bill.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Rose want?",
+                "th": "โรสต้องการอะไร"
+              },
+              "choices": [
+                "Chicken soup and bread",
+                "Fish, rice and tea",
+                "Pizza and milk"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Does Leo want soup?",
+                "th": "ลีโอต้องการซุปไหม"
+              },
+              "choices": [
+                "Yes, he does",
+                "No, he doesn't"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who pays the bill?",
+                "th": "ใครจ่ายเงินค่าอาหาร"
+              },
+              "choices": [
+                "Dan",
+                "Rose",
+                "The waiter"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "c060-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Mali lives in Chiang Mai. Her house is small. It has a kitchen and a bathroom downstairs. Her bedroom is upstairs. Mali likes her garden. The market is near her house. She walks to the market on Tuesday and Friday. Her birthday is in April. In April the weather is very hot. In December it is cold and dry, and Mali wears her yellow jacket. The family visits Mali in December.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where is Mali's bedroom?",
+                "th": "ห้องนอนของมาลีอยู่ที่ไหน"
+              },
+              "choices": [
+                "Downstairs",
+                "In the garden",
+                "Upstairs"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "When is Mali's birthday?",
+                "th": "วันเกิดของมาลีอยู่ในช่วงไหน"
+              },
+              "choices": [
+                "In April",
+                "In December",
+                "On Friday"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is the weather in Chiang Mai in December?",
+                "th": "เดือนธันวาคมที่เชียงใหม่อากาศเป็นอย่างไร"
+              },
+              "choices": [
+                "Very hot",
+                "Cold and dry",
+                "Rainy and wet"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }
