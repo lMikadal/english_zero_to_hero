@@ -93,8 +93,8 @@
           },
           "audioText": "Leo was ill yesterday. His stomach hurt and he had a headache. Rose had a cough and her tooth hurt too. Dan said, \"Rest and take the medicine.\" Today Leo is better.",
           "question": {
-            "en": "What hurt yesterday?",
-            "th": "เมื่อวานเจ็บตรงไหน"
+            "en": "What hurt Leo yesterday?",
+            "th": "เมื่อวานลีโอเจ็บตรงไหน"
           },
           "choices": [
             "His stomach",

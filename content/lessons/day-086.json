@@ -54,7 +54,7 @@
           "id": "d086-pron-02",
           "type": "repeat_after_me",
           "instruction": {
-            "th": "ฟังแล้วพูดตาม can ในประโยคถามไม่เน้น"
+            "th": "ฟังแล้วพูดตาม can ไม่เน้นในประโยคถาม"
           },
           "text": "Can I have the menu, please?",
           "ipa": "/kən aɪ hæv ðə ˈmenju pliːz/"

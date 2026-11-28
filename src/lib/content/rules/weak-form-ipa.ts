@@ -6,16 +6,16 @@ import type { RuleContext } from "./context";
 
 export const WEAK_FORM_IPA_RULE = "weak-form-ipa";
 export const WEAK_FORMS: Readonly<Record<string, readonly string[]>> = { can: ["kən"], was: ["wəz"], were: ["wər", "wə"], are: ["ər", "ə"], to: ["tə"] };
-const WEAK_WORDS = /เบา|ไม่เน้น|อ่อน|weak/i;
 
 export function checkWeakFormIpa(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
   for (const { file, sections } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) {
-        if (ex.type !== "repeat_after_me" || !ex.ipa || !WEAK_WORDS.test(ex.instruction.th)) continue;
+        if (ex.type !== "repeat_after_me" || !ex.ipa) continue;
         for (const [word, forms] of Object.entries(WEAK_FORMS)) {
-          const named = new RegExp(String.raw`(^|[^A-Za-z'])${word}(?![A-Za-z']|\s*(?:ใน|ต้น)?\s*n't)`, "i").test(ex.instruction.th.replace(/can't|can’t/gi, ""));
+          // the weak cue must follow the named word ("can ไม่เน้น", "was ออกเสียงเบา"): "เบา ๆ" elsewhere means "lightly"
+          const named = new RegExp(String.raw`(^|[^A-Za-z'])${word}(?![A-Za-z'])\s*(?:ออกเสียง)?\s*(?:เบา|ไม่เน้น|อ่อน|weak)`, "i").test(ex.instruction.th.replace(/can't|can’t/gi, ""));
           const inText = new RegExp(String.raw`\b${word}\b(?!['’]t)`, "i").test(ex.text);
           if (!named || !inText || forms.some((f) => ex.ipa!.includes(f))) continue;
           problems.push({ rule: WEAK_FORM_IPA_RULE, file, id: ex.id, message: `the instruction calls "${word}" weak (เบา / ไม่เน้น) but the IPA ${ex.ipa} has no weak form (${forms.map((f) => `/${f}/`).join(" or ")}). Write the weak form in the IPA or change the instruction.` });
