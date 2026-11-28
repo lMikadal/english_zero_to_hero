@@ -423,6 +423,12 @@ describe("comparatives (week 14): -er and than on day 92, more + adjective and b
     expect(at(60, "The food is good. I feel better.")).toEqual([]);
     expect(at(60, "We need more than one bag.")).toEqual([]);
   });
+  it("an irregular comparative (worse) belongs to day 93 with better, not to day 92", () => {
+    const withBad = [...bank, adj("bad", "worse", "worst")];
+    const t = "The weather is worse.";
+    expect(check(on(92, say(92, t)), withBad)[0].message).toContain("day 93");
+    expect(check(on(93, say(93, t)), withBad)).toEqual([]);
+  });
   it("the superlative (-est, most + adjective, best) is not taught before day 99", () => {
     for (const t of ["It is the biggest dog.", "This is the cheapest bag.", "It is the most expensive bag.", "He is the best player."]) {
       expect(at(98, t), t).toHaveLength(1);

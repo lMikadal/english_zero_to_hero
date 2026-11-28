@@ -210,7 +210,7 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
     const adj = item.word.toLowerCase();
     const comp = (item.forms?.comparative ?? "").toLowerCase(), sup = (item.forms?.superlative ?? "").toLowerCase();
     if (/^more\s/.test(comp)) moreAdj.add(adj);
-    else if (comp && !bankWords.has(comp) && !ALWAYS_ALLOWED.has(comp) && !out.has(comp)) out.set(comp, { structure: "comparative", day: COMPARATIVE_DAY, what: `the comparative "${comp}" of "${adj}"`, fix: `Rewrite the sentence without a comparison, or explain "${comp}" in the \`glossary\` of a read_passage.` });
+    else if (comp && !bankWords.has(comp) && !ALWAYS_ALLOWED.has(comp) && !out.has(comp)) out.set(comp, { structure: comp.endsWith("er") ? "comparative" : "comparative-more", day: comp.endsWith("er") ? COMPARATIVE_DAY : COMPARATIVE_MORE_DAY, what: `the comparative "${comp}" of "${adj}"`, fix: `Rewrite the sentence without a comparison, or explain "${comp}" in the \`glossary\` of a read_passage.` });
     if (/^most\s/.test(sup)) mostAdj.add(adj);
     else if (sup && !bankWords.has(sup) && !ALWAYS_ALLOWED.has(sup) && !out.has(sup)) out.set(sup, { structure: "superlative", day: SUPERLATIVE_DAY, what: `the superlative "${sup}" of "${adj}" (superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "${sup}" in the \`glossary\` of a read_passage.` });
   }
