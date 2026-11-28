@@ -6,7 +6,7 @@ import type { RuleContext } from "./context";
 
 export const CARD_PAIR_MISMATCH_RULE = "card-pair-mismatch";
 const PAIR = /([A-Za-z][A-Za-z'’,.?! \-]*?)\s*✗\s*→\s*([A-Za-z][A-Za-z'’,.?! \-]*?)\s*✓/g;
-const words = (s: string) => s.toLowerCase().match(/[a-z']+/g) ?? [];
+const words = (s: string): string[] => s.toLowerCase().match(/[a-z']+/g) ?? [];
 
 export function checkCardPairMismatch(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
