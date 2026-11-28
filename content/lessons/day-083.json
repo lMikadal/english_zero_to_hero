@@ -56,8 +56,8 @@
           "instruction": {
             "th": "ฟังแล้วพูดตาม read (อดีต) ออกเสียง /red/ และ sang ลงท้าย /ŋ/"
           },
-          "text": "I read a book and Nan sang.",
-          "ipa": "/aɪ red ə bʊk ænd næn sæŋ/"
+          "text": "Yesterday I read a book and Nan sang.",
+          "ipa": "/ˈjestərdeɪ aɪ red ə bʊk ænd næn sæŋ/"
         }
       ]
     },
@@ -74,7 +74,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าลีโอว่ายน้ำที่ไหน"
           },
-          "audioText": "Last March the family went to an island by boat. A man at the hotel said, Welcome! The hotel had a pool and a wonderful view of the sea. Leo took a towel and swam in the pool. Dan met a tourist. Rose wrote a postcard and bought a gift.",
+          "audioText": "Last March the family went to an island by boat. A man at the hotel said, \"Welcome!\" The hotel had a pool and a wonderful view of the sea. Leo took a towel and swam in the pool. Dan met a tourist. Rose wrote a postcard and bought a gift.",
           "question": {
             "en": "Where did Leo swim?",
             "th": "ลีโอว่ายน้ำที่ไหน"
@@ -303,7 +303,9 @@
           "th": "เมื่อเดือนมีนาคมที่แล้วเราไปเกาะ",
           "accept": [
             "We went to an island last March",
-            "Last March we went to an island"
+            "Last March we went to an island",
+            "We went to the island last March",
+            "Last March we went to the island"
           ]
         },
         {
@@ -321,30 +323,16 @@
           ]
         },
         {
-          "id": "d083-vocab-02",
-          "type": "vocab_match",
+          "id": "d083-write-05",
+          "type": "fill_blank",
           "instruction": {
-            "th": "จับคู่คำกับความหมายภาษาไทย"
+            "th": "เติมคำ (จ่าย; ยืน; พบ) ใช้รูปอดีตไม่ปกติ"
           },
-          "pairs": [
-            {
-              "vocabId": "v-welcome"
-            },
-            {
-              "vocabId": "v-traffic"
-            },
-            {
-              "vocabId": "v-bridge"
-            },
-            {
-              "vocabId": "v-driver"
-            },
-            {
-              "vocabId": "v-windy"
-            },
-            {
-              "vocabId": "v-dark"
-            }
+          "text": "Dan ___ the bill. We ___ on the bridge. Rose ___ Nan at the station.",
+          "answer": [
+            "paid",
+            "stood",
+            "met"
           ]
         }
       ]

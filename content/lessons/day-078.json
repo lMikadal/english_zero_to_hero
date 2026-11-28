@@ -44,7 +44,7 @@
           },
           "phoneme": "or",
           "ipa": "/ɔː/",
-          "tipTh": "saw และ bought มีเสียง /ɔː/ ริมฝีปากห่อกลมและกรามลดลง เสียงยาว คล้าย 'ออ' ที่ลากยาว ไม่ใช่ 'ซอว์' สั้น ๆ หรือ 'บอท' คนไทยมักลืมว่า bought ไม่มีเสียง g เสียง /ɔː/ แบบเดียวกันอยู่ในคำเหล่านี้",
+          "tipTh": "saw และ bought มีเสียง /ɔː/ ริมฝีปากห่อกลมและกรามลดลง เสียงยาว คล้าย 'ออ' ที่ลากยาว ไม่ใช่ 'ซอว์' หรือ 'บ็อท' สั้น ๆ คนไทยมักลืมว่า bought ไม่มีเสียง g เสียง /ɔː/ แบบเดียวกันอยู่ในคำเหล่านี้",
           "examples": [
             "saw",
             "bought",
@@ -92,7 +92,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "อดีตไม่ปกติ: went, had, saw ...",
-          "bodyTh": "กริยาบางตัวไม่เติม -ed แต่เปลี่ยนรูปในอดีต ต้องจำแต่ละตัว (ใช้เหมือนกันทุกประธาน): go → went, have → had, see → saw, come → came, eat → ate, drink → drank, take → took, buy → bought\\nผิดบ่อย: Yesterday I goed ✗ → Yesterday I went ✓ และ We eated rice ✗ → We ate rice ✓",
+          "bodyTh": "กริยาบางตัวไม่เติม -ed แต่เปลี่ยนรูปในอดีต ต้องจำแต่ละตัว (ใช้เหมือนกันทุกประธาน): go → went, have → had, see → saw, come → came, eat → ate, drink → drank, take → took, buy → bought\nผิดบ่อย: Yesterday I goed ✗ → Yesterday I went ✓ และ We eated rice ✗ → We ate rice ✓",
           "examples": [
             {
               "en": "We went to the market last Saturday.",
@@ -143,7 +143,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าโรสซื้ออะไร"
           },
-          "audioText": "Last Saturday we went to the market. Rose bought a bag and a shirt. In the evening we went to the cinema and Leo saw a wonderful film. Then we came home and ate rice and chicken. Dan drank tea.",
+          "audioText": "Last Saturday we went to the market. Rose bought a bag and a shirt. In the evening we went to the cinema and Leo saw a wonderful film. Then we came home and ate rice and chicken. Rose drank tea.",
           "question": {
             "en": "What did Rose buy?",
             "th": "โรสซื้ออะไร"
@@ -253,7 +253,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Last Saturday Rose went to the market. She bought a bag and a shirt. The weather was terrible in the afternoon. In the evening the family went to the cinema. They saw a wonderful film. Then they came home and ate rice and chicken. Dan drank tea. A tourist took a photo of the market.",
+          "text": "Last Saturday Rose went to the market. She bought a bag and a shirt. The weather was terrible in the afternoon. In the evening the family went to the cinema. They saw a wonderful film. Then they came home and ate rice and chicken. Rose drank tea. A tourist took a photo of the market.",
           "questions": [
             {
               "question": {
@@ -321,12 +321,12 @@
           "id": "d078-write-02",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมคำ (ซื้อ; กิน) ใช้รูปอดีตไม่ปกติ"
+            "th": "เติมคำ (ซื้อ; กลับมา) ใช้รูปอดีตไม่ปกติ"
           },
-          "text": "Rose ___ a bag. We ___ rice.",
+          "text": "Rose ___ a bag. The family ___ home at six.",
           "answer": [
             "bought",
-            "ate"
+            "came"
           ]
         },
         {

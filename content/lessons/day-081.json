@@ -44,7 +44,7 @@
           },
           "phoneme": "ou",
           "ipa": "/oʊ/",
-          "tipTh": "drove และ rode มีเสียง /oʊ/ เริ่มจาก 'โอ' แล้วเลื่อนริมฝีปากไปเป็น 'อู' เล็กน้อย (โอว) ไม่ใช่ 'โดรฟ' สั้น ๆ และท้ายคำต้องออกเสียง v หรือ d ให้ครบ เสียง /oʊ/ แบบเดียวกันอยู่ในคำเหล่านี้",
+          "tipTh": "drove และ rode มีเสียง /oʊ/ เริ่มจาก 'โอ' แล้วเลื่อนริมฝีปากไปเป็น 'อู' เล็กน้อย (โอว อังกฤษออก /əʊ/) ไม่ใช่ 'โดรฟ' สั้น ๆ และท้ายคำต้องออกเสียง v หรือ d ให้ครบ เสียง /oʊ/ แบบเดียวกันอยู่ในคำเหล่านี้",
           "examples": [
             "drove",
             "rode",
@@ -200,7 +200,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "On Friday morning the traffic in Bangkok was terrible. Dan drove to the hospital and Rose took the bus. She sat near the driver and read a magazine. Leo rode his bike on the bridge. In the evening the family slept early.",
+          "text": "On Friday morning the traffic in Bangkok was terrible. Dan drove to the hospital and Rose took the bus. She sat near the driver and read a magazine. Leo rode his bike to the bridge and stood near the river. In the evening the family went to bed early.",
           "questions": [
             {
               "question": {

@@ -73,7 +73,7 @@
           "choices": [
             "In Mali's small room",
             "At a hotel",
-            "On the train"
+            "In the garden"
           ],
           "answer": 0
         },
@@ -157,7 +157,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Nan wrote a postcard to Mali: \"Hello Mali! Last weekend I went to Chiang Mai by train. I stayed at a small hotel. The room had a wonderful view. In the evening I met you. You made soup and we ate and drank tea. It was a great weekend. Nan\"",
+          "text": "Nan wrote a postcard to Rose: \"Hello Rose! Last weekend I went to Chiang Mai by train. I stayed at a small hotel. The room had a wonderful view. In the evening I met Mali. She made soup and we ate and drank tea. It was a great weekend. Nan\"",
           "questions": [
             {
               "question": {

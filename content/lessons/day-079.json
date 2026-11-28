@@ -70,8 +70,8 @@
           "instruction": {
             "th": "ฟังแล้วพูดตาม read (อดีต) ออกเสียง /red/ เหมือน bed"
           },
-          "text": "I read a book and went to bed.",
-          "ipa": "/aɪ red ə bʊk ænd went tə bed/",
+          "text": "Yesterday I read a book and went to bed.",
+          "ipa": "/ˈjestərdeɪ aɪ red ə bʊk ænd went tə bed/",
           "phonemes": [
             "eh"
           ]
@@ -92,7 +92,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "อดีตไม่ปกติชุดที่สอง และ did + กริยาเดิม",
-          "bodyTh": "make → made, give → gave, write → wrote, meet → met, run → ran, swim → swam, say → said, pay → paid อ่าน read อดีตสะกดเหมือนเดิมแต่ออกเสียง /red/\\nถามและปฏิเสธด้วย did / didn't + กริยาเดิมเสมอ: Did you go? I didn't make it.\\nผิดบ่อย: Did you went? ✗ → Did you go? ✓ และ I didn't made a cake ✗ → I didn't make a cake ✓",
+          "bodyTh": "make → made, give → gave, write → wrote, meet → met, run → ran, swim → swam, say → said, pay → paid อ่าน read อดีตสะกดเหมือนเดิมแต่ออกเสียง /red/\nถามและปฏิเสธด้วย did / didn't + กริยาเดิมเสมอ: Did you go? I didn't make it.\nผิดบ่อย: Did you went? ✗ → Did you go? ✓ และ I didn't made a cake ✗ → I didn't make a cake ✓",
           "examples": [
             {
               "en": "Rose made a cake.",
@@ -179,13 +179,13 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าลีโอเขียนอะไร"
           },
-          "audioText": "Dan: Did you make a card, Leo? Leo: No, I didn't. I wrote a postcard. Dan: Did you give the gift to Rose? Leo: Yes, I did. I gave Rose a gift.",
+          "audioText": "Dan: Did you write a letter, Leo? Leo: No, I didn't. I wrote a postcard. Dan: Did you give the gift to Rose? Leo: Yes, I did. I gave Rose a gift.",
           "question": {
             "en": "What did Leo write?",
             "th": "ลีโอเขียนอะไร"
           },
           "choices": [
-            "A card",
+            "A letter",
             "A postcard",
             "A book"
           ],
@@ -321,12 +321,13 @@
           "id": "d079-write-02",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมคำ (เขียน; ว่ายน้ำ) ใช้รูปอดีตไม่ปกติ"
+            "th": "เติมคำ (วิ่ง; ว่ายน้ำ; เขียน) ใช้รูปอดีตไม่ปกติ"
           },
-          "text": "Rose ___ a postcard. Leo ___ in the pool.",
+          "text": "Leo ___ on the beach and ___ in the pool. Rose ___ a postcard.",
           "answer": [
-            "wrote",
-            "swam"
+            "ran",
+            "swam",
+            "wrote"
           ]
         },
         {

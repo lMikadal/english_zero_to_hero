@@ -78,7 +78,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าแนนเดินทางอย่างไร"
           },
-          "audioText": "Last weekend Nan went to Chiang Mai by train. She stayed at a small hotel. The man at the hotel said, Welcome! The room had a wonderful view of the mountain. Nan took a towel and went to the pool.",
+          "audioText": "Last weekend Nan went to Chiang Mai by train. She stayed at a small hotel. The man at the hotel said, \"Welcome!\" The room had a wonderful view of the mountain. Nan took a towel and went to the pool.",
           "question": {
             "en": "How did Nan travel?",
             "th": "แนนเดินทางอย่างไร"
@@ -152,7 +152,7 @@
           "lines": [
             "Last weekend Nan went to Chiang Mai.",
             "She came by train.",
-            "The man said, Welcome!",
+            "The man said, \"Welcome!\"",
             "The room had a wonderful view.",
             "Nan took a towel and went to the pool.",
             "She met Mali in the evening.",
@@ -256,12 +256,12 @@
           "id": "d080-write-02",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมคำ (ผ้าเช็ดตัว; ยินดีต้อนรับ)"
+            "th": "เติมคำ (ให้; พูด) ใช้รูปอดีตไม่ปกติ"
           },
-          "text": "The hotel gave Nan a ___. The man said, ___!",
+          "text": "The hotel ___ Nan a towel. The man ___, \"Welcome!\"",
           "answer": [
-            "towel",
-            "Welcome"
+            "gave",
+            "said"
           ]
         },
         {
@@ -296,8 +296,12 @@
           },
           "th": "เมื่อคืนแนนกินข้าวกับมาลี",
           "accept": [
+            "Nan had dinner with Mali last night",
+            "Last night Nan had dinner with Mali",
             "Nan ate dinner with Mali last night",
-            "Last night Nan ate dinner with Mali"
+            "Last night Nan ate dinner with Mali",
+            "Nan ate rice with Mali last night",
+            "Last night Nan ate rice with Mali"
           ]
         }
       ]

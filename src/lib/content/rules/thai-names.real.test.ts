@@ -20,7 +20,7 @@ function* thaiStrings(o: unknown, key = ""): Generator<string> {
 const checked = Object.fromEntries(Object.entries(THAI_NAMES).filter(([n]) => !THAI_NAME_IS_A_WORD.includes(n)));
 
 describe("thai-names on the real lessons", () => {
-  it("finds a spoiled spelling (measured recall 894/1422 = 0.629: an extra ว, a doubled last letter or an extra ค) wherever the exact spelling stands before/after a particle", () => {
+  it("finds a spoiled spelling (measured on 84 lessons: 894 of 1422 spoiled spellings found = 0.629; the same corpus with the lists before week 12 gave 774/1422 = 0.544: an extra ว, a doubled last letter or an extra ค) wherever the exact spelling stands before/after a particle", () => {
     let total = 0, found = 0;
     for (const { lesson } of lessons) {
       for (const text of thaiStrings(lesson)) {
@@ -35,6 +35,7 @@ describe("thai-names on the real lessons", () => {
     }
     expect(total).toBeGreaterThan(20);
     console.info(`thai-names recall on spoiled real spellings: ${found}/${total} = ${(found / total).toFixed(3)}`);
-    expect(found / total).toBeGreaterThan(0.55); // the misses: next to a particle that is not in BEFORE/AFTER
+    expect(total).toBeGreaterThan(1400); // the corpus is every real name occurrence, spoiled three ways: it must not shrink silently
+    expect(found / total).toBeGreaterThanOrEqual(0.6); // the misses: next to a particle that is not in BEFORE/AFTER
   });
 });
