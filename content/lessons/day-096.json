@@ -1,0 +1,357 @@
+{
+  "day": 96,
+  "phase": 2,
+  "week": 14,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Where to live: city, village, apartment",
+    "th": "จะอยู่ที่ไหน: เมือง หมู่บ้าน อพาร์ตเมนต์"
+  },
+  "objectives": [
+    {
+      "en": "Compare the city and the countryside: noisier, quieter, more crowded",
+      "th": "เปรียบเทียบเมืองกับชนบทได้: noisier, quieter, more crowded"
+    },
+    {
+      "en": "Talk about an apartment: lift, stairs, balcony, rent",
+      "th": "พูดเรื่องอพาร์ตเมนต์ได้: lift, stairs, balcony, rent"
+    },
+    {
+      "en": "Put the stress right in apartment, balcony and countryside",
+      "th": "เน้นพยางค์ใน apartment, balcony และ countryside ให้ถูก"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-apartment",
+    "v-neighbourhood",
+    "v-noisy",
+    "v-crowded",
+    "v-countryside",
+    "v-farm",
+    "v-rent",
+    "v-stairs",
+    "v-lift",
+    "v-balcony"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress: apartment, balcony, countryside",
+        "th": "การเน้นพยางค์: apartment, balcony, countryside"
+      },
+      "exercises": [
+        {
+          "id": "d096-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "apartment เน้นพยางค์ที่สอง (aPARTment) ส่วน balcony, countryside และ neighbourhood เน้นพยางค์แรก (BALcony, COUNTryside, NEIGHbourhood) พยางค์ที่ไม่เน้นสั้นและเบา คนไทยมักเน้นทุกพยางค์เท่ากัน",
+          "examples": [
+            "apartment",
+            "neighbourhood",
+            "countryside",
+            "balcony"
+          ]
+        },
+        {
+          "id": "d096-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม apartment เน้นพยางค์ที่สอง และ balcony เน้นพยางค์แรก"
+          },
+          "text": "Nan has an apartment with a balcony.",
+          "ipa": "/næn hæz ən əˈpɑːrtmənt wɪð ə ˈbælkəni/",
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "d096-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม countryside เน้นพยางค์แรก"
+          },
+          "text": "The countryside is quieter than the city.",
+          "ipa": "/ðə ˈkʌntrisaɪd ɪz ˈkwaɪətər ðæn ðə ˈsɪti/",
+          "phonemes": [
+            "stress"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: city or countryside?",
+        "th": "ฟัง: เมืองหรือชนบท"
+      },
+      "exercises": [
+        {
+          "id": "d096-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอพาร์ตเมนต์ของแนนมีอะไร"
+          },
+          "audioText": "Nan has an apartment in Bangkok. The neighbourhood is noisy and crowded. The apartment has a lift and a balcony. Nan's rent is high. The city is noisier than the countryside.",
+          "question": {
+            "en": "What does Nan's apartment have?",
+            "th": "อพาร์ตเมนต์ของแนนมีอะไร"
+          },
+          "choices": [
+            "A lift and a balcony",
+            "A garden and a farm",
+            "A pool and stairs"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d096-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-apartment"
+            },
+            {
+              "vocabId": "v-neighbourhood"
+            },
+            {
+              "vocabId": "v-noisy"
+            },
+            {
+              "vocabId": "v-crowded"
+            },
+            {
+              "vocabId": "v-countryside"
+            }
+          ]
+        },
+        {
+          "id": "d096-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าฟาร์มอยู่ที่ไหน"
+          },
+          "audioText": "I am Mali. I live in Chiang Mai. Chiang Mai is quieter than Bangkok. The countryside near Chiang Mai is quieter than the city. A small farm is near the river. The rent is cheaper than in Bangkok.",
+          "question": {
+            "en": "Where is the farm?",
+            "th": "ฟาร์มอยู่ที่ไหน"
+          },
+          "choices": [
+            "Near the river",
+            "Near the lift",
+            "On the balcony"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d096-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-farm"
+            },
+            {
+              "vocabId": "v-rent"
+            },
+            {
+              "vocabId": "v-stairs"
+            },
+            {
+              "vocabId": "v-lift"
+            },
+            {
+              "vocabId": "v-balcony"
+            }
+          ]
+        },
+        {
+          "id": "d096-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The apartment has a lift and a balcony. The stairs are long."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: compare places",
+        "th": "พูด: เปรียบเทียบสถานที่"
+      },
+      "exercises": [
+        {
+          "id": "d096-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Nan has an apartment.",
+            "The apartment has a lift and a balcony.",
+            "The neighbourhood is noisy and crowded.",
+            "The lift is faster than the stairs.",
+            "The rent in the city is higher than in the village.",
+            "The countryside is quieter than the city.",
+            "The farm is near the river.",
+            "We visited a farm."
+          ]
+        },
+        {
+          "id": "d096-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบว่าเมืองเสียงดังกว่าชนบทไหม ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Is the city noisier than the countryside?",
+          "sampleAnswer": "Yes, the city is noisier than the countryside.",
+          "keywords": [
+            "noisier"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's apartment",
+        "th": "อ่าน: อพาร์ตเมนต์ของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d096-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan lives in an apartment in Bangkok. The neighbourhood is noisy and the market is crowded. The lift is faster than the stairs. Nan likes the balcony. Last weekend Nan went to the countryside near Chiang Mai. It was quieter than her neighbourhood. She saw a farm and she enjoyed the sunshine.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where does Nan live?",
+                "th": "แนนอยู่ที่ไหน"
+              },
+              "choices": [
+                "In an apartment in Bangkok",
+                "In a village",
+                "On a farm"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is faster than the stairs?",
+                "th": "อะไรเร็วกว่าบันได"
+              },
+              "choices": [
+                "The balcony",
+                "The farm",
+                "The lift"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "What was quieter than Nan's neighbourhood?",
+                "th": "อะไรเงียบกว่าย่านของแนน"
+              },
+              "choices": [
+                "The countryside",
+                "The market",
+                "The lift"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: places to live",
+        "th": "เขียน: ที่อยู่"
+      },
+      "exercises": [
+        {
+          "id": "d096-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "The",
+            "lift",
+            "faster",
+            "than",
+            "the",
+            "stairs"
+          ],
+          "answer": "The lift is faster than the stairs",
+          "statementOnly": true
+        },
+        {
+          "id": "d096-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ระเบียง; ชนบท)"
+          },
+          "text": "The apartment has a lift and a ___. The ___ is quiet.",
+          "answer": [
+            "balcony",
+            "countryside"
+          ]
+        },
+        {
+          "id": "d096-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมืองเสียงดังกว่าหมู่บ้าน",
+          "accept": [
+            "The city is noisier than the village"
+          ]
+        },
+        {
+          "id": "d096-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ค่าเช่าในเมืองสูงกว่าในหมู่บ้าน",
+          "accept": [
+            "The rent in the city is higher than in the village",
+            "The rent is higher in the city than in the village"
+          ]
+        },
+        {
+          "id": "d096-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สุดสัปดาห์ที่แล้วแนนไปเที่ยวชนบท",
+          "accept": [
+            "Nan went to the countryside last weekend",
+            "Last weekend Nan went to the countryside"
+          ]
+        }
+      ]
+    }
+  ]
+}
