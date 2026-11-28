@@ -1,0 +1,218 @@
+{
+  "day": 91,
+  "phase": 2,
+  "week": 13,
+  "type": "challenge",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 13 challenge: can, could and a message",
+    "th": "ภารกิจสัปดาห์ที่ 13: can, could และข้อความ"
+  },
+  "objectives": [
+    {
+      "en": "Ask politely and say what you can and can't do",
+      "th": "ขออย่างสุภาพและบอกสิ่งที่ทำได้และทำไม่ได้"
+    },
+    {
+      "en": "Understand a restaurant talk, a short talk about skills and a message",
+      "th": "เข้าใจบทสนทนาในร้านอาหาร เรื่องความสามารถ และข้อความสั้น ๆ ได้"
+    },
+    {
+      "en": "Write about what you can and can't do",
+      "th": "เขียนเกี่ยวกับสิ่งที่คุณทำได้และทำไม่ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d091-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม"
+          },
+          "text": "Could I have the bill, please?",
+          "ipa": "/kʊd aɪ hæv ðə bɪl pliːz/"
+        },
+        {
+          "id": "d091-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม can't เต็มเสียง มีเสียง t ท้ายคำ"
+          },
+          "text": "My head hurts. I can't eat.",
+          "ipa": "/maɪ hed hɜːrts aɪ kænt iːt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen to a restaurant and a talk",
+        "th": "ฟังร้านอาหารและบทสนทนา"
+      },
+      "exercises": [
+        {
+          "id": "d091-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสสั่งอะไร"
+          },
+          "audioText": "Waiter: Welcome! Rose: Could I have the menu, please? Waiter: Sure! Rose: Can I have pasta and fresh juice? Waiter: Yes, you can. Rose: Sorry, can you say it again? Waiter: Sure.",
+          "question": {
+            "en": "What does Rose order?",
+            "th": "โรสสั่งอะไร"
+          },
+          "choices": [
+            "Pasta",
+            "A burger",
+            "Noodles"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d091-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอทำอาหารได้ไหม"
+          },
+          "audioText": "Dan: Leo, can you swim? Leo: Yes, I can. Dan: Can you cook? Leo: No, I can't. It is difficult. Dan: Rose can cook well. She can also teach.",
+          "question": {
+            "en": "Can Leo cook?",
+            "th": "ลีโอทำอาหารได้ไหม"
+          },
+          "choices": [
+            "Yes, he can",
+            "No, he can't"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d091-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Could you help me, please? I can't open the door."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Shadow and speak",
+        "th": "พูดตามและพูดเอง"
+      },
+      "exercises": [
+        {
+          "id": "d091-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Could I have the bill, please?",
+            "Can I pay cash?",
+            "I can't swim well.",
+            "Leo can run and jump.",
+            "My head hurts. I can't eat.",
+            "Rest and take the medicine.",
+            "Sorry, I can't.",
+            "Sure!"
+          ]
+        },
+        {
+          "id": "d091-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบว่าคุณทำอาหารได้ไหมและว่ายน้ำได้ไหม ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Can you cook? Can you swim?",
+          "sampleAnswer": "Yes, I can cook. No, I can't swim well.",
+          "keywords": [
+            "can"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read a message",
+        "th": "อ่านข้อความ"
+      },
+      "exercises": [
+        {
+          "id": "d091-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Rose wrote a message to Dan: \"Hello Dan! Leo was ill yesterday. His stomach hurt. He rested at home and took the medicine. He is better today. I am busy today. I can't go to the market. Can you buy some fruit, please? Rose\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who wrote the note?",
+                "th": "ใครเขียนโน้ต"
+              },
+              "choices": [
+                "Dan",
+                "Rose",
+                "Leo"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What can Dan buy?",
+                "th": "แดนซื้ออะไรได้"
+              },
+              "choices": [
+                "Medicine",
+                "Noodles",
+                "Fruit"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "Is Leo better today?",
+                "th": "วันนี้ลีโอดีขึ้นไหม"
+              },
+              "choices": [
+                "Yes, he is",
+                "No, he is not"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write about what you can do",
+        "th": "เขียนสิ่งที่ทำได้"
+      },
+      "exercises": [
+        {
+          "id": "d091-write-01",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5–6 ประโยค คุณทำอะไรได้และทำอะไรไม่ได้ เช่น ทำอาหาร ว่ายน้ำ พูดภาษา ใช้ can และ can't ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write 5–6 sentences. What can you do? What can't you do? Can you cook, swim or speak a language?",
+          "minWords": 25
+        }
+      ]
+    }
+  ]
+}
