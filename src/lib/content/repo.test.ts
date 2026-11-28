@@ -145,9 +145,12 @@ describe("getCheckpoint", () => {
     sections: [{ skill: "listening", title: bi, weight: 100, reviewDays: [1],
       exercises: [{ id: "c030-listen-01", type: "dictation", instruction: { th: "ก" }, audioText: "Hello." }] }],
   };
-  it("returns null when there is no file, even when the folder is missing (checkpoint 60 does not exist yet)", () => {
+  it("returns null when there is no file, even when the folder is missing", () => {
     expect(getCheckpoint(30, mk())).toBeNull();
-    expect(getCheckpoint(60)).toBeNull(); // the real content/ has checkpoint-030 only (the first monthly checkpoint, PR 7)
+    // the real content/: the first checkpoint day that has no file yet (found here, so a new checkpoint file does not break this test)
+    const written = new Set(fs.readdirSync(path.join(realRoot, "checkpoints")));
+    const missing = [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360].find((d) => !written.has(`checkpoint-${String(d).padStart(3, "0")}.json`));
+    if (missing !== undefined) expect(getCheckpoint(missing)).toBeNull();
   });
   it("returns null for days that are not checkpoint days", () => {
     expect(getCheckpoint(0)).toBeNull();
