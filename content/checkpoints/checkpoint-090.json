@@ -700,6 +700,246 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        69,
+        76,
+        83,
+        90
+      ],
+      "exercises": [
+        {
+          "id": "c090-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "is",
+            "What",
+            "your",
+            "sister",
+            "doing",
+            "now"
+          ],
+          "answer": "What is your sister doing now"
+        },
+        {
+          "id": "c090-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "did",
+            "Where",
+            "you",
+            "go",
+            "last",
+            "weekend"
+          ],
+          "answer": "Where did you go last weekend",
+          "accept": [
+            "Last weekend where did you go"
+          ]
+        },
+        {
+          "id": "c090-write-03",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม was หรือ were"
+          },
+          "text": "Yesterday I ___ ill. My parents ___ at work. It ___ not a good day.",
+          "answer": [
+            "was",
+            "were",
+            "was"
+          ]
+        },
+        {
+          "id": "c090-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในวงเล็บเป็นรูปอดีต"
+          },
+          "text": "Last night we ___ (go) to a restaurant. I ___ (eat) pasta. My brother ___ (order) a burger.",
+          "answer": [
+            "went",
+            "ate",
+            "ordered"
+          ]
+        },
+        {
+          "id": "c090-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในวงเล็บเป็นรูป -ing (สิ่งที่กำลังทำอยู่ตอนนี้)"
+          },
+          "text": "Look! Leo is ___ (swim) in the pool. Rose is ___ (write) a postcard. They are ___ (have) a good time.",
+          "answer": [
+            "swimming",
+            "writing",
+            "having"
+          ]
+        },
+        {
+          "id": "c090-write-06",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อคืนเรากินข้าวเย็นที่ร้านอาหาร",
+          "accept": [
+            "We had dinner at a restaurant last night",
+            "Last night we had dinner at a restaurant",
+            "We had dinner at a restaurant yesterday evening",
+            "Yesterday evening we had dinner at a restaurant",
+            "We had dinner at the restaurant last night",
+            "Last night we had dinner at the restaurant",
+            "We had dinner at the restaurant yesterday evening",
+            "Yesterday evening we had dinner at the restaurant",
+            "We had dinner in a restaurant last night",
+            "Last night we had dinner in a restaurant",
+            "We had dinner in a restaurant yesterday evening",
+            "Yesterday evening we had dinner in a restaurant",
+            "We had dinner in the restaurant last night",
+            "Last night we had dinner in the restaurant",
+            "We had dinner in the restaurant yesterday evening",
+            "Yesterday evening we had dinner in the restaurant",
+            "We ate dinner at a restaurant last night",
+            "Last night we ate dinner at a restaurant",
+            "We ate dinner at a restaurant yesterday evening",
+            "Yesterday evening we ate dinner at a restaurant",
+            "We ate dinner at the restaurant last night",
+            "Last night we ate dinner at the restaurant",
+            "We ate dinner at the restaurant yesterday evening",
+            "Yesterday evening we ate dinner at the restaurant",
+            "We ate dinner in a restaurant last night",
+            "Last night we ate dinner in a restaurant",
+            "We ate dinner in a restaurant yesterday evening",
+            "Yesterday evening we ate dinner in a restaurant",
+            "We ate dinner in the restaurant last night",
+            "Last night we ate dinner in the restaurant",
+            "We ate dinner in the restaurant yesterday evening",
+            "Yesterday evening we ate dinner in the restaurant"
+          ]
+        },
+        {
+          "id": "c090-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานฉันไม่ได้ดูทีวี ฉันอ่านหนังสือ",
+          "accept": [
+            "I didn't watch TV yesterday. I read a book",
+            "I didn't watch TV yesterday. I read books",
+            "I didn't watch TV yesterday and I read a book",
+            "I didn't watch TV yesterday and I read books",
+            "I didn't watch TV yesterday but I read a book",
+            "I didn't watch TV yesterday but I read books",
+            "Yesterday I didn't watch TV. I read a book",
+            "Yesterday I didn't watch TV. I read books",
+            "Yesterday I didn't watch TV and I read a book",
+            "Yesterday I didn't watch TV and I read books",
+            "Yesterday I didn't watch TV but I read a book",
+            "Yesterday I didn't watch TV but I read books",
+            "I didn't watch television yesterday. I read a book",
+            "I didn't watch television yesterday. I read books",
+            "I didn't watch television yesterday and I read a book",
+            "I didn't watch television yesterday and I read books",
+            "I didn't watch television yesterday but I read a book",
+            "I didn't watch television yesterday but I read books",
+            "Yesterday I didn't watch television. I read a book",
+            "Yesterday I didn't watch television. I read books",
+            "Yesterday I didn't watch television and I read a book",
+            "Yesterday I didn't watch television and I read books",
+            "Yesterday I didn't watch television but I read a book",
+            "Yesterday I didn't watch television but I read books"
+          ]
+        },
+        {
+          "id": "c090-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ช่วยเปิดหน้าต่างให้หน่อยได้ไหมคะ",
+          "accept": [
+            "Could you open the window, please",
+            "Could you open the window",
+            "Could you please open the window",
+            "Please could you open the window",
+            "Can you open the window, please",
+            "Can you open the window",
+            "Can you please open the window",
+            "Please can you open the window",
+            "Would you open the window, please",
+            "Would you open the window",
+            "Would you please open the window",
+            "Please would you open the window",
+            "Will you open the window, please",
+            "Will you open the window",
+            "Will you please open the window",
+            "Please will you open the window"
+          ]
+        },
+        {
+          "id": "c090-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-expensive"
+            },
+            {
+              "vocabId": "v-customer"
+            },
+            {
+              "vocabId": "v-opposite"
+            },
+            {
+              "vocabId": "v-between"
+            },
+            {
+              "vocabId": "v-delicious"
+            }
+          ]
+        },
+        {
+          "id": "c090-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-headache"
+            },
+            {
+              "vocabId": "v-medicine"
+            },
+            {
+              "vocabId": "v-neighbour"
+            },
+            {
+              "vocabId": "v-mountain"
+            },
+            {
+              "vocabId": "v-yesterday"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
