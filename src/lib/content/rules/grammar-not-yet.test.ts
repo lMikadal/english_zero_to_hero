@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -392,5 +392,45 @@ describe("can (week 13): ability on day 85, requests (Can I / Can we / Can you .
     for (const w of ["got", "woke", "drew", "sold", "taught", "spoke"]) expect(IRREGULAR_PAST_DAYS[w], w).toBe(89);
     const tr = { id: exId(5, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["Spell your name", "Can you spell your name", "Could you spell your name, please"] } as Exercise;
     expect(check(on(5, tr), bank)).toEqual([]);
+  });
+});
+
+describe("comparatives (week 14): -er and than on day 92, more + adjective and better / worse on day 93, superlatives not yet (day 99)", () => {
+  const adj = (word: string, comparative: string, superlative: string) => vocabItem({ id: `v-${word}`, word, pos: "adjective", forms: { comparative, superlative } });
+  const bank = [...BANK, adj("big", "bigger", "biggest"), adj("easy", "easier", "easiest"), adj("expensive", "more expensive", "most expensive"), adj("good", "better", "best"), adj("cheap", "cheaper", "cheapest")];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  it("registers the structures and the days", () => {
+    expect([COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY]).toEqual([92, 93, 99]);
+    expect(GRAMMAR_STRUCTURES.comparative).toMatchObject({ day: 92 });
+    expect(GRAMMAR_STRUCTURES["comparative-more"]).toMatchObject({ day: 93 });
+    expect(GRAMMAR_STRUCTURES.superlative).toMatchObject({ day: 99 });
+  });
+  it("the listed -er comparative and than are gated at day 92", () => {
+    for (const t of ["The dog is bigger.", "This bag is cheaper than that bag.", "It is easier.", "Leo is taller than me."]) {
+      const out = at(91, t.replace("taller", "bigger"));
+      expect(out.length, t).toBeGreaterThan(0);
+      expect(out[0].message).toContain("day 92");
+      expect(at(92, t.replace("taller", "bigger")), t).toEqual([]);
+    }
+  });
+  it("more + a bank adjective is gated at day 93 (and better than / worse)", () => {
+    for (const t of ["This bag is more expensive.", "The red bag is more expensive than the blue bag."]) {
+      expect(at(92, t), t).toHaveLength(1);
+      expect(at(92, t)[0].message).toContain("day 93");
+      expect(at(93, t), t).toEqual([]);
+    }
+    expect(at(92, "This bag is better than that bag.").some((p) => p.message.includes("day 93"))).toBe(true);
+    expect(at(60, "The food is good. I feel better.")).toEqual([]);
+  });
+  it("the superlative (-est, most + adjective, best) is not taught before day 99", () => {
+    for (const t of ["It is the biggest dog.", "This is the cheapest bag.", "It is the most expensive bag.", "He is the best player."]) {
+      expect(at(98, t), t).toHaveLength(1);
+      expect(at(98, t)[0].message).toContain("day 99");
+      expect(at(99, t), t).toEqual([]);
+    }
+  });
+  it("an extra accepted answer may use them, the model answer may not", () => {
+    const tr = { id: exId(80, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["The bag is big", "The bag is bigger than the cup"] } as Exercise;
+    expect(check(on(80, tr), bank)).toEqual([]);
   });
 });
