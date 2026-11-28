@@ -1,11 +1,11 @@
 {
   "afterDay": 60,
-  "cefr": "A1",
+  "cefr": "preA1",
   "title": {
     "en": "Checkpoint 2: days 31–60",
     "th": "แบบทดสอบประจำเดือน ครั้งที่ 2: วันที่ 31–60"
   },
-  "estimatedMinutes": 30,
+  "estimatedMinutes": 32,
   "sections": [
     {
       "skill": "pronunciation",
@@ -482,7 +482,7 @@
           "audioText": "Leo has a football game on Saturday. He gets up at seven o'clock. He leaves home at half past eight. The game starts at nine o'clock and finishes at half past ten.",
           "question": {
             "en": "What time does the game start?",
-            "th": "การแข่งขันเริ่มกี่โมง"
+            "th": "เกมฟุตบอลเริ่มกี่โมง"
           },
           "choices": [
             "At half past eight",
@@ -577,12 +577,15 @@
         },
         {
           "id": "c060-speak-03",
-          "type": "repeat_after_me",
+          "type": "shadowing",
           "instruction": {
-            "th": "ฟังแล้วพูดตาม คำถามแรกตอบ Yes/No เสียงท้ายประโยคขึ้น คำถามที่สองขึ้นต้นด้วย Where เสียงท้ายประโยคลง (ไม่นับคะแนน)"
+            "th": "พูดตามทันทีทีละบรรทัด คำถามที่ตอบ Yes/No เสียงท้ายประโยคขึ้น คำถามที่ขึ้นต้นด้วย Where เสียงท้ายประโยคลง (ไม่นับคะแนน)"
           },
-          "text": "Is the museum near? Where is the station?",
-          "ipa": "/ɪz ðə mjuˈziːəm nɪr wer ɪz ðə ˈsteɪʃn/",
+          "lines": [
+            "Is the museum near?",
+            "Where is the station?",
+            "Is it far from the hotel?"
+          ],
           "phonemes": [
             "intonation"
           ]
@@ -742,7 +745,7 @@
             {
               "question": {
                 "en": "When is Mali's birthday?",
-                "th": "วันเกิดของมาลีอยู่ในช่วงไหน"
+                "th": "วันเกิดของมาลีคือเมื่อไร"
               },
               "choices": [
                 "In April",
@@ -762,6 +765,234 @@
                 "Rainy and wet"
               ],
               "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        41,
+        48,
+        55
+      ],
+      "exercises": [
+        {
+          "id": "c060-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "does",
+            "What",
+            "time",
+            "the",
+            "bank",
+            "open"
+          ],
+          "answer": "What time does the bank open"
+        },
+        {
+          "id": "c060-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "never",
+            "My",
+            "sister",
+            "eats",
+            "meat"
+          ],
+          "answer": "My sister never eats meat"
+        },
+        {
+          "id": "c060-write-03",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "do",
+            "They",
+            "not",
+            "go",
+            "to",
+            "school",
+            "on",
+            "Sunday"
+          ],
+          "answer": "They do not go to school on Sunday",
+          "accept": [
+            "On Sunday they do not go to school"
+          ]
+        },
+        {
+          "id": "c060-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในวงเล็บให้ถูกรูป"
+          },
+          "text": "Dan ___ (have) a car. He ___ (drive) to work. Rose ___ (go) to school by bus.",
+          "answer": [
+            "has",
+            "drives",
+            "goes"
+          ]
+        },
+        {
+          "id": "c060-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม do, does, don't หรือ doesn't"
+          },
+          "text": "___ you like coffee? No, I ___. My father ___ like tea.",
+          "answer": [
+            "Do",
+            "don't",
+            "doesn't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "c060-write-06",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม at, on หรือ in"
+          },
+          "text": "The meeting is ___ Monday ___ nine o'clock. My birthday is ___ June.",
+          "answer": [
+            "on",
+            "at",
+            "in"
+          ]
+        },
+        {
+          "id": "c060-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หนังเริ่มหนึ่งทุ่มครึ่ง",
+          "accept": [
+            "The film starts at half past seven",
+            "The film starts at half past seven in the evening",
+            "In the evening the film starts at half past seven",
+            "The film starts at half past 7",
+            "The film starts at half past 7 in the evening",
+            "In the evening the film starts at half past 7",
+            "The film starts at seven thirty",
+            "The film starts at seven thirty in the evening",
+            "The film starts at seven thirty pm",
+            "The film starts at seven thirty p.m.",
+            "In the evening the film starts at seven thirty",
+            "The film starts at seven-thirty",
+            "The film starts at seven-thirty in the evening",
+            "The film starts at seven-thirty pm",
+            "The film starts at seven-thirty p.m.",
+            "In the evening the film starts at seven-thirty",
+            "The film starts at 7:30",
+            "The film starts at 7:30 in the evening",
+            "The film starts at 7:30 pm",
+            "The film starts at 7:30 p.m.",
+            "In the evening the film starts at 7:30",
+            "The film starts at 7.30",
+            "The film starts at 7.30 in the evening",
+            "The film starts at 7.30 pm",
+            "The film starts at 7.30 p.m.",
+            "In the evening the film starts at 7.30",
+            "The film starts at 19:30",
+            "The film starts at 19.30"
+          ],
+          "strict": true
+        },
+        {
+          "id": "c060-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แม่ของฉันดื่มชาทุกเช้า เธอไม่ดื่มกาแฟ",
+          "accept": [
+            "My mother drinks tea every morning. She does not drink coffee",
+            "My mother drinks tea every morning. She never drinks coffee",
+            "My mother drinks tea every morning and she does not drink coffee",
+            "My mother drinks tea every morning and she never drinks coffee",
+            "My mother drinks tea every morning but she does not drink coffee",
+            "My mother drinks tea every morning but she never drinks coffee",
+            "Every morning my mother drinks tea. She does not drink coffee",
+            "Every morning my mother drinks tea. She never drinks coffee",
+            "Every morning my mother drinks tea and she does not drink coffee",
+            "Every morning my mother drinks tea and she never drinks coffee",
+            "Every morning my mother drinks tea but she does not drink coffee",
+            "Every morning my mother drinks tea but she never drinks coffee",
+            "My mother has tea every morning. She does not drink coffee",
+            "My mother has tea every morning. She never drinks coffee",
+            "My mother has tea every morning and she does not drink coffee",
+            "My mother has tea every morning and she never drinks coffee",
+            "My mother has tea every morning but she does not drink coffee",
+            "My mother has tea every morning but she never drinks coffee",
+            "Every morning my mother has tea. She does not drink coffee",
+            "Every morning my mother has tea. She never drinks coffee",
+            "Every morning my mother has tea and she does not drink coffee",
+            "Every morning my mother has tea and she never drinks coffee",
+            "Every morning my mother has tea but she does not drink coffee",
+            "Every morning my mother has tea but she never drinks coffee"
+          ]
+        },
+        {
+          "id": "c060-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-breakfast"
+            },
+            {
+              "vocabId": "v-vegetable"
+            },
+            {
+              "vocabId": "v-thirsty"
+            },
+            {
+              "vocabId": "v-knife"
+            },
+            {
+              "vocabId": "v-kitchen"
+            }
+          ]
+        },
+        {
+          "id": "c060-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-wednesday"
+            },
+            {
+              "vocabId": "v-autumn"
+            },
+            {
+              "vocabId": "v-cloudy"
+            },
+            {
+              "vocabId": "v-hospital"
+            },
+            {
+              "vocabId": "v-upstairs"
             }
           ]
         }
