@@ -7225,5 +7225,163 @@
     "examples": [{ "en": "Rose was at the market last Saturday.", "th": "โรสอยู่ที่ตลาดเมื่อวันเสาร์ที่แล้ว" }, { "en": "Last night Leo was tired.", "th": "เมื่อคืนลีโอเหนื่อย" }],
     "collocations": ["last week"],
     "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-wonderful",
+    "word": "wonderful",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈwʌndərfl/", "uk": "/ˈwʌndəfl/" },
+    "th": "วิเศษ, น่าอัศจรรย์",
+    "topics": ["feelings"],
+    "examples": [{ "en": "The island was wonderful.", "th": "เกาะนั้นวิเศษมาก" }, { "en": "We saw a wonderful film.", "th": "เราดูหนังที่วิเศษมากเรื่องหนึ่ง" }],
+    "collocations": ["a wonderful day"],
+    "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-terrible",
+    "word": "terrible",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈterəbl/", "uk": "/ˈterəbl/" },
+    "th": "แย่มาก, เลวร้าย",
+    "topics": ["feelings"],
+    "examples": [{ "en": "The weather was terrible.", "th": "อากาศแย่มาก" }, { "en": "The food was terrible.", "th": "อาหารแย่มาก" }],
+    "collocations": ["a terrible day"],
+    "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-tourist",
+    "word": "tourist",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈtʊrɪst/", "uk": "/ˈtʊərɪst/" },
+    "th": "นักท่องเที่ยว",
+    "topics": ["travel_transport"],
+    "examples": [{ "en": "A tourist took a photo.", "th": "นักท่องเที่ยวคนหนึ่งถ่ายรูป" }, { "en": "The tourists came to the island.", "th": "นักท่องเที่ยวมาที่เกาะ" }],
+    "collocations": ["a tourist in Bangkok"]
+  },
+  {
+    "id": "v-pool",
+    "word": "pool",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/puːl/", "uk": "/puːl/" },
+    "th": "สระว่ายน้ำ",
+    "topics": ["hobbies_sport"],
+    "examples": [{ "en": "The hotel has a pool.", "th": "โรงแรมมีสระว่ายน้ำ" }, { "en": "We swam in the pool.", "th": "เราว่ายน้ำในสระ" }],
+    "collocations": ["swim in the pool"]
+  },
+  {
+    "id": "v-postcard",
+    "word": "postcard",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈpoʊstkɑːrd/", "uk": "/ˈpəʊstkɑːd/" },
+    "th": "โปสการ์ด",
+    "topics": ["communication"],
+    "examples": [{ "en": "I wrote a postcard to Mali.", "th": "ฉันเขียนโปสการ์ดถึงมาลี" }, { "en": "The postcard is from Chiang Mai.", "th": "โปสการ์ดใบนี้มาจากเชียงใหม่" }],
+    "collocations": ["write a postcard"]
+  },
+  {
+    "id": "v-gift",
+    "word": "gift",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ɡɪft/", "uk": "/ɡɪft/" },
+    "th": "ของขวัญ",
+    "topics": ["shopping"],
+    "examples": [{ "en": "Rose gave Leo a gift.", "th": "โรสให้ของขวัญลีโอ" }, { "en": "The gift was a book.", "th": "ของขวัญคือหนังสือ" }],
+    "collocations": ["a birthday gift"]
+  },
+  {
+    "id": "v-towel",
+    "word": "towel",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈtaʊəl/", "uk": "/ˈtaʊəl/" },
+    "th": "ผ้าเช็ดตัว",
+    "topics": ["home"],
+    "examples": [{ "en": "The towel is on the bed.", "th": "ผ้าเช็ดตัวอยู่บนเตียง" }, { "en": "I took a towel to the pool.", "th": "ฉันเอาผ้าเช็ดตัวไปที่สระ" }],
+    "collocations": ["a white towel"]
+  },
+  {
+    "id": "v-view",
+    "word": "view",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/vjuː/", "uk": "/vjuː/" },
+    "th": "ทิวทัศน์, วิว",
+    "topics": ["places_city"],
+    "examples": [{ "en": "The view was beautiful.", "th": "วิวสวยมาก" }, { "en": "The room had a view of the sea.", "th": "ห้องนี้มองเห็นทะเล" }],
+    "collocations": ["a view of the sea"]
+  },
+  {
+    "id": "v-welcome",
+    "word": "welcome",
+    "pos": "exclamation",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈwelkəm/", "uk": "/ˈwelkəm/" },
+    "th": "ยินดีต้อนรับ",
+    "topics": ["greetings"],
+    "examples": [{ "en": "Welcome to our hotel!", "th": "ยินดีต้อนรับสู่โรงแรมของเรา" }, { "en": "Welcome home, Leo!", "th": "ยินดีต้อนรับกลับบ้าน ลีโอ" }],
+    "collocations": ["welcome home"]
+  },
+  {
+    "id": "v-traffic",
+    "word": "traffic",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈtræfɪk/", "uk": "/ˈtræfɪk/" },
+    "th": "การจราจร, รถติด",
+    "topics": ["travel_transport"],
+    "examples": [{ "en": "The traffic was terrible.", "th": "รถติดมาก" }, { "en": "The traffic is slow in Bangkok.", "th": "รถติดในกรุงเทพฯ" }],
+    "collocations": ["heavy traffic"]
+  },
+  {
+    "id": "v-bridge",
+    "word": "bridge",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/brɪdʒ/", "uk": "/brɪdʒ/" },
+    "th": "สะพาน",
+    "topics": ["places_city"],
+    "examples": [{ "en": "The bridge was long.", "th": "สะพานยาว" }, { "en": "We stood on the bridge.", "th": "เรายืนบนสะพาน" }],
+    "collocations": ["a long bridge"]
+  },
+  {
+    "id": "v-driver",
+    "word": "driver",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈdraɪvər/", "uk": "/ˈdraɪvə/" },
+    "th": "คนขับรถ",
+    "topics": ["travel_transport"],
+    "examples": [{ "en": "The bus driver stopped.", "th": "คนขับรถบัสหยุดรถ" }, { "en": "The driver was tired.", "th": "คนขับรถเหนื่อย" }],
+    "collocations": ["a bus driver"]
+  },
+  {
+    "id": "v-windy",
+    "word": "windy",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈwɪndi/", "uk": "/ˈwɪndi/" },
+    "th": "ลมแรง",
+    "topics": ["weather_nature"],
+    "examples": [{ "en": "It was windy and cold.", "th": "ลมแรงและหนาว" }, { "en": "It is a windy day.", "th": "วันนี้ลมแรง" }],
+    "collocations": ["a windy day"],
+    "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-dark",
+    "word": "dark",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/dɑːrk/", "uk": "/dɑːk/" },
+    "th": "มืด",
+    "topics": ["weather_nature"],
+    "examples": [{ "en": "The room was dark.", "th": "ห้องมืด" }, { "en": "It was dark at six o'clock.", "th": "ตอนหกโมงมืดแล้ว" }],
+    "collocations": ["a dark room"],
+    "forms": { "comparative": "darker", "superlative": "darkest" }
   }
 ]

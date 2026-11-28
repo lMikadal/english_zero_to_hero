@@ -1,0 +1,371 @@
+{
+  "day": 78,
+  "phase": 2,
+  "week": 12,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Last Saturday: went, had, saw, ate ...",
+    "th": "เสาร์ที่แล้ว: went, had, saw, ate ..."
+  },
+  "objectives": [
+    {
+      "en": "Use eight irregular past forms: went, had, saw, came, ate, drank, took, bought",
+      "th": "ใช้รูปอดีตไม่ปกติแปดตัวได้: went, had, saw, came, ate, drank, took, bought"
+    },
+    {
+      "en": "Tell what you did last weekend with regular and irregular verbs",
+      "th": "เล่าสิ่งที่ทำเมื่อสุดสัปดาห์ที่แล้วด้วยกริยาปกติและไม่ปกติได้"
+    },
+    {
+      "en": "Say the sound /ɔː/ in saw and bought",
+      "th": "ออกเสียง /ɔː/ ในคำว่า saw และ bought ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-wonderful",
+    "v-terrible",
+    "v-tourist"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /ɔː/ in saw and bought",
+        "th": "เสียง /ɔː/ ใน saw และ bought"
+      },
+      "exercises": [
+        {
+          "id": "d078-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "or",
+          "ipa": "/ɔː/",
+          "tipTh": "saw และ bought มีเสียง /ɔː/ ริมฝีปากห่อกลมและกรามลดลง เสียงยาว คล้าย 'ออ' ที่ลากยาว ไม่ใช่ 'ซอว์' หรือ 'บ็อท' สั้น ๆ คนไทยมักลืมว่า bought ไม่มีเสียง g เสียง /ɔː/ แบบเดียวกันอยู่ในคำเหล่านี้",
+          "examples": [
+            "saw",
+            "bought",
+            "door",
+            "floor"
+          ]
+        },
+        {
+          "id": "d078-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม saw และ bought มีเสียง /ɔː/ ยาว"
+          },
+          "text": "Leo saw a film and Rose bought a bag.",
+          "ipa": "/ˈliːoʊ sɔː ə fɪlm ænd roʊz bɔːt ə bæɡ/",
+          "phonemes": [
+            "or"
+          ]
+        },
+        {
+          "id": "d078-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม bought และ four ออกเสียง /ɔː/ เหมือนกัน"
+          },
+          "text": "We bought four tickets.",
+          "ipa": "/wi bɔːt fɔːr ˈtɪkɪts/",
+          "phonemes": [
+            "or"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: last Saturday",
+        "th": "ฟัง: เสาร์ที่แล้ว"
+      },
+      "exercises": [
+        {
+          "id": "d078-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "อดีตไม่ปกติ: went, had, saw ...",
+          "bodyTh": "กริยาบางตัวไม่เติม -ed แต่เปลี่ยนรูปในอดีต ต้องจำแต่ละตัว (ใช้เหมือนกันทุกประธาน): go → went, have → had, see → saw, come → came, eat → ate, drink → drank, take → took, buy → bought\nผิดบ่อย: Yesterday I goed ✗ → Yesterday I went ✓ และ We eated rice ✗ → We ate rice ✓",
+          "examples": [
+            {
+              "en": "We went to the market last Saturday.",
+              "th": "เมื่อวันเสาร์ที่แล้วเราไปตลาด"
+            },
+            {
+              "en": "Rose bought a bag.",
+              "th": "โรสซื้อกระเป๋า"
+            },
+            {
+              "en": "Leo saw a film.",
+              "th": "ลีโอดูหนัง"
+            },
+            {
+              "en": "We ate rice and drank tea.",
+              "th": "เรากินข้าวและดื่มชา"
+            }
+          ],
+          "structures": [
+            "past-irregular"
+          ],
+          "table": [
+            [
+              "รูปปัจจุบัน → อดีต",
+              "รูปปัจจุบัน → อดีต"
+            ],
+            [
+              "go → went",
+              "have → had"
+            ],
+            [
+              "see → saw",
+              "come → came"
+            ],
+            [
+              "eat → ate",
+              "drink → drank"
+            ],
+            [
+              "take → took",
+              "buy → bought"
+            ]
+          ]
+        },
+        {
+          "id": "d078-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสซื้ออะไร"
+          },
+          "audioText": "Last Saturday we went to the market. Rose bought a bag and a shirt. In the evening we went to the cinema and Leo saw a wonderful film. Then we came home and ate rice and chicken. Rose drank tea.",
+          "question": {
+            "en": "What did Rose buy?",
+            "th": "โรสซื้ออะไร"
+          },
+          "choices": [
+            "A bag and a shirt",
+            "Shoes and a coat",
+            "Rice and chicken"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d078-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-wonderful"
+            },
+            {
+              "vocabId": "v-terrible"
+            },
+            {
+              "vocabId": "v-tourist"
+            }
+          ]
+        },
+        {
+          "id": "d078-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเมื่อวานอากาศเป็นอย่างไร"
+          },
+          "audioText": "Yesterday the weather was terrible. It was rainy and cold. A tourist came to the hotel. He took a taxi to the station.",
+          "question": {
+            "en": "How was the weather yesterday?",
+            "th": "เมื่อวานอากาศเป็นอย่างไร"
+          },
+          "choices": [
+            "Wonderful",
+            "Terrible",
+            "Sunny"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d078-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Leo saw a film and Rose bought a bag."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what did you do?",
+        "th": "พูด: คุณทำอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d078-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Last Saturday we went to the market.",
+            "Rose bought a bag.",
+            "Leo saw a film.",
+            "We came home at six o'clock.",
+            "We ate rice and drank tea.",
+            "The film was wonderful.",
+            "The weather was terrible yesterday.",
+            "A tourist took a photo."
+          ]
+        },
+        {
+          "id": "d078-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าเมื่อวานคุณกินและดื่มอะไร ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "What did you eat yesterday? What did you drink?",
+          "sampleAnswer": "I ate rice and chicken. I drank tea.",
+          "keywords": [
+            "ate",
+            "drank"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: last Saturday",
+        "th": "อ่าน: เสาร์ที่แล้ว"
+      },
+      "exercises": [
+        {
+          "id": "d078-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last Saturday Rose went to the market. She bought a bag and a shirt. The weather was terrible in the afternoon. In the evening the family went to the cinema. They saw a wonderful film. Then they came home and ate rice and chicken. Rose drank tea. A tourist took a photo of the market.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where did Rose go?",
+                "th": "โรสไปที่ไหน"
+              },
+              "choices": [
+                "To the hospital",
+                "To the market",
+                "To the station"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What did the family see in the evening?",
+                "th": "ตอนเย็นครอบครัวดูอะไร"
+              },
+              "choices": [
+                "A film",
+                "A match",
+                "A mountain"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Was the film wonderful?",
+                "th": "หนังวิเศษไหม"
+              },
+              "choices": [
+                "Yes, it was",
+                "No, it was not"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: irregular past",
+        "th": "เขียน: อดีตไม่ปกติ"
+      },
+      "exercises": [
+        {
+          "id": "d078-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "went",
+            "We",
+            "to",
+            "the",
+            "market"
+          ],
+          "answer": "We went to the market",
+          "statementOnly": true
+        },
+        {
+          "id": "d078-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ซื้อ; กลับมา) ใช้รูปอดีตไม่ปกติ"
+          },
+          "text": "Rose ___ a bag. The family ___ home at six.",
+          "answer": [
+            "bought",
+            "came"
+          ]
+        },
+        {
+          "id": "d078-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สัปดาห์ที่แล้วเราไปตลาด",
+          "accept": [
+            "We went to the market last week",
+            "Last week we went to the market"
+          ]
+        },
+        {
+          "id": "d078-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานฉันกินข้าวและดื่มชา",
+          "accept": [
+            "I ate rice and drank tea yesterday",
+            "Yesterday I ate rice and drank tea"
+          ]
+        },
+        {
+          "id": "d078-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานโรสซื้อกระเป๋า",
+          "accept": [
+            "Rose bought a bag yesterday",
+            "Yesterday Rose bought a bag"
+          ]
+        }
+      ]
+    }
+  ]
+}

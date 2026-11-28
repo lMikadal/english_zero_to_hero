@@ -1,0 +1,317 @@
+{
+  "day": 82,
+  "phase": 2,
+  "week": 12,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "A windy night: found, wore, sang",
+    "th": "คืนที่ลมแรง: found, wore, sang"
+  },
+  "objectives": [
+    {
+      "en": "Tell a short story with regular and irregular past forms, including found, wore and sang",
+      "th": "เล่าเรื่องสั้นด้วยกริยาอดีตปกติและไม่ปกติ รวมถึง found, wore และ sang ได้"
+    },
+    {
+      "en": "Describe the weather and the dark with windy and dark",
+      "th": "บรรยายอากาศและความมืดด้วย windy และ dark ได้"
+    },
+    {
+      "en": "Say the sound /ŋ/ in sang and long",
+      "th": "ออกเสียง /ŋ/ ในคำว่า sang และ long ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-windy",
+    "v-dark"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /ŋ/ in sang and long",
+        "th": "เสียง /ŋ/ ใน sang และ long"
+      },
+      "exercises": [
+        {
+          "id": "d082-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ng",
+          "ipa": "/ŋ/",
+          "tipTh": "sang และ long ลงท้ายด้วยเสียง /ŋ/ เหมือน ง ในคำว่า 'งู' ท้ายพยางค์ ไม่มีเสียง g แยก (sang = แซง ไม่ใช่ 'แซงก์' หรือ 'แซ-งะ') เสียง /ŋ/ แบบเดียวกันอยู่ในคำเหล่านี้",
+          "examples": [
+            "sang",
+            "long",
+            "spring",
+            "morning"
+          ]
+        },
+        {
+          "id": "d082-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม sang และ morning ลงท้ายด้วย /ŋ/"
+          },
+          "text": "Nan sang in the morning.",
+          "ipa": "/næn sæŋ ɪn ðə ˈmɔːrnɪŋ/",
+          "phonemes": [
+            "ng"
+          ]
+        },
+        {
+          "id": "d082-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม long ลงท้ายด้วย /ŋ/"
+          },
+          "text": "Leo wore a long coat.",
+          "ipa": "/ˈliːoʊ wɔːr ə lɔːŋ koʊt/",
+          "phonemes": [
+            "ng"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a windy night",
+        "th": "ฟัง: คืนที่ลมแรง"
+      },
+      "exercises": [
+        {
+          "id": "d082-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอหาอะไรเจอ"
+          },
+          "audioText": "Last night it was windy and dark. Leo found a small light in his bedroom. Nan sang in the kitchen. Rose wore a coat and closed the window.",
+          "question": {
+            "en": "What did Leo find?",
+            "th": "ลีโอหาอะไรเจอ"
+          },
+          "choices": [
+            "A key",
+            "A towel",
+            "A light"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "d082-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-windy"
+            },
+            {
+              "vocabId": "v-dark"
+            }
+          ]
+        },
+        {
+          "id": "d082-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่ามาลีใส่อะไร"
+          },
+          "audioText": "Yesterday was a windy day in Chiang Mai. Mali wore her yellow jacket. She painted a picture and sang. The room was dark in the evening.",
+          "question": {
+            "en": "What did Mali wear?",
+            "th": "มาลีใส่อะไร"
+          },
+          "choices": [
+            "A yellow jacket",
+            "A blue dress",
+            "A white coat"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d082-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "It was windy and dark. Nan sang and Leo found a light."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: a windy night",
+        "th": "พูด: คืนที่ลมแรง"
+      },
+      "exercises": [
+        {
+          "id": "d082-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Last night it was windy and dark.",
+            "Leo found a small light.",
+            "Nan sang in the kitchen.",
+            "Rose wore a coat.",
+            "Rose closed the window.",
+            "Mali wore her yellow jacket.",
+            "It was a windy day.",
+            "The room was dark."
+          ]
+        },
+        {
+          "id": "d082-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าเมื่อวานคุณใส่อะไรและลมแรงไหม ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "What did you wear yesterday? Was it windy?",
+          "sampleAnswer": "I wore a shirt. It was windy.",
+          "keywords": [
+            "wore"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a windy night in Bangkok",
+        "th": "อ่าน: คืนที่ลมแรงในกรุงเทพฯ"
+      },
+      "exercises": [
+        {
+          "id": "d082-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last night it was windy and dark in Bangkok. Leo was bored in his bedroom. He found a small light and read a book. Nan sang in the kitchen. Rose wore a coat and closed the window. Dan came home late because the traffic was terrible.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who sang in the kitchen?",
+                "th": "ใครร้องเพลงในครัว"
+              },
+              "choices": [
+                "Rose",
+                "Leo",
+                "Nan"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "What did Leo find?",
+                "th": "ลีโอหาอะไรเจอ"
+              },
+              "choices": [
+                "A small light",
+                "A key",
+                "A towel"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why was Dan late?",
+                "th": "ทำไมแดนกลับบ้านช้า"
+              },
+              "choices": [
+                "He was sick",
+                "The traffic was terrible",
+                "He was bored"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: a story in the past",
+        "th": "เขียน: เรื่องเล่าในอดีต"
+      },
+      "exercises": [
+        {
+          "id": "d082-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "wore",
+            "My",
+            "mother",
+            "a",
+            "coat"
+          ],
+          "answer": "My mother wore a coat",
+          "statementOnly": true
+        },
+        {
+          "id": "d082-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ร้องเพลง; หาเจอ) ใช้รูปอดีตไม่ปกติ"
+          },
+          "text": "Nan ___ in the kitchen. Leo ___ a small light.",
+          "answer": [
+            "sang",
+            "found"
+          ]
+        },
+        {
+          "id": "d082-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อคืนลมแรงและมืด",
+          "accept": [
+            "It was windy and dark last night",
+            "Last night it was windy and dark"
+          ]
+        },
+        {
+          "id": "d082-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อคืนแนนร้องเพลงในครัว",
+          "accept": [
+            "Nan sang in the kitchen last night",
+            "Last night Nan sang in the kitchen"
+          ]
+        },
+        {
+          "id": "d082-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานมาลีใส่เสื้อแจ็กเก็ตสีเหลือง",
+          "accept": [
+            "Mali wore a yellow jacket yesterday",
+            "Yesterday Mali wore a yellow jacket",
+            "Mali wore her yellow jacket yesterday",
+            "Yesterday Mali wore her yellow jacket"
+          ]
+        }
+      ]
+    }
+  ]
+}

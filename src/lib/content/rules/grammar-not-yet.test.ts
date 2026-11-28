@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -334,5 +334,34 @@ describe("lesson titles and objectives are checked by the grammar gates", () => 
   });
   it("is quiet from the first allowed day", () => {
     expect(check([lessonWith(78, "Say where you went")], bank)).toEqual([]);
+  });
+});
+
+describe("irregular past forms are gated per form, by the day each is taught (week 12)", () => {
+  const bank = [...BANK, verb("go"), verb("make"), verb("drive"), verb("find"), verb("draw"), verb("read"), verb("put")];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  it("set 1 on day 78, set 2 on day 79, travel verbs on day 81, story verbs on day 82, the rest not in week 12 (day 85)", () => {
+    for (const [t, day] of [["We went home.", 78], ["She made a cake.", 79], ["He drove to work.", 81], ["I found my key.", 82], ["Leo drew a picture.", 85]] as const) {
+      expect(at(day - 1, t), t).toHaveLength(1);
+      expect(at(day - 1, t)[0].message).toContain(`day ${day}`);
+      expect(at(day, t), t).toEqual([]);
+    }
+  });
+  it("the table says the same: IRREGULAR_PAST_DAYS maps every form to its day", () => {
+    expect(IRREGULAR_PAST_DAYS.went).toBe(78);
+    expect(IRREGULAR_PAST_DAYS.made).toBe(79);
+    expect(IRREGULAR_PAST_DAYS.drove).toBe(81);
+    expect(IRREGULAR_PAST_DAYS.found).toBe(82);
+    expect(IRREGULAR_PAST_DAYS.drew).toBe(85);
+    expect(GRAMMAR_NOT_BEFORE.went).toMatchObject({ structure: "past-irregular", day: 78 });
+    expect(GRAMMAR_NOT_BEFORE.drove).toMatchObject({ structure: "past-irregular", day: 81 });
+  });
+  it("read / put / cost in a sentence with a past time word are the past forms, gated from day 79; the present is free", () => {
+    for (const t of ["Yesterday I read a book.", "Last week we put the bag here.", "Two days ago the shirt cost ninety baht."]) {
+      expect(at(78, t), t).toHaveLength(1);
+      expect(at(78, t)[0].message).toContain("day 79");
+      expect(at(79, t), t).toEqual([]);
+    }
+    expect(at(60, "I read a book every day. Put it here. The shirt costs ninety baht.")).toEqual([]);
   });
 });

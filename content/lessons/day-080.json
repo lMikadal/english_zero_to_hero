@@ -1,0 +1,310 @@
+{
+  "day": 80,
+  "phase": 2,
+  "week": 12,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "A weekend away: Nan in Chiang Mai",
+    "th": "สุดสัปดาห์ที่ไปเที่ยว: แนนที่เชียงใหม่"
+  },
+  "objectives": [
+    {
+      "en": "Tell about a weekend away with regular and irregular past forms",
+      "th": "เล่าเรื่องสุดสัปดาห์ที่ไปเที่ยวด้วยกริยาอดีตปกติและไม่ปกติได้"
+    },
+    {
+      "en": "Use welcome, view and towel at a hotel",
+      "th": "ใช้ welcome, view และ towel ที่โรงแรมได้"
+    },
+    {
+      "en": "Join words in speech: went to, had a",
+      "th": "พูดเชื่อมคำได้: went to, had a"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-towel",
+    "v-view",
+    "v-welcome"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Joining words: went to, had a",
+        "th": "เชื่อมคำ: went to, had a"
+      },
+      "exercises": [
+        {
+          "id": "d080-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม went to ต่อกันเป็น 'เวน-ทะ' to เบามาก (/tə/)"
+          },
+          "text": "Nan went to Chiang Mai by train.",
+          "ipa": "/næn wen tə ˈtʃjɑːŋ ˈmaɪ baɪ treɪn/"
+        },
+        {
+          "id": "d080-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม had a ต่อกันเป็น 'แฮ-ดะ' a เบา (/ə/)"
+          },
+          "text": "The room had a view of the mountain.",
+          "ipa": "/ðə ruːm hæd ə vjuː əv ðə ˈmaʊntn/"
+        },
+        {
+          "id": "d080-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม gave Nan a ต่อกันไหล ไม่หยุดระหว่างคำ"
+          },
+          "text": "The hotel gave Nan a towel.",
+          "ipa": "/ðə hoʊˈtel ɡeɪv næn ə ˈtaʊəl/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Nan's weekend",
+        "th": "ฟัง: สุดสัปดาห์ของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d080-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนเดินทางอย่างไร"
+          },
+          "audioText": "Last weekend Nan went to Chiang Mai by train. She stayed at a small hotel. The man at the hotel said, \"Welcome!\" The room had a wonderful view of the mountain. Nan took a towel and went to the pool.",
+          "question": {
+            "en": "How did Nan travel?",
+            "th": "แนนเดินทางอย่างไร"
+          },
+          "choices": [
+            "By bus",
+            "By train",
+            "By boat"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d080-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-towel"
+            },
+            {
+              "vocabId": "v-view"
+            },
+            {
+              "vocabId": "v-welcome"
+            }
+          ]
+        },
+        {
+          "id": "d080-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าห้องมีอะไร"
+          },
+          "audioText": "Man: Welcome to our hotel! Nan: Thank you. Man: Did you come by train? Nan: Yes, I did. Man: Your room is upstairs. It has a view of the mountain.",
+          "question": {
+            "en": "What does the room have?",
+            "th": "ห้องมีอะไร"
+          },
+          "choices": [
+            "A pool",
+            "A view of the mountain",
+            "A garden"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d080-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Nan stayed at a hotel. The room had a view of the mountain."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: a weekend away",
+        "th": "พูด: สุดสัปดาห์ที่ไปเที่ยว"
+      },
+      "exercises": [
+        {
+          "id": "d080-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Last weekend Nan went to Chiang Mai.",
+            "She came by train.",
+            "The man said, \"Welcome!\"",
+            "The room had a wonderful view.",
+            "Nan took a towel and went to the pool.",
+            "She met Mali in the evening.",
+            "Mali made soup.",
+            "They ate and drank tea."
+          ]
+        },
+        {
+          "id": "d080-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าสุดสัปดาห์ที่แล้วคุณไปที่ไหน ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Where did you go last weekend?",
+          "sampleAnswer": "I went to the market.",
+          "keywords": [
+            "went"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a weekend in Chiang Mai",
+        "th": "อ่าน: สุดสัปดาห์ในเชียงใหม่"
+      },
+      "exercises": [
+        {
+          "id": "d080-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last weekend Nan went to Chiang Mai by train. She stayed at a small hotel. The hotel gave her a towel and a key. The room had a wonderful view of the mountain. In the evening she met Mali. Mali made soup and they ate and drank tea. It was a great weekend.",
+          "questions": [
+            {
+              "question": {
+                "en": "How did Nan travel?",
+                "th": "แนนเดินทางอย่างไร"
+              },
+              "choices": [
+                "By train",
+                "By bus",
+                "By boat"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the room have?",
+                "th": "ห้องมีอะไร"
+              },
+              "choices": [
+                "A pool",
+                "A garden",
+                "A view of the mountain"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "Who made soup?",
+                "th": "ใครทำซุป"
+              },
+              "choices": [
+                "Nan",
+                "Mali",
+                "Rose"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: a weekend away",
+        "th": "เขียน: สุดสัปดาห์ที่ไปเที่ยว"
+      },
+      "exercises": [
+        {
+          "id": "d080-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "had",
+            "The",
+            "room",
+            "a",
+            "view"
+          ],
+          "answer": "The room had a view",
+          "statementOnly": true
+        },
+        {
+          "id": "d080-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ให้; พูด) ใช้รูปอดีตไม่ปกติ"
+          },
+          "text": "The hotel ___ Nan a towel. The man ___, \"Welcome!\"",
+          "answer": [
+            "gave",
+            "said"
+          ]
+        },
+        {
+          "id": "d080-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สุดสัปดาห์ที่แล้วแนนไปเชียงใหม่",
+          "accept": [
+            "Nan went to Chiang Mai last weekend",
+            "Last weekend Nan went to Chiang Mai"
+          ]
+        },
+        {
+          "id": "d080-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สุดสัปดาห์ที่แล้วแนนพักที่โรงแรมเล็ก ๆ",
+          "accept": [
+            "Nan stayed at a small hotel last weekend",
+            "Last weekend Nan stayed at a small hotel"
+          ]
+        },
+        {
+          "id": "d080-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อคืนแนนกินข้าวกับมาลี",
+          "accept": [
+            "Nan had dinner with Mali last night",
+            "Last night Nan had dinner with Mali",
+            "Nan ate dinner with Mali last night",
+            "Last night Nan ate dinner with Mali",
+            "Nan ate rice with Mali last night",
+            "Last night Nan ate rice with Mali"
+          ]
+        }
+      ]
+    }
+  ]
+}

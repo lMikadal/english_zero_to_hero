@@ -1,0 +1,374 @@
+{
+  "day": 79,
+  "phase": 2,
+  "week": 12,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "At the hotel: made, gave, wrote ... and did + base verb",
+    "th": "ที่โรงแรม: made, gave, wrote ... และ did + กริยาเดิม"
+  },
+  "objectives": [
+    {
+      "en": "Use eight more irregular past forms and read /red/",
+      "th": "ใช้รูปอดีตไม่ปกติอีกแปดตัวและ read /red/ ได้"
+    },
+    {
+      "en": "Ask and answer with did and the base verb: Did you go? not Did you went?",
+      "th": "ถามและตอบด้วย did + กริยาเดิมได้: Did you go? ไม่ใช่ Did you went?"
+    },
+    {
+      "en": "Say the sound /e/ in said, met and read",
+      "th": "ออกเสียง /e/ ในคำว่า said, met และ read ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-pool",
+    "v-postcard",
+    "v-gift"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /e/ in said, met and read",
+        "th": "เสียง /e/ ใน said, met และ read"
+      },
+      "exercises": [
+        {
+          "id": "d079-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "eh",
+          "ipa": "/e/",
+          "tipTh": "said, met และ read (อดีต) ออกเสียง /e/ เหมือน 'เอะ' สั้น ๆ ไม่ใช่ /eɪ/ และไม่ใช่ 'เซด' ที่ลากเสียง read ในอดีตสะกดเหมือนปัจจุบันแต่ออกเสียง /red/ ส่วน read ปัจจุบันออกเสียง /riːd/ เสียง /e/ แบบเดียวกันอยู่ในคำเหล่านี้",
+          "examples": [
+            "said",
+            "met",
+            "bed",
+            "head"
+          ]
+        },
+        {
+          "id": "d079-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม said และ met มีเสียง /e/"
+          },
+          "text": "She said she met Nan.",
+          "ipa": "/ʃi sed ʃi met næn/",
+          "phonemes": [
+            "eh"
+          ]
+        },
+        {
+          "id": "d079-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม read (อดีต) ออกเสียง /red/ เหมือน bed"
+          },
+          "text": "Yesterday I read a book and went to bed.",
+          "ipa": "/ˈjestərdeɪ aɪ red ə bʊk ænd went tə bed/",
+          "phonemes": [
+            "eh"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a hotel by the sea",
+        "th": "ฟัง: โรงแรมริมทะเล"
+      },
+      "exercises": [
+        {
+          "id": "d079-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "อดีตไม่ปกติชุดที่สอง และ did + กริยาเดิม",
+          "bodyTh": "make → made, give → gave, write → wrote, meet → met, run → ran, swim → swam, say → said, pay → paid อ่าน read อดีตสะกดเหมือนเดิมแต่ออกเสียง /red/\nถามและปฏิเสธด้วย did / didn't + กริยาเดิมเสมอ: Did you go? I didn't make it.\nผิดบ่อย: Did you went? ✗ → Did you go? ✓ และ I didn't made a cake ✗ → I didn't make a cake ✓",
+          "examples": [
+            {
+              "en": "Rose made a cake.",
+              "th": "โรสทำเค้ก"
+            },
+            {
+              "en": "Leo swam in the pool.",
+              "th": "ลีโอว่ายน้ำในสระ"
+            },
+            {
+              "en": "Yesterday I read a book.",
+              "th": "เมื่อวานฉันอ่านหนังสือ"
+            },
+            {
+              "en": "Did you go to the pool?",
+              "th": "คุณไปสระว่ายน้ำไหม"
+            }
+          ],
+          "structures": [
+            "past-irregular"
+          ],
+          "table": [
+            [
+              "รูปปัจจุบัน → อดีต",
+              "รูปปัจจุบัน → อดีต"
+            ],
+            [
+              "make → made",
+              "give → gave"
+            ],
+            [
+              "write → wrote",
+              "meet → met"
+            ],
+            [
+              "run → ran",
+              "swim → swam"
+            ],
+            [
+              "say → said",
+              "pay → paid"
+            ]
+          ]
+        },
+        {
+          "id": "d079-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครว่ายน้ำในสระ"
+          },
+          "audioText": "Last March we stayed at a hotel near the beach. The hotel had a pool. Leo swam in the pool. Rose wrote a postcard to Mali. Dan met a tourist. Dan paid the bill.",
+          "question": {
+            "en": "Who swam in the pool?",
+            "th": "ใครว่ายน้ำในสระ"
+          },
+          "choices": [
+            "Leo",
+            "Rose",
+            "Dan"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d079-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-pool"
+            },
+            {
+              "vocabId": "v-postcard"
+            },
+            {
+              "vocabId": "v-gift"
+            }
+          ]
+        },
+        {
+          "id": "d079-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลีโอเขียนอะไร"
+          },
+          "audioText": "Dan: Did you write a letter, Leo? Leo: No, I didn't. I wrote a postcard. Dan: Did you give the gift to Rose? Leo: Yes, I did. I gave Rose a gift.",
+          "question": {
+            "en": "What did Leo write?",
+            "th": "ลีโอเขียนอะไร"
+          },
+          "choices": [
+            "A letter",
+            "A postcard",
+            "A book"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d079-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Did you go to the pool? No, I didn't. I read a book."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: did you ...?",
+        "th": "พูด: คุณ ... ไหม"
+      },
+      "exercises": [
+        {
+          "id": "d079-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Rose made a cake.",
+            "Leo gave Rose a gift.",
+            "I wrote a postcard.",
+            "We met a tourist.",
+            "Leo ran and swam.",
+            "Dan paid the bill.",
+            "Did you go to the pool?",
+            "No, I didn't. I read a book."
+          ]
+        },
+        {
+          "id": "d079-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบว่าเมื่อวานคุณอ่านหนังสือไหม ตอบ Yes, I did. หรือ No, I didn't."
+          },
+          "prompt": "Did you read a book yesterday?",
+          "sampleAnswer": "Yes, I did. I read a book.",
+          "keywords": [
+            "did"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the hotel on the island",
+        "th": "อ่าน: โรงแรมบนเกาะ"
+      },
+      "exercises": [
+        {
+          "id": "d079-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last March the family went to an island by boat. They stayed at a hotel near the beach. The hotel had a pool. Leo swam in the pool and ran on the beach. Rose wrote a postcard to Mali. Dan met a tourist and paid the bill. Rose gave Leo a gift.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where did Leo swim?",
+                "th": "ลีโอว่ายน้ำที่ไหน"
+              },
+              "choices": [
+                "In the sea",
+                "In a lake",
+                "In the pool"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "Who wrote a postcard?",
+                "th": "ใครเขียนโปสการ์ด"
+              },
+              "choices": [
+                "Rose",
+                "Dan",
+                "Leo"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who met a tourist?",
+                "th": "ใครพบนักท่องเที่ยว"
+              },
+              "choices": [
+                "Leo",
+                "Dan",
+                "Rose"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: more irregular past",
+        "th": "เขียน: อดีตไม่ปกติอีกชุด"
+      },
+      "exercises": [
+        {
+          "id": "d079-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "made",
+            "My",
+            "mother",
+            "a",
+            "cake"
+          ],
+          "answer": "My mother made a cake",
+          "statementOnly": true
+        },
+        {
+          "id": "d079-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (วิ่ง; ว่ายน้ำ; เขียน) ใช้รูปอดีตไม่ปกติ"
+          },
+          "text": "Leo ___ on the beach and ___ in the pool. Rose ___ a postcard.",
+          "answer": [
+            "ran",
+            "swam",
+            "wrote"
+          ]
+        },
+        {
+          "id": "d079-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สัปดาห์ที่แล้วฉันอ่านหนังสือ",
+          "accept": [
+            "I read a book last week",
+            "Last week I read a book"
+          ]
+        },
+        {
+          "id": "d079-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานลีโอไม่ได้ไปสระว่ายน้ำ",
+          "accept": [
+            "Leo didn't go to the pool yesterday",
+            "Leo did not go to the pool yesterday",
+            "Yesterday Leo didn't go to the pool",
+            "Yesterday Leo did not go to the pool"
+          ]
+        },
+        {
+          "id": "d079-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานโรสเขียนโปสการ์ด",
+          "accept": [
+            "Rose wrote a postcard yesterday",
+            "Yesterday Rose wrote a postcard"
+          ]
+        }
+      ]
+    }
+  ]
+}

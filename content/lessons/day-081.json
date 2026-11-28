@@ -1,0 +1,319 @@
+{
+  "day": 81,
+  "phase": 2,
+  "week": 12,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Travel and transport: drove, rode, slept, sat, stood",
+    "th": "การเดินทาง: drove, rode, slept, sat, stood"
+  },
+  "objectives": [
+    {
+      "en": "Use drove, rode, slept, sat and stood to tell how people travelled",
+      "th": "ใช้ drove, rode, slept, sat และ stood เล่าเรื่องการเดินทางได้"
+    },
+    {
+      "en": "Talk about traffic, a bridge and a driver",
+      "th": "พูดเรื่อง traffic, bridge และ driver ได้"
+    },
+    {
+      "en": "Say the sound /oʊ/ in drove and rode",
+      "th": "ออกเสียง /oʊ/ ใน drove และ rode ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-traffic",
+    "v-bridge",
+    "v-driver"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /oʊ/ in drove and rode",
+        "th": "เสียง /oʊ/ ใน drove และ rode"
+      },
+      "exercises": [
+        {
+          "id": "d081-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ou",
+          "ipa": "/oʊ/",
+          "tipTh": "drove และ rode มีเสียง /oʊ/ เริ่มจาก 'โอ' แล้วเลื่อนริมฝีปากไปเป็น 'อู' เล็กน้อย (โอว อังกฤษออก /əʊ/) ไม่ใช่ 'โดรฟ' สั้น ๆ และท้ายคำต้องออกเสียง v หรือ d ให้ครบ เสียง /oʊ/ แบบเดียวกันอยู่ในคำเหล่านี้",
+          "examples": [
+            "drove",
+            "rode",
+            "home",
+            "phone"
+          ]
+        },
+        {
+          "id": "d081-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม drove และ home มีเสียง /oʊ/"
+          },
+          "text": "Dan drove home.",
+          "ipa": "/dæn droʊv hoʊm/",
+          "phonemes": [
+            "ou"
+          ]
+        },
+        {
+          "id": "d081-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม rode และ road มีเสียง /oʊ/"
+          },
+          "text": "Leo rode a bike on the road.",
+          "ipa": "/ˈliːoʊ roʊd ə baɪk ɑːn ðə roʊd/",
+          "phonemes": [
+            "ou"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: traffic in Bangkok",
+        "th": "ฟัง: รถติดในกรุงเทพฯ"
+      },
+      "exercises": [
+        {
+          "id": "d081-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอไปโรงเรียนอย่างไร"
+          },
+          "audioText": "Last Friday the traffic in Bangkok was terrible. Dan drove to the hospital. Rose took the bus. She sat near the driver. Leo rode his bike to school.",
+          "question": {
+            "en": "How did Leo go to school?",
+            "th": "ลีโอไปโรงเรียนอย่างไร"
+          },
+          "choices": [
+            "By bike",
+            "By bus",
+            "By taxi"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d081-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-traffic"
+            },
+            {
+              "vocabId": "v-bridge"
+            },
+            {
+              "vocabId": "v-driver"
+            }
+          ]
+        },
+        {
+          "id": "d081-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครนอนบนรถไฟ"
+          },
+          "audioText": "Last December the family went to Chiang Mai by train. Leo slept on the train. Rose sat near the window and Dan stood at the door. The train was slow.",
+          "question": {
+            "en": "Who slept on the train?",
+            "th": "ใครนอนบนรถไฟ"
+          },
+          "choices": [
+            "Leo",
+            "Rose",
+            "Dan"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d081-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The traffic was terrible. The bus driver stopped on the bridge."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: how did you travel?",
+        "th": "พูด: คุณเดินทางอย่างไร"
+      },
+      "exercises": [
+        {
+          "id": "d081-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Last Friday Dan drove to work.",
+            "The traffic was terrible.",
+            "Leo rode his bike to school.",
+            "Rose sat on the bus.",
+            "The driver stopped on the bridge.",
+            "We stood and waited.",
+            "Leo slept on the train.",
+            "The train was slow."
+          ]
+        },
+        {
+          "id": "d081-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าเมื่อวานคุณไปโรงเรียนหรือที่ทำงานอย่างไร ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "How did you go to school or work yesterday?",
+          "sampleAnswer": "I took the bus. The traffic was terrible.",
+          "keywords": [
+            "took"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Friday morning",
+        "th": "อ่าน: เช้าวันศุกร์"
+      },
+      "exercises": [
+        {
+          "id": "d081-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Friday morning the traffic in Bangkok was terrible. Dan drove to the hospital and Rose took the bus. She sat near the driver and read a magazine. Leo rode his bike to the bridge and stood near the river. In the evening the family went to bed early.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who drove to the hospital?",
+                "th": "ใครขับรถไปโรงพยาบาล"
+              },
+              "choices": [
+                "Rose",
+                "Leo",
+                "Dan"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "Where did Rose sit?",
+                "th": "โรสนั่งที่ไหน"
+              },
+              "choices": [
+                "Near the driver",
+                "On the bridge",
+                "At the station"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo ride?",
+                "th": "ลีโอขี่อะไร"
+              },
+              "choices": [
+                "A bus",
+                "A bike",
+                "A taxi"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: travel in the past",
+        "th": "เขียน: การเดินทางในอดีต"
+      },
+      "exercises": [
+        {
+          "id": "d081-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "drove",
+            "My",
+            "father",
+            "to",
+            "work"
+          ],
+          "answer": "My father drove to work",
+          "statementOnly": true
+        },
+        {
+          "id": "d081-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ขี่; นั่ง) ใช้รูปอดีตไม่ปกติ"
+          },
+          "text": "Leo ___ his bike. Rose ___ on the bus.",
+          "answer": [
+            "rode",
+            "sat"
+          ]
+        },
+        {
+          "id": "d081-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวันศุกร์ที่แล้วแดนขับรถไปทำงาน",
+          "accept": [
+            "Dan drove to work last Friday",
+            "Last Friday Dan drove to work"
+          ]
+        },
+        {
+          "id": "d081-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อเดือนธันวาคมที่แล้วลีโอนอนบนรถไฟ",
+          "accept": [
+            "Leo slept on the train last December",
+            "Last December Leo slept on the train"
+          ]
+        },
+        {
+          "id": "d081-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานรถติดมาก",
+          "accept": [
+            "The traffic was terrible yesterday",
+            "Yesterday the traffic was terrible"
+          ]
+        }
+      ]
+    }
+  ]
+}
