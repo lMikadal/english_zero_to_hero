@@ -311,3 +311,23 @@ describe("a bare comma list of words in repeat_after_me is a sound drill (week 8
     expect(check(on(52, say(52, "We walked and played.")), bank)).toHaveLength(1);
   });
 });
+
+describe("lesson titles and objectives are checked by the grammar gates", () => {
+  const bank = [...BANK];
+  const lessonWith = (day: number, objective: string, title = "Hello"): LoadedLesson => {
+    const lf = lessonFile(day, [], [say(day, "Hello.")]);
+    lf.lesson.objectives = [{ en: objective, th: "ก" }];
+    lf.lesson.title = { en: title, th: "ก" };
+    return lf;
+  };
+  it("flags a gated form in an objective or a title before its day", () => {
+    const o = check([lessonWith(70, "Say where you went and what she has")], bank);
+    expect(o.length).toBeGreaterThan(0);
+    expect(o.some((p) => p.message.includes("objectives[0].en"))).toBe(true);
+    const t = check([lessonWith(70, "Hello", "We went home")], bank);
+    expect(t.some((p) => p.message.includes("title.en"))).toBe(true);
+  });
+  it("is quiet from the first allowed day", () => {
+    expect(check([lessonWith(78, "Say where you went")], bank)).toEqual([]);
+  });
+});

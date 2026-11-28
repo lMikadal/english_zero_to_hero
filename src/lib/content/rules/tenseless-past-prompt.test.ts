@@ -1,0 +1,33 @@
+// @vitest-environment node
+import { describe, expect, it } from "vitest";
+import type { Exercise } from "../schema";
+import { buildContext } from "./context";
+import { checkTenselessPastPrompt, PAST_MARKERS } from "./tenseless-past-prompt";
+import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
+
+const verbs = ["enjoy", "camp", "climb", "visit"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb" }));
+const tr = (th: string, accept: string[]): Exercise => ({ id: exId(72, "write", 3), type: "translate_th_en", instruction, th, accept } as Exercise);
+const run = (ex: Exercise) => checkTenselessPastPrompt(buildContext(data([lessonFile(72, [], [ex])], [vocabFile(verbs)])));
+
+describe("tenseless-past-prompt (warning): a past model answer needs a past marker in the Thai prompt", () => {
+  it("warns when the model answer is in the past and the Thai has no past marker", () => {
+    for (const [th, a] of [["เราสนุกกับหนังเรื่องนี้", "We enjoyed the film"], ["เราตั้งแคมป์ใกล้ทะเลสาบ", "We camped near a lake"], ["แม่น้ำเย็น", "The river was cold"], ["คุณมาถึงเมื่อไร", "When did you arrive"], ["ฉันไม่ได้พักที่โรงแรม", "I didn't stay at a hotel"], ["เราซื้อกระเป๋า", "We bought a bag"]] as const) {
+      const out = run(tr(th, [a]));
+      expect(out, th).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "tenseless-past-prompt", severity: "warning" });
+    }
+  });
+  it("is quiet with a past marker: เมื่อวาน, เมื่อคืน, ที่แล้ว, วัน/ปี/สัปดาห์ก่อน, แล้ว", () => {
+    for (const th of ["เมื่อวานเราสนุกกับหนัง", "เมื่อคืนฉันเบื่อ", "ปีที่แล้วเราตั้งแคมป์", "เมื่อสองวันก่อนแดนป่วย", "เราสนุกกับหนังแล้ว", "เมื่อวานนี้ฉันอยู่บ้าน"]) {
+      expect(run(tr(th, ["We enjoyed the film yesterday"])), th).toEqual([]);
+    }
+  });
+  it("is quiet when the model answer is not in the past", () => {
+    expect(run(tr("เราสนุกกับหนัง", ["We enjoy the film"]))).toEqual([]);
+    expect(run(tr("ฉันกำลังรอ", ["I am waiting"]))).toEqual([]);
+  });
+  it("lists its markers in one place", () => {
+    expect(PAST_MARKERS).toContain("เมื่อวาน");
+    expect(PAST_MARKERS).toContain("ที่แล้ว");
+  });
+});
