@@ -534,6 +534,86 @@
           "audioText": "The film starts at eight o'clock. We leave home at half past seven."
         }
       ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        42,
+        49,
+        56
+      ],
+      "exercises": [
+        {
+          "id": "c060-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "I get up at half past six every day.",
+            "I usually have bread and coffee at home.",
+            "Then I take the bus to work at eight o'clock."
+          ]
+        },
+        {
+          "id": "c060-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียงท้ายคำ watches และ sandwiches ให้ครบพยางค์ (ส่วนพูดไม่นับคะแนน)"
+          },
+          "text": "She watches a film and eats cheese sandwiches.",
+          "ipa": "/ʃiː ˈwɑːtʃɪz ə fɪlm ənd iːts tʃiːz ˈsænwɪtʃɪz/",
+          "phonemes": [
+            "sh",
+            "ch",
+            "iz",
+            "lm"
+          ]
+        },
+        {
+          "id": "c060-speak-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม คำถามแรกตอบ Yes/No เสียงท้ายประโยคขึ้น คำถามที่สองขึ้นต้นด้วย Where เสียงท้ายประโยคลง (ไม่นับคะแนน)"
+          },
+          "text": "Is the museum near? Where is the station?",
+          "ipa": "/ɪz ðə mjuˈziːəm nɪr wer ɪz ðə ˈsteɪʃn/",
+          "phonemes": [
+            "intonation"
+          ]
+        },
+        {
+          "id": "c060-speak-04",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What time do you get up? How do you go to work or school?",
+          "sampleAnswer": "I get up at six o'clock. I go to work by bus.",
+          "keywords": [
+            "get",
+            "go"
+          ]
+        },
+        {
+          "id": "c060-speak-05",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What do you usually do on Saturday? What food do you like?",
+          "sampleAnswer": "On Saturday I usually go shopping. I sometimes watch a film. I like chicken and rice. I don't like cheese.",
+          "keywords": [
+            "usually",
+            "like"
+          ]
+        }
+      ]
     }
   ]
 }
