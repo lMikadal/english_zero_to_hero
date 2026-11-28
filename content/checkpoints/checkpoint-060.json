@@ -1,11 +1,11 @@
 {
   "afterDay": 60,
-  "cefr": "preA1",
+  "cefr": "A1",
   "title": {
     "en": "Checkpoint 2: days 31–60",
     "th": "แบบทดสอบประจำเดือน ครั้งที่ 2: วันที่ 31–60"
   },
-  "estimatedMinutes": 32,
+  "estimatedMinutes": 30,
   "sections": [
     {
       "skill": "pronunciation",
@@ -154,11 +154,6 @@
               "a": "rich",
               "b": "ridge",
               "answer": "a"
-            },
-            {
-              "a": "Jerry",
-              "b": "cherry",
-              "answer": "b"
             }
           ],
           "phonemes": [
@@ -300,6 +295,24 @@
               "answer": "b"
             },
             {
+              "a": "west",
+              "b": "wet",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "sk",
+            "st"
+          ]
+        },
+        {
+          "id": "c060-pron-11",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
               "a": "film",
               "b": "fill",
               "answer": "a"
@@ -308,17 +321,20 @@
               "a": "mill",
               "b": "milk",
               "answer": "b"
+            },
+            {
+              "a": "silk",
+              "b": "sill",
+              "answer": "b"
             }
           ],
           "phonemes": [
-            "sk",
-            "st",
             "lm",
             "lk"
           ]
         },
         {
-          "id": "c060-pron-11",
+          "id": "c060-pron-12",
           "type": "minimal_pair",
           "instruction": {
             "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
@@ -346,10 +362,10 @@
           ]
         },
         {
-          "id": "c060-pron-12",
+          "id": "c060-pron-13",
           "type": "minimal_pair",
           "instruction": {
-            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่าท้ายคำมี -s / -es หรือ -ed หรือไม่"
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่าท้ายคำมี -es หรือไม่"
           },
           "pairs": [
             {
@@ -357,6 +373,23 @@
               "b": "washes",
               "answer": "b"
             },
+            {
+              "a": "watches",
+              "b": "watch",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "iz"
+          ]
+        },
+        {
+          "id": "c060-pron-14",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่าท้ายคำมี -ed หรือไม่"
+          },
+          "pairs": [
             {
               "a": "wanted",
               "b": "want",
@@ -374,14 +407,13 @@
             }
           ],
           "phonemes": [
-            "iz",
             "id",
             "t",
             "d"
           ]
         },
         {
-          "id": "c060-pron-13",
+          "id": "c060-pron-15",
           "type": "listen_choose",
           "instruction": {
             "th": "ฟังคำนี้แล้วตอบว่าพยางค์ไหนออกเสียงแรงที่สุด"
@@ -397,27 +429,6 @@
             "พยางค์ที่สาม"
           ],
           "answer": 1,
-          "phonemes": [
-            "stress"
-          ]
-        },
-        {
-          "id": "c060-pron-14",
-          "type": "listen_choose",
-          "instruction": {
-            "th": "ฟังคำนี้แล้วตอบว่าพยางค์ไหนออกเสียงแรงที่สุด"
-          },
-          "audioText": "holiday.",
-          "question": {
-            "en": "Which part of the word is the strongest?",
-            "th": "พยางค์ไหนของคำนี้ออกเสียงแรงที่สุด"
-          },
-          "choices": [
-            "พยางค์แรก",
-            "พยางค์ที่สอง",
-            "พยางค์ที่สาม"
-          ],
-          "answer": 0,
           "phonemes": [
             "stress"
           ]
@@ -552,12 +563,16 @@
           "id": "c060-speak-01",
           "type": "shadowing",
           "instruction": {
-            "th": "พูดตามทันทีทีละบรรทัด (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+            "th": "พูดตามทันทีทีละบรรทัด คำถามที่ขึ้นต้นด้วย What เสียงท้ายประโยคลง คำถามที่ตอบ Yes/No เสียงท้ายประโยคขึ้น (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
           },
           "lines": [
+            "What time do you get up?",
             "I get up at half past six every day.",
-            "I usually have bread and coffee at home.",
-            "Then I take the bus to work at eight o'clock."
+            "Do you take the bus to work?",
+            "Yes, I do. I leave home at eight o'clock."
+          ],
+          "phonemes": [
+            "intonation"
           ]
         },
         {
@@ -577,21 +592,6 @@
         },
         {
           "id": "c060-speak-03",
-          "type": "shadowing",
-          "instruction": {
-            "th": "พูดตามทันทีทีละบรรทัด คำถามที่ตอบ Yes/No เสียงท้ายประโยคขึ้น คำถามที่ขึ้นต้นด้วย Where เสียงท้ายประโยคลง (ไม่นับคะแนน)"
-          },
-          "lines": [
-            "Is the museum near?",
-            "Where is the station?",
-            "Is it far from the hotel?"
-          ],
-          "phonemes": [
-            "intonation"
-          ]
-        },
-        {
-          "id": "c060-speak-04",
           "type": "speak_answer",
           "instruction": {
             "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
@@ -601,19 +601,6 @@
           "keywords": [
             "get",
             "go"
-          ]
-        },
-        {
-          "id": "c060-speak-05",
-          "type": "speak_answer",
-          "instruction": {
-            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
-          },
-          "prompt": "What do you usually do on Saturday? What food do you like?",
-          "sampleAnswer": "On Saturday I usually go shopping. I sometimes watch a film. I like chicken and rice. I don't like cheese.",
-          "keywords": [
-            "usually",
-            "like"
           ]
         }
       ]
@@ -854,7 +841,7 @@
           "instruction": {
             "th": "เติม do, does, don't หรือ doesn't"
           },
-          "text": "___ you like coffee? No, I ___. My father ___ like tea.",
+          "text": "___ you like coffee? No, I ___. My father ___ like tea. He always drinks coffee.",
           "answer": [
             "Do",
             "don't",
@@ -885,32 +872,71 @@
           "accept": [
             "The film starts at half past seven",
             "The film starts at half past seven in the evening",
+            "The film starts at half past seven at night",
+            "The film starts at half past seven pm",
+            "The film starts at half past seven p.m.",
+            "The film starts at half past seven p m",
             "In the evening the film starts at half past seven",
+            "At night the film starts at half past seven",
             "The film starts at half past 7",
             "The film starts at half past 7 in the evening",
+            "The film starts at half past 7 at night",
+            "The film starts at half past 7 pm",
+            "The film starts at half past 7 p.m.",
+            "The film starts at half past 7 p m",
+            "The film starts at half past 7pm",
+            "The film starts at half past 7p.m.",
             "In the evening the film starts at half past 7",
+            "At night the film starts at half past 7",
             "The film starts at seven thirty",
             "The film starts at seven thirty in the evening",
+            "The film starts at seven thirty at night",
             "The film starts at seven thirty pm",
             "The film starts at seven thirty p.m.",
+            "The film starts at seven thirty p m",
             "In the evening the film starts at seven thirty",
+            "At night the film starts at seven thirty",
             "The film starts at seven-thirty",
             "The film starts at seven-thirty in the evening",
+            "The film starts at seven-thirty at night",
             "The film starts at seven-thirty pm",
             "The film starts at seven-thirty p.m.",
+            "The film starts at seven-thirty p m",
             "In the evening the film starts at seven-thirty",
+            "At night the film starts at seven-thirty",
             "The film starts at 7:30",
             "The film starts at 7:30 in the evening",
+            "The film starts at 7:30 at night",
             "The film starts at 7:30 pm",
             "The film starts at 7:30 p.m.",
+            "The film starts at 7:30 p m",
+            "The film starts at 7:30pm",
+            "The film starts at 7:30p.m.",
             "In the evening the film starts at 7:30",
+            "At night the film starts at 7:30",
             "The film starts at 7.30",
             "The film starts at 7.30 in the evening",
+            "The film starts at 7.30 at night",
             "The film starts at 7.30 pm",
             "The film starts at 7.30 p.m.",
+            "The film starts at 7.30 p m",
+            "The film starts at 7.30pm",
+            "The film starts at 7.30p.m.",
             "In the evening the film starts at 7.30",
+            "At night the film starts at 7.30",
+            "The film starts at 7 30",
+            "The film starts at 7 30 in the evening",
+            "The film starts at 7 30 at night",
+            "The film starts at 7 30 pm",
+            "The film starts at 7 30 p.m.",
+            "The film starts at 7 30 p m",
+            "The film starts at 7 30pm",
+            "The film starts at 7 30p.m.",
+            "In the evening the film starts at 7 30",
+            "At night the film starts at 7 30",
             "The film starts at 19:30",
-            "The film starts at 19.30"
+            "The film starts at 19.30",
+            "The film starts at 19 30"
           ],
           "strict": true
         },
