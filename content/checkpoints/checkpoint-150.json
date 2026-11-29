@@ -1,0 +1,863 @@
+{
+  "afterDay": 150,
+  "cefr": "A1",
+  "title": {
+    "en": "Checkpoint 5: days 121–150",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 5: วันที่ 121–150"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        125,
+        132,
+        139,
+        146
+      ],
+      "exercises": [
+        {
+          "id": "c150-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "butter",
+              "b": "batter",
+              "answer": "a"
+            },
+            {
+              "a": "cap",
+              "b": "cup",
+              "answer": "b"
+            },
+            {
+              "a": "run",
+              "b": "ran",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "ah",
+            "ae"
+          ]
+        },
+        {
+          "id": "c150-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีเสียง s ท้ายคำหรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "piece",
+              "b": "pea",
+              "answer": "a"
+            },
+            {
+              "a": "rye",
+              "b": "rice",
+              "answer": "b"
+            },
+            {
+              "a": "place",
+              "b": "play",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "s"
+          ]
+        },
+        {
+          "id": "c150-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "fork",
+              "b": "pork",
+              "answer": "a"
+            },
+            {
+              "a": "peel",
+              "b": "feel",
+              "answer": "b"
+            },
+            {
+              "a": "pull",
+              "b": "full",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "f",
+            "p"
+          ]
+        },
+        {
+          "id": "c150-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "few",
+              "b": "view",
+              "answer": "b"
+            },
+            {
+              "a": "fine",
+              "b": "vine",
+              "answer": "a"
+            },
+            {
+              "a": "fan",
+              "b": "van",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "f",
+            "v"
+          ]
+        },
+        {
+          "id": "c150-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "worse",
+              "b": "verse",
+              "answer": "a"
+            },
+            {
+              "a": "vet",
+              "b": "wet",
+              "answer": "b"
+            },
+            {
+              "a": "west",
+              "b": "vest",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "w",
+            "v"
+          ]
+        },
+        {
+          "id": "c150-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "ride",
+              "b": "right",
+              "answer": "a"
+            },
+            {
+              "a": "wrote",
+              "b": "road",
+              "answer": "b"
+            },
+            {
+              "a": "need",
+              "b": "neat",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "d",
+            "t"
+          ]
+        },
+        {
+          "id": "c150-pron-07",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "think",
+              "b": "thing",
+              "answer": "a"
+            },
+            {
+              "a": "sing",
+              "b": "sink",
+              "answer": "b"
+            },
+            {
+              "a": "bank",
+              "b": "bang",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "ngk",
+            "ng"
+          ]
+        },
+        {
+          "id": "c150-pron-08",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีเสียง z ท้ายคำหรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "your",
+              "b": "yours",
+              "answer": "b"
+            },
+            {
+              "a": "hers",
+              "b": "her",
+              "answer": "a"
+            },
+            {
+              "a": "their",
+              "b": "theirs",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "z"
+          ]
+        },
+        {
+          "id": "c150-pron-09",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "cheap",
+              "b": "chip",
+              "answer": "a"
+            },
+            {
+              "a": "slip",
+              "b": "sleep",
+              "answer": "b"
+            },
+            {
+              "a": "eat",
+              "b": "it",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "ee",
+            "ih"
+          ]
+        },
+        {
+          "id": "c150-pron-10",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "shy",
+              "b": "sigh",
+              "answer": "a"
+            },
+            {
+              "a": "sock",
+              "b": "shock",
+              "answer": "b"
+            },
+            {
+              "a": "save",
+              "b": "shave",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "sh",
+            "s"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        125,
+        132,
+        139,
+        146
+      ],
+      "exercises": [
+        {
+          "id": "c150-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Leo, is there any milk in the fridge? Leo: Yes, there is a carton of milk. Rose: Are there any eggs? Leo: No, there aren't any eggs. And there isn't much butter. Rose: Then we need some eggs and some butter.",
+          "question": {
+            "en": "What does Rose need?",
+            "th": "โรสต้องการอะไร"
+          },
+          "choices": [
+            "Milk and eggs",
+            "Eggs and butter",
+            "Milk and butter"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c150-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Receptionist: Good evening. Can I help you? Man: Yes, please. I would like a double room. Receptionist: How long would you like to stay? Man: Two nights. Receptionist: Would you like breakfast? Man: No, thank you. Is there wifi in the room? Receptionist: Yes, there is. It is free.",
+          "question": {
+            "en": "How long would the man like to stay?",
+            "th": "ผู้ชายคนนี้ต้องการพักนานเท่าไร"
+          },
+          "choices": [
+            "One night",
+            "Two weeks",
+            "Two nights"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c150-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "I am Nan. Last Monday my train was late and I had to take a taxi to school. It was expensive. Tomorrow I will have to get up early because I have a meeting at eight o'clock.",
+          "question": {
+            "en": "Why did Nan have to take a taxi?",
+            "th": "ทำไมแนนต้องนั่งแท็กซี่"
+          },
+          "choices": [
+            "Her train was late",
+            "She had a meeting",
+            "She got up late"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c150-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Man: Excuse me, I am lost. Which way is the hotel? Rose: Go straight along this road to the roundabout. The station is near the roundabout. The hotel is across the street from the station. Man: Are there any taxis? Rose: Yes, there are taxis in front of the hotel.",
+          "question": {
+            "en": "Where is the hotel?",
+            "th": "โรงแรมอยู่ที่ไหน"
+          },
+          "choices": [
+            "Next to the bank",
+            "Across the street from the station",
+            "Behind the library"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c150-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "Whose umbrella is this? It isn't mine. I think it is hers.",
+          "accept": [
+            "Whose umbrella is this? It isn't mine. I think it's hers."
+          ]
+        },
+        {
+          "id": "c150-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "How often do you go to the gym? I go twice a week."
+        },
+        {
+          "id": "c150-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "There isn't any bread, but there are a lot of eggs."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        126,
+        133,
+        140,
+        147
+      ],
+      "exercises": [
+        {
+          "id": "c150-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด คำถามที่ขึ้นต้นด้วย Which เสียงท้ายประโยคลง คำถามที่ตอบ Yes/No เสียงท้ายประโยคขึ้น (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "Excuse me, which way is the station?",
+            "It is straight ahead, near the roundabout.",
+            "Is it far?",
+            "No, it isn't. It is across the street from the hotel."
+          ],
+          "phonemes": [
+            "intonation"
+          ]
+        },
+        {
+          "id": "c150-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง of เบา ๆ และเน้นพยางค์ที่สองของ reporters กับ departure (ไม่นับคะแนน)"
+          },
+          "text": "There are a lot of reporters at the departure gate.",
+          "ipa": "/ðer ər ə lɑːt əv rɪˈpɔːrtərz ət ðə dɪˈpɑːrtʃər ɡeɪt/",
+          "phonemes": [
+            "schwa",
+            "stress"
+          ]
+        },
+        {
+          "id": "c150-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What would you like to eat tonight? What would you like to be in the future?",
+          "sampleAnswer": "I would like some fried rice and a glass of water. In the future I would like to be a chef.",
+          "keywords": [
+            "would",
+            "like"
+          ]
+        },
+        {
+          "id": "c150-speak-04",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What is there in your neighbourhood? How often do you go to the market?",
+          "sampleAnswer": "There is a bakery and a small park in my neighbourhood. There are a lot of shops. I go to the market twice a week.",
+          "keywords": [
+            "there",
+            "week"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        125,
+        132,
+        139,
+        146
+      ],
+      "exercises": [
+        {
+          "id": "c150-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "It is Sunday morning. Leo's cousin visits Leo's neighbourhood. Leo and his cousin walk along the street to the bakery on the corner. They buy a loaf of bread. Then they go to the square. In the square there is a fountain and a statue. There aren't many people and there aren't any cars. They sit near the fountain and eat some bread. The cousin would like to see the mall. Leo says: \"It is near the square. We can walk.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What do they buy at the bakery?",
+                "th": "พวกเขาซื้ออะไรที่ร้านขนมปัง"
+              },
+              "choices": [
+                "A slice of pizza",
+                "A loaf of bread",
+                "A bottle of water"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What is there in the square?",
+                "th": "ในลานกว้างมีอะไร"
+              },
+              "choices": [
+                "A fountain and a statue",
+                "A temple and a playground",
+                "A bakery and a mall"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Are there any cars in the square?",
+                "th": "ในลานกว้างมีรถยนต์ไหม"
+              },
+              "choices": [
+                "Yes, there are",
+                "No, there aren't"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "c150-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องการเดินทางของเคทเมื่อวันศุกร์ที่แล้ว แล้วตอบคำถาม"
+          },
+          "text": "Last Friday Kate went to Chiang Mai by plane. Her flight was at nine o'clock in the morning, but the plane was two hours late. She had to wait at the gate. She didn't have any food in her bag. She bought a sandwich and a bottle of water at the airport. On the plane her seat was in the middle. The journey was one hour. In Chiang Mai she took a taxi to her hotel. Next month she will have to go to Chiang Mai again. She would like a seat near the window.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did Kate have to wait at the gate?",
+                "th": "ทำไมเคทต้องรอที่ประตูขึ้นเครื่อง"
+              },
+              "choices": [
+                "She forgot her ticket",
+                "She missed the flight",
+                "The plane was late"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "How long was the journey on the plane?",
+                "th": "การเดินทางบนเครื่องบินนานเท่าไร"
+              },
+              "choices": [
+                "One hour",
+                "Two hours",
+                "Nine hours"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where was Kate's seat on the plane?",
+                "th": "ที่นั่งของเคทบนเครื่องบินอยู่ตรงไหน"
+              },
+              "choices": [
+                "Near the window",
+                "In the middle",
+                "Next to the gate"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "c150-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านบทสนทนาแล้วตอบคำถาม"
+          },
+          "text": "After the English class there are two bags and a mobile phone on a bench at school.\nRose: Whose bags are these?\nLeo: The red bag is Ann's.\nRose: And the pink bag? Is it yours, Leo?\nLeo: No, it isn't mine! It is Nan's.\nRose: Which bag is heavier?\nLeo: The pink bag. There are a lot of books in it.\nRose: And whose phone is this?\nLeo: I think it is yours.\nRose: Yes, it is mine. Thank you, Leo!",
+          "questions": [
+            {
+              "question": {
+                "en": "Whose bag is red?",
+                "th": "กระเป๋าสีแดงเป็นของใคร"
+              },
+              "choices": [
+                "Nan's",
+                "Leo's",
+                "Ann's"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "Which bag is heavier?",
+                "th": "กระเป๋าใบไหนหนักกว่า"
+              },
+              "choices": [
+                "The pink bag",
+                "The red bag",
+                "The blue bag"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who is the owner of the phone?",
+                "th": "ใครเป็นเจ้าของโทรศัพท์"
+              },
+              "choices": [
+                "Leo",
+                "Rose",
+                "Nan"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        125,
+        132,
+        139,
+        146
+      ],
+      "exercises": [
+        {
+          "id": "c150-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "does",
+            "How",
+            "often",
+            "your",
+            "brother",
+            "play",
+            "football"
+          ],
+          "answer": "How often does your brother play football"
+        },
+        {
+          "id": "c150-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "lives",
+            "Who",
+            "next",
+            "to",
+            "the",
+            "bakery"
+          ],
+          "answer": "Who lives next to the bakery"
+        },
+        {
+          "id": "c150-write-03",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม (เสนอเครื่องดื่มอย่างสุภาพ)"
+          },
+          "words": [
+            "you",
+            "Would",
+            "like",
+            "a",
+            "cup",
+            "of",
+            "tea"
+          ],
+          "answer": "Would you like a cup of tea"
+        },
+        {
+          "id": "c150-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม some, any, much หรือ many (ใช้คำละหนึ่งครั้ง)"
+          },
+          "text": "There is ___ rice in the cupboard. There aren't ___ eggs. The box is empty. How ___ sugar do you need? We don't have ___ apples. We have only two.",
+          "answer": [
+            "some",
+            "any",
+            "much",
+            "many"
+          ]
+        },
+        {
+          "id": "c150-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม had to, will have to หรือ didn't have to (ใช้คำละหนึ่งครั้ง)"
+          },
+          "text": "Last night we didn't have any food at home and we ___ go to a restaurant. Next Monday Dan ___ get up at five o'clock. Yesterday was a holiday and Leo ___ go to school.",
+          "answer": [
+            "had to",
+            "will have to",
+            "didn't have to"
+          ],
+          "strict": false
+        },
+        {
+          "id": "c150-write-06",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม next, front, through หรือ into (ใช้คำละหนึ่งครั้ง)"
+          },
+          "text": "The bank is ___ to the shop. A taxi is in ___ of the hotel. Go ___ the market to the library. Open the door and go ___ the library.",
+          "answer": [
+            "next",
+            "front",
+            "through",
+            "into"
+          ]
+        },
+        {
+          "id": "c150-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (พูดกับพนักงานในร้านอาหารอย่างสุภาพ)"
+          },
+          "th": "ขอน้ำส้มหนึ่งแก้ว",
+          "accept": [
+            "I would like a glass of orange juice",
+            "I would like a glass of orange juice, please",
+            "Can I have a glass of orange juice",
+            "Can I have a glass of orange juice, please",
+            "Could I have a glass of orange juice",
+            "Could I have a glass of orange juice, please",
+            "May I have a glass of orange juice",
+            "May I have a glass of orange juice, please",
+            "I want a glass of orange juice",
+            "I want a glass of orange juice, please",
+            "A glass of orange juice, please",
+            "I would like one glass of orange juice",
+            "I would like one glass of orange juice, please",
+            "Can I have one glass of orange juice",
+            "Can I have one glass of orange juice, please",
+            "Could I have one glass of orange juice",
+            "Could I have one glass of orange juice, please",
+            "May I have one glass of orange juice",
+            "May I have one glass of orange juice, please",
+            "I want one glass of orange juice",
+            "I want one glass of orange juice, please",
+            "One glass of orange juice, please"
+          ]
+        },
+        {
+          "id": "c150-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สนามบินอยู่ไกลจากโรงแรมแค่ไหน",
+          "accept": [
+            "How far is the airport from the hotel",
+            "How far is it from the hotel to the airport",
+            "How far is it from the airport to the hotel",
+            "How far is the hotel from the airport",
+            "How far from the hotel is the airport",
+            "How far away is the airport from the hotel"
+          ]
+        },
+        {
+          "id": "c150-write-09",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ร่มคันนี้เป็นของใคร",
+          "accept": [
+            "Whose umbrella is this",
+            "Whose is this umbrella",
+            "Whose umbrella is it",
+            "Who is the owner of this umbrella",
+            "Whose umbrella is this one"
+          ]
+        },
+        {
+          "id": "c150-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-departure"
+            },
+            {
+              "vocabId": "v-receptionist"
+            },
+            {
+              "vocabId": "v-salary"
+            },
+            {
+              "vocabId": "v-deadline"
+            },
+            {
+              "vocabId": "v-attachment"
+            }
+          ]
+        },
+        {
+          "id": "c150-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-cupboard"
+            },
+            {
+              "vocabId": "v-pharmacy"
+            },
+            {
+              "vocabId": "v-roundabout"
+            },
+            {
+              "vocabId": "v-waterfall"
+            },
+            {
+              "vocabId": "v-butterfly"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
