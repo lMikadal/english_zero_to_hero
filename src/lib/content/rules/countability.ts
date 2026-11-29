@@ -8,6 +8,7 @@
 //  some-any-use (WARNING)      "some" in a negative, "any" in a plain positive: both can be right ("any day"), so only a warning
 // Read in every learner-facing English text and accepted answer (not grammar cards).
 import { ADJECTIVES } from "@/lib/answers/equivalents";
+import { PROPER_NAMES } from "./allowlists";
 import type { Problem } from "../loader";
 import type { RuleContext } from "./context";
 import { checkedEnglish } from "./grammar-not-yet";
@@ -18,6 +19,8 @@ const NUMBERS = new Set(["two", "three", "four", "five", "six", "seven", "eight"
 const NEGATION = new Set(["not", "never", "no", "without", "hardly"]);
 /** After "a rice" a word that is not one of these is probably the second half of a compound ("a rice bowl"): not judged. */
 const STOP = new Set(["is", "are", "was", "were", "am", "and", "or", "but", "in", "on", "at", "to", "of", "for", "with", "from", "by", "that", "who", "which", "when", "too", "please", "now", "today", "here", "there"]);
+const NAMES = PROPER_NAMES.map((n) => n.toLowerCase());
+const FREQUENCY = new Set(["always", "usually", "often", "sometimes", "never", "also", "just"]);
 const IRREGULAR_PLURALS = ["people", "children", "men", "women", "feet", "teeth", "mice"];
 
 type Sets = { uncountable: Set<string>; plural: Set<string>; singular: Set<string>; adjectives: Set<string> };
@@ -52,7 +55,9 @@ function thereAgreement(t: string[], s: Sets): string | undefined {
     if (t[k] === "no") k++;
     const first = t[k];
     let group: "singular" | "plural" | undefined;
-    if (first === "a" || first === "an" || first === "one") {
+    if (first === "one" && (t[k + 1] === "hundred" || t[k + 1] === "thousand" || t[k + 1] === "million")) group = "plural";
+    else if (first === "one" && t[k + 1] === "or") group = undefined;
+    else if (first === "a" || first === "an" || first === "one") {
       if (t[k + 1] === "lot" || t[k + 1] === "few" || t[k + 1] === "couple" || t[k + 1] === "pair") { group = undefined; }
       else group = "singular";
     } else if (first !== undefined && NUMBERS.has(first)) group = "plural";
@@ -88,9 +93,10 @@ export function checkCountability(ctx: RuleContext): Problem[] {
               if (w === "many" && h && s.uncountable.has(h.word)) add("many-uncountable", `"many" goes with plural nouns; "${h.word}" is uncountable: use "much" (not much ${h.word}) or "a lot of ${h.word}".`);
               if (w === "much" && h && s.plural.has(h.word)) add("much-plural", `"much" goes with uncountable nouns; "${h.word}" is plural: use "many" or "a lot of ${h.word}".`);
               if (w === "much" && h && s.uncountable.has(h.word) && !negative && !question && !["too", "so", "as", "very", "how", "that", "this"].includes(t[i - 1] ?? "") && t[0] !== "how") add("much-positive", `"much" in a plain statement sounds unnatural: say "a lot of ${h.word}".`, "warning");
-              if ((w === "a" || w === "an") && h && s.uncountable.has(h.word) && (t[h.at + 1] === undefined || STOP.has(t[h.at + 1]))) add("a-uncountable", `"${h.word}" is uncountable: no "${w}" (say "some ${h.word}", or "a bottle of ..." for a container).`);
+              if ((w === "a" || w === "an") && t[i + 1] !== "little" && h && s.uncountable.has(h.word) && (t[h.at + 1] === undefined || STOP.has(t[h.at + 1]))) add("a-uncountable", `"${h.word}" is uncountable: no "${w}" (say "some ${h.word}", or "a bottle of ..." for a container).`);
               const stem = [w.replace(/s$/, ""), w.replace(/es$/, "")].find((x) => x !== w && s.uncountable.has(x));
-              if (stem && !s.uncountable.has(w)) add("uncountable-plural", `"${w}" does not exist: "${stem}" is uncountable (no plural).`);
+              const verbPosition = ["it", "he", "she", ...NAMES].includes(t[i - 1] ?? "") || (FREQUENCY.has(t[i - 1] ?? "") && ["it", "he", "she", ...NAMES].includes(t[i - 2] ?? "")); // "It rains", "Mali waters the park"
+              if (stem && !s.uncountable.has(w) && !verbPosition) add("uncountable-plural", `"${w}" does not exist: "${stem}" is uncountable (no plural).`);
               if (w === "some" && negative && !question && !t.includes("of")) add("some-any-use", `"some" in a negative: "any" is usual ("I don't have any money"), but "some" can be right in a polite offer.`, "warning");
               if (w === "any" && i > 0 && !negative && !question && !t.includes("if") && t[i - 1] !== "of") add("some-any-use", `"any" in a plain statement means "whichever" ("any day"): for "a few / a little" use "some".`, "warning");
             });
