@@ -40,15 +40,6 @@
           },
           "text": "My hobby is photography because I enjoy taking photos.",
           "ipa": "/maɪ ˈhɑːbi ɪz fəˈtɑːɡrəfi bɪˈkɔːz aɪ ɪnˈdʒɔɪ ˈteɪkɪŋ ˈfoʊtoʊz/"
-        },
-        {
-          "id": "d189-pron-02",
-          "type": "repeat_after_me",
-          "instruction": {
-            "th": "ฟังแล้วพูดตาม intend เน้นพยางค์ที่สอง"
-          },
-          "text": "I intend to save money.",
-          "ipa": "/aɪ ɪnˈtend tə seɪv ˈmʌni/"
         }
       ]
     },
@@ -288,6 +279,22 @@
           },
           "prompt": "Write four sentences about your hobby and your plans. Use used to, was / were + -ing, because or so, and intend to.",
           "minWords": 20
+        },
+        {
+          "id": "d189-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-budget"
+        },
+        {
+          "id": "d189-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-chance"
         }
       ]
     }

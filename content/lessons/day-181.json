@@ -40,15 +40,6 @@
           },
           "text": "The alarm rang while I was sleeping.",
           "ipa": "/ði əˈlɑːrm ræŋ waɪl aɪ wəz ˈsliːpɪŋ/"
-        },
-        {
-          "id": "d181-pron-02",
-          "type": "repeat_after_me",
-          "instruction": {
-            "th": "ฟังแล้วพูดตาม use เสียง /juːs/"
-          },
-          "text": "Nowadays kids don't use to light a candle.",
-          "ipa": "/ˈnaʊədeɪz kɪdz doʊnt juːs tə laɪt ə ˈkændl/"
         }
       ]
     },
@@ -165,14 +156,6 @@
             "Long"
           ],
           "answer": 0
-        },
-        {
-          "id": "d181-listen-05",
-          "type": "dictation",
-          "instruction": {
-            "th": "ฟังแล้วพิมพ์ตาม"
-          },
-          "audioText": "The alarm rang while I was sleeping. I used to have a toy."
         }
       ]
     },
@@ -354,6 +337,22 @@
           },
           "prompt": "Write four sentences about your childhood. Use used to, was / were + -ing and nowadays.",
           "minWords": 20
+        },
+        {
+          "id": "d181-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-legend"
+        },
+        {
+          "id": "d181-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-scratch"
         }
       ]
     }

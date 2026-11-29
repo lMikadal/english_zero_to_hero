@@ -40,15 +40,6 @@
           },
           "text": "I was running when I slipped.",
           "ipa": "/aɪ wəz ˈrʌnɪŋ wen aɪ slɪpt/"
-        },
-        {
-          "id": "d182-pron-02",
-          "type": "repeat_after_me",
-          "instruction": {
-            "th": "ฟังแล้วพูดตาม unforgettable เน้นพยางค์ที่สาม"
-          },
-          "text": "It was an unforgettable day.",
-          "ipa": "/ɪt wəz ən ˌʌnfərˈɡetəbl deɪ/"
         }
       ]
     },
@@ -290,6 +281,22 @@
           },
           "prompt": "Write four sentences about a memory or a small accident. Use was / were + -ing, used to and a time word.",
           "minWords": 20
+        },
+        {
+          "id": "d182-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-memory"
+        },
+        {
+          "id": "d182-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-bruise"
         }
       ]
     }

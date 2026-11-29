@@ -64,15 +64,6 @@
           },
           "text": "It was an unforgettable day.",
           "ipa": "/ɪt wəz ən ˌʌnfərˈɡetəbl deɪ/"
-        },
-        {
-          "id": "d180-pron-03",
-          "type": "repeat_after_me",
-          "instruction": {
-            "th": "ฟังแล้วพูดตาม album เน้นพยางค์แรก"
-          },
-          "text": "This is our photo album.",
-          "ipa": "/ðɪs ɪz ˈaʊər ˈfoʊtoʊ ˈælbəm/"
         }
       ]
     },
@@ -340,6 +331,14 @@
           "accept": [
             "Leo used to hate the sea"
           ]
+        },
+        {
+          "id": "d180-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-anniversary"
         }
       ]
     }

@@ -63,15 +63,6 @@
           },
           "text": "I have a few friends.",
           "ipa": "/aɪ həv ə fjuː frendz/"
-        },
-        {
-          "id": "d184-pron-03",
-          "type": "repeat_after_me",
-          "instruction": {
-            "th": "ฟังแล้วพูดตาม little ลงท้าย /l/"
-          },
-          "text": "We have a little time.",
-          "ipa": "/wi həv ə ˈlɪtl taɪm/"
         }
       ]
     },
@@ -369,6 +360,14 @@
           "accept": [
             "We have plenty of rice"
           ]
+        },
+        {
+          "id": "d184-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-amount"
         }
       ]
     }

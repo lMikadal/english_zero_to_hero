@@ -379,3 +379,9 @@ Rules added: `arrange-question`, `sound-words`, `phoneme-tags`, `cast-consistenc
 - **ความคิดตรวจที่ต้องอ่านฉาก (ยังไม่ทำ):** `scene-state` (ตัวละครเดียวกันในวันเดียวกัน: "has not decorated the flat yet" กับ "has decorated the living room"), `career-arithmetic` แบบ since ("has taught since March" ขัดกับ "for six years") ต้องเก็บจุดเริ่มต้นของแต่ละคนและแยกประโยคตามผู้พูด จึงคงเป็นหน้าที่ผู้ตรวจ; `duration-facts` ครอบคลุมเฉพาะรูป "for N years" / "N years ago"
 - รอบแก้ PR #89: `build` ย้ายมาสอนวัน 163 (ผู้ตรวจแนะ "built a bridge" แต่ built ยังไม่ได้สอนจนวัน 165); thai-names ของวัน > 150 ต่ำกว่า 0.5 (0.494) จึงเพิ่มคำข้างเคียง ตอนนี้ 0.685
 
+## สัปดาห์ 26–27 (วัน 176–189)
+- ประตู "a little" ตอนแรกกั้น "a little shy" (วัน 89–90) และ "a little yellow bird" (วัน 32) จึงจำกัดเฉพาะ "a little + นามนับไม่ได้"; "too much / too many" ของวัน 113–118 ไม่ถูกกั้น (ตามสัปดาห์ 24)
+- ไม่พบรั่วเก่า: `enjoy + -ing`, past continuous, used to ไม่มีในบทเดิมเลย (ตัวตรวจเดิม 0 ครั้ง ประตูใหม่ 0 ครั้ง)
+- `so` ไม่เคยปรากฏเป็นคำอังกฤษในบทเดิม (มีแต่ใน IPA) จึงสอนเป็นรายการคำวัน 185 ได้เลย; `while` ก็เช่นกัน (176); "so + adjective" (so tired) ไม่ได้กั้นแยก: หลังวัน 185 ใช้ได้
+- thai-names พื้น 0.6 ของวัน > 150 จับการลดลงจริง 0.584 ในรอบนี้ (เพิ่มคำข้างเคียง กำลัง เสนอ วิ่ง หวัง ตั้งใจ ทำไม ก่อน แล้ว)
+

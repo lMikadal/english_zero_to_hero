@@ -64,15 +64,6 @@
           },
           "text": "Call an ambulance.",
           "ipa": "/kɔːl ən ˈæmbjələns/"
-        },
-        {
-          "id": "d179-pron-03",
-          "type": "repeat_after_me",
-          "instruction": {
-            "th": "ฟังแล้วพูดตาม emergency เน้นพยางค์ที่สอง"
-          },
-          "text": "It is not an emergency.",
-          "ipa": "/ɪt ɪz nɑːt ən ɪˈmɜːrdʒənsi/"
         }
       ]
     },
@@ -343,6 +334,14 @@
           "accept": [
             "Leo was playing football when he slipped"
           ]
+        },
+        {
+          "id": "d179-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-emergency"
         }
       ]
     }

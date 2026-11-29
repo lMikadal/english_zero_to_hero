@@ -65,15 +65,6 @@
           },
           "text": "Nan enjoys photography.",
           "ipa": "/næn ɪnˈdʒɔɪz fəˈtɑːɡrəfi/"
-        },
-        {
-          "id": "d186-pron-03",
-          "type": "repeat_after_me",
-          "instruction": {
-            "th": "ฟังแล้วพูดตาม gardening ลงท้าย /ɪŋ/"
-          },
-          "text": "Mali loves gardening.",
-          "ipa": "/ˈmɑːli lʌvz ˈɡɑːrdnɪŋ/"
         }
       ]
     },
@@ -342,6 +333,14 @@
             "Ann practises playing chess every day because she wants to win",
             "Ann practises chess every day because she wants to win"
           ]
+        },
+        {
+          "id": "d186-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-photography"
         }
       ]
     }

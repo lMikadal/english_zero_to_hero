@@ -65,15 +65,6 @@
           },
           "text": "I was cooking when the phone rang.",
           "ipa": "/aɪ wəz ˈkʊkɪŋ wen ðə foʊn ræŋ/"
-        },
-        {
-          "id": "d176-pron-03",
-          "type": "repeat_after_me",
-          "instruction": {
-            "th": "ฟังแล้วพูดตาม were เสียงเบา /wər/"
-          },
-          "text": "They were playing football.",
-          "ipa": "/ðeɪ wər ˈpleɪɪŋ ˈfʊtbɔːl/"
         }
       ]
     },
@@ -385,6 +376,14 @@
             "Leo was riding the bike when he fell",
             "When Leo fell he was riding his bike"
           ]
+        },
+        {
+          "id": "d176-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-knock"
         }
       ]
     }

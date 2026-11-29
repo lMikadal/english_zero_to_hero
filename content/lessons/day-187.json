@@ -65,15 +65,6 @@
           },
           "text": "Leo's ambition is to be a pilot.",
           "ipa": "/ˈliːoʊz æmˈbɪʃn ɪz tə bi ə ˈpaɪlət/"
-        },
-        {
-          "id": "d187-pron-03",
-          "type": "repeat_after_me",
-          "instruction": {
-            "th": "ฟังแล้วพูดตาม improve เน้นพยางค์ที่สอง"
-          },
-          "text": "I want to improve my English.",
-          "ipa": "/aɪ wɑːnt tu ɪmˈpruːv maɪ ˈɪŋɡlɪʃ/"
         }
       ]
     },
@@ -345,6 +336,14 @@
           "accept": [
             "I want to improve my English"
           ]
+        },
+        {
+          "id": "d187-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-opportunity"
         }
       ]
     }

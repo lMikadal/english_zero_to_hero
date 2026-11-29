@@ -64,15 +64,6 @@
           },
           "text": "I slept because I was tired.",
           "ipa": "/aɪ slept bɪˈkɔːz aɪ wəz ˈtaɪərd/"
-        },
-        {
-          "id": "d185-pron-03",
-          "type": "repeat_after_me",
-          "instruction": {
-            "th": "ฟังแล้วพูดตาม so เสียงยาว /soʊ/"
-          },
-          "text": "I was tired, so I slept.",
-          "ipa": "/aɪ wəz ˈtaɪərd soʊ aɪ slept/"
         }
       ]
     },
@@ -383,6 +374,14 @@
             "Leo apologised to Rose yesterday because he broke the cup",
             "Yesterday Leo apologised to Rose because he broke the cup"
           ]
+        },
+        {
+          "id": "d185-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-apologise"
         }
       ]
     }

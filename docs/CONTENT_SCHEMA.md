@@ -564,3 +564,10 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 - **`present-perfect-time`** ดูเฉพาะอนุประโยคที่มี have / has ("graduated two years ago and he has worked there since November" ผ่าน)
 - **กฎเพิ่มจากรีวิว PR #89 (warning):** `duration-facts` (ตาราง `DURATION_FACTS`: แดน 8 ปี, โรส 6, แนน 12, มาลี 30, ลีโอ 3, เรย์เกษียณ 10 ปีที่แล้ว, แดนกับโรสแต่งงาน 10 ปีที่แล้ว), `in-this-period` ("in this decade" + present perfect → "This decade ..."), `bare-quote-command` ("The referee says stop" → กริยาคำสั่ง; ตัวตรวจใน `structure-not-yet`); `thai-names.real.test.ts` วัดสองคอร์ปัส: วัน 1–150 ≥ 0.6 และวัน > 150 ≥ 0.5 (ตอนนี้ 0.685) พร้อมพิมพ์คำข้างเคียงที่พลาดบ่อยเมื่อไม่ผ่าน
 
+### สัปดาห์ 26–27 (วัน 176–189) และกฎใหม่
+- **ประตู:** `past-continuous` 176 (was / were + กริยา-ing; กริยา -ing จากคลัง), `used-to` 177, `gerund-infinitive` 183 (กริยาที่ `forms.pattern = "ing"` ตามด้วย -ing), `few-little` 184 ("a little" + นามนับไม่ได้; "a little shy" เก่ากว่าและไม่ถูกกั้น), `so-because` 185 ("because of"); ตัวตรวจ `structure-not-yet` ของ past-continuous / used-to / verb-ing ถูกแทนด้วยประตูจริงแล้ว
+- **`forms.pattern`** (ing / to / both) บนรายการกริยาคือตารางแบบกริยาที่เดียว (marker ไม่ใช่รูปคำ `lexicon.ts` ข้ามคีย์นี้เหมือน `gradable`) ขับทั้งประตู `verb + -ing` และกฎ `gerund-infinitive-form`
+- **กฎ (`pattern-forms.ts`):** `past-continuous-form` (I were cooking, they was), `used-to-form` (I use to, didn't used to เป็นคำตอบเสริมเท่านั้น, used to + -ing, used to + จำนวนครั้ง, be used to), `gerund-infinitive-form` (enjoy to swim, want swimming error; stop to + กริยา warning), `few-little-form` (a few money, a little friends error; few / little เปล่า ๆ warning), `because-so-form` (Because ..., so ..., because of + ประโยค); `stative-continuous` อ่าน was / were ด้วย; `question-word-order` ไม่ตีว่า "When the phone rang I was cooking" เป็นคำถาม
+- **รอบนี้ thai-names:** พื้นของวัน > 150 เป็น 0.6 และจับการลดลงจริง (0.584) จึงเพิ่มคำข้างเคียงแล้วได้ 0.690
+- **`spell_word` ในบท:** วัน 176–189 ใช้วันละ 1–2 ข้อ (เสียงตามซ้ำข้อที่สองถูกถอดเพื่อไม่เกิน 16); `spell_word` ไม่นับในกฎ `word-exposure` เพราะ `learnerEnglish` ของมันว่าง
+
