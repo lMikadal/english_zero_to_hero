@@ -2246,7 +2246,7 @@
     "ipa": { "us": "/ˈspuːnfʊl/", "uk": "/ˈspuːnfʊl/" },
     "th": "หนึ่งช้อน",
     "topics": ["food_drink"],
-    "examples": [{ "en": "Add one spoonful of sugar.", "th": "ใส่น้ำตาลหนึ่งช้อน" }, { "en": "Dan takes a spoonful of soup.", "th": "แดนตักซุปหนึ่งช้อน" }],
+    "examples": [{ "en": "Leo wants a spoonful of sugar.", "th": "ลีโออยากได้น้ำตาลหนึ่งช้อน" }, { "en": "Dan takes a spoonful of soup.", "th": "แดนตักซุปหนึ่งช้อน" }],
     "collocations": ["a spoonful of"],
     "forms": { "plural": "spoonfuls" }
   },
