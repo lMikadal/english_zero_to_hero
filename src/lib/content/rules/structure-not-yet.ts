@@ -19,6 +19,7 @@ export type StructureDetector = { id: string; day: number; what: string; test: (
 const PRON = "(?:i|you|he|she|it|we|they)";
 const SUBJECT_BEFORE_MODAL = new RegExp(`\\b(?:${PRON}|[a-z]+)\\s+(?:could|couldn't|could not)\\s+(?!you\\b|i\\b|we\\b|he\\b|she\\b|they\\b)`);
 const NOT_ING_VERB = new Set(["morning", "evening", "something", "anything", "everything", "nothing", "thing", "king", "ring", "spring", "wedding", "building", "meeting", "boring", "interesting", "amazing", "exciting", "surprising", "tiring", "relaxing", "terrifying"]);
+const ADJ_PARTICIPLES = new Set(["married", "lost", "tired", "bored", "interested", "excited", "worried", "scared", "surprised", "crowded", "closed", "open", "born", "dressed", "broken", "finished", "used", "ready", "relaxed", "shocked", "pleased", "satisfied", "confused", "disappointed", "embarrassed", "frightened", "amazed"]);
 const MANNER = /\b(?:quickly|slowly|carefully|quietly|loudly|happily|badly|easily|nicely|politely|angrily|sadly|safely|clearly|gently|bravely|kindly|softly|beautifully|perfectly|properly|noisily)\b/;
 const PHRASAL = /\b(?:look(?:s|ed|ing)?\s+(?:for|after|up|forward)|turn(?:s|ed|ing)?\s+(?:on|off|up|down)|pick(?:s|ed|ing)?\s+up|give(?:s|n)?\s+up|gave\s+up|put(?:s|ting)?\s+(?:on|off|out|away)|take(?:s|n)?\s+(?:off|out|away)|took\s+(?:off|out|away)|find(?:s|ing)?\s+out|found\s+out|set(?:s|ting)?\s+up|carry\s+on|switch(?:es|ed)?\s+(?:on|off)|fill(?:s|ed)?\s+in|throw(?:s|n)?\s+away|threw\s+away)\b/;
 const FUTURE_MARK = /\b(?:tomorrow|tonight|next\s+(?:week|month|year|weekend|summer|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|later|soon|this\s+(?:evening|weekend|afternoon)|on\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/;
@@ -27,7 +28,13 @@ const BY_NOT_AGENT = /^(?:by\s+(?:\d|one|two|three|four|five|six|seven|eight|nin
 export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
   { id: "past-continuous", day: 176, what: "the past continuous (was / were + -ing)", test: (s) => [...s.matchAll(/\b(?:was|were|wasn't|weren't)\s+(?:not\s+|never\s+)?([a-z]{3,})ing\b/g)].some((m) => !NOT_ING_VERB.has(`${m[1]}ing`)) },
   { id: "there-was-will-be", day: PHASE_4_DAY, what: "there was / there were / there will be", test: (s) => /\bthere\s+(?:was|were|wasn't|weren't|will\s+be|won't\s+be)\b|\bthere'll\s+be\b/.test(s) },
-  { id: "passive", day: 225, what: "the passive (be + past participle + by)", test: (s, h) => [...s.matchAll(/\b(?:is|are|was|were|been|being|be)\s+(?:not\s+)?([a-z]+)\s+(by\b[^.?!]*)/g)].some((m) => (h.participles.has(m[1]) || isParticipleLike(m[1])) && !BY_NOT_AGENT.test(m[2])) },
+  {
+    id: "passive", day: 225, what: "the passive (be + past participle: made by, has been rescued, is grown)",
+    test: (s, h) =>
+      [...s.matchAll(/\b(?:is|are|was|were|been|being|be)\s+(?:not\s+)?([a-z]+)\s+(by\b[^.?!]*)/g)].some((m) => (h.participles.has(m[1]) || isParticipleLike(m[1])) && !BY_NOT_AGENT.test(m[2])) ||
+      [...s.matchAll(/\b(?:has|have|had)\s+(?:not\s+|never\s+|just\s+|already\s+)*been\s+(?:(?:not|never|just|already|also)\s+)*([a-z]+)\b/g)].some((m) => (h.participles.has(m[1]) || isParticipleLike(m[1])) && !h.adjectives.has(m[1]) && !ADJ_PARTICIPLES.has(m[1]) && m[1] !== "been") ||
+      [...s.matchAll(/\b(?:is|are|was|were)\s+(?:not\s+)?(made|built|written|sold|grown|invented|discovered)\b/g)].length > 0,
+  },
   { id: "conditional-if", day: 190, what: "if / unless clauses (conditionals)", test: (s) => /(?<!\bas\s)(?<!\bwhat\s)\b(?:if|unless)\b/.test(s) && !/\b(?:asked|ask|asks|know|knows|knew)\s+(?:\w+\s+)?if\b/.test(s) },
   {
     id: "relative-clause", day: 239, what: "a relative clause (noun + who / which / that / where / whose + verb)",
