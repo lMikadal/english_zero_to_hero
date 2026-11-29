@@ -15,6 +15,7 @@ export const PRESENT_PERFECT_TIME_RULE = "present-perfect-time";
 export const PRESENT_PERFECT_FORM_RULE = "present-perfect-form";
 export const BEEN_GONE_PERSON_RULE = "been-gone-person";
 export const FINISHED_TIME_REPLY_RULE = "finished-time-reply";
+export const IN_THIS_PERIOD_RULE = "in-this-period";
 const PAST_QUESTION = /\b(?:did|was|were)\b/i;
 const FINISHED_WORD = /\b(?:yesterday|ago|last\s+\w+|on\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|in\s+(?:19|20)\d\d)\b/i;
 const ADVERBS = new Set(["not", "never", "already", "just", "ever", "also", "always", "still", "really", "yet"]);
@@ -73,6 +74,7 @@ export function checkPresentPerfectForm(ctx: RuleContext): Problem[] {
                 if (w === "gone" && (PLURAL.has(prev) && prev !== "they" || (question && i === 0 && ["you", "i", "we"].includes(t[i + 1] ?? "")))) add(BEEN_GONE_PERSON_RULE, `"I / we have gone to" says the speaker is still there; for a visit that is over say "have been to" ("I have been to Japan").`, "warning");
               }
             }
+            if (perfect && /\bin this (?:decade|week|month|year|century|morning|afternoon)\b/i.test(sentence)) add(IN_THIS_PERIOD_RULE, `with the present perfect say "This decade the town has built ..." / "She has eaten rice this week" (no "in"): "in this decade" is not the natural order here.`, "warning");
             const whenQuestion = t[0] === "when" && (t[1] === "have" || t[1] === "has");
             if (perfect || whenQuestion) {
               // only the clause(s) with have / has count: "My cousin graduated two years ago and he has worked there since November" is fine

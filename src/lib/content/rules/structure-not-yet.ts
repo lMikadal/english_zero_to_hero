@@ -40,6 +40,7 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
     test: (s, h) => !s.trim().endsWith("?") && [...s.matchAll(/\b([a-z]+)\s+(?:,\s*)?(who|which|that|where|whose)\s+([a-z]+)/g)].some((m) => h.nouns.has(m[1]) && !(m[2] === "that" && /^(?:is|are|was|were)$/.test(m[3]) && false)),
   },
   { id: "reported-speech", day: PHASE_4_DAY, what: "reported speech (said that / told me / asked if)", test: (s) => /\b(?:said|says|say)\s+that\b|\btold\s+(?:me|him|her|us|them|you)\b|\basked\s+(?:(?:me|him|her|us|them|you)\s+)?(?:if|whether)\b/.test(s) },
+  { id: "bare-quote-command", day: PHASE_4_DAY, what: "a bare reported command (The referee says stop: use a verb, The referee stops the match)", test: (s) => /\b(?:referee|teacher|coach|police|guard|doctor|boss|manager)\s+(?:says|said)\s+(?:stop|go|wait|run|sit|stand)\b/.test(s) },
   { id: "used-to", day: 177, what: "used to (past habit: I used to play)", test: (s) => /\bused\s+to\b/.test(s) },
   { id: "could-past-ability", day: 211, what: "could / couldn't / was able to for past ability", test: (s) => SUBJECT_BEFORE_MODAL.test(s) || /\b(?:was|were)\s+able\s+to\b/.test(s) },
   {
