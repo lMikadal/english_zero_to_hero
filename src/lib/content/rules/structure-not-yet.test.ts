@@ -5,7 +5,7 @@ import { STRUCTURE_DETECTORS, structuresIn, type StructureHelpers } from "./stru
 const H: StructureHelpers = {
   nouns: new Set(["man", "place", "woman", "book", "friend", "bag", "house", "room", "boy", "day", "city", "cafe"]),
   adjectives: new Set(["big", "small", "tall", "easy", "hard", "important", "tired", "next", "close", "old", "hot", "happy", "difficult"]),
-  participles: new Set(["made", "written", "eaten", "seen", "done", "built", "visited", "finished", "left", "gone", "been", "painted", "tired"]),
+  participles: new Set(["made", "written", "eaten", "seen", "done", "built", "visited", "finished", "left", "gone", "been", "painted", "tired", "hurt", "rescued", "grown", "married", "lost", "closed", "born"]),
 };
 const ids = (s: string) => structuresIn(s, H).map((x) => x.id);
 
@@ -13,6 +13,7 @@ const POSITIVE: [string, string][] = [
   ["past-continuous", "I was reading when Leo came."], ["past-continuous", "They were not playing football."], ["past-continuous", "She wasn't sleeping."],
   ["there-was-will-be", "There was a crash on the road."], ["there-was-will-be", "There were two cats."], ["there-was-will-be", "There will be a party."],
   ["passive", "The book was written by Ray."], ["passive", "The house is built by a man."],
+  ["passive", "No one has been hurt."], ["passive", "Three people have been rescued."], ["passive", "The house has been built."], ["passive", "Rice is grown in Thailand."], ["passive", "The bag is made of paper."],
   ["conditional-if", "If it rains, we stay home."], ["conditional-if", "Go now unless you are tired."],
   ["relative-clause", "The man who lives here is a doctor."], ["relative-clause", "This is the place where we met."], ["relative-clause", "The book that is on the table is mine."], ["relative-clause", "The woman whose bag is red is Ann."],
   ["reported-speech", "He said that he was tired."], ["reported-speech", "She told me a story."], ["reported-speech", "Leo asked if I was ready."],
@@ -33,6 +34,7 @@ const POSITIVE: [string, string][] = [
   ["it-adj-to", "It is easy to learn English."], ["it-adj-to", "It's important to rest."],
 ];
 const NEGATIVE: string[] = [
+  "He has been tired.", "She has been married for ten years.", "The shop is closed.", "He was born in May.", "I am married.", "She is lost.", "He has been to Japan.", "It has been a long day.", "We have been busy.", "No one is hurt.", "The bag is red.",
   "I was in the park.", "The morning was nice.", "It was a good book.", "There is a cat.", "Is there a bank?", "There are two cats.",
   "The book is on the table.", "The house is big.", "He is tired.", "The shop is closed by six.", "Go by bus.",
   "Which bag is bigger?", "Who is that man?", "What is the book about?", "Where is the place?", "I know that Leo is ten.", "That is my bag.",
