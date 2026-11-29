@@ -63,10 +63,10 @@ const PAST_TIME_WORDS = new Set(["yesterday", "last", "ago"]);
 export const CAN_ABILITY_DAY = 85;
 export const CAN_REQUEST_DAY = 86;
 
-/** Week 14 (phase 2): comparatives -er and than on day 92, more + adjective and better / worse on day 93; superlatives are not taught before day 99 (outline docs/CURRICULUM.md). */
+/** Week 14 (phase 2): comparatives -er and than on day 92, more + adjective and better / worse on day 93; superlatives are not taught before day 106 (outline docs/CURRICULUM.md). */
 export const COMPARATIVE_DAY = 92;
 export const COMPARATIVE_MORE_DAY = 93;
-export const SUPERLATIVE_DAY = 99;
+export const SUPERLATIVE_DAY = 106;
 
 /**
  * The grammar structures a grammar_note can explain (`structures` ids) and the first day each is allowed. Every gate below
