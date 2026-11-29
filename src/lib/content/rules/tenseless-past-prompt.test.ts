@@ -36,6 +36,11 @@ describe("tenseless-past-prompt (warning): a past model answer needs a past mark
     expect(run(tr("ฉันต้องไปเที่ยว", ["I have to visit"]))).toEqual([]);
     expect(run(tr("เราสนุกกับหนังเรื่องนี้", ["We enjoyed the film"]))).toHaveLength(1);
   });
+  it("is quiet for a past continuous model answer (was / were + -ing): กำลัง ... ตอนที่ carries the tense", () => {
+    expect(run(tr("ฉันกำลังทำอาหารตอนที่โทรศัพท์ดัง", ["I was cooking when the phone rang"]))).toEqual([]);
+    expect(run(tr("พวกเขากำลังเล่นฟุตบอล", ["They were playing football"]))).toEqual([]);
+    expect(run(tr("เราสนุกกับหนังเรื่องนี้", ["We were at the film"]))).toHaveLength(1);
+  });
   it("lists its markers in one place", () => {
     expect(PAST_MARKERS).toContain("เมื่อวาน");
     expect(PAST_MARKERS).toContain("ที่แล้ว");
