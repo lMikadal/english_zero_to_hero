@@ -683,28 +683,37 @@ describe("wiring in the Makefile, env example and check-env", () => {
   });
   it("prod-up and prod-down take an automatic backup when the newest is old (prod only by default, AUTO_ON_UP overrides)", () => {
     const up = slice("prod-up:", "prod-update:");
-    expect(up).toContain("auto-backup.sh");
+    expect(up).toContain("auto-backup-hook.sh");
     expect(up).toContain("AUTO_ON_UP");
-    expect(up.indexOf("up -d --wait")).toBeLessThan(up.indexOf("auto-backup.sh"));
+    expect(up.indexOf("up -d --wait")).toBeLessThan(up.indexOf("auto-backup-hook.sh"));
     const down = slice("prod-down:", "prod-logs:");
-    expect(down).toContain("auto-backup.sh");
-    expect(down.indexOf("auto-backup.sh")).toBeLessThan(down.indexOf("$(PROD) down"));
+    expect(down).toContain("auto-backup-hook.sh");
+    expect(down.indexOf("auto-backup-hook.sh")).toBeLessThan(down.indexOf("$(PROD) down"));
     expect(mk).toMatch(/AUTO_ON_UP \?= \$\(if \$\(filter ezh_prod,\$\(PROD_PROJECT\)\),1,0\)/);
   });
-  it("S5: both hooks run under `timeout 300`, so a hung pg_dump cannot block starting or stopping the app", () => {
+  // Changed 2026-11-29: the limit used to be `timeout 300 sh scripts/prod/auto-backup.sh` in the Makefile itself. On a terminal
+  // that very wrapper stopped the backup (scripts/prod/tty.test.ts), so the limit moved into auto-backup-hook.sh.
+  it("S5: both hooks run under a time limit (300 s unless AUTO_BACKUP_TIMEOUT says otherwise), so a hung pg_dump cannot block starting or stopping the app", () => {
     for (const body of [slice("prod-up:", "prod-update:"), slice("prod-down:", "prod-logs:")]) {
-      const line = body.split("\n").find((l) => l.includes("auto-backup.sh")) ?? "";
-      expect(line).toMatch(/timeout 300 sh scripts\/prod\/auto-backup\.sh/);
+      const line = body.split("\n").find((l) => l.includes("auto-backup-hook.sh")) ?? "";
+      expect(line).toMatch(/AUTO_BACKUP_TIMEOUT='\$\(AUTO_BACKUP_TIMEOUT\)'.* sh scripts\/prod\/auto-backup-hook\.sh/);
+      expect(line).toContain("$(PROD_SCRIPT_ENV) $(PROD_AUTO_ENV)");
     }
+    expect(mk).toMatch(/^AUTO_BACKUP_TIMEOUT \?= 300$/m);
+    const hook = fs.readFileSync(script("auto-backup-hook.sh"), "utf8");
+    expect(hook).toMatch(/^timeout -k 10 "\$secs" sh "\$here\/auto-backup\.sh" < \/dev\/null &$/m);
+    expect(hook).not.toMatch(/^[^#]*--foreground/m); // it would leave a hung docker client holding the lock (see the script's header)
   });
   it("S4: the full status knows which checkout it is run from", () => {
     expect(slice("prod-backup-auto-status:", "# ---- Stage and ci")).toMatch(/REPO='?\$\(CURDIR\)/);
   });
   it("a failing automatic backup in prod-up / prod-down never blocks starting or stopping", () => {
+    // the hook always exits 0 (its behaviour is tested in tty.test.ts); here: nothing after it on the line can fail the recipe
     for (const body of [slice("prod-up:", "prod-update:"), slice("prod-down:", "prod-logs:")]) {
-      const line = body.split("\n").find((l) => l.includes("auto-backup.sh")) ?? "";
-      expect(line).toMatch(/\|\||; *fi|-@/);
+      const line = body.split("\n").find((l) => l.includes("auto-backup-hook.sh")) ?? "";
+      expect(line).toMatch(/sh scripts\/prod\/auto-backup-hook\.sh; fi$/);
     }
+    expect(fs.readFileSync(script("auto-backup-hook.sh"), "utf8").trimEnd()).toMatch(/\nexit 0$/);
   });
   it("prod-status prints the newest backup, its age and the warnings", () => {
     expect(slice("prod-status:", "prod-migrate:")).toContain("auto-backup-status.sh --brief");

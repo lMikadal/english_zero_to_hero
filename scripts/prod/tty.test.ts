@@ -12,7 +12,10 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+// several tests wait for a real time limit of a few seconds, twice in one case
+vi.setConfig({ testTimeout: 90_000 });
 
 const dir = path.resolve(import.meta.dirname);
 const script = (name: string) => path.join(dir, name);

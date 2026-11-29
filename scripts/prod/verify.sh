@@ -11,13 +11,13 @@ fail() { echo "ERROR: $*" >&2; exit 1; }
 
 scratch="ezh_verify_$(date +%s)_$$"
 # shellcheck disable=SC2086
-$COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d postgres -c "CREATE DATABASE $scratch" > /dev/null \
+$COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d postgres -c "CREATE DATABASE $scratch" < /dev/null > /dev/null \
   || fail "postgres is not running (make prod-up) (ฐานข้อมูลไม่ได้รันอยู่)"
 drop() {
   rc=$?
   trap - EXIT
   # shellcheck disable=SC2086
-  $COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d postgres -c "DROP DATABASE IF EXISTS $scratch WITH (FORCE)" > /dev/null 2>&1 || echo "WARNING: could not drop scratch database $scratch" >&2
+  $COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d postgres -c "DROP DATABASE IF EXISTS $scratch WITH (FORCE)" < /dev/null > /dev/null 2>&1 || echo "WARNING: could not drop scratch database $scratch" >&2
   exit "$rc"
 }
 trap drop EXIT
@@ -27,6 +27,6 @@ $COMPOSE_CMD exec -T postgres pg_restore --no-owner --no-acl --exit-on-error -U 
   || fail "this backup could NOT be restored (restore กลับไม่ได้)"
 for q in "select 'migrations=' || count(*) from drizzle.__drizzle_migrations" "select 'progress=' || count(*) from progress" "select 'srs_cards=' || count(*) from srs_cards" "select 'attempts=' || count(*) from attempts"; do
   # shellcheck disable=SC2086
-  $COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d "$scratch" -tAc "$q" || fail "the restored copy is missing expected tables"
+  $COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d "$scratch" -tAc "$q" < /dev/null || fail "the restored copy is missing expected tables"
 done
 echo "backup OK (restorable): $file"
