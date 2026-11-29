@@ -1,0 +1,374 @@
+{
+  "day": 155,
+  "phase": 3,
+  "week": 23,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Have you ever flown? Questions about experience",
+    "th": "คุณเคยบินไหม: ถามประสบการณ์"
+  },
+  "objectives": [
+    {
+      "en": "Ask about experience: Have you ever been to Japan? Has Leo ever flown?",
+      "th": "ถามเรื่องประสบการณ์ได้: Have you ever been to Japan? Has Leo ever flown?"
+    },
+    {
+      "en": "Answer with a short answer: Yes, I have. No, I haven't. Yes, she has. No, he hasn't",
+      "th": "ตอบสั้น ๆ ได้: Yes, I have. No, I haven't. Yes, she has. No, he hasn't"
+    },
+    {
+      "en": "Say the weak /həv/ in Have you ever and the ending of haven't and hasn't",
+      "th": "ออกเสียง have เบา /həv/ ใน Have you ever และท้ายคำของ haven't และ hasn't ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-amazing",
+    "v-scary",
+    "v-exciting",
+    "v-unusual",
+    "v-several",
+    "v-ski"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Questions: /həv/ and haven't",
+        "th": "คำถาม: /həv/ และ haven't"
+      },
+      "exercises": [
+        {
+          "id": "d155-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "haven't",
+          "ipa": "/ˈhævnt/",
+          "tipTh": "haven't /ˈhævnt/ และ hasn't /ˈhæznt/ ออกเสียง n ท้ายคำแล้วหยุดที่ t เบา ๆ ส่วน Have you ever ... ? ขึ้นเสียงท้ายประโยค และ have ต้นประโยคออกเสียงเบา /həv/ ในคำถามเปิด",
+          "examples": [
+            "haven't",
+            "hasn't",
+            "have",
+            "has"
+          ]
+        },
+        {
+          "id": "d155-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ขึ้นเสียงท้ายประโยค"
+          },
+          "text": "Have you ever been to Japan?",
+          "ipa": "/həv ju ˈevər bɪn tə dʒəˈpæn/"
+        },
+        {
+          "id": "d155-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม haven't ลงเสียงท้าย"
+          },
+          "text": "No, I haven't.",
+          "ipa": "/noʊ aɪ ˈhævnt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: have you ever?",
+        "th": "ฟัง: คุณเคยไหม"
+      },
+      "exercises": [
+        {
+          "id": "d155-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "Have you ever ...? ถามและตอบประสบการณ์",
+          "bodyTh": "ถามประสบการณ์: Have / Has + ประธาน + (ever) + ช่อง 3 ...? Have you ever been to Japan? Has Leo ever flown? ตอบสั้น: Yes, I have. / No, I haven't. Yes, she has. / No, he hasn't. (ไม่พูดช่อง 3 ซ้ำ)\nผิดบ่อย: Do you ever been to Japan? ✗ → Have you ever been to Japan? ✓ และ Yes, I do. ✗ → Yes, I have. ✓",
+          "examples": [
+            {
+              "en": "Have you ever ridden a horse?",
+              "th": "คุณเคยขี่ม้าไหม"
+            },
+            {
+              "en": "Yes, I have.",
+              "th": "เคย"
+            },
+            {
+              "en": "Has Leo ever flown?",
+              "th": "ลีโอเคยบินไหม"
+            },
+            {
+              "en": "No, he hasn't.",
+              "th": "ไม่เคย"
+            }
+          ],
+          "structures": [
+            "present-perfect-question"
+          ],
+          "table": [
+            [
+              "ถาม",
+              "ตอบ"
+            ],
+            [
+              "Have you ever been to Japan?",
+              "Yes, I have. / No, I haven't."
+            ],
+            [
+              "Has she ever flown?",
+              "Yes, she has. / No, she hasn't."
+            ],
+            [
+              "Have they ever won?",
+              "Yes, they have. / No, they haven't."
+            ]
+          ]
+        },
+        {
+          "id": "d155-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอเคยบินไหม"
+          },
+          "audioText": "Ann: Have you ever flown, Leo? Leo: No, I haven't. I want to be a pilot. Have you ever flown? Ann: Yes, I have. It was exciting. Have you ever been in a cave? Leo: Yes, I have. It was dark and scary. Ann: Have you ever skied? Leo: No, I haven't. There is no snow here.",
+          "question": {
+            "en": "Has Leo ever flown?",
+            "th": "ลีโอเคยบินไหม"
+          },
+          "choices": [
+            "No, he hasn't.",
+            "Yes, he has.",
+            "Yes, he did."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d155-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-amazing"
+            },
+            {
+              "vocabId": "v-scary"
+            },
+            {
+              "vocabId": "v-exciting"
+            },
+            {
+              "vocabId": "v-unusual"
+            },
+            {
+              "vocabId": "v-several"
+            },
+            {
+              "vocabId": "v-ski"
+            }
+          ]
+        },
+        {
+          "id": "d155-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครเคยขี่ควาย"
+          },
+          "audioText": "Nan: Have you ever ridden a buffalo, Mali? Mali: Yes, I have. I have ridden a buffalo several times. It was unusual. Nan: Has Rose ever ridden a buffalo? Mali: No, she hasn't. It is an amazing animal.",
+          "question": {
+            "en": "Who has ridden a buffalo?",
+            "th": "ใครเคยขี่ควาย"
+          },
+          "choices": [
+            "Mali",
+            "Rose",
+            "Nan"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d155-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Have you ever flown? Yes, I have. It was exciting."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: questions and short answers",
+        "th": "พูด: ถามและตอบสั้น"
+      },
+      "exercises": [
+        {
+          "id": "d155-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Have you ever been to Japan?",
+            "Yes, I have.",
+            "No, I haven't.",
+            "Has Leo ever flown?",
+            "No, he hasn't.",
+            "Have you ever skied?",
+            "Have you ever ridden a horse?",
+            "Yes, she has.",
+            "It was amazing."
+          ]
+        },
+        {
+          "id": "d155-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามนี้ พูดว่า Yes, I have. หรือ No, I haven't."
+          },
+          "prompt": "Have you ever been to Chiang Mai?",
+          "sampleAnswer": "Yes, I have.",
+          "keywords": [
+            "have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: questions about experience",
+        "th": "อ่าน: ถามประสบการณ์"
+      },
+      "exercises": [
+        {
+          "id": "d155-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Ann is writing about her class. She asks Leo: \"Have you ever flown?\" Leo says: \"No, I haven't. I want to be a pilot.\" Ann asks: \"Have you ever been in a cave?\" Leo says: \"Yes, I have. It was dark and scary.\" Ann asks: \"Have you ever skied?\" Leo says: \"No, I haven't. There is no snow here.\" Ann says Leo has an exciting life.",
+          "questions": [
+            {
+              "question": {
+                "en": "Has Leo ever flown?",
+                "th": "ลีโอเคยบินไหม"
+              },
+              "choices": [
+                "No, he hasn't.",
+                "Yes, he has.",
+                "Yes, he did."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What was the cave like?",
+                "th": "ถ้ำเป็นอย่างไร"
+              },
+              "choices": [
+                "Dark and scary",
+                "Bright and warm",
+                "Cold and wet"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo want to be?",
+                "th": "ลีโออยากเป็นอะไร"
+              },
+              "choices": [
+                "A pilot",
+                "A doctor",
+                "A teacher"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: have you ever?",
+        "th": "เขียน: คุณเคยไหม"
+      },
+      "exercises": [
+        {
+          "id": "d155-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Have",
+            "you",
+            "ever",
+            "been",
+            "to",
+            "Japan"
+          ],
+          "answer": "Have you ever been to Japan"
+        },
+        {
+          "id": "d155-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย have หรือ has (คุณ; ลีโอ)"
+          },
+          "text": "___ you ever skied? No, I haven't. ___ Leo ever flown? No, he hasn't.",
+          "answer": [
+            "Have",
+            "Has"
+          ]
+        },
+        {
+          "id": "d155-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณเคยไปญี่ปุ่นไหม",
+          "accept": [
+            "Have you ever been to Japan",
+            "Did you ever go to Japan"
+          ]
+        },
+        {
+          "id": "d155-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอเคยบินไหม",
+          "accept": [
+            "Has Leo ever flown"
+          ]
+        },
+        {
+          "id": "d155-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ไม่ ฉันไม่เคยเล่นสกี",
+          "accept": [
+            "No, I have never skied",
+            "No, I haven't skied",
+            "No, I haven't"
+          ]
+        }
+      ]
+    }
+  ]
+}
