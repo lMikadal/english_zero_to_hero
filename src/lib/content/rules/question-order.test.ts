@@ -5,7 +5,7 @@ import { buildContext } from "./context";
 import { checkQuestionOrder, checkSubjectQuestion } from "./question-order";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
-const bank = [vocabItem({ id: "v-ring", word: "ring", pos: "verb", forms: { past: "rang", pastParticiple: "rung" } }), ...["live", "stay", "come", "want", "like", "happen", "wake", "work", "go", "leave", "fall", "arrive"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb" })), vocabItem({ id: "v-time", word: "time" }), vocabItem({ id: "v-colour", word: "colour" })];
+const bank = [vocabItem({ id: "v-fall", word: "fall", pos: "verb", forms: { past: "fell", pastParticiple: "fallen" } }), vocabItem({ id: "v-ring", word: "ring", pos: "verb", forms: { past: "rang", pastParticiple: "rung" } }), ...["live", "stay", "come", "want", "like", "happen", "wake", "work", "go", "leave", "arrive"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb" })), vocabItem({ id: "v-time", word: "time" }), vocabItem({ id: "v-colour", word: "colour" })];
 const say = (text: string): Exercise => ({ id: exId(134, "speak"), type: "repeat_after_me", instruction, text });
 const ctx = (text: string) => buildContext(data([lessonFile(134, [], [say(text)])], [vocabFile(bank)]));
 
