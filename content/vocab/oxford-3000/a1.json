@@ -11515,17 +11515,6 @@
     "collocations": ["along the street"]
   },
   {
-    "id": "v-through",
-    "word": "through",
-    "pos": "preposition",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/θruː/", "uk": "/θruː/" },
-    "th": "ผ่าน, ทะลุ",
-    "topics": ["places_city"],
-    "examples": [{ "en": "Go through the park.", "th": "ผ่านสวนสาธารณะไป" }, { "en": "The path goes through the forest.", "th": "ทางเดินผ่านป่า" }],
-    "collocations": ["through the park"]
-  },
-  {
     "id": "v-into",
     "word": "into",
     "pos": "preposition",
@@ -11535,17 +11524,6 @@
     "topics": ["places_city"],
     "examples": [{ "en": "Leo goes into the bakery.", "th": "ลีโอเดินเข้าไปในร้านขนมปัง" }, { "en": "Put the money into the bag.", "th": "ใส่เงินลงในกระเป๋า" }],
     "collocations": ["go into"]
-  },
-  {
-    "id": "v-down",
-    "word": "down",
-    "pos": "preposition",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/daʊn/", "uk": "/daʊn/" },
-    "th": "ลง, ไปตาม (ถนน)",
-    "topics": ["places_city"],
-    "examples": [{ "en": "Go down the stairs.", "th": "เดินลงบันได" }, { "en": "Go down this street.", "th": "ไปตามถนนสายนี้" }],
-    "collocations": ["go down"]
   },
   {
     "id": "v-straight",
@@ -12010,5 +11988,27 @@
     "topics": ["places_city"],
     "examples": [{ "en": "The picture is over the sofa.", "th": "รูปอยู่เหนือโซฟา" }, { "en": "The bridge is over the river.", "th": "สะพานอยู่เหนือแม่น้ำ" }],
     "collocations": ["over the river"]
+  },
+  {
+    "id": "v-through",
+    "word": "through",
+    "pos": "preposition",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/θruː/", "uk": "/θruː/" },
+    "th": "ผ่าน, ทะลุ",
+    "topics": ["places_city"],
+    "examples": [{ "en": "Go through the park.", "th": "ผ่านสวนสาธารณะไป" }, { "en": "The road goes through the forest.", "th": "ถนนผ่านป่า" }],
+    "collocations": ["through the park"]
+  },
+  {
+    "id": "v-down",
+    "word": "down",
+    "pos": "preposition",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/daʊn/", "uk": "/daʊn/" },
+    "th": "ลง, ลงไป",
+    "topics": ["places_city"],
+    "examples": [{ "en": "Go down the stairs.", "th": "เดินลงบันได" }, { "en": "Go down this street.", "th": "ไปตามถนนสายนี้" }],
+    "collocations": ["go down"]
   }
 ]
