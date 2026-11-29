@@ -8,7 +8,7 @@ import { checkedEnglish, grammarGates } from "./grammar-not-yet";
 import { tokenize } from "./lexicon";
 
 export const MODAL_BASE_RULE = "modal-base";
-const MODALS = new Set(["can", "could", "will", "should", "must"]);
+const MODALS = new Set(["can", "could", "will", "should", "must", "would"]);
 /** Spellings that do not exist: a modal has no -s, -ed or -ing. */
 const INVENTED_MODALS = new Set(["musts", "shoulds", "shoulded", "musted", "shoulding", "musting", "mustnt", "shouldnt"]);
 const SUBJECTS = new Set(["i", "you", "he", "she", "it", "we", "they", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
@@ -114,6 +114,46 @@ export function checkHaveToForm(ctx: RuleContext): Problem[] {
               else if (w === "have" && SINGULAR_SUBJECTS.has(prev) && !t.slice(Math.max(0, k - 3), k).some((x) => DO_FORMS.has(x)) && t[k - 1] !== "and") why = `"have to" goes with I / you / we / they; with he / she / it or a name say "has to" (Rose has to cook)`;
             });
             if (why) problems.push({ rule: HAVE_TO_FORM_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": ${why}.` });
+          }
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+export const WOULD_LIKE_FORM_RULE = "would-like-form";
+const WOULD_CONTRACTED = /^(?:i|you|he|she|we|they)'d$/;
+
+/** would like + noun or to + verb: "would like go", "would likes", "would to like", "would like swimming", "I'd like go" are errors. */
+export function checkWouldLikeForm(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  const verbs = new Set<string>(), nouns = new Set<string>();
+  for (const { item } of ctx.bank.values()) {
+    const w = item.word.toLowerCase();
+    if (item.pos === "verb") verbs.add(w);
+    if (item.pos === "noun" || item.pos === "adjective") nouns.add(w);
+  }
+  for (const w of nouns) verbs.delete(w); // "play", "work", "drink": a noun too, so "would like play" is not judged
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type === "grammar_note") continue;
+        for (const f of checkedEnglish(ex)) {
+          for (const sentence of f.text.split(/(?<=[.!?])\s+/)) {
+            const t = tokenize(sentence);
+            let why: string | undefined;
+            t.forEach((w, i) => {
+              if (why || !(w === "would" || WOULD_CONTRACTED.test(w))) return;
+              let k = i + 1;
+              if (t[k] === "not") k++;
+              if (w === "would" && SUBJECTS.has(t[k] ?? "") && (i === 0 || WH.has(t[i - 1]))) k++;
+              const x = t[k], next = t[k + 1];
+              if (x === "likes" || x === "liked") why = `"would like" never changes: "would ${x}" is not English (I would like tea)`;
+              else if (x === "to" && next === "like") why = `"would to like" is not English: say "would like"`;
+              else if (x === "like" && next !== undefined && (verbs.has(next) || (next.length > 4 && next.endsWith("ing") && !nouns.has(next) && (t[k + 2] === undefined || ["and", "or", "in", "on", "at", "with", "too", "now", "today", "tomorrow"].includes(t[k + 2]))))) why = `"would like" is followed by a noun or "to" + a verb ("would like tea", "would like to swim"), not by "${next}"`;
+            });
+            if (why) problems.push({ rule: WOULD_LIKE_FORM_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": ${why}.` });
           }
         }
       }
