@@ -1,0 +1,376 @@
+{
+  "day": 157,
+  "phase": 3,
+  "week": 23,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "He has gone to the post office: been and gone",
+    "th": "เขาไปที่ทำการไปรษณีย์แล้ว: been และ gone"
+  },
+  "objectives": [
+    {
+      "en": "Say has been to (went and came back) and has gone to (is there now or on the way)",
+      "th": "บอกความต่างของ has been to (ไปแล้วกลับมาแล้ว) และ has gone to (ไปแล้วยังไม่กลับ) ได้"
+    },
+    {
+      "en": "Use places: gallery, stadium, theatre, post office, and the words away and overseas",
+      "th": "ใช้คำสถานที่ได้: gallery, stadium, theatre, post office และคำว่า away, overseas"
+    },
+    {
+      "en": "Say the long /ɔː/ in gone and the short /ɪ/ in been",
+      "th": "ออกเสียง gone และ been ให้ต่างกันได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-away",
+    "v-overseas",
+    "v-gallery",
+    "v-stadium",
+    "v-theatre",
+    "v-post-office"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The words gone and been",
+        "th": "คำว่า gone และ been"
+      },
+      "exercises": [
+        {
+          "id": "d157-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "gone",
+          "ipa": "/ɔː/",
+          "tipTh": "gone /ɡɔːn/ มีเสียง /ɔː/ ปากกลมและยาว (ในอเมริกันบางคนออก /ɡɑːn/) ต่างจาก been /bɪn/ ที่สั้นและผ่อนคลาย คนไทยมักออก gone เป็น /ɡoʊn/ เหมือน go",
+          "examples": [
+            "gone",
+            "been",
+            "post office",
+            "stadium"
+          ]
+        },
+        {
+          "id": "d157-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม gone เสียง /ɔː/"
+          },
+          "text": "Dan has gone to the post office.",
+          "ipa": "/dæn həz ɡɔːn tə ðə ˈpoʊst ˌɑːfɪs/"
+        },
+        {
+          "id": "d157-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม been เสียง /bɪn/"
+          },
+          "text": "I have been to the gallery.",
+          "ipa": "/aɪ həv bɪn tə ðə ˈɡæləri/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: been or gone?",
+        "th": "ฟัง: been หรือ gone"
+      },
+      "exercises": [
+        {
+          "id": "d157-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "been หรือ gone: ไปแล้วกลับมา หรือไปแล้วยังไม่กลับ",
+          "bodyTh": "has been to = ไปแล้วและกลับมาแล้ว (ประสบการณ์) I have been to the gallery. has gone to = ไปแล้ว ตอนนี้ยังอยู่ที่นั่นหรือกำลังไป Dan has gone to the post office. (เขาไม่อยู่) ถ้าพูดถึงตัวเองที่อยู่ตรงนี้ ใช้ have been\nผิดบ่อย: He is not at home. He has been to the post office. ✗ → He is not at home. He has gone to the post office. ✓",
+          "examples": [
+            {
+              "en": "Dan has gone to the post office.",
+              "th": "แดนไปที่ทำการไปรษณีย์แล้ว (ยังไม่กลับ)"
+            },
+            {
+              "en": "I have been to the gallery.",
+              "th": "ฉันเคยไปหอศิลป์ (กลับมาแล้ว)"
+            },
+            {
+              "en": "Leo has been to the stadium.",
+              "th": "ลีโอเคยไปสนามกีฬา"
+            },
+            {
+              "en": "Nan is away this week.",
+              "th": "แนนไม่อยู่สัปดาห์นี้"
+            }
+          ],
+          "structures": [
+            "been-gone"
+          ],
+          "table": [
+            [
+              "รูป",
+              "ความหมาย",
+              "ตัวอย่าง"
+            ],
+            [
+              "has been to",
+              "ไปแล้วและกลับมาแล้ว",
+              "Leo has been to the stadium"
+            ],
+            [
+              "has gone to",
+              "ไปแล้วยังไม่กลับ",
+              "Dan has gone to the post office"
+            ]
+          ]
+        },
+        {
+          "id": "d157-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนอยู่ที่ไหนตอนนี้"
+          },
+          "audioText": "Leo: Where is Dan? Rose: He has gone to the post office. He is not at home. He will be back soon. Leo: Where is Nan? Rose: Nan is away this week. She has gone to Chiang Mai.",
+          "question": {
+            "en": "Where is Dan now?",
+            "th": "ตอนนี้แดนอยู่ที่ไหน"
+          },
+          "choices": [
+            "At the post office",
+            "At home",
+            "At the gallery"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d157-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-away"
+            },
+            {
+              "vocabId": "v-overseas"
+            },
+            {
+              "vocabId": "v-gallery"
+            },
+            {
+              "vocabId": "v-stadium"
+            },
+            {
+              "vocabId": "v-theatre"
+            },
+            {
+              "vocabId": "v-post-office"
+            }
+          ]
+        },
+        {
+          "id": "d157-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครเคยไปสนามกีฬา"
+          },
+          "audioText": "Ann: Where were you on Saturday, Leo? Leo: I have been to the stadium. Have you been to the stadium? Ann: No, I haven't. Have you been to the theatre? Leo: No, I haven't. Rose has been to the theatre. Dan has never been overseas.",
+          "question": {
+            "en": "Who has been to the stadium?",
+            "th": "ใครเคยไปสนามกีฬา"
+          },
+          "choices": [
+            "Leo",
+            "Ann",
+            "Dan"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d157-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Dan has gone to the post office. I have been to the gallery. The stadium is big."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: been and gone",
+        "th": "พูด: been และ gone"
+      },
+      "exercises": [
+        {
+          "id": "d157-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Dan has gone to the post office.",
+            "He is not at home.",
+            "Nan has gone to Chiang Mai.",
+            "I have been to the stadium.",
+            "Leo has been to the gallery.",
+            "Rose has been to the theatre.",
+            "Dan has never been overseas.",
+            "He will be back soon.",
+            "Nan is away this week."
+          ]
+        },
+        {
+          "id": "d157-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าแดนอยู่ที่ไหน พูดว่า He has gone to the post office."
+          },
+          "prompt": "Where is Dan?",
+          "sampleAnswer": "He has gone to the post office.",
+          "keywords": [
+            "gone"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Saturday at home",
+        "th": "อ่าน: วันเสาร์ที่บ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d157-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "It is Saturday. Rose has gone to the market. She goes there every Saturday. Dan has gone to the post office and he will be back soon. Leo has been to the stadium and he has been to the gallery today. Rose has been to the theatre this month. Dan has never been overseas. Nan is away this week: she has gone to Chiang Mai.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where is Rose now?",
+                "th": "ตอนนี้โรสอยู่ที่ไหน"
+              },
+              "choices": [
+                "At the market",
+                "At the theatre",
+                "At the stadium"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who has been to the stadium?",
+                "th": "ใครเคยไปสนามกีฬา"
+              },
+              "choices": [
+                "Leo",
+                "Rose",
+                "Dan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who is away this week?",
+                "th": "ใครไม่อยู่สัปดาห์นี้"
+              },
+              "choices": [
+                "Nan",
+                "Leo",
+                "Dan"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: been and gone",
+        "th": "เขียน: been และ gone"
+      },
+      "exercises": [
+        {
+          "id": "d157-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "He",
+            "has",
+            "gone",
+            "to",
+            "the",
+            "post",
+            "office"
+          ],
+          "answer": "He has gone to the post office",
+          "statementOnly": true
+        },
+        {
+          "id": "d157-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย been หรือ gone (ไปแล้วกลับมาแล้ว; ไปแล้วยังไม่กลับ)"
+          },
+          "text": "I have ___ to the gallery. Dan has ___ to the post office. He is not at home.",
+          "answer": [
+            "been",
+            "gone"
+          ]
+        },
+        {
+          "id": "d157-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนไปที่ทำการไปรษณีย์แล้ว เขายังไม่กลับ",
+          "accept": [
+            "Dan has gone to the post office",
+            "Dan's gone to the post office"
+          ]
+        },
+        {
+          "id": "d157-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันเคยไปหอศิลป์ ตอนนี้ฉันกลับมาแล้ว",
+          "accept": [
+            "I have been to the gallery"
+          ]
+        },
+        {
+          "id": "d157-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนไม่เคยไปต่างประเทศ",
+          "accept": [
+            "Dan has never been overseas",
+            "Dan has never been abroad",
+            "Dan's never been overseas",
+            "Dan's never been abroad"
+          ]
+        }
+      ]
+    }
+  ]
+}
