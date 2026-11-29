@@ -1,0 +1,388 @@
+{
+  "day": 153,
+  "phase": 3,
+  "week": 22,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Travel experiences: photos, postcards and ruins",
+    "th": "ประสบการณ์เดินทาง: รูปถ่าย โปสการ์ด และโบราณสถาน"
+  },
+  "objectives": [
+    {
+      "en": "Talk about travel experiences: scenery, a guidebook, sightseeing, a cruise, a desert, a jungle, ruins and traditions",
+      "th": "พูดเรื่องประสบการณ์เดินทางได้: scenery, guidebook, sightseeing, cruise, desert, jungle, ruins และ tradition"
+    },
+    {
+      "en": "Use taken, written and given with have / has: I have taken a lot of photos",
+      "th": "ใช้ taken, written และ given กับ have / has ได้: I have taken a lot of photos"
+    },
+    {
+      "en": "Say the endings of visited, climbed and stayed: /ɪd/, /d/ and /d/",
+      "th": "ออกเสียงท้ายคำของ visited, climbed และ stayed ได้: /ɪd/, /d/ และ /d/"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-scenery",
+    "v-guidebook",
+    "v-sightseeing",
+    "v-cruise",
+    "v-desert",
+    "v-jungle",
+    "v-ruins",
+    "v-tradition"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The endings -ed: /t/, /d/ and /ɪd/",
+        "th": "เสียงท้ายคำ -ed: /t/ /d/ และ /ɪd/"
+      },
+      "exercises": [
+        {
+          "id": "d153-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "-ed",
+          "ipa": "/ɪd/",
+          "tipTh": "กริยาช่อง 3 ที่ลงท้าย -ed ออกเสียง 3 แบบ: visited /ɪd/ (ต่อจาก t และ d), climbed และ stayed /d/ (ต่อจากเสียงก้อง), watched /t/ (ต่อจากเสียงไม่ก้อง) คนไทยมักไม่ออกเสียงท้ายเลย ฟังเหมือน visit และ climb",
+          "examples": [
+            "visited",
+            "climbed",
+            "stayed",
+            "watched"
+          ]
+        },
+        {
+          "id": "d153-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม visited ลงท้าย /ɪd/"
+          },
+          "text": "I have visited ancient ruins.",
+          "ipa": "/aɪ həv ˈvɪzɪtɪd ˈeɪnʃənt ˈruːɪnz/"
+        },
+        {
+          "id": "d153-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม stayed ลงท้าย /d/"
+          },
+          "text": "We have stayed in a small hotel.",
+          "ipa": "/wi həv steɪd ɪn ə smɔːl hoʊˈtel/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: travel experiences",
+        "th": "ฟัง: ประสบการณ์เดินทาง"
+      },
+      "exercises": [
+        {
+          "id": "d153-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "taken, written, given: ช่อง 3 ที่ต้องจำเพิ่ม",
+          "bodyTh": "ช่อง 3 ที่ต่างจากอดีต: take took taken, write wrote written, give gave given ใช้กับ have / has I have taken a lot of photos. Nan has written a postcard. ช่อง 3 ที่เหมือนอดีต: bought, made, had\nผิดบ่อย: I have took a photo ✗ → I have taken a photo ✓ และ Nan has wrote a postcard ✗ → Nan has written a postcard ✓",
+          "examples": [
+            {
+              "en": "I have taken a lot of photos.",
+              "th": "ฉันเคยถ่ายรูปมาเยอะ"
+            },
+            {
+              "en": "Nan has written a postcard.",
+              "th": "แนนเคยเขียนโปสการ์ด"
+            },
+            {
+              "en": "Nan has given a gift to Mali.",
+              "th": "แนนเคยให้ของขวัญมาลี"
+            },
+            {
+              "en": "We have been sightseeing.",
+              "th": "เราเคยไปเที่ยวชมสถานที่"
+            }
+          ],
+          "structures": [
+            "past-participle"
+          ],
+          "table": [
+            [
+              "กริยา",
+              "อดีต",
+              "ช่อง 3"
+            ],
+            [
+              "take",
+              "took",
+              "taken"
+            ],
+            [
+              "write",
+              "wrote",
+              "written"
+            ],
+            [
+              "give",
+              "gave",
+              "given"
+            ]
+          ]
+        },
+        {
+          "id": "d153-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนให้อะไรมาลี"
+          },
+          "audioText": "Nan: I have been to Chiang Mai twice. I have taken a lot of photos of the scenery. I have written a postcard to Rose and I have given a gift to Mali. I have tried local food. I have never been on a cruise.",
+          "question": {
+            "en": "What did Nan give to Mali?",
+            "th": "แนนให้อะไรมาลี"
+          },
+          "choices": [
+            "A gift",
+            "A postcard",
+            "A guidebook"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d153-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-scenery"
+            },
+            {
+              "vocabId": "v-guidebook"
+            },
+            {
+              "vocabId": "v-sightseeing"
+            },
+            {
+              "vocabId": "v-cruise"
+            },
+            {
+              "vocabId": "v-desert"
+            },
+            {
+              "vocabId": "v-jungle"
+            },
+            {
+              "vocabId": "v-ruins"
+            },
+            {
+              "vocabId": "v-tradition"
+            }
+          ]
+        },
+        {
+          "id": "d153-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนซื้ออะไร"
+          },
+          "audioText": "Rose: Dan has bought a guidebook. He has never been to England. He has looked at pictures of ancient ruins and local traditions. He wants to go sightseeing there next year.",
+          "question": {
+            "en": "What did Dan buy?",
+            "th": "แดนซื้ออะไร"
+          },
+          "choices": [
+            "A guidebook",
+            "A ticket",
+            "A map of Chiang Mai"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d153-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I have taken a lot of photos of the scenery. I have never been to a desert or a jungle."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my travel experiences",
+        "th": "พูด: ประสบการณ์เดินทางของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d153-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have taken a lot of photos.",
+            "I have written a postcard to Rose.",
+            "Nan has given a gift to Mali.",
+            "I have never been on a cruise.",
+            "I have never been to a desert.",
+            "Leo has never seen a jungle.",
+            "Dan has a guidebook.",
+            "We have been sightseeing.",
+            "I love the local traditions.",
+            "The scenery is beautiful."
+          ]
+        },
+        {
+          "id": "d153-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณเคยถ่ายรูปอะไร พูดว่า I have taken photos of ..."
+          },
+          "prompt": "Say what you have taken photos of.",
+          "sampleAnswer": "I have taken photos of the scenery.",
+          "keywords": [
+            "taken"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's trip",
+        "th": "อ่าน: ทริปของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d153-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan has been to Chiang Mai twice. She has taken a lot of photos of the scenery. She has been sightseeing with a guidebook and she has visited ancient ruins. She has written a postcard to Rose and she has given a gift to Mali. Nan loves the local traditions. Rose has never been on a cruise. Leo has never seen a desert or a jungle.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Nan write to Rose?",
+                "th": "แนนเขียนอะไรถึงโรส"
+              },
+              "choices": [
+                "A postcard",
+                "A guidebook",
+                "A map"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Nan have when she went sightseeing?",
+                "th": "แนนมีอะไรตอนไปเที่ยวชมสถานที่"
+              },
+              "choices": [
+                "A guidebook",
+                "A bike",
+                "A tent"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who has never been on a cruise?",
+                "th": "ใครไม่เคยล่องเรือ"
+              },
+              "choices": [
+                "Rose",
+                "Nan",
+                "Mali"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my travel experiences",
+        "th": "เขียน: ประสบการณ์เดินทางของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d153-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "have",
+            "taken",
+            "a",
+            "lot",
+            "of",
+            "photos"
+          ],
+          "answer": "I have taken a lot of photos",
+          "statementOnly": true
+        },
+        {
+          "id": "d153-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย taken หรือ written (ถ่าย; เขียน)"
+          },
+          "text": "Nan has ___ a lot of photos. She has ___ a postcard to Rose.",
+          "answer": [
+            "taken",
+            "written"
+          ]
+        },
+        {
+          "id": "d153-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันเคยเขียนโปสการ์ดถึงโรส",
+          "accept": [
+            "I have written a postcard to Rose"
+          ]
+        },
+        {
+          "id": "d153-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โรสไม่เคยล่องเรือ",
+          "accept": [
+            "Rose has never been on a cruise",
+            "Rose's never been on a cruise"
+          ]
+        },
+        {
+          "id": "d153-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันเคยไปเที่ยวชมโบราณสถาน",
+          "accept": [
+            "I have visited ancient ruins",
+            "I have visited the ruins"
+          ]
+        }
+      ]
+    }
+  ]
+}

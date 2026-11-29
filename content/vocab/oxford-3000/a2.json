@@ -193,10 +193,10 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈsiːnəri/", "uk": "/ˈsiːnəri/" },
-    "th": "ทิวทัศน์",
+    "th": "ฉากธรรมชาติโดยรอบ",
     "topics": ["travel_transport"],
     "countability": "uncountable",
-    "examples": [{ "en": "The scenery is beautiful.", "th": "ทิวทัศน์สวยงาม" }, { "en": "We love the scenery here.", "th": "เราชอบทิวทัศน์ที่นี่" }],
+    "examples": [{ "en": "The scenery is beautiful.", "th": "ทิวทัศน์สวยงาม" }, { "en": "We love the scenery.", "th": "เราชอบทิวทัศน์" }],
     "collocations": ["beautiful scenery"]
   },
   {
@@ -207,7 +207,7 @@
     "ipa": { "us": "/ˈɡaɪdbʊk/", "uk": "/ˈɡaɪdbʊk/" },
     "th": "หนังสือนำเที่ยว",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "Dan has a guidebook.", "th": "แดนมีหนังสือนำเที่ยว" }, { "en": "The guidebook is useful.", "th": "หนังสือนำเที่ยวมีประโยชน์" }],
+    "examples": [{ "en": "Dan has a guidebook.", "th": "แดนมีหนังสือนำเที่ยว" }, { "en": "The guidebook is good.", "th": "หนังสือนำเที่ยวเล่มนี้ดี" }],
     "collocations": ["a guidebook"],
     "forms": { "plural": "guidebooks" }
   },
@@ -220,7 +220,7 @@
     "th": "การเที่ยวชมสถานที่",
     "topics": ["travel_transport"],
     "countability": "uncountable",
-    "examples": [{ "en": "We go sightseeing in the city.", "th": "เราไปเที่ยวชมสถานที่ในเมือง" }, { "en": "Sightseeing is tiring.", "th": "การเที่ยวชมสถานที่เหนื่อย" }],
+    "examples": [{ "en": "We go sightseeing in the city.", "th": "เราไปเที่ยวชมสถานที่ในเมือง" }, { "en": "Sightseeing is fun.", "th": "การเที่ยวชมสถานที่สนุก" }],
     "collocations": ["go sightseeing"]
   },
   {
@@ -243,7 +243,7 @@
     "ipa": { "us": "/ˈdezərt/", "uk": "/ˈdezət/" },
     "th": "ทะเลทราย",
     "topics": ["weather_nature"],
-    "examples": [{ "en": "The desert is hot and dry.", "th": "ทะเลทรายร้อนและแห้ง" }, { "en": "Few people live in the desert.", "th": "มีคนอยู่ในทะเลทรายไม่กี่คน" }],
+    "examples": [{ "en": "The desert is hot and dry.", "th": "ทะเลทรายร้อนและแห้ง" }, { "en": "The desert is very big.", "th": "ทะเลทรายใหญ่มาก" }],
     "collocations": ["a hot desert"],
     "forms": { "plural": "deserts" }
   },
@@ -279,8 +279,8 @@
     "ipa": { "us": "/trəˈdɪʃn/", "uk": "/trəˈdɪʃn/" },
     "th": "ประเพณี",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "Songkran is a Thai tradition.", "th": "สงกรานต์เป็นประเพณีไทย" }, { "en": "Every country has its traditions.", "th": "ทุกประเทศมีประเพณีของตัวเอง" }],
-    "collocations": ["a Thai tradition"],
+    "examples": [{ "en": "The festival is a tradition.", "th": "เทศกาลเป็นประเพณี" }, { "en": "Every town has a tradition.", "th": "ทุกเมืองมีประเพณี" }],
+    "collocations": ["a local tradition"],
     "forms": { "plural": "traditions" }
   },
   {
