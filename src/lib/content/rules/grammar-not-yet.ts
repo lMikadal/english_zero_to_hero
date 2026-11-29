@@ -81,6 +81,9 @@ export const WOULD_LIKE_DAY = 127;
 export const QUESTION_WORDS_DAY = 134;
 export const WHICH_WHOSE_DAY = 135;
 export const HOW_QUESTIONS_DAY = 136;
+/** Week 21 (phase 2): next to / in front of / across / over on day 141, along / through / into / down / straight (directions) on day 142. */
+export const PREP_PLACE_DAY = 141;
+export const DIRECTIONS_DAY = 142;
 /** Week 18 (phase 2): there is / there are on day 120, some / any on day 121, much / many / a lot of on day 122. */
 export const THERE_DAY = 120;
 export const SOME_ANY_DAY = 121;
@@ -131,6 +134,8 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "question-words": { day: QUESTION_WORDS_DAY, what: "question word order: Where do you live? What are you doing? Who lives here? (a question word + do / does / be + the subject; no auxiliary in a subject question)" },
   "which-whose": { day: WHICH_WHOSE_DAY, what: "which for a choice and whose for the owner (Which bag do you like? Whose bag is this? It is mine)" },
   "how-questions": { day: HOW_QUESTIONS_DAY, what: "How often / long / far / old / tall ...? and the answers (once a week, one hour, two kilometres)" },
+  "prepositions-place": { day: PREP_PLACE_DAY, what: "next to, in front of, across (from), over for where something is (The cafe is next to the bank. The bridge is over the river)" },
+  directions: { day: DIRECTIONS_DAY, what: "directions: go straight, go along / through / across / over / into / down, turn left at the corner (Go along the street. Go through the park)" },
   "frequency-adverb": { day: FREQUENCY_ADVERB_DAY, what: "adverbs of frequency (always, usually, often, sometimes, never) and their place before the main verb / after be" },
 };
 
@@ -183,6 +188,14 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
   would: { structure: "would-like", day: WOULD_LIKE_DAY, what: 'the modal "would" / "wouldn\'t" (would like)', fix: `Rewrite the sentence with "want" ("I want tea") or "Do you want ...?", or explain "would like" in the \`glossary\` of a read_passage.` },
   which: { structure: "which-whose", day: WHICH_WHOSE_DAY, what: 'the question word "which" (a choice)', fix: `Rewrite the question with "what" ("What bag do you like?" is not natural: ask "Do you like the red bag?"), or explain "which" in the \`glossary\` of a read_passage.` },
   whose: { structure: "which-whose", day: WHICH_WHOSE_DAY, what: 'the question word "whose" (the owner)', fix: `Rewrite the question with "who" ("Who has the bag?"), or explain "whose" in the \`glossary\` of a read_passage.` },
+  ...Object.fromEntries([["front", "in front of"], ["across", "across (from)"], ["over", "over"]].map(([w, what]) => [w, {
+    structure: "prepositions-place", day: PREP_PLACE_DAY, what: `the place preposition "${what}"`,
+    fix: `Use a taught place word (near, behind, between, opposite, in, on, under), or explain "${what}" in the \`glossary\` of a read_passage.`,
+  } satisfies GrammarGate])),
+  ...Object.fromEntries(["along", "through", "into", "down", "straight"].map((w) => [w, {
+    structure: "directions", day: DIRECTIONS_DAY, what: `the direction word "${w}" (go ${w} ...)`,
+    fix: `Use "turn left / right at the ..." (taught), or explain "${w}" in the \`glossary\` of a read_passage.`,
+  } satisfies GrammarGate])),
   could: { structure: "can-request", day: CAN_REQUEST_DAY, what: 'the polite request "Could you ...?" / "Could I ...?"', fix: `Rewrite the sentence without "could" (use "please": "Help me, please"), or explain "could" in the \`glossary\` of a read_passage.` },
   "can (request)": { structure: "can-request", day: CAN_REQUEST_DAY, what: 'a request or permission with can ("Can I have ...?", "Can we ...?", "Can you ..., please?")', fix: `Rewrite the sentence as a statement ("I want the menu, please") or explain the request in the \`glossary\` of a read_passage.` },
   than: { structure: "comparative", day: COMPARATIVE_DAY, what: 'the word "than" of the comparative', fix: `Rewrite the sentence without a comparison (for example "This bag is big"), or explain "than" in the \`glossary\` of a read_passage.` },
@@ -280,6 +293,7 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
     for (const pl of [item.forms?.plural, `${w}s`, `${w}es`, /[^aeiou]y$/.test(w) ? `${w.slice(0, -1)}ies` : undefined]) if (pl) nounWords.add(pl.toLowerCase());
   }
   out.set("much + noun", { structure: "much-many", day: MUCH_MANY_DAY, verbs: nounWords, what: '"much" before a noun and "How much" + a noun (many, How many + a noun and "How much is it?" are older: "many" has been vocabulary since day 19)', fix: `Rewrite the sentence with a number ("two eggs") or "some", or explain "much" in the \`glossary\` of a read_passage.` });
+  out.set("next to", { structure: "prepositions-place", day: PREP_PLACE_DAY, what: '"next to" (beside)', fix: `Use "near" or "between" (taught), or explain "next to" in the \`glossary\` of a read_passage.` });
   out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
   out.set("most + adjective", { structure: "superlative", day: SUPERLATIVE_DAY, adjectives: mostAdj, what: `the superlative with "most" + a long adjective (the most expensive; superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "most" in the \`glossary\` of a read_passage.` });
   return out;
@@ -333,6 +347,8 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
         const negative = t[i - 1] === "not";
         if (gq && (question || negative) && !allowedStructures.has(gq.structure) && !found.includes("going to (question or negative)")) found.push("going to (question or negative)");
       }
+      const nt = gate.get("next to");
+      if (nt && w === "next" && t[i + 1] === "to" && !allowedStructures.has(nt.structure) && !found.includes("next to")) found.push("next to");
       const mm = gate.get("much + noun");
       if (mm && w === "much" && mm.verbs?.has(t[i + 1] ?? "") && !["too", "so", "as", "very"].includes(t[i - 1] ?? "") && !allowedStructures.has(mm.structure) && !found.includes("much + noun")) found.push("much + noun");
       const ht = gate.get("have to + verb");
