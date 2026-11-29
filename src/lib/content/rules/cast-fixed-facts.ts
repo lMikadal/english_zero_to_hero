@@ -64,7 +64,7 @@ export function wrongNeverClaims(text: string): { who: string; what: string; sen
   const out: { who: string; what: string; sentence: string }[] = [];
   const clean = text.replace(/[’‘ʼ´`]/g, "'");
   // split at speaker labels ("Dan: ...") and sentence ends; the label's speaker is the "I" of the sentences that follow
-  for (const segment of clean.split(/\n+|(?=\b[A-Z][a-z]+:\s)/)) {
+  for (const segment of clean.split(/\n+|(?<=^|[.!?"”]\s+)(?=[A-Z][a-z]+:\s)/)) {
     const label = /^\s*([A-Z][a-z]+):\s*/.exec(segment);
     const speaker = label && (PROPER_NAMES as readonly string[]).includes(label[1]) ? label[1] : undefined;
     const body = label ? segment.slice(label[0].length) : segment;
