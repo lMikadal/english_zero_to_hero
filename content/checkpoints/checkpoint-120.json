@@ -1,0 +1,956 @@
+{
+  "afterDay": 120,
+  "cefr": "A1",
+  "title": {
+    "en": "Checkpoint 4: days 91–120",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 4: วันที่ 91–120"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        97,
+        104,
+        111,
+        118
+      ],
+      "exercises": [
+        {
+          "id": "c120-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "than",
+              "b": "Dan",
+              "answer": "a"
+            },
+            {
+              "a": "dare",
+              "b": "there",
+              "answer": "b"
+            },
+            {
+              "a": "breathe",
+              "b": "breed",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "dh",
+            "d"
+          ]
+        },
+        {
+          "id": "c120-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "three",
+              "b": "tree",
+              "answer": "a"
+            },
+            {
+              "a": "true",
+              "b": "through",
+              "answer": "b"
+            },
+            {
+              "a": "thread",
+              "b": "tread",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "thr"
+          ]
+        },
+        {
+          "id": "c120-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "thin",
+              "b": "fin",
+              "answer": "a"
+            },
+            {
+              "a": "free",
+              "b": "three",
+              "answer": "b"
+            },
+            {
+              "a": "death",
+              "b": "deaf",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "th",
+            "f"
+          ]
+        },
+        {
+          "id": "c120-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "van",
+              "b": "ban",
+              "answer": "a"
+            },
+            {
+              "a": "boat",
+              "b": "vote",
+              "answer": "b"
+            },
+            {
+              "a": "very",
+              "b": "berry",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "v",
+            "b"
+          ]
+        },
+        {
+          "id": "c120-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "goat",
+              "b": "coat",
+              "answer": "a"
+            },
+            {
+              "a": "came",
+              "b": "game",
+              "answer": "b"
+            },
+            {
+              "a": "glass",
+              "b": "class",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "g",
+            "k"
+          ]
+        },
+        {
+          "id": "c120-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "jeep",
+              "b": "cheap",
+              "answer": "b"
+            },
+            {
+              "a": "chunk",
+              "b": "junk",
+              "answer": "b"
+            },
+            {
+              "a": "ridge",
+              "b": "rich",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "jh",
+            "ch"
+          ]
+        },
+        {
+          "id": "c120-pron-07",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "feet",
+              "b": "fit",
+              "answer": "a"
+            },
+            {
+              "a": "grin",
+              "b": "green",
+              "answer": "b"
+            },
+            {
+              "a": "heat",
+              "b": "hit",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "ee",
+            "ih"
+          ]
+        },
+        {
+          "id": "c120-pron-08",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "full",
+              "b": "fool",
+              "answer": "a"
+            },
+            {
+              "a": "pool",
+              "b": "pull",
+              "answer": "b"
+            },
+            {
+              "a": "look",
+              "b": "Luke",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "u",
+            "oo"
+          ]
+        },
+        {
+          "id": "c120-pron-09",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "pence",
+              "b": "pens",
+              "answer": "b"
+            },
+            {
+              "a": "loose",
+              "b": "lose",
+              "answer": "a"
+            },
+            {
+              "a": "face",
+              "b": "phase",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "s",
+            "z"
+          ]
+        },
+        {
+          "id": "c120-pron-10",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "mist",
+              "b": "miss",
+              "answer": "a"
+            },
+            {
+              "a": "chess",
+              "b": "chest",
+              "answer": "b"
+            },
+            {
+              "a": "lost",
+              "b": "loss",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "st",
+            "s"
+          ]
+        },
+        {
+          "id": "c120-pron-11",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีเสียง l ท้ายคำหรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "feel",
+              "b": "fee",
+              "answer": "a"
+            },
+            {
+              "a": "go",
+              "b": "goal",
+              "answer": "b"
+            },
+            {
+              "a": "tool",
+              "b": "two",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "l"
+          ]
+        },
+        {
+          "id": "c120-pron-12",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "river",
+              "b": "liver",
+              "answer": "a"
+            },
+            {
+              "a": "play",
+              "b": "pray",
+              "answer": "b"
+            },
+            {
+              "a": "cloud",
+              "b": "crowd",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "r",
+            "l"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        97,
+        104,
+        111,
+        118
+      ],
+      "exercises": [
+        {
+          "id": "c120-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan is in a clothes store. The black jeans are six hundred baht. The blue jeans are on sale. They are four hundred baht. The black jeans are more comfortable than the blue jeans. Nan buys the blue jeans because they are cheaper.",
+          "question": {
+            "en": "Which jeans are cheaper?",
+            "th": "กางเกงยีนส์ตัวไหนถูกกว่า"
+          },
+          "choices": [
+            "The black jeans",
+            "The blue jeans",
+            "The grey jeans"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c120-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: What are you going to do on Sunday, Nan? Nan: I am going to have a picnic in the park. Rose: Are you going to cook? Nan: No, I'm not. I am going to buy sandwiches at the market.",
+          "question": {
+            "en": "What is Nan going to buy?",
+            "th": "แนนจะซื้ออะไร"
+          },
+          "choices": [
+            "Sandwiches",
+            "Noodles",
+            "Fruit"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c120-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "This is the weather forecast. Tomorrow it will rain in Bangkok in the morning. In the evening the wind will be strong. In Chiang Mai it won't rain. It will be cool and dry.",
+          "question": {
+            "en": "Where will it rain tomorrow?",
+            "th": "พรุ่งนี้ฝนจะตกที่ไหน"
+          },
+          "choices": [
+            "In Chiang Mai",
+            "In England",
+            "In Bangkok"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c120-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Leo, you have to tidy your room today. Leo: Do I have to sweep the floor too? Rose: No, you don't have to. Dan will do it. And you must do your homework before dinner. Leo: Sure!",
+          "question": {
+            "en": "What doesn't Leo have to do?",
+            "th": "ลีโอไม่ต้องทำอะไร"
+          },
+          "choices": [
+            "Tidy his room",
+            "Do his homework",
+            "Sweep the floor"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c120-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "This is the cheapest sweater in the store. It is also the warmest.",
+          "accept": [
+            "This is the cheapest sweater in the store. It's also the warmest."
+          ]
+        },
+        {
+          "id": "c120-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "I want to be a nurse. I am going to study science."
+        },
+        {
+          "id": "c120-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "You mustn't smoke in the library. You have to go outside."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        98,
+        105,
+        112,
+        119
+      ],
+      "exercises": [
+        {
+          "id": "c120-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "What are you going to do next weekend?",
+            "I am going to visit my cousin in the countryside.",
+            "It will probably rain. I should take an umbrella.",
+            "I have to get up early, but I don't have to work."
+          ]
+        },
+        {
+          "id": "c120-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง to เบา ๆ และเน้นพยางค์แรกของ comfortable กับ sofa (ไม่นับคะแนน)"
+          },
+          "text": "I am going to buy a more comfortable sofa.",
+          "ipa": "/aɪ əm ˈɡoʊɪŋ tə baɪ ə mɔːr ˈkʌmftəbl ˈsoʊfə/",
+          "phonemes": [
+            "schwa",
+            "stress"
+          ]
+        },
+        {
+          "id": "c120-speak-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง 'll ท้ายคำ we'll, they'll, she'll ให้ครบ (ไม่นับคะแนน)"
+          },
+          "text": "We'll help. They'll come. She'll call.",
+          "ipa": "/wiːl help ðeɪl kʌm ʃiːl kɔːl/",
+          "phonemes": [
+            "l"
+          ]
+        },
+        {
+          "id": "c120-speak-04",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What are you going to do next weekend? What do you want to do next year?",
+          "sampleAnswer": "Next weekend I am going to clean my room. Then I am going to see a film. Next year I want to travel abroad.",
+          "keywords": [
+            "going",
+            "want"
+          ]
+        },
+        {
+          "id": "c120-speak-05",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เพื่อนของคุณเหนื่อยทุกวัน ให้คำแนะนำเพื่อนด้วยเสียง (ไม่นับคะแนน)"
+          },
+          "prompt": "Your friend is tired every day. What should your friend do?",
+          "sampleAnswer": "You should go to bed early. You should do exercise. You shouldn't watch TV at night.",
+          "keywords": [
+            "should",
+            "shouldn't"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        97,
+        104,
+        111,
+        118
+      ],
+      "exercises": [
+        {
+          "id": "c120-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Kate wants to rent an apartment in Bangkok. She looks at three apartments. The apartment near the station is the biggest of the three, but the neighbourhood is noisy. The apartment near the park is quieter and it has a balcony. It is the most expensive of the three. The apartment near the market is the cheapest. It is small and it doesn't have a lift. Kate decides to rent the apartment near the park because she wants to sleep well.",
+          "questions": [
+            {
+              "question": {
+                "en": "Which apartment is the biggest of the three?",
+                "th": "อะพาร์ตเมนต์ไหนใหญ่ที่สุดในสามแห่ง"
+              },
+              "choices": [
+                "The apartment near the park",
+                "The apartment near the station",
+                "The apartment near the market"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Which apartment is the cheapest of the three?",
+                "th": "อะพาร์ตเมนต์ไหนถูกที่สุดในสามแห่ง"
+              },
+              "choices": [
+                "The apartment near the market",
+                "The apartment near the park",
+                "The apartment near the station"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does Kate rent the apartment near the park?",
+                "th": "ทำไมเคทเช่าอะพาร์ตเมนต์ใกล้สวนสาธารณะ"
+              },
+              "choices": [
+                "It is the cheapest",
+                "It is the biggest",
+                "She wants to sleep well"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c120-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแผนการเดินทางของครอบครัว แล้วตอบคำถาม"
+          },
+          "text": "Next December the family is going to visit Mali in Chiang Mai. Last December they went by train. This time they are going to travel by plane. The plane is faster than the train, but their plane tickets are more expensive. Leo is happy because he wants to be a pilot. He hopes to see the pilot at the airport. Rose will pack the suitcase and Dan will carry the luggage. They are going to stay at Mali's house. Mali says she will make soup.",
+          "questions": [
+            {
+              "question": {
+                "en": "How is the family going to travel next December?",
+                "th": "เดือนธันวาคมที่จะถึงนี้ครอบครัวจะเดินทางอย่างไร"
+              },
+              "choices": [
+                "By plane",
+                "By train",
+                "By boat"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why is Leo happy?",
+                "th": "ทำไมลีโอมีความสุข"
+              },
+              "choices": [
+                "The plane is cheaper than the train",
+                "He wants to be a pilot",
+                "He is going to pack the suitcase"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who will carry the luggage?",
+                "th": "ใครจะถือสัมภาระ"
+              },
+              "choices": [
+                "Rose",
+                "Mali",
+                "Dan"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c120-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านกฎของห้องสมุด แล้วตอบคำถาม"
+          },
+          "text": "Leo's school has a new library. There is a big desk near the door and there are four computers. The library has rules. Students must be quiet. They mustn't eat or drink in the library. They have to show a student card at the desk. On Saturday they don't have to wear a uniform. A student can borrow three books. Students should return the books in two weeks.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is near the door?",
+                "th": "มีอะไรอยู่ใกล้ประตู"
+              },
+              "choices": [
+                "Four computers",
+                "A big desk",
+                "Three books"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What mustn't students do in the library?",
+                "th": "นักเรียนห้ามทำอะไรในห้องสมุด"
+              },
+              "choices": [
+                "Eat or drink",
+                "Be quiet",
+                "Borrow books"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Do students have to wear a uniform on Saturday?",
+                "th": "วันเสาร์นักเรียนต้องใส่เครื่องแบบไหม"
+              },
+              "choices": [
+                "Yes, they do",
+                "No, they don't"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        97,
+        104,
+        111,
+        118
+      ],
+      "exercises": [
+        {
+          "id": "c120-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "are",
+            "These",
+            "shoes",
+            "cheaper",
+            "than",
+            "that",
+            "jacket"
+          ],
+          "answer": "These shoes are cheaper than that jacket",
+          "accept": [
+            "Are these shoes cheaper than that jacket"
+          ]
+        },
+        {
+          "id": "c120-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "are",
+            "What",
+            "you",
+            "going",
+            "to",
+            "do",
+            "tomorrow"
+          ],
+          "answer": "What are you going to do tomorrow",
+          "accept": [
+            "Tomorrow what are you going to do"
+          ]
+        },
+        {
+          "id": "c120-write-03",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "does",
+            "She",
+            "not",
+            "have",
+            "to",
+            "work",
+            "on",
+            "Sunday"
+          ],
+          "answer": "She does not have to work on Sunday",
+          "accept": [
+            "On Sunday she does not have to work"
+          ]
+        },
+        {
+          "id": "c120-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำในวงเล็บให้ถูกรูป (เปรียบเทียบ หรือ ที่สุด)"
+          },
+          "text": "A car is ___ (fast) than a bike. A plane is the ___ (fast) of the three. This hotel is ___ (expensive) than that hotel. Today the weather is ___ (bad) than yesterday.",
+          "answer": [
+            "faster",
+            "fastest",
+            "more expensive",
+            "worse"
+          ]
+        },
+        {
+          "id": "c120-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม should, mustn't หรือ don't (ใช้คำละหนึ่งครั้ง)"
+          },
+          "text": "Tomorrow is a holiday. We ___ have to get up early. You are very tired. You ___ go to bed now. The sign says No Smoking. You ___ smoke in this room.",
+          "answer": [
+            "don't",
+            "should",
+            "mustn't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "c120-write-06",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในวงเล็บให้ถูกรูป (ใส่ to เมื่อต้องมี)"
+          },
+          "text": "Leo wants ___ (be) a pilot. Rose is going ___ (pack) the suitcase. Dan will ___ (carry) the luggage.",
+          "answer": [
+            "to be",
+            "to pack",
+            "carry"
+          ]
+        },
+        {
+          "id": "c120-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พรุ่งนี้ฉันจะโทรหาคุณ",
+          "accept": [
+            "I will call you tomorrow",
+            "Tomorrow I will call you",
+            "I am going to call you tomorrow",
+            "Tomorrow I am going to call you",
+            "I will phone you tomorrow",
+            "Tomorrow I will phone you",
+            "I am going to phone you tomorrow",
+            "Tomorrow I am going to phone you"
+          ]
+        },
+        {
+          "id": "c120-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เราต้องต่อแถวที่สนามบิน",
+          "accept": [
+            "We have to queue at the airport",
+            "At the airport we have to queue",
+            "We have to queue up at the airport",
+            "At the airport we have to queue up",
+            "We have to wait in a queue at the airport",
+            "At the airport we have to wait in a queue",
+            "We have to stand in a queue at the airport",
+            "At the airport we have to stand in a queue",
+            "We have to wait in the queue at the airport",
+            "At the airport we have to wait in the queue",
+            "We have to stand in the queue at the airport",
+            "At the airport we have to stand in the queue",
+            "We must queue at the airport",
+            "At the airport we must queue",
+            "We must queue up at the airport",
+            "At the airport we must queue up",
+            "We must wait in a queue at the airport",
+            "At the airport we must wait in a queue",
+            "We must stand in a queue at the airport",
+            "At the airport we must stand in a queue",
+            "We must wait in the queue at the airport",
+            "At the airport we must wait in the queue",
+            "We must stand in the queue at the airport",
+            "At the airport we must stand in the queue",
+            "We need to queue at the airport",
+            "At the airport we need to queue",
+            "We need to queue up at the airport",
+            "At the airport we need to queue up",
+            "We need to wait in a queue at the airport",
+            "At the airport we need to wait in a queue",
+            "We need to stand in a queue at the airport",
+            "At the airport we need to stand in a queue",
+            "We need to wait in the queue at the airport",
+            "At the airport we need to wait in the queue",
+            "We need to stand in the queue at the airport",
+            "At the airport we need to stand in the queue"
+          ]
+        },
+        {
+          "id": "c120-write-09",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ในห้องนอนของฉันมีโคมไฟสองดวง",
+          "accept": [
+            "There are two lamps in my bedroom",
+            "In my bedroom there are two lamps",
+            "My bedroom has two lamps",
+            "I have two lamps in my bedroom",
+            "In my bedroom I have two lamps",
+            "There are two lamps in my room",
+            "In my room there are two lamps"
+          ]
+        },
+        {
+          "id": "c120-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-comfortable"
+            },
+            {
+              "vocabId": "v-dangerous"
+            },
+            {
+              "vocabId": "v-crowded"
+            },
+            {
+              "vocabId": "v-receipt"
+            },
+            {
+              "vocabId": "v-luggage"
+            }
+          ]
+        },
+        {
+          "id": "c120-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-homework"
+            },
+            {
+              "vocabId": "v-forest"
+            },
+            {
+              "vocabId": "v-password"
+            },
+            {
+              "vocabId": "v-advice"
+            },
+            {
+              "vocabId": "v-rubbish"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
