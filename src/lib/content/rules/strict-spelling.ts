@@ -17,7 +17,6 @@ export function checkStrictSpelling(ctx: RuleContext): Problem[] {
         let model: string[] = [], others: string[] = [];
         if (ex.type === "dictation") { model = [ex.audioText]; others = ex.accept ?? []; }
         else if (ex.type === "translate_th_en") { model = [ex.accept[0]]; others = ex.accept.slice(1); }
-        else if (ex.type === "arrange_words") { model = [ex.answer]; others = ex.accept ?? []; }
         else if (ex.type === "fill_blank") { model = [ex.text, ...ex.answer]; }
         else continue;
         const have = new Set(others.flatMap((a) => tokenize(a)));
