@@ -311,6 +311,7 @@ make prod-backup-verify FILE=backups/ezh-english_zero_to_hero-20261127-230734.du
 | `make prod-status` ขึ้น `access FAIL` | อ่านบรรทัดที่ขึ้นต้น `access FAIL` (บอกว่าข้อไหนไม่ผ่าน: เครื่องเองถูกปฏิเสธ / เลขที่ไม่อยู่ในรายการเข้าได้ / header ปลอมถูกเชื่อ) ส่งให้ผม อย่าเปิดบนมือถือจนกว่าจะ `access ok` |
 | `make prod-up` / `prod-down` ขึ้น `WARNING: the automatic backup failed` หลังค้างราว 5 นาที และ `make prod-backup-auto-status` บอกว่ายังไม่เคยมี backup | บั๊กของเวอร์ชันก่อน 2026-11-29 (แก้แล้ว): เมื่อสั่งจาก terminal backup อัตโนมัติค้างที่คำสั่ง docker ตัวแรกแล้วถูกตัดที่ 300 วินาที โดยไม่เขียน log ข้อมูลไม่เสียหาย แค่ยังไม่มี backup: อัปเดตโค้ด (`git pull`) แล้ว `make prod-up` อีกครั้ง หรือสั่ง `make prod-backup` เอง (คำสั่งนี้ไม่ได้รับผลจากบั๊ก) |
 | `WARNING: the automatic backup timed out after 300 s` | backup อัตโนมัติใช้เวลานานเกินและถูกหยุด แอปยังเปิด/ปิดตามปกติ อ่านเหตุใน `data/backup-auto.log` หรือ `make prod-backup-auto-status` แล้วสั่ง `make prod-backup` เอง ถ้าขึ้นซ้ำ ส่งข้อความให้ผม |
+| ในโฟลเดอร์ `backups/` มีไฟล์ลงท้าย `.dump.unverified` หรือ `.dump.partial` | เศษของ backup ที่ถูกหยุดกลางทาง (หมดเวลา, กด Ctrl-C, ไฟดับ) **ไม่ใช่ backup** และระบบไม่นับ ไม่ต้องทำอะไร: backup อัตโนมัติรอบถัดไปลบให้เองเมื่อไฟล์เก่ากว่า 1 ชั่วโมง ห้ามใช้ไฟล์พวกนี้กับ `make prod-restore` ส่วนไฟล์ `.verify-failed` คือ backup ที่ตรวจแล้วกู้คืนไม่ได้ เก็บไว้ให้ผมดู |
 | ข้อมูลเพี้ยน | `make prod-restore` จาก backup ล่าสุด (หัวข้อ 6) |
 
 ### พื้นที่ดิสก์เต็ม
