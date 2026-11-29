@@ -1,0 +1,952 @@
+{
+  "afterDay": 90,
+  "cefr": "A1",
+  "title": {
+    "en": "Checkpoint 3: days 61–90",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 3: วันที่ 61–90"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        69,
+        76,
+        83,
+        90
+      ],
+      "exercises": [
+        {
+          "id": "c090-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "rock",
+              "b": "lock",
+              "answer": "b"
+            },
+            {
+              "a": "grass",
+              "b": "glass",
+              "answer": "a"
+            },
+            {
+              "a": "collect",
+              "b": "correct",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "r",
+            "l"
+          ]
+        },
+        {
+          "id": "c090-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "thick",
+              "b": "sick",
+              "answer": "a"
+            },
+            {
+              "a": "tin",
+              "b": "thin",
+              "answer": "b"
+            },
+            {
+              "a": "path",
+              "b": "pass",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "th",
+            "s",
+            "t"
+          ]
+        },
+        {
+          "id": "c090-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "dish",
+              "b": "ditch",
+              "answer": "a"
+            },
+            {
+              "a": "catch",
+              "b": "cash",
+              "answer": "b"
+            },
+            {
+              "a": "chin",
+              "b": "shin",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "sh",
+            "ch"
+          ]
+        },
+        {
+          "id": "c090-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "zoo",
+              "b": "Sue",
+              "answer": "a"
+            },
+            {
+              "a": "rice",
+              "b": "rise",
+              "answer": "b"
+            },
+            {
+              "a": "zip",
+              "b": "sip",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "z",
+            "s"
+          ]
+        },
+        {
+          "id": "c090-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "saw",
+              "b": "so",
+              "answer": "a"
+            },
+            {
+              "a": "boat",
+              "b": "bought",
+              "answer": "b"
+            },
+            {
+              "a": "walk",
+              "b": "woke",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "or",
+            "ou"
+          ]
+        },
+        {
+          "id": "c090-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "said",
+              "b": "sad",
+              "answer": "a"
+            },
+            {
+              "a": "mat",
+              "b": "met",
+              "answer": "b"
+            },
+            {
+              "a": "pen",
+              "b": "pan",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "eh",
+            "ae"
+          ]
+        },
+        {
+          "id": "c090-pron-07",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "sing",
+              "b": "sin",
+              "answer": "a"
+            },
+            {
+              "a": "ran",
+              "b": "rang",
+              "answer": "b"
+            },
+            {
+              "a": "wing",
+              "b": "win",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "ng",
+            "n"
+          ]
+        },
+        {
+          "id": "c090-pron-08",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "ten",
+              "b": "tent",
+              "answer": "b"
+            },
+            {
+              "a": "went",
+              "b": "when",
+              "answer": "a"
+            },
+            {
+              "a": "pain",
+              "b": "paint",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "nt",
+            "n"
+          ]
+        },
+        {
+          "id": "c090-pron-09",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "cold",
+              "b": "coal",
+              "answer": "a"
+            },
+            {
+              "a": "goal",
+              "b": "gold",
+              "answer": "b"
+            },
+            {
+              "a": "hold",
+              "b": "hole",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "ld",
+            "l"
+          ]
+        },
+        {
+          "id": "c090-pron-10",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่าท้ายคำมี -ed หรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "laugh",
+              "b": "laughed",
+              "answer": "b"
+            },
+            {
+              "a": "smiled",
+              "b": "smile",
+              "answer": "a"
+            },
+            {
+              "a": "start",
+              "b": "started",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "t",
+            "d",
+            "id"
+          ]
+        },
+        {
+          "id": "c090-pron-11",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม ฟังให้ดีว่าพยางค์ไหนของตัวเลขออกเสียงแรง"
+          },
+          "audioText": "The ticket costs sixty baht.",
+          "question": {
+            "en": "How much is the ticket?",
+            "th": "ตั๋วราคาเท่าไร"
+          },
+          "choices": [
+            "16 baht",
+            "60 baht"
+          ],
+          "answer": 1,
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "c090-pron-12",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม ฟังให้ดีว่าพยางค์ไหนของตัวเลขออกเสียงแรง"
+          },
+          "audioText": "The bag costs fifteen pounds.",
+          "question": {
+            "en": "How much is the bag?",
+            "th": "กระเป๋าราคาเท่าไร"
+          },
+          "choices": [
+            "15 pounds",
+            "50 pounds"
+          ],
+          "answer": 0,
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "c090-pron-13",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม ฟังให้ดีว่าได้ยิน can หรือ can't"
+          },
+          "audioText": "I can ride a bike. I can't drive a car.",
+          "question": {
+            "en": "What can the speaker do?",
+            "th": "ผู้พูดทำอะไรได้"
+          },
+          "choices": [
+            "Drive a car",
+            "Ride a bike",
+            "Ride a bike and drive a car"
+          ],
+          "answer": 1,
+          "phonemes": [
+            "schwa",
+            "ae"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        69,
+        76,
+        83,
+        90
+      ],
+      "exercises": [
+        {
+          "id": "c090-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Hello, Rose! What are you doing? Rose: I am making soup. Nan: Is Leo helping you? Rose: No, he isn't. He is playing a game on the computer. Nan: And Dan? Rose: He is sleeping on the sofa.",
+          "question": {
+            "en": "What is Leo doing?",
+            "th": "ลีโอกำลังทำอะไรอยู่"
+          },
+          "choices": [
+            "He is helping Rose",
+            "He is playing a game",
+            "He is sleeping"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c090-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Man: Excuse me. Where is the museum, please? Rose: Go to the market. The library is west of the market. The museum is behind the library. Man: Is it far? Rose: No, it isn't. You can walk.",
+          "question": {
+            "en": "Where is the museum?",
+            "th": "พิพิธภัณฑ์อยู่ที่ไหน"
+          },
+          "choices": [
+            "Opposite the bank",
+            "East of the market",
+            "Behind the library"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c090-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Yesterday Nan went to a shop near the station. She wanted a new jacket. She tried on a blue jacket. It was nine hundred baht. It was expensive. She didn't buy it. She bought a hat.",
+          "question": {
+            "en": "What did Nan buy?",
+            "th": "แนนซื้ออะไร"
+          },
+          "choices": [
+            "A hat",
+            "A blue jacket",
+            "A skirt"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c090-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: Good morning, Ray. Where does it hurt? Ray: My back hurts and I have a cough. Dan: Could you stand up, please? Thank you. Rest at home and take this medicine. You can walk, but you can't ride your bike this week.",
+          "question": {
+            "en": "What can't Ray do this week?",
+            "th": "สัปดาห์นี้เรย์ทำอะไรไม่ได้"
+          },
+          "choices": [
+            "Walk",
+            "Take the medicine",
+            "Ride his bike"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c090-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "My cousin can speak English well. He can't swim."
+        },
+        {
+          "id": "c090-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "We didn't go to the beach yesterday. We stayed at home and watched a film."
+        },
+        {
+          "id": "c090-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "Could I have a glass of water, please? The noodles were very spicy."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        70,
+        77,
+        84
+      ],
+      "exercises": [
+        {
+          "id": "c090-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "Excuse me. Could we have the menu, please?",
+            "Can I have the pasta and a glass of water?",
+            "The food was delicious. Could I have the bill, please?",
+            "Can I pay by card?"
+          ]
+        },
+        {
+          "id": "c090-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียงท้ายคำ sold และ old ให้ครบ (ไม่นับคะแนน)"
+          },
+          "text": "She sold the old boat and bought a small car.",
+          "ipa": "/ʃiː soʊld ði oʊld boʊt ənd bɔːt ə smɔːl kɑːr/",
+          "phonemes": [
+            "ld",
+            "ou",
+            "or"
+          ]
+        },
+        {
+          "id": "c090-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What did you do last weekend? Where did you go?",
+          "sampleAnswer": "Last weekend I went to the market. I bought some fruit. Then I stayed at home and watched a film.",
+          "keywords": [
+            "went",
+            "last"
+          ]
+        },
+        {
+          "id": "c090-speak-04",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What can you do well? What can't you do?",
+          "sampleAnswer": "I can cook well. I can also swim. I can't play the piano.",
+          "keywords": [
+            "can",
+            "can't"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        69,
+        76,
+        83,
+        90
+      ],
+      "exercises": [
+        {
+          "id": "c090-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "It is Saturday afternoon. Rose and Leo are in the centre of the town. Rose is buying carrots and tomatoes at the market. Leo is not helping her. He is looking at guitars in a shop near the market. Dan is not with the family. He is working at the hospital today. Nan is sitting in the cafe opposite the bank. She is drinking coffee and waiting.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is Rose doing?",
+                "th": "โรสกำลังทำอะไรอยู่"
+              },
+              "choices": [
+                "Looking at guitars",
+                "Buying carrots and tomatoes",
+                "Drinking coffee"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Where is Dan?",
+                "th": "แดนอยู่ที่ไหน"
+              },
+              "choices": [
+                "At the hospital",
+                "At the market",
+                "In the cafe"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who is waiting in the cafe?",
+                "th": "ใครกำลังรออยู่ในร้านกาแฟ"
+              },
+              "choices": [
+                "Rose",
+                "Leo",
+                "Nan"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c090-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องที่เกิดขึ้นเมื่อสุดสัปดาห์ที่แล้ว แล้วตอบคำถาม"
+          },
+          "text": "Last weekend Nan went to Chiang Mai by train. She stayed at a small hotel. On Saturday she woke up early and walked to the market. She didn't take a taxi because the market was near the hotel. She bought a gift and a postcard. In the afternoon she swam in the hotel pool. In the evening she met Mali. They ate soup and drank tea. On Sunday Nan came home. She was tired and happy.",
+          "questions": [
+            {
+              "question": {
+                "en": "How did Nan go to the market?",
+                "th": "แนนไปตลาดอย่างไร"
+              },
+              "choices": [
+                "She took a taxi",
+                "She went by train",
+                "She walked"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "What did Nan buy?",
+                "th": "แนนซื้ออะไร"
+              },
+              "choices": [
+                "A gift and a postcard",
+                "Soup and tea",
+                "A towel"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When did Nan meet Mali?",
+                "th": "แนนพบมาลีเมื่อไร"
+              },
+              "choices": [
+                "On Saturday morning",
+                "On Saturday evening",
+                "On Sunday"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "c090-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านบทสนทนาในร้านอาหารแล้วตอบคำถาม"
+          },
+          "text": "Nan and Ray are in a restaurant.\nWaiter: Welcome! Can I help you?\nNan: Could we have the menu, please?\nWaiter: Sure!\nRay: I can't eat spicy food. Is the pasta spicy?\nWaiter: No, it isn't.\nRay: Good. Could I have the pasta, please?\nNan: Can I have the noodles and a salad, please?\nWaiter: Sorry, we don't have salad today.\nNan: Then only the noodles, please.\nAfter the meal Ray pays cash and Nan leaves a tip.",
+          "questions": [
+            {
+              "question": {
+                "en": "What can't Ray eat?",
+                "th": "เรย์กินอะไรไม่ได้"
+              },
+              "choices": [
+                "Spicy food",
+                "Pasta",
+                "Noodles"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Nan order?",
+                "th": "แนนสั่งอะไร"
+              },
+              "choices": [
+                "Noodles and a salad",
+                "Only noodles",
+                "Pasta"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who pays the bill?",
+                "th": "ใครจ่ายเงินค่าอาหาร"
+              },
+              "choices": [
+                "Nan",
+                "The waiter",
+                "Ray"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        69,
+        76,
+        83,
+        90
+      ],
+      "exercises": [
+        {
+          "id": "c090-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "is",
+            "What",
+            "your",
+            "sister",
+            "doing",
+            "now"
+          ],
+          "answer": "What is your sister doing now",
+          "accept": [
+            "Now what is your sister doing"
+          ]
+        },
+        {
+          "id": "c090-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "did",
+            "Where",
+            "you",
+            "go",
+            "last",
+            "weekend"
+          ],
+          "answer": "Where did you go last weekend",
+          "accept": [
+            "Last weekend where did you go"
+          ]
+        },
+        {
+          "id": "c090-write-03",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม was หรือ were"
+          },
+          "text": "Yesterday I ___ ill. My parents ___ at work. It ___ not a good day.",
+          "answer": [
+            "was",
+            "were",
+            "was"
+          ]
+        },
+        {
+          "id": "c090-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในวงเล็บเป็นรูปอดีต"
+          },
+          "text": "Last night we ___ (go) to a restaurant. I ___ (eat) pasta. My brother ___ (order) a burger.",
+          "answer": [
+            "went",
+            "ate",
+            "ordered"
+          ]
+        },
+        {
+          "id": "c090-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในวงเล็บเป็นรูป -ing (สิ่งที่กำลังทำอยู่ตอนนี้)"
+          },
+          "text": "Look! Leo is ___ (swim) in the pool. Rose is ___ (write) a postcard. They are ___ (have) a good time.",
+          "answer": [
+            "swimming",
+            "writing",
+            "having"
+          ]
+        },
+        {
+          "id": "c090-write-06",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อคืนเรากินข้าวเย็นที่ร้านอาหาร",
+          "accept": [
+            "We had dinner at a restaurant last night",
+            "Last night we had dinner at a restaurant",
+            "We had dinner at a restaurant yesterday evening",
+            "Yesterday evening we had dinner at a restaurant",
+            "We had dinner at the restaurant last night",
+            "Last night we had dinner at the restaurant",
+            "We had dinner at the restaurant yesterday evening",
+            "Yesterday evening we had dinner at the restaurant",
+            "We had dinner in a restaurant last night",
+            "Last night we had dinner in a restaurant",
+            "We had dinner in a restaurant yesterday evening",
+            "Yesterday evening we had dinner in a restaurant",
+            "We had dinner in the restaurant last night",
+            "Last night we had dinner in the restaurant",
+            "We had dinner in the restaurant yesterday evening",
+            "Yesterday evening we had dinner in the restaurant",
+            "We ate dinner at a restaurant last night",
+            "Last night we ate dinner at a restaurant",
+            "We ate dinner at a restaurant yesterday evening",
+            "Yesterday evening we ate dinner at a restaurant",
+            "We ate dinner at the restaurant last night",
+            "Last night we ate dinner at the restaurant",
+            "We ate dinner at the restaurant yesterday evening",
+            "Yesterday evening we ate dinner at the restaurant",
+            "We ate dinner in a restaurant last night",
+            "Last night we ate dinner in a restaurant",
+            "We ate dinner in a restaurant yesterday evening",
+            "Yesterday evening we ate dinner in a restaurant",
+            "We ate dinner in the restaurant last night",
+            "Last night we ate dinner in the restaurant",
+            "We ate dinner in the restaurant yesterday evening",
+            "Yesterday evening we ate dinner in the restaurant",
+            "We ate at a restaurant last night",
+            "Last night we ate at a restaurant",
+            "We ate at a restaurant yesterday evening",
+            "Yesterday evening we ate at a restaurant"
+          ]
+        },
+        {
+          "id": "c090-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานฉันไม่ได้ดูทีวี ฉันอ่านหนังสือ",
+          "accept": [
+            "I didn't watch TV yesterday. I read a book",
+            "I didn't watch TV yesterday. I read books",
+            "I didn't watch TV yesterday and I read a book",
+            "I didn't watch TV yesterday and I read books",
+            "I didn't watch TV yesterday but I read a book",
+            "I didn't watch TV yesterday but I read books",
+            "Yesterday I didn't watch TV. I read a book",
+            "Yesterday I didn't watch TV. I read books",
+            "Yesterday I didn't watch TV and I read a book",
+            "Yesterday I didn't watch TV and I read books",
+            "Yesterday I didn't watch TV but I read a book",
+            "Yesterday I didn't watch TV but I read books",
+            "I didn't watch television yesterday. I read a book",
+            "I didn't watch television yesterday. I read books",
+            "I didn't watch television yesterday and I read a book",
+            "I didn't watch television yesterday and I read books",
+            "I didn't watch television yesterday but I read a book",
+            "I didn't watch television yesterday but I read books",
+            "Yesterday I didn't watch television. I read a book",
+            "Yesterday I didn't watch television. I read books",
+            "Yesterday I didn't watch television and I read a book",
+            "Yesterday I didn't watch television and I read books",
+            "Yesterday I didn't watch television but I read a book",
+            "Yesterday I didn't watch television but I read books"
+          ]
+        },
+        {
+          "id": "c090-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ช่วยเปิดหน้าต่างให้หน่อยได้ไหม",
+          "accept": [
+            "Could you open the window, please",
+            "Could you open the window",
+            "Could you please open the window",
+            "Please could you open the window",
+            "Can you open the window, please",
+            "Can you open the window",
+            "Can you please open the window",
+            "Please can you open the window",
+            "Would you open the window, please",
+            "Would you open the window",
+            "Would you please open the window",
+            "Please would you open the window",
+            "Will you open the window, please",
+            "Will you open the window",
+            "Will you please open the window",
+            "Please will you open the window"
+          ]
+        },
+        {
+          "id": "c090-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-expensive"
+            },
+            {
+              "vocabId": "v-customer"
+            },
+            {
+              "vocabId": "v-opposite"
+            },
+            {
+              "vocabId": "v-between"
+            },
+            {
+              "vocabId": "v-delicious"
+            }
+          ]
+        },
+        {
+          "id": "c090-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-headache"
+            },
+            {
+              "vocabId": "v-medicine"
+            },
+            {
+              "vocabId": "v-neighbour"
+            },
+            {
+              "vocabId": "v-mountain"
+            },
+            {
+              "vocabId": "v-yesterday"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
