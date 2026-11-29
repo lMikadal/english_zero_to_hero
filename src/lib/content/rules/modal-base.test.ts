@@ -63,7 +63,7 @@ describe("have-to-form (error): has to with he / she / it / a name, have to with
     }
   });
   it("is quiet for the right forms, will have to and have + a noun", () => {
-    for (const t of ["He has to go.", "Rose has to cook.", "I have to go.", "They have to swim.", "Does she have to go?", "He doesn't have to go.", "We don't have to go.", "I will have to go.", "She has a bag to carry.", "Dan always has to work.", "Leo and Dan have to go.", "What doesn't Leo have to do?", "Does Leo have to go?", "Why does Rose have to go?", "He ___ have to sweep.", "Do Leo and Rose have to go?"]) expect(runWith(checkHaveToForm, t), t).toEqual([]);
+    for (const t of ["He has to go.", "Rose has to cook.", "I have to go.", "They have to swim.", "Does she have to go?", "He doesn't have to go.", "We don't have to go.", "I will have to go.", "She has a bag to carry.", "Dan always has to work.", "Leo and Dan have to go.", "What doesn't Leo have to do?", "Does Leo have to go?", "Why does Rose have to go?", "He ___ have to sweep.", "Do Leo and Rose have to go?", "What will Nan have to do?", "Nan will have to go.", "Leo won't have to wait.", "She will not have to go."]) expect(runWith(checkHaveToForm, t), t).toEqual([]);
   });
 });
 
