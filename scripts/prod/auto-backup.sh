@@ -128,7 +128,12 @@ file="${held%.unverified}" # its name once it is verified
 
 case "$verify" in
   full)
-    vout=$(sh "$here/verify.sh" "$held" 2>&1) || { mv "$held" "$file.verify-failed"; fail "the new backup could not be restored, it was set aside as $file.verify-failed: $vout"; }
+    vrc=0
+    vout=$(sh "$here/verify.sh" "$held" 2>&1) || vrc=$?
+    # 3 = the check could not run (verify.sh): nothing says the dump is bad, so it is not set aside; it stays unverified
+    # (not a backup, removed by a later run) and this run fails
+    [ "$vrc" -ne 3 ] || fail "the new backup could not be checked (it was not set aside, and does not count as a backup): $vout"
+    [ "$vrc" -eq 0 ] || { mv "$held" "$file.verify-failed"; fail "the new backup could not be restored, it was set aside as $file.verify-failed: $vout"; }
     how="verified by restoring it into a scratch database" ;;
   list)
     # shellcheck disable=SC2086

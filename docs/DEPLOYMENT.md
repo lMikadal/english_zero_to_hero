@@ -187,7 +187,7 @@ git pull
 make prod-update
 ```
 
-`make prod-update` ทำตามลำดับ: **backup ข้อมูลปัจจุบันก่อน** (ไฟล์ลงท้าย `-pre-update.dump`; ตั้งแต่ 2026-11-29 backup นี้ถูก**ตรวจว่ากู้คืนได้จริง**ทันที ใช้เวลาเพิ่ม 1–2 วินาที และขึ้น `pre-update backup verified: ...`; ถ้า backup ไม่สำเร็จหรือกู้คืนทดสอบไม่ผ่าน การอัปเดตหยุดทันทีโดยยังไม่มีอะไรถูกเปลี่ยน) → build image ใหม่ (รวมบทเรียนใหม่) → เริ่มด้วยเวอร์ชันใหม่ โดยรัน migration ก่อนแอปเริ่ม (ครั้งแรกที่ติดตั้งยังไม่มีข้อมูล จึงไม่ต้อง backup)
+`make prod-update` ทำตามลำดับ: **backup ข้อมูลปัจจุบันก่อน** (ไฟล์ลงท้าย `-pre-update.dump`; ตั้งแต่ 2026-11-29 backup นี้ถูก**ตรวจว่ากู้คืนได้จริง**ทันที ใช้เวลาเพิ่ม 1–2 วินาที และขึ้น `pre-update backup verified: ...`; ถ้า backup ไม่สำเร็จ, กู้คืนทดสอบไม่ผ่าน หรือตรวจไม่ได้ การอัปเดตหยุดทันทีโดยยังไม่มีอะไรถูกเปลี่ยน; ทางออกเมื่อจำเป็นต้องอัปเดตโดยไม่ตรวจ: `make prod-update VERIFY_PRE_UPDATE=0` ดูหัวข้อ 7) → build image ใหม่ (รวมบทเรียนใหม่) → เริ่มด้วยเวอร์ชันใหม่ โดยรัน migration ก่อนแอปเริ่ม (ครั้งแรกที่ติดตั้งยังไม่มีข้อมูล จึงไม่ต้อง backup)
 
 - ถ้าเผลอสั่งแค่ `make prod-up` (ไม่ผ่าน `prod-update`): ระบบเทียบรายการ migration ในตัว image กับฐานข้อมูล ถ้ามี migration ใหม่ที่ยังไม่เคยรัน จะ backup (`-pre-update`) ให้เองก่อน
 - Migration รันซ้ำได้และทำเฉพาะที่ยังไม่เคยทำ ไฟล์ migration ที่มีคำสั่งลบข้อมูล (`DROP TABLE`, `DROP COLUMN`, `TRUNCATE`, เปลี่ยนชนิดคอลัมน์) จะผ่าน CI ได้ก็ต่อเมื่อมีคนตรวจแล้วเขียน `-- destructive: reviewed` ไว้ในไฟล์ ถ้า migration ล้มเหลว แอปใหม่จะไม่เริ่ม ดูสาเหตุด้วย `make prod-logs`
@@ -314,6 +314,8 @@ make prod-backup-verify
 | `make prod-up` / `prod-down` ขึ้น `WARNING: the automatic backup failed` หลังค้างราว 5 นาที และ `make prod-backup-auto-status` บอกว่ายังไม่เคยมี backup | บั๊กของเวอร์ชันก่อน 2026-11-29 (แก้แล้ว): เมื่อสั่งจาก terminal backup อัตโนมัติค้างที่คำสั่ง docker ตัวแรกแล้วถูกตัดที่ 300 วินาที โดยไม่เขียน log ข้อมูลไม่เสียหาย แค่ยังไม่มี backup: อัปเดตโค้ด (`git pull`) แล้ว `make prod-up` อีกครั้ง หรือสั่ง `make prod-backup` เอง (คำสั่งนี้ไม่ได้รับผลจากบั๊ก) |
 | `WARNING: the automatic backup timed out after 300 s` | backup อัตโนมัติใช้เวลานานเกินและถูกหยุด แอปยังเปิด/ปิดตามปกติ อ่านเหตุใน `data/backup-auto.log` หรือ `make prod-backup-auto-status` แล้วสั่ง `make prod-backup` เอง ถ้าขึ้นซ้ำ ส่งข้อความให้ผม |
 | ในโฟลเดอร์ `backups/` มีไฟล์ลงท้าย `.dump.unverified` หรือ `.dump.partial` | เศษของ backup ที่ถูกหยุดกลางทาง (หมดเวลา, กด Ctrl-C, ไฟดับ) **ไม่ใช่ backup** และระบบไม่นับ ไม่ต้องทำอะไร: backup อัตโนมัติรอบถัดไปลบให้เองเมื่อไฟล์เก่ากว่า 1 ชั่วโมง ห้ามใช้ไฟล์พวกนี้กับ `make prod-restore` ส่วนไฟล์ `.verify-failed` คือ backup ที่ตรวจแล้วกู้คืนไม่ได้ เก็บไว้ให้ผมดู |
+| `make prod-update` หยุดด้วย `the pre-update backup could not be checked` | ตรวจ backup ไม่ได้ (เช่น ฐานข้อมูลยังไม่พร้อม หรือดิสก์เต็ม) **ไฟล์ backup ไม่ได้เสีย** และยังอยู่ใน `backups/` ยังไม่มีอะไรถูกเปลี่ยน: สั่ง `make prod-update` อีกครั้ง ถ้ายังขึ้นเหมือนเดิม ดู "พื้นที่ดิสก์เต็ม" ด้านล่าง แล้วส่งข้อความให้ผม ถ้าจำเป็นต้องอัปเดตเดี๋ยวนั้นโดยไม่ตรวจ: `make prod-update VERIFY_PRE_UPDATE=0` |
+| `make prod-update` หยุดด้วย `the pre-update backup could not be restored` | backup ที่เพิ่งทำกู้คืนทดสอบไม่ผ่าน (ไฟล์ถูกเปลี่ยนชื่อเป็น `.verify-failed`) ยังไม่มีอะไรถูกเปลี่ยน แอปยังใช้ได้ตามเดิม **ส่งข้อความให้ผมก่อน** คำสั่ง `make prod-update VERIFY_PRE_UPDATE=0` อัปเดตต่อได้โดยไม่มี backup ที่ตรวจแล้ว ซึ่งเป็นความเสี่ยงของคุณเอง |
 | ข้อมูลเพี้ยน | `make prod-restore` จาก backup ล่าสุด (หัวข้อ 6) |
 
 ### พื้นที่ดิสก์เต็ม
