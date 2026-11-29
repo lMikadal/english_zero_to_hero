@@ -359,3 +359,10 @@ Rules added: `arrange-question`, `sound-words`, `phoneme-tags`, `cast-consistenc
   Nothing else assumes 7 days: `word-exposure`, `vocab-match-covers-new-words`, the 16-exercise and 9-word limits, and the week = ceil(day / 7) check are per lesson or per day and work for 3 days; `cast-props`, `cast-facts` and `cast-consistency` group by week and simply see 3 days.
 - Content decisions: the sentences use "started to rain" (rained is not a taught form) and avoid untaught words (for, about, tell); the goal is "to speak English" with "the time is thirty seconds".
 
+## Weeks 21-22 review fixes (PR #85)
+
+- Must-fixes: "The hospital is north of the bank" (d141); double = เตียงใหญ่, twin = เตียงคู่ in d143 and in two vocab examples (new warning `bed-gloss` found the second: v-available); accepts (go straight ahead / on, waves at, club / at the club); the d150 dialogue rewritten; `PHASE_ENDS` is [150, 270] only: day 60 sits inside week 9 (lessons 57-61, review 62) and splitting there made the check skip days 57-60 (test added: day 58's words must come back on day 62-63). Day 150 and day 270 are NOT week ends (week 22 = days 148-154, week 39 = days 267-273): the splits are intended because the groups 148-150, 151-154 and 267-270 have their own review days.
+- Week 22 cut from 14 to 6 new words (suddenly, finally, afterwards, mean, goal, proud); everyone, nobody, perhaps, possible, permission, mission, prepare, congratulations were removed from the bank and the sentences rewritten from taught words ("maybe", "all", "Great, Leo!"). The bank is now 896 words.
+- The phase review (148-149) uses a form of each of the 25 detectable structures of phase 2 (new warning `phase-review-coverage`, no missing structure); question-words, how-questions and continuous-question have no gate form and cannot be detected.
+- `suddenly-tense` (warning): suddenly + present simple; `v-proud` is gradable (prouder).
+

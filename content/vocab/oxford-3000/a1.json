@@ -11988,18 +11988,6 @@
     "forms": { "plural": "bookings" }
   },
   {
-    "id": "v-available",
-    "word": "available",
-    "pos": "adjective",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/əˈveɪləbl/", "uk": "/əˈveɪləbl/" },
-    "th": "มีให้ใช้, พร้อมให้ใช้",
-    "topics": ["travel_transport"],
-    "examples": [{ "en": "Is a room available?", "th": "มีห้องว่างไหม" }, { "en": "The double room is available.", "th": "ห้องเตียงคู่ว่าง" }],
-    "collocations": ["room available"],
-    "forms": { "gradable": "no" }
-  },
-  {
     "id": "v-suddenly",
     "word": "suddenly",
     "pos": "adverb",
@@ -12078,6 +12066,18 @@
     "topics": ["travel_transport"],
     "examples": [{ "en": "We have a double room.", "th": "เรามีห้องเตียงใหญ่สำหรับสองคน" }, { "en": "A double bed is big.", "th": "เตียงใหญ่สำหรับสองคนนั้นใหญ่" }],
     "collocations": ["a double room"],
+    "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-available",
+    "word": "available",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/əˈveɪləbl/", "uk": "/əˈveɪləbl/" },
+    "th": "มีให้ใช้, พร้อมให้ใช้",
+    "topics": ["travel_transport"],
+    "examples": [{ "en": "Is a room available?", "th": "มีห้องว่างไหม" }, { "en": "The double room is available.", "th": "ห้องเตียงใหญ่ว่าง" }],
+    "collocations": ["room available"],
     "forms": { "gradable": "no" }
   }
 ]
