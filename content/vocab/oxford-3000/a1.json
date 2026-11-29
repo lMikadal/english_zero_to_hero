@@ -10206,30 +10206,6 @@
     "forms": { "plural": "jars" }
   },
   {
-    "id": "v-carton",
-    "word": "carton",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈkɑːrtn/", "uk": "/ˈkɑːtn/" },
-    "th": "กล่อง (นม, น้ำผลไม้)",
-    "topics": ["shopping"],
-    "examples": [{ "en": "I buy a carton of milk.", "th": "ฉันซื้อนมหนึ่งกล่อง" }, { "en": "The carton is on the table.", "th": "กล่องนมอยู่บนโต๊ะ" }],
-    "collocations": ["a carton of milk"],
-    "forms": { "plural": "cartons" }
-  },
-  {
-    "id": "v-loaf",
-    "word": "loaf",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/loʊf/", "uk": "/ləʊf/" },
-    "th": "ก้อน (ขนมปัง)",
-    "topics": ["food_drink"],
-    "examples": [{ "en": "I want a loaf of bread.", "th": "ฉันอยากได้ขนมปังหนึ่งก้อน" }, { "en": "The loaf is thirty baht.", "th": "ขนมปังก้อนนี้สามสิบบาท" }],
-    "collocations": ["a loaf of bread"],
-    "forms": { "plural": "loaves" }
-  },
-  {
     "id": "v-slice",
     "word": "slice",
     "pos": "noun",
@@ -10252,18 +10228,6 @@
     "examples": [{ "en": "Leo wants a piece of cake.", "th": "ลีโออยากได้เค้กหนึ่งชิ้น" }, { "en": "A piece of bread is on the plate.", "th": "ขนมปังชิ้นหนึ่งอยู่บนจาน" }],
     "collocations": ["a piece of cake"],
     "forms": { "plural": "pieces" }
-  },
-  {
-    "id": "v-bar",
-    "word": "bar",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/bɑːr/", "uk": "/bɑː/" },
-    "th": "แท่ง, ก้อน (ช็อกโกแลต)",
-    "topics": ["food_drink"],
-    "examples": [{ "en": "I want a bar of chocolate.", "th": "ฉันอยากได้ช็อกโกแลตหนึ่งแท่ง" }, { "en": "The bar of chocolate is sweet.", "th": "ช็อกโกแลตแท่งนี้หวาน" }],
-    "collocations": ["a bar of chocolate"],
-    "forms": { "plural": "bars" }
   },
   {
     "id": "v-pot",
@@ -10419,5 +10383,41 @@
     "topics": ["function_words"],
     "examples": [{ "en": "There isn't any milk.", "th": "ไม่มีนมเลย" }, { "en": "Is there any flour?", "th": "มีแป้งไหม" }],
     "collocations": ["not any"]
+  },
+  {
+    "id": "v-carton",
+    "word": "carton",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈkɑːrtn/", "uk": "/ˈkɑːtn/" },
+    "th": "กล่องนม, กล่องน้ำผลไม้",
+    "topics": ["shopping"],
+    "examples": [{ "en": "I buy a carton of milk.", "th": "ฉันซื้อนมหนึ่งกล่อง" }, { "en": "The carton is on the table.", "th": "กล่องนมอยู่บนโต๊ะ" }],
+    "collocations": ["a carton of milk"],
+    "forms": { "plural": "cartons" }
+  },
+  {
+    "id": "v-loaf",
+    "word": "loaf",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/loʊf/", "uk": "/ləʊf/" },
+    "th": "ก้อนขนมปัง",
+    "topics": ["food_drink"],
+    "examples": [{ "en": "I want a loaf of bread.", "th": "ฉันอยากได้ขนมปังหนึ่งก้อน" }, { "en": "The loaf is thirty baht.", "th": "ขนมปังก้อนนี้สามสิบบาท" }],
+    "collocations": ["a loaf of bread"],
+    "forms": { "plural": "loaves" }
+  },
+  {
+    "id": "v-bar",
+    "word": "bar",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/bɑːr/", "uk": "/bɑː/" },
+    "th": "แท่ง (ช็อกโกแลต, สบู่)",
+    "topics": ["food_drink"],
+    "examples": [{ "en": "I want a bar of chocolate.", "th": "ฉันอยากได้ช็อกโกแลตหนึ่งแท่ง" }, { "en": "The bar of chocolate is sweet.", "th": "ช็อกโกแลตแท่งนี้หวาน" }],
+    "collocations": ["a bar of chocolate"],
+    "forms": { "plural": "bars" }
   }
 ]
