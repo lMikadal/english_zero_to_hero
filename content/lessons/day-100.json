@@ -1,0 +1,397 @@
+{
+  "day": 100,
+  "phase": 2,
+  "week": 15,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Are you going to ...? Questions and no",
+    "th": "คุณจะ ... ไหม: ถามและปฏิเสธ"
+  },
+  "objectives": [
+    {
+      "en": "Ask and answer: Are you going to swim? Yes, I am. No, I'm not",
+      "th": "ถามและตอบได้: Are you going to swim? Yes, I am. No, I'm not"
+    },
+    {
+      "en": "Say what you are not going to do and ask What are you going to do?",
+      "th": "บอกสิ่งที่จะไม่ทำและถาม What are you going to do? ได้"
+    },
+    {
+      "en": "Say the sound /ɡ/ in going, game and guitar",
+      "th": "ออกเสียง /ɡ/ ในคำว่า going, game และ guitar ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-maybe",
+    "v-invite",
+    "v-decide",
+    "v-concert",
+    "v-festival",
+    "v-picnic",
+    "v-outside"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /ɡ/ in going",
+        "th": "เสียง /ɡ/ ใน going"
+      },
+      "exercises": [
+        {
+          "id": "d100-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "g",
+          "ipa": "/ɡ/",
+          "tipTh": "going, game, guitar และ garden ขึ้นต้นด้วย /ɡ/ เสียงที่โคนลิ้นแตะเพดานอ่อนแล้วปล่อยลมพร้อมเสียงสั่นคอ (ก ที่มีเสียงสั่น) ไม่ใช่ /k/ ให้วางมือที่คอแล้วสั่นคอตอนเริ่มคำ",
+          "examples": [
+            "go",
+            "game",
+            "guitar",
+            "garden"
+          ]
+        },
+        {
+          "id": "d100-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม going และ guitar ขึ้นต้นด้วย /ɡ/"
+          },
+          "text": "Is Leo going to play the guitar?",
+          "ipa": "/ɪz ˈliːoʊ ˈɡoʊɪŋ tə pleɪ ðə ɡɪˈtɑːr/",
+          "phonemes": [
+            "g"
+          ]
+        },
+        {
+          "id": "d100-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม going, go และ garden ขึ้นต้นด้วย /ɡ/"
+          },
+          "text": "Are you going to go to the garden?",
+          "ipa": "/ər ju ˈɡoʊɪŋ tə ɡoʊ tə ðə ˈɡɑːrdn/",
+          "phonemes": [
+            "g"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: plans for the weekend",
+        "th": "ฟัง: แผนสุดสัปดาห์"
+      },
+      "exercises": [
+        {
+          "id": "d100-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ถามและปฏิเสธ: Are you going to ...?",
+          "bodyTh": "ถาม: Am / Is / Are + ประธาน + going to + กริยาเดิม Are you going to swim? ตอบสั้น: Yes, I am. / No, I'm not. Wh-: What are you going to do?\nปฏิเสธ: am / is / are + not + going to + กริยาเดิม (I am not going to swim. He isn't going to swim) ตอบสั้นไม่ต้องมี going to\nผิดบ่อย: Are you going swim? ✗ → Are you going to swim? ✓ และ He isn't going to swims ✗ → He isn't going to swim ✓",
+          "examples": [
+            {
+              "en": "Are you going to invite Nan?",
+              "th": "คุณจะเชิญแนนไหม"
+            },
+            {
+              "en": "Yes, I am.",
+              "th": "ใช่ ฉันจะเชิญ"
+            },
+            {
+              "en": "What are you going to do tomorrow?",
+              "th": "พรุ่งนี้คุณจะทำอะไร"
+            },
+            {
+              "en": "Leo is not going to swim.",
+              "th": "ลีโอจะไม่ว่ายน้ำ"
+            }
+          ],
+          "structures": [
+            "going-to-question"
+          ],
+          "table": [
+            [
+              "แบบ",
+              "โครงสร้าง",
+              "ตัวอย่าง"
+            ],
+            [
+              "ถาม",
+              "Am / Is / Are + ประธาน + going to + กริยา",
+              "Are you going to swim?"
+            ],
+            [
+              "ถาม What",
+              "What + are / is + ประธาน + going to + do",
+              "What are you going to do?"
+            ],
+            [
+              "ตอบสั้น",
+              "Yes / No, ประธาน + am / is / are",
+              "Yes, I am."
+            ],
+            [
+              "ปฏิเสธ",
+              "am / is / are + not + going to + กริยา",
+              "I am not going to swim."
+            ]
+          ]
+        },
+        {
+          "id": "d100-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าแนนจะเชิญมาลีไหม"
+          },
+          "audioText": "Nan: Are you going to go to the festival, Leo? Leo: Maybe. Are you going to invite Mali? Nan: No, I am not. She is going to stay in Chiang Mai. Leo: Are you going to have a picnic? Nan: Yes, I am. We are going to eat outside.",
+          "question": {
+            "en": "Is Nan going to invite Mali?",
+            "th": "แนนจะเชิญมาลีไหม"
+          },
+          "choices": [
+            "Yes, she is",
+            "No, she is not"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d100-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-maybe"
+            },
+            {
+              "vocabId": "v-invite"
+            },
+            {
+              "vocabId": "v-decide"
+            },
+            {
+              "vocabId": "v-concert"
+            },
+            {
+              "vocabId": "v-festival"
+            },
+            {
+              "vocabId": "v-picnic"
+            },
+            {
+              "vocabId": "v-outside"
+            }
+          ]
+        },
+        {
+          "id": "d100-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสจะทำอะไรวันเสาร์"
+          },
+          "audioText": "Dan: Are you going to the concert on Saturday, Rose? Rose: No, I am not. I am going to stay at home. Dan: Are you going to decide tonight? Rose: Maybe.",
+          "question": {
+            "en": "What is Rose going to do on Saturday?",
+            "th": "โรสจะทำอะไรวันเสาร์"
+          },
+          "choices": [
+            "Stay at home",
+            "Go to the concert",
+            "Have a picnic"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d100-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Are you going to invite Nan? Maybe. We are going to eat outside."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: ask about plans",
+        "th": "พูด: ถามเรื่องแผน"
+      },
+      "exercises": [
+        {
+          "id": "d100-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Are you going to swim tomorrow?",
+            "Yes, I am.",
+            "No, I'm not.",
+            "What are you going to do?",
+            "I am not going to decide today.",
+            "Is Leo going to invite his friends?",
+            "We are going to have a picnic outside.",
+            "Are you going to the concert?"
+          ]
+        },
+        {
+          "id": "d100-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบว่า Yes, I am. หรือ No, I'm not. แล้วพูดแผนอีกหนึ่งประโยค"
+          },
+          "prompt": "Are you going to swim tomorrow?",
+          "sampleAnswer": "No, I'm not. I am going to stay at home.",
+          "keywords": [
+            "not"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: plans for the weekend",
+        "th": "อ่าน: แผนสุดสัปดาห์"
+      },
+      "exercises": [
+        {
+          "id": "d100-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo is going to go to the festival on Saturday. Nan is going to have a picnic outside next weekend. She is not going to invite Mali. Rose and Dan are going to decide tonight. Maybe they are going to go to the concert.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who is going to have a picnic?",
+                "th": "ใครจะไปปิกนิก"
+              },
+              "choices": [
+                "Leo",
+                "Nan",
+                "Rose"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Is Nan going to invite Mali?",
+                "th": "แนนจะเชิญมาลีไหม"
+              },
+              "choices": [
+                "Yes, she is",
+                "No, she is not"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "When are Rose and Dan going to decide?",
+                "th": "โรสกับแดนจะตัดสินใจเมื่อไร"
+              },
+              "choices": [
+                "Tonight",
+                "Next weekend",
+                "On Saturday"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: questions and no",
+        "th": "เขียน: คำถามและปฏิเสธ"
+      },
+      "exercises": [
+        {
+          "id": "d100-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Are",
+            "you",
+            "going",
+            "to",
+            "invite",
+            "Nan"
+          ],
+          "answer": "Are you going to invite Nan"
+        },
+        {
+          "id": "d100-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ใช้ be ถามและตอบ)"
+          },
+          "text": "___ you going to swim? Yes, I ___.",
+          "answer": [
+            "Are",
+            "am"
+          ]
+        },
+        {
+          "id": "d100-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พรุ่งนี้คุณจะว่ายน้ำไหม",
+          "accept": [
+            "Are you going to swim tomorrow",
+            "Are you going to swim tomorrow?"
+          ]
+        },
+        {
+          "id": "d100-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สัปดาห์หน้าลีโอจะไม่ไปงานเทศกาล",
+          "accept": [
+            "Leo is not going to go to the festival next week",
+            "Leo isn't going to go to the festival next week",
+            "Next week Leo is not going to go to the festival",
+            "Next week Leo isn't going to go to the festival",
+            "Leo's not going to go to the festival next week",
+            "Leo is not going to the festival next week",
+            "Leo isn't going to the festival next week",
+            "Next week Leo's not going to go to the festival",
+            "Leo's not going to the festival next week"
+          ]
+        },
+        {
+          "id": "d100-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คืนนี้คุณจะทำอะไร",
+          "accept": [
+            "What are you going to do tonight",
+            "What are you doing tonight"
+          ]
+        }
+      ]
+    }
+  ]
+}

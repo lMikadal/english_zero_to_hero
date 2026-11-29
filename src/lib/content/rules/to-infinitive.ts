@@ -37,7 +37,7 @@ export function checkToInfinitive(ctx: RuleContext): Problem[] {
               if (!goingTo && !wantTo) return;
               const next = t[i + 2] ?? "";
               if (next === "to" || badForm(next)) message = `after "${w} to" the verb stays in the base form ("${next}" is not: I am going to swim, I want to swim)`;
-              else if (!contractedBe && goingTo && verbs.has(next) && SUBJECTS.has(t[i - 1] ?? "") && !["am", "is", "are"].includes(t[i - 2] ?? "") && !["am", "is", "are"].includes(t[i - 1] ?? "")) message = `"going to" needs am / is / are before it ("I am going to ${next}", not "${t[i - 1]} going to ${next}")`;
+              else if (!contractedBe && goingTo && verbs.has(next) && SUBJECTS.has(t[i - 1] ?? "") && !t.slice(Math.max(0, i - 5), i).some((x) => ["am", "is", "are"].includes(x))) message = `"going to" needs am / is / are before it ("I am going to ${next}", not "${t[i - 1]} going to ${next}")`;
             });
             if (message) problems.push({ rule: TO_INFINITIVE_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": ${message}.` });
           }

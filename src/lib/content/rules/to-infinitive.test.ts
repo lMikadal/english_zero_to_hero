@@ -23,7 +23,7 @@ describe("to-infinitive (error): the verb after going to / want to / need to / l
     }
   });
   it("is quiet for the right forms, for going to + place and for -ing after like", () => {
-    for (const t of ["I am going to swim.", "She is going to visit Mali.", "She wants to go home.", "We like to play.", "He needs to swim.", "I'm going to the market.", "They are going to go.", "Are you going to swim?", "I like swimming.", "He is going home.", "I want to the market.", "Leo's going to visit Mali.", "Rose's going to swim."]) expect(run(say(t)), t).toEqual([]);
+    for (const t of ["I am going to swim.", "She is going to visit Mali.", "She wants to go home.", "We like to play.", "He needs to swim.", "I'm going to the market.", "They are going to go.", "Are you going to swim?", "I like swimming.", "He is going home.", "I want to the market.", "Leo's going to visit Mali.", "Rose's going to swim.", "Are Rose and Dan going to swim?", "When are Leo and Nan going to decide?"]) expect(run(say(t)), t).toEqual([]);
     const blank = { id: exId(101, "write", 2), type: "fill_blank", instruction, text: "I ___ going to swim.", answer: ["am"] } as Exercise;
     expect(run(blank)).toEqual([]);
   });
