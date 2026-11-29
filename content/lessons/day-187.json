@@ -1,0 +1,352 @@
+{
+  "day": 187,
+  "phase": 3,
+  "week": 27,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Plans for next year: ambition, budget, chance",
+    "th": "แผนปีหน้า: เป้าหมาย งบประมาณ โอกาส"
+  },
+  "objectives": [
+    {
+      "en": "Talk about plans and ambitions with intend / hope / want + to and going to",
+      "th": "พูดเรื่องแผนและเป้าหมายด้วย intend / hope / want + to และ going to ได้"
+    },
+    {
+      "en": "Give reasons for plans with because and so: Dan saves money because the trip is expensive",
+      "th": "บอกเหตุผลของแผนด้วย because และ so: Dan saves money because the trip is expensive"
+    },
+    {
+      "en": "Use plan words: ambition, save, budget, wish, chance, opportunity, improve, intend",
+      "th": "ใช้คำเกี่ยวกับแผนได้: ambition, save, budget, wish, chance, opportunity, improve, intend"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-ambition",
+    "v-save",
+    "v-budget",
+    "v-wish",
+    "v-chance",
+    "v-opportunity",
+    "v-improve",
+    "v-intend"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in ambition and opportunity",
+        "th": "การเน้นเสียงใน ambition และ opportunity"
+      },
+      "exercises": [
+        {
+          "id": "d187-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ambition",
+          "ipa": "/æmˈbɪʃn/",
+          "tipTh": "ambition เน้นพยางค์ที่สอง amBItion /æmˈbɪʃn/ ส่วน opportunity เน้นพยางค์ที่สาม opporTUnity /ˌɑːpərˈtuːnəti/ และ improve /ɪmˈpruːv/ เน้นพยางค์ที่สอง ท้ายคำ -tion ออกเสียง /ʃn/",
+          "examples": [
+            "ambition",
+            "opportunity",
+            "improve",
+            "intend"
+          ]
+        },
+        {
+          "id": "d187-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ambition เน้นพยางค์ที่สอง"
+          },
+          "text": "Leo's ambition is to be a pilot.",
+          "ipa": "/ˈliːoʊz æmˈbɪʃn ɪz tə bi ə ˈpaɪlət/"
+        },
+        {
+          "id": "d187-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม improve เน้นพยางค์ที่สอง"
+          },
+          "text": "I want to improve my English.",
+          "ipa": "/aɪ wɑːnt tu ɪmˈpruːv maɪ ˈɪŋɡlɪʃ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: plans",
+        "th": "ฟัง: แผน"
+      },
+      "exercises": [
+        {
+          "id": "d187-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเป้าหมายของลีโอคืออะไร"
+          },
+          "audioText": "Rose: Dan intends to visit England next year. He wants to go in spring. Leo's ambition is to be a pilot. He hopes to fly to Chiang Mai in December. Dan is going to save money because he has a small budget.",
+          "question": {
+            "en": "What is Leo's ambition?",
+            "th": "เป้าหมายของลีโอคืออะไร"
+          },
+          "choices": [
+            "To be a pilot",
+            "To visit England",
+            "To save money"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d187-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-ambition"
+            },
+            {
+              "vocabId": "v-save"
+            },
+            {
+              "vocabId": "v-budget"
+            },
+            {
+              "vocabId": "v-wish"
+            },
+            {
+              "vocabId": "v-chance"
+            },
+            {
+              "vocabId": "v-opportunity"
+            },
+            {
+              "vocabId": "v-improve"
+            },
+            {
+              "vocabId": "v-intend"
+            }
+          ]
+        },
+        {
+          "id": "d187-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมแดนเก็บเงิน"
+          },
+          "audioText": "Dan: I have a budget for the trip. I save a little money every month because the flight is expensive. I can't afford a big hotel, so I want a small hotel.",
+          "question": {
+            "en": "Why does Dan save money?",
+            "th": "ทำไมแดนเก็บเงิน"
+          },
+          "choices": [
+            "The flight is expensive.",
+            "He is lazy.",
+            "He wants a car."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d187-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโออยากพัฒนาอะไร"
+          },
+          "audioText": "Leo: I wish to be a pilot. I have a chance to win the tournament in May. It is a good opportunity. I want to improve my football. I practise every Saturday.",
+          "question": {
+            "en": "What does Leo want to improve?",
+            "th": "ลีโออยากพัฒนาอะไร"
+          },
+          "choices": [
+            "His football",
+            "His English",
+            "His room"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d187-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Dan intends to save money. Leo has a big ambition."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my plans",
+        "th": "พูด: แผนของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d187-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Dan intends to visit England next year.",
+            "Leo's ambition is to be a pilot.",
+            "He hopes to fly in December.",
+            "Dan is going to save money.",
+            "He has a small budget.",
+            "I wish you a happy birthday.",
+            "Leo has a chance to win.",
+            "It is a great opportunity.",
+            "I want to improve my English."
+          ]
+        },
+        {
+          "id": "d187-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณอยากพัฒนา พูดว่า I want to improve my ..."
+          },
+          "prompt": "What do you want to improve?",
+          "sampleAnswer": "I want to improve my English.",
+          "keywords": [
+            "improve"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: plans for next year",
+        "th": "อ่าน: แผนปีหน้า"
+      },
+      "exercises": [
+        {
+          "id": "d187-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Dan intends to visit England in spring. He has a small budget and he is going to save money every month. He can't afford a big hotel, so he wants a small hotel. Leo has a big ambition: he wants to be a pilot. He hopes to fly to Chiang Mai in December. In May he has a chance to win the school tournament, and he wants to improve his football. Rose says it is a great opportunity and she wishes him a good game.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Dan intend to do?",
+                "th": "แดนตั้งใจจะทำอะไร"
+              },
+              "choices": [
+                "Visit England",
+                "Buy a flat",
+                "Run a race"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does Dan want a small hotel?",
+                "th": "ทำไมแดนอยากได้โรงแรมเล็ก"
+              },
+              "choices": [
+                "He can't afford a big hotel.",
+                "He likes small rooms.",
+                "He has a car."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What chance does Leo have in May?",
+                "th": "ลีโอมีโอกาสอะไรในเดือนพฤษภาคม"
+              },
+              "choices": [
+                "To win the school tournament",
+                "To fly to England",
+                "To buy a toy"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: plans and reasons",
+        "th": "เขียน: แผนและเหตุผล"
+      },
+      "exercises": [
+        {
+          "id": "d187-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "He",
+            "intends",
+            "to",
+            "visit",
+            "England"
+          ],
+          "answer": "He intends to visit England",
+          "statementOnly": true
+        },
+        {
+          "id": "d187-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย so หรือ because (เลย; เพราะ)"
+          },
+          "text": "Dan can't afford a big hotel, ___ he wants a small hotel. He saves money ___ the trip is expensive.",
+          "answer": [
+            "so",
+            "because"
+          ]
+        },
+        {
+          "id": "d187-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนตั้งใจจะไปอังกฤษปีหน้า",
+          "accept": [
+            "Dan intends to visit England next year",
+            "Dan intends to go to England next year",
+            "Dan is going to visit England next year",
+            "Dan's going to visit England next year"
+          ]
+        },
+        {
+          "id": "d187-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ความทะเยอทะยานของลีโอคือการเป็นนักบิน",
+          "accept": [
+            "Leo's ambition is to be a pilot"
+          ]
+        },
+        {
+          "id": "d187-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันอยากพัฒนาภาษาอังกฤษ",
+          "accept": [
+            "I want to improve my English"
+          ]
+        }
+      ]
+    }
+  ]
+}
