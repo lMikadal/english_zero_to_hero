@@ -38,16 +38,16 @@ describe("infinitive-form (error): the verb after going to / want to / need to /
 });
 
 describe("want-bare-verb (error): want / need / like + a verb needs to", () => {
-  const verbs2 = [vocabItem({ id: "v-go", word: "go", pos: "verb" }), vocabItem({ id: "v-buy", word: "buy", pos: "verb" }), vocabItem({ id: "v-eat", word: "eat", pos: "verb" }), vocabItem({ id: "v-help", word: "help", pos: "verb" }), vocabItem({ id: "v-swim", word: "swim", pos: "verb" }), vocabItem({ id: "v-rice", word: "rice" })];
+  const verbs2 = [vocabItem({ id: "v-play", word: "play", pos: "verb" }), vocabItem({ id: "v-play-noun", word: "play", pos: "noun" }), vocabItem({ id: "v-rain", word: "rain", pos: "noun" }), vocabItem({ id: "v-water", word: "water" }), vocabItem({ id: "v-music", word: "music" }), vocabItem({ id: "v-go", word: "go", pos: "verb" }), vocabItem({ id: "v-buy", word: "buy", pos: "verb" }), vocabItem({ id: "v-eat", word: "eat", pos: "verb" }), vocabItem({ id: "v-help", word: "help", pos: "verb" }), vocabItem({ id: "v-swim", word: "swim", pos: "verb" }), vocabItem({ id: "v-rice", word: "rice" })];
   const runW = (ex: Exercise) => checkWantBareVerb(buildContext(data([lessonFile(101, [], [ex])], [vocabFile(verbs2)])));
   it("flags want / wants / needs / likes + a bare verb", () => {
-    for (const t of ["I want go home.", "She needs buy a bag.", "We like eat rice.", "He wanted go.", "They don't want go."]) {
+    for (const t of ["I want go home.", "She needs buy a bag.", "We like eat rice.", "He wanted go.", "They don't want go.", "I want swim.", "I like play.", "He needs help buy it."]) {
       const out = runW(say(t));
       expect(out, t).toHaveLength(1);
       expect(out[0]).toMatchObject({ rule: "want-bare-verb" });
     }
   });
   it("is quiet with to, with a noun, and for verbs that are also nouns (help, swim)", () => {
-    for (const t of ["I want to go home.", "She needs to buy a bag.", "We like rice.", "I need help.", "I want a swim.", "We like to eat.", "I want it."]) expect(runW(say(t)), t).toEqual([]);
+    for (const t of ["I want to go home.", "She needs to buy a bag.", "We like rice.", "I need help.", "I want a swim.", "We like to eat.", "I want it.", "I like rain.", "I want water.", "I like music.", "I need rest.", "I need work.", "We need sleep."]) expect(runW(say(t)), t).toEqual([]);
   });
 });

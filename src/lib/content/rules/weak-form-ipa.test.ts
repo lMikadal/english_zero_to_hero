@@ -22,7 +22,7 @@ describe("weak-form-ipa (error): an instruction that says a word is weak needs t
     }
   });
   it("tə directly before a vowel-initial word is an error (it is /tu/ there)", () => {
-    for (const ipa of ["/aɪ æm ˈɡoʊɪŋ tə iːt/", "/ər ju ˈɡoʊɪŋ tə ɪnˈvaɪt næn/", "/ʃi wɑːnts tə ˈɑːnsər/"]) {
+    for (const ipa of ["/aɪ æm ˈɡoʊɪŋ tə iːt/", "/ər ju ˈɡoʊɪŋ tə ɪnˈvaɪt næn/", "/ʃi wɑːnts tə ˈɑːnsər/", "/aɪ wɑːnt tə ɚˈraɪv/", "/aɪ wɑːnt tə ɝn/"]) {
       const out = run(rep("ฟังแล้วพูดตาม", "I am going to eat.", ipa));
       expect(out, ipa).toHaveLength(1);
       expect(out[0].message).toContain("/tu/");
