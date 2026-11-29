@@ -1,0 +1,369 @@
+{
+  "day": 111,
+  "phase": 2,
+  "week": 16,
+  "type": "review",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 16 review: the most, will and going to",
+    "th": "ทบทวนสัปดาห์ที่ 16: ที่สุด will และ going to"
+  },
+  "objectives": [
+    {
+      "en": "Use the most, the -est, best and worst, and will / won't",
+      "th": "ใช้ the most, the -est, best, worst และ will / won't ได้"
+    },
+    {
+      "en": "Choose between will and going to: plans, promises and what you see",
+      "th": "เลือกระหว่าง will กับ going to ได้: แผน คำสัญญา และสิ่งที่เห็น"
+    },
+    {
+      "en": "Say the final /st/ and the contracted 'll",
+      "th": "ออกเสียง /st/ ท้ายคำและรูปย่อ 'll ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d111-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม oldest และ youngest ลงท้ายด้วย /st/"
+          },
+          "text": "Ray is the oldest and Leo is the youngest.",
+          "ipa": "/reɪ ɪz ði ˈoʊldɪst ænd ˈliːoʊ ɪz ðə ˈjʌŋɡɪst/"
+        },
+        {
+          "id": "d111-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม I'll ลงท้ายด้วย /l/"
+          },
+          "text": "I'll help you.",
+          "ipa": "/aɪl help ju/"
+        },
+        {
+          "id": "d111-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม going to เบา และ will เบา (/wɪl/)"
+          },
+          "text": "It is going to rain. I will help.",
+          "ipa": "/ɪt ɪz ˈɡoʊɪŋ tə reɪn aɪ wɪl help/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d111-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "will กับ going to: เลือกอย่างไร",
+          "bodyTh": "ใช้ going to กับแผนที่ตั้งใจไว้แล้ว และสิ่งที่เห็นว่ากำลังจะเกิด (Look at the clouds: it is going to rain.) ใช้ will กับการตัดสินใจตอนพูด คำสัญญา และการคาดการณ์ (I will help you. It will probably rain.)\nคำไทย จะ ใช้ได้ทั้งสอง ถ้าไม่แน่ใจ ใช้ going to กับแผน และ will กับคำสัญญา\nผิดบ่อย: She will to swim ✗ → She will swim ✓ และ I will goes ✗ → I will go ✓",
+          "examples": [
+            {
+              "en": "I am going to swim tomorrow.",
+              "th": "พรุ่งนี้ฉันจะว่ายน้ำ (วางแผนไว้แล้ว)"
+            },
+            {
+              "en": "Look at the clouds. It is going to rain.",
+              "th": "ดูเมฆสิ ฝนกำลังจะตก"
+            },
+            {
+              "en": "I will help you now.",
+              "th": "ฉันจะช่วยคุณเดี๋ยวนี้ (ตัดสินใจตอนนี้)"
+            },
+            {
+              "en": "I promise I will call.",
+              "th": "ฉันสัญญาว่าจะโทร"
+            }
+          ],
+          "structures": [
+            "will",
+            "going-to"
+          ],
+          "table": [
+            [
+              "ใช้เมื่อ",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "แผนที่ตั้งใจไว้",
+              "going to",
+              "I am going to swim"
+            ],
+            [
+              "เห็นหลักฐาน",
+              "going to",
+              "It is going to rain"
+            ],
+            [
+              "ตัดสินใจตอนนี้ สัญญา",
+              "will",
+              "I will help you"
+            ],
+            [
+              "คาดเดา",
+              "will",
+              "It will probably rain"
+            ]
+          ]
+        },
+        {
+          "id": "d111-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครฉลาดที่สุดในห้อง"
+          },
+          "audioText": "Nan is the cleverest in the class and Leo is the politest. The river is the widest and the lake is the deepest. The thinnest book is the most important. The market is popular. It is the best in the world. Leo promises he will help. The forecast says it will probably rain. Rose believes the forecast and Dan agrees. Dan offers to cook. In the future Leo will be a pilot.",
+          "question": {
+            "en": "Who is the cleverest in the class?",
+            "th": "ใครฉลาดที่สุดในห้อง"
+          },
+          "choices": [
+            "Nan",
+            "Leo",
+            "Rose"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d111-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอสอบพรุ่งนี้วิชาอะไร"
+          },
+          "audioText": "Leo has a test tomorrow. The subject is maths. He made a mistake in his notebook. He will do his homework tonight. History, science, geography and art are subjects too.",
+          "question": {
+            "en": "What subject is the test?",
+            "th": "สอบวิชาอะไร"
+          },
+          "choices": [
+            "Maths",
+            "History",
+            "Art"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d111-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอจะดาวน์โหลดอะไร"
+          },
+          "audioText": "Leo is going to use the internet. He will open the website online. The password is long. The screen is big and the keyboard is new. He will download the app and watch a video.",
+          "question": {
+            "en": "What will Leo download?",
+            "th": "ลีโอจะดาวน์โหลดอะไร"
+          },
+          "choices": [
+            "The app",
+            "The video",
+            "The website"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d111-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The monkey will climb the tree in the forest. The flower is red."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d111-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The elephant is the biggest animal.",
+            "The tiger is the most dangerous animal in the forest.",
+            "The horse is faster than the cow.",
+            "The snake is long and the mouse is small.",
+            "Will it rain tomorrow? Yes, it will.",
+            "I am going to swim and I will help.",
+            "In the future I will be a pilot.",
+            "Are you going to download the app?",
+            "I want to buy it online."
+          ]
+        },
+        {
+          "id": "d111-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบว่าพรุ่งนี้คุณจะใช้อินเทอร์เน็ตไหม ตอบ Yes, I will. หรือ No, I won't. แล้วพูดต่ออีกประโยค"
+          },
+          "prompt": "Will you use the internet tomorrow?",
+          "sampleAnswer": "Yes, I will. I will watch a video.",
+          "keywords": [
+            "will"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d111-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo is going to buy a keyboard online tonight. Rose says: \"I will help you.\" Dan says: \"I will pay.\" Nan says that Leo is the cleverest boy in the class. The forecast says it will rain tomorrow.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is Leo going to buy?",
+                "th": "ลีโอจะซื้ออะไร"
+              },
+              "choices": [
+                "A keyboard",
+                "A screen",
+                "A video"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who says, \"I will help you\"?",
+                "th": "ใครพูดว่า I will help you"
+              },
+              "choices": [
+                "Rose",
+                "Dan",
+                "Nan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who will pay?",
+                "th": "ใครจะจ่าย"
+              },
+              "choices": [
+                "Rose",
+                "Dan",
+                "Leo"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d111-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "It",
+            "going",
+            "to",
+            "rain",
+            "tomorrow"
+          ],
+          "answer": "It is going to rain tomorrow",
+          "statementOnly": true
+        },
+        {
+          "id": "d111-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (แผน; ตัดสินใจตอนนี้)"
+          },
+          "text": "I am ___ to swim tomorrow. I ___ help you now.",
+          "answer": [
+            "going",
+            "will"
+          ]
+        },
+        {
+          "id": "d111-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ดูเมฆสิ ฝนกำลังจะตก",
+          "accept": [
+            "Look at the clouds. It is going to rain",
+            "Look at the clouds! It is going to rain",
+            "Look at the clouds. It's going to rain",
+            "Look at the clouds! It's going to rain"
+          ]
+        },
+        {
+          "id": "d111-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ได้ ฉันจะช่วยคุณเดี๋ยวนี้",
+          "accept": [
+            "I will help you now",
+            "I'll help you now",
+            "Yes, I will help you now",
+            "Yes, I'll help you now"
+          ]
+        },
+        {
+          "id": "d111-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอจะไม่ดาวน์โหลดแอป",
+          "accept": [
+            "Leo will not download the app",
+            "Leo won't download the app",
+            "Leo is not going to download the app",
+            "Leo isn't going to download the app",
+            "Leo's not going to download the app"
+          ]
+        }
+      ]
+    }
+  ]
+}
