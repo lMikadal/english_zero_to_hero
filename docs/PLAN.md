@@ -196,4 +196,4 @@
 - คำแปล `nice` = "น่ายินดี, ดีจัง": เมื่อกฎ gloss เทียบวงเล็บแล้ว ผู้เขียนอาจเลือก "ดี (น่ายินดี)"
 - UI: `tile-label.ts` อาจอ่าน `PROPER_NAMES` จาก `allowlists.ts` แทนการเดาชื่อจากตัวพิมพ์ใหญ่กลางประโยค
 - คำ A1 ที่ยังไม่มี entry (`A1_WORDS_WITHOUT_ENTRY_YET`) และคำที่ใช้ก่อนวันสอน (`USED_BEFORE_TAUGHT`: be, in, yes, no) ควรย้าย/เพิ่ม entry
-- [ ] สัปดาห์ที่ 17 (day-113..119) เขียนแล้ว รอตรวจ (45 คำใหม่: should / shouldn't (การ์ดวัน 113), must / mustn't (วัน 114), have to / don't have to (วัน 115, แยก mustn't กับ don't have to), สุขภาพและคำแนะนำ 2, กฎโรงเรียน ห้องสมุด ถนน; ทบทวนทั้งสามรูปในการ์ดวัน 118; กฎ modal-do-support, have-to-form, strong-form ใน weak-form-ipa, ตาราง never และอายุใน cast-fixed-facts)
+- [ ] สัปดาห์ที่ 17 (day-113..119) เขียนแล้ว รอตรวจ (44 คำใหม่: should / shouldn't (การ์ดวัน 113), must / mustn't (วัน 114), have to / don't have to (วัน 115, แยก mustn't กับ don't have to), สุขภาพและคำแนะนำ 2, กฎโรงเรียน ห้องสมุด ถนน; ทบทวนทั้งสามรูปในการ์ดวัน 118; กฎ modal-do-support, have-to-form, strong-form ใน weak-form-ipa, ตาราง never และอายุใน cast-fixed-facts)

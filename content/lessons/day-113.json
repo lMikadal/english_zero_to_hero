@@ -31,8 +31,7 @@
     "v-careful",
     "v-enough",
     "v-problem",
-    "v-think",
-    "v-too"
+    "v-think"
   ],
   "sections": [
     {
@@ -223,9 +222,6 @@
             },
             {
               "vocabId": "v-problem"
-            },
-            {
-              "vocabId": "v-too"
             }
           ]
         },

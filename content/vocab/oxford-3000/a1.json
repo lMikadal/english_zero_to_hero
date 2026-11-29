@@ -9434,17 +9434,6 @@
     "collocations": ["a big problem"]
   },
   {
-    "id": "v-too",
-    "word": "too",
-    "pos": "adverb",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/tuː/", "uk": "/tuː/" },
-    "th": "เกินไป, มากเกินไป",
-    "topics": ["function_words"],
-    "examples": [{ "en": "The coffee is too hot.", "th": "กาแฟร้อนเกินไป" }, { "en": "Dan drinks too much coffee.", "th": "แดนดื่มกาแฟมากเกินไป" }],
-    "collocations": ["too much"]
-  },
-  {
     "id": "v-must",
     "word": "must",
     "pos": "modal verb",
