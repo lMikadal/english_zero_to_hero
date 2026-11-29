@@ -151,7 +151,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าแนนลืมอะไร"
           },
-          "audioText": "Nan: Last Friday I went to the airport. I forgot my passport. I had to go home. I missed the flight but I did not lose my ticket. Today I have my passport and my ticket. Tomorrow I will see Mali in Chiang Mai.",
+          "audioText": "Nan: Last Friday I went to the airport. I forgot my passport. I had to go home. I was in trouble. I missed the flight. I did not lose my ticket. Today I have my passport and my ticket. Tomorrow I will see Mali in Chiang Mai.",
           "question": {
             "en": "What did Nan forget?",
             "th": "แนนลืมอะไร"
@@ -196,7 +196,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าครอบครัวจะต้องทำอะไรเดือนธันวาคมหน้า"
           },
-          "audioText": "Rose: Next December we will have to get up early. Dan: Yes, we will. We will have to be at the airport at six o'clock. Leo: Do I have to wear a uniform? Rose: No, you don't. You will have to carry your bag. Dan: Don't forget your diary, Leo.",
+          "audioText": "Rose: Next December we will have to get up early. Dan: Yes, we will. We will have to be at the airport at six o'clock. Leo: Do I have to wear a uniform? Rose: No, you don't. You will have to carry your bag. Dan: Don't forget your diary, Leo. Don't lose it.",
           "question": {
             "en": "What will the family have to do next December?",
             "th": "ครอบครัวจะต้องทำอะไรเดือนธันวาคมหน้า"
@@ -214,7 +214,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "I had to wait. We will have to go early."
+          "audioText": "I had to wait. We will have to go early. Rose will cancel the reservation."
         }
       ]
     },
@@ -270,7 +270,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Nan writes in her diary. Friday: I went to the airport. I forgot my passport and I had to go home. I missed the flight. Saturday: Today I am at home. I have my passport and my ticket. Sunday: Tomorrow I will go to Chiang Mai. I will have to get up at five o'clock. I will see Mali.",
+          "text": "Nan writes in her diary. Friday: I went to the airport. I forgot my passport. I was in trouble and I had to go home. I missed the flight. They did not cancel it. Saturday: Today I am at home. I have my passport and my ticket. Sunday: Tomorrow I will go to Chiang Mai. I will have to get up at five o'clock. I will see Mali.",
           "questions": [
             {
               "question": {
@@ -338,12 +338,12 @@
           "id": "d130-write-02",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมคำด้วย had หรือ have (อดีต; อนาคต)"
+            "th": "เติมคำด้วย had หรือ will (อดีต; อนาคต)"
           },
-          "text": "I ___ to go yesterday. I will ___ to go tomorrow.",
+          "text": "I ___ to go yesterday. I ___ have to go tomorrow.",
           "answer": [
             "had",
-            "have"
+            "will"
           ]
         },
         {
