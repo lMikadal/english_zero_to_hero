@@ -19,8 +19,9 @@ describe("phase-review-coverage (warning): the closing review days of phase 2 us
   it("is satisfied structure by structure (days 148 and 149 together)", () => {
     const out = run(["I will go. You should rest. You must stop. I would like tea.", "There is tea. Is there any tea? Which bag? Whose bag? I can go. It was big. The cafe is across the street. Go straight."]);
     expect(out).toHaveLength(1);
-    for (const id of ["will", "should", "must", "would-like", "there-is-are", "some-any", "which-whose", "can-ability", "past-be", "prepositions-place", "directions"]) expect(out[0].message, id).not.toMatch(new RegExp(`\\b${id}\\b`));
-    expect(out[0].message).toContain("past-regular");
+    const list = out[0].message.split("use no form of: ")[1].split(". The closing")[0].split(", ");
+    for (const id of ["will", "should", "must", "would-like", "there-is-are", "some-any", "which-whose", "can-ability", "past-be", "prepositions-place", "directions"]) expect(list, id).not.toContain(id);
+    expect(list).toContain("past-did");
   });
   it("only reads the closing review days: nothing to say for a data set without days 148-149", () => {
     expect(checkPhaseReviewCoverage(buildContext(data([lessonFile(60, [], [say(60, "Hi.")])], [vocabFile([vocabItem({ id: "v-cat" })])])))).toEqual([]);
