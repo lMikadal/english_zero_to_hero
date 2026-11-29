@@ -11,6 +11,11 @@ import { tokenize } from "./lexicon";
 
 export const WRONG_COMPARATIVE_RULE = "wrong-comparative";
 const ALWAYS_WRONG = ["gooder", "badder", "worser", "more bad", "more worse", "more good", "more better", "more worser"];
+/**
+ * Adjectives that take both forms (quieter / more quiet, friendlier / more friendly): "more X" is correct for them, so it is not an error and the
+ * course may accept it. One place: later bank words that take both join this list. "more" + the -er form is still wrong.
+ */
+export const TWO_FORM_ADJECTIVES: readonly string[] = ["quiet", "friendly", "clever", "simple", "narrow", "polite", "gentle", "common"];
 const THAN_TYPOS = new Set(["that", "then"]);
 
 type Tables = { wrong: Map<string, string>; comparatives: Set<string>; moreAdjectives: Set<string> };
@@ -26,7 +31,7 @@ function tables(ctx: RuleContext): Tables {
       for (const f of [`${adj}er`, `${adj}r`, `${adj}${adj.slice(-1)}er`, /[^aeiou]y$/.test(adj) ? `${adj.slice(0, -1)}ier` : `${adj}ier`]) wrong.set(f, `"${adj}" is a long adjective: say "${comp}", not "${f}"`);
     } else {
       comparatives.add(comp);
-      wrong.set(`more ${adj}`, `"${adj}" takes -er: say "${comp}", not "more ${adj}"`);
+      if (!TWO_FORM_ADJECTIVES.includes(adj)) wrong.set(`more ${adj}`, `"${adj}" takes -er: say "${comp}", not "more ${adj}"`);
       wrong.set(`more ${comp}`, `"more" and "${comp}" together say it twice: say "${comp}"`);
       if (![`${adj}er`, `${adj}r`].includes(comp) && !/ier$|(.)\1er$/.test(comp)) wrong.set(`${adj}er`, `the comparative of "${adj}" is "${comp}", not "${adj}er"`);
     }

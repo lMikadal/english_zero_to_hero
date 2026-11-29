@@ -14,6 +14,22 @@ export const FIXED_FACTS: readonly { who: string; drinks: string; never: string 
   { who: "Dan", drinks: "coffee", never: "tea" },
   { who: "Rose", drinks: "tea", never: "coffee" },
 ];
+/** Where the cast lives, as the lessons state it (day 24 Nan "my house ... a small house", weeks 9 and 12 the family's white house and Mali's house). */
+export const FIXED_HOMES: readonly { who: string; home: string }[] = [
+  { who: "Leo", home: "house" }, { who: "Rose", home: "house" }, { who: "Mali", home: "house" }, { who: "Nan", home: "house" },
+];
+
+export function wrongHomeClaims(text: string): { who: string; sentence: string }[] {
+  const out: { who: string; sentence: string }[] = [];
+  for (const raw of text.replace(/[’‘ʼ´`]/g, "'").split(/(?<=[.!?])\s+|\n+/)) {
+    const sentence = raw.trim();
+    for (const { who } of FIXED_HOMES) {
+      if (new RegExp(String.raw`\b${who}\s+(?:has|have|lives|live|owns)\b[^.?!]*\b(?:apartment|flat)\b|\b${who}'s\s+(?:apartment|flat)\b`, "i").test(sentence)) out.push({ who, sentence });
+    }
+  }
+  return out;
+}
+
 const NAME_RE = new RegExp(`\\b(${PROPER_NAMES.join("|")})\\b`, "g");
 const VERB = String.raw`(?:drink|drinks|drank|has|have|had)`;
 
@@ -38,15 +54,17 @@ export function checkCastFixedFacts(ctx: RuleContext): Problem[] {
     const f = FIXED_FACTS.find((x) => x.who === c.who)!;
     problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.who} drinks ${f.drinks}, never ${c.never} (a fixed fact of the cast since weeks 6-7). Change the drink or the person.` });
   };
+  const reportHome = (file: string, id: string, where: string, c: { who: string; sentence: string }) =>
+    problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.who} lives in a house (a fixed fact of the cast: day 24 and the family weeks), not in an apartment. Use another person (Leo's cousin has an apartment) or "house".` });
   for (const [id] of ctx.taughtIn) {
     const entry = ctx.bank.get(id);
-    entry?.item.examples.forEach((ex, i) => { for (const c of wrongDrinkClaims(ex.en)) report(entry.file, id, `examples[${i}]`, c); });
+    entry?.item.examples.forEach((ex, i) => { for (const c of wrongDrinkClaims(ex.en)) report(entry.file, id, `examples[${i}]`, c); for (const c of wrongHomeClaims(ex.en)) reportHome(entry.file, id, `examples[${i}]`, c); });
   }
   for (const { file, sections } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) {
         if (ex.type === "grammar_note") continue;
-        for (const f of checkedEnglish(ex)) for (const c of wrongDrinkClaims(f.text)) report(file, ex.id, f.field, c);
+        for (const f of checkedEnglish(ex)) { for (const c of wrongDrinkClaims(f.text)) report(file, ex.id, f.field, c); for (const c of wrongHomeClaims(f.text)) reportHome(file, ex.id, f.field, c); }
       }
     }
   }
