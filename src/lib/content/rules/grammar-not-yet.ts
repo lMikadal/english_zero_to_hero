@@ -94,6 +94,8 @@ export const FOR_SINCE_DAY = 162;
 export const PP_VS_PAST_DAY = 163;
 export const TOO_ENOUGH_DAY = 164;
 export const ADVERB_MANNER_DAY = 170;
+/** Manner adverbs that lesson titles and objectives have used since week 8 as plain collocations ("Ask politely", "say it clearly"): never gated. */
+const LEXICAL_ADVERBS: ReadonlySet<string> = new Set(["politely", "clearly"]);
 /**
  * Irregular participles that differ from the past form, and the first day each is allowed (like IRREGULAR_PAST_DAYS). Participles that equal the past form
  * (bought, made, had, met, paid, found, sent ...) and the regular -ed ones are NOT here: only the structure "have + participle" (day 151) gates them.
@@ -339,7 +341,7 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   // manner adverbs (170): the listed forms.adverb of every adjective entry that is not a word of its own (carefully, quickly; not fast, hard, well)
   for (const { item } of ctx.bank.values()) {
     const adv = item.forms?.adverb?.toLowerCase();
-    if (item.pos !== "adjective" || !adv || bankWords.has(adv) || ALWAYS_ALLOWED.has(adv) || adv === item.word.toLowerCase() || out.has(adv)) continue;
+    if (item.pos !== "adjective" || !adv || bankWords.has(adv) || ALWAYS_ALLOWED.has(adv) || adv === item.word.toLowerCase() || out.has(adv) || LEXICAL_ADVERBS.has(adv)) continue;
     out.set(adv, { structure: "adverbs-manner", day: ADVERB_MANNER_DAY, what: `the manner adverb "${adv}" of "${item.word}" (adverbs of manner come on day ${ADVERB_MANNER_DAY})`, fix: `Rewrite the sentence with the adjective ("He is careful") or with "well" / "fast", or explain "${adv}" in the \`glossary\` of a read_passage.` });
   }
   out.set("next to", { structure: "prepositions-place", day: PREP_PLACE_DAY, what: '"next to" (beside)', fix: `Use "near" or "between" (taught), or explain "next to" in the \`glossary\` of a read_passage.` });
