@@ -16,11 +16,11 @@ export function checkExtraAcceptWords(ctx: RuleContext): Problem[] {
       for (const ex of section.exercises) {
         const extras: string[] = ex.type === "translate_th_en" ? ex.accept.slice(1) : ex.type === "arrange_words" || ex.type === "dictation" ? (ex.accept ?? []) : [];
         extras.forEach((text, i) => {
-          const bad = unknown(text, day, firstDay, EXTRA_ACCEPT_ALLOWED);
+          const bad = unknown(text, day, firstDay).filter((w) => !(`${ex.id}:${w}` in EXTRA_ACCEPT_ALLOWED));
           if (bad.length) {
             problems.push({
               rule: EXTRA_ACCEPT_WORDS_RULE, file, id: ex.id, severity: "warning",
-              message: `extra accept "${text}" (accept #${i + (ex.type === "translate_th_en" ? 2 : 1)}) uses words not taught by day ${day}: ${bad.map((w) => `"${w}"`).join(", ")}. A learner who knows more may type it, but check it is intended; or add the word to EXTRA_ACCEPT_ALLOWED in allowlists.ts.`,
+              message: `extra accept "${text}" (accept #${i + (ex.type === "translate_th_en" ? 2 : 1)}) uses words not taught by day ${day}: ${bad.map((w) => `"${w}"`).join(", ")}. A learner who knows more may type it, but check it is intended; or add "<exercise id>:<word>" with a reason to EXTRA_ACCEPT_ALLOWED in allowlists.ts.`,
             });
           }
         });
