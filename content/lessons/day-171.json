@@ -1,0 +1,347 @@
+{
+  "day": 171,
+  "phase": 3,
+  "week": 25,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Short biographies: painters, poets and singers",
+    "th": "ชีวประวัติสั้น ๆ: จิตรกร กวี และนักร้อง"
+  },
+  "objectives": [
+    {
+      "en": "Read and tell short biographies with the past simple and the present perfect",
+      "th": "อ่านและเล่าชีวประวัติสั้น ๆ ด้วยอดีตและ present perfect ได้"
+    },
+    {
+      "en": "Use biography words: author, novel, poem, poet, painter, talent, genius, award",
+      "th": "ใช้คำเกี่ยวกับชีวประวัติได้: author, novel, poem, poet, painter, talent, genius, award"
+    },
+    {
+      "en": "Say the sound /θ/ in author and the stress in biography",
+      "th": "ออกเสียง /θ/ ใน author และเน้นเสียงใน biography ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-biography",
+    "v-author",
+    "v-novel",
+    "v-poem",
+    "v-poet",
+    "v-painter",
+    "v-talent",
+    "v-genius",
+    "v-award"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /θ/ in author",
+        "th": "เสียง /θ/ ใน author"
+      },
+      "exercises": [
+        {
+          "id": "d171-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "author",
+          "ipa": "/θ/",
+          "tipTh": "author /ˈɔːθər/ มีเสียง /θ/ (ลิ้นแตะระหว่างฟัน) ไม่ใช่ /t/ และ biography เน้นพยางค์ที่สอง /baɪˈɑːɡrəfi/ ส่วน poet /ˈpoʊət/ และ poem /ˈpoʊəm/ มีสองพยางค์ที่เสียง /oʊ/ ตามด้วยเสียงเบา",
+          "examples": [
+            "author",
+            "biography",
+            "poet",
+            "poem"
+          ]
+        },
+        {
+          "id": "d171-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม author มีเสียง /θ/"
+          },
+          "text": "The author has written a novel.",
+          "ipa": "/ði ˈɔːθər həz ˈrɪtn ə ˈnɑːvl/"
+        },
+        {
+          "id": "d171-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม drawn /drɔːn/"
+          },
+          "text": "Mali has drawn pictures for fifty years.",
+          "ipa": "/ˈmɑːli həz drɔːn ˈpɪktʃərz fər ˈfɪfti jɪrz/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: short biographies",
+        "th": "ฟัง: ชีวประวัติสั้น ๆ"
+      },
+      "exercises": [
+        {
+          "id": "d171-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าผู้เขียนอยู่ที่ไหน"
+          },
+          "audioText": "Rose: I am reading a biography. The painter was born in a village and she drew pictures when she was a child. She has drawn every day for fifty years. She won an award. The author lives in Chiang Mai.",
+          "question": {
+            "en": "Where does the author live?",
+            "th": "ผู้เขียนอาศัยอยู่ที่ไหน"
+          },
+          "choices": [
+            "In Chiang Mai",
+            "In Bangkok",
+            "On the island"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d171-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-biography"
+            },
+            {
+              "vocabId": "v-author"
+            },
+            {
+              "vocabId": "v-novel"
+            },
+            {
+              "vocabId": "v-poem"
+            },
+            {
+              "vocabId": "v-poet"
+            }
+          ]
+        },
+        {
+          "id": "d171-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-painter"
+            },
+            {
+              "vocabId": "v-talent"
+            },
+            {
+              "vocabId": "v-genius"
+            },
+            {
+              "vocabId": "v-award"
+            }
+          ]
+        },
+        {
+          "id": "d171-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครเคยร้องเพลงที่โรงละคร"
+          },
+          "audioText": "Leo: Our neighbour is a singer. She has sung since she was a teenager. She has sung in the theatre. She has a great talent. Ann is a genius. She wrote a poem, and the poet in our town liked it.",
+          "question": {
+            "en": "Who has sung in the theatre?",
+            "th": "ใครเคยร้องเพลงที่โรงละคร"
+          },
+          "choices": [
+            "The neighbour",
+            "Ann",
+            "Rose"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d171-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The author has written a novel. The poet wrote a poem."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: biographies",
+        "th": "พูด: ชีวประวัติ"
+      },
+      "exercises": [
+        {
+          "id": "d171-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I read a biography.",
+            "The author lives in Chiang Mai.",
+            "Rose reads a novel every month.",
+            "Leo wrote a poem.",
+            "The poet loves the sea.",
+            "Mali is a painter.",
+            "She has drawn every day.",
+            "The neighbour has sung since she was a teenager.",
+            "Leo has a talent for football.",
+            "Ann is a genius.",
+            "The author won an award."
+          ]
+        },
+        {
+          "id": "d171-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามนี้ พูดว่า Yes, I do. หรือ No, I don't."
+          },
+          "prompt": "Do you like novels?",
+          "sampleAnswer": "Yes, I do. I like novels.",
+          "keywords": [
+            "novels"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a painter's life",
+        "th": "อ่าน: ชีวิตของจิตรกร"
+      },
+      "exercises": [
+        {
+          "id": "d171-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Rose is reading a biography of a painter. The painter was born in a small village and she had a happy childhood. She has drawn pictures since she was a child, and she has painted for fifty years. She won an award two years ago, and many people say she is a genius. The author of the biography is a poet. He has written a novel and a poem. Mali says: \"I like this painter. She has a great talent.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who is the author?",
+                "th": "ใครเป็นผู้เขียน"
+              },
+              "choices": [
+                "A poet",
+                "A painter",
+                "A doctor"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How long has the painter painted?",
+                "th": "จิตรกรวาดภาพมานานเท่าไร"
+              },
+              "choices": [
+                "For fifty years",
+                "Since March",
+                "For two years"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When did she win an award?",
+                "th": "เธอได้รางวัลเมื่อไร"
+              },
+              "choices": [
+                "Two years ago",
+                "Last week",
+                "Fifty years ago"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: biographies",
+        "th": "เขียน: ชีวประวัติ"
+      },
+      "exercises": [
+        {
+          "id": "d171-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "author",
+            "won",
+            "an",
+            "award"
+          ],
+          "answer": "The author won an award",
+          "statementOnly": true
+        },
+        {
+          "id": "d171-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย drawn หรือ sung (วาด; ร้องเพลง)"
+          },
+          "text": "Mali has ___ pictures since she was a child. The neighbour has ___ in the theatre.",
+          "answer": [
+            "drawn",
+            "sung"
+          ]
+        },
+        {
+          "id": "d171-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอเขียนบทกวีเมื่อวาน",
+          "accept": [
+            "Leo wrote a poem yesterday"
+          ]
+        },
+        {
+          "id": "d171-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เพื่อนบ้านร้องเพลงมาตั้งแต่เป็นวัยรุ่น",
+          "accept": [
+            "The neighbour has sung since she was a teenager"
+          ]
+        },
+        {
+          "id": "d171-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แอนเป็นอัจฉริยะ",
+          "accept": [
+            "Ann is a genius",
+            "Ann's a genius"
+          ]
+        }
+      ]
+    }
+  ]
+}

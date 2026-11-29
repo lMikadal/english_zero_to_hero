@@ -1,0 +1,408 @@
+{
+  "day": 170,
+  "phase": 3,
+  "week": 25,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "He drives carefully: adverbs of manner",
+    "th": "เขาขับรถอย่างระมัดระวัง: คำวิเศษณ์บอกวิธี"
+  },
+  "objectives": [
+    {
+      "en": "Use an adverb after a verb to say how: He drives carefully. She speaks quickly",
+      "th": "ใช้คำวิเศษณ์หลังกริยาเพื่อบอกวิธีทำได้: He drives carefully. She speaks quickly"
+    },
+    {
+      "en": "Make adverbs: careful - carefully, easy - easily, and the special ones: good - well, fast - fast, hard - hard",
+      "th": "สร้างคำวิเศษณ์ได้: careful - carefully, easy - easily และคำพิเศษ: good - well, fast - fast, hard - hard"
+    },
+    {
+      "en": "Compare adverbs: more quickly, faster, better",
+      "th": "เปรียบเทียบคำวิเศษณ์ได้: more quickly, faster, better"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-quick",
+    "v-hard",
+    "v-brave",
+    "v-gentle",
+    "v-clear",
+    "v-perfect",
+    "v-proper",
+    "v-fluent",
+    "v-rude"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The ending -ly",
+        "th": "คำลงท้าย -ly"
+      },
+      "exercises": [
+        {
+          "id": "d170-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "-ly",
+          "ipa": "/li/",
+          "tipTh": "คำวิเศษณ์ลงท้าย -ly ออกเสียง /li/ และการเน้นไม่เปลี่ยน: QUICKly /ˈkwɪkli/, CAREfully /ˈkerfəli/, EAsily /ˈiːzəli/ ไม่ใช่ /laɪ/ และอย่าลืมเสียง /l/ ท้ายคำ",
+          "examples": [
+            "quickly",
+            "carefully",
+            "easily",
+            "slowly"
+          ]
+        },
+        {
+          "id": "d170-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม carefully ลงท้าย /li/"
+          },
+          "text": "He drives carefully.",
+          "ipa": "/hi draɪvz ˈkerfəli/"
+        },
+        {
+          "id": "d170-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม fluently ลงท้าย /li/"
+          },
+          "text": "She speaks English fluently.",
+          "ipa": "/ʃi spiːks ˈɪŋɡlɪʃ ˈfluːəntli/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: how do they do it?",
+        "th": "ฟัง: ทำอย่างไร"
+      },
+      "exercises": [
+        {
+          "id": "d170-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "adjective หรือ adverb: บอกลักษณะหรือบอกวิธีทำ",
+          "bodyTh": "adjective บอกลักษณะของนาม: a careful driver. adverb บอกวิธีทำของกริยา: He drives carefully. เติม -ly: quick - quickly, careful - carefully, easy - easily พิเศษ: good - well, fast - fast, hard - hard เทียบ: more quickly, faster, better\nผิดบ่อย: He drives careful ✗ → He drives carefully ✓ และ She sings good ✗ → She sings well ✓",
+          "examples": [
+            {
+              "en": "Dan drives carefully.",
+              "th": "แดนขับรถอย่างระมัดระวัง"
+            },
+            {
+              "en": "Leo runs fast.",
+              "th": "ลีโอวิ่งเร็ว"
+            },
+            {
+              "en": "Rose speaks English fluently.",
+              "th": "โรสพูดภาษาอังกฤษได้คล่อง"
+            },
+            {
+              "en": "Leo plays football well.",
+              "th": "ลีโอเล่นฟุตบอลเก่ง"
+            }
+          ],
+          "structures": [
+            "adverbs-manner"
+          ],
+          "table": [
+            [
+              "คำคุณศัพท์",
+              "คำวิเศษณ์",
+              "ตัวอย่าง"
+            ],
+            [
+              "careful",
+              "carefully",
+              "He drives carefully"
+            ],
+            [
+              "quick",
+              "quickly",
+              "She runs quickly"
+            ],
+            [
+              "easy",
+              "easily",
+              "He wins easily"
+            ],
+            [
+              "good",
+              "well",
+              "She sings well"
+            ],
+            [
+              "fast / hard",
+              "fast / hard",
+              "He runs fast"
+            ]
+          ]
+        },
+        {
+          "id": "d170-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครขับรถอย่างระมัดระวัง"
+          },
+          "audioText": "Rose: Dan drives carefully. Leo runs fast and he plays football well. I speak English fluently, and Mali paints slowly and carefully. Ray rides his bike slowly. Leo cooks badly! Mali's pictures are perfect. Leo is a brave boy.",
+          "question": {
+            "en": "Who drives carefully?",
+            "th": "ใครขับรถอย่างระมัดระวัง"
+          },
+          "choices": [
+            "Dan",
+            "Leo",
+            "Ray"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d170-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-quick"
+            },
+            {
+              "vocabId": "v-hard"
+            },
+            {
+              "vocabId": "v-brave"
+            },
+            {
+              "vocabId": "v-gentle"
+            },
+            {
+              "vocabId": "v-clear"
+            }
+          ]
+        },
+        {
+          "id": "d170-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-perfect"
+            },
+            {
+              "vocabId": "v-proper"
+            },
+            {
+              "vocabId": "v-fluent"
+            },
+            {
+              "vocabId": "v-rude"
+            }
+          ]
+        },
+        {
+          "id": "d170-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลูกพี่ลูกน้องคุยกับผู้ป่วยอย่างไร"
+          },
+          "audioText": "Dan: My cousin works hard. He speaks clearly and he talks to patients gently. A rude worker speaks loudly and a proper worker listens carefully. Leo has drunk his milk quickly.",
+          "question": {
+            "en": "How does the cousin talk to patients?",
+            "th": "ลูกพี่ลูกน้องคุยกับผู้ป่วยอย่างไร"
+          },
+          "choices": [
+            "Gently",
+            "Loudly",
+            "Rudely"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: how do you do it?",
+        "th": "พูด: คุณทำอย่างไร"
+      },
+      "exercises": [
+        {
+          "id": "d170-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "He drives carefully.",
+            "She runs quickly.",
+            "Leo plays football well.",
+            "She speaks English fluently.",
+            "He works hard.",
+            "Leo cooks badly.",
+            "Ray rides slowly.",
+            "She speaks more clearly.",
+            "He runs faster.",
+            "Leo is a brave boy.",
+            "It is a perfect day.",
+            "A rude boy talks loudly.",
+            "Use a proper bag.",
+            "He has drunk his milk quickly.",
+            "Talk to a child gently."
+          ]
+        },
+        {
+          "id": "d170-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณทำอะไรได้ดี พูดว่า I ... well."
+          },
+          "prompt": "What do you do well?",
+          "sampleAnswer": "I swim well.",
+          "keywords": [
+            "well"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: how they do things",
+        "th": "อ่าน: พวกเขาทำอย่างไร"
+      },
+      "exercises": [
+        {
+          "id": "d170-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Dan drives carefully, and Rose speaks English fluently. Leo runs faster than Dan, and he plays football well. Mali paints slowly and carefully, and her pictures are perfect. Leo's cousin works hard and he speaks clearly. Ann is a brave girl and she answers quickly. A rude boy talks loudly, and a proper worker speaks gently.",
+          "questions": [
+            {
+              "question": {
+                "en": "How does Dan drive?",
+                "th": "แดนขับรถอย่างไร"
+              },
+              "choices": [
+                "Carefully",
+                "Fast",
+                "Badly"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who plays football well?",
+                "th": "ใครเล่นฟุตบอลเก่ง"
+              },
+              "choices": [
+                "Leo",
+                "Dan",
+                "Ann"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How does Mali paint?",
+                "th": "มาลีวาดภาพอย่างไร"
+              },
+              "choices": [
+                "Slowly and carefully",
+                "Quickly",
+                "Loudly"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: adjective or adverb?",
+        "th": "เขียน: adjective หรือ adverb"
+      },
+      "exercises": [
+        {
+          "id": "d170-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "He",
+            "drives",
+            "carefully"
+          ],
+          "answer": "He drives carefully",
+          "statementOnly": true
+        },
+        {
+          "id": "d170-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย careful หรือ carefully (คำคุณศัพท์; คำวิเศษณ์)"
+          },
+          "text": "Dan is a ___ driver. He drives ___.",
+          "answer": [
+            "careful",
+            "carefully"
+          ]
+        },
+        {
+          "id": "d170-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอวิ่งเร็ว",
+          "accept": [
+            "Leo runs fast",
+            "Leo runs quickly"
+          ]
+        },
+        {
+          "id": "d170-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โรสพูดภาษาอังกฤษได้คล่อง",
+          "accept": [
+            "Rose speaks English fluently"
+          ]
+        },
+        {
+          "id": "d170-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอดื่มนมหมดแล้วอย่างรวดเร็ว",
+          "accept": [
+            "Leo has drunk his milk quickly",
+            "Leo has drunk the milk quickly",
+            "Leo's drunk his milk quickly",
+            "Leo's drunk the milk quickly",
+            "Leo drank his milk quickly",
+            "Leo drank the milk quickly"
+          ]
+        }
+      ]
+    }
+  ]
+}

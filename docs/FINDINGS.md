@@ -372,3 +372,10 @@ Rules added: `arrange-question`, `sound-words`, `phoneme-tags`, `cast-consistenc
 - `structure-not-yet` พบ 16 ครั้งในรอบแรก: รั่วจริง 4 (turn on ใน v-lamp / v-fan, look up ใน v-up, "Ann says that" ใน d111) แก้แล้ว, ของสัปดาห์นี้เอง 9 (There was, relative who) แก้แล้ว, ผลบวกลวง 3 (ชื่อเดือน May, It is next to) แคบลงแล้ว ตอนนี้ 0 ครั้ง
 - กฎเสียงชื่อไทย `thai-names.real.test.ts` ลดลงต่ำกว่า 0.6 เมื่อมีบทใหม่ จึงเพิ่มคำหลังชื่อ (เคย เพิ่ง ยัง บิน ...)
 
+## สัปดาห์ 24–25 (วัน 162–175)
+- ประตู too / enough ตอนแรกกั้น "too much / too many" ของวัน 113–118 ทั้งที่ใช้มาก่อนแล้ว จึงยกเว้น (เก่ากว่า); ประตู manner adverb เจอ politely (วัน 86–148) และ clearly (วัน 64, 146, 148) ในชื่อบทและวัตถุประสงค์ จึงยกเว้นสองคำนี้ ไม่แก้บทเดิม
+- ประโยคเก่าที่ `for` จะทำให้เป็นธรรมชาติขึ้น (ไม่ได้แก้ในรอบนี้): d133 "We will have to wait one hour" (… for one hour); ส่วนอื่นที่ผู้เขียนเลี่ยง `for` ไม่ปรากฏเป็นประโยคแปลก ๆ ให้ค้นด้วย grep (การค้นหา at breakfast / gift to / wait the / ask the ไม่พบ); ผู้ตรวจควรดูว่าการขอบคุณ (Thank you.) จะสอน "Thank you for ..." ที่วัน 162 หรือหลังจากนั้น
+- ผลบวกลวงของ `present-perfect-time` เมื่อประโยคเดียวมีสองอนุประโยค (แก้แล้ว, เทสต์ก่อน)
+- **ความคิดตรวจที่ต้องอ่านฉาก (ยังไม่ทำ):** `scene-state` (ตัวละครเดียวกันในวันเดียวกัน: "has not decorated the flat yet" กับ "has decorated the living room"), `career-arithmetic` แบบ since ("has taught since March" ขัดกับ "for six years") ต้องเก็บจุดเริ่มต้นของแต่ละคนและแยกประโยคตามผู้พูด จึงคงเป็นหน้าที่ผู้ตรวจ; `duration-facts` ครอบคลุมเฉพาะรูป "for N years" / "N years ago"
+- รอบแก้ PR #89: `build` ย้ายมาสอนวัน 163 (ผู้ตรวจแนะ "built a bridge" แต่ built ยังไม่ได้สอนจนวัน 165); thai-names ของวัน > 150 ต่ำกว่า 0.5 (0.494) จึงเพิ่มคำข้างเคียง ตอนนี้ 0.685
+
