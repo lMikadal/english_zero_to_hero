@@ -177,7 +177,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าอะไรอยู่ติดกับธนาคาร"
           },
-          "audioText": "Nan: Excuse me, I would like to find the bank. Man: Go straight along this road. The bank is next to the shop. Turn left at the junction. The cafe is across the street from the bank. Nan: Thank you.",
+          "audioText": "Nan: Excuse me, which way is the bank? Man: Go straight along this road and turn left at the junction. The bank is next to the shop. The cafe is across the street from the bank. Nan: Thank you.",
           "question": {
             "en": "What is next to the bank?",
             "th": "อะไรอยู่ติดกับธนาคาร"

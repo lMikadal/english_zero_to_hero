@@ -68,7 +68,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าเป้าหมายของลีโอคืออะไร"
           },
-          "audioText": "Rose: Leo, your goal today is easy. You will speak English. The time is thirty seconds. Leo: Can I do it? Rose: Yes, you can. Leo: Finally I am ready! Rose: Great, Leo! I am proud of you.",
+          "audioText": "Rose: Leo, your goal today is easy. You will speak English. You have thirty seconds. Leo: Can I do it? Rose: Yes, you can. Leo: Finally I am ready! Rose: Great, Leo! I am proud of you.",
           "question": {
             "en": "What is Leo's goal?",
             "th": "เป้าหมายของลีโอคืออะไร"
@@ -101,7 +101,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่า goal หมายความว่าอะไร"
           },
-          "audioText": "Ann: What does goal mean? Leo: It means what you want to do. Ann: I have a goal too. I am happy. Afterwards I will start.",
+          "audioText": "Ann: What does goal mean? Leo: It means what you want to do. Ann: I have a goal too. I want to speak English.",
           "question": {
             "en": "What does goal mean?",
             "th": "goal หมายความว่าอะไร"
@@ -154,7 +154,7 @@
           "instruction": {
             "th": "พูดภาษาอังกฤษ 30 วินาที เล่าชื่อ ครอบครัว และวันของคุณ ตอบตามจริงหรือแต่งเรื่องก็ได้"
           },
-          "prompt": "Say your name, your family and your day. The time is thirty seconds.",
+          "prompt": "Say your name, your family and your day. You have thirty seconds.",
           "sampleAnswer": "My name is Leo. I live in Bangkok. My mother is a teacher and my father is a doctor. My goal is to speak English.",
           "keywords": [
             "my"
@@ -175,7 +175,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Today Leo has a goal. He wants to speak English. The time is thirty seconds. Rose helps him. Leo is shy. Then he speaks. Then it is quiet and Leo is happy. Finally he stops. Rose says: \"Great, Leo! I am proud of you.\" Afterwards Dan buys pizza.",
+          "text": "Today Leo has a goal. He wants to speak English. He has thirty seconds. Rose helps him. Leo is shy. Then he speaks. Finally he stops and he is happy. Rose says: \"Great, Leo! I am proud of you.\" Afterwards Dan buys pizza.",
           "questions": [
             {
               "question": {

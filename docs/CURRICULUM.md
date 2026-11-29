@@ -117,10 +117,10 @@
 | 26 | 176–182 | `past-continuous` (176: was / were + -ing, when / while), `used-to` (177) | เล่าเรื่อง อุบัติเหตุ ความทรงจำ | was / were เบา | 38 |
 | 27 | 183–189 | `gerund-infinitive` (183: enjoy -ing, want to, stop -ing), `few-little` (184: a few / a little), `so-because` (185) | งานอดิเรก แผนในอนาคต เหตุผล | /ŋ/ ทบทวน | 38 |
 | 28 | 190–196 | `zero-conditional` (190), `time-clauses` (191: when / before / after + ปัจจุบัน) | วิทยาศาสตร์ นิสัย กฎของชีวิต | stress ในประโยคเงื่อนไข | 40 |
-| 29 | 197–203 | `first-conditional` (197: if + present, will; unless) | สภาพอากาศ แผน คำสัญญา | สระ /ɪ/ /iː/ ทบทวน | 38 |
+| 29 | 197–203 | `first-conditional` (197: if + present, will; unless), `present-continuous-future` (198: I'm meeting Ann on Friday, การนัดหมายในอนาคต) | สภาพอากาศ แผน คำสัญญา | สระ /ɪ/ /iː/ ทบทวน | 38 |
 | 30 | 204–210 | `second-conditional` (204: if + past, would), `if-i-were` (205: If I were you ... เป็นวลีก่อน) | ความฝัน เงิน ตัดสินใจ (ทบทวนเงื่อนไขอีกครั้งในสัปดาห์ 38) | 'd / would | 38 |
-| 31 | 211–217 | `could-able` (211: could / was able to), `ed-ing-adjectives` (212: bored / boring), `as-as` (213) | ความรู้สึก ความสามารถ เปรียบเทียบ | -ed /t/ /d/ /ɪd/ | 44 |
-| 32 | 218–224 | `make-do` (218), `both-either-neither` (219) | งานบ้านและงาน, ช้อปปิ้งและการร้องเรียน, เทคโนโลยี 2 | /ʃ/ /tʃ/ ทบทวน | 48 |
+| 31 | 211–217 | `could-able` (211: could / was able to), `ed-ing-adjectives` (212: bored / boring) | ความรู้สึก ความสามารถ | -ed /t/ /d/ /ɪd/ | 44 |
+| 32 | 218–224 | `make-do` (218), `both-either-neither` (219), `as-as` (220: as ... as เปรียบเทียบ) | งานบ้านและงาน, ช้อปปิ้งและการร้องเรียน, เทคโนโลยี 2 | /ʃ/ /tʃ/ ทบทวน | 48 |
 | 33 | 225–231 | `passive-present` (225: is / are + p.p.) | สินค้า การผลิต อาหารและวิธีทำ | /t/ /d/ ท้ายคำ | 38 |
 | 34 | 232–238 | `passive-past` (232: was / were made), `passive-question` (233) | ประวัติเมือง ข่าวสั้น | stress ในประโยคถูกกระทำ | 38 |
 | 35 | 239–245 | `relative-who-which-that` (239), `defining-relative` (240) | บรรยายคนและของ แนะนำสิ่งที่ชอบ | จังหวะและการหยุด | 38 |
