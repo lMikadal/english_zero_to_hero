@@ -1,0 +1,40 @@
+// @vitest-environment node
+import { describe, expect, it } from "vitest";
+import type { Exercise } from "../schema";
+import { buildContext } from "./context";
+import { checkQuestionOrder, checkSubjectQuestion } from "./question-order";
+import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
+
+const bank = [...["live", "stay", "come", "want", "like", "happen", "wake", "work", "go", "leave"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb" })), vocabItem({ id: "v-time", word: "time" }), vocabItem({ id: "v-colour", word: "colour" })];
+const say = (text: string): Exercise => ({ id: exId(134, "speak"), type: "repeat_after_me", instruction, text });
+const ctx = (text: string) => buildContext(data([lessonFile(134, [], [say(text)])], [vocabFile(bank)]));
+
+describe("question-word-order (error): a question word needs do / does / did / be before the subject", () => {
+  it("flags the Thai-learner orders", () => {
+    for (const t of ["Where you live?", "What you are doing?", "Why you didn't come?", "How long you stay?", "What time you wake up?", "When he comes?", "Where she is?", "Which bag you like?", "How old he is?", "Who you like?", "Leo: Where Leo works?", "Where the market is?", "What time the bus leaves?", "Where your bag is?", "Who the teacher is?", "What this is?"]) {
+      const out = checkQuestionOrder(ctx(t));
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "question-word-order" });
+    }
+  });
+  it("is quiet for the right order, subject questions and statements", () => {
+    for (const t of ["Where do you live?", "What are you doing?", "Why didn't you come?", "How long do you stay?", "What time do you wake up?", "When does he come?", "Where is she?", "How old is he?", "Who lives here?", "Who is that?", "What is your name?", "How are you?", "What a nice day!", "Where is Leo?", "Who does Leo like?", "How often do you swim?", "Where you live is nice.", "What about you and Leo?", "How about Leo and Ann?", "What about the bank?", "How about you?", "Which bus goes to the airport?", "Whose bag is this?", "What colour is your bag?", "Where is the market?", "What time does the bus leave?", "What these words mean", "Which part of the word is stronger?"]) expect(checkQuestionOrder(ctx(t)), t).toEqual([]);
+  });
+  it("reads an accepted answer without a question mark", () => {
+    const ex = { id: exId(134, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["Where do you live", "Where you live"] } as Exercise;
+    expect(checkQuestionOrder(buildContext(data([lessonFile(134, [], [ex])], [vocabFile(bank)])))).toHaveLength(1);
+  });
+});
+
+describe("subject-question (error): who / what / which + a verb, no do / does / did", () => {
+  it("flags 'Who does live here?', 'What did happen?'", () => {
+    for (const t of ["Who does live here?", "What did happen?", "Who do want tea?", "Which student does come?"]) {
+      const out = checkSubjectQuestion(ctx(t));
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "subject-question" });
+    }
+  });
+  it("is quiet when a subject stands between do and the verb", () => {
+    for (const t of ["Who lives here?", "What happened?", "Who does Leo like?", "What does it mean?", "What do you want?", "Who do they like?", "Which bag does she like?"]) expect(checkSubjectQuestion(ctx(t)), t).toEqual([]);
+  });
+});

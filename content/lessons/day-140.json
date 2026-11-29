@@ -1,0 +1,222 @@
+{
+  "day": 140,
+  "phase": 2,
+  "week": 20,
+  "type": "challenge",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 20 challenge: ask and answer",
+    "th": "ภารกิจสัปดาห์ที่ 20: ถามและตอบ"
+  },
+  "objectives": [
+    {
+      "en": "Understand questions and answers about people, things, places and work",
+      "th": "เข้าใจคำถามและคำตอบเรื่องคน ของ สถานที่ และงานได้"
+    },
+    {
+      "en": "Ask the right question with who, what, where, when, why, how, which and whose",
+      "th": "ถามคำถามที่ถูกต้องด้วย who, what, where, when, why, how, which และ whose ได้"
+    },
+    {
+      "en": "Write questions and answers about yourself",
+      "th": "เขียนคำถามและคำตอบเรื่องตัวเองได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d140-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม yours ลงท้ายด้วย /z/"
+          },
+          "text": "Which bag is yours?",
+          "ipa": "/wɪtʃ bæɡ ɪz jɔːrz/"
+        },
+        {
+          "id": "d140-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม How often do you ... เสียงตกท้ายประโยค"
+          },
+          "text": "How often do you call Mali?",
+          "ipa": "/haʊ ˈɔːfn duː ju kɔːl ˈmɑːli/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen to questions",
+        "th": "ฟังคำถาม"
+      },
+      "exercises": [
+        {
+          "id": "d140-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าเอกสารอยู่ที่ไหน"
+          },
+          "audioText": "Leo's cousin: I have a question. Where is the report? Dan: It is on my desk. Leo's cousin: Whose pen is this? Dan: It is mine. Leo's cousin: Which printer is ours? Dan: The printer near the door is ours. Send me a text later.",
+          "question": {
+            "en": "Where is the report?",
+            "th": "รายงานอยู่ที่ไหน"
+          },
+          "choices": [
+            "On Dan's desk",
+            "In the cupboard",
+            "On the shelf"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d140-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่ามือถือบนโซฟาเป็นของใคร"
+          },
+          "audioText": "Rose: Whose mobile is on the sofa? Leo: It is mine. The battery is empty. Rose: Your inbox is full, Leo. Leo: I will reply today.",
+          "question": {
+            "en": "Whose mobile is on the sofa?",
+            "th": "มือถือบนโซฟาเป็นของใคร"
+          },
+          "choices": [
+            "Leo's",
+            "Rose's",
+            "Dan's"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d140-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Why didn't you come? Who is the owner?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Shadow and speak",
+        "th": "พูดตามและพูดเอง"
+      },
+      "exercises": [
+        {
+          "id": "d140-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Who lives in Bangkok?",
+            "What is your address?",
+            "What is your age?",
+            "Where do you live?",
+            "Why didn't you come?",
+            "How far is the school?",
+            "Which bag is yours?",
+            "Whose mobile is this?",
+            "It is mine.",
+            "How often do you swim?"
+          ]
+        },
+        {
+          "id": "d140-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ถามเพื่อนหนึ่งข้อด้วย which หรือ whose และตอบหนึ่งข้อด้วย mine หรือ yours"
+          },
+          "prompt": "Ask: Whose bag is this? Answer: It is mine.",
+          "sampleAnswer": "Whose bag is this? It is mine.",
+          "keywords": [
+            "whose"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read a message",
+        "th": "อ่านข้อความ"
+      },
+      "exercises": [
+        {
+          "id": "d140-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo wrote a message to Mali: \"Hello Mali! I have some questions. How often do you paint? How big is your garden? Which flowers do you like? Please reply to my email. Leo\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who wrote the message?",
+                "th": "ใครเขียนข้อความ"
+              },
+              "choices": [
+                "Leo",
+                "Mali",
+                "Rose"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo ask about?",
+                "th": "ลีโอถามเรื่องอะไร"
+              },
+              "choices": [
+                "Painting, the garden and flowers",
+                "The salary",
+                "The deadline"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo want Mali to do?",
+                "th": "ลีโออยากให้มาลีทำอะไร"
+              },
+              "choices": [
+                "Reply to his email",
+                "Send a text",
+                "Open the attachment"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write questions",
+        "th": "เขียนคำถาม"
+      },
+      "exercises": [
+        {
+          "id": "d140-write-01",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5–6 ประโยค ถามคำถามกับเพื่อน 3 ข้อ (where, how often, which หรือ whose) แล้วตอบเรื่องตัวเองอีก 2 ข้อ ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write 5–6 sentences. Ask a friend three questions (where, how often, which or whose) and answer two about yourself.",
+          "minWords": 25
+        }
+      ]
+    }
+  ]
+}

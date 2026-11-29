@@ -1,0 +1,393 @@
+{
+  "day": 134,
+  "phase": 2,
+  "week": 20,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Questions: where, what, why, how, who",
+    "th": "คำถาม: where, what, why, how, who"
+  },
+  "objectives": [
+    {
+      "en": "Ask questions in the right order: Where do you live? What are you doing? Why didn't you come?",
+      "th": "ถามคำถามให้ถูกลำดับได้: Where do you live? What are you doing? Why didn't you come?"
+    },
+    {
+      "en": "Ask who / what as the subject: Who lives in Bangkok?",
+      "th": "ถามด้วย who / what ที่เป็นประธานได้: Who lives in Bangkok?"
+    },
+    {
+      "en": "Say questions with a falling voice and talk about yourself: address, surname, age, nationality",
+      "th": "พูดคำถามด้วยเสียงตกท้ายประโยคและพูดเรื่องตัวเองได้: address, surname, age, nationality"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-question",
+    "v-interview",
+    "v-address",
+    "v-surname",
+    "v-introduce",
+    "v-age",
+    "v-married",
+    "v-single"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The voice goes down in a question word question",
+        "th": "เสียงตกท้ายคำถามที่ขึ้นต้นด้วย what, where"
+      },
+      "exercises": [
+        {
+          "id": "d134-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "intonation",
+          "ipa": "intonation",
+          "tipTh": "คำถามที่ขึ้นต้นด้วย what, where, why, how และ who เสียงขึ้นสูงที่คำสำคัญแล้วตกลงท้ายประโยค (ไม่ขึ้นเหมือนคำถาม yes / no) เช่น Where do you LIVE? เน้นคำสำคัญ live และเสียงตกลง",
+          "examples": [
+            "Where do you live?",
+            "What is your name?",
+            "Why didn't you come?",
+            "How old are you?"
+          ]
+        },
+        {
+          "id": "d134-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม Where do you live? เสียงตกท้ายประโยค"
+          },
+          "text": "Where do you live?",
+          "ipa": "/wer duː ju lɪv/"
+        },
+        {
+          "id": "d134-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม are ออกเสียงเบา (/ər/) และเสียงตกท้ายประโยค"
+          },
+          "text": "What are you doing?",
+          "ipa": "/wʌt ər ju ˈduːɪŋ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: an interview",
+        "th": "ฟัง: การสัมภาษณ์"
+      },
+      "exercises": [
+        {
+          "id": "d134-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "คำถามที่ขึ้นต้นด้วย what / where / why / how",
+          "bodyTh": "ลำดับ: คำถาม + do / does / did / is / are + ประธาน + กริยา Where do you live? What are you doing? Why didn't you come?\nคำถามที่ถามหาประธานเอง (who / what) ไม่ใช้ do: Who lives in Bangkok? What happened?\nผิดบ่อย: Where you live? ✗ → Where do you live? ✓ และ Who does live in Bangkok? ✗ → Who lives in Bangkok? ✓",
+          "examples": [
+            {
+              "en": "Where do you live?",
+              "th": "คุณอยู่ที่ไหน"
+            },
+            {
+              "en": "What are you doing?",
+              "th": "คุณกำลังทำอะไร"
+            },
+            {
+              "en": "Why didn't you come?",
+              "th": "ทำไมคุณไม่มา"
+            },
+            {
+              "en": "Who lives in Bangkok?",
+              "th": "ใครอยู่ในกรุงเทพฯ"
+            }
+          ],
+          "structures": [
+            "question-words"
+          ],
+          "table": [
+            [
+              "แบบ",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ทั่วไป",
+              "QW + do / does + ประธาน + กริยา",
+              "Where do you live?"
+            ],
+            [
+              "กำลังทำ",
+              "QW + is / are + ประธาน + -ing",
+              "What are you doing?"
+            ],
+            [
+              "อดีต",
+              "QW + did + ประธาน + กริยา",
+              "Why did you come?"
+            ],
+            [
+              "ถามหาประธาน",
+              "Who / What + กริยา",
+              "Who lives in Bangkok?"
+            ]
+          ]
+        },
+        {
+          "id": "d134-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลูกพี่ลูกน้องของลีโออยู่ที่ไหน"
+          },
+          "audioText": "Dan: Welcome to the interview. Where do you live? Leo's cousin: I live in an apartment in Bangkok. Dan: How old are you? Leo's cousin: I am twenty-five. Dan: Why would you like to be a nurse? Leo's cousin: I like to help people.",
+          "question": {
+            "en": "Where does Leo's cousin live?",
+            "th": "ลูกพี่ลูกน้องของลีโออยู่ที่ไหน"
+          },
+          "choices": [
+            "In an apartment in Bangkok",
+            "In a house in Chiang Mai",
+            "In a hotel"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d134-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-question"
+            },
+            {
+              "vocabId": "v-interview"
+            },
+            {
+              "vocabId": "v-address"
+            },
+            {
+              "vocabId": "v-surname"
+            },
+            {
+              "vocabId": "v-introduce"
+            },
+            {
+              "vocabId": "v-age"
+            },
+            {
+              "vocabId": "v-married"
+            },
+            {
+              "vocabId": "v-single"
+            }
+          ]
+        },
+        {
+          "id": "d134-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลูกพี่ลูกน้องของลีโอแต่งงานแล้วไหม"
+          },
+          "audioText": "Leo: I want to introduce my cousin. Ann: Nice to meet you. I have a question. Is he married? Leo: No, he is single. Ann: And Dan and Rose? Leo: They are married.",
+          "question": {
+            "en": "Is Leo's cousin married?",
+            "th": "ลูกพี่ลูกน้องของลีโอแต่งงานแล้วไหม"
+          },
+          "choices": [
+            "No, he is single",
+            "Yes, he is married"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d134-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "What is your address? What is your surname? What is your age?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: questions",
+        "th": "พูด: คำถาม"
+      },
+      "exercises": [
+        {
+          "id": "d134-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Where do you live?",
+            "What are you doing?",
+            "Why didn't you come?",
+            "How old are you?",
+            "Who lives in Bangkok?",
+            "I have a question.",
+            "The interview is at nine o'clock.",
+            "Leo introduces Ann.",
+            "Are you single?",
+            "What is your address?",
+            "What is your surname, please?",
+            "What is your age?",
+            "Are you married?"
+          ]
+        },
+        {
+          "id": "d134-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบว่าคุณอยู่ที่ไหน พูดว่า I live in ..."
+          },
+          "prompt": "Where do you live?",
+          "sampleAnswer": "I live in Bangkok.",
+          "keywords": [
+            "live"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the interview",
+        "th": "อ่าน: การสัมภาษณ์"
+      },
+      "exercises": [
+        {
+          "id": "d134-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's cousin has an interview at the hospital. The interview is at nine o'clock. Dan asks some questions. Where does he live? He lives in an apartment in Bangkok. How old is he? He is twenty-five. He gives Dan his age, his address and his surname. After the interview Leo introduces his cousin to Ann. Dan and Rose are married and Leo's cousin is single.",
+          "questions": [
+            {
+              "question": {
+                "en": "How old is Leo's cousin?",
+                "th": "ลูกพี่ลูกน้องของลีโออายุเท่าไร"
+              },
+              "choices": [
+                "Twenty-five",
+                "Thirty",
+                "Nine"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What time is the interview?",
+                "th": "การสัมภาษณ์กี่โมง"
+              },
+              "choices": [
+                "Nine o'clock",
+                "Ten o'clock",
+                "Six o'clock"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who does Leo introduce his cousin to?",
+                "th": "ลีโอแนะนำลูกพี่ลูกน้องให้ใคร"
+              },
+              "choices": [
+                "Ann",
+                "Rose",
+                "Nan"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: questions",
+        "th": "เขียน: คำถาม"
+      },
+      "exercises": [
+        {
+          "id": "d134-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "do",
+            "Where",
+            "you",
+            "live"
+          ],
+          "answer": "Where do you live"
+        },
+        {
+          "id": "d134-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย do หรือ are (อยู่; กำลังทำ)"
+          },
+          "text": "Where ___ you live? What ___ you doing?",
+          "answer": [
+            "do",
+            "are"
+          ]
+        },
+        {
+          "id": "d134-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณอายุเท่าไร",
+          "accept": [
+            "How old are you",
+            "What is your age"
+          ]
+        },
+        {
+          "id": "d134-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ทำไมเมื่อวานคุณไม่มา",
+          "accept": [
+            "Why didn't you come yesterday",
+            "Why did you not come yesterday",
+            "Yesterday why didn't you come"
+          ]
+        },
+        {
+          "id": "d134-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ใครอยู่ในกรุงเทพฯ",
+          "accept": [
+            "Who lives in Bangkok",
+            "Who is in Bangkok"
+          ]
+        }
+      ]
+    }
+  ]
+}

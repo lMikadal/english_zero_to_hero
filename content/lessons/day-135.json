@@ -1,0 +1,399 @@
+{
+  "day": 135,
+  "phase": 2,
+  "week": 20,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Which and whose: which bag? whose bag?",
+    "th": "which และ whose: กระเป๋าใบไหน กระเป๋าของใคร"
+  },
+  "objectives": [
+    {
+      "en": "Choose with which and ask the owner with whose: Which bag do you like? Whose bag is this?",
+      "th": "เลือกด้วย which และถามเจ้าของด้วย whose ได้: Which bag do you like? Whose bag is this?"
+    },
+    {
+      "en": "Answer with mine, yours, ours, theirs and hers: It is mine",
+      "th": "ตอบด้วย mine, yours, ours, theirs และ hers ได้: It is mine"
+    },
+    {
+      "en": "Say the ending /z/ in whose, yours and ours",
+      "th": "ออกเสียง /z/ ท้ายคำใน whose, yours และ ours ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-which",
+    "v-whose",
+    "v-mine",
+    "v-yours",
+    "v-ours",
+    "v-theirs",
+    "v-hers",
+    "v-owner"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The ending /z/ in whose and yours",
+        "th": "เสียง /z/ ท้ายคำใน whose และ yours"
+      },
+      "exercises": [
+        {
+          "id": "d135-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "z",
+          "ipa": "/z/",
+          "tipTh": "whose, yours, ours, hers และ theirs ลงท้ายด้วย /z/ (ลิ้นใกล้เหงือกบนและสั่นคอ) ไม่ใช่ /s/ ไม่เติมเสียงสระท้ายคำ เสียงเดียวกันอยู่ท้ายคำ his และ is",
+          "examples": [
+            "whose",
+            "yours",
+            "ours",
+            "theirs"
+          ]
+        },
+        {
+          "id": "d135-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม whose ลงท้ายด้วย /z/"
+          },
+          "text": "Whose bag is this?",
+          "ipa": "/huːz bæɡ ɪz ðɪs/",
+          "phonemes": [
+            "z"
+          ]
+        },
+        {
+          "id": "d135-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม yours, ours และ theirs ลงท้ายด้วย /z/"
+          },
+          "text": "It is yours, not ours or theirs.",
+          "ipa": "/ɪt ɪz jɔːrz nɑːt ˈaʊərz ɔːr ðerz/",
+          "phonemes": [
+            "z"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: whose is it?",
+        "th": "ฟัง: ของใคร"
+      },
+      "exercises": [
+        {
+          "id": "d135-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "which / whose และ mine, yours",
+          "bodyTh": "which ใช้เลือกจากตัวเลือกที่รู้อยู่แล้ว Which bag do you like? Which is bigger? ตอบด้วยชื่อของสิ่งนั้น whose ถามเจ้าของ Whose bag is this? ตอบ It is Leo's. / It is mine.\nmine, yours, ours, theirs, hers ไม่ตามด้วยคำนาม: my bag = The bag is mine\nผิดบ่อย: This is mine bag ✗ → This bag is mine ✓ และ Which you like? ✗ → Which do you like? ✓",
+          "examples": [
+            {
+              "en": "Which bag do you like?",
+              "th": "คุณชอบกระเป๋าใบไหน"
+            },
+            {
+              "en": "Whose bag is this?",
+              "th": "กระเป๋านี้ของใคร"
+            },
+            {
+              "en": "The red bag is mine.",
+              "th": "กระเป๋าสีแดงเป็นของฉัน"
+            },
+            {
+              "en": "The blue car is ours.",
+              "th": "รถสีน้ำเงินเป็นของเรา"
+            }
+          ],
+          "structures": [
+            "which-whose"
+          ],
+          "table": [
+            [
+              "คำ",
+              "ใช้",
+              "ตัวอย่าง"
+            ],
+            [
+              "which",
+              "เลือกจากตัวเลือก",
+              "Which bag do you like?"
+            ],
+            [
+              "whose",
+              "ถามเจ้าของ",
+              "Whose bag is this?"
+            ],
+            [
+              "mine / yours",
+              "ของฉัน / ของคุณ",
+              "It is mine"
+            ],
+            [
+              "ours / theirs / hers",
+              "ของเรา / พวกเขา / เธอ",
+              "The car is ours"
+            ]
+          ]
+        },
+        {
+          "id": "d135-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่ากระเป๋าสีแดงเป็นของใคร"
+          },
+          "audioText": "Nan: There are two bags on the desk. Whose is the red bag? Ann: The red bag is mine. Nan: And the blue bag? Who is the owner? Leo: It is not mine. Ann: Is it yours, Nan? Nan: No, it is not mine. It is Rose's.",
+          "question": {
+            "en": "Whose is the red bag?",
+            "th": "กระเป๋าสีแดงเป็นของใคร"
+          },
+          "choices": [
+            "Ann's",
+            "Leo's",
+            "Nan's"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d135-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-which"
+            },
+            {
+              "vocabId": "v-whose"
+            },
+            {
+              "vocabId": "v-mine"
+            },
+            {
+              "vocabId": "v-yours"
+            },
+            {
+              "vocabId": "v-ours"
+            },
+            {
+              "vocabId": "v-theirs"
+            },
+            {
+              "vocabId": "v-hers"
+            },
+            {
+              "vocabId": "v-owner"
+            }
+          ]
+        },
+        {
+          "id": "d135-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่ากระเป๋าใบไหนเป็นของแนน"
+          },
+          "audioText": "Mali: Which bag is yours, Rose? Rose: The blue bag is mine. Mali: And which bag is Nan's? Rose: The pink bag is hers.",
+          "question": {
+            "en": "Which bag is Nan's?",
+            "th": "กระเป๋าใบไหนเป็นของแนน"
+          },
+          "choices": [
+            "The pink bag",
+            "The blue bag",
+            "The red bag"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d135-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Whose bag is this? It is mine. The pink bag is hers. The house is theirs."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: which and whose",
+        "th": "พูด: which และ whose"
+      },
+      "exercises": [
+        {
+          "id": "d135-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Which bag do you like?",
+            "Which is bigger?",
+            "Whose bag is this?",
+            "It is mine.",
+            "Is this yours?",
+            "The blue car is ours.",
+            "The pink bag is hers.",
+            "The house is theirs.",
+            "Who is the owner?"
+          ]
+        },
+        {
+          "id": "d135-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบว่าปากกาด้ามนี้ของใคร พูดว่า It is mine. หรือ It is ...'s."
+          },
+          "prompt": "Whose pen is this?",
+          "sampleAnswer": "It is mine.",
+          "keywords": [
+            "mine"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: things on the desk",
+        "th": "อ่าน: ของบนโต๊ะ"
+      },
+      "exercises": [
+        {
+          "id": "d135-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On the teacher's desk there is a red bag, a blue umbrella and a phone. The red bag is Ann's. The umbrella is Leo's. Ann asks: \"Who is the owner of the phone?\" Nan says: \"It is mine.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Whose is the umbrella?",
+                "th": "ร่มเป็นของใคร"
+              },
+              "choices": [
+                "Leo's",
+                "Ann's",
+                "Nan's"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who is the owner of the phone?",
+                "th": "ใครเป็นเจ้าของโทรศัพท์"
+              },
+              "choices": [
+                "Nan",
+                "Ann",
+                "Leo"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which bag is Ann's?",
+                "th": "กระเป๋าใบไหนเป็นของแอน"
+              },
+              "choices": [
+                "The red bag",
+                "The blue bag",
+                "The pink bag"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: which and whose",
+        "th": "เขียน: which และ whose"
+      },
+      "exercises": [
+        {
+          "id": "d135-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "This",
+            "bag",
+            "mine"
+          ],
+          "answer": "This bag is mine",
+          "statementOnly": true
+        },
+        {
+          "id": "d135-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย Which หรือ Whose (เลือก; ของใคร)"
+          },
+          "text": "___ bag do you like? ___ bag is this?",
+          "answer": [
+            "Which",
+            "Whose"
+          ]
+        },
+        {
+          "id": "d135-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กระเป๋าใบนี้ของใคร",
+          "accept": [
+            "Whose bag is this",
+            "Whose is this bag",
+            "Whose bag is it"
+          ]
+        },
+        {
+          "id": "d135-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "รถคันนี้เป็นของเรา",
+          "accept": [
+            "The car is ours",
+            "This car is ours",
+            "This is our car"
+          ]
+        },
+        {
+          "id": "d135-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณชอบกระเป๋าใบไหน",
+          "accept": [
+            "Which bag do you like",
+            "Which bag do you want",
+            "Which bag would you like"
+          ]
+        }
+      ]
+    }
+  ]
+}

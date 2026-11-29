@@ -1,0 +1,359 @@
+{
+  "day": 139,
+  "phase": 2,
+  "week": 20,
+  "type": "review",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 20 review: questions",
+    "th": "ทบทวนสัปดาห์ที่ 20: คำถาม"
+  },
+  "objectives": [
+    {
+      "en": "Ask questions in the right order with where, what, why, how, which and whose",
+      "th": "ถามคำถามให้ถูกลำดับด้วย where, what, why, how, which และ whose ได้"
+    },
+    {
+      "en": "Answer with mine, yours, ours, theirs and hers, and with kilometres, minutes, once and twice",
+      "th": "ตอบด้วย mine, yours, ours, theirs, hers และ kilometre, minute, once, twice ได้"
+    },
+    {
+      "en": "Talk about an interview, a phone, an email and work",
+      "th": "พูดเรื่องการสัมภาษณ์ โทรศัพท์ อีเมล และงานได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d139-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม Where do you live? เสียงตกท้ายประโยค"
+          },
+          "text": "Where do you live?",
+          "ipa": "/wer duː ju lɪv/"
+        },
+        {
+          "id": "d139-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตามการสะกดอีเมล ตัวอักษรชัดทีละตัว"
+          },
+          "text": "N-A-N at school dot c-o-m.",
+          "ipa": "/en-eɪ-en æt skuːl dɑːt siː-oʊ-em/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d139-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "คำถาม: ลำดับและคำถามพิเศษ",
+          "bodyTh": "คำถาม + do / does / did / be + ประธาน: Where do you live? What are you doing? ถามหาประธานเองไม่ใช้ do: Who lives in Bangkok?\nwhich = เลือก whose = ของใคร ตอบด้วย mine, yours, ours, theirs, hers How far / long / often: two kilometres, one hour, once a week\nผิดบ่อย: Where you live? ✗ → Where do you live? ✓ และ This is mine bag ✗ → This bag is mine ✓",
+          "examples": [
+            {
+              "en": "Where do you live?",
+              "th": "คุณอยู่ที่ไหน"
+            },
+            {
+              "en": "Whose bag is this? It is mine.",
+              "th": "กระเป๋านี้ของใคร ของฉัน"
+            },
+            {
+              "en": "Which bag do you like?",
+              "th": "คุณชอบกระเป๋าใบไหน"
+            },
+            {
+              "en": "How often do you swim? Twice a week.",
+              "th": "คุณว่ายน้ำบ่อยแค่ไหน สัปดาห์ละสองครั้ง"
+            }
+          ],
+          "structures": [
+            "question-words",
+            "which-whose",
+            "how-questions"
+          ],
+          "table": [
+            [
+              "ใช้เมื่อ",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ถามทั่วไป",
+              "QW + do / be + ประธาน",
+              "Where do you live?"
+            ],
+            [
+              "ถามหาประธาน",
+              "Who / What + กริยา",
+              "Who lives in Bangkok?"
+            ],
+            [
+              "เลือก เจ้าของ",
+              "which / whose",
+              "Whose bag is this?"
+            ],
+            [
+              "ของ...",
+              "mine / yours / ours",
+              "It is mine"
+            ],
+            [
+              "ระดับ จำนวน",
+              "How far / long / often",
+              "How often do you swim?"
+            ]
+          ]
+        },
+        {
+          "id": "d139-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลูกพี่ลูกน้องของลีโออายุเท่าไร"
+          },
+          "audioText": "Dan: This is the interview. I have a question. What is your surname? What is your address? How old are you? Leo's cousin: I am twenty-five. Dan: I want to introduce my colleague.",
+          "question": {
+            "en": "How old is Leo's cousin?",
+            "th": "ลูกพี่ลูกน้องของลีโออายุเท่าไร"
+          },
+          "choices": [
+            "Twenty-five",
+            "Thirty",
+            "Nine"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d139-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่ามือถือสีดำเป็นของใคร"
+          },
+          "audioText": "Ann: Whose mobile is this? Leo: Which one? Ann: The black mobile. Leo: It is not mine. It is Nan's. It is hers. Ann: Who is the owner? Leo: Nan is the owner. The battery is empty. Send a text to Nan. Ann: Is the charger yours? Leo: No, it is Rose and Dan's. It is theirs.",
+          "question": {
+            "en": "Whose is the black mobile?",
+            "th": "มือถือสีดำเป็นของใคร"
+          },
+          "choices": [
+            "Nan's",
+            "Leo's",
+            "Ann's"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d139-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าโรงเรียนไกลแค่ไหน"
+          },
+          "audioText": "Rose: How far is the school? Leo: It is one kilometre. It is fifteen minutes. Rose: How often do you go to the library? Leo: Once a month.",
+          "question": {
+            "en": "How far is the school?",
+            "th": "โรงเรียนไกลแค่ไหน"
+          },
+          "choices": [
+            "One kilometre",
+            "Two kilometres",
+            "Fifteen kilometres"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d139-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The distance is two kilometres. I call Mali twice a week."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d139-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Where do you live?",
+            "Who lives in Bangkok?",
+            "Which bag is mine?",
+            "The blue car is ours.",
+            "How often do you swim?",
+            "My schedule is busy today.",
+            "Please reply to my email.",
+            "Please contact me.",
+            "There is no signal.",
+            "Wait a second, please.",
+            "Dan and Rose are married. Leo's cousin is single."
+          ]
+        },
+        {
+          "id": "d139-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ถามคำถามหนึ่งข้อด้วย where, what หรือ how"
+          },
+          "prompt": "Ask me a question with where, what or how.",
+          "sampleAnswer": "Where do you live?",
+          "keywords": [
+            "live"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d139-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Ann's mother is a lawyer. She has a new client, a new project and a task every day. The deadline is on Friday. She writes a report and sends an email with an attachment. Her colleague replies. The employee uses the printer. Her salary is good.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Ann's mother send?",
+                "th": "แม่ของแอนส่งอะไร"
+              },
+              "choices": [
+                "An email with an attachment",
+                "A text",
+                "A diary"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who replies?",
+                "th": "ใครตอบกลับ"
+              },
+              "choices": [
+                "Her colleague",
+                "The client",
+                "The employee"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When is the deadline?",
+                "th": "กำหนดส่งคือเมื่อไร"
+              },
+              "choices": [
+                "On Friday",
+                "Today",
+                "On Monday"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d139-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "Whose",
+            "bag",
+            "this"
+          ],
+          "answer": "Whose bag is this"
+        },
+        {
+          "id": "d139-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย Which, Whose หรือ often (เลือก; ของใคร; บ่อย)"
+          },
+          "text": "___ bag do you like? ___ bag is this? How ___ do you swim?",
+          "answer": [
+            "Which",
+            "Whose",
+            "often"
+          ]
+        },
+        {
+          "id": "d139-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณอยู่ที่ไหน",
+          "accept": [
+            "Where do you live",
+            "Where are you"
+          ]
+        },
+        {
+          "id": "d139-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กระเป๋าใบนี้เป็นของฉัน",
+          "accept": [
+            "This bag is mine",
+            "The bag is mine",
+            "This is my bag"
+          ]
+        },
+        {
+          "id": "d139-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โรงเรียนไกลแค่ไหน",
+          "accept": [
+            "How far is the school"
+          ]
+        }
+      ]
+    }
+  ]
+}

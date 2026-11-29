@@ -97,3 +97,13 @@ describe("checkCastProps does not look at checkpoints (they span weeks)", () => 
     expect(checkCastProps(buildContext({ ...data(lessons([29, "Ann has a red bag."]), [vocabFile(bank)]), checkpoints: [cp] }))).toEqual([]);
   });
 });
+
+describe("propClaims: 'The red bag is mine' and 'The red bag is Ann's' (week 20 review)", () => {
+  it("reads The COLOUR NOUN is mine for the speaker and The COLOUR NOUN is NAME's", () => {
+    expect(claims("Rose: The green bag is mine.")).toEqual([["Rose", "bag", "green"]]);
+    expect(claims("I am Leo. The red pen is mine.")).toEqual([["Leo", "pen", "red"]]);
+    expect(claims("The red bag is Ann's. The blue umbrella is Leo's.")).toEqual([["Ann", "bag", "red"], ["Leo", "umbrella", "blue"]]);
+    expect(claims("The pink bag is hers.")).toEqual([]);
+    expect(claims("The red bag is mine.")).toEqual([]);
+  });
+});
