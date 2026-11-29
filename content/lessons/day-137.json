@@ -1,0 +1,350 @@
+{
+  "day": 137,
+  "phase": 2,
+  "week": 20,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "At work: colleague, schedule, deadline",
+    "th": "ที่ทำงาน: colleague, schedule, deadline"
+  },
+  "objectives": [
+    {
+      "en": "Talk about work: colleague, employee, salary, schedule, deadline, report, task, project, client, printer",
+      "th": "พูดเรื่องงานได้: colleague, employee, salary, schedule, deadline, report, task, project, client, printer"
+    },
+    {
+      "en": "Ask and answer questions at work: What is the schedule today? When is the deadline?",
+      "th": "ถามและตอบเรื่องงานได้: What is the schedule today? When is the deadline?"
+    },
+    {
+      "en": "Stress the first syllable of deadline, schedule, project and client",
+      "th": "เน้นพยางค์แรกของ deadline, schedule, project และ client ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-colleague",
+    "v-employee",
+    "v-salary",
+    "v-schedule",
+    "v-deadline",
+    "v-report",
+    "v-task",
+    "v-project",
+    "v-client",
+    "v-printer"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in work words",
+        "th": "การเน้นเสียงในคำเกี่ยวกับงาน"
+      },
+      "exercises": [
+        {
+          "id": "d137-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "คำนามสองพยางค์เหล่านี้เน้นพยางค์แรก: DEADline, SCHEDule, PROJect, CLIent และในประโยคเน้นคำนามกับกริยา เบาคำช่วย เช่น The DEADline is on FRIday",
+          "examples": [
+            "deadline",
+            "schedule",
+            "project",
+            "client"
+          ]
+        },
+        {
+          "id": "d137-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม deadline เน้นพยางค์แรก (DEADline) และ Friday"
+          },
+          "text": "The deadline is on Friday.",
+          "ipa": "/ðə ˈdedlaɪn ɪz ɑːn ˈfraɪdeɪ/"
+        },
+        {
+          "id": "d137-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม schedule เน้นพยางค์แรก (SCHEDule)"
+          },
+          "text": "My schedule is busy today.",
+          "ipa": "/maɪ ˈskedʒuːl ɪz ˈbɪzi təˈdeɪ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: at the office",
+        "th": "ฟัง: ที่ออฟฟิศ"
+      },
+      "exercises": [
+        {
+          "id": "d137-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่ากำหนดส่งคือเมื่อไร"
+          },
+          "audioText": "Ann's mother: Good morning. What is the schedule today? Colleague: There is a meeting at ten o'clock. The client is in the office at two. Ann's mother: And the deadline? Colleague: The deadline is on Friday. Ann's mother: Is the printer ready? Colleague: Yes, it is.",
+          "question": {
+            "en": "When is the deadline?",
+            "th": "กำหนดส่งคือเมื่อไร"
+          },
+          "choices": [
+            "On Friday",
+            "Today",
+            "On Monday"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d137-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-colleague"
+            },
+            {
+              "vocabId": "v-employee"
+            },
+            {
+              "vocabId": "v-salary"
+            },
+            {
+              "vocabId": "v-schedule"
+            },
+            {
+              "vocabId": "v-deadline"
+            }
+          ]
+        },
+        {
+          "id": "d137-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าเขาจะมีอะไรทุกวัน"
+          },
+          "audioText": "Dan: The hospital has many employees. Leo's cousin: What is the salary? Dan: The salary is good. You will have a task every day and a project every month.",
+          "question": {
+            "en": "What will he have every day?",
+            "th": "เขาจะมีอะไรทุกวัน"
+          },
+          "choices": [
+            "A task",
+            "A deadline",
+            "A client"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d137-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-report"
+            },
+            {
+              "vocabId": "v-task"
+            },
+            {
+              "vocabId": "v-project"
+            },
+            {
+              "vocabId": "v-client"
+            },
+            {
+              "vocabId": "v-printer"
+            }
+          ]
+        },
+        {
+          "id": "d137-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "My colleague writes a report. The employee has a task. The printer is near the door."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at work",
+        "th": "พูด: ที่ทำงาน"
+      },
+      "exercises": [
+        {
+          "id": "d137-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "My colleague is friendly.",
+            "The schedule is busy today.",
+            "The deadline is on Friday.",
+            "I write a report every week.",
+            "This task is easy.",
+            "We have a new project.",
+            "The client is in the office.",
+            "The printer is near the door.",
+            "The employee is busy.",
+            "The salary is good."
+          ]
+        },
+        {
+          "id": "d137-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบว่าตารางของคุณวันนี้แน่นไหม"
+          },
+          "prompt": "Is your schedule busy today?",
+          "sampleAnswer": "Yes, my schedule is busy today.",
+          "keywords": [
+            "schedule"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ann's mother at work",
+        "th": "อ่าน: แม่ของแอนที่ทำงาน"
+      },
+      "exercises": [
+        {
+          "id": "d137-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Ann's mother is a lawyer. She is an employee in a big office in the city. Her salary is good. She has a new client, a new project and a task every day. The deadline is on Friday. She writes a report and uses the printer. Her colleagues are friendly and her schedule is busy today.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is Ann's mother's job?",
+                "th": "แม่ของแอนทำงานอะไร"
+              },
+              "choices": [
+                "A lawyer",
+                "A designer",
+                "A reporter"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When is the deadline?",
+                "th": "กำหนดส่งคือเมื่อไร"
+              },
+              "choices": [
+                "On Friday",
+                "Today",
+                "On Monday"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does she write?",
+                "th": "เธอเขียนอะไร"
+              },
+              "choices": [
+                "A report",
+                "A diary",
+                "A recipe"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: at work",
+        "th": "เขียน: ที่ทำงาน"
+      },
+      "exercises": [
+        {
+          "id": "d137-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "The",
+            "deadline",
+            "today"
+          ],
+          "answer": "The deadline is today",
+          "statementOnly": true
+        },
+        {
+          "id": "d137-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ตารางเวลา; กำหนดส่ง)"
+          },
+          "text": "My ___ is busy. The ___ is on Friday.",
+          "answer": [
+            "schedule",
+            "deadline"
+          ]
+        },
+        {
+          "id": "d137-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เพื่อนร่วมงานของฉันเป็นมิตร",
+          "accept": [
+            "My colleague is friendly",
+            "My colleagues are friendly"
+          ]
+        },
+        {
+          "id": "d137-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลูกค้าอยู่ในออฟฟิศ",
+          "accept": [
+            "The client is in the office"
+          ]
+        },
+        {
+          "id": "d137-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันเขียนรายงานทุกสัปดาห์",
+          "accept": [
+            "I write a report every week",
+            "Every week I write a report"
+          ]
+        }
+      ]
+    }
+  ]
+}
