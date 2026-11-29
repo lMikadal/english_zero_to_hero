@@ -102,9 +102,8 @@ const LEXICAL_ADVERBS: ReadonlySet<string> = new Set(["politely", "clearly"]);
  */
 export const PARTICIPLE_DAYS: Readonly<Record<string, number>> = {
   been: 151, seen: 152, done: 152, eaten: 152, flown: 152, taken: 153, written: 153, given: 153, ridden: 155, gone: BEEN_GONE_DAY,
-  // placeholders: not taught in weeks 22b-23 (rule participle-practice: do not unlock what no day practises). Week 24 (career and history, day 162) and
-  // week 25 (short biographies and sport, day 169) are the natural homes; move the day when that week is written.
-  driven: 162, spoken: 162, worn: 162, swum: 169, sung: 169, drunk: 169, drawn: 169, forgotten: 169,
+  // week 24 (day 162: driven, spoken, worn practised in for / since sentences about work) and week 25 (forgotten 169 narratives, drunk 170, sung and drawn 171 biographies, swum 172 sport)
+  driven: 162, spoken: 162, worn: 162, forgotten: 169, drunk: 170, sung: 171, drawn: 171, swum: 172,
 };
 /** Week 18 (phase 2): there is / there are on day 120, some / any on day 121, much / many / a lot of on day 122. */
 export const THERE_DAY = 120;
