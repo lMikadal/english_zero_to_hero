@@ -11445,28 +11445,6 @@
     "forms": { "plural": "fronts" }
   },
   {
-    "id": "v-across",
-    "word": "across",
-    "pos": "preposition",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/əˈkrɔːs/", "uk": "/əˈkrɒs/" },
-    "th": "ตรงข้าม, ข้าม",
-    "topics": ["places_city"],
-    "examples": [{ "en": "The cafe is across the street from the bank.", "th": "คาเฟ่อยู่ฝั่งตรงข้ามถนนจากธนาคาร" }, { "en": "Go across the street.", "th": "ข้ามถนนไป" }],
-    "collocations": ["across the street"]
-  },
-  {
-    "id": "v-over",
-    "word": "over",
-    "pos": "preposition",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈoʊvər/", "uk": "/ˈəʊvə/" },
-    "th": "เหนือ, ข้าม (สะพานข้าม)",
-    "topics": ["places_city"],
-    "examples": [{ "en": "The picture is over the sofa.", "th": "รูปอยู่เหนือโซฟา" }, { "en": "The bridge is over the river.", "th": "สะพานอยู่เหนือแม่น้ำ" }],
-    "collocations": ["over the river"]
-  },
-  {
     "id": "v-side",
     "word": "side",
     "pos": "noun",
@@ -12010,5 +11988,27 @@
     "examples": [{ "en": "I drink coconut water.", "th": "ฉันดื่มน้ำมะพร้าว" }, { "en": "The coconut tree is tall.", "th": "ต้นมะพร้าวสูง" }],
     "collocations": ["a coconut tree"],
     "forms": { "plural": "coconuts" }
+  },
+  {
+    "id": "v-across",
+    "word": "across",
+    "pos": "preposition",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/əˈkrɔːs/", "uk": "/əˈkrɒs/" },
+    "th": "ฟากตรงข้าม, ข้ามไป",
+    "topics": ["places_city"],
+    "examples": [{ "en": "The cafe is across the street from the bank.", "th": "คาเฟ่อยู่ฝั่งตรงข้ามถนนจากธนาคาร" }, { "en": "Go across the street.", "th": "ข้ามถนนไป" }],
+    "collocations": ["across the street"]
+  },
+  {
+    "id": "v-over",
+    "word": "over",
+    "pos": "preposition",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈoʊvər/", "uk": "/ˈəʊvə/" },
+    "th": "เหนือ, พาดอยู่เหนือ",
+    "topics": ["places_city"],
+    "examples": [{ "en": "The picture is over the sofa.", "th": "รูปอยู่เหนือโซฟา" }, { "en": "The bridge is over the river.", "th": "สะพานอยู่เหนือแม่น้ำ" }],
+    "collocations": ["over the river"]
   }
 ]
