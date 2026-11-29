@@ -1,0 +1,297 @@
+{
+  "day": 182,
+  "phase": 3,
+  "week": 26,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: tell a memory or a small accident",
+    "th": "ภารกิจ: เล่าความทรงจำหรืออุบัติเหตุเล็ก ๆ"
+  },
+  "objectives": [
+    {
+      "en": "Tell a small accident or a memory with was / were + -ing, the past simple and used to",
+      "th": "เล่าอุบัติเหตุเล็ก ๆ หรือความทรงจำด้วย was / were + -ing อดีต และ used to ได้"
+    },
+    {
+      "en": "Use the words of days 179 and 180: slip, bruise, emergency, ambulance, memory, album, treasure, celebrate",
+      "th": "ใช้คำของวันที่ 179 และ 180 ได้: slip, bruise, emergency, ambulance, memory, album, treasure, celebrate"
+    },
+    {
+      "en": "Write four sentences about a memory",
+      "th": "เขียน 4 ประโยคเกี่ยวกับความทรงจำได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d182-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม slipped ลงท้าย /t/"
+          },
+          "text": "I was running when I slipped.",
+          "ipa": "/aɪ wəz ˈrʌnɪŋ wen aɪ slɪpt/"
+        },
+        {
+          "id": "d182-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม unforgettable เน้นพยางค์ที่สาม"
+          },
+          "text": "It was an unforgettable day.",
+          "ipa": "/ɪt wəz ən ˌʌnfərˈɡetəbl deɪ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: an accident and a memory",
+        "th": "ฟัง: อุบัติเหตุและความทรงจำ"
+      },
+      "exercises": [
+        {
+          "id": "d182-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าพวกเขาเรียกรถพยาบาลไหม"
+          },
+          "audioText": "Dan: A boy slipped on the wet floor near the station and he stumbled. He has a bruise and a scratch. It was not an emergency. We did not call an ambulance. Do not be careless on a wet floor.",
+          "question": {
+            "en": "Did they call an ambulance?",
+            "th": "พวกเขาเรียกรถพยาบาลไหม"
+          },
+          "choices": [
+            "No, they didn't.",
+            "Yes, they did.",
+            "Yes, they do."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d182-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าพวกเขาฉลองอะไรเมื่อเดือนพฤษภาคมที่แล้ว"
+          },
+          "audioText": "Rose: Last May we had a family reunion. We celebrated Leo's birthday. It was an unforgettable day. I have a photo album and the photos are a treasure. Dan and I celebrate our anniversary every year. It is a happy memory.",
+          "question": {
+            "en": "What did they celebrate last May?",
+            "th": "พวกเขาฉลองอะไรเมื่อเดือนพฤษภาคมที่แล้ว"
+          },
+          "choices": [
+            "Leo's birthday",
+            "An anniversary",
+            "A new flat"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d182-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "It was not an emergency. I have a happy memory."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: your memory",
+        "th": "พูด: ความทรงจำของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d182-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "It was not an emergency.",
+            "He has a bruise and a scratch.",
+            "Do not be careless.",
+            "Call an ambulance.",
+            "I slipped and I stumbled.",
+            "This is a happy memory.",
+            "The photos are a treasure.",
+            "We celebrate every year.",
+            "It was an unforgettable day."
+          ]
+        },
+        {
+          "id": "d182-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าเกิดอะไรขึ้น พูดว่า I was ... when I ..."
+          },
+          "prompt": "What happened?",
+          "sampleAnswer": "I was running when I slipped.",
+          "keywords": [
+            "was"
+          ]
+        },
+        {
+          "id": "d182-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณฉลองทุกปี พูดว่า We celebrate ..."
+          },
+          "prompt": "What do you celebrate every year?",
+          "sampleAnswer": "We celebrate my birthday.",
+          "keywords": [
+            "celebrate"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's diary",
+        "th": "อ่าน: ไดอารีของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d182-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last Saturday I was playing football when I slipped. I stumbled and fell. I have a small bruise and a scratch. It was not an emergency. Today Rose and I looked at the photo album. It is a treasure. We remembered the reunion last May: it was an unforgettable day.",
+          "questions": [
+            {
+              "question": {
+                "en": "What was Leo doing when he slipped?",
+                "th": "ลีโอกำลังทำอะไรตอนที่ลื่น"
+              },
+              "choices": [
+                "Playing football",
+                "Running to school",
+                "Cooking"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo have?",
+                "th": "ลีโอมีอะไร"
+              },
+              "choices": [
+                "A bruise and a scratch",
+                "A broken arm",
+                "A bandage"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is a treasure?",
+                "th": "อะไรเป็นสมบัติล้ำค่า"
+              },
+              "choices": [
+                "The photo album",
+                "The football",
+                "The bruise"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: your memory",
+        "th": "เขียน: ความทรงจำของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d182-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "It",
+            "was",
+            "not",
+            "an",
+            "emergency"
+          ],
+          "answer": "It was not an emergency",
+          "statementOnly": true
+        },
+        {
+          "id": "d182-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (กำลังเล่น; ลื่น)"
+          },
+          "text": "I ___ playing football when I ___.",
+          "answer": [
+            "was",
+            "slipped"
+          ]
+        },
+        {
+          "id": "d182-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เรียกรถพยาบาลเมื่อมีเหตุฉุกเฉิน",
+          "accept": [
+            "Call an ambulance in an emergency"
+          ]
+        },
+        {
+          "id": "d182-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันกำลังวิ่งตอนที่ฉันลื่น",
+          "accept": [
+            "I was running when I slipped"
+          ]
+        },
+        {
+          "id": "d182-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เราฉลองวันครบรอบทุกปี",
+          "accept": [
+            "We celebrate our anniversary every year",
+            "We celebrate the anniversary every year",
+            "Every year we celebrate our anniversary",
+            "Every year we celebrate the anniversary"
+          ]
+        },
+        {
+          "id": "d182-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค เล่าความทรงจำหรืออุบัติเหตุเล็ก ๆ ใช้ was / were + -ing, used to และคำบอกเวลา ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about a memory or a small accident. Use was / were + -ing, used to and a time word.",
+          "minWords": 20
+        }
+      ]
+    }
+  ]
+}
