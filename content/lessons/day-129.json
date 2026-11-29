@@ -1,0 +1,343 @@
+{
+  "day": 129,
+  "phase": 2,
+  "week": 19,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "On the plane: seat, belt, blanket",
+    "th": "บนเครื่องบิน: seat, belt, blanket"
+  },
+  "objectives": [
+    {
+      "en": "Talk about a flight: seat, belt, crew, cabin, blanket, pillow, headphones, land",
+      "th": "พูดเรื่องการบินได้: seat, belt, crew, cabin, blanket, pillow, headphones, land"
+    },
+    {
+      "en": "Ask for things politely: I would like a blanket. Would you like a pillow?",
+      "th": "ขอของอย่างสุภาพได้: I would like a blanket. Would you like a pillow?"
+    },
+    {
+      "en": "Say the sound /ŋk/ in blanket and thank",
+      "th": "ออกเสียง /ŋk/ ใน blanket และ thank ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-seat",
+    "v-belt",
+    "v-crew",
+    "v-cabin",
+    "v-blanket",
+    "v-pillow",
+    "v-headphones",
+    "v-land"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /ŋk/ in blanket",
+        "th": "เสียง /ŋk/ ใน blanket"
+      },
+      "exercises": [
+        {
+          "id": "d129-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ngk",
+          "ipa": "/ŋk/",
+          "tipTh": "blanket, thank, drink และ think มี /ŋk/ ตรงกลางหรือท้ายคำ เสียง /ŋ/ ออกจมูก (โคนลิ้นแตะเพดานอ่อน) แล้วตามด้วย /k/ ทันที ไม่ใช่ 'แบลน-เก็ต' ที่ใช้ /n/",
+          "examples": [
+            "blanket",
+            "thank",
+            "drink",
+            "think"
+          ]
+        },
+        {
+          "id": "d129-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม blanket มี /ŋk/ ตรงกลาง"
+          },
+          "text": "I would like a blanket.",
+          "ipa": "/aɪ wʊd laɪk ə ˈblæŋkɪt/",
+          "phonemes": [
+            "ngk"
+          ]
+        },
+        {
+          "id": "d129-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม thank และ drink ลงท้ายด้วย /ŋk/"
+          },
+          "text": "Thank you. I would like a drink.",
+          "ipa": "/θæŋk ju aɪ wʊd laɪk ə drɪŋk/",
+          "phonemes": [
+            "ngk"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Nan on the plane",
+        "th": "ฟัง: แนนบนเครื่องบิน"
+      },
+      "exercises": [
+        {
+          "id": "d129-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าแนนอยากได้อะไร"
+          },
+          "audioText": "Crew: Good morning. Please find your seat and wear your belt. Nan: Excuse me. My seat is near the window. Crew: Yes, it is. Would you like a blanket? Nan: Yes, please. The cabin is cold. I would like a pillow too.",
+          "question": {
+            "en": "What would Nan like?",
+            "th": "แนนอยากได้อะไร"
+          },
+          "choices": [
+            "A blanket and a pillow",
+            "A pot of tea",
+            "A bar of chocolate"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d129-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-seat"
+            },
+            {
+              "vocabId": "v-belt"
+            },
+            {
+              "vocabId": "v-crew"
+            },
+            {
+              "vocabId": "v-cabin"
+            },
+            {
+              "vocabId": "v-blanket"
+            },
+            {
+              "vocabId": "v-pillow"
+            },
+            {
+              "vocabId": "v-headphones"
+            },
+            {
+              "vocabId": "v-land"
+            }
+          ]
+        },
+        {
+          "id": "d129-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าผู้โดยสารต้องทำอะไร"
+          },
+          "audioText": "Crew: The plane will land in Chiang Mai soon. Please put your headphones in your bag and stay in your seat. Nan: Thank you.",
+          "question": {
+            "en": "What must passengers do?",
+            "th": "ผู้โดยสารต้องทำอะไร"
+          },
+          "choices": [
+            "Stay in their seats",
+            "Open the window",
+            "Queue at the gate"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d129-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The crew is friendly. Wear your belt and sit in your seat."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: on the plane",
+        "th": "พูด: บนเครื่องบิน"
+      },
+      "exercises": [
+        {
+          "id": "d129-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "My seat is near the window.",
+            "Wear your belt.",
+            "The crew is friendly.",
+            "The cabin is cold.",
+            "I would like a blanket.",
+            "Would you like a pillow?",
+            "I have my headphones.",
+            "The plane will land at ten o'clock.",
+            "The journey is one hour."
+          ]
+        },
+        {
+          "id": "d129-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณอยากได้บนเครื่องบิน พูดว่า I would like ..."
+          },
+          "prompt": "What would you like on the plane?",
+          "sampleAnswer": "I would like a blanket.",
+          "keywords": [
+            "would"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: on the plane to Chiang Mai",
+        "th": "อ่าน: บนเครื่องบินไปเชียงใหม่"
+      },
+      "exercises": [
+        {
+          "id": "d129-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan is on the plane to Chiang Mai. Her seat is near the window. The cabin is cold. Nan says to the crew: \"I would like a blanket and a pillow, please.\" The crew is friendly. Nan puts her headphones in her bag. The plane will land soon.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where is Nan's seat?",
+                "th": "ที่นั่งของแนนอยู่ที่ไหน"
+              },
+              "choices": [
+                "Near the window",
+                "Near the door",
+                "Near the desk"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What would Nan like?",
+                "th": "แนนอยากได้อะไร"
+              },
+              "choices": [
+                "A blanket and a pillow",
+                "Tea and soup",
+                "A snack"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When will the plane land?",
+                "th": "เครื่องบินจะลงจอดเมื่อไร"
+              },
+              "choices": [
+                "Soon",
+                "Next December",
+                "Yesterday"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: on the plane",
+        "th": "เขียน: บนเครื่องบิน"
+      },
+      "exercises": [
+        {
+          "id": "d129-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "will",
+            "The",
+            "plane",
+            "land",
+            "soon"
+          ],
+          "answer": "The plane will land soon",
+          "statementOnly": true
+        },
+        {
+          "id": "d129-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (เข็มขัด; ที่นั่ง)"
+          },
+          "text": "Wear your ___. My ___ is near the window.",
+          "answer": [
+            "belt",
+            "seat"
+          ]
+        },
+        {
+          "id": "d129-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันอยากได้ผ้าห่ม",
+          "accept": [
+            "I would like a blanket",
+            "I'd like a blanket",
+            "I want a blanket"
+          ]
+        },
+        {
+          "id": "d129-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณอยากได้หมอนไหม",
+          "accept": [
+            "Would you like a pillow",
+            "Do you want a pillow"
+          ]
+        },
+        {
+          "id": "d129-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เครื่องบินจะลงจอดที่เชียงใหม่",
+          "accept": [
+            "The plane will land in Chiang Mai",
+            "The plane is going to land in Chiang Mai",
+            "The plane will land at Chiang Mai",
+            "The plane's going to land in Chiang Mai"
+          ]
+        }
+      ]
+    }
+  ]
+}
