@@ -347,7 +347,8 @@
           },
           "th": "ตำรวจเป็นมิตร",
           "accept": [
-            "The police are friendly"
+            "The police are friendly",
+            "Police are friendly"
           ]
         }
       ]

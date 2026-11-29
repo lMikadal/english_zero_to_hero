@@ -190,6 +190,12 @@ ERROR content/lessons/day-036.json [d036-read-01]: structures: "third-person" is
 - ประตู `going-to` / `going-to-question` / `infinitive-want`: ตรวจที่ระดับประโยค "going to" + กริยาเดิมของ bank (ไม่ใช่สถานที่; กริยาที่เป็นนามด้วยอย่าง work ถูกยกเว้น เพราะ "going to work" = ไปที่ทำงาน; rain และ snow ถูกเพิ่มเป็นกริยาพิเศษ) คำถามและปฏิเสธเป็นประตูของวัน 100; want / need / like / hope / hate / love (ทุกรูปผัน) + to + กริยาเดิมเป็นประตูของวัน 101
 - `infinitive-form` (error): หลัง going to และ want / need / like / hope / hate / love + to ต้องเป็นกริยาเดิม (ห้าม "going to went", "going to goes", "wants to goes", "want to going", "going to to") และ going to ต้องมี am / is / are นำหน้า ("I going to swim" ผิด; "Leo's going to" ถูก; ช่องว่าง `___` ของ fill_blank ไม่ถูกตรวจ)
 
+### กฎเพิ่มจากรีวิวสัปดาห์ 15 (PR #75)
+- `infinitive-form` ตรวจ "I not going to swim" และประธานที่เป็น my / the + คำนาม ("My mother going to pack") ที่ไม่มี be
+- `want-bare-verb` (error): want / need / like / hope / hate / love + กริยาเดิมที่ไม่มี to ("I want go", "She needs buy"); กริยาที่เป็นคำนามได้ด้วย (help, rest, swim, ...) อยู่ในรายการยกเว้น `NOUN_CAPABLE`
+- `weak-form-ipa`: "tə" ที่ตามด้วยคำที่ขึ้นต้นด้วยสระใน IPA เป็น error (to ก่อนสระคือ /tu/)
+- `cast-fixed-facts`: ตาราง `FIXED_DREAMS` (ลีโออยากเป็นนักบิน ลูกพี่ลูกน้องอยากเป็นพยาบาล) และอ่านตัวอย่างของคำศัพท์ด้วย (ตัวอย่างของทุกคำที่สอนแล้ว)
+
 ### `grammar-note-required` (warning ตอนนี้): วันแรกที่ใช้รูปไวยากรณ์ต้องมีการ์ด
 ในบทแรกที่ **ใช้** โครงสร้างที่มีประตูใน `grammar-not-yet` (ข้อความอังกฤษที่ผู้เรียนเห็น ไม่นับข้อความในการ์ดเอง) บทนั้นต้องมี `grammar_note` ที่ `structures` มีโครงสร้างนั้น เป็น **warning** เพราะวัน 29–35 ยังไม่มีการ์ด (ไม่ขวางของเดิม) จะเปลี่ยนเป็น error ได้ด้วยการแก้ค่าเดียว `GRAMMAR_NOTE_REQUIRED_SEVERITY` ใน `src/lib/content/rules/grammar-note.ts` บทหลังจากนั้นที่ใช้ซ้ำไม่ต้องมีการ์ด
 

@@ -8393,7 +8393,7 @@
     "ipa": { "us": "/təˈnaɪt/", "uk": "/təˈnaɪt/" },
     "th": "คืนนี้",
     "topics": ["time_dates"],
-    "examples": [{ "en": "We are going to watch a film tonight.", "th": "คืนนี้เราจะดูหนัง" }, { "en": "Tonight is cool.", "th": "คืนนี้อากาศเย็นสบาย" }],
+    "examples": [{ "en": "We are going to watch a film tonight.", "th": "คืนนี้เราจะดูหนัง" }, { "en": "It is cool tonight.", "th": "คืนนี้อากาศเย็นสบาย" }],
     "collocations": ["tonight"]
   },
   {
@@ -8646,7 +8646,7 @@
     "ipa": { "us": "/tʊr/", "uk": "/tʊə/" },
     "th": "การทัวร์, การเที่ยวชมรอบ ๆ",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "The family is going to have a tour of the village.", "th": "ครอบครัวจะไปทัวร์หมู่บ้าน" }, { "en": "The tour was interesting.", "th": "ทัวร์น่าสนใจ" }],
+    "examples": [{ "en": "The family is going to take a tour of the village.", "th": "ครอบครัวจะไปทัวร์หมู่บ้าน" }, { "en": "The tour was interesting.", "th": "ทัวร์น่าสนใจ" }],
     "collocations": ["a short tour"]
   },
   {
@@ -8657,7 +8657,7 @@
     "ipa": { "us": "/ɡaɪd/", "uk": "/ɡaɪd/" },
     "th": "ไกด์, มัคคุเทศก์",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "The guide is going to show the museum.", "th": "ไกด์จะพาชมพิพิธภัณฑ์" }, { "en": "The guide was friendly.", "th": "ไกด์เป็นมิตร" }],
+    "examples": [{ "en": "The guide is going to show the museum to Leo.", "th": "ไกด์จะพาลีโอชมพิพิธภัณฑ์" }, { "en": "The guide was friendly.", "th": "ไกด์เป็นมิตร" }],
     "collocations": ["a tour guide"]
   },
   {
@@ -8690,7 +8690,7 @@
     "ipa": { "us": "/əˈbrɔːd/", "uk": "/əˈbrɔːd/" },
     "th": "ต่างประเทศ",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "Dan wants to travel abroad.", "th": "แดนอยากเดินทางไปต่างประเทศ" }, { "en": "Nan went abroad last year.", "th": "ปีที่แล้วแนนไปต่างประเทศ" }],
+    "examples": [{ "en": "Dan wants to travel abroad.", "th": "แดนอยากเดินทางไปต่างประเทศ" }, { "en": "Many students study abroad.", "th": "นักเรียนหลายคนไปเรียนต่างประเทศ" }],
     "collocations": ["travel abroad"]
   },
   {
@@ -8734,7 +8734,7 @@
     "ipa": { "us": "/bɔːs/", "uk": "/bɒs/" },
     "th": "เจ้านาย",
     "topics": ["work_study"],
-    "examples": [{ "en": "The boss is kind.", "th": "เจ้านายใจดี" }, { "en": "Dan's boss is in the hospital.", "th": "เจ้านายของแดนอยู่ที่โรงพยาบาล" }],
+    "examples": [{ "en": "The boss is kind.", "th": "เจ้านายใจดี" }, { "en": "Dan's boss works at the hospital.", "th": "เจ้านายของแดนทำงานที่โรงพยาบาล" }],
     "collocations": ["a kind boss"],
     "forms": { "plural": "bosses" }
   },
@@ -8846,7 +8846,7 @@
     "ipa": { "us": "/ˈsɪŋər/", "uk": "/ˈsɪŋə/" },
     "th": "นักร้อง",
     "topics": ["work_study"],
-    "examples": [{ "en": "The singer is famous.", "th": "นักร้องมีชื่อเสียง" }, { "en": "Leo's cousin wants to be a singer.", "th": "ลูกพี่ลูกน้องของลีโออยากเป็นนักร้อง" }],
+    "examples": [{ "en": "The singer is famous.", "th": "นักร้องมีชื่อเสียง" }, { "en": "Our neighbour is a singer.", "th": "เพื่อนบ้านของเราเป็นนักร้อง" }],
     "collocations": ["a famous singer"]
   },
   {

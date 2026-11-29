@@ -38,8 +38,8 @@
           "instruction": {
             "th": "ฟังแล้วพูดตาม to ออกเสียงเบา (/tə/) และ are เบา"
           },
-          "text": "Are you going to invite Nan?",
-          "ipa": "/ər ju ˈɡoʊɪŋ tə ɪnˈvaɪt næn/"
+          "text": "Are you going to visit Nan?",
+          "ipa": "/ər ju ˈɡoʊɪŋ tə ˈvɪzɪt næn/"
         },
         {
           "id": "d104-pron-02",
@@ -128,7 +128,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าใครเป็นนักร้อง"
           },
-          "audioText": "Dan is a doctor. He has a good job. His boss is kind and the workers are busy. A nurse, a dentist and a farmer work near the village. Leo wants to be a pilot. Our neighbour is a singer and Mali is an artist. The police are near the bank.",
+          "audioText": "Dan is a doctor. He has a good job. His boss is kind and the workers are busy. The nurse works with Dan. The dentist works near the bank. The farmer lives near the village. Leo wants to be a pilot. Our neighbour is a singer and Mali is an artist. The police are near the bank.",
           "question": {
             "en": "Who is a singer?",
             "th": "ใครเป็นนักร้อง"
@@ -292,7 +292,9 @@
             "We are going to the concert tonight",
             "Tonight we are going to the concert",
             "We're going to the concert tonight",
-            "Tonight we're going to the concert"
+            "Tonight we're going to the concert",
+            "We are going to go to the concert tonight",
+            "Tonight we are going to go to the concert"
           ]
         },
         {

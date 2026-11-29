@@ -229,3 +229,12 @@ Rules added: `arrange-question`, `sound-words`, `phoneme-tags`, `cast-consistenc
 - Pace: 43 words (8 + 7 + 8 + 10 + 10), bank 624 after day 103; at about 43 a week, days 106-150 add about 270, so about 890 at day 150 (target about 1,000; 55 a week would be needed).
 
 - The rule is named `infinitive-form`, not `to-infinitive`: the colour scan of `src/` reads `to-<word>` as a Tailwind gradient class (`to-red-500`), so any identifier or string starting with `to-` fails `src/lib/theme/color-scan.test.ts`.
+
+## Week 15 review fixes (PR #75)
+
+- New rules: `want-bare-verb` (error), the missing-be check of `infinitive-form` extended ("I not going to", noun subjects), the `tə` before a vowel check of `weak-form-ipa` (error, all repeat_after_me items), and a `FIXED_DREAMS` table in `cast-fixed-facts` (Leo a pilot, his cousin a nurse; the model fits: "<who> wants to be a <job>"). Old-week hits: none; every hit was week 15's own (v-singer, d101-pron-03, d104-pron-01); the only extra find was a false positive of my own ("Leo's not going to ..." is "Leo is not": the contracted be is now recognised after "'s not").
+- `cast-fixed-facts` already read the examples of every taught vocab word (they all are taught by a lesson); the v-singer slip was a new fact (a job), now in the table, plus a test that proves the examples are read.
+- Weak "to" before a vowel is /tu/ (going to eat), checked from now on in every repeat item.
+- Accepts: the week has no "Name is not" answer without its "Name's not" form (scanned over days 99-105: none missing after the fixes).
+- Follow-up with the other cast-table ideas (trips, map): who wants to be what is now a table, trips and the map are still open.
+

@@ -76,7 +76,7 @@
             "th": "ฟังแล้วพูดตาม eat และ cheese มีเสียง /iː/ ยาว"
           },
           "text": "She wants to eat the cheese.",
-          "ipa": "/ʃi wɑːnts tə iːt ðə tʃiːz/",
+          "ipa": "/ʃi wɑːnts tu iːt ðə tʃiːz/",
           "phonemes": [
             "ee"
           ]
@@ -204,7 +204,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าใครอยากรับโทรศัพท์"
           },
-          "audioText": "Rose: Do you remember the passport, Dan? Dan: Yes, I do. I need to return the book to the library. Rose: Can you answer the phone? Dan: Sorry, I can't. Leo wants to answer it.",
+          "audioText": "Rose: Remember your passport, Dan. Dan: Yes, it is in my bag. I need to return the book to the library. Rose: Can you answer the phone? Dan: Sorry, I can't. Leo wants to answer it.",
           "question": {
             "en": "Who wants to answer the phone?",
             "th": "ใครอยากรับโทรศัพท์"
@@ -240,7 +240,7 @@
             "th": "พูดตามทันทีทีละประโยค"
           },
           "lines": [
-            "I want to swim.",
+            "I need to remember the passport.",
             "She needs to carry the suitcase.",
             "We like to play football.",
             "Leo hates to wait.",
@@ -257,7 +257,7 @@
             "th": "บอกสิ่งที่คุณอยากทำพรุ่งนี้ ขึ้นต้นว่า I want to ... ตอบตามจริงหรือแต่งเรื่องก็ได้"
           },
           "prompt": "What do you want to do tomorrow?",
-          "sampleAnswer": "I want to swim.",
+          "sampleAnswer": "I want to move the sofa.",
           "keywords": [
             "want"
           ]
@@ -277,7 +277,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo wants to play football on Saturday. He needs to return the library book today. He needs to remember the book. Rose wants to explain the game. Dan likes to carry the ball. Rose wants to move the sofa. Leo hates to wait. He hopes to play soon.",
+          "text": "Leo wants to play football on Saturday. He needs to return the library book today. Rose wants to explain the game. Dan likes to watch the game. Leo hates to wait. He hopes to play soon.",
           "questions": [
             {
               "question": {

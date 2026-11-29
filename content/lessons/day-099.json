@@ -49,7 +49,7 @@
           },
           "phoneme": "schwa",
           "ipa": "/tə/",
-          "tipTh": "ใน going to ... คำ to ไม่เน้น ออกเสียงเบาและสั้นเป็น /tə/ (ทะ) เน้นที่ going และกริยา: I am GOing to SWIM ไม่ใช่ 'ไอ แอม โก-อิ้ง ทู สวิม' เต็มเสียงทุกคำ การพูดเร็วจะได้ยินเป็น 'gonna' แต่ในการเขียนใช้ going to เสมอ เสียงเบา /ə/ แบบเดียวกันอยู่ในคำเหล่านี้",
+          "tipTh": "ใน going to ... คำ to ไม่เน้น ออกเสียงเบาและสั้นเป็น /tə/ (ทะ) เน้นที่ going และกริยา: I am GOing to SWIM ไม่ใช่ 'ไอ แอม โก-อิ้ง ทู สวิม' เต็มเสียงทุกคำ การพูดเร็วจะได้ยินเป็น 'gonna' แต่ในการเขียนใช้ going to เสมอ เสียงเบา /ə/ แบบเดียวกันอยู่ในคำเหล่านี้ ก่อนเสียงสระ to ออกเป็น /tu/ สั้น ๆ (going to eat)",
           "examples": [
             "teacher",
             "doctor",
@@ -97,7 +97,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "แผนในอนาคต: am / is / are + going to",
-          "bodyTh": "ใช้บอกแผนหรือสิ่งที่ตั้งใจจะทำ (tomorrow, tonight, next week) และสิ่งที่กำลังจะเกิดเพราะเห็นหลักฐาน: ประธาน + am / is / are + going to + กริยาเดิม I am going to swim. Leo is going to swim. We are going to swim.\nระวัง: going to + สถานที่ คือกำลังไปที่นั่น (I am going to the market) ไม่ใช่แผน\nผิดบ่อย: I going to swim ✗ → I am going to swim ✓ และ She is going to goes ✗ → She is going to go ✓",
+          "bodyTh": "ใช้บอกแผนหรือสิ่งที่ตั้งใจจะทำ (tomorrow) และสิ่งที่กำลังจะเกิดเพราะเห็นหลักฐาน: ประธาน + am / is / are + going to + กริยาเดิม (I am going to swim.)\nระวัง: going to + สถานที่ (I am going to the market) คือ be + go แปลว่ากำลังไป ถ้ามีคำบอกเวลาอนาคตก็เป็นแผนได้ (I am going to the market tomorrow) ส่วน going to + กริยา เป็นแผนเสมอ\nผิดบ่อย: I going to swim ✗ → I am going to swim ✓ และ She is going to goes ✗ → She is going to go ✓",
           "examples": [
             {
               "en": "Tomorrow I am going to swim.",

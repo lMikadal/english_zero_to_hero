@@ -96,12 +96,12 @@
           "id": "d102-listen-01",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังแล้วตอบว่าแนนจะหิ้วอะไร"
+            "th": "ฟังแล้วตอบว่าแนนจะแบกอะไรไป"
           },
           "audioText": "Next month Nan is going to hike near the lake. She is going to carry a tent and a backpack. A guide is going to go with Nan.",
           "question": {
             "en": "What is Nan going to carry?",
-            "th": "แนนจะหิ้วอะไร"
+            "th": "แนนจะเอาอะไรไป"
           },
           "choices": [
             "A tent and a backpack",
@@ -319,12 +319,12 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "สัปดาห์หน้าแนนจะเดินป่าใกล้ทะเลสาบ",
+          "th": "เดือนหน้าแนนจะเดินป่าใกล้ทะเลสาบ",
           "accept": [
-            "Nan is going to hike near the lake next week",
-            "Next week Nan is going to hike near the lake",
-            "Nan's going to hike near the lake next week",
-            "Next week Nan's going to hike near the lake"
+            "Nan is going to hike near the lake next month",
+            "Next month Nan is going to hike near the lake",
+            "Nan's going to hike near the lake next month",
+            "Next month Nan's going to hike near the lake"
           ]
         },
         {
@@ -333,10 +333,12 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ผู้โดยสารรออยู่ที่ประตู",
+          "th": "ผู้โดยสารรออยู่ที่ประตูขึ้นเครื่อง",
           "accept": [
             "The passengers are waiting at the gate",
-            "The passengers wait at the gate"
+            "The passengers wait at the gate",
+            "The passenger is waiting at the gate",
+            "The passenger waits at the gate"
           ]
         },
         {

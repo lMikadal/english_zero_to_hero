@@ -63,12 +63,12 @@
           "id": "d105-listen-01",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังแล้วตอบว่าใครจะหิ้วเต็นท์"
+            "th": "ฟังแล้วตอบว่าใครจะแบกเต็นท์"
           },
           "audioText": "Rose: Are you going to hike on Sunday, Leo? Leo: Maybe. I need to ask Dan. Rose: Are you going to carry the tent? Leo: No, I am not. Dan is going to carry the tent and I am going to carry the backpack.",
           "question": {
             "en": "Who is going to carry the tent?",
-            "th": "ใครจะหิ้วเต็นท์"
+            "th": "ใครจะแบกเต็นท์"
           },
           "choices": [
             "Dan",
@@ -157,7 +157,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Dan wrote a message to Rose: \"Hello Rose! Next month I am going to hike near the lake with Leo. We are going to carry a tent and a backpack. I want to pack the luggage tonight. Are you going to cook? Dan\"",
+          "text": "Dan wrote a message to Rose: \"Hello Rose! Next month I am going to hike near the lake with Leo. We are going to carry a tent and a backpack. I want to pack the luggage next week. Are you going to cook? Dan\"",
           "questions": [
             {
               "question": {
@@ -189,7 +189,7 @@
                 "th": "แดนอยากจัดสัมภาระเมื่อไร"
               },
               "choices": [
-                "Tonight",
+                "Next week",
                 "Next month",
                 "Tomorrow"
               ],
