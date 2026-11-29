@@ -1,0 +1,376 @@
+{
+  "day": 169,
+  "phase": 3,
+  "week": 25,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "A life story: was born, has achieved",
+    "th": "เรื่องราวชีวิต: เกิดที่ ทำสำเร็จมาแล้ว"
+  },
+  "objectives": [
+    {
+      "en": "Tell a life story: the past simple for finished events (was born, married) and the present perfect for what is still true (has painted for thirty years)",
+      "th": "เล่าเรื่องชีวิตได้: ใช้อดีตกับเหตุการณ์ที่จบแล้ว (was born, married) และ present perfect กับสิ่งที่ยังเป็นอยู่ (has painted for thirty years)"
+    },
+    {
+      "en": "Use life words: born, childhood, teenager, adult, marry, achieve, and forgotten",
+      "th": "ใช้คำเกี่ยวกับชีวิตได้: born, childhood, teenager, adult, marry, achieve และ forgotten"
+    },
+    {
+      "en": "Stress the first syllable of teenager and the sound /ɔːr/ in born",
+      "th": "เน้นพยางค์แรกของ teenager และออกเสียง /ɔːr/ ใน born ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-born",
+    "v-childhood",
+    "v-teenager",
+    "v-adult",
+    "v-marry",
+    "v-achieve"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /ɔːr/ in born",
+        "th": "เสียง /ɔːr/ ใน born"
+      },
+      "exercises": [
+        {
+          "id": "d169-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "born",
+          "ipa": "/ɔːr/",
+          "tipTh": "born /bɔːrn/ มีเสียง /ɔːr/ ปากกลมและลิ้นม้วนเล็กน้อยก่อน n ต่างจาก burn /bɜːrn/ ส่วน teenager เน้นพยางค์แรก TEENager /ˈtiːneɪdʒər/ และ adult เน้นพยางค์ที่สอง /əˈdʌlt/ ในอเมริกัน",
+          "examples": [
+            "born",
+            "teenager",
+            "adult",
+            "achieve"
+          ]
+        },
+        {
+          "id": "d169-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม born เสียง /ɔːr/"
+          },
+          "text": "Mali was born in Chiang Mai.",
+          "ipa": "/ˈmɑːli wəz bɔːrn ɪn ˌtʃiːæŋ ˈmaɪ/"
+        },
+        {
+          "id": "d169-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม achieved ลงท้าย /d/"
+          },
+          "text": "She has achieved a lot.",
+          "ipa": "/ʃi həz əˈtʃiːvd ə lɑːt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: life stories",
+        "th": "ฟัง: เรื่องราวชีวิต"
+      },
+      "exercises": [
+        {
+          "id": "d169-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "เล่าเรื่องชีวิต: อดีตกับ present perfect",
+          "bodyTh": "เหตุการณ์ที่จบแล้ว ใช้อดีต: was born, started, married Mali was born in Chiang Mai. ผลที่ยังเป็นถึงตอนนี้ หรือยังไม่จบ ใช้ present perfect (for / since) She has painted for thirty years. She has achieved a lot.\nผิดบ่อย: Mali has been born in Chiang Mai ✗ → Mali was born in Chiang Mai ✓ และ Ray has retired ten years ago ✗ → Ray retired ten years ago ✓",
+          "examples": [
+            {
+              "en": "Mali was born in Chiang Mai.",
+              "th": "มาลีเกิดที่เชียงใหม่"
+            },
+            {
+              "en": "She started painting as a teenager.",
+              "th": "เธอเริ่มวาดภาพตอนเป็นวัยรุ่น"
+            },
+            {
+              "en": "She has painted for thirty years.",
+              "th": "เธอวาดภาพมาสามสิบปีแล้ว"
+            },
+            {
+              "en": "She has achieved a lot.",
+              "th": "เธอทำสำเร็จมามาก"
+            }
+          ],
+          "structures": [
+            "pp-vs-past-2"
+          ],
+          "table": [
+            [
+              "เล่า",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "เกิด",
+              "was / were born",
+              "Mali was born in Chiang Mai"
+            ],
+            [
+              "เหตุการณ์ที่จบ",
+              "อดีต",
+              "She started painting"
+            ],
+            [
+              "ถึงตอนนี้",
+              "has + ช่อง 3",
+              "She has painted for thirty years"
+            ]
+          ]
+        },
+        {
+          "id": "d169-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่ามาลีเกิดที่ไหน"
+          },
+          "audioText": "Rose: Mali was born in Chiang Mai. She had a happy childhood. She was a teenager when she started painting. She has painted for thirty years. She has achieved a lot.",
+          "question": {
+            "en": "Where was Mali born?",
+            "th": "มาลีเกิดที่ไหน"
+          },
+          "choices": [
+            "In Chiang Mai",
+            "In Bangkok",
+            "On the island"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d169-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-born"
+            },
+            {
+              "vocabId": "v-childhood"
+            },
+            {
+              "vocabId": "v-teenager"
+            },
+            {
+              "vocabId": "v-adult"
+            },
+            {
+              "vocabId": "v-marry"
+            },
+            {
+              "vocabId": "v-achieve"
+            }
+          ]
+        },
+        {
+          "id": "d169-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเรย์เล่าแล้วตอบว่าเรย์แต่งงานตอนอายุเท่าไร"
+          },
+          "audioText": "Ray: I was born in a small village. I had a happy childhood. I married when I was twenty-five. I retired ten years ago. I have not forgotten my childhood. I am an adult now, but I still remember it.",
+          "question": {
+            "en": "How old was Ray when he married?",
+            "th": "เรย์แต่งงานตอนอายุเท่าไร"
+          },
+          "choices": [
+            "Twenty-five",
+            "Thirty",
+            "Sixty"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d169-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I was born in Bangkok. I have not forgotten my childhood."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my life story",
+        "th": "พูด: เรื่องชีวิตของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d169-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Mali was born in Chiang Mai.",
+            "She had a happy childhood.",
+            "She started painting as a teenager.",
+            "She has painted for thirty years.",
+            "She has achieved a lot.",
+            "Dan and Rose married ten years ago.",
+            "Ray retired ten years ago.",
+            "Ray has not forgotten his childhood.",
+            "An adult pays more."
+          ]
+        },
+        {
+          "id": "d169-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณเกิดที่ไหน พูดว่า I was born in ..."
+          },
+          "prompt": "Where were you born?",
+          "sampleAnswer": "I was born in Bangkok.",
+          "keywords": [
+            "born"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Dan's life",
+        "th": "อ่าน: ชีวิตของแดน"
+      },
+      "exercises": [
+        {
+          "id": "d169-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Dan was born in January. He had a happy childhood. When he was a teenager, he decided to be a doctor. He graduated from the university and he applied for a job at the hospital. He has worked there for eight years. Dan and Rose married ten years ago, and Leo was born one year later. Dan has achieved his goal: he is a doctor, and he has not forgotten his childhood.",
+          "questions": [
+            {
+              "question": {
+                "en": "When was Dan born?",
+                "th": "แดนเกิดเมื่อไร"
+              },
+              "choices": [
+                "In January",
+                "In March",
+                "In May"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When did Dan and Rose marry?",
+                "th": "แดนกับโรสแต่งงานเมื่อไร"
+              },
+              "choices": [
+                "Ten years ago",
+                "One year ago",
+                "Last week"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What has Dan achieved?",
+                "th": "แดนทำสำเร็จอะไร"
+              },
+              "choices": [
+                "His goal",
+                "A medal",
+                "A record"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my life story",
+        "th": "เขียน: เรื่องชีวิตของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d169-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "was",
+            "born",
+            "in",
+            "Bangkok"
+          ],
+          "answer": "I was born in Bangkok",
+          "statementOnly": true
+        },
+        {
+          "id": "d169-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย was หรือ has (เกิด; ถึงตอนนี้)"
+          },
+          "text": "Mali ___ born in Chiang Mai. She ___ painted for thirty years.",
+          "answer": [
+            "was",
+            "has"
+          ]
+        },
+        {
+          "id": "d169-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอเกิดเดือนพฤษภาคม",
+          "accept": [
+            "Leo was born in May"
+          ]
+        },
+        {
+          "id": "d169-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนกับโรสแต่งงานกันเมื่อสิบปีที่แล้ว",
+          "accept": [
+            "Dan and Rose married ten years ago"
+          ]
+        },
+        {
+          "id": "d169-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เรย์ไม่เคยลืมวัยเด็กของเขา",
+          "accept": [
+            "Ray has never forgotten his childhood",
+            "Ray's never forgotten his childhood"
+          ]
+        }
+      ]
+    }
+  ]
+}

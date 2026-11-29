@@ -713,6 +713,7 @@ describe("phase 3 week 24-25: for / since 162, present perfect vs past 163, too 
   const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
   it("registers the days and the structures", () => {
     expect([FOR_SINCE_DAY, PP_VS_PAST_DAY, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY]).toEqual([162, 163, 164, 170]);
+    expect(GRAMMAR_STRUCTURES["pp-vs-past-2"]).toMatchObject({ day: 169 });
     for (const [id, day] of [["for-since", 162], ["pp-vs-past-1", 163], ["too-enough", 164], ["adverbs-manner", 170]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
   });
   it("too + adjective / much / many and adjective + enough are gated at 164; me too, enough money and big enough to ... after the day are free", () => {
