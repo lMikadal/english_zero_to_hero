@@ -1,0 +1,305 @@
+{
+  "afterDay": 150,
+  "cefr": "A1",
+  "title": {
+    "en": "Checkpoint 5: days 121–150",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 5: วันที่ 121–150"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        125,
+        132,
+        139,
+        146
+      ],
+      "exercises": [
+        {
+          "id": "c150-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "butter",
+              "b": "batter",
+              "answer": "a"
+            },
+            {
+              "a": "cap",
+              "b": "cup",
+              "answer": "b"
+            },
+            {
+              "a": "run",
+              "b": "ran",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "ah",
+            "ae"
+          ]
+        },
+        {
+          "id": "c150-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีเสียง s ท้ายคำหรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "piece",
+              "b": "pea",
+              "answer": "a"
+            },
+            {
+              "a": "rye",
+              "b": "rice",
+              "answer": "b"
+            },
+            {
+              "a": "place",
+              "b": "play",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "s"
+          ]
+        },
+        {
+          "id": "c150-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "fork",
+              "b": "pork",
+              "answer": "a"
+            },
+            {
+              "a": "peel",
+              "b": "feel",
+              "answer": "b"
+            },
+            {
+              "a": "pull",
+              "b": "full",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "f",
+            "p"
+          ]
+        },
+        {
+          "id": "c150-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "few",
+              "b": "view",
+              "answer": "b"
+            },
+            {
+              "a": "fine",
+              "b": "vine",
+              "answer": "a"
+            },
+            {
+              "a": "half",
+              "b": "halve",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "f",
+            "v"
+          ]
+        },
+        {
+          "id": "c150-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "worse",
+              "b": "verse",
+              "answer": "a"
+            },
+            {
+              "a": "vet",
+              "b": "wet",
+              "answer": "b"
+            },
+            {
+              "a": "wheel",
+              "b": "veal",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "w",
+            "v"
+          ]
+        },
+        {
+          "id": "c150-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "ride",
+              "b": "right",
+              "answer": "a"
+            },
+            {
+              "a": "wrote",
+              "b": "road",
+              "answer": "b"
+            },
+            {
+              "a": "need",
+              "b": "neat",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "d",
+            "t"
+          ]
+        },
+        {
+          "id": "c150-pron-07",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "think",
+              "b": "thing",
+              "answer": "a"
+            },
+            {
+              "a": "sing",
+              "b": "sink",
+              "answer": "b"
+            },
+            {
+              "a": "bank",
+              "b": "bang",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "ngk",
+            "ng"
+          ]
+        },
+        {
+          "id": "c150-pron-08",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีเสียง z ท้ายคำหรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "your",
+              "b": "yours",
+              "answer": "b"
+            },
+            {
+              "a": "hers",
+              "b": "her",
+              "answer": "a"
+            },
+            {
+              "a": "their",
+              "b": "theirs",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "z"
+          ]
+        },
+        {
+          "id": "c150-pron-09",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "cheap",
+              "b": "chip",
+              "answer": "a"
+            },
+            {
+              "a": "slip",
+              "b": "sleep",
+              "answer": "b"
+            },
+            {
+              "a": "eat",
+              "b": "it",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "ee",
+            "ih"
+          ]
+        },
+        {
+          "id": "c150-pron-10",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "shy",
+              "b": "sigh",
+              "answer": "a"
+            },
+            {
+              "a": "sock",
+              "b": "shock",
+              "answer": "b"
+            },
+            {
+              "a": "save",
+              "b": "shave",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "sh",
+            "s"
+          ]
+        }
+      ]
+    }
+  ]
+}
