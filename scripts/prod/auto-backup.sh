@@ -3,8 +3,11 @@
 # is old) and by hand (make prod-backup-auto-run / stage-backup-auto-run). It NEVER starts Docker or the stack: when either
 # is not running it logs one SKIP line and exits 0 (a skip is not a failure).
 # Rules: at most one automatic backup per MIN_AGE_HOURS (22): it is skipped when the newest backup of ANY kind is younger.
-# The new file is labelled -auto, verified by restoring it into a scratch database (verify.sh; the data is small, a few
-# seconds), and only then are old automatic backups pruned (own window KEEP_AUTO, manual ones are never touched).
+# The new file is verified by restoring it into a scratch database (verify.sh; the data is small, a few seconds). Until
+# that has succeeded its name ends in -auto.dump.unverified, which no backup pattern (*.dump) matches; only then is it renamed
+# to -auto.dump and old automatic backups pruned (own window KEEP_AUTO, manual ones are never touched). So a run that is
+# killed at any point (time limit, Ctrl-C, power loss) never leaves an unverified file that looks like a backup.
+# Leftovers of such runs (*.dump.unverified, *.dump.partial) are deleted by the next run once they are an hour old.
 # A failure exits 1 (systemd shows it), is written to the log and to STATE_FILE (make prod-status shows "FAILED at ...").
 # Environment (set by the Makefile): COMPOSE_CMD, DB_NAME, DB_USER, BACKUP_DIR, KEEP_AUTO (default 14), LOG_FILE, STATE_FILE;
 # optional: MIN_AGE_HOURS (22), DOCKER_CMD (docker), VERIFY (full | list | none; default full).
@@ -53,8 +56,20 @@ skip() { log "SKIP: $*"; state_set "attempt=SKIP: $*" "attempt_at=$(date '+%F %T
 # one run at a time (timer + prod-up could meet)
 if [ -n "$log_file" ]; then
   mkdir -p "$(dirname "$log_file")"
-  exec 9> "${log_file%.log}.lock"
+  # opened for append: a second run must not empty the file of the run that holds the lock
+  exec 9>> "${log_file%.log}.lock"
   flock -n 9 || skip "another automatic backup is already running"
+  # who holds it: the hook reads this after a time limit to tell a leftover of its own run from another run
+  printf '%s\n' "${AUTO_BACKUP_RUN_ID:-pid-$$}" > "${log_file%.log}.lock"
+fi
+
+# Leftovers of runs that were killed: an automatic backup that was never verified, and dumps that were never finished (also
+# from `make prod-backup`, which takes no lock: hence the hour, a dump being written is younger). A .verify-failed file is
+# evidence and is never deleted here.
+if [ -d "$dir" ]; then
+  find "$dir" -maxdepth 1 -type f \( -name "ezh-$DB_NAME-*.dump.unverified" -o -name "ezh-$DB_NAME-*.dump.partial" \) -mmin +60 2> /dev/null | sort | while IFS= read -r stale; do
+    rm -f -- "$stale" && log "removed leftover of an interrupted run: $stale"
+  done
 fi
 
 # Docker must already be up; this script never wakes it (`docker info` could socket-activate a stopped daemon, so it is only
@@ -109,21 +124,24 @@ if [ -n "$newest" ]; then
   [ "$age" -ge "$minh" ] || skip "the newest backup ($newest) is $age hours old; a new automatic one is taken after $minh hours"
 fi
 
-out=$(LABEL=auto KEEP="$keep" PRUNE=0 BACKUP_DIR="$dir" sh "$here/backup.sh" 2>&1) || fail "the backup itself failed: $out"
-file=$(printf '%s\n' "$out" | tail -n 1)
-[ -s "$file" ] || fail "no backup file was written: $out"
+out=$(LABEL=auto KEEP="$keep" PRUNE=0 BACKUP_DIR="$dir" HOLD_EXT=.unverified sh "$here/backup.sh" 2>&1) || fail "the backup itself failed: $out"
+held=$(printf '%s\n' "$out" | tail -n 1)
+[ -s "$held" ] || fail "no backup file was written: $out"
+file="${held%.unverified}" # its name once it is verified
+[ "$file" != "$held" ] || fail "the backup was not written under a temporary name: $held"
 
 case "$verify" in
   full)
-    vout=$(sh "$here/verify.sh" "$file" 2>&1) || { mv "$file" "$file.verify-failed"; fail "the new backup could not be restored, it was set aside as $file.verify-failed: $vout"; }
+    vout=$(sh "$here/verify.sh" "$held" 2>&1) || { mv "$held" "$file.verify-failed"; fail "the new backup could not be restored, it was set aside as $file.verify-failed: $vout"; }
     how="verified by restoring it into a scratch database" ;;
   list)
     # shellcheck disable=SC2086
-    $COMPOSE_CMD exec -T postgres pg_restore -l < "$file" > /dev/null 2>&1 || { mv "$file" "$file.verify-failed"; fail "pg_restore cannot read the new backup, it was set aside as $file.verify-failed"; }
+    $COMPOSE_CMD exec -T postgres pg_restore -l < "$held" > /dev/null 2>&1 || { mv "$held" "$file.verify-failed"; fail "pg_restore cannot read the new backup, it was set aside as $file.verify-failed"; }
     how="readable by pg_restore" ;;
   none) how="not verified" ;;
   *) fail "VERIFY must be full, list or none, got '$verify'" ;;
 esac
+mv "$held" "$file" || fail "could not rename the verified backup $held to $file"
 
 sh "$here/prune-backups.sh" "$dir" "$DB_NAME" "$keep" "$file" auto || log "WARNING: pruning old automatic backups failed"
 now_t=$(date '+%F %T')
