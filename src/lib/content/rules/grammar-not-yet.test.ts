@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -555,6 +555,40 @@ describe("had to and will have to are a separate not-yet gate (placeholder day 1
     for (const t of ["I have to go.", "She has to sleep.", "Do you have to swim?", "He doesn't have to go."]) {
       expect(at(120, t), t).toEqual([]);
       expect(at(114, t), t).toHaveLength(1);
+    }
+  });
+});
+
+describe("there is / there are (120), some / any (121), much / many (122)", () => {
+  const noun = (w: string) => vocabItem({ id: `v-${w}`, word: w, pos: "noun" });
+  const bank = [...BANK, noun("milk"), noun("egg"), noun("park"), noun("water"), noun("cat")];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  it("registers the days and the structures", () => {
+    expect([THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY]).toEqual([120, 121, 122]);
+    expect(GRAMMAR_STRUCTURES["there-is-are"]).toMatchObject({ day: 120 });
+    expect(GRAMMAR_STRUCTURES["some-any"]).toMatchObject({ day: 121 });
+    expect(GRAMMAR_STRUCTURES["much-many"]).toMatchObject({ day: 122 });
+  });
+  it("there is / there are / there's are gated at day 120", () => {
+    for (const t of ["There is a park.", "There are two cats.", "There's milk.", "Is there a park?", "No, there isn't."]) {
+      expect(at(119, t), t).toHaveLength(1);
+      expect(at(119, t)[0].message).toContain("day 120");
+      expect(at(120, t), t).toEqual([]);
+    }
+  });
+  it("any is gated at day 121", () => {
+    for (const t of ["I don't have any milk.", "Is there any water?"]) {
+      expect(at(120, t).some((p) => p.message.includes("day 121")), t).toBe(true);
+      expect(at(121, t).filter((p) => p.message.includes("day 121")), t).toEqual([]);
+    }
+  });
+  it("many / much + a noun is gated at day 122; the old chunks stay free (How many cats, How much is it, too much, very much, not much?)", () => {
+    for (const t of ["Many cats are small.", "I don't have much milk.", "How much milk do you want?", "There aren't many eggs."]) {
+      expect(at(121, t).some((p) => p.message.includes("day 122")), t).toBe(true);
+      expect(at(122, t).filter((p) => p.message.includes("day 122")), t).toEqual([]);
+    }
+    for (const t of ["How many cats do you have?", "How much is the milk?", "Thank you very much.", "The milk is too much.", "I like it very much.", "I eat too much sugar and too many eggs."]) {
+      expect(at(60, t).filter((p) => p.message.includes("day 122")), t).toEqual([]);
     }
   });
 });
