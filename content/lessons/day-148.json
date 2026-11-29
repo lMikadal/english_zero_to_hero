@@ -18,17 +18,15 @@
       "th": "เชื่อมเรื่องเล่าด้วย suddenly, finally และ afterwards ได้"
     },
     {
-      "en": "Say the -ed endings and going to / will clearly",
-      "th": "ออกเสียง -ed และ going to / will ให้ชัดได้"
+      "en": "Use going to, will, want to and had to / will have to clearly",
+      "th": "ใช้ going to, will, want to และ had to / will have to ให้ชัดได้"
     }
   ],
   "estimatedMinutes": 30,
   "vocab": [
     "v-suddenly",
     "v-finally",
-    "v-afterwards",
-    "v-everyone",
-    "v-nobody"
+    "v-afterwards"
   ],
   "sections": [
     {
@@ -51,10 +49,10 @@
           "id": "d148-pron-02",
           "type": "repeat_after_me",
           "instruction": {
-            "th": "ฟังแล้วพูดตาม finally และ everyone เน้นพยางค์แรก"
+            "th": "ฟังแล้วพูดตาม going to ต่อกัน และ to ออกเสียงเบา"
           },
-          "text": "Finally everyone went home.",
-          "ipa": "/ˈfaɪnəli ˈevriwʌn went hoʊm/"
+          "text": "Are you going to play football?",
+          "ipa": "/ɑːr ju ˈɡoʊɪŋ tə pleɪ ˈfʊtbɔːl/"
         }
       ]
     },
@@ -71,7 +69,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าอาทิตย์ที่แล้วลีโอกินอะไรหลังแข่ง"
           },
-          "audioText": "Last Saturday Leo played football in the club. Suddenly it started to rain. Finally the match stopped and everyone went home. Afterwards Leo ate pizza.",
+          "audioText": "Last Saturday Leo played football in the club. Suddenly it started to rain. Finally the match stopped. Afterwards Leo and his friends ate pizza.",
           "question": {
             "en": "What did Leo eat afterwards?",
             "th": "ลีโอกินอะไรหลังจากนั้น"
@@ -98,12 +96,6 @@
             },
             {
               "vocabId": "v-afterwards"
-            },
-            {
-              "vocabId": "v-everyone"
-            },
-            {
-              "vocabId": "v-nobody"
             }
           ]
         },
@@ -111,11 +103,29 @@
           "id": "d148-listen-02",
           "type": "listen_choose",
           "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอจะต้องใส่อะไรพรุ่งนี้"
+          },
+          "audioText": "Today Leo is doing his homework. Rose: Are you going to play football tomorrow, Leo? Leo: Yes, I am. I want to play in the club. Rose: It will probably rain. You will have to wear your coat. Yesterday you had to stay at home. Leo: Yes, I will.",
+          "question": {
+            "en": "What will Leo have to wear?",
+            "th": "พรุ่งนี้ลีโอจะต้องใส่อะไร"
+          },
+          "choices": [
+            "His coat",
+            "His helmet",
+            "His uniform"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d148-listen-03",
+          "type": "listen_choose",
+          "instruction": {
             "th": "ฟังแล้วตอบว่าใครทำอาหารเย็น"
           },
-          "audioText": "Every Saturday Rose goes shopping at the market and Leo plays football. Dan works at the hospital. In the evening Rose cooks dinner and everyone eats together. Nobody drinks coffee after dinner.",
+          "audioText": "Yesterday Dan was at the hospital. Did Dan cook dinner? No, he did not. He never cooks. Rose cooked dinner and Leo helped her. Was the soup good? Yes, it was.",
           "question": {
-            "en": "Who cooks dinner?",
+            "en": "Who cooked dinner?",
             "th": "ใครทำอาหารเย็น"
           },
           "choices": [
@@ -126,30 +136,12 @@
           "answer": 0
         },
         {
-          "id": "d148-listen-03",
-          "type": "listen_choose",
-          "instruction": {
-            "th": "ฟังแล้วตอบว่าครอบครัวจะไปเชียงใหม่อย่างไร"
-          },
-          "audioText": "Next December the family will go to Chiang Mai by plane. Dan is going to buy the tickets. Rose will pack the suitcase. Everyone will have to get up early. It will be cool and dry.",
-          "question": {
-            "en": "How will the family go?",
-            "th": "ครอบครัวจะไปอย่างไร"
-          },
-          "choices": [
-            "By plane",
-            "By train",
-            "By bus"
-          ],
-          "answer": 0
-        },
-        {
           "id": "d148-listen-04",
           "type": "dictation",
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "Suddenly it started to rain. Finally everyone went home. Nobody was at the market."
+          "audioText": "Suddenly it started to rain. Finally we went home. Afterwards we ate soup."
         }
       ]
     },
@@ -170,11 +162,11 @@
             "Suddenly it started to rain.",
             "Finally the match stopped.",
             "Afterwards we ate pizza.",
-            "Everyone went home.",
-            "Nobody is at the office.",
-            "Every Saturday Rose goes shopping.",
-            "Next December we will go to Chiang Mai.",
-            "Dan is going to buy the tickets.",
+            "Yesterday I was at home.",
+            "Did you cook dinner? No, I did not.",
+            "Are you going to play tomorrow?",
+            "I want to play in the club.",
+            "It will rain. I will have to wear my coat.",
             "I had to wait yesterday."
           ]
         },
@@ -205,7 +197,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Yesterday Leo played football in the club. Suddenly it started to rain and everyone went home. Finally Leo ate pizza. Today Leo is at home and he is doing his homework. Tomorrow he will play football again and Dan will watch.",
+          "text": "Yesterday Leo played football in the club. Suddenly it started to rain and the match stopped. Afterwards Leo ate pizza. Today Leo is at home and he is doing his homework. Tomorrow he is going to play football again. It will rain. He will have to wear his coat.",
           "questions": [
             {
               "question": {
@@ -233,7 +225,7 @@
             },
             {
               "question": {
-                "en": "What will Leo do tomorrow?",
+                "en": "What is Leo going to do tomorrow?",
                 "th": "พรุ่งนี้ลีโอจะทำอะไร"
               },
               "choices": [
@@ -291,7 +283,9 @@
           "th": "เมื่อวานลีโอเล่นฟุตบอลที่สโมสร",
           "accept": [
             "Yesterday Leo played football in the club",
-            "Leo played football in the club yesterday"
+            "Leo played football in the club yesterday",
+            "Yesterday Leo played football at the club",
+            "Leo played football at the club yesterday"
           ]
         },
         {
@@ -318,10 +312,12 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "เมื่อวานทุกคนกลับบ้าน",
+          "th": "พรุ่งนี้ฉันจะต้องรอ",
           "accept": [
-            "Everyone went home yesterday",
-            "Yesterday everyone went home"
+            "Tomorrow I will have to wait",
+            "I will have to wait tomorrow",
+            "Tomorrow I'll have to wait",
+            "I'll have to wait tomorrow"
           ]
         }
       ]

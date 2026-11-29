@@ -281,7 +281,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "This is a map of the town. The hospital is in the north. The bank is between the hospital and the shop. The bank is next to the hospital and next to the shop. The cafe is across the street from the bank. The hotel is across the street from the station. A taxi is in front of the hotel. There is a roundabout near the station. The market is in the middle of the town. Leo walks on the pavement on one side of the street and turns right at the junction.",
+          "text": "This is a map of the town. The hospital is north of the bank. The bank is between the hospital and the shop. The bank is next to the hospital and next to the shop. The cafe is across the street from the bank. The hotel is across the street from the station. A taxi is in front of the hotel. There is a roundabout near the station. The market is in the middle of the town. Leo walks on the pavement on one side of the street and turns right at the junction.",
           "questions": [
             {
               "question": {

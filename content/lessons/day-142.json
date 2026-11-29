@@ -156,7 +156,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าห้องสมุดอยู่ที่ไหน"
           },
-          "audioText": "Leo: Excuse me, I am lost. Which way is the library? Woman: Go down this road. Go through the market. The library is straight ahead, near the museum. Go into the library. Leo: Thank you.",
+          "audioText": "Leo: Excuse me, I am lost. Which way is the library? Woman: Go down this road. Go through the market. The library is straight ahead, near the museum. Go into the library. Leo: Which direction is the airport? Woman: It is in the west. Leo: Thank you.",
           "question": {
             "en": "Where is the library?",
             "th": "ห้องสมุดอยู่ที่ไหน"
@@ -286,17 +286,17 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo is lost in the town. He asks the woman the direction of the library: \"Excuse me, which way is the library?\" She says: \"Go straight along this road. Go through the market. The library is ahead, near the museum.\" Leo goes down the road, through the market and into the library.",
+          "text": "Leo is lost in the town. He asks a woman the way to the library: \"Excuse me, which way is the library?\" She says: \"Go straight along this road. Go through the market. The library is ahead, near the museum.\" Leo goes down the road, through the market and into the library.",
           "questions": [
             {
               "question": {
-                "en": "What is Leo?",
-                "th": "ลีโอเป็นอย่างไร"
+                "en": "What is Leo's problem?",
+                "th": "ปัญหาของลีโอคืออะไร"
               },
               "choices": [
-                "Lost",
-                "Busy",
-                "Tired"
+                "He is lost",
+                "He is busy",
+                "He is tired"
               ],
               "answer": 0
             },
@@ -370,7 +370,9 @@
           },
           "th": "ตรงไป",
           "accept": [
-            "Go straight"
+            "Go straight",
+            "Go straight ahead",
+            "Go straight on"
           ]
         },
         {

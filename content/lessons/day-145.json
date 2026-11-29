@@ -139,7 +139,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าอะไรอยู่บนทะเลสาบ"
           },
-          "audioText": "Leo: There is a duck on the lake and a frog near the water. Dan: There is a turtle on the beach too. An insect is on my coconut.",
+          "audioText": "Leo: There is a duck on the lake and a frog near the water. Dan: There is a turtle near the water. An insect is on my coconut.",
           "question": {
             "en": "What is on the lake?",
             "th": "อะไรอยู่บนทะเลสาบ"

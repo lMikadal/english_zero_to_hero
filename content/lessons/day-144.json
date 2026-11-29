@@ -233,7 +233,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo's house is next to the neighbour's house. The neighbour is a woman and she is a singer. Every morning she waves to Leo. There is a fence near the garden and the yard is small. Today there is a parcel at her door. Leo listens to the doorbell. The ground is wet and the cat is on the roof. She lends Leo a book.",
+          "text": "Leo's house is next to the neighbour's house. The neighbour is a woman and she is a singer. Every morning she waves to Leo. There is a fence near the garden and the yard is small. Today there is a parcel at her door. The doorbell is loud and Leo opens the door. The ground is wet and the cat is on the roof. She lends Leo a book.",
           "questions": [
             {
               "question": {
@@ -341,7 +341,8 @@
           },
           "th": "ลีโอโบกมือให้แอน",
           "accept": [
-            "Leo waves to Ann"
+            "Leo waves to Ann",
+            "Leo waves at Ann"
           ]
         }
       ]
