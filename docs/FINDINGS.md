@@ -298,3 +298,10 @@ Rules added: `arrange-question`, `sound-words`, `phoneme-tags`, `cast-consistenc
 - Pace: 43 words (8 + 8 + 7 + 9 + 11), bank 756 after day 124 (713 + 43); at about 43 a week the bank reaches about 890 at day 150 (target about 1,000).
 - Oxford level doubts: furniture, shelf, lamp, fridge, mirror, curtain, oven, butter, flour, oil, onion, garlic, recipe, cupboard, kilo, stall, bunch, coin, news, information, packet, tin, jar, carton, loaf, slice, piece, bar, pot, bakery, pharmacy, temple, playground, square, corner, bench, fountain, statue, tower, mall (likeliest outside A1: bunch, stall, carton, packet, tin, jar, loaf, curtain, oven, cupboard, recipe, fountain, statue, tower, playground, bench).
 
+## Week 18 review fixes (PR #80)
+
+- Leo's room is one room: a lamp on the desk, a mirror near the door, one shelf near the window (with a lot of books), two curtains, new furniture (d120 listening and reading, d125 reading); "shelves" stays exposed in a shadowing line.
+- The have policy: a มี translation accepts the natural have form for positive, negative and question alike (d120, d121, d122, d123, d124, d125); the new warning `have-policy-accepts` keeps it even. Hits found before the fix: d121-write-04, d122-write-03, d123-write-05, d124-write-05, d125-write-03 (all fixed); other weeks none.
+- Colour scan: an opacity suffix (`from-red-500/20`, `/[0.4]`) was already caught in any file, because the suffix is stripped before the palette test; three tests now pin it.
+- Cast-table follow-up (NOT built): Leo's room facts (one shelf, new furniture, lamp on the desk, mirror near the door, two curtains) need scene context ("The furniture is old" has no subject name), so they do not fit the one-sentence model of `cast-fixed-facts`. A room table would need the scene (the previous sentence names Leo's room or the speaker is Leo). Same for the week-10 house facts (upstairs rooms). Open item for a scene-aware rule.
+
