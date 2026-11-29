@@ -1,0 +1,365 @@
+{
+  "day": 124,
+  "phase": 2,
+  "week": 18,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Our neighbourhood: there is, there are",
+    "th": "ย่านของเรา: there is, there are"
+  },
+  "objectives": [
+    {
+      "en": "Describe a neighbourhood with there is and there are: bakery, pharmacy, temple, playground, square",
+      "th": "บรรยายย่านด้วย there is และ there are ได้: bakery, pharmacy, temple, playground, square"
+    },
+    {
+      "en": "Name places and things in a town: corner, bench, fountain, statue, tower, mall",
+      "th": "เรียกสถานที่และสิ่งของในเมืองได้: corner, bench, fountain, statue, tower, mall"
+    },
+    {
+      "en": "Say /f/ in pharmacy and fountain",
+      "th": "ออกเสียง /f/ ใน pharmacy และ fountain ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-bakery",
+    "v-pharmacy",
+    "v-temple",
+    "v-playground",
+    "v-square",
+    "v-corner",
+    "v-bench",
+    "v-fountain",
+    "v-statue",
+    "v-tower",
+    "v-mall"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /f/ in pharmacy",
+        "th": "เสียง /f/ ใน pharmacy"
+      },
+      "exercises": [
+        {
+          "id": "d124-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "f",
+          "ipa": "/f/",
+          "tipTh": "pharmacy สะกดด้วย ph แต่ออกเสียงขึ้นต้นด้วย /f/ เหมือน fountain, fridge และ flour ให้ฟันบนแตะริมฝีปากล่างแล้วปล่อยลมโดยไม่สั่นคอ",
+          "examples": [
+            "pharmacy",
+            "fountain",
+            "fridge",
+            "flour"
+          ]
+        },
+        {
+          "id": "d124-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม pharmacy ขึ้นต้นด้วย /f/"
+          },
+          "text": "There is a pharmacy near the park.",
+          "ipa": "/ðer ɪz ə ˈfɑːrməsi nɪr ðə pɑːrk/",
+          "phonemes": [
+            "f"
+          ]
+        },
+        {
+          "id": "d124-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม fountain ขึ้นต้นด้วย /f/"
+          },
+          "text": "There is a fountain in the square.",
+          "ipa": "/ðer ɪz ə ˈfaʊntn ɪn ðə skwer/",
+          "phonemes": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the neighbourhood",
+        "th": "ฟัง: ย่านที่อยู่"
+      },
+      "exercises": [
+        {
+          "id": "d124-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าในลานกว้างมีอะไร"
+          },
+          "audioText": "Rose: Our neighbourhood is quiet. There is a temple, a bakery and a pharmacy. There is a big square with a fountain and a statue.",
+          "question": {
+            "en": "What is there in the square?",
+            "th": "ในลานกว้างมีอะไร"
+          },
+          "choices": [
+            "A fountain and a statue",
+            "A bakery and a pharmacy",
+            "A tower and a mall"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d124-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-bakery"
+            },
+            {
+              "vocabId": "v-pharmacy"
+            },
+            {
+              "vocabId": "v-temple"
+            },
+            {
+              "vocabId": "v-playground"
+            },
+            {
+              "vocabId": "v-square"
+            },
+            {
+              "vocabId": "v-corner"
+            }
+          ]
+        },
+        {
+          "id": "d124-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าในสนามเด็กเล่นมีหอคอยไหม"
+          },
+          "audioText": "Ann: Is there a bench in the playground? Leo: Yes, there is. There are two benches near the corner. Ann: Is there a tower in the playground? Leo: No, there isn't. There is a mall near the corner.",
+          "question": {
+            "en": "Is there a tower in the playground?",
+            "th": "ในสนามเด็กเล่นมีหอคอยไหม"
+          },
+          "choices": [
+            "No, there isn't",
+            "Yes, there is"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d124-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-bench"
+            },
+            {
+              "vocabId": "v-fountain"
+            },
+            {
+              "vocabId": "v-statue"
+            },
+            {
+              "vocabId": "v-tower"
+            },
+            {
+              "vocabId": "v-mall"
+            }
+          ]
+        },
+        {
+          "id": "d124-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "There is a bakery on the corner. There are two benches."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: the neighbourhood",
+        "th": "พูด: ย่านที่อยู่"
+      },
+      "exercises": [
+        {
+          "id": "d124-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "There is a bakery.",
+            "There is a pharmacy near the park.",
+            "There is a temple in my neighbourhood.",
+            "Is there a playground? Yes, there is.",
+            "There are two benches.",
+            "There is a fountain in the square.",
+            "There is a statue.",
+            "There is a tower in the city.",
+            "There is a big mall."
+          ]
+        },
+        {
+          "id": "d124-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งหนึ่งที่มีในย่านบ้านของคุณ พูดว่า There is a ... in my neighbourhood"
+          },
+          "prompt": "What is there in your neighbourhood?",
+          "sampleAnswer": "There is a temple in my neighbourhood.",
+          "keywords": [
+            "there"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's neighbourhood",
+        "th": "อ่าน: ย่านของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d124-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's neighbourhood is quiet. There is a temple near the school and a bakery on the corner. There is a pharmacy near the park. There is a playground with two benches. There is a statue in the square. There is a big mall near the square. There isn't a tower.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where is the bakery?",
+                "th": "ร้านขนมปังอยู่ที่ไหน"
+              },
+              "choices": [
+                "On the corner",
+                "In the park",
+                "In the mall"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How many benches are there in the playground?",
+                "th": "ในสนามเด็กเล่นมีม้านั่งกี่ตัว"
+              },
+              "choices": [
+                "Two",
+                "One",
+                "Three"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Is there a tower?",
+                "th": "มีหอคอยไหม"
+              },
+              "choices": [
+                "No, there isn't",
+                "Yes, there is"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: the neighbourhood",
+        "th": "เขียน: ย่านที่อยู่"
+      },
+      "exercises": [
+        {
+          "id": "d124-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "There",
+            "a",
+            "bakery",
+            "on",
+            "the",
+            "corner"
+          ],
+          "answer": "There is a bakery on the corner",
+          "statementOnly": true
+        },
+        {
+          "id": "d124-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (หนึ่ง; สอง)"
+          },
+          "text": "There ___ a pharmacy. There ___ two benches.",
+          "answer": [
+            "is",
+            "are"
+          ]
+        },
+        {
+          "id": "d124-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ใกล้สวนสาธารณะมีร้านขายยา",
+          "accept": [
+            "There is a pharmacy near the park",
+            "Near the park there is a pharmacy",
+            "There's a pharmacy near the park",
+            "Near the park there's a pharmacy"
+          ]
+        },
+        {
+          "id": "d124-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ในสนามเด็กเล่นมีม้านั่งสองตัว",
+          "accept": [
+            "There are two benches in the playground",
+            "In the playground there are two benches",
+            "The playground has two benches"
+          ]
+        },
+        {
+          "id": "d124-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ในย่านของคุณมีวัดไหม",
+          "accept": [
+            "Is there a temple in your neighbourhood",
+            "Is there a temple in your area",
+            "Does your neighbourhood have a temple"
+          ]
+        }
+      ]
+    }
+  ]
+}

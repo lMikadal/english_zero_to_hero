@@ -229,6 +229,7 @@
     "ipa": {"us": "/fɪʃ/", "uk": "/fɪʃ/"},
     "th": "ปลา",
     "topics": ["food_drink", "weather_nature"],
+    "countability": "both",
     "examples": [{"en": "This is a big fish.", "th": "นี่คือปลาตัวใหญ่"}],
     "collocations": ["a big fish"],
     "forms": {"plural": "fish"}
@@ -651,6 +652,7 @@
     "topics": [
       "food_drink"
     ],
+    "countability": "both",
     "examples": [
       {
         "en": "Tea, please.",
@@ -1102,6 +1104,7 @@
     "topics": [
       "food_drink"
     ],
+    "countability": "uncountable",
     "examples": [
       {
         "en": "Water, please.",
@@ -3401,6 +3404,7 @@
     "ipa": { "us": "/ˈpeɪpər/", "uk": "/ˈpeɪpə/" },
     "th": "กระดาษ",
     "topics": ["work_study"],
+    "countability": "both",
     "examples": [{ "en": "The paper is on the table.", "th": "กระดาษอยู่บนโต๊ะ" }, { "en": "I have a white paper bag.", "th": "ฉันมีถุงกระดาษสีขาว" }],
     "collocations": ["a paper bag"]
   },
@@ -3491,6 +3495,7 @@
     "ipa": { "us": "/ˈmʌni/", "uk": "/ˈmʌni/" },
     "th": "เงิน",
     "topics": ["numbers_money", "shopping"],
+    "countability": "uncountable",
     "examples": [{ "en": "I have money in my bag.", "th": "ฉันมีเงินอยู่ในกระเป๋า" }, { "en": "The money is on the table.", "th": "เงินอยู่บนโต๊ะ" }],
     "collocations": ["money in my bag"]
   },
@@ -3666,6 +3671,7 @@
     "ipa": { "us": "/her/", "uk": "/heə/" },
     "th": "เส้นผม, ผม",
     "topics": ["body_health"],
+    "countability": "both",
     "examples": [{ "en": "She has long black hair.", "th": "เธอมีผมยาวสีดำ" }, { "en": "My hair is short.", "th": "ผมของฉันสั้น" }],
     "collocations": ["long hair", "short hair"]
   },
@@ -3950,6 +3956,7 @@
     "ipa": { "us": "/fuːd/", "uk": "/fuːd/" },
     "th": "อาหาร",
     "topics": ["food_drink"],
+    "countability": "both",
     "examples": [{ "en": "This food is good.", "th": "อาหารนี้อร่อย" }, { "en": "We have food in the house.", "th": "เรามีอาหารอยู่ในบ้าน" }],
     "collocations": ["good food"]
   },
@@ -3961,6 +3968,7 @@
     "ipa": { "us": "/raɪs/", "uk": "/raɪs/" },
     "th": "ข้าว, ข้าวสวย",
     "topics": ["food_drink"],
+    "countability": "uncountable",
     "examples": [{ "en": "I eat rice.", "th": "ฉันกินข้าว" }, { "en": "She likes rice.", "th": "เธอชอบข้าว" }],
     "collocations": ["rice and chicken"]
   },
@@ -3972,6 +3980,7 @@
     "ipa": { "us": "/bred/", "uk": "/bred/" },
     "th": "ขนมปัง",
     "topics": ["food_drink"],
+    "countability": "uncountable",
     "examples": [{ "en": "I eat bread.", "th": "ฉันกินขนมปัง" }, { "en": "The bread is on the table.", "th": "ขนมปังวางอยู่บนโต๊ะ" }],
     "collocations": ["bread and milk"]
   },
@@ -3983,6 +3992,7 @@
     "ipa": { "us": "/miːt/", "uk": "/miːt/" },
     "th": "เนื้อสัตว์",
     "topics": ["food_drink"],
+    "countability": "uncountable",
     "examples": [{ "en": "He eats meat.", "th": "เขากินเนื้อสัตว์" }, { "en": "The dog likes meat.", "th": "หมาตัวนี้ชอบเนื้อ" }],
     "collocations": ["meat and rice"]
   },
@@ -3994,6 +4004,7 @@
     "ipa": { "us": "/ˈtʃɪkɪn/", "uk": "/ˈtʃɪkɪn/" },
     "th": "ไก่, เนื้อไก่",
     "topics": ["food_drink"],
+    "countability": "both",
     "examples": [{ "en": "I eat chicken and rice.", "th": "ฉันกินไก่กับข้าว" }, { "en": "The chicken is big.", "th": "ไก่ตัวนี้ตัวใหญ่" }],
     "collocations": ["chicken and rice"]
   },
@@ -4005,6 +4016,7 @@
     "ipa": { "us": "/fruːt/", "uk": "/fruːt/" },
     "th": "ผลไม้",
     "topics": ["food_drink"],
+    "countability": "both",
     "examples": [{ "en": "I like fruit.", "th": "ฉันชอบผลไม้" }, { "en": "An apple is a fruit.", "th": "แอปเปิลเป็นผลไม้ชนิดหนึ่ง" }],
     "collocations": ["fruit and milk"]
   },
@@ -4064,6 +4076,7 @@
     "ipa": { "us": "/mɪlk/", "uk": "/mɪlk/" },
     "th": "นม",
     "topics": ["food_drink"],
+    "countability": "uncountable",
     "examples": [{ "en": "I drink milk.", "th": "ฉันดื่มนม" }, { "en": "The cat likes milk.", "th": "แมวตัวนี้ชอบนม" }],
     "collocations": ["a glass of milk"]
   },
@@ -4086,6 +4099,7 @@
     "ipa": { "us": "/ˈkɔːfi/", "uk": "/ˈkɒfi/" },
     "th": "กาแฟ",
     "topics": ["food_drink"],
+    "countability": "both",
     "examples": [{ "en": "I drink coffee.", "th": "ฉันดื่มกาแฟ" }, { "en": "The coffee is hot.", "th": "กาแฟร้อน" }],
     "collocations": ["a cup of coffee"]
   },
@@ -4097,6 +4111,7 @@
     "ipa": { "us": "/dʒuːs/", "uk": "/dʒuːs/" },
     "th": "น้ำผลไม้",
     "topics": ["food_drink"],
+    "countability": "both",
     "examples": [{ "en": "I drink orange juice.", "th": "ฉันดื่มน้ำส้ม" }, { "en": "The juice is cold.", "th": "น้ำผลไม้เย็น" }],
     "collocations": ["orange juice"]
   },
@@ -4108,6 +4123,7 @@
     "ipa": { "us": "/ˈʃʊɡər/", "uk": "/ˈʃʊɡə/" },
     "th": "น้ำตาลทราย",
     "topics": ["food_drink"],
+    "countability": "uncountable",
     "examples": [{ "en": "I like sugar in my tea.", "th": "ฉันชอบใส่น้ำตาลในชา" }, { "en": "Sugar is sweet.", "th": "น้ำตาลมีรสหวาน" }],
     "collocations": ["sugar and milk"]
   },
@@ -4119,6 +4135,7 @@
     "ipa": { "us": "/sɔːlt/", "uk": "/sɔːlt/" },
     "th": "เกลือ",
     "topics": ["food_drink"],
+    "countability": "uncountable",
     "examples": [{ "en": "Put some salt in the soup.", "th": "ใส่เกลือลงในซุปหน่อย" }, { "en": "I have salt and sugar.", "th": "ฉันมีเกลือและน้ำตาล" }],
     "collocations": ["salt and sugar"]
   },
@@ -4130,6 +4147,7 @@
     "ipa": { "us": "/tʃiːz/", "uk": "/tʃiːz/" },
     "th": "ชีส",
     "topics": ["food_drink"],
+    "countability": "uncountable",
     "examples": [{ "en": "I like cheese.", "th": "ฉันชอบชีส" }, { "en": "The cheese is on the bread.", "th": "ชีสวางอยู่บนขนมปัง" }],
     "collocations": ["cheese pizza"]
   },
@@ -4165,6 +4183,7 @@
     "ipa": { "us": "/suːp/", "uk": "/suːp/" },
     "th": "ซุป, แกงจืด",
     "topics": ["food_drink"],
+    "countability": "both",
     "examples": [{ "en": "The soup is hot.", "th": "ซุปร้อน" }, { "en": "She likes chicken soup.", "th": "เธอชอบซุปไก่" }],
     "collocations": ["chicken soup"]
   },
@@ -4188,6 +4207,7 @@
     "ipa": { "us": "/ˈtʃɔːklət/", "uk": "/ˈtʃɒklət/" },
     "th": "ช็อกโกแลต",
     "topics": ["food_drink"],
+    "countability": "both",
     "examples": [{ "en": "I like chocolate.", "th": "ฉันชอบช็อกโกแลต" }, { "en": "The chocolate cake is sweet.", "th": "เค้กช็อกโกแลตนี้หวาน" }],
     "collocations": ["chocolate cake"]
   },
@@ -4841,6 +4861,7 @@
     "ipa": { "us": "/ˈmjuːzɪk/", "uk": "/ˈmjuːzɪk/" },
     "th": "ดนตรี, เพลง (โดยรวม)",
     "topics": ["hobbies_sport"],
+    "countability": "uncountable",
     "examples": [{ "en": "I like music.", "th": "ฉันชอบดนตรี" }, { "en": "I listen to music in the car.", "th": "ฉันฟังเพลงในรถ" }],
     "collocations": ["listen to music"]
   },
@@ -5157,6 +5178,7 @@
     "ipa": { "us": "/taɪm/", "uk": "/taɪm/" },
     "th": "เวลา (ช่วงเวลา), ครั้ง",
     "topics": ["time_dates"],
+    "countability": "both",
     "examples": [{ "en": "I have free time.", "th": "ฉันมีเวลาว่าง" }, { "en": "We have a good time.", "th": "เรามีช่วงเวลาที่ดี" }],
     "collocations": ["free time", "a good time"],
     "forms": { "plural": "times" }
@@ -5894,6 +5916,7 @@
     "ipa": { "us": "/ˈweðər/", "uk": "/ˈweðə/" },
     "th": "อากาศ, สภาพอากาศ",
     "topics": ["weather_nature"],
+    "countability": "uncountable",
     "examples": [{ "en": "The weather is hot today.", "th": "วันนี้อากาศร้อน" }, { "en": "How is the weather today?", "th": "วันนี้อากาศเป็นอย่างไร" }],
     "collocations": ["nice weather"]
   },
@@ -5905,6 +5928,7 @@
     "ipa": { "us": "/reɪn/", "uk": "/reɪn/" },
     "th": "ฝน",
     "topics": ["weather_nature"],
+    "countability": "uncountable",
     "examples": [{ "en": "The rain is cold.", "th": "ฝนเย็น" }, { "en": "I do not like rain.", "th": "ฉันไม่ชอบฝน" }],
     "collocations": ["heavy rain"]
   },
@@ -5964,6 +5988,7 @@
     "ipa": { "us": "/snoʊ/", "uk": "/snəʊ/" },
     "th": "หิมะ",
     "topics": ["weather_nature"],
+    "countability": "uncountable",
     "examples": [{ "en": "Snow is white and cold.", "th": "หิมะสีขาวและเย็น" }, { "en": "I like snow.", "th": "ฉันชอบหิมะ" }],
     "collocations": ["white snow"]
   },
@@ -6521,6 +6546,7 @@
     "ipa": { "us": "/ˈpepər/", "uk": "/ˈpepə/" },
     "th": "พริกไทย (ผงปรุงรส)",
     "topics": ["food_drink"],
+    "countability": "both",
     "examples": [{ "en": "Salt and pepper, please.", "th": "ขอเกลือกับพริกไทยหน่อย" }, { "en": "The soup has pepper.", "th": "ซุปนี้ใส่พริกไทย" }],
     "collocations": ["salt and pepper"]
   },
@@ -7335,6 +7361,7 @@
     "ipa": { "us": "/ˈtræfɪk/", "uk": "/ˈtræfɪk/" },
     "th": "การจราจร, รถติด",
     "topics": ["travel_transport"],
+    "countability": "uncountable",
     "examples": [{ "en": "The traffic was terrible.", "th": "รถติดมาก" }, { "en": "The traffic is slow in Bangkok.", "th": "รถติดในกรุงเทพฯ" }],
     "collocations": ["heavy traffic"]
   },
@@ -7538,6 +7565,7 @@
     "ipa": { "us": "/ˈpɑːstə/", "uk": "/ˈpæstə/" },
     "th": "พาสต้า",
     "topics": ["food_drink"],
+    "countability": "uncountable",
     "examples": [{ "en": "Rose ordered pasta.", "th": "โรสสั่งพาสต้า" }, { "en": "The pasta was fresh.", "th": "พาสต้าสดใหม่" }],
     "collocations": ["pasta with cheese"]
   },
@@ -8198,6 +8226,7 @@
     "ipa": { "us": "/aɪs/", "uk": "/aɪs/" },
     "th": "น้ำแข็ง",
     "topics": ["weather_nature"],
+    "countability": "both",
     "examples": [{ "en": "Ice is cold.", "th": "น้ำแข็งเย็น" }, { "en": "Leo drank juice with ice.", "th": "ลีโอดื่มน้ำผลไม้ใส่น้ำแข็ง" }],
     "collocations": ["ice and snow"]
   },
@@ -8232,6 +8261,7 @@
     "ipa": { "us": "/ˈsʌnʃaɪn/", "uk": "/ˈsʌnʃaɪn/" },
     "th": "แสงแดด",
     "topics": ["weather_nature"],
+    "countability": "uncountable",
     "examples": [{ "en": "We like the sunshine.", "th": "เราชอบแสงแดด" }, { "en": "The sunshine was wonderful.", "th": "แสงแดดวิเศษมาก" }],
     "collocations": ["in the sunshine"]
   },
@@ -8824,6 +8854,7 @@
     "ipa": { "us": "/ˈlʌɡɪdʒ/", "uk": "/ˈlʌɡɪdʒ/" },
     "th": "สัมภาระ, ของที่เอาไปเดินทาง",
     "topics": ["travel_transport"],
+    "countability": "uncountable",
     "examples": [{ "en": "The luggage is heavy.", "th": "สัมภาระหนัก" }, { "en": "We need to carry the luggage.", "th": "เราต้องหิ้วสัมภาระ" }],
     "collocations": ["heavy luggage"]
   },
@@ -9039,6 +9070,7 @@
     "ipa": { "us": "/ˈhoʊmwɜːrk/", "uk": "/ˈhəʊmwɜːk/" },
     "th": "การบ้าน",
     "topics": ["work_study"],
+    "countability": "uncountable",
     "examples": [{ "en": "Leo has homework.", "th": "ลีโอมีการบ้าน" }, { "en": "Leo will do his homework tonight.", "th": "คืนนี้ลีโอจะทำการบ้าน" }],
     "collocations": ["do homework"]
   },
@@ -9385,6 +9417,7 @@
     "ipa": { "us": "/ədˈvaɪs/", "uk": "/ədˈvaɪs/" },
     "th": "คำแนะนำ",
     "topics": ["communication"],
+    "countability": "uncountable",
     "examples": [{ "en": "Dan gives good advice.", "th": "แดนให้คำแนะนำที่ดี" }, { "en": "I need advice.", "th": "ฉันต้องการคำแนะนำ" }],
     "collocations": ["good advice"]
   },
@@ -9396,6 +9429,7 @@
     "ipa": { "us": "/ˈeksərsaɪz/", "uk": "/ˈeksəsaɪz/" },
     "th": "การออกกำลังกาย",
     "topics": ["body_health"],
+    "countability": "both",
     "examples": [{ "en": "I do exercise every day.", "th": "ฉันออกกำลังกายทุกวัน" }, { "en": "Rose does exercise in the park.", "th": "โรสออกกำลังกายในสวนสาธารณะ" }],
     "collocations": ["do exercise"]
   },
@@ -9509,6 +9543,7 @@
     "ipa": { "us": "/ˈhaʊswɜːrk/", "uk": "/ˈhaʊswɜːk/" },
     "th": "งานบ้าน",
     "topics": ["home"],
+    "countability": "uncountable",
     "examples": [{ "en": "Housework is boring.", "th": "งานบ้านน่าเบื่อ" }, { "en": "Rose does the housework on Saturday.", "th": "โรสทำงานบ้านวันเสาร์" }],
     "collocations": ["do the housework"]
   },
@@ -9532,6 +9567,7 @@
     "ipa": { "us": "/ˈrʌbɪʃ/", "uk": "/ˈrʌbɪʃ/" },
     "th": "ขยะ",
     "topics": ["home"],
+    "countability": "uncountable",
     "examples": [{ "en": "Put the rubbish in the bin.", "th": "เอาขยะใส่ถัง" }, { "en": "The rubbish is on the floor.", "th": "ขยะอยู่บนพื้น" }],
     "collocations": ["put the rubbish in the bin"]
   },
@@ -9555,6 +9591,7 @@
     "ipa": { "us": "/ˈlɔːndri/", "uk": "/ˈlɔːndri/" },
     "th": "ผ้าที่ต้องซัก, การซักผ้า",
     "topics": ["home"],
+    "countability": "uncountable",
     "examples": [{ "en": "Rose does the laundry on Saturday.", "th": "โรสซักผ้าวันเสาร์" }, { "en": "The laundry is on the bed.", "th": "ผ้าที่ซักอยู่บนเตียง" }],
     "collocations": ["do the laundry"]
   },
@@ -9865,7 +9902,522 @@
     "ipa": { "us": "/nɔɪz/", "uk": "/nɔɪz/" },
     "th": "เสียงรบกวน, เสียงอึกทึก",
     "topics": ["places_city"],
+    "countability": "both",
     "examples": [{ "en": "The car makes a loud noise.", "th": "รถส่งเสียงดังลั่น" }, { "en": "Please don't make noise.", "th": "กรุณาอย่าส่งเสียงดัง" }],
     "collocations": ["make noise"]
+  },
+  {
+    "id": "v-there",
+    "word": "there",
+    "pos": "adverb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ðer/", "uk": "/ðeə/" },
+    "th": "มี (ใน there is / there are); ที่นั่น",
+    "topics": ["function_words"],
+    "examples": [{ "en": "There is a lamp on the desk.", "th": "มีโคมไฟอยู่บนโต๊ะ" }, { "en": "There are two chairs in the kitchen.", "th": "มีเก้าอี้สองตัวในห้องครัว" }],
+    "collocations": ["there is", "there are"]
+  },
+  {
+    "id": "v-furniture",
+    "word": "furniture",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈfɜːrnɪtʃər/", "uk": "/ˈfɜːnɪtʃə/" },
+    "th": "เฟอร์นิเจอร์",
+    "topics": ["home"],
+    "countability": "uncountable",
+    "examples": [{ "en": "The furniture is new.", "th": "เฟอร์นิเจอร์ใหม่" }, { "en": "The furniture in my room is small.", "th": "เฟอร์นิเจอร์ในห้องของฉันเล็ก" }],
+    "collocations": ["new furniture"]
+  },
+  {
+    "id": "v-shelf",
+    "word": "shelf",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ʃelf/", "uk": "/ʃelf/" },
+    "th": "ชั้นวางของ",
+    "topics": ["home"],
+    "examples": [{ "en": "There is a shelf near the window.", "th": "มีชั้นวางของใกล้หน้าต่าง" }, { "en": "The books are on the shelf.", "th": "หนังสืออยู่บนชั้น" }],
+    "collocations": ["a book shelf"],
+    "forms": { "plural": "shelves" }
+  },
+  {
+    "id": "v-lamp",
+    "word": "lamp",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/læmp/", "uk": "/læmp/" },
+    "th": "โคมไฟ",
+    "topics": ["home"],
+    "examples": [{ "en": "The lamp is on the desk.", "th": "โคมไฟอยู่บนโต๊ะ" }, { "en": "I turn on the lamp at night.", "th": "ฉันเปิดโคมไฟตอนกลางคืน" }],
+    "collocations": ["a desk lamp"],
+    "forms": { "plural": "lamps" }
+  },
+  {
+    "id": "v-fridge",
+    "word": "fridge",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/frɪdʒ/", "uk": "/frɪdʒ/" },
+    "th": "ตู้เย็น",
+    "topics": ["home"],
+    "examples": [{ "en": "The milk is in the fridge.", "th": "นมอยู่ในตู้เย็น" }, { "en": "Our fridge is big.", "th": "ตู้เย็นของเราใหญ่" }],
+    "collocations": ["open the fridge"],
+    "forms": { "plural": "fridges" }
+  },
+  {
+    "id": "v-mirror",
+    "word": "mirror",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈmɪrər/", "uk": "/ˈmɪrə/" },
+    "th": "กระจกเงา",
+    "topics": ["home"],
+    "examples": [{ "en": "There is a mirror near the door.", "th": "มีกระจกเงาใกล้ประตู" }, { "en": "Look in the mirror.", "th": "ดูในกระจก" }],
+    "collocations": ["look in the mirror"],
+    "forms": { "plural": "mirrors" }
+  },
+  {
+    "id": "v-curtain",
+    "word": "curtain",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈkɜːrtn/", "uk": "/ˈkɜːtn/" },
+    "th": "ผ้าม่าน",
+    "topics": ["home"],
+    "examples": [{ "en": "The curtains are on the window.", "th": "ผ้าม่านอยู่ที่หน้าต่าง" }, { "en": "Open the curtains, please.", "th": "ช่วยเปิดผ้าม่านหน่อย" }],
+    "collocations": ["open the curtains"],
+    "forms": { "plural": "curtains" }
+  },
+  {
+    "id": "v-oven",
+    "word": "oven",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈʌvn/", "uk": "/ˈʌvn/" },
+    "th": "เตาอบ",
+    "topics": ["home"],
+    "examples": [{ "en": "There is an oven in the kitchen.", "th": "มีเตาอบในห้องครัว" }, { "en": "The oven is hot.", "th": "เตาอบร้อน" }],
+    "collocations": ["a hot oven"],
+    "forms": { "plural": "ovens" }
+  },
+  {
+    "id": "v-butter",
+    "word": "butter",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈbʌtər/", "uk": "/ˈbʌtə/" },
+    "th": "เนย",
+    "topics": ["food_drink"],
+    "countability": "uncountable",
+    "examples": [{ "en": "There isn't any butter.", "th": "ไม่มีเนยเลย" }, { "en": "I eat bread and butter.", "th": "ฉันกินขนมปังกับเนย" }],
+    "collocations": ["bread and butter"]
+  },
+  {
+    "id": "v-flour",
+    "word": "flour",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈflaʊər/", "uk": "/ˈflaʊə/" },
+    "th": "แป้ง (ทำขนม)",
+    "topics": ["food_drink"],
+    "countability": "uncountable",
+    "examples": [{ "en": "There is some flour in the cupboard.", "th": "มีแป้งอยู่ในตู้" }, { "en": "Is there any flour?", "th": "มีแป้งไหม" }],
+    "collocations": ["a kilo of flour"]
+  },
+  {
+    "id": "v-oil",
+    "word": "oil",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ɔɪl/", "uk": "/ɔɪl/" },
+    "th": "น้ำมัน (ทำอาหาร)",
+    "topics": ["food_drink"],
+    "countability": "uncountable",
+    "examples": [{ "en": "There is some oil in the cupboard.", "th": "มีน้ำมันอยู่ในตู้" }, { "en": "I cook with oil.", "th": "ฉันทำอาหารด้วยน้ำมัน" }],
+    "collocations": ["cooking oil"]
+  },
+  {
+    "id": "v-onion",
+    "word": "onion",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈʌnjən/", "uk": "/ˈʌnjən/" },
+    "th": "หอมหัวใหญ่",
+    "topics": ["food_drink"],
+    "examples": [{ "en": "There are two onions.", "th": "มีหอมหัวใหญ่สองหัว" }, { "en": "The onion is big.", "th": "หอมหัวใหญ่ลูกนี้ใหญ่" }],
+    "collocations": ["a big onion"],
+    "forms": { "plural": "onions" }
+  },
+  {
+    "id": "v-garlic",
+    "word": "garlic",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈɡɑːrlɪk/", "uk": "/ˈɡɑːlɪk/" },
+    "th": "กระเทียม",
+    "topics": ["food_drink"],
+    "countability": "uncountable",
+    "examples": [{ "en": "There is some garlic in the kitchen.", "th": "มีกระเทียมอยู่ในครัว" }, { "en": "I like garlic.", "th": "ฉันชอบกระเทียม" }],
+    "collocations": ["some garlic"]
+  },
+  {
+    "id": "v-recipe",
+    "word": "recipe",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈresəpi/", "uk": "/ˈresəpi/" },
+    "th": "สูตรอาหาร",
+    "topics": ["food_drink"],
+    "examples": [{ "en": "The recipe is easy.", "th": "สูตรอาหารง่าย" }, { "en": "Rose has a new recipe.", "th": "โรสมีสูตรอาหารใหม่" }],
+    "collocations": ["a new recipe"],
+    "forms": { "plural": "recipes" }
+  },
+  {
+    "id": "v-cupboard",
+    "word": "cupboard",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈkʌbərd/", "uk": "/ˈkʌbəd/" },
+    "th": "ตู้เก็บของ",
+    "topics": ["home"],
+    "examples": [{ "en": "The flour is in the cupboard.", "th": "แป้งอยู่ในตู้" }, { "en": "The cupboard is full.", "th": "ตู้เต็ม" }],
+    "collocations": ["open the cupboard"],
+    "forms": { "plural": "cupboards" }
+  },
+  {
+    "id": "v-lot",
+    "word": "lot",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/lɑːt/", "uk": "/lɒt/" },
+    "th": "จำนวนมาก (a lot of)",
+    "topics": ["function_words"],
+    "examples": [{ "en": "There are a lot of eggs.", "th": "มีไข่เยอะ" }, { "en": "I have a lot of homework.", "th": "ฉันมีการบ้านเยอะ" }],
+    "collocations": ["a lot of"],
+    "forms": { "plural": "lots" }
+  },
+  {
+    "id": "v-kilo",
+    "word": "kilo",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈkiːloʊ/", "uk": "/ˈkiːləʊ/" },
+    "th": "กิโลกรัม",
+    "topics": ["numbers_money"],
+    "examples": [{ "en": "A kilo of rice is forty baht.", "th": "ข้าวหนึ่งกิโลสี่สิบบาท" }, { "en": "I want two kilos of rice.", "th": "ฉันอยากได้ข้าวสองกิโล" }],
+    "collocations": ["a kilo of rice"],
+    "forms": { "plural": "kilos" }
+  },
+  {
+    "id": "v-stall",
+    "word": "stall",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/stɔːl/", "uk": "/stɔːl/" },
+    "th": "แผงขายของ",
+    "topics": ["shopping"],
+    "examples": [{ "en": "The stall is at the market.", "th": "แผงขายของอยู่ที่ตลาด" }, { "en": "There are a lot of eggs on the stall.", "th": "มีไข่เยอะบนแผง" }],
+    "collocations": ["a market stall"],
+    "forms": { "plural": "stalls" }
+  },
+  {
+    "id": "v-bunch",
+    "word": "bunch",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/bʌntʃ/", "uk": "/bʌntʃ/" },
+    "th": "พวง, ช่อ",
+    "topics": ["shopping"],
+    "examples": [{ "en": "I want a bunch of bananas.", "th": "ฉันอยากได้กล้วยหนึ่งหวี" }, { "en": "The bunch of flowers is red.", "th": "ช่อดอกไม้สีแดง" }],
+    "collocations": ["a bunch of bananas"],
+    "forms": { "plural": "bunches" }
+  },
+  {
+    "id": "v-coin",
+    "word": "coin",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/kɔɪn/", "uk": "/kɔɪn/" },
+    "th": "เหรียญ",
+    "topics": ["numbers_money"],
+    "examples": [{ "en": "I have two coins.", "th": "ฉันมีเหรียญสองเหรียญ" }, { "en": "There are a lot of coins in the bag.", "th": "มีเหรียญเยอะในกระเป๋า" }],
+    "collocations": ["a ten-baht coin"],
+    "forms": { "plural": "coins" }
+  },
+  {
+    "id": "v-news",
+    "word": "news",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/nuːz/", "uk": "/njuːz/" },
+    "th": "ข่าว",
+    "topics": ["communication"],
+    "countability": "uncountable",
+    "examples": [{ "en": "The news is good.", "th": "ข่าวดี" }, { "en": "There is a lot of news today.", "th": "วันนี้มีข่าวเยอะ" }],
+    "collocations": ["good news"]
+  },
+  {
+    "id": "v-information",
+    "word": "information",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˌɪnfərˈmeɪʃn/", "uk": "/ˌɪnfəˈmeɪʃn/" },
+    "th": "ข้อมูล",
+    "topics": ["communication"],
+    "countability": "uncountable",
+    "examples": [{ "en": "There is a lot of information on the internet.", "th": "มีข้อมูลเยอะบนอินเทอร์เน็ต" }, { "en": "I need some information.", "th": "ฉันต้องการข้อมูลบางอย่าง" }],
+    "collocations": ["some information"]
+  },
+  {
+    "id": "v-packet",
+    "word": "packet",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈpækɪt/", "uk": "/ˈpækɪt/" },
+    "th": "ซอง, ห่อ",
+    "topics": ["shopping"],
+    "examples": [{ "en": "I want a packet of noodles.", "th": "ฉันอยากได้บะหมี่หนึ่งซอง" }, { "en": "The packet is small.", "th": "ซองนี้เล็ก" }],
+    "collocations": ["a packet of noodles"],
+    "forms": { "plural": "packets" }
+  },
+  {
+    "id": "v-tin",
+    "word": "tin",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/tɪn/", "uk": "/tɪn/" },
+    "th": "กระป๋อง",
+    "topics": ["shopping"],
+    "examples": [{ "en": "There is a tin of soup in the cupboard.", "th": "มีซุปกระป๋องในตู้" }, { "en": "The tin is full.", "th": "กระป๋องเต็ม" }],
+    "collocations": ["a tin of soup"],
+    "forms": { "plural": "tins" }
+  },
+  {
+    "id": "v-jar",
+    "word": "jar",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/dʒɑːr/", "uk": "/dʒɑː/" },
+    "th": "ขวดโหลปากกว้าง",
+    "topics": ["shopping"],
+    "examples": [{ "en": "There is a jar of coffee in the cupboard.", "th": "มีกาแฟโหลหนึ่งอยู่ในตู้" }, { "en": "The jar is empty.", "th": "โหลว่าง" }],
+    "collocations": ["a jar of coffee"],
+    "forms": { "plural": "jars" }
+  },
+  {
+    "id": "v-slice",
+    "word": "slice",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/slaɪs/", "uk": "/slaɪs/" },
+    "th": "ชิ้นแบน, แผ่น",
+    "topics": ["food_drink"],
+    "examples": [{ "en": "I want a slice of pizza.", "th": "ฉันอยากได้พิซซ่าหนึ่งชิ้น" }, { "en": "A slice of bread is on the plate.", "th": "ขนมปังหนึ่งแผ่นอยู่บนจาน" }],
+    "collocations": ["a slice of pizza"],
+    "forms": { "plural": "slices" }
+  },
+  {
+    "id": "v-piece",
+    "word": "piece",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/piːs/", "uk": "/piːs/" },
+    "th": "ชิ้น",
+    "topics": ["food_drink"],
+    "examples": [{ "en": "Leo wants a piece of cake.", "th": "ลีโออยากได้เค้กหนึ่งชิ้น" }, { "en": "A piece of bread is on the plate.", "th": "ขนมปังชิ้นหนึ่งอยู่บนจาน" }],
+    "collocations": ["a piece of cake"],
+    "forms": { "plural": "pieces" }
+  },
+  {
+    "id": "v-pot",
+    "word": "pot",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/pɑːt/", "uk": "/pɒt/" },
+    "th": "กา, หม้อ",
+    "topics": ["food_drink"],
+    "examples": [{ "en": "Rose has a pot of tea.", "th": "โรสมีชาหนึ่งกา" }, { "en": "The pot is hot.", "th": "การ้อน" }],
+    "collocations": ["a pot of tea"],
+    "forms": { "plural": "pots" }
+  },
+  {
+    "id": "v-bakery",
+    "word": "bakery",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈbeɪkəri/", "uk": "/ˈbeɪkəri/" },
+    "th": "ร้านขนมปัง",
+    "topics": ["places_city"],
+    "examples": [{ "en": "There is a bakery on the corner.", "th": "มีร้านขนมปังตรงหัวมุม" }, { "en": "The bakery is open.", "th": "ร้านขนมปังเปิดอยู่" }],
+    "collocations": ["a small bakery"],
+    "forms": { "plural": "bakeries" }
+  },
+  {
+    "id": "v-pharmacy",
+    "word": "pharmacy",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈfɑːrməsi/", "uk": "/ˈfɑːməsi/" },
+    "th": "ร้านขายยา",
+    "topics": ["places_city"],
+    "examples": [{ "en": "There is a pharmacy near the park.", "th": "มีร้านขายยาใกล้สวนสาธารณะ" }, { "en": "The pharmacy is closed.", "th": "ร้านขายยาปิด" }],
+    "collocations": ["a pharmacy near the park"],
+    "forms": { "plural": "pharmacies" }
+  },
+  {
+    "id": "v-temple",
+    "word": "temple",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈtempl/", "uk": "/ˈtempl/" },
+    "th": "วัด",
+    "topics": ["places_city"],
+    "examples": [{ "en": "There is a temple near the school.", "th": "มีวัดใกล้โรงเรียน" }, { "en": "The temple is old.", "th": "วัดนี้เก่า" }],
+    "collocations": ["an old temple"],
+    "forms": { "plural": "temples" }
+  },
+  {
+    "id": "v-playground",
+    "word": "playground",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈpleɪɡraʊnd/", "uk": "/ˈpleɪɡraʊnd/" },
+    "th": "สนามเด็กเล่น",
+    "topics": ["places_city"],
+    "examples": [{ "en": "There is a playground in the park.", "th": "มีสนามเด็กเล่นในสวนสาธารณะ" }, { "en": "Leo is in the playground.", "th": "ลีโออยู่ที่สนามเด็กเล่น" }],
+    "collocations": ["a school playground"],
+    "forms": { "plural": "playgrounds" }
+  },
+  {
+    "id": "v-square",
+    "word": "square",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/skwer/", "uk": "/skweə/" },
+    "th": "จัตุรัส, ลานกว้าง",
+    "topics": ["places_city"],
+    "examples": [{ "en": "There is a big square in the city.", "th": "มีลานกว้างใหญ่ในเมือง" }, { "en": "The square is quiet.", "th": "ลานกว้างเงียบ" }],
+    "collocations": ["a city square"],
+    "forms": { "plural": "squares" }
+  },
+  {
+    "id": "v-corner",
+    "word": "corner",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈkɔːrnər/", "uk": "/ˈkɔːnə/" },
+    "th": "มุม (ถนน)",
+    "topics": ["places_city"],
+    "examples": [{ "en": "The bakery is on the corner.", "th": "ร้านขนมปังอยู่ตรงหัวมุม" }, { "en": "There is a bench on the corner.", "th": "มีม้านั่งอยู่ตรงหัวมุม" }],
+    "collocations": ["on the corner"],
+    "forms": { "plural": "corners" }
+  },
+  {
+    "id": "v-bench",
+    "word": "bench",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/bentʃ/", "uk": "/bentʃ/" },
+    "th": "ม้านั่งยาว",
+    "topics": ["places_city"],
+    "examples": [{ "en": "There are two benches in the park.", "th": "มีม้านั่งยาวสองตัวในสวนสาธารณะ" }, { "en": "The bench is wet.", "th": "ม้านั่งเปียก" }],
+    "collocations": ["sit on a bench"],
+    "forms": { "plural": "benches" }
+  },
+  {
+    "id": "v-fountain",
+    "word": "fountain",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈfaʊntn/", "uk": "/ˈfaʊntn/" },
+    "th": "น้ำพุ",
+    "topics": ["places_city"],
+    "examples": [{ "en": "There is a fountain in the square.", "th": "มีน้ำพุในลานกว้าง" }, { "en": "The fountain is beautiful.", "th": "น้ำพุสวย" }],
+    "collocations": ["a big fountain"],
+    "forms": { "plural": "fountains" }
+  },
+  {
+    "id": "v-statue",
+    "word": "statue",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈstætʃuː/", "uk": "/ˈstætʃuː/" },
+    "th": "รูปปั้น",
+    "topics": ["places_city"],
+    "examples": [{ "en": "There is a statue near the temple.", "th": "มีรูปปั้นใกล้วัด" }, { "en": "The statue is old.", "th": "รูปปั้นเก่า" }],
+    "collocations": ["an old statue"],
+    "forms": { "plural": "statues" }
+  },
+  {
+    "id": "v-tower",
+    "word": "tower",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈtaʊər/", "uk": "/ˈtaʊə/" },
+    "th": "หอคอย",
+    "topics": ["places_city"],
+    "examples": [{ "en": "The tower is very tall.", "th": "หอคอยสูงมาก" }, { "en": "There is a tower in the city.", "th": "มีหอคอยในเมือง" }],
+    "collocations": ["a tall tower"],
+    "forms": { "plural": "towers" }
+  },
+  {
+    "id": "v-mall",
+    "word": "mall",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/mɔːl/", "uk": "/mɔːl/" },
+    "th": "ห้างสรรพสินค้า",
+    "topics": ["shopping"],
+    "examples": [{ "en": "There is a big mall in the city.", "th": "มีห้างสรรพสินค้าใหญ่ในเมือง" }, { "en": "The mall is crowded.", "th": "ห้างสรรพสินค้าคนแน่น" }],
+    "collocations": ["a shopping mall"],
+    "forms": { "plural": "malls" }
+  },
+  {
+    "id": "v-any",
+    "word": "any",
+    "pos": "determiner",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈeni/", "uk": "/ˈeni/" },
+    "th": "ใด ๆ, เลย (ใช้ในประโยคปฏิเสธและคำถาม)",
+    "topics": ["function_words"],
+    "examples": [{ "en": "There isn't any milk.", "th": "ไม่มีนมเลย" }, { "en": "Is there any flour?", "th": "มีแป้งไหม" }],
+    "collocations": ["not any"]
+  },
+  {
+    "id": "v-carton",
+    "word": "carton",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈkɑːrtn/", "uk": "/ˈkɑːtn/" },
+    "th": "กล่องนม, กล่องน้ำผลไม้",
+    "topics": ["shopping"],
+    "examples": [{ "en": "I buy a carton of milk.", "th": "ฉันซื้อนมหนึ่งกล่อง" }, { "en": "The carton is on the table.", "th": "กล่องนมอยู่บนโต๊ะ" }],
+    "collocations": ["a carton of milk"],
+    "forms": { "plural": "cartons" }
+  },
+  {
+    "id": "v-loaf",
+    "word": "loaf",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/loʊf/", "uk": "/ləʊf/" },
+    "th": "ก้อนขนมปัง",
+    "topics": ["food_drink"],
+    "examples": [{ "en": "I want a loaf of bread.", "th": "ฉันอยากได้ขนมปังหนึ่งก้อน" }, { "en": "The loaf is thirty baht.", "th": "ขนมปังก้อนนี้สามสิบบาท" }],
+    "collocations": ["a loaf of bread"],
+    "forms": { "plural": "loaves" }
+  },
+  {
+    "id": "v-bar",
+    "word": "bar",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/bɑːr/", "uk": "/bɑː/" },
+    "th": "แท่ง (ช็อกโกแลต, สบู่)",
+    "topics": ["food_drink"],
+    "examples": [{ "en": "I want a bar of chocolate.", "th": "ฉันอยากได้ช็อกโกแลตหนึ่งแท่ง" }, { "en": "The bar of chocolate is sweet.", "th": "ช็อกโกแลตแท่งนี้หวาน" }],
+    "collocations": ["a bar of chocolate"],
+    "forms": { "plural": "bars" }
   }
 ]

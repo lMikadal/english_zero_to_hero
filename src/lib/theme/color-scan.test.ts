@@ -24,6 +24,14 @@ describe("colour guard self-test: raw colours are caught", () => {
     ['<div style={{ backgroundColor: "tomato" }} />', 'backgroundColor: "tomato"'],
     ['<path fill="red" />', 'fill="red"'],
     ['<path stroke="#333" />', "#333"],
+    ['"fill-slate-700"', "fill-slate-700"],
+    ['"to-red-500"', "to-red-500"],
+    ['"from-white"', "from-white"],
+    ['"via-emerald-300/50"', "via-emerald-300"],
+    ['"to-[#abc]"', "to-[#abc]"],
+    ['const C = "from-red-500/20";', "from-red-500"],
+    ['const C = "fill-slate-700/[0.4]";', "fill-slate-700"],
+    ['const C = "to-white/50";', "to-white"],
   ])("flags %s", (line, hit) => {
     const found = scan(line);
     expect(found.length).toBeGreaterThan(0);
@@ -42,7 +50,9 @@ describe("colour guard self-test: invented or mistyped tokens are caught", () =>
     ['"outline-focus"', "outline-focus"],
     ['"bg-fg/50 text-mutedd/70"', "text-mutedd"],
     ['"!bg-nope"', "bg-nope"],
-    ['"fill-brand"', "fill-brand"],
+    ['className="fill-brand"', "fill-brand"],
+    ['className="from-accent to-nope"', "to-nope"],
+    ['cn("stroke-brand", x)', "stroke-brand"],
     ['"shadow-card-glow"', "shadow-card-glow"],
   ])("flags %s", (line, hit) => {
     expect(scan(line).some((f) => f.includes(hit))).toBe(true);
@@ -68,6 +78,13 @@ describe("colour guard self-test: real tokens and non-colour utilities are allow
     "const href = `/day/${n}#section`",
     "style={{ width: `${pct}%` }}",
     "&#169;",
+    // rule ids and file names that start like a Tailwind prefix are not classes (no class context, no palette colour)
+    '{ rule: "fill-blank-hint", file }',
+    'export const RULE = "to-infinitive";',
+    '// Rule "fill-blank-hint" (WARNING): a fill_blank takes ONE answer',
+    'import { checkFillBlankHint } from "./fill-blank-hint";',
+    'describe("to-infinitive (error): to + a base verb", () => {',
+    'className="fill-current to-bg from-accent via-surface"',
   ])("allows %s", (line) => {
     expect(scan(line)).toEqual([]);
   });
