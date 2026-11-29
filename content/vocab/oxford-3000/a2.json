@@ -2151,7 +2151,7 @@
     "ipa": { "us": "/rɪˈfjuːz/", "uk": "/rɪˈfjuːz/" },
     "th": "ปฏิเสธ",
     "topics": ["communication"],
-    "examples": [{ "en": "Leo refused to eat vegetables.", "th": "ลีโอไม่ยอมกินผัก" }, { "en": "The boy refuses to sleep.", "th": "เด็กชายไม่ยอมนอน" }],
+    "examples": [{ "en": "Leo refused to eat carrots.", "th": "ลีโอไม่ยอมกินแครอท" }, { "en": "The boy refuses to sleep.", "th": "เด็กชายไม่ยอมนอน" }],
     "collocations": ["refuse to"],
     "forms": { "pattern": "to" }
   },
@@ -2173,7 +2173,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/bɪˈɡɪn/", "uk": "/bɪˈɡɪn/" },
-    "th": "เริ่ม",
+    "th": "เริ่มต้น",
     "topics": ["time_dates"],
     "examples": [{ "en": "The film begins at eight.", "th": "หนังเริ่มตอนแปดโมง" }, { "en": "Leo began to read.", "th": "ลีโอเริ่มอ่าน" }],
     "collocations": ["begin at eight"],
