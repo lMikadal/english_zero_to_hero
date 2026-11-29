@@ -111,6 +111,13 @@ describe("gradeExercise on real days 1-7 content", () => {
     it("wrong for anything else, another form of the word included", () => {
       for (const t of ["colur", "colours", "kolor"]) expect(gradeExercise(spell, text(t), words), t).toEqual({ correct: false, score: 0 });
     });
+    it("spelling only: a digit is wrong for a number word, a contraction is wrong for its words", () => {
+      const eleven = { ...spell, vocabId: "v-eleven" } as const;
+      const numbers = (id: string) => (id === "v-eleven" ? { spellings: ["eleven"] } : undefined);
+      expect(gradeExercise(eleven, text("11"), numbers)).toEqual({ correct: false, score: 0 });
+      expect(gradeExercise(eleven, text("Eleven "), numbers)).toEqual({ correct: true, score: 1 });
+      expect(gradeExercise(eleven, text("eleven's"), numbers)).toEqual({ correct: false, score: 0 });
+    });
     it("an answer of another kind is a mismatch", () => {
       expect(gradeExercise(spell, { kind: "choice", selected: 0 }, words)).toEqual({ error: "kind_mismatch" });
     });

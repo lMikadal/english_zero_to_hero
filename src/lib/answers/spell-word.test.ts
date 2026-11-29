@@ -64,6 +64,47 @@ describe("spellDiff (where the typed word differs from the right spelling)", () 
   });
 });
 
+describe("spelling-only comparison: nothing but case, spaces, end punctuation and the UK/US pair is folded", () => {
+  const eleven = acceptedSpellings({ word: "eleven" });
+  it("a digit is never the spelling of a number word (the full answer folding would say 11 = eleven)", () => {
+    for (const [typed, word] of [["11", "eleven"], ["10", "ten"], ["7", "seven"], ["100", "hundred"], ["1", "one"], ["100", "one hundred"], ["2nd", "second"]] as const) {
+      expect(isSpelledRight(typed, acceptedSpellings({ word })), `${typed} for ${word}`).toBe(false);
+    }
+  });
+  it("the word itself is still right with a capital, outer spaces or a full stop", () => {
+    for (const typed of ["eleven", "Eleven ", " ELEVEN", "eleven."]) expect(isSpelledRight(typed, eleven), typed).toBe(true);
+  });
+  it("a contraction is never the spelling of its words, nor the words of the contraction", () => {
+    expect(isSpelledRight("it's", acceptedSpellings({ word: "it is" }))).toBe(false);
+    expect(isSpelledRight("its", acceptedSpellings({ word: "it's" }))).toBe(false);
+    expect(isSpelledRight("cannot", acceptedSpellings({ word: "can't" }))).toBe(false);
+    expect(isSpelledRight("let us", acceptedSpellings({ word: "let's" }))).toBe(false);
+    expect(isSpelledRight("friend's", acceptedSpellings({ word: "friend" }))).toBe(false);
+    expect(isSpelledRight("friend is", acceptedSpellings({ word: "friend's" }))).toBe(false);
+  });
+  it("no article or number equivalents: \"a hundred\" is not \"one hundred\"", () => {
+    expect(isSpelledRight("a hundred", acceptedSpellings({ word: "one hundred" }))).toBe(false);
+    expect(isSpelledRight("one hundred", acceptedSpellings({ word: "one hundred" }))).toBe(true);
+  });
+  it("the UK/US pair and inner spaces are still folded", () => {
+    expect(isSpelledRight("favorite", acceptedSpellings({ word: "favourite" }))).toBe(true);
+    expect(isSpelledRight("ice  cream", acceptedSpellings({ word: "ice cream" }))).toBe(true);
+    expect(isSpelledRight("Colour", ["color"])).toBe(true); // a list with one side only still accepts the other
+  });
+});
+
+describe("acceptedSpellings takes nothing from the entry that is not a spelling", () => {
+  it("only usSpelling / ukSpelling are read from `forms`, and only when they are letters: a digit string, a marker or another form never becomes a spelling", () => {
+    expect(acceptedSpellings({ word: "eleven", forms: { usSpelling: "11", ukSpelling: "no.", digits: "11", gradable: "no", plural: "elevens" } })).toEqual(["eleven"]);
+    expect(acceptedSpellings({ word: "grey", forms: { usSpelling: "gray" } })).toEqual(["grey", "gray"]);
+    expect(acceptedSpellings({ word: "ice cream", forms: { usSpelling: "ice-cream" } })).toEqual(["ice cream"]);
+  });
+  it("a headword that is itself a digit string gives no spelling at all (nothing to spell)", () => {
+    expect(acceptedSpellings({ word: "11" })).toEqual([]);
+    expect(isSpelledRight("11", acceptedSpellings({ word: "11" }))).toBe(false);
+  });
+});
+
 describe("no spellings at all (the entry is missing)", () => {
   it("nothing is right", () => {
     expect(isSpelledRight("friend", [])).toBe(false);

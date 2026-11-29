@@ -15,10 +15,13 @@ const { sql, db } = connectTestDb();
 let userId: string;
 
 const SPELL: Exercise = { id: "d001-vocab-09", type: "spell_word", instruction: { th: "ฟังแล้วสะกดคำ" }, vocabId: "v-colour" };
+const ELEVEN: Exercise = { id: "d001-vocab-07", type: "spell_word", instruction: { th: "ฟังแล้วสะกดคำ" }, vocabId: "v-eleven" };
+const FAVOURITE: Exercise = { id: "d001-vocab-06", type: "spell_word", instruction: { th: "ฟังแล้วสะกดคำ" }, vocabId: "v-favourite" };
+const ICE_CREAM: Exercise = { id: "d001-vocab-05", type: "spell_word", instruction: { th: "ฟังแล้วสะกดคำ" }, vocabId: "v-ice-cream" };
 const GHOST: Exercise = { id: "d001-vocab-08", type: "spell_word", instruction: { th: "ฟังแล้วสะกดคำ" }, vocabId: "v-ghost-word" };
 const day1 = (): Lesson => {
   const base = getLesson(1)!;
-  return { ...base, sections: [...base.sections, { skill: "listening", title: { en: "Spelling", th: "สะกดคำ" }, exercises: [SPELL, GHOST] }] };
+  return { ...base, sections: [...base.sections, { skill: "listening", title: { en: "Spelling", th: "สะกดคำ" }, exercises: [SPELL, GHOST, ELEVEN, FAVOURITE, ICE_CREAM] }] };
 };
 const content: AttemptsContent = { getLesson: (d) => (d === 1 ? day1() : getLesson(d)), getCheckpoint: (d) => getCheckpoint(d), getTaughtWords: (d) => getTaughtWords(d), getVocab: (id) => getVocabEntry(id) };
 const text = (t: string): AttemptAnswer => ({ kind: "text", text: t });
@@ -73,6 +76,27 @@ describe("POST /api/attempts: spell_word", () => {
   it("the default content (no seam) also reaches the bank: an unknown exercise id is unknown, not a crash", async () => {
     const r = await handlePostAttempts({ attempts: [attemptItem("d001-vocab-77", text("x"))] }, { db, userId, now: NOW });
     expect(r.body).toMatchObject({ results: [{ status: "rejected", reason: "unknown_exercise" }] });
+  });
+
+  it("a digit is stored WRONG for a number word (spelling-only comparison), the word itself right", async () => {
+    const r = await post(attemptItem(ELEVEN.id, text("11")), attemptItem(ELEVEN.id, text("Eleven "), { attemptNo: 2, createdAt: NOW.toISOString() }));
+    expect(r.body).toMatchObject({ results: [{ status: "created", correct: false, score: 0 }, { status: "created", correct: true, score: 1 }] });
+  });
+
+  it("server and device agree on the spelling-only cases too: digits, contraction-like answers, UK/US, inner spaces", async () => {
+    const cases: [Exercise, string, boolean][] = [
+      [ELEVEN, "11", false], [ELEVEN, "Eleven ", true], [ELEVEN, "eleven's", false], [ELEVEN, "1 1", false], [ELEVEN, "eleven.", true],
+      [FAVOURITE, "favorite", true], [FAVOURITE, "favourite", true], [FAVOURITE, "favorit", false],
+      [ICE_CREAM, "ice  cream", true], [ICE_CREAM, "icecream", false], [ICE_CREAM, "ice-cream", false],
+      [SPELL, "it's", false], [SPELL, "100", false],
+    ];
+    const lookup = getVocabLookup(["v-eleven", "v-favourite", "v-ice-cream", "v-colour"]);
+    expect(Object.keys(lookup).sort()).toEqual(["v-colour", "v-eleven", "v-favourite", "v-ice-cream"]); // the bank has all four
+    const r = await post(...cases.map(([ex, t]) => attemptItem(ex.id, text(t), { createdAt: NOW.toISOString() })));
+    const server = (r.body as { results: { status: string; correct?: boolean }[] }).results.map((x) => (x.status === "created" ? x.correct : x.status));
+    const device = cases.map(([ex, t]) => { const g = gradeExercise(ex, text(t), (id) => lookup[id]); return "error" in g ? g.error : g.correct; });
+    expect(server).toEqual(device);
+    expect(server).toEqual(cases.map(([, , want]) => want));
   });
 
   it("server and device agree on every answer: the device grades with the page's lookup, the server with the bank", async () => {
