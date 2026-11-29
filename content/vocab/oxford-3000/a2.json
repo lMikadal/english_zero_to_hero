@@ -1392,7 +1392,7 @@
     "ipa": { "us": "/ˈpoʊət/", "uk": "/ˈpəʊɪt/" },
     "th": "กวี",
     "topics": ["communication"],
-    "examples": [{ "en": "The poet writes about the sea.", "th": "กวีเขียนเรื่องทะเล" }, { "en": "A poet writes poems.", "th": "กวีเขียนบทกวี" }],
+    "examples": [{ "en": "The poet loves the sea.", "th": "กวีรักทะเล" }, { "en": "A poet writes poems.", "th": "กวีเขียนบทกวี" }],
     "collocations": ["a famous poet"],
     "forms": { "plural": "poets" }
   },
@@ -1404,7 +1404,7 @@
     "ipa": { "us": "/ˈpeɪntər/", "uk": "/ˈpeɪntə/" },
     "th": "จิตรกร",
     "topics": ["work_study"],
-    "examples": [{ "en": "Mali is a painter.", "th": "มาลีเป็นจิตรกร" }, { "en": "The painter has a small studio.", "th": "จิตรกรมีสตูดิโอเล็ก ๆ" }],
+    "examples": [{ "en": "Mali is a painter.", "th": "มาลีเป็นจิตรกร" }, { "en": "The painter has a small room.", "th": "จิตรกรมีห้องเล็ก ๆ" }],
     "collocations": ["a painter"],
     "forms": { "plural": "painters" }
   },
@@ -1438,7 +1438,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/əˈwɔːrd/", "uk": "/əˈwɔːd/" },
-    "th": "รางวัล (เกียรติยศ)",
+    "th": "รางวัลเกียรติยศ",
     "topics": ["work_study"],
     "examples": [{ "en": "The author won an award.", "th": "ผู้เขียนได้รับรางวัล" }, { "en": "It is a big award.", "th": "เป็นรางวัลใหญ่" }],
     "collocations": ["win an award"],
