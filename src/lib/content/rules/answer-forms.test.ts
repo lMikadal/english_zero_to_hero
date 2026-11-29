@@ -159,6 +159,11 @@ describe("answer-forms: Name + participle converges (no ping-pong, never prints 
     expect(out[0].message).not.toMatch(WRONG);
     expect(check(translate(["Ann has come home", "Ann's come home"]))).toEqual([]);
   });
+  it("a name before a perfect-only participle is folded by grading: Leo has won / Nan has flown need no 's accept, Ann has visited still does", () => {
+    expect(check(translate(["Leo has won a prize"]))).toEqual([]);
+    expect(check(translate(["Nan has flown to Chiang Mai"]))).toEqual([]);
+    expect(check(translate(["Ann has visited Mali"]))).toHaveLength(1);
+  });
   it("no message of any firing in a table contains '<name or pronoun> is <participle>'", () => {
     const sentences = ["Tom's come home", "Sam's finished", "He's tired", "It's gone", "She has finished", "Ann has eaten", "He's never been here", "She's just arrived", "What's he done", "He's used my pen"];
     for (const s of sentences) for (const p of check(translate([s]))) expect(p.message, s).not.toMatch(WRONG);

@@ -124,7 +124,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/spend/", "uk": "/spend/" },
-    "th": "ใช้ (เงิน, เวลา)",
+    "th": "จ่ายเงิน, ใช้เวลา",
     "topics": ["shopping"],
     "examples": [{ "en": "I spend a lot of money.", "th": "ฉันใช้เงินเยอะ" }, { "en": "Nan spends the weekend in Chiang Mai.", "th": "แนนใช้เวลาสุดสัปดาห์ที่เชียงใหม่" }],
     "collocations": ["spend money"],
@@ -183,7 +183,7 @@
     "ipa": { "us": "/praɪz/", "uk": "/praɪz/" },
     "th": "รางวัล",
     "topics": ["hobbies_sport"],
-    "examples": [{ "en": "Leo won a prize.", "th": "ลีโอได้รางวัล" }, { "en": "The first prize is a bike.", "th": "รางวัลที่หนึ่งคือจักรยาน" }],
+    "examples": [{ "en": "Leo won a prize.", "th": "ลีโอได้รางวัล" }, { "en": "The prize is a bike.", "th": "รางวัลคือจักรยาน" }],
     "collocations": ["win a prize"],
     "forms": { "plural": "prizes" }
   },

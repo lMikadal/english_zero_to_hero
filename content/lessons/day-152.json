@@ -143,16 +143,6 @@
               "be",
               "was / were",
               "been"
-            ],
-            [
-              "win",
-              "won",
-              "won"
-            ],
-            [
-              "buy",
-              "bought",
-              "bought"
             ]
           ]
         },
@@ -162,7 +152,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าใครเคยบินไปเชียงใหม่"
           },
-          "audioText": "Leo: Mali has seen a waterfall and a cave near her house. She has explored the cave with me. Nan has flown to Chiang Mai, and she has eaten local food there. Nan has brought a gift to Mali. We have discovered a small path near the waterfall.",
+          "audioText": "Leo: Mali has seen a waterfall and a cave near her house. She has explored the cave with me. Nan has flown to Chiang Mai, and she has eaten local food there. Nan has brought a gift to Mali. We have discovered a small path near the waterfall. We have sailed to the island by boat.",
           "question": {
             "en": "Who has flown to Chiang Mai?",
             "th": "ใครเคยบินไปเชียงใหม่"
@@ -231,7 +221,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "Nan has flown to Chiang Mai. Leo has won a prize and he has brought it to school."
+          "audioText": "I have seen a waterfall. We have discovered a small path near the cave."
         }
       ]
     },
@@ -288,7 +278,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo has had a great year. His team has won three matches and he has won a prize. Nan has flown to Chiang Mai and she has brought a gift to Mali. Mali has explored the cave with Leo, and they have discovered a small path near the waterfall. Leo has seen a lot of beautiful things. He has spent a lot of time with Mali. They have eaten noodles together.",
+          "text": "Leo has had a great year. His team has won three matches and he has won a prize. Nan has flown to Chiang Mai and she has brought a gift to Mali. Mali has explored the cave with Leo, and they have discovered a small path near the waterfall. Leo has seen a lot of birds. The family has sailed to the island too. He has spent a lot of time with Mali. They have eaten noodles together.",
           "questions": [
             {
               "question": {
@@ -344,13 +334,13 @@
             "th": "เรียงคำให้เป็นประโยค"
           },
           "words": [
-            "Leo",
-            "has",
+            "I",
+            "have",
             "won",
             "a",
             "prize"
           ],
-          "answer": "Leo has won a prize",
+          "answer": "I have won a prize",
           "statementOnly": true
         },
         {
