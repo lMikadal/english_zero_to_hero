@@ -366,3 +366,9 @@ Rules added: `arrange-question`, `sound-words`, `phoneme-tags`, `cast-consistenc
 - The phase review (148-149) uses a form of each of the 25 detectable structures of phase 2 (new warning `phase-review-coverage`, no missing structure); question-words, how-questions and continuous-question have no gate form and cannot be detected.
 - `suddenly-tense` (warning): suddenly + present simple; `v-proud` is gradable (prouder).
 
+## สัปดาห์ 22b–23 (วัน 151–161)
+- ผลบวกลวงเก่า: กฎใหม่ทั้งหมดรันกับ 150 บทเดิมแล้ว ไม่มีผลบวกลวงที่เหลือ (แก้ในกฎ 2 จุดระหว่างทาง: "Have" ต้นประโยคในตาราง had และ "When does ... have")
+- `extra-accept-words`: 62 คำเตือนในเนื้อหาเดิม (สัปดาห์ 1: 11, 2: 6, 9: 7, 13: 1, 18: 1, 22: 1; checkpoint 030: 4, 060: 11, 090: 20) ยังไม่แก้
+- `structure-not-yet` พบ 16 ครั้งในรอบแรก: รั่วจริง 4 (turn on ใน v-lamp / v-fan, look up ใน v-up, "Ann says that" ใน d111) แก้แล้ว, ของสัปดาห์นี้เอง 9 (There was, relative who) แก้แล้ว, ผลบวกลวง 3 (ชื่อเดือน May, It is next to) แคบลงแล้ว ตอนนี้ 0 ครั้ง
+- กฎเสียงชื่อไทย `thai-names.real.test.ts` ลดลงต่ำกว่า 0.6 เมื่อมีบทใหม่ จึงเพิ่มคำหลังชื่อ (เคย เพิ่ง ยัง บิน ...)
+
