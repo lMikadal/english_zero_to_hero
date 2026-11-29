@@ -102,6 +102,14 @@
             "th": "ฟังแล้วพิมพ์ตาม"
           },
           "audioText": "The winner has won a prize. I have had the flu."
+        },
+        {
+          "id": "d161-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-earthquake"
         }
       ]
     },

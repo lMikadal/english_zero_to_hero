@@ -19,9 +19,24 @@ const week1: Lesson[] = [1, 2, 3, 4, 5, 6, 7].map((d) => {
 });
 
 describe("registry", () => {
-  it("registers the 13 types used in week 1 and the grammar_note card", () => {
+  it("registers the 13 types used in week 1, the grammar_note card and spell_word", () => {
     expect([...REGISTERED_TYPES].sort()).toEqual([...SUPPORTED_TYPES].sort());
-    expect(REGISTERED_TYPES).toHaveLength(14);
+    expect(REGISTERED_TYPES).toHaveLength(15);
+    expect(isRegistered("spell_word")).toBe(true);
+  });
+
+  it("roleplay and use_in_sentence are still not registered (the player shows them as unsupported)", () => {
+    expect(isRegistered("roleplay")).toBe(false);
+    expect(isRegistered("use_in_sentence")).toBe(false);
+  });
+
+  it("spell_word renders from the page's vocab lookup, which carries the spellings its grading needs", () => {
+    const vocab = getVocabLookup(["v-colour"]);
+    expect(vocab["v-colour"].spellings).toEqual(["colour", "color"]);
+    const out = renderExercise({ id: "d161-vocab-01", type: "spell_word", instruction: { th: "ฟังแล้วสะกดคำ" }, vocabId: "v-colour" }, { vocab, onAnswer: () => {}, onContinue: () => {} });
+    const view = render(<AudioProvider source={createSilentAudioSource()}>{out}</AudioProvider>);
+    expect(view.container.textContent).toContain("สี");
+    view.unmount();
   });
 
   it("only registers types the contract can grade", () => {

@@ -16,9 +16,11 @@
 // answered instead. Scores are NOT asserted (they depend on that; the integration tests cover them),
 // only that the numbers of answered exercises on the result are the ones this test stored, and that every page agrees with
 // the result screen about pass / not passed and the percentage.
-import { expect, request, test, type Page } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+import { expect, request, test, type APIRequestContext, type Page } from "@playwright/test";
 import { counter, exercisesOf, expectStored, loadCheckpoint, playSitting, resultHeading, resumeNumber, watchAttempts } from "./helpers/checkpoint";
-import { SLOW, expectNoHorizontalScroll } from "./helpers/day1";
+import { SLOW, expectNoHorizontalScroll, playStep, stepLabel } from "./helpers/day1";
 
 const baseURL = process.env.BASE_URL ?? "http://localhost:3000";
 const API_TIMEOUT = 90_000;
@@ -268,4 +270,99 @@ test("after the sitting: day 31 is today's lesson, the result is kept, a second 
   await expectStoredResult("the stored result after the refused second sitting");
   await page.goto("/");
   await expect(page.getByRole("link", { name: `เริ่มบทเรียนวันที่ ${NEXT_DAY}` })).toBeVisible(SLOW);
+});
+
+// ---- spell_word (phase 3). It lives in this file because it needs a learner far into the course (day 161), and nothing may
+// run after this file. The days in between are finished through the API the app uses; every checkpoint on the way is sat
+// through the API too (one stored answer, then complete), exactly as the retake check above does.
+const SPELL_DAY = 161;
+const SPELL_ID = "d161-vocab-01";
+
+async function sitCheckpointByApi(api: APIRequestContext, afterDay: number) {
+  const reading = exercisesOf(loadCheckpoint(afterDay)).find((e) => e.type === "read_passage");
+  if (!reading) throw new Error(`checkpoint ${afterDay} has no read_passage exercise to answer through the API`);
+  const sessionId = crypto.randomUUID();
+  const attempt = {
+    id: crypto.randomUUID(), exerciseId: reading.id, sessionId, source: "checkpoint", attemptNo: 1,
+    answer: { kind: "choices", selected: (reading.questions as { answer: number }[]).map((q) => q.answer) }, createdAt: new Date().toISOString(),
+  };
+  const sent = await api.post("/api/attempts", { data: { attempts: [attempt] }, timeout: API_TIMEOUT });
+  expect(sent.status(), `POST /api/attempts for checkpoint ${afterDay}`).toBe(200);
+  const sat = await api.post("/api/checkpoints/complete", { data: { afterDay, sessionId, completedAt: new Date().toISOString() }, timeout: API_TIMEOUT });
+  expect(sat.status(), `POST /api/checkpoints/complete for checkpoint ${afterDay}`).toBe(200);
+}
+
+test("spell_word in a phase-3 lesson: a wrong spelling shows where it differs, comes back in the retry round, and is then spelled right", async ({ page, request: api }) => {
+  test.setTimeout(420_000);
+  const lesson = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content/lessons", `day-${SPELL_DAY}.json`), "utf8")) as {
+    sections: { skill: string; exercises: { id: string; type: string; instruction: { th: string }; vocabId?: string; [k: string]: unknown }[] }[];
+  };
+  const listening = lesson.sections.find((s) => s.exercises.some((e) => e.id === SPELL_ID));
+  expect(listening?.skill, `${SPELL_ID} is in the listening section of day ${SPELL_DAY}`).toBe("listening");
+  const spell = listening!.exercises.find((e) => e.id === SPELL_ID)!;
+  expect(spell.type).toBe("spell_word");
+  const vocabDir = path.join(process.cwd(), "content/vocab");
+  const words = (fs.readdirSync(vocabDir, { recursive: true }) as string[]).filter((f) => f.endsWith(".json"))
+    .flatMap((f) => JSON.parse(fs.readFileSync(path.join(vocabDir, f), "utf8")) as { id: string; word: string; th: string }[]);
+  const entry = words.find((w) => w.id === spell.vocabId);
+  expect(entry, `${spell.vocabId} is in the vocabulary bank`).toBeDefined();
+  const { word, th } = entry!;
+
+  // finish days 31..161 (the sitting above opened day 31); a checkpoint that blocks the next day is sat through the API
+  for (let day = NEXT_DAY; day <= SPELL_DAY; day++) {
+    const res = await api.post("/api/lessons/complete", { data: { day, sessionId: crypto.randomUUID(), completedAt: new Date().toISOString() }, timeout: API_TIMEOUT });
+    expect(res.status(), `POST /api/lessons/complete day ${day}`).toBe(200);
+    const pending = ((await res.json()) as { pendingCheckpoint: number | null }).pendingCheckpoint;
+    if (pending !== null) await sitCheckpointByApi(api, pending);
+  }
+
+  // replay of the listening section of day 161: the other sound exercises are played (or skipped without a voice) on the way
+  await page.goto(`/day/${SPELL_DAY}?skill=listening`);
+  await expect(page.getByText("เล่นซ้ำ · ฟัง", { exact: true })).toBeVisible(SLOW);
+  for (const ex of listening!.exercises) {
+    if (ex.id === SPELL_ID) break;
+    await expect(page.getByRole("heading", { level: 3 }).first(), `${ex.id}: instruction`).toHaveText(ex.instruction.th, SLOW);
+    const before = await stepLabel(page).innerText();
+    await playStep(page, ex);
+    await expect.poll(async () => (await stepLabel(page).innerText()) !== before, SLOW).toBe(true);
+  }
+
+  // the spell_word step: never skipped. With a voice the play buttons, without one the hint (first letter + length).
+  const box = page.getByRole("textbox", { name: "พิมพ์คำที่ได้ยิน" });
+  const status = page.locator("#step-feedback");
+  const hint = page.getByTestId("spelling-hint");
+  await expect(page.getByRole("heading", { level: 3 }).first()).toHaveText(spell.instruction.th, SLOW);
+  await expect(page.getByText(th, { exact: true })).toBeVisible();
+  await expect(hint.or(page.getByRole("button", { name: "ฟัง", exact: true }).and(page.locator(":enabled")))).toBeVisible(SLOW);
+  await expect(page.getByRole("button", { name: "ข้าม", exact: true })).toHaveCount(0);
+  if (await hint.isVisible()) await expect(hint).toContainText(`${word.replace(/ /g, "").length} ตัวอักษร`);
+  expect(await page.locator("main").innerText(), "the word is not on screen before it is spelled").not.toContain(word);
+  await expect(page.getByRole("button", { name: "ตรวจคำตอบ" })).toBeDisabled();
+
+  // wrong: one letter left out
+  const wrong = word.slice(0, 5) + word.slice(6);
+  await box.fill(wrong);
+  await page.getByRole("button", { name: "ตรวจคำตอบ" }).click();
+  await expect(status).toContainText("ยังไม่ถูก", SLOW);
+  const diff = page.getByTestId("spelling-diff");
+  await expect(diff).toContainText("คำที่ถูก");
+  await expect(diff.locator("mark")).toHaveText([word[5]]);
+  await expect(diff).toContainText("ดูตัวอักษรที่ 6");
+  await expect(box).toHaveAttribute("aria-invalid", "true");
+  await expectNoHorizontalScroll(page, "spell_word after a wrong spelling");
+  await page.getByRole("button", { name: "ถัดไป" }).click();
+
+  // the retry round brings it back, clean
+  await expect(page.getByText("ทบทวนข้อที่ตอบผิด")).toBeVisible(SLOW);
+  await expect(box).toHaveValue("");
+  await expect(diff).toHaveCount(0);
+  await box.fill(` ${word.toUpperCase()} `); // case and outer spaces do not matter
+  await page.getByRole("button", { name: "ตรวจคำตอบ" }).click();
+  await expect(status).toContainText("ถูกต้อง", SLOW);
+  await expectNoHorizontalScroll(page, "spell_word after the right spelling");
+  await page.getByRole("button", { name: "ถัดไป" }).click();
+
+  // the replay ends; the server stored both tries (the session score counts the first one: wrong)
+  await expect(page.getByRole("heading", { level: 1, name: "จบการเล่นซ้ำแล้ว" })).toBeVisible(SLOW);
+  await expect(page.getByText(/^คะแนนรอบนี้ \d+%$/)).toBeVisible(SLOW);
 });
