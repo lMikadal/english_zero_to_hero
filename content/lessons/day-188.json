@@ -1,0 +1,361 @@
+{
+  "day": 188,
+  "phase": 3,
+  "week": 27,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: -ing or to, a few, a little, because and so",
+    "th": "ทบทวน: -ing หรือ to, a few, a little, because และ so"
+  },
+  "objectives": [
+    {
+      "en": "Choose -ing or to after the verb: enjoy swimming, want to swim",
+      "th": "เลือก -ing หรือ to หลังกริยาให้ถูก: enjoy swimming, want to swim"
+    },
+    {
+      "en": "Use a few with plural nouns and a little with uncountable nouns",
+      "th": "ใช้ a few กับนามพหูพจน์ และ a little กับนามนับไม่ได้"
+    },
+    {
+      "en": "Give a reason with because or a result with so, with one connector only",
+      "th": "บอกเหตุด้วย because หรือผลด้วย so โดยใช้ตัวเชื่อมตัวเดียว"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d188-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม to เสียงเบา /tə/"
+          },
+          "text": "I enjoy swimming and I want to swim.",
+          "ipa": "/aɪ ɪnˈdʒɔɪ ˈswɪmɪŋ ənd aɪ wɑːnt tə swɪm/"
+        },
+        {
+          "id": "d188-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม so เสียงยาว"
+          },
+          "text": "I was tired, so I slept.",
+          "ipa": "/aɪ wəz ˈtaɪərd soʊ aɪ slept/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d188-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: -ing หรือ to, a few / a little, because / so",
+          "bodyTh": "enjoy, finish, stop, mind, keep, practise, avoid, suggest + -ing; want, hope, decide, manage, refuse + to + กริยา a few + นามนับได้, a little + นามนับไม่ได้ because บอกเหตุ so บอกผล ใช้ตัวเดียว\nผิดบ่อย: I enjoy to swim ✗ → I enjoy swimming ✓ และ a few water ✗ → a little water ✓",
+          "examples": [
+            {
+              "en": "I enjoy swimming. I want to swim.",
+              "th": "ฉันชอบว่ายน้ำ ฉันอยากว่ายน้ำ"
+            },
+            {
+              "en": "I have a few friends and a little time.",
+              "th": "ฉันมีเพื่อนไม่กี่คนและมีเวลานิดหน่อย"
+            },
+            {
+              "en": "I slept because I was tired.",
+              "th": "ฉันนอนเพราะฉันเหนื่อย"
+            },
+            {
+              "en": "I was tired, so I slept.",
+              "th": "ฉันเหนื่อย ฉันเลยนอน"
+            }
+          ],
+          "structures": [
+            "gerund-infinitive",
+            "few-little",
+            "so-because"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ตามด้วย -ing",
+              "enjoy, mind, keep",
+              "I enjoy swimming"
+            ],
+            [
+              "ตามด้วย to",
+              "want, hope, decide",
+              "I want to swim"
+            ],
+            [
+              "จำนวน",
+              "a few / a little",
+              "a few friends, a little time"
+            ],
+            [
+              "เหตุ / ผล",
+              "because / so",
+              "I slept because I was tired"
+            ]
+          ]
+        },
+        {
+          "id": "d188-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนเสนอให้ทำอะไร"
+          },
+          "audioText": "Dan: Keep walking, Leo. I suggest going early. The match begins at ten. Do you mind waiting? Leo managed to find his shoes. He prefers to walk and he avoids taking a taxi. He refuses to be late. I practise swimming every Sunday.",
+          "question": {
+            "en": "What does Dan suggest?",
+            "th": "แดนเสนอให้ทำอะไร"
+          },
+          "choices": [
+            "Going early",
+            "Taking a taxi",
+            "Waiting"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d188-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอกินอะไร"
+          },
+          "audioText": "Nan: There is a big crowd at the stadium. Plenty of fans cheer loudly and a few fans have a little water. The amount of money for a ticket is small. Leo has a handful of rice and a spoonful of soup.",
+          "question": {
+            "en": "What does Leo have?",
+            "th": "ลีโอกินอะไร"
+          },
+          "choices": [
+            "Rice and soup",
+            "Water",
+            "A ticket"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d188-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเหตุผลที่โรสไม่โกรธคืออะไร"
+          },
+          "audioText": "Rose: Leo broke a cup, so he apologised. The cause was the wet floor. Leo is honest and that is the reason I was not angry. A customer wants to complain because the soup is cold. The result is good: he is happy.",
+          "question": {
+            "en": "What is the reason Rose was not angry?",
+            "th": "เหตุผลที่โรสไม่โกรธคืออะไร"
+          },
+          "choices": [
+            "Leo is honest.",
+            "The cup was new.",
+            "Dan was home."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d188-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I was tired, so I slept. A few fans cheer."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d188-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I enjoy swimming.",
+            "I want to swim.",
+            "Do you mind waiting?",
+            "Leo refuses to be late.",
+            "I have a few friends.",
+            "I have a little time.",
+            "There is plenty of rice.",
+            "I was tired, so I slept.",
+            "I slept because I was tired."
+          ]
+        },
+        {
+          "id": "d188-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกเหตุผลที่คุณเรียนภาษาอังกฤษ พูดว่า I study English because ..."
+          },
+          "prompt": "Why do you study English?",
+          "sampleAnswer": "I study English because I want to travel.",
+          "keywords": [
+            "because"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d188-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Saturday Leo and Dan go to the stadium. There is a big crowd. Dan suggests going early, and they manage to find two seats. Leo enjoys watching the match and he keeps cheering. A few fans complain because they can't see. The result is good: Leo's team wins.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why do a few fans complain?",
+                "th": "ทำไมแฟน ๆ ไม่กี่คนบ่น"
+              },
+              "choices": [
+                "They can't see.",
+                "The match is long.",
+                "The tickets are big."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Dan suggest?",
+                "th": "แดนเสนอให้ทำอะไร"
+              },
+              "choices": [
+                "Going early",
+                "Staying home",
+                "Taking a taxi"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is the result?",
+                "th": "ผลเป็นอย่างไร"
+              },
+              "choices": [
+                "Leo's team wins.",
+                "Leo's team loses.",
+                "The match is long."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d188-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "enjoy",
+            "playing",
+            "football"
+          ],
+          "answer": "I enjoy playing football",
+          "statementOnly": true
+        },
+        {
+          "id": "d188-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (enjoy -ing; want to; เพราะ)"
+          },
+          "text": "I enjoy ___ chess. I want ___ win. I slept ___ I was tired.",
+          "answer": [
+            "playing",
+            "to",
+            "because"
+          ]
+        },
+        {
+          "id": "d188-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันมีเพื่อนอยู่ไม่กี่คนและมีเวลานิดหน่อย",
+          "accept": [
+            "I have a few friends and a little time"
+          ]
+        },
+        {
+          "id": "d188-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานลีโอทำถ้วยแตก เขาเลยขอโทษ",
+          "accept": [
+            "Leo broke a cup yesterday, so he apologised",
+            "Yesterday Leo broke a cup, so he apologised"
+          ]
+        },
+        {
+          "id": "d188-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันไม่ถือที่จะรอ",
+          "accept": [
+            "I don't mind waiting",
+            "I do not mind waiting"
+          ]
+        },
+        {
+          "id": "d188-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค เกี่ยวกับแผนสุดสัปดาห์ของคุณ ใช้ enjoy -ing, want to, a few หรือ a little และ because หรือ so ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about your weekend plans. Use enjoy + -ing, want to, a few or a little, and because or so.",
+          "minWords": 20
+        }
+      ]
+    }
+  ]
+}
