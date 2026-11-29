@@ -133,6 +133,23 @@ export function wrongRouteClaims(text: string): { who: string; to: string; said:
   return out;
 }
 
+/**
+ * Leo's cousin is a man and an adult (days 89, 96 "he", "His rent is high"; days 103, 105 he wants to be a nurse and will visit the hospital and meet Dan):
+ * "she / her" next to the cousin, or a school / class scene for him, warns. Read: a sentence with "cousin" (or the sentence after it that starts with She / Her).
+ */
+export function wrongCousinClaims(text: string): { sentence: string; why: string }[] {
+  const out: { sentence: string; why: string }[] = [];
+  let prevCousin = false;
+  for (const raw of text.replace(/[’‘ʼ´`]/g, "'").split(/(?<=[.!?])\s+|\n+/)) {
+    const sentence = raw.trim();
+    const has = /\bcousin\b/i.test(sentence);
+    if ((has || prevCousin) && /\b(?:she|her|hers|herself|she's)\b/i.test(sentence) && (has || /^\s*(?:she|her)\b/i.test(sentence))) out.push({ sentence, why: "the cousin is a man: he / his" });
+    else if (has && /\b(?:school|class|homework)\b/i.test(sentence)) out.push({ sentence, why: "the cousin is an adult (apartment, nurse, the hospital), not a pupil" });
+    prevCousin = has;
+  }
+  return out;
+}
+
 const NAME_RE = new RegExp(`\\b(${PROPER_NAMES.join("|")})\\b`, "g");
 const VERB = String.raw`(?:drink|drinks|drank|has|have|had)`;
 
@@ -167,15 +184,18 @@ export function checkCastFixedFacts(ctx: RuleContext): Problem[] {
     problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.who} is ${c.age} in the lessons (not ${c.said}).` });
   const reportRoute = (file: string, id: string, where: string, c: { who: string; to: string; said: string; mode: string; sentence: string }) =>
     problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.who} goes to ${c.to} by ${c.mode === "walk" ? "foot (walks)" : c.mode === "car" ? "car (drives)" : c.mode} in the lessons (days 45, 48, 81), not by ${c.said}.` });
+  const reportCousin = (file: string, id: string, where: string, c: { sentence: string; why: string }) =>
+    problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.why} (days 89, 96, 103, 105).` });
   for (const [id] of ctx.taughtIn) {
     const entry = ctx.bank.get(id);
-    entry?.item.examples.forEach((ex, i) => { for (const c of wrongDrinkClaims(ex.en)) report(entry.file, id, `examples[${i}]`, c); for (const c of wrongHomeClaims(ex.en)) reportHome(entry.file, id, `examples[${i}]`, c); for (const c of wrongDreamClaims(ex.en)) reportDream(entry.file, id, `examples[${i}]`, c); for (const c of wrongNeverClaims(ex.en)) reportNever(entry.file, id, `examples[${i}]`, c); for (const c of wrongAgeClaims(ex.en)) reportAge(entry.file, id, `examples[${i}]`, c); for (const c of wrongRouteClaims(ex.en)) reportRoute(entry.file, id, `examples[${i}]`, c); });
+    entry?.item.examples.forEach((ex, i) => { for (const c of wrongDrinkClaims(ex.en)) report(entry.file, id, `examples[${i}]`, c); for (const c of wrongHomeClaims(ex.en)) reportHome(entry.file, id, `examples[${i}]`, c); for (const c of wrongDreamClaims(ex.en)) reportDream(entry.file, id, `examples[${i}]`, c); for (const c of wrongNeverClaims(ex.en)) reportNever(entry.file, id, `examples[${i}]`, c); for (const c of wrongAgeClaims(ex.en)) reportAge(entry.file, id, `examples[${i}]`, c); for (const c of wrongRouteClaims(ex.en)) reportRoute(entry.file, id, `examples[${i}]`, c); for (const c of wrongCousinClaims(ex.en)) reportCousin(entry.file, id, `examples[${i}]`, c); });
   }
   for (const { file, sections } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) {
         if (ex.type === "grammar_note") continue;
-        for (const f of checkedEnglish(ex)) { for (const c of wrongDrinkClaims(f.text)) report(file, ex.id, f.field, c); for (const c of wrongHomeClaims(f.text)) reportHome(file, ex.id, f.field, c); for (const c of wrongDreamClaims(f.text)) reportDream(file, ex.id, f.field, c); for (const c of wrongNeverClaims(f.text)) reportNever(file, ex.id, f.field, c); for (const c of wrongAgeClaims(f.text)) reportAge(file, ex.id, f.field, c); for (const c of wrongRouteClaims(f.text)) reportRoute(file, ex.id, f.field, c); }
+        for (const f of checkedEnglish(ex)) { for (const c of wrongDrinkClaims(f.text)) report(file, ex.id, f.field, c); for (const c of wrongHomeClaims(f.text)) reportHome(file, ex.id, f.field, c); for (const c of wrongDreamClaims(f.text)) reportDream(file, ex.id, f.field, c); for (const c of wrongNeverClaims(f.text)) reportNever(file, ex.id, f.field, c); for (const c of wrongAgeClaims(f.text)) reportAge(file, ex.id, f.field, c); for (const c of wrongRouteClaims(f.text)) reportRoute(file, ex.id, f.field, c); for (const c of wrongCousinClaims(f.text)) reportCousin(file, ex.id, f.field, c); }
+        if (ex.type === "listen_choose" && /\bcousin\b/i.test(ex.question.en)) ex.choices.forEach((ch, i) => { for (const c of wrongCousinClaims(`cousin ${ch}`)) reportCousin(file, ex.id, `choices[${i}]`, { ...c, sentence: ch }); });
       }
     }
   }

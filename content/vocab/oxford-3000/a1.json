@@ -9824,17 +9824,6 @@
     "forms": { "plural": "queues" }
   },
   {
-    "id": "v-fire",
-    "word": "fire",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈfaɪər/", "uk": "/ˈfaɪə/" },
-    "th": "ไฟไหม้, เพลิง",
-    "topics": ["places_city"],
-    "examples": [{ "en": "The fire is hot.", "th": "ไฟร้อน" }, { "en": "Fire! Call the police.", "th": "ไฟไหม้! โทรเรียกตำรวจ" }],
-    "collocations": ["a fire exit"]
-  },
-  {
     "id": "v-speed",
     "word": "speed",
     "pos": "noun",
@@ -9858,6 +9847,17 @@
     "forms": { "past": "emptied", "pastParticiple": "emptied" }
   },
   {
+    "id": "v-fire",
+    "word": "fire",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈfaɪər/", "uk": "/ˈfaɪə/" },
+    "th": "ไฟไหม้, เพลิง",
+    "topics": ["places_city"],
+    "examples": [{ "en": "The fire is hot.", "th": "ไฟร้อน" }, { "en": "Fire! Run to the exit.", "th": "ไฟไหม้! วิ่งไปที่ทางออก" }],
+    "collocations": ["a fire exit"]
+  },
+  {
     "id": "v-noise",
     "word": "noise",
     "pos": "noun",
@@ -9865,7 +9865,7 @@
     "ipa": { "us": "/nɔɪz/", "uk": "/nɔɪz/" },
     "th": "เสียงรบกวน, เสียงอึกทึก",
     "topics": ["places_city"],
-    "examples": [{ "en": "The car makes noise.", "th": "รถส่งเสียงดัง" }, { "en": "Please don't make noise.", "th": "กรุณาอย่าส่งเสียงดัง" }],
+    "examples": [{ "en": "The car makes a loud noise.", "th": "รถส่งเสียงดังลั่น" }, { "en": "Please don't make noise.", "th": "กรุณาอย่าส่งเสียงดัง" }],
     "collocations": ["make noise"]
   }
 ]

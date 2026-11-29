@@ -101,14 +101,14 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าลูกพี่ลูกน้องของลีโอต้องใส่เครื่องแบบไหม"
           },
-          "audioText": "Leo's cousin: Do I have to wear a uniform at school? Leo: Yes, you do. You must wear a uniform and you mustn't use a phone in class. Leo's cousin: Do I have to queue? Leo: Yes, you have to queue at the desk in the library.",
+          "audioText": "Leo's cousin: Do I have to wear a uniform at the hospital? Dan: Yes, you do. You must wear a uniform and you mustn't use your phone at work. Leo's cousin: Do I have to queue at the desk? Dan: Yes, you have to queue at the desk.",
           "question": {
             "en": "Does Leo's cousin have to wear a uniform?",
             "th": "ลูกพี่ลูกน้องของลีโอต้องใส่เครื่องแบบไหม"
           },
           "choices": [
-            "Yes, she does",
-            "No, she doesn't"
+            "Yes, he does",
+            "No, he doesn't"
           ],
           "answer": 0
         },

@@ -138,7 +138,7 @@ describe("cast-fixed-facts: Leo's cousin is a man and an adult (days 89, 96, 103
   });
   it("reads the choices of a question about the cousin", () => {
     const ex = { id: exId(119, "listen", 3), type: "listen_choose", instruction, audioText: "Dan: Yes, you do.", question: { en: "Does Leo's cousin have to wear a uniform?", th: "ก" }, choices: ["Yes, she does", "No, she doesn't"], answer: 0 } as Exercise;
-    expect(checkCastFixedFacts(buildContext(data([lessonFile(119, [], [ex])], [vocabFile([vocabItem({ id: "v-cat" })])])))).toHaveLength(1);
+    expect(checkCastFixedFacts(buildContext(data([lessonFile(119, [], [ex])], [vocabFile([vocabItem({ id: "v-cat" })])])))).toHaveLength(2);
     const ok = { ...ex, choices: ["Yes, he does", "No, he doesn't"] } as Exercise;
     expect(checkCastFixedFacts(buildContext(data([lessonFile(119, [], [ok])], [vocabFile([vocabItem({ id: "v-cat" })])])))).toEqual([]);
   });
