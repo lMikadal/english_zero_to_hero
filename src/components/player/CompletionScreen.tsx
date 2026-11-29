@@ -3,15 +3,19 @@ import Link from "next/link";
 import { Card } from "@/components/exercises/ui/Card";
 import { buttonClass } from "@/components/ui/button-styles";
 import type { CompleteResult } from "@/lib/offline/sink";
+import { LessonSummary, type SummaryWord } from "./LessonSummary";
 import { UnsavedNote } from "./UnsavedNote";
 
 /** `error` = completeLesson threw or its promise rejected: nothing was decided, so trying again is safe. */
 export type Completion = CompleteResult | { status: "error" };
 
-/** `result` is null while completeLesson is in flight. `localScore` (0..1, first attempts) is the fallback when the server did not give one. */
+/**
+ * `result` is null while completeLesson is in flight. `localScore` (0..1, first attempts) is the fallback when the server did not give one.
+ * `newWords` = the words this lesson taught (from the lesson file, so they are there offline too).
+ */
 export function CompletionScreen({
-  day, result, localScore, onRetry,
-}: { day: number; result: Completion | null; localScore: number | null; onRetry(): void }) {
+  day, result, localScore, onRetry, newWords = [], summaryLayout,
+}: { day: number; result: Completion | null; localScore: number | null; onRetry(): void; newWords?: readonly SummaryWord[]; summaryLayout?: "collapsed" | "grid" }) {
   const serverScore = result?.status === "done" ? result.response.progress.score : null;
   const score = serverScore ?? localScore;
   // A monthly checkpoint that now holds day+1 back is the way on (D10): the lesson is not offered until it is sat.
@@ -46,6 +50,8 @@ export function CompletionScreen({
           <button type="button" onClick={onRetry} className={buttonClass("quiet")}>ลองอีกครั้ง</button>
         </div>
       )}
+      {/* not after a refusal: that lesson was not saved, so there is nothing to sum up */}
+      {result?.status !== "rejected" && <LessonSummary words={newWords} summary={result?.status === "done" ? result.response.summary ?? null : null} layout={summaryLayout} />}
       <UnsavedNote />
       <div className="mt-auto flex flex-col gap-2.5 pt-3">
         {checkpoint !== null && <Link href={`/checkpoint/${checkpoint}`} className={buttonClass("primary")}>ไปทำแบบทดสอบ</Link>}
