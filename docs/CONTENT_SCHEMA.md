@@ -100,6 +100,16 @@
 
 กฎชุดนี้อยู่ที่ `src/lib/content/rules/` (หนึ่งไฟล์ต่อหนึ่งกลุ่มกฎ) รันพร้อม `make validate` และบล็อก CI ตัวตรวจพิมพ์ปัญหาเป็นกลุ่มตามชื่อกฎ (`== rule taught-words (3) ==`) แต่ละบรรทัดบอกไฟล์ และ `[exercise id หรือ vocab id]` อ่านกฎเหล่านี้ก่อนเขียนบทเรียน
 
+### `spell-word`: คำไหนเป็นข้อ `spell_word` ได้
+ไฟล์ `src/lib/content/rules/spell-word.ts` (การตรวจว่าคำมีในคลังและสอนแล้วในบทเดียวกันหรือวันก่อนหน้า อยู่ในกฎเดิมของ `validate.ts`; schema ของคลังบังคับ IPA ทั้ง US/UK อยู่แล้ว และเสียงที่เล่นคือ `word` ของคำ)
+- **คำตอบที่ถูก** = `word` ของคำ, `forms.usSpelling` / `forms.ukSpelling` ถ้ามี และคู่ UK/US ใน `src/lib/answers/spelling.ts` (colour = color) ไม่สนตัวพิมพ์เล็กใหญ่และช่องว่างหัวท้าย รูปผันอื่น (พหูพจน์, อดีต) **ไม่ใช่**ตัวสะกดของคำ เครื่องผู้เรียนและ server ตรวจจากรายการเดียวกัน (`acceptedSpellings`)
+- error: `word` มีตัวพิมพ์ใหญ่ (Monday, Thailand, I): ตัวตรวจไม่สนตัวพิมพ์ จึงตรวจตัวพิมพ์ใหญ่ที่สำคัญไม่ได้
+- error: `word` มีอย่างอื่นนอกจากตัวอักษร a–z กับช่องว่างเดี่ยว (o'clock, T-shirt, a.m.) คำสองคำใช้ได้ (ice cream, post office): ช่องว่างเป็นส่วนของตัวสะกด และช่องว่างซ้อนถูกปรับให้เหลือช่องเดียว
+- error: คำสั้นกว่า 3 ตัวอักษร (คำใบ้ตอนไม่มีเสียงบอกตัวแรกกับจำนวนตัว จะไม่เหลืออะไรให้สะกด)
+- error: คำเดียวกันถูกใช้เป็น `spell_word` สองข้อในบทเดียว
+- warning: บทเดียวมี `spell_word` เกิน 3 ข้อ (`SPELL_WORD_MAX_PER_LESSON`; ตัวเลขนี้ปรับกับผู้เขียนเนื้อหาได้)
+- ห้ามใช้ในแบบทดสอบประจำเดือน (กฎกลุ่ม `checkpoint` เดิม)
+
 ### `taught-words`: ใช้เฉพาะคำที่สอนแล้ว
 - **ประโยคตัวอย่างของคำ (`examples[].en`)** ใช้ได้เฉพาะคำที่สอนแล้ว *ภายในวันเดียวกับที่คำนั้นถูกสอน* หรือก่อนหน้า
 - **ข้อความอังกฤษที่ผู้เรียนเห็น/ได้ยินใน exercise** (`text`, `audioText`, `lines`, `prompt`, `sampleAnswer`, `choices`, `answer`, เฉลยแรกของ `translate_th_en`) ใช้ได้เฉพาะคำที่สอนภายในวันของบทนั้นหรือก่อนหน้า
@@ -471,15 +481,15 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 | `dictation` | `audioText`, `accept[]?` | ฟังแล้วพิมพ์ตาม |
 | `shadowing` | `lines[]` | พูดตามทันทีทีละบรรทัด |
 | `speak_answer` | `prompt`, `sampleAnswer`, `keywords[]?` | ตอบคำถามด้วยเสียง |
-| `roleplay` | `scenario`, `aiRole`, `goals[]` | คุยกับ AI |
+| `roleplay` | `scenario`, `aiRole`, `goals[]` | คุยกับ AI (ยังเล่นไม่ได้: ตัวเล่นแสดง "ยังไม่รองรับ") |
 | `read_passage` | `text`, `glossary?`, `questions[]` | อ่านแล้วตอบคำถาม |
 | `arrange_words` | `words[]`, `answer`, `accept[]?`, `statementOnly?` | เรียงคำให้เป็นประโยค (`accept` = ประโยคอื่นที่ถูก) |
 | `fill_blank` | `text` (ใช้ `___`), `answer[]` | เติมคำ |
 | `translate_th_en` | `th`, `accept[]` | แปลไทยเป็นอังกฤษ |
 | `free_write` | `prompt`, `minWords`, `rubric?` | เขียนอิสระ (AI ตรวจ) |
 | `vocab_match` | `pairs: [{ vocabId }]` | จับคู่คำกับความหมายไทย |
-| `spell_word` | `vocabId` | ฟังเสียงแล้วสะกดคำ |
-| `use_in_sentence` | `vocabId`, `prompt` | แต่งประโยคด้วยคำที่กำหนด (AI ตรวจ) |
+| `spell_word` | `vocabId` | ฟังเสียงแล้วสะกดคำ (เล่นได้แล้ว: ตรวจอัตโนมัติ 0/1 กับตัวสะกดของคำในคลัง, กลับมาในรอบทบทวนเหมือน `dictation`; เครื่องไม่มีเสียงอังกฤษ = แสดงคำใบ้ ตัวแรก + จำนวนตัวอักษร ไม่ข้าม) กฎ: หัวข้อ `spell-word` คู่มือเขียน: [AUTHORING_PHASE3_TYPES.md](AUTHORING_PHASE3_TYPES.md) |
+| `use_in_sentence` | `vocabId`, `prompt` | แต่งประโยคด้วยคำที่กำหนด (AI ตรวจ) (ยังเล่นไม่ได้: ตัวเล่นแสดง "ยังไม่รองรับ") |
 | `grammar_note` | `titleTh`, `bodyTh`, `table?`, `examples[]`, `structures[]` | การ์ดอธิบายไวยากรณ์ (แสดงอย่างเดียว ไม่มีคำถาม ไม่มี attempt ไม่มีคะแนน เหมือน `phoneme_intro`) |
 
 **ข้อความที่ต้องมีเสียง** (`text`, `audioText`, `lines`, `examples`, รวมถึง `word` และ `examples[].en` ในคลังคำศัพท์ ทั้งเสียง US และ UK) จะถูกสร้างเป็นไฟล์ TTS โดยอัตโนมัติด้วย `pnpm audio:generate`
