@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -638,5 +638,32 @@ describe("question words (week 20): which and whose from day 135", () => {
   });
   it("who, what, where, when, why, how and how often / long / far / old are old chunks and stay free", () => {
     for (const t of ["Who is that?", "What is your name?", "Where do you live?", "When is your birthday?", "Why are you late?", "How old are you?", "How often do you swim?", "How long is the journey?", "How far is the bank?"]) expect(at(60, t), t).toEqual([]);
+  });
+});
+
+describe("place prepositions (week 21): next to, in front of, across, over from day 141; along, through, into, down, straight from day 142", () => {
+  const bank = [...BANK, vocabItem({ id: "v-bank", word: "bank", pos: "noun" })];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  it("registers the days and the structures", () => {
+    expect([PREP_PLACE_DAY, DIRECTIONS_DAY]).toEqual([141, 142]);
+    expect(GRAMMAR_STRUCTURES["prepositions-place"]).toMatchObject({ day: 141 });
+    expect(GRAMMAR_STRUCTURES.directions).toMatchObject({ day: 142 });
+  });
+  it("next to, in front of, across and over are gated at day 141", () => {
+    for (const t of ["The cafe is next to the bank.", "The bank is in front of the park.", "The cafe is across the street.", "The bird is over the bank."]) {
+      expect(at(140, t), t).toHaveLength(1);
+      expect(at(140, t)[0].message).toContain("day 141");
+      expect(at(141, t), t).toEqual([]);
+    }
+  });
+  it("along, through, into, down and straight are gated at day 142", () => {
+    for (const t of ["Go along the street.", "Go through the park.", "Go into the bank.", "Go down the street.", "Go straight."]) {
+      expect(at(141, t), t).toHaveLength(1);
+      expect(at(141, t)[0].message).toContain("day 142");
+      expect(at(142, t), t).toEqual([]);
+    }
+  });
+  it("the older place words and 'the next day' stay free", () => {
+    for (const t of ["The bank is near the cafe.", "The bank is behind the park.", "The cafe is opposite the bank.", "The bank is between the cafe and the park.", "Turn left at the bank.", "Next week I go to the bank.", "The next bank is far."]) expect(at(60, t), t).toEqual([]);
   });
 });
