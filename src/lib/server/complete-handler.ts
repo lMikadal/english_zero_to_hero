@@ -48,7 +48,7 @@ export async function handleCompleteLesson(body: unknown, { db, userId, now, con
     const clamped = clampTimestamp(clientCompletedAt, now, timestampFloor(now, profile.startDate, tz));
     const row = await lockProgress(tx, userId, day, clamped);
 
-    // What the completion screen sums up. `wordsLearned` is reconcileCards' own list of the finished lessons' words: the very
+    // What the completion screen sums up after the FIRST completion of a day. `wordsLearned` is reconcileCards' own list of the finished lessons' words: the very
     // number getReviewSummary gives the home page ("คำที่เรียนแล้ว"), so the two can never disagree.
     const summarize = async (expected: readonly unknown[]): Promise<LessonSummary> => ({
       wordsLearned: expected.length,
@@ -56,10 +56,9 @@ export async function handleCompleteLesson(body: unknown, { db, userId, now, con
     });
 
     if (row.status === "done") {
-      // already done: report the stored state, change nothing (cards that are missing are created, as every page that counts them does)
-      const { expected } = await reconcileCards(tx, userId, now, tz, { content });
+      // already done: report the stored state, change nothing. No summary: it belongs to the first completion of the day only
+      // (a second run through a finished lesson is a replay in spirit, and the client shows no summary block without it).
       return {
-        summary: await summarize(expected),
         progress: { day, status: "done", score: row.score, completedAt: row.completedAt!.toISOString() },
         streak: await getStreak(tx, userId),
         currentDay: profile.currentDay,

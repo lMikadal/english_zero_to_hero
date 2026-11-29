@@ -14,12 +14,17 @@ export type Completion = CompleteResult | { status: "error" };
  * `newWords` = the words this lesson taught (from the lesson file, so they are there offline too).
  */
 export function CompletionScreen({
-  day, result, localScore, onRetry, newWords = [], summaryLayout,
-}: { day: number; result: Completion | null; localScore: number | null; onRetry(): void; newWords?: readonly SummaryWord[]; summaryLayout?: "collapsed" | "grid" }) {
+  day, result, localScore, onRetry, newWords = [],
+}: { day: number; result: Completion | null; localScore: number | null; onRetry(): void; newWords?: readonly SummaryWord[] }) {
   const serverScore = result?.status === "done" ? result.response.progress.score : null;
   const score = serverScore ?? localScore;
   // A monthly checkpoint that now holds day+1 back is the way on (D10): the lesson is not offered until it is sat.
   const checkpoint = result?.status === "done" ? result.response.pendingCheckpoint : null;
+  // The lesson summary is for the first completion of the day: the server's answer says so by carrying `summary`. Before the
+  // answer (saving, queued offline, a failed save that can be retried) the words are shown already; an answer without a
+  // summary (this day was finished before) or a refusal (nothing was saved) shows no block.
+  const summary = result?.status === "done" ? result.response.summary ?? null : null;
+  const showSummary = result?.status === "done" ? summary !== null : result?.status !== "rejected";
   const nextDay = result?.status === "done" && result.response.currentDay > day && checkpoint === null ? result.response.currentDay : null;
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-5 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-16">
@@ -50,8 +55,7 @@ export function CompletionScreen({
           <button type="button" onClick={onRetry} className={buttonClass("quiet")}>ลองอีกครั้ง</button>
         </div>
       )}
-      {/* not after a refusal: that lesson was not saved, so there is nothing to sum up */}
-      {result?.status !== "rejected" && <LessonSummary words={newWords} summary={result?.status === "done" ? result.response.summary ?? null : null} layout={summaryLayout} />}
+      {showSummary && <LessonSummary words={newWords} summary={summary} />}
       <UnsavedNote />
       <div className="mt-auto flex flex-col gap-2.5 pt-3">
         {checkpoint !== null && <Link href={`/checkpoint/${checkpoint}`} className={buttonClass("primary")}>ไปทำแบบทดสอบ</Link>}

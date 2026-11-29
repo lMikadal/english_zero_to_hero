@@ -130,7 +130,7 @@ export type CompleteLessonResponse = {
   currentDay: number;
   /** A: the checkpoint that now blocks day A+1 (the learner must sit it before the next lesson), else null. */
   pendingCheckpoint: number | null;
-  /** Optional on purpose: an answer without it (an older server, a cached one) is still a valid completion. */
+  /** Only in the answer to the FIRST completion of the day. An answer without it (a finished day completed again, an older server) is still a valid completion; the screen then shows no summary. */
   summary?: LessonSummary;
 };
 

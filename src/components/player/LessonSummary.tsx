@@ -2,7 +2,8 @@ import { Card } from "@/components/exercises/ui/Card";
 import type { LessonSummary as Summary } from "@/lib/attempts/contract";
 import type { LessonPlan } from "@/lib/progress/lesson-plan";
 
-export type SummaryWord = { word: string; th: string };
+/** `id` is the vocab id: two entries can be spelled the same (a noun and a verb), so rows are keyed by it. */
+export type SummaryWord = { id: string; word: string; th: string };
 
 /** No lesson has more than 12 words today; a longer list is cut here so the block can never grow past a screen. */
 const MAX_WORDS = 12;
@@ -19,21 +20,14 @@ export function planText(plan: LessonPlan): string {
   return `ช้ากว่าแผน ${plan.daysBehind} วัน · ${plan.projectedFinish ? `คาดว่าจบ ${thaiDate(plan.projectedFinish)}` : "ยังคำนวณวันจบไม่ได้"}`;
 }
 
-const LIST = {
-  // A: one word per line, closed until asked for, so the buttons under the block stay on screen
-  collapsed: { open: false, list: "flex flex-col divide-y divide-line", item: "flex items-baseline justify-between gap-3 py-2" },
-  // B: two columns, open from the start
-  grid: { open: true, list: "grid grid-cols-2 gap-x-4 gap-y-2 pb-3 pt-1", item: "flex min-w-0 flex-col" },
-} as const;
-
 /**
  * The short summary after a finished lesson (first completion only, never a replay): the words learned so far and whether the
  * learner is on plan (both from the server's answer, so absent while the completion is queued offline), and the new words of
- * this lesson (from the lesson file, so always there). Renders nothing when there is nothing to say.
+ * this lesson (from the lesson file, so always there). The word list is closed until asked for, one word per line, so the
+ * buttons under the block stay on screen at 360px. Renders nothing when there is nothing to say.
  */
-export function LessonSummary({ words, summary, layout = "collapsed" }: { words: readonly SummaryWord[]; summary: Summary | null; layout?: keyof typeof LIST }) {
+export function LessonSummary({ words, summary }: { words: readonly SummaryWord[]; summary: Summary | null }) {
   if (words.length === 0 && !summary) return null;
-  const look = LIST[layout];
   const shown = words.slice(0, MAX_WORDS);
   return (
     <Card pad="px-4 py-1" className="divide-y divide-line">
@@ -51,14 +45,14 @@ export function LessonSummary({ words, summary, layout = "collapsed" }: { words:
         </p>
       ) : null}
       {words.length > 0 ? (
-        <details open={look.open} className="group">
+        <details className="group">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2 text-[15px] font-bold text-fg [&::-webkit-details-marker]:hidden">
             <span>คำใหม่วันนี้ ({words.length})</span>
             <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-180">▾</span>
           </summary>
-          <ul aria-label="คำใหม่วันนี้" className={look.list}>
+          <ul aria-label="คำใหม่วันนี้" className="flex flex-col divide-y divide-line">
             {shown.map((w) => (
-              <li key={w.word} className={look.item}>
+              <li key={w.id} className="flex items-baseline justify-between gap-3 py-2">
                 <span lang="en" className="truncate text-[15px] font-medium text-fg">{w.word}</span>
                 <span className="truncate text-sm leading-relaxed text-muted">{w.th}</span>
               </li>

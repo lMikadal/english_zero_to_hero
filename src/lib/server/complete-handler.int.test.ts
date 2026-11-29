@@ -208,7 +208,9 @@ describe("completing a lesson", () => {
 
   it("two concurrent completions of the same day count once", async () => {
     const [a, b] = await Promise.all([complete(req(1)), complete(req(1))]);
-    expect(ok(a)).toEqual(ok(b));
+    // the same stored state from both; the lesson summary goes with the one that did the completing, and only with that one
+    expect({ ...ok(a), summary: undefined }).toEqual({ ...ok(b), summary: undefined });
+    expect([ok(a), ok(b)].filter((r) => r.summary !== undefined)).toHaveLength(1);
     expect(await streak()).toMatchObject({ current: 1, longest: 1 });
     expect((await profile()).currentDay).toBe(2);
   });

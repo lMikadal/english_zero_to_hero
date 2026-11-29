@@ -87,13 +87,6 @@ describe("LessonSummary", () => {
     expect(screen.queryByText("แผน 365 วัน")).toBeNull();
   });
 
-  it("layout B (grid): the same content, the list open from the start", () => {
-    render(<LessonSummary words={WORDS} summary={SUMMARY} layout="grid" />);
-    expect(screen.getByText("คำใหม่วันนี้ (5)").closest("details")!.open).toBe(true);
-    expect(within(screen.getByRole("list", { name: "คำใหม่วันนี้" })).getAllByRole("listitem")).toHaveLength(5);
-    expect(screen.getByText("185 คำ")).toBeInTheDocument();
-  });
-
   it("language marks and touch targets: English words are lang=en, Thai is not, the expand control is big enough", async () => {
     const { container } = render(<LessonSummary words={WORDS} summary={SUMMARY} />);
     await userEvent.click(screen.getByText("คำใหม่วันนี้ (5)"));
