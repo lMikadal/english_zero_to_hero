@@ -237,7 +237,7 @@
             "Ray has worn his old hat for ten years.",
             "Dan has driven the blue car for five years.",
             "My cousin has worked at the hospital since November.",
-            "Rose has spoken English for six years.",
+            "Rose has spoken English for many years.",
             "My cousin worked for a small company.",
             "He applied for a job.",
             "He loves his career.",
@@ -382,10 +382,10 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "โรสสอนภาษาอังกฤษมาตั้งแต่เดือนมีนาคม",
+          "th": "ลีโอเล่นฟุตบอลมาตั้งแต่อายุหกขวบ",
           "accept": [
-            "Rose has taught English since March",
-            "Rose's taught English since March"
+            "Leo has played football since he was six",
+            "Leo's played football since he was six"
           ]
         }
       ]

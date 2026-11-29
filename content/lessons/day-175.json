@@ -83,7 +83,7 @@
           "instruction": {
             "th": "ฟังแดนแล้วตอบว่าทัวร์นาเมนต์จัดเดือนอะไร"
           },
-          "audioText": "Dan: I have swum every Sunday for five years. Fitness is important. The league has a tournament in May. Our team defeated the red team, and the referee said stop when one player was injured. The fans cheered, and I have not run a marathon yet.",
+          "audioText": "Dan: I have swum every Sunday for five years. Fitness is important. The league has a tournament in May. Our team defeated the red team, and the referee stopped the match when one player was injured. The fans cheered, and I have not run a marathon yet.",
           "question": {
             "en": "When is the tournament?",
             "th": "ทัวร์นาเมนต์จัดเมื่อไร"
@@ -124,7 +124,7 @@
             "The coach is kind.",
             "Training starts at six.",
             "Our team defeated the red team.",
-            "The referee says stop.",
+            "The referee stops the match.",
             "One player is injured.",
             "The tournament is in May.",
             "I have not run a marathon yet.",
@@ -283,7 +283,8 @@
           },
           "th": "การวิ่งมาราธอนยาวเกินไปสำหรับเด็ก",
           "accept": [
-            "A marathon is too long for a child"
+            "A marathon is too long for a child",
+            "A marathon is too long for children"
           ]
         },
         {

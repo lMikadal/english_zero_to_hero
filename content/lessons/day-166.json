@@ -90,7 +90,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าวันนี้ลูกพี่ลูกน้องแกะกล่องไปกี่กล่อง"
           },
-          "audioText": "Leo: My cousin moved last Saturday. Dan and I carried the boxes. The removal took one day. Cousin: Thank you! I have unpacked three boxes today. I have not decorated the flat yet.",
+          "audioText": "Leo: My cousin moved last Saturday. Dan and I carried the boxes. The removal took one day. Cousin: Thank you! I have unpacked three boxes today. I have not decorated the kitchen yet.",
           "question": {
             "en": "How many boxes has the cousin unpacked today?",
             "th": "วันนี้ลูกพี่ลูกน้องแกะกล่องไปกี่กล่อง"
@@ -177,7 +177,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "I have unpacked the boxes. I have not decorated the flat yet."
+          "audioText": "I have unpacked the boxes. I have not decorated the kitchen yet."
         }
       ]
     },
@@ -198,7 +198,7 @@
             "The removal took one day.",
             "We carried the boxes.",
             "I have unpacked three boxes today.",
-            "I have not decorated the flat yet.",
+            "I have not decorated the kitchen yet.",
             "The agent showed him the flat.",
             "The tenant paid the deposit last week.",
             "He has settled in the new flat.",

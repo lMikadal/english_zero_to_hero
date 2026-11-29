@@ -29,7 +29,8 @@
     "v-war",
     "v-century",
     "v-decade",
-    "v-ruler"
+    "v-ruler",
+    "v-build"
   ],
   "sections": [
     {
@@ -89,7 +90,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "present perfect หรืออดีต: เวลาจบแล้วหรือยัง",
-          "bodyTh": "เวลายังไม่จบ หรือไม่บอกเวลา ใช้ present perfect: today, this week, ever, never, for, since Rose has taught three classes today.\nเวลาจบแล้ว ใช้อดีต: yesterday, last week, in March, two years ago Rose taught two classes yesterday.\nผิดบ่อย: Rose has taught two classes yesterday ✗ → Rose taught two classes yesterday ✓ และ Rose taught English since March ✗ → Rose has taught English since March ✓",
+          "bodyTh": "เวลายังไม่จบ หรือไม่บอกเวลา ใช้ present perfect: today, this week, ever, never, for, since Rose has taught three classes today.\nเวลาจบแล้ว ใช้อดีต: yesterday, last week, two years ago Rose taught two classes yesterday.\nผิดบ่อย: Rose has taught two classes yesterday ✗ → Rose taught two classes yesterday ✓ และ Leo played football since he was six ✗ → Leo has played football since he was six ✓",
           "examples": [
             {
               "en": "Rose has taught three classes today.",
@@ -176,6 +177,9 @@
             },
             {
               "vocabId": "v-ruler"
+            },
+            {
+              "vocabId": "v-build"
             }
           ]
         },
@@ -185,7 +189,7 @@
           "instruction": {
             "th": "ฟังไกด์แล้วตอบว่าใครอยู่ในพระราชวังเมื่อสองศตวรรษที่แล้ว"
           },
-          "audioText": "Guide: Welcome to the palace. A king lived in it three centuries ago. A queen lived in it two centuries ago. The war was long, and the palace was empty. The town has a new library in this decade, and many tourists have visited the palace this year.",
+          "audioText": "Guide: Welcome to the palace. A king lived in it three centuries ago. A queen lived in it two centuries ago. The war was long, and the palace was empty. This decade the town has built a new library, and many tourists have visited the palace this year.",
           "question": {
             "en": "Who lived in the palace two centuries ago?",
             "th": "ใครอาศัยอยู่ในพระราชวังเมื่อสองศตวรรษที่แล้ว"
@@ -228,8 +232,8 @@
             "A king lived in the palace three centuries ago.",
             "A queen lived in the palace.",
             "The war was long.",
-            "The town has a new library in this decade.",
-            "A ruler made a bridge."
+            "This decade the town has built a new library.",
+            "A ruler built a bridge."
           ]
         },
         {
@@ -259,7 +263,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo is reading the history of the town. A king lived in a palace in the town three centuries ago. Two centuries ago a queen lived in the palace, and a ruler made a bridge near the river. The war was long and the people were poor. In this decade the town has a new hospital and a big library, and many tourists have visited the palace this year.",
+          "text": "Leo is reading the history of the town. A king lived in a palace in the town three centuries ago. Two centuries ago a queen lived in the palace, and a ruler built a bridge near the river. The war was long and the people were poor. This decade the town has built a new hospital and a big library, and many tourists have visited the palace this year.",
           "questions": [
             {
               "question": {
@@ -275,7 +279,7 @@
             },
             {
               "question": {
-                "en": "Who made the bridge?",
+                "en": "Who built the bridge?",
                 "th": "ใครสร้างสะพาน"
               },
               "choices": [
@@ -287,13 +291,13 @@
             },
             {
               "question": {
-                "en": "What has a new hospital?",
-                "th": "อะไรมีโรงพยาบาลใหม่"
+                "en": "What has the town built this decade?",
+                "th": "เมืองสร้างอะไรในทศวรรษนี้"
               },
               "choices": [
-                "The town",
-                "The palace",
-                "The war"
+                "A hospital and a library",
+                "A palace",
+                "A bridge"
               ],
               "answer": 0
             }
@@ -345,8 +349,8 @@
           },
           "th": "ผู้ปกครองสร้างสะพานเมื่อสามศตวรรษที่แล้ว",
           "accept": [
-            "The ruler made a bridge three centuries ago",
-            "A ruler made a bridge three centuries ago"
+            "The ruler built a bridge three centuries ago",
+            "A ruler built a bridge three centuries ago"
           ]
         },
         {

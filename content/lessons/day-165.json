@@ -25,7 +25,6 @@
   "estimatedMinutes": 30,
   "vocab": [
     "v-invent",
-    "v-build",
     "v-empire",
     "v-employer",
     "v-promote",
@@ -111,9 +110,6 @@
           "pairs": [
             {
               "vocabId": "v-invent"
-            },
-            {
-              "vocabId": "v-build"
             },
             {
               "vocabId": "v-empire"

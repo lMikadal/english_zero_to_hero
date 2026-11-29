@@ -63,8 +63,8 @@
           "instruction": {
             "th": "ฟังแล้วพูดตาม referee เน้นพยางค์สุดท้าย"
           },
-          "text": "The referee says stop.",
-          "ipa": "/ðə ˌrefəˈriː sez stɑːp/"
+          "text": "The referee stops the match.",
+          "ipa": "/ðə ˌrefəˈriː stɑːps ðə mætʃ/"
         },
         {
           "id": "d173-pron-03",
@@ -90,7 +90,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าใครเอาชนะทีมสีแดง"
           },
-          "audioText": "Ann: Our team played the red team last Saturday. The referee said stop, and one player was injured. Our team defeated the red team and the fans cheered loudly. The league has a tournament in May.",
+          "audioText": "Ann: Our team played the red team last Saturday. The referee stopped the match, and one player was injured. Our team defeated the red team and the fans cheered loudly. The league has a tournament in May.",
           "question": {
             "en": "Who defeated the red team?",
             "th": "ใครเอาชนะทีมสีแดง"
@@ -178,7 +178,7 @@
           },
           "lines": [
             "Our team defeated the red team.",
-            "The referee says stop.",
+            "The referee stops the match.",
             "One player is injured.",
             "We cheer for our team.",
             "The league starts in March.",

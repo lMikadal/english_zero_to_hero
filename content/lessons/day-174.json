@@ -228,7 +228,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Mali was born in Chiang Mai and she had a happy childhood. She was thirty when she started painting. She paints slowly and carefully, and her pictures are perfect. She has achieved a lot, and she won an award two years ago. Many people say she is a genius. The author of her biography is a poet, and he has written a novel and a poem. Mali is brave and she speaks clearly to a big class.",
+          "text": "Mali was born in Chiang Mai and she had a happy childhood. She was thirty when she started painting. She paints slowly and carefully, and her pictures are perfect. She has achieved a lot. Mali is reading a biography of a painter. The author of the biography is a poet, and he has written a novel and a poem. Mali is brave and she speaks clearly to a big class.",
           "questions": [
             {
               "question": {
@@ -256,8 +256,8 @@
             },
             {
               "question": {
-                "en": "Who wrote her biography?",
-                "th": "ใครเขียนชีวประวัติของเธอ"
+                "en": "Who wrote the biography?",
+                "th": "ใครเขียนชีวประวัติเล่มนั้น"
               },
               "choices": [
                 "A poet",
@@ -327,7 +327,8 @@
           },
           "th": "เขาเล่นฟุตบอลเก่งและวิ่งเร็วกว่า",
           "accept": [
-            "He plays football well and he runs faster"
+            "He plays football well and he runs faster",
+            "He plays football well and runs faster"
           ]
         },
         {
