@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -474,5 +474,28 @@ describe("going to + verb (days 99-100) and want / need / like to + verb (day 10
       expect(at(101, t), t).toEqual([]);
     }
     expect(at(60, "I want rice. We like the market. I need a bag. I want to the market.")).toEqual([]);
+  });
+});
+
+describe("will (week 16): will, won't and 'll from day 107", () => {
+  const bank = [...BANK, verb("swim"), verb("go")];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  it("registers the day and the structure", () => {
+    expect(WILL_DAY).toBe(107);
+    expect(GRAMMAR_STRUCTURES.will).toMatchObject({ day: 107 });
+  });
+  it("will, won't, will not and the pronoun contractions are gated at day 107", () => {
+    for (const t of ["I will swim.", "She won't go.", "We will not swim.", "I'll swim.", "He'll go.", "Will you swim?", "Yes, I will."]) {
+      expect(at(106, t), t).toHaveLength(1);
+      expect(at(106, t)[0].message).toContain("day 107");
+      expect(at(107, t), t).toEqual([]);
+    }
+  });
+  it("the superlative forms best and worst are gated like the other superlatives", () => {
+    const bank2 = [...bank, vocabItem({ id: "v-good", word: "good", pos: "adjective", forms: { comparative: "better", superlative: "best" } }), vocabItem({ id: "v-bad", word: "bad", pos: "adjective", forms: { comparative: "worse", superlative: "worst" } })];
+    for (const t of ["He is the best player.", "It is the worst day."]) {
+      expect(check(on(105, say(105, t)), bank2), t).toHaveLength(1);
+      expect(check(on(106, say(106, t)), bank2), t).toEqual([]);
+    }
   });
 });
