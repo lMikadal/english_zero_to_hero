@@ -55,7 +55,7 @@ describe("countability: many / a / plural with the marker of the bank", () => {
   it("some in a negative and any in a plain positive are warnings (both can be right)", () => {
     for (const t of ["I don't have some money.", "There isn't some rice."]) expect(rules(t), t).toContain("some-any-use:warning");
     for (const t of ["I have any money.", "There is any water."]) expect(rules(t), t).toContain("some-any-use:warning");
-    for (const t of ["I don't have any money.", "I have some money.", "Is there any water?", "Do you want some rice?", "There isn't any rice.", "Any day is fine."]) expect(rules(t).filter((r) => r.startsWith("some-any-use")), t).toEqual([]);
+    for (const t of ["I don't have any money.", "I have some money.", "Is there any water?", "Do you want some rice?", "There isn't any rice.", "Any day is fine.", "Is there any oil", "Do you have any money", "Are there some eggs"]) expect(rules(t).filter((r) => r.startsWith("some-any-use")), t).toEqual([]);
   });
   it("unmarked nouns are never reported as uncountable", () => {
     expect(rules("I have a park. There are two parks. I have many parks.")).toEqual([]);
