@@ -1,0 +1,299 @@
+{
+  "day": 161,
+  "phase": 3,
+  "week": 23,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: be a reporter",
+    "th": "ภารกิจ: เป็นผู้สื่อข่าว"
+  },
+  "objectives": [
+    {
+      "en": "Report the news and a doctor's day with the present perfect and the past simple",
+      "th": "รายงานข่าวและวันของหมอด้วย present perfect และอดีตได้"
+    },
+    {
+      "en": "Use the words of the week: headline, article, accident, flood, earthquake, flu, patient, operation and more",
+      "th": "ใช้คำของสัปดาห์ได้: headline, article, accident, flood, earthquake, flu, patient, operation และอื่น ๆ"
+    },
+    {
+      "en": "Write four sentences of short news",
+      "th": "เขียนข่าวสั้น 4 ประโยคได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d161-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม EARTHquake เน้นพยางค์แรก"
+          },
+          "text": "There has been an earthquake near the mountain.",
+          "ipa": "/ðer həz bɪn ən ˈɜːrθkweɪk nɪr ðə ˈmaʊntn/"
+        },
+        {
+          "id": "d161-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม have เสียงเบา /həv/"
+          },
+          "text": "The police have rescued four people.",
+          "ipa": "/ðə pəˈliːs həv ˈreskjuːd fɔːr ˈpiːpl/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: news and the doctor's day",
+        "th": "ฟัง: ข่าวและวันของหมอ"
+      },
+      "exercises": [
+        {
+          "id": "d161-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าววิทยุแล้วตอบว่าเกิดอะไรขึ้นตอนหกโมง"
+          },
+          "audioText": "Radio: This is the news. The headline today is: there has been an earthquake near the mountain. It happened at six o'clock. The police have rescued four people. There has also been a flood in a village near the river, and there has been a crash on the road near the bridge. It was a bad accident. In sport, the winner of the big football event has won a prize. Read the full article in the newspaper.",
+          "question": {
+            "en": "What happened at six o'clock?",
+            "th": "เกิดอะไรขึ้นตอนหกโมง"
+          },
+          "choices": [
+            "An earthquake",
+            "A flood",
+            "A crash"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d161-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแดนเล่าแล้วตอบว่าผู้ป่วยที่ผ่าตัดทำอะไรแล้ว"
+          },
+          "audioText": "Dan: Today I have seen six patients. One patient has the flu and has sneezed all day. One patient is allergic to cats. One patient has had an operation, and he has recovered. I have put a bandage on a hand. I have given an injection and I have taken blood. I have listened to a heart.",
+          "question": {
+            "en": "What has the patient with the operation done?",
+            "th": "ผู้ป่วยที่ผ่าตัดทำอะไรแล้ว"
+          },
+          "choices": [
+            "Recovered",
+            "Won a prize",
+            "Written an article"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d161-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The winner has won a prize. I have had the flu."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: report the news",
+        "th": "พูด: รายงานข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d161-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "There has been an earthquake.",
+            "The police have rescued four people.",
+            "There has been a crash on the road.",
+            "The winner of the event has won a prize.",
+            "I have had the flu.",
+            "The patient has had an operation.",
+            "Dan has given an injection.",
+            "I am allergic to cats.",
+            "Read the headline and the article."
+          ]
+        },
+        {
+          "id": "d161-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "พูดข่าวสั้น ๆ ว่า There has been a ..."
+          },
+          "prompt": "What has happened?",
+          "sampleAnswer": "There has been an accident.",
+          "keywords": [
+            "been"
+          ]
+        },
+        {
+          "id": "d161-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามนี้ พูดว่า Yes, I have. หรือ No, I haven't."
+          },
+          "prompt": "Have you ever had the flu?",
+          "sampleAnswer": "Yes, I have. I have recovered.",
+          "keywords": [
+            "have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's article",
+        "th": "อ่าน: บทความของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d161-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo has written a short article in the school newspaper. The headline is: Flood near the river. His article says: it happened at six o'clock. The police have rescued ten people. Dan has read the article and he says it is good. The winner of the school event, Ann, has won a prize. A patient at Dan's hospital has had an operation and has recovered. He has a bandage on his hand.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is the headline?",
+                "th": "พาดหัวข่าวคืออะไร"
+              },
+              "choices": [
+                "Flood near the river",
+                "Crash near the bridge",
+                "Earthquake near the mountain"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who has won a prize?",
+                "th": "ใครได้รางวัล"
+              },
+              "choices": [
+                "Ann",
+                "Leo",
+                "Dan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who has read the article?",
+                "th": "ใครอ่านบทความแล้ว"
+              },
+              "choices": [
+                "Dan",
+                "Rose",
+                "Nan"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: the news",
+        "th": "เขียน: ข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d161-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "police",
+            "have",
+            "rescued",
+            "four",
+            "people"
+          ],
+          "answer": "The police have rescued four people",
+          "statementOnly": true
+        },
+        {
+          "id": "d161-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย has หรือ have (มีน้ำท่วม; ตำรวจช่วยคน)"
+          },
+          "text": "There ___ been a flood. The police ___ rescued ten people.",
+          "answer": [
+            "has",
+            "have"
+          ]
+        },
+        {
+          "id": "d161-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผู้ชนะได้รางวัลแล้ว",
+          "accept": [
+            "The winner has won a prize",
+            "The winner has already won a prize",
+            "The winner won a prize"
+          ]
+        },
+        {
+          "id": "d161-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันเคยเป็นไข้หวัดใหญ่",
+          "accept": [
+            "I have had the flu",
+            "I have had flu"
+          ]
+        },
+        {
+          "id": "d161-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เพิ่งเกิดอุบัติเหตุบนถนน",
+          "accept": [
+            "There has just been an accident on the road",
+            "There's just been an accident on the road"
+          ]
+        },
+        {
+          "id": "d161-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนข่าวสั้น 4 ประโยค (There has been ... The police have ... It happened at ...) แต่งเรื่องได้"
+          },
+          "prompt": "Write four sentences of short news. Use There has been ..., The police have ... and It happened at ...",
+          "minWords": 20
+        }
+      ]
+    }
+  ]
+}

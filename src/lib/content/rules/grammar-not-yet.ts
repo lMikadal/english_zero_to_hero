@@ -84,6 +84,21 @@ export const HOW_QUESTIONS_DAY = 136;
 /** Week 21 (phase 2): next to / in front of / across / over on day 141, along / through / into / down / straight (directions) on day 142. */
 export const PREP_PLACE_DAY = 141;
 export const DIRECTIONS_DAY = 142;
+/** Phase 3: present perfect (have / has + past participle) on day 151, questions and short answers on 155, just / already / yet on 156, been vs gone on 157. */
+export const PRESENT_PERFECT_DAY = 151;
+export const PP_QUESTION_DAY = 155;
+export const JUST_ALREADY_YET_DAY = 156;
+export const BEEN_GONE_DAY = 157;
+/**
+ * Irregular participles that differ from the past form, and the first day each is allowed (like IRREGULAR_PAST_DAYS). Participles that equal the past form
+ * (bought, made, had, met, paid, found, sent ...) and the regular -ed ones are NOT here: only the structure "have + participle" (day 151) gates them.
+ */
+export const PARTICIPLE_DAYS: Readonly<Record<string, number>> = {
+  been: 151, seen: 152, done: 152, eaten: 152, flown: 152, taken: 153, written: 153, given: 153, ridden: 155, gone: BEEN_GONE_DAY,
+  // placeholders: not taught in weeks 22b-23 (rule participle-practice: do not unlock what no day practises). Week 24 (career and history, day 162) and
+  // week 25 (short biographies and sport, day 169) are the natural homes; move the day when that week is written.
+  driven: 162, spoken: 162, worn: 162, swum: 169, sung: 169, drunk: 169, drawn: 169, forgotten: 169,
+};
 /** Week 18 (phase 2): there is / there are on day 120, some / any on day 121, much / many / a lot of on day 122. */
 export const THERE_DAY = 120;
 export const SOME_ANY_DAY = 121;
@@ -136,6 +151,11 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "how-questions": { day: HOW_QUESTIONS_DAY, what: "How often / long / far / old / tall ...? and the answers (once a week, one hour, two kilometres)" },
   "prepositions-place": { day: PREP_PLACE_DAY, what: "next to, in front of, across (from), over for where something is (The cafe is next to the bank. The bridge is over the river)" },
   directions: { day: DIRECTIONS_DAY, what: "directions: go straight, go along / through / across / over / into / down, turn left at the corner (Go along the street. Go through the park)" },
+  "present-perfect": { day: PRESENT_PERFECT_DAY, what: "the present perfect: have / has + past participle (I have visited Mali. She has never been to Japan)" },
+  "past-participle": { day: 152, what: "irregular past participles that differ from the past form (seen, done, eaten, taken, written ...)" },
+  "present-perfect-question": { day: PP_QUESTION_DAY, what: "present perfect questions and short answers (Have you ever visited Mali? Yes, I have. No, I haven't)" },
+  "just-already-yet": { day: JUST_ALREADY_YET_DAY, what: "just, already and yet with the present perfect (I have just arrived. She has already eaten. I have not eaten yet)" },
+  "been-gone": { day: BEEN_GONE_DAY, what: "has been to (visited and came back) and has gone to (is there now); the participle gone" },
   "frequency-adverb": { day: FREQUENCY_ADVERB_DAY, what: "adverbs of frequency (always, usually, often, sometimes, never) and their place before the main verb / after be" },
 };
 
@@ -158,6 +178,7 @@ export type GrammarGate = {
   verbs?: ReadonlySet<string>;
 };
 
+const QW_BEFORE_HAVE = new Set(["what", "where", "when", "why", "how", "who", "which", "and", "but"]);
 const BE_FORMS: ReadonlySet<string> = new Set(["am", "is", "are"]);
 const CONTINUOUS_FIX = `Rewrite the sentence with the Present Simple or with be + adjective (for example "It is rainy"), or explain the form in the \`glossary\` of a read_passage.`;
 
@@ -195,6 +216,14 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
   ...Object.fromEntries(["along", "through", "into", "down", "straight"].map((w) => [w, {
     structure: "directions", day: DIRECTIONS_DAY, what: `the direction word "${w}" (go ${w} ...)`,
     fix: `Use "turn left / right at the ..." (taught), or explain "${w}" in the \`glossary\` of a read_passage.`,
+  } satisfies GrammarGate])),
+  ...Object.fromEntries(Object.entries(PARTICIPLE_DAYS).map(([w, day]) => [w, {
+    structure: w === "been" ? "present-perfect" : w === "gone" ? "been-gone" : "past-participle", day, what: `the participle "${w}" (first taught on day ${day})`,
+    fix: `Rewrite the sentence in the past simple or the present, or explain "${w}" in the \`glossary\` of a read_passage.`,
+  } satisfies GrammarGate])),
+  ...Object.fromEntries(["just", "already", "yet"].map((w) => [w, {
+    structure: "just-already-yet", day: JUST_ALREADY_YET_DAY, what: `the word "${w}" (present perfect)`,
+    fix: `Rewrite the sentence without "${w}", or explain it in the \`glossary\` of a read_passage.`,
   } satisfies GrammarGate])),
   could: { structure: "can-request", day: CAN_REQUEST_DAY, what: 'the polite request "Could you ...?" / "Could I ...?"', fix: `Rewrite the sentence without "could" (use "please": "Help me, please"), or explain "could" in the \`glossary\` of a read_passage.` },
   "can (request)": { structure: "can-request", day: CAN_REQUEST_DAY, what: 'a request or permission with can ("Can I have ...?", "Can we ...?", "Can you ..., please?")', fix: `Rewrite the sentence as a statement ("I want the menu, please") or explain the request in the \`glossary\` of a read_passage.` },
@@ -294,6 +323,16 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   }
   out.set("much + noun", { structure: "much-many", day: MUCH_MANY_DAY, verbs: nounWords, what: '"much" before a noun and "How much" + a noun (many, How many + a noun and "How much is it?" are older: "many" has been vocabulary since day 19)', fix: `Rewrite the sentence with a number ("two eggs") or "some", or explain "much" in the \`glossary\` of a read_passage.` });
   out.set("next to", { structure: "prepositions-place", day: PREP_PLACE_DAY, what: '"next to" (beside)', fix: `Use "near" or "between" (taught), or explain "next to" in the \`glossary\` of a read_passage.` });
+  // present perfect: every participle of the bank (listed, or the regular -ed form), plus been / gone
+  const participles = new Set<string>(["been", "gone"]);
+  for (const { item } of ctx.bank.values()) {
+    if (item.pos !== "verb") continue;
+    const pp = item.forms?.pastParticiple;
+    if (pp) for (const x of pp.toLowerCase().split("/")) participles.add(x.trim());
+    else for (const f of surfaceForms(item)) if (/ed$/.test(f) && f !== item.word.toLowerCase()) participles.add(f);
+  }
+  out.set("have + participle", { structure: "present-perfect", day: PRESENT_PERFECT_DAY, verbs: participles, what: '"have / has" + a past participle (I have visited, she has never eaten)', fix: `Rewrite the sentence in the past simple ("I visited Mali") or the present, or explain the present perfect in the \`glossary\` of a read_passage.` });
+  out.set("have question", { structure: "present-perfect-question", day: PP_QUESTION_DAY, verbs: participles, what: 'a present perfect question or short answer (Have you ...? Yes, I have. No, I haven\'t)', fix: `Use a statement ("I have visited Mali"), or explain the question in the \`glossary\` of a read_passage.` });
   out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
   out.set("most + adjective", { structure: "superlative", day: SUPERLATIVE_DAY, adjectives: mostAdj, what: `the superlative with "most" + a long adjective (the most expensive; superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "most" in the \`glossary\` of a read_passage.` });
   return out;
@@ -347,6 +386,15 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
         const negative = t[i - 1] === "not";
         if (gq && (question || negative) && !allowedStructures.has(gq.structure) && !found.includes("going to (question or negative)")) found.push("going to (question or negative)");
       }
+      const hp = gate.get("have + participle"), hq = gate.get("have question");
+      if (hp && (w === "have" || w === "has")) {
+        let j = i + 1;
+        while (["not", "never", "already", "just", "ever", "also", "always", "still", "really", "yet"].includes(t[j] ?? "")) j++;
+        if (i > 0 && hp.verbs?.has(t[j] ?? "") && !allowedStructures.has(hp.structure) && !found.includes("have + participle")) found.push("have + participle");
+        const startsQuestion = (i === 0 || QW_BEFORE_HAVE.has(t[i - 1] ?? "")) && t[i + 1] !== "to" && !hq?.verbs?.has(t[i + 1] ?? "") && t.slice(i + 2, i + 7).some((x) => hq?.verbs?.has(x));
+        if (hq && startsQuestion && !allowedStructures.has(hq.structure) && !found.includes("have question")) found.push("have question");
+      }
+      if (hq && t.length <= 5 && (t[t.length - 1] === "have" || t[t.length - 1] === "has" || (t[t.length - 1] === "not" && (t[t.length - 2] === "have" || t[t.length - 2] === "has"))) && (t[0] === "yes" || t[0] === "no") && t.some((x) => ["i", "you", "he", "she", "we", "they", "it"].includes(x)) && i === t.length - 1 && !allowedStructures.has(hq.structure) && !found.includes("have question")) found.push("have question");
       const nt = gate.get("next to");
       if (nt && w === "next" && t[i + 1] === "to" && !allowedStructures.has(nt.structure) && !found.includes("next to")) found.push("next to");
       const mm = gate.get("much + noun");

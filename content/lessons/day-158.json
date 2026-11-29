@@ -1,0 +1,354 @@
+{
+  "day": 158,
+  "phase": 3,
+  "week": 23,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "In the news: accident, flood, earthquake",
+    "th": "ข่าว: อุบัติเหตุ น้ำท่วม แผ่นดินไหว"
+  },
+  "objectives": [
+    {
+      "en": "Read and say the news with the present perfect: There has been an accident. The police have rescued two people",
+      "th": "อ่านและเล่าข่าวด้วย present perfect ได้: There has been an accident. The police have rescued two people"
+    },
+    {
+      "en": "Tell the details in the past simple: It happened at six o'clock",
+      "th": "เล่ารายละเอียดด้วยอดีตได้: It happened at six o'clock"
+    },
+    {
+      "en": "Say the stress on the first syllable of accident, earthquake and headline",
+      "th": "ออกเสียงเน้นพยางค์แรกของ accident, earthquake และ headline ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-headline",
+    "v-article",
+    "v-accident",
+    "v-flood",
+    "v-earthquake",
+    "v-rescue",
+    "v-happen",
+    "v-crash",
+    "v-winner",
+    "v-event"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in news words",
+        "th": "การเน้นเสียงในคำศัพท์ข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d158-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "accident",
+          "ipa": "/ˈæk/",
+          "tipTh": "คำนามสองและสามพยางค์ในข่าวหลายคำเน้นพยางค์แรก ACcident /ˈæksɪdənt/, EARTHquake /ˈɜːrθkweɪk/, HEADline /ˈhedlaɪn/ ออกเสียงพยางค์แรกดังและยาวกว่า คนไทยมักออกเสียงทุกพยางค์เท่ากัน",
+          "examples": [
+            "accident",
+            "earthquake",
+            "headline",
+            "article"
+          ]
+        },
+        {
+          "id": "d158-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ACcident เน้นพยางค์แรก"
+          },
+          "text": "There has been an accident.",
+          "ipa": "/ðer həz bɪn ən ˈæksɪdənt/"
+        },
+        {
+          "id": "d158-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม flood /flʌd/ เสียงสั้น"
+          },
+          "text": "There has been a flood.",
+          "ipa": "/ðer həz bɪn ə flʌd/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the news",
+        "th": "ฟัง: ข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d158-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเกิดอะไรขึ้นใกล้สะพาน"
+          },
+          "audioText": "Radio: Good morning. This is the news. There has been a crash on the road near the bridge. It was a bad accident. The police have rescued three people from the car. They are in hospital. There has been a flood in a village near the river. The people are safe.",
+          "question": {
+            "en": "What happened near the bridge?",
+            "th": "เกิดอะไรขึ้นใกล้สะพาน"
+          },
+          "choices": [
+            "A crash",
+            "A flood",
+            "An earthquake"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d158-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-headline"
+            },
+            {
+              "vocabId": "v-article"
+            },
+            {
+              "vocabId": "v-accident"
+            },
+            {
+              "vocabId": "v-flood"
+            },
+            {
+              "vocabId": "v-earthquake"
+            },
+            {
+              "vocabId": "v-rescue"
+            },
+            {
+              "vocabId": "v-crash"
+            },
+            {
+              "vocabId": "v-winner"
+            }
+          ]
+        },
+        {
+          "id": "d158-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-happen"
+            },
+            {
+              "vocabId": "v-event"
+            }
+          ]
+        },
+        {
+          "id": "d158-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าผู้ชนะได้อะไร"
+          },
+          "audioText": "Radio: Now the sport news. There is a big football event in the town today. The winner has won a prize. There has been a small earthquake near the mountain. The people are safe. The police have rescued two tourists from the river.",
+          "question": {
+            "en": "What has the winner won?",
+            "th": "ผู้ชนะได้อะไร"
+          },
+          "choices": [
+            "A prize",
+            "A bike",
+            "A trip"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d158-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The headline says there has been an accident. The police have rescued two people."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: the news",
+        "th": "พูด: ข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d158-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "There has been an accident.",
+            "There has been a flood.",
+            "A small earthquake has happened.",
+            "The police have rescued two people.",
+            "There has been a crash on the road.",
+            "The winner has won a prize.",
+            "It is a big event.",
+            "Read the headline.",
+            "The article is short.",
+            "What happened?"
+          ]
+        },
+        {
+          "id": "d158-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าข่าวสั้น ๆ พูดว่า There has been a ..."
+          },
+          "prompt": "Say a short piece of news.",
+          "sampleAnswer": "There has been an accident on the road.",
+          "keywords": [
+            "been"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the newspaper",
+        "th": "อ่าน: หนังสือพิมพ์"
+      },
+      "exercises": [
+        {
+          "id": "d158-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo is reading the newspaper with Dan. The headline says: \"Flood in a village near the river\". The article has the news: there has been a flood after three days of rain. The police have rescued ten people. A small earthquake has happened near the mountain too, and there has been a crash on the road. It was a bad accident. There is a big football event in the town today, and the winner has won a prize.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is the headline about?",
+                "th": "พาดหัวข่าวเกี่ยวกับอะไร"
+              },
+              "choices": [
+                "A flood in a village",
+                "A football match",
+                "A new bank"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How many people have the police rescued?",
+                "th": "ตำรวจช่วยคนไว้กี่คน"
+              },
+              "choices": [
+                "Ten",
+                "Three",
+                "Two"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who is reading the newspaper?",
+                "th": "ใครกำลังอ่านหนังสือพิมพ์"
+              },
+              "choices": [
+                "Leo and Dan",
+                "Rose and Nan",
+                "Ann and Mali"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: the news",
+        "th": "เขียน: ข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d158-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "article",
+            "is",
+            "short"
+          ],
+          "answer": "The article is short",
+          "statementOnly": true
+        },
+        {
+          "id": "d158-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย has หรือ have (มีน้ำท่วม; ตำรวจช่วยคน)"
+          },
+          "text": "There ___ been a flood. The police ___ rescued two people.",
+          "answer": [
+            "has",
+            "have"
+          ]
+        },
+        {
+          "id": "d158-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เกิดอะไรขึ้น",
+          "accept": [
+            "What has happened",
+            "What's happened",
+            "What happened"
+          ]
+        },
+        {
+          "id": "d158-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เพิ่งเกิดแผ่นดินไหว",
+          "accept": [
+            "There has just been an earthquake",
+            "There's just been an earthquake"
+          ]
+        },
+        {
+          "id": "d158-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตำรวจช่วยคนไว้สองคนแล้ว",
+          "accept": [
+            "The police have already rescued two people",
+            "The police have rescued two people already",
+            "The police have rescued two people",
+            "The police already rescued two people"
+          ]
+        }
+      ]
+    }
+  ]
+}

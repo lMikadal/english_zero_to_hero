@@ -1,0 +1,351 @@
+{
+  "day": 159,
+  "phase": 3,
+  "week": 23,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "At the doctor's: flu, bandage, operation",
+    "th": "ที่ห้องหมอ: ไข้หวัดใหญ่ ผ้าพันแผล การผ่าตัด"
+  },
+  "objectives": [
+    {
+      "en": "Talk about health with the present perfect: I have had the flu. The patient has recovered",
+      "th": "พูดเรื่องสุขภาพด้วย present perfect ได้: I have had the flu. The patient has recovered"
+    },
+    {
+      "en": "Use health words: flu, patient, bandage, injection, operation, sneeze, allergic, blood, heart, recover",
+      "th": "ใช้คำสุขภาพได้: flu, patient, bandage, injection, operation, sneeze, allergic, blood, heart, recover"
+    },
+    {
+      "en": "Say the sounds /ʃ/ in injection and operation, and /dʒ/ in injection",
+      "th": "ออกเสียง /ʃ/ ใน injection และ operation และ /dʒ/ ใน injection ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-flu",
+    "v-recover",
+    "v-patient",
+    "v-bandage",
+    "v-injection",
+    "v-operation",
+    "v-sneeze",
+    "v-allergic",
+    "v-blood",
+    "v-heart"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sounds /ʃ/ and /dʒ/",
+        "th": "เสียง /ʃ/ และ /dʒ/"
+      },
+      "exercises": [
+        {
+          "id": "d159-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "-tion",
+          "ipa": "/ʃn/",
+          "tipTh": "ท้ายคำ -tion ออกเสียง /ʃn/ เหมือน ชัน ไม่ใช่ /ʃɪən/: operation /ˌɑːpəˈreɪʃn/, injection /ɪnˈdʒekʃn/ เน้นพยางค์ก่อน -tion และ injection ขึ้นต้นเสียงก้อง /dʒ/ ในพยางค์ที่สอง",
+          "examples": [
+            "operation",
+            "injection",
+            "patient",
+            "allergic"
+          ]
+        },
+        {
+          "id": "d159-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม operation เน้นพยางค์ที่สาม"
+          },
+          "text": "Ray has had an operation.",
+          "ipa": "/reɪ həz hæd ən ˌɑːpəˈreɪʃn/"
+        },
+        {
+          "id": "d159-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม injection เน้นพยางค์ที่สอง"
+          },
+          "text": "Leo has had an injection.",
+          "ipa": "/ˈliːoʊ həz hæd ən ɪnˈdʒekʃn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: at the doctor's",
+        "th": "ฟัง: ที่ห้องหมอ"
+      },
+      "exercises": [
+        {
+          "id": "d159-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าผู้ป่วยเป็นอะไร"
+          },
+          "audioText": "Dan: Good morning. Please sit down. Have you had the flu? Patient: Yes, I have. I have had a fever and a cough, and I have sneezed a lot. Dan: Have you taken medicine? Patient: Yes, I have. Dan: I have listened to your heart and I have taken your blood. You need to rest.",
+          "question": {
+            "en": "What has the patient had?",
+            "th": "ผู้ป่วยเป็นอะไร"
+          },
+          "choices": [
+            "The flu",
+            "A headache",
+            "An operation"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d159-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-flu"
+            },
+            {
+              "vocabId": "v-recover"
+            },
+            {
+              "vocabId": "v-patient"
+            },
+            {
+              "vocabId": "v-bandage"
+            },
+            {
+              "vocabId": "v-injection"
+            },
+            {
+              "vocabId": "v-operation"
+            },
+            {
+              "vocabId": "v-sneeze"
+            },
+            {
+              "vocabId": "v-allergic"
+            }
+          ]
+        },
+        {
+          "id": "d159-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-blood"
+            },
+            {
+              "vocabId": "v-heart"
+            }
+          ]
+        },
+        {
+          "id": "d159-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครแพ้แมว"
+          },
+          "audioText": "Rose: Ray had an operation on his leg last year. He has recovered now, and he walks every day. Nan is allergic to cats, and she sneezes a lot. Dan has put a bandage on Leo's hand. Leo has had an injection too. It did not hurt.",
+          "question": {
+            "en": "Who is allergic to cats?",
+            "th": "ใครแพ้แมว"
+          },
+          "choices": [
+            "Nan",
+            "Rose",
+            "Leo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d159-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The patient has recovered. I have put a bandage on my hand."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: health",
+        "th": "พูด: สุขภาพ"
+      },
+      "exercises": [
+        {
+          "id": "d159-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have had the flu.",
+            "I have sneezed a lot.",
+            "The patient has recovered.",
+            "Dan has put a bandage on his hand.",
+            "Leo has had an injection.",
+            "Ray has had an operation.",
+            "Nan is allergic to cats.",
+            "Dan has taken blood.",
+            "Dan has listened to my heart."
+          ]
+        },
+        {
+          "id": "d159-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามนี้ พูดว่า Yes, I have. หรือ No, I haven't."
+          },
+          "prompt": "Have you had the flu?",
+          "sampleAnswer": "Yes, I have. I have recovered.",
+          "keywords": [
+            "have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Dan's patients",
+        "th": "อ่าน: ผู้ป่วยของแดน"
+      },
+      "exercises": [
+        {
+          "id": "d159-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Dan is a doctor. Today he has seen five patients. One patient has the flu and has sneezed all morning. One patient has hurt his hand: Dan has put a bandage on it. One patient has had an operation and has recovered. One patient is allergic to cats. Dan has taken blood from a patient and he has listened to a patient's heart. One patient has had an injection.",
+          "questions": [
+            {
+              "question": {
+                "en": "What has Dan put on the hand?",
+                "th": "แดนใช้อะไรพันมือ"
+              },
+              "choices": [
+                "A bandage",
+                "A towel",
+                "A scarf"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How many patients has Dan seen today?",
+                "th": "วันนี้แดนตรวจผู้ป่วยกี่คน"
+              },
+              "choices": [
+                "Five",
+                "Three",
+                "Ten"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What has the patient with the flu done all morning?",
+                "th": "ผู้ป่วยที่เป็นไข้หวัดใหญ่ทำอะไรทั้งเช้า"
+              },
+              "choices": [
+                "Sneezed",
+                "Slept",
+                "Cooked"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: health",
+        "th": "เขียน: สุขภาพ"
+      },
+      "exercises": [
+        {
+          "id": "d159-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "patient",
+            "has",
+            "recovered"
+          ],
+          "answer": "The patient has recovered",
+          "statementOnly": true
+        },
+        {
+          "id": "d159-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย have หรือ has (ฉัน; ผู้ป่วย)"
+          },
+          "text": "I ___ had the flu. The patient ___ recovered.",
+          "answer": [
+            "have",
+            "has"
+          ]
+        },
+        {
+          "id": "d159-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผู้ป่วยหายแล้ว",
+          "accept": [
+            "The patient has recovered",
+            "The patient's recovered",
+            "The patient has already recovered",
+            "The patient recovered"
+          ]
+        },
+        {
+          "id": "d159-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันไม่เคยผ่าตัด",
+          "accept": [
+            "I have never had an operation"
+          ]
+        },
+        {
+          "id": "d159-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แนนแพ้แมว",
+          "accept": [
+            "Nan is allergic to cats",
+            "Nan's allergic to cats"
+          ]
+        }
+      ]
+    }
+  ]
+}

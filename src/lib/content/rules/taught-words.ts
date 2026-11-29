@@ -10,7 +10,7 @@ export const TAUGHT_WORDS_RULE = "taught-words";
 export const VOCAB_USED_RULE = "vocab-used";
 
 /** form -> first day a taught entry has that form. */
-function firstDayOfForms(ctx: RuleContext): Map<string, number> {
+export function firstDayOfForms(ctx: RuleContext): Map<string, number> {
   const out = new Map<string, number>();
   for (const [id, { day }] of ctx.taughtIn) {
     const entry = ctx.bank.get(id);
@@ -42,7 +42,7 @@ function inflectionHints(bad: string[], heads: ReadonlySet<string>): string {
 }
 
 /** Unknown tokens of `text` for a reader who knows what was taught by `day`; `extra` are always allowed. */
-function unknown(text: string, day: number, firstDay: Map<string, number>, extra: ReadonlySet<string> = new Set()): string[] {
+export function unknown(text: string, day: number, firstDay: Map<string, number>, extra: ReadonlySet<string> = new Set()): string[] {
   const seen = new Set<string>();
   for (const t of tokenize(text)) {
     const d = firstDay.get(t);

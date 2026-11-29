@@ -62,7 +62,7 @@ describe("cast-fixed-facts: dreams (Leo wants to be a pilot, his cousin a nurse)
 
 describe("cast-fixed-facts: never facts (Dan never cooks, Leo eats no vegetables, Nan eats no meat) and ages", () => {
   it("lists the tables", () => {
-    expect(FIXED_NEVER.map((n) => `${n.who} ${n.what}`)).toEqual(["Dan cooking", "Leo vegetables", "Nan meat"]);
+    expect(FIXED_NEVER.map((n) => `${n.who} ${n.what}`)).toEqual(["Dan cooking", "Leo vegetables", "Nan meat", "Dan going abroad"]);
     expect(Object.fromEntries(FIXED_AGES.map((a) => [a.who, a.age]))).toEqual({ Ray: 70, Mali: 60, Nan: 40, Rose: 30, Dan: 32, Leo: 9 });
   });
   it("warns when Dan cooks, Leo eats vegetables or Nan eats meat", () => {
@@ -78,6 +78,15 @@ describe("cast-fixed-facts: never facts (Dan never cooks, Leo eats no vegetables
   it("warns for a wrong age, also in 'Rose and Dan are thirty', and is quiet for the right ages", () => {
     for (const t of ["Rose and Dan are thirty.", "Dan is thirty.", "Leo is ten.", "Nan is thirty-five.", "Ray is sixty years old."]) expect(run(t), t).toHaveLength(1);
     for (const t of ["Rose is thirty.", "Dan is thirty-two.", "Rose is thirty and Dan is thirty-two.", "Ray is seventy.", "Leo is nine years old.", "Nan is forty.", "Mali is sixty."]) expect(run(t), t).toEqual([]);
+  });
+});
+
+describe("cast-fixed-facts: Dan has not been abroad yet (England is a plan, d102 and d151-161)", () => {
+  it("warns when Dan has visited / been to another country", () => {
+    for (const t of ["Dan has visited several countries.", "Dan has been abroad.", "Dan has been to England.", "Dan has been overseas twice.", "Dan has already visited Japan.", "Dan has flown to England."]) expect(run(t), t).toHaveLength(1);
+  });
+  it("is quiet for the negative, the plan, a question and other people", () => {
+    for (const t of ["Dan has never been overseas.", "Dan has not been to England.", "Dan wants to visit England next year.", "Has Dan been to England?", "Rose has been to the theatre.", "Dan has visited several cities.", "Dan has been to the post office.", "Dan has gone to the hospital."]) expect(run(t), t).toEqual([]);
   });
 });
 

@@ -3885,7 +3885,7 @@
     "ipa": { "us": "/ʌp/", "uk": "/ʌp/" },
     "th": "ขึ้น, ข้างบน",
     "topics": ["function_words"],
-    "examples": [{ "en": "Stand up, please.", "th": "ช่วยลุกขึ้นยืนหน่อย" }, { "en": "Look up at the bird.", "th": "เงยหน้ามองนกสิ" }],
+    "examples": [{ "en": "Stand up, please.", "th": "ช่วยลุกขึ้นยืนหน่อย" }, { "en": "Hands up, please.", "th": "ยกมือขึ้นหน่อย" }],
     "collocations": ["stand up", "look up"]
   },
   {
@@ -9949,7 +9949,7 @@
     "ipa": { "us": "/læmp/", "uk": "/læmp/" },
     "th": "โคมไฟ",
     "topics": ["home"],
-    "examples": [{ "en": "The lamp is on the desk.", "th": "โคมไฟอยู่บนโต๊ะ" }, { "en": "I turn on the lamp at night.", "th": "ฉันเปิดโคมไฟตอนกลางคืน" }],
+    "examples": [{ "en": "The lamp is on the desk.", "th": "โคมไฟอยู่บนโต๊ะ" }, { "en": "I use the lamp at night.", "th": "ฉันใช้โคมไฟตอนกลางคืน" }],
     "collocations": ["a desk lamp"],
     "forms": { "plural": "lamps" }
   },
@@ -11639,7 +11639,7 @@
     "ipa": { "us": "/fæn/", "uk": "/fæn/" },
     "th": "พัดลม",
     "topics": ["home"],
-    "examples": [{ "en": "The room has a fan.", "th": "ห้องมีพัดลม" }, { "en": "Turn on the fan.", "th": "เปิดพัดลม" }],
+    "examples": [{ "en": "The room has a fan.", "th": "ห้องมีพัดลม" }, { "en": "The fan is next to the bed.", "th": "พัดลมอยู่ติดกับเตียง" }],
     "collocations": ["turn on the fan"],
     "forms": { "plural": "fans" }
   },

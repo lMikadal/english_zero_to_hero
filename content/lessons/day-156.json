@@ -1,0 +1,382 @@
+{
+  "day": 156,
+  "phase": 3,
+  "week": 23,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "I have just arrived: just, already, yet",
+    "th": "ฉันเพิ่งมาถึง: just, already, yet"
+  },
+  "objectives": [
+    {
+      "en": "Say what has just happened and what has already happened: I have just arrived. She has already eaten",
+      "th": "บอกสิ่งที่เพิ่งเกิดและเกิดแล้วได้: I have just arrived. She has already eaten"
+    },
+    {
+      "en": "Say what has not happened yet and ask: I have not eaten yet. Have you finished yet?",
+      "th": "บอกสิ่งที่ยังไม่เกิดและถามได้: I have not eaten yet. Have you finished yet?"
+    },
+    {
+      "en": "Say /dʒ/ in just and /j/ in yet",
+      "th": "ออกเสียง /dʒ/ ใน just และ /j/ ใน yet ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-just",
+    "v-already",
+    "v-yet",
+    "v-recently",
+    "v-lately"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sounds /dʒ/ and /j/",
+        "th": "เสียง /dʒ/ และ /j/"
+      },
+      "exercises": [
+        {
+          "id": "d156-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "just",
+          "ipa": "/dʒ/",
+          "tipTh": "just /dʒʌst/ เสียง /dʒ/ ลิ้นแตะเพดานและมีเสียงก้อง ต่างจาก yet /jet/ ที่เป็น /j/ เหมือน ย ยักษ์ คนไทยมักออก just เป็น /jʌst/ จนฟังเหมือน yes",
+          "examples": [
+            "just",
+            "yet",
+            "already",
+            "recently"
+          ]
+        },
+        {
+          "id": "d156-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม just เสียง /dʒ/"
+          },
+          "text": "I have just arrived.",
+          "ipa": "/aɪ həv dʒʌst əˈraɪvd/"
+        },
+        {
+          "id": "d156-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม yet เสียง /j/ ท้ายประโยค"
+          },
+          "text": "I have not eaten yet.",
+          "ipa": "/aɪ həv nɑːt ˈiːtn jet/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: just, already, yet",
+        "th": "ฟัง: just, already, yet"
+      },
+      "exercises": [
+        {
+          "id": "d156-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "just / already / yet: เพิ่ง แล้ว ยัง",
+          "bodyTh": "just = เพิ่ง (วางก่อนช่อง 3) I have just arrived. already = แล้ว (ก่อนช่อง 3 หรือท้ายประโยค) She has already eaten. yet = ยัง (ท้ายประโยค ใช้ในคำถามและปฏิเสธ) I have not eaten yet. Have you finished yet? ถ้าบอกเวลาที่จบไปแล้ว ใช้อดีต I ate at six.\nผิดบ่อย: I have eaten yet ✗ → I have already eaten ✓ และ I have not eaten already ✗ → I have not eaten yet ✓",
+          "examples": [
+            {
+              "en": "I have just arrived.",
+              "th": "ฉันเพิ่งมาถึง"
+            },
+            {
+              "en": "She has already eaten.",
+              "th": "เธอกินแล้ว"
+            },
+            {
+              "en": "I have not eaten yet.",
+              "th": "ฉันยังไม่ได้กิน"
+            },
+            {
+              "en": "Have you finished yet?",
+              "th": "คุณทำเสร็จหรือยัง"
+            }
+          ],
+          "structures": [
+            "just-already-yet"
+          ],
+          "table": [
+            [
+              "คำ",
+              "ความหมาย",
+              "ตัวอย่าง"
+            ],
+            [
+              "just",
+              "เพิ่ง",
+              "I have just arrived"
+            ],
+            [
+              "already",
+              "แล้ว",
+              "She has already eaten"
+            ],
+            [
+              "not ... yet",
+              "ยังไม่",
+              "I have not eaten yet"
+            ],
+            [
+              "... yet?",
+              "หรือยัง",
+              "Have you finished yet?"
+            ]
+          ]
+        },
+        {
+          "id": "d156-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครยังไม่กลับบ้าน"
+          },
+          "audioText": "Rose: Leo, have you done your homework yet? Leo: Yes, I have. I have already finished it. Rose: Have you eaten yet? Leo: No, I haven't eaten yet. I am hungry. Rose: I have just cooked dinner. Dan has not come home yet.",
+          "question": {
+            "en": "Who has not come home yet?",
+            "th": "ใครยังไม่กลับบ้าน"
+          },
+          "choices": [
+            "Dan",
+            "Leo",
+            "Rose"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d156-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-just"
+            },
+            {
+              "vocabId": "v-already"
+            },
+            {
+              "vocabId": "v-yet"
+            },
+            {
+              "vocabId": "v-recently"
+            },
+            {
+              "vocabId": "v-lately"
+            }
+          ]
+        },
+        {
+          "id": "d156-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนโทรหาใครแล้ว"
+          },
+          "audioText": "Nan: Mali, I have just arrived at the hotel. I have already called Rose. I have not eaten yet. Mali: You have been busy lately, Nan. Please rest. I have not seen you recently.",
+          "question": {
+            "en": "Who has Nan already called?",
+            "th": "แนนโทรหาใครแล้ว"
+          },
+          "choices": [
+            "Rose",
+            "Mali",
+            "Dan"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d156-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I have just finished my homework. Have you eaten yet? I have not eaten yet."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: just, already, yet",
+        "th": "พูด: just, already, yet"
+      },
+      "exercises": [
+        {
+          "id": "d156-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have just arrived.",
+            "She has already eaten.",
+            "I have not eaten yet.",
+            "Have you finished yet?",
+            "Leo has already done his homework.",
+            "Dan has not come home yet.",
+            "I have been busy lately.",
+            "Rose has been busy recently.",
+            "I have just cooked dinner."
+          ]
+        },
+        {
+          "id": "d156-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามนี้ พูดว่า No, I have not eaten yet. หรือ Yes, I have."
+          },
+          "prompt": "Have you eaten yet?",
+          "sampleAnswer": "No, I have not eaten yet.",
+          "keywords": [
+            "yet"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: dinner time",
+        "th": "อ่าน: เวลาอาหารเย็น"
+      },
+      "exercises": [
+        {
+          "id": "d156-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "It is six o'clock. Rose has just cooked dinner. Leo has already done his homework. Nan has called, and she has just arrived at the hotel in Chiang Mai. Dan has not come home yet. He has been busy recently at the hospital. Rose has been tired lately. Leo is hungry. He has not eaten yet.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who has just cooked dinner?",
+                "th": "ใครเพิ่งทำอาหารเย็น"
+              },
+              "choices": [
+                "Rose",
+                "Nan",
+                "Leo"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who has not come home yet?",
+                "th": "ใครยังไม่กลับบ้าน"
+              },
+              "choices": [
+                "Dan",
+                "Leo",
+                "Rose"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Has Leo eaten yet?",
+                "th": "ลีโอกินหรือยัง"
+              },
+              "choices": [
+                "No, he hasn't.",
+                "Yes, he has.",
+                "Yes, he did."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: just, already, yet",
+        "th": "เขียน: just, already, yet"
+      },
+      "exercises": [
+        {
+          "id": "d156-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "have",
+            "just",
+            "arrived"
+          ],
+          "answer": "I have just arrived",
+          "statementOnly": true
+        },
+        {
+          "id": "d156-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย just, already หรือ yet (เพิ่ง; แล้ว; ยัง)"
+          },
+          "text": "I have ___ arrived. She has ___ eaten. I have not eaten ___.",
+          "answer": [
+            "just",
+            "already",
+            "yet"
+          ]
+        },
+        {
+          "id": "d156-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันเพิ่งมาถึง",
+          "accept": [
+            "I have just arrived",
+            "I just arrived"
+          ]
+        },
+        {
+          "id": "d156-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เธอกินแล้ว",
+          "accept": [
+            "She has already eaten",
+            "She has eaten already",
+            "She's already eaten",
+            "She already ate",
+            "She ate already"
+          ]
+        },
+        {
+          "id": "d156-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันยังไม่ได้กิน",
+          "accept": [
+            "I have not eaten yet",
+            "I haven't eaten yet"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "day": 152,
+  "phase": 3,
+  "week": 22,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "I have seen it: past participles",
+    "th": "ฉันเคยเห็นมัน: กริยาช่อง 3"
+  },
+  "objectives": [
+    {
+      "en": "Use the past participle: regular -ed, the same as the past (won, spent, brought) and different (seen, eaten, done, flown, been)",
+      "th": "ใช้กริยาช่อง 3 ได้: แบบ -ed แบบเหมือนอดีต (won, spent, brought) และแบบต่างจากอดีต (seen, eaten, done, flown, been)"
+    },
+    {
+      "en": "Say what you have seen, eaten, won and flown: I have seen a waterfall",
+      "th": "บอกสิ่งที่เคยเห็น เคยกิน เคยชนะ เคยบินได้: I have seen a waterfall"
+    },
+    {
+      "en": "Say the long /iː/ in seen and the short /ʌ/ in done",
+      "th": "ออกเสียง /iː/ ยาวใน seen และ /ʌ/ สั้นใน done ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-fly",
+    "v-win",
+    "v-spend",
+    "v-bring",
+    "v-sail",
+    "v-explore",
+    "v-discover",
+    "v-prize"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sounds in seen, been and done",
+        "th": "เสียงใน seen, been และ done"
+      },
+      "exercises": [
+        {
+          "id": "d152-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "seen",
+          "ipa": "/iː/",
+          "tipTh": "seen /siːn/ มีเสียง /iː/ ยาว (ปากยิ้มกว้าง) ต่างจาก been /bɪn/ ที่สั้นและผ่อน eaten /ˈiːtn/ ท้ายเบา ส่วน done /dʌn/ ออกเสียงเหมือน run ไม่ใช่ /doʊn/ คนไทยมักออก done เป็น /doʊn/ เหมือน don't",
+          "examples": [
+            "seen",
+            "been",
+            "eaten",
+            "done"
+          ]
+        },
+        {
+          "id": "d152-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม seen เสียงยาว /siːn/"
+          },
+          "text": "I have seen a waterfall.",
+          "ipa": "/aɪ həv siːn ə ˈwɔːtərfɔːl/"
+        },
+        {
+          "id": "d152-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม done /dʌn/ เสียงสั้น"
+          },
+          "text": "I have done my homework.",
+          "ipa": "/aɪ həv dʌn maɪ ˈhoʊmwɜːrk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: what has happened?",
+        "th": "ฟัง: เกิดอะไรขึ้นมาบ้าง"
+      },
+      "exercises": [
+        {
+          "id": "d152-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "กริยาช่อง 3: -ed, เหมือนอดีต และต่างจากอดีต",
+          "bodyTh": "กริยามีกฎ: ช่อง 3 = -ed เหมือนอดีต visited, climbed. หลายตัวช่อง 3 เหมือนอดีต bought, made, had, won, spent, brought. บางตัวต่างจากอดีต: see saw seen, eat ate eaten, do did done, fly flew flown, be was been\nผิดบ่อย: I have saw a waterfall ✗ → I have seen a waterfall ✓ และ She has ate noodles ✗ → She has eaten noodles ✓",
+          "examples": [
+            {
+              "en": "I have seen a waterfall.",
+              "th": "ฉันเคยเห็นน้ำตก"
+            },
+            {
+              "en": "Nan has eaten local food.",
+              "th": "แนนเคยกินอาหารท้องถิ่น"
+            },
+            {
+              "en": "Nan has flown to Chiang Mai.",
+              "th": "แนนเคยบินไปเชียงใหม่"
+            },
+            {
+              "en": "Leo has won a prize.",
+              "th": "ลีโอเคยได้รางวัล"
+            }
+          ],
+          "structures": [
+            "past-participle"
+          ],
+          "table": [
+            [
+              "กริยา",
+              "อดีต",
+              "ช่อง 3"
+            ],
+            [
+              "see",
+              "saw",
+              "seen"
+            ],
+            [
+              "eat",
+              "ate",
+              "eaten"
+            ],
+            [
+              "do",
+              "did",
+              "done"
+            ],
+            [
+              "fly",
+              "flew",
+              "flown"
+            ],
+            [
+              "be",
+              "was / were",
+              "been"
+            ]
+          ]
+        },
+        {
+          "id": "d152-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครเคยบินไปเชียงใหม่"
+          },
+          "audioText": "Leo: Mali has seen a waterfall and a cave near her house. She has explored the cave with me. Nan has flown to Chiang Mai, and she has eaten local food there. Nan has brought a gift to Mali. We have discovered a small path near the waterfall. We have sailed to the island by boat.",
+          "question": {
+            "en": "Who has flown to Chiang Mai?",
+            "th": "ใครเคยบินไปเชียงใหม่"
+          },
+          "choices": [
+            "Nan",
+            "Leo",
+            "Mali"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d152-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-fly"
+            },
+            {
+              "vocabId": "v-win"
+            },
+            {
+              "vocabId": "v-spend"
+            },
+            {
+              "vocabId": "v-bring"
+            },
+            {
+              "vocabId": "v-sail"
+            },
+            {
+              "vocabId": "v-explore"
+            },
+            {
+              "vocabId": "v-discover"
+            },
+            {
+              "vocabId": "v-prize"
+            }
+          ]
+        },
+        {
+          "id": "d152-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอเอาอะไรมาโรงเรียน"
+          },
+          "audioText": "Leo: Our team has won three matches this year. I have won a prize too. I have brought my prize to school. I have done my homework and I have spent a lot of time on it. I have seen the new film.",
+          "question": {
+            "en": "What did Leo bring to school?",
+            "th": "ลีโอเอาอะไรมาโรงเรียน"
+          },
+          "choices": [
+            "His prize",
+            "His ball",
+            "His bag"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d152-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I have seen a waterfall. We have discovered a small path near the cave."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what have you seen and done?",
+        "th": "พูด: เคยเห็นและเคยทำอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d152-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have seen a waterfall.",
+            "Nan has flown to Chiang Mai.",
+            "Leo's team has won a match.",
+            "Leo has won a prize.",
+            "We have sailed to the island.",
+            "I have explored a cave.",
+            "Leo has discovered a small path.",
+            "I have spent a lot of money.",
+            "Rose has eaten noodles.",
+            "I have done my homework."
+          ]
+        },
+        {
+          "id": "d152-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณเคยเห็น พูดว่า I have seen ..."
+          },
+          "prompt": "Say what you have seen.",
+          "sampleAnswer": "I have seen a cave.",
+          "keywords": [
+            "seen"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's year",
+        "th": "อ่าน: ปีของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d152-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo has had a great year. His team has won three matches and he has won a prize. Nan has flown to Chiang Mai and she has brought a gift to Mali. Mali has explored the cave with Leo, and they have discovered a small path near the waterfall. Leo has seen a lot of birds. The family has sailed to the island too. He has spent a lot of time with Mali. They have eaten noodles together.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Nan bring to Mali?",
+                "th": "แนนเอาอะไรไปให้มาลี"
+              },
+              "choices": [
+                "A gift",
+                "A map",
+                "A cake"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where is the small path?",
+                "th": "ทางเล็ก ๆ อยู่ที่ไหน"
+              },
+              "choices": [
+                "Near the waterfall",
+                "Near the school",
+                "Near the bank"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who has won a prize?",
+                "th": "ใครเคยได้รางวัล"
+              },
+              "choices": [
+                "Leo",
+                "Nan",
+                "Mali"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: I have seen",
+        "th": "เขียน: ฉันเคยเห็น"
+      },
+      "exercises": [
+        {
+          "id": "d152-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "have",
+            "done",
+            "my",
+            "homework"
+          ],
+          "answer": "I have done my homework",
+          "statementOnly": true
+        },
+        {
+          "id": "d152-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย seen หรือ eaten (เห็น; กิน)"
+          },
+          "text": "I have ___ a waterfall. Nan has ___ local food.",
+          "answer": [
+            "seen",
+            "eaten"
+          ]
+        },
+        {
+          "id": "d152-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอเคยได้รางวัล",
+          "accept": [
+            "Leo has won a prize"
+          ]
+        },
+        {
+          "id": "d152-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แนนเคยบินไปเชียงใหม่",
+          "accept": [
+            "Nan has flown to Chiang Mai"
+          ]
+        },
+        {
+          "id": "d152-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันเคยเห็นน้ำตก",
+          "accept": [
+            "I have seen a waterfall"
+          ]
+        }
+      ]
+    }
+  ]
+}

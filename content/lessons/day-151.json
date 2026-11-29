@@ -1,0 +1,393 @@
+{
+  "day": 151,
+  "phase": 3,
+  "week": 22,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "I have visited Chiang Mai: life experiences",
+    "th": "ฉันเคยไปเชียงใหม่: ประสบการณ์ในชีวิต"
+  },
+  "objectives": [
+    {
+      "en": "Say what you have visited or tried in your life with have / has + a past participle: I have visited Chiang Mai",
+      "th": "บอกสิ่งที่เคยไปหรือเคยลองในชีวิตด้วย have / has + กริยาช่อง 3 ได้: I have visited Chiang Mai"
+    },
+    {
+      "en": "Say where you have never been: I have never been to Japan",
+      "th": "บอกสถานที่ที่ไม่เคยไปได้: I have never been to Japan"
+    },
+    {
+      "en": "Say the weak /həv/ in I have visited and the vowel /ɪ/ in been",
+      "th": "ออกเสียง have แบบเบา /həv/ ใน I have visited และสระ /ɪ/ ใน been ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-ever",
+    "v-experience",
+    "v-adventure",
+    "v-foreign",
+    "v-culture",
+    "v-local",
+    "v-palace",
+    "v-ancient"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /həv/ and the word been",
+        "th": "เสียง /həv/ และคำว่า been"
+      },
+      "exercises": [
+        {
+          "id": "d151-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "have",
+          "ipa": "/həv/",
+          "tipTh": "ในประโยค have เสียงเบา /həv/ (ไม่ใช่ /hæv/) และมักย่อเป็น 've: I've visited คนไทยมักออกเสียงเต็ม /hæv/ ทุกครั้งซึ่งฟังแข็ง ส่วน been ในอังกฤษแบบอเมริกันออกเสียง /bɪn/ เหมือน bin",
+          "examples": [
+            "have",
+            "has",
+            "been",
+            "never"
+          ]
+        },
+        {
+          "id": "d151-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม have เสียงเบา /həv/"
+          },
+          "text": "I have visited Chiang Mai.",
+          "ipa": "/aɪ həv ˈvɪzɪtɪd ˌtʃiːæŋ ˈmaɪ/"
+        },
+        {
+          "id": "d151-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม been ออกเสียง /bɪn/"
+          },
+          "text": "I have never been to Japan.",
+          "ipa": "/aɪ həv ˈnevər bɪn tə dʒəˈpæn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: what have you done?",
+        "th": "ฟัง: เคยทำอะไรมาบ้าง"
+      },
+      "exercises": [
+        {
+          "id": "d151-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "have / has + กริยาช่อง 3: เคยทำอะไรมาแล้ว",
+          "bodyTh": "บอกสิ่งที่เคยทำ โดยไม่บอกเวลา: have / has + กริยาช่อง 3 (กริยาที่ลงท้าย -ed ช่อง 3 เหมือนอดีต) I have visited Chiang Mai. Mali has climbed a mountain.\nไม่เคย: have / has + never + ช่อง 3 I have never been to Japan. (been = ช่อง 3 ของ be)\nผิดบ่อย: I have visit Chiang Mai ✗ → I have visited Chiang Mai ✓ และ I have visited Chiang Mai yesterday ✗ → I visited Chiang Mai yesterday ✓",
+          "examples": [
+            {
+              "en": "I have visited Chiang Mai.",
+              "th": "ฉันเคยไปเชียงใหม่"
+            },
+            {
+              "en": "Mali has climbed a mountain.",
+              "th": "มาลีเคยปีนภูเขา"
+            },
+            {
+              "en": "We have tried local food.",
+              "th": "เราเคยลองอาหารท้องถิ่น"
+            },
+            {
+              "en": "Dan has never been to England.",
+              "th": "แดนไม่เคยไปอังกฤษ"
+            }
+          ],
+          "structures": [
+            "present-perfect"
+          ],
+          "table": [
+            [
+              "ประธาน",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "I / you / we / they",
+              "have + ช่อง 3",
+              "I have visited Chiang Mai"
+            ],
+            [
+              "he / she / it / ชื่อ",
+              "has + ช่อง 3",
+              "Mali has climbed a mountain"
+            ],
+            [
+              "ไม่เคย",
+              "have / has never + ช่อง 3",
+              "Dan has never been to England"
+            ],
+            [
+              "be",
+              "been",
+              "We have been to the island"
+            ]
+          ]
+        },
+        {
+          "id": "d151-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครไม่เคยไปอังกฤษ"
+          },
+          "audioText": "Rose: Mali has visited a palace in Bangkok. She has climbed a mountain near Chiang Mai. Dan has never been to England. He has a plan. He wants to visit England next year. Leo has never been to a foreign country.",
+          "question": {
+            "en": "Who has never been to England?",
+            "th": "ใครไม่เคยไปอังกฤษ"
+          },
+          "choices": [
+            "Dan",
+            "Mali",
+            "Rose"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d151-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-ever"
+            },
+            {
+              "vocabId": "v-experience"
+            },
+            {
+              "vocabId": "v-adventure"
+            },
+            {
+              "vocabId": "v-foreign"
+            },
+            {
+              "vocabId": "v-culture"
+            },
+            {
+              "vocabId": "v-local"
+            },
+            {
+              "vocabId": "v-palace"
+            },
+            {
+              "vocabId": "v-ancient"
+            }
+          ]
+        },
+        {
+          "id": "d151-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนพักที่ไหนในเชียงใหม่"
+          },
+          "audioText": "Nan: I have stayed in a small hotel in Chiang Mai. I have tried local food and I have visited an ancient temple. It was a great adventure. It is the best experience I have ever had. I have never been abroad. I love the local culture.",
+          "question": {
+            "en": "Where did Nan stay?",
+            "th": "แนนพักที่ไหน"
+          },
+          "choices": [
+            "In a small hotel",
+            "With Mali",
+            "In a tent"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d151-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I have visited an ancient palace. It is the best experience I have ever had."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my experiences",
+        "th": "พูด: ประสบการณ์ของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d151-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have visited Chiang Mai.",
+            "Mali has climbed a mountain.",
+            "We have tried local food.",
+            "Dan has never been to England.",
+            "Leo has never been to a foreign country.",
+            "I have visited an ancient palace.",
+            "It is the best experience I have ever had.",
+            "It was a great adventure.",
+            "I love the local culture."
+          ]
+        },
+        {
+          "id": "d151-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสถานที่ที่คุณเคยไป พูดว่า I have visited ..."
+          },
+          "prompt": "Say a city you have visited.",
+          "sampleAnswer": "I have visited Chiang Mai.",
+          "keywords": [
+            "visited"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the family and their trips",
+        "th": "อ่าน: ครอบครัวและการเดินทาง"
+      },
+      "exercises": [
+        {
+          "id": "d151-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's family loves adventure. Last December they went to Chiang Mai by train. The family loves the local culture. They have visited an ancient temple and a palace in Bangkok. They have tried local food, and Leo has climbed a mountain near Mali's house. In March they went to the island by boat. Leo has never been to a foreign country. He wants to visit one with Dan.",
+          "questions": [
+            {
+              "question": {
+                "en": "How did the family go to Chiang Mai last December?",
+                "th": "ครอบครัวไปเชียงใหม่เดือนธันวาคมปีที่แล้วอย่างไร"
+              },
+              "choices": [
+                "By train",
+                "By boat",
+                "By plane"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What has Leo climbed?",
+                "th": "ลีโอเคยปีนอะไร"
+              },
+              "choices": [
+                "A mountain near Mali's house",
+                "A palace",
+                "A tree in the garden"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who does Leo want to visit a foreign country with?",
+                "th": "ลีโออยากไปต่างประเทศกับใคร"
+              },
+              "choices": [
+                "Dan",
+                "Mali",
+                "Ann"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: I have visited",
+        "th": "เขียน: ฉันเคยไป"
+      },
+      "exercises": [
+        {
+          "id": "d151-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "have",
+            "visited",
+            "an",
+            "ancient",
+            "temple"
+          ],
+          "answer": "I have visited an ancient temple",
+          "statementOnly": true
+        },
+        {
+          "id": "d151-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย have หรือ has (ฉัน; มาลี)"
+          },
+          "text": "I ___ visited a palace. Mali ___ climbed a mountain.",
+          "answer": [
+            "have",
+            "has"
+          ]
+        },
+        {
+          "id": "d151-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันเคยไปเชียงใหม่",
+          "accept": [
+            "I have been to Chiang Mai",
+            "I have visited Chiang Mai"
+          ]
+        },
+        {
+          "id": "d151-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันไม่เคยไปญี่ปุ่น",
+          "accept": [
+            "I have never been to Japan"
+          ]
+        },
+        {
+          "id": "d151-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "นี่คือพระราชวังที่ใหญ่ที่สุดที่ฉันเคยไปเที่ยว",
+          "accept": [
+            "It is the biggest palace I have ever visited",
+            "This is the biggest palace I have ever visited",
+            "It is the biggest palace I have ever been to",
+            "This is the biggest palace I have ever been to"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -114,3 +114,33 @@ export const ALWAYS_ALLOWED: ReadonlySet<string> = new Set([
 export const BLOCKED_WORDS: readonly string[] = [
   "hell", "damn", "shit", "fuck", "bitch", "bastard", "whore", "slut", "cunt", "nigger", "faggot",
 ];
+
+/**
+ * Words that may appear in an EXTRA accepted answer (accept[1..]) although no lesson has taught them yet: rule "extra-accept-words"
+ * (warning). A learner who knows more may type them. The list is per exercise and word (key "<exercise id>:<word>", value = the reason),
+ * so the same word in another exercise still warns. Every entry was checked on 2026-11-29 (weeks 1-22 and checkpoints 030-150): each is
+ * a natural alternative a learner who knows more would type, none changes the meaning.
+ */
+export const EXTRA_ACCEPT_ALLOWED: Record<string, string> = {
+  "d001-write-02:pleased": "natural greeting alternative (day 1)",
+  "d001-write-02:glad": "natural greeting alternative (day 1)",
+  "d003-write-02:come": "I come from = I am from",
+  "d004-listen-03:goodnight": "one-word greeting alternative",
+  "d004-write-03:goodnight": "one-word greeting alternative",
+  "d005-write-03:can": "polite alternative (Can / Could you spell ...)",
+  "d005-write-03:could": "polite alternative",
+  "d009-write-03:years": "ten years old = ten (the age phrase)",
+  "d010-write-03:that": "That is = This is",
+  "c030-write-07:years": "ten years old = ten (the age phrase)",
+  "c030-write-08:costs": "costs = is, in a price sentence",
+  "d058-write-03:raining": "It is raining = the road is wet because of rain",
+  "c060-write-07:pm": "the time written with pm",
+  "d061-write-03:lot": "a lot of fun = fun",
+  "d088-write-04:toothache": "toothache = a sore tooth",
+  "c090-write-07:television": "television = TV",
+  "c090-write-08:would": "polite request alternative",
+  "c090-write-08:will": "polite request alternative",
+  "d124-write-05:area": "area = neighbourhood",
+  "d149-write-05:word": "the word tall = tall",
+  "c150-write-08:away": "far away = far",
+};

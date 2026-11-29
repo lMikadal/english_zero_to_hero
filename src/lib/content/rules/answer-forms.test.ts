@@ -159,6 +159,12 @@ describe("answer-forms: Name + participle converges (no ping-pong, never prints 
     expect(out[0].message).not.toMatch(WRONG);
     expect(check(translate(["Ann has come home", "Ann's come home"]))).toEqual([]);
   });
+  it("a name before a perfect-only participle is folded by grading: Leo has won / Nan has flown need no 's accept, Ann has visited still does", () => {
+    expect(check(translate(["Leo has won a prize"]))).toEqual([]);
+    expect(check(translate(["Nan has flown to Chiang Mai"]))).toEqual([]);
+    expect(check(translate(["Nan has been to Chiang Mai"]))).toEqual([]);
+    expect(check(translate(["Ann has visited Mali"]))).toHaveLength(1);
+  });
   it("no message of any firing in a table contains '<name or pronoun> is <participle>'", () => {
     const sentences = ["Tom's come home", "Sam's finished", "He's tired", "It's gone", "She has finished", "Ann has eaten", "He's never been here", "She's just arrived", "What's he done", "He's used my pen"];
     for (const s of sentences) for (const p of check(translate([s]))) expect(p.message, s).not.toMatch(WRONG);
@@ -214,7 +220,7 @@ describe("answer-forms and grading never disagree: rule silent => grading accept
     "He's a doctor", "He is a doctor", "She's not happy", "She is not happy", "It's the big door", "That's my pen", "What's your name", "Where is the bus",
     "He's in the park", "He is reading", "He's been to Japan", "He has been to Japan", "She's got a cat", "She has got a cat",
     "He's tired", "He is tired", "He's never been to Japan", "He has never been to Japan", "She's just finished", "She has finished",
-    "What's he done", "He's used my pen", "He has used my pen", "It's gone", "He's never late", "He is never late",
+    "What's he done", "He's used my pen", "He has used my pen", "He's never late", "He is never late",
     "She's very happy", "She is very happy", "It's not very big", "It is not very big", "He's very tired", "He is very tired", "He's very much done it",
     "Tom's come home", "Tom has come home", "Sam is happy", "Sam's happy", "My name is Ann", "My name's Ann", "I would go", "I'd go", "I'd like tea",
   ];

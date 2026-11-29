@@ -131,7 +131,7 @@ describe("sReading: the one predicate", () => {
     expect(read("he's been here")).toBe("has");
     expect(read("he's not been here")).toBeNull();
     expect(read("he's never been here")).toBeNull();
-    expect(read("he's gone")).toBeNull();
+    expect(read("he's gone")).toBe("has"); expect(read("he's done")).toBeNull();
     expect(read("he's")).toBeNull();
     expect(read("he's very happy")).toBe("is");
     expect(read("he's not very happy")).toBe("is");
@@ -147,5 +147,37 @@ describe("closed lists", () => {
     const { vocab } = readContent(path.resolve(import.meta.dirname, "../../../content"));
     const missing = vocab.flatMap(({ items }) => items.filter((i) => i.pos === "adjective" && !isParticipleLike(i.word.toLowerCase()) && !ADJECTIVES.has(i.word.toLowerCase())).map((i) => i.word));
     expect(missing).toEqual([]);
+  });
+});
+
+describe("'s directly before a participle that can only be the perfect: gone seen eaten written taken given driven ridden spoken swum sung drawn forgotten (week 22b)", () => {
+  it("folds to has, so He's gone / He has gone are one answer", () => {
+    expect(matchesAny("He has gone to Japan", ["He's gone to Japan"])).toBe(true);
+    expect(matchesAny("He's gone to Japan", ["He has gone to Japan"])).toBe(true);
+    expect(matchesAny("She's seen the temple", ["She has seen the temple"])).toBe(true);
+    expect(matchesAny("It's eaten", ["It has eaten"])).toBe(true);
+  });
+  it("never makes He is gone right for He's gone, and leaves ambiguous participles alone (done, worn, drunk, -ed words)", () => {
+    expect(matchesAny("He is gone to Japan", ["He's gone to Japan"])).toBe(false);
+    expect(matchesAny("He has done it", ["He's done it"])).toBe(false);
+    expect(matchesAny("She has visited Mali", ["She's visited Mali"])).toBe(false);
+    expect(matchesAny("He has never been to Japan", ["He's never been to Japan"])).toBe(false);
+  });
+});
+
+describe("'s before won / flown / brought / bought / spent / had (never an adjective) folds to has, for names too", () => {
+  it("Leo's won a prize = Leo has won a prize; Nan's flown = Nan has flown; He's had a cold = He has had a cold", () => {
+    expect(matchesAny("Leo has won a prize", ["Leo's won a prize"])).toBe(true);
+    expect(matchesAny("Nan's flown to Chiang Mai", ["Nan has flown to Chiang Mai"])).toBe(true);
+    expect(matchesAny("He has had a cold", ["He's had a cold"])).toBe(true);
+    expect(matchesAny("She's spent a lot", ["She has spent a lot"])).toBe(true);
+    expect(matchesAny("Leo is won a prize", ["Leo's won a prize"])).toBe(false);
+  });
+});
+
+describe("a name's + been is has been (a possessive cannot be followed by been)", () => {
+  it("Nan's been to Chiang Mai = Nan has been to Chiang Mai, but Nan is been is wrong", () => {
+    expect(matchesAny("Nan has been to Chiang Mai", ["Nan's been to Chiang Mai"])).toBe(true);
+    expect(matchesAny("Nan is been to Chiang Mai", ["Nan's been to Chiang Mai"])).toBe(false);
   });
 });

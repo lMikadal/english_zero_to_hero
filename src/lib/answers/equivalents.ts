@@ -61,7 +61,7 @@ export const ADJECTIVES: ReadonlySet<string> = new Set((
   "right wrong easy hard difficult cheap expensive clean dirty kind sick ill well great ok okay sorry angry afraid sure pretty beautiful quiet loud " +
   "fast slow strong weak rich poor full empty open safe real true correct high low heavy light dark bright soft sweet delicious famous different same " +
   "special important interesting funny friendly careful lovely red blue green yellow black white brown pink orange purple grey gray hungry fun " +
-  "favourite favorite next last wonderful terrible windy dark spicy fresh lazy strange better boring dangerous comfortable modern noisy deep wide popular rainy cloudy sunny wet dry nervous healthy fit sore vegetarian single double available proud lucky shy polite honest clever smart cute proud brave calm crazy rude silly all"
+  "favourite favorite next last wonderful terrible windy dark spicy fresh lazy strange better boring dangerous comfortable modern noisy deep wide popular rainy cloudy sunny wet dry nervous healthy fit sore vegetarian single double available proud lucky shy polite honest clever smart cute proud brave calm crazy rude silly all foreign local ancient amazing scary exciting unusual allergic"
 ).split(" "));
 const NUMBER_WORD_SET = new Set<string>([...NUMBER_WORDS.flatMap(([, w]) => w.split(" ")), "zero", "hundred", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]);
 const NOT_ING = new Set(["thing", "bring", "spring", "string", "swing"]);
@@ -98,7 +98,7 @@ export function sReading(tokens: readonly string[], i: number): "is" | "has" | n
   const t = tokens[i];
   if (t === undefined || !S_FORM.test(t)) return null;
   let next = tokens[i + 1];
-  if (next === "been" || next === "got") return "has";
+  if (next === "been" || next === "got" || (next !== undefined && PERFECT_ONLY.has(next))) return "has";
   if (t === "name's") return next !== undefined && isParticipleLike(next) ? null : "is";
   let j = i + 1;
   if (tokens[j] === "not") j++;
@@ -112,6 +112,9 @@ export function sReading(tokens: readonly string[], i: number): "is" | "has" | n
   if (!afterVery && next !== undefined && OBJECT_PRONOUNS.has(next) && /^(he|she|it)'s$/.test(t)) return "is";
   return next !== undefined && isSafeAfterS(next) ? "is" : null;
 }
+/** Participles that only the present perfect uses ("He's gone" = "He has gone"): 's before them is "has". Not: done, worn, drunk (adjectives too) and -ed words. */
+export const PERFECT_ONLY = new Set(["gone", "seen", "eaten", "written", "taken", "given", "driven", "ridden", "spoken", "swum", "sung", "drawn", "forgotten", "won", "flown", "brought", "bought", "spent", "had"]);
+const NAME_S = /^[a-z]+'s$/;
 const WOULD = /^(i|you|he|she|we|they)'d$/;
 const NOT_ED = new Set(["speed", "breed", "indeed", "hundred", "need", "feed", "seed", "weed", "deed", "reed", "heed", "shed", "sled", "naked"]);
 
@@ -154,6 +157,8 @@ export function canonicalAnswer(normalised: string): string {
     if (t === "hundred" && tokens[i - 1] === "a") {
       out[out.length - 1] = "one"; // "a hundred" = "100"
       out.push(t);
+    } else if (NAME_S.test(t) && next !== undefined && (PERFECT_ONLY.has(next) || next === "been")) {
+      out.push(t.slice(0, -2), "has"); // "Leo's won" = "Leo has won": a possessive cannot be followed by a perfect-only participle
     } else if (S_FORM.test(t)) {
       const reading = sReading(tokens, i);
       if (reading === "has") out.push(t.slice(0, -2), "has");
