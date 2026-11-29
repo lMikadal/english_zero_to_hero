@@ -386,7 +386,8 @@
           "accept": [
             "Should I go to the doctor",
             "Should I see the doctor",
-            "Should I go to a doctor"
+            "Should I go to a doctor",
+            "Should I see a doctor"
           ]
         }
       ]

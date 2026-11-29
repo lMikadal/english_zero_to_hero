@@ -2,13 +2,13 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkFillBlankHint, HINT_MAPPINGS } from "./fill-blank-hint";
+import { checkBlankChoices, HINT_MAPPINGS } from "./blank-choices";
 import { data, exId, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const fb = (th: string, text: string, answer: string[]): Exercise => ({ id: exId(114, "write", 2), type: "fill_blank", instruction: { th }, text, answer }) as Exercise;
-const run = (ex: Exercise) => checkFillBlankHint(buildContext(data([lessonFile(114, [], [ex])], [vocabFile([vocabItem({ id: "v-cat" })])])));
+const run = (ex: Exercise) => checkBlankChoices(buildContext(data([lessonFile(114, [], [ex])], [vocabFile([vocabItem({ id: "v-cat" })])])));
 
-describe("fill-blank-hint (warning): a Thai hint with several English answers must name the English choices", () => {
+describe("blank-choices (warning): a Thai hint with several English answers must name the English choices", () => {
   it("keeps the mapping as data", () => {
     expect(HINT_MAPPINGS.map((m) => m.thai)).toEqual(["ห้าม", "ต้อง", "จะ"]);
   });
@@ -20,7 +20,7 @@ describe("fill-blank-hint (warning): a Thai hint with several English answers mu
     ] as const) {
       const out = run(fb(th, text, [...answer]));
       expect(out, th).toHaveLength(1);
-      expect(out[0]).toMatchObject({ rule: "fill-blank-hint", severity: "warning" });
+      expect(out[0]).toMatchObject({ rule: "blank-choices", severity: "warning" });
     }
   });
   it("is quiet when the instruction names the English choices, or the context leaves one answer", () => {

@@ -52,9 +52,7 @@
           "tipTh": "ในประโยคจริง must ออกเสียงเบาเป็น /məst/ (ไม่ใช่ 'มัสต์' หนัก) เช่น You must go = /ju məst ɡoʊ/ ส่วน mustn't อ่านว่า /ˈmʌsnt/ t ตรงกลางไม่ออกเสียง ท้ายคำ st ต้องออกเสียงให้ครบ",
           "examples": [
             "must",
-            "mustn't",
-            "just",
-            "first"
+            "mustn't"
           ]
         },
         {
@@ -145,7 +143,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าลีโอต้องใส่อะไร"
           },
-          "audioText": "Leo rides his bike. Dan: You must wear a helmet, Leo. It is the rule. You must stop at the red light. You mustn't cross the road when the light is red. Speed is dangerous. Be safe, Leo.",
+          "audioText": "Leo rides his bike. Dan: You must wear a helmet, Leo. It is our family rule. You must stop at the red light. You mustn't cross the road when the light is red. Speed is dangerous. Be safe, Leo.",
           "question": {
             "en": "What must Leo wear?",
             "th": "ลีโอต้องใส่อะไร"
@@ -235,7 +233,7 @@
             "You must stop.",
             "You mustn't run.",
             "You must wear a helmet.",
-            "It is the rule.",
+            "It is our family rule.",
             "The sign says: Danger.",
             "Be safe, Leo.",
             "You mustn't cross the road.",
@@ -270,7 +268,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo rides his bike to school. Rose says: \"You must wear a helmet. It is the rule. You must stop at the red light. You mustn't ride fast on the road. Speed is dangerous.\" Leo says: \"I will be safe.\"",
+          "text": "Leo rides his bike in the park. Rose says: \"You must wear a helmet. It is our family rule. You must stop at the red light. You mustn't ride fast on the road. Speed is dangerous.\" Leo says: \"I will be safe.\"",
           "questions": [
             {
               "question": {
@@ -339,7 +337,7 @@
           "id": "d114-write-02",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมคำ (ต้อง; ห้าม)"
+            "th": "เติมคำด้วย must หรือ mustn't (ต้อง; ห้าม)"
           },
           "text": "You ___ stop at the sign. You ___ cross the road.",
           "answer": [
@@ -370,7 +368,9 @@
           "accept": [
             "You mustn't cross the road when the light is red",
             "You must not cross the road when the light is red",
-            "You can't cross the road when the light is red"
+            "You can't cross the road when the light is red",
+            "Don't cross the road when the light is red",
+            "Do not cross the road when the light is red"
           ]
         },
         {

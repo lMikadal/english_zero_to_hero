@@ -492,3 +492,12 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 - `weak-form-ipa`: ตารางมี will /wəl/ และ must /məst/ และผิดเมื่อคำที่บอกว่าเบา (can, will, must, to) มีรูปหนัก /kæn/ /wɪl/ /mʌst/ /tuː/ อยู่กลางประโยค (ท้ายประโยค "Yes, I can." และ to หน้าสระ = /tu/ ถูก)
 - `cast-fixed-facts`: ตาราง never (แดนไม่ทำอาหาร ลีโอไม่กินผัก แนนไม่กินเนื้อ) และอายุ (Ray 70, Mali 60, Nan 40, Rose 30, Dan 32, Leo 9) ตัดป้ายผู้พูด `Name:` (ใช้ชื่อผู้พูดแทน I), ข้ามชื่อที่ตามด้วย 's, ไม่นับ want to + กริยา และ "the cook" เป็นคำนาม; อายุต้องมีเครื่องหมายจบอนุประโยคหลังตัวเลข
 - `superlative-group` (warning): "the <superlative> of the class / family / world / town" ควรเป็น in, "in the three / two" ควรเป็น of; `missing-the-superlative` ข้าม possessive ที่เป็นคำนาม ("my mother's best friend")
+
+### กฎเพิ่มจากรีวิวสัปดาห์ 17
+- `prohibition-accepts` (warning, ตั้งแต่วัน 114): `translate_th_en` ที่ไทยขึ้นต้นด้วย ห้าม ต้องรับรูปคำสั่ง "Don't ..." หรือ "Do not ..." ด้วย (ป้ายห้ามส่วนใหญ่เขียนแบบนั้น)
+- `blank-choices` (warning): `fill_blank` ที่คำใบ้ไทยตรงกับหลายคำอังกฤษในตาราง `HINT_MAPPINGS` (ห้าม = mustn't / can't / don't, ต้อง = must / have to, จะ = will / going to) ต้องเขียนคำอังกฤษในคำสั่ง ("เติมคำด้วย must หรือ mustn't (ต้อง; ห้าม)") เว้นแต่บริบทเหลือคำตอบเดียว ("She ___ to iron") คู่ ขอ ... สุภาพ = can / could อยู่ในกฎ `request-fill-blank`
+- `cast-fixed-facts`: ตารางเส้นทาง `FIXED_ROUTES` (ลีโอเดินไปโรงเรียน, โรสนั่งรถเมล์ไปโรงเรียน, แนนนั่งรถไฟไปโรงเรียน, แดนขับรถไปทำงานและไปโรงพยาบาล) อ่านเฉพาะกาลปัจจุบัน (วัน 81 มีวันที่รถติด "Leo rode his bike to school" เป็นข้อยกเว้นครั้งเดียวในอดีต); ป้ายผู้พูด `Name:` นับเฉพาะต้นบรรทัดหรือหลังจบประโยค ไม่นับหลัง to / says
+- `weak-form-ipa`: เทียบคำในประโยคกับตำแหน่งของเสียง ถ้าเสียงหนัก /tuː/ เป็นของ too / two ไม่ใช่ to จะไม่ผิด
+- `vocab-spelling`: `usSpelling` / `ukSpelling` ต้องเป็นคู่ในตารางสะกด ถ้าเป็นคนละคำ (rubbish / trash) ห้ามเก็บเป็นการสะกด (v-rubbish เคยมี usSpelling "trash" ซึ่งไม่ถูกพับในการตรวจคำตอบ)
+- ประตู `have-to-past-future` (warning, วัน 130 เป็นวันสมมุติ ยังไม่อยู่ในแผน): "had to" และ "will have to" + กริยา แยกออกจาก `have-to` วัน 115; ตั้งใจสอนในสัปดาห์ 19 (ทบทวนกาลทั้งหมด วัน 130)
+

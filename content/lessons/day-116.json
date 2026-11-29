@@ -51,12 +51,10 @@
           },
           "phoneme": "thr",
           "ipa": "/θr/",
-          "tipTh": "throat ขึ้นต้นด้วย /θr/ วางปลายลิ้นระหว่างฟันแล้วปล่อยลมก่อน จากนั้นม้วนลิ้นเป็น /r/ ทันที ไม่ใช่ 'ทร' หรือ 'ซร' เสียงเดียวกันอยู่ในคำ three และ through",
+          "tipTh": "throat ขึ้นต้นด้วย /θr/ วางปลายลิ้นระหว่างฟันแล้วปล่อยลมก่อน จากนั้นม้วนลิ้นเป็น /r/ ทันที ไม่ใช่ 'ทร' หรือ 'ซร' เสียงเดียวกันอยู่ในคำ three",
           "examples": [
             "throat",
-            "three",
-            "thin",
-            "think"
+            "three"
           ]
         },
         {
@@ -137,7 +135,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าแดนดื่มอะไรมากเกินไป"
           },
-          "audioText": "Rose: I have a healthy diet. I eat fruit and rice. I drink tea. A banana is a good snack. Dan: I want to be fit. I drink too much coffee. I should drink water. Don't worry, Rose. I will try.",
+          "audioText": "Rose: I have a healthy diet. I eat fruit and rice. I drink tea and I take a vitamin. A banana is a good snack. Dan: I want to be fit. I drink too much coffee. I should drink water. Don't worry, Rose. I will try.",
           "question": {
             "en": "What does Dan drink too much?",
             "th": "แดนดื่มอะไรมากเกินไป"
@@ -343,12 +341,10 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "คุณควรกินวิตามินทุกวัน",
+          "th": "คุณควรกินผลไม้ทุกวัน",
           "accept": [
-            "You should take a vitamin every day",
-            "You should take vitamins every day",
-            "Every day you should take a vitamin",
-            "Every day you should take vitamins"
+            "You should eat fruit every day",
+            "Every day you should eat fruit"
           ]
         }
       ]

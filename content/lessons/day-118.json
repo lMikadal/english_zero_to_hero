@@ -81,8 +81,8 @@
               "th": "เธอต้องรีดผ้า"
             },
             {
-              "en": "You mustn't run, but you don't have to run fast.",
-              "th": "คุณห้ามวิ่ง แต่ไม่ต้องวิ่งเร็ว"
+              "en": "You mustn't smoke. You don't have to pay.",
+              "th": "ห้ามสูบบุหรี่ ไม่ต้องจ่ายเงิน"
             }
           ],
           "structures": [
@@ -129,13 +129,13 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าแนนควรกินอะไร"
           },
-          "audioText": "Nan has a fever, a sore throat and a pain in her leg. Dan gives good advice: I think you should rest, Nan. You shouldn't go to the gym. You should drink water and take a vitamin. Don't worry.",
+          "audioText": "Nan has a fever, a sore throat and a pain in her leg. Dan gives good advice: I think you should rest, Nan. You shouldn't go to the gym. You should drink water and eat soup. Don't worry.",
           "question": {
-            "en": "What should Nan take?",
+            "en": "What should Nan eat?",
             "th": "แนนควรกินอะไร"
           },
           "choices": [
-            "A vitamin",
+            "Soup",
             "A snack",
             "A ticket"
           ],
@@ -147,7 +147,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าป้ายบอกว่าอะไร"
           },
-          "audioText": "Leo rides his bike on a busy road. The sign says: Danger. The speed limit is fifty. It is the rule: Leo must wear a helmet. He must stop at the crossing and cross the road. He mustn't ride fast. Speed is dangerous. He must be careful and safe.",
+          "audioText": "Leo rides his bike on a busy road. The sign says: Danger. The speed limit is fifty. It is the family rule: Leo must wear a helmet. He must stop at the crossing and cross the road. He mustn't ride fast. Speed is dangerous. He must be careful and safe.",
           "question": {
             "en": "What does the sign say?",
             "th": "ป้ายบอกว่าอะไร"
@@ -310,7 +310,7 @@
           "id": "d118-write-02",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมคำ (ควร; ห้าม; ไม่ต้อง)"
+            "th": "เติมคำด้วย should, mustn't หรือ don't (ควร; ห้าม; ไม่ต้อง)"
           },
           "text": "You ___ rest. You ___ smoke. You ___ have to queue.",
           "answer": [

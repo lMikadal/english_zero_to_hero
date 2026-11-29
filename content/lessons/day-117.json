@@ -302,7 +302,7 @@
           "id": "d117-write-02",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมคำ (ห้าม; ไม่ต้อง)"
+            "th": "เติมคำด้วย mustn't หรือ don't (ห้าม; ไม่ต้อง)"
           },
           "text": "You ___ make noise. You ___ have to pay.",
           "answer": [
@@ -322,7 +322,9 @@
             "You mustn't smoke",
             "You must not smoke",
             "You can't smoke",
-            "No smoking"
+            "No smoking",
+            "Don't smoke",
+            "Do not smoke"
           ]
         },
         {

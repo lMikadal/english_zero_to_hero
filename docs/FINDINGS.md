@@ -264,3 +264,13 @@ Rules added: `arrange-question`, `sound-words`, `phoneme-tags`, `cast-consistenc
 - Cast and facts: Dan (doctor, coffee) gives the advice, Rose (tea) gives advice and does the laundry and ironing, Dan sweeps and empties the bin (he never cooks), Leo tidies his room and puts the rubbish in the bin, Nan goes to the gym and has the fever on day 116, Mali is 60 in Chiang Mai, the family flies there next December (day 119), Ann is Leo's friend at school.
 - Pace: 44 words (8 + 8 + 8 + 10 + 10; `too` is already allowed by the A1_WORDS_WITHOUT_ENTRY_YET list, so it is not taught), bank 713 after day 117.
 - Oxford level doubts: advice, enough, problem, think (A1 likely); sign, safe, danger, helmet, speed, cross, housework, tidy, rubbish, bin, laundry, sweep, iron, empty, throat, fever, sore, pain, fit, diet, snack, vitamin, gym, worry, uniform, crossing, limit, queue, smoke, litter, exit, fire, enter, noise (likeliest outside A1: helmet, laundry, sweep, iron, vitamin, litter, crossing, rubbish, housework, diet, uniform).
+
+## Week 17 review fixes (PR #77)
+
+- Must-fixes: Leo rides his bike in the park (he walks to school); the imperative accepted for every ห้าม translation (d114-write-04, d115-write-05, d117-write-03; d118-write-05 already had it); the contrast example "You mustn't smoke. You don't have to pay." (card d118, dictation d119); ห้าม / ต้อง fill-blanks name the English choices in the instruction (d114, d117, d118).
+- Should-fixes: the helmet is "our family rule" (Thai law covers motorbikes, not bicycles); the vitamin advice became soup / fruit (vitamin stays a topic word, exposed in days 116, 119); Dan empties the bin (vocab); Leo's cousin asks about the uniform (day 119); examples of speed. Declined: "Fire! Call for help." and "a lot of noise": `for` and `lot` are not taught.
+- Route facts (verified): Leo walks to school (days 45, 48), Rose goes to school by bus (45, 81, checkpoint 60), Nan by train (45, 48), Dan drives to work (45) and to the hospital (81). Day 81 has one past exception ("Last Friday the traffic was terrible ... Leo rode his bike to school"), so the rule reads only present-tense sentences. Only hit in 119 lessons: d114-read-01 (fixed).
+- `rubbish` had forms.usSpelling "trash": a different word, not a spelling (grading never folded it). Removed; no other entry does the same (colour, grey, favourite, centre, neighbour, neighbourhood, maths are real pairs).
+- `had to` / `will have to`: gated separately (warning, placeholder day 130, week 19). Day 130 is the tense review; move it when the curriculum owner decides.
+- blank-choices and prohibition-accepts hits: only the items named in the review (weeks 13-16 had none; the ห้าม translations start in week 17).
+

@@ -392,7 +392,10 @@
           "accept": [
             "You mustn't run",
             "You must not run",
-            "You can't run"
+            "You can't run",
+            "Don't run",
+            "Do not run",
+            "No running"
           ]
         }
       ]

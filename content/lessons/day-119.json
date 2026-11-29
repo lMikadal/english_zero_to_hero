@@ -99,12 +99,12 @@
           "id": "d119-listen-03",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังบทสนทนาแล้วตอบว่าแอนต้องใส่เครื่องแบบไหม"
+            "th": "ฟังบทสนทนาแล้วตอบว่าลูกพี่ลูกน้องของลีโอต้องใส่เครื่องแบบไหม"
           },
-          "audioText": "Ann: Do I have to wear a uniform at school? Leo: Yes, you do. You must wear a uniform and you mustn't use a phone in class. Ann: Do I have to queue? Leo: Yes, you have to queue at the desk in the library.",
+          "audioText": "Leo's cousin: Do I have to wear a uniform at school? Leo: Yes, you do. You must wear a uniform and you mustn't use a phone in class. Leo's cousin: Do I have to queue? Leo: Yes, you have to queue at the desk in the library.",
           "question": {
-            "en": "Does Ann have to wear a uniform?",
-            "th": "แอนต้องใส่เครื่องแบบไหม"
+            "en": "Does Leo's cousin have to wear a uniform?",
+            "th": "ลูกพี่ลูกน้องของลีโอต้องใส่เครื่องแบบไหม"
           },
           "choices": [
             "Yes, she does",
@@ -118,7 +118,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "You mustn't run. You don't have to run fast."
+          "audioText": "You mustn't run in the library. You don't have to pay."
         }
       ]
     },
@@ -143,7 +143,7 @@
             "You mustn't take a knife.",
             "Leo has to pack the suitcase.",
             "You don't have to wear a sweater.",
-            "You shouldn't eat too much sugar."
+            "I take a vitamin every day."
           ]
         },
         {
