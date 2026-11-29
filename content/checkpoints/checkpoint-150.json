@@ -393,7 +393,10 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
           },
-          "audioText": "Whose umbrella is this? It isn't mine. I think it is hers."
+          "audioText": "Whose umbrella is this? It isn't mine. I think it is hers.",
+          "accept": [
+            "Whose umbrella is this? It isn't mine. I think it's hers."
+          ]
         },
         {
           "id": "c150-listen-06",
@@ -549,7 +552,7 @@
           "instruction": {
             "th": "อ่านเรื่องการเดินทางของเคทเมื่อวันศุกร์ที่แล้ว แล้วตอบคำถาม"
           },
-          "text": "Last Friday Kate went to Chiang Mai by plane. Her flight was at nine o'clock in the morning, but there was a delay of two hours. She had to wait at the gate. She didn't have any food in her bag. She bought a sandwich and a bottle of water at the airport. On the plane her seat was in the middle. The journey was one hour. In Chiang Mai she took a taxi to her hotel. Next month she will have to go to Chiang Mai again. She would like a seat near the window.",
+          "text": "Last Friday Kate went to Chiang Mai by plane. Her flight was at nine o'clock in the morning, but the plane was two hours late. She had to wait at the gate. She didn't have any food in her bag. She bought a sandwich and a bottle of water at the airport. On the plane her seat was in the middle. The journey was one hour. In Chiang Mai she took a taxi to her hotel. Next month she will have to go to Chiang Mai again. She would like a seat near the window.",
           "questions": [
             {
               "question": {
@@ -559,7 +562,7 @@
               "choices": [
                 "She forgot her ticket",
                 "She missed the flight",
-                "There was a delay"
+                "The plane was late"
               ],
               "answer": 2
             },
@@ -632,6 +635,226 @@
                 "Nan"
               ],
               "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        125,
+        132,
+        139,
+        146
+      ],
+      "exercises": [
+        {
+          "id": "c150-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "does",
+            "How",
+            "often",
+            "your",
+            "brother",
+            "play",
+            "football"
+          ],
+          "answer": "How often does your brother play football"
+        },
+        {
+          "id": "c150-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "lives",
+            "Who",
+            "next",
+            "to",
+            "the",
+            "bakery"
+          ],
+          "answer": "Who lives next to the bakery"
+        },
+        {
+          "id": "c150-write-03",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม (เสนอเครื่องดื่มอย่างสุภาพ)"
+          },
+          "words": [
+            "you",
+            "Would",
+            "like",
+            "a",
+            "cup",
+            "of",
+            "tea"
+          ],
+          "answer": "Would you like a cup of tea"
+        },
+        {
+          "id": "c150-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม some, any, much หรือ many (ใช้คำละหนึ่งครั้ง)"
+          },
+          "text": "There is ___ rice in the cupboard. We don't have ___ eggs. How ___ sugar do you need? How ___ students are there in your class?",
+          "answer": [
+            "some",
+            "any",
+            "much",
+            "many"
+          ]
+        },
+        {
+          "id": "c150-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม have to ให้ถูกรูป: อดีต (ต้อง) อนาคต (จะต้อง) หรืออดีตปฏิเสธ (ไม่ต้อง)"
+          },
+          "text": "Last night we didn't have any food at home and we ___ go to a restaurant. Next Monday Dan ___ get up at five o'clock. Yesterday was a holiday and Leo ___ go to school.",
+          "answer": [
+            "had to",
+            "will have to",
+            "didn't have to"
+          ],
+          "strict": false
+        },
+        {
+          "id": "c150-write-06",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม next, front, through หรือ into (ใช้คำละหนึ่งครั้ง)"
+          },
+          "text": "The bank is ___ to the shop. A taxi is in ___ of the hotel. Go ___ the market. The library is straight ahead. Go ___ the library and ask at the desk.",
+          "answer": [
+            "next",
+            "front",
+            "through",
+            "into"
+          ]
+        },
+        {
+          "id": "c150-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (พูดกับพนักงานในร้านอาหารอย่างสุภาพ)"
+          },
+          "th": "ขอน้ำส้มหนึ่งแก้ว",
+          "accept": [
+            "I would like a glass of orange juice",
+            "I would like a glass of orange juice, please",
+            "Can I have a glass of orange juice",
+            "Can I have a glass of orange juice, please",
+            "Could I have a glass of orange juice",
+            "Could I have a glass of orange juice, please",
+            "May I have a glass of orange juice",
+            "May I have a glass of orange juice, please",
+            "I want a glass of orange juice",
+            "I want a glass of orange juice, please",
+            "A glass of orange juice, please",
+            "I would like one glass of orange juice",
+            "I would like one glass of orange juice, please",
+            "Can I have one glass of orange juice",
+            "Can I have one glass of orange juice, please",
+            "Could I have one glass of orange juice",
+            "Could I have one glass of orange juice, please",
+            "May I have one glass of orange juice",
+            "May I have one glass of orange juice, please",
+            "I want one glass of orange juice",
+            "I want one glass of orange juice, please",
+            "One glass of orange juice, please"
+          ]
+        },
+        {
+          "id": "c150-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สนามบินอยู่ไกลจากโรงแรมแค่ไหน",
+          "accept": [
+            "How far is the airport from the hotel",
+            "How far is it from the hotel to the airport",
+            "How far is it from the airport to the hotel",
+            "How far is the hotel from the airport",
+            "How far from the hotel is the airport",
+            "How far away is the airport from the hotel"
+          ]
+        },
+        {
+          "id": "c150-write-09",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ร่มคันนี้เป็นของใคร",
+          "accept": [
+            "Whose umbrella is this",
+            "Whose is this umbrella",
+            "Whose umbrella is it",
+            "Who is the owner of this umbrella",
+            "Who does this umbrella belong to",
+            "Whose umbrella is this one"
+          ]
+        },
+        {
+          "id": "c150-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-departure"
+            },
+            {
+              "vocabId": "v-receptionist"
+            },
+            {
+              "vocabId": "v-salary"
+            },
+            {
+              "vocabId": "v-deadline"
+            },
+            {
+              "vocabId": "v-attachment"
+            }
+          ]
+        },
+        {
+          "id": "c150-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-cupboard"
+            },
+            {
+              "vocabId": "v-pharmacy"
+            },
+            {
+              "vocabId": "v-roundabout"
+            },
+            {
+              "vocabId": "v-waterfall"
+            },
+            {
+              "vocabId": "v-butterfly"
             }
           ]
         }
