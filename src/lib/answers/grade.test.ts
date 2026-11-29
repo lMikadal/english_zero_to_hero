@@ -95,10 +95,34 @@ describe("gradeExercise on real days 1-7 content", () => {
     expect(isRetryable("grammar_note")).toBe(false);
   });
 
-  it("roleplay, spell_word and use_in_sentence are unsupported", () => {
+  it("roleplay and use_in_sentence are unsupported", () => {
     const rp = { id: "d001-speak-09", type: "roleplay", instruction: { th: "ก" }, scenario: { en: "x", th: "ก" }, aiRole: "x", goals: [{ en: "x", th: "ก" }] } as Exercise;
     expect(gradeExercise(rp, ok)).toEqual({ error: "unsupported" });
-    expect(gradeExercise({ id: "d001-vocab-01", type: "spell_word", instruction: { th: "ก" }, vocabId: "v-cat" }, text("cat"))).toEqual({ error: "unsupported" });
+    expect(gradeExercise({ id: "d001-write-09", type: "use_in_sentence", instruction: { th: "ก" }, vocabId: "v-cat", prompt: "x" }, text("a cat"))).toEqual({ error: "unsupported" });
+  });
+
+  describe("spell_word: graded 0 / 1 against the spellings of its word, which the caller looks up (the exercise holds only the vocab id)", () => {
+    const spell = { id: "d161-vocab-01", type: "spell_word", instruction: { th: "ก" }, vocabId: "v-colour" } as const;
+    const words = (id: string) => (id === "v-colour" ? { spellings: ["colour", "color"] } : undefined);
+    it("right for every accepted spelling, whatever the case and the spaces", () => {
+      for (const t of ["colour", "color", " Colour ", "COLOR"]) expect(gradeExercise(spell, text(t), words), t).toEqual({ correct: true, score: 1 });
+    });
+    it("wrong for anything else, another form of the word included", () => {
+      for (const t of ["colur", "colours", "kolor"]) expect(gradeExercise(spell, text(t), words), t).toEqual({ correct: false, score: 0 });
+    });
+    it("an answer of another kind is a mismatch", () => {
+      expect(gradeExercise(spell, { kind: "choice", selected: 0 }, words)).toEqual({ error: "kind_mismatch" });
+    });
+    it("without a lookup, or for a word the lookup does not have, it cannot be graded: unsupported (never silently wrong)", () => {
+      expect(gradeExercise(spell, text("colour"))).toEqual({ error: "unsupported" });
+      expect(gradeExercise({ ...spell, vocabId: "v-ghost" }, text("ghost"), words)).toEqual({ error: "unsupported" });
+      expect(gradeExercise(spell, text("colour"), () => ({ spellings: [] }))).toEqual({ error: "unsupported" });
+    });
+    it("is retryable (comes back in the retry round like dictation), and reveals nothing in the feedback bar: the exercise draws its own diff", () => {
+      expect(isRetryable("spell_word")).toBe(true);
+      expect(isAttemptNoAllowed("spell_word", 2)).toBe(true);
+      expect(correctAnswerText(spell)).toEqual([]);
+    });
   });
 });
 
@@ -269,13 +293,13 @@ describe("length mismatches are kind_mismatch", () => {
 
 describe("isRetryable (end-of-lesson retry round)", () => {
   it("is true only for auto-graded types", () => {
-    for (const t of ["listen_choose", "read_passage", "minimal_pair", "dictation", "translate_th_en", "arrange_words", "fill_blank", "vocab_match"] as const) {
+    for (const t of ["listen_choose", "read_passage", "minimal_pair", "dictation", "translate_th_en", "arrange_words", "fill_blank", "vocab_match", "spell_word"] as const) {
       expect(isRetryable(t)).toBe(true);
     }
-    expect([...RETRYABLE_TYPES]).toHaveLength(8);
+    expect([...RETRYABLE_TYPES]).toHaveLength(9);
   });
   it("is false for phoneme_intro, self-rated speaking, free_write and unsupported types", () => {
-    for (const t of ["phoneme_intro", "repeat_after_me", "shadowing", "speak_answer", "free_write", "roleplay", "spell_word", "use_in_sentence"] as const) {
+    for (const t of ["phoneme_intro", "repeat_after_me", "shadowing", "speak_answer", "free_write", "roleplay", "use_in_sentence"] as const) {
       expect(isRetryable(t)).toBe(false);
     }
   });
