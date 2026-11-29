@@ -1,0 +1,350 @@
+{
+  "day": 144,
+  "phase": 2,
+  "week": 21,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Home and neighbours: fence, roof, doorbell, parcel",
+    "th": "บ้านและเพื่อนบ้าน: fence, roof, doorbell, parcel"
+  },
+  "objectives": [
+    {
+      "en": "Talk about a house and the neighbours: fence, roof, doorbell, parcel, ground, yard",
+      "th": "พูดเรื่องบ้านและเพื่อนบ้านได้: fence, roof, doorbell, parcel, ground, yard"
+    },
+    {
+      "en": "Ask a neighbour politely: Can you lend me a pen? Can I share your umbrella?",
+      "th": "ขอเพื่อนบ้านอย่างสุภาพได้: Can you lend me a pen? Can I share your umbrella?"
+    },
+    {
+      "en": "Say /ʃ/ in share, shop and fish",
+      "th": "ออกเสียง /ʃ/ ใน share, shop และ fish ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-fence",
+    "v-roof",
+    "v-doorbell",
+    "v-parcel",
+    "v-ground",
+    "v-yard",
+    "v-lend",
+    "v-wave",
+    "v-share"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /ʃ/ in share",
+        "th": "เสียง /ʃ/ ใน share"
+      },
+      "exercises": [
+        {
+          "id": "d144-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "sh",
+          "ipa": "/ʃ/",
+          "tipTh": "share, shop, fish และ shampoo มีเสียง /ʃ/ ห่อปากเล็กน้อยแล้วปล่อยลมเสียดสี ไม่สั่นคอ ต่างจาก /s/ ใน sit และ some ที่ปากแบนกว่า",
+          "examples": [
+            "share",
+            "shop",
+            "fish",
+            "shampoo"
+          ]
+        },
+        {
+          "id": "d144-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม share ขึ้นต้นด้วย /ʃ/"
+          },
+          "text": "We share the yard.",
+          "ipa": "/wi ʃer ðə jɑːrd/",
+          "phonemes": [
+            "sh"
+          ]
+        },
+        {
+          "id": "d144-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม share ขึ้นต้นด้วย /ʃ/"
+          },
+          "text": "Can I share your umbrella?",
+          "ipa": "/kæn aɪ ʃer jɔːr ʌmˈbrelə/",
+          "phonemes": [
+            "sh"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: next door",
+        "th": "ฟัง: บ้านข้าง ๆ"
+      },
+      "exercises": [
+        {
+          "id": "d144-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าใครมีพัสดุ"
+          },
+          "audioText": "Leo: The doorbell! Rose: Who is it? Leo: It is the neighbour. She has a parcel. Neighbour: Hello, Rose. The parcel was at my door. It is yours. Rose: Thank you. Neighbour: Can you lend me a pen? Rose: Sure.",
+          "question": {
+            "en": "Who has the parcel?",
+            "th": "ใครมีพัสดุ"
+          },
+          "choices": [
+            "The neighbour",
+            "Leo",
+            "Dan"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d144-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-fence"
+            },
+            {
+              "vocabId": "v-roof"
+            },
+            {
+              "vocabId": "v-doorbell"
+            },
+            {
+              "vocabId": "v-parcel"
+            },
+            {
+              "vocabId": "v-ground"
+            }
+          ]
+        },
+        {
+          "id": "d144-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลีโอกับเพื่อนบ้านใช้ลานบ้านร่วมกันไหม"
+          },
+          "audioText": "Ann: Is there a fence near your garden? Leo: Yes, there is. The neighbour's house is next door. Her roof is high. Ann: Do you share the yard? Leo: No, we don't. There is a fence. The ground is wet after the rain.",
+          "question": {
+            "en": "Do Leo and the neighbour share the yard?",
+            "th": "ลีโอกับเพื่อนบ้านใช้ลานบ้านร่วมกันไหม"
+          },
+          "choices": [
+            "No, they don't",
+            "Yes, they do"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d144-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-yard"
+            },
+            {
+              "vocabId": "v-lend"
+            },
+            {
+              "vocabId": "v-wave"
+            },
+            {
+              "vocabId": "v-share"
+            }
+          ]
+        },
+        {
+          "id": "d144-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Wave to the neighbour. Can you lend me a pen?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: the neighbour",
+        "th": "พูด: เพื่อนบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d144-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The doorbell is loud.",
+            "There is a parcel at the door.",
+            "The fence is old.",
+            "The cat is on the roof.",
+            "The yard is small.",
+            "The ground is wet.",
+            "Can you lend me a pen?",
+            "Can I share your umbrella?",
+            "Wave goodbye."
+          ]
+        },
+        {
+          "id": "d144-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ขอยืมของจากเพื่อนบ้าน พูดว่า Can you lend me ...?"
+          },
+          "prompt": "What do you ask the neighbour?",
+          "sampleAnswer": "Can you lend me a pen?",
+          "keywords": [
+            "lend"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the neighbour",
+        "th": "อ่าน: เพื่อนบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d144-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's house is next to the neighbour's house. The neighbour is a woman and she is a singer. Every morning she waves to Leo. There is a fence near the garden and the yard is small. Today there is a parcel at her door. Leo listens to the doorbell. The ground is wet and the cat is on the roof. She lends Leo a book.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is the neighbour's job?",
+                "th": "เพื่อนบ้านทำงานอะไร"
+              },
+              "choices": [
+                "She is a singer",
+                "She is a teacher",
+                "She is a nurse"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does she do every morning?",
+                "th": "เธอทำอะไรทุกเช้า"
+              },
+              "choices": [
+                "She waves to Leo",
+                "She lends Leo a pen",
+                "She shares the yard"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where is the cat?",
+                "th": "แมวอยู่ที่ไหน"
+              },
+              "choices": [
+                "On the roof",
+                "In the yard",
+                "In the garden"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: home and neighbours",
+        "th": "เขียน: บ้านและเพื่อนบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d144-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "The",
+            "fence",
+            "old"
+          ],
+          "answer": "The fence is old",
+          "statementOnly": true
+        },
+        {
+          "id": "d144-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (กริ่งประตู; หลังคา)"
+          },
+          "text": "The ___ is loud. The cat is on the ___.",
+          "answer": [
+            "doorbell",
+            "roof"
+          ]
+        },
+        {
+          "id": "d144-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มีพัสดุอยู่ที่ประตู",
+          "accept": [
+            "There is a parcel at the door",
+            "A parcel is at the door"
+          ]
+        },
+        {
+          "id": "d144-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณให้ฉันยืมปากกาได้ไหม",
+          "accept": [
+            "Can you lend me a pen",
+            "Could you lend me a pen"
+          ]
+        },
+        {
+          "id": "d144-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอโบกมือให้แอน",
+          "accept": [
+            "Leo waves to Ann"
+          ]
+        }
+      ]
+    }
+  ]
+}
