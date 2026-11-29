@@ -1,0 +1,220 @@
+{
+  "day": 112,
+  "phase": 2,
+  "week": 16,
+  "type": "challenge",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 16 challenge: the future",
+    "th": "ภารกิจสัปดาห์ที่ 16: อนาคต"
+  },
+  "objectives": [
+    {
+      "en": "Understand talk about plans and promises with will and going to",
+      "th": "เข้าใจบทสนทนาเรื่องแผนและคำสัญญาด้วย will และ going to ได้"
+    },
+    {
+      "en": "Say what will happen and what you are going to do",
+      "th": "บอกสิ่งที่จะเกิดขึ้นและสิ่งที่คุณจะทำได้"
+    },
+    {
+      "en": "Write about the future and about the most and the best",
+      "th": "เขียนเรื่องอนาคตและเรื่องที่สุดและดีที่สุดได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d112-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม will เบา (/wɪl/)"
+          },
+          "text": "What will you do tomorrow?",
+          "ipa": "/wʌt wɪl ju du təˈmɑːroʊ/"
+        },
+        {
+          "id": "d112-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม to เบา และ will เบา"
+          },
+          "text": "I am going to work and I will finish early.",
+          "ipa": "/aɪ æm ˈɡoʊɪŋ tə wɜːrk ænd aɪ wɪl ˈfɪnɪʃ ˈɜːrli/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen to plans",
+        "th": "ฟังแผน"
+      },
+      "exercises": [
+        {
+          "id": "d112-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนจะช่วยลีโอไหม"
+          },
+          "audioText": "Rose: What will you do tomorrow, Dan? Dan: I am going to work. I will probably finish early. Rose: Will you help Leo with his homework? Dan: Yes, I will.",
+          "question": {
+            "en": "Will Dan help Leo?",
+            "th": "แดนจะช่วยลีโอไหม"
+          },
+          "choices": [
+            "Yes, he will",
+            "No, he won't"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d112-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอากาศที่เชียงใหม่จะเป็นอย่างไร"
+          },
+          "audioText": "Mali: Hello Leo! Next December you will visit me in Chiang Mai. The forecast says it will be cool and dry. The temperature will be fifteen degrees. Wear your sweater.",
+          "question": {
+            "en": "What will the weather be?",
+            "th": "อากาศจะเป็นอย่างไร"
+          },
+          "choices": [
+            "Cool and dry",
+            "Hot and wet",
+            "Windy"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d112-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Will you help me? Yes, I will. I promise."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Shadow and speak",
+        "th": "พูดตามและพูดเอง"
+      },
+      "exercises": [
+        {
+          "id": "d112-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "What will you do tomorrow?",
+            "I am going to work.",
+            "I will probably finish early.",
+            "Will you help Leo?",
+            "Yes, I will.",
+            "Next December we are going to visit Mali.",
+            "It will be cool and dry.",
+            "Ray is the oldest in the family."
+          ]
+        },
+        {
+          "id": "d112-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกแผนสัปดาห์หน้าและสิ่งที่จะเป็นในอนาคต ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "What are you going to do next week? What will you be in the future?",
+          "sampleAnswer": "I am going to swim. In the future I will be a doctor.",
+          "keywords": [
+            "going",
+            "will"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read a message",
+        "th": "อ่านข้อความ"
+      },
+      "exercises": [
+        {
+          "id": "d112-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo wrote a message to Mali: \"Hello Mali! Next December we are going to visit you. We will travel by plane. Rose will pack the suitcase and Dan will carry the luggage. The forecast says it will be cool and dry in Chiang Mai. I will wear my sweater. Leo\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who wrote the message?",
+                "th": "ใครเขียนข้อความ"
+              },
+              "choices": [
+                "Mali",
+                "Leo",
+                "Rose"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "How will the family travel?",
+                "th": "ครอบครัวจะเดินทางอย่างไร"
+              },
+              "choices": [
+                "By train",
+                "By plane",
+                "By bus"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What will Leo wear?",
+                "th": "ลีโอจะใส่อะไร"
+              },
+              "choices": [
+                "A sweater",
+                "A jacket",
+                "A coat"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write about the future",
+        "th": "เขียนเรื่องอนาคต"
+      },
+      "exercises": [
+        {
+          "id": "d112-write-01",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5–6 ประโยคเกี่ยวกับอนาคต สัปดาห์หน้าคุณจะทำอะไร (going to) และในอนาคตคุณจะเป็นอะไร (will) ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write 5–6 sentences. What are you going to do next week? What will you be in the future?",
+          "minWords": 25
+        }
+      ]
+    }
+  ]
+}
