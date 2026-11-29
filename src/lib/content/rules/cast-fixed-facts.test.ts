@@ -124,3 +124,22 @@ describe("cast-fixed-facts: how each person gets to school / work (route table)"
     for (const t of ["Leo walks to school.", "Leo goes to school on foot.", "Rose goes to school by bus.", "Rose takes the bus to school.", "Nan usually takes the train to school.", "Dan drives to work.", "Dan goes to work by car.", "Dan drove to the hospital.", "Leo rode his bike to school.", "Leo doesn't ride his bike to school.", "How does Leo go to school?", "Ray goes to the market by bike.", "Leo rides his bike in the park.", "Leo and Dan go to school by car."]) expect(run(t), t).toEqual([]);
   });
 });
+
+describe("cast-fixed-facts: Leo's cousin is a man and an adult (days 89, 96, 103, 105)", () => {
+  it("warns for she / her with the cousin and for a school scene", () => {
+    for (const t of ["Leo's cousin is a nurse. She works at the hospital.", "Leo's cousin has her own apartment.", "Leo's cousin goes to school by bus.", "Leo's cousin wears a uniform in class."]) {
+      const out = run(t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "cast-fixed-facts", severity: "warning" });
+    }
+  });
+  it("is quiet for he / his, the hospital and an apartment", () => {
+    for (const t of ["Leo's cousin has an apartment. He is a nurse.", "Leo's cousin wants to be a nurse.", "Leo's cousin: Do I have to wear a uniform at the hospital?", "Leo's cousin will visit the hospital with his father.", "Leo wears a uniform at school."]) expect(run(t), t).toEqual([]);
+  });
+  it("reads the choices of a question about the cousin", () => {
+    const ex = { id: exId(119, "listen", 3), type: "listen_choose", instruction, audioText: "Dan: Yes, you do.", question: { en: "Does Leo's cousin have to wear a uniform?", th: "ก" }, choices: ["Yes, she does", "No, she doesn't"], answer: 0 } as Exercise;
+    expect(checkCastFixedFacts(buildContext(data([lessonFile(119, [], [ex])], [vocabFile([vocabItem({ id: "v-cat" })])])))).toHaveLength(1);
+    const ok = { ...ex, choices: ["Yes, he does", "No, he doesn't"] } as Exercise;
+    expect(checkCastFixedFacts(buildContext(data([lessonFile(119, [], [ok])], [vocabFile([vocabItem({ id: "v-cat" })])])))).toEqual([]);
+  });
+});
