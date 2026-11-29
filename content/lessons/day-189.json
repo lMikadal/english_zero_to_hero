@@ -1,0 +1,295 @@
+{
+  "day": 189,
+  "phase": 3,
+  "week": 27,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: my hobby and my plans",
+    "th": "ภารกิจ: งานอดิเรกและแผนของฉัน"
+  },
+  "objectives": [
+    {
+      "en": "Talk about your hobby and your plans with enjoy + -ing, want / intend + to, because and so",
+      "th": "พูดเรื่องงานอดิเรกและแผนด้วย enjoy + -ing, want / intend + to, because และ so ได้"
+    },
+    {
+      "en": "Use the words of days 186 and 187: gardening, chess, photography, ambition, budget, chance, improve, intend",
+      "th": "ใช้คำของวันที่ 186 และ 187 ได้: gardening, chess, photography, ambition, budget, chance, improve, intend"
+    },
+    {
+      "en": "Write four sentences about your hobby and your plans",
+      "th": "เขียน 4 ประโยคเกี่ยวกับงานอดิเรกและแผนของคุณได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d189-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม photography เน้นพยางค์ที่สอง"
+          },
+          "text": "My hobby is photography because I enjoy taking photos.",
+          "ipa": "/maɪ ˈhɑːbi ɪz fəˈtɑːɡrəfi bɪˈkɔːz aɪ ɪnˈdʒɔɪ ˈteɪkɪŋ ˈfoʊtoʊz/"
+        },
+        {
+          "id": "d189-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม intend เน้นพยางค์ที่สอง"
+          },
+          "text": "I intend to save money.",
+          "ipa": "/aɪ ɪnˈtend tə seɪv ˈmʌni/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: hobbies and plans",
+        "th": "ฟัง: งานอดิเรกและแผน"
+      },
+      "exercises": [
+        {
+          "id": "d189-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแนนแล้วตอบว่าแนนอยากพัฒนาอะไร"
+          },
+          "audioText": "Nan: My hobby is photography and I also knit. Mali loves gardening, Ray enjoys fishing and cycling, Ann plays chess, and Leo does a puzzle and collects small cars. I want to practise photography every day because I want to improve.",
+          "question": {
+            "en": "What does Nan want to improve?",
+            "th": "แนนอยากพัฒนาอะไร"
+          },
+          "choices": [
+            "Photography",
+            "Chess",
+            "Gardening"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d189-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแดนแล้วตอบว่าแดนตั้งใจจะทำอะไร"
+          },
+          "audioText": "Dan: I intend to save money every month because I have a small budget. Leo's ambition is to be a pilot. He has a chance to win the tournament in May. It is a great opportunity. I wish him a good game and I hope he improves.",
+          "question": {
+            "en": "What does Dan intend to do?",
+            "th": "แดนตั้งใจจะทำอะไร"
+          },
+          "choices": [
+            "Save money",
+            "Buy a car",
+            "Run a marathon"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d189-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "My hobby is photography. I want to improve."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my hobby and my plans",
+        "th": "พูด: งานอดิเรกและแผนของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d189-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "My hobby is photography.",
+            "I enjoy taking photos.",
+            "Mali loves gardening.",
+            "Ann practises chess because she wants to win.",
+            "Dan intends to save money.",
+            "He has a small budget.",
+            "Leo's ambition is to be a pilot.",
+            "He has a chance to win.",
+            "I want to improve my English."
+          ]
+        },
+        {
+          "id": "d189-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกงานอดิเรกและเหตุผล พูดว่า My hobby is ... because ..."
+          },
+          "prompt": "What is your hobby, and why?",
+          "sampleAnswer": "My hobby is chess because I enjoy thinking.",
+          "keywords": [
+            "because"
+          ]
+        },
+        {
+          "id": "d189-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกแผนปีหน้าของคุณ พูดว่า I intend to ..."
+          },
+          "prompt": "What are your plans for next year?",
+          "sampleAnswer": "I intend to save money.",
+          "keywords": [
+            "intend"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo writes about himself",
+        "th": "อ่าน: ลีโอเขียนเกี่ยวกับตัวเอง"
+      },
+      "exercises": [
+        {
+          "id": "d189-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "My name is Leo and I am nine. I enjoy playing football and I collect small cars. I used to hate swimming, and now I swim a little. I was playing football when I slipped last Saturday, so I have a small bruise. My ambition is to be a pilot because I want to fly. I hope to improve my football and I have a chance to win the tournament in May.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Leo collect?",
+                "th": "ลีโอสะสมอะไร"
+              },
+              "choices": [
+                "Small cars",
+                "Photos",
+                "Toys"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does Leo want to be a pilot?",
+                "th": "ทำไมลีโออยากเป็นนักบิน"
+              },
+              "choices": [
+                "He wants to fly.",
+                "He is tall.",
+                "He has a car."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What was Leo doing when he slipped?",
+                "th": "ลีโอกำลังทำอะไรตอนที่ลื่น"
+              },
+              "choices": [
+                "Playing football",
+                "Swimming",
+                "Cooking"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my hobby and my plans",
+        "th": "เขียน: งานอดิเรกและแผนของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d189-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "My",
+            "hobby",
+            "is",
+            "photography"
+          ],
+          "answer": "My hobby is photography",
+          "statementOnly": true
+        },
+        {
+          "id": "d189-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (เมื่อก่อนเกลียด; ชอบ + -ing)"
+          },
+          "text": "Leo used ___ hate swimming. He enjoys ___ football.",
+          "answer": [
+            "to",
+            "playing"
+          ]
+        },
+        {
+          "id": "d189-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "งานอดิเรกของฉันคือการถ่ายภาพ",
+          "accept": [
+            "My hobby is photography"
+          ]
+        },
+        {
+          "id": "d189-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันตั้งใจจะเก็บเงินเพราะงบของฉันน้อย",
+          "accept": [
+            "I intend to save money because my budget is small",
+            "I intend to save money because I have a small budget"
+          ]
+        },
+        {
+          "id": "d189-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอกำลังเล่นฟุตบอลตอนที่เขาลื่น เขาเลยมีรอยช้ำ",
+          "accept": [
+            "Leo was playing football when he slipped, so he has a bruise",
+            "Leo was playing football when he slipped so he has a bruise"
+          ]
+        },
+        {
+          "id": "d189-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค เกี่ยวกับงานอดิเรกและแผนของคุณ ใช้ used to, was / were + -ing, because หรือ so และ intend to ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about your hobby and your plans. Use used to, was / were + -ing, because or so, and intend to.",
+          "minWords": 20
+        }
+      ]
+    }
+  ]
+}
