@@ -9490,17 +9490,6 @@
     "forms": { "comparative": "safer", "superlative": "safest" }
   },
   {
-    "id": "v-danger",
-    "word": "danger",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈdeɪndʒər/", "uk": "/ˈdeɪndʒə/" },
-    "th": "อันตราย",
-    "topics": ["feelings"],
-    "examples": [{ "en": "Danger! The water is deep.", "th": "อันตราย! น้ำลึก" }, { "en": "The sign says danger.", "th": "ป้ายบอกว่าอันตราย" }],
-    "collocations": ["in danger"]
-  },
-  {
     "id": "v-helmet",
     "word": "helmet",
     "pos": "noun",
@@ -9879,5 +9868,16 @@
     "examples": [{ "en": "I think you should rest.", "th": "ฉันคิดว่าคุณควรพักผ่อน" }, { "en": "What do you think?", "th": "คุณคิดว่าอย่างไร" }],
     "collocations": ["I think so"],
     "forms": { "past": "thought", "pastParticiple": "thought" }
+  },
+  {
+    "id": "v-danger",
+    "word": "danger",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈdeɪndʒər/", "uk": "/ˈdeɪndʒə/" },
+    "th": "ภัย, ความอันตราย",
+    "topics": ["feelings"],
+    "examples": [{ "en": "Danger! The water is deep.", "th": "อันตราย! น้ำลึก" }, { "en": "The sign says danger.", "th": "ป้ายบอกว่าอันตราย" }],
+    "collocations": ["in danger"]
   }
 ]
