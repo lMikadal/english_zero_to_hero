@@ -32,6 +32,8 @@ const OWNED = new RegExp(String.raw`\b${NAME}'s\s+${NOUN}\s+(?:is|are)\s+${COLOU
 const UNTIL_NEXT_OWNER = String.raw`(.*?)(?=,?\s+(?:and\s+)?${NAME}\b|$)`;
 const HAS = new RegExp(String.raw`\b${NAME}\s+has\s+${UNTIL_NEXT_OWNER}`, "g");
 const I_HAVE = new RegExp(String.raw`\bI have\s+${UNTIL_NEXT_OWNER}`);
+const THE_OWNED = new RegExp(String.raw`\b(?:the|this|that)\s+${COLOUR}\s+${NOUN}\s+is\s+${NAME}'s\b`, "gi");
+const THE_MINE = new RegExp(String.raw`\b(?:the|this|that)\s+${COLOUR}\s+${NOUN}\s+is\s+mine\b`, "i");
 const MY_IS = new RegExp(String.raw`\bMy\s+${NOUN}\s+(?:is|are)\s+${COLOUR}\b`);
 const MY_COLOUR = new RegExp(String.raw`\bMy\s+${COLOUR}\s+${NOUN}\b`);
 const SPEAKER = new RegExp(String.raw`\b(?:I am|I'm|My name is|My name's)\s+${NAME}\b`, "g");
@@ -59,6 +61,9 @@ export function propClaims(text: string): PropClaim[] {
     for (const sentence of (label ? line.slice(label[0].length) : line).split(/(?<=[.!?])\s+/)) {
       const s = sentence.trim().replace(/[.!?]+$/, "");
       for (const m of s.matchAll(OWNED)) add(m[1], m[2], m[3], m[0]);
+      for (const m of s.matchAll(THE_OWNED)) add(m[3], m[2], m[1], m[0]); // "The red bag is Ann's"
+      const mine = speaker ? THE_MINE.exec(s) : null;
+      if (speaker && mine) add(speaker, mine[2], mine[1], mine[0]); // "Rose: The green bag is mine"
       const have = speaker ? I_HAVE.exec(s) : null;
       if (speaker && have) items(speaker, have[1], s);
       for (const has of s.matchAll(HAS)) items(has[1], has[2], s);

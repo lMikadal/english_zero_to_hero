@@ -334,3 +334,11 @@ Rules added: `arrange-question`, `sound-words`, `phoneme-tags`, `cast-consistenc
 - Oxford level doubts: question, interview, address, surname, introduce, age, married, single; which, whose, mine, yours, ours, theirs, hers, owner; kilometre, minute, second, once, twice, distance; colleague, employee, salary, schedule, deadline, report, task, project, client, printer; mobile, send, reply, attachment, inbox, battery, charger, signal, contact, text, dot (likeliest outside A1: colleague, employee, deadline, client, attachment, inbox, charger, signal).
 - Pace: 43 words (8 + 8 + 6 + 10 + 11), bank 841; at about 43 a week it reaches about 930 at day 150.
 
+## Week 20 review fixes (PR #84)
+
+- Must-fixes: `strict` removed from d136-listen-04 and d139-listen-05 (the "second" word needs no strict once it is out of the dictations; "second" stays in shadowing, listening and reading); Rose's bag is blue on day 135; "how long is the journey by train"; accepts "This is our car", "This is my bag", "Where are you".
+- Marriage question moved out of the job interview: the interview (d134, d139) no longer asks "Are you married?"; married / single are said in Leo's friendly chat with Ann (d134) and in a day-139 shadowing line ("Dan and Rose are married. Leo's cousin is single.") so the exposures and the day-139 recycle hold. CAST.md says the cousin is single (told to Ann, not asked in the interview).
+- Should-fixes applied: "How big is your garden?", antecedents for hers / theirs, "Ann asks:", "And there is no signal in my room.", "He is twenty-five." (age is still in the dictation, shadowing and a reading line), accepts "What is your age" and "Who is in Bangkok", `v-twice` (cinema) and `v-age` examples.
+- New rules (tests first, red runs in the commits): `strict-spelling`, `possessive-pair-accept`, `question-word-order` refinements, `cast-props` patterns. Old hits: none (strict items of earlier weeks have no UK/US words; the pair accepts were the two named items, now fixed).
+- Why `cast-props` missed Rose's bag: day 135 states the blue bag through a question and an answer in different sentences ("And the blue bag? ... It is Rose's") and the green bag as "The green bag is mine" (a pattern it did not read). The "The red bag is mine / Ann's" patterns are added; the cross-sentence case needs the scene-aware rule (follow-up list of week 18).
+

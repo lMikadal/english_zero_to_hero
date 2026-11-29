@@ -524,3 +524,9 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 - `domestic-flight` อ่านประโยคพาสปอร์ตทุกประโยคข้างเที่ยวบินไปเชียงใหม่ (ไม่ต้องมี need / forgot)
 - `v-trouble` ใช้ตัวอย่างใหม่; ชื่อและวัตถุประสงค์ของบทเรียน 4 บทในอดีตที่ใช้ which แบบประโยคสัมพันธ์ถูกปรับถ้อยคำ (d57, d62, d92, d106)
 
+### กฎเพิ่มจากรีวิวสัปดาห์ 20
+- `strict-spelling` (warning): ข้อที่ตั้ง `strict: true` และเฉลยมีคำในตารางสะกด UK/US (kilometre, colour, centre) ต้องใส่การสะกดอีกแบบใน `accept` หรือเอา strict ออก (strict ปิดการพับสะกด ผู้เรียนที่พิมพ์ kilometers จะผิด)
+- `possessive-pair-accept` (warning): คำแปลที่ไทยมี นี้ และเฉลยเป็น "The X is mine / yours / ours / theirs / hers" ต้องรับ "This is my / your / our / their / her X" ด้วย
+- `question-word-order` ข้าม "What about / How about ... ?" และนามวลีหลังคำบุพบท ("Which part of the word is stronger?") และจับประธานที่เป็นนามวลี ("Where the market is?", "What time the bus leaves?")
+- `cast-props` อ่านเพิ่ม "The red bag is mine" (ผู้พูดหรือป้าย Name:) และ "The red bag is Ann's" **ตรวจไม่ได้:** ความเป็นเจ้าของที่อยู่คนละประโยค ("And the blue bag? ... It is Rose's") ซึ่งเป็นเหตุที่กระเป๋าของโรสเป็นทั้งสีน้ำเงินและสีเขียวในวัน 135 ผ่านมาได้ ต้องใช้กฎที่อ่านฉาก (รายการติดตามใน FINDINGS สัปดาห์ 18)
+
