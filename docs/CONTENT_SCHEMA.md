@@ -534,3 +534,6 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 - `place-prepositions` (error): "in front the bank" / "in front from" (ต้อง in front of), "next the bank" (ต้อง next to), "is opposite of the bank" (ไม่มี of; "the opposite of big" เป็นคำนามและผ่าน), "near of", "behind of", "between of", "over of", "near from"; "across the street from", "across from", "far from", "next door", "next week" ผ่าน; ข้ามประโยคที่มี `___`
 - ประตูคำ `next to`, front, across, over (วัน 141) และ along, through, into, down, straight (วัน 142); คำเก่า (near, behind, between, opposite, turn left at) ไม่ถูกตรวจ; วัตถุประสงค์ของวัน 17 ที่ใช้ "into" แบบอื่นถูกปรับถ้อยคำ
 
+### สัปดาห์ปิดเฟส 2 (วัน 148-150, สัปดาห์ที่ 22 มี 3 วัน)
+- วันที่ ≥ 148 ในสัปดาห์ที่ไม่มีวัน `lesson` สอนคำใหม่ได้ในวัน `review` / `challenge` (ปกติเป็น error); `week-recycle` ของสัปดาห์แบบนี้ต้องให้คำที่สอนในวันหนึ่งกลับมาในวันหลังของสัปดาห์เดียวกัน (นอก vocab_match)
+

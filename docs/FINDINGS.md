@@ -350,3 +350,12 @@ Rules added: `arrange-question`, `sound-words`, `phoneme-tags`, `cast-consistenc
 - Old content: one old objective (d17 "turning it into /w/") used "into" in another sense and was reworded; no other old hits.
 - Oxford level doubts: front, across, over, side, middle, pavement, roundabout, junction, along, through, into, down, straight, ahead, direction, lost, way, reception, lobby, receptionist, guest, booking, double, available, fan, wifi, shampoo, soap, fence, roof, doorbell, parcel, ground, yard, lend, wave, share, hill, waterfall, cave, field, path, butterfly, duck, frog, turtle, buffalo, insect, coconut (likeliest outside A1: pavement, roundabout, junction, lobby, receptionist, doorbell, parcel, fence, waterfall, cave, buffalo, insect).
 
+## Week 22 (days 148-150): the closing week of phase 2
+
+- **Plan:** 148 review (tenses, linking words suddenly / finally / afterwards, everyone, nobody; 5 words), 149 review (helpers and questions, perhaps, possible, permission, mean; 4), 150 challenge "30-second mission" (mission, goal, prepare, proud, congratulations; 5). 14 new words, no new grammar; bank 904. Day 150 is also the checkpoint-5 day (written separately).
+- **What the validator assumed about a 7-day week, and what I changed (tests first, red runs in the commits):**
+  1. `validate.ts` allowed new vocab only on "lesson" days: a review or challenge day with words was an ERROR. Now days from 148 whose week has no "lesson" day may teach words (before day 148, and in a week that has a lesson day, it is still an error).
+  2. `week-recycle` skipped a week with no teaching day. Now a closing week of review and challenge days makes every word taught on a day come back (outside vocab_match) on a LATER day of the week; the last day's words are covered by `word-exposure`.
+  Nothing else assumes 7 days: `word-exposure`, `vocab-match-covers-new-words`, the 16-exercise and 9-word limits, and the week = ceil(day / 7) check are per lesson or per day and work for 3 days; `cast-props`, `cast-facts` and `cast-consistency` group by week and simply see 3 days.
+- Content decisions: the sentences use "started to rain" (rained is not a taught form) and avoid untaught words (for, about, tell); the goal is "to speak English" with "the time is thirty seconds".
+

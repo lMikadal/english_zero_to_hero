@@ -1,0 +1,251 @@
+{
+  "day": 150,
+  "phase": 2,
+  "week": 22,
+  "type": "challenge",
+  "cefr": "A1",
+  "title": {
+    "en": "Phase 2 mission: 30 seconds of English",
+    "th": "ภารกิจปิดเฟส 2: พูดอังกฤษ 30 วินาที"
+  },
+  "objectives": [
+    {
+      "en": "Understand a short talk about a mission and a goal",
+      "th": "เข้าใจบทสนทนาสั้น ๆ เรื่องภารกิจและเป้าหมายได้"
+    },
+    {
+      "en": "Speak English about yourself for thirty seconds",
+      "th": "พูดภาษาอังกฤษเรื่องตัวเองได้ 30 วินาที"
+    },
+    {
+      "en": "Write six sentences about your goal for the next phase",
+      "th": "เขียน 6 ประโยคเรื่องเป้าหมายของคุณในเฟสถัดไปได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-mission",
+    "v-goal",
+    "v-prepare",
+    "v-proud",
+    "v-congratulations"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d150-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม to ออกเสียงเบา (/tə/)"
+          },
+          "text": "My goal is to speak English.",
+          "ipa": "/maɪ ɡoʊl ɪz tə spiːk ˈɪŋɡlɪʃ/"
+        },
+        {
+          "id": "d150-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม congratulations เน้นพยางค์ที่สี่"
+          },
+          "text": "Congratulations! I am proud.",
+          "ipa": "/kənˌɡrætʃuˈleɪʃnz aɪ æm praʊd/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen to the mission",
+        "th": "ฟังภารกิจ"
+      },
+      "exercises": [
+        {
+          "id": "d150-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าเป้าหมายของลีโอคืออะไร"
+          },
+          "audioText": "Rose: Leo, your mission today is easy. Prepare your bag. Your goal is to speak English. The time is thirty seconds. Perhaps it is possible. Leo: Everyone is ready. Finally I am ready. Suddenly Nan comes. Rose: Congratulations, Leo! I am proud.",
+          "question": {
+            "en": "What is Leo's goal?",
+            "th": "เป้าหมายของลีโอคืออะไร"
+          },
+          "choices": [
+            "To speak English",
+            "To cook dinner",
+            "To play football"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d150-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-mission"
+            },
+            {
+              "vocabId": "v-goal"
+            },
+            {
+              "vocabId": "v-prepare"
+            },
+            {
+              "vocabId": "v-proud"
+            },
+            {
+              "vocabId": "v-congratulations"
+            }
+          ]
+        },
+        {
+          "id": "d150-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่า mission หมายความว่าอะไร"
+          },
+          "audioText": "Ann: What does mission mean? Leo: It means a job to do. Ann: Is it possible in thirty seconds? Leo: Perhaps. Everyone has permission to try. Nobody is late.",
+          "question": {
+            "en": "What does mission mean?",
+            "th": "mission หมายความว่าอะไร"
+          },
+          "choices": [
+            "A job to do",
+            "A big house",
+            "A bus"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d150-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Congratulations! I am proud of you."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Shadow and speak for thirty seconds",
+        "th": "พูดตามและพูดให้ครบ 30 วินาที"
+      },
+      "exercises": [
+        {
+          "id": "d150-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "My mission is easy.",
+            "My goal is to speak English.",
+            "I prepare my bag.",
+            "Congratulations!",
+            "I am proud.",
+            "Suddenly the bus comes.",
+            "Finally we arrive.",
+            "Everyone is ready.",
+            "Nobody is late."
+          ]
+        },
+        {
+          "id": "d150-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "พูดภาษาอังกฤษ 30 วินาที เล่าเรื่องตัวเอง ครอบครัว และวันของคุณ ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Say your name, your family and your day. The time is thirty seconds.",
+          "sampleAnswer": "My name is Leo. I live in Bangkok. My mother is a teacher and my father is a doctor. My goal is to speak English.",
+          "keywords": [
+            "my"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's mission",
+        "th": "อ่าน: ภารกิจของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d150-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Today Leo has a mission. His goal is to speak English. The time is thirty seconds. Rose helps him prepare. Leo says: \"Perhaps it is possible.\" Everyone listens. Suddenly Leo is shy. Then he speaks. Finally he finishes. Nobody is late and everyone is happy. Rose says: \"Congratulations, Leo! I am proud.\" Dan gives him permission to eat pizza.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is Leo's goal?",
+                "th": "เป้าหมายของลีโอคืออะไร"
+              },
+              "choices": [
+                "To speak English",
+                "To write a diary",
+                "To cook dinner"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who says Congratulations?",
+                "th": "ใครพูดว่า Congratulations"
+              },
+              "choices": [
+                "Rose",
+                "Dan",
+                "Ann"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Dan give Leo permission to eat?",
+                "th": "แดนอนุญาตให้ลีโอกินอะไร"
+              },
+              "choices": [
+                "Pizza",
+                "Soup",
+                "Rice"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write your goal",
+        "th": "เขียนเป้าหมายของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d150-write-01",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 6 ประโยค บอกเป้าหมายภาษาอังกฤษของคุณในเฟสถัดไป (My goal is to ...) สิ่งที่คุณต้องเตรียม (I have to prepare ...) และสิ่งที่คุณภูมิใจ (I am proud ...) ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write six sentences. What is your goal for the next phase? What do you have to prepare? What are you proud of?",
+          "minWords": 30
+        }
+      ]
+    }
+  ]
+}

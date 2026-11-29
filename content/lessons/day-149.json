@@ -1,0 +1,380 @@
+{
+  "day": 149,
+  "phase": 2,
+  "week": 22,
+  "type": "review",
+  "cefr": "A1",
+  "title": {
+    "en": "Phase 2 review: questions and helpers",
+    "th": "ทบทวนเฟส 2: คำถามและคำช่วย"
+  },
+  "objectives": [
+    {
+      "en": "Use can, should, must, have to and would like in the right form",
+      "th": "ใช้ can, should, must, have to และ would like ให้ถูกรูปได้"
+    },
+    {
+      "en": "Ask questions with the helper before the subject: Where do you live? What does it mean?",
+      "th": "ถามคำถามโดยวางตัวช่วยไว้หน้าประธานได้: Where do you live? What does it mean?"
+    },
+    {
+      "en": "Ask permission and say what is possible: Can I ...? Is it possible?",
+      "th": "ขออนุญาตและบอกสิ่งที่เป็นไปได้: Can I ...? Is it possible?"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-perhaps",
+    "v-possible",
+    "v-permission",
+    "v-mean"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d149-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม should ไม่ออกเสียง l (/ʃʊd/)"
+          },
+          "text": "You should do your homework.",
+          "ipa": "/ju ʃʊd duː jɔːr ˈhoʊmwɜːrk/"
+        },
+        {
+          "id": "d149-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม What does ... เสียงตกท้ายประโยค"
+          },
+          "text": "What does tall mean?",
+          "ipa": "/wʌt dʌz tɔːl miːn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d149-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ตัวช่วยและคำถาม: ทบทวน",
+          "bodyTh": "ตัวช่วย + กริยาเดิม: can, should, must, will, would like to, have to I can swim. You should rest. We must stop.\nคำถาม: คำถาม + ตัวช่วย + ประธาน + กริยา Where do you live? What does it mean? ถามหาประธาน: Who lives in Bangkok?\nผิดบ่อย: She can goes ✗ → She can go ✓ และ Where you live? ✗ → Where do you live? ✓",
+          "examples": [
+            {
+              "en": "You should rest.",
+              "th": "คุณควรพักผ่อน"
+            },
+            {
+              "en": "You must finish your homework.",
+              "th": "คุณต้องทำการบ้านให้เสร็จ"
+            },
+            {
+              "en": "Where do you live?",
+              "th": "คุณอยู่ที่ไหน"
+            },
+            {
+              "en": "Would you like a starter?",
+              "th": "คุณอยากได้อาหารเรียกน้ำย่อยไหม"
+            }
+          ],
+          "structures": [
+            "should",
+            "must",
+            "would-like",
+            "question-words"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "แนะนำ",
+              "should + กริยา",
+              "You should rest"
+            ],
+            [
+              "กฎ ต้อง",
+              "must / have to + กริยา",
+              "You must stop"
+            ],
+            [
+              "สุภาพ",
+              "would like (to)",
+              "I would like some tea"
+            ],
+            [
+              "ถาม",
+              "QW + ตัวช่วย + ประธาน",
+              "Where do you live?"
+            ]
+          ]
+        },
+        {
+          "id": "d149-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลีโอต้องทำอะไรก่อนอาหารเย็น"
+          },
+          "audioText": "Rose: Leo, you should do your homework. You must finish it before dinner. You have to tidy your room too. Leo: Can I play football afterwards? Rose: Perhaps. Ask Dan. Dan: It is possible. You have my permission.",
+          "question": {
+            "en": "What must Leo do before dinner?",
+            "th": "ลีโอต้องทำอะไรก่อนอาหารเย็น"
+          },
+          "choices": [
+            "Finish his homework",
+            "Play football",
+            "Cook dinner"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d149-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-perhaps"
+            },
+            {
+              "vocabId": "v-possible"
+            },
+            {
+              "vocabId": "v-permission"
+            },
+            {
+              "vocabId": "v-mean"
+            }
+          ]
+        },
+        {
+          "id": "d149-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่า tall หมายความว่าอะไร"
+          },
+          "audioText": "Ann: What does tall mean? Leo: It means not short. Ann: Whose bag is on the desk? Leo: It is mine. Ann: Which bag? Leo: The blue bag. Ann: How far is the school from your house? Leo: One kilometre.",
+          "question": {
+            "en": "What does tall mean?",
+            "th": "tall หมายความว่าอะไร"
+          },
+          "choices": [
+            "Not short",
+            "Not big",
+            "Not slow"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d149-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าแนนอยากได้อะไร"
+          },
+          "audioText": "Waiter: Would you like a starter? Rose: Perhaps a soup. What is in the soup? Waiter: It is a vegetable soup. Nan: Is it possible to have no chilli? Waiter: Yes, it is possible.",
+          "question": {
+            "en": "What does Nan ask?",
+            "th": "แนนถามอะไร"
+          },
+          "choices": [
+            "No chilli",
+            "A big table",
+            "The bill"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d149-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Is it possible? Perhaps. What does tall mean?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d149-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "You should do your homework.",
+            "You must finish it.",
+            "You have to tidy your room.",
+            "Can I play football?",
+            "Perhaps. Ask Dan.",
+            "Is it possible?",
+            "What does tall mean?",
+            "Where do you live?",
+            "Would you like a starter?"
+          ]
+        },
+        {
+          "id": "d149-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ขออนุญาตเล่นฟุตบอล พูดว่า Can I ...?"
+          },
+          "prompt": "Ask permission to play football.",
+          "sampleAnswer": "Can I play football?",
+          "keywords": [
+            "can"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d149-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo asks Rose: \"Can I play football today?\" Rose says: \"Perhaps. You must finish your homework before dinner. Ask Dan.\" Dan says: \"It is possible. You have my permission. You have to be home at six o'clock.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What must Leo do before dinner?",
+                "th": "ลีโอต้องทำอะไรก่อนอาหารเย็น"
+              },
+              "choices": [
+                "Finish his homework",
+                "Ask Mali",
+                "Cook dinner"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who has to give permission?",
+                "th": "ใครให้อนุญาต"
+              },
+              "choices": [
+                "Dan",
+                "Mali",
+                "Ann"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When does Leo have to be home?",
+                "th": "ลีโอต้องกลับบ้านกี่โมง"
+              },
+              "choices": [
+                "At six o'clock",
+                "At nine o'clock",
+                "At ten o'clock"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d149-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Can",
+            "I",
+            "play",
+            "football"
+          ],
+          "answer": "Can I play football"
+        },
+        {
+          "id": "d149-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย should หรือ must (ควร; ต้อง)"
+          },
+          "text": "You ___ do your homework. You ___ finish it before dinner.",
+          "answer": [
+            "should",
+            "must"
+          ]
+        },
+        {
+          "id": "d149-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันเล่นฟุตบอลได้ไหม",
+          "accept": [
+            "Can I play football",
+            "Could I play football",
+            "May I play football"
+          ]
+        },
+        {
+          "id": "d149-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "บางทีพรุ่งนี้ฝนจะตก",
+          "accept": [
+            "Perhaps it will rain tomorrow",
+            "Perhaps it is going to rain tomorrow",
+            "Perhaps tomorrow it will rain"
+          ]
+        },
+        {
+          "id": "d149-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คำว่า tall หมายความว่าอะไร",
+          "accept": [
+            "What does tall mean",
+            "What does the word tall mean"
+          ]
+        }
+      ]
+    }
+  ]
+}
