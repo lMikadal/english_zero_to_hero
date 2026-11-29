@@ -195,6 +195,13 @@ describe("auto-backup.sh", () => {
     expect(fs.readFileSync(state(), "utf8")).toMatch(/^result=FAILED$/m);
   });
 
+  it("when the verification could not RUN (not: the backup is bad) nothing is set aside as verify-failed; the run fails and says so", () => {
+    const r = run("auto-backup.sh", [], env({ FAKE_FAIL: "CREATE DATABASE" }));
+    expect(r.code).toBe(1);
+    expect(list().some((f) => f.endsWith(".verify-failed"))).toBe(false);
+    expect(list().some((f) => f.endsWith("-auto.dump"))).toBe(false); // still not a verified backup
+    expect(fs.readFileSync(state(), "utf8")).toMatch(/^message=the new backup could not be checked/m);
+  });
   it("the next success clears the FAILED state", () => {
     run("auto-backup.sh", [], env({ FAKE_FAIL: "pg_dump" }));
     expect(fs.readFileSync(state(), "utf8")).toMatch(/FAILED/);

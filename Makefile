@@ -150,7 +150,7 @@ AUTO_ON_UP ?= $(if $(filter ezh_prod,$(PROD_PROJECT)),1,0)
 # The hook (scripts/prod/auto-backup-hook.sh) stops that backup after this many seconds, says so, and never fails the target.
 # It is a script, not `timeout ... sh auto-backup.sh` here: under a bare `timeout` the backup hung on a terminal (docs/FINDINGS.md).
 AUTO_BACKUP_TIMEOUT ?= 300
-PROD_SCRIPT_ENV = COMPOSE_CMD='$(PROD)' DB_NAME='$(PROD_DB)' DB_USER='$(PROD_USER)' BACKUP_DIR=$(PROD_BACKUPS) APP_BIND='$(PROD_BIND)' APP_PORT='$(PROD_PORT)' KEEP='$(PROD_KEEP)'
+PROD_SCRIPT_ENV = COMPOSE_CMD='$(PROD)' DB_NAME='$(PROD_DB)' DB_USER='$(PROD_USER)' BACKUP_DIR=$(PROD_BACKUPS) APP_BIND='$(PROD_BIND)' APP_PORT='$(PROD_PORT)' KEEP='$(PROD_KEEP)' MAKE_PREFIX='$(patsubst ezh_%,%,$(PROD_PROJECT))'
 
 prod: prod-init prod-build prod-up ## Production, one command: create .env.prod if missing, build the image, start it
 

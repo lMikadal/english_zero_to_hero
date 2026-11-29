@@ -5,6 +5,7 @@
 # A broken timer must not look fine: it warns when the timer is installed but has not even attempted a run for ~36 hours while
 # the app is up, when nothing has succeeded for ~36 hours and no backup of any kind is newer, and when systemd reports a failure.
 set -eu
+. "$(dirname "$0")/backup-list.sh"
 dir="${BACKUP_DIR:-backups}"
 db="${DB_NAME:?DB_NAME is not set}"
 state="${STATE_FILE:-}"
@@ -57,15 +58,9 @@ if [ "$brief" = 0 ]; then
 fi
 
 # newest backup that counts: at least 1 KB, not dated in the future (same rules as auto-backup.sh)
-newest=""; newest_epoch=0
-for f in $(ls -1 "$dir" 2> /dev/null | grep -E "^ezh-$db-[0-9]{8}-[0-9]{6}(-[a-z-]+)?\.dump\$" | sort -r); do
-  size=$(wc -c < "$dir/$f" 2> /dev/null | tr -d ' ' || echo 0)
-  [ "${size:-0}" -ge 1024 ] || continue
-  t=$(printf '%s' "$f" | sed -n "s/^ezh-$db-\([0-9]\{8\}\)-\([0-9]\{2\}\)\([0-9]\{2\}\)\([0-9]\{2\}\).*/\1 \2:\3:\4/p")
-  e=$(date -u -d "$t" +%s 2> /dev/null) || continue
-  [ "$e" -le $((now + 300)) ] || continue
-  newest="$f"; newest_epoch="$e"; break
-done
+newest=$(backup_candidates "$dir" "$db" | head -n 1)
+newest_epoch=0
+[ -z "$newest" ] || newest_epoch=$(backup_epoch "$newest" "$db")
 newest_hours=-1
 if [ -z "$newest" ]; then
   echo "backups: none in $dir"
