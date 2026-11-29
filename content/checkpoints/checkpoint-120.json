@@ -1,0 +1,361 @@
+{
+  "afterDay": 120,
+  "cefr": "A1",
+  "title": {
+    "en": "Checkpoint 4: days 91–120",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 4: วันที่ 91–120"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        97,
+        104,
+        111,
+        118
+      ],
+      "exercises": [
+        {
+          "id": "c120-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "than",
+              "b": "Dan",
+              "answer": "a"
+            },
+            {
+              "a": "dare",
+              "b": "there",
+              "answer": "b"
+            },
+            {
+              "a": "breathe",
+              "b": "breed",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "dh",
+            "d"
+          ]
+        },
+        {
+          "id": "c120-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "three",
+              "b": "tree",
+              "answer": "a"
+            },
+            {
+              "a": "true",
+              "b": "through",
+              "answer": "b"
+            },
+            {
+              "a": "thread",
+              "b": "tread",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "thr"
+          ]
+        },
+        {
+          "id": "c120-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "thin",
+              "b": "fin",
+              "answer": "a"
+            },
+            {
+              "a": "free",
+              "b": "three",
+              "answer": "b"
+            },
+            {
+              "a": "death",
+              "b": "deaf",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "th",
+            "f"
+          ]
+        },
+        {
+          "id": "c120-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "van",
+              "b": "ban",
+              "answer": "a"
+            },
+            {
+              "a": "boat",
+              "b": "vote",
+              "answer": "b"
+            },
+            {
+              "a": "very",
+              "b": "berry",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "v",
+            "b"
+          ]
+        },
+        {
+          "id": "c120-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "goat",
+              "b": "coat",
+              "answer": "a"
+            },
+            {
+              "a": "came",
+              "b": "game",
+              "answer": "b"
+            },
+            {
+              "a": "glass",
+              "b": "class",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "g",
+            "k"
+          ]
+        },
+        {
+          "id": "c120-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "jest",
+              "b": "chest",
+              "answer": "a"
+            },
+            {
+              "a": "chunk",
+              "b": "junk",
+              "answer": "b"
+            },
+            {
+              "a": "surge",
+              "b": "search",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "jh",
+            "ch"
+          ]
+        },
+        {
+          "id": "c120-pron-07",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "feet",
+              "b": "fit",
+              "answer": "a"
+            },
+            {
+              "a": "grin",
+              "b": "green",
+              "answer": "b"
+            },
+            {
+              "a": "heat",
+              "b": "hit",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "ee",
+            "ih"
+          ]
+        },
+        {
+          "id": "c120-pron-08",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "full",
+              "b": "fool",
+              "answer": "a"
+            },
+            {
+              "a": "pool",
+              "b": "pull",
+              "answer": "b"
+            },
+            {
+              "a": "look",
+              "b": "Luke",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "u",
+            "oo"
+          ]
+        },
+        {
+          "id": "c120-pron-09",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "pence",
+              "b": "pens",
+              "answer": "b"
+            },
+            {
+              "a": "loose",
+              "b": "lose",
+              "answer": "a"
+            },
+            {
+              "a": "face",
+              "b": "phase",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "s",
+            "z"
+          ]
+        },
+        {
+          "id": "c120-pron-10",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "mist",
+              "b": "miss",
+              "answer": "a"
+            },
+            {
+              "a": "chess",
+              "b": "chest",
+              "answer": "b"
+            },
+            {
+              "a": "lost",
+              "b": "loss",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "st",
+            "s"
+          ]
+        },
+        {
+          "id": "c120-pron-11",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามี 'll (will) ต่อท้ายหรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "we",
+              "b": "we'll",
+              "answer": "b"
+            },
+            {
+              "a": "they'll",
+              "b": "they",
+              "answer": "a"
+            },
+            {
+              "a": "she",
+              "b": "she'll",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "l"
+          ]
+        },
+        {
+          "id": "c120-pron-12",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "river",
+              "b": "liver",
+              "answer": "a"
+            },
+            {
+              "a": "play",
+              "b": "pray",
+              "answer": "b"
+            },
+            {
+              "a": "cloud",
+              "b": "crowd",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "r",
+            "l"
+          ]
+        }
+      ]
+    }
+  ]
+}
