@@ -1,0 +1,353 @@
+{
+  "day": 138,
+  "phase": 2,
+  "week": 20,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Phone and email: send, reply, battery, signal",
+    "th": "โทรศัพท์และอีเมล: send, reply, battery, signal"
+  },
+  "objectives": [
+    {
+      "en": "Talk about a phone and email: mobile, send, reply, attachment, inbox, battery, charger, signal, contact, text, dot",
+      "th": "พูดเรื่องโทรศัพท์และอีเมลได้: mobile, send, reply, attachment, inbox, battery, charger, signal, contact, text, dot"
+    },
+    {
+      "en": "Say a phone number in groups and spell an email address: O eight one ... N-A-N at school dot c-o-m",
+      "th": "บอกเบอร์โทรเป็นกลุ่มและสะกดอีเมลได้: O eight one ... N-A-N at school dot c-o-m"
+    },
+    {
+      "en": "Ask and answer: What is your mobile number? Can you spell it?",
+      "th": "ถามและตอบได้: What is your mobile number? Can you spell it?"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-mobile",
+    "v-send",
+    "v-reply",
+    "v-attachment",
+    "v-inbox",
+    "v-battery",
+    "v-charger",
+    "v-signal",
+    "v-contact",
+    "v-text",
+    "v-dot"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Phone numbers and spelling",
+        "th": "เบอร์โทรและการสะกด"
+      },
+      "exercises": [
+        {
+          "id": "d138-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "intonation",
+          "ipa": "intonation",
+          "tipTh": "เบอร์โทรอ่านเป็นกลุ่ม แต่ละกลุ่มเสียงขึ้นเล็กน้อยเหมือนยังไม่จบ และกลุ่มสุดท้ายเสียงตกลง เช่น O eight one ↗ two three four ↗ five six seven eight ↘ ตัวอักษรสะกดทีละตัวชัด ๆ",
+          "examples": [
+            "O eight one",
+            "two three four",
+            "five six seven eight"
+          ]
+        },
+        {
+          "id": "d138-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตามเบอร์โทร อ่านเป็นกลุ่มและเสียงตกท้าย"
+          },
+          "text": "O eight one, two three four, five six seven eight.",
+          "ipa": "/oʊ eɪt wʌn tuː θriː fɔːr faɪv sɪks ˈsevn eɪt/"
+        },
+        {
+          "id": "d138-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตามการสะกดอีเมล ตัวอักษรชัดทีละตัว"
+          },
+          "text": "N-A-N at school dot c-o-m.",
+          "ipa": "/en-eɪ-en æt skuːl dɑːt siː-oʊ-em/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: numbers and emails",
+        "th": "ฟัง: เบอร์โทรและอีเมล"
+      },
+      "exercises": [
+        {
+          "id": "d138-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าโรสถามอะไร"
+          },
+          "audioText": "Rose: What is your mobile number, Nan? Nan: It is O eight one, two three four, five six seven eight. Rose: Can you spell your email address? Nan: Yes. N-A-N at school dot c-o-m. Rose: Contact me by email.",
+          "question": {
+            "en": "What does Rose ask?",
+            "th": "โรสถามอะไร"
+          },
+          "choices": [
+            "Nan's mobile number and email address",
+            "Nan's surname",
+            "Nan's age"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d138-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-mobile"
+            },
+            {
+              "vocabId": "v-send"
+            },
+            {
+              "vocabId": "v-reply"
+            },
+            {
+              "vocabId": "v-attachment"
+            },
+            {
+              "vocabId": "v-inbox"
+            },
+            {
+              "vocabId": "v-text"
+            }
+          ]
+        },
+        {
+          "id": "d138-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าที่ชาร์จอยู่ที่ไหน"
+          },
+          "audioText": "Leo: My mobile is not on. The battery is empty. Dan: The charger is in the blue car. Leo: There is no signal in my room too. Dan: Send a text to Mali later.",
+          "question": {
+            "en": "Where is the charger?",
+            "th": "ที่ชาร์จอยู่ที่ไหน"
+          },
+          "choices": [
+            "In the blue car",
+            "In the bag",
+            "On the desk"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d138-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-battery"
+            },
+            {
+              "vocabId": "v-charger"
+            },
+            {
+              "vocabId": "v-signal"
+            },
+            {
+              "vocabId": "v-contact"
+            },
+            {
+              "vocabId": "v-dot"
+            }
+          ]
+        },
+        {
+          "id": "d138-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Please contact me. Open the attachment. My inbox is full. Where is my charger?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: phone and email",
+        "th": "พูด: โทรศัพท์และอีเมล"
+      },
+      "exercises": [
+        {
+          "id": "d138-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "My mobile is on the table.",
+            "The battery is empty.",
+            "Where is my charger?",
+            "There is no signal.",
+            "I send a text.",
+            "Please reply to my email.",
+            "The email has an attachment.",
+            "My inbox is full.",
+            "An email address has a dot.",
+            "Please contact me."
+          ]
+        },
+        {
+          "id": "d138-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกเบอร์มือถือของคุณทีละกลุ่ม ตอบตามจริงหรือแต่งเลขก็ได้"
+          },
+          "prompt": "What is your mobile number?",
+          "sampleAnswer": "O eight one, two three four, five six seven eight.",
+          "keywords": [
+            "eight"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: an email",
+        "th": "อ่าน: อีเมล"
+      },
+      "exercises": [
+        {
+          "id": "d138-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's cousin sends an email to Dan. The email has an attachment. Dan opens it and replies today. His inbox is full and he reads every email. Then he sends a text to Rose.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Leo's cousin send?",
+                "th": "ลูกพี่ลูกน้องของลีโอส่งอะไร"
+              },
+              "choices": [
+                "An email",
+                "A text",
+                "A report"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does the email have?",
+                "th": "อีเมลมีอะไร"
+              },
+              "choices": [
+                "An attachment",
+                "A battery",
+                "A signal"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When does Dan reply?",
+                "th": "แดนตอบเมื่อไร"
+              },
+              "choices": [
+                "Today",
+                "Tomorrow",
+                "Next week"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: phone and email",
+        "th": "เขียน: โทรศัพท์และอีเมล"
+      },
+      "exercises": [
+        {
+          "id": "d138-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "send",
+            "Please",
+            "me",
+            "a",
+            "text"
+          ],
+          "answer": "Please send me a text",
+          "statementOnly": true
+        },
+        {
+          "id": "d138-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย Send หรือ Reply (ส่ง; ตอบ)"
+          },
+          "text": "___ me a text. ___ to my email.",
+          "answer": [
+            "Send",
+            "Reply"
+          ]
+        },
+        {
+          "id": "d138-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แบตเตอรี่ของฉันหมด",
+          "accept": [
+            "My battery is empty"
+          ]
+        },
+        {
+          "id": "d138-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ไม่มีสัญญาณ",
+          "accept": [
+            "There is no signal",
+            "There's no signal"
+          ]
+        },
+        {
+          "id": "d138-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กรุณาตอบอีเมลของฉัน",
+          "accept": [
+            "Please reply to my email"
+          ]
+        }
+      ]
+    }
+  ]
+}

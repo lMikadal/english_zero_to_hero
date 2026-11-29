@@ -11255,18 +11255,6 @@
     "forms": { "plural": "printers" }
   },
   {
-    "id": "v-mobile",
-    "word": "mobile",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈmoʊbl/", "uk": "/ˈməʊbaɪl/" },
-    "th": "โทรศัพท์มือถือ",
-    "topics": ["technology"],
-    "examples": [{ "en": "My mobile is on the table.", "th": "มือถือของฉันอยู่บนโต๊ะ" }, { "en": "I have a new mobile.", "th": "ฉันมีมือถือเครื่องใหม่" }],
-    "collocations": ["a mobile phone"],
-    "forms": { "plural": "mobiles" }
-  },
-  {
     "id": "v-send",
     "word": "send",
     "pos": "verb",
@@ -11337,18 +11325,6 @@
     "examples": [{ "en": "Where is my charger?", "th": "ที่ชาร์จของฉันอยู่ไหน" }, { "en": "The charger is in my bag.", "th": "ที่ชาร์จอยู่ในกระเป๋าของฉัน" }],
     "collocations": ["a phone charger"],
     "forms": { "plural": "chargers" }
-  },
-  {
-    "id": "v-signal",
-    "word": "signal",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈsɪɡnəl/", "uk": "/ˈsɪɡnəl/" },
-    "th": "สัญญาณ",
-    "topics": ["technology"],
-    "examples": [{ "en": "There is no signal.", "th": "ไม่มีสัญญาณ" }, { "en": "The signal is good in the city.", "th": "สัญญาณดีในเมือง" }],
-    "collocations": ["a good signal"],
-    "forms": { "plural": "signals" }
   },
   {
     "id": "v-contact",
@@ -11431,5 +11407,29 @@
     "examples": [{ "en": "The hospital has many employees.", "th": "โรงพยาบาลมีพนักงานมาก" }, { "en": "The employee is busy.", "th": "พนักงานยุ่ง" }],
     "collocations": ["a new employee"],
     "forms": { "plural": "employees" }
+  },
+  {
+    "id": "v-mobile",
+    "word": "mobile",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈmoʊbl/", "uk": "/ˈməʊbaɪl/" },
+    "th": "มือถือ (เครื่อง)",
+    "topics": ["technology"],
+    "examples": [{ "en": "My mobile is on the table.", "th": "มือถือของฉันอยู่บนโต๊ะ" }, { "en": "I have a new mobile.", "th": "ฉันมีมือถือเครื่องใหม่" }],
+    "collocations": ["a mobile phone"],
+    "forms": { "plural": "mobiles" }
+  },
+  {
+    "id": "v-signal",
+    "word": "signal",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈsɪɡnəl/", "uk": "/ˈsɪɡnəl/" },
+    "th": "คลื่นสัญญาณมือถือ",
+    "topics": ["technology"],
+    "examples": [{ "en": "There is no signal.", "th": "ไม่มีสัญญาณ" }, { "en": "The signal is good in the city.", "th": "สัญญาณดีในเมือง" }],
+    "collocations": ["a good signal"],
+    "forms": { "plural": "signals" }
   }
 ]
