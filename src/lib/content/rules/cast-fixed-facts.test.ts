@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkCastFixedFacts, FIXED_AGES, FIXED_DREAMS, FIXED_FACTS, FIXED_HOMES, FIXED_NEVER } from "./cast-fixed-facts";
+import { checkCastFixedFacts, FIXED_AGES, FIXED_DREAMS, FIXED_FACTS, FIXED_HOMES, FIXED_NEVER, FIXED_ROUTES } from "./cast-fixed-facts";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const say = (text: string): Exercise => ({ id: exId(78, "speak"), type: "repeat_after_me", instruction, text });
@@ -106,5 +106,21 @@ describe("cast-fixed-facts: a speaker label only at the start of a line or after
     expect(run("Rose: Hello.\nDan: I will cook dinner.")).toHaveLength(1);
     expect(run('Rose: Hello! Dan: I agree. I will offer to cook.')).toHaveLength(1);
     expect(run('Rose says "Hello." Dan: I will cook.')).toHaveLength(1);
+  });
+});
+
+describe("cast-fixed-facts: how each person gets to school / work (route table)", () => {
+  it("lists the table", () => {
+    expect(FIXED_ROUTES.map((r) => `${r.who} ${r.to} ${r.mode}`)).toEqual(["Leo school walk", "Rose school bus", "Nan school train", "Dan work car", "Dan the hospital car"]);
+  });
+  it("warns for another mode to school / work / the hospital (present tense)", () => {
+    for (const t of ["Leo rides his bike to school.", "Leo goes to school by bus.", "Leo takes the bus to school.", "Rose goes to school by train.", "Rose drives to school.", "Nan takes a taxi to school.", "Dan takes the bus to work.", "Dan goes to work by train.", "Dan walks to the hospital."]) {
+      const out = run(t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "cast-fixed-facts", severity: "warning" });
+    }
+  });
+  it("is quiet for the right mode, the past (a bad-traffic day), negatives, questions and other people", () => {
+    for (const t of ["Leo walks to school.", "Leo goes to school on foot.", "Rose goes to school by bus.", "Rose takes the bus to school.", "Nan usually takes the train to school.", "Dan drives to work.", "Dan goes to work by car.", "Dan drove to the hospital.", "Leo rode his bike to school.", "Leo doesn't ride his bike to school.", "How does Leo go to school?", "Ray goes to the market by bike.", "Leo rides his bike in the park.", "Leo and Dan go to school by car."]) expect(run(t), t).toEqual([]);
   });
 });
