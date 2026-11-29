@@ -13,7 +13,8 @@ describe("real content/ directory", () => {
     expect(r.problems.filter((p) => p.severity !== "warning").map(formatProblem)).toEqual([]);
     expect(r.summary.lessons).toBeGreaterThanOrEqual(1);
     expect(r.summary.words).toBeGreaterThanOrEqual(1);
-  });
+    // Reads every lesson, checkpoint and vocab file: about 3.5 s alone and over the 5 s default when the machine is busy.
+  }, 30_000);
 });
 
 describe("TOPICS", () => {
