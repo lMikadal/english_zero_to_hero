@@ -165,3 +165,12 @@ describe("'s directly before a participle that can only be the perfect: gone see
   });
 });
 
+describe("'s before won / flown / brought / bought / spent / had (never an adjective) folds to has, for names too", () => {
+  it("Leo's won a prize = Leo has won a prize; Nan's flown = Nan has flown; He's had a cold = He has had a cold", () => {
+    expect(matchesAny("Leo has won a prize", ["Leo's won a prize"])).toBe(true);
+    expect(matchesAny("Nan's flown to Chiang Mai", ["Nan has flown to Chiang Mai"])).toBe(true);
+    expect(matchesAny("He has had a cold", ["He's had a cold"])).toBe(true);
+    expect(matchesAny("She's spent a lot", ["She has spent a lot"])).toBe(true);
+    expect(matchesAny("Leo is won a prize", ["Leo's won a prize"])).toBe(false);
+  });
+});
