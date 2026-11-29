@@ -5,7 +5,7 @@
 // person drinks or has the wrong drink within three words after the verb. NOT detected: pronouns ("She drank coffee" after a name),
 // two names in one sentence, a drink named far from the verb.
 import type { Problem } from "../loader";
-import { PROPER_NAMES } from "./allowlists";
+import { PLACE_NAMES, PROPER_NAMES } from "./allowlists";
 import type { RuleContext } from "./context";
 import { value as ageValue } from "./cast";
 import { checkedEnglish } from "./grammar-not-yet";
@@ -59,6 +59,8 @@ export const FIXED_NEVER: readonly { who: string; what: string; pattern: RegExp 
   { who: "Dan", what: "cooking", pattern: new RegExp(String.raw`\bDan\b(?!'s)${COOK}`) },
   { who: "Leo", what: "vegetables", pattern: new RegExp(String.raw`\bLeo\b(?!'s)[^.?!]*\b${EAT}[^.?!]*\b(?:vegetables?|salad)\b`) },
   { who: "Nan", what: "meat", pattern: new RegExp(String.raw`\bNan\b(?!'s)[^.?!]*\b${EAT}[^.?!]*\b(?:meat|chicken|pork|beef)\b`) },
+  // Dan has not been abroad: England is a plan (d102), the visa is a plan (week 19). LIFT this entry (delete it and its test) in the lesson where Dan actually goes.
+  { who: "Dan", what: "going abroad", pattern: /\bDan\b(?!'s)\s+has\s+(?:already\s+|just\s+|also\s+|often\s+)?(?:visited|been\s+to|flown\s+to|been|gone)\b[^.?!]*?\b(?:countries|abroad|overseas|foreign|England|Japan)\b/ },
 ];
 export function wrongNeverClaims(text: string): { who: string; what: string; sentence: string }[] {
   const out: { who: string; what: string; sentence: string }[] = [];
@@ -73,7 +75,7 @@ export function wrongNeverClaims(text: string): { who: string; what: string; sen
       if (!sentence || /\?\s*$/.test(sentence) || /\bnot\b|n't\b|\bnever\b/i.test(sentence)) continue;
       const hasName = [...sentence.matchAll(NAME_RE)].some((m) => !sentence.startsWith("'s", m.index! + m[0].length));
       if (!hasName && speaker && /\bI\b/.test(sentence)) sentence = sentence.replace(/\bI\b/, speaker);
-      const names = new Set([...sentence.matchAll(NAME_RE)].filter((m) => !sentence.startsWith("'s", m.index! + m[0].length)).map((m) => m[1]));
+      const names = new Set([...sentence.matchAll(NAME_RE)].filter((m) => !sentence.startsWith("'s", m.index! + m[0].length)).map((m) => m[1]).filter((n) => !(PLACE_NAMES as readonly string[]).includes(n)));
       if (names.size !== 1) continue;
       for (const f of FIXED_NEVER) if (names.has(f.who) && f.pattern.test(sentence)) out.push({ who: f.who, what: f.what, sentence: raw.trim() });
     }
@@ -120,7 +122,7 @@ export function wrongRouteClaims(text: string): { who: string; to: string; said:
   for (const raw of text.replace(/[’‘ʼ´`]/g, "'").split(/(?<=[.!?])\s+|\n+/)) {
     const sentence = raw.trim();
     if (!sentence || /\?\s*$/.test(sentence) || /\bnot\b|n't\b|\bnever\b/i.test(sentence) || /\b(?:rode|drove|took|walked|went|was|were|yesterday|last)\b/i.test(sentence)) continue;
-    const names = new Set([...sentence.matchAll(NAME_RE)].filter((m) => !sentence.startsWith("'s", m.index! + m[0].length)).map((m) => m[1]));
+    const names = new Set([...sentence.matchAll(NAME_RE)].filter((m) => !sentence.startsWith("'s", m.index! + m[0].length)).map((m) => m[1]).filter((n) => !(PLACE_NAMES as readonly string[]).includes(n)));
     if (names.size !== 1) continue;
     const [who] = [...names];
     const to = /\bto (school|work|the hospital)\b/i.exec(sentence)?.[1]?.toLowerCase();
