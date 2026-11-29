@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkMissingTheSuperlative, checkWrongSuperlative } from "./wrong-superlative";
+import { checkMissingTheSuperlative, checkSuperlativeGroup, checkWrongSuperlative } from "./wrong-superlative";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const adj = (word: string, comparative: string, superlative: string) => vocabItem({ id: `v-${word}`, word, pos: "adjective", forms: { comparative, superlative } });
@@ -37,6 +37,19 @@ describe("missing-the-superlative (warning): a superlative takes the / a possess
     }
   });
   it("is quiet with the / my / his / a name's, and for the adverb use at the end ('I like it best')", () => {
-    for (const t of ["He is the tallest boy.", "She is my best friend.", "Leo's best friend is Nan.", "This is the most expensive bag.", "I like it best.", "Who is tallest?", "He is one of the biggest."]) expect(checkMissingTheSuperlative(ctx(say(t))), t).toEqual([]);
+    for (const t of ["He is the tallest boy.", "She is my best friend.", "Leo's best friend is Nan.", "My mother's best friend is Mali.", "The boy's tallest brother is Leo.", "This is the most expensive bag.", "I like it best.", "Who is tallest?", "He is one of the biggest."]) expect(checkMissingTheSuperlative(ctx(say(t))), t).toEqual([]);
+  });
+});
+
+describe("superlative-group (warning): in + a place or group, of + a number", () => {
+  it("warns for 'of the class / family / world / town' and 'in the three / two'", () => {
+    for (const t of ["Ray is the oldest of the family.", "It is the biggest of the town.", "She is the best of the world.", "Dan is the strongest in the three.", "He is the tallest in the two."]) {
+      const out = checkSuperlativeGroup(ctx(say(t)));
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "superlative-group", severity: "warning" });
+    }
+  });
+  it("is quiet for in the family and of the three, and without a superlative", () => {
+    for (const t of ["Ray is the oldest in the family.", "Dan is the strongest of the three.", "It is the biggest in the world.", "He is the tallest of the four.", "The cat is in the family car.", "He is one of the three."]) expect(checkSuperlativeGroup(ctx(say(t))), t).toEqual([]);
   });
 });

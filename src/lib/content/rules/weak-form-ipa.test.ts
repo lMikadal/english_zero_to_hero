@@ -15,6 +15,7 @@ describe("weak-form-ipa (error): an instruction that says a word is weak needs t
       ["ฟังแล้วพูดตาม was ออกเสียงเบา", "I was at home.", "/aɪ wɑːz ət hoʊm/"],
       ["ฟังแล้วพูดตาม were ออกเสียงเบา (/wər/)", "They were here.", "/ðeɪ wɜːr hɪr/"],
       ["are ออกเสียงเบามาก", "What are you doing?", "/wʌt ɑːr ju ˈduːɪŋ/"],
+      ["ฟังแล้วพูดตาม will ออกเสียงเบา (/wəl/)", "I will help.", "/aɪ wɪl help/"],
     ] as const) {
       const out = run(rep(th, text, ipa));
       expect(out, text).toHaveLength(1);
@@ -34,6 +35,7 @@ describe("weak-form-ipa (error): an instruction that says a word is weak needs t
     // "เบา ๆ" also means "lightly": it is only a weak cue when it follows the named word
     expect(run(rep("ฟังแล้วพูดตาม was แตะลิ้นเบา ๆ ที่ฟัน", "I was at home.", "/aɪ wɑːz ət hoʊm/"))).toEqual([]);
     expect(run(rep("ฟังแล้วพูดตาม can ในประโยคถามเบา ๆ", "Can I go?", "/kæn aɪ ɡoʊ/"))).toEqual([]);
+    expect(run(rep("ฟังแล้วพูดตาม will ออกเสียงเบา (/wəl/)", "I will help.", "/aɪ wəl help/"))).toEqual([]);
     expect(run(rep("ฟังแล้วพูดตาม was ออกเสียงเบา (/wəz/)", "I was at home.", "/aɪ wəz ət hoʊm/"))).toEqual([]);
     expect(run(rep("ฟังแล้วพูดตาม can't ออกเสียงเต็มและเน้นหนัก", "I can't swim.", "/aɪ kænt swɪm/"))).toEqual([]);
     expect(run(rep("ฟังแล้วพูดตาม", "Can I have it?", "/kæn aɪ hæv ɪt/"))).toEqual([]);
