@@ -1,22 +1,37 @@
 // spell_word: is the typed word a spelling of the bank entry, and if not, where does it differ.
-// Client-safe and pure. Grading goes through the one normaliser (case, outer spaces, UK/US fold); the diff is only for display.
-import { matchesAny, normalizeAnswer } from "./normalize";
-import { otherSpelling } from "./spelling";
+// Client-safe and pure. The comparison is SPELLING ONLY: normalizeAnswer (case, spaces, . ! ? ,) plus the UK/US pair of
+// spelling.ts. It deliberately does not use matchesAny / canonicalAnswer: that folding is for sentences and would make "11"
+// the spelling of "eleven", "it is" the spelling of "it's" and "a hundred" the spelling of "one hundred".
+import { normalizeAnswer } from "./normalize";
+import { foldSpelling, otherSpelling } from "./spelling";
 
 export type SpellEntry = { word: string; forms?: Readonly<Record<string, string>> };
 export type DiffChar = { ch: string; ok: boolean };
 
-/** Every spelling that is right for the entry: the headword, the other spelling the entry names, and the UK/US pair of spelling.ts. */
+/** Something that can be spelled from sound: letters and single spaces (no digits, no punctuation). */
+const SPELLABLE = /^[a-z]+( [a-z]+)*$/i;
+
+/**
+ * Every spelling that is right for the entry: the headword, the other spelling the entry names (`forms.usSpelling` /
+ * `forms.ukSpelling` only: no other key of `forms` is a spelling of the headword), and the UK/US pair of spelling.ts.
+ * Anything that is not letters and single spaces is left out, so a digit string or a marker can never become an accepted answer.
+ */
 export function acceptedSpellings(entry: SpellEntry): string[] {
-  const out = [entry.word];
-  for (const alt of [entry.forms?.usSpelling, entry.forms?.ukSpelling, otherSpelling(entry.word.toLowerCase())]) {
-    if (alt && !out.includes(alt)) out.push(alt);
+  const out: string[] = [];
+  for (const s of [entry.word, entry.forms?.usSpelling, entry.forms?.ukSpelling, otherSpelling(entry.word.toLowerCase())]) {
+    if (s && SPELLABLE.test(s) && !out.includes(s)) out.push(s);
   }
   return out;
 }
 
+/** The form two spellings are compared in: normalised, each word folded to its UK spelling. Nothing else is folded. */
+const spellingKey = (s: string): string => normalizeAnswer(s).split(" ").map(foldSpelling).join(" ");
+
 /** `spellings` = acceptedSpellings of the entry (the player's vocab lookup carries them; the server builds them from the bank). */
-export const isSpelledRight = (typed: string, spellings: readonly string[]): boolean => matchesAny(typed, spellings);
+export function isSpelledRight(typed: string, spellings: readonly string[]): boolean {
+  const key = spellingKey(typed);
+  return key !== "" && spellings.some((s) => spellingKey(s) === key);
+}
 
 /** Longest common subsequence table of two strings. */
 function lcsTable(a: string, b: string): number[][] {
