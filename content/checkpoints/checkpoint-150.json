@@ -122,8 +122,8 @@
               "answer": "a"
             },
             {
-              "a": "half",
-              "b": "halve",
+              "a": "fan",
+              "b": "van",
               "answer": "a"
             }
           ],
@@ -150,8 +150,8 @@
               "answer": "b"
             },
             {
-              "a": "wheel",
-              "b": "veal",
+              "a": "west",
+              "b": "vest",
               "answer": "a"
             }
           ],
@@ -710,7 +710,7 @@
           "instruction": {
             "th": "เติม some, any, much หรือ many (ใช้คำละหนึ่งครั้ง)"
           },
-          "text": "There is ___ rice in the cupboard. We don't have ___ eggs. How ___ sugar do you need? How ___ students are there in your class?",
+          "text": "There is ___ rice in the cupboard. There aren't ___ eggs. The box is empty. How ___ sugar do you need? We don't have ___ apples. We have only two.",
           "answer": [
             "some",
             "any",
@@ -722,7 +722,7 @@
           "id": "c150-write-05",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติม have to ให้ถูกรูป: อดีต (ต้อง) อนาคต (จะต้อง) หรืออดีตปฏิเสธ (ไม่ต้อง)"
+            "th": "เติม had to, will have to หรือ didn't have to (ใช้คำละหนึ่งครั้ง)"
           },
           "text": "Last night we didn't have any food at home and we ___ go to a restaurant. Next Monday Dan ___ get up at five o'clock. Yesterday was a holiday and Leo ___ go to school.",
           "answer": [
@@ -738,7 +738,7 @@
           "instruction": {
             "th": "เติม next, front, through หรือ into (ใช้คำละหนึ่งครั้ง)"
           },
-          "text": "The bank is ___ to the shop. A taxi is in ___ of the hotel. Go ___ the market. The library is straight ahead. Go ___ the library and ask at the desk.",
+          "text": "The bank is ___ to the shop. A taxi is in ___ of the hotel. Go ___ the market to the library. Open the door and go ___ the library.",
           "answer": [
             "next",
             "front",
@@ -806,7 +806,6 @@
             "Whose is this umbrella",
             "Whose umbrella is it",
             "Who is the owner of this umbrella",
-            "Who does this umbrella belong to",
             "Whose umbrella is this one"
           ]
         },
