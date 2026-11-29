@@ -8,7 +8,9 @@ import { checkedEnglish, grammarGates } from "./grammar-not-yet";
 import { tokenize } from "./lexicon";
 
 export const MODAL_BASE_RULE = "modal-base";
-const MODALS = new Set(["can", "could", "will"]);
+const MODALS = new Set(["can", "could", "will", "should", "must"]);
+/** Spellings that do not exist: a modal has no -s, -ed or -ing. */
+const INVENTED_MODALS = new Set(["musts", "shoulds", "shoulded", "musted", "shoulding", "musting", "mustnt", "shouldnt"]);
 const SUBJECTS = new Set(["i", "you", "he", "she", "it", "we", "they", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 const WH = new Set(["what", "where", "when", "why", "how", "who"]);
 const ADVERBS = new Set(["also", "really", "never", "always", "often", "just", "only", "still", "now", "too", "even", "usually", "sometimes"]);
@@ -17,6 +19,7 @@ const BAD_STRUCTURES = new Set(["third-person-s", "es-ending", "past-regular", "
 /** The wrong word after a modal in one sentence's tokens, or undefined. */
 export function wrongAfterModal(tokens: string[], badForm: (w: string) => boolean): string | undefined {
   for (let i = 0; i < tokens.length; i++) {
+    if (INVENTED_MODALS.has(tokens[i])) return tokens[i];
     if (!MODALS.has(tokens[i])) continue;
     let k = i + 1;
     if (tokens[k] === "not") k++;
@@ -44,7 +47,73 @@ export function checkModalBase(ctx: RuleContext): Problem[] {
         for (const f of checkedEnglish(ex)) {
           for (const sentence of f.text.split(/(?<=[.!?])\s+/)) {
             const bad = wrongAfterModal(tokenize(sentence), badForm);
-            if (bad) problems.push({ rule: MODAL_BASE_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": after can / can't / could the verb stays in the base form ("${bad}" is not: I can swim, She can't cook, Can he go?).` });
+            if (bad) problems.push({ rule: MODAL_BASE_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": after can / can't / could / will / should / must the verb stays in the base form ("${bad}" is not: I can swim, She can't cook, Can he go?).` });
+          }
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+export const MODAL_DO_SUPPORT_RULE = "modal-do-support";
+const DO_FORMS = new Set(["do", "does", "did"]);
+const ALL_MODALS = new Set(["can", "could", "will", "would", "should", "must"]);
+
+/** A modal right after do / does / did (also after "not" and a subject): "I don't must go", "Does he should swim?" (ERROR). */
+export function checkModalDoSupport(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type === "grammar_note") continue;
+        for (const f of checkedEnglish(ex)) {
+          for (const sentence of f.text.split(/(?<=[.!?])\s+/)) {
+            const t = tokenize(sentence);
+            const at = t.findIndex((w, i) => {
+              if (!DO_FORMS.has(w)) return false;
+              let k = i + 1;
+              if (t[k] === "not") k++;
+              if (SUBJECTS.has(t[k] ?? "")) k++;
+              if (t[k] === "not") k++;
+              return ALL_MODALS.has(t[k] ?? "");
+            });
+            if (at >= 0) problems.push({ rule: MODAL_DO_SUPPORT_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": a modal (can, will, should, must) never takes do / does / did: say "I must go", "I mustn't go", "Should I go?", not "I don't must go" / "Do I must go?".` });
+          }
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+export const HAVE_TO_FORM_RULE = "have-to-form";
+const PLURAL_SUBJECTS = new Set(["i", "you", "we", "they"]);
+const SINGULAR_SUBJECTS = new Set(["he", "she", "it", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
+const HAVE_ADVERBS = new Set(["always", "never", "often", "usually", "sometimes", "also", "really", "just", "only", "still", "now", "too", "even"]);
+
+/** "has to" with I / you / we / they, "have to" with he / she / it / a name, "does he has to", "must have to" (ERROR). "will have to" is fine. */
+export function checkHaveToForm(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type === "grammar_note") continue;
+        for (const f of checkedEnglish(ex)) {
+          for (const sentence of f.text.split(/(?<=[.!?])\s+/)) {
+            if (sentence.includes("___")) continue; // a blank has no subject to read
+            const t = tokenize(sentence);
+            let why: string | undefined;
+            t.forEach((w, i) => {
+              if (why || (w !== "have" && w !== "has") || t[i + 1] !== "to") return;
+              let k = i - 1;
+              while (k >= 0 && (HAVE_ADVERBS.has(t[k]) || t[k] === "not")) k--;
+              const prev = t[k] ?? "";
+              if (prev === "must" || prev === "should") why = `"${prev} have to" says the duty twice: use "${prev}" or "have to"`;
+              else if (w === "has" && (PLURAL_SUBJECTS.has(prev) || DO_FORMS.has(prev) || DO_FORMS.has(t[k - 1] ?? ""))) why = `"has to" goes with he / she / it (He has to go); with I / you / we / they and after do / does / did use "have to"`;
+              else if (w === "have" && SINGULAR_SUBJECTS.has(prev) && !t.slice(Math.max(0, k - 3), k).some((x) => DO_FORMS.has(x)) && t[k - 1] !== "and") why = `"have to" goes with I / you / we / they; with he / she / it or a name say "has to" (Rose has to cook)`;
+            });
+            if (why) problems.push({ rule: HAVE_TO_FORM_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": ${why}.` });
           }
         }
       }

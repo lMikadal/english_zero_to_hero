@@ -1,0 +1,237 @@
+{
+  "day": 119,
+  "phase": 2,
+  "week": 17,
+  "type": "challenge",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 17 challenge: advice and rules",
+    "th": "ภารกิจสัปดาห์ที่ 17: คำแนะนำและกฎ"
+  },
+  "objectives": [
+    {
+      "en": "Understand advice, rules and duties with should, must and have to",
+      "th": "เข้าใจคำแนะนำ กฎ และหน้าที่ที่ใช้ should, must และ have to ได้"
+    },
+    {
+      "en": "Ask and answer: What should I do? Do I have to go?",
+      "th": "ถามและตอบได้: What should I do? Do I have to go?"
+    },
+    {
+      "en": "Write advice, a rule and a duty",
+      "th": "เขียนคำแนะนำ กฎ และหน้าที่ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d119-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม should ไม่ออกเสียง l (/ʃʊd/)"
+          },
+          "text": "What should I do?",
+          "ipa": "/wʌt ʃʊd aɪ duː/"
+        },
+        {
+          "id": "d119-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม have to ต่อกัน v เป็น /f/ และ to ออกเสียงเบา"
+          },
+          "text": "Do I have to go?",
+          "ipa": "/duː aɪ ˈhæf tə ɡoʊ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen to advice and rules",
+        "th": "ฟังคำแนะนำและกฎ"
+      },
+      "exercises": [
+        {
+          "id": "d119-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าต้องแสดงอะไรที่สนามบิน"
+          },
+          "audioText": "Dan: Next December we will go to Chiang Mai by plane. At the airport we have to queue at the desk. You must show your passport. You mustn't take a knife in your bag. Leo: Do I have to wear a sweater? Dan: Yes, you do. It will be cool in Chiang Mai.",
+          "question": {
+            "en": "What must you show at the airport?",
+            "th": "ต้องแสดงอะไรที่สนามบิน"
+          },
+          "choices": [
+            "Your passport",
+            "Your homework",
+            "Your helmet"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d119-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลีโอควรทำอะไร"
+          },
+          "audioText": "Leo: I have a problem, Dan. I don't sleep enough. Dan: I think you should do exercise. You shouldn't watch TV at night. You should drink warm water. Don't worry.",
+          "question": {
+            "en": "What should Leo do?",
+            "th": "ลีโอควรทำอะไร"
+          },
+          "choices": [
+            "Do exercise",
+            "Drink coffee",
+            "Watch TV at night"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d119-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลูกพี่ลูกน้องของลีโอต้องใส่เครื่องแบบไหม"
+          },
+          "audioText": "Leo's cousin: Do I have to wear a uniform at the hospital? Dan: Yes, you do. You must wear a uniform and you mustn't use your phone at work. Leo's cousin: Do I have to queue at the desk? Dan: Yes, you have to queue at the desk.",
+          "question": {
+            "en": "Does Leo's cousin have to wear a uniform?",
+            "th": "ลูกพี่ลูกน้องของลีโอต้องใส่เครื่องแบบไหม"
+          },
+          "choices": [
+            "Yes, he does",
+            "No, he doesn't"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d119-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "You mustn't run in the library. You don't have to pay."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Shadow and speak",
+        "th": "พูดตามและพูดเอง"
+      },
+      "exercises": [
+        {
+          "id": "d119-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "What should I do?",
+            "I think you should rest.",
+            "You must show your passport.",
+            "Do I have to go? Yes, you do.",
+            "You mustn't take a knife.",
+            "Leo has to pack the suitcase.",
+            "You don't have to wear a sweater.",
+            "I take a vitamin every day."
+          ]
+        },
+        {
+          "id": "d119-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เพื่อนของคุณไม่ค่อยแข็งแรง ให้คำแนะนำหนึ่งอย่างด้วย You should ..."
+          },
+          "prompt": "Your friend is not fit. What should he do?",
+          "sampleAnswer": "You should do exercise and eat healthy food.",
+          "keywords": [
+            "should"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read a message",
+        "th": "อ่านข้อความ"
+      },
+      "exercises": [
+        {
+          "id": "d119-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo wrote a message to Mali: \"Hello Mali! Next December we will visit you by plane. At the airport we have to queue at the desk and we must show our passport. Dan says: You should drink water on the plane. Don't worry, Mali. I will be careful. Leo\"",
+          "questions": [
+            {
+              "question": {
+                "en": "How will the family travel?",
+                "th": "ครอบครัวจะเดินทางอย่างไร"
+              },
+              "choices": [
+                "By plane",
+                "By train",
+                "By bus"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What do they have to do at the desk?",
+                "th": "พวกเขาต้องทำอะไรที่เคาน์เตอร์"
+              },
+              "choices": [
+                "Queue",
+                "Pay",
+                "Sleep"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who says: You should drink water?",
+                "th": "ใครพูดว่า You should drink water"
+              },
+              "choices": [
+                "Dan",
+                "Rose",
+                "Mali"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write advice and rules",
+        "th": "เขียนคำแนะนำและกฎ"
+      },
+      "exercises": [
+        {
+          "id": "d119-write-01",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5–6 ประโยค ให้คำแนะนำเพื่อนที่มีปัญหา (should) เขียนกฎหนึ่งข้อของโรงเรียนหรือห้องสมุด (must หรือ mustn't) และบอกสิ่งหนึ่งที่คุณต้องทำที่บ้าน (have to) ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write 5–6 sentences. Give advice to a friend with a problem. Write one rule for your school or library. Say one thing you have to do at home.",
+          "minWords": 25
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkModalBase } from "./modal-base";
+import { checkHaveToForm, checkModalBase, checkModalDoSupport } from "./modal-base";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const verbs = ["swim", "go", "cook"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb", forms: w === "go" ? { past: "went" } : undefined }));
@@ -23,5 +23,46 @@ describe("modal-base (error): after can / can't / could the verb is the base for
   it("reads every accepted answer", () => {
     const ex = { id: exId(85, "write"), type: "translate_th_en", instruction, th: "ก", accept: ["I can swim", "I can swims"] } as Exercise;
     expect(run(ex)).toHaveLength(1);
+  });
+});
+
+const runWith = (fn: typeof checkModalBase, text: string) => fn(buildContext(data([lessonFile(113, [], [say(text)])], [vocabFile(verbs)])));
+
+describe("modal-base: should / shouldn't / must / mustn't take the base form", () => {
+  it("flags to, -s, -ed, -ing, the past and the invented forms", () => {
+    for (const t of ["You should to go.", "He must goes.", "She shouldn't went.", "We must to swim.", "You musts swim.", "He shoulds go.", "You mustn't going.", "Should she goes?", "You should cooked.", "I must swimming.", "You should must go.", "He must should go."]) {
+      const out = runWith(checkModalBase, t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "modal-base" });
+    }
+  });
+  it("is quiet for the base form, be, short answers and questions with a wh-word", () => {
+    for (const t of ["You should go.", "He must swim.", "She shouldn't cook.", "You mustn't go.", "Should I go?", "What should I do?", "You must be careful.", "You should always swim.", "Yes, you should. We cooked.", "Must we go?"]) expect(runWith(checkModalBase, t), t).toEqual([]);
+  });
+});
+
+describe("modal-do-support (error): never do / does / did together with a modal", () => {
+  it("flags don't must, doesn't should, Do I must ...?", () => {
+    for (const t of ["I don't must go.", "She doesn't should go.", "Do I must go?", "Does he should swim?", "We didn't must go.", "He doesn't can swim.", "You do not should go."]) {
+      const out = runWith(checkModalDoSupport, t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "modal-do-support" });
+    }
+  });
+  it("is quiet for the ordinary uses", () => {
+    for (const t of ["I must go.", "You mustn't go.", "Do you have to go?", "I don't have to go.", "Should I go?", "What should I do?", "I don't know what I should do.", "Do you think I should go?", "She doesn't know if she can swim."]) expect(runWith(checkModalDoSupport, t), t).toEqual([]);
+  });
+});
+
+describe("have-to-form (error): has to with he / she / it / a name, have to with I / you / we / they", () => {
+  it("flags the wrong agreement, does + has, and must / should + have to", () => {
+    for (const t of ["He have to go.", "Rose have to cook.", "I has to go.", "They has to swim.", "Does she has to go?", "He doesn't has to go.", "You must have to go.", "She should have to swim.", "We don't has to go."]) {
+      const out = runWith(checkHaveToForm, t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "have-to-form" });
+    }
+  });
+  it("is quiet for the right forms, will have to and have + a noun", () => {
+    for (const t of ["He has to go.", "Rose has to cook.", "I have to go.", "They have to swim.", "Does she have to go?", "He doesn't have to go.", "We don't have to go.", "I will have to go.", "She has a bag to carry.", "Dan always has to work.", "Leo and Dan have to go.", "What doesn't Leo have to do?", "Does Leo have to go?", "Why does Rose have to go?", "He ___ have to sweep.", "Do Leo and Rose have to go?"]) expect(runWith(checkHaveToForm, t), t).toEqual([]);
   });
 });

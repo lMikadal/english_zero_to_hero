@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkCastFixedFacts, FIXED_AGES, FIXED_DREAMS, FIXED_FACTS, FIXED_HOMES, FIXED_NEVER } from "./cast-fixed-facts";
+import { checkCastFixedFacts, FIXED_AGES, FIXED_DREAMS, FIXED_FACTS, FIXED_HOMES, FIXED_NEVER, FIXED_ROUTES } from "./cast-fixed-facts";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const say = (text: string): Exercise => ({ id: exId(78, "speak"), type: "repeat_after_me", instruction, text });
@@ -78,5 +78,68 @@ describe("cast-fixed-facts: never facts (Dan never cooks, Leo eats no vegetables
   it("warns for a wrong age, also in 'Rose and Dan are thirty', and is quiet for the right ages", () => {
     for (const t of ["Rose and Dan are thirty.", "Dan is thirty.", "Leo is ten.", "Nan is thirty-five.", "Ray is sixty years old."]) expect(run(t), t).toHaveLength(1);
     for (const t of ["Rose is thirty.", "Dan is thirty-two.", "Rose is thirty and Dan is thirty-two.", "Ray is seventy.", "Leo is nine years old.", "Nan is forty.", "Mali is sixty."]) expect(run(t), t).toEqual([]);
+  });
+});
+
+describe("cast-fixed-facts: misfires found in the week 16 review", () => {
+  it("ages need a clause end after the number", () => {
+    for (const t of ["Leo is one of the best players.", "Dan is two minutes late.", "Rose is thirty minutes late.", "Nan is nine hours away."]) expect(run(t), t).toEqual([]);
+    for (const t of ["Dan is thirty.", "Leo is ten years old.", "Rose is forty, and Dan is thirty-two.", "Leo's ten.", "Nan is thirty and a teacher."]) expect(run(t), t).toHaveLength(1);
+  });
+  it("never-facts: a leading speaker label is not the subject", () => {
+    for (const t of ["Dan: Can you cook?", "Rose: Dan cooks too?", "Dan: Rose cooks dinner.", "Leo: My mother cooks well."]) expect(run(t), t).toEqual([]);
+    expect(run("Dan: I will cook dinner."), "label + I").toHaveLength(1);
+    expect(run("Rose: Hello! Dan: I agree. I will offer to cook."), "label carries over").toHaveLength(1);
+  });
+  it("never-facts: possessive names, growing vegetables and the noun cook do not fire", () => {
+    for (const t of ["Dan's mother cooks well.", "Leo wants to grow vegetables.", "Leo wants to buy vegetables for Rose.", "Dan is the cook of the family.", "Dan is a good cook.", "Nan likes to cook chicken."]) expect(run(t), t).toEqual([]);
+    for (const t of ["Leo likes vegetables.", "Leo wants a salad.", "Dan likes cooking."]) expect(run(t), t).toHaveLength(1);
+  });
+});
+
+describe("cast-fixed-facts: a speaker label only at the start of a line or after a sentence end (never after to / says)", () => {
+  it("'Rose wrote a message to Dan: I will cook' does not make Dan the speaker", () => {
+    for (const t of ['Rose wrote a message to Dan: "I will cook dinner."', 'Leo says: "I will cook."', "Mali wrote to Dan: I will cook rice."]) expect(run(t), t).toEqual([]);
+  });
+  it("still reads a label at the start of the text, a line, or after a sentence end", () => {
+    expect(run("Dan: I will cook dinner.")).toHaveLength(1);
+    expect(run("Rose: Hello.\nDan: I will cook dinner.")).toHaveLength(1);
+    expect(run('Rose: Hello! Dan: I agree. I will offer to cook.')).toHaveLength(1);
+    expect(run('Rose says "Hello." Dan: I will cook.')).toHaveLength(1);
+  });
+});
+
+describe("cast-fixed-facts: how each person gets to school / work (route table)", () => {
+  it("lists the table", () => {
+    expect(FIXED_ROUTES.map((r) => `${r.who} ${r.to} ${r.mode}`)).toEqual(["Leo school walk", "Rose school bus", "Nan school train", "Dan work car", "Dan the hospital car"]);
+  });
+  it("warns for another mode to school / work / the hospital (present tense)", () => {
+    for (const t of ["Leo rides his bike to school.", "Leo goes to school by bus.", "Leo takes the bus to school.", "Rose goes to school by train.", "Rose drives to school.", "Nan takes a taxi to school.", "Dan takes the bus to work.", "Dan goes to work by train.", "Dan walks to the hospital."]) {
+      const out = run(t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "cast-fixed-facts", severity: "warning" });
+    }
+  });
+  it("is quiet for the right mode, the past (a bad-traffic day), negatives, questions and other people", () => {
+    for (const t of ["Leo walks to school.", "Leo goes to school on foot.", "Rose goes to school by bus.", "Rose takes the bus to school.", "Nan usually takes the train to school.", "Dan drives to work.", "Dan goes to work by car.", "Dan drove to the hospital.", "Leo rode his bike to school.", "Leo doesn't ride his bike to school.", "How does Leo go to school?", "Ray goes to the market by bike.", "Leo rides his bike in the park.", "Leo and Dan go to school by car."]) expect(run(t), t).toEqual([]);
+  });
+});
+
+describe("cast-fixed-facts: Leo's cousin is a man and an adult (days 89, 96, 103, 105)", () => {
+  it("warns for she / her with the cousin and for a school scene", () => {
+    for (const t of ["Leo's cousin is a nurse. She works at the hospital.", "Leo's cousin has her own apartment.", "Leo's cousin goes to school by bus.", "Leo's cousin wears a uniform in class."]) {
+      const out = run(t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "cast-fixed-facts", severity: "warning" });
+    }
+  });
+  it("is quiet for he / his, the hospital and an apartment", () => {
+    for (const t of ["Leo's cousin has an apartment. He is a nurse.", "Leo's cousin wants to be a nurse.", "Leo's cousin: Do I have to wear a uniform at the hospital?", "Leo's cousin will visit the hospital with his father.", "Leo wears a uniform at school."]) expect(run(t), t).toEqual([]);
+  });
+  it("reads the choices of a question about the cousin", () => {
+    const ex = { id: exId(119, "listen", 3), type: "listen_choose", instruction, audioText: "Dan: Yes, you do.", question: { en: "Does Leo's cousin have to wear a uniform?", th: "ก" }, choices: ["Yes, she does", "No, she doesn't"], answer: 0 } as Exercise;
+    expect(checkCastFixedFacts(buildContext(data([lessonFile(119, [], [ex])], [vocabFile([vocabItem({ id: "v-cat" })])])))).toHaveLength(2);
+    const ok = { ...ex, choices: ["Yes, he does", "No, he doesn't"] } as Exercise;
+    expect(checkCastFixedFacts(buildContext(data([lessonFile(119, [], [ok])], [vocabFile([vocabItem({ id: "v-cat" })])])))).toEqual([]);
   });
 });

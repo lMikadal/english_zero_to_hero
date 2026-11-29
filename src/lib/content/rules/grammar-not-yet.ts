@@ -69,6 +69,12 @@ export const COMPARATIVE_MORE_DAY = 93;
 export const SUPERLATIVE_DAY = 106;
 /** Week 16 (phase 2): will / won't / 'll for predictions, promises and decisions on day 107. */
 export const WILL_DAY = 107;
+/** Week 17 (phase 2): should / shouldn't on day 113, must / mustn't on day 114, have to / don't have to on day 115. */
+export const SHOULD_DAY = 113;
+export const MUST_DAY = 114;
+export const HAVE_TO_DAY = 115;
+/** "had to" and "will have to" are NOT in the outline yet: day 130 (week 19, the review of all tenses) is a PLACEHOLDER, so the gate is a warning. */
+export const HAVE_TO_PAST_FUTURE_DAY = 130;
 
 /** Week 15 (phase 2): going to + verb on day 99, its questions and negatives on day 100, want / need / like to + verb on day 101. */
 export const GOING_TO_DAY = 99;
@@ -104,6 +110,10 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "infinitive-want": { day: INFINITIVE_WANT_DAY, what: "want / need / like to + a base verb (I want to swim. She needs to work)" },
   superlative: { day: SUPERLATIVE_DAY, what: "the superlative (the biggest, the most expensive, the best)" },
   will: { day: WILL_DAY, what: "will / won't for predictions, promises and decisions made now (I will help. It will rain. Will you come? Yes, I will)" },
+  should: { day: SHOULD_DAY, what: "should / shouldn't + a base verb for advice (You should sleep. You shouldn't run. Should I go?)" },
+  must: { day: MUST_DAY, what: "must / mustn't + a base verb for rules and strong duty (You must stop. You mustn't run)" },
+  "have-to": { day: HAVE_TO_DAY, what: "have to / has to / don't have to + a base verb (I have to work. She has to cook. You don't have to come)" },
+  "have-to-past-future": { day: HAVE_TO_PAST_FUTURE_DAY, what: "had to and will have to + a base verb (I had to go. We will have to wait); the day is a placeholder (week 19 tense review)" },
   "frequency-adverb": { day: FREQUENCY_ADVERB_DAY, what: "adverbs of frequency (always, usually, often, sometimes, never) and their place before the main verb / after be" },
 };
 
@@ -149,6 +159,8 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
   },
   can: { structure: "can-ability", day: CAN_ABILITY_DAY, what: 'the modal "can" / "can\'t" (ability)', fix: `Rewrite the sentence without "can" (for example "I swim" or "I am able" is not A1: use "I swim every day"), or explain "can" in the \`glossary\` of a read_passage.` },
   will: { structure: "will", day: WILL_DAY, what: 'the modal "will" / "won\'t" / \'ll (predictions, promises, decisions)', fix: `Rewrite the sentence in the present or with "going to" (taught), or explain "will" in the \`glossary\` of a read_passage.` },
+  should: { structure: "should", day: SHOULD_DAY, what: 'the modal "should" / "shouldn\'t" (advice)', fix: `Rewrite the sentence as a plain statement ("Sleep early" or "It is good to sleep early" is not A1: use "I sleep early"), or explain "should" in the \`glossary\` of a read_passage.` },
+  must: { structure: "must", day: MUST_DAY, what: 'the modal "must" / "mustn\'t" (rules, strong duty)', fix: `Rewrite the sentence without "must" (for example "We stop here"), or explain "must" in the \`glossary\` of a read_passage.` },
   could: { structure: "can-request", day: CAN_REQUEST_DAY, what: 'the polite request "Could you ...?" / "Could I ...?"', fix: `Rewrite the sentence without "could" (use "please": "Help me, please"), or explain "could" in the \`glossary\` of a read_passage.` },
   "can (request)": { structure: "can-request", day: CAN_REQUEST_DAY, what: 'a request or permission with can ("Can I have ...?", "Can we ...?", "Can you ..., please?")', fix: `Rewrite the sentence as a statement ("I want the menu, please") or explain the request in the \`glossary\` of a read_passage.` },
   than: { structure: "comparative", day: COMPARATIVE_DAY, what: 'the word "than" of the comparative', fix: `Rewrite the sentence without a comparison (for example "This bag is big"), or explain "than" in the \`glossary\` of a read_passage.` },
@@ -236,6 +248,8 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   out.set("going to + verb", { structure: "going-to", day: GOING_TO_DAY, verbs: verbBases, what: '"going to" + a base verb (plans and predictions)', fix: `Rewrite the sentence in the present ("I swim") or with the present continuous of go and a place ("I am going to the market"), or explain "going to" in the \`glossary\` of a read_passage.` });
   out.set("going to (question or negative)", { structure: "going-to-question", day: GOING_TO_QUESTION_DAY, what: '"going to" in a question or a negative', fix: `Use a statement with "going to" ("I am going to swim"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("want to + verb", { structure: "infinitive-want", day: INFINITIVE_WANT_DAY, verbs: verbBases, what: '"want / need / like to" + a base verb', fix: `Use a noun ("I want rice", "I like football") or "like swimming", or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("have to + verb", { structure: "have-to", day: HAVE_TO_DAY, verbs: verbBases, what: '"have / has / had to" + a base verb (duty)', fix: `Rewrite the sentence with a plain verb ("I work") or with "need to" ("I need to work", taught), or explain "have to" in the \`glossary\` of a read_passage.` });
+  out.set("had to / will have to + verb", { structure: "have-to-past-future", day: HAVE_TO_PAST_FUTURE_DAY, severity: "warning", verbs: verbBases, what: '"had to" and "will have to" + a base verb (the day is a placeholder: the outline does not teach them yet)', fix: `Rewrite the sentence with the present "have to" ("I have to go") or "must", or explain the form in the \`glossary\` of a read_passage.` });
   out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
   out.set("most + adjective", { structure: "superlative", day: SUPERLATIVE_DAY, adjectives: mostAdj, what: `the superlative with "most" + a long adjective (the most expensive; superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "most" in the \`glossary\` of a read_passage.` });
   return out;
@@ -288,6 +302,14 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
         const question = i >= 2 && ["am", "is", "are"].includes(t[i - 2]) && t[i - 1] !== "not"; // "Are you going to", "Is Leo going to", "What are you going to"
         const negative = t[i - 1] === "not";
         if (gq && (question || negative) && !allowedStructures.has(gq.structure) && !found.includes("going to (question or negative)")) found.push("going to (question or negative)");
+      }
+      const ht = gate.get("have to + verb");
+      const pf = gate.get("had to / will have to + verb");
+      if (ht && pf && ["have", "has", "had"].includes(w) && t[i + 1] === "to" && ht.verbs?.has(t[i + 2] ?? "")) {
+        const separate = w === "had" || t.slice(Math.max(0, i - 3), i).includes("will");
+        const key = separate ? "had to / will have to + verb" : "have to + verb";
+        const g = separate ? pf : ht;
+        if (!allowedStructures.has(g.structure) && !found.includes(key)) found.push(key);
       }
       if (wt && WANT_VERBS.has(w) && t[i + 1] === "to" && wt.verbs?.has(t[i + 2] ?? "") && !allowedStructures.has(wt.structure) && !found.includes("want to + verb")) found.push("want to + verb");
     });

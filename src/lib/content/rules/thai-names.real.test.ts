@@ -20,7 +20,7 @@ function* thaiStrings(o: unknown, key = ""): Generator<string> {
 const checked = Object.fromEntries(Object.entries(THAI_NAMES).filter(([n]) => !THAI_NAME_IS_A_WORD.includes(n)));
 
 describe("thai-names on the real lessons", () => {
-  it("finds a spoiled spelling (measured on 84 lessons: 894 of 1422 spoiled spellings found = 0.629; the same corpus with the lists before week 12 gave 774/1422 = 0.544: an extra ว, a doubled last letter or an extra ค) wherever the exact spelling stands before/after a particle", () => {
+  it("finds a spoiled spelling (measured on 119 lessons: 1275 of 2070 spoiled spellings found = 0.616 (84 lessons: 894 of 1422 = 0.629); the same corpus with the lists before week 12 gave 774/1422 = 0.544: an extra ว, a doubled last letter or an extra ค) wherever the exact spelling stands before/after a particle", () => {
     let total = 0, found = 0;
     for (const { lesson } of lessons) {
       for (const text of thaiStrings(lesson)) {

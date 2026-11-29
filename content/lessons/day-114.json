@@ -1,0 +1,392 @@
+{
+  "day": 114,
+  "phase": 2,
+  "week": 17,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Rules: must and mustn't",
+    "th": "กฎ: must และ mustn't"
+  },
+  "objectives": [
+    {
+      "en": "Say rules and strong duty with must and mustn't: You must stop. You mustn't run",
+      "th": "บอกกฎและหน้าที่สำคัญด้วย must และ mustn't ได้: You must stop. You mustn't run"
+    },
+    {
+      "en": "Talk about road signs, rules and safety: rule, sign, safe, danger, helmet, cross, speed",
+      "th": "พูดเรื่องป้าย กฎ และความปลอดภัยได้: rule, sign, safe, danger, helmet, cross, speed"
+    },
+    {
+      "en": "Say the weak must /məst/ and the silent t in mustn't",
+      "th": "ออกเสียง must แบบเบา /məst/ และ t ที่ไม่ออกเสียงใน mustn't ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-must",
+    "v-rule",
+    "v-sign",
+    "v-safe",
+    "v-danger",
+    "v-helmet",
+    "v-cross",
+    "v-speed"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak must and silent t",
+        "th": "must เสียงเบา และ t ที่เงียบ"
+      },
+      "exercises": [
+        {
+          "id": "d114-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/məst/",
+          "tipTh": "ในประโยคจริง must ออกเสียงเบาเป็น /məst/ (ไม่ใช่ 'มัสต์' หนัก) เช่น You must go = /ju məst ɡoʊ/ ส่วน mustn't อ่านว่า /ˈmʌsnt/ t ตรงกลางไม่ออกเสียง ท้ายคำ st ต้องออกเสียงให้ครบ",
+          "examples": [
+            "must",
+            "mustn't"
+          ]
+        },
+        {
+          "id": "d114-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม must ออกเสียงเบา (/məst/)"
+          },
+          "text": "You must stop at the sign.",
+          "ipa": "/ju məst stɑːp ət ðə saɪn/",
+          "phonemes": [
+            "schwa"
+          ]
+        },
+        {
+          "id": "d114-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม mustn't ไม่ออกเสียง t กลางคำ (/ˈmʌsnt/)"
+          },
+          "text": "You mustn't run in the library.",
+          "ipa": "/ju ˈmʌsnt rʌn ɪn ðə ˈlaɪbreri/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: rules on the road",
+        "th": "ฟัง: กฎบนถนน"
+      },
+      "exercises": [
+        {
+          "id": "d114-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "must / mustn't: กฎ",
+          "bodyTh": "ใช้บอกกฎและหน้าที่สำคัญ: ประธาน + must + กริยาเดิม (ไม่เติม s ไม่มี to) You must stop. ปฏิเสธ mustn't = ห้าม (ห้ามทำเด็ดขาด) You mustn't run. ถามด้วย must ไม่ค่อยใช้\nผิดบ่อย: He musts go ✗ → He must go ✓ และ You don't must run ✗ → You mustn't run ✓\nทบทวน: should = คำแนะนำ must = กฎหรือหน้าที่ ไม่ต้อง ไม่ใช่ mustn't (เรียนวันที่ 115)",
+          "examples": [
+            {
+              "en": "You must stop at the red light.",
+              "th": "คุณต้องหยุดตรงไฟแดง"
+            },
+            {
+              "en": "You must wear a helmet.",
+              "th": "คุณต้องใส่หมวกกันน็อก"
+            },
+            {
+              "en": "You mustn't run in the library.",
+              "th": "คุณห้ามวิ่งในห้องสมุด"
+            },
+            {
+              "en": "The sign says: Danger.",
+              "th": "ป้ายบอกว่า อันตราย"
+            }
+          ],
+          "structures": [
+            "must"
+          ],
+          "table": [
+            [
+              "แบบ",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ต้อง",
+              "must + กริยา",
+              "You must stop"
+            ],
+            [
+              "ห้าม",
+              "mustn't + กริยา",
+              "You mustn't run"
+            ],
+            [
+              "คำแนะนำ",
+              "should + กริยา",
+              "You should rest"
+            ]
+          ]
+        },
+        {
+          "id": "d114-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอต้องใส่อะไร"
+          },
+          "audioText": "Leo rides his bike. Dan: You must wear a helmet, Leo. It is our family rule. You must stop at the red light. You mustn't cross the road when the light is red. Speed is dangerous. Be safe, Leo.",
+          "question": {
+            "en": "What must Leo wear?",
+            "th": "ลีโอต้องใส่อะไร"
+          },
+          "choices": [
+            "A helmet",
+            "A hat",
+            "A jacket"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d114-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-must"
+            },
+            {
+              "vocabId": "v-rule"
+            },
+            {
+              "vocabId": "v-sign"
+            },
+            {
+              "vocabId": "v-safe"
+            },
+            {
+              "vocabId": "v-danger"
+            },
+            {
+              "vocabId": "v-helmet"
+            },
+            {
+              "vocabId": "v-cross"
+            },
+            {
+              "vocabId": "v-speed"
+            }
+          ]
+        },
+        {
+          "id": "d114-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรที่ห้ามทำ"
+          },
+          "audioText": "The pool is deep. A sign says: Danger! The water is deep. You must be careful. You mustn't jump.",
+          "question": {
+            "en": "What mustn't you do at the pool?",
+            "th": "คุณห้ามทำอะไรที่สระว่ายน้ำ"
+          },
+          "choices": [
+            "Jump",
+            "Swim",
+            "Sit"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d114-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "You must stop at the sign. You mustn't cross the road."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: must and mustn't",
+        "th": "พูด: must และ mustn't"
+      },
+      "exercises": [
+        {
+          "id": "d114-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "You must stop.",
+            "You mustn't run.",
+            "You must wear a helmet.",
+            "It is our family rule.",
+            "The sign says: Danger.",
+            "Be safe, Leo.",
+            "You mustn't cross the road.",
+            "Speed is dangerous.",
+            "You must be careful."
+          ]
+        },
+        {
+          "id": "d114-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกกฎหนึ่งข้อบนถนน พูดว่า You must ..."
+          },
+          "prompt": "Say a rule on the road.",
+          "sampleAnswer": "You must stop at the red light.",
+          "keywords": [
+            "must"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's bike",
+        "th": "อ่าน: จักรยานของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d114-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo rides his bike in the park. Rose says: \"You must wear a helmet. It is our family rule. You must stop at the red light. You mustn't ride fast on the road. Speed is dangerous.\" Leo says: \"I will be safe.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who says the rules?",
+                "th": "ใครบอกกฎ"
+              },
+              "choices": [
+                "Rose",
+                "Dan",
+                "Mali"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What mustn't Leo do?",
+                "th": "ลีโอห้ามทำอะไร"
+              },
+              "choices": [
+                "Ride fast",
+                "Wear a helmet",
+                "Stop at the light"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is dangerous?",
+                "th": "อะไรอันตราย"
+              },
+              "choices": [
+                "Speed",
+                "A helmet",
+                "A sign"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: must and mustn't",
+        "th": "เขียน: must และ mustn't"
+      },
+      "exercises": [
+        {
+          "id": "d114-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "must",
+            "You",
+            "wear",
+            "a",
+            "helmet"
+          ],
+          "answer": "You must wear a helmet",
+          "statementOnly": true
+        },
+        {
+          "id": "d114-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย must หรือ mustn't (ต้อง; ห้าม)"
+          },
+          "text": "You ___ stop at the sign. You ___ cross the road.",
+          "answer": [
+            "must",
+            "mustn't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d114-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณต้องใส่หมวกกันน็อก",
+          "accept": [
+            "You must wear a helmet",
+            "You have to wear a helmet"
+          ]
+        },
+        {
+          "id": "d114-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ห้ามข้ามถนนตอนไฟแดง",
+          "accept": [
+            "You mustn't cross the road when the light is red",
+            "You must not cross the road when the light is red",
+            "You can't cross the road when the light is red",
+            "Don't cross the road when the light is red",
+            "Do not cross the road when the light is red"
+          ]
+        },
+        {
+          "id": "d114-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ป้ายบอกว่าอันตราย",
+          "accept": [
+            "The sign says danger",
+            "The sign says: danger",
+            "The sign says: Danger"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "day": 113,
+  "phase": 2,
+  "week": 17,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Good advice: should and shouldn't",
+    "th": "คำแนะนำที่ดี: should และ shouldn't"
+  },
+  "objectives": [
+    {
+      "en": "Give advice with should and shouldn't: You should sleep. You shouldn't run",
+      "th": "ให้คำแนะนำด้วย should และ shouldn't ได้: You should sleep. You shouldn't run"
+    },
+    {
+      "en": "Ask and answer: Should I go? Yes, you should. No, you shouldn't",
+      "th": "ถามและตอบได้: Should I go? Yes, you should. No, you shouldn't"
+    },
+    {
+      "en": "Say the short sound /ʊ/ and the silent l in should",
+      "th": "ออกเสียงสั้น /ʊ/ และ l ที่ไม่ออกเสียงใน should ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-should",
+    "v-advice",
+    "v-healthy",
+    "v-exercise",
+    "v-careful",
+    "v-enough",
+    "v-problem",
+    "v-think"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /ʊ/ in should",
+        "th": "เสียง /ʊ/ ใน should"
+      },
+      "exercises": [
+        {
+          "id": "d113-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "u",
+          "ipa": "/ʊ/",
+          "tipTh": "should, good, book และ look มีเสียงสั้น /ʊ/ ปากห่อเล็กน้อยและสั้นกว่า /uː/ ของ food ส่วน l ใน should ไม่ออกเสียง ออกเป็น /ʃʊd/ คล้าย good แต่ขึ้นต้นด้วย /ʃ/ ไม่ใช่ 'ชู-ลด์'",
+          "examples": [
+            "should",
+            "good",
+            "book",
+            "look"
+          ]
+        },
+        {
+          "id": "d113-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม should ไม่ออกเสียง l (/ʃʊd/)"
+          },
+          "text": "You should sleep early.",
+          "ipa": "/ju ʃʊd sliːp ˈɜːrli/",
+          "phonemes": [
+            "u"
+          ]
+        },
+        {
+          "id": "d113-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม shouldn't และ sugar มีเสียง /ʊ/"
+          },
+          "text": "You shouldn't eat too much sugar.",
+          "ipa": "/ju ˈʃʊdnt iːt tuː mʌtʃ ˈʃʊɡər/",
+          "phonemes": [
+            "u"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Dan gives advice",
+        "th": "ฟัง: แดนให้คำแนะนำ"
+      },
+      "exercises": [
+        {
+          "id": "d113-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "should / shouldn't: คำแนะนำ",
+          "bodyTh": "ใช้ให้คำแนะนำ: ประธาน + should + กริยาเดิม (ไม่เติม s ไม่มี to) You should sleep. ปฏิเสธ shouldn't = ไม่ควร ถามย้าย should ไปหน้าประธาน Should I go?\nI think you should ... = ฉันคิดว่าคุณควร ...\nผิดบ่อย: She should goes ✗ → She should go ✓ และ You should to rest ✗ → You should rest ✓\nอ่านว่า /ʃʊd/ ไม่ออกเสียง l",
+          "examples": [
+            {
+              "en": "You should sleep early.",
+              "th": "คุณควรนอนเร็ว"
+            },
+            {
+              "en": "You shouldn't eat too much sugar.",
+              "th": "คุณไม่ควรกินน้ำตาลมากเกินไป"
+            },
+            {
+              "en": "Should I go to the doctor? Yes, you should.",
+              "th": "ฉันควรไปหาหมอไหม ควร"
+            },
+            {
+              "en": "I think you should rest.",
+              "th": "ฉันคิดว่าคุณควรพักผ่อน"
+            }
+          ],
+          "structures": [
+            "should"
+          ],
+          "table": [
+            [
+              "แบบ",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "แนะนำ",
+              "should + กริยา",
+              "You should rest"
+            ],
+            [
+              "ไม่ควร",
+              "shouldn't + กริยา",
+              "You shouldn't run"
+            ],
+            [
+              "ถาม",
+              "Should + ประธาน + กริยา",
+              "Should I go?"
+            ],
+            [
+              "ตอบสั้น",
+              "Yes, you should.",
+              "No, you shouldn't."
+            ]
+          ]
+        },
+        {
+          "id": "d113-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลีโอควรทำอะไร"
+          },
+          "audioText": "Leo has a headache. Dan is a doctor and he gives good advice. Dan: I think you should rest, Leo. You shouldn't watch TV. You should drink water.",
+          "question": {
+            "en": "What should Leo do?",
+            "th": "ลีโอควรทำอะไร"
+          },
+          "choices": [
+            "Rest and drink water",
+            "Run and play football",
+            "Watch TV"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d113-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-should"
+            },
+            {
+              "vocabId": "v-advice"
+            },
+            {
+              "vocabId": "v-healthy"
+            },
+            {
+              "vocabId": "v-exercise"
+            },
+            {
+              "vocabId": "v-think"
+            }
+          ]
+        },
+        {
+          "id": "d113-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าแนนควรทำอะไร"
+          },
+          "audioText": "Nan: I am tired. I have a problem. Rose: What is the problem? Nan: I don't sleep enough. Rose: You should go to bed early and eat healthy food. You shouldn't drink too much coffee. Nan: Thank you, Rose.",
+          "question": {
+            "en": "What should Nan do?",
+            "th": "แนนควรทำอะไร"
+          },
+          "choices": [
+            "Go to bed early",
+            "Drink more coffee",
+            "Play tennis"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d113-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-careful"
+            },
+            {
+              "vocabId": "v-enough"
+            },
+            {
+              "vocabId": "v-problem"
+            }
+          ]
+        },
+        {
+          "id": "d113-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Dan gives good advice. Be careful, Leo. You should do exercise."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: advice",
+        "th": "พูด: คำแนะนำ"
+      },
+      "exercises": [
+        {
+          "id": "d113-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "You should sleep.",
+            "You shouldn't run.",
+            "Should I go? Yes, you should.",
+            "I think you should rest.",
+            "Dan gives good advice.",
+            "Be careful, Leo.",
+            "Fruit is healthy.",
+            "I don't sleep enough. I have a problem.",
+            "You shouldn't eat too much sugar."
+          ]
+        },
+        {
+          "id": "d113-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เพื่อนของคุณเหนื่อย ให้คำแนะนำหนึ่งอย่างด้วย You should ..."
+          },
+          "prompt": "Your friend is tired. What should he do?",
+          "sampleAnswer": "You should go to bed early.",
+          "keywords": [
+            "should"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a doctor's advice",
+        "th": "อ่าน: คำแนะนำของหมอ"
+      },
+      "exercises": [
+        {
+          "id": "d113-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo is tired and he has a headache. Dan is a doctor and he gives good advice. He says: \"You should sleep early. You shouldn't watch TV at night. You should do exercise and eat healthy food. Be careful, Leo. You don't sleep enough.\" Rose agrees. Leo says: \"I think I should rest today.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who gives advice?",
+                "th": "ใครให้คำแนะนำ"
+              },
+              "choices": [
+                "Dan",
+                "Rose",
+                "Leo"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What shouldn't Leo do at night?",
+                "th": "ลีโอไม่ควรทำอะไรตอนกลางคืน"
+              },
+              "choices": [
+                "Watch TV",
+                "Drink water",
+                "Sleep"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who agrees?",
+                "th": "ใครเห็นด้วย"
+              },
+              "choices": [
+                "Rose",
+                "Mali",
+                "Nan"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: should and shouldn't",
+        "th": "เขียน: should และ shouldn't"
+      },
+      "exercises": [
+        {
+          "id": "d113-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "should",
+            "You",
+            "do",
+            "exercise"
+          ],
+          "answer": "You should do exercise",
+          "statementOnly": true
+        },
+        {
+          "id": "d113-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ควร; ไม่ควร)"
+          },
+          "text": "You ___ do exercise. You ___ eat too much sugar.",
+          "answer": [
+            "should",
+            "shouldn't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d113-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณไม่ควรกินน้ำตาลมากเกินไป",
+          "accept": [
+            "You shouldn't eat too much sugar",
+            "You should not eat too much sugar"
+          ]
+        },
+        {
+          "id": "d113-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันควรไปหาหมอไหม",
+          "accept": [
+            "Should I go to the doctor",
+            "Should I see the doctor",
+            "Should I go to a doctor",
+            "Should I see a doctor"
+          ]
+        }
+      ]
+    }
+  ]
+}
