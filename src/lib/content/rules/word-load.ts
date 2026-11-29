@@ -29,8 +29,8 @@ export const GRAMMAR_DAY_MAX_NEW_WORDS = 9;
 export const GRAMMAR_DAY_FROM_DAY = 43;
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
-/** The calendar week (7 days from day 1), but split at the end of a phase (days 60, 150, 270): days 148-150 are the closing days of phase 2 and 151-154 start phase 3. */
-const PHASE_ENDS = [60, 150, 270];
+/** The calendar week (7 days from day 1), but split at the end of a phase that does not close a calendar week (days 150, 270; day 60 is a lesson in the middle of week 9 and is NOT a split): days 148-150 are the closing days of phase 2 and 151-154 start phase 3. */
+const PHASE_ENDS = [150, 270];
 const weekOf = (day: number) => (Math.floor((day - 1) / 7) + 1) * 10 + PHASE_ENDS.filter((e) => e < day).length;
 
 /** Tokens of the learner-facing English of each exercise of a lesson. */
