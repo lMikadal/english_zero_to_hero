@@ -97,6 +97,8 @@ function bankFileProblem(file: string, item: VocabItem): string | undefined {
 }
 
 export function checkContent(data: ContentData): Problem[] {
+  /** Day 148 starts the 3-day closing week of phase 2 (outline docs/CURRICULUM.md week 22). */
+  const CLOSING_WEEK_FROM_DAY = 148;
   const problems: Problem[] = [];
   const add = (file: string, message: string, id?: string) => problems.push({ file, id, message });
   const failed = new Set(data.failedVocabIds ?? []);
@@ -136,7 +138,9 @@ export function checkContent(data: ContentData): Problem[] {
     }
     if (lesson.week !== Math.ceil(lesson.day / 7)) add(file, `week ${lesson.week} is wrong for day ${lesson.day} (expected ${Math.ceil(lesson.day / 7)})`);
     if (lesson.phase !== expectedPhase(lesson.day)) add(file, `phase ${lesson.phase} is wrong for day ${lesson.day} (expected ${expectedPhase(lesson.day)})`);
-    if (lesson.vocab.length > 0 && lesson.type !== "lesson") add(file, `new vocab is allowed only on "lesson" days, but type is "${lesson.type}"`);
+    // the closing week of phase 2 (days 148-150) has no teaching day: its review and challenge days may teach a few new words (word-exposure and week-recycle still apply)
+    const closingWeek = lesson.day >= CLOSING_WEEK_FROM_DAY && !lessons.some((x) => x.lesson.type === "lesson" && x.lesson.week === lesson.week);
+    if (lesson.vocab.length > 0 && lesson.type !== "lesson" && !closingWeek) add(file, `new vocab is allowed only on "lesson" days, but type is "${lesson.type}"`);
     if (lesson.vocab.length > MAX_NEW_WORDS) add(file, `${lesson.vocab.length} new words; at most ${MAX_NEW_WORDS} per lesson`);
 
     const requireVocab = (id: string, where?: string, path = "") => {
