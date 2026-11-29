@@ -28,6 +28,7 @@ export function checkToInfinitive(ctx: RuleContext): Problem[] {
         for (const f of checkedEnglish(ex)) {
           for (const sentence of f.text.split(/(?<=[.!?])\s+/)) {
             const t = tokenize(sentence);
+            const contractedBe = /['’]s\s+going\s+to\b/i.test(sentence) || sentence.includes("___"); // "Leo's going to" is "Leo is"; a blank is the be itself
             let message: string | undefined;
             t.forEach((w, i) => {
               if (message) return;
@@ -36,7 +37,7 @@ export function checkToInfinitive(ctx: RuleContext): Problem[] {
               if (!goingTo && !wantTo) return;
               const next = t[i + 2] ?? "";
               if (next === "to" || badForm(next)) message = `after "${w} to" the verb stays in the base form ("${next}" is not: I am going to swim, I want to swim)`;
-              else if (goingTo && verbs.has(next) && SUBJECTS.has(t[i - 1] ?? "") && !["am", "is", "are"].includes(t[i - 2] ?? "") && !["am", "is", "are"].includes(t[i - 1] ?? "")) message = `"going to" needs am / is / are before it ("I am going to ${next}", not "${t[i - 1]} going to ${next}")`;
+              else if (!contractedBe && goingTo && verbs.has(next) && SUBJECTS.has(t[i - 1] ?? "") && !["am", "is", "are"].includes(t[i - 2] ?? "") && !["am", "is", "are"].includes(t[i - 1] ?? "")) message = `"going to" needs am / is / are before it ("I am going to ${next}", not "${t[i - 1]} going to ${next}")`;
             });
             if (message) problems.push({ rule: TO_INFINITIVE_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": ${message}.` });
           }
