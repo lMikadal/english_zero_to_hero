@@ -4,7 +4,7 @@ import { STRUCTURE_DETECTORS, structuresIn, type StructureHelpers } from "./stru
 
 const H: StructureHelpers = {
   nouns: new Set(["man", "place", "woman", "book", "friend", "bag", "house", "room", "boy", "day", "city", "cafe"]),
-  adjectives: new Set(["big", "small", "tall", "easy", "hard", "important", "tired", "old", "hot", "happy", "difficult"]),
+  adjectives: new Set(["big", "small", "tall", "easy", "hard", "important", "tired", "next", "close", "old", "hot", "happy", "difficult"]),
   participles: new Set(["made", "written", "eaten", "seen", "done", "built", "visited", "finished", "left", "gone", "been", "painted", "tired"]),
 };
 const ids = (s: string) => structuresIn(s, H).map((x) => x.id);
@@ -38,7 +38,7 @@ const NEGATIVE: string[] = [
   "Which bag is bigger?", "Who is that man?", "What is the book about?", "Where is the place?", "I know that Leo is ten.", "That is my bag.",
   "I like it too.", "Me too.", "Too much sugar.", "We have enough money.",
   "I would like tea.", "Would you like some tea?", "I'd like a cake.", "Could you help me, please?", "Could I have some water?", "I can swim.",
-  "We go in May.", "May", "May is hot.", "Leo was born in May.", "My birthday is in May.", "Leo likes swimming.", "I like swimming and reading.", "Go swimming.", "I am enjoying the film.", "He is a quick swimmer.",
+  "We go in May.", "It is next to the shop.", "It is close to the bank.", "May", "May is hot.", "Leo was born in May.", "My birthday is in May.", "Leo likes swimming.", "I like swimming and reading.", "Go swimming.", "I am enjoying the film.", "He is a quick swimmer.",
   "Leo is as happy.", "She is tall.", "I am reading now.", "It is raining.", "We are going to visit Mali.", "He is going home.", "We are sitting next to the bank.",
   "I had a cat.", "I had to go.", "I had lunch.", "He's tired.", "She's at home.", "He's a doctor.", "It's big.",
   "I have a cat.", "I have been to Japan.", "She has seen it.", "Do you want tea?", "It is easy.", "It is Monday.", "It is time to go.",

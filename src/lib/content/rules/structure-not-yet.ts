@@ -52,7 +52,7 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
   { id: "have-got", day: PHASE_4_DAY, what: "have got / has got", test: (s) => /\b(?:have|has|haven't|hasn't)\s+(?:not\s+)?got\b|\b(?:i|you|we|they|he|she|it)'(?:ve|s)\s+(?:not\s+)?got\b/.test(s) },
   { id: "phrasal-verb", day: 253, what: "a phrasal verb (look for, turn on, pick up, give up ...)", test: (s) => PHRASAL.test(s) },
   { id: "question-tag", day: PHASE_4_DAY, what: "a question tag (..., isn't it? ..., don't you?)", test: (s) => /,\s*(?:isn't|aren't|wasn't|weren't|don't|doesn't|didn't|haven't|hasn't|won't|can't|couldn't|shouldn't|wouldn't|is|are|do|does|did|has|have)\s+(?:it|he|she|you|we|they|i|there)\s*\?\s*$/.test(s.trim()) },
-  { id: "it-adj-to", day: PHASE_4_DAY, what: "It is + adjective + to + verb (It is easy to learn)", test: (s, h) => [...s.matchAll(/\bit(?:'s|\s+is|\s+was)\s+(?:not\s+|very\s+|so\s+)?([a-z]+)\s+to\s+[a-z]+/g)].some((m) => h.adjectives.has(m[1])) },
+  { id: "it-adj-to", day: PHASE_4_DAY, what: "It is + adjective + to + verb (It is easy to learn)", test: (s, h) => [...s.matchAll(/\bit(?:'s|\s+is|\s+was)\s+(?:not\s+|very\s+|so\s+)?([a-z]+)\s+to\s+(?!(?:the|a|an|my|your|his|her|our|their|this|that|these|those|me|him|us|them|it|you|school|home|bed|work)\b)[a-z]+/g)].some((m) => h.adjectives.has(m[1])) },
 ];
 
 /** The detectors that fire on one sentence (apostrophes folded, lower case). */
@@ -60,7 +60,7 @@ export function structuresIn(text: string, h: StructureHelpers): StructureDetect
   const out = new Set<StructureDetector>();
   for (const raw of text.replace(/[’]/g, "'").split(/(?<=[.!?])\s+|\n+/)) {
     // "May" the month is capital in mid-sentence; only a sentence-initial "May I / we / you" or a lower-case "may" is the modal
-    const marked = raw.trim().replace(/(?<=\S\s)\bMay\b/g, "maymonth");
+    const marked = raw.trim().replace(/(?<=\S\s)\bMay\b/g, "maymonth").replace(/^May\b(?!\s+(?:I|we|you|he|she|they)\b)/, "maymonth");
     const s = marked.toLowerCase();
     if (!s) continue;
     for (const d of STRUCTURE_DETECTORS) if (d.test(s, h)) out.add(d);
