@@ -826,7 +826,7 @@
     "ipa": { "us": "/kwiːn/", "uk": "/kwiːn/" },
     "th": "พระราชินี",
     "topics": ["people_family"],
-    "examples": [{ "en": "The queen has a gold hat.", "th": "พระราชินีมีหมวกสีทอง" }, { "en": "The queen visited the town.", "th": "พระราชินีเสด็จเยือนเมือง" }],
+    "examples": [{ "en": "The queen has a red hat.", "th": "พระราชินีมีหมวกสีแดง" }, { "en": "The queen visited the town.", "th": "พระราชินีเสด็จเยือนเมือง" }],
     "collocations": ["the queen"],
     "forms": { "plural": "queens" }
   },
@@ -838,7 +838,7 @@
     "ipa": { "us": "/wɔːr/", "uk": "/wɔː/" },
     "th": "สงคราม",
     "topics": ["communication"],
-    "examples": [{ "en": "The war was long.", "th": "สงครามยาวนาน" }, { "en": "Nobody likes war.", "th": "ไม่มีใครชอบสงคราม" }],
+    "examples": [{ "en": "The war was long.", "th": "สงครามยาวนาน" }, { "en": "War is bad.", "th": "สงครามเป็นสิ่งเลวร้าย" }],
     "collocations": ["a long war"],
     "forms": { "plural": "wars" }
   },
@@ -862,7 +862,7 @@
     "ipa": { "us": "/ˈdekeɪd/", "uk": "/ˈdekeɪd/" },
     "th": "ทศวรรษ (สิบปี)",
     "topics": ["time_dates"],
-    "examples": [{ "en": "A decade is ten years.", "th": "หนึ่งทศวรรษคือสิบปี" }, { "en": "The town has changed in this decade.", "th": "เมืองเปลี่ยนไปในทศวรรษนี้" }],
+    "examples": [{ "en": "A decade is ten years.", "th": "หนึ่งทศวรรษคือสิบปี" }, { "en": "Rose has taught for a decade.", "th": "โรสสอนหนังสือมาหนึ่งทศวรรษแล้ว" }],
     "collocations": ["a decade"],
     "forms": { "plural": "decades" }
   },
@@ -874,7 +874,7 @@
     "ipa": { "us": "/ˈruːlər/", "uk": "/ˈruːlə/" },
     "th": "ผู้ปกครอง",
     "topics": ["people_family"],
-    "examples": [{ "en": "The ruler lived in the palace.", "th": "ผู้ปกครองอาศัยอยู่ในวัง" }, { "en": "The ruler built a bridge.", "th": "ผู้ปกครองสร้างสะพาน" }],
+    "examples": [{ "en": "The ruler lived in the palace.", "th": "ผู้ปกครองอาศัยอยู่ในวัง" }, { "en": "The ruler was old.", "th": "ผู้ปกครองแก่แล้ว" }],
     "collocations": ["a good ruler"],
     "forms": { "plural": "rulers" }
   },
