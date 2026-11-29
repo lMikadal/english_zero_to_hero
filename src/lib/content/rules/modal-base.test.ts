@@ -5,7 +5,7 @@ import { buildContext } from "./context";
 import { checkHaveToForm, checkModalBase, checkModalDoSupport, checkWouldLikeForm } from "./modal-base";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
-const verbs = ["swim", "go", "cook"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb", forms: w === "go" ? { past: "went" } : undefined }));
+const verbs = [...["swim", "go", "cook"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb", forms: w === "go" ? { past: "went" } : undefined })), vocabItem({ id: "v-lesson", word: "lesson", forms: { plural: "lessons" } })];
 const say = (text: string): Exercise => ({ id: exId(85, "speak"), type: "repeat_after_me", instruction, text });
 const run = (ex: Exercise) => checkModalBase(buildContext(data([lessonFile(85, [], [ex])], [vocabFile(verbs)])));
 
@@ -82,7 +82,7 @@ describe("modal-base: would takes the base form too", () => {
 
 describe("would-like-form (error): would like + noun or to + verb, never would like + a bare verb, -ing or would likes", () => {
   it("flags would like go, would likes, would to like, would like swimming and I'd like go", () => {
-    for (const t of ["I would like go.", "She would likes tea.", "I would to like tea.", "I would like swimming.", "I'd like go.", "Would you likes tea?", "He would liked tea.", "We'd like swim."]) {
+    for (const t of ["I would like go.", "She would likes tea.", "I would to like tea.", "I would like swimming.", "I'd like go.", "Would you likes tea?", "He would liked tea.", "We'd like swim.", "I would like swimming every day.", "I'd like cooking for you.", "She would like dancing tomorrow."]) {
       const out = runWith(checkWouldLikeForm, t);
       expect(out, t).toHaveLength(1);
       expect(out[0]).toMatchObject({ rule: "would-like-form" });
