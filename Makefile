@@ -58,7 +58,7 @@ e2e-init: ## Create .env.e2e (own password, database english_zero_to_hero_e2e, p
 
 e2e-down: ## Remove the E2E stack AND its volume (only ever the project ezh_e2e)
 	$(COMPOSE) -p ezh_e2e -f docker-compose.prod.yml -f docker-compose.e2e-prod.yml --env-file .env.e2e down -v --remove-orphans
-	@rm -f backups-e2e/*.dump backups-e2e/*.partial; rmdir backups-e2e 2>/dev/null || true
+	@rm -f backups-e2e/*.dump backups-e2e/*.partial backups-e2e/*.unverified backups-e2e/*.verify-failed; rmdir backups-e2e 2>/dev/null || true
 
 e2e: e2e-init ## Playwright E2E at 360px against a production build, in a throwaway stack (see above)
 	mkdir -p e2e-artifacts
@@ -239,11 +239,11 @@ ci-init: ## Create .env.ci for the CI job (database english_zero_to_hero_ci, por
 
 stage-down: ## Remove the stage stack AND its volume and backups-stage/ (only ever the project ezh_stage)
 	$(COMPOSE) -p ezh_stage -f docker-compose.prod.yml --env-file .env.stage down -v --remove-orphans
-	@rm -f backups-stage/*.dump backups-stage/*.partial; rmdir backups-stage 2>/dev/null || true
+	@rm -f backups-stage/*.dump backups-stage/*.partial backups-stage/*.unverified backups-stage/*.verify-failed; rmdir backups-stage 2>/dev/null || true
 
 ci-down: ## Remove the ci stack AND its volume and backups-ci/ (only ever the project ezh_ci)
 	$(COMPOSE) -p ezh_ci -f docker-compose.prod.yml --env-file .env.ci down -v --remove-orphans
-	@rm -f backups-ci/*.dump backups-ci/*.partial; rmdir backups-ci 2>/dev/null || true
+	@rm -f backups-ci/*.dump backups-ci/*.partial backups-ci/*.unverified backups-ci/*.verify-failed; rmdir backups-ci 2>/dev/null || true
 
 stage-%:
 	@$(MAKE) --no-print-directory prod-$* PROD_ENV=.env.stage PROD_PROJECT=ezh_stage

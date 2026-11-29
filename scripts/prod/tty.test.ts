@@ -373,19 +373,19 @@ describe("an automatic backup that was never verified is not a backup", () => {
   });
 
   it("leftovers older than an hour (unverified dumps, .partial of a dump killed midway) are deleted and logged; younger ones may still be in use and stay", () => {
-    put(nameAt(30, "-auto.dump.unverified"));
-    put(nameAt(29, ".dump.partial"));
-    put(nameAt(28, "-auto.dump.partial"));
-    put(nameAt(0, ".dump.partial")); // a manual backup that is running right now (it takes no lock)
-    put(nameAt(27, "-auto.dump.verify-failed")); // evidence of a failed verification: never deleted here
-    put("notes.dump.partial"); // not ours
-    for (const f of all().filter((x) => !x.startsWith(nameAt(0, "").slice(0, -2)))) old(f, 5);
-    old(nameAt(0, ".dump.partial"), 0);
+    const running = nameAt(0, ".dump.partial"); // a manual backup that is running right now (it takes no lock)
+    const stale = [nameAt(30, "-auto.dump.unverified"), nameAt(29, ".dump.partial"), nameAt(28, "-auto.dump.partial")];
+    const kept = [nameAt(27, "-auto.dump.verify-failed"), "notes.dump.partial"]; // evidence of a failed verification; not ours
+    for (const f of [...stale, ...kept]) {
+      put(f);
+      old(f, 5);
+    }
+    put(running);
     const r = hook(env({ AUTO_BACKUP_TIMEOUT: "30" }));
     expect(r.out, r.out).toMatch(/backup ok/);
     const left = all();
     expect(left.filter((f) => f.endsWith(".unverified"))).toEqual([]);
-    expect(left.filter((f) => f.endsWith(".partial")).sort()).toEqual([nameAt(0, ".dump.partial"), "notes.dump.partial"].sort());
+    expect(left.filter((f) => f.endsWith(".partial")).sort()).toEqual([running, "notes.dump.partial"].sort());
     expect(left.some((f) => f.endsWith(".verify-failed"))).toBe(true);
     expect((read(logFile()).match(/removed leftover/g) ?? []).length).toBe(3);
   });

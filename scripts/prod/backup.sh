@@ -2,7 +2,9 @@
 # Write a compressed pg_dump of the production database to $BACKUP_DIR (folder 700, file 600: it holds all the learner's data).
 # Environment (set by the Makefile): COMPOSE_CMD (the docker compose command for the prod stack), DB_NAME, DB_USER,
 # BACKUP_DIR (default backups), KEEP (default 14, whole number >= 1), LABEL (optional: pre-restore, pre-update, auto),
-# PRUNE=0 to delete nothing (restore uses it: the safety backup must never remove the file being restored).
+# PRUNE=0 to delete nothing (restore uses it: the safety backup must never remove the file being restored),
+# HOLD_EXT (optional, e.g. ".unverified"): added to the finished file's name, so that it is not a `*.dump` yet. The automatic
+# backup uses it and renames the file only after verifying it (auto-backup.sh).
 # The file is written by THIS shell (the host user), so it is owned by the user, not root.
 set -eu
 umask 077
@@ -26,15 +28,20 @@ while :; do
   sleep 1
 done
 tmp="$file.partial"
+out="$file${HOLD_EXT:-}"
 trap 'rm -f "$tmp"' EXIT
+# a signal ends the script through the EXIT trap, so a dump stopped midway (time limit, Ctrl-C) leaves no .partial behind
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
 
 # custom format is compressed and lets pg_restore restore it safely in one transaction
 # stdin is /dev/null: `exec -T` reads stdin, and must never read the terminal (scripts/prod/tty.test.ts)
 # shellcheck disable=SC2086
 $COMPOSE_CMD exec -T postgres pg_dump -U "$DB_USER" -d "$DB_NAME" --format=custom --compress=9 < /dev/null > "$tmp"
 [ -s "$tmp" ] || { echo "ERROR: pg_dump produced an empty file" >&2; exit 1; }
-mv "$tmp" "$file"
-trap - EXIT
+mv "$tmp" "$out"
+trap - EXIT INT TERM HUP
 
 # backups whose time stamp is later than now: the clock was behind (or the time zone changed) when they were made, and
 # names decide the order, so every new backup would look "older" than them. Tell the operator.
@@ -55,5 +62,5 @@ fi
 # the new file is passed to the pruner so it can never delete it; nothing is reported unless it is really there
 scope=manual; [ "${LABEL:-}" != auto ] || scope=auto # KEEP is then the window of the automatic backups
 [ "${PRUNE:-1}" = 0 ] || sh "$(dirname "$0")/prune-backups.sh" "$dir" "$DB_NAME" "$keep" "$file" "$scope"
-[ -s "$file" ] || { echo "ERROR: $file is missing or empty after pruning" >&2; exit 1; }
-echo "$file"
+[ -s "$out" ] || { echo "ERROR: $out is missing or empty after pruning" >&2; exit 1; }
+echo "$out"

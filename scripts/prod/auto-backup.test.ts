@@ -701,7 +701,7 @@ describe("wiring in the Makefile, env example and check-env", () => {
     }
     expect(mk).toMatch(/^AUTO_BACKUP_TIMEOUT \?= 300$/m);
     const hook = fs.readFileSync(script("auto-backup-hook.sh"), "utf8");
-    expect(hook).toMatch(/^timeout -k 10 "\$secs" sh "\$here\/auto-backup\.sh" < \/dev\/null &$/m);
+    expect(hook).toMatch(/^AUTO_BACKUP_RUN_ID="\$run_id" timeout -k 10 "\$secs" sh "\$here\/auto-backup\.sh" < \/dev\/null &$/m);
     expect(hook).not.toMatch(/^[^#]*--foreground/m); // it would leave a hung docker client holding the lock (see the script's header)
   });
   it("S4: the full status knows which checkout it is run from", () => {

@@ -12,13 +12,13 @@ net="${1:?network name}"
 prefix="${2:?subnet prefix, e.g. 172.30.10}"
 mode="${3:-move}"
 : "${COMPOSE_CMD:?}"
-subnets() { docker network inspect "$1" -f '{{range .IPAM.Config}}{{.Subnet}} {{end}}' 2>/dev/null | tr -d '\n' || true; }
+subnets() { docker network inspect "$1" -f '{{range .IPAM.Config}}{{.Subnet}} {{end}}' < /dev/null 2>/dev/null | tr -d '\n' || true; }
 current=$(subnets "$net")
 current=$(printf '%s' "$current" | tr -d ' ')
 if [ -z "$current" ] || [ "$current" = "$prefix.0/24" ]; then exit 0; fi
 
 # overlap check against every OTHER network (IPv4 subnets only)
-clash=$(docker network ls --format '{{.Name}}' 2>/dev/null | while read -r other; do
+clash=$(docker network ls --format '{{.Name}}' < /dev/null 2>/dev/null | while read -r other; do
   [ "$other" = "$net" ] && continue
   for sub in $(subnets "$other"); do
     case "$sub" in */*.*|*.*/*) ;; *) continue ;; esac
