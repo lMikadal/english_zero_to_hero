@@ -168,9 +168,9 @@
           },
           "pairs": [
             {
-              "a": "jest",
-              "b": "chest",
-              "answer": "a"
+              "a": "jeep",
+              "b": "cheap",
+              "answer": "b"
             },
             {
               "a": "chunk",
@@ -178,8 +178,8 @@
               "answer": "b"
             },
             {
-              "a": "surge",
-              "b": "search",
+              "a": "ridge",
+              "b": "rich",
               "answer": "a"
             }
           ],
@@ -304,22 +304,22 @@
           "id": "c120-pron-11",
           "type": "minimal_pair",
           "instruction": {
-            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามี 'll (will) ต่อท้ายหรือไม่"
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีเสียง l ท้ายคำหรือไม่"
           },
           "pairs": [
             {
-              "a": "we",
-              "b": "we'll",
-              "answer": "b"
-            },
-            {
-              "a": "they'll",
-              "b": "they",
+              "a": "feel",
+              "b": "fee",
               "answer": "a"
             },
             {
-              "a": "she",
-              "b": "she'll",
+              "a": "go",
+              "b": "goal",
+              "answer": "b"
+            },
+            {
+              "a": "tool",
+              "b": "two",
               "answer": "a"
             }
           ],
@@ -514,6 +514,18 @@
         },
         {
           "id": "c120-speak-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง 'll ท้ายคำ we'll, they'll, she'll ให้ครบ (ไม่นับคะแนน)"
+          },
+          "text": "We'll help. They'll come. She'll call.",
+          "ipa": "/wiːl help ðeɪl kʌm ʃiːl kɔːl/",
+          "phonemes": [
+            "l"
+          ]
+        },
+        {
+          "id": "c120-speak-04",
           "type": "speak_answer",
           "instruction": {
             "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
@@ -526,7 +538,7 @@
           ]
         },
         {
-          "id": "c120-speak-04",
+          "id": "c120-speak-05",
           "type": "speak_answer",
           "instruction": {
             "th": "เพื่อนของคุณเหนื่อยทุกวัน ให้คำแนะนำเพื่อนด้วยเสียง (ไม่นับคะแนน)"
@@ -606,12 +618,12 @@
           "instruction": {
             "th": "อ่านแผนการเดินทางของครอบครัว แล้วตอบคำถาม"
           },
-          "text": "Next December the family is going to visit Mali in Chiang Mai. Last December they went by train. This time they are going to travel by plane. The plane is faster than the train, but it is more expensive. Leo is happy because he wants to be a pilot. He hopes to see the pilot at the airport. Rose will pack the suitcase and Dan will carry the luggage. They are going to stay at Mali's house. Mali says she will make soup.",
+          "text": "Next December the family is going to visit Mali in Chiang Mai. Last December they went by train. This time they are going to travel by plane. The plane is faster than the train, but their plane tickets are more expensive. Leo is happy because he wants to be a pilot. He hopes to see the pilot at the airport. Rose will pack the suitcase and Dan will carry the luggage. They are going to stay at Mali's house. Mali says she will make soup.",
           "questions": [
             {
               "question": {
                 "en": "How is the family going to travel next December?",
-                "th": "เดือนธันวาคมปีหน้าครอบครัวจะเดินทางอย่างไร"
+                "th": "เดือนธันวาคมที่จะถึงนี้ครอบครัวจะเดินทางอย่างไร"
               },
               "choices": [
                 "By plane",
