@@ -1,0 +1,399 @@
+{
+  "day": 120,
+  "phase": 2,
+  "week": 18,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "There is, there are: what is in the room",
+    "th": "There is / There are: มีอะไรในห้อง"
+  },
+  "objectives": [
+    {
+      "en": "Say what there is: There is a lamp. There are two chairs",
+      "th": "บอกว่ามีอะไรได้: There is a lamp. There are two chairs"
+    },
+    {
+      "en": "Ask and answer: Is there a fridge? Yes, there is. No, there isn't",
+      "th": "ถามและตอบได้: Is there a fridge? Yes, there is. No, there isn't"
+    },
+    {
+      "en": "Say the weak are /ər/ in There are and the sound /ð/ in there",
+      "th": "ออกเสียง are เบา /ər/ ใน There are และเสียง /ð/ ใน there ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-there",
+    "v-furniture",
+    "v-shelf",
+    "v-lamp",
+    "v-fridge",
+    "v-mirror",
+    "v-curtain",
+    "v-oven"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak are in There are",
+        "th": "are เบาใน There are"
+      },
+      "exercises": [
+        {
+          "id": "d120-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/ər/",
+          "tipTh": "are ในประโยคจริงออกเสียงเบามากเป็น /ər/ เช่น There are = /ðer ər/ ไม่ใช่ 'แอร์' หนัก เสียง /ər/ ท้ายพยางค์แบบเดียวกันอยู่ในคำเหล่านี้ และ there ขึ้นต้นด้วย /ð/ (ลิ้นแตะฟันบนแล้วสั่นคอ) ไม่ใช่ 'ด'",
+          "examples": [
+            "mirror",
+            "water",
+            "number",
+            "teacher"
+          ]
+        },
+        {
+          "id": "d120-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม are ออกเสียงเบา (/ər/)"
+          },
+          "text": "There are two chairs.",
+          "ipa": "/ðer ər tuː tʃerz/",
+          "phonemes": [
+            "schwa"
+          ]
+        },
+        {
+          "id": "d120-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม there's ขึ้นต้นด้วย /ð/ (ลิ้นแตะฟันบน)"
+          },
+          "text": "There's a lamp on the desk.",
+          "ipa": "/ðerz ə læmp ɑːn ðə desk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: rooms",
+        "th": "ฟัง: ห้อง"
+      },
+      "exercises": [
+        {
+          "id": "d120-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "There is / There are: มีอะไร",
+          "bodyTh": "ใช้บอกว่า มี อะไรอยู่ที่ไหน: There is + นามเอกพจน์ There is a lamp. There are + นามพหูพจน์ There are two chairs. ย่อ there's = there is\nถาม Is there a ...? Are there ...? ตอบ Yes, there is. / No, there isn't.\nผิดบ่อย: Have a lamp in my room ✗ → There is a lamp in my room ✓ และ There is two chairs ✗ → There are two chairs ✓",
+          "examples": [
+            {
+              "en": "There is a lamp on the desk.",
+              "th": "มีโคมไฟอยู่บนโต๊ะ"
+            },
+            {
+              "en": "There are two chairs in the kitchen.",
+              "th": "มีเก้าอี้สองตัวในห้องครัว"
+            },
+            {
+              "en": "Is there a fridge? Yes, there is.",
+              "th": "มีตู้เย็นไหม มี"
+            },
+            {
+              "en": "There's a mirror in my room.",
+              "th": "มีกระจกเงาในห้องของฉัน"
+            }
+          ],
+          "structures": [
+            "there-is-are"
+          ],
+          "table": [
+            [
+              "แบบ",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "มีหนึ่งอย่าง",
+              "There is a + นาม",
+              "There is a lamp"
+            ],
+            [
+              "มีหลายอย่าง",
+              "There are + พหูพจน์",
+              "There are two chairs"
+            ],
+            [
+              "ถาม",
+              "Is / Are there ...?",
+              "Is there a lamp?"
+            ],
+            [
+              "ตอบสั้น",
+              "Yes, there is. / No, there isn't.",
+              "Yes, there are."
+            ]
+          ]
+        },
+        {
+          "id": "d120-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรอยู่บนโต๊ะ"
+          },
+          "audioText": "Leo: This is my room. There is a bed and a desk. There is a lamp on the desk. There are two shelves on the wall and a mirror near the door. The furniture is old and nice.",
+          "question": {
+            "en": "What is on the desk?",
+            "th": "อะไรอยู่บนโต๊ะ"
+          },
+          "choices": [
+            "A lamp",
+            "A mirror",
+            "A fridge"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d120-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-there"
+            },
+            {
+              "vocabId": "v-furniture"
+            },
+            {
+              "vocabId": "v-shelf"
+            },
+            {
+              "vocabId": "v-lamp"
+            },
+            {
+              "vocabId": "v-fridge"
+            },
+            {
+              "vocabId": "v-mirror"
+            },
+            {
+              "vocabId": "v-curtain"
+            },
+            {
+              "vocabId": "v-oven"
+            }
+          ]
+        },
+        {
+          "id": "d120-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าในห้องครัวมีโคมไฟไหม"
+          },
+          "audioText": "Rose: Look at the kitchen, Leo. There is a big fridge and there is an oven. There are three chairs near the table. Leo: Is there a lamp in the kitchen? Rose: No, there isn't. There are two curtains on the window.",
+          "question": {
+            "en": "Is there a lamp in the kitchen?",
+            "th": "ในห้องครัวมีโคมไฟไหม"
+          },
+          "choices": [
+            "Yes, there is",
+            "No, there isn't"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d120-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "There is a lamp on the desk. There is an oven in the kitchen."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what is there?",
+        "th": "พูด: มีอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d120-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "There is a lamp.",
+            "There are two chairs.",
+            "Is there a fridge? Yes, there is.",
+            "There's a mirror in my room.",
+            "There is a shelf near the window.",
+            "There isn't an oven in my room.",
+            "The furniture is new.",
+            "There are two curtains.",
+            "Are there two shelves? Yes, there are."
+          ]
+        },
+        {
+          "id": "d120-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่มีในห้องของคุณหนึ่งอย่าง พูดว่า There is a ..."
+          },
+          "prompt": "What is there in your room?",
+          "sampleAnswer": "There is a bed and a lamp.",
+          "keywords": [
+            "there"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's room",
+        "th": "อ่าน: ห้องของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d120-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's room is small. There is a bed, a desk and a shelf. There is a lamp on the desk and a mirror near the door. There are two curtains on the window. The furniture is new.",
+          "questions": [
+            {
+              "question": {
+                "en": "Is there a shelf in Leo's room?",
+                "th": "ในห้องของลีโอมีชั้นวางของไหม"
+              },
+              "choices": [
+                "Yes, there is",
+                "No, there isn't"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where is the lamp?",
+                "th": "โคมไฟอยู่ที่ไหน"
+              },
+              "choices": [
+                "On the desk",
+                "On the bed",
+                "On the shelf"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How many curtains are there?",
+                "th": "มีผ้าม่านกี่ผืน"
+              },
+              "choices": [
+                "Two",
+                "One",
+                "Three"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: there is, there are",
+        "th": "เขียน: there is, there are"
+      },
+      "exercises": [
+        {
+          "id": "d120-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "There",
+            "a",
+            "lamp",
+            "on",
+            "the",
+            "desk"
+          ],
+          "answer": "There is a lamp on the desk",
+          "statementOnly": true
+        },
+        {
+          "id": "d120-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (มี; มีไหม)"
+          },
+          "text": "___ is a lamp. Is ___ a fridge? Yes, ___ is.",
+          "answer": [
+            "There",
+            "there",
+            "there"
+          ]
+        },
+        {
+          "id": "d120-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ในห้องมีโต๊ะ",
+          "accept": [
+            "There is a table in the room",
+            "In the room there is a table",
+            "There's a table in the room",
+            "In the room there's a table",
+            "The room has a table"
+          ]
+        },
+        {
+          "id": "d120-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มีเก้าอี้สองตัวในห้องครัว",
+          "accept": [
+            "There are two chairs in the kitchen",
+            "In the kitchen there are two chairs",
+            "The kitchen has two chairs"
+          ]
+        },
+        {
+          "id": "d120-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ในห้องครัวมีตู้เย็นไหม",
+          "accept": [
+            "Is there a fridge in the kitchen",
+            "Does the kitchen have a fridge"
+          ]
+        }
+      ]
+    }
+  ]
+}
