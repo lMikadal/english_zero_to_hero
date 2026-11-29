@@ -717,6 +717,61 @@ describe("pre-update.sh verifies the backup it takes", () => {
     expect(kept).not.toContain(name("20260101-000000", "pre-update"));
   });
 
+  // Review of PR #87: "the check could not run" (postgres busy, no room for the scratch database) is not "the backup is bad".
+  it("when the check itself cannot run: the update stops, but the backup stays a normal .dump and the message says how to go on", () => {
+    const { cmd } = fakeCompose();
+    const r = run("pre-update.sh", [], env(cmd, { FAKE_FAIL: "CREATE DATABASE" }));
+    expect(r.code).not.toBe(0);
+    expect(files()).toHaveLength(1);
+    expect(files()[0]).toMatch(/-pre-update\.dump$/); // not branded .verify-failed: nothing says it is bad
+    expect(r.err).toMatch(/could not be checked/);
+    expect(r.err).not.toMatch(/could not be restored/);
+    expect(r.err).toMatch(/update was stopped/i);
+    expect(r.err).toMatch(/Nothing was changed/);
+    expect(r.err).toMatch(/try again/i);
+    expect(r.err).toContain("make prod-update VERIFY_PRE_UPDATE=0");
+    expect(r.err).toMatch(/ตรวจ backup ไม่ได้/);
+    expect(r.err).toMatch(/หยุดการอัปเดต/);
+  });
+
+  it("a backup that cannot be restored: the message also names VERIFY_PRE_UPDATE=0, with the warning that it is at the owner's own risk", () => {
+    const { cmd } = fakeCompose();
+    const r = run("pre-update.sh", [], env(cmd, { FAKE_FAIL: "--exit-on-error" }));
+    expect(r.code).not.toBe(0);
+    expect(r.err).toContain("make prod-update VERIFY_PRE_UPDATE=0");
+    expect(r.err).toMatch(/at your own risk/);
+    expect(r.err).toMatch(/ความเสี่ยงของคุณเอง/);
+  });
+
+  it("messages name the targets of the stack they run for (stage, ci), not always prod", () => {
+    const { cmd } = fakeCompose();
+    const stage = run("pre-update.sh", [], env(cmd, { FAKE_FAIL: "CREATE DATABASE", MAKE_PREFIX: "stage" }));
+    expect(stage.err).toContain("make stage-update VERIFY_PRE_UPDATE=0");
+    expect(stage.err).not.toMatch(/make prod-/);
+    const none = run("verify.sh", [], { COMPOSE_CMD: cmd, DB_NAME: DB, DB_USER: "ezh", BACKUP_DIR: path.join(tmp, "empty"), MAKE_PREFIX: "ci" });
+    expect(none.err).toContain("make ci-backup");
+    expect(none.err).not.toMatch(/make prod-/);
+    const mk = fs.readFileSync(path.join(repoRoot, "Makefile"), "utf8");
+    expect(mk).toMatch(/PROD_SCRIPT_ENV = [^\n]*MAKE_PREFIX='\$\(patsubst ezh_%,%,\$\(PROD_PROJECT\)\)'/);
+  });
+
+  it("verify.sh by hand shows the same distinction: exit 3 and 'could not be checked' when it cannot run, exit 1 when the restore fails", () => {
+    const { cmd } = fakeCompose();
+    fs.mkdirSync(dir(), { recursive: true });
+    const f = path.join(dir(), name("20260101-000000"));
+    fs.writeFileSync(f, "PGDMP-something");
+    const base = { COMPOSE_CMD: cmd, DB_NAME: DB, DB_USER: "ezh", BACKUP_DIR: dir() };
+    const cannot = run("verify.sh", [f], { ...base, FAKE_FAIL: "CREATE DATABASE" });
+    expect(cannot.code).toBe(3);
+    expect(cannot.err).toMatch(/could not be checked/);
+    expect(cannot.err).toMatch(/says nothing about the backup/);
+    expect(cannot.err).toMatch(/ตรวจ backup ไม่ได้/);
+    expect(cannot.err).not.toMatch(/could NOT be restored/);
+    const bad = run("verify.sh", [f], { ...base, FAKE_FAIL: "--exit-on-error" });
+    expect(bad.code).toBe(1);
+    expect(bad.err).toMatch(/could NOT be restored/);
+  });
+
   it("VERIFY_PRE_UPDATE=0 turns the verification off (the way out if the scratch restore itself is the problem)", () => {
     const { cmd, log } = fakeCompose();
     const r = run("pre-update.sh", [], env(cmd, { VERIFY_PRE_UPDATE: "0" }));
