@@ -36,10 +36,10 @@
           "id": "d112-pron-01",
           "type": "repeat_after_me",
           "instruction": {
-            "th": "ฟังแล้วพูดตาม will เบา (/wɪl/)"
+            "th": "ฟังแล้วพูดตาม will เบา (/wəl/)"
           },
           "text": "What will you do tomorrow?",
-          "ipa": "/wʌt wɪl ju du təˈmɑːroʊ/"
+          "ipa": "/wʌt wəl ju du təˈmɑːroʊ/"
         },
         {
           "id": "d112-pron-02",
@@ -48,7 +48,7 @@
             "th": "ฟังแล้วพูดตาม to เบา และ will เบา"
           },
           "text": "I am going to work and I will finish early.",
-          "ipa": "/aɪ æm ˈɡoʊɪŋ tə wɜːrk ænd aɪ wɪl ˈfɪnɪʃ ˈɜːrli/"
+          "ipa": "/aɪ æm ˈɡoʊɪŋ tə wɜːrk ænd aɪ wəl ˈfɪnɪʃ ˈɜːrli/"
         }
       ]
     },
@@ -125,7 +125,9 @@
             "Yes, I will.",
             "Next December we are going to visit Mali.",
             "It will be cool and dry.",
-            "Ray is the oldest in the family."
+            "Ray is the oldest in the family.",
+            "The thinnest book is on the table.",
+            "This is the best bag in the world."
           ]
         },
         {

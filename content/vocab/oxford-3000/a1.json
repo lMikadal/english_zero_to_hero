@@ -8954,17 +8954,6 @@
     "collocations": ["will probably"]
   },
   {
-    "id": "v-future",
-    "word": "future",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈfjuːtʃər/", "uk": "/ˈfjuːtʃə/" },
-    "th": "อนาคต",
-    "topics": ["time_dates"],
-    "examples": [{ "en": "In the future I will be a pilot.", "th": "ในอนาคตฉันจะเป็นนักบิน" }, { "en": "The future is long.", "th": "อนาคตยังอีกยาวไกล" }],
-    "collocations": ["in the future"]
-  },
-  {
     "id": "v-forecast",
     "word": "forecast",
     "pos": "noun",
@@ -8974,17 +8963,6 @@
     "topics": ["weather_nature"],
     "examples": [{ "en": "The weather forecast is good.", "th": "พยากรณ์อากาศดี" }, { "en": "The forecast says it will rain.", "th": "พยากรณ์บอกว่าฝนจะตก" }],
     "collocations": ["a weather forecast"]
-  },
-  {
-    "id": "v-offer",
-    "word": "offer",
-    "pos": "verb",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈɔːfər/", "uk": "/ˈɒfə/" },
-    "th": "เสนอ, ยื่นข้อเสนอ",
-    "topics": ["communication"],
-    "examples": [{ "en": "Dan offers to help.", "th": "แดนเสนอตัวจะช่วย" }, { "en": "The shop offers a sale.", "th": "ร้านมีการลดราคา" }],
-    "collocations": ["offer to help"]
   },
   {
     "id": "v-believe",
@@ -9043,28 +9021,6 @@
     "collocations": ["a science class"]
   },
   {
-    "id": "v-history",
-    "word": "history",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈhɪstri/", "uk": "/ˈhɪstri/" },
-    "th": "ประวัติศาสตร์",
-    "topics": ["work_study"],
-    "examples": [{ "en": "History is interesting.", "th": "ประวัติศาสตร์น่าสนใจ" }, { "en": "The museum has history.", "th": "พิพิธภัณฑ์มีเรื่องราวประวัติศาสตร์" }],
-    "collocations": ["a history book"]
-  },
-  {
-    "id": "v-geography",
-    "word": "geography",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/dʒiˈɑːɡrəfi/", "uk": "/dʒiˈɒɡrəfi/" },
-    "th": "ภูมิศาสตร์",
-    "topics": ["work_study"],
-    "examples": [{ "en": "Leo likes geography.", "th": "ลีโอชอบภูมิศาสตร์" }, { "en": "Geography has a map.", "th": "วิชาภูมิศาสตร์มีแผนที่" }],
-    "collocations": ["a geography lesson"]
-  },
-  {
     "id": "v-art",
     "word": "art",
     "pos": "noun",
@@ -9107,17 +9063,6 @@
     "topics": ["work_study"],
     "examples": [{ "en": "Leo has a new notebook.", "th": "ลีโอมีสมุดจดเล่มใหม่" }, { "en": "The notebook is on the desk.", "th": "สมุดจดอยู่บนโต๊ะ" }],
     "collocations": ["a blue notebook"]
-  },
-  {
-    "id": "v-elephant",
-    "word": "elephant",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈelɪfənt/", "uk": "/ˈelɪfənt/" },
-    "th": "ช้าง",
-    "topics": ["weather_nature"],
-    "examples": [{ "en": "The elephant is big.", "th": "ช้างตัวใหญ่" }, { "en": "The elephant is the biggest animal.", "th": "ช้างเป็นสัตว์ที่ใหญ่ที่สุด" }],
-    "collocations": ["a big elephant"]
   },
   {
     "id": "v-monkey",
@@ -9365,5 +9310,60 @@
     "examples": [{ "en": "Ann is clever.", "th": "แอนฉลาด" }, { "en": "Ann is the cleverest girl in the class.", "th": "แอนเป็นเด็กหญิงที่ฉลาดที่สุดในห้อง" }],
     "collocations": ["a clever boy"],
     "forms": { "comparative": "cleverer", "superlative": "cleverest" }
+  },
+  {
+    "id": "v-offer",
+    "word": "offer",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈɔːfər/", "uk": "/ˈɒfə/" },
+    "th": "เสนอ, ยื่นข้อเสนอ",
+    "topics": ["communication"],
+    "examples": [{ "en": "Dan offers to help.", "th": "แดนเสนอตัวจะช่วย" }, { "en": "Rose offers to cook.", "th": "โรสเสนอตัวจะทำอาหาร" }],
+    "collocations": ["offer to help"]
+  },
+  {
+    "id": "v-history",
+    "word": "history",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈhɪstri/", "uk": "/ˈhɪstri/" },
+    "th": "ประวัติศาสตร์",
+    "topics": ["work_study"],
+    "examples": [{ "en": "History is interesting.", "th": "ประวัติศาสตร์น่าสนใจ" }, { "en": "We learn history at school.", "th": "เรียนประวัติศาสตร์ที่โรงเรียน" }],
+    "collocations": ["a history book"]
+  },
+  {
+    "id": "v-geography",
+    "word": "geography",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/dʒiˈɑːɡrəfi/", "uk": "/dʒiˈɒɡrəfi/" },
+    "th": "ภูมิศาสตร์",
+    "topics": ["work_study"],
+    "examples": [{ "en": "Leo likes geography.", "th": "ลีโอชอบภูมิศาสตร์" }, { "en": "We use a map in geography.", "th": "เราใช้แผนที่ในวิชาภูมิศาสตร์" }],
+    "collocations": ["a geography lesson"]
+  },
+  {
+    "id": "v-elephant",
+    "word": "elephant",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈelɪfənt/", "uk": "/ˈelɪfənt/" },
+    "th": "ช้าง",
+    "topics": ["weather_nature"],
+    "examples": [{ "en": "The elephant is big.", "th": "ช้างตัวใหญ่" }, { "en": "The elephant is the biggest animal in the forest.", "th": "ช้างเป็นสัตว์ที่ใหญ่ที่สุดในป่า" }],
+    "collocations": ["a big elephant"]
+  },
+  {
+    "id": "v-future",
+    "word": "future",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈfjuːtʃər/", "uk": "/ˈfjuːtʃə/" },
+    "th": "อนาคต",
+    "topics": ["time_dates"],
+    "examples": [{ "en": "In the future I will be a pilot.", "th": "ในอนาคตฉันจะเป็นนักบิน" }, { "en": "Leo will be a pilot in the future.", "th": "ลีโอจะเป็นนักบินในอนาคต" }],
+    "collocations": ["in the future"]
   }
 ]

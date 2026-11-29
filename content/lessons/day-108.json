@@ -203,7 +203,7 @@
             "Maths is my favourite subject.",
             "Leo has science on Tuesday.",
             "History is the most interesting subject.",
-            "Geography has a map.",
+            "We use a map in geography.",
             "Mali likes art.",
             "Leo has a test tomorrow.",
             "Leo will do his homework tonight.",
@@ -357,7 +357,9 @@
           "th": "เมื่อวานฉันทำผิดพลาดในสมุดจด",
           "accept": [
             "I made a mistake in my notebook yesterday",
-            "Yesterday I made a mistake in my notebook"
+            "Yesterday I made a mistake in my notebook",
+            "I made a mistake in the notebook yesterday",
+            "Yesterday I made a mistake in the notebook"
           ]
         }
       ]

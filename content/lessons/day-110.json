@@ -139,7 +139,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าแดนจะซื้ออะไรทางออนไลน์"
           },
-          "audioText": "Dan: My password is long. I will remember it. Nan: What website? Dan: The hotel website. I will buy the ticket online. Leo: I will download the app.",
+          "audioText": "Dan: My password is long. I will remember it. I will buy the ticket online. Nan: What website? Dan: The hotel website. Leo: I will download the app.",
           "question": {
             "en": "What will Dan buy online?",
             "th": "แดนจะซื้ออะไรทางออนไลน์"
@@ -233,7 +233,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo is going to buy a keyboard online. The website is easy and the keyboard is cheaper than in the store. He will use his password. Then he will download an app and watch a video. The screen of his computer is big.",
+          "text": "Leo is going to buy a keyboard online. The website is easy and the keyboard is cheaper than in the store. He will use his password. Then he will download an app and watch a video. His computer has a big screen.",
           "questions": [
             {
               "question": {

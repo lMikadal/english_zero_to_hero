@@ -54,10 +54,10 @@
           "id": "d111-pron-03",
           "type": "repeat_after_me",
           "instruction": {
-            "th": "ฟังแล้วพูดตาม going to เบา และ will เบา (/wɪl/)"
+            "th": "ฟังแล้วพูดตาม going to เบา และ will เบา (/wəl/)"
           },
           "text": "It is going to rain. I will help.",
-          "ipa": "/ɪt ɪz ˈɡoʊɪŋ tə reɪn aɪ wɪl help/"
+          "ipa": "/ɪt ɪz ˈɡoʊɪŋ tə reɪn aɪ wəl help/"
         }
       ]
     },
@@ -132,7 +132,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าใครฉลาดที่สุดในห้อง"
           },
-          "audioText": "Ann is the cleverest in the class and Leo is the politest. The river is the widest and the lake is the deepest. The thinnest book is the most important. The market is popular. It is the best in the world. Leo promises he will help. The forecast says it will probably rain. Rose believes the forecast and Dan agrees. Dan offers to cook. In the future Leo will be a pilot.",
+          "audioText": "Ann is the cleverest in the class and Leo is the politest. The river is the widest and the lake is the deepest. Leo promises he will help. The forecast says it will probably rain. Rose believes the forecast and Dan agrees. Dan offers to help. In the future Leo will be a pilot.",
           "question": {
             "en": "Who is the cleverest in the class?",
             "th": "ใครฉลาดที่สุดในห้อง"
@@ -204,7 +204,7 @@
             "th": "พูดตามทันทีทีละประโยค"
           },
           "lines": [
-            "The elephant is the biggest animal.",
+            "The elephant is the biggest animal in the forest.",
             "The tiger is the most dangerous animal in the forest.",
             "The horse is faster than the cow.",
             "The snake is long and the mouse is small.",
@@ -343,6 +343,7 @@
           "th": "ได้ ฉันจะช่วยคุณเดี๋ยวนี้",
           "accept": [
             "I will help you now",
+            "Sure, I will help you now",
             "I'll help you now",
             "Yes, I will help you now",
             "Yes, I'll help you now"

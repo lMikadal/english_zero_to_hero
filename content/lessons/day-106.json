@@ -108,8 +108,8 @@
               "th": "ลีโอเป็นคนที่อายุน้อยที่สุดในครอบครัว"
             },
             {
-              "en": "Leo's bike is the fastest.",
-              "th": "จักรยานของลีโอเร็วที่สุด"
+              "en": "Leo's bike is the fastest in the family.",
+              "th": "จักรยานของลีโอเร็วที่สุดในครอบครัว"
             },
             {
               "en": "The highest mountain in Thailand is near Chiang Mai.",
@@ -153,7 +153,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าใครแก่ที่สุดในครอบครัว"
           },
-          "audioText": "Ray is seventy. Mali is sixty. Rose and Dan are thirty. Leo is nine. Ray is the oldest in the family. Leo is the youngest in the family.",
+          "audioText": "Ray is seventy. Mali is sixty. Rose is thirty and Dan is thirty-two. Leo is nine. Ray is the oldest in the family. Leo is the youngest in the family.",
           "question": {
             "en": "Who is the oldest in the family?",
             "th": "ใครแก่ที่สุดในครอบครัว"
@@ -240,14 +240,15 @@
             "th": "พูดตามทันทีทีละประโยค"
           },
           "lines": [
+            "This is the best bag in the world.",
             "Ray is the oldest in the family.",
             "Leo is the youngest in the family.",
-            "Leo's bike is the fastest.",
+            "Leo's bike is the fastest in the family.",
             "Ann is the cleverest and Leo is the politest.",
             "The market is the most popular in the town.",
             "The river is the widest and the lake is the deepest.",
             "This is the best cafe in the world.",
-            "That was the worst day in the world."
+            "That was the worst day of the week."
           ]
         },
         {
@@ -277,7 +278,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo's family is big. Ray is the oldest and Leo is the youngest. Dan is the strongest of the three: Rose, Dan and Leo. Leo's bike is the fastest. Ann is the cleverest in the class and Leo is the politest. The market is the most popular in the town. The lake is the deepest and the river is the widest. The most important day is Saturday. The thinnest book is on the table.",
+          "text": "Leo's family is big. Ray is the oldest and Leo is the youngest. Dan is the strongest of the three: Rose, Dan and Leo. Leo's bike is the fastest in the family. Ann is the cleverest in the class and Leo is the politest. The market is the most popular in the town. The lake is the deepest and the river is the widest. The most important day is Saturday. The thinnest book is on the table.",
           "questions": [
             {
               "question": {
@@ -366,6 +367,8 @@
           "th": "เรย์แก่ที่สุดในครอบครัว",
           "accept": [
             "Ray is the oldest in the family",
+            "Ray is the oldest in his family",
+            "Ray's the oldest in his family",
             "Ray's the oldest in the family"
           ]
         },

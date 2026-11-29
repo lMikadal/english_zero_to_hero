@@ -204,7 +204,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าลีโอจะทำอาหารพรุ่งนี้ไหม"
           },
-          "audioText": "Rose: Will you help me, Leo? Leo: Yes, I will. I promise. Rose: Will you cook tomorrow? Leo: No, I won't. I will probably play football. Rose: In the future you will cook well, Leo. Dan: I agree. I will offer to cook.",
+          "audioText": "Rose: Will you help me, Leo? Leo: Yes, I will. I promise. Rose: Will you cook tomorrow? Leo: No, I won't. I will probably play football. Rose: In the future you will cook well, Leo. Dan: I agree. I will offer to help.",
           "question": {
             "en": "Will Leo cook tomorrow?",
             "th": "ลีโอจะทำอาหารพรุ่งนี้ไหม"
@@ -247,7 +247,7 @@
             "I promise I will call.",
             "The forecast says it will rain.",
             "In the future I will be a pilot.",
-            "Dan offers to cook."
+            "Dan offers to help."
           ]
         },
         {
@@ -277,7 +277,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo says: \"In the future I will be a pilot.\" Rose believes Leo. Dan agrees. Dan offers to cook. Mali hopes Leo will visit her next December. The forecast says it will rain tomorrow. They will probably stay at home.",
+          "text": "Leo says: \"In the future I will be a pilot.\" Rose believes Leo. Dan agrees. Dan offers to help. Mali hopes Leo will visit her next December. The forecast says it will rain tomorrow. They will probably stay at home.",
           "questions": [
             {
               "question": {
