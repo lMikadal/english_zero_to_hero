@@ -1,0 +1,301 @@
+{
+  "day": 175,
+  "phase": 3,
+  "week": 25,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: the story of a young athlete",
+    "th": "ภารกิจ: เรื่องของนักกีฬาตัวน้อย"
+  },
+  "objectives": [
+    {
+      "en": "Tell the story of an athlete with the past simple, the present perfect, for / since and adverbs",
+      "th": "เล่าเรื่องของนักกีฬาด้วยอดีต present perfect for / since และคำวิเศษณ์ได้"
+    },
+    {
+      "en": "Use the sport words: athlete, champion, medal, race, coach, record, referee, league, tournament, marathon",
+      "th": "ใช้คำกีฬาได้: athlete, champion, medal, race, coach, record, referee, league, tournament, marathon"
+    },
+    {
+      "en": "Write four sentences about a person in sport",
+      "th": "เขียน 4 ประโยคเกี่ยวกับคนในวงการกีฬาได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d175-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม champion เสียง /tʃ/"
+          },
+          "text": "Ann is the champion of the school race.",
+          "ipa": "/æn ɪz ðə ˈtʃæmpiən əv ðə skuːl reɪs/"
+        },
+        {
+          "id": "d175-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม since ลงท้าย /s/"
+          },
+          "text": "She has run in races since she was six.",
+          "ipa": "/ʃi həz rʌn ɪn ˈreɪsɪz sɪns ʃi wəz sɪks/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: sport",
+        "th": "ฟัง: กีฬา"
+      },
+      "exercises": [
+        {
+          "id": "d175-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังโค้ชแล้วตอบว่าใครเป็นแชมป์การแข่งขันวิ่งของโรงเรียน"
+          },
+          "audioText": "Coach: Ann is an athlete. She is the champion of the school race and she has a new record. Training starts at six. She won a medal last year, and she has run in a big competition. She runs quickly and she works hard.",
+          "question": {
+            "en": "Who is the champion of the school race?",
+            "th": "ใครเป็นแชมป์การแข่งขันวิ่งของโรงเรียน"
+          },
+          "choices": [
+            "Ann",
+            "Leo",
+            "Dan"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d175-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแดนแล้วตอบว่าทัวร์นาเมนต์จัดเดือนอะไร"
+          },
+          "audioText": "Dan: I have swum every Sunday for five years. Fitness is important. The league has a tournament in May. Our team defeated the red team, and the referee said stop when one player was injured. The fans cheered, and I have not run a marathon yet.",
+          "question": {
+            "en": "When is the tournament?",
+            "th": "ทัวร์นาเมนต์จัดเมื่อไร"
+          },
+          "choices": [
+            "In May",
+            "In March",
+            "In June"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d175-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The champion has a new record. I have a medal."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: a young athlete",
+        "th": "พูด: นักกีฬาตัวน้อย"
+      },
+      "exercises": [
+        {
+          "id": "d175-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Ann is the champion of the school race.",
+            "She has a new record.",
+            "The coach is kind.",
+            "Training starts at six.",
+            "Our team defeated the red team.",
+            "The referee says stop.",
+            "One player is injured.",
+            "The tournament is in May.",
+            "I have not run a marathon yet.",
+            "He plays well and he runs fast."
+          ]
+        },
+        {
+          "id": "d175-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณทำอะไรเมื่อวันเสาร์ที่แล้ว พูดว่า I ... last Saturday."
+          },
+          "prompt": "What did you do last Saturday?",
+          "sampleAnswer": "I played football last Saturday.",
+          "keywords": [
+            "last"
+          ]
+        },
+        {
+          "id": "d175-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าสัปดาห์นี้คุณทำอะไรมาแล้ว พูดว่า I have ... this week."
+          },
+          "prompt": "What have you done this week?",
+          "sampleAnswer": "I have worked hard this week.",
+          "keywords": [
+            "have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ann the athlete",
+        "th": "อ่าน: แอนนักกีฬา"
+      },
+      "exercises": [
+        {
+          "id": "d175-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Ann is nine and she is an athlete. She has run in races since she was six. She runs quickly and she works hard at training. Last year she won a medal, and this year she is the champion of the school race and she has a new record. Her coach is kind. Next month she wants to run in a big tournament. She has not run a marathon: it is too long for a child.",
+          "questions": [
+            {
+              "question": {
+                "en": "How long has Ann run in races?",
+                "th": "แอนวิ่งแข่งมานานเท่าไร"
+              },
+              "choices": [
+                "Since she was six",
+                "For one year",
+                "Since last year"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When did Ann win a medal?",
+                "th": "แอนได้เหรียญเมื่อไร"
+              },
+              "choices": [
+                "Last year",
+                "This year",
+                "Yesterday"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why has Ann not run a marathon?",
+                "th": "ทำไมแอนยังไม่เคยวิ่งมาราธอน"
+              },
+              "choices": [
+                "It is too long for a child.",
+                "She is injured.",
+                "It is too fast."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: an athlete's story",
+        "th": "เขียน: เรื่องของนักกีฬา"
+      },
+      "exercises": [
+        {
+          "id": "d175-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "She",
+            "won",
+            "a",
+            "medal",
+            "last",
+            "year"
+          ],
+          "answer": "She won a medal last year",
+          "statementOnly": true,
+          "accept": [
+            "Last year she won a medal"
+          ]
+        },
+        {
+          "id": "d175-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ปีที่แล้วจบแล้ว; ตั้งแต่อายุหกขวบยังเป็นอยู่)"
+          },
+          "text": "Ann ___ a medal last year. She ___ run in races since she was six.",
+          "answer": [
+            "won",
+            "has"
+          ]
+        },
+        {
+          "id": "d175-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แอนเป็นแชมป์การแข่งขันวิ่งของโรงเรียน",
+          "accept": [
+            "Ann is the champion of the school race",
+            "Ann's the champion of the school race"
+          ]
+        },
+        {
+          "id": "d175-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เธอวิ่งในการแข่งขันมาตั้งแต่อายุหกขวบ",
+          "accept": [
+            "She has run in races since she was six",
+            "She's run in races since she was six"
+          ]
+        },
+        {
+          "id": "d175-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "การวิ่งมาราธอนยาวเกินไปสำหรับเด็ก",
+          "accept": [
+            "A marathon is too long for a child"
+          ]
+        },
+        {
+          "id": "d175-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค เล่าเรื่องของนักกีฬาคนหนึ่ง ใช้ was born, has + ช่อง 3, for หรือ since และ adverb ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about a person in sport. Use was born, has + a participle, for or since, and an adverb.",
+          "minWords": 20
+        }
+      ]
+    }
+  ]
+}

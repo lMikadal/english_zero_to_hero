@@ -291,7 +291,10 @@
             "day"
           ],
           "answer": "He works hard every day",
-          "statementOnly": true
+          "statementOnly": true,
+          "accept": [
+            "Every day he works hard"
+          ]
         },
         {
           "id": "d174-write-02",
