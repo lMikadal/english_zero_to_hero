@@ -39,6 +39,10 @@ describe("present-perfect-form: the classic mistakes of Thai learners", () => {
     for (const t of ["Leo's cousin visited Mali two years ago and he has worked there since November.", "I saw him yesterday, and I have visited Mali since."]) expect(rules(t).filter((r) => r.startsWith("present-perfect-time")), t).toEqual([]);
     expect(rules("I have seen him two days ago and she visited Mali."), "same clause").toContain("present-perfect-time:error");
   });
+  it("in this decade / week / month / year + a present perfect is a warning: say 'This decade the town has ...' (no in)", () => {
+    for (const t of ["The town has visited Mali in this decade.", "In this decade the town has visited Mali.", "She has eaten rice in this week."]) expect(rules(t), t).toContain("in-this-period:warning");
+    for (const t of ["This decade the town has visited Mali.", "She has eaten rice this week.", "In this decade the town was small.", "I have seen it today."]) expect(rules(t).filter((r) => r.startsWith("in-this-period")), t).toEqual([]);
+  });
   it("did you ever is an error as a model answer, an extra accept is allowed", () => {
     expect(rules("Did you ever go to Japan?")).toContain("present-perfect-form:error");
     const ex = { id: exId(155, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["Have you ever been to Japan", "Did you ever go to Japan"] } as Exercise;
