@@ -198,7 +198,7 @@
             "There has been a flood.",
             "A small earthquake has happened.",
             "The police have rescued two people.",
-            "There was a crash on the road.",
+            "There has been a crash on the road.",
             "The winner has won a prize.",
             "It is a big event.",
             "Read the headline.",
@@ -233,7 +233,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo is reading the newspaper with Dan. The headline says: \"Flood in a village near the river\". The article says that there has been a flood after three days of rain. The police have rescued ten people. A small earthquake has happened near the mountain too, and there has been a crash on the road. It was a bad accident. There is a big football event in the town today, and the winner has won a prize.",
+          "text": "Leo is reading the newspaper with Dan. The headline says: \"Flood in a village near the river\". The article has the news: there has been a flood after three days of rain. The police have rescued ten people. A small earthquake has happened near the mountain too, and there has been a crash on the road. It was a bad accident. There is a big football event in the town today, and the winner has won a prize.",
           "questions": [
             {
               "question": {

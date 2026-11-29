@@ -510,7 +510,7 @@
     "ipa": { "us": "/ˈæksɪdənt/", "uk": "/ˈæksɪdənt/" },
     "th": "อุบัติเหตุ",
     "topics": ["communication"],
-    "examples": [{ "en": "There was an accident on the road.", "th": "มีอุบัติเหตุบนถนน" }, { "en": "Rose was not hurt in the accident.", "th": "โรสไม่ได้บาดเจ็บในอุบัติเหตุ" }],
+    "examples": [{ "en": "There has been an accident on the road.", "th": "เกิดอุบัติเหตุบนถนน" }, { "en": "Rose was not hurt in the accident.", "th": "โรสไม่ได้บาดเจ็บในอุบัติเหตุ" }],
     "collocations": ["a road accident"],
     "forms": { "plural": "accidents" }
   },
@@ -534,7 +534,7 @@
     "ipa": { "us": "/ˈɜːrθkweɪk/", "uk": "/ˈɜːθkweɪk/" },
     "th": "แผ่นดินไหว",
     "topics": ["weather_nature"],
-    "examples": [{ "en": "There was an earthquake last night.", "th": "เมื่อคืนมีแผ่นดินไหว" }, { "en": "The earthquake was small.", "th": "แผ่นดินไหวครั้งนั้นเล็ก" }],
+    "examples": [{ "en": "There has been an earthquake.", "th": "เกิดแผ่นดินไหว" }, { "en": "The earthquake was small.", "th": "แผ่นดินไหวครั้งนั้นเล็ก" }],
     "collocations": ["a small earthquake"],
     "forms": { "plural": "earthquakes" }
   },
@@ -568,7 +568,7 @@
     "ipa": { "us": "/kræʃ/", "uk": "/kræʃ/" },
     "th": "อุบัติเหตุรถชน, เครื่องล่ม",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "There was a crash on the road.", "th": "มีรถชนกันบนถนน" }, { "en": "The crash was near the bridge.", "th": "รถชนกันใกล้สะพาน" }],
+    "examples": [{ "en": "There has been a crash on the road.", "th": "เกิดรถชนกันบนถนน" }, { "en": "The crash was near the bridge.", "th": "รถชนกันใกล้สะพาน" }],
     "collocations": ["a car crash"],
     "forms": { "plural": "crashes" }
   },

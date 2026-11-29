@@ -65,7 +65,7 @@
           "instruction": {
             "th": "ฟังข่าววิทยุแล้วตอบว่าเกิดอะไรขึ้นตอนหกโมง"
           },
-          "audioText": "Radio: This is the news. The headline today is: there has been an earthquake near the mountain. It happened at six o'clock. The police have rescued four people. There has also been a flood in a village near the river, and there was a crash on the road near the bridge. It was a bad accident. In sport, the winner of the big football event has won a prize. Read the full article in the newspaper.",
+          "audioText": "Radio: This is the news. The headline today is: there has been an earthquake near the mountain. It happened at six o'clock. The police have rescued four people. There has also been a flood in a village near the river, and there has been a crash on the road near the bridge. It was a bad accident. In sport, the winner of the big football event has won a prize. Read the full article in the newspaper.",
           "question": {
             "en": "What happened at six o'clock?",
             "th": "เกิดอะไรขึ้นตอนหกโมง"
@@ -81,17 +81,17 @@
           "id": "d161-listen-02",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังแดนเล่าแล้วตอบว่าผู้ป่วยคนไหนหายแล้ว"
+            "th": "ฟังแดนเล่าแล้วตอบว่าผู้ป่วยที่ผ่าตัดทำอะไรแล้ว"
           },
           "audioText": "Dan: Today I have seen six patients. One patient has the flu and has sneezed all day. One patient is allergic to cats. One patient has had an operation, and he has recovered. I have put a bandage on a hand. I have given an injection and I have taken blood. I have listened to a heart.",
           "question": {
-            "en": "Which patient has recovered?",
-            "th": "ผู้ป่วยคนไหนหายแล้ว"
+            "en": "What has the patient with the operation done?",
+            "th": "ผู้ป่วยที่ผ่าตัดทำอะไรแล้ว"
           },
           "choices": [
-            "The patient who has had an operation",
-            "The patient with the flu",
-            "The patient who is allergic to cats"
+            "Recovered",
+            "Won a prize",
+            "Written an article"
           ],
           "answer": 0
         },
@@ -121,7 +121,7 @@
           "lines": [
             "There has been an earthquake.",
             "The police have rescued four people.",
-            "There was a crash on the road.",
+            "There has been a crash on the road.",
             "The winner of the event has won a prize.",
             "I have had the flu.",
             "The patient has had an operation.",

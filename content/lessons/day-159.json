@@ -260,13 +260,13 @@
             },
             {
               "question": {
-                "en": "Which patient has the flu?",
-                "th": "ผู้ป่วยคนไหนเป็นไข้หวัดใหญ่"
+                "en": "What has the patient with the flu done all morning?",
+                "th": "ผู้ป่วยที่เป็นไข้หวัดใหญ่ทำอะไรทั้งเช้า"
               },
               "choices": [
-                "The patient who has sneezed all morning",
-                "The patient with a bandage",
-                "The patient with an operation"
+                "Sneezed",
+                "Slept",
+                "Cooked"
               ],
               "answer": 0
             }
