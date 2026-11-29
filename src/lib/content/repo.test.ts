@@ -41,10 +41,11 @@ describe("getLesson", () => {
 });
 
 describe("getVocabLookup", () => {
-  it("returns word, th and ipa for the ids that exist and skips unknown ids", () => {
-    const v = getVocabLookup(["v-cat", "v-nice", "v-does-not-exist"]);
-    expect(Object.keys(v).sort()).toEqual(["v-cat", "v-nice"]);
-    expect(v["v-cat"]).toEqual({ word: "cat", th: expect.stringMatching(/[฀-๿]/), ipa: { us: expect.any(String), uk: expect.any(String) } });
+  it("returns word, th, ipa and the accepted spellings for the ids that exist and skips unknown ids", () => {
+    const v = getVocabLookup(["v-cat", "v-nice", "v-colour", "v-does-not-exist"]);
+    expect(Object.keys(v).sort()).toEqual(["v-cat", "v-colour", "v-nice"]);
+    expect(v["v-cat"]).toEqual({ word: "cat", th: expect.stringMatching(/[฀-๿]/), ipa: { us: expect.any(String), uk: expect.any(String) }, spellings: ["cat"] });
+    expect(v["v-colour"].spellings).toEqual(["colour", "color"]); // what spell_word is graded against, on the device and on the server
   });
   it("returns an empty lookup for no ids", () => expect(getVocabLookup([])).toEqual({}));
   it("does not depend on lessons being valid: a broken lesson file does not break it", () => {

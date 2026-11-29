@@ -3,6 +3,13 @@ import { readLesson } from "@/lib/answers/test-content";
 import { vocabIdsFor } from "./vocab-ids";
 
 describe("vocabIdsFor", () => {
+  it("also returns the word of a spell_word exercise (a review day spells a word taught on an earlier day)", () => {
+    const base = readLesson(6);
+    const lesson = { ...base, sections: [...base.sections, { skill: "listening" as const, title: { en: "Spelling", th: "สะกดคำ" }, exercises: [{ id: "d006-vocab-09", type: "spell_word" as const, instruction: { th: "ฟังแล้วสะกดคำ" }, vocabId: "v-colour" }] }] };
+    expect(base.vocab).not.toContain("v-colour");
+    expect(vocabIdsFor(lesson)).toContain("v-colour");
+  });
+
   it("returns the lesson vocab", () => {
     const lesson = readLesson(1);
     expect(vocabIdsFor(lesson)).toEqual(expect.arrayContaining(lesson.vocab));

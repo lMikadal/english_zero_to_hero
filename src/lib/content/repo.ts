@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { VocabLookup } from "@/components/exercises/types";
+import { acceptedSpellings } from "@/lib/answers/spell-word";
 import { loadCheckpoint, loadLesson } from "./loader";
 import { isCheckpointDay, type Checkpoint } from "./checkpoint-schema";
 import { vocabItemSchema, type Lesson, type VocabItem } from "./schema";
@@ -74,13 +75,13 @@ function vocabIndex(root: string): Map<string, VocabItem> {
   return index;
 }
 
-/** word, Thai meaning and IPA for the given vocab ids. Unknown ids are left out. */
+/** word, Thai meaning, IPA and accepted spellings for the given vocab ids. Unknown ids are left out. */
 export function getVocabLookup(ids: readonly string[], root = defaultRoot()): VocabLookup {
   const index = vocabIndex(root);
   const out: VocabLookup = {};
   for (const id of ids) {
     const v = index.get(id);
-    if (v) out[id] = { word: v.word, th: v.th, ipa: { us: v.ipa.us, uk: v.ipa.uk } };
+    if (v) out[id] = { word: v.word, th: v.th, ipa: { us: v.ipa.us, uk: v.ipa.uk }, spellings: acceptedSpellings(v) };
   }
   return out;
 }

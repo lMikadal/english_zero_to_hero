@@ -5,7 +5,11 @@ import type { Grade } from "@/lib/answers/grade";
 import type { AttemptAnswer } from "@/lib/attempts/contract";
 import type { ExerciseOf, ExerciseType } from "@/lib/content/schema";
 
-export type VocabLookup = Record<string, { word: string; th: string; ipa: { us: string; uk: string } }>;
+/**
+ * What the player knows of a word. `spellings` = every spelling that is right for it (acceptedSpellings: the headword, the
+ * entry's other spelling, the UK/US pair): what `spell_word` is graded against. The page's lookup (getVocabLookup) always sets it.
+ */
+export type VocabLookup = Record<string, { word: string; th: string; ipa: { us: string; uk: string }; spellings?: readonly string[] }>;
 
 type Kind<K extends AttemptAnswer["kind"]> = Extract<AttemptAnswer, { kind: K }>;
 type AnswerByType = {
@@ -13,6 +17,7 @@ type AnswerByType = {
   read_passage: Kind<"choices">;
   minimal_pair: Kind<"pairs">;
   dictation: Kind<"text">;
+  spell_word: Kind<"text">;
   translate_th_en: Kind<"text">;
   arrange_words: Kind<"text">;
   free_write: Kind<"text">;

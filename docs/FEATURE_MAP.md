@@ -37,7 +37,7 @@
 
 | สรุปสั้นหลังจบบท (บนหน้า "จบบทเรียนแล้ว" เฉพาะการจบครั้งแรก ไม่ใช่เล่นซ้ำ/แบบทดสอบ) | เล่น `/day/N` ที่ยังไม่จบจนจบ | การ์ด h2 "สรุปวันนี้" ใต้คะแนน/สตรีค เหนือปุ่ม: "คำที่เรียนแล้ว X คำ" (เลขเดียวกับหน้าแรก: `summary.wordsLearned` ของ `POST /api/lessons/complete` = `getReviewSummary().withCard`), "แผน 365 วัน" = ทันแผน / ช้าเล็กน้อย N วัน / ช้ากว่าแผน N วัน · คาดว่าจบ <วันที่> (PROGRESS.md ข้อ 5), และ `<details>` "คำใหม่วันนี้ (n)" ปิดอยู่ กดแล้วเห็นคำอังกฤษ + คำแปล (`lesson.vocab`, สูงสุด 12); วันทบทวน/ท้าทาย (ไม่มีคำใหม่): มีแต่ตัวเลข; ค้างคิวออฟไลน์/กำลังบันทึก: มีแต่รายการคำ ไม่มีตัวเลข; server ปฏิเสธ (409/400): ไม่มีการ์ด; จบวันที่จบไปแล้วซ้ำ (response ไม่มี `summary`): ไม่มีการ์ด | `LessonSummary.test.tsx`, `CompletionScreen.test.tsx`, `LessonPlayer.test.tsx`, `LessonPlayer.practice.test.tsx` (เล่นซ้ำไม่มี), `lesson-plan.test.ts`, `complete-handler.summary.int.test.ts` (เลขเท่ากับหน้าแรก, แผน), `e2e/lesson.spec.ts` (วัน 1: 5 คำ, ทันแผน, เปิดรายการ, หน้าแรกเลขเดียวกัน), `e2e/replay.spec.ts` (ไม่มี) |
 
-## Exercise 13 ประเภทใน Player (ตัวอย่างจริงใน `content/lessons/day-001..007.json`)
+## Exercise 13 ประเภทใน Player (ตัวอย่างจริงใน `content/lessons/day-001..007.json`) + `spell_word`
 
 ทุกข้อ: ปุ่ม "ตรวจคำตอบ" อยู่ในเนื้อหา ที่ล่างสุดของข้อ (ไม่แสดงหลังตรวจ และ "ถัดไป" ยังไม่ปรากฏจนกว่าจะตรวจ); หลังตรวจ แถบล่างติดจอ (พื้นการ์ด+เส้นบน) แสดง "✓ ถูกต้อง" หรือ "✗ ยังไม่ถูก" + "คำตอบที่ถูกต้อง"; ข้อที่ให้คะแนนไม่ได้แสดง "บันทึกแล้ว" ครั้งเดียว สถานะถูก/ผิดมี `data-state` = `right`/`wrong` และข้อความ sr-only "ถูก"/"ผิด" เสมอ ข้อความอังกฤษมี `lang="en"` (บังคับโดย `a11y-guard.test.tsx`) ถ้าอุปกรณ์ไม่มีเสียง ข้อที่ต้องฟังแสดง "ข้าม" (ไม่บันทึก attempt)
 
@@ -57,6 +57,7 @@
 | `translate_th_en` | `d001-write-02` | พิมพ์ใน "คำแปลภาษาอังกฤษ" | | `TranslateThEn.test.tsx` |
 | `free_write` | `d007-write-01` | พิมพ์ถึง `minWords` | ตัวนับคำ; "บันทึกแล้ว" ครั้งเดียว ไม่มีถูก/ผิด | `FreeWrite.test.tsx`, `LessonPlayer.test.tsx` |
 | `vocab_match` | `d003-*` | แตะคำอังกฤษ แล้วแตะความหมายไทย | ผลต่อคู่ | `VocabMatch.test.tsx` |
+| `spell_word` (ประเภทที่ 14, เฟส 3) | `d161-vocab-01` (earthquake; ไปถึงได้ที่ `/day/161` หรือเล่นซ้ำ `/day/161?skill=listening` เมื่อจบวัน 161 แล้ว) | กด "ฟัง" แล้วพิมพ์ใน textbox "พิมพ์คำที่ได้ยิน" → "ตรวจคำตอบ" | การ์ด "ความหมาย" + คำแปลไทย; คำอังกฤษไม่อยู่บนจอก่อนตอบ; ผิด: `data-state="wrong"` + การ์ด `data-testid="spelling-diff"` ("คำที่ถูก" ตัวที่ต้องแก้เป็น `<mark>` ขีดเส้นใต้, "ที่พิมพ์", "ดูตัวอักษรที่ n") แถบล่าง "✗ ยังไม่ถูก" (ไม่มีบรรทัดคำตอบซ้ำ) แล้วกลับมาในรอบ "ทบทวนข้อที่ตอบผิด"; ไม่มีเสียงอังกฤษ: กล่อง `data-testid="spelling-hint"` "คำใบ้ (n ตัวอักษร)" + `e _ _ …` ไม่มีปุ่ม "ข้าม"; attempt `kind: text`, skill `vocabulary`, `score` 1/0 | `SpellWord.test.tsx`, `LessonPlayer.spell-word.test.tsx`, `spell-word.test.ts`, `grade.test.ts`, `attempts-handler.spell-word.int.test.ts` (เครื่องกับ server ตรวจตรงกัน), `rules/spell-word.test.ts`, `e2e/zz-checkpoint.spec.ts` (ผิด → diff → รอบทบทวน → ถูก) |
 
 ทุกประเภทต้องลงทะเบียนใน `src/components/exercises/registry.tsx` (`registry.test.tsx` เดินทุกข้อของวันที่ 1–7)
 

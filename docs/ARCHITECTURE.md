@@ -429,7 +429,8 @@ Response `200` (`CompleteCheckpointResponse`): `{ result: { sessionId, afterDay,
 | `vocab_match` | `match` (ชุด key ต้องเท่ากับ vocabId ของ `pairs` พอดี) | จับคู่ถูกครบ / สัดส่วนที่ถูก (+ `items`) |
 | `repeat_after_me`, `shadowing`, `speak_answer` | `self` | `rating === "ok"` / `null` |
 | `free_write` | `text` | จำนวนคำ `>= minWords` / `null` |
-| `phoneme_intro`, `roleplay`, `spell_word`, `use_in_sentence` | - | ไม่มี attempt (`unsupported`) |
+| `spell_word` | `text` | ถูก = ตรงกับตัวสะกดที่ยอมรับของคำในคลัง (`acceptedSpellings`: `word`, ตัวสะกดอีกแบบของ entry, คู่ UK/US) หลัง normalize; `score` 1 หรือ 0; กลับมาในรอบทบทวน (attempt 2) ได้; `gradeExercise` รับตัวค้นคำเป็นอาร์กิวเมนต์ที่สาม (เครื่อง: `VocabLookup` ของหน้า, server: คลังคำ) หาคำไม่เจอ = `unsupported` |
+| `phoneme_intro`, `roleplay`, `use_in_sentence` | - | ไม่มี attempt (`unsupported`) |
 
 ความยาว/ชุด key ของ `selected`/`texts`/`pairs` ที่ไม่ตรงกับ exercise (ทุกชนิดหลายรายการรวม `vocab_match`) และ index นอกช่วงของ `listen_choose` เป็น `kind_mismatch` (UI ส่งเฉพาะคำตอบที่ครบ) `correctAnswerText(ex)` คืน `string[]` หนึ่งรายการต่อข้อ (ไม่รวมด้วย `,` เพราะตัวเลือกมีจุลภาคเอง เช่น "M, A, I") และคืน `[]` เมื่อไม่มีอะไรให้เฉลย
 

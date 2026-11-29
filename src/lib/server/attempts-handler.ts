@@ -6,11 +6,12 @@ import { findStoredGrade, getProfileShared, insertAttempt, markInProgress, refre
 import { isDataError, withTransactionRetry } from "@/db/queries/tx";
 import type { Db } from "@/db/types";
 import { gradeExercise, isAttemptNoAllowed } from "@/lib/answers/grade";
+import { acceptedSpellings, type SpellEntry } from "@/lib/answers/spell-word";
 import { parseAttemptBatch, type AttemptInput, type AttemptResult, type PostAttemptsResponse } from "@/lib/attempts/contract";
 import { attemptSkill, deriveTags, findExercise, type HasSections } from "@/lib/attempts/derive";
 import { isDayUnlocked } from "@/lib/attempts/unlock";
 import type { Checkpoint } from "@/lib/content/checkpoint-schema";
-import { getCheckpoint, getLesson, getTaughtWords } from "@/lib/content/repo";
+import { getCheckpoint, getLesson, getTaughtWords, getVocabEntry } from "@/lib/content/repo";
 import { hasRole } from "@/lib/progress/sources";
 import type { Lesson } from "@/lib/content/schema";
 import { clampTimestamp, timestampFloor } from "./clamp";
@@ -30,9 +31,11 @@ export type AttemptsContent = {
   getLesson(day: number): Lesson | null;
   getCheckpoint(afterDay: number): Checkpoint | null;
   getTaughtWords(day: number): ReadonlyMap<string, string>;
+  /** The bank entry of a word an exercise names by id (spell_word is graded against its spellings). Default: the content files. */
+  getVocab?(vocabId: string): SpellEntry | null;
 };
 // wrappers, not the functions themselves: each call goes through the module, so a test can spy on the repo
-const repoContent: AttemptsContent = { getLesson: (d) => getLesson(d), getCheckpoint: (d) => getCheckpoint(d), getTaughtWords: (d) => getTaughtWords(d) };
+const repoContent: AttemptsContent = { getLesson: (d) => getLesson(d), getCheckpoint: (d) => getCheckpoint(d), getTaughtWords: (d) => getTaughtWords(d), getVocab: (id) => getVocabEntry(id) };
 
 export async function handlePostAttempts(body: unknown, { db, userId, now, content = repoContent }: HandlerDeps & { content?: AttemptsContent }): Promise<HandlerResult<PostAttemptsResponse>> {
   const parsed = parseAttemptBatch(body);
@@ -64,6 +67,17 @@ export async function handlePostAttempts(body: unknown, { db, userId, now, conte
       }
     }
     return taught.get(day)!;
+  };
+
+  // the same spellings the page's lookup gives the device (acceptedSpellings), read from the bank; a bank that fails to load = no word
+  const gradeWords = (vocabId: string) => {
+    try {
+      const entry = (content.getVocab ?? getVocabEntry)(vocabId);
+      return entry ? { spellings: acceptedSpellings(entry) } : null;
+    } catch (err) {
+      console.error(`[attempts] vocabulary entry ${vocabId} failed to load:`, err);
+      return null;
+    }
   };
 
   const fixed: (AttemptResult | undefined)[] = new Array(parsed.items.length);
@@ -119,7 +133,7 @@ export async function handlePostAttempts(body: unknown, { db, userId, now, conte
         out[w.index] = { id: a.id, status: "rejected", reason: "not_finished" };
         continue;
       }
-      const grade = gradeExercise(found.exercise, a.answer);
+      const grade = gradeExercise(found.exercise, a.answer, gradeWords);
       if ("error" in grade) {
         out[w.index] = { id: a.id, status: "rejected", reason: grade.error };
         continue;
