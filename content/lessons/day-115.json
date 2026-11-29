@@ -61,10 +61,10 @@
           "id": "d115-pron-02",
           "type": "repeat_after_me",
           "instruction": {
-            "th": "ฟังแล้วพูดตาม have to ต่อกันเป็น /ˈhæftə/ (to เบา)"
+            "th": "ฟังแล้วพูดตาม have to ต่อกัน v เป็น /f/ และ to ออกเสียงเบา"
           },
           "text": "I have to clean.",
-          "ipa": "/aɪ ˈhæftə kliːn/",
+          "ipa": "/aɪ ˈhæf tə kliːn/",
           "phonemes": [
             "f"
           ]
@@ -73,10 +73,10 @@
           "id": "d115-pron-03",
           "type": "repeat_after_me",
           "instruction": {
-            "th": "ฟังแล้วพูดตาม has to ต่อกันเป็น /ˈhæstə/ (to เบา)"
+            "th": "ฟังแล้วพูดตาม has to ต่อกัน z เป็น /s/ และ to ออกเสียงเบา"
           },
           "text": "Rose has to cook.",
-          "ipa": "/roʊz ˈhæstə kʊk/"
+          "ipa": "/roʊz ˈhæs tə kʊk/"
         }
       ]
     },
@@ -150,7 +150,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าลีโอต้องทำอะไร"
           },
-          "audioText": "Rose: Leo, you have to tidy your room. Leo: Do I have to sweep the floor too? Rose: No, you don't have to sweep. Dan has to empty the bin.",
+          "audioText": "Rose: Leo, you have to tidy your room. Leo: Do I have to sweep the floor too? Rose: No, you don't have to sweep. Dan has to sweep the floor and empty the bin.",
           "question": {
             "en": "What does Leo have to do?",
             "th": "ลีโอต้องทำอะไร"
@@ -158,7 +158,7 @@
           "choices": [
             "Tidy his room",
             "Sweep the floor",
-            "Empty the bin"
+            "Iron the clothes"
           ],
           "answer": 0
         },
@@ -275,7 +275,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "On Saturday the family does the housework. Rose has to iron the clothes. Dan has to sweep the floor. Leo has to tidy his room. He doesn't have to empty the bin. Dan says: \"You mustn't put the rubbish on the floor.\"",
+          "text": "On Saturday the family does the housework. Rose has to do the laundry and iron the clothes. Dan has to sweep the floor. Leo has to tidy his room. He doesn't have to empty the bin. Dan says: \"You mustn't put the rubbish on the floor.\"",
           "questions": [
             {
               "question": {
@@ -332,13 +332,14 @@
           },
           "words": [
             "has",
-            "Rose",
+            "My",
+            "mother",
             "to",
             "iron",
             "the",
             "clothes"
           ],
-          "answer": "Rose has to iron the clothes",
+          "answer": "My mother has to iron the clothes",
           "statementOnly": true
         },
         {
