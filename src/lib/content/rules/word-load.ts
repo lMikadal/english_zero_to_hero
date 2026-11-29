@@ -29,7 +29,9 @@ export const GRAMMAR_DAY_MAX_NEW_WORDS = 9;
 export const GRAMMAR_DAY_FROM_DAY = 43;
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
-const weekOf = (day: number) => Math.floor((day - 1) / 7) + 1;
+/** The calendar week (7 days from day 1), but split at the end of a phase (days 60, 150, 270): days 148-150 are the closing days of phase 2 and 151-154 start phase 3. */
+const PHASE_ENDS = [60, 150, 270];
+const weekOf = (day: number) => (Math.floor((day - 1) / 7) + 1) * 10 + PHASE_ENDS.filter((e) => e < day).length;
 
 /** Tokens of the learner-facing English of each exercise of a lesson. */
 function tokensByExercise(lesson: { sections: { exercises: Parameters<typeof learnerEnglish>[0][] }[] }): { type: string; tokens: string[] }[] {
@@ -79,7 +81,7 @@ export function checkWeekRecycle(ctx: RuleContext, fromWeek = WEEK_RECYCLE_FROM_
   const weeks = new Map<number, typeof ctx.lessons>();
   for (const l of ctx.lessons) weeks.set(weekOf(l.lesson.day), [...(weeks.get(weekOf(l.lesson.day)) ?? []), l]);
   for (const [week, days] of weeks) {
-    if (week < fromWeek) continue;
+    if (Math.floor(week / 10) < fromWeek) continue;
     const review = days.filter((d) => d.lesson.type === "review" || d.lesson.type === "challenge");
     const teaching = days.filter((d) => d.lesson.type === "lesson");
     if (review.length === 0) continue;
@@ -95,7 +97,7 @@ export function checkWeekRecycle(ctx: RuleContext, fromWeek = WEEK_RECYCLE_FROM_
       }));
       if (missingLater.length > 0) problems.push({
         rule: WEEK_RECYCLE_RULE, file: review[review.length - 1].file, severity: "warning",
-        message: `week ${week}: ${missingLater.join(", ")} ${missingLater.length === 1 ? "is" : "are"} taught on a review day but does not come back on a later day of the week (days ${review.map((d) => d.lesson.day).join(", ")}) outside vocab_match. Use every new word again on a later day.`,
+        message: `week ${Math.floor(week / 10)}: ${missingLater.join(", ")} ${missingLater.length === 1 ? "is" : "are"} taught on a review day but does not come back on a later day of the week (days ${review.map((d) => d.lesson.day).join(", ")}) outside vocab_match. Use every new word again on a later day.`,
       });
       continue;
     }
@@ -108,7 +110,7 @@ export function checkWeekRecycle(ctx: RuleContext, fromWeek = WEEK_RECYCLE_FROM_
     const last = review[review.length - 1];
     problems.push({
       rule: WEEK_RECYCLE_RULE, file: last.file, severity: "warning",
-      message: `week ${week}: ${missing.join(", ")} ${missing.length === 1 ? "is" : "are"} taught this week but does not appear on the review or challenge day (days ${review.map((d) => d.lesson.day).join(", ")}) outside vocab_match. Use every word of the week at least once there (a listening, reading or speaking item).`,
+      message: `week ${Math.floor(week / 10)}: ${missing.join(", ")} ${missing.length === 1 ? "is" : "are"} taught this week but does not appear on the review or challenge day (days ${review.map((d) => d.lesson.day).join(", ")}) outside vocab_match. Use every word of the week at least once there (a listening, reading or speaking item).`,
     });
   }
   return problems;
