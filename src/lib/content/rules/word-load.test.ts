@@ -104,6 +104,43 @@ describe("week-recycle (WARNING from week 6): every word taught on the teaching 
   });
 });
 
+describe("week-recycle for a closing week of review and challenge days only (days 148-150)", () => {
+  const closing = (d150: string) => [
+    lesson(148, ["v-cat"], [say(148, "A cat."), match(148, ["v-cat"])], "review"),
+    lesson(149, ["v-dog"], [say(149, "A cat and a dog."), match(149, ["v-dog"])], "review"),
+    lesson(150, ["v-pen"], [say(150, d150), match(150, ["v-pen"])], "challenge"),
+  ];
+  it("a word taught on a review day must come back on a LATER day of the week", () => {
+    expect(checkWeekRecycle(ctx(closing("A pen and a dog and a cat.")))).toEqual([]);
+    const out = checkWeekRecycle(ctx(closing("A pen.")));
+    expect(out).toHaveLength(1);
+    expect(out[0].message).toContain('"dog" (day 149)');
+    expect(out[0].message).not.toContain('"pen"'); // the words of the last day have no later day: word-exposure covers them
+    expect(out[0].message).not.toContain('"cat"'); // cat comes back on day 149
+  });
+  it("days 151-154 belong to the next phase: their words need not come back on days 148-150, and the closing days are their own group", () => {
+    const ls = [...closing("A pen and a dog and a cat."), lesson(152, ["v-cat"], [say(152, "A cat."), match(152, ["v-cat"])]), lesson(154, [], [say(154, "Hi.")], "review")];
+    const out = checkWeekRecycle(ctx(ls, words("cat", "dog", "pen")));
+    expect(out).toHaveLength(1); // only the phase-3 group (152 teaches "cat", 154 does not use it)
+    expect(out[0].message).toContain('"cat" (day 152)');
+    expect(out[0].message).not.toContain("day 148");
+    expect(out[0].message).toContain("days 154");
+  });
+  it("week 9 (days 57-63): day 60 is a lesson in the middle of the week, so the words of days 57-61 must come back on days 62-63", () => {
+    const ls = [
+      lesson(57, [], [say(57, "Hi.")]), lesson(58, ["v-cat"], [say(58, "A cat."), match(58, ["v-cat"])]), lesson(59, [], [say(59, "Hi.")]), lesson(60, [], [say(60, "Hi.")]), lesson(61, [], [say(61, "Hi.")]),
+      lesson(62, [], [say(62, "A dog.")], "review"), lesson(63, [], [say(63, "A pen.")], "challenge"),
+    ];
+    const out = checkWeekRecycle(ctx(ls, words("cat", "dog", "pen")), 6);
+    expect(out).toHaveLength(1);
+    expect(out[0].message).toContain('"cat" (day 58)');
+    expect(out[0].message).toContain("week 9");
+  });
+  it("a week with no new words stays quiet", () => {
+    expect(checkWeekRecycle(ctx([lesson(148, [], [say(148, "Hi.")], "review"), lesson(150, [], [say(150, "Hi.")], "challenge")]))).toEqual([]);
+  });
+});
+
 describe("vocab-match-covers-new-words (ERROR from day 36)", () => {
   it("passes when the vocab_match exercises of the day together cover every new word, in at most 8 pairs each", () => {
     const l = lesson(36, ["v-cat", "v-dog", "v-pen"], [match(36, ["v-cat", "v-dog"]), match(36, ["v-pen", "v-cat"], 2)]);

@@ -1,0 +1,239 @@
+{
+  "day": 150,
+  "phase": 2,
+  "week": 22,
+  "type": "challenge",
+  "cefr": "A1",
+  "title": {
+    "en": "Phase 2 challenge: 30 seconds of English",
+    "th": "ภารกิจปิดเฟส 2: พูดอังกฤษ 30 วินาที"
+  },
+  "objectives": [
+    {
+      "en": "Understand a short talk about a goal",
+      "th": "เข้าใจบทสนทนาสั้น ๆ เรื่องเป้าหมายได้"
+    },
+    {
+      "en": "Speak English about yourself for thirty seconds",
+      "th": "พูดภาษาอังกฤษเรื่องตัวเองได้ 30 วินาที"
+    },
+    {
+      "en": "Write six sentences about your goal for the next phase",
+      "th": "เขียน 6 ประโยคเรื่องเป้าหมายของคุณในเฟสถัดไปได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-goal",
+    "v-proud"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d150-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม to ออกเสียงเบา (/tə/)"
+          },
+          "text": "My goal is to speak English.",
+          "ipa": "/maɪ ɡoʊl ɪz tə spiːk ˈɪŋɡlɪʃ/"
+        },
+        {
+          "id": "d150-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม of ออกเสียงเบา (/əv/)"
+          },
+          "text": "I am proud of you.",
+          "ipa": "/aɪ æm praʊd əv ju/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen to the goal",
+        "th": "ฟังเป้าหมาย"
+      },
+      "exercises": [
+        {
+          "id": "d150-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าเป้าหมายของลีโอคืออะไร"
+          },
+          "audioText": "Rose: Leo, your goal today is easy. You will speak English. You have thirty seconds. Leo: Can I do it? Rose: Yes, you can. Leo: Finally I am ready! Rose: Great, Leo! I am proud of you.",
+          "question": {
+            "en": "What is Leo's goal?",
+            "th": "เป้าหมายของลีโอคืออะไร"
+          },
+          "choices": [
+            "To speak English",
+            "To cook dinner",
+            "To play football"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d150-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-goal"
+            },
+            {
+              "vocabId": "v-proud"
+            }
+          ]
+        },
+        {
+          "id": "d150-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่า goal หมายความว่าอะไร"
+          },
+          "audioText": "Ann: What does goal mean? Leo: It means what you want to do. Ann: I have a goal too. I want to speak English.",
+          "question": {
+            "en": "What does goal mean?",
+            "th": "goal หมายความว่าอะไร"
+          },
+          "choices": [
+            "What you want to do",
+            "A big house",
+            "A bus"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d150-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "My goal is easy. I am proud of Leo."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Shadow and speak for thirty seconds",
+        "th": "พูดตามและพูดให้ครบ 30 วินาที"
+      },
+      "exercises": [
+        {
+          "id": "d150-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "My goal is easy.",
+            "My goal is to speak English.",
+            "I am proud.",
+            "Suddenly the bus came.",
+            "Finally we arrived.",
+            "Afterwards we ate lunch.",
+            "What does goal mean?",
+            "I want to speak English.",
+            "You can do it."
+          ]
+        },
+        {
+          "id": "d150-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "พูดภาษาอังกฤษ 30 วินาที เล่าชื่อ ครอบครัว และวันของคุณ ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Say your name, your family and your day. You have thirty seconds.",
+          "sampleAnswer": "My name is Leo. I live in Bangkok. My mother is a teacher and my father is a doctor. My goal is to speak English.",
+          "keywords": [
+            "my"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's goal",
+        "th": "อ่าน: เป้าหมายของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d150-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Today Leo has a goal. He wants to speak English. He has thirty seconds. Rose helps him. Leo is shy. Then he speaks. Finally he stops and he is happy. Rose says: \"Great, Leo! I am proud of you.\" Afterwards Dan buys pizza.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is Leo's goal?",
+                "th": "เป้าหมายของลีโอคืออะไร"
+              },
+              "choices": [
+                "To speak English",
+                "To write a diary",
+                "To cook dinner"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who says I am proud of you?",
+                "th": "ใครพูดว่า I am proud of you"
+              },
+              "choices": [
+                "Rose",
+                "Dan",
+                "Ann"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Dan buy afterwards?",
+                "th": "แดนซื้ออะไรหลังจากนั้น"
+              },
+              "choices": [
+                "Pizza",
+                "Soup",
+                "Rice"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write your goal",
+        "th": "เขียนเป้าหมายของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d150-write-01",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 6 ประโยค บอกเป้าหมายภาษาอังกฤษของคุณในเฟสถัดไป (My goal is to ...) สิ่งที่คุณต้องทำ (I have to ...) และสิ่งที่คุณภูมิใจ (I am proud ...) ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write six sentences. What is your goal for the next phase? What do you have to do? What are you proud of?",
+          "minWords": 30
+        }
+      ]
+    }
+  ]
+}

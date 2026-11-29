@@ -1,0 +1,402 @@
+{
+  "day": 141,
+  "phase": 2,
+  "week": 21,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Where is it? next to, in front of, across",
+    "th": "อยู่ที่ไหน: next to, in front of, across"
+  },
+  "objectives": [
+    {
+      "en": "Say where things are in the town: next to, in front of, across the street from, over, opposite",
+      "th": "บอกที่ตั้งของสิ่งต่าง ๆ ในเมืองได้: next to, in front of, across the street from, over, opposite"
+    },
+    {
+      "en": "Read a town map: The bank is between the hospital and the shop",
+      "th": "อ่านแผนที่เมืองได้: The bank is between the hospital and the shop"
+    },
+    {
+      "en": "Say the long /iː/ in street and between and the short /ɪ/ in middle",
+      "th": "ออกเสียง /iː/ ยาวใน street และ between และ /ɪ/ สั้นใน middle ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-front",
+    "v-across",
+    "v-over",
+    "v-side",
+    "v-middle",
+    "v-pavement",
+    "v-roundabout",
+    "v-junction"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sounds /iː/ and /ɪ/",
+        "th": "เสียง /iː/ และ /ɪ/"
+      },
+      "exercises": [
+        {
+          "id": "d141-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ee",
+          "ipa": "/iː/",
+          "tipTh": "street, between, three และ tree มีเสียง /iː/ ยาว (ปากยิ้มกว้าง ลิ้นยกสูง) ต่างจาก /ɪ/ สั้นใน middle, in และ big ที่ปากผ่อนคลายกว่า คนไทยมักออก street เป็นเสียงสั้น",
+          "examples": [
+            "street",
+            "between",
+            "three",
+            "tree"
+          ]
+        },
+        {
+          "id": "d141-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม street มีเสียง /iː/ ยาว"
+          },
+          "text": "The cafe is across the street.",
+          "ipa": "/ðə kæˈfeɪ ɪz əˈkrɔːs ðə striːt/",
+          "phonemes": [
+            "ee"
+          ]
+        },
+        {
+          "id": "d141-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม in และ middle มีเสียง /ɪ/ สั้น"
+          },
+          "text": "The bank is in the middle.",
+          "ipa": "/ðə bæŋk ɪz ɪn ðə ˈmɪdl/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the town map",
+        "th": "ฟัง: แผนที่เมือง"
+      },
+      "exercises": [
+        {
+          "id": "d141-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "next to / in front of / across: อยู่ตรงไหน",
+          "bodyTh": "บอกที่ตั้ง: next to = ติดกับ, in front of = ข้างหน้า, across (the street) from = ฝั่งตรงข้ามถนน, over = เหนือ ทบทวน near, behind, between, opposite\nThe bank is next to the shop. The cafe is across the street from the bank.\nผิดบ่อย: The cafe is in front the bank ✗ → The cafe is in front of the bank ✓ และ The cafe is opposite of the bank ✗ → The cafe is opposite the bank ✓",
+          "examples": [
+            {
+              "en": "The bank is next to the shop.",
+              "th": "ธนาคารอยู่ติดกับร้านค้า"
+            },
+            {
+              "en": "The taxi is in front of the hotel.",
+              "th": "แท็กซี่อยู่หน้าโรงแรม"
+            },
+            {
+              "en": "The cafe is across the street from the bank.",
+              "th": "คาเฟ่อยู่ฝั่งตรงข้ามถนนจากธนาคาร"
+            },
+            {
+              "en": "The bridge is over the river.",
+              "th": "สะพานอยู่เหนือแม่น้ำ"
+            }
+          ],
+          "structures": [
+            "prepositions-place"
+          ],
+          "table": [
+            [
+              "คำ",
+              "ความหมาย",
+              "ตัวอย่าง"
+            ],
+            [
+              "next to",
+              "ติดกับ",
+              "The bank is next to the shop"
+            ],
+            [
+              "in front of",
+              "ข้างหน้า",
+              "A taxi is in front of the hotel"
+            ],
+            [
+              "across from",
+              "ฝั่งตรงข้าม",
+              "The cafe is across the street from the bank"
+            ],
+            [
+              "over",
+              "เหนือ",
+              "The bridge is over the river"
+            ],
+            [
+              "opposite",
+              "ตรงข้าม (ไม่มี of)",
+              "The cafe is opposite the bank"
+            ]
+          ]
+        },
+        {
+          "id": "d141-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าอะไรอยู่ฝั่งตรงข้ามธนาคาร"
+          },
+          "audioText": "Rose: Look at the map, Leo. Walk on the pavement and turn right at the junction. The bank is between the hospital and the shop. It is next to the hospital and next to the shop. The cafe is across the street from the bank. Leo: And the dentist? Rose: The dentist is near the bank.",
+          "question": {
+            "en": "What is across the street from the bank?",
+            "th": "อะไรอยู่ฝั่งตรงข้ามธนาคาร"
+          },
+          "choices": [
+            "The cafe",
+            "The hospital",
+            "The shop"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d141-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-front"
+            },
+            {
+              "vocabId": "v-across"
+            },
+            {
+              "vocabId": "v-over"
+            },
+            {
+              "vocabId": "v-side"
+            },
+            {
+              "vocabId": "v-middle"
+            },
+            {
+              "vocabId": "v-pavement"
+            },
+            {
+              "vocabId": "v-roundabout"
+            },
+            {
+              "vocabId": "v-junction"
+            }
+          ]
+        },
+        {
+          "id": "d141-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าอะไรอยู่หน้าโรงแรม"
+          },
+          "audioText": "Dan: Where is the hotel? Rose: The hotel is across the street from the station, on the other side of the street. A taxi is in front of the hotel. Dan: Is the station near the hospital? Rose: Yes, it is. There is a roundabout near the station. The market is in the middle of the town. Dan: Where is the map of the town? Rose: It is over the sofa.",
+          "question": {
+            "en": "What is in front of the hotel?",
+            "th": "อะไรอยู่หน้าโรงแรม"
+          },
+          "choices": [
+            "A taxi",
+            "A bus",
+            "A car"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d141-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The cafe is across the street from the bank. The map is over the sofa. The taxi is in front of the hotel."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: where is it?",
+        "th": "พูด: อยู่ที่ไหน"
+      },
+      "exercises": [
+        {
+          "id": "d141-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The bank is next to the shop.",
+            "The cafe is across the street from the bank.",
+            "The taxi is in front of the hotel.",
+            "The hotel is opposite the station.",
+            "The market is in the middle of the town.",
+            "Walk on the pavement.",
+            "Turn left at the roundabout.",
+            "Turn right at the junction.",
+            "The hotel is on the other side of the street.",
+            "The map is over the sofa."
+          ]
+        },
+        {
+          "id": "d141-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่ามีอะไรอยู่ติดกับธนาคาร พูดว่า The ... is next to the bank."
+          },
+          "prompt": "What is next to the bank?",
+          "sampleAnswer": "The shop is next to the bank.",
+          "keywords": [
+            "next"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a map of the town",
+        "th": "อ่าน: แผนที่ของเมือง"
+      },
+      "exercises": [
+        {
+          "id": "d141-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "This is a map of the town. The hospital is north of the bank. The bank is between the hospital and the shop. The bank is next to the hospital and next to the shop. The cafe is across the street from the bank. The hotel is across the street from the station. A taxi is in front of the hotel. There is a roundabout near the station. The market is in the middle of the town. Leo walks on the pavement on one side of the street and turns right at the junction.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is next to the bank?",
+                "th": "อะไรอยู่ติดกับธนาคาร"
+              },
+              "choices": [
+                "The hospital and the shop",
+                "The cafe",
+                "The station"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is across the street from the hotel?",
+                "th": "อะไรอยู่ฝั่งตรงข้ามถนนจากโรงแรม"
+              },
+              "choices": [
+                "The station",
+                "The bank",
+                "The market"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where is the taxi?",
+                "th": "แท็กซี่อยู่ที่ไหน"
+              },
+              "choices": [
+                "In front of the hotel",
+                "In the middle of the town",
+                "On the pavement"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: where is it?",
+        "th": "เขียน: อยู่ที่ไหน"
+      },
+      "exercises": [
+        {
+          "id": "d141-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "The",
+            "bank",
+            "next",
+            "to",
+            "the",
+            "shop"
+          ],
+          "answer": "The bank is next to the shop",
+          "statementOnly": true
+        },
+        {
+          "id": "d141-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย to หรือ across (ติดกับ; ฝั่งตรงข้าม)"
+          },
+          "text": "The bank is next ___ the shop. The cafe is ___ the street from the bank.",
+          "answer": [
+            "to",
+            "across"
+          ]
+        },
+        {
+          "id": "d141-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ธนาคารอยู่ติดกับร้านค้า",
+          "accept": [
+            "The bank is next to the shop"
+          ]
+        },
+        {
+          "id": "d141-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แท็กซี่อยู่หน้าโรงแรม",
+          "accept": [
+            "The taxi is in front of the hotel",
+            "A taxi is in front of the hotel"
+          ]
+        },
+        {
+          "id": "d141-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คาเฟ่อยู่ฝั่งตรงข้ามถนนจากธนาคาร",
+          "accept": [
+            "The cafe is across the street from the bank",
+            "The cafe is opposite the bank",
+            "The cafe is across from the bank"
+          ]
+        }
+      ]
+    }
+  ]
+}

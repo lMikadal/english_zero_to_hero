@@ -1,0 +1,404 @@
+{
+  "day": 142,
+  "phase": 2,
+  "week": 21,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Asking the way: go straight, go along, go through",
+    "th": "ถามทาง: go straight, go along, go through"
+  },
+  "objectives": [
+    {
+      "en": "Ask the way: Excuse me, which way is the station? I am lost",
+      "th": "ถามทางได้: Excuse me, which way is the station? I am lost"
+    },
+    {
+      "en": "Give directions: Go straight. Go along the street. Go through the market. Turn left at the junction",
+      "th": "บอกทางได้: Go straight. Go along the street. Go through the market. Turn left at the junction"
+    },
+    {
+      "en": "Say /w/ in way, west and which, and tell it from /v/",
+      "th": "ออกเสียง /w/ ใน way, west และ which และแยกจาก /v/ ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-along",
+    "v-through",
+    "v-into",
+    "v-down",
+    "v-straight",
+    "v-ahead",
+    "v-direction",
+    "v-lost",
+    "v-way"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /w/ in way",
+        "th": "เสียง /w/ ใน way"
+      },
+      "exercises": [
+        {
+          "id": "d142-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "w",
+          "ipa": "/w/",
+          "tipTh": "way, west, which และ where ขึ้นต้นด้วย /w/ ปากห่อกลมแล้วปล่อยลม ฟันไม่แตะริมฝีปาก ต่างจาก /v/ ใน very และ five ที่ฟันบนแตะริมฝีปากล่าง",
+          "examples": [
+            "way",
+            "west",
+            "which",
+            "where"
+          ]
+        },
+        {
+          "id": "d142-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม which และ way ขึ้นต้นด้วย /w/"
+          },
+          "text": "Which way is the station?",
+          "ipa": "/wɪtʃ weɪ ɪz ðə ˈsteɪʃn/",
+          "phonemes": [
+            "w"
+          ]
+        },
+        {
+          "id": "d142-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม west (/w/) และ very (/v/) ให้ต่างกัน"
+          },
+          "text": "Go west, not very far.",
+          "ipa": "/ɡoʊ west nɑːt ˈveri fɑːr/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: which way?",
+        "th": "ฟัง: ไปทางไหน"
+      },
+      "exercises": [
+        {
+          "id": "d142-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ถามทางและบอกทาง",
+          "bodyTh": "ถามทาง: Excuse me, which way is the station? I am lost. บอกทางใช้ประโยคคำสั่ง (กริยาเดิม ไม่ใส่ you): Go straight. Go along the street. Go through the park. Go down this road. Go into the bank. Turn left at the junction. The bank is straight ahead.\nผิดบ่อย: You turns left ✗ → Turn left ✓ และ Go along to the street ✗ → Go along the street ✓",
+          "examples": [
+            {
+              "en": "Excuse me, which way is the library?",
+              "th": "ขอโทษครับ ห้องสมุดไปทางไหน"
+            },
+            {
+              "en": "Go straight along this road.",
+              "th": "ตรงไปตามถนนสายนี้"
+            },
+            {
+              "en": "Go through the market.",
+              "th": "ผ่านตลาดไป"
+            },
+            {
+              "en": "Turn left at the junction.",
+              "th": "เลี้ยวซ้ายที่ทางแยก"
+            }
+          ],
+          "structures": [
+            "directions"
+          ],
+          "table": [
+            [
+              "บอกทาง",
+              "ใช้",
+              "ตัวอย่าง"
+            ],
+            [
+              "ตรงไป",
+              "straight",
+              "Go straight"
+            ],
+            [
+              "ไปตาม",
+              "along",
+              "Go along the street"
+            ],
+            [
+              "ผ่าน",
+              "through",
+              "Go through the market"
+            ],
+            [
+              "เข้า / ลง",
+              "into / down",
+              "Go into the bank. Go down this road"
+            ],
+            [
+              "เลี้ยว",
+              "turn left / right at",
+              "Turn left at the junction"
+            ]
+          ]
+        },
+        {
+          "id": "d142-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าห้องสมุดอยู่ที่ไหน"
+          },
+          "audioText": "Leo: Excuse me, I am lost. Which way is the library? Woman: Go down this road. Go through the market. The library is straight ahead, near the museum. Go into the library. Leo: Which direction is the airport? Woman: It is in the west. Leo: Thank you.",
+          "question": {
+            "en": "Where is the library?",
+            "th": "ห้องสมุดอยู่ที่ไหน"
+          },
+          "choices": [
+            "Ahead, near the museum",
+            "Near the airport",
+            "Next to the bank"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d142-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-along"
+            },
+            {
+              "vocabId": "v-through"
+            },
+            {
+              "vocabId": "v-into"
+            },
+            {
+              "vocabId": "v-down"
+            },
+            {
+              "vocabId": "v-straight"
+            }
+          ]
+        },
+        {
+          "id": "d142-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าพิพิธภัณฑ์อยู่ที่ไหน"
+          },
+          "audioText": "Nan: Excuse me, which way is the museum? Man: Go straight and turn right at the junction. Go past the library. The museum is behind the library. Nan: Which direction is the airport? Man: It is in the west.",
+          "question": {
+            "en": "Where is the museum?",
+            "th": "พิพิธภัณฑ์อยู่ที่ไหน"
+          },
+          "choices": [
+            "Behind the library",
+            "Next to the bank",
+            "Near the airport"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d142-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-ahead"
+            },
+            {
+              "vocabId": "v-direction"
+            },
+            {
+              "vocabId": "v-lost"
+            },
+            {
+              "vocabId": "v-way"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: directions",
+        "th": "พูด: บอกทาง"
+      },
+      "exercises": [
+        {
+          "id": "d142-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Excuse me, which way is the station?",
+            "I am lost.",
+            "Go straight.",
+            "Go along the street.",
+            "Go through the market.",
+            "Go down this road.",
+            "Go into the bank.",
+            "Turn left at the junction.",
+            "The bank is straight ahead.",
+            "Which direction is the airport?"
+          ]
+        },
+        {
+          "id": "d142-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกทางไปธนาคาร พูดสองประโยค"
+          },
+          "prompt": "Say the way to the bank.",
+          "sampleAnswer": "Go straight. Turn left at the roundabout.",
+          "keywords": [
+            "straight"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo is lost",
+        "th": "อ่าน: ลีโอหลงทาง"
+      },
+      "exercises": [
+        {
+          "id": "d142-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo is lost in the town. He asks a woman the way to the library: \"Excuse me, which way is the library?\" She says: \"Go straight along this road. Go through the market. The library is ahead, near the museum.\" Leo goes down the road, through the market and into the library.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is Leo's problem?",
+                "th": "ปัญหาของลีโอคืออะไร"
+              },
+              "choices": [
+                "He is lost",
+                "He is busy",
+                "He is tired"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo go through?",
+                "th": "ลีโอผ่านอะไร"
+              },
+              "choices": [
+                "The market",
+                "The bank",
+                "The station"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where is the library?",
+                "th": "ห้องสมุดอยู่ที่ไหน"
+              },
+              "choices": [
+                "Near the museum",
+                "Near the airport",
+                "Next to the hospital"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: directions",
+        "th": "เขียน: บอกทาง"
+      },
+      "exercises": [
+        {
+          "id": "d142-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Go",
+            "straight",
+            "along",
+            "the",
+            "street"
+          ],
+          "answer": "Go straight along the street"
+        },
+        {
+          "id": "d142-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย along หรือ through (ไปตาม; ผ่าน)"
+          },
+          "text": "Go ___ the street. Go ___ the market.",
+          "answer": [
+            "along",
+            "through"
+          ]
+        },
+        {
+          "id": "d142-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตรงไป",
+          "accept": [
+            "Go straight",
+            "Go straight ahead",
+            "Go straight on"
+          ]
+        },
+        {
+          "id": "d142-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผ่านตลาดไป",
+          "accept": [
+            "Go through the market"
+          ]
+        },
+        {
+          "id": "d142-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ขอโทษครับ สถานีไปทางไหน",
+          "accept": [
+            "Excuse me, which way is the station",
+            "Excuse me, which way is the station?"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "day": 148,
+  "phase": 2,
+  "week": 22,
+  "type": "review",
+  "cefr": "A1",
+  "title": {
+    "en": "Phase 2 review: past, now and future",
+    "th": "ทบทวนเฟส 2: อดีต ปัจจุบัน อนาคต"
+  },
+  "objectives": [
+    {
+      "en": "Tell a short story in the past, the present and the future",
+      "th": "เล่าเรื่องสั้นด้วยอดีต ปัจจุบัน และอนาคตได้"
+    },
+    {
+      "en": "Link a story with suddenly, finally and afterwards",
+      "th": "เชื่อมเรื่องเล่าด้วย suddenly, finally และ afterwards ได้"
+    },
+    {
+      "en": "Use going to, will, want to and had to / will have to clearly",
+      "th": "ใช้ going to, will, want to และ had to / will have to ให้ชัดได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-suddenly",
+    "v-finally",
+    "v-afterwards"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d148-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม started ลงท้ายด้วย /ɪd/ และ to ออกเสียงเบา"
+          },
+          "text": "Suddenly it started to rain.",
+          "ipa": "/ˈsʌdənli ɪt ˈstɑːrtɪd tə reɪn/"
+        },
+        {
+          "id": "d148-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม going to ต่อกัน และ to ออกเสียงเบา"
+          },
+          "text": "Are you going to play football?",
+          "ipa": "/ɑːr ju ˈɡoʊɪŋ tə pleɪ ˈfʊtbɔːl/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: past, now, future",
+        "th": "ฟัง: อดีต ปัจจุบัน อนาคต"
+      },
+      "exercises": [
+        {
+          "id": "d148-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอาทิตย์ที่แล้วลีโอกินอะไรหลังแข่ง"
+          },
+          "audioText": "Last Saturday Leo played football in the club. Suddenly it started to rain. Finally the match stopped. Afterwards Leo and his friends ate pizza.",
+          "question": {
+            "en": "What did Leo eat afterwards?",
+            "th": "ลีโอกินอะไรหลังจากนั้น"
+          },
+          "choices": [
+            "Pizza",
+            "Rice",
+            "Soup"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d148-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-suddenly"
+            },
+            {
+              "vocabId": "v-finally"
+            },
+            {
+              "vocabId": "v-afterwards"
+            }
+          ]
+        },
+        {
+          "id": "d148-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอจะต้องใส่อะไรพรุ่งนี้"
+          },
+          "audioText": "Today Leo is doing his homework. Rose: Are you going to play football tomorrow, Leo? Leo: Yes, I am. I want to play in the club. Rose: It will probably rain. You will have to wear your coat. Leo: Yes, I will.",
+          "question": {
+            "en": "What will Leo have to wear?",
+            "th": "พรุ่งนี้ลีโอจะต้องใส่อะไร"
+          },
+          "choices": [
+            "His coat",
+            "His helmet",
+            "His uniform"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d148-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครทำอาหารเย็น"
+          },
+          "audioText": "Yesterday Dan was at the hospital. Did Dan cook dinner? No, he did not. He never cooks. Rose cooked dinner and Leo helped her. Was the soup good? Yes, it was.",
+          "question": {
+            "en": "Who cooked dinner?",
+            "th": "ใครทำอาหารเย็น"
+          },
+          "choices": [
+            "Rose",
+            "Dan",
+            "Leo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d148-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Suddenly it started to rain. Finally we went home. Afterwards we ate soup."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d148-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Suddenly it started to rain.",
+            "Finally the match stopped.",
+            "Afterwards we ate pizza.",
+            "Yesterday I was at home.",
+            "Did you cook dinner? No, I did not.",
+            "Are you going to play tomorrow?",
+            "I want to play in the club.",
+            "It will rain. I will have to wear my coat.",
+            "I had to wait yesterday."
+          ]
+        },
+        {
+          "id": "d148-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าสิ่งที่คุณทำเมื่อวาน 2 ประโยค ใช้ Finally หรือ Afterwards ได้"
+          },
+          "prompt": "What did you do yesterday?",
+          "sampleAnswer": "Yesterday I went to the market. Finally I bought a bag.",
+          "keywords": [
+            "yesterday"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d148-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Yesterday Leo played football in the club. Suddenly it started to rain and the match stopped. Afterwards Leo ate pizza. Today Leo is at home and he is doing his homework. Tomorrow he is going to play football again. It will rain. He will have to wear his coat.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Leo eat?",
+                "th": "ลีโอกินอะไร"
+              },
+              "choices": [
+                "Pizza",
+                "Rice",
+                "Noodles"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Leo doing today?",
+                "th": "วันนี้ลีโอกำลังทำอะไร"
+              },
+              "choices": [
+                "His homework",
+                "Football",
+                "Shopping"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Leo going to do tomorrow?",
+                "th": "พรุ่งนี้ลีโอจะทำอะไร"
+              },
+              "choices": [
+                "Play football",
+                "Go to the market",
+                "Visit Mali"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d148-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "it",
+            "Suddenly",
+            "started",
+            "to",
+            "rain"
+          ],
+          "answer": "Suddenly it started to rain",
+          "statementOnly": true
+        },
+        {
+          "id": "d148-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ในที่สุด; หลังจากนั้น)"
+          },
+          "text": "___ the match stopped. ___ we ate pizza.",
+          "answer": [
+            "Finally",
+            "Afterwards"
+          ]
+        },
+        {
+          "id": "d148-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานลีโอเล่นฟุตบอลที่สโมสร",
+          "accept": [
+            "Yesterday Leo played football in the club",
+            "Leo played football in the club yesterday",
+            "Yesterday Leo played football at the club",
+            "Leo played football at the club yesterday"
+          ]
+        },
+        {
+          "id": "d148-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พรุ่งนี้ฝนจะตก",
+          "accept": [
+            "It will rain tomorrow",
+            "It is going to rain tomorrow",
+            "Tomorrow it will rain",
+            "Tomorrow it is going to rain",
+            "It'll rain tomorrow",
+            "Tomorrow it'll rain",
+            "It's going to rain tomorrow",
+            "Tomorrow it's going to rain"
+          ]
+        },
+        {
+          "id": "d148-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พรุ่งนี้ฉันจะต้องรอ",
+          "accept": [
+            "Tomorrow I will have to wait",
+            "I will have to wait tomorrow",
+            "Tomorrow I'll have to wait",
+            "I'll have to wait tomorrow"
+          ]
+        }
+      ]
+    }
+  ]
+}

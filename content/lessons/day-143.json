@@ -1,0 +1,361 @@
+{
+  "day": 143,
+  "phase": 2,
+  "week": 21,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "At the hotel: reception, booking, available",
+    "th": "ที่โรงแรม: reception, booking, available"
+  },
+  "objectives": [
+    {
+      "en": "Talk to a hotel receptionist: I have a booking. Is a double room available?",
+      "th": "คุยกับพนักงานต้อนรับโรงแรมได้: I have a booking. Is a double room available?"
+    },
+    {
+      "en": "Name hotel things: lobby, reception, fan, wifi, shampoo, soap",
+      "th": "เรียกชื่อของในโรงแรมได้: lobby, reception, fan, wifi, shampoo, soap"
+    },
+    {
+      "en": "Say the sound /v/ in available, very and visa",
+      "th": "ออกเสียง /v/ ใน available, very และ visa ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-reception",
+    "v-lobby",
+    "v-receptionist",
+    "v-guest",
+    "v-booking",
+    "v-double",
+    "v-available",
+    "v-fan",
+    "v-wifi",
+    "v-shampoo",
+    "v-soap"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /v/ in available",
+        "th": "เสียง /v/ ใน available"
+      },
+      "exercises": [
+        {
+          "id": "d143-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "v",
+          "ipa": "/v/",
+          "tipTh": "available, very, visa และ five มีเสียง /v/ ฟันบนแตะริมฝีปากล่างเบา ๆ แล้วสั่นคอ ไม่ใช่ /w/ ที่ปากห่อกลม และไม่ใช่ 'แวว' ที่ใส่เสียงสระเพิ่ม",
+          "examples": [
+            "available",
+            "very",
+            "visa",
+            "five"
+          ]
+        },
+        {
+          "id": "d143-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม available มีเสียง /v/ ตรงกลางคำ"
+          },
+          "text": "Is a double room available?",
+          "ipa": "/ɪz ə ˈdʌbl ruːm əˈveɪləbl/",
+          "phonemes": [
+            "v"
+          ]
+        },
+        {
+          "id": "d143-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม visa และ very ขึ้นต้นด้วย /v/"
+          },
+          "text": "The visa is very important.",
+          "ipa": "/ðə ˈviːzə ɪz ˈveri ɪmˈpɔːrtnt/",
+          "phonemes": [
+            "v"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: at the hotel",
+        "th": "ฟัง: ที่โรงแรม"
+      },
+      "exercises": [
+        {
+          "id": "d143-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าแนนต้องการห้องแบบไหน"
+          },
+          "audioText": "Nan: Good evening. I have a booking. Receptionist: Is it a single room or a double room? Nan: A single room, please. Receptionist: It is available. The reception is in the lobby and the lift is next to the reception. Your room is upstairs.",
+          "question": {
+            "en": "What room does Nan want?",
+            "th": "แนนต้องการห้องแบบไหน"
+          },
+          "choices": [
+            "A single room",
+            "A double room",
+            "A big room"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d143-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-reception"
+            },
+            {
+              "vocabId": "v-lobby"
+            },
+            {
+              "vocabId": "v-receptionist"
+            },
+            {
+              "vocabId": "v-guest"
+            },
+            {
+              "vocabId": "v-booking"
+            },
+            {
+              "vocabId": "v-double"
+            }
+          ]
+        },
+        {
+          "id": "d143-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าอาหารเช้าอยู่ที่ไหน"
+          },
+          "audioText": "Guest: Is the wifi free? Receptionist: Yes, it is. Guest: Where is the breakfast? Receptionist: It is in the lobby. There is a fan in your room. There is shampoo and soap in the bathroom.",
+          "question": {
+            "en": "Where is the breakfast?",
+            "th": "อาหารเช้าอยู่ที่ไหน"
+          },
+          "choices": [
+            "In the lobby",
+            "In the room",
+            "In the bathroom"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d143-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-available"
+            },
+            {
+              "vocabId": "v-fan"
+            },
+            {
+              "vocabId": "v-wifi"
+            },
+            {
+              "vocabId": "v-shampoo"
+            },
+            {
+              "vocabId": "v-soap"
+            }
+          ]
+        },
+        {
+          "id": "d143-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I have a booking. Is a double room available?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at the hotel",
+        "th": "พูด: ที่โรงแรม"
+      },
+      "exercises": [
+        {
+          "id": "d143-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have a booking.",
+            "Is a double room available?",
+            "The reception is in the lobby.",
+            "The lift is next to the reception.",
+            "Is the wifi free?",
+            "There is a fan in the room.",
+            "There is shampoo and soap.",
+            "The receptionist is friendly.",
+            "The hotel has many guests."
+          ]
+        },
+        {
+          "id": "d143-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ถามพนักงานต้อนรับว่ามีห้องว่างไหม พูดว่า Is a ... room available?"
+          },
+          "prompt": "Ask: Is a room available?",
+          "sampleAnswer": "Is a double room available?",
+          "keywords": [
+            "available"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's hotel",
+        "th": "อ่าน: โรงแรมของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d143-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan has a booking at a small hotel in Chiang Mai. The receptionist is friendly. The reception is in the lobby and the lift is next to it. Nan's room is upstairs. There is a fan and wifi in the room. The bathroom has shampoo and soap. The hotel has many guests.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where is the reception?",
+                "th": "แผนกต้อนรับอยู่ที่ไหน"
+              },
+              "choices": [
+                "In the lobby",
+                "Upstairs",
+                "In the room"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is next to the reception?",
+                "th": "อะไรอยู่ติดกับแผนกต้อนรับ"
+              },
+              "choices": [
+                "The lift",
+                "The pool",
+                "The fan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is in the bathroom?",
+                "th": "ในห้องน้ำมีอะไร"
+              },
+              "choices": [
+                "Shampoo and soap",
+                "A fan",
+                "Wifi"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: at the hotel",
+        "th": "เขียน: ที่โรงแรม"
+      },
+      "exercises": [
+        {
+          "id": "d143-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "have",
+            "I",
+            "a",
+            "booking"
+          ],
+          "answer": "I have a booking",
+          "statementOnly": true
+        },
+        {
+          "id": "d143-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ว่าง; พนักงานต้อนรับ)"
+          },
+          "text": "Is a room ___? The ___ is friendly.",
+          "answer": [
+            "available",
+            "receptionist"
+          ]
+        },
+        {
+          "id": "d143-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันจองไว้แล้ว",
+          "accept": [
+            "I have a booking",
+            "I have a reservation"
+          ]
+        },
+        {
+          "id": "d143-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มีห้องเตียงใหญ่ว่างไหม",
+          "accept": [
+            "Is a double room available",
+            "Do you have a double room available"
+          ]
+        },
+        {
+          "id": "d143-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ในห้องมีพัดลมและไวไฟ",
+          "accept": [
+            "There is a fan and wifi in the room",
+            "In the room there is a fan and wifi",
+            "The room has a fan and wifi"
+          ]
+        }
+      ]
+    }
+  ]
+}

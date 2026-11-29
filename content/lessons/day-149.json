@@ -1,0 +1,368 @@
+{
+  "day": 149,
+  "phase": 2,
+  "week": 22,
+  "type": "review",
+  "cefr": "A1",
+  "title": {
+    "en": "Phase 2 review: helpers, questions and comparing",
+    "th": "ทบทวนเฟส 2: ตัวช่วย คำถาม และการเปรียบเทียบ"
+  },
+  "objectives": [
+    {
+      "en": "Use can, should, must, have to and would like in the right form",
+      "th": "ใช้ can, should, must, have to และ would like ให้ถูกรูปได้"
+    },
+    {
+      "en": "Ask questions with the helper before the subject and compare things: bigger, the biggest, more expensive",
+      "th": "ถามคำถามโดยวางตัวช่วยไว้หน้าประธานและเปรียบเทียบสิ่งของได้: bigger, the biggest, more expensive"
+    },
+    {
+      "en": "Say what there is, how much there is and where a place is",
+      "th": "บอกว่ามีอะไร มีมากแค่ไหน และสถานที่อยู่ตรงไหนได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-mean"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d149-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม should ไม่ออกเสียง l (/ʃʊd/)"
+          },
+          "text": "You should do your homework.",
+          "ipa": "/ju ʃʊd duː jɔːr ˈhoʊmwɜːrk/"
+        },
+        {
+          "id": "d149-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม What does ... เสียงตกท้ายประโยค"
+          },
+          "text": "What does tall mean?",
+          "ipa": "/wʌt dʌz tɔːl miːn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d149-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ตัวช่วยและคำถาม: ทบทวน",
+          "bodyTh": "ตัวช่วย + กริยาเดิม: can, should, must, will, would like to, have to I can swim. You should rest. We must stop.\nคำถาม: คำถาม + ตัวช่วย + ประธาน + กริยา Where do you live? What does it mean? ถามหาประธาน: Who lives in Bangkok?\nผิดบ่อย: She can goes ✗ → She can go ✓ และ Where you live? ✗ → Where do you live? ✓",
+          "examples": [
+            {
+              "en": "You should rest.",
+              "th": "คุณควรพักผ่อน"
+            },
+            {
+              "en": "You must finish your homework.",
+              "th": "คุณต้องทำการบ้านให้เสร็จ"
+            },
+            {
+              "en": "Where do you live?",
+              "th": "คุณอยู่ที่ไหน"
+            },
+            {
+              "en": "Would you like a starter?",
+              "th": "คุณอยากได้อาหารเรียกน้ำย่อยไหม"
+            }
+          ],
+          "structures": [
+            "should",
+            "must",
+            "would-like",
+            "question-words"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "แนะนำ",
+              "should + กริยา",
+              "You should rest"
+            ],
+            [
+              "กฎ ต้อง",
+              "must / have to + กริยา",
+              "You must stop"
+            ],
+            [
+              "สุภาพ",
+              "would like (to)",
+              "I would like some tea"
+            ],
+            [
+              "ถาม",
+              "QW + ตัวช่วย + ประธาน",
+              "Where do you live?"
+            ]
+          ]
+        },
+        {
+          "id": "d149-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลีโอต้องทำอะไรก่อนอาหารเย็น"
+          },
+          "audioText": "Rose: Leo, you should do your homework. You must finish it before dinner. You have to tidy your room too. Leo: Can I play football afterwards? Rose: Yes, you can. Leo: Can you help me, please? Rose: Yes, I will.",
+          "question": {
+            "en": "What must Leo do before dinner?",
+            "th": "ลีโอต้องทำอะไรก่อนอาหารเย็น"
+          },
+          "choices": [
+            "Finish his homework",
+            "Play football",
+            "Cook dinner"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d149-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-mean"
+            },
+            {
+              "vocabId": "v-tall"
+            }
+          ]
+        },
+        {
+          "id": "d149-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่ากระเป๋าใบไหนใหญ่กว่า"
+          },
+          "audioText": "Ann: Which bag is bigger, the red bag or the blue bag? Leo: The blue bag is bigger. It is the biggest bag in the class. Whose is the red bag? Ann: It is mine. It is more expensive than the blue bag. Leo: There is some water in my bag. There aren't any books. I don't have much money.",
+          "question": {
+            "en": "Which bag is bigger?",
+            "th": "กระเป๋าใบไหนใหญ่กว่า"
+          },
+          "choices": [
+            "The blue bag",
+            "The red bag"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d149-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าอะไรอยู่ติดกับธนาคาร"
+          },
+          "audioText": "Nan: Excuse me, which way is the bank? Man: Go straight along this road and turn left at the junction. The bank is next to the shop. The cafe is across the street from the bank. Nan: Thank you.",
+          "question": {
+            "en": "What is next to the bank?",
+            "th": "อะไรอยู่ติดกับธนาคาร"
+          },
+          "choices": [
+            "The shop",
+            "The cafe",
+            "The station"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d149-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "What does tall mean? There is some soup."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d149-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "You should do your homework.",
+            "You must finish it.",
+            "You have to tidy your room.",
+            "Can I play football?",
+            "Yes, you can.",
+            "Which bag is bigger?",
+            "There is some water.",
+            "What does tall mean?",
+            "Would you like a starter?"
+          ]
+        },
+        {
+          "id": "d149-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ขออนุญาตเล่นฟุตบอล พูดว่า Can I ...?"
+          },
+          "prompt": "Ask to play football.",
+          "sampleAnswer": "Can I play football?",
+          "keywords": [
+            "can"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d149-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo asks Rose: \"Can I play football today?\" Rose says: \"Yes, you can. You must finish your homework before dinner. Ask Dan.\" Dan says: \"Yes, you can. You have to be home at six o'clock.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What must Leo do before dinner?",
+                "th": "ลีโอต้องทำอะไรก่อนอาหารเย็น"
+              },
+              "choices": [
+                "Finish his homework",
+                "Ask Mali",
+                "Cook dinner"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who says Yes, you can?",
+                "th": "ใครพูดว่า Yes, you can"
+              },
+              "choices": [
+                "Rose and Dan",
+                "Mali",
+                "Ann"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When does Leo have to be home?",
+                "th": "ลีโอต้องกลับบ้านกี่โมง"
+              },
+              "choices": [
+                "At six o'clock",
+                "At nine o'clock",
+                "At ten o'clock"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d149-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Can",
+            "I",
+            "play",
+            "football"
+          ],
+          "answer": "Can I play football"
+        },
+        {
+          "id": "d149-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย should หรือ must (ควร; ต้อง)"
+          },
+          "text": "You ___ do your homework. You ___ finish it before dinner.",
+          "answer": [
+            "should",
+            "must"
+          ]
+        },
+        {
+          "id": "d149-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กระเป๋าใบนี้ใหญ่กว่าใบนั้น",
+          "accept": [
+            "This bag is bigger than that bag",
+            "This bag is bigger than that one"
+          ]
+        },
+        {
+          "id": "d149-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ในกระเป๋ามีน้ำอยู่บ้าง",
+          "accept": [
+            "There is some water in the bag",
+            "In the bag there is some water"
+          ]
+        },
+        {
+          "id": "d149-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คำว่า tall หมายความว่าอะไร",
+          "accept": [
+            "What does tall mean",
+            "What does the word tall mean"
+          ]
+        }
+      ]
+    }
+  ]
+}

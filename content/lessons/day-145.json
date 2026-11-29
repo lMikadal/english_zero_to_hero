@@ -1,0 +1,360 @@
+{
+  "day": 145,
+  "phase": 2,
+  "week": 21,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Animals and nature 2: hill, waterfall, buffalo",
+    "th": "สัตว์และธรรมชาติ 2: hill, waterfall, buffalo"
+  },
+  "objectives": [
+    {
+      "en": "Name nature and animals: hill, waterfall, cave, field, path, butterfly, duck, frog, turtle, buffalo, insect, coconut",
+      "th": "เรียกชื่อธรรมชาติและสัตว์ได้: hill, waterfall, cave, field, path, butterfly, duck, frog, turtle, buffalo, insect, coconut"
+    },
+    {
+      "en": "Say where things are in nature: The path goes through the field to the waterfall",
+      "th": "บอกว่าอะไรอยู่ที่ไหนในธรรมชาติได้: The path goes through the field to the waterfall"
+    },
+    {
+      "en": "Stress the first syllable of waterfall, butterfly, coconut and insect",
+      "th": "เน้นพยางค์แรกของ waterfall, butterfly, coconut และ insect ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-hill",
+    "v-waterfall",
+    "v-cave",
+    "v-field",
+    "v-path",
+    "v-butterfly",
+    "v-duck",
+    "v-frog",
+    "v-turtle",
+    "v-buffalo",
+    "v-insect",
+    "v-coconut"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in waterfall and butterfly",
+        "th": "การเน้นเสียงใน waterfall และ butterfly"
+      },
+      "exercises": [
+        {
+          "id": "d145-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "คำเหล่านี้เน้นพยางค์แรก: WAterfall, BUTterfly, COconut และ INsect พยางค์หลังเบาและสั้น (เช่น fall ใน waterfall ออกเบา) อย่าเน้น fall เหมือนคำแยก",
+          "examples": [
+            "waterfall",
+            "butterfly",
+            "coconut",
+            "insect"
+          ]
+        },
+        {
+          "id": "d145-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม waterfall เน้นพยางค์แรก (WAterfall)"
+          },
+          "text": "The waterfall is high.",
+          "ipa": "/ðə ˈwɔːtərfɔːl ɪz haɪ/"
+        },
+        {
+          "id": "d145-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม butterfly และ coconut เน้นพยางค์แรก"
+          },
+          "text": "A butterfly is on the coconut.",
+          "ipa": "/ə ˈbʌtərflaɪ ɪz ɑːn ðə ˈkoʊkənʌt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a walk in the country",
+        "th": "ฟัง: เดินเล่นนอกเมือง"
+      },
+      "exercises": [
+        {
+          "id": "d145-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าควายอยู่ที่ไหน"
+          },
+          "audioText": "Mali: Look, Leo. The path goes through the rice field. The buffalo is in the field and a butterfly is on the flower. The waterfall is on the hill. The cave is near the waterfall. It is dark.",
+          "question": {
+            "en": "Where is the buffalo?",
+            "th": "ควายอยู่ที่ไหน"
+          },
+          "choices": [
+            "In the field",
+            "On the hill",
+            "In the cave"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d145-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-hill"
+            },
+            {
+              "vocabId": "v-waterfall"
+            },
+            {
+              "vocabId": "v-cave"
+            },
+            {
+              "vocabId": "v-field"
+            },
+            {
+              "vocabId": "v-path"
+            },
+            {
+              "vocabId": "v-butterfly"
+            }
+          ]
+        },
+        {
+          "id": "d145-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรอยู่บนทะเลสาบ"
+          },
+          "audioText": "Leo: There is a duck on the lake and a frog near the water. Dan: There is a turtle near the water. An insect is on my coconut.",
+          "question": {
+            "en": "What is on the lake?",
+            "th": "อะไรอยู่บนทะเลสาบ"
+          },
+          "choices": [
+            "A duck",
+            "A frog",
+            "A turtle"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d145-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-duck"
+            },
+            {
+              "vocabId": "v-frog"
+            },
+            {
+              "vocabId": "v-turtle"
+            },
+            {
+              "vocabId": "v-buffalo"
+            },
+            {
+              "vocabId": "v-insect"
+            },
+            {
+              "vocabId": "v-coconut"
+            }
+          ]
+        },
+        {
+          "id": "d145-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The path goes through the field. A butterfly is on the flower."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: nature",
+        "th": "พูด: ธรรมชาติ"
+      },
+      "exercises": [
+        {
+          "id": "d145-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The waterfall is high.",
+            "The cave is dark.",
+            "The path goes through the field.",
+            "The buffalo is in the field.",
+            "The butterfly is on the flower.",
+            "The duck is on the lake.",
+            "The frog is in the water.",
+            "The turtle is slow.",
+            "An insect is on the wall."
+          ]
+        },
+        {
+          "id": "d145-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่มีใกล้บ้านคุณ พูดว่า There is a ... near my house."
+          },
+          "prompt": "What is near your house?",
+          "sampleAnswer": "There is a field near my house.",
+          "keywords": [
+            "there"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a walk with Mali",
+        "th": "อ่าน: เดินเล่นกับมาลี"
+      },
+      "exercises": [
+        {
+          "id": "d145-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo and Mali walk along a path through the rice field. A buffalo is in the field and a butterfly is on a flower. The path goes up the hill to a waterfall. There is a cave near the waterfall. After the walk Leo drinks coconut water. An insect is on the coconut.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where is the buffalo?",
+                "th": "ควายอยู่ที่ไหน"
+              },
+              "choices": [
+                "In the field",
+                "In the cave",
+                "On the hill"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is near the waterfall?",
+                "th": "อะไรอยู่ใกล้น้ำตก"
+              },
+              "choices": [
+                "A cave",
+                "A lake",
+                "A temple"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo drink?",
+                "th": "ลีโอดื่มอะไร"
+              },
+              "choices": [
+                "Coconut water",
+                "Tea",
+                "Juice"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: nature",
+        "th": "เขียน: ธรรมชาติ"
+      },
+      "exercises": [
+        {
+          "id": "d145-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "The",
+            "buffalo",
+            "in",
+            "the",
+            "field"
+          ],
+          "answer": "The buffalo is in the field",
+          "statementOnly": true
+        },
+        {
+          "id": "d145-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (กบ; เต่า)"
+          },
+          "text": "The ___ is in the water. The ___ is slow.",
+          "answer": [
+            "frog",
+            "turtle"
+          ]
+        },
+        {
+          "id": "d145-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เป็ดอยู่บนทะเลสาบ",
+          "accept": [
+            "The duck is on the lake",
+            "A duck is on the lake"
+          ]
+        },
+        {
+          "id": "d145-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ทางเดินผ่านทุ่งนา",
+          "accept": [
+            "The path goes through the rice field",
+            "The path goes through the field"
+          ]
+        },
+        {
+          "id": "d145-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "น้ำตกอยู่บนเนินเขา",
+          "accept": [
+            "The waterfall is on the hill",
+            "The waterfall is on a hill"
+          ]
+        }
+      ]
+    }
+  ]
+}
