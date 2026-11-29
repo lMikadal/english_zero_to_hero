@@ -26,6 +26,7 @@ docker_cmd="${DOCKER_CMD:-docker}"
 verify="${VERIFY:-full}"
 
 . "$here/auto-backup-state.sh"
+. "$here/backup-list.sh"
 sock="${DOCKER_SOCKET:-/var/run/docker.sock}"
 
 printf %s "$keep" | grep -Eq '^[1-9][0-9]*$' || { echo "ERROR: KEEP_AUTO (BACKUP_KEEP_AUTO) must be a whole number of at least 1 (no leading zero), got '$keep'" >&2; exit 1; }
@@ -105,19 +106,14 @@ done
 # The newest backup that COUNTS (names carry a UTC time stamp): at least 1 KB, not dated in the future (wrong clock), and either
 # an -auto file (verified when it was made) or one that pg_restore can list. Empty or junk files must not look like a backup.
 newest=""; newest_epoch=0
-for f in $(ls -1 "$dir" 2>/dev/null | grep -E "^ezh-$DB_NAME-[0-9]{8}-[0-9]{6}(-[a-z-]+)?\.dump\$" | sort -r); do
-  size=$(wc -c < "$dir/$f" 2>/dev/null | tr -d ' ' || echo 0)
-  [ "${size:-0}" -ge 1024 ] || continue
-  t=$(printf '%s' "$f" | sed -n "s/^ezh-$DB_NAME-\([0-9]\{8\}\)-\([0-9]\{2\}\)\([0-9]\{2\}\)\([0-9]\{2\}\).*/\1 \2:\3:\4/p")
-  e=$(date -u -d "$t" +%s 2>/dev/null) || continue
-  [ "$e" -le $((now + 300)) ] || continue
+for f in $(backup_candidates "$dir" "$DB_NAME"); do
   case "$f" in
     *-auto.dump) ;;
     *)
       # shellcheck disable=SC2086
       $COMPOSE_CMD exec -T postgres pg_restore -l < "$dir/$f" > /dev/null 2>&1 || continue ;;
   esac
-  newest="$f"; newest_epoch="$e"; break
+  newest="$f"; newest_epoch=$(backup_epoch "$f" "$DB_NAME"); break
 done
 if [ -n "$newest" ]; then
   age=$(((now - newest_epoch) / 3600))
