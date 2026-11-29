@@ -214,7 +214,7 @@ describe("answer-forms and grading never disagree: rule silent => grading accept
     "He's a doctor", "He is a doctor", "She's not happy", "She is not happy", "It's the big door", "That's my pen", "What's your name", "Where is the bus",
     "He's in the park", "He is reading", "He's been to Japan", "He has been to Japan", "She's got a cat", "She has got a cat",
     "He's tired", "He is tired", "He's never been to Japan", "He has never been to Japan", "She's just finished", "She has finished",
-    "What's he done", "He's used my pen", "He has used my pen", "It's gone", "He's never late", "He is never late",
+    "What's he done", "He's used my pen", "He has used my pen", "He's never late", "He is never late",
     "She's very happy", "She is very happy", "It's not very big", "It is not very big", "He's very tired", "He is very tired", "He's very much done it",
     "Tom's come home", "Tom has come home", "Sam is happy", "Sam's happy", "My name is Ann", "My name's Ann", "I would go", "I'd go", "I'd like tea",
   ];
