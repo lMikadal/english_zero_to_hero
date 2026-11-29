@@ -68,6 +68,12 @@ export const COMPARATIVE_DAY = 92;
 export const COMPARATIVE_MORE_DAY = 93;
 export const SUPERLATIVE_DAY = 106;
 
+/** Week 15 (phase 2): going to + verb on day 99, its questions and negatives on day 100, want / need / like to + verb on day 101. */
+export const GOING_TO_DAY = 99;
+export const GOING_TO_QUESTION_DAY = 100;
+export const INFINITIVE_WANT_DAY = 101;
+const WANT_VERBS = new Set(["want", "wants", "wanted", "need", "needs", "needed", "like", "likes", "liked"]);
+
 /**
  * The grammar structures a grammar_note can explain (`structures` ids) and the first day each is allowed. Every gate below
  * names one of them. Add an id here when a new gate is added; rule "grammar-note" rejects any other id in a note.
@@ -91,6 +97,9 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "can-request": { day: CAN_REQUEST_DAY, what: 'can / could for requests and permission (Can I have the menu? Can you help me, please? Could you ..., please?)' },
   comparative: { day: COMPARATIVE_DAY, what: "the comparative with -er and than (bigger than, easier, nicer)" },
   "comparative-more": { day: COMPARATIVE_MORE_DAY, what: "the comparative with more + a long adjective, and better / worse (more expensive than, better than)" },
+  "going-to": { day: GOING_TO_DAY, what: "going to + a base verb for plans and what you see coming (I am going to swim. It is going to rain)" },
+  "going-to-question": { day: GOING_TO_QUESTION_DAY, what: "going to in questions, negatives and short answers (Are you going to swim? I am not going to swim)" },
+  "infinitive-want": { day: INFINITIVE_WANT_DAY, what: "want / need / like to + a base verb (I want to swim. She needs to work)" },
   superlative: { day: SUPERLATIVE_DAY, what: "the superlative (the biggest, the most expensive, the best)" },
   "frequency-adverb": { day: FREQUENCY_ADVERB_DAY, what: "adverbs of frequency (always, usually, often, sometimes, never) and their place before the main verb / after be" },
 };
@@ -110,6 +119,8 @@ export type GrammarGate = {
   afterBe?: true;
   /** For the synthetic keys "more + adjective" / "most + adjective": the bank adjectives that take them. */
   adjectives?: ReadonlySet<string>;
+  /** For the synthetic keys of going to / want to: the base verbs that follow "to" (not a place). */
+  verbs?: ReadonlySet<string>;
 };
 
 const BE_FORMS: ReadonlySet<string> = new Set(["am", "is", "are"]);
@@ -214,6 +225,13 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
     if (/^most\s/.test(sup)) mostAdj.add(adj);
     else if (sup && !bankWords.has(sup) && !ALWAYS_ALLOWED.has(sup) && !out.has(sup)) out.set(sup, { structure: "superlative", day: SUPERLATIVE_DAY, what: `the superlative "${sup}" of "${adj}" (superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "${sup}" in the \`glossary\` of a read_passage.` });
   }
+  // going to + verb and want / need / like to + verb: the verbs are the bank's base verbs (a place after "to" is the present continuous of go and stays free)
+  const verbBases = new Set<string>(["be", "have", "do", "rain", "snow"]);
+  for (const { item } of ctx.bank.values()) if (item.pos === "verb" || item.pos === "auxiliary verb") verbBases.add(item.word.toLowerCase().split(/\s+/)[0]);
+  verbBases.delete("work"); // "going to work" is the place (the workplace): the one ambiguous word, a false negative on purpose
+  out.set("going to + verb", { structure: "going-to", day: GOING_TO_DAY, verbs: verbBases, what: '"going to" + a base verb (plans and predictions)', fix: `Rewrite the sentence in the present ("I swim") or with the present continuous of go and a place ("I am going to the market"), or explain "going to" in the \`glossary\` of a read_passage.` });
+  out.set("going to (question or negative)", { structure: "going-to-question", day: GOING_TO_QUESTION_DAY, what: '"going to" in a question or a negative', fix: `Use a statement with "going to" ("I am going to swim"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("want to + verb", { structure: "infinitive-want", day: INFINITIVE_WANT_DAY, verbs: verbBases, what: '"want / need / like to" + a base verb', fix: `Use a noun ("I want rice", "I like football") or "like swimming", or explain the form in the \`glossary\` of a read_passage.` });
   out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
   out.set("most + adjective", { structure: "superlative", day: SUPERLATIVE_DAY, adjectives: mostAdj, what: `the superlative with "most" + a long adjective (the most expensive; superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "most" in the \`glossary\` of a read_passage.` });
   return out;
@@ -255,6 +273,20 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {
     const g = gate.get("can (request)");
     if (g && !found.includes("can (request)") && !allowedStructures.has(g.structure) && (/\bcan\s+(i|we)\b/i.test(sentence) || (/\bcan\s+you\b/i.test(sentence) && /\bplease\b/i.test(sentence)))) found.push("can (request)");
+  }
+  // going to + verb (statements, questions, negatives) and want / need / like to + verb: sentence-level keys
+  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+    const t = tokenize(sentence);
+    const gt = gate.get("going to + verb"), gq = gate.get("going to (question or negative)"), wt = gate.get("want to + verb");
+    t.forEach((w, i) => {
+      if (gt && w === "going" && t[i + 1] === "to" && gt.verbs?.has(t[i + 2] ?? "")) {
+        if (!allowedStructures.has(gt.structure) && !found.includes("going to + verb")) found.push("going to + verb");
+        const question = i >= 2 && ["am", "is", "are"].includes(t[i - 2]) && t[i - 1] !== "not"; // "Are you going to", "Is Leo going to", "What are you going to"
+        const negative = t[i - 1] === "not";
+        if (gq && (question || negative) && !allowedStructures.has(gq.structure) && !found.includes("going to (question or negative)")) found.push("going to (question or negative)");
+      }
+      if (wt && WANT_VERBS.has(w) && t[i + 1] === "to" && wt.verbs?.has(t[i + 2] ?? "") && !allowedStructures.has(wt.structure) && !found.includes("want to + verb")) found.push("want to + verb");
+    });
   }
   // more / most + a bank adjective, and "better than": sentence-level keys
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {

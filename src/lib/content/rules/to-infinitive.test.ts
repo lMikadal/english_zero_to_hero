@@ -26,7 +26,7 @@ describe("to-infinitive (error): the verb after going to / want to / need to / l
     for (const t of ["I am going to swim.", "She is going to visit Mali.", "She wants to go home.", "We like to play.", "He needs to swim.", "I'm going to the market.", "They are going to go.", "Are you going to swim?", "I like swimming.", "He is going home.", "I want to the market."]) expect(run(say(t)), t).toEqual([]);
   });
   it("reads every accepted answer", () => {
-    const ex = { id: exId(101, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["I want to swim", "I wants to swim"] } as Exercise;
+    const ex = { id: exId(101, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["I want to swim", "I want to swims"] } as Exercise;
     expect(run(ex)).toHaveLength(1);
   });
 });

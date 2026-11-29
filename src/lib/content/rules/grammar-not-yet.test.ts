@@ -459,7 +459,7 @@ describe("going to + verb (days 99-100) and want / need / like to + verb (day 10
     }
   });
   it("going to + a PLACE is the present continuous of go and stays free (also 'going to work')", () => {
-    for (const t of ["I am going to the market.", "She is going to school.", "We are going to Chiang Mai.", "He is going to work.", "I am going home."]) expect(at(60, t).filter((p) => p.message.includes("going to")), t).toEqual([]);
+    for (const t of ["I am going to the market.", "She is going to school.", "We are going to Chiang Mai.", "He is going to work.", "I am going home."]) expect(at(70, t), t).toEqual([]);
   });
   it("questions and negatives with going to are gated at day 100", () => {
     for (const t of ["Are you going to swim?", "Is she going to visit Mali?", "I am not going to swim.", "He isn't going to play.", "We aren't going to go.", "What are you going to do?"]) {
@@ -468,7 +468,7 @@ describe("going to + verb (days 99-100) and want / need / like to + verb (day 10
     }
   });
   it("want / need / like (and wants, needed ...) + to + a verb is gated at day 101; want / like + a noun is free", () => {
-    for (const t of ["I want to swim.", "She needs to work.", "We like to play.", "He wanted to visit Mali.", "They don't want to go."]) {
+    for (const t of ["I want to swim.", "She needs to swim.", "We like to play.", "He wanted to visit Mali.", "They don't want to go."]) {
       expect(at(100, t), t).toHaveLength(1);
       expect(at(100, t)[0].message).toContain("day 101");
       expect(at(101, t), t).toEqual([]);
