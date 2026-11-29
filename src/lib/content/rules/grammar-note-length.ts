@@ -43,8 +43,8 @@ export function checkGrammarNoteLength(ctx: RuleContext): Problem[] {
       for (const ex of section.exercises) {
         if (ex.type !== "grammar_note") continue;
         const warn = (message: string) => problems.push({ rule: GRAMMAR_NOTE_LENGTH_RULE, file, id: ex.id, severity: "warning", message });
-        const n = bodyLength(ex.bodyTh);
-        if (n > GRAMMAR_NOTE_MAX_BODY) problems.push({ rule: GRAMMAR_NOTE_LENGTH_RULE, file, id: ex.id, message: `bodyTh is ${n} characters long (limit ${GRAMMAR_NOTE_MAX_BODY}, the template aims at about ${GRAMMAR_NOTE_TARGET_BODY}, 5-6 lines on a phone). Cut the explanation to the rule, one or two examples and the common mistakes.` });
+        const n = ex.bodyTh.length; // RAW characters, as a reviewer counts them (tone marks and vowel signs included)
+        if (n > GRAMMAR_NOTE_MAX_BODY) problems.push({ rule: GRAMMAR_NOTE_LENGTH_RULE, file, id: ex.id, message: `bodyTh is ${n} raw characters long (limit ${GRAMMAR_NOTE_MAX_BODY}, the template aims at about ${GRAMMAR_NOTE_TARGET_BODY}, 5-6 lines on a phone). Cut the explanation to the rule, one or two examples and the common mistakes.` });
         if (ex.table && ex.table.length > GRAMMAR_NOTE_MAX_ROWS) warn(`the table has ${ex.table.length} rows including the header, at most ${GRAMMAR_NOTE_MAX_ROWS} fit the card. Remove rows or move them to the examples.`);
         const unpaired = unpairedWrongForms(ex.bodyTh);
         if (unpaired.length) {

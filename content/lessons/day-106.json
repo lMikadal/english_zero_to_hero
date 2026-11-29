@@ -1,0 +1,401 @@
+{
+  "day": 106,
+  "phase": 2,
+  "week": 16,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "The oldest, the best, the most expensive",
+    "th": "แก่ที่สุด ดีที่สุด แพงที่สุด"
+  },
+  "objectives": [
+    {
+      "en": "Say which one is the most with the + -est or the most + a long adjective",
+      "th": "บอกว่าอันไหนที่สุดด้วย the + -est หรือ the most + คำคุณศัพท์ยาวได้"
+    },
+    {
+      "en": "Use best and worst, and in the family / of the three",
+      "th": "ใช้ best และ worst และ in the family / of the three ได้"
+    },
+    {
+      "en": "Say the final /st/ in oldest, tallest and best",
+      "th": "ออกเสียง /st/ ท้ายคำใน oldest, tallest และ best ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-clever",
+    "v-polite",
+    "v-popular",
+    "v-important",
+    "v-deep",
+    "v-wide",
+    "v-thin",
+    "v-world"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The final /st/ in oldest",
+        "th": "เสียง /st/ ท้ายคำใน oldest"
+      },
+      "exercises": [
+        {
+          "id": "d106-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "st",
+          "ipa": "/st/",
+          "tipTh": "-est ลงท้ายด้วย /ɪst/ และต้องมีเสียง t ปิดท้าย (oldest = OLD-ist) คนไทยมักตัด t ทิ้ง ทำให้ oldest ฟังเป็น 'โอลด์ดิส' ลองให้ปลายลิ้นแตะเหงือกบนปิดท้ายหลัง s เสียงควบ /st/ แบบเดียวกันอยู่ท้ายคำเหล่านี้",
+          "examples": [
+            "west",
+            "rest",
+            "east",
+            "fast"
+          ]
+        },
+        {
+          "id": "d106-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม oldest ลงท้ายด้วย /st/ และ the ก่อนสระเป็น /ði/"
+          },
+          "text": "Ray is the oldest in the family.",
+          "ipa": "/reɪ ɪz ði ˈoʊldɪst ɪn ðə ˈfæməli/",
+          "phonemes": [
+            "st"
+          ]
+        },
+        {
+          "id": "d106-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม youngest ลงท้ายด้วย /st/"
+          },
+          "text": "Leo is the youngest.",
+          "ipa": "/ˈliːoʊ ɪz ðə ˈjʌŋɡɪst/",
+          "phonemes": [
+            "st"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: who is the oldest?",
+        "th": "ฟัง: ใครแก่ที่สุด"
+      },
+      "exercises": [
+        {
+          "id": "d106-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ที่สุด: the + -est / the most",
+          "bodyTh": "ใช้บอกว่าอันไหนมากที่สุดในกลุ่ม: the + คำสั้น + -est (the tallest) หรือ the most + คำยาว (the most expensive) ตามด้วย in + กลุ่ม (in the family) หรือ of + จำนวน (of the three)\nสะกดเหมือน -er: big → biggest, easy → easiest, nice → nicest พิเศษ: good → best, bad → worst\nผิดบ่อย: He is tallest boy ✗ → He is the tallest boy ✓ และ It is the most big dog ✗ → It is the biggest dog ✓",
+          "examples": [
+            {
+              "en": "Ray is the oldest in the family.",
+              "th": "เรย์แก่ที่สุดในครอบครัว"
+            },
+            {
+              "en": "Leo is the youngest in the family.",
+              "th": "ลีโอเป็นคนที่อายุน้อยที่สุดในครอบครัว"
+            },
+            {
+              "en": "Leo's bike is the fastest in the family.",
+              "th": "จักรยานของลีโอเร็วที่สุดในครอบครัว"
+            },
+            {
+              "en": "The highest mountain in Thailand is near Chiang Mai.",
+              "th": "ภูเขาที่สูงที่สุดในประเทศไทยอยู่ใกล้เชียงใหม่"
+            }
+          ],
+          "structures": [
+            "superlative"
+          ],
+          "table": [
+            [
+              "ชนิด",
+              "วิธี",
+              "ตัวอย่าง"
+            ],
+            [
+              "คำสั้น",
+              "the + คำ-est",
+              "the tallest"
+            ],
+            [
+              "คำยาว",
+              "the most + คำ",
+              "the most expensive"
+            ],
+            [
+              "พิเศษ",
+              "the best / the worst",
+              "the best player"
+            ],
+            [
+              "ที่ไหน กลุ่มไหน",
+              "in / of",
+              "the oldest in the family"
+            ]
+          ]
+        },
+        {
+          "id": "d106-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครแก่ที่สุดในครอบครัว"
+          },
+          "audioText": "Ray is seventy. Mali is sixty. Rose is thirty and Dan is thirty-two. Leo is nine. Ray is the oldest in the family. Leo is the youngest in the family.",
+          "question": {
+            "en": "Who is the oldest in the family?",
+            "th": "ใครแก่ที่สุดในครอบครัว"
+          },
+          "choices": [
+            "Ray",
+            "Mali",
+            "Leo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d106-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-clever"
+            },
+            {
+              "vocabId": "v-polite"
+            },
+            {
+              "vocabId": "v-popular"
+            },
+            {
+              "vocabId": "v-important"
+            },
+            {
+              "vocabId": "v-deep"
+            },
+            {
+              "vocabId": "v-wide"
+            },
+            {
+              "vocabId": "v-thin"
+            },
+            {
+              "vocabId": "v-world"
+            }
+          ]
+        },
+        {
+          "id": "d106-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรลึกที่สุด"
+          },
+          "audioText": "Leo's class has a trip. Ann is the cleverest and Leo is the politest. The market is the most popular in the town. The river is the widest and the lake is the deepest. Today is the most important day.",
+          "question": {
+            "en": "What is the deepest?",
+            "th": "อะไรลึกที่สุด"
+          },
+          "choices": [
+            "The lake",
+            "The river",
+            "The pool"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d106-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The most important day is Saturday. The thinnest book is on the table."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: the most",
+        "th": "พูด: ที่สุด"
+      },
+      "exercises": [
+        {
+          "id": "d106-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "This is the best bag in the world.",
+            "Ray is the oldest in the family.",
+            "Leo is the youngest in the family.",
+            "Leo's bike is the fastest in the family.",
+            "Ann is the cleverest and Leo is the politest.",
+            "The market is the most popular in the town.",
+            "The river is the widest and the lake is the deepest.",
+            "This is the best cafe in the world.",
+            "That was the worst day of the week."
+          ]
+        },
+        {
+          "id": "d106-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าใครแก่ที่สุดในครอบครัวของคุณ พูดว่า ... is the oldest ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Who is the oldest in your family?",
+          "sampleAnswer": "My grandfather is the oldest.",
+          "keywords": [
+            "oldest"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: in the family",
+        "th": "อ่าน: ในครอบครัว"
+      },
+      "exercises": [
+        {
+          "id": "d106-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's family is big. Ray is the oldest and Leo is the youngest. Dan is the strongest of the three: Rose, Dan and Leo. Leo's bike is the fastest in the family. Ann is the cleverest in the class and Leo is the politest. The market is the most popular in the town. The lake is the deepest and the river is the widest. The most important day is Saturday. The thinnest book is on the table.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who is the youngest?",
+                "th": "ใครอายุน้อยที่สุด"
+              },
+              "choices": [
+                "Ray",
+                "Leo",
+                "Mali"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who is the strongest of the three?",
+                "th": "ใครแข็งแรงที่สุดในสามคน"
+              },
+              "choices": [
+                "Rose",
+                "Dan",
+                "Leo"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What is the most popular in the town?",
+                "th": "อะไรได้รับความนิยมที่สุดในเมือง"
+              },
+              "choices": [
+                "The market",
+                "The cafe",
+                "The library"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: the most",
+        "th": "เขียน: ที่สุด"
+      },
+      "exercises": [
+        {
+          "id": "d106-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "My",
+            "grandfather",
+            "the",
+            "oldest",
+            "in",
+            "the",
+            "family"
+          ],
+          "answer": "My grandfather is the oldest in the family",
+          "statementOnly": true
+        },
+        {
+          "id": "d106-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (อายุน้อยที่สุด; โลก)"
+          },
+          "text": "Leo is the ___ in the family. This is the best bag in the ___.",
+          "answer": [
+            "youngest",
+            "world"
+          ]
+        },
+        {
+          "id": "d106-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เรย์แก่ที่สุดในครอบครัว",
+          "accept": [
+            "Ray is the oldest in the family",
+            "Ray is the oldest in his family",
+            "Ray's the oldest in his family",
+            "Ray's the oldest in the family"
+          ]
+        },
+        {
+          "id": "d106-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตลาดได้รับความนิยมที่สุดในเมือง",
+          "accept": [
+            "The market is the most popular in the town",
+            "The market's the most popular in the town"
+          ]
+        },
+        {
+          "id": "d106-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หนังสือเล่มที่บางที่สุดอยู่บนโต๊ะ",
+          "accept": [
+            "The thinnest book is on the table"
+          ]
+        }
+      ]
+    }
+  ]
+}

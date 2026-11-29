@@ -1,0 +1,370 @@
+{
+  "day": 109,
+  "phase": 2,
+  "week": 16,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Animals and nature: tiger, forest, tree",
+    "th": "สัตว์และธรรมชาติ: เสือ ป่า ต้นไม้"
+  },
+  "objectives": [
+    {
+      "en": "Name animals and nature: elephant, monkey, tiger, snake, horse, cow, forest, tree, flower, mouse",
+      "th": "เรียกชื่อสัตว์และธรรมชาติได้: elephant, monkey, tiger, snake, horse, cow, forest, tree, flower, mouse"
+    },
+    {
+      "en": "Compare animals with -er, the -est and will",
+      "th": "เปรียบเทียบสัตว์ด้วย -er, the -est และ will ได้"
+    },
+    {
+      "en": "Say the sound /r/ in tree and forest",
+      "th": "ออกเสียง /r/ ในคำว่า tree และ forest ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-elephant",
+    "v-monkey",
+    "v-tiger",
+    "v-snake",
+    "v-horse",
+    "v-cow",
+    "v-forest",
+    "v-tree",
+    "v-flower",
+    "v-mouse"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /r/ in tree",
+        "th": "เสียง /r/ ใน tree"
+      },
+      "exercises": [
+        {
+          "id": "d109-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "r",
+          "ipa": "/r/",
+          "tipTh": "tree, river, red และ road ขึ้นต้นด้วย /r/ ม้วนลิ้นขึ้นโดยไม่แตะเพดาน ไม่ใช่ 'ล' หรือ 'ร' รัว tree ใน tr- ให้ม้วนลิ้นตั้งแต่ t เสียงเดียวกันอยู่กลางคำใน forest",
+          "examples": [
+            "tree",
+            "river",
+            "red",
+            "road"
+          ]
+        },
+        {
+          "id": "d109-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม tree และ river มีเสียง /r/"
+          },
+          "text": "The tree is near the river.",
+          "ipa": "/ðə triː ɪz nɪr ðə ˈrɪvər/",
+          "phonemes": [
+            "r"
+          ]
+        },
+        {
+          "id": "d109-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม forest มีเสียง /r/ กลางคำ"
+          },
+          "text": "The tiger is in the forest.",
+          "ipa": "/ðə ˈtaɪɡər ɪz ɪn ðə ˈfɔːrɪst/",
+          "phonemes": [
+            "r"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: animals",
+        "th": "ฟัง: สัตว์"
+      },
+      "exercises": [
+        {
+          "id": "d109-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าสัตว์อะไรใหญ่ที่สุดในป่า"
+          },
+          "audioText": "The cow is on the farm. The horse is faster than the cow. The elephant is not on the farm. The elephant is the biggest animal in the forest. The mouse is the smallest animal on the farm.",
+          "question": {
+            "en": "What is the biggest animal in the forest?",
+            "th": "สัตว์อะไรใหญ่ที่สุดในป่า"
+          },
+          "choices": [
+            "The elephant",
+            "The horse",
+            "The cow"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d109-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-elephant"
+            },
+            {
+              "vocabId": "v-monkey"
+            },
+            {
+              "vocabId": "v-tiger"
+            },
+            {
+              "vocabId": "v-snake"
+            },
+            {
+              "vocabId": "v-horse"
+            }
+          ]
+        },
+        {
+          "id": "d109-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าสัตว์อะไรอันตรายที่สุดในป่า"
+          },
+          "audioText": "Leo and Dan will visit the forest next month. A monkey will climb the tree. The snake is long. The tiger is the most dangerous animal in the forest. The flower is red.",
+          "question": {
+            "en": "What is the most dangerous animal in the forest?",
+            "th": "สัตว์อะไรอันตรายที่สุดในป่า"
+          },
+          "choices": [
+            "The tiger",
+            "The snake",
+            "The monkey"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d109-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-cow"
+            },
+            {
+              "vocabId": "v-forest"
+            },
+            {
+              "vocabId": "v-tree"
+            },
+            {
+              "vocabId": "v-flower"
+            },
+            {
+              "vocabId": "v-mouse"
+            }
+          ]
+        },
+        {
+          "id": "d109-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The monkey will climb the tree. The flower is red."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: animals",
+        "th": "พูด: สัตว์"
+      },
+      "exercises": [
+        {
+          "id": "d109-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The elephant is the biggest animal in the forest.",
+            "The horse is faster than the cow.",
+            "The mouse is the smallest animal on the farm.",
+            "The tiger is the most dangerous animal in the forest.",
+            "The monkey will climb the tree.",
+            "The snake is long.",
+            "The flower is red.",
+            "We will walk in the forest."
+          ]
+        },
+        {
+          "id": "d109-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสัตว์โปรดของคุณ พูดว่า ... is my favourite animal ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "What is your favourite animal?",
+          "sampleAnswer": "The elephant is my favourite animal.",
+          "keywords": [
+            "favourite"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a farm and a forest",
+        "th": "อ่าน: ฟาร์มและป่า"
+      },
+      "exercises": [
+        {
+          "id": "d109-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Next week Leo is going to visit a farm near the forest. He will see a cow, a horse and a mouse. The horse is the fastest animal on the farm. Leo wants to see a tiger. The tiger is the most dangerous animal in the forest. The monkey is funny. The snake is long. Leo will take a photo of a flower and a tree.",
+          "questions": [
+            {
+              "question": {
+                "en": "What will Leo see on the farm?",
+                "th": "ลีโอจะเห็นอะไรที่ฟาร์ม"
+              },
+              "choices": [
+                "A cow, a horse and a mouse",
+                "A tiger",
+                "A snake"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which animal is the fastest on the farm?",
+                "th": "สัตว์ตัวไหนเร็วที่สุดที่ฟาร์ม"
+              },
+              "choices": [
+                "The cow",
+                "The horse",
+                "The mouse"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What will Leo take a photo of?",
+                "th": "ลีโอจะถ่ายรูปอะไร"
+              },
+              "choices": [
+                "A flower and a tree",
+                "A tiger",
+                "A monkey"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: animals",
+        "th": "เขียน: สัตว์"
+      },
+      "exercises": [
+        {
+          "id": "d109-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "The",
+            "elephant",
+            "the",
+            "biggest",
+            "animal",
+            "in",
+            "the",
+            "forest"
+          ],
+          "answer": "The elephant is the biggest animal in the forest",
+          "statementOnly": true
+        },
+        {
+          "id": "d109-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ม้า; เสือ)"
+          },
+          "text": "The ___ is faster than the cow. The ___ is in the forest.",
+          "answer": [
+            "horse",
+            "tiger"
+          ]
+        },
+        {
+          "id": "d109-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ช้างเป็นสัตว์ที่ใหญ่ที่สุดในป่า",
+          "accept": [
+            "The elephant is the biggest animal in the forest",
+            "The elephant's the biggest animal in the forest"
+          ]
+        },
+        {
+          "id": "d109-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สัปดาห์หน้าลีโอจะไปเยี่ยมฟาร์ม",
+          "accept": [
+            "Leo will visit a farm next week",
+            "Next week Leo will visit a farm",
+            "Leo is going to visit a farm next week",
+            "Next week Leo is going to visit a farm",
+            "Leo's going to visit a farm next week",
+            "Next week Leo's going to visit a farm",
+            "Leo will visit the farm next week",
+            "Next week Leo will visit the farm",
+            "Leo is going to visit the farm next week",
+            "Next week Leo is going to visit the farm",
+            "Leo's going to visit the farm next week",
+            "Next week Leo's going to visit the farm"
+          ]
+        },
+        {
+          "id": "d109-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ม้าเร็วกว่าวัว",
+          "accept": [
+            "The horse is faster than the cow",
+            "The horse's faster than the cow"
+          ]
+        }
+      ]
+    }
+  ]
+}

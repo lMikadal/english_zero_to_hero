@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkCastFixedFacts, FIXED_DREAMS, FIXED_FACTS, FIXED_HOMES } from "./cast-fixed-facts";
+import { checkCastFixedFacts, FIXED_AGES, FIXED_DREAMS, FIXED_FACTS, FIXED_HOMES, FIXED_NEVER } from "./cast-fixed-facts";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const say = (text: string): Exercise => ({ id: exId(78, "speak"), type: "repeat_after_me", instruction, text });
@@ -57,5 +57,26 @@ describe("cast-fixed-facts: dreams (Leo wants to be a pilot, his cousin a nurse)
     const out = checkCastFixedFacts(buildContext(data([lessonFile(103, ["v-singer"], [say("Hello.")])], [vocabFile([item])])));
     expect(out).toHaveLength(1);
     expect(out[0].id).toBe("v-singer");
+  });
+});
+
+describe("cast-fixed-facts: never facts (Dan never cooks, Leo eats no vegetables, Nan eats no meat) and ages", () => {
+  it("lists the tables", () => {
+    expect(FIXED_NEVER.map((n) => `${n.who} ${n.what}`)).toEqual(["Dan cooking", "Leo vegetables", "Nan meat"]);
+    expect(Object.fromEntries(FIXED_AGES.map((a) => [a.who, a.age]))).toEqual({ Ray: 70, Mali: 60, Nan: 40, Rose: 30, Dan: 32, Leo: 9 });
+  });
+  it("warns when Dan cooks, Leo eats vegetables or Nan eats meat", () => {
+    for (const t of ["Dan cooks dinner.", "Dan cooked rice.", "Dan offers to cook.", "Dan will cook tomorrow.", "Leo likes vegetables.", "Leo ate a salad.", "Nan eats chicken.", "Nan ordered meat."]) {
+      const out = run(t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "cast-fixed-facts", severity: "warning" });
+    }
+  });
+  it("is quiet for the negative, a question, other people and two names", () => {
+    for (const t of ["Dan doesn't cook.", "Dan never cooks.", "Does Dan cook?", "Rose cooks dinner.", "Leo doesn't like vegetables.", "Nan doesn't eat meat.", "Nan eats rice and vegetables.", "Dan and Rose cooked.", "Rose offers to cook."]) expect(run(t), t).toEqual([]);
+  });
+  it("warns for a wrong age, also in 'Rose and Dan are thirty', and is quiet for the right ages", () => {
+    for (const t of ["Rose and Dan are thirty.", "Dan is thirty.", "Leo is ten.", "Nan is thirty-five.", "Ray is sixty years old."]) expect(run(t), t).toHaveLength(1);
+    for (const t of ["Rose is thirty.", "Dan is thirty-two.", "Rose is thirty and Dan is thirty-two.", "Ray is seventy.", "Leo is nine years old.", "Nan is forty.", "Mali is sixty."]) expect(run(t), t).toEqual([]);
   });
 });

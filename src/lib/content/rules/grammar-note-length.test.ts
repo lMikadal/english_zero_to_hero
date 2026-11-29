@@ -36,8 +36,11 @@ describe("grammar-note-length (a body over 400 characters is an error; the other
     expect(out[0].message).toContain("400");
     expect(out[0].message).toContain("350");
   });
-  it("tone marks do not push a body over the limit", () => {
-    expect(run(note({ bodyTh: "ก่".repeat(400) }))).toEqual([]);
+  it("the limit counts RAW characters (what a reviewer counts): a body of 401 raw characters is an error even when tone marks make it shorter to read", () => {
+    expect(run(note({ bodyTh: "ก่".repeat(200) }))).toEqual([]); // 400 raw
+    const out = run(note({ bodyTh: "ก่".repeat(201) }));
+    expect(out).toHaveLength(1);
+    expect(out[0].message).toContain("402");
   });
   it("warns for a table of 7 rows (header included), saying how to shorten it", () => {
     const out = run(note({ table: Array.from({ length: 7 }, () => ["ก", "ข"]) }));

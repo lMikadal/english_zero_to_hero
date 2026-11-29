@@ -28,7 +28,7 @@ const NAME_G = new RegExp(String.raw`\b${NAME}\b`, "g");
 const PRONOUN_AGE = new RegExp(String.raw`^(?:He|She)(?: is|'s)\s+(${NUM})${TAIL}`);
 const FIRST = new RegExp(String.raw`\b(?:I am|I'm)\s+(${NUM})${TAIL}`, "g");
 
-function value(num: string): number | undefined {
+export function value(num: string): number | undefined {
   if (/^\d+$/.test(num)) return Number(num) <= 120 ? Number(num) : undefined;
   const w = num.toLowerCase().replace(/ /g, "-");
   const direct = WORD_VALUE.get(w);

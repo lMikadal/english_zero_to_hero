@@ -1,0 +1,411 @@
+{
+  "day": 107,
+  "phase": 2,
+  "week": 16,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "It will rain: will and won't",
+    "th": "ฝนจะตก: will และ won't"
+  },
+  "objectives": [
+    {
+      "en": "Say predictions, promises and decisions with will and won't",
+      "th": "บอกการคาดการณ์ คำสัญญา และการตัดสินใจด้วย will และ won't ได้"
+    },
+    {
+      "en": "Ask and answer: Will you help? Yes, I will. No, I won't",
+      "th": "ถามและตอบได้: Will you help? Yes, I will. No, I won't"
+    },
+    {
+      "en": "Say the contracted 'll /l/ as in I'll",
+      "th": "ออกเสียงรูปย่อ 'll /l/ เช่น I'll ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-will",
+    "v-promise",
+    "v-probably",
+    "v-future",
+    "v-forecast",
+    "v-offer",
+    "v-believe",
+    "v-agree"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The ending 'll in I'll",
+        "th": "เสียงท้าย 'll ใน I'll"
+      },
+      "exercises": [
+        {
+          "id": "d107-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "l",
+          "ipa": "/l/",
+          "tipTh": "รูปย่อ 'll (I'll, he'll, we'll) ลงท้ายด้วยเสียง /l/ ที่ปลายลิ้นแตะเหงือกบนค้างไว้ (I'll = ไอล์) ไม่ใช่ 'ไอ' เฉย ๆ หรือ 'ไอ-ลู' ถ้าไม่มีเสียง l ผู้ฟังจะได้ยินเป็นปัจจุบัน และ will ในประโยคจริงออกเบาเป็น /wəl/ เสียง /l/ ท้ายพยางค์แบบเดียวกันอยู่ในคำเหล่านี้",
+          "examples": [
+            "help",
+            "tall",
+            "small",
+            "well"
+          ]
+        },
+        {
+          "id": "d107-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม I'll ลงท้ายด้วย /l/"
+          },
+          "text": "I'll help you.",
+          "ipa": "/aɪl help ju/",
+          "phonemes": [
+            "l"
+          ]
+        },
+        {
+          "id": "d107-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม will ออกเสียงเบา (/wəl/) ลงท้ายด้วย /l/"
+          },
+          "text": "It will rain tomorrow.",
+          "ipa": "/ɪt wəl reɪn təˈmɑːroʊ/",
+          "phonemes": [
+            "l"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the forecast and promises",
+        "th": "ฟัง: พยากรณ์และคำสัญญา"
+      },
+      "exercises": [
+        {
+          "id": "d107-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "will / won't: อนาคต",
+          "bodyTh": "ใช้บอกการคาดการณ์ คำสัญญา และการตัดสินใจตอนพูด: ประธาน + will + กริยาเดิม (ไม่เติม s ไม่มี to) I will help. It will rain.\nปฏิเสธ will not = won't ถามย้าย will ไปหน้าประธาน: Will you come? Yes, I will. / No, I won't. ใช้ย่อกับสรรพนาม: I'll, he'll (ชื่อคนเขียนเต็ม Leo will)\nผิดบ่อย: She will goes ✗ → She will go ✓ และ I will to help ✗ → I will help ✓",
+          "examples": [
+            {
+              "en": "It will rain tomorrow.",
+              "th": "พรุ่งนี้ฝนจะตก"
+            },
+            {
+              "en": "I will help you.",
+              "th": "ฉันจะช่วยคุณ"
+            },
+            {
+              "en": "Will you come? Yes, I will.",
+              "th": "คุณจะมาไหม มา"
+            },
+            {
+              "en": "She won't go.",
+              "th": "เธอจะไม่ไป"
+            }
+          ],
+          "structures": [
+            "will"
+          ],
+          "table": [
+            [
+              "แบบ",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ทุกประธาน",
+              "will + กริยา",
+              "She will help"
+            ],
+            [
+              "ปฏิเสธ",
+              "will not / won't",
+              "I won't go"
+            ],
+            [
+              "ถาม",
+              "Will + ประธาน + กริยา",
+              "Will you come?"
+            ],
+            [
+              "ย่อ",
+              "I'll, he'll, we'll",
+              "I'll help"
+            ]
+          ]
+        },
+        {
+          "id": "d107-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอากาศที่เชียงใหม่จะเป็นอย่างไร"
+          },
+          "audioText": "Weather forecast: Tomorrow it will probably rain in Bangkok. The temperature will be thirty degrees. In Chiang Mai it will be cool and dry.",
+          "question": {
+            "en": "What will the weather be in Chiang Mai?",
+            "th": "อากาศที่เชียงใหม่จะเป็นอย่างไร"
+          },
+          "choices": [
+            "Cool and dry",
+            "Rainy",
+            "Windy"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d107-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-will"
+            },
+            {
+              "vocabId": "v-promise"
+            },
+            {
+              "vocabId": "v-probably"
+            },
+            {
+              "vocabId": "v-future"
+            },
+            {
+              "vocabId": "v-forecast"
+            },
+            {
+              "vocabId": "v-offer"
+            },
+            {
+              "vocabId": "v-believe"
+            },
+            {
+              "vocabId": "v-agree"
+            }
+          ]
+        },
+        {
+          "id": "d107-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลีโอจะทำอาหารพรุ่งนี้ไหม"
+          },
+          "audioText": "Rose: Will you help me, Leo? Leo: Yes, I will. I promise. Rose: Will you cook tomorrow? Leo: No, I won't. I will probably play football. Rose: In the future you will cook well, Leo. Dan: I agree. I will offer to help.",
+          "question": {
+            "en": "Will Leo cook tomorrow?",
+            "th": "ลีโอจะทำอาหารพรุ่งนี้ไหม"
+          },
+          "choices": [
+            "Yes, he will",
+            "No, he won't"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d107-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I promise I will help. I believe you. The forecast says it will probably rain."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: will and won't",
+        "th": "พูด: will และ won't"
+      },
+      "exercises": [
+        {
+          "id": "d107-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I will help you.",
+            "It will rain tomorrow.",
+            "Will you come? Yes, I will.",
+            "I believe you. I agree.",
+            "She will probably call.",
+            "I promise I will call.",
+            "The forecast says it will rain.",
+            "In the future I will be a pilot.",
+            "Dan offers to help."
+          ]
+        },
+        {
+          "id": "d107-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "สัญญาหนึ่งอย่าง พูดว่า I promise I will ... ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Say a promise.",
+          "sampleAnswer": "I promise I will help.",
+          "keywords": [
+            "will"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a promise and a forecast",
+        "th": "อ่าน: คำสัญญาและพยากรณ์"
+      },
+      "exercises": [
+        {
+          "id": "d107-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo says: \"In the future I will be a pilot.\" Rose believes Leo. Dan agrees. Dan offers to help. Mali hopes Leo will visit her next December. The forecast says it will rain tomorrow. They will probably stay at home.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who believes Leo?",
+                "th": "ใครเชื่อลีโอ"
+              },
+              "choices": [
+                "Rose",
+                "Mali",
+                "Nan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does the forecast say?",
+                "th": "พยากรณ์บอกว่าอย่างไร"
+              },
+              "choices": [
+                "It will be sunny",
+                "It will rain tomorrow",
+                "It will be windy"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who hopes Leo will visit her?",
+                "th": "ใครหวังว่าลีโอจะไปเยี่ยมเธอ"
+              },
+              "choices": [
+                "Rose",
+                "Nan",
+                "Mali"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: will and won't",
+        "th": "เขียน: will และ won't"
+      },
+      "exercises": [
+        {
+          "id": "d107-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "will",
+            "My",
+            "mother",
+            "help",
+            "you"
+          ],
+          "answer": "My mother will help you",
+          "statementOnly": true
+        },
+        {
+          "id": "d107-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ถามและตอบด้วย will)"
+          },
+          "text": "___ you help? Yes, I ___.",
+          "answer": [
+            "Will",
+            "will"
+          ]
+        },
+        {
+          "id": "d107-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พรุ่งนี้ฝนจะตก",
+          "accept": [
+            "It will rain tomorrow",
+            "Tomorrow it will rain",
+            "It'll rain tomorrow",
+            "Tomorrow it'll rain",
+            "It is going to rain tomorrow",
+            "Tomorrow it is going to rain",
+            "It's going to rain tomorrow",
+            "Tomorrow it's going to rain"
+          ]
+        },
+        {
+          "id": "d107-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันสัญญาว่าฉันจะช่วย",
+          "accept": [
+            "I promise I will help",
+            "I promise I'll help",
+            "I promise to help"
+          ]
+        },
+        {
+          "id": "d107-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เดือนหน้าลีโอจะไม่ทำอาหาร",
+          "accept": [
+            "Leo will not cook next month",
+            "Leo won't cook next month",
+            "Next month Leo will not cook",
+            "Next month Leo won't cook",
+            "Leo is not going to cook next month",
+            "Leo isn't going to cook next month",
+            "Next month Leo is not going to cook",
+            "Next month Leo isn't going to cook",
+            "Leo's not going to cook next month",
+            "Next month Leo's not going to cook"
+          ]
+        }
+      ]
+    }
+  ]
+}

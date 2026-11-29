@@ -67,6 +67,8 @@ export const CAN_REQUEST_DAY = 86;
 export const COMPARATIVE_DAY = 92;
 export const COMPARATIVE_MORE_DAY = 93;
 export const SUPERLATIVE_DAY = 106;
+/** Week 16 (phase 2): will / won't / 'll for predictions, promises and decisions on day 107. */
+export const WILL_DAY = 107;
 
 /** Week 15 (phase 2): going to + verb on day 99, its questions and negatives on day 100, want / need / like to + verb on day 101. */
 export const GOING_TO_DAY = 99;
@@ -101,6 +103,7 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "going-to-question": { day: GOING_TO_QUESTION_DAY, what: "going to in questions, negatives and short answers (Are you going to swim? I am not going to swim)" },
   "infinitive-want": { day: INFINITIVE_WANT_DAY, what: "want / need / like to + a base verb (I want to swim. She needs to work)" },
   superlative: { day: SUPERLATIVE_DAY, what: "the superlative (the biggest, the most expensive, the best)" },
+  will: { day: WILL_DAY, what: "will / won't for predictions, promises and decisions made now (I will help. It will rain. Will you come? Yes, I will)" },
   "frequency-adverb": { day: FREQUENCY_ADVERB_DAY, what: "adverbs of frequency (always, usually, often, sometimes, never) and their place before the main verb / after be" },
 };
 
@@ -145,6 +148,7 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
     fix: `Rewrite the sentence without clock times, or explain "o'clock" in the \`glossary\` of a read_passage.`,
   },
   can: { structure: "can-ability", day: CAN_ABILITY_DAY, what: 'the modal "can" / "can\'t" (ability)', fix: `Rewrite the sentence without "can" (for example "I swim" or "I am able" is not A1: use "I swim every day"), or explain "can" in the \`glossary\` of a read_passage.` },
+  will: { structure: "will", day: WILL_DAY, what: 'the modal "will" / "won\'t" / \'ll (predictions, promises, decisions)', fix: `Rewrite the sentence in the present or with "going to" (taught), or explain "will" in the \`glossary\` of a read_passage.` },
   could: { structure: "can-request", day: CAN_REQUEST_DAY, what: 'the polite request "Could you ...?" / "Could I ...?"', fix: `Rewrite the sentence without "could" (use "please": "Help me, please"), or explain "could" in the \`glossary\` of a read_passage.` },
   "can (request)": { structure: "can-request", day: CAN_REQUEST_DAY, what: 'a request or permission with can ("Can I have ...?", "Can we ...?", "Can you ..., please?")', fix: `Rewrite the sentence as a statement ("I want the menu, please") or explain the request in the \`glossary\` of a read_passage.` },
   than: { structure: "comparative", day: COMPARATIVE_DAY, what: 'the word "than" of the comparative', fix: `Rewrite the sentence without a comparison (for example "This bag is big"), or explain "than" in the \`glossary\` of a read_passage.` },

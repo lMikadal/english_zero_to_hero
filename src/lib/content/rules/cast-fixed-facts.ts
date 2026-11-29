@@ -7,6 +7,7 @@
 import type { Problem } from "../loader";
 import { PROPER_NAMES } from "./allowlists";
 import type { RuleContext } from "./context";
+import { value as ageValue } from "./cast";
 import { checkedEnglish } from "./grammar-not-yet";
 
 export const CAST_FIXED_FACTS_RULE = "cast-fixed-facts";
@@ -43,6 +44,53 @@ export function wrongDreamClaims(text: string): { who: string; job: string; got:
   return out;
 }
 
+/**
+ * Things a character never does, each checked against the lessons before it went in (week 16 review):
+ *  - Dan never cooks: day 38 "Dan doesn't cook", day 44 "Dan never cooks" (Rose cooks: days 38, 41, 72, 85, 91);
+ *  - Leo eats no vegetables: day 38 and day 41 "Leo doesn't like vegetables";
+ *  - Nan eats no meat: day 38 and day 42 "I don't eat meat", checkpoint 60 "Nan doesn't eat meat".
+ * A sentence with exactly one cast name, no negation and no question that has that person do or eat it warns. Patterns read: <Name> ... cook / cooks / cooked / cooking;
+ * <Name> ... eats / ate / likes / orders / wants / has ... vegetable(s) / salad (Leo) or meat / chicken / pork / beef (Nan).
+ */
+const EAT = String.raw`(?:eats?|ate|likes?|liked|orders?|ordered|wants?|wanted|has|had)`;
+export const FIXED_NEVER: readonly { who: string; what: string; pattern: RegExp }[] = [
+  { who: "Dan", what: "cooking", pattern: /\bDan\b[^.?!]*\b(?:cooks?|cooked|cooking)\b/ },
+  { who: "Leo", what: "vegetables", pattern: new RegExp(String.raw`\bLeo\b[^.?!]*\b${EAT}\b[^.?!]*\b(?:vegetables?|salad)\b`) },
+  { who: "Nan", what: "meat", pattern: new RegExp(String.raw`\bNan\b[^.?!]*\b${EAT}\b[^.?!]*\b(?:meat|chicken|pork|beef)\b`) },
+];
+export function wrongNeverClaims(text: string): { who: string; what: string; sentence: string }[] {
+  const out: { who: string; what: string; sentence: string }[] = [];
+  for (const raw of text.replace(/[’‘ʼ´`]/g, "'").split(/(?<=[.!?])\s+|\n+/)) {
+    const sentence = raw.trim();
+    if (!sentence || /\?\s*$/.test(sentence) || /\bnot\b|n't\b|\bnever\b/i.test(sentence)) continue;
+    const names = new Set([...sentence.matchAll(NAME_RE)].map((m) => m[1]));
+    if (names.size !== 1) continue;
+    for (const f of FIXED_NEVER) if (names.has(f.who) && f.pattern.test(sentence)) out.push({ who: f.who, what: f.what, sentence });
+  }
+  return out;
+}
+
+/** The ages the lessons state: Ray 70 (day 45), Mali 60 (days 31, 61), Nan 40 (days 35, 92), Rose 30 (days 27, 35), Dan 32 (days 27, 31, checkpoint 30), Leo 9 (days 27, 29, 35, 57). */
+export const FIXED_AGES: readonly { who: string; age: number }[] = [
+  { who: "Ray", age: 70 }, { who: "Mali", age: 60 }, { who: "Nan", age: 40 }, { who: "Rose", age: 30 }, { who: "Dan", age: 32 }, { who: "Leo", age: 9 },
+];
+const NUM_WORDS = String.raw`(?:\d{1,3}|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)`;
+const AGE_CLAIM = new RegExp(String.raw`\b(Ray|Mali|Nan|Rose|Dan|Leo)(?:\s+and\s+(Ray|Mali|Nan|Rose|Dan|Leo))?\s+(?:is|are|'s)\s+(${NUM_WORDS})(?:\s+years?\s+old)?\b`, "gi");
+export function wrongAgeClaims(text: string): { who: string; said: number; age: number; sentence: string }[] {
+  const out: { who: string; said: number; age: number; sentence: string }[] = [];
+  for (const raw of text.replace(/[’‘ʼ´`]/g, "'").split(/(?<=[.!?])\s+|\n+|,\s+(?=and\b)/)) {
+    for (const m of raw.matchAll(AGE_CLAIM)) {
+      const said = ageValue(m[3]);
+      if (said === undefined) continue;
+      for (const who of [m[1], m[2]].filter(Boolean)) {
+        const fact = FIXED_AGES.find((a) => a.who.toLowerCase() === who.toLowerCase());
+        if (fact && fact.age !== said) out.push({ who: fact.who, said, age: fact.age, sentence: raw.trim() });
+      }
+    }
+  }
+  return out;
+}
+
 const NAME_RE = new RegExp(`\\b(${PROPER_NAMES.join("|")})\\b`, "g");
 const VERB = String.raw`(?:drink|drinks|drank|has|have|had)`;
 
@@ -71,15 +119,19 @@ export function checkCastFixedFacts(ctx: RuleContext): Problem[] {
     problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.who} lives in a house (a fixed fact of the cast: day 24 and the family weeks), not in an apartment. Use another person (Leo's cousin has an apartment) or "house".` });
   const reportDream = (file: string, id: string, where: string, c: { who: string; job: string; got: string; sentence: string }) =>
     problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.who} wants to be a ${c.job} (week 15), not a ${c.got}.` });
+  const reportNever = (file: string, id: string, where: string, c: { who: string; what: string; sentence: string }) =>
+    problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.who} never ${c.what === "cooking" ? "cooks" : c.what === "meat" ? "eats meat" : "eats vegetables"} (days 38-44, 42, checkpoint 60). Use another person or a negative.` });
+  const reportAge = (file: string, id: string, where: string, c: { who: string; said: number; age: number; sentence: string }) =>
+    problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.who} is ${c.age} in the lessons (not ${c.said}).` });
   for (const [id] of ctx.taughtIn) {
     const entry = ctx.bank.get(id);
-    entry?.item.examples.forEach((ex, i) => { for (const c of wrongDrinkClaims(ex.en)) report(entry.file, id, `examples[${i}]`, c); for (const c of wrongHomeClaims(ex.en)) reportHome(entry.file, id, `examples[${i}]`, c); for (const c of wrongDreamClaims(ex.en)) reportDream(entry.file, id, `examples[${i}]`, c); });
+    entry?.item.examples.forEach((ex, i) => { for (const c of wrongDrinkClaims(ex.en)) report(entry.file, id, `examples[${i}]`, c); for (const c of wrongHomeClaims(ex.en)) reportHome(entry.file, id, `examples[${i}]`, c); for (const c of wrongDreamClaims(ex.en)) reportDream(entry.file, id, `examples[${i}]`, c); for (const c of wrongNeverClaims(ex.en)) reportNever(entry.file, id, `examples[${i}]`, c); for (const c of wrongAgeClaims(ex.en)) reportAge(entry.file, id, `examples[${i}]`, c); });
   }
   for (const { file, sections } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) {
         if (ex.type === "grammar_note") continue;
-        for (const f of checkedEnglish(ex)) { for (const c of wrongDrinkClaims(f.text)) report(file, ex.id, f.field, c); for (const c of wrongHomeClaims(f.text)) reportHome(file, ex.id, f.field, c); for (const c of wrongDreamClaims(f.text)) reportDream(file, ex.id, f.field, c); }
+        for (const f of checkedEnglish(ex)) { for (const c of wrongDrinkClaims(f.text)) report(file, ex.id, f.field, c); for (const c of wrongHomeClaims(f.text)) reportHome(file, ex.id, f.field, c); for (const c of wrongDreamClaims(f.text)) reportDream(file, ex.id, f.field, c); for (const c of wrongNeverClaims(f.text)) reportNever(file, ex.id, f.field, c); for (const c of wrongAgeClaims(f.text)) reportAge(file, ex.id, f.field, c); }
       }
     }
   }

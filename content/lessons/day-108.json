@@ -1,0 +1,368 @@
+{
+  "day": 108,
+  "phase": 2,
+  "week": 16,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "School subjects: maths, science, history",
+    "th": "วิชาเรียน: คณิตศาสตร์ วิทยาศาสตร์ ประวัติศาสตร์"
+  },
+  "objectives": [
+    {
+      "en": "Name school subjects and talk about homework and tests",
+      "th": "เรียกชื่อวิชาเรียนและพูดเรื่องการบ้านและการสอบได้"
+    },
+    {
+      "en": "Use the most, will and going to when you talk about school",
+      "th": "ใช้ the most, will และ going to เมื่อพูดเรื่องโรงเรียนได้"
+    },
+    {
+      "en": "Say the sound /θ/ in maths and Thursday",
+      "th": "ออกเสียง /θ/ ในคำว่า maths และ Thursday ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-subject",
+    "v-maths",
+    "v-science",
+    "v-history",
+    "v-geography",
+    "v-art",
+    "v-homework",
+    "v-test",
+    "v-mistake",
+    "v-notebook"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /θ/ in maths",
+        "th": "เสียง /θ/ ใน maths"
+      },
+      "exercises": [
+        {
+          "id": "d108-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "th",
+          "ipa": "/θ/",
+          "tipTh": "maths ลงท้ายด้วย /θs/ และ Thursday ขึ้นต้นด้วย /θ/ วางปลายลิ้นเบา ๆ ระหว่างฟันแล้วเป่าลม ไม่ใช่ 'แมท' หรือ 'เธอร์สเดย์' ที่ขึ้นต้นด้วย ท คนไทยมักออกเป็น /t/ หรือ /s/ เสียงเดียวกันอยู่ในคำเหล่านี้",
+          "examples": [
+            "maths",
+            "three",
+            "tooth",
+            "Thursday"
+          ]
+        },
+        {
+          "id": "d108-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม maths ลงท้ายด้วย /θs/"
+          },
+          "text": "Maths is my favourite subject.",
+          "ipa": "/mæθs ɪz maɪ ˈfeɪvərɪt ˈsʌbdʒɪkt/",
+          "phonemes": [
+            "th"
+          ]
+        },
+        {
+          "id": "d108-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม maths และ Thursday มีเสียง /θ/"
+          },
+          "text": "I have maths on Thursday.",
+          "ipa": "/aɪ hæv mæθs ɑːn ˈθɜːrzdeɪ/",
+          "phonemes": [
+            "th"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Leo's school week",
+        "th": "ฟัง: สัปดาห์เรียนของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d108-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าวันพุธลีโอเรียนวิชาอะไร"
+          },
+          "audioText": "Leo's school week: On Monday he has maths. On Tuesday he has science. On Wednesday he has history and on Thursday he has geography. On Friday he has art.",
+          "question": {
+            "en": "What does Leo have on Wednesday?",
+            "th": "วันพุธลีโอเรียนวิชาอะไร"
+          },
+          "choices": [
+            "History",
+            "Art",
+            "Maths"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d108-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-subject"
+            },
+            {
+              "vocabId": "v-maths"
+            },
+            {
+              "vocabId": "v-science"
+            },
+            {
+              "vocabId": "v-history"
+            },
+            {
+              "vocabId": "v-geography"
+            }
+          ]
+        },
+        {
+          "id": "d108-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอสอบวิชาอะไร"
+          },
+          "audioText": "Leo: I have a test tomorrow. It is a maths test. Rose: Will you do your homework tonight? Leo: Yes, I will. I made a mistake in my notebook. I will read it again.",
+          "question": {
+            "en": "What test does Leo have?",
+            "th": "ลีโอสอบวิชาอะไร"
+          },
+          "choices": [
+            "A maths test",
+            "A history test",
+            "An art test"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d108-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-art"
+            },
+            {
+              "vocabId": "v-homework"
+            },
+            {
+              "vocabId": "v-test"
+            },
+            {
+              "vocabId": "v-mistake"
+            },
+            {
+              "vocabId": "v-notebook"
+            }
+          ]
+        },
+        {
+          "id": "d108-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Maths is my favourite subject. I have homework tonight."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my school",
+        "th": "พูด: โรงเรียนของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d108-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Maths is my favourite subject.",
+            "Leo has science on Tuesday.",
+            "History is the most interesting subject.",
+            "We use a map in geography.",
+            "Mali likes art.",
+            "Leo has a test tomorrow.",
+            "Leo will do his homework tonight.",
+            "I made a mistake in my notebook."
+          ]
+        },
+        {
+          "id": "d108-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกวิชาโปรดของคุณ พูดว่า ... is my favourite subject ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "What is your favourite subject?",
+          "sampleAnswer": "Maths is my favourite subject.",
+          "keywords": [
+            "favourite"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a test tomorrow",
+        "th": "อ่าน: สอบพรุ่งนี้"
+      },
+      "exercises": [
+        {
+          "id": "d108-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Maths is difficult. Leo has a test tomorrow. He made a mistake in his notebook. He will do his homework tonight and he will ask Rose. History is the most interesting subject. Nan likes science, Mali likes art and Leo likes geography.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who will Leo ask?",
+                "th": "ลีโอจะถามใคร"
+              },
+              "choices": [
+                "Rose",
+                "Dan",
+                "Nan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo have tomorrow?",
+                "th": "พรุ่งนี้ลีโอมีอะไร"
+              },
+              "choices": [
+                "A test",
+                "A party",
+                "A match"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is the most interesting subject?",
+                "th": "วิชาอะไรน่าสนใจที่สุด"
+              },
+              "choices": [
+                "History",
+                "Maths",
+                "Geography"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: school",
+        "th": "เขียน: โรงเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d108-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "Maths",
+            "my",
+            "favourite",
+            "subject"
+          ],
+          "answer": "Maths is my favourite subject",
+          "statementOnly": true
+        },
+        {
+          "id": "d108-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (การสอบ; การบ้าน)"
+          },
+          "text": "Leo has a ___ tomorrow. He will do his ___ tonight.",
+          "answer": [
+            "test",
+            "homework"
+          ]
+        },
+        {
+          "id": "d108-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คืนนี้ลีโอจะทำการบ้าน",
+          "accept": [
+            "Leo will do his homework tonight",
+            "Tonight Leo will do his homework",
+            "Leo is going to do his homework tonight",
+            "Tonight Leo is going to do his homework",
+            "Leo's going to do his homework tonight",
+            "Tonight Leo's going to do his homework",
+            "Leo will do the homework tonight",
+            "Tonight Leo will do the homework",
+            "Leo is going to do the homework tonight",
+            "Tonight Leo is going to do the homework",
+            "Leo's going to do the homework tonight",
+            "Tonight Leo's going to do the homework"
+          ]
+        },
+        {
+          "id": "d108-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ประวัติศาสตร์เป็นวิชาที่น่าสนใจที่สุด",
+          "accept": [
+            "History is the most interesting subject",
+            "History's the most interesting subject"
+          ]
+        },
+        {
+          "id": "d108-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานฉันทำผิดพลาดในสมุดจด",
+          "accept": [
+            "I made a mistake in my notebook yesterday",
+            "Yesterday I made a mistake in my notebook",
+            "I made a mistake in the notebook yesterday",
+            "Yesterday I made a mistake in the notebook"
+          ]
+        }
+      ]
+    }
+  ]
+}

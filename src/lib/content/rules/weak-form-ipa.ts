@@ -5,7 +5,7 @@ import type { Problem } from "../loader";
 import type { RuleContext } from "./context";
 
 export const WEAK_FORM_IPA_RULE = "weak-form-ipa";
-export const WEAK_FORMS: Readonly<Record<string, readonly string[]>> = { can: ["kən"], was: ["wəz"], were: ["wər", "wə"], are: ["ər", "ə"], to: ["tə"] };
+export const WEAK_FORMS: Readonly<Record<string, readonly string[]>> = { can: ["kən"], will: ["wəl"], was: ["wəz"], were: ["wər", "wə"], are: ["ər", "ə"], to: ["tə"] };
 
 export function checkWeakFormIpa(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];

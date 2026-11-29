@@ -1,0 +1,365 @@
+{
+  "day": 110,
+  "phase": 2,
+  "week": 16,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Technology: internet, website, app",
+    "th": "เทคโนโลยี: อินเทอร์เน็ต เว็บไซต์ แอป"
+  },
+  "objectives": [
+    {
+      "en": "Talk about technology: internet, website, screen, keyboard, password, app, video, download, online",
+      "th": "พูดเรื่องเทคโนโลยีได้: internet, website, screen, keyboard, password, app, video, download, online"
+    },
+    {
+      "en": "Say what you will do online with will and going to",
+      "th": "บอกสิ่งที่จะทำทางออนไลน์ด้วย will และ going to ได้"
+    },
+    {
+      "en": "Say the sound /v/ in video and very",
+      "th": "ออกเสียง /v/ ในคำว่า video และ very ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-internet",
+    "v-website",
+    "v-online",
+    "v-video",
+    "v-download",
+    "v-screen",
+    "v-password",
+    "v-keyboard",
+    "v-app"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /v/ in video",
+        "th": "เสียง /v/ ใน video"
+      },
+      "exercises": [
+        {
+          "id": "d110-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "v",
+          "ipa": "/v/",
+          "tipTh": "video, very, five และ visit ขึ้นต้นหรือลงท้ายด้วย /v/ ให้ฟันบนแตะริมฝีปากล่างเบา ๆ แล้วปล่อยลมพร้อมเสียงสั่นคอ ไม่ใช่ /w/ (เหมือน 'ว' ที่ริมฝีปากกลม) คนไทยมักออกเป็น 'วี' ใน video เสียงเดียวกัน",
+          "examples": [
+            "video",
+            "very",
+            "five",
+            "visit"
+          ]
+        },
+        {
+          "id": "d110-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม video ขึ้นต้นด้วย /v/ (ฟันบนแตะริมล่าง)"
+          },
+          "text": "Leo watches a video.",
+          "ipa": "/ˈliːoʊ ˈwɑːtʃɪz ə ˈvɪdioʊ/",
+          "phonemes": [
+            "v"
+          ]
+        },
+        {
+          "id": "d110-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม video และ very ขึ้นต้นด้วย /v/"
+          },
+          "text": "The video is very funny.",
+          "ipa": "/ðə ˈvɪdioʊ ɪz ˈveri ˈfʌni/",
+          "phonemes": [
+            "v"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Leo's computer",
+        "th": "ฟัง: คอมพิวเตอร์ของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d110-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรใหญ่"
+          },
+          "audioText": "Leo has a new computer. The screen is big and the keyboard is small. Leo will use the internet. He is going to watch a video online.",
+          "question": {
+            "en": "What is big?",
+            "th": "อะไรใหญ่"
+          },
+          "choices": [
+            "The screen",
+            "The keyboard",
+            "The password"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d110-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-internet"
+            },
+            {
+              "vocabId": "v-website"
+            },
+            {
+              "vocabId": "v-online"
+            },
+            {
+              "vocabId": "v-video"
+            },
+            {
+              "vocabId": "v-download"
+            }
+          ]
+        },
+        {
+          "id": "d110-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าแดนจะซื้ออะไรทางออนไลน์"
+          },
+          "audioText": "Dan: My password is long. I will remember it. I will buy the ticket online. Nan: What website? Dan: The hotel website. Leo: I will download the app.",
+          "question": {
+            "en": "What will Dan buy online?",
+            "th": "แดนจะซื้ออะไรทางออนไลน์"
+          },
+          "choices": [
+            "The ticket",
+            "The app",
+            "The keyboard"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d110-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-screen"
+            },
+            {
+              "vocabId": "v-password"
+            },
+            {
+              "vocabId": "v-keyboard"
+            },
+            {
+              "vocabId": "v-app"
+            }
+          ]
+        },
+        {
+          "id": "d110-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The website is easy. I will download the video online."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: technology",
+        "th": "พูด: เทคโนโลยี"
+      },
+      "exercises": [
+        {
+          "id": "d110-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I use the internet.",
+            "The screen is big.",
+            "The keyboard is on the desk.",
+            "My password is long.",
+            "The website is easy.",
+            "I will buy it online.",
+            "Leo will download the app.",
+            "The video is funny."
+          ]
+        },
+        {
+          "id": "d110-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบว่าคุณใช้อินเทอร์เน็ตไหม ตอบ Yes, I do. หรือ No, I don't. แล้วพูดต่ออีกประโยค"
+          },
+          "prompt": "Do you use the internet?",
+          "sampleAnswer": "Yes, I do. I watch a video online.",
+          "keywords": [
+            "internet"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: buying online",
+        "th": "อ่าน: ซื้อของออนไลน์"
+      },
+      "exercises": [
+        {
+          "id": "d110-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo is going to buy a keyboard online. The website is easy and the keyboard is cheaper than in the store. He will use his password. Then he will download an app and watch a video. His computer has a big screen.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where will Leo buy the keyboard?",
+                "th": "ลีโอจะซื้อคีย์บอร์ดที่ไหน"
+              },
+              "choices": [
+                "Online",
+                "In the store",
+                "At the market"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will Leo use?",
+                "th": "ลีโอจะใช้อะไร"
+              },
+              "choices": [
+                "His password",
+                "His passport",
+                "His wallet"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will Leo watch?",
+                "th": "ลีโอจะดูอะไร"
+              },
+              "choices": [
+                "A video",
+                "A film",
+                "A match"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: technology",
+        "th": "เขียน: เทคโนโลยี"
+      },
+      "exercises": [
+        {
+          "id": "d110-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "will",
+            "My",
+            "cousin",
+            "download",
+            "the",
+            "app"
+          ],
+          "answer": "My cousin will download the app",
+          "statementOnly": true
+        },
+        {
+          "id": "d110-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ออนไลน์; รหัสผ่าน)"
+          },
+          "text": "I will buy it ___. My ___ is long.",
+          "answer": [
+            "online",
+            "password"
+          ]
+        },
+        {
+          "id": "d110-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันจะซื้อมันออนไลน์",
+          "accept": [
+            "I will buy it online",
+            "I'll buy it online",
+            "I am going to buy it online",
+            "I'm going to buy it online"
+          ]
+        },
+        {
+          "id": "d110-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หน้าจอใหญ่",
+          "accept": [
+            "The screen is big",
+            "The screen's big"
+          ]
+        },
+        {
+          "id": "d110-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พรุ่งนี้ลีโอจะดาวน์โหลดวิดีโอ",
+          "accept": [
+            "Leo will download the video tomorrow",
+            "Tomorrow Leo will download the video",
+            "Leo is going to download the video tomorrow",
+            "Tomorrow Leo is going to download the video",
+            "Leo's going to download the video tomorrow",
+            "Tomorrow Leo's going to download the video",
+            "Leo will download a video tomorrow",
+            "Tomorrow Leo will download a video",
+            "Leo is going to download a video tomorrow",
+            "Tomorrow Leo is going to download a video",
+            "Leo's going to download a video tomorrow",
+            "Tomorrow Leo's going to download a video"
+          ]
+        }
+      ]
+    }
+  ]
+}
