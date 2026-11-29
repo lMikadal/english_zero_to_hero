@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { CompleteLessonResponse } from "@/lib/attempts/contract";
 import { CompletionScreen, type Completion } from "./CompletionScreen";
 
-const WORDS = [{ word: "hello", th: "สวัสดี" }, { word: "name", th: "ชื่อ" }];
+const WORDS = [{ id: "v-hello", word: "hello", th: "สวัสดี" }, { id: "v-name", word: "name", th: "ชื่อ" }];
 const response: CompleteLessonResponse = {
   progress: { day: 1, status: "done", score: 0.8, completedAt: "2026-11-25T10:00:00.000Z" }, streak: { current: 3, longest: 5 }, currentDay: 2, pendingCheckpoint: null,
   summary: { wordsLearned: 5, plan: { status: "on_track", daysBehind: -1, projectedFinish: "2027-11-24" } },
@@ -28,12 +28,14 @@ describe("CompletionScreen: the lesson summary", () => {
     expect(screen.getByRole("link", { name: "กลับหน้าแรก" })).toHaveAttribute("href", "/");
   });
 
-  it("a server that sends no summary (an older answer): the list from the lesson only, no number", () => {
-    const { summary: _, ...old } = response;
+  it("done with no summary = not the first completion of this day (the server sends the summary only then): no summary block, everything else as before", () => {
+    const { summary: _, ...again } = response;
     void _;
-    show({ status: "done", response: old });
-    expect(screen.getByText("คำใหม่วันนี้ (2)")).toBeInTheDocument();
+    show({ status: "done", response: again });
+    expect(screen.queryByRole("heading", { level: 2, name: "สรุปวันนี้" })).toBeNull();
+    expect(screen.queryByText(/คำใหม่วันนี้/)).toBeNull();
     expect(screen.queryByText("คำที่เรียนแล้ว")).toBeNull();
+    expect(screen.getByText("คะแนนบทเรียน 80%")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "ไปบทถัดไป" })).toBeInTheDocument();
   });
 

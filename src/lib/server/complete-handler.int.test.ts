@@ -118,10 +118,10 @@ describe("completing a lesson", () => {
     const rowsBefore = { p: await progressRow(1), s: await streak(), pr: await profile() };
     const later = new Date(NOW.getTime() + 86_400_000 * 3);
     const second = ok(await complete(req(1, later.toISOString()), later));
-    // the stored state is reported unchanged; only the plan in the summary is computed for the moment of asking (3 days later)
-    expect({ ...second, summary: undefined }).toEqual({ ...first, summary: undefined });
-    expect(second.summary?.wordsLearned).toBe(first.summary?.wordsLearned);
-    expect(second.summary?.plan).toMatchObject({ status: "slightly_behind", daysBehind: 2 });
+    // the stored state is reported unchanged; the lesson summary belongs to the first completion only
+    expect(first.summary).toBeDefined();
+    expect(second).not.toHaveProperty("summary");
+    expect(second).toEqual({ ...first, summary: undefined });
     expect({ p: await progressRow(1), s: await streak(), pr: await profile() }).toEqual(rowsBefore);
   });
 

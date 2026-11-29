@@ -1,14 +1,14 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
 import { smallTargets } from "@/components/exercises/touch-target-check";
 import { LessonSummary, planText, thaiDate } from "./LessonSummary";
 
 const WORDS = [
-  { word: "hello", th: "สวัสดี" }, { word: "name", th: "ชื่อ" }, { word: "cat", th: "แมว" }, { word: "meet", th: "พบ" }, { word: "nice", th: "ดี" },
+  { id: "v-hello", word: "hello", th: "สวัสดี" }, { id: "v-name", word: "name", th: "ชื่อ" }, { id: "v-cat", word: "cat", th: "แมว" }, { id: "v-meet", word: "meet", th: "พบ" }, { id: "v-nice", word: "nice", th: "ดี" },
 ];
-const many = (n: number) => Array.from({ length: n }, (_, i) => ({ word: `word${i + 1}`, th: `คำที่ ${i + 1}` }));
+const many = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `v-word${i + 1}`, word: `word${i + 1}`, th: `คำที่ ${i + 1}` }));
 const ON_TRACK = { status: "on_track", daysBehind: -1, projectedFinish: "2027-11-24" } as const;
 const SUMMARY = { wordsLearned: 185, plan: ON_TRACK };
 
@@ -58,6 +58,20 @@ describe("LessonSummary", () => {
     await userEvent.click(screen.getByText("คำใหม่วันนี้ (15)"));
     expect(within(screen.getByRole("list", { name: "คำใหม่วันนี้" })).getAllByRole("listitem")).toHaveLength(12);
     expect(screen.getByText("และอีก 3 คำ")).toBeInTheDocument();
+  });
+
+  it("two vocabulary entries spelled the same (a noun and a verb) are both listed: rows are keyed by vocab id, not by spelling", async () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const twins = [{ id: "v-drink-n", word: "drink", th: "เครื่องดื่ม" }, { id: "v-drink-v", word: "drink", th: "ดื่ม" }];
+      render(<LessonSummary words={twins} summary={null} />);
+      await userEvent.click(screen.getByText("คำใหม่วันนี้ (2)"));
+      const items = within(screen.getByRole("list", { name: "คำใหม่วันนี้" })).getAllByRole("listitem");
+      expect(items.map((li) => li.textContent)).toEqual(["drinkเครื่องดื่ม", "drinkดื่ม"]);
+      expect(errors.mock.calls.filter((c) => String(c[0]).includes("same key"))).toEqual([]);
+    } finally {
+      errors.mockRestore();
+    }
   });
 
   it("12 words (the most a lesson has today) are all shown, with no 'more' line", async () => {

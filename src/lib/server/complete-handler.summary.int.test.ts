@@ -50,12 +50,13 @@ describe("summary.wordsLearned", () => {
     expect(seen[5]).toBe(seen[4]); // the review day adds nothing
   });
 
-  it("completing a finished day again (a resent request) reports the same summary and changes nothing", async () => {
-    await complete(1);
-    const second = await complete(2);
+  it("only the FIRST completion of a day carries a summary: completing a finished day again reports the stored state without one", async () => {
+    const first = await complete(1);
+    expect(first.summary).toBeDefined();
+    await complete(2);
     const again = await complete(1);
-    expect(again.summary?.wordsLearned).toBe(second.summary?.wordsLearned);
-    expect(again.summary?.wordsLearned).toBe(await home());
+    expect(again).not.toHaveProperty("summary");
+    expect(again.progress).toEqual(first.progress);
     expect(await db.select().from(progress)).toHaveLength(2);
   });
 });
