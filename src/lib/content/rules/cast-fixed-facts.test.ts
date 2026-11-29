@@ -96,3 +96,15 @@ describe("cast-fixed-facts: misfires found in the week 16 review", () => {
     for (const t of ["Leo likes vegetables.", "Leo wants a salad.", "Dan likes cooking."]) expect(run(t), t).toHaveLength(1);
   });
 });
+
+describe("cast-fixed-facts: a speaker label only at the start of a line or after a sentence end (never after to / says)", () => {
+  it("'Rose wrote a message to Dan: I will cook' does not make Dan the speaker", () => {
+    for (const t of ['Rose wrote a message to Dan: "I will cook dinner."', 'Leo says: "I will cook."', "Mali wrote to Dan: I will cook rice."]) expect(run(t), t).toEqual([]);
+  });
+  it("still reads a label at the start of the text, a line, or after a sentence end", () => {
+    expect(run("Dan: I will cook dinner.")).toHaveLength(1);
+    expect(run("Rose: Hello.\nDan: I will cook dinner.")).toHaveLength(1);
+    expect(run('Rose: Hello! Dan: I agree. I will offer to cook.')).toHaveLength(1);
+    expect(run('Rose says "Hello." Dan: I will cook.')).toHaveLength(1);
+  });
+});
