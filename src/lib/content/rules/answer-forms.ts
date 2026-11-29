@@ -2,7 +2,7 @@
 // only where an expression has ONE reading. Where it cannot fold (ambiguous 's, 'd, Name's, ordinals, big numbers, zero),
 // the author must either list every spelling the learner may type, or set `strict: true` on the item (which turns
 // the folding off and says "only this spelling"). Checked for typed accepted answers of dictation, translate_th_en and fill_blank.
-import { ADJECTIVES, ADVERBS, CONTRACTIONS, NUMBER_WORDS, S_BASES, isParticipleLike, isSForm, isSafeAfterS, sReading } from "@/lib/answers/equivalents";
+import { ADJECTIVES, ADVERBS, CONTRACTIONS, NUMBER_WORDS, PERFECT_ONLY, S_BASES, isParticipleLike, isSForm, isSafeAfterS, sReading } from "@/lib/answers/equivalents";
 import { normalizeAnswer } from "@/lib/answers/normalize";
 import type { Problem } from "../loader";
 import type { Exercise } from "../schema";
@@ -150,7 +150,7 @@ export function checkAnswerForms(ctx: RuleContext): Problem[] {
               const w = skipAdverbs(rest);
               if (w !== undefined && isParticipleLike(w) && (S_BASES.includes(prev) || NAMES.has(prev))) {
                 const hypothetical = [...tokens.slice(0, i - 1), `${prev}'s`, ...tokens.slice(i + 1)];
-                const folded = S_BASES.includes(prev) && sReading(hypothetical.slice(0, clauseEnd[i]), i - 1) === "has";
+                const folded = (S_BASES.includes(prev) && sReading(hypothetical.slice(0, clauseEnd[i]), i - 1) === "has") || (NAMES.has(prev) && rest[0] === w && PERFECT_ONLY.has(w));
                 if (!folded && !listed(variant(i - 1, `${prev}'s`, 2))) {
                   add(`"${raw}": "${prev} has ..." is not folded with "${prev}'s ..." here. Also accept the contracted form ("${variant(i - 1, `${prev}'s`, 2)}"), ${STRICT}.`);
                 }

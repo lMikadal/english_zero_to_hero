@@ -113,7 +113,7 @@ export function sReading(tokens: readonly string[], i: number): "is" | "has" | n
   return next !== undefined && isSafeAfterS(next) ? "is" : null;
 }
 /** Participles that only the present perfect uses ("He's gone" = "He has gone"): 's before them is "has". Not: done, worn, drunk (adjectives too) and -ed words. */
-const PERFECT_ONLY = new Set(["gone", "seen", "eaten", "written", "taken", "given", "driven", "ridden", "spoken", "swum", "sung", "drawn", "forgotten", "won", "flown", "brought", "bought", "spent", "had"]);
+export const PERFECT_ONLY = new Set(["gone", "seen", "eaten", "written", "taken", "given", "driven", "ridden", "spoken", "swum", "sung", "drawn", "forgotten", "won", "flown", "brought", "bought", "spent", "had"]);
 const NAME_S = /^[a-z]+'s$/;
 const WOULD = /^(i|you|he|she|we|they)'d$/;
 const NOT_ED = new Set(["speed", "breed", "indeed", "hundred", "need", "feed", "seed", "weed", "deed", "reed", "heed", "shed", "sled", "naked"]);
