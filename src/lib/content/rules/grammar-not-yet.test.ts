@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -497,5 +497,42 @@ describe("will (week 16): will, won't and 'll from day 107", () => {
       expect(check(on(105, say(105, t)), bank2), t).toHaveLength(1);
       expect(check(on(106, say(106, t)), bank2), t).toEqual([]);
     }
+  });
+});
+
+describe("should (day 113), must (day 114), have to (day 115)", () => {
+  const bank = [...BANK, verb("swim"), verb("go"), verb("sleep"), verb("cook")];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  it("registers the days and the structures", () => {
+    expect([SHOULD_DAY, MUST_DAY, HAVE_TO_DAY]).toEqual([113, 114, 115]);
+    expect(GRAMMAR_STRUCTURES.should).toMatchObject({ day: 113 });
+    expect(GRAMMAR_STRUCTURES.must).toMatchObject({ day: 114 });
+    expect(GRAMMAR_STRUCTURES["have-to"]).toMatchObject({ day: 115 });
+  });
+  it("should, shouldn't and should not are gated at day 113", () => {
+    for (const t of ["You should sleep.", "You shouldn't swim.", "He should not go.", "Should I sleep?", "I think you should go."]) {
+      expect(at(112, t), t).toHaveLength(1);
+      expect(at(112, t)[0].message).toContain("day 113");
+      expect(at(113, t), t).toEqual([]);
+    }
+  });
+  it("must, mustn't and must not are gated at day 114", () => {
+    for (const t of ["You must sleep.", "You mustn't swim.", "We must not go.", "Must I go?"]) {
+      expect(at(113, t), t).toHaveLength(1);
+      expect(at(113, t)[0].message).toContain("day 114");
+      expect(at(114, t), t).toEqual([]);
+    }
+  });
+  it("have / has / had to + a verb is gated at day 115, also in questions and negatives; have + a noun is free", () => {
+    for (const t of ["I have to sleep.", "She has to go.", "We don't have to swim.", "Does he have to cook?", "He doesn't have to go."]) {
+      expect(at(114, t), t).toHaveLength(1);
+      expect(at(114, t)[0].message).toContain("day 115");
+      expect(at(115, t), t).toEqual([]);
+    }
+    for (const t of ["I have a bag to carry.", "She has a house.", "We have time to swim."]) expect(at(60, t), t).toEqual([]);
+  });
+  it("a grammar note may show the form it explains", () => {
+    const note = { id: exId(113, "note"), type: "grammar_note", instruction, titleTh: "ก", bodyTh: "ก", examples: [{ en: "You should sleep.", th: "ก" }], structures: ["should"] } as Exercise;
+    expect(check(on(113, note), bank)).toEqual([]);
   });
 });
