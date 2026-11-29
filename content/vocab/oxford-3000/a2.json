@@ -1178,7 +1178,6 @@
     "ipa": { "us": "/ˈtʃaɪldhʊd/", "uk": "/ˈtʃaɪldhʊd/" },
     "th": "วัยเด็ก",
     "topics": ["people_family"],
-    "countability": "uncountable",
     "examples": [{ "en": "Ray had a happy childhood.", "th": "เรย์มีวัยเด็กที่มีความสุข" }, { "en": "My childhood was in a village.", "th": "วัยเด็กของฉันอยู่ในหมู่บ้าน" }],
     "collocations": ["a happy childhood"]
   },

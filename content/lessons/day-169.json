@@ -96,7 +96,7 @@
               "th": "มาลีเกิดที่เชียงใหม่"
             },
             {
-              "en": "She started painting as a teenager.",
+              "en": "She started painting when she was a teenager.",
               "th": "เธอเริ่มวาดภาพตอนเป็นวัยรุ่น"
             },
             {
@@ -185,7 +185,7 @@
           "instruction": {
             "th": "ฟังเรย์เล่าแล้วตอบว่าเรย์แต่งงานตอนอายุเท่าไร"
           },
-          "audioText": "Ray: I was born in a small village. I had a happy childhood. I married when I was twenty-five. I retired ten years ago. I have not forgotten my childhood. I am an adult now, but I still remember it.",
+          "audioText": "Ray: I was born in a small village. I had a happy childhood. I married when I was twenty-five. I retired ten years ago. I have not forgotten my childhood. I am an adult now.",
           "question": {
             "en": "How old was Ray when he married?",
             "th": "เรย์แต่งงานตอนอายุเท่าไร"
@@ -223,7 +223,7 @@
           "lines": [
             "Mali was born in Chiang Mai.",
             "She had a happy childhood.",
-            "She started painting as a teenager.",
+            "She started painting when she was a teenager.",
             "She has painted for thirty years.",
             "She has achieved a lot.",
             "Dan and Rose married ten years ago.",
@@ -259,7 +259,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Dan was born in January. He had a happy childhood. When he was a teenager, he decided to be a doctor. He graduated from the university and he applied for a job at the hospital. He has worked there for eight years. Dan and Rose married ten years ago, and Leo was born one year later. Dan has achieved his goal: he is a doctor, and he has not forgotten his childhood.",
+          "text": "Dan was born in January. He had a happy childhood. When he was a teenager, he decided to be a doctor. He graduated and he applied for a job at the hospital. He has worked there for eight years. Dan and Rose married ten years ago, and Leo was born one year later. Dan has achieved his goal: he is a doctor, and he has not forgotten his childhood. Leo is nine and he is not an adult.",
           "questions": [
             {
               "question": {
@@ -292,8 +292,8 @@
               },
               "choices": [
                 "His goal",
-                "A medal",
-                "A record"
+                "A prize",
+                "A pension"
               ],
               "answer": 0
             }
@@ -342,9 +342,9 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ลีโอเกิดเดือนพฤษภาคม",
+          "th": "ลีโอเกิดเมื่อเก้าปีที่แล้ว",
           "accept": [
-            "Leo was born in May"
+            "Leo was born nine years ago"
           ]
         },
         {
