@@ -134,6 +134,12 @@ export function checkWouldLikeForm(ctx: RuleContext): Problem[] {
     if (item.pos === "verb") verbs.add(w);
     if (item.pos === "noun" || item.pos === "adjective") nouns.add(w);
   }
+  const nounForms = new Set<string>(); // every noun of the bank with its plural: "cooking lessons" is a compound, "swimming every day" is not
+  for (const { item } of ctx.bank.values()) {
+    if (item.pos !== "noun") continue;
+    const w = item.word.toLowerCase();
+    for (const f of [w, `${w}s`, `${w}es`, item.forms?.plural?.toLowerCase()]) if (f) nounForms.add(f);
+  }
   for (const w of nouns) verbs.delete(w); // "play", "work", "drink": a noun too, so "would like play" is not judged
   for (const { file, sections } of ctx.units) {
     for (const section of sections) {
@@ -151,7 +157,7 @@ export function checkWouldLikeForm(ctx: RuleContext): Problem[] {
               const x = t[k], next = t[k + 1];
               if (x === "likes" || x === "liked") why = `"would like" never changes: "would ${x}" is not English (I would like tea)`;
               else if (x === "to" && next === "like") why = `"would to like" is not English: say "would like"`;
-              else if (x === "like" && next !== undefined && (verbs.has(next) || (next.length > 4 && next.endsWith("ing") && !nouns.has(next) && (t[k + 2] === undefined || ["and", "or", "in", "on", "at", "with", "too", "now", "today", "tomorrow"].includes(t[k + 2]))))) why = `"would like" is followed by a noun or "to" + a verb ("would like tea", "would like to swim"), not by "${next}"`;
+              else if (x === "like" && next !== undefined && (verbs.has(next) || (next.length > 4 && next.endsWith("ing") && !nouns.has(next) && (t[k + 2] === undefined || !nounForms.has(t[k + 2]))))) why = `"would like" is followed by a noun or "to" + a verb ("would like tea", "would like to swim"), not by "${next}"`;
             });
             if (why) problems.push({ rule: WOULD_LIKE_FORM_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": ${why}.` });
           }
