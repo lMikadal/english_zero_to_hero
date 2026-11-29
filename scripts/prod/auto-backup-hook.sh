@@ -26,7 +26,7 @@ STATE_FILE="${STATE_FILE:-}"
 export STATE_FILE
 . "$here/auto-backup-state.sh"
 
-before=$(cksum < "$STATE_FILE" 2> /dev/null || echo none)
+before=$(cat "$STATE_FILE" 2> /dev/null | cksum)
 
 timeout -k 10 "$secs" sh "$here/auto-backup.sh" < /dev/null &
 pid=$!
@@ -48,11 +48,17 @@ where="${log_file:+ Log: $log_file.}"
 
 case "$rc" in
   124|137)
-    record "timed out after $secs s and was stopped (a docker or pg_dump call did not finish). No backup was taken this time"
-    echo "WARNING: the automatic backup timed out after $secs s and was stopped; no backup was taken this time.$where Details: make $status_target. A backup by hand: make ${status_target%-auto-status} (backup อัตโนมัติหมดเวลา $secs วินาที จึงถูกหยุด รอบนี้ยังไม่ได้ backup)"
+    # the stopped run may need a moment to die; it must not keep the lock into the next run ("already running")
+    still=""
+    if [ -n "$log_file" ] && command -v flock > /dev/null 2>&1; then
+      flock -w 20 "${log_file%.log}.lock" true 2> /dev/null || still=" A part of the stopped run is still alive and holds ${log_file%.log}.lock: until it ends, automatic backups are skipped."
+    fi
+    # "no verified backup": a run stopped during verification leaves its -auto file behind, unverified
+    record "timed out after $secs s and was stopped before it finished (a docker or pg_dump call took too long). No verified backup came out of this run.$still"
+    echo "WARNING: the automatic backup timed out after $secs s and was stopped before it finished.$still$where Details: make $status_target. A backup by hand: make ${status_target%-auto-status} (backup อัตโนมัติหมดเวลา $secs วินาที จึงถูกหยุด รอบนี้ยังไม่มี backup ที่ตรวจแล้ว)"
     ;;
   *)
-    after=$(cksum < "$STATE_FILE" 2> /dev/null || echo none)
+    after=$(cat "$STATE_FILE" 2> /dev/null | cksum)
     [ "$before" != "$after" ] || record "the run ended with exit $rc before it could record a result (see what it printed above)"
     echo "WARNING: the automatic backup failed (exit $rc).$where Details: make $status_target (backup อัตโนมัติล้มเหลว)"
     ;;

@@ -8,7 +8,7 @@
 // stdin the way the real one does. The same thing against real Docker is the CI step "under a terminal" of the job
 // `prod-image` (make ci-up under `script`) and docs/FEATURE_MAP.md.
 // @vitest-environment node
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -171,6 +171,7 @@ describe("auto-backup-hook.sh: what `make prod-up` / `prod-down` run", () => {
     expect(r.out, r.out).toContain("rc=0");
     expect(r.out).toMatch(/backup ok/);
     expect(r.out).not.toMatch(/WARNING/);
+    expect(r.out, "the first run has no state file yet: that must not print a shell error").not.toMatch(/No such file/);
     expect(dumps()).toHaveLength(1);
     expect(read(stateFile())).toMatch(/^result=ok$/m);
   });
@@ -205,6 +206,19 @@ describe("auto-backup-hook.sh: what `make prod-up` / `prod-down` run", () => {
     const r = hook(env({ AUTO_BACKUP_TIMEOUT: "30" }));
     expect(r.out, r.out).toMatch(/backup ok/);
     expect(read(stateFile())).toMatch(/^result=ok$/m);
+  });
+
+  it("interrupting the hook (Ctrl-C reaches it, not the background run) stops the whole run: nothing keeps the lock", async () => {
+    const child = spawn("sh", [script("auto-backup-hook.sh")], { env: env({ AUTO_BACKUP_TIMEOUT: "60", FAKE_HANG: "pg_dump" }) as unknown as NodeJS.ProcessEnv, stdio: "ignore" });
+    const exited = new Promise<number | null>((resolve) => child.on("exit", (code) => resolve(code)));
+    // wait until the run is inside the hung pg_dump
+    for (let i = 0; i < 100 && !read(path.join(tmp, "calls.log")).includes("pg_dump"); i++) await new Promise((r) => setTimeout(r, 100));
+    expect(read(path.join(tmp, "calls.log"))).toContain("pg_dump");
+    child.kill("SIGTERM"); // the same trap handles INT, TERM and HUP
+    expect(await exited).toBe(130);
+    const r = hook(env({ AUTO_BACKUP_TIMEOUT: "30" }));
+    expect(r.out, r.out).toMatch(/backup ok/);
+    expect(r.out).not.toMatch(/already running/);
   });
 
   it("an ordinary failure keeps the script's own, precise record and the warning says where to read it", () => {

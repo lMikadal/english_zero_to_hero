@@ -309,6 +309,8 @@ make prod-backup-verify FILE=backups/ezh-english_zero_to_hero-20261127-230734.du
 | มือถือเห็นหน้า "อุปกรณ์นี้ไม่ได้รับอนุญาตให้ใช้แอป" | คัดลอกเลข IP ที่แสดงบนหน้านั้นไปใส่ใน `ALLOWED_IPS` ใน `.env.prod` แล้ว `make prod-up` (หัวข้อ 4.3.1) ถ้าเลขนั้นไม่ตรงกับเลขของมือถือใน `tailscale status` ให้หยุดและส่งให้ผม |
 | ทุกหน้าตอบ 500 หลังแก้ `ALLOWED_IPS` | ปกติ `make prod-up` จะหยุดก่อนถ้าพิมพ์ผิด แต่ถ้าเกิดขึ้น: `make prod-logs` แล้วหาคำว่า `invalid entry` จะบอกว่ารายการไหนผิด แก้แล้ว `make prod-up` |
 | `make prod-status` ขึ้น `access FAIL` | อ่านบรรทัดที่ขึ้นต้น `access FAIL` (บอกว่าข้อไหนไม่ผ่าน: เครื่องเองถูกปฏิเสธ / เลขที่ไม่อยู่ในรายการเข้าได้ / header ปลอมถูกเชื่อ) ส่งให้ผม อย่าเปิดบนมือถือจนกว่าจะ `access ok` |
+| `make prod-up` / `prod-down` ขึ้น `WARNING: the automatic backup failed` หลังค้างราว 5 นาที และ `make prod-backup-auto-status` บอกว่ายังไม่เคยมี backup | บั๊กของเวอร์ชันก่อน 2026-11-29 (แก้แล้ว): เมื่อสั่งจาก terminal backup อัตโนมัติค้างที่คำสั่ง docker ตัวแรกแล้วถูกตัดที่ 300 วินาที โดยไม่เขียน log ข้อมูลไม่เสียหาย แค่ยังไม่มี backup: อัปเดตโค้ด (`git pull`) แล้ว `make prod-up` อีกครั้ง หรือสั่ง `make prod-backup` เอง (คำสั่งนี้ไม่ได้รับผลจากบั๊ก) |
+| `WARNING: the automatic backup timed out after 300 s` | backup อัตโนมัติใช้เวลานานเกินและถูกหยุด แอปยังเปิด/ปิดตามปกติ อ่านเหตุใน `data/backup-auto.log` หรือ `make prod-backup-auto-status` แล้วสั่ง `make prod-backup` เอง ถ้าขึ้นซ้ำ ส่งข้อความให้ผม |
 | ข้อมูลเพี้ยน | `make prod-restore` จาก backup ล่าสุด (หัวข้อ 6) |
 
 ### พื้นที่ดิสก์เต็ม

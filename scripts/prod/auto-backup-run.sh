@@ -11,10 +11,10 @@ STATE_FILE="${STATE_FILE:-$repo/data/backup-auto$tag.state}"
 export STATE_FILE
 . "$here/auto-backup-state.sh"
 
-before=$(cksum < "$STATE_FILE" 2> /dev/null || echo none)
+before=$(cat "$STATE_FILE" 2> /dev/null | cksum)
 "${MAKE:-make}" -C "$repo" --no-print-directory "$project-backup-auto-run" && exit 0
 rc=$?
-after=$(cksum < "$STATE_FILE" 2> /dev/null || echo none)
+after=$(cat "$STATE_FILE" 2> /dev/null | cksum)
 if [ "$before" = "$after" ]; then
   now=$(date '+%F %T')
   state_set "result=FAILED" "at=$now" "message=the automatic backup run failed before it could record a result (exit $rc). See: journalctl --user -u ezh-$project-backup.service. Usual causes: .env.prod unreadable, the project folder was moved" "attempt=FAILED" "attempt_at=$now"
