@@ -61,7 +61,7 @@ export function checkPresentPerfectForm(ctx: RuleContext): Problem[] {
                 if (w === "gone" && (PLURAL.has(prev) && prev !== "they" || (question && i === 0 && ["you", "i", "we"].includes(t[i + 1] ?? "")))) add(BEEN_GONE_PERSON_RULE, `"I / we have gone to" says the speaker is still there; for a visit that is over say "have been to" ("I have been to Japan").`, "warning");
               }
             }
-            const whenQuestion = t[0] === "when" && hv.length > 0;
+            const whenQuestion = t[0] === "when" && (t[1] === "have" || t[1] === "has");
             if (perfect || whenQuestion) {
               const time = /\b(?:yesterday|ago)\b/i.test(sentence) || /\blast\s+(?:week|month|year|night|monday|tuesday|wednesday|thursday|friday|saturday|sunday|december|summer|time)\b/i.test(sentence) || /\bin\s+(?:19|20)\d\d\b/.test(sentence) || whenQuestion;
               if (time) add(PRESENT_PERFECT_TIME_RULE, `the present perfect does not go with a finished time ("yesterday", "last week", "in 2020", "two days ago", "When ...?"): use the past simple ("I saw him yesterday").`);
