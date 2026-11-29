@@ -150,7 +150,7 @@ export function checkAnswerForms(ctx: RuleContext): Problem[] {
               const w = skipAdverbs(rest);
               if (w !== undefined && isParticipleLike(w) && (S_BASES.includes(prev) || NAMES.has(prev))) {
                 const hypothetical = [...tokens.slice(0, i - 1), `${prev}'s`, ...tokens.slice(i + 1)];
-                const folded = (S_BASES.includes(prev) && sReading(hypothetical.slice(0, clauseEnd[i]), i - 1) === "has") || (NAMES.has(prev) && rest[0] === w && PERFECT_ONLY.has(w));
+                const folded = (S_BASES.includes(prev) && sReading(hypothetical.slice(0, clauseEnd[i]), i - 1) === "has") || (NAMES.has(prev) && rest[0] === w && (PERFECT_ONLY.has(w) || w === "been"));
                 if (!folded && !listed(variant(i - 1, `${prev}'s`, 2))) {
                   add(`"${raw}": "${prev} has ..." is not folded with "${prev}'s ..." here. Also accept the contracted form ("${variant(i - 1, `${prev}'s`, 2)}"), ${STRICT}.`);
                 }

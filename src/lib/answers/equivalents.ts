@@ -157,7 +157,7 @@ export function canonicalAnswer(normalised: string): string {
     if (t === "hundred" && tokens[i - 1] === "a") {
       out[out.length - 1] = "one"; // "a hundred" = "100"
       out.push(t);
-    } else if (NAME_S.test(t) && next !== undefined && PERFECT_ONLY.has(next)) {
+    } else if (NAME_S.test(t) && next !== undefined && (PERFECT_ONLY.has(next) || next === "been")) {
       out.push(t.slice(0, -2), "has"); // "Leo's won" = "Leo has won": a possessive cannot be followed by a perfect-only participle
     } else if (S_FORM.test(t)) {
       const reading = sReading(tokens, i);
