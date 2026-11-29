@@ -14,6 +14,10 @@ const nouns = [
   vocabItem({ id: "v-luggage", word: "luggage", countability: "uncountable" }),
   vocabItem({ id: "v-furniture", word: "furniture", countability: "uncountable" }),
   vocabItem({ id: "v-news", word: "news", countability: "uncountable" }),
+  vocabItem({ id: "v-rain", word: "rain", countability: "uncountable" }),
+  vocabItem({ id: "v-snow", word: "snow", countability: "uncountable" }),
+  vocabItem({ id: "v-little", word: "little", pos: "adjective" }),
+  vocabItem({ id: "v-bottle", word: "bottle", forms: { plural: "bottles" } }),
   vocabItem({ id: "v-coffee", word: "coffee", countability: "both" }),
   vocabItem({ id: "v-egg", word: "egg", forms: { plural: "eggs" } }),
   vocabItem({ id: "v-chair", word: "chair", forms: { plural: "chairs" } }),
@@ -59,5 +63,20 @@ describe("countability: many / a / plural with the marker of the bank", () => {
   });
   it("unmarked nouns are never reported as uncountable", () => {
     expect(rules("I have a park. There are two parks. I have many parks.")).toEqual([]);
+  });
+});
+
+describe("countability: false positives from the week 18 review", () => {
+  it("uncountable-plural does not read a verb as a plural (It rains, It snows, Mali waters the garden)", () => {
+    for (const t of ["It rains in July.", "It snows in winter.", "Mali waters the garden.", "She always waters the park.", "It never rains here.", "Dan sometimes waters the park."]) expect(rules(t).filter((r) => r.startsWith("uncountable-plural")), t).toEqual([]);
+    for (const t of ["I need two advices.", "We buy furnitures.", "She has many homeworks."]) expect(rules(t).filter((r) => r.startsWith("uncountable-plural")), t).toHaveLength(1);
+  });
+  it("a-uncountable allows a little, a bit of, a lot of and a container of", () => {
+    for (const t of ["I have a little money.", "I have a little rice.", "I need a little advice.", "I have a bit of rice.", "There is a lot of rice.", "I have a bottle of water.", "A little rain is fine."]) expect(rules(t).filter((r) => r.startsWith("a-uncountable")), t).toEqual([]);
+    for (const t of ["I eat a rice.", "I need an advice."]) expect(rules(t).filter((r) => r.startsWith("a-uncountable")), t).toHaveLength(1);
+  });
+  it("there-agreement lets one be part of a larger number or 'one or two'", () => {
+    for (const t of ["There are one hundred people.", "There are one or two eggs.", "There are one thousand chairs.", "There are twenty-one eggs.", "There is one egg."]) expect(rules(t).filter((r) => r.startsWith("there-agreement")), t).toEqual([]);
+    for (const t of ["There are one egg.", "There is one hundred people."]) expect(rules(t).filter((r) => r.startsWith("there-agreement")), t).toHaveLength(1);
   });
 });
