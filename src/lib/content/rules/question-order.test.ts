@@ -11,14 +11,14 @@ const ctx = (text: string) => buildContext(data([lessonFile(134, [], [say(text)]
 
 describe("question-word-order (error): a question word needs do / does / did / be before the subject", () => {
   it("flags the Thai-learner orders", () => {
-    for (const t of ["Where you live?", "What you are doing?", "Why you didn't come?", "How long you stay?", "What time you wake up?", "When he comes?", "Where she is?", "Which bag you like?", "How old he is?", "Who you like?", "Leo: Where Leo works?"]) {
+    for (const t of ["Where you live?", "What you are doing?", "Why you didn't come?", "How long you stay?", "What time you wake up?", "When he comes?", "Where she is?", "Which bag you like?", "How old he is?", "Who you like?", "Leo: Where Leo works?", "Where the market is?", "What time the bus leaves?", "Where your bag is?", "Who the teacher is?", "What this is?"]) {
       const out = checkQuestionOrder(ctx(t));
       expect(out, t).toHaveLength(1);
       expect(out[0]).toMatchObject({ rule: "question-word-order" });
     }
   });
   it("is quiet for the right order, subject questions and statements", () => {
-    for (const t of ["Where do you live?", "What are you doing?", "Why didn't you come?", "How long do you stay?", "What time do you wake up?", "When does he come?", "Where is she?", "How old is he?", "Who lives here?", "Who is that?", "What is your name?", "How are you?", "What a nice day!", "Where is Leo?", "Who does Leo like?", "How often do you swim?", "Where you live is nice."]) expect(checkQuestionOrder(ctx(t)), t).toEqual([]);
+    for (const t of ["Where do you live?", "What are you doing?", "Why didn't you come?", "How long do you stay?", "What time do you wake up?", "When does he come?", "Where is she?", "How old is he?", "Who lives here?", "Who is that?", "What is your name?", "How are you?", "What a nice day!", "Where is Leo?", "Who does Leo like?", "How often do you swim?", "Where you live is nice.", "What about you and Leo?", "How about Leo and Ann?", "What about the bank?", "How about you?", "Which bus goes to the airport?", "Whose bag is this?", "What colour is your bag?", "Where is the market?", "What time does the bus leave?", "What these words mean"]) expect(checkQuestionOrder(ctx(t)), t).toEqual([]);
   });
   it("reads an accepted answer without a question mark", () => {
     const ex = { id: exId(134, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["Where do you live", "Where you live"] } as Exercise;
