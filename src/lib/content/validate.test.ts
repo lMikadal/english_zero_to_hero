@@ -276,6 +276,15 @@ describe("checkContent: introduction order and limits (S5, S11, S8, N4)", () => 
     expect(out).toHaveLength(1);
     expect(out[0]).toMatch(/allowed only on "lesson" days/);
   });
+  it("allows new vocab on the review and challenge days of the closing week of phase 2 (days 148-150, no lesson day in that week)", () => {
+    const out = text([lessonOf(148, { type: "review", vocab: ["v-hello"] }), lessonOf(150, { type: "challenge", vocab: ["v-name"] })], bank);
+    expect(out.filter((m) => /allowed only on "lesson" days/.test(m))).toEqual([]);
+  });
+  it("still flags new vocab on a review day of a week that has a lesson day, and before day 148", () => {
+    const withLesson = text([lessonOf(149, { type: "lesson" }), lessonOf(150, { type: "review", vocab: ["v-hello"] })], bank);
+    expect(withLesson.some((m) => /allowed only on "lesson" days/.test(m))).toBe(true);
+    expect(text([lessonOf(141, { type: "review", vocab: ["v-hello"] })], bank).some((m) => /allowed only on "lesson" days/.test(m))).toBe(true);
+  });
   it("flags more than 12 new words in one lesson", () => {
     const items = Array.from({ length: 13 }, (_, i) => word(`v-w${i}`));
     const out = text([lessonOf(1, { vocab: items.map((i) => i.id) })], [vocabOf(items)]);
