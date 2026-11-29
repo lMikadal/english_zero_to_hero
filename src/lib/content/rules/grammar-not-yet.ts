@@ -164,6 +164,7 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "been-gone": { day: BEEN_GONE_DAY, what: "has been to (visited and came back) and has gone to (is there now); the participle gone" },
   "for-since": { day: FOR_SINCE_DAY, what: "for + a length of time and since + a starting point with the present perfect (I have lived here for ten years / since 2019)" },
   "pp-vs-past-1": { day: PP_VS_PAST_DAY, what: "present perfect for a time that is not finished (today, this week, so far) against the past simple for a finished time (yesterday, in 2019)" },
+  "pp-vs-past-2": { day: 169, what: "telling a life story: the past simple for finished events and the present perfect for what is still true (Mali was born in Chiang Mai. She has painted for thirty years)" },
   "too-enough": { day: TOO_ENOUGH_DAY, what: "too + adjective (too big) and adjective + enough (big enough)" },
   "adverbs-manner": { day: ADVERB_MANNER_DAY, what: "adverbs of manner (carefully, quickly, easily) and their comparison (more quickly)" },
   "frequency-adverb": { day: FREQUENCY_ADVERB_DAY, what: "adverbs of frequency (always, usually, often, sometimes, never) and their place before the main verb / after be" },
