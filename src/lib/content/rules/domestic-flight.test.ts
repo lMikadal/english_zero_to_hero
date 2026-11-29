@@ -10,7 +10,7 @@ const run = (text: string) => checkDomesticFlight(buildContext(data([lessonFile(
 
 describe("domestic-flight (warning): a flight inside Thailand needs no passport and no visa", () => {
   it("warns for a passport or a visa on a flight to a Thai place", () => {
-    for (const t of ["Nan is at the airport. She is going to Chiang Mai. She forgot her passport.", "We will fly to Chiang Mai. You must show your passport.", "The flight to Chiang Mai is late. Do you need a visa?", "Nan lost her passport at the airport. The plane goes to Bangkok."]) {
+    for (const t of ["Nan is at the airport. She is going to Chiang Mai. She forgot her passport.", "We will fly to Chiang Mai. You must show your passport.", "The flight to Chiang Mai is late. Do you need a visa?", "Nan lost her passport at the airport. The plane goes to Bangkok.", "Nan is going to Chiang Mai by plane. Dan has the passport.", "The plane to Chiang Mai is late. The passport is on the desk."]) {
       const out = run(t);
       expect(out, t).toHaveLength(1);
       expect(out[0]).toMatchObject({ rule: "domestic-flight", severity: "warning" });
