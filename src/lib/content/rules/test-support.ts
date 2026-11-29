@@ -5,7 +5,7 @@ import type { Exercise, Lesson, VocabItem } from "../schema";
 const bi = { en: "Hello", th: "สวัสดี" };
 export const instruction = { th: "ทำตามคำสั่ง" };
 
-export type WordSpec = { id: string; word?: string; th?: string; examples?: string[]; forms?: Record<string, string>; pos?: string };
+export type WordSpec = { id: string; word?: string; th?: string; examples?: string[]; forms?: Record<string, string>; pos?: string; countability?: "countable" | "uncountable" | "both" };
 
 export function vocabItem(spec: WordSpec): VocabItem {
   return {
@@ -14,6 +14,7 @@ export function vocabItem(spec: WordSpec): VocabItem {
     th: spec.th ?? `คำ${spec.id}`, topics: ["greetings"],
     examples: (spec.examples ?? ["A."]).map((en) => ({ en, th: "ตัวอย่าง" })),
     ...(spec.forms ? { forms: spec.forms } : {}),
+    ...(spec.countability ? { countability: spec.countability } : {}),
   };
 }
 
