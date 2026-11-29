@@ -6,7 +6,7 @@ import { checkMissingTheSuperlative, checkSuperlativeGroup, checkWrongSuperlativ
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const adj = (word: string, comparative: string, superlative: string) => vocabItem({ id: `v-${word}`, word, pos: "adjective", forms: { comparative, superlative } });
-const bank = [adj("big", "bigger", "biggest"), adj("tall", "taller", "tallest"), adj("good", "better", "best"), adj("bad", "worse", "worst"), adj("expensive", "more expensive", "most expensive"), adj("beautiful", "more beautiful", "most beautiful"), adj("clever", "cleverer", "cleverest"), adj("nice", "nicer", "nicest"), vocabItem({ id: "v-people", word: "people" })];
+const bank = [adj("big", "bigger", "biggest"), adj("tall", "taller", "tallest"), adj("good", "better", "best"), adj("bad", "worse", "worst"), adj("expensive", "more expensive", "most expensive"), adj("beautiful", "more beautiful", "most beautiful"), adj("clever", "cleverer", "cleverest"), adj("nice", "nicer", "nicest"), adj("old", "older", "oldest"), adj("strong", "stronger", "strongest"), vocabItem({ id: "v-people", word: "people" })];
 const say = (text: string): Exercise => ({ id: exId(106, "speak"), type: "repeat_after_me", instruction, text });
 const ctx = (ex: Exercise) => buildContext(data([lessonFile(106, [], [ex])], [vocabFile(bank)]));
 

@@ -77,8 +77,38 @@ export function checkMissingTheSuperlative(ctx: RuleContext): Problem[] {
               const end = most ? i + 1 : i;
               if (end === t.length - 1) return; // the adverb use and the bare predicate: "I like it best", "Who is tallest?"
               if (BEFORE_OK.has(t[i - 1] ?? "")) return;
+              if (new RegExp(String.raw`['’]s\s+${t.slice(i, end + 1).join("\\s+")}\b`, "i").test(sentence)) return; // "my mother's best friend": a possessive noun
               problems.push({ rule: MISSING_THE_SUPERLATIVE_RULE, file, id: ex.id, severity: "warning", message: `${f.field} "${sentence.trim()}": a superlative takes "the" ("the ${t.slice(i, end + 1).join(" ")}") or a possessive ("my best friend").` });
             });
+          }
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+const GROUPS = new Set(["class", "family", "world", "town", "school", "city", "country", "village", "street", "house"]);
+const NUMBERS = new Set(["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]);
+export const SUPERLATIVE_GROUP_RULE = "superlative-group";
+
+/** "the oldest of the family" -> in; "the strongest in the three" -> of (WARNING). Only sentences that have a superlative are read. */
+export function checkSuperlativeGroup(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  const { superlatives, mostAdjectives } = tables(ctx);
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type === "grammar_note") continue;
+        for (const f of checkedEnglish(ex)) {
+          for (const sentence of f.text.split(/(?<=[.!?])\s+/)) {
+            const t = tokenize(sentence);
+            const has = t.some((w, i) => superlatives.has(w) || (w === "most" && mostAdjectives.has(t[i + 1] ?? "")));
+            if (!has) continue;
+            const bad = t.findIndex((w, i) => (w === "of" && t[i + 1] === "the" && GROUPS.has(t[i + 2] ?? "")) || (w === "in" && t[i + 1] === "the" && NUMBERS.has(t[i + 2] ?? "")));
+            if (bad < 0) continue;
+            const wrongWord = t[bad], fix = wrongWord === "of" ? "in" : "of";
+            problems.push({ rule: SUPERLATIVE_GROUP_RULE, file, id: ex.id, severity: "warning", message: `${f.field} "${sentence.trim()}": after a superlative a group of places or people takes "in" (the oldest in the family) and a number takes "of" (the strongest of the three): use "${fix}" instead of "${wrongWord}".` });
           }
         }
       }
