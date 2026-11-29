@@ -22,7 +22,6 @@ export const FUNCTION_WORDS: readonly string[] = [
 export const A1_WORDS_WITHOUT_ENTRY_YET: readonly string[] = [
   "i", "you", "it", "my", "your", // pronouns and determiners of the day-1 patterns
   "what", "who", // question words
-  "too", // "Nice to meet you, too"
 ];
 
 /**
@@ -38,6 +37,7 @@ export const USED_BEFORE_TAUGHT: Readonly<Record<string, number>> = {
   yes: 9, no: 9, // Yes / No answer choices in the day-3 and day-4 reading questions; v-yes, v-no are taught on day 10
   // day-1 patterns ("This is a pen", "I have a cat"); the entries arrive with the week-3 grammar (days 15-17)
   this: 14, have: 15,
+  too: 159, // "Nice to meet you, too" (day 1) and "too much / too many" (days 113-118); v-too is taught on day 164 (too + adjective)
   // 11-19 are first heard as the -teen pattern in the pronunciation sections of days 10-11; cards come in week 3
   eleven: 10, twelve: 14, thirteen: 13, fourteen: 14, fifteen: 11, sixteen: 10, seventeen: 10, eighteen: 10, nineteen: 10,
   // thirty ... ninety: the -ty pattern of days 11-14 (ages, "She is thirty"); the cards come in week 4 (days 22-26)
