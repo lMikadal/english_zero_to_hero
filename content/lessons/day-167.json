@@ -1,0 +1,359 @@
+{
+  "day": 167,
+  "phase": 3,
+  "week": 24,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: for, since, past or perfect, too and enough",
+    "th": "ทบทวน: for since อดีตหรือ perfect too และ enough"
+  },
+  "objectives": [
+    {
+      "en": "Use for and since: I have lived in Bangkok for ten years / since March",
+      "th": "ใช้ for และ since: I have lived in Bangkok for ten years / since March ได้"
+    },
+    {
+      "en": "Choose the present perfect or the past simple from the time word",
+      "th": "เลือก present perfect หรืออดีตจากคำบอกเวลาได้"
+    },
+    {
+      "en": "Use too and enough: The flat is too small. It is big enough",
+      "th": "ใช้ too และ enough: The flat is too small. It is big enough ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d167-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม since ลงท้าย /s/ ชัด"
+          },
+          "text": "I have lived in Bangkok since March.",
+          "ipa": "/aɪ həv lɪvd ɪn bæŋˈkɑːk sɪns mɑːrtʃ/"
+        },
+        {
+          "id": "d167-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม too เสียงยาว"
+          },
+          "text": "The flat is too small, and I can't afford a big flat.",
+          "ipa": "/ðə flæt ɪz tuː smɔːl ənd aɪ kænt əˈfɔːrd ə bɪɡ flæt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d167-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: for / since, perfect หรืออดีต, too / enough",
+          "bodyTh": "for + ช่วงเวลา, since + จุดเริ่มต้น ใช้กับ have / has + ช่อง 3: I have lived here for ten years. เวลายังไม่จบ = perfect (today, this week) เวลาจบแล้ว = อดีต (yesterday, ago) too + คำคุณศัพท์ = เกินไป, คำคุณศัพท์ + enough = พอ\nผิดบ่อย: I live in Bangkok since March ✗ → I have lived in Bangkok since March ✓ และ The flat is enough big ✗ → The flat is big enough ✓",
+          "examples": [
+            {
+              "en": "I have lived in Bangkok for ten years.",
+              "th": "ฉันอยู่กรุงเทพฯ มาสิบปีแล้ว"
+            },
+            {
+              "en": "Rose has taught three classes today.",
+              "th": "วันนี้โรสสอนไปสามคลาสแล้ว"
+            },
+            {
+              "en": "Rose taught two classes yesterday.",
+              "th": "เมื่อวานโรสสอนสองคลาส"
+            },
+            {
+              "en": "The flat is too small.",
+              "th": "แฟลตเล็กเกินไป"
+            }
+          ],
+          "structures": [
+            "for-since",
+            "pp-vs-past-1",
+            "too-enough"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "นานเท่าไร",
+              "for + ช่วงเวลา",
+              "for ten years"
+            ],
+            [
+              "ตั้งแต่เมื่อไร",
+              "since + จุดเริ่มต้น",
+              "since March"
+            ],
+            [
+              "เวลาจบแล้ว",
+              "อดีต",
+              "I worked yesterday"
+            ],
+            [
+              "เกินไป / พอ",
+              "too / enough",
+              "too small / big enough"
+            ]
+          ]
+        },
+        {
+          "id": "d167-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเรย์เกษียณเมื่อไร"
+          },
+          "audioText": "Dan: Ray retired ten years ago. He has a small pension. My cousin graduated two years ago. He worked for a company and then he applied for a job at the hospital. He has worked there since November, and he loves his career.",
+          "question": {
+            "en": "When did Ray retire?",
+            "th": "เรย์เกษียณเมื่อไร"
+          },
+          "choices": [
+            "Ten years ago",
+            "Since November",
+            "Two years ago"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d167-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังไกด์แล้วตอบว่าพระราชวังเป็นพิพิธภัณฑ์มานานเท่าไร"
+          },
+          "audioText": "Guide: A king lived in this palace three centuries ago. A queen lived in it two centuries ago. The war was one century ago. The ruler of the town has a new office. The palace has been a museum for a decade.",
+          "question": {
+            "en": "How long has the palace been a museum?",
+            "th": "พระราชวังเป็นพิพิธภัณฑ์มานานเท่าไร"
+          },
+          "choices": [
+            "For a decade",
+            "For a century",
+            "Since March"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d167-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแฟลตหลังไหนมีเฟอร์นิเจอร์"
+          },
+          "audioText": "Cousin: Flat one is tiny and it is too small. Flat two is spacious. The rent is too expensive and I can't afford it. Flat three has no garage. It is furnished and the landlord is kind.",
+          "question": {
+            "en": "Which flat is furnished?",
+            "th": "แฟลตหลังไหนมีเฟอร์นิเจอร์"
+          },
+          "choices": [
+            "Flat three",
+            "Flat two",
+            "Flat one"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d167-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I have lived in Bangkok for ten years. The flat is too small."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d167-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have lived in Bangkok for ten years.",
+            "I have worked at the hospital since March.",
+            "Rose has taught three classes today.",
+            "Rose taught two classes yesterday.",
+            "A king lived in the palace three centuries ago.",
+            "The flat is too small.",
+            "It is big enough.",
+            "We can't afford a big flat.",
+            "The landlord is kind and the flat is furnished."
+          ]
+        },
+        {
+          "id": "d167-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามนี้ พูดว่า I have lived in my house for ... years."
+          },
+          "prompt": "How long have you lived in your house?",
+          "sampleAnswer": "I have lived in my house for ten years.",
+          "keywords": [
+            "for"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d167-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's cousin graduated two years ago. He worked for a company, and then he applied for a job at the hospital. He has worked there since November and he loves his career. Last Saturday he moved to a furnished flat near the hospital. Flat one was tiny, and he can't afford the spacious flat. Today he has unpacked three boxes. He has lived in the flat for one week and the landlord is kind.",
+          "questions": [
+            {
+              "question": {
+                "en": "Since when has the cousin worked at the hospital?",
+                "th": "ลูกพี่ลูกน้องทำงานที่โรงพยาบาลตั้งแต่เมื่อไร"
+              },
+              "choices": [
+                "Since November",
+                "For two years",
+                "Since Saturday"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When did the cousin move?",
+                "th": "ลูกพี่ลูกน้องย้ายเมื่อไร"
+              },
+              "choices": [
+                "Last Saturday",
+                "Today",
+                "Two years ago"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What has the cousin done today?",
+                "th": "วันนี้ลูกพี่ลูกน้องทำอะไรแล้ว"
+              },
+              "choices": [
+                "Unpacked three boxes",
+                "Graduated",
+                "Resigned"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d167-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "He",
+            "retired",
+            "ten",
+            "years",
+            "ago"
+          ],
+          "answer": "He retired ten years ago",
+          "statementOnly": true
+        },
+        {
+          "id": "d167-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ตั้งแต่ November ยังเป็นอยู่; two years ago จบแล้ว)"
+          },
+          "text": "My cousin ___ worked at the hospital since November. He worked for a company two years ago.",
+          "answer": [
+            "has"
+          ]
+        },
+        {
+          "id": "d167-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันอยู่กรุงเทพฯ มาตั้งแต่เดือนมีนาคม",
+          "accept": [
+            "I have lived in Bangkok since March"
+          ]
+        },
+        {
+          "id": "d167-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เราไม่มีเงินพอซื้อแฟลตหลังใหญ่",
+          "accept": [
+            "We can't afford a big flat",
+            "We don't have enough money for a big flat"
+          ]
+        },
+        {
+          "id": "d167-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กษัตริย์ประทับในพระราชวังเมื่อสามศตวรรษที่แล้ว",
+          "accept": [
+            "A king lived in the palace three centuries ago"
+          ]
+        },
+        {
+          "id": "d167-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค เกี่ยวกับบ้านหรืองานของคุณ ใช้ for, since, too หรือ enough ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about your home or your work. Use for, since, too or enough.",
+          "minWords": 20
+        }
+      ]
+    }
+  ]
+}
