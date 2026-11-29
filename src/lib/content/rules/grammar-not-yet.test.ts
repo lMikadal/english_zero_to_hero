@@ -756,9 +756,9 @@ describe("phase 3 week 26-27: past continuous 176, used to 177, verb + -ing 183,
     for (const t of ["Leo enjoys swimming.", "I finished cooking.", "Stop playing."]) { expect(has(182, t, 183), t).toBe(true); expect(has(183, t, 183), t).toBe(false); }
     for (const t of ["I like swimming.", "I want to swim.", "I enjoy tea.", "She is stopping the car."]) expect(has(100, t, 183), t).toBe(false);
   });
-  it("a little + an uncountable noun or an adjective is gated at 184 (a little cat is small)", () => {
-    for (const t of ["I have a little water.", "I am a little tired."]) { expect(has(183, t, 184), t).toBe(true); expect(has(184, t, 184), t).toBe(false); }
-    expect(has(100, "I have a little cat.", 184)).toBe(false);
+  it("a little + an uncountable noun is gated at 184 (a little shy, a little cat are older)", () => {
+    for (const t of ["I have a little water."]) { expect(has(183, t, 184), t).toBe(true); expect(has(184, t, 184), t).toBe(false); }
+    for (const t of ["I have a little cat.", "I am a little tired.", "He is funny and a little shy.", "It is a little yellow bird."]) expect(has(100, t, 184), t).toBe(false); // "a little shy" is older (day 89) and "a little cat" is small
   });
   it("because of is gated at 185; because + a clause is free", () => {
     expect(has(184, "We stayed home because of the rain.", 185)).toBe(true);
