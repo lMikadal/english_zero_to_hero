@@ -9544,8 +9544,7 @@
     "th": "ขยะ",
     "topics": ["home"],
     "examples": [{ "en": "Put the rubbish in the bin.", "th": "เอาขยะใส่ถัง" }, { "en": "The rubbish is on the floor.", "th": "ขยะอยู่บนพื้น" }],
-    "collocations": ["put the rubbish in the bin"],
-    "forms": { "usSpelling": "trash" }
+    "collocations": ["put the rubbish in the bin"]
   },
   {
     "id": "v-bin",
