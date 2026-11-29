@@ -567,7 +567,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "It is Saturday morning. Rose and Leo are in the centre of the town. Rose is buying carrots and tomatoes at the market. Leo is not helping her. He is looking at guitars in a shop near the market. Dan is not with the family. He is working at the hospital today. Nan is sitting in the cafe opposite the bank. She is drinking coffee and waiting.",
+          "text": "It is Saturday afternoon. Rose and Leo are in the centre of the town. Rose is buying carrots and tomatoes at the market. Leo is not helping her. He is looking at guitars in a shop near the market. Dan is not with the family. He is working at the hospital today. Nan is sitting in the cafe opposite the bank. She is drinking coffee and waiting.",
           "questions": [
             {
               "question": {
@@ -729,7 +729,10 @@
             "doing",
             "now"
           ],
-          "answer": "What is your sister doing now"
+          "answer": "What is your sister doing now",
+          "accept": [
+            "Now what is your sister doing"
+          ]
         },
         {
           "id": "c090-write-02",
@@ -828,7 +831,11 @@
             "We ate dinner in the restaurant last night",
             "Last night we ate dinner in the restaurant",
             "We ate dinner in the restaurant yesterday evening",
-            "Yesterday evening we ate dinner in the restaurant"
+            "Yesterday evening we ate dinner in the restaurant",
+            "We ate at a restaurant last night",
+            "Last night we ate at a restaurant",
+            "We ate at a restaurant yesterday evening",
+            "Yesterday evening we ate at a restaurant"
           ]
         },
         {
@@ -871,7 +878,7 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ช่วยเปิดหน้าต่างให้หน่อยได้ไหมคะ",
+          "th": "ช่วยเปิดหน้าต่างให้หน่อยได้ไหม",
           "accept": [
             "Could you open the window, please",
             "Could you open the window",
