@@ -150,7 +150,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าอะไรอยู่บนโต๊ะ"
           },
-          "audioText": "Leo: This is my room. There is a bed and a desk. There is a lamp on the desk. There are two shelves on the wall and a mirror near the door. The furniture is old and nice.",
+          "audioText": "Leo: This is my room. There is a bed and a desk. There is a lamp on the desk. There is a shelf near the window and a mirror near the door. The furniture is new.",
           "question": {
             "en": "What is on the desk?",
             "th": "อะไรอยู่บนโต๊ะ"
@@ -365,7 +365,8 @@
             "In the room there is a table",
             "There's a table in the room",
             "In the room there's a table",
-            "The room has a table"
+            "The room has a table",
+            "There is a desk in the room"
           ]
         },
         {

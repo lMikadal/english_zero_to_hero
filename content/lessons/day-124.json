@@ -210,7 +210,7 @@
             "There are two benches.",
             "There is a fountain in the square.",
             "There is a statue.",
-            "There is a tower near the corner.",
+            "There is a tower in the city.",
             "There is a big mall."
           ]
         },
@@ -342,7 +342,8 @@
           "th": "ในสนามเด็กเล่นมีม้านั่งสองตัว",
           "accept": [
             "There are two benches in the playground",
-            "In the playground there are two benches"
+            "In the playground there are two benches",
+            "The playground has two benches"
           ]
         },
         {
@@ -351,10 +352,11 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ในย่านของฉันมีวัดไหม",
+          "th": "ในย่านของคุณมีวัดไหม",
           "accept": [
-            "Is there a temple in my neighbourhood",
-            "Is there a temple in my area"
+            "Is there a temple in your neighbourhood",
+            "Is there a temple in your area",
+            "Does your neighbourhood have a temple"
           ]
         }
       ]

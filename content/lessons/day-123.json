@@ -339,7 +339,8 @@
           },
           "th": "มีนมกี่กล่อง",
           "accept": [
-            "How many cartons of milk are there"
+            "How many cartons of milk are there",
+            "How many cartons of milk do we have"
           ]
         }
       ]

@@ -239,7 +239,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo's room is small. There is a lamp on the desk and a mirror near the door. There is a shelf near the window. There are a lot of books on the shelf. There are two curtains on the window. The furniture is old.",
+          "text": "Leo's room is small. There is a lamp on the desk and a mirror near the door. There is a shelf near the window. There are a lot of books on the shelf. There are two curtains on the window. The furniture is new.",
           "questions": [
             {
               "question": {
@@ -328,7 +328,8 @@
           "accept": [
             "There isn't any oil",
             "There is no oil",
-            "There's no oil"
+            "There's no oil",
+            "We don't have any oil"
           ]
         },
         {

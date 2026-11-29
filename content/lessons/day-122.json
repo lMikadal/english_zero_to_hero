@@ -93,7 +93,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "much / many / a lot of: มากแค่ไหน",
-          "bodyTh": "many ใช้กับนามพหูพจน์ (many eggs) much ใช้กับนามนับไม่ได้ (much water) ส่วนใหญ่ใช้ในประโยคปฏิเสธและคำถาม ประโยคบอกเล่าใช้ a lot of ได้ทั้งสองแบบ: a lot of eggs, a lot of water\nถาม How many + พหูพจน์? How much + นามนับไม่ได้? How much ถามราคาด้วย\nผิดบ่อย: How many water? ✗ → How much water? ✓ และ I don't have many money ✗ → I don't have much money ✓",
+          "bodyTh": "many ใช้กับนามพหูพจน์ (many eggs) much ใช้กับนามนับไม่ได้ (much water) much ส่วนใหญ่ใช้ในประโยคปฏิเสธและคำถาม ประโยคบอกเล่าใช้ a lot of ได้ทั้งสองแบบ: a lot of eggs, a lot of water\nถาม How many + พหูพจน์? How much + นามนับไม่ได้? How much ถามราคาด้วย\nผิดบ่อย: How many water? ✗ → How much water? ✓ และ I don't have many money ✗ → I don't have much money ✓",
           "examples": [
             {
               "en": "There are many eggs.",
@@ -361,7 +361,8 @@
           "accept": [
             "There isn't much water",
             "There is not much water",
-            "There's not much water"
+            "There's not much water",
+            "We don't have much water"
           ]
         },
         {
@@ -374,7 +375,9 @@
           "accept": [
             "There are a lot of eggs",
             "There are many eggs",
-            "There are lots of eggs"
+            "There are lots of eggs",
+            "We have a lot of eggs",
+            "We have many eggs"
           ]
         },
         {
