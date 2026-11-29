@@ -35,6 +35,10 @@ describe("present-perfect-form: the classic mistakes of Thai learners", () => {
     for (const t of ["Ann: Where were you on Saturday, Leo? Leo: I have been to the stadium.", "Where did you go yesterday? I have visited Mali."]) expect(rules(t), t).toContain("finished-time-reply:warning");
     for (const t of ["Ann: Where were you on Saturday, Leo? Leo: I was at the stadium.", "Do you play on Saturday? I have seen it.", "Have you ever been to Japan? Yes, I have.", "Where were you yesterday? I have never visited Mali."]) expect(rules(t).filter((r) => r.startsWith("finished-time-reply")), t).toEqual([]);
   });
+  it("a finished time in another clause is not a time word of the perfect clause", () => {
+    for (const t of ["Leo's cousin visited Mali two years ago and he has worked there since November.", "I saw him yesterday, and I have visited Mali since."]) expect(rules(t).filter((r) => r.startsWith("present-perfect-time")), t).toEqual([]);
+    expect(rules("I have seen him two days ago and she visited Mali."), "same clause").toContain("present-perfect-time:error");
+  });
   it("did you ever is an error as a model answer, an extra accept is allowed", () => {
     expect(rules("Did you ever go to Japan?")).toContain("present-perfect-form:error");
     const ex = { id: exId(155, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["Have you ever been to Japan", "Did you ever go to Japan"] } as Exercise;
