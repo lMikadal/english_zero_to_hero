@@ -31,6 +31,10 @@ describe("present-perfect-form: the classic mistakes of Thai learners", () => {
   it("never and not in two different clauses is not a double negative", () => {
     for (const t of ["Leo has never visited Mali, and he has not seen it yet.", "I have never been to Japan, and I have not eaten yet."]) expect(rules(t).filter((r) => r.startsWith("present-perfect-form")), t).toEqual([]);
   });
+  it("a present perfect reply to a question that carries a finished time is a warning (finished-time-reply)", () => {
+    for (const t of ["Ann: Where were you on Saturday, Leo? Leo: I have been to the stadium.", "Where did you go yesterday? I have visited Mali."]) expect(rules(t), t).toContain("finished-time-reply:warning");
+    for (const t of ["Ann: Where were you on Saturday, Leo? Leo: I was at the stadium.", "Do you play on Saturday? I have seen it.", "Have you ever been to Japan? Yes, I have.", "Where were you yesterday? I have never visited Mali."]) expect(rules(t).filter((r) => r.startsWith("finished-time-reply")), t).toEqual([]);
+  });
   it("did you ever is an error as a model answer, an extra accept is allowed", () => {
     expect(rules("Did you ever go to Japan?")).toContain("present-perfect-form:error");
     const ex = { id: exId(155, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["Have you ever been to Japan", "Did you ever go to Japan"] } as Exercise;

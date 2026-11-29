@@ -14,6 +14,9 @@ import { surfaceForms, tokenize } from "./lexicon";
 export const PRESENT_PERFECT_TIME_RULE = "present-perfect-time";
 export const PRESENT_PERFECT_FORM_RULE = "present-perfect-form";
 export const BEEN_GONE_PERSON_RULE = "been-gone-person";
+export const FINISHED_TIME_REPLY_RULE = "finished-time-reply";
+const PAST_QUESTION = /\b(?:did|was|were)\b/i;
+const FINISHED_WORD = /\b(?:yesterday|ago|last\s+\w+|on\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|in\s+(?:19|20)\d\d)\b/i;
 const ADVERBS = new Set(["not", "never", "already", "just", "ever", "also", "always", "still", "really", "yet"]);
 const SINGULAR = new Set(["he", "she", "it", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 const PLURAL = new Set(["i", "you", "we", "they"]);
@@ -37,6 +40,15 @@ export function checkPresentPerfectForm(ctx: RuleContext): Problem[] {
       for (const ex of section.exercises) {
         if (ex.type === "grammar_note") continue;
         for (const f of checkedEnglish(ex)) {
+          // a question in the past about a finished time ("Where were you on Saturday?") is answered in the past simple, not the present perfect
+          const turns = f.text.split(/(?<=[.!?])\s+|\n+/).map((x) => x.replace(/^\s*[A-Z][a-z]+:\s*/, "").trim());
+          turns.forEach((q, qi) => {
+            const reply = turns[qi + 1];
+            if (!reply || !q.endsWith("?") || !PAST_QUESTION.test(q) || !FINISHED_WORD.test(q)) return;
+            const rt = tokenize(reply);
+            const hasPerfect = rt.some((w, i) => (w === "have" || w === "has") && participles.has(rt[i + 1] === "never" || rt[i + 1] === "already" || rt[i + 1] === "just" ? (rt[i + 2] ?? "") : (rt[i + 1] ?? "")) && !rt.includes("never"));
+            if (hasPerfect) problems.push({ rule: FINISHED_TIME_REPLY_RULE, file, id: ex.id, severity: "warning", message: `${f.field}: the question "${q}" is about a finished time, so the reply "${reply}" should be in the past simple ("I was at the stadium"), not the present perfect.` });
+          });
           for (const sentence of f.text.split(/(?<=[.!?])\s+|\n+/)) {
             if (sentence.includes("___")) continue;
             const t = tokenize(sentence);
