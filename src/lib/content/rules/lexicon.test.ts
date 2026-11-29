@@ -2,6 +2,13 @@ import { describe, expect, it } from "vitest";
 import { surfaceForms, tokenize, usageForms } from "./lexicon";
 import { vocabItem } from "./test-support";
 
+describe("tokenize: 'll", () => {
+  it("expands the pronoun contractions (I'll, he'll, won't) but NOT a name + 'll: write 'Leo will' in full (grading does not fold Leo'll either)", () => {
+    expect(tokenize("I'll go. He'll swim. We won't go.")).toEqual(["i", "will", "go", "he", "will", "swim", "we", "will", "not", "go"]);
+    expect(tokenize("Leo'll go.")).toEqual(["leo'll", "go"]);
+  });
+});
+
 describe("tokenize", () => {
   it("lower-cases and splits words, dropping punctuation", () => {
     expect(tokenize("Hello, Sam! Nice cat?")).toEqual(["hello", "sam", "nice", "cat"]);
