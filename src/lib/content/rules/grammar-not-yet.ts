@@ -73,8 +73,10 @@ export const WILL_DAY = 107;
 export const SHOULD_DAY = 113;
 export const MUST_DAY = 114;
 export const HAVE_TO_DAY = 115;
-/** "had to" and "will have to" are NOT in the outline yet: day 130 (week 19, the review of all tenses) is a PLACEHOLDER, so the gate is a warning. */
+/** "had to" and "will have to": taught on day 130 (week 19, the tense review day) with their own card. */
 export const HAVE_TO_PAST_FUTURE_DAY = 130;
+/** Week 19 (phase 2): would like (would, I'd like, Would you like ...?) on day 127. */
+export const WOULD_LIKE_DAY = 127;
 /** Week 18 (phase 2): there is / there are on day 120, some / any on day 121, much / many / a lot of on day 122. */
 export const THERE_DAY = 120;
 export const SOME_ANY_DAY = 121;
@@ -117,10 +119,11 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   should: { day: SHOULD_DAY, what: "should / shouldn't + a base verb for advice (You should sleep. You shouldn't run. Should I go?)" },
   must: { day: MUST_DAY, what: "must / mustn't + a base verb for rules and strong duty (You must stop. You mustn't run)" },
   "have-to": { day: HAVE_TO_DAY, what: "have to / has to / don't have to + a base verb (I have to work. She has to cook. You don't have to come)" },
-  "have-to-past-future": { day: HAVE_TO_PAST_FUTURE_DAY, what: "had to and will have to + a base verb (I had to go. We will have to wait); the day is a placeholder (week 19 tense review)" },
+  "have-to-past-future": { day: HAVE_TO_PAST_FUTURE_DAY, what: "had to and will have to + a base verb (I had to go. We will have to wait)" },
   "there-is-are": { day: THERE_DAY, what: "there is / there are for what exists (There is a park. There are two chairs. Is there a park? Yes, there is)" },
   "some-any": { day: SOME_ANY_DAY, what: "some in statements, any in negatives and questions (There is some milk. There isn't any milk. Is there any milk?)" },
   "much-many": { day: MUCH_MANY_DAY, what: "many + plural nouns, much + uncountable nouns, a lot of, How much / How many + a noun (many eggs, much water, a lot of rice)" },
+  "would-like": { day: WOULD_LIKE_DAY, what: "would like for polite wishes and offers (I would like tea. I'd like to swim. Would you like some tea? Yes, please / No, thanks)" },
   "frequency-adverb": { day: FREQUENCY_ADVERB_DAY, what: "adverbs of frequency (always, usually, often, sometimes, never) and their place before the main verb / after be" },
 };
 
@@ -170,6 +173,11 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
   must: { structure: "must", day: MUST_DAY, what: 'the modal "must" / "mustn\'t" (rules, strong duty)', fix: `Rewrite the sentence without "must" (for example "We stop here"), or explain "must" in the \`glossary\` of a read_passage.` },
   there: { structure: "there-is-are", day: THERE_DAY, what: '"there is" / "there are" / "there\'s" (what exists)', fix: `Rewrite the sentence with "have" or a place ("I have a park near my house", "The park is near my house"), or explain "there is" in the \`glossary\` of a read_passage.` },
   any: { structure: "some-any", day: SOME_ANY_DAY, what: 'the word "any" (negatives and questions)', fix: `Rewrite the sentence with "no" or a name of the thing ("I have no milk"), or explain "any" in the \`glossary\` of a read_passage.` },
+  would: { structure: "would-like", day: WOULD_LIKE_DAY, what: 'the modal "would" / "wouldn\'t" (would like)', fix: `Rewrite the sentence with "want" ("I want tea") or "Do you want ...?", or explain "would like" in the \`glossary\` of a read_passage.` },
+  ...Object.fromEntries(["i'd", "you'd", "he'd", "she'd", "we'd", "they'd"].map((w) => [w, {
+    structure: "would-like", day: WOULD_LIKE_DAY, what: `the contraction "${w}" (would: ${w} like)`,
+    fix: `Rewrite the sentence with "want" ("I want tea"), or explain "${w} like" in the \`glossary\` of a read_passage.`,
+  } satisfies GrammarGate])),
   could: { structure: "can-request", day: CAN_REQUEST_DAY, what: 'the polite request "Could you ...?" / "Could I ...?"', fix: `Rewrite the sentence without "could" (use "please": "Help me, please"), or explain "could" in the \`glossary\` of a read_passage.` },
   "can (request)": { structure: "can-request", day: CAN_REQUEST_DAY, what: 'a request or permission with can ("Can I have ...?", "Can we ...?", "Can you ..., please?")', fix: `Rewrite the sentence as a statement ("I want the menu, please") or explain the request in the \`glossary\` of a read_passage.` },
   than: { structure: "comparative", day: COMPARATIVE_DAY, what: 'the word "than" of the comparative', fix: `Rewrite the sentence without a comparison (for example "This bag is big"), or explain "than" in the \`glossary\` of a read_passage.` },
@@ -258,7 +266,7 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   out.set("going to (question or negative)", { structure: "going-to-question", day: GOING_TO_QUESTION_DAY, what: '"going to" in a question or a negative', fix: `Use a statement with "going to" ("I am going to swim"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("want to + verb", { structure: "infinitive-want", day: INFINITIVE_WANT_DAY, verbs: verbBases, what: '"want / need / like to" + a base verb', fix: `Use a noun ("I want rice", "I like football") or "like swimming", or explain the form in the \`glossary\` of a read_passage.` });
   out.set("have to + verb", { structure: "have-to", day: HAVE_TO_DAY, verbs: verbBases, what: '"have / has / had to" + a base verb (duty)', fix: `Rewrite the sentence with a plain verb ("I work") or with "need to" ("I need to work", taught), or explain "have to" in the \`glossary\` of a read_passage.` });
-  out.set("had to / will have to + verb", { structure: "have-to-past-future", day: HAVE_TO_PAST_FUTURE_DAY, severity: "warning", verbs: verbBases, what: '"had to" and "will have to" + a base verb (the day is a placeholder: the outline does not teach them yet)', fix: `Rewrite the sentence with the present "have to" ("I have to go") or "must", or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("had to / will have to + verb", { structure: "have-to-past-future", day: HAVE_TO_PAST_FUTURE_DAY, verbs: verbBases, what: '"had to" and "will have to" + a base verb (taught on day 130)', fix: `Rewrite the sentence with the present "have to" ("I have to go") or "must", or explain the form in the \`glossary\` of a read_passage.` });
   const nounWords = new Set<string>();
   for (const { item } of ctx.bank.values()) {
     if (item.pos !== "noun") continue;
