@@ -468,6 +468,74 @@
           "audioText": "You mustn't smoke here. You have to go outside."
         }
       ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        98,
+        105,
+        112,
+        119
+      ],
+      "exercises": [
+        {
+          "id": "c120-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "What are you going to do next weekend?",
+            "I am going to visit my cousin in the countryside.",
+            "It will probably rain, so I should take an umbrella.",
+            "I have to get up early, but I don't have to work."
+          ]
+        },
+        {
+          "id": "c120-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง to เบา ๆ และเน้นพยางค์แรกของ comfortable กับ sofa (ไม่นับคะแนน)"
+          },
+          "text": "I am going to buy a more comfortable sofa.",
+          "ipa": "/aɪ əm ˈɡoʊɪŋ tə baɪ ə mɔːr ˈkʌmftəbl ˈsoʊfə/",
+          "phonemes": [
+            "schwa",
+            "stress"
+          ]
+        },
+        {
+          "id": "c120-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What are you going to do next weekend? What do you want to do next year?",
+          "sampleAnswer": "Next weekend I am going to clean my room. Then I am going to see a film. Next year I want to travel abroad.",
+          "keywords": [
+            "going",
+            "want"
+          ]
+        },
+        {
+          "id": "c120-speak-04",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เพื่อนของคุณเหนื่อยทุกวัน ให้คำแนะนำเพื่อนด้วยเสียง (ไม่นับคะแนน)"
+          },
+          "prompt": "Your friend is tired every day. What should your friend do?",
+          "sampleAnswer": "You should go to bed early. You should do exercise. You shouldn't watch TV at night.",
+          "keywords": [
+            "should",
+            "shouldn't"
+          ]
+        }
+      ]
     }
   ]
 }
