@@ -536,6 +536,159 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        97,
+        104,
+        111,
+        118
+      ],
+      "exercises": [
+        {
+          "id": "c120-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Kate wants to rent an apartment in Bangkok. She looks at three apartments. The apartment near the station is the biggest of the three, but the neighbourhood is noisy. The apartment near the park is quieter and it has a balcony. It is the most expensive of the three. The apartment near the market is the cheapest. It is small and it doesn't have a lift. Kate decides to rent the apartment near the park because she wants to sleep well.",
+          "questions": [
+            {
+              "question": {
+                "en": "Which apartment is the biggest of the three?",
+                "th": "อะพาร์ตเมนต์ไหนใหญ่ที่สุดในสามแห่ง"
+              },
+              "choices": [
+                "The apartment near the park",
+                "The apartment near the station",
+                "The apartment near the market"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Which apartment is the cheapest of the three?",
+                "th": "อะพาร์ตเมนต์ไหนถูกที่สุดในสามแห่ง"
+              },
+              "choices": [
+                "The apartment near the market",
+                "The apartment near the park",
+                "The apartment near the station"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does Kate rent the apartment near the park?",
+                "th": "ทำไมเคทเช่าอะพาร์ตเมนต์ใกล้สวนสาธารณะ"
+              },
+              "choices": [
+                "It is the cheapest",
+                "It is the biggest",
+                "She wants to sleep well"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c120-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแผนการเดินทางของครอบครัว แล้วตอบคำถาม"
+          },
+          "text": "Next December the family is going to visit Mali in Chiang Mai. Last December they went by train. This time they are going to travel by plane. The plane is faster than the train, but it is more expensive. Leo is happy because he wants to be a pilot. He hopes to see the pilot at the airport. Rose will pack the suitcase and Dan will carry the luggage. They are going to stay at Mali's house. Mali says she will make soup.",
+          "questions": [
+            {
+              "question": {
+                "en": "How is the family going to travel next December?",
+                "th": "เดือนธันวาคมปีหน้าครอบครัวจะเดินทางอย่างไร"
+              },
+              "choices": [
+                "By plane",
+                "By train",
+                "By boat"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why is Leo happy?",
+                "th": "ทำไมลีโอมีความสุข"
+              },
+              "choices": [
+                "The plane is cheaper than the train",
+                "He wants to be a pilot",
+                "He is going to pack the suitcase"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who will carry the luggage?",
+                "th": "ใครจะถือสัมภาระ"
+              },
+              "choices": [
+                "Rose",
+                "Mali",
+                "Dan"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c120-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านกฎของห้องสมุด แล้วตอบคำถาม"
+          },
+          "text": "Leo's school has a new library. There is a big desk near the door and there are four computers. The library has rules. Students must be quiet. They mustn't eat or drink in the library. They have to show a student card at the desk. On Saturday they don't have to wear a uniform. A student can borrow three books. Students should return the books in two weeks.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is near the door?",
+                "th": "มีอะไรอยู่ใกล้ประตู"
+              },
+              "choices": [
+                "Four computers",
+                "A big desk",
+                "Three books"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What mustn't students do in the library?",
+                "th": "นักเรียนห้ามทำอะไรในห้องสมุด"
+              },
+              "choices": [
+                "Eat or drink",
+                "Be quiet",
+                "Borrow books"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Do students have to wear a uniform on Saturday?",
+                "th": "วันเสาร์นักเรียนต้องใส่เครื่องแบบไหม"
+              },
+              "choices": [
+                "Yes, they do",
+                "No, they don't"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }
