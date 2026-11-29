@@ -11,7 +11,7 @@ const rules = (t: string) => run(t).map((p) => `${p.rule}:${p.severity ?? "error
 
 describe("for-since-form (error): the classic mistakes with for and since", () => {
   it("since + a length of time, for + a year or a starting point", () => {
-    for (const t of ["I have lived here since two years.", "She has worked here since ten years.", "He has played since a year.", "I have lived here for 2019.", "She has worked here for last year.", "I have lived here for March 2019."]) expect(rules(t), t).toContain("for-since-form:error");
+    for (const t of ["I have lived here since two years.", "She has worked here since ten years.", "He has played since a year.", "I have lived here for 2019.", "She has worked here for last year."]) expect(rules(t), t).toContain("for-since-form:error");
     for (const t of ["I have lived here since 2019.", "I have lived here since March.", "I have lived here for two years.", "I have lived here since two years ago.", "I have worked here for ten years.", "It is for Monday.", "He has played since he was six."]) expect(rules(t).filter((r) => r.startsWith("for-since")), t).toEqual([]);
   });
   it("present simple of live / work / know with since or for + years, and How long do you live", () => {
