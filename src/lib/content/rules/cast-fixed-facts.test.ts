@@ -80,3 +80,19 @@ describe("cast-fixed-facts: never facts (Dan never cooks, Leo eats no vegetables
     for (const t of ["Rose is thirty.", "Dan is thirty-two.", "Rose is thirty and Dan is thirty-two.", "Ray is seventy.", "Leo is nine years old.", "Nan is forty.", "Mali is sixty."]) expect(run(t), t).toEqual([]);
   });
 });
+
+describe("cast-fixed-facts: misfires found in the week 16 review", () => {
+  it("ages need a clause end after the number", () => {
+    for (const t of ["Leo is one of the best players.", "Dan is two minutes late.", "Rose is thirty minutes late.", "Nan is nine hours away."]) expect(run(t), t).toEqual([]);
+    for (const t of ["Dan is thirty.", "Leo is ten years old.", "Rose is forty, and Dan is thirty-two.", "Leo's ten.", "Nan is thirty and a teacher."]) expect(run(t), t).toHaveLength(1);
+  });
+  it("never-facts: a leading speaker label is not the subject", () => {
+    for (const t of ["Dan: Can you cook?", "Rose: Dan cooks too?", "Dan: Rose cooks dinner.", "Leo: My mother cooks well."]) expect(run(t), t).toEqual([]);
+    expect(run("Dan: I will cook dinner."), "label + I").toHaveLength(1);
+    expect(run("Rose: Hello! Dan: I agree. I will offer to cook."), "label carries over").toHaveLength(1);
+  });
+  it("never-facts: possessive names, growing vegetables and the noun cook do not fire", () => {
+    for (const t of ["Dan's mother cooks well.", "Leo wants to grow vegetables.", "Leo wants to buy vegetables for Rose.", "Dan is the cook of the family.", "Dan is a good cook.", "Nan likes to cook chicken."]) expect(run(t), t).toEqual([]);
+    for (const t of ["Leo likes vegetables.", "Leo wants a salad.", "Dan likes cooking."]) expect(run(t), t).toHaveLength(1);
+  });
+});

@@ -41,3 +41,22 @@ describe("weak-form-ipa (error): an instruction that says a word is weak needs t
     expect(run(rep("ฟังแล้วพูดตาม", "Can I have it?", "/kæn aɪ hæv ɪt/"))).toEqual([]);
   });
 });
+
+describe("weak-form-ipa: a strong can / to inside the sentence is wrong when the instruction says weak", () => {
+  it("flags /kæn/, /tuː/ and /wɪl/ that are not sentence-final", () => {
+    for (const [th, text, ipa] of [
+      ["ฟังแล้วพูดตาม can ออกเสียงเบา", "I can swim and you can run.", "/aɪ kən swɪm ænd ju kæn rʌn/"],
+      ["ฟังแล้วพูดตาม to ออกเสียงเบา", "I want to go and to eat.", "/aɪ wɑːnt tə ɡoʊ ænd tuː go/"],
+      ["ฟังแล้วพูดตาม will ออกเสียงเบา (/wəl/)", "I will go and he will stay.", "/aɪ wəl ɡoʊ ænd hi wɪl steɪ/"],
+    ] as const) {
+      const out = run(rep(th, text, ipa));
+      expect(out, text).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "weak-form-ipa" });
+    }
+  });
+  it("is quiet for a sentence-final strong form, a /tu/ before a vowel and correct weak forms", () => {
+    expect(run(rep("ฟังแล้วพูดตาม can ออกเสียงเบา", "I can swim and yes, I can.", "/aɪ kən swɪm ænd jes aɪ kæn/"))).toEqual([]);
+    expect(run(rep("ฟังแล้วพูดตาม to ออกเสียงเบา", "I want to go.", "/aɪ wɑːnt tə ɡoʊ/"))).toEqual([]);
+    expect(run(rep("ฟังแล้วพูดตาม to ออกเสียงเบา", "I want to go and to eat.", "/aɪ wɑːnt tə ɡoʊ ænd tu iːt/"))).toEqual([]);
+  });
+});
