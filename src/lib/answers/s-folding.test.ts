@@ -149,3 +149,19 @@ describe("closed lists", () => {
     expect(missing).toEqual([]);
   });
 });
+
+describe("'s directly before a participle that can only be the perfect: gone seen eaten written taken given driven ridden spoken swum sung drawn forgotten (week 22b)", () => {
+  it("folds to has, so He's gone / He has gone are one answer", () => {
+    expect(matchesAny("He has gone to Japan", ["He's gone to Japan"])).toBe(true);
+    expect(matchesAny("He's gone to Japan", ["He has gone to Japan"])).toBe(true);
+    expect(matchesAny("She's seen the temple", ["She has seen the temple"])).toBe(true);
+    expect(matchesAny("It's eaten", ["It has eaten"])).toBe(true);
+  });
+  it("never makes He is gone right for He's gone, and leaves ambiguous participles alone (done, worn, drunk, -ed words)", () => {
+    expect(matchesAny("He is gone to Japan", ["He's gone to Japan"])).toBe(false);
+    expect(matchesAny("He has done it", ["He's done it"])).toBe(false);
+    expect(matchesAny("She has visited Mali", ["She's visited Mali"])).toBe(false);
+    expect(matchesAny("He has never been to Japan", ["He's never been to Japan"])).toBe(false);
+  });
+});
+
