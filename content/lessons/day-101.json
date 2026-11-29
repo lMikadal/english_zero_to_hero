@@ -1,0 +1,398 @@
+{
+  "day": 101,
+  "phase": 2,
+  "week": 15,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "I want to ...: want, need, like + to",
+    "th": "ฉันอยากจะ ...: want, need, like + to"
+  },
+  "objectives": [
+    {
+      "en": "Say what you want, need and like to do: want / need / like to + a base verb",
+      "th": "บอกสิ่งที่อยากทำ ต้องทำ ชอบทำได้: want / need / like to + กริยาเดิม"
+    },
+    {
+      "en": "Use hate and hope with to, and ask Do you want to ...?",
+      "th": "ใช้ hate และ hope กับ to และถาม Do you want to ...? ได้"
+    },
+    {
+      "en": "Say the sound /iː/ in need, please and read",
+      "th": "ออกเสียง /iː/ ในคำว่า need, please และ read ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-carry",
+    "v-move",
+    "v-remember",
+    "v-answer",
+    "v-return",
+    "v-explain",
+    "v-hate",
+    "v-hope"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /iː/ in need and read",
+        "th": "เสียง /iː/ ใน need และ read"
+      },
+      "exercises": [
+        {
+          "id": "d101-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ee",
+          "ipa": "/iː/",
+          "tipTh": "need, please, read (ปัจจุบัน) และ three มีเสียง /iː/ ยาว ริมฝีปากแบนยิ้มเล็กน้อย ลากเสียงให้ยาวกว่า 'อิ' ของ it ถ้าสั้นเกินไป need จะฟังเป็นคำอื่น เสียงยาวแบบเดียวกันอยู่ในคำเหล่านี้",
+          "examples": [
+            "need",
+            "please",
+            "read",
+            "three"
+          ]
+        },
+        {
+          "id": "d101-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม need และ read มีเสียง /iː/ ยาว และ to ออกเสียงเบา (/tə/)"
+          },
+          "text": "I need to read.",
+          "ipa": "/aɪ niːd tə riːd/",
+          "phonemes": [
+            "ee"
+          ]
+        },
+        {
+          "id": "d101-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม eat และ cheese มีเสียง /iː/ ยาว"
+          },
+          "text": "She wants to eat the cheese.",
+          "ipa": "/ʃi wɑːnts tə iːt ðə tʃiːz/",
+          "phonemes": [
+            "ee"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: I want to, I need to",
+        "th": "ฟัง: ฉันอยากจะ ฉันต้อง"
+      },
+      "exercises": [
+        {
+          "id": "d101-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "want / need / like + to + กริยา",
+          "bodyTh": "ใช้บอกความอยาก ความจำเป็น ความชอบ: want / need / like (และ hate, hope) + to + กริยาเดิม I want to swim. She needs to work. We like to play. want / need ผันตามประธาน (wants, needs) แต่กริยาหลัง to ไม่ผัน\nถามและปฏิเสธใช้ do / does: Do you want to swim? I don't want to swim. like to swim กับ like swimming ใช้ได้ทั้งคู่\nผิดบ่อย: She wants to goes ✗ → She wants to go ✓ และ I want swim ✗ → I want to swim ✓",
+          "examples": [
+            {
+              "en": "I want to swim.",
+              "th": "ฉันอยากว่ายน้ำ"
+            },
+            {
+              "en": "She needs to carry the suitcase.",
+              "th": "เธอต้องหิ้วกระเป๋าเดินทาง"
+            },
+            {
+              "en": "We like to play football.",
+              "th": "เราชอบเล่นฟุตบอล"
+            },
+            {
+              "en": "We hope to visit Mali.",
+              "th": "เราหวังว่าจะไปเยี่ยมมาลี"
+            }
+          ],
+          "structures": [
+            "infinitive-want"
+          ],
+          "table": [
+            [
+              "กริยา",
+              "ตามด้วย",
+              "ตัวอย่าง"
+            ],
+            [
+              "want",
+              "to + กริยา",
+              "I want to swim"
+            ],
+            [
+              "need",
+              "to + กริยา",
+              "She needs to work"
+            ],
+            [
+              "like",
+              "to + กริยา หรือ กริยา-ing",
+              "We like to play"
+            ],
+            [
+              "hate / hope",
+              "to + กริยา",
+              "We hope to visit Mali"
+            ]
+          ]
+        },
+        {
+          "id": "d101-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนต้องทำอะไร"
+          },
+          "audioText": "Dan needs to carry the suitcase. Rose wants to move the sofa. Leo hates to wait. Nan hopes to visit Mali. Mali likes to paint.",
+          "question": {
+            "en": "What does Dan need to do?",
+            "th": "แดนต้องทำอะไร"
+          },
+          "choices": [
+            "Carry the suitcase",
+            "Move the sofa",
+            "Paint a picture"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d101-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-carry"
+            },
+            {
+              "vocabId": "v-move"
+            },
+            {
+              "vocabId": "v-remember"
+            },
+            {
+              "vocabId": "v-answer"
+            },
+            {
+              "vocabId": "v-return"
+            },
+            {
+              "vocabId": "v-explain"
+            },
+            {
+              "vocabId": "v-hate"
+            },
+            {
+              "vocabId": "v-hope"
+            }
+          ]
+        },
+        {
+          "id": "d101-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าใครอยากรับโทรศัพท์"
+          },
+          "audioText": "Rose: Do you remember the passport, Dan? Dan: Yes, I do. I need to return the book to the library. Rose: Can you answer the phone? Dan: Sorry, I can't. Leo wants to answer it.",
+          "question": {
+            "en": "Who wants to answer the phone?",
+            "th": "ใครอยากรับโทรศัพท์"
+          },
+          "choices": [
+            "Leo",
+            "Dan",
+            "Rose"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d101-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I want to remember the name. She needs to explain it."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what do you want to do?",
+        "th": "พูด: คุณอยากทำอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d101-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I want to swim.",
+            "She needs to carry the suitcase.",
+            "We like to play football.",
+            "Leo hates to wait.",
+            "We hope to visit Mali.",
+            "Do you want to move the sofa?",
+            "Rose wants to explain the game.",
+            "He needs to answer the phone."
+          ]
+        },
+        {
+          "id": "d101-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณอยากทำพรุ่งนี้ ขึ้นต้นว่า I want to ... ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "What do you want to do tomorrow?",
+          "sampleAnswer": "I want to swim.",
+          "keywords": [
+            "want"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Saturday football",
+        "th": "อ่าน: ฟุตบอลวันเสาร์"
+      },
+      "exercises": [
+        {
+          "id": "d101-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo wants to play football on Saturday. He needs to return the library book today. He needs to remember the book. Rose wants to explain the game. Dan likes to carry the ball. Rose wants to move the sofa. Leo hates to wait. He hopes to play soon.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Leo need to return?",
+                "th": "ลีโอต้องคืนอะไร"
+              },
+              "choices": [
+                "The ball",
+                "The library book",
+                "The suitcase"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who wants to explain the game?",
+                "th": "ใครอยากอธิบายเกม"
+              },
+              "choices": [
+                "Rose",
+                "Dan",
+                "Leo"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo hope to do?",
+                "th": "ลีโอหวังว่าจะทำอะไร"
+              },
+              "choices": [
+                "Play soon",
+                "Wait",
+                "Explain"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: want, need, like to",
+        "th": "เขียน: want, need, like to"
+      },
+      "exercises": [
+        {
+          "id": "d101-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "wants",
+            "My",
+            "father",
+            "to",
+            "carry",
+            "the",
+            "suitcase"
+          ],
+          "answer": "My father wants to carry the suitcase",
+          "statementOnly": true
+        },
+        {
+          "id": "d101-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ต้องมีคำนี้ก่อนกริยา)"
+          },
+          "text": "I want ___ swim. She needs ___ work.",
+          "answer": [
+            "to",
+            "to"
+          ]
+        },
+        {
+          "id": "d101-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันอยากว่ายน้ำ",
+          "accept": [
+            "I want to swim"
+          ]
+        },
+        {
+          "id": "d101-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอต้องคืนหนังสือ",
+          "accept": [
+            "Leo needs to return the book",
+            "Leo needs to return a book"
+          ]
+        },
+        {
+          "id": "d101-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เราชอบเล่นฟุตบอล",
+          "accept": [
+            "We like to play football",
+            "We like playing football",
+            "We like football"
+          ]
+        }
+      ]
+    }
+  ]
+}
