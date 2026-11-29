@@ -449,7 +449,10 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
           },
-          "audioText": "This is the cheapest sweater in the store. It is also the warmest."
+          "audioText": "This is the cheapest sweater in the store. It is also the warmest.",
+          "accept": [
+            "This is the cheapest sweater in the store. It's also the warmest."
+          ]
         },
         {
           "id": "c120-listen-06",
@@ -465,7 +468,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
           },
-          "audioText": "You mustn't smoke here. You have to go outside."
+          "audioText": "You mustn't smoke in the library. You have to go outside."
         }
       ]
     },
@@ -492,7 +495,7 @@
           "lines": [
             "What are you going to do next weekend?",
             "I am going to visit my cousin in the countryside.",
-            "It will probably rain, so I should take an umbrella.",
+            "It will probably rain. I should take an umbrella.",
             "I have to get up early, but I don't have to work."
           ]
         },
@@ -685,6 +688,253 @@
                 "No, they don't"
               ],
               "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        97,
+        104,
+        111,
+        118
+      ],
+      "exercises": [
+        {
+          "id": "c120-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "are",
+            "These",
+            "shoes",
+            "cheaper",
+            "than",
+            "that",
+            "jacket"
+          ],
+          "answer": "These shoes are cheaper than that jacket",
+          "accept": [
+            "Are these shoes cheaper than that jacket"
+          ]
+        },
+        {
+          "id": "c120-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "are",
+            "What",
+            "you",
+            "going",
+            "to",
+            "do",
+            "tomorrow"
+          ],
+          "answer": "What are you going to do tomorrow",
+          "accept": [
+            "Tomorrow what are you going to do"
+          ]
+        },
+        {
+          "id": "c120-write-03",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "does",
+            "She",
+            "not",
+            "have",
+            "to",
+            "work",
+            "on",
+            "Sunday"
+          ],
+          "answer": "She does not have to work on Sunday",
+          "accept": [
+            "On Sunday she does not have to work"
+          ]
+        },
+        {
+          "id": "c120-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำในวงเล็บให้ถูกรูป (เปรียบเทียบ หรือ ที่สุด)"
+          },
+          "text": "A car is ___ (fast) than a bike. A plane is the ___ (fast) of the three. This hotel is ___ (expensive) than that hotel. Today the weather is ___ (bad) than yesterday.",
+          "answer": [
+            "faster",
+            "fastest",
+            "more expensive",
+            "worse"
+          ]
+        },
+        {
+          "id": "c120-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม should, mustn't หรือ don't (ใช้คำละหนึ่งครั้ง)"
+          },
+          "text": "Tomorrow is a holiday. We ___ have to get up early. You are very tired. You ___ go to bed now. The sign says No Smoking. You ___ smoke in this room.",
+          "answer": [
+            "don't",
+            "should",
+            "mustn't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "c120-write-06",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในวงเล็บให้ถูกรูป (ใส่ to เมื่อต้องมี)"
+          },
+          "text": "Leo wants ___ (be) a pilot. Rose is going ___ (pack) the suitcase. Dan will ___ (carry) the luggage.",
+          "answer": [
+            "to be",
+            "to pack",
+            "carry"
+          ]
+        },
+        {
+          "id": "c120-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พรุ่งนี้ฉันจะโทรหาคุณ",
+          "accept": [
+            "I will call you tomorrow",
+            "Tomorrow I will call you",
+            "I am going to call you tomorrow",
+            "Tomorrow I am going to call you",
+            "I will phone you tomorrow",
+            "Tomorrow I will phone you",
+            "I am going to phone you tomorrow",
+            "Tomorrow I am going to phone you"
+          ]
+        },
+        {
+          "id": "c120-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เราต้องต่อแถวที่สนามบิน",
+          "accept": [
+            "We have to queue at the airport",
+            "At the airport we have to queue",
+            "We have to queue up at the airport",
+            "At the airport we have to queue up",
+            "We have to wait in a queue at the airport",
+            "At the airport we have to wait in a queue",
+            "We have to stand in a queue at the airport",
+            "At the airport we have to stand in a queue",
+            "We have to wait in the queue at the airport",
+            "At the airport we have to wait in the queue",
+            "We have to stand in the queue at the airport",
+            "At the airport we have to stand in the queue",
+            "We must queue at the airport",
+            "At the airport we must queue",
+            "We must queue up at the airport",
+            "At the airport we must queue up",
+            "We must wait in a queue at the airport",
+            "At the airport we must wait in a queue",
+            "We must stand in a queue at the airport",
+            "At the airport we must stand in a queue",
+            "We must wait in the queue at the airport",
+            "At the airport we must wait in the queue",
+            "We must stand in the queue at the airport",
+            "At the airport we must stand in the queue",
+            "We need to queue at the airport",
+            "At the airport we need to queue",
+            "We need to queue up at the airport",
+            "At the airport we need to queue up",
+            "We need to wait in a queue at the airport",
+            "At the airport we need to wait in a queue",
+            "We need to stand in a queue at the airport",
+            "At the airport we need to stand in a queue",
+            "We need to wait in the queue at the airport",
+            "At the airport we need to wait in the queue",
+            "We need to stand in the queue at the airport",
+            "At the airport we need to stand in the queue"
+          ]
+        },
+        {
+          "id": "c120-write-09",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ในห้องนอนของฉันมีโคมไฟสองดวง",
+          "accept": [
+            "There are two lamps in my bedroom",
+            "In my bedroom there are two lamps",
+            "My bedroom has two lamps",
+            "I have two lamps in my bedroom",
+            "In my bedroom I have two lamps",
+            "There are two lamps in my room",
+            "In my room there are two lamps"
+          ]
+        },
+        {
+          "id": "c120-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-comfortable"
+            },
+            {
+              "vocabId": "v-dangerous"
+            },
+            {
+              "vocabId": "v-crowded"
+            },
+            {
+              "vocabId": "v-receipt"
+            },
+            {
+              "vocabId": "v-luggage"
+            }
+          ]
+        },
+        {
+          "id": "c120-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-homework"
+            },
+            {
+              "vocabId": "v-forest"
+            },
+            {
+              "vocabId": "v-password"
+            },
+            {
+              "vocabId": "v-advice"
+            },
+            {
+              "vocabId": "v-rubbish"
             }
           ]
         }
