@@ -52,20 +52,31 @@ export function wrongDreamClaims(text: string): { who: string; job: string; got:
  * A sentence with exactly one cast name, no negation and no question that has that person do or eat it warns. Patterns read: <Name> ... cook / cooks / cooked / cooking;
  * <Name> ... eats / ate / likes / orders / wants / has ... vegetable(s) / salad (Leo) or meat / chicken / pork / beef (Nan).
  */
-const EAT = String.raw`(?:eats?|ate|likes?|liked|orders?|ordered|wants?|wanted|has|had)`;
+const EAT = String.raw`(?:eats?|ate|likes?|liked|orders?|ordered|wants?|wanted|has|had)\b(?!\s+to\b)`;
+// "cook" as a verb: -s/-ed/-ing always; bare "cook" only after a name, "to" or a modal ("the cook", "a good cook" are nouns)
+const COOK = String.raw`(?:[^.?!]*?\b(?:cooks|cooked|cooking|(?:will|can|could|must|should|would|may|to)\s+cook)\b|\s+cook\b)`;
 export const FIXED_NEVER: readonly { who: string; what: string; pattern: RegExp }[] = [
-  { who: "Dan", what: "cooking", pattern: /\bDan\b[^.?!]*\b(?:cooks?|cooked|cooking)\b/ },
-  { who: "Leo", what: "vegetables", pattern: new RegExp(String.raw`\bLeo\b[^.?!]*\b${EAT}\b[^.?!]*\b(?:vegetables?|salad)\b`) },
-  { who: "Nan", what: "meat", pattern: new RegExp(String.raw`\bNan\b[^.?!]*\b${EAT}\b[^.?!]*\b(?:meat|chicken|pork|beef)\b`) },
+  { who: "Dan", what: "cooking", pattern: new RegExp(String.raw`\bDan\b(?!'s)${COOK}`) },
+  { who: "Leo", what: "vegetables", pattern: new RegExp(String.raw`\bLeo\b(?!'s)[^.?!]*\b${EAT}[^.?!]*\b(?:vegetables?|salad)\b`) },
+  { who: "Nan", what: "meat", pattern: new RegExp(String.raw`\bNan\b(?!'s)[^.?!]*\b${EAT}[^.?!]*\b(?:meat|chicken|pork|beef)\b`) },
 ];
 export function wrongNeverClaims(text: string): { who: string; what: string; sentence: string }[] {
   const out: { who: string; what: string; sentence: string }[] = [];
-  for (const raw of text.replace(/[’‘ʼ´`]/g, "'").split(/(?<=[.!?])\s+|\n+/)) {
-    const sentence = raw.trim();
-    if (!sentence || /\?\s*$/.test(sentence) || /\bnot\b|n't\b|\bnever\b/i.test(sentence)) continue;
-    const names = new Set([...sentence.matchAll(NAME_RE)].map((m) => m[1]));
-    if (names.size !== 1) continue;
-    for (const f of FIXED_NEVER) if (names.has(f.who) && f.pattern.test(sentence)) out.push({ who: f.who, what: f.what, sentence });
+  const clean = text.replace(/[’‘ʼ´`]/g, "'");
+  // split at speaker labels ("Dan: ...") and sentence ends; the label's speaker is the "I" of the sentences that follow
+  for (const segment of clean.split(/\n+|(?=\b[A-Z][a-z]+:\s)/)) {
+    const label = /^\s*([A-Z][a-z]+):\s*/.exec(segment);
+    const speaker = label && (PROPER_NAMES as readonly string[]).includes(label[1]) ? label[1] : undefined;
+    const body = label ? segment.slice(label[0].length) : segment;
+    for (const raw of body.split(/(?<=[.!?])\s+/)) {
+      let sentence = raw.trim();
+      if (!sentence || /\?\s*$/.test(sentence) || /\bnot\b|n't\b|\bnever\b/i.test(sentence)) continue;
+      const hasName = [...sentence.matchAll(NAME_RE)].some((m) => !sentence.startsWith("'s", m.index! + m[0].length));
+      if (!hasName && speaker && /\bI\b/.test(sentence)) sentence = sentence.replace(/\bI\b/, speaker);
+      const names = new Set([...sentence.matchAll(NAME_RE)].filter((m) => !sentence.startsWith("'s", m.index! + m[0].length)).map((m) => m[1]));
+      if (names.size !== 1) continue;
+      for (const f of FIXED_NEVER) if (names.has(f.who) && f.pattern.test(sentence)) out.push({ who: f.who, what: f.what, sentence: raw.trim() });
+    }
   }
   return out;
 }
@@ -75,7 +86,7 @@ export const FIXED_AGES: readonly { who: string; age: number }[] = [
   { who: "Ray", age: 70 }, { who: "Mali", age: 60 }, { who: "Nan", age: 40 }, { who: "Rose", age: 30 }, { who: "Dan", age: 32 }, { who: "Leo", age: 9 },
 ];
 const NUM_WORDS = String.raw`(?:\d{1,3}|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)`;
-const AGE_CLAIM = new RegExp(String.raw`\b(Ray|Mali|Nan|Rose|Dan|Leo)(?:\s+and\s+(Ray|Mali|Nan|Rose|Dan|Leo))?\s+(?:is|are|'s)\s+(${NUM_WORDS})(?:\s+years?\s+old)?\b`, "gi");
+const AGE_CLAIM = new RegExp(String.raw`\b(Ray|Mali|Nan|Rose|Dan|Leo)(?:\s+and\s+(Ray|Mali|Nan|Rose|Dan|Leo))?(?:\s+(?:is|are)\s+|'s\s+)(${NUM_WORDS})(?=\s*(?:years?\s+old\b|[.,!?;:]|and\b|$))`, "gi");
 export function wrongAgeClaims(text: string): { who: string; said: number; age: number; sentence: string }[] {
   const out: { who: string; said: number; age: number; sentence: string }[] = [];
   for (const raw of text.replace(/[’‘ʼ´`]/g, "'").split(/(?<=[.!?])\s+|\n+|,\s+(?=and\b)/)) {

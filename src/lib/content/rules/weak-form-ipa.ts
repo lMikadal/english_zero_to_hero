@@ -7,6 +7,9 @@ import type { RuleContext } from "./context";
 export const WEAK_FORM_IPA_RULE = "weak-form-ipa";
 export const WEAK_FORMS: Readonly<Record<string, readonly string[]>> = { can: ["kən"], will: ["wəl"], was: ["wəz"], were: ["wər", "wə"], are: ["ər", "ə"], to: ["tə"] };
 
+/** The strong spellings of the words whose weak form is checked inside a sentence. */
+const STRONG_FORMS: Readonly<Record<string, readonly string[]>> = { can: ["kæn"], to: ["tuː", "tu"], will: ["wɪl"] };
+
 export function checkWeakFormIpa(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
   for (const { file, sections } of ctx.units) {
@@ -21,6 +24,11 @@ export function checkWeakFormIpa(ctx: RuleContext): Problem[] {
           // the weak cue must follow the named word ("can ไม่เน้น", "was ออกเสียงเบา"): "เบา ๆ" elsewhere means "lightly"
           const named = new RegExp(String.raw`(^|[^A-Za-z'])${word}(?![A-Za-z'])\s*(?:ออกเสียง)?\s*(?:เบา|ไม่เน้น|อ่อน|weak)`, "i").test(ex.instruction.th.replace(/can't|can’t/gi, ""));
           const inText = new RegExp(String.raw`\b${word}\b(?!['’]t)`, "i").test(ex.text);
+          if (named && inText && STRONG_FORMS[word] && forms.some((f) => ex.ipa!.includes(f))) {
+            // a strong form inside the sentence contradicts "weak"; the last word may be strong ("Yes, I can.")
+            const strongAt = words.findIndex((w, i) => i < words.length - 1 && STRONG_FORMS[word]!.includes(w.replace(/^[ˈˌ]/, "")) && !(word === "to" && /^[ˈˌ]?[aeiouæɑɒɔəɜɪʊʌɛɐɚɝ]/.test(words[i + 1] ?? "")));
+            if (strongAt >= 0) problems.push({ rule: WEAK_FORM_IPA_RULE, file, id: ex.id, message: `the instruction calls "${word}" weak but the IPA ${ex.ipa} has the strong /${words[strongAt]}/ inside the sentence. Use the weak form (${forms.map((f) => `/${f}/`).join(" or ")}); only a sentence-final "${word}" (Yes, I can.) or "to" before a vowel is strong.` });
+          }
           if (!named || !inText || forms.some((f) => ex.ipa!.includes(f))) continue;
           problems.push({ rule: WEAK_FORM_IPA_RULE, file, id: ex.id, message: `the instruction calls "${word}" weak (เบา / ไม่เน้น) but the IPA ${ex.ipa} has no weak form (${forms.map((f) => `/${f}/`).join(" or ")}). Write the weak form in the IPA or change the instruction.` });
         }
