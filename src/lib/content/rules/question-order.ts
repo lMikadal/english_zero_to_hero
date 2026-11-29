@@ -14,6 +14,8 @@ export const QUESTION_WORD_ORDER_RULE = "question-word-order";
 export const SUBJECT_QUESTION_RULE = "subject-question";
 const QW = new Set(["what", "where", "when", "why", "how", "which", "whose", "who"]);
 const AUX = new Set(["do", "does", "did", "is", "are", "am", "was", "were", "can", "could", "will", "would", "should", "must", "have", "has", "had"]);
+const PREPOSITIONS = new Set(["of", "in", "on", "at", "to", "for", "with", "from", "by", "near"]); // "Which part of the word is stronger?": the noun phrase after a preposition is not the subject
+const DETERMINERS = new Set(["the", "my", "your", "his", "her", "our", "their", "this", "that", "these", "those"]);
 const SUBJECTS = new Set(["i", "you", "he", "she", "we", "they", "it", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 
 const stripLabel = (s: string) => s.replace(/^\s*[A-Z][A-Za-z']*(?:\s[A-Za-z]+)?:\s*/, "");
@@ -53,10 +55,10 @@ export function checkQuestionOrder(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
   const forms = verbForms(ctx);
   for (const { file, id, field, sentence, t, isQuestion } of questionSentences(ctx)) {
-    if (!isQuestion || !QW.has(t[0] ?? "") || sentence.includes("___")) continue;
+    if (!isQuestion || !QW.has(t[0] ?? "") || sentence.includes("___") || t[1] === "about") continue; // "What about you and Leo?", "How about Leo and Ann?"
     for (let k = 1; k <= 4 && k < t.length; k++) {
-      if (AUX.has(t[k]) || forms.has(t[k])) break; // QW + auxiliary + subject: right; QW + verb: a subject question
-      if (SUBJECTS.has(t[k])) {
+      if (AUX.has(t[k]) || forms.has(t[k]) || PREPOSITIONS.has(t[k])) break; // QW + auxiliary + subject: right; QW + verb: a subject question
+      if (SUBJECTS.has(t[k]) || DETERMINERS.has(t[k])) { // a pronoun, a name or a noun phrase ("Where the market is?", "Where your bag is?")
         if (t[k + 1] !== undefined) problems.push({ rule: QUESTION_WORD_ORDER_RULE, file, id, message: `${field} "${sentence}": after a question word the helper (do / does / did / is / are) comes BEFORE the subject: "Where do you live?", "What are you doing?", not "Where you live?".` });
         break;
       }

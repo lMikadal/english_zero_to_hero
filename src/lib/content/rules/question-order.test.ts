@@ -5,7 +5,7 @@ import { buildContext } from "./context";
 import { checkQuestionOrder, checkSubjectQuestion } from "./question-order";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
-const bank = [...["live", "stay", "come", "want", "like", "happen", "wake", "work"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb" })), vocabItem({ id: "v-time", word: "time" }), vocabItem({ id: "v-colour", word: "colour" })];
+const bank = [...["live", "stay", "come", "want", "like", "happen", "wake", "work", "go", "leave"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb" })), vocabItem({ id: "v-time", word: "time" }), vocabItem({ id: "v-colour", word: "colour" })];
 const say = (text: string): Exercise => ({ id: exId(134, "speak"), type: "repeat_after_me", instruction, text });
 const ctx = (text: string) => buildContext(data([lessonFile(134, [], [say(text)])], [vocabFile(bank)]));
 
@@ -18,7 +18,7 @@ describe("question-word-order (error): a question word needs do / does / did / b
     }
   });
   it("is quiet for the right order, subject questions and statements", () => {
-    for (const t of ["Where do you live?", "What are you doing?", "Why didn't you come?", "How long do you stay?", "What time do you wake up?", "When does he come?", "Where is she?", "How old is he?", "Who lives here?", "Who is that?", "What is your name?", "How are you?", "What a nice day!", "Where is Leo?", "Who does Leo like?", "How often do you swim?", "Where you live is nice.", "What about you and Leo?", "How about Leo and Ann?", "What about the bank?", "How about you?", "Which bus goes to the airport?", "Whose bag is this?", "What colour is your bag?", "Where is the market?", "What time does the bus leave?", "What these words mean"]) expect(checkQuestionOrder(ctx(t)), t).toEqual([]);
+    for (const t of ["Where do you live?", "What are you doing?", "Why didn't you come?", "How long do you stay?", "What time do you wake up?", "When does he come?", "Where is she?", "How old is he?", "Who lives here?", "Who is that?", "What is your name?", "How are you?", "What a nice day!", "Where is Leo?", "Who does Leo like?", "How often do you swim?", "Where you live is nice.", "What about you and Leo?", "How about Leo and Ann?", "What about the bank?", "How about you?", "Which bus goes to the airport?", "Whose bag is this?", "What colour is your bag?", "Where is the market?", "What time does the bus leave?", "What these words mean", "Which part of the word is stronger?"]) expect(checkQuestionOrder(ctx(t)), t).toEqual([]);
   });
   it("reads an accepted answer without a question mark", () => {
     const ex = { id: exId(134, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["Where do you live", "Where you live"] } as Exercise;
