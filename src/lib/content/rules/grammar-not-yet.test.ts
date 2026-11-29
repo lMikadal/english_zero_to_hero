@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -665,5 +665,44 @@ describe("place prepositions (week 21): next to, in front of, across, over from 
   });
   it("the older place words and 'the next day' stay free", () => {
     for (const t of ["The bank is near the cafe.", "The bank is behind the park.", "The cafe is opposite the bank.", "The bank is between the cafe and the park.", "Turn left at the bank.", "Next week I go to the bank.", "The next bank is far."]) expect(at(60, t), t).toEqual([]);
+  });
+});
+
+describe("present perfect (phase 3): have + participle 151, questions 155, just / already / yet 156, been / gone 157, one gate per irregular participle", () => {
+  const v = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
+  const bank = [...BANK, v("visit"), v("see", { past: "saw", pastParticiple: "seen" }), v("eat", { past: "ate", pastParticiple: "eaten" }), v("buy", { past: "bought", pastParticiple: "bought" }), v("go", { past: "went", pastParticiple: "gone" }), v("be", { past: "was / were", pastParticiple: "been" }), vocabItem({ id: "v-cat", word: "cat", pos: "noun" })];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  it("registers the days and the structures", () => {
+    expect([PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY]).toEqual([151, 155, 156, 157]);
+    for (const [id, day] of [["present-perfect", 151], ["past-participle", 152], ["present-perfect-question", 155], ["just-already-yet", 156], ["been-gone", 157]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
+    expect(PARTICIPLE_DAYS).toMatchObject({ been: 151, seen: 152, eaten: 152, gone: 157 });
+  });
+  it("have / has + a participle (regular, or equal to the past) is gated at 151; have + a noun, have to and a tired adjective are free", () => {
+    for (const t of ["I have visited Mali.", "She has never visited Mali.", "We have bought a bag.", "I've visited Mali.", "She has not visited Mali."]) {
+      expect(at(150, t), t).toHaveLength(1);
+      expect(at(150, t)[0].message).toContain("day 151");
+      expect(at(151, t), t).toEqual([]);
+    }
+    for (const t of ["I have a cat.", "I have to go.", "She has a visit.", "I have breakfast."]) expect(at(60, t).filter((p) => p.message.includes("day 151")), t).toEqual([]);
+  });
+  it("an irregular participle is its own gate: been 151, seen / eaten 152, gone 157; bought is only the structure", () => {
+    expect(at(150, "I have been home.").some((p) => p.message.includes("day 151"))).toBe(true);
+    expect(at(151, "I have been home.")).toEqual([]);
+    for (const [t, day] of [["I have seen it.", 152], ["She has eaten rice.", 152], ["He has gone home.", 157]] as const) {
+      expect(at(day - 1, t).some((p) => p.message.includes(`day ${day}`)), t).toBe(true);
+      expect(at(day, t), t).toEqual([]);
+    }
+  });
+  it("questions and short answers with have / has are gated at 155", () => {
+    for (const t of ["Have you visited Mali?", "Has Leo visited Mali?", "No, I haven't.", "Yes, she has.", "Have you ever visited Mali?"]) {
+      expect(at(154, t).some((p) => p.message.includes("day 155")), t).toBe(true);
+      expect(at(155, t).filter((p) => p.message.includes("day 155")), t).toEqual([]);
+    }
+  });
+  it("just, already and yet are gated at 156", () => {
+    for (const t of ["I have just visited Mali.", "She has already visited Mali.", "I have not visited Mali yet."]) {
+      expect(at(155, t).some((p) => p.message.includes("day 156")), t).toBe(true);
+      expect(at(156, t).filter((p) => p.message.includes("day 156")), t).toEqual([]);
+    }
   });
 });
