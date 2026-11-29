@@ -325,7 +325,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ʌnˈjuːʒuəl/", "uk": "/ʌnˈjuːʒuəl/" },
-    "th": "ไม่ธรรมดา, แปลก",
+    "th": "ไม่ธรรมดา, ผิดปกติ",
     "topics": ["feelings"],
     "examples": [{ "en": "The food is unusual.", "th": "อาหารนี้แปลก" }, { "en": "Leo has an unusual hobby.", "th": "ลีโอมีงานอดิเรกที่ไม่ธรรมดา" }],
     "collocations": ["an unusual hobby"],
@@ -337,7 +337,7 @@
     "pos": "determiner",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈsevrəl/", "uk": "/ˈsevrəl/" },
-    "th": "หลาย (มากกว่า 2 แต่ไม่มาก)",
+    "th": "จำนวนหนึ่ง (มากกว่าสอง)",
     "topics": ["numbers_money"],
     "examples": [{ "en": "I have several friends in Chiang Mai.", "th": "ฉันมีเพื่อนหลายคนที่เชียงใหม่" }, { "en": "Dan has visited several countries.", "th": "แดนไปมาหลายประเทศ" }],
     "collocations": ["several times"]

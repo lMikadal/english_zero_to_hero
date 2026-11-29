@@ -136,7 +136,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าลีโอเคยบินไหม"
           },
-          "audioText": "Ann: Have you ever flown, Leo? Leo: No, I haven't. I want to be a pilot. Have you ever flown? Ann: Yes, I have. It was exciting. Have you ever been in a cave? Leo: Yes, I have. It was dark and scary. Ann: Have you ever skied? Leo: No, I haven't. There is no snow here.",
+          "audioText": "Ann: Have you ever flown, Leo? Leo: No, I haven't. I want to be a pilot. Have you ever flown? Ann: Yes, I have. It was exciting. Have you ever been in a cave? Leo: Yes, I have. It was dark and scary. Ann: Have you ever skied? Leo: No, I haven't. There is no snow in Thailand.",
           "question": {
             "en": "Has Leo ever flown?",
             "th": "ลีโอเคยบินไหม"
@@ -199,7 +199,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "Have you ever flown? Yes, I have. It was exciting."
+          "audioText": "Have you ever flown? Yes, I have. I have flown several times. It was exciting."
         }
       ]
     },
@@ -225,7 +225,10 @@
             "Have you ever skied?",
             "Have you ever ridden a horse?",
             "Yes, she has.",
-            "It was amazing."
+            "It was amazing.",
+            "It was dark and scary.",
+            "It was unusual.",
+            "I have ridden a buffalo several times."
           ]
         },
         {
@@ -255,7 +258,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Ann is writing about her class. She asks Leo: \"Have you ever flown?\" Leo says: \"No, I haven't. I want to be a pilot.\" Ann asks: \"Have you ever been in a cave?\" Leo says: \"Yes, I have. It was dark and scary.\" Ann asks: \"Have you ever skied?\" Leo says: \"No, I haven't. There is no snow here.\" Ann says Leo has an exciting life.",
+          "text": "Ann is writing in her notebook. She asks Leo: \"Have you ever flown?\" Leo says: \"No, I haven't. I want to be a pilot.\" Ann asks: \"Have you ever been in a cave?\" Leo says: \"Yes, I have. It was dark and scary.\" Ann asks: \"Have you ever skied?\" Leo says: \"No, I haven't. There is no snow in Thailand.\" Ann says Leo has had an exciting year. She says the cave trip was amazing and unusual.",
           "questions": [
             {
               "question": {
@@ -276,7 +279,7 @@
               },
               "choices": [
                 "Dark and scary",
-                "Bright and warm",
+                "Hot and dry",
                 "Cold and wet"
               ],
               "answer": 0
