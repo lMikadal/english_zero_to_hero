@@ -21,6 +21,7 @@ export function checkPlacePrepositions(ctx: RuleContext): Problem[] {
         if (ex.type === "grammar_note") continue;
         for (const f of checkedEnglish(ex)) {
           for (const sentence of f.text.split(/(?<=[.!?])\s+|\n+/)) {
+            if (sentence.includes("___")) continue; // a blank hides the word
             const t = tokenize(sentence);
             let why: string | undefined;
             t.forEach((w, i) => {
