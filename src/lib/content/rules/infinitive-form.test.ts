@@ -23,8 +23,8 @@ describe("infinitive-form (error): the verb after going to / want to / need to /
     }
   });
   it("flags 'not going to' without be, and a noun subject without be", () => {
-    for (const t of ["I not going to swim.", "He not going to visit Mali.", "My mother going to pack.", "The passenger going to swim.", "Our neighbour going to go."]) expect(run(say(t)), t).toHaveLength(1);
-    for (const t of ["I am not going to swim.", "My mother is going to pack.", "The passengers are not going to swim.", "Is the passenger going to swim?"]) expect(run(say(t)), t).toEqual([]);
+    for (const t of ["I not going to swim.", "He not going to visit Mali.", "My mother going to swim.", "The passenger going to swim.", "Our neighbour going to go."]) expect(run(say(t)), t).toHaveLength(1);
+    for (const t of ["I am not going to swim.", "My mother is going to swim.", "The passengers are not going to swim.", "Is the passenger going to swim?"]) expect(run(say(t)), t).toEqual([]);
   });
   it("is quiet for the right forms, for going to + place and for -ing after like", () => {
     for (const t of ["I am going to swim.", "She is going to visit Mali.", "She wants to go home.", "We like to play.", "He needs to swim.", "I'm going to the market.", "They are going to go.", "Are you going to swim?", "I like swimming.", "He is going home.", "I want to the market.", "Leo's going to visit Mali.", "Rose's going to swim.", "Are Rose and Dan going to swim?", "When are Leo and Nan going to decide?"]) expect(run(say(t)), t).toEqual([]);

@@ -30,6 +30,19 @@ export function wrongHomeClaims(text: string): { who: string; sentence: string }
   return out;
 }
 
+/** Who wants to be what (week 15): Leo a pilot, his cousin a nurse. */
+export const FIXED_DREAMS: readonly { who: string; job: string; pattern: RegExp }[] = [
+  { who: "Leo", job: "pilot", pattern: /\bLeo\s+wants to be (?:a|an)\s+([a-z]+)/g },
+  { who: "Leo's cousin", job: "nurse", pattern: /\bLeo's cousin\s+wants to be (?:a|an)\s+([a-z]+)/g },
+];
+export function wrongDreamClaims(text: string): { who: string; job: string; got: string; sentence: string }[] {
+  const out: { who: string; job: string; got: string; sentence: string }[] = [];
+  for (const raw of text.replace(/[’‘ʼ´`]/g, "'").split(/(?<=[.!?])\s+|\n+/)) {
+    for (const d of FIXED_DREAMS) for (const m of raw.matchAll(d.pattern)) if (m[1] !== d.job) out.push({ who: d.who, job: d.job, got: m[1], sentence: raw.trim() });
+  }
+  return out;
+}
+
 const NAME_RE = new RegExp(`\\b(${PROPER_NAMES.join("|")})\\b`, "g");
 const VERB = String.raw`(?:drink|drinks|drank|has|have|had)`;
 
@@ -56,15 +69,17 @@ export function checkCastFixedFacts(ctx: RuleContext): Problem[] {
   };
   const reportHome = (file: string, id: string, where: string, c: { who: string; sentence: string }) =>
     problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.who} lives in a house (a fixed fact of the cast: day 24 and the family weeks), not in an apartment. Use another person (Leo's cousin has an apartment) or "house".` });
+  const reportDream = (file: string, id: string, where: string, c: { who: string; job: string; got: string; sentence: string }) =>
+    problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.who} wants to be a ${c.job} (week 15), not a ${c.got}.` });
   for (const [id] of ctx.taughtIn) {
     const entry = ctx.bank.get(id);
-    entry?.item.examples.forEach((ex, i) => { for (const c of wrongDrinkClaims(ex.en)) report(entry.file, id, `examples[${i}]`, c); for (const c of wrongHomeClaims(ex.en)) reportHome(entry.file, id, `examples[${i}]`, c); });
+    entry?.item.examples.forEach((ex, i) => { for (const c of wrongDrinkClaims(ex.en)) report(entry.file, id, `examples[${i}]`, c); for (const c of wrongHomeClaims(ex.en)) reportHome(entry.file, id, `examples[${i}]`, c); for (const c of wrongDreamClaims(ex.en)) reportDream(entry.file, id, `examples[${i}]`, c); });
   }
   for (const { file, sections } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) {
         if (ex.type === "grammar_note") continue;
-        for (const f of checkedEnglish(ex)) { for (const c of wrongDrinkClaims(f.text)) report(file, ex.id, f.field, c); for (const c of wrongHomeClaims(f.text)) reportHome(file, ex.id, f.field, c); }
+        for (const f of checkedEnglish(ex)) { for (const c of wrongDrinkClaims(f.text)) report(file, ex.id, f.field, c); for (const c of wrongHomeClaims(f.text)) reportHome(file, ex.id, f.field, c); for (const c of wrongDreamClaims(f.text)) reportDream(file, ex.id, f.field, c); }
       }
     }
   }
