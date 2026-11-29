@@ -2,11 +2,11 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkWrongComparative } from "./wrong-comparative";
+import { TWO_FORM_ADJECTIVES, checkWrongComparative } from "./wrong-comparative";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const adj = (word: string, comparative: string, superlative: string) => vocabItem({ id: `v-${word}`, word, pos: "adjective", forms: { comparative, superlative } });
-const bank = [adj("big", "bigger", "biggest"), adj("easy", "easier", "easiest"), adj("good", "better", "best"), adj("expensive", "more expensive", "most expensive"), adj("beautiful", "more beautiful", "most beautiful"), adj("nice", "nicer", "nicest")];
+const bank = [adj("quiet", "quieter", "quietest"), adj("friendly", "friendlier", "friendliest"), adj("big", "bigger", "biggest"), adj("easy", "easier", "easiest"), adj("good", "better", "best"), adj("expensive", "more expensive", "most expensive"), adj("beautiful", "more beautiful", "most beautiful"), adj("nice", "nicer", "nicest")];
 const say = (text: string): Exercise => ({ id: exId(93, "speak"), type: "repeat_after_me", instruction, text });
 const run = (ex: Exercise) => checkWrongComparative(buildContext(data([lessonFile(93, [], [ex])], [vocabFile(bank)])));
 
@@ -18,6 +18,12 @@ describe("wrong-comparative (error): which adjectives take -er and which take mo
       expect(out[0]).toMatchObject({ rule: "wrong-comparative" });
       expect(out[0].message).toContain(bad);
     }
+  });
+  it("allows both forms for the two-form adjectives (quiet, friendly ...), and still flags more + the -er form", () => {
+    for (const t of ["The library is more quiet than the cafe.", "She is more friendly than him.", "It is quieter than the cafe."]) expect(run(say(t)), t).toEqual([]);
+    expect(run(say("It is more quieter than the cafe."))).toHaveLength(1);
+    expect(TWO_FORM_ADJECTIVES).toEqual(expect.arrayContaining(["quiet", "friendly", "clever", "simple", "narrow", "polite"]));
+    expect(run(say("It is more big."))).toHaveLength(1);
   });
   it("flags than written as that or then after a comparative", () => {
     for (const t of ["It is bigger that the dog.", "It is bigger then the dog.", "It is more expensive then the bag.", "It is better that the bag."]) {
