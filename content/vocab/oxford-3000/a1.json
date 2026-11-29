@@ -9009,17 +9009,6 @@
     "collocations": ["agree with"]
   },
   {
-    "id": "v-expect",
-    "word": "expect",
-    "pos": "verb",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ɪkˈspekt/", "uk": "/ɪkˈspekt/" },
-    "th": "คาดว่า, คาดหวัง",
-    "topics": ["communication"],
-    "examples": [{ "en": "I expect it will rain.", "th": "ฉันคาดว่าฝนจะตก" }, { "en": "Leo expects to play soon.", "th": "ลีโอคาดว่าจะได้เล่นเร็ว ๆ นี้" }],
-    "collocations": ["expect rain"]
-  },
-  {
     "id": "v-subject",
     "word": "subject",
     "pos": "noun",
@@ -9365,5 +9354,16 @@
     "examples": [{ "en": "The cafe is popular.", "th": "ร้านกาแฟเป็นที่นิยม" }, { "en": "The market is the most popular in the town.", "th": "ตลาดเป็นที่นิยมที่สุดในเมือง" }],
     "collocations": ["a popular cafe"],
     "forms": { "comparative": "more popular", "superlative": "most popular" }
+  },
+  {
+    "id": "v-will",
+    "word": "will",
+    "pos": "modal verb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/wɪl/", "uk": "/wɪl/" },
+    "th": "จะ (ตามด้วยกริยาเดิม: คาดการณ์ สัญญา ตัดสินใจ)",
+    "topics": ["function_words"],
+    "examples": [{ "en": "I will help you.", "th": "ฉันจะช่วยคุณ" }, { "en": "She won't go.", "th": "เธอจะไม่ไป" }],
+    "collocations": ["will help"]
   }
 ]
