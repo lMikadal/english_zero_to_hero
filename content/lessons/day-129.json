@@ -96,7 +96,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าแนนอยากได้อะไร"
           },
-          "audioText": "Crew: Good morning. Please find your seat and wear your belt. Nan: Excuse me. My seat is near the window. Crew: Yes, it is. Would you like a blanket? Nan: Yes, please. The cabin is cold. I would like a pillow too.",
+          "audioText": "Crew: Good morning. Please find your seat and wear your seat belt. Nan: Excuse me. My seat is near the window. Crew: Yes, it is. Would you like a blanket? Nan: Yes, please. The cabin is cold. I would like a pillow too.",
           "question": {
             "en": "What would Nan like?",
             "th": "แนนอยากได้อะไร"
@@ -165,7 +165,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "The crew is friendly. Wear your belt and sit in your seat."
+          "audioText": "The crew is friendly. Wear your seat belt and sit in your seat."
         }
       ]
     },
@@ -184,7 +184,7 @@
           },
           "lines": [
             "My seat is near the window.",
-            "Wear your belt.",
+            "Wear your seat belt.",
             "The crew is friendly.",
             "The cabin is cold.",
             "I would like a blanket.",
@@ -292,7 +292,7 @@
           "instruction": {
             "th": "เติมคำ (เข็มขัด; ที่นั่ง)"
           },
-          "text": "Wear your ___. My ___ is near the window.",
+          "text": "Wear your seat ___. My ___ is near the window.",
           "answer": [
             "belt",
             "seat"

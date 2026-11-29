@@ -199,7 +199,7 @@
             "A mechanic works with cars.",
             "A reporter writes the news.",
             "A cleaner works in a hotel.",
-            "An engineer works with computers.",
+            "My uncle is an engineer.",
             "I would like to be a scientist.",
             "Leo would like to be a pilot.",
             "The dancer is very good.",
@@ -233,7 +233,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo's class has a lesson on jobs. Ann would like to be a scientist. Leo would like to be a pilot. Ann's mother is a lawyer. Leo's cousin would like to be a nurse. The reporter writes the news. The chef cooks in a restaurant. The manager works in an office. The mechanic works with cars. The engineer works with computers. The cleaner works in a hotel. The dancer and the designer are artists.",
+          "text": "Leo's class has a lesson on jobs. Ann would like to be a scientist. Leo would like to be a pilot. Ann's mother is a lawyer. Leo's cousin would like to be a nurse. The reporter writes the news. The chef cooks in a restaurant. The manager works in an office. The mechanic works with cars. The engineer is in the office. The cleaner works in a hotel. The dancer and the designer are artists.",
           "questions": [
             {
               "question": {

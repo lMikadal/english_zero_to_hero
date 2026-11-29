@@ -54,7 +54,7 @@
             "would",
             "food",
             "red",
-            "dinner"
+            "bed"
           ]
         },
         {
@@ -364,7 +364,8 @@
           "th": "ฉันอยากได้ซุปหนึ่งถ้วย",
           "accept": [
             "I would like a bowl of soup",
-            "I'd like a bowl of soup"
+            "I'd like a bowl of soup",
+            "I want a bowl of soup"
           ]
         },
         {

@@ -151,13 +151,13 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าแนนลืมอะไร"
           },
-          "audioText": "Nan: Last Friday I went to the airport. I forgot my passport. I had to go home. I was in trouble. I missed the flight. I did not lose my ticket. Today I have my passport and my ticket. Tomorrow I will see Mali in Chiang Mai.",
+          "audioText": "Nan: On Friday I went to the airport. I forgot my phone. My boarding pass was on my phone. I had to go home. I was in trouble. I missed the flight. I did not lose my ticket. Today I have my phone and my ticket. Tomorrow I will see Mali in Chiang Mai.",
           "question": {
             "en": "What did Nan forget?",
             "th": "แนนลืมอะไร"
           },
           "choices": [
-            "Her passport",
+            "Her phone",
             "Her ticket",
             "Her diary"
           ],
@@ -196,7 +196,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าครอบครัวจะต้องทำอะไรเดือนธันวาคมหน้า"
           },
-          "audioText": "Rose: Next December we will have to get up early. Dan: Yes, we will. We will have to be at the airport at six o'clock. Leo: Do I have to wear a uniform? Rose: No, you don't. You will have to carry your bag. Dan: Don't forget your diary, Leo. Don't lose it.",
+          "audioText": "Rose: Next December we will have to get up early. Dan: Yes, we will. We will have to be at the airport at six o'clock. Leo: Do I have to wear a uniform? Rose: No, you don't. You will have to carry your bag. Dan: Don't forget your diary, Leo. Don't lose it. We will not cancel the flight.",
           "question": {
             "en": "What will the family have to do next December?",
             "th": "ครอบครัวจะต้องทำอะไรเดือนธันวาคมหน้า"
@@ -270,7 +270,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Nan writes in her diary. Friday: I went to the airport. I forgot my passport. I was in trouble and I had to go home. I missed the flight. They did not cancel it. Saturday: Today I am at home. I have my passport and my ticket. Sunday: Tomorrow I will go to Chiang Mai. I will have to get up at five o'clock. I will see Mali.",
+          "text": "Nan writes in her diary. Friday: I went to the airport. I forgot my phone. My boarding pass was on my phone. I was in trouble and I had to go home. I missed the flight. Saturday: Today I am at home. I have my phone and my ticket. Sunday: Tomorrow I will go to Chiang Mai. I will have to get up at five o'clock. I will see Mali.",
           "questions": [
             {
               "question": {
@@ -278,7 +278,7 @@
                 "th": "แนนลืมอะไร"
               },
               "choices": [
-                "Her passport",
+                "Her phone",
                 "Her ticket",
                 "Her diary"
               ],
@@ -286,8 +286,8 @@
             },
             {
               "question": {
-                "en": "What will Nan have to do on Sunday?",
-                "th": "แนนจะต้องทำอะไรวันอาทิตย์"
+                "en": "What will Nan have to do on Monday?",
+                "th": "แนนจะต้องทำอะไรวันจันทร์"
               },
               "choices": [
                 "Get up at five o'clock",

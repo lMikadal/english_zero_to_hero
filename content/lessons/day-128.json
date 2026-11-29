@@ -92,7 +92,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าเที่ยวบินออกกี่โมง"
           },
-          "audioText": "Nan: I am in terminal two. The departure is at ten o'clock and the arrival is at twelve o'clock. I have to queue at the desk. Rose: Do you need a visa? Nan: No, I don't. Chiang Mai is in Thailand. I only need my passport and the boarding pass.",
+          "audioText": "Nan: I am in terminal two. The departure is at ten o'clock and the arrival is at twelve o'clock. I have to queue at the desk. Rose: Dan wants to travel to England. He will need a visa. Do you need a visa? Nan: No, I don't. Chiang Mai is in Thailand. I need my boarding pass.",
           "question": {
             "en": "What time is the departure?",
             "th": "เที่ยวบินออกกี่โมง"
@@ -212,8 +212,8 @@
           "instruction": {
             "th": "บอกสิ่งที่ต้องแสดงที่สนามบิน พูดว่า You must show ..."
           },
-          "prompt": "What must you show at the airport?",
-          "sampleAnswer": "You must show your passport.",
+          "prompt": "Dan wants to travel to England. What must he show?",
+          "sampleAnswer": "He must show his passport and his visa.",
           "keywords": [
             "must"
           ]

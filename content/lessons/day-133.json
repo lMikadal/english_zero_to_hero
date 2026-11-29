@@ -65,14 +65,14 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าแดนลืมอะไร"
           },
-          "audioText": "Dan: There is a delay. We will have to wait one hour. Would you like some tea, Rose? Rose: Yes, please. Dan: I forgot my diary and I am in trouble. Rose: Don't worry. Don't lose your passport. We don't want to miss the flight.",
+          "audioText": "Dan: There is a delay. We will have to wait one hour. Would you like some tea, Rose? Rose: Yes, please. Dan: I forgot my headphones. Rose: Don't worry. There is no trouble. Don't lose your ticket. We don't want to miss the flight.",
           "question": {
             "en": "What did Dan forget?",
             "th": "แดนลืมอะไร"
           },
           "choices": [
+            "His headphones",
             "His diary",
-            "His passport",
             "His ticket"
           ],
           "answer": 0
@@ -83,7 +83,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าลูกพี่ลูกน้องของลีโออยากเป็นอะไร"
           },
-          "audioText": "Dan: What would you like to be? Leo's cousin: I would like to be a nurse. My friend is a mechanic and his manager is kind. Dan: A scientist, an engineer and a lawyer work in a hospital too. Leo's cousin: A cleaner and a chef work there too.",
+          "audioText": "Dan: What would you like to be? Leo's cousin: I would like to be a nurse. My friend is a mechanic and his manager is kind. Dan: A cleaner and a chef work in a hospital too. Leo's cousin: A manager works there too.",
           "question": {
             "en": "What would Leo's cousin like to be?",
             "th": "ลูกพี่ลูกน้องของลีโออยากเป็นอะไร"
@@ -125,6 +125,7 @@
             "Don't lose your ticket.",
             "I will have to wait.",
             "The dancer is very good.",
+            "The scientist, the engineer and the lawyer are clever.",
             "The reporter writes the news.",
             "Rose will cancel the reservation.",
             "I missed the bus yesterday."

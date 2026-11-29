@@ -163,7 +163,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าลูกเรือให้อะไรแนน"
           },
-          "audioText": "Nan finds her seat and wears her belt. The cabin is cold. The crew gives her a blanket and a pillow. She puts her headphones in her bag. The plane will land soon.",
+          "audioText": "Nan finds her seat and wears her seat belt. The cabin is cold. The crew gives her a blanket and a pillow. She puts her headphones in her bag. The plane will land soon.",
           "question": {
             "en": "What does the crew give Nan?",
             "th": "ลูกเรือให้อะไรแนน"
@@ -181,7 +181,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "My seat is near the window. Wear your belt."
+          "audioText": "My seat is near the window. Wear your seat belt."
         }
       ]
     },
@@ -237,7 +237,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Nan is on the plane. Her seat is near the window. The crew is friendly. The cabin is cold and Nan would like a blanket. She wears her belt and puts her headphones in her bag. Then the plane will land.",
+          "text": "Nan is on the plane. Her seat is near the window. The crew is friendly. The cabin is cold and Nan would like a blanket. She wears her seat belt and puts her headphones in her bag. Then the plane will land.",
           "questions": [
             {
               "question": {
@@ -257,7 +257,7 @@
                 "th": "แนนสวมอะไร"
               },
               "choices": [
-                "Her belt",
+                "Her seat belt",
                 "Her blanket",
                 "Her pillow"
               ],
@@ -326,7 +326,9 @@
             "I would like a vegetarian curry",
             "I'd like a vegetarian curry",
             "I would like the vegetarian curry",
-            "I'd like the vegetarian curry"
+            "I'd like the vegetarian curry",
+            "I want a vegetarian curry",
+            "I want the vegetarian curry"
           ]
         },
         {
