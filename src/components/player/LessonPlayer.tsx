@@ -165,7 +165,7 @@ export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillPr
 
   const onAnswer = (answer: AttemptAnswer) => {
     if (!graded || record || answered.has(item.key)) return; // one attempt per exercise per round
-    const grade = gradeExercise(exercise, answer);
+    const grade = gradeExercise(exercise, answer, (id) => vocab[id]);
     if ("error" in grade) {
       // a component produced an answer the contract rejects: never strand the learner on it
       console.error(`Cannot grade ${exercise.id}: ${grade.error}`);

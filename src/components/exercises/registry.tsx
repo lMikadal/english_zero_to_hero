@@ -1,5 +1,5 @@
 // Which exercise component renders which type. A plain switch (not a lookup table) so every case is checked
-// against the exercise's own type with no casts. A type that is missing (roleplay, spell_word, use_in_sentence)
+// against the exercise's own type with no casts. A type that is missing (roleplay, use_in_sentence)
 // returns null and the player shows "ยังไม่รองรับ".
 import type { ReactNode } from "react";
 import type { Grade } from "@/lib/answers/grade";
@@ -17,13 +17,14 @@ import { ReadPassage } from "./ReadPassage";
 import { RepeatAfterMe } from "./RepeatAfterMe";
 import { Shadowing } from "./Shadowing";
 import { SpeakAnswer } from "./SpeakAnswer";
+import { SpellWord } from "./SpellWord";
 import { TranslateThEn } from "./TranslateThEn";
 import type { VocabLookup } from "./types";
 import { VocabMatch } from "./VocabMatch";
 
 export const REGISTERED_TYPES = [
   "phoneme_intro", "minimal_pair", "listen_choose", "dictation", "repeat_after_me", "shadowing", "speak_answer",
-  "read_passage", "arrange_words", "fill_blank", "translate_th_en", "free_write", "vocab_match", "grammar_note",
+  "read_passage", "arrange_words", "fill_blank", "translate_th_en", "free_write", "vocab_match", "grammar_note", "spell_word",
 ] as const satisfies readonly ExerciseType[];
 
 export const isRegistered = (type: ExerciseType): boolean => (REGISTERED_TYPES as readonly string[]).includes(type);
@@ -53,6 +54,7 @@ export function renderExercise(exercise: Exercise, h: ExerciseHandlers): ReactNo
     case "free_write": return <FreeWrite exercise={exercise} {...h} />;
     case "vocab_match": return <VocabMatch exercise={exercise} {...h} />;
     case "grammar_note": return <GrammarNote exercise={exercise} {...h} />;
+    case "spell_word": return <SpellWord exercise={exercise} {...h} />;
     default: return null;
   }
 }

@@ -1,4 +1,4 @@
-// spell_word: is the typed word the spelling of the bank entry, and if not, where does it differ.
+// spell_word: is the typed word a spelling of the bank entry, and if not, where does it differ.
 // Client-safe and pure. Grading goes through the one normaliser (case, outer spaces, UK/US fold); the diff is only for display.
 import { matchesAny, normalizeAnswer } from "./normalize";
 import { otherSpelling } from "./spelling";
@@ -15,7 +15,8 @@ export function acceptedSpellings(entry: SpellEntry): string[] {
   return out;
 }
 
-export const isSpelledRight = (typed: string, entry: SpellEntry): boolean => matchesAny(typed, acceptedSpellings(entry));
+/** `spellings` = acceptedSpellings of the entry (the player's vocab lookup carries them; the server builds them from the bank). */
+export const isSpelledRight = (typed: string, spellings: readonly string[]): boolean => matchesAny(typed, spellings);
 
 /** Longest common subsequence table of two strings. */
 function lcsTable(a: string, b: string): number[][] {
@@ -31,16 +32,16 @@ function lcsTable(a: string, b: string): number[][] {
  * in `target` those are the letters to add or change, in `typed` the ones that are wrong or too many. `fix` = their
  * 1-based positions in the right spelling (spaces not counted). Compared with the accepted spelling closest to the input.
  */
-export function spellDiff(typedRaw: string, entry: SpellEntry): { target: DiffChar[]; typed: DiffChar[]; fix: number[] } {
+export function spellDiff(typedRaw: string, spellings: readonly string[]): { target: DiffChar[]; typed: DiffChar[]; fix: number[] } {
   const typed = normalizeAnswer(typedRaw);
   let best: { word: string; table: number[][]; cost: number } | null = null;
-  for (const spelling of acceptedSpellings(entry)) {
+  for (const spelling of spellings) {
     const word = normalizeAnswer(spelling);
     const table = lcsTable(word, typed);
     const cost = word.length + typed.length - 2 * table[0][0];
     if (!best || cost < best.cost) best = { word, table, cost };
   }
-  const { word, table } = best!;
+  const { word, table } = best ?? { word: "", table: lcsTable("", typed) };
   const target: DiffChar[] = [];
   const mine: DiffChar[] = [];
   let i = 0;
