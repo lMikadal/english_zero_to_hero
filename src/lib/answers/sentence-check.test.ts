@@ -1,0 +1,81 @@
+import { describe, expect, it } from "vitest";
+import { checkSentence, MAX_SENTENCE_CHARS, MIN_SENTENCE_WORDS, sentenceForms } from "./sentence-check";
+
+const visit = { word: "visit", pos: "verb", forms: { past: "visited", pastParticiple: "visited" } };
+const favourite = { word: "favourite", pos: "adjective", forms: { gradable: "no", usSpelling: "favorite" } };
+const delicious = { word: "delicious", pos: "adjective", forms: { comparative: "more delicious", superlative: "most delicious" } };
+const go = { word: "go", pos: "verb", forms: { past: "went", pastParticiple: "gone" } };
+const be = { word: "be", pos: "verb", forms: { present: "am / is / are", past: "was / were", pastParticiple: "been" } };
+const eleven = { word: "eleven", pos: "number" };
+
+describe("sentenceForms (what counts as \"a form of the word\")", () => {
+  it("the headword, the forms the bank lists and the regular -s / -ing / -ed of lexicon.ts", () => {
+    expect([...sentenceForms(visit)].sort()).toEqual(["visit", "visited", "visiting", "visits"]);
+    expect([...sentenceForms(go)].sort()).toEqual(["goes", "going", "gone", "went", "go"].sort());
+    expect([...sentenceForms(be)].sort()).toEqual(["am", "are", "be", "been", "being", "is", "was", "were"]);
+  });
+  it("a marker in the bank's forms is not a form (`gradable: no`), the other spelling is", () => {
+    expect([...sentenceForms(favourite)].sort()).toEqual(["favorite", "favourite"]);
+  });
+  it("the helper word of a two-word form is NOT a form: \"more delicious\" does not make \"more\" count", () => {
+    expect([...sentenceForms(delicious)]).toEqual(["delicious"]);
+  });
+  it("a two-word entry counts by its head word (ice cream -> cream; wake up -> wake / woke), never by the particle", () => {
+    expect([...sentenceForms({ word: "wake up", pos: "verb", forms: { past: "woke up" } })].sort()).toEqual(["wake", "wakes", "waking", "woke"]);
+    expect(sentenceForms({ word: "ice cream", pos: "noun" }).has("ice")).toBe(false);
+  });
+});
+
+describe("checkSentence (use_in_sentence: the checks that need no AI)", () => {
+  it("ok: a sentence of three words or more that holds the word", () => {
+    expect(checkSentence("I visit my grandmother every Sunday.", visit)).toEqual({ words: 6, hasWord: true, enoughWords: true, tooLong: false, ok: true });
+    expect(MIN_SENTENCE_WORDS).toBe(3);
+  });
+  it("any form counts, in any case, next to punctuation", () => {
+    for (const s of ["I have visited Chiang Mai twice.", "She visits us.", "Visiting friends is fun!", "We VISITED, then ate.", "(I visit) them: often"]) expect(checkSentence(s, visit).hasWord, s).toBe(true);
+    for (const s of ["I went home early.", "She has gone out.", "He goes to work.", "We are going now."]) expect(checkSentence(s, go).hasWord, s).toBe(true);
+  });
+  it("the word inside another word does not count", () => {
+    expect(checkSentence("The visitors are here now.", visit).hasWord).toBe(false);
+    expect(checkSentence("I have forgone it.", go).hasWord).toBe(false);
+  });
+  it("a digit never stands for a number word (no digit folding here)", () => {
+    expect(checkSentence("I have 11 cats.", eleven).hasWord).toBe(false);
+    expect(checkSentence("I have eleven cats.", eleven).hasWord).toBe(true);
+  });
+  it("a contraction is not unfolded: I'm does not hold a form of be, I've does not hold have", () => {
+    expect(checkSentence("I'm happy today.", be).hasWord).toBe(false);
+    expect(checkSentence("They're my friends now.", be).hasWord).toBe(false);
+    expect(checkSentence("I am happy today.", be).hasWord).toBe(true);
+    expect(checkSentence("I've got a cat.", { word: "have", pos: "verb", forms: { past: "had", thirdPerson: "has" } }).hasWord).toBe(false);
+  });
+  it("only a possessive / clitic 's on the word itself is looked through (my friend's house)", () => {
+    const friend = { word: "friend", pos: "noun", forms: { plural: "friends" } };
+    expect(checkSentence("My friend's house is big.", friend).hasWord).toBe(true);
+    expect(checkSentence("My friend’s house is big.", friend).hasWord).toBe(true); // typographic apostrophe
+  });
+  it("the helper word of a comparative does not count for the adjective", () => {
+    expect(checkSentence("I want more rice please.", delicious).hasWord).toBe(false);
+    expect(checkSentence("This soup is more delicious.", delicious).hasWord).toBe(true);
+    expect(checkSentence("There is no cake left.", favourite).hasWord).toBe(false);
+  });
+  it("KNOWN LIMIT (no AI): the same spelling with another meaning counts: the noun \"can\" is satisfied by the modal", () => {
+    expect(checkSentence("I can swim well.", { word: "can", pos: "noun", forms: { plural: "cans" } }).hasWord).toBe(true);
+  });
+  it("empty, the word alone, or two words: not enough; words are counted as in free_write", () => {
+    expect(checkSentence("", visit)).toMatchObject({ words: 0, hasWord: false, ok: false });
+    expect(checkSentence("   ", visit)).toMatchObject({ words: 0, ok: false });
+    expect(checkSentence("visit", visit)).toMatchObject({ hasWord: true, enoughWords: false, ok: false });
+    expect(checkSentence("I visit.", visit)).toMatchObject({ words: 2, ok: false });
+    expect(checkSentence("visit . . !", visit)).toMatchObject({ words: 1, ok: false }); // punctuation is not a word
+  });
+  it("three words without the word: not ok", () => {
+    expect(checkSentence("I like tea.", visit)).toMatchObject({ hasWord: false, enoughWords: true, ok: false });
+  });
+  it(`longer than ${MAX_SENTENCE_CHARS} characters is not ok (the server stores at most that)`, () => {
+    const long = `I visit ${"very ".repeat(120)}often.`;
+    expect(long.length).toBeGreaterThan(MAX_SENTENCE_CHARS);
+    expect(checkSentence(long, visit)).toMatchObject({ hasWord: true, enoughWords: true, tooLong: true, ok: false });
+    expect(MAX_SENTENCE_CHARS).toBe(500);
+  });
+});

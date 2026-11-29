@@ -73,7 +73,21 @@ describe("attemptAnswerSchema", () => {
     { kind: "match", pairs: { "v-cat": "v-cat" } },
     { kind: "self", rating: "ok" },
     { kind: "self", rating: "unsure", recordingId: uuid },
+    { kind: "self", rating: "ok", text: "I visited Phuket last year." },
+    { kind: "self", rating: "unsure", text: "<b>I visit</b> my friend & her cat" }, // stored as text, whatever it looks like
   ])("accepts %j", (a) => expect(attemptAnswerSchema.safeParse(a).success).toBe(true));
+
+  it("a self answer's text (use_in_sentence): optional, at most 500 characters, storable characters only", () => {
+    const self = (text: unknown) => attemptAnswerSchema.safeParse({ kind: "self", rating: "ok", text }).success;
+    expect(self("x".repeat(500))).toBe(true);
+    expect(self("x".repeat(501))).toBe(false);
+    expect(self("a\u0000b")).toBe(false);
+    expect(self("a\uD800b")).toBe(false);
+    expect(self(5)).toBe(false);
+    expect(self(null)).toBe(false);
+    expect(attemptAnswerSchema.safeParse({ kind: "self", rating: "ok" }).success).toBe(true); // older clients and the speaking types send none
+    expect(attemptAnswerSchema.safeParse({ kind: "self", rating: "ok", text: "ok", html: "<p>" }).success).toBe(false); // still strict
+  });
 
   it("caps the number of match keys", () => {
     const pairs = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`v-w${i}`, `v-w${i}`]));

@@ -3,6 +3,9 @@
 import { CONTRACTIONS } from "@/lib/answers/equivalents";
 import type { VocabItem } from "../schema";
 
+/** What the form logic reads of a bank entry (so the player can pass the little it has). */
+export type FormSource = Pick<VocabItem, "word" | "pos" | "forms">;
+
 const CONTRACTED = new Map<string, string[]>(CONTRACTIONS.map(([c, full]) => [c, full.split(" ")]));
 // I'd / you'd / he'd / she'd / we'd / they'd are "would" in this course ("I'd like"); grading folds 'd only before like / love, so the rules read the same way. A name + 'd is not expanded.
 for (const p of ["i", "you", "he", "she", "we", "they"]) CONTRACTED.set(`${p}'d`, [p, "would"]);
@@ -30,7 +33,7 @@ const DOUBLING = new Set(["sit", "stop", "plan", "run", "get", "put", "swim", "b
  * -es only after s/x/z/ch/sh/o, y->ies, -ing/-ed with e-drop, doubling only for DOUBLING. The entry's own
  * `forms` win: a noun that lists its plural gets no -s, a verb that lists its past gets no -ed.
  */
-function regularForms(base: string, item: VocabItem): string[] {
+function regularForms(base: string, item: FormSource): string[] {
   const pos = item.pos;
   const listed = item.forms ?? {};
   const out: string[] = [];
@@ -59,20 +62,20 @@ function regularForms(base: string, item: VocabItem): string[] {
   return out;
 }
 
-const words = (item: VocabItem) => item.word.toLowerCase().split(/\s+/).filter(Boolean);
+const words = (item: FormSource) => item.word.toLowerCase().split(/\s+/).filter(Boolean);
 
 /** Each listed form ("am / is / are", "woke up") as separate alternatives. */
 /** `gradable` is a marker ("no"), not a word form. */
-const listedAlternatives = (item: VocabItem) => Object.entries(item.forms ?? {}).filter(([k]) => k !== "gradable").map(([, v]) => v).flatMap((v) => v.toLowerCase().split("/").map((x) => x.trim()).filter(Boolean));
+const listedAlternatives = (item: FormSource) => Object.entries(item.forms ?? {}).filter(([k]) => k !== "gradable").map(([, v]) => v).flatMap((v) => v.toLowerCase().split("/").map((x) => x.trim()).filter(Boolean));
 
 /** The word of a multi-word headword that inflects: the first for a verb (wake up), the last otherwise (ice cream). */
-function headIndex(item: VocabItem): number {
+function headIndex(item: FormSource): number {
   const n = words(item).length;
   return item.pos === "verb" && n > 1 ? 0 : n - 1;
 }
 
 /** Every word shape that counts as the entry: headword words, listed forms and the regular inflections of the head word. */
-export function surfaceForms(item: VocabItem): Set<string> {
+export function surfaceForms(item: FormSource): Set<string> {
   const ps = words(item);
   const out = new Set<string>([...ps, ...listedAlternatives(item).flatMap((a) => a.split(/\s+/))]);
   for (const f of regularForms(ps[headIndex(item)] ?? "", item)) out.add(f);
@@ -84,7 +87,7 @@ export function surfaceForms(item: VocabItem): Set<string> {
  * Forms whose appearance counts as "using" the entry: the head word and its forms (so "wake up" is used by "wakes"
  * or "woke", never by the bare particle "up"). A single word counts by every surface form.
  */
-export function usageForms(item: VocabItem): Set<string> {
+export function usageForms(item: FormSource): Set<string> {
   const ps = words(item);
   if (ps.length <= 1) return surfaceForms(item);
   const h = headIndex(item);

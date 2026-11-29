@@ -5,9 +5,12 @@
  */
 import { buttonClass } from "@/components/ui/button-styles";
 
+/** The speaking labels; a self-rating of something else (a written sentence) passes its own pair. */
+const SPEAKING = { ok: "พูดได้", unsure: "ยังไม่คล่อง" } as const;
+
 export function SelfRating({
-  chosen, locked, onRate,
-}: { chosen: "ok" | "unsure" | null; locked: boolean; onRate(rating: "ok" | "unsure"): void }) {
+  chosen, locked, onRate, labels = SPEAKING,
+}: { chosen: "ok" | "unsure" | null; locked: boolean; onRate(rating: "ok" | "unsure"): void; labels?: { ok: string; unsure: string } }) {
   const button = (r: "ok" | "unsure", label: string) => (
     <button
       type="button"
@@ -21,8 +24,8 @@ export function SelfRating({
   );
   return (
     <div className="mt-auto flex gap-2.5">
-      {button("ok", "พูดได้")}
-      {button("unsure", "ยังไม่คล่อง")}
+      {button("ok", labels.ok)}
+      {button("unsure", labels.unsure)}
     </div>
   );
 }

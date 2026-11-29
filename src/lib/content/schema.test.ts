@@ -140,6 +140,19 @@ describe("exerciseSchema", () => {
     expect(exerciseSchema.safeParse({ ...(valid.minimal_pair as object), pairs: [] }).success).toBe(false);
   });
 
+  it("use_in_sentence: `samples` is optional; when given it is one or two { en, th } model sentences", () => {
+    const base = valid.use_in_sentence as object;
+    const ok = (samples: unknown) => exerciseSchema.safeParse({ ...base, samples }).success;
+    expect(exerciseSchema.safeParse(base).success).toBe(true);
+    expect(ok([{ en: "My name is Sam.", th: "ฉันชื่อแซม" }])).toBe(true);
+    expect(ok([{ en: "A.", th: "ก" }, { en: "B.", th: "ข" }])).toBe(true);
+    expect(ok([])).toBe(false);
+    expect(ok([{ en: "A.", th: "ก" }, { en: "B.", th: "ข" }, { en: "C.", th: "ค" }])).toBe(false);
+    expect(ok([{ en: "A." }])).toBe(false); // the Thai translation is required
+    expect(ok([{ en: "A.", th: "" }])).toBe(false);
+    expect(ok([{ en: "A.", th: "ก", note: "x" }])).toBe(false);
+  });
+
   it("rejects a malformed vocab id reference", () => {
     expect(exerciseSchema.safeParse({ ...(valid.spell_word as object), vocabId: "hello" }).success).toBe(false);
   });
