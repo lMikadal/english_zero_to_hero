@@ -9087,17 +9087,6 @@
     "collocations": ["do homework"]
   },
   {
-    "id": "v-test",
-    "word": "test",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/test/", "uk": "/test/" },
-    "th": "ข้อสอบ, การทดสอบ",
-    "topics": ["work_study"],
-    "examples": [{ "en": "We have a test tomorrow.", "th": "พรุ่งนี้เรามีสอบ" }, { "en": "The test is easy.", "th": "ข้อสอบง่าย" }],
-    "collocations": ["a maths test"]
-  },
-  {
     "id": "v-mistake",
     "word": "mistake",
     "pos": "noun",
@@ -9365,5 +9354,16 @@
     "topics": ["function_words"],
     "examples": [{ "en": "I will help you.", "th": "ฉันจะช่วยคุณ" }, { "en": "She won't go.", "th": "เธอจะไม่ไป" }],
     "collocations": ["will help"]
+  },
+  {
+    "id": "v-test",
+    "word": "test",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/test/", "uk": "/test/" },
+    "th": "แบบทดสอบ, การทดสอบ",
+    "topics": ["work_study"],
+    "examples": [{ "en": "We have a test tomorrow.", "th": "พรุ่งนี้เรามีสอบ" }, { "en": "The test is easy.", "th": "ข้อสอบง่าย" }],
+    "collocations": ["a maths test"]
   }
 ]
