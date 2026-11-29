@@ -9640,18 +9640,6 @@
     "collocations": ["have a fever"]
   },
   {
-    "id": "v-sore",
-    "word": "sore",
-    "pos": "adjective",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/sɔːr/", "uk": "/sɔː/" },
-    "th": "เจ็บ, ปวดระบม",
-    "topics": ["body_health"],
-    "examples": [{ "en": "I have a sore throat.", "th": "ฉันเจ็บคอ" }, { "en": "My leg is sore.", "th": "ขาของฉันปวด" }],
-    "collocations": ["a sore leg"],
-    "forms": { "comparative": "sorer", "superlative": "sorest" }
-  },
-  {
     "id": "v-pain",
     "word": "pain",
     "pos": "noun",
@@ -9879,5 +9867,17 @@
     "topics": ["feelings"],
     "examples": [{ "en": "Danger! The water is deep.", "th": "อันตราย! น้ำลึก" }, { "en": "The sign says danger.", "th": "ป้ายบอกว่าอันตราย" }],
     "collocations": ["in danger"]
+  },
+  {
+    "id": "v-sore",
+    "word": "sore",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/sɔːr/", "uk": "/sɔː/" },
+    "th": "ปวดระบม, เจ็บแสบ",
+    "topics": ["body_health"],
+    "examples": [{ "en": "I have a sore throat.", "th": "ฉันเจ็บคอ" }, { "en": "My leg is sore.", "th": "ขาของฉันปวด" }],
+    "collocations": ["a sore leg"],
+    "forms": { "comparative": "sorer", "superlative": "sorest" }
   }
 ]

@@ -1,0 +1,357 @@
+{
+  "day": 116,
+  "phase": 2,
+  "week": 17,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Health and advice: a sore throat",
+    "th": "สุขภาพและคำแนะนำ: เจ็บคอ"
+  },
+  "objectives": [
+    {
+      "en": "Talk about being ill: throat, fever, sore, pain, fit",
+      "th": "พูดเรื่องเจ็บป่วยได้: throat, fever, sore, pain, fit"
+    },
+    {
+      "en": "Give advice about sleep, exercise and food with should, shouldn't and must",
+      "th": "ให้คำแนะนำเรื่องการนอน การออกกำลังกาย และอาหารด้วย should, shouldn't และ must ได้"
+    },
+    {
+      "en": "Say the sounds /θr/ in throat and /f/ in fever",
+      "th": "ออกเสียง /θr/ ใน throat และ /f/ ใน fever ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-throat",
+    "v-fever",
+    "v-sore",
+    "v-pain",
+    "v-fit",
+    "v-diet",
+    "v-snack",
+    "v-vitamin",
+    "v-gym",
+    "v-worry"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /θr/ in throat",
+        "th": "เสียง /θr/ ใน throat"
+      },
+      "exercises": [
+        {
+          "id": "d116-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "thr",
+          "ipa": "/θr/",
+          "tipTh": "throat ขึ้นต้นด้วย /θr/ วางปลายลิ้นระหว่างฟันแล้วปล่อยลมก่อน จากนั้นม้วนลิ้นเป็น /r/ ทันที ไม่ใช่ 'ทร' หรือ 'ซร' เสียงเดียวกันอยู่ในคำ three และ through",
+          "examples": [
+            "throat",
+            "three",
+            "thin",
+            "think"
+          ]
+        },
+        {
+          "id": "d116-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม throat ขึ้นต้นด้วย /θr/"
+          },
+          "text": "I have a sore throat.",
+          "ipa": "/aɪ hæv ə sɔːr θroʊt/",
+          "phonemes": [
+            "thr"
+          ]
+        },
+        {
+          "id": "d116-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม fever ขึ้นต้นด้วย /f/ (ฟันบนแตะริมฝีปากล่าง)"
+          },
+          "text": "She has a fever.",
+          "ipa": "/ʃi hæz ə ˈfiːvər/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Mali is ill",
+        "th": "ฟัง: มาลีไม่สบาย"
+      },
+      "exercises": [
+        {
+          "id": "d116-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่ามาลีควรทำอะไร"
+          },
+          "audioText": "Mali: Hello, Dan. I have a sore throat, a fever and a pain in my leg. Dan: You should rest in bed. You should drink warm water. You shouldn't go to the market.",
+          "question": {
+            "en": "What should Mali do?",
+            "th": "มาลีควรทำอะไร"
+          },
+          "choices": [
+            "Rest in bed",
+            "Go to the gym",
+            "Go to the market"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d116-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-throat"
+            },
+            {
+              "vocabId": "v-fever"
+            },
+            {
+              "vocabId": "v-sore"
+            },
+            {
+              "vocabId": "v-pain"
+            },
+            {
+              "vocabId": "v-fit"
+            }
+          ]
+        },
+        {
+          "id": "d116-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนดื่มอะไรมากเกินไป"
+          },
+          "audioText": "Rose: I have a healthy diet. I eat fruit and rice. I drink tea. A banana is a good snack. Dan: I want to be fit. I drink too much coffee. I should drink water. Don't worry, Rose. I will try.",
+          "question": {
+            "en": "What does Dan drink too much?",
+            "th": "แดนดื่มอะไรมากเกินไป"
+          },
+          "choices": [
+            "Coffee",
+            "Tea",
+            "Juice"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d116-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-diet"
+            },
+            {
+              "vocabId": "v-snack"
+            },
+            {
+              "vocabId": "v-vitamin"
+            },
+            {
+              "vocabId": "v-gym"
+            },
+            {
+              "vocabId": "v-worry"
+            }
+          ]
+        },
+        {
+          "id": "d116-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "A healthy diet is important. A banana is a good snack."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: advice for health",
+        "th": "พูด: คำแนะนำเรื่องสุขภาพ"
+      },
+      "exercises": [
+        {
+          "id": "d116-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have a sore throat.",
+            "She has a fever.",
+            "I have a pain in my leg.",
+            "You should drink water.",
+            "You shouldn't eat too many snacks.",
+            "A healthy diet is important.",
+            "Exercise makes you fit.",
+            "I take a vitamin every day.",
+            "Nan goes to the gym."
+          ]
+        },
+        {
+          "id": "d116-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "คุณเจ็บคอ ควรทำอะไร พูดว่า You should ..."
+          },
+          "prompt": "You have a sore throat. What should you do?",
+          "sampleAnswer": "You should rest and drink water.",
+          "keywords": [
+            "should"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: at the doctor",
+        "th": "อ่าน: ที่หาหมอ"
+      },
+      "exercises": [
+        {
+          "id": "d116-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan is fit and she goes to the gym. Now she has a sore throat, a fever and a pain in her leg. She goes to see Dan. Dan says: \"You must rest. You should drink warm water and eat soup. You shouldn't go to the gym.\" Nan says: \"Don't worry, Dan. I will take a vitamin and sleep.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Nan have?",
+                "th": "แนนเป็นอะไร"
+              },
+              "choices": [
+                "A sore throat and a fever",
+                "A headache",
+                "A cough"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What shouldn't Nan do?",
+                "th": "แนนไม่ควรทำอะไร"
+              },
+              "choices": [
+                "Go to the gym",
+                "Drink water",
+                "Eat soup"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will Nan take?",
+                "th": "แนนจะกินอะไร"
+              },
+              "choices": [
+                "A vitamin",
+                "A snack",
+                "A ticket"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: health advice",
+        "th": "เขียน: คำแนะนำเรื่องสุขภาพ"
+      },
+      "exercises": [
+        {
+          "id": "d116-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "should",
+            "You",
+            "rest",
+            "and",
+            "drink",
+            "water"
+          ],
+          "answer": "You should rest and drink water",
+          "statementOnly": true
+        },
+        {
+          "id": "d116-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (เจ็บ; ไข้)"
+          },
+          "text": "I have a ___ throat and a ___.",
+          "answer": [
+            "sore",
+            "fever"
+          ]
+        },
+        {
+          "id": "d116-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แนนต้องพักผ่อน",
+          "accept": [
+            "Nan must rest",
+            "Nan has to rest"
+          ]
+        },
+        {
+          "id": "d116-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "อย่ากังวลนะ",
+          "accept": [
+            "Don't worry",
+            "Do not worry"
+          ]
+        },
+        {
+          "id": "d116-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณควรกินวิตามินทุกวัน",
+          "accept": [
+            "You should take a vitamin every day",
+            "You should take vitamins every day",
+            "Every day you should take a vitamin",
+            "Every day you should take vitamins"
+          ]
+        }
+      ]
+    }
+  ]
+}
