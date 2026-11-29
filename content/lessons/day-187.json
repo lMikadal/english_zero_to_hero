@@ -139,12 +139,12 @@
           "id": "d187-listen-02",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังแล้วตอบว่าทำไมแดนเก็บเงิน"
+            "th": "ฟังแล้วตอบว่าทำไมแดนต้องเก็บเงิน"
           },
           "audioText": "Dan: I have a budget for the trip. I save a little money every month because the flight is expensive. I can't afford a big hotel, so I want a small hotel.",
           "question": {
             "en": "Why does Dan save money?",
-            "th": "ทำไมแดนเก็บเงิน"
+            "th": "ทำไมแดนต้องเก็บเงิน"
           },
           "choices": [
             "The flight is expensive.",
