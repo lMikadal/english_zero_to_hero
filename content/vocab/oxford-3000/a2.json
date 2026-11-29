@@ -1189,7 +1189,7 @@
     "ipa": { "us": "/ˈtiːneɪdʒər/", "uk": "/ˈtiːneɪdʒə/" },
     "th": "วัยรุ่น",
     "topics": ["people_family"],
-    "examples": [{ "en": "My cousin was a teenager in 2010.", "th": "ลูกพี่ลูกน้องของฉันเป็นวัยรุ่นเมื่อปี 2010" }, { "en": "A teenager needs sleep.", "th": "วัยรุ่นต้องการการนอน" }],
+    "examples": [{ "en": "My cousin was a teenager ten years ago.", "th": "ลูกพี่ลูกน้องของฉันเป็นวัยรุ่นเมื่อสิบปีที่แล้ว" }, { "en": "A teenager needs sleep.", "th": "วัยรุ่นต้องการการนอน" }],
     "collocations": ["a teenager"],
     "forms": { "plural": "teenagers" }
   },

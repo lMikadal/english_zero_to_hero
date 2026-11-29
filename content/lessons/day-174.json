@@ -1,0 +1,353 @@
+{
+  "day": 174,
+  "phase": 3,
+  "week": 25,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: life stories and adverbs of manner",
+    "th": "ทบทวน: เรื่องราวชีวิตและคำวิเศษณ์บอกวิธี"
+  },
+  "objectives": [
+    {
+      "en": "Tell a life story with the past simple and the present perfect",
+      "th": "เล่าเรื่องชีวิตด้วยอดีตและ present perfect ได้"
+    },
+    {
+      "en": "Use adverbs of manner: carefully, quickly, easily, well, fast, hard, gently",
+      "th": "ใช้คำวิเศษณ์บอกวิธีได้: carefully, quickly, easily, well, fast, hard, gently"
+    },
+    {
+      "en": "Use the words of days 169 to 171: born, quick, brave, perfect, author, painter, award",
+      "th": "ใช้คำศัพท์ของวันที่ 169 ถึง 171 ได้: born, quick, brave, perfect, author, painter, award"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d174-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม born เสียง /ɔːr/"
+          },
+          "text": "Dan was born in January.",
+          "ipa": "/dæn wəz bɔːrn ɪn ˈdʒænjueri/"
+        },
+        {
+          "id": "d174-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม well และ faster"
+          },
+          "text": "Leo plays football well and he runs faster.",
+          "ipa": "/ˈliːoʊ pleɪz ˈfʊtbɔːl wel ənd hi rʌnz ˈfæstər/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d174-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: เรื่องชีวิต และ adverb",
+          "bodyTh": "เล่าชีวิต: เหตุการณ์ที่จบแล้วใช้อดีต (was born, married) ผลที่ยังเป็นอยู่ใช้ present perfect (has achieved, has painted for thirty years) adverb บอกวิธีทำ: carefully, quickly, easily พิเศษ well, fast, hard\nผิดบ่อย: Mali has been born in Chiang Mai ✗ → Mali was born in Chiang Mai ✓ และ He works hardly ✗ → He works hard ✓",
+          "examples": [
+            {
+              "en": "Dan was born in January.",
+              "th": "แดนเกิดเดือนมกราคม"
+            },
+            {
+              "en": "Dan has achieved his goal.",
+              "th": "แดนทำเป้าหมายสำเร็จแล้ว"
+            },
+            {
+              "en": "Dan works hard.",
+              "th": "แดนทำงานหนัก"
+            },
+            {
+              "en": "Rose speaks English fluently.",
+              "th": "โรสพูดภาษาอังกฤษได้คล่อง"
+            }
+          ],
+          "structures": [
+            "pp-vs-past-2",
+            "adverbs-manner"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "เหตุการณ์ที่จบ",
+              "อดีต",
+              "Dan was born in January"
+            ],
+            [
+              "ยังเป็นอยู่",
+              "has + ช่อง 3",
+              "Dan has achieved his goal"
+            ],
+            [
+              "วิธีทำ",
+              "คำวิเศษณ์ (-ly)",
+              "He drives carefully"
+            ]
+          ]
+        },
+        {
+          "id": "d174-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนตัดสินใจเป็นอะไรตอนเป็นวัยรุ่น"
+          },
+          "audioText": "Rose: Dan was born in January. He had a happy childhood. He was a teenager when he decided to be a doctor. Dan and I married ten years ago. He has achieved his goal. Leo is nine and he is not an adult.",
+          "question": {
+            "en": "What did Dan decide to be?",
+            "th": "แดนตัดสินใจเป็นอะไร"
+          },
+          "choices": [
+            "A doctor",
+            "A pilot",
+            "A teacher"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d174-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครคุยกับผู้ป่วยอย่างอ่อนโยน"
+          },
+          "audioText": "Ann: Leo is quick and brave, and he plays football well. Dan works hard and he talks to patients gently. My teacher speaks clearly and she is fluent in English. A rude boy is not proper. It is a perfect day for football.",
+          "question": {
+            "en": "Who talks to patients gently?",
+            "th": "ใครคุยกับผู้ป่วยอย่างอ่อนโยน"
+          },
+          "choices": [
+            "Dan",
+            "Leo",
+            "Ann"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d174-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครได้รางวัล"
+          },
+          "audioText": "Rose: The author of this biography is a poet. He has written a novel and a poem. The painter in the book is a genius. She has a great talent and she won an award.",
+          "question": {
+            "en": "Who won an award?",
+            "th": "ใครได้รางวัล"
+          },
+          "choices": [
+            "The painter",
+            "The poet",
+            "The author"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d174-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I was born in Bangkok. She speaks English fluently."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d174-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Dan was born in January.",
+            "Dan has achieved his goal.",
+            "Leo is quick and brave.",
+            "Dan works hard.",
+            "He talks to patients gently.",
+            "Rose speaks English fluently.",
+            "The painter has a great talent.",
+            "The author won an award.",
+            "She has drawn every day."
+          ]
+        },
+        {
+          "id": "d174-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณพูดภาษาอังกฤษอย่างไร พูดว่า I speak English ..."
+          },
+          "prompt": "How do you speak English?",
+          "sampleAnswer": "I speak English slowly.",
+          "keywords": [
+            "slowly"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d174-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Mali was born in Chiang Mai and she had a happy childhood. She was thirty when she started painting. She paints slowly and carefully, and her pictures are perfect. She has achieved a lot, and she won an award two years ago. Many people say she is a genius. The author of her biography is a poet, and he has written a novel and a poem. Mali is brave and she speaks clearly to a big class.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where was Mali born?",
+                "th": "มาลีเกิดที่ไหน"
+              },
+              "choices": [
+                "In Chiang Mai",
+                "In Bangkok",
+                "On the island"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How does Mali paint?",
+                "th": "มาลีวาดภาพอย่างไร"
+              },
+              "choices": [
+                "Slowly and carefully",
+                "Quickly",
+                "Badly"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who wrote her biography?",
+                "th": "ใครเขียนชีวประวัติของเธอ"
+              },
+              "choices": [
+                "A poet",
+                "A painter",
+                "A teenager"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d174-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "He",
+            "works",
+            "hard",
+            "every",
+            "day"
+          ],
+          "answer": "He works hard every day",
+          "statementOnly": true
+        },
+        {
+          "id": "d174-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย was หรือ has (เกิด; ถึงตอนนี้)"
+          },
+          "text": "Dan ___ born in January. He ___ achieved his goal.",
+          "answer": [
+            "was",
+            "has"
+          ]
+        },
+        {
+          "id": "d174-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนทำงานหนัก",
+          "accept": [
+            "Dan works hard"
+          ]
+        },
+        {
+          "id": "d174-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เขาเล่นฟุตบอลเก่งและวิ่งเร็วกว่า",
+          "accept": [
+            "He plays football well and he runs faster"
+          ]
+        },
+        {
+          "id": "d174-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผู้เขียนได้รางวัลเมื่อสองปีที่แล้ว",
+          "accept": [
+            "The author won an award two years ago"
+          ]
+        },
+        {
+          "id": "d174-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค เล่าชีวิตของคนหนึ่งคน ใช้ was born, has + ช่อง 3 และ adverb ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about a person's life. Use was born, has + a participle and an adverb.",
+          "minWords": 20
+        }
+      ]
+    }
+  ]
+}

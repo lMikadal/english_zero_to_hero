@@ -96,8 +96,8 @@
               "th": "มาลีเกิดที่เชียงใหม่"
             },
             {
-              "en": "She started painting when she was a teenager.",
-              "th": "เธอเริ่มวาดภาพตอนเป็นวัยรุ่น"
+              "en": "She started painting when she was thirty.",
+              "th": "เธอเริ่มวาดภาพตอนอายุสามสิบ"
             },
             {
               "en": "She has painted for thirty years.",
@@ -140,7 +140,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่ามาลีเกิดที่ไหน"
           },
-          "audioText": "Rose: Mali was born in Chiang Mai. She had a happy childhood. She was a teenager when she started painting. She has painted for thirty years. She has achieved a lot.",
+          "audioText": "Rose: Mali was born in Chiang Mai. She had a happy childhood. She was thirty when she started painting. She has painted for thirty years. She has achieved a lot.",
           "question": {
             "en": "Where was Mali born?",
             "th": "มาลีเกิดที่ไหน"
@@ -185,7 +185,7 @@
           "instruction": {
             "th": "ฟังเรย์เล่าแล้วตอบว่าเรย์แต่งงานตอนอายุเท่าไร"
           },
-          "audioText": "Ray: I was born in a small village. I had a happy childhood. I married when I was twenty-five. I retired ten years ago. I have not forgotten my childhood. I am an adult now.",
+          "audioText": "Ray: I was born in a small village. I had a happy childhood. I left school when I was a teenager. I married when I was twenty-five. I retired ten years ago. I have not forgotten my childhood. I am an adult now.",
           "question": {
             "en": "How old was Ray when he married?",
             "th": "เรย์แต่งงานตอนอายุเท่าไร"
@@ -223,9 +223,10 @@
           "lines": [
             "Mali was born in Chiang Mai.",
             "She had a happy childhood.",
-            "She started painting when she was a teenager.",
+            "She started painting when she was thirty.",
             "She has painted for thirty years.",
             "She has achieved a lot.",
+            "Dan was a teenager when he decided to be a doctor.",
             "Dan and Rose married ten years ago.",
             "Ray retired ten years ago.",
             "Ray has not forgotten his childhood.",
