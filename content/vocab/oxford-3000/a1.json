@@ -11135,17 +11135,6 @@
     "collocations": ["once a week"]
   },
   {
-    "id": "v-twice",
-    "word": "twice",
-    "pos": "adverb",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/twaɪs/", "uk": "/twaɪs/" },
-    "th": "สองครั้ง",
-    "topics": ["time_dates"],
-    "examples": [{ "en": "I call Mali twice a week.", "th": "ฉันโทรหามาลีสัปดาห์ละสองครั้ง" }, { "en": "We eat out twice a month.", "th": "เรากินข้าวนอกบ้านเดือนละสองครั้ง" }],
-    "collocations": ["twice a week"]
-  },
-  {
     "id": "v-distance",
     "word": "distance",
     "pos": "noun",
@@ -11431,5 +11420,16 @@
     "topics": ["function_words"],
     "examples": [{ "en": "The pink bag is hers.", "th": "กระเป๋าสีชมพูเป็นของเธอ" }, { "en": "Is this hers?", "th": "นี่ของเธอใช่ไหม" }],
     "collocations": ["it is hers"]
+  },
+  {
+    "id": "v-twice",
+    "word": "twice",
+    "pos": "adverb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/twaɪs/", "uk": "/twaɪs/" },
+    "th": "สองครั้ง",
+    "topics": ["time_dates"],
+    "examples": [{ "en": "I call Mali twice a week.", "th": "ฉันโทรหามาลีสัปดาห์ละสองครั้ง" }, { "en": "We eat lunch twice a week.", "th": "เรากินมื้อกลางวันด้วยกันสัปดาห์ละสองครั้ง" }],
+    "collocations": ["twice a week"]
   }
 ]

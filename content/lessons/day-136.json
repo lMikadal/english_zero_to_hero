@@ -1,0 +1,388 @@
+{
+  "day": 136,
+  "phase": 2,
+  "week": 20,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "How far, how long, how often",
+    "th": "ไกลแค่ไหน นานแค่ไหน บ่อยแค่ไหน"
+  },
+  "objectives": [
+    {
+      "en": "Ask how far, how long, how often and how old: How far is the market? How often do you swim?",
+      "th": "ถาม how far, how long, how often และ how old ได้: How far is the market? How often do you swim?"
+    },
+    {
+      "en": "Answer with kilometres, minutes, once and twice: two kilometres, one hour, twice a week",
+      "th": "ตอบด้วย kilometre, minute, once และ twice ได้: two kilometres, one hour, twice a week"
+    },
+    {
+      "en": "Say the sound /w/ in once and twice",
+      "th": "ออกเสียง /w/ ใน once และ one ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-kilometre",
+    "v-minute",
+    "v-second",
+    "v-once",
+    "v-twice",
+    "v-distance"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /w/ in once",
+        "th": "เสียง /w/ ใน once"
+      },
+      "exercises": [
+        {
+          "id": "d136-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "w",
+          "ipa": "/w/",
+          "tipTh": "once ขึ้นต้นด้วยเสียง /w/ (ปากห่อกลมแล้วปล่อย) แม้ไม่สะกดด้วย w: once = /wʌns/ เช่นเดียวกับ one = /wʌn/ ส่วน twice มี /tw/ ติดกัน ห้ามใส่เสียงสระแทรก",
+          "examples": [
+            "once",
+            "twice",
+            "one",
+            "wait"
+          ]
+        },
+        {
+          "id": "d136-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม once ขึ้นต้นด้วย /w/"
+          },
+          "text": "I swim once a week.",
+          "ipa": "/aɪ swɪm wʌns ə wiːk/",
+          "phonemes": [
+            "w"
+          ]
+        },
+        {
+          "id": "d136-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม twice มี /tw/ ติดกัน"
+          },
+          "text": "Twice a week.",
+          "ipa": "/twaɪs ə wiːk/",
+          "phonemes": [
+            "w"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: how far? how long?",
+        "th": "ฟัง: ไกลแค่ไหน นานแค่ไหน"
+      },
+      "exercises": [
+        {
+          "id": "d136-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "How far / How long / How often: ถามระดับ",
+          "bodyTh": "How + คำ ถามระดับหรือจำนวน: How old are you? (อายุ) How far is it? (ระยะทาง: two kilometres) How long is the journey? (ความนาน: one hour) How often do you swim? (ความบ่อย: once a week)\nตอบความบ่อย: once = 1 ครั้ง twice = 2 ครั้ง ตั้งแต่ 3 ครั้งใช้ three times\nผิดบ่อย: How often you swim? ✗ → How often do you swim? ✓ และ How far it is? ✗ → How far is it? ✓",
+          "examples": [
+            {
+              "en": "How far is the market?",
+              "th": "ตลาดไกลแค่ไหน"
+            },
+            {
+              "en": "How long is the journey?",
+              "th": "การเดินทางนานแค่ไหน"
+            },
+            {
+              "en": "How often do you swim?",
+              "th": "คุณว่ายน้ำบ่อยแค่ไหน"
+            },
+            {
+              "en": "I swim twice a week.",
+              "th": "ฉันว่ายน้ำสัปดาห์ละสองครั้ง"
+            }
+          ],
+          "structures": [
+            "how-questions"
+          ],
+          "table": [
+            [
+              "ถาม",
+              "ตัวอย่าง",
+              "ตอบ"
+            ],
+            [
+              "How old",
+              "How old are you?",
+              "I am nine"
+            ],
+            [
+              "How far",
+              "How far is the market?",
+              "Two kilometres"
+            ],
+            [
+              "How long",
+              "How long is the journey?",
+              "One hour"
+            ],
+            [
+              "How often",
+              "How often do you swim?",
+              "Once a week"
+            ]
+          ]
+        },
+        {
+          "id": "d136-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าเที่ยวบินนานเท่าไร"
+          },
+          "audioText": "Ann: What is the distance from Bangkok to Chiang Mai? How far is it? Leo: It is seven hundred kilometres. Ann: How long is the flight? Leo: It is one hour. Ann: And how long is the train? Leo: It is thirteen hours.",
+          "question": {
+            "en": "How long is the flight?",
+            "th": "เที่ยวบินนานเท่าไร"
+          },
+          "choices": [
+            "One hour",
+            "Thirteen hours",
+            "Two hours"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d136-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-kilometre"
+            },
+            {
+              "vocabId": "v-minute"
+            },
+            {
+              "vocabId": "v-second"
+            },
+            {
+              "vocabId": "v-once"
+            },
+            {
+              "vocabId": "v-twice"
+            },
+            {
+              "vocabId": "v-distance"
+            }
+          ]
+        },
+        {
+          "id": "d136-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าแดนว่ายน้ำบ่อยแค่ไหน"
+          },
+          "audioText": "Rose: How often do you call Mali, Leo? Leo: I call her twice a week. Rose: How often does Dan swim? Leo: He swims once a week, on Sunday.",
+          "question": {
+            "en": "How often does Dan swim?",
+            "th": "แดนว่ายน้ำบ่อยแค่ไหน"
+          },
+          "choices": [
+            "Once a week",
+            "Twice a week",
+            "Every day"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d136-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "How far is it? It is two kilometres. Wait one minute. Wait a second.",
+          "strict": true
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: how far, how often",
+        "th": "พูด: ไกลแค่ไหน บ่อยแค่ไหน"
+      },
+      "exercises": [
+        {
+          "id": "d136-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "How old are you?",
+            "How far is the market?",
+            "It is two kilometres.",
+            "How long is the journey?",
+            "It is one minute.",
+            "How often do you swim?",
+            "Once a week.",
+            "Twice a week.",
+            "What is the distance?",
+            "Wait a second."
+          ]
+        },
+        {
+          "id": "d136-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบว่าคุณว่ายน้ำบ่อยแค่ไหน พูดว่า I swim once a week. หรือ I swim twice a week."
+          },
+          "prompt": "How often do you swim?",
+          "sampleAnswer": "I swim once a week.",
+          "keywords": [
+            "week"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the way to school",
+        "th": "อ่าน: ทางไปโรงเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d136-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo walks to school every day. The distance to school is one kilometre. The walk is fifteen minutes. A minute has sixty seconds. Leo goes to the library once a month. He calls Mali twice a week.",
+          "questions": [
+            {
+              "question": {
+                "en": "How far is the school?",
+                "th": "โรงเรียนไกลแค่ไหน"
+              },
+              "choices": [
+                "One kilometre",
+                "Two kilometres",
+                "Ten kilometres"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How long is the walk?",
+                "th": "เดินนานเท่าไร"
+              },
+              "choices": [
+                "Fifteen minutes",
+                "One hour",
+                "Five minutes"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How often does Leo go to the library?",
+                "th": "ลีโอไปห้องสมุดบ่อยแค่ไหน"
+              },
+              "choices": [
+                "Once a month",
+                "Twice a week",
+                "Every day"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: how far, how often",
+        "th": "เขียน: how far, how often"
+      },
+      "exercises": [
+        {
+          "id": "d136-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "How",
+            "far",
+            "the",
+            "market"
+          ],
+          "answer": "How far is the market"
+        },
+        {
+          "id": "d136-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย far หรือ long (ไกล; นาน)"
+          },
+          "text": "How ___ is the market? How ___ is the journey?",
+          "answer": [
+            "far",
+            "long"
+          ]
+        },
+        {
+          "id": "d136-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตลาดไกลแค่ไหน",
+          "accept": [
+            "How far is the market"
+          ]
+        },
+        {
+          "id": "d136-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณว่ายน้ำบ่อยแค่ไหน",
+          "accept": [
+            "How often do you swim"
+          ]
+        },
+        {
+          "id": "d136-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันโทรหามาลีสัปดาห์ละสองครั้ง",
+          "accept": [
+            "I call Mali twice a week",
+            "I call Mali two times a week"
+          ]
+        }
+      ]
+    }
+  ]
+}
