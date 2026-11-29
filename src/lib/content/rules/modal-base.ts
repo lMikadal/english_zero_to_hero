@@ -1,4 +1,4 @@
-// Rule "modal-base" (ERROR): after can / can't / cannot / could the verb is the base form: "I can swim", "She can't cook", "Can he go?".
+// Rule "modal-base" (ERROR): after can / can't / cannot / could / will / won't / 'll the verb is the base form: "I can swim", "She can't cook", "Can he go?".
 // Never "can to swim", "she can swims", "can swimming", "can't went", "can cooked". Looks at the word right after the modal (after "not", and after
 // the subject of a question "Can she ...", "What can he ...") in every learner-facing English and every accepted answer.
 import type { Problem } from "../loader";
@@ -8,7 +8,7 @@ import { checkedEnglish, grammarGates } from "./grammar-not-yet";
 import { tokenize } from "./lexicon";
 
 export const MODAL_BASE_RULE = "modal-base";
-const MODALS = new Set(["can", "could"]);
+const MODALS = new Set(["can", "could", "will"]);
 const SUBJECTS = new Set(["i", "you", "he", "she", "it", "we", "they", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 const WH = new Set(["what", "where", "when", "why", "how", "who"]);
 const ADVERBS = new Set(["also", "really", "never", "always", "often", "just", "only", "still", "now", "too", "even", "usually", "sometimes"]);
@@ -24,6 +24,7 @@ export function wrongAfterModal(tokens: string[], badForm: (w: string) => boolea
     if (ADVERBS.has(tokens[k] ?? "")) k++;
     const w = tokens[k];
     if (w === undefined) continue;
+    if (MODALS.has(w)) return w; // two modals in a row: "won't can", "will can"
     if (w === "to" || (w.length > 4 && w.endsWith("ing") && badForm(w)) || badForm(w)) return w;
   }
   return undefined;
