@@ -63,6 +63,11 @@ export async function computeLessonScore(db: DbOrTx, userId: string, day: number
 }
 
 /** The progress row for `day`, created as in_progress (started now-ish) when missing, and locked FOR UPDATE. */
+/** Every progress row of the learner, as the formulas of src/lib/progress read them (estimatePace). */
+export async function listProgress(db: DbOrTx, userId: string) {
+  return db.select({ day: progress.day, status: progress.status, score: progress.score, completedAt: progress.completedAt }).from(progress).where(eq(progress.userId, userId));
+}
+
 export async function lockProgress(db: DbOrTx, userId: string, day: number, startedAt: Date) {
   await db.insert(progress).values({ userId, day, status: "in_progress", startedAt }).onConflictDoNothing();
   const [row] = await db

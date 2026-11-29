@@ -1,5 +1,6 @@
 // The attempts API contract shared by the server (route handlers) and the client (offline queue, player).
 // Client-safe: must not import node:*, src/db or the content loader. Shapes are documented in
+import type { LessonPlan } from "@/lib/progress/lesson-plan";
 // docs/ARCHITECTURE.md section 5.1.
 import { z } from "zod";
 import type { Grade } from "@/lib/answers/grade";
@@ -117,12 +118,20 @@ export const completeLessonRequestSchema = z.strictObject({
   completedAt: isoTimestamp,
 });
 export type CompleteLessonRequest = z.infer<typeof completeLessonRequestSchema>;
+/**
+ * The short summary the completion screen shows after a lesson. `wordsLearned` is the number the home page calls
+ * "คำที่เรียนแล้ว" (words with a review card = the distinct words of the finished lessons); `plan` is docs/PROGRESS.md
+ * section 5 for this learner, or null when it cannot be computed.
+ */
+export type LessonSummary = { wordsLearned: number; plan: LessonPlan | null };
 export type CompleteLessonResponse = {
   progress: { day: number; status: "done"; score: number | null; completedAt: string };
   streak: { current: number; longest: number };
   currentDay: number;
   /** A: the checkpoint that now blocks day A+1 (the learner must sit it before the next lesson), else null. */
   pendingCheckpoint: number | null;
+  /** Only in the answer to the FIRST completion of the day. An answer without it (a finished day completed again, an older server) is still a valid completion; the screen then shows no summary. */
+  summary?: LessonSummary;
 };
 
 /** crypto.randomUUID does not exist over plain http (tailnet IP), so fall back to getRandomValues. */

@@ -73,6 +73,8 @@ describe("completing a lesson", () => {
       streak: { current: 1, longest: 1 },
       currentDay: 2,
       pendingCheckpoint: null,
+      // the lesson summary (complete-handler.summary.int.test.ts): day 1's five words, started today = on track
+      summary: { wordsLearned: 5, plan: { status: "on_track", daysBehind: -1, projectedFinish: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) } },
     });
     expect(await progressRow(1)).toMatchObject({ status: "done", score: 1, completedAt: new Date(at) });
     expect(await streak()).toMatchObject({ current: 1, longest: 1, lastActiveDate: "2026-11-25" });
@@ -116,7 +118,10 @@ describe("completing a lesson", () => {
     const rowsBefore = { p: await progressRow(1), s: await streak(), pr: await profile() };
     const later = new Date(NOW.getTime() + 86_400_000 * 3);
     const second = ok(await complete(req(1, later.toISOString()), later));
-    expect(second).toEqual(first);
+    // the stored state is reported unchanged; the lesson summary belongs to the first completion only
+    expect(first.summary).toBeDefined();
+    expect(second).not.toHaveProperty("summary");
+    expect(second).toEqual({ ...first, summary: undefined });
     expect({ p: await progressRow(1), s: await streak(), pr: await profile() }).toEqual(rowsBefore);
   });
 
@@ -203,7 +208,9 @@ describe("completing a lesson", () => {
 
   it("two concurrent completions of the same day count once", async () => {
     const [a, b] = await Promise.all([complete(req(1)), complete(req(1))]);
-    expect(ok(a)).toEqual(ok(b));
+    // the same stored state from both; the lesson summary goes with the one that did the completing, and only with that one
+    expect({ ...ok(a), summary: undefined }).toEqual({ ...ok(b), summary: undefined });
+    expect([ok(a), ok(b)].filter((r) => r.summary !== undefined)).toHaveLength(1);
     expect(await streak()).toMatchObject({ current: 1, longest: 1 });
     expect((await profile()).currentDay).toBe(2);
   });
@@ -345,9 +352,10 @@ describe("finishing a lesson creates its review cards (docs/plans/vocab-review-p
     for (const c of day1) expect(all).toContainEqual(c);
   });
 
-  it("the response shape does not change (no cards in it)", async () => {
+  it("the response carries no cards: only the count of words learned, in the summary", async () => {
     const body = ok(await complete(req(1)));
-    expect(Object.keys(body).sort()).toEqual(["currentDay", "pendingCheckpoint", "progress", "streak"]);
+    expect(Object.keys(body).sort()).toEqual(["currentDay", "pendingCheckpoint", "progress", "streak", "summary"]);
+    expect(Object.keys(body.summary!).sort()).toEqual(["plan", "wordsLearned"]);
   });
 
   it("a failure while creating the cards rolls the whole completion back", async () => {

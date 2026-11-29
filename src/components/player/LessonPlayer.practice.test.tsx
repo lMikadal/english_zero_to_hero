@@ -90,6 +90,9 @@ describe("LessonPlayer in practice mode", () => {
     expect(screen.getByText(/คะแนนเดิมของบท 80%/)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /บทถัดไป/ })).not.toBeInTheDocument();
     expect(screen.queryByText("จบบทเรียนแล้ว")).not.toBeInTheDocument();
+    // a replay teaches no new word: the lesson summary belongs to the first completion only
+    expect(screen.queryByRole("heading", { level: 2, name: "สรุปวันนี้" })).not.toBeInTheDocument();
+    expect(screen.queryByText(/คำใหม่วันนี้/)).not.toBeInTheDocument();
   });
 
   it("shows the local score and a queued note while the result is queued", async () => {
