@@ -77,6 +77,10 @@ export const HAVE_TO_DAY = 115;
 export const HAVE_TO_PAST_FUTURE_DAY = 130;
 /** Week 19 (phase 2): would like (would, I'd like, Would you like ...?) on day 127. */
 export const WOULD_LIKE_DAY = 127;
+/** Week 20 (phase 2): question word order on day 134, which / whose on day 135, how often / long / far / old ... on day 136. */
+export const QUESTION_WORDS_DAY = 134;
+export const WHICH_WHOSE_DAY = 135;
+export const HOW_QUESTIONS_DAY = 136;
 /** Week 18 (phase 2): there is / there are on day 120, some / any on day 121, much / many / a lot of on day 122. */
 export const THERE_DAY = 120;
 export const SOME_ANY_DAY = 121;
@@ -124,6 +128,9 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "some-any": { day: SOME_ANY_DAY, what: "some in statements, any in negatives and questions (There is some milk. There isn't any milk. Is there any milk?)" },
   "much-many": { day: MUCH_MANY_DAY, what: "many + plural nouns, much + uncountable nouns, a lot of, How much / How many + a noun (many eggs, much water, a lot of rice)" },
   "would-like": { day: WOULD_LIKE_DAY, what: "would like for polite wishes and offers (I would like tea. I'd like to swim. Would you like some tea? Yes, please / No, thanks)" },
+  "question-words": { day: QUESTION_WORDS_DAY, what: "question word order: Where do you live? What are you doing? Who lives here? (a question word + do / does / be + the subject; no auxiliary in a subject question)" },
+  "which-whose": { day: WHICH_WHOSE_DAY, what: "which for a choice and whose for the owner (Which bag do you like? Whose bag is this? It is mine)" },
+  "how-questions": { day: HOW_QUESTIONS_DAY, what: "How often / long / far / old / tall ...? and the answers (once a week, one hour, two kilometres)" },
   "frequency-adverb": { day: FREQUENCY_ADVERB_DAY, what: "adverbs of frequency (always, usually, often, sometimes, never) and their place before the main verb / after be" },
 };
 
@@ -174,6 +181,8 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
   there: { structure: "there-is-are", day: THERE_DAY, what: '"there is" / "there are" / "there\'s" (what exists)', fix: `Rewrite the sentence with "have" or a place ("I have a park near my house", "The park is near my house"), or explain "there is" in the \`glossary\` of a read_passage.` },
   any: { structure: "some-any", day: SOME_ANY_DAY, what: 'the word "any" (negatives and questions)', fix: `Rewrite the sentence with "no" or a name of the thing ("I have no milk"), or explain "any" in the \`glossary\` of a read_passage.` },
   would: { structure: "would-like", day: WOULD_LIKE_DAY, what: 'the modal "would" / "wouldn\'t" (would like)', fix: `Rewrite the sentence with "want" ("I want tea") or "Do you want ...?", or explain "would like" in the \`glossary\` of a read_passage.` },
+  which: { structure: "which-whose", day: WHICH_WHOSE_DAY, what: 'the question word "which" (a choice)', fix: `Rewrite the question with "what" ("What bag do you like?" is not natural: ask "Do you like the red bag?"), or explain "which" in the \`glossary\` of a read_passage.` },
+  whose: { structure: "which-whose", day: WHICH_WHOSE_DAY, what: 'the question word "whose" (the owner)', fix: `Rewrite the question with "who" ("Who has the bag?"), or explain "whose" in the \`glossary\` of a read_passage.` },
   could: { structure: "can-request", day: CAN_REQUEST_DAY, what: 'the polite request "Could you ...?" / "Could I ...?"', fix: `Rewrite the sentence without "could" (use "please": "Help me, please"), or explain "could" in the \`glossary\` of a read_passage.` },
   "can (request)": { structure: "can-request", day: CAN_REQUEST_DAY, what: 'a request or permission with can ("Can I have ...?", "Can we ...?", "Can you ..., please?")', fix: `Rewrite the sentence as a statement ("I want the menu, please") or explain the request in the \`glossary\` of a read_passage.` },
   than: { structure: "comparative", day: COMPARATIVE_DAY, what: 'the word "than" of the comparative', fix: `Rewrite the sentence without a comparison (for example "This bag is big"), or explain "than" in the \`glossary\` of a read_passage.` },
