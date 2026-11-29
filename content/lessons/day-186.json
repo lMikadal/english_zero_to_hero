@@ -1,0 +1,349 @@
+{
+  "day": 186,
+  "phase": 3,
+  "week": 27,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Hobbies: gardening, chess and collecting",
+    "th": "งานอดิเรก: ทำสวน หมากรุก และการสะสม"
+  },
+  "objectives": [
+    {
+      "en": "Talk about hobbies with enjoy / love / prefer + -ing and want to + verb",
+      "th": "พูดเรื่องงานอดิเรกด้วย enjoy / love / prefer + -ing และ want to + กริยา ได้"
+    },
+    {
+      "en": "Give reasons with because and so",
+      "th": "บอกเหตุผลด้วย because และ so ได้"
+    },
+    {
+      "en": "Say the stress in photography and the ending -ing in gardening and cycling",
+      "th": "เน้นเสียง photography และออกเสียงท้าย -ing ใน gardening และ cycling ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-collect",
+    "v-knit",
+    "v-gardening",
+    "v-fishing",
+    "v-chess",
+    "v-puzzle",
+    "v-cycling",
+    "v-photography"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in photography",
+        "th": "การเน้นเสียงใน photography"
+      },
+      "exercises": [
+        {
+          "id": "d186-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "photography",
+          "ipa": "/fəˈtɑːɡrəfi/",
+          "tipTh": "photography เน้นพยางค์ที่สอง phoTOGraphy /fəˈtɑːɡrəfi/ (ph = /f/) ต่างจาก photo /ˈfoʊtoʊ/ ที่เน้นพยางค์แรก ส่วน gardening /ˈɡɑːrdnɪŋ/ และ cycling /ˈsaɪklɪŋ/ ลงท้าย /ɪŋ/",
+          "examples": [
+            "photography",
+            "gardening",
+            "cycling",
+            "fishing"
+          ]
+        },
+        {
+          "id": "d186-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม photography เน้นพยางค์ที่สอง"
+          },
+          "text": "Nan enjoys photography.",
+          "ipa": "/næn ɪnˈdʒɔɪz fəˈtɑːɡrəfi/"
+        },
+        {
+          "id": "d186-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม gardening ลงท้าย /ɪŋ/"
+          },
+          "text": "Mali loves gardening.",
+          "ipa": "/ˈmɑːli lʌvz ˈɡɑːrdnɪŋ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: hobbies",
+        "th": "ฟัง: งานอดิเรก"
+      },
+      "exercises": [
+        {
+          "id": "d186-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครรักการทำสวน"
+          },
+          "audioText": "Rose: My family has many hobbies. Mali loves gardening. Ray enjoys fishing and he prefers cycling in the morning. Leo collects small cars and he likes doing a puzzle. Nan enjoys photography.",
+          "question": {
+            "en": "Who loves gardening?",
+            "th": "ใครรักการทำสวน"
+          },
+          "choices": [
+            "Mali",
+            "Ray",
+            "Nan"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d186-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-collect"
+            },
+            {
+              "vocabId": "v-knit"
+            },
+            {
+              "vocabId": "v-gardening"
+            },
+            {
+              "vocabId": "v-fishing"
+            },
+            {
+              "vocabId": "v-chess"
+            },
+            {
+              "vocabId": "v-puzzle"
+            },
+            {
+              "vocabId": "v-cycling"
+            },
+            {
+              "vocabId": "v-photography"
+            }
+          ]
+        },
+        {
+          "id": "d186-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมแอนฝึกทุกวัน"
+          },
+          "audioText": "Ann: What do you like doing, Leo? Leo: I enjoy playing football. I collect small cars. Ann: I like playing chess. I practise every day because I want to win. Leo: Do you mind teaching me? Ann: No, I don't mind.",
+          "question": {
+            "en": "Why does Ann practise every day?",
+            "th": "ทำไมแอนฝึกทุกวัน"
+          },
+          "choices": [
+            "Because she wants to win",
+            "Because she is bored",
+            "Because Leo asks"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d186-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนกำลังทำอะไรตอนที่ฝนเริ่มตก"
+          },
+          "audioText": "Nan: I knit a scarf every winter and I enjoy photography. Yesterday I was taking photos in the park when it started to rain, so I went home.",
+          "question": {
+            "en": "What was Nan doing when it started to rain?",
+            "th": "แนนกำลังทำอะไรตอนที่ฝนเริ่มตก"
+          },
+          "choices": [
+            "Taking photos",
+            "Knitting",
+            "Gardening"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d186-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Mali loves gardening. Ray enjoys fishing."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my hobby",
+        "th": "พูด: งานอดิเรกของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d186-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Mali loves gardening.",
+            "Ray enjoys fishing.",
+            "Ray prefers cycling in the morning.",
+            "Leo collects small cars.",
+            "Ann likes playing chess.",
+            "Leo is doing a puzzle.",
+            "Nan enjoys photography.",
+            "Nan knits a scarf every winter.",
+            "I practise because I want to win."
+          ]
+        },
+        {
+          "id": "d186-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกงานอดิเรกของคุณ พูดว่า My hobby is ..."
+          },
+          "prompt": "What is your hobby?",
+          "sampleAnswer": "My hobby is photography.",
+          "keywords": [
+            "hobby"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the family's hobbies",
+        "th": "อ่าน: งานอดิเรกของครอบครัว"
+      },
+      "exercises": [
+        {
+          "id": "d186-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's family has many hobbies. Mali loves gardening and she has a garden in Chiang Mai. Ray enjoys fishing and he prefers cycling in the morning. Nan enjoys photography and she knits a scarf every winter. Ann plays chess and she practises every day because she wants to be a champion. Leo collects small cars and he does a puzzle on Sunday evening.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Mali love?",
+                "th": "มาลีรักอะไร"
+              },
+              "choices": [
+                "Gardening",
+                "Chess",
+                "Fishing"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does Ann practise every day?",
+                "th": "ทำไมแอนฝึกทุกวัน"
+              },
+              "choices": [
+                "She wants to be a champion",
+                "She is bored",
+                "She has a puzzle"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo collect?",
+                "th": "ลีโอสะสมอะไร"
+              },
+              "choices": [
+                "Small cars",
+                "Photos",
+                "Scarves"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: hobbies",
+        "th": "เขียน: งานอดิเรก"
+      },
+      "exercises": [
+        {
+          "id": "d186-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "She",
+            "loves",
+            "gardening"
+          ],
+          "answer": "She loves gardening",
+          "statementOnly": true
+        },
+        {
+          "id": "d186-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย because หรือ to (เพราะ; want ตามด้วย to)"
+          },
+          "text": "Ann practises chess ___ she wants ___ win.",
+          "answer": [
+            "because",
+            "to"
+          ]
+        },
+        {
+          "id": "d186-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มาลีชอบทำสวน",
+          "accept": [
+            "Mali loves gardening",
+            "Mali likes gardening"
+          ]
+        },
+        {
+          "id": "d186-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอสะสมรถคันเล็ก ๆ",
+          "accept": [
+            "Leo collects small cars"
+          ]
+        },
+        {
+          "id": "d186-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แอนฝึกเล่นหมากรุกทุกวันเพราะเธออยากชนะ",
+          "accept": [
+            "Ann practises playing chess every day because she wants to win",
+            "Ann practises chess every day because she wants to win"
+          ]
+        }
+      ]
+    }
+  ]
+}
