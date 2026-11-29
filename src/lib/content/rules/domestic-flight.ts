@@ -8,8 +8,6 @@ import { checkedEnglish } from "./grammar-not-yet";
 export const DOMESTIC_FLIGHT_RULE = "domestic-flight";
 const THAI_PLACE = /\b(?:Chiang Mai|Bangkok|Phuket)\b/;
 const FLIGHT = /\b(?:flight|plane|airport|fly|flies|flew)\b/i;
-const PASSPORT = /\bpassport\b[^.?!]*|[^.?!]*\bpassport\b/i;
-const PASSPORT_USE = /\b(?:need|needs|forgot|forget|lose|lost|show|shows|must|have)\b/i;
 const FOREIGN = /\b(?:England|abroad|in Thailand)\b/i;
 
 export function checkDomesticFlight(ctx: RuleContext): Problem[] {
@@ -20,7 +18,7 @@ export function checkDomesticFlight(ctx: RuleContext): Problem[] {
         if (ex.type === "grammar_note") continue;
         for (const f of checkedEnglish(ex)) {
           if (!THAI_PLACE.test(f.text) || !FLIGHT.test(f.text) || FOREIGN.test(f.text)) continue;
-          const passport = f.text.split(/(?<=[.!?])\s+/).some((s) => /\bpassport\b/i.test(s) && PASSPORT_USE.test(s));
+          const passport = f.text.split(/(?<=[.!?])\s+/).some((s) => /\bpassport\b/i.test(s));
           const visa = /\bvisa\b/i.test(f.text);
           if (!passport && !visa) continue;
           problems.push({ rule: DOMESTIC_FLIGHT_RULE, file, id: ex.id, severity: "warning", message: `${f.field} "${f.text.slice(0, 80)}": a flight inside Thailand needs no ${passport ? "passport" : "visa"} (an ID card is enough). Use another thing (a phone, a ticket, the boarding pass) or make the trip abroad (England).` });
