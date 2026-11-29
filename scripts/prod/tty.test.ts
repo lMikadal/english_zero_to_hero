@@ -33,7 +33,7 @@ afterEach(() => fs.rmSync(tmp, { recursive: true, force: true }));
  * A fake `docker compose` that behaves like the real one where it matters here: `exec` and `run` READ THEIR STDIN while the
  * command runs (a reader beside the command, in the same process group). On a terminal, in a background process group, that
  * read stops the group; with stdin from /dev/null or a file it ends at once.
- * FAKE_HANG=<text>: calls whose arguments contain <text> never finish (a hung pg_dump).
+ * FAKE_HANG=<text>: calls whose arguments contain <text> never finish (a hung pg_dump); FAKE_HANG_CMD replaces the `sleep 600`.
  * FAKE_FAIL=<text>: those calls fail.
  */
 function fakeCompose(): string {
@@ -52,7 +52,7 @@ case "$1" in
     sleep 0.2 ;; # the reader has reached its read by now
 esac
 if [ -n "\${FAKE_HANG:-}" ]; then
-  case "$*" in *"$FAKE_HANG"*) sleep 600 ;; esac
+  case "$*" in *"$FAKE_HANG"*) eval "\${FAKE_HANG_CMD:-sleep 600}" ;; esac
 fi
 if [ -n "\${FAKE_FAIL:-}" ]; then
   case "$*" in *"$FAKE_FAIL"*) echo "fake failure" >&2; exit 1 ;; esac
@@ -214,11 +214,41 @@ describe("auto-backup-hook.sh: what `make prod-up` / `prod-down` run", () => {
     // wait until the run is inside the hung pg_dump
     for (let i = 0; i < 100 && !read(path.join(tmp, "calls.log")).includes("pg_dump"); i++) await new Promise((r) => setTimeout(r, 100));
     expect(read(path.join(tmp, "calls.log"))).toContain("pg_dump");
-    child.kill("SIGTERM"); // the same trap handles INT, TERM and HUP
-    expect(await exited).toBe(130);
+    child.kill("SIGTERM");
+    expect(await exited).toBe(143); // 128 + the signal: 130 is for Ctrl-C only (next test)
     const r = hook(env({ AUTO_BACKUP_TIMEOUT: "30" }));
     expect(r.out, r.out).toMatch(/backup ok/);
     expect(r.out).not.toMatch(/already running/);
+  });
+
+  it("ends with 128 + the signal that interrupted it: INT 130, TERM 143, HUP 129", async () => {
+    for (const [signal, code] of [["SIGINT", 130], ["SIGTERM", 143], ["SIGHUP", 129]] as const) {
+      fs.rmSync(path.join(tmp, "calls.log"), { force: true });
+      const child = spawn("sh", [script("auto-backup-hook.sh")], { env: env({ AUTO_BACKUP_TIMEOUT: "60", FAKE_HANG: "pg_dump" }) as unknown as NodeJS.ProcessEnv, stdio: "ignore" });
+      const exited = new Promise<number | null>((resolve) => child.on("exit", (c) => resolve(c)));
+      for (let i = 0; i < 100 && !read(path.join(tmp, "calls.log")).includes("pg_dump"); i++) await new Promise((r) => setTimeout(r, 100));
+      child.kill(signal);
+      expect(await exited, signal).toBe(code);
+    }
+  });
+
+  // What holds the lock after a timeout decides the message: a surviving part of THIS run is a problem to report; another run
+  // (the hourly timer) that has just started is not. The run writes its id into the lock file, the hook compares.
+  const lockFile = () => path.join(tmp, "data", "backup-auto.lock");
+  it("after a timeout, a part of the stopped run that survives and keeps the lock is reported", () => {
+    // `setsid` takes the hung call out of the group that `timeout` stops; it inherits the lock
+    const r = hook(env({ AUTO_BACKUP_TIMEOUT: "2", AUTO_BACKUP_LOCK_WAIT: "1", FAKE_HANG: "pg_dump", FAKE_HANG_CMD: "setsid sleep 8" }));
+    expect(r.out, r.out).toMatch(/timed out after 2 s/);
+    expect(r.out).toMatch(/still alive/);
+    expect(read(stateFile())).toMatch(/^message=.*still alive/m);
+  });
+  it("after a timeout, a lock held by ANOTHER automatic backup is not called a leftover of this run", () => {
+    // the survivor rewrites the lock file the way another run does when it takes the lock
+    const r = hook(env({ AUTO_BACKUP_TIMEOUT: "2", AUTO_BACKUP_LOCK_WAIT: "1", FAKE_HANG: "pg_dump", FAKE_HANG_CMD: `echo other-run > '${lockFile()}'; setsid sleep 8` }));
+    expect(r.out, r.out).toMatch(/timed out after 2 s/);
+    expect(r.out).not.toMatch(/still alive/);
+    expect(r.out).toMatch(/another automatic backup is running now/);
+    expect(read(stateFile())).not.toMatch(/still alive/);
   });
 
   it("an ordinary failure keeps the script's own, precise record and the warning says where to read it", () => {
@@ -277,6 +307,14 @@ describe("static guard: no docker call in scripts/prod reads the terminal by acc
     expect(bare).toEqual([]);
   });
 
+  it("every bare `docker` / `$docker_cmd` call is given its stdin too", () => {
+    // in command position only (start of a command, after `$(`, `|`, `;`, `&&`, `||`, `{`), so messages that mention docker do not count
+    const BARE = /(?:^|\$\(|[|;&{]\s*|\b(?:if|then|do|!)\s+)(?:docker|"\$docker_cmd")\s/;
+    const lines = scripts.flatMap((f) => logicalLines(fs.readFileSync(script(f), "utf8")).filter((l) => BARE.test(l)).map((l) => `${f}: ${l}`));
+    expect(lines.length, "net-fix.sh (2) and auto-backup.sh (docker info)").toBeGreaterThanOrEqual(3);
+    expect(lines.filter((l) => !/<\s*\/dev\/null/.test(l))).toEqual([]);
+  });
+
   it("the Makefile runs the automatic backup of prod-up / prod-down through the hook, never under a bare `timeout`", () => {
     const mk = fs.readFileSync(path.join(repoRoot, "Makefile"), "utf8");
     expect(mk).not.toMatch(/timeout \d+ sh scripts\/prod/);
@@ -286,5 +324,124 @@ describe("static guard: no docker call in scripts/prod reads the terminal by acc
     for (const f of scripts) {
       for (const l of logicalLines(fs.readFileSync(script(f), "utf8")).filter((x) => /(^|[\s;(])timeout /.test(x))) expect(l, `${f}: ${l}`).toMatch(/<\s*\/dev\/null/);
     }
+  });
+});
+
+// An automatic backup counts only once it is VERIFIED. Until then its file is `<name>-auto.dump.unverified`: no pattern that
+// looks for backups (`*.dump`) sees it. A run killed in the middle (time limit, Ctrl-C, power loss) used to leave a complete
+// `-auto.dump` that nobody had verified, and the 22-hour rule trusted it (docs/FINDINGS.md, 2026-11-29).
+describe("an automatic backup that was never verified is not a backup", () => {
+  const hook = (e: Record<string, string>) => onTerminal(`${sh("auto-backup-hook.sh")}; echo rc=$?`, e);
+  const all = () => (fs.existsSync(backups()) ? fs.readdirSync(backups()).sort() : []);
+  const autos = () => all().filter((f) => f.endsWith("-auto.dump"));
+  const unverified = () => all().filter((f) => f.endsWith("-auto.dump.unverified"));
+  const old = (f: string, hours: number) => {
+    const t = new Date(Date.now() - hours * 3600_000);
+    fs.utimesSync(path.join(backups(), f), t, t);
+  };
+  const BIG = "x".repeat(4096);
+  const put = (name: string) => {
+    fs.mkdirSync(backups(), { recursive: true });
+    fs.writeFileSync(path.join(backups(), name), BIG);
+  };
+  const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\..*/, "").replace("T", "-");
+  const nameAt = (hoursAgo: number, tail: string) => `ezh-${DB}-${stamp(new Date(Date.now() - hoursAgo * 3600_000))}${tail}`;
+
+  it("a normal run ends with one -auto.dump and nothing unverified", () => {
+    const r = hook(env({ AUTO_BACKUP_TIMEOUT: "30" }));
+    expect(r.out, r.out).toMatch(/backup ok/);
+    expect(autos()).toHaveLength(1);
+    expect(unverified()).toHaveLength(0);
+    expect(read(stateFile())).toContain(autos()[0]);
+  });
+
+  it("a run stopped DURING verification leaves no -auto.dump, only a file marked unverified", () => {
+    const r = hook(env({ AUTO_BACKUP_TIMEOUT: "3", FAKE_HANG: "CREATE DATABASE" }));
+    expect(r.out, r.out).toMatch(/timed out after 3 s/);
+    expect(autos()).toEqual([]);
+    expect(unverified()).toHaveLength(1);
+  });
+
+  it("the next run does not take that leftover for a backup: it takes a new one and verifies it", () => {
+    hook(env({ AUTO_BACKUP_TIMEOUT: "3", FAKE_HANG: "CREATE DATABASE" }));
+    expect(unverified()).toHaveLength(1);
+    const r = hook(env({ AUTO_BACKUP_TIMEOUT: "30" }));
+    expect(r.out, r.out).toMatch(/backup ok: .*-auto\.dump \(verified/);
+    expect(r.out).not.toMatch(/SKIP/);
+    expect(autos()).toHaveLength(1);
+    expect(read(stateFile())).toMatch(/^result=ok$/m);
+  });
+
+  it("leftovers older than an hour (unverified dumps, .partial of a dump killed midway) are deleted and logged; younger ones may still be in use and stay", () => {
+    put(nameAt(30, "-auto.dump.unverified"));
+    put(nameAt(29, ".dump.partial"));
+    put(nameAt(28, "-auto.dump.partial"));
+    put(nameAt(0, ".dump.partial")); // a manual backup that is running right now (it takes no lock)
+    put(nameAt(27, "-auto.dump.verify-failed")); // evidence of a failed verification: never deleted here
+    put("notes.dump.partial"); // not ours
+    for (const f of all().filter((x) => !x.startsWith(nameAt(0, "").slice(0, -2)))) old(f, 5);
+    old(nameAt(0, ".dump.partial"), 0);
+    const r = hook(env({ AUTO_BACKUP_TIMEOUT: "30" }));
+    expect(r.out, r.out).toMatch(/backup ok/);
+    const left = all();
+    expect(left.filter((f) => f.endsWith(".unverified"))).toEqual([]);
+    expect(left.filter((f) => f.endsWith(".partial")).sort()).toEqual([nameAt(0, ".dump.partial"), "notes.dump.partial"].sort());
+    expect(left.some((f) => f.endsWith(".verify-failed"))).toBe(true);
+    expect((read(logFile()).match(/removed leftover/g) ?? []).length).toBe(3);
+  });
+
+  it("the cleanup happens even when the run then skips (stack down, fresh backup)", () => {
+    put(nameAt(30, "-auto.dump.unverified"));
+    old(nameAt(30, "-auto.dump.unverified"), 5);
+    put(nameAt(1, ".dump"));
+    const r = hook(env({ AUTO_BACKUP_TIMEOUT: "30" }));
+    expect(r.out, r.out).toMatch(/SKIP: the newest backup/);
+    expect(unverified()).toEqual([]);
+  });
+
+  it("an unverified leftover never counts for the 22-hour rule, however fresh it is", () => {
+    put(nameAt(0, "-auto.dump.unverified"));
+    const r = hook(env({ AUTO_BACKUP_TIMEOUT: "30" }));
+    expect(r.out, r.out).toMatch(/backup ok/);
+    expect(r.out).not.toMatch(/SKIP/);
+  });
+
+  it("status never shows a leftover as the newest backup", () => {
+    put(nameAt(0, "-auto.dump.unverified"));
+    put(nameAt(0, ".dump.partial"));
+    const status = () =>
+      spawnSync("sh", [script("auto-backup-status.sh"), "--brief"], {
+        env: { PATH: process.env.PATH ?? "", BACKUP_DIR: backups(), DB_NAME: DB, STATE_FILE: stateFile(), UNIT: "ezh-test-backup", UNIT_DIR: path.join(tmp, "units"), LOG_FILE: logFile() } as unknown as NodeJS.ProcessEnv,
+        encoding: "utf8",
+      }).stdout;
+    expect(status()).toMatch(/backups: none/);
+    put(nameAt(30, "-auto.dump"));
+    const out = status();
+    expect(out).toContain(`newest is ${nameAt(30, "-auto.dump")}`);
+    expect(out).not.toMatch(/unverified|partial/);
+  });
+
+  it("pruning never counts or deletes a leftover (it is not in any window)", () => {
+    put(nameAt(3, "-auto.dump.unverified"));
+    put(nameAt(2, "-auto.dump"));
+    put(nameAt(1, "-auto.dump"));
+    const r = spawnSync("sh", [script("prune-backups.sh"), backups(), DB, "1", "", "auto"], { encoding: "utf8" });
+    expect(r.status).toBe(0);
+    expect(all()).toEqual([nameAt(1, "-auto.dump"), nameAt(3, "-auto.dump.unverified")].sort());
+  });
+
+  it("backup.sh that is terminated in the middle of the dump removes its .partial file", async () => {
+    const child = spawn("sh", [script("backup.sh")], { env: env({ FAKE_HANG: "pg_dump" }) as unknown as NodeJS.ProcessEnv, stdio: "ignore", detached: true });
+    const exited = new Promise<number | null>((resolve) => child.on("exit", (c) => resolve(c)));
+    for (let i = 0; i < 100 && !read(path.join(tmp, "calls.log")).includes("pg_dump"); i++) await new Promise((r) => setTimeout(r, 100));
+    expect(all().filter((f) => f.endsWith(".partial"))).toHaveLength(1);
+    process.kill(-child.pid!, "SIGTERM"); // the whole group, as `timeout` does
+    expect(await exited).not.toBe(0);
+    expect(all()).toEqual([]);
+  });
+
+  it("the throwaway stacks remove these files with their backups (stage-down, ci-down, e2e-down)", () => {
+    const mk = fs.readFileSync(path.join(repoRoot, "Makefile"), "utf8");
+    for (const d of ["backups-stage", "backups-ci", "backups-e2e"]) expect(mk).toMatch(new RegExp(`rm -f ${d}/\\*\\.dump ${d}/\\*\\.partial ${d}/\\*\\.unverified ${d}/\\*\\.verify-failed`));
   });
 });
