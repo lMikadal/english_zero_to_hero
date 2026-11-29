@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -617,5 +617,26 @@ describe("had to / will have to: the day is real now (130)", () => {
     expect(out[0].severity).toBeUndefined();
     expect(out[0].message).not.toContain("placeholder");
     expect(at(130, "I had to go. We will have to go.")).toEqual([]);
+  });
+});
+
+describe("question words (week 20): which and whose from day 135", () => {
+  const bank = [...BANK, vocabItem({ id: "v-bag", word: "bag", pos: "noun" })];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  it("registers the days and the structures", () => {
+    expect([QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY]).toEqual([134, 135, 136]);
+    expect(GRAMMAR_STRUCTURES["question-words"]).toMatchObject({ day: 134 });
+    expect(GRAMMAR_STRUCTURES["which-whose"]).toMatchObject({ day: 135 });
+    expect(GRAMMAR_STRUCTURES["how-questions"]).toMatchObject({ day: 136 });
+  });
+  it("which and whose are gated at day 135", () => {
+    for (const t of ["Which bag do you like?", "Whose bag is this?", "Which one?"]) {
+      expect(at(134, t), t).toHaveLength(1);
+      expect(at(134, t)[0].message).toContain("day 135");
+      expect(at(135, t), t).toEqual([]);
+    }
+  });
+  it("who, what, where, when, why, how and how often / long / far / old are old chunks and stay free", () => {
+    for (const t of ["Who is that?", "What is your name?", "Where do you live?", "When is your birthday?", "Why are you late?", "How old are you?", "How often do you swim?", "How long is the journey?", "How far is the bank?"]) expect(at(60, t), t).toEqual([]);
   });
 });
