@@ -198,8 +198,8 @@
           },
           "audioText": "The pool is deep. A sign says: Danger! The water is deep. You must be careful. You mustn't jump.",
           "question": {
-            "en": "What mustn't you do?",
-            "th": "คุณห้ามทำอะไร"
+            "en": "What mustn't you do at the pool?",
+            "th": "คุณห้ามทำอะไรที่สระว่ายน้ำ"
           },
           "choices": [
             "Jump",

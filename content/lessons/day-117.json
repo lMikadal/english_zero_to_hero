@@ -248,8 +248,8 @@
             },
             {
               "question": {
-                "en": "Where do you have to queue?",
-                "th": "คุณต้องเข้าคิวที่ไหน"
+                "en": "Where do you have to queue in the library?",
+                "th": "คุณต้องเข้าคิวที่ไหนในห้องสมุด"
               },
               "choices": [
                 "At the desk",
@@ -260,8 +260,8 @@
             },
             {
               "question": {
-                "en": "What is the speed limit?",
-                "th": "จำกัดความเร็วเท่าไร"
+                "en": "What is the speed limit on the road?",
+                "th": "จำกัดความเร็วบนถนนเท่าไร"
               },
               "choices": [
                 "Fifty",
