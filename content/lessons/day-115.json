@@ -1,0 +1,404 @@
+{
+  "day": 115,
+  "phase": 2,
+  "week": 17,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Chores: have to and don't have to",
+    "th": "งานบ้าน: have to และ don't have to"
+  },
+  "objectives": [
+    {
+      "en": "Say what you have to do: I have to tidy. She has to iron",
+      "th": "บอกสิ่งที่ต้องทำได้: I have to tidy. She has to iron"
+    },
+    {
+      "en": "Say what you don't have to do, and tell it from mustn't: You don't have to run. You mustn't run",
+      "th": "บอกสิ่งที่ไม่ต้องทำและแยกจาก mustn't ได้: You don't have to run. You mustn't run"
+    },
+    {
+      "en": "Say have to as /ˈhæftə/ and has to as /ˈhæstə/",
+      "th": "ออกเสียง have to เป็น /ˈhæftə/ และ has to เป็น /ˈhæstə/ ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-housework",
+    "v-tidy",
+    "v-rubbish",
+    "v-bin",
+    "v-laundry",
+    "v-sweep",
+    "v-iron",
+    "v-empty"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "have to as /ˈhæftə/",
+        "th": "have to อ่านเป็น /ˈhæftə/"
+      },
+      "exercises": [
+        {
+          "id": "d115-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "f",
+          "ipa": "/f/",
+          "tipTh": "have to อ่านต่อกันเป็น /ˈhæftə/ เสียง v ก่อน to เปลี่ยนเป็น /f/ และ has to เป็น /ˈhæstə/ (z เปลี่ยนเป็น s) ส่วน to ออกเบา /tə/ ไม่ใช่ 'ทู' เสียง /f/ เหมือนใน food, fine, five และ fish ฟันบนแตะริมฝีปากล่างโดยไม่สั่นคอ",
+          "examples": [
+            "food",
+            "fine",
+            "five",
+            "fish"
+          ]
+        },
+        {
+          "id": "d115-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม have to ต่อกัน v เป็น /f/ และ to ออกเสียงเบา"
+          },
+          "text": "I have to clean.",
+          "ipa": "/aɪ ˈhæf tə kliːn/",
+          "phonemes": [
+            "f"
+          ]
+        },
+        {
+          "id": "d115-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม has to ต่อกัน z เป็น /s/ และ to ออกเสียงเบา"
+          },
+          "text": "Rose has to cook.",
+          "ipa": "/roʊz ˈhæs tə kʊk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: housework",
+        "th": "ฟัง: งานบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d115-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "have to / don't have to: ต้องทำ",
+          "bodyTh": "have to = ต้องทำ (เพราะเป็นหน้าที่) I have to tidy. he / she / ชื่อ ใช้ has to: Rose has to iron. ปฏิเสธ don't / doesn't have to = ไม่ต้องทำ (ทำก็ได้ ไม่ทำก็ได้) ถาม Do you have to go?\nระวัง: You mustn't run = ห้ามวิ่ง แต่ You don't have to run = ไม่ต้องวิ่ง\nผิดบ่อย: She have to go ✗ → She has to go ✓ และ He doesn't has to go ✗ → He doesn't have to go ✓",
+          "examples": [
+            {
+              "en": "I have to tidy my room.",
+              "th": "ฉันต้องเก็บห้อง"
+            },
+            {
+              "en": "Rose has to iron the clothes.",
+              "th": "โรสต้องรีดผ้า"
+            },
+            {
+              "en": "You don't have to sweep.",
+              "th": "คุณไม่ต้องกวาดพื้น"
+            },
+            {
+              "en": "Do you have to go? Yes, I do.",
+              "th": "คุณต้องไปไหม ต้องไป"
+            }
+          ],
+          "structures": [
+            "have-to"
+          ],
+          "table": [
+            [
+              "แบบ",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ต้อง",
+              "have / has to + กริยา",
+              "I have to tidy"
+            ],
+            [
+              "ไม่ต้อง",
+              "don't / doesn't have to",
+              "He doesn't have to go"
+            ],
+            [
+              "ถาม",
+              "Do / Does + ประธาน + have to",
+              "Do you have to go?"
+            ],
+            [
+              "ห้าม",
+              "mustn't + กริยา",
+              "You mustn't run"
+            ]
+          ]
+        },
+        {
+          "id": "d115-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลีโอต้องทำอะไร"
+          },
+          "audioText": "Rose: Leo, you have to tidy your room. Leo: Do I have to sweep the floor too? Rose: No, you don't have to sweep. Dan has to sweep the floor and empty the bin.",
+          "question": {
+            "en": "What does Leo have to do?",
+            "th": "ลีโอต้องทำอะไร"
+          },
+          "choices": [
+            "Tidy his room",
+            "Sweep the floor",
+            "Iron the clothes"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d115-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-housework"
+            },
+            {
+              "vocabId": "v-tidy"
+            },
+            {
+              "vocabId": "v-rubbish"
+            },
+            {
+              "vocabId": "v-bin"
+            },
+            {
+              "vocabId": "v-laundry"
+            },
+            {
+              "vocabId": "v-sweep"
+            },
+            {
+              "vocabId": "v-iron"
+            },
+            {
+              "vocabId": "v-empty"
+            }
+          ]
+        },
+        {
+          "id": "d115-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครต้องรีดผ้า"
+          },
+          "audioText": "Rose has to do the laundry on Saturday. She has to iron the clothes. Dan has to sweep the floor. Leo has to put the rubbish in the bin.",
+          "question": {
+            "en": "Who has to iron the clothes?",
+            "th": "ใครต้องรีดผ้า"
+          },
+          "choices": [
+            "Rose",
+            "Dan",
+            "Leo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d115-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I have to sweep. She has to iron the clothes."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: have to",
+        "th": "พูด: have to"
+      },
+      "exercises": [
+        {
+          "id": "d115-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Housework is boring.",
+            "I have to do the laundry.",
+            "Rose has to iron the clothes.",
+            "Do you have to sweep? No, I don't.",
+            "Leo doesn't have to empty the bin.",
+            "You mustn't run.",
+            "You don't have to run.",
+            "I have to tidy my room.",
+            "The rubbish is in the bin."
+          ]
+        },
+        {
+          "id": "d115-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกงานบ้านหนึ่งอย่างที่คุณต้องทำ พูดว่า I have to ..."
+          },
+          "prompt": "What housework do you have to do?",
+          "sampleAnswer": "I have to tidy my room.",
+          "keywords": [
+            "have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Saturday at home",
+        "th": "อ่าน: วันเสาร์ที่บ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d115-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Saturday the family does the housework. Rose has to do the laundry and iron the clothes. Dan has to sweep the floor. Leo has to tidy his room. He doesn't have to empty the bin. Dan says: \"You mustn't put the rubbish on the floor.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who has to sweep the floor?",
+                "th": "ใครต้องกวาดพื้น"
+              },
+              "choices": [
+                "Dan",
+                "Rose",
+                "Leo"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What doesn't Leo have to do?",
+                "th": "ลีโอไม่ต้องทำอะไร"
+              },
+              "choices": [
+                "Empty the bin",
+                "Tidy his room",
+                "Iron the clothes"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What mustn't Leo do?",
+                "th": "ลีโอห้ามทำอะไร"
+              },
+              "choices": [
+                "Put the rubbish on the floor",
+                "Sweep the floor",
+                "Tidy his room"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: have to",
+        "th": "เขียน: have to"
+      },
+      "exercises": [
+        {
+          "id": "d115-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "has",
+            "My",
+            "mother",
+            "to",
+            "iron",
+            "the",
+            "clothes"
+          ],
+          "answer": "My mother has to iron the clothes",
+          "statementOnly": true
+        },
+        {
+          "id": "d115-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ต้อง; ไม่ต้อง)"
+          },
+          "text": "She ___ to iron. He ___ have to sweep.",
+          "answer": [
+            "has",
+            "doesn't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d115-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันต้องเก็บห้อง",
+          "accept": [
+            "I have to tidy my room",
+            "I must tidy my room",
+            "I have to tidy the room",
+            "I must tidy the room"
+          ]
+        },
+        {
+          "id": "d115-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณไม่ต้องกวาดพื้น",
+          "accept": [
+            "You don't have to sweep the floor",
+            "You do not have to sweep the floor",
+            "You don't need to sweep the floor"
+          ]
+        },
+        {
+          "id": "d115-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ห้ามวิ่ง",
+          "accept": [
+            "You mustn't run",
+            "You must not run",
+            "You can't run",
+            "Don't run",
+            "Do not run",
+            "No running"
+          ]
+        }
+      ]
+    }
+  ]
+}

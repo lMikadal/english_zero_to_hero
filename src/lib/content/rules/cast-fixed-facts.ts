@@ -52,20 +52,31 @@ export function wrongDreamClaims(text: string): { who: string; job: string; got:
  * A sentence with exactly one cast name, no negation and no question that has that person do or eat it warns. Patterns read: <Name> ... cook / cooks / cooked / cooking;
  * <Name> ... eats / ate / likes / orders / wants / has ... vegetable(s) / salad (Leo) or meat / chicken / pork / beef (Nan).
  */
-const EAT = String.raw`(?:eats?|ate|likes?|liked|orders?|ordered|wants?|wanted|has|had)`;
+const EAT = String.raw`(?:eats?|ate|likes?|liked|orders?|ordered|wants?|wanted|has|had)\b(?!\s+to\b)`;
+// "cook" as a verb: -s/-ed/-ing always; bare "cook" only after a name, "to" or a modal ("the cook", "a good cook" are nouns)
+const COOK = String.raw`(?:[^.?!]*?\b(?:cooks|cooked|cooking|(?:will|can|could|must|should|would|may|to)\s+cook)\b|\s+cook\b)`;
 export const FIXED_NEVER: readonly { who: string; what: string; pattern: RegExp }[] = [
-  { who: "Dan", what: "cooking", pattern: /\bDan\b[^.?!]*\b(?:cooks?|cooked|cooking)\b/ },
-  { who: "Leo", what: "vegetables", pattern: new RegExp(String.raw`\bLeo\b[^.?!]*\b${EAT}\b[^.?!]*\b(?:vegetables?|salad)\b`) },
-  { who: "Nan", what: "meat", pattern: new RegExp(String.raw`\bNan\b[^.?!]*\b${EAT}\b[^.?!]*\b(?:meat|chicken|pork|beef)\b`) },
+  { who: "Dan", what: "cooking", pattern: new RegExp(String.raw`\bDan\b(?!'s)${COOK}`) },
+  { who: "Leo", what: "vegetables", pattern: new RegExp(String.raw`\bLeo\b(?!'s)[^.?!]*\b${EAT}[^.?!]*\b(?:vegetables?|salad)\b`) },
+  { who: "Nan", what: "meat", pattern: new RegExp(String.raw`\bNan\b(?!'s)[^.?!]*\b${EAT}[^.?!]*\b(?:meat|chicken|pork|beef)\b`) },
 ];
 export function wrongNeverClaims(text: string): { who: string; what: string; sentence: string }[] {
   const out: { who: string; what: string; sentence: string }[] = [];
-  for (const raw of text.replace(/[’‘ʼ´`]/g, "'").split(/(?<=[.!?])\s+|\n+/)) {
-    const sentence = raw.trim();
-    if (!sentence || /\?\s*$/.test(sentence) || /\bnot\b|n't\b|\bnever\b/i.test(sentence)) continue;
-    const names = new Set([...sentence.matchAll(NAME_RE)].map((m) => m[1]));
-    if (names.size !== 1) continue;
-    for (const f of FIXED_NEVER) if (names.has(f.who) && f.pattern.test(sentence)) out.push({ who: f.who, what: f.what, sentence });
+  const clean = text.replace(/[’‘ʼ´`]/g, "'");
+  // split at speaker labels ("Dan: ...") and sentence ends; the label's speaker is the "I" of the sentences that follow
+  for (const segment of clean.split(/\n+|(?<=^|[.!?"”]\s+)(?=[A-Z][a-z]+:\s)/)) {
+    const label = /^\s*([A-Z][a-z]+):\s*/.exec(segment);
+    const speaker = label && (PROPER_NAMES as readonly string[]).includes(label[1]) ? label[1] : undefined;
+    const body = label ? segment.slice(label[0].length) : segment;
+    for (const raw of body.split(/(?<=[.!?])\s+/)) {
+      let sentence = raw.trim();
+      if (!sentence || /\?\s*$/.test(sentence) || /\bnot\b|n't\b|\bnever\b/i.test(sentence)) continue;
+      const hasName = [...sentence.matchAll(NAME_RE)].some((m) => !sentence.startsWith("'s", m.index! + m[0].length));
+      if (!hasName && speaker && /\bI\b/.test(sentence)) sentence = sentence.replace(/\bI\b/, speaker);
+      const names = new Set([...sentence.matchAll(NAME_RE)].filter((m) => !sentence.startsWith("'s", m.index! + m[0].length)).map((m) => m[1]));
+      if (names.size !== 1) continue;
+      for (const f of FIXED_NEVER) if (names.has(f.who) && f.pattern.test(sentence)) out.push({ who: f.who, what: f.what, sentence: raw.trim() });
+    }
   }
   return out;
 }
@@ -75,7 +86,7 @@ export const FIXED_AGES: readonly { who: string; age: number }[] = [
   { who: "Ray", age: 70 }, { who: "Mali", age: 60 }, { who: "Nan", age: 40 }, { who: "Rose", age: 30 }, { who: "Dan", age: 32 }, { who: "Leo", age: 9 },
 ];
 const NUM_WORDS = String.raw`(?:\d{1,3}|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)`;
-const AGE_CLAIM = new RegExp(String.raw`\b(Ray|Mali|Nan|Rose|Dan|Leo)(?:\s+and\s+(Ray|Mali|Nan|Rose|Dan|Leo))?\s+(?:is|are|'s)\s+(${NUM_WORDS})(?:\s+years?\s+old)?\b`, "gi");
+const AGE_CLAIM = new RegExp(String.raw`\b(Ray|Mali|Nan|Rose|Dan|Leo)(?:\s+and\s+(Ray|Mali|Nan|Rose|Dan|Leo))?(?:\s+(?:is|are)\s+|'s\s+)(${NUM_WORDS})(?=\s*(?:years?\s+old\b|[.,!?;:]|and\b|$))`, "gi");
 export function wrongAgeClaims(text: string): { who: string; said: number; age: number; sentence: string }[] {
   const out: { who: string; said: number; age: number; sentence: string }[] = [];
   for (const raw of text.replace(/[’‘ʼ´`]/g, "'").split(/(?<=[.!?])\s+|\n+|,\s+(?=and\b)/)) {
@@ -87,6 +98,54 @@ export function wrongAgeClaims(text: string): { who: string; said: number; age: 
         if (fact && fact.age !== said) out.push({ who: fact.who, said, age: fact.age, sentence: raw.trim() });
       }
     }
+  }
+  return out;
+}
+
+/**
+ * How the cast gets to school / work (checked against the lessons, week 17 review): Leo walks to school (days 45, 48), Rose goes to school
+ * by bus (days 45, 81, checkpoint 60), Nan goes to school by train (days 45, 48), Dan drives to work (day 45) and to the hospital (day 81).
+ * Day 81 has ONE past exception ("Last Friday the traffic was terrible ... Leo rode his bike to school"), so only the present tense is read.
+ * A sentence with exactly one cast name, no negation, no question and no past form that names another mode to the destination warns.
+ */
+export const FIXED_ROUTES: readonly { who: string; to: string; mode: string }[] = [
+  { who: "Leo", to: "school", mode: "walk" }, { who: "Rose", to: "school", mode: "bus" }, { who: "Nan", to: "school", mode: "train" },
+  { who: "Dan", to: "work", mode: "car" }, { who: "Dan", to: "the hospital", mode: "car" },
+];
+const MODES: readonly (readonly [mode: string, pattern: RegExp])[] = [
+  ["walk", /\bwalks?\b|\bon foot\b/i], ["bus", /\bbus\b/i], ["train", /\btrain\b/i], ["car", /\bdrives?\b|\bcar\b/i], ["bike", /\brides?\b|\bbike\b|\bbicycle\b/i], ["taxi", /\btaxi\b/i],
+];
+export function wrongRouteClaims(text: string): { who: string; to: string; said: string; mode: string; sentence: string }[] {
+  const out: { who: string; to: string; said: string; mode: string; sentence: string }[] = [];
+  for (const raw of text.replace(/[’‘ʼ´`]/g, "'").split(/(?<=[.!?])\s+|\n+/)) {
+    const sentence = raw.trim();
+    if (!sentence || /\?\s*$/.test(sentence) || /\bnot\b|n't\b|\bnever\b/i.test(sentence) || /\b(?:rode|drove|took|walked|went|was|were|yesterday|last)\b/i.test(sentence)) continue;
+    const names = new Set([...sentence.matchAll(NAME_RE)].filter((m) => !sentence.startsWith("'s", m.index! + m[0].length)).map((m) => m[1]));
+    if (names.size !== 1) continue;
+    const [who] = [...names];
+    const to = /\bto (school|work|the hospital)\b/i.exec(sentence)?.[1]?.toLowerCase();
+    if (!to) continue;
+    const fact = FIXED_ROUTES.find((r) => r.who === who && r.to === to);
+    if (!fact) continue;
+    const said = MODES.filter(([, p]) => p.test(sentence)).map(([m]) => m);
+    if (said.length > 0 && !said.includes(fact.mode)) out.push({ who, to, said: said[0], mode: fact.mode, sentence });
+  }
+  return out;
+}
+
+/**
+ * Leo's cousin is a man and an adult (days 89, 96 "he", "His rent is high"; days 103, 105 he wants to be a nurse and will visit the hospital and meet Dan):
+ * "she / her" next to the cousin, or a school / class scene for him, warns. Read: a sentence with "cousin" (or the sentence after it that starts with She / Her).
+ */
+export function wrongCousinClaims(text: string): { sentence: string; why: string }[] {
+  const out: { sentence: string; why: string }[] = [];
+  let prevCousin = false;
+  for (const raw of text.replace(/[’‘ʼ´`]/g, "'").split(/(?<=[.!?])\s+|\n+/)) {
+    const sentence = raw.trim();
+    const has = /\bcousin\b/i.test(sentence);
+    if ((has || prevCousin) && /\b(?:she|her|hers|herself|she's)\b/i.test(sentence) && (has || /^\s*(?:she|her)\b/i.test(sentence))) out.push({ sentence, why: "the cousin is a man: he / his" });
+    else if (has && /\b(?:school|class|homework)\b/i.test(sentence)) out.push({ sentence, why: "the cousin is an adult (apartment, nurse, the hospital), not a pupil" });
+    prevCousin = has;
   }
   return out;
 }
@@ -123,15 +182,20 @@ export function checkCastFixedFacts(ctx: RuleContext): Problem[] {
     problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.who} never ${c.what === "cooking" ? "cooks" : c.what === "meat" ? "eats meat" : "eats vegetables"} (days 38-44, 42, checkpoint 60). Use another person or a negative.` });
   const reportAge = (file: string, id: string, where: string, c: { who: string; said: number; age: number; sentence: string }) =>
     problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.who} is ${c.age} in the lessons (not ${c.said}).` });
+  const reportRoute = (file: string, id: string, where: string, c: { who: string; to: string; said: string; mode: string; sentence: string }) =>
+    problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.who} goes to ${c.to} by ${c.mode === "walk" ? "foot (walks)" : c.mode === "car" ? "car (drives)" : c.mode} in the lessons (days 45, 48, 81), not by ${c.said}.` });
+  const reportCousin = (file: string, id: string, where: string, c: { sentence: string; why: string }) =>
+    problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id, severity: "warning", message: `${where} "${c.sentence}": ${c.why} (days 89, 96, 103, 105).` });
   for (const [id] of ctx.taughtIn) {
     const entry = ctx.bank.get(id);
-    entry?.item.examples.forEach((ex, i) => { for (const c of wrongDrinkClaims(ex.en)) report(entry.file, id, `examples[${i}]`, c); for (const c of wrongHomeClaims(ex.en)) reportHome(entry.file, id, `examples[${i}]`, c); for (const c of wrongDreamClaims(ex.en)) reportDream(entry.file, id, `examples[${i}]`, c); for (const c of wrongNeverClaims(ex.en)) reportNever(entry.file, id, `examples[${i}]`, c); for (const c of wrongAgeClaims(ex.en)) reportAge(entry.file, id, `examples[${i}]`, c); });
+    entry?.item.examples.forEach((ex, i) => { for (const c of wrongDrinkClaims(ex.en)) report(entry.file, id, `examples[${i}]`, c); for (const c of wrongHomeClaims(ex.en)) reportHome(entry.file, id, `examples[${i}]`, c); for (const c of wrongDreamClaims(ex.en)) reportDream(entry.file, id, `examples[${i}]`, c); for (const c of wrongNeverClaims(ex.en)) reportNever(entry.file, id, `examples[${i}]`, c); for (const c of wrongAgeClaims(ex.en)) reportAge(entry.file, id, `examples[${i}]`, c); for (const c of wrongRouteClaims(ex.en)) reportRoute(entry.file, id, `examples[${i}]`, c); for (const c of wrongCousinClaims(ex.en)) reportCousin(entry.file, id, `examples[${i}]`, c); });
   }
   for (const { file, sections } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) {
         if (ex.type === "grammar_note") continue;
-        for (const f of checkedEnglish(ex)) { for (const c of wrongDrinkClaims(f.text)) report(file, ex.id, f.field, c); for (const c of wrongHomeClaims(f.text)) reportHome(file, ex.id, f.field, c); for (const c of wrongDreamClaims(f.text)) reportDream(file, ex.id, f.field, c); for (const c of wrongNeverClaims(f.text)) reportNever(file, ex.id, f.field, c); for (const c of wrongAgeClaims(f.text)) reportAge(file, ex.id, f.field, c); }
+        for (const f of checkedEnglish(ex)) { for (const c of wrongDrinkClaims(f.text)) report(file, ex.id, f.field, c); for (const c of wrongHomeClaims(f.text)) reportHome(file, ex.id, f.field, c); for (const c of wrongDreamClaims(f.text)) reportDream(file, ex.id, f.field, c); for (const c of wrongNeverClaims(f.text)) reportNever(file, ex.id, f.field, c); for (const c of wrongAgeClaims(f.text)) reportAge(file, ex.id, f.field, c); for (const c of wrongRouteClaims(f.text)) reportRoute(file, ex.id, f.field, c); for (const c of wrongCousinClaims(f.text)) reportCousin(file, ex.id, f.field, c); }
+        if (ex.type === "listen_choose" && /\bcousin\b/i.test(ex.question.en)) ex.choices.forEach((ch, i) => { for (const c of wrongCousinClaims(`cousin ${ch}`)) reportCousin(file, ex.id, `choices[${i}]`, { ...c, sentence: ch }); });
       }
     }
   }

@@ -14,6 +14,11 @@ export function checkVocabSpelling(ctx: RuleContext): Problem[] {
   for (const [id, { item, file }] of ctx.bank) {
     const word = item.word.toLowerCase();
     const other = /\s/.test(word) ? undefined : otherSpelling(word);
+    if (other === undefined && (item.forms?.usSpelling !== undefined || item.forms?.ukSpelling !== undefined)) {
+      const key = item.forms?.usSpelling !== undefined ? "usSpelling" : "ukSpelling";
+      problems.push({ rule: VOCAB_SPELLING_RULE, file, id, message: `"${item.word}" has forms.${key} "${item.forms?.[key]}", but the pair is not in the UK/US spelling table (src/lib/answers/spelling.ts). If it is a different word (rubbish / trash, lift / elevator), it is not a spelling: remove it from forms (grading would not fold it either).` });
+      continue;
+    }
     if (other === undefined || isSenseDependent(word)) continue; // the US spelling is also a UK word of another sense: no demand either way
     const key = isUkSpelling(word) ? "usSpelling" : "ukSpelling";
     const wrongKey = key === "usSpelling" ? "ukSpelling" : "usSpelling";

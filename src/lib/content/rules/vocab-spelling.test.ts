@@ -56,3 +56,15 @@ describe("the spelling keys are word forms (taught-words sees them), unlike grad
     expect(surfaceForms(vocabItem({ id: "v-grey", word: "grey", pos: "adjective", forms: { usSpelling: "gray", gradable: "no" } }))).toEqual(new Set(["grey", "gray"].concat([])));
   });
 });
+
+describe("vocab-spelling: a usSpelling / ukSpelling must be a pair of the table (rubbish / trash are two words)", () => {
+  it("flags a US or UK form on a headword that is not in the table", () => {
+    const out = run(vocabItem({ id: "v-rubbish", word: "rubbish", forms: { usSpelling: "trash" } }));
+    expect(out).toHaveLength(1);
+    expect(out[0].message).toContain("different word");
+  });
+  it("does not flag a headword with no spelling form, or a real pair", () => {
+    expect(run(vocabItem({ id: "v-rubbish", word: "rubbish" }))).toEqual([]);
+    expect(run(vocabItem({ id: "v-colour", word: "colour", forms: { usSpelling: "color" } }))).toEqual([]);
+  });
+});
