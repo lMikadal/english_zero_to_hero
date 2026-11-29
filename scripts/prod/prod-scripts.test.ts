@@ -575,9 +575,162 @@ describe("verify.sh (is this backup restorable?)", () => {
     expect(calls(log).some((x) => /DROP DATABASE .*ezh_verify_/.test(x))).toBe(true);
   });
 
-  it("refuses a missing file", () => {
+  it("refuses a missing file and names the path it looked for", () => {
+    const { cmd, log } = fakeCompose();
+    const missing = path.join(tmp, "nope.dump");
+    const r = run("verify.sh", [missing], base(cmd));
+    expect(r.code).not.toBe(0);
+    expect(r.err).toContain(missing);
+    expect(calls(log)).toEqual([]);
+  });
+
+  // 2026-11-29: the owner typed `make prod-backup-verify` and got "ERROR:  does not exist or is empty" (an empty name).
+  describe("with no file: the newest backup that counts (the rule of the automatic backup)", () => {
+    const dir = () => path.join(tmp, "backups");
+    const BIG = "x".repeat(2048);
+    const put = (f: string, body = BIG) => {
+      fs.mkdirSync(dir(), { recursive: true });
+      fs.writeFileSync(path.join(dir(), f), body);
+    };
+    const go = (cmd: string, extra: Record<string, string> = {}) => run("verify.sh", [], base(cmd, { BACKUP_DIR: dir(), ...extra }));
+
+    it("verifies the newest real .dump of this database, says which one first, and ends with the usual OK line", () => {
+      const { cmd, log } = fakeCompose();
+      put(name("20260101-000000"));
+      put(name("20260102-000000", "pre-update"));
+      put(name("20260103-000000", "auto"));
+      const r = go(cmd);
+      expect(r.code, r.err).toBe(0);
+      const chosen = path.join(dir(), name("20260103-000000", "auto"));
+      const lines = r.out.trim().split("\n");
+      expect(lines[0]).toContain(chosen);
+      expect(lines[0]).toMatch(/newest backup/);
+      expect(lines[0]).toMatch(/ล่าสุด/);
+      expect(lines.at(-1)).toBe(`backup OK (restorable): ${chosen}`);
+      expect(calls(log).some((x) => /CREATE DATABASE ezh_verify_/.test(x))).toBe(true);
+    });
+
+    it("never picks a leftover, a set-aside file, a tiny file, a file dated in the future or another database's backup", () => {
+      const { cmd } = fakeCompose();
+      put(name("20260101-000000"));
+      put(`${name("20260105-000000", "auto")}.unverified`);
+      put(`${name("20260106-000000")}.partial`);
+      put(`${name("20260107-000000", "auto")}.verify-failed`);
+      put(name("20260108-000000"), "tiny");
+      put(name("20990101-000000"));
+      put("ezh-english_zero_to_hero_stage-20260109-000000.dump");
+      const r = go(cmd);
+      expect(r.code, r.err).toBe(0);
+      expect(r.out.trim().split("\n").at(-1)).toBe(`backup OK (restorable): ${path.join(dir(), name("20260101-000000"))}`);
+    });
+
+    it("no backup at all: says so in Thai and English, points to make prod-backup, touches nothing", () => {
+      const { cmd, log } = fakeCompose();
+      for (const prepare of [() => {}, () => put(`${name("20260105-000000", "auto")}.unverified`)]) {
+        prepare();
+        const r = go(cmd);
+        expect(r.code).not.toBe(0);
+        expect(r.err).toContain(dir());
+        expect(r.err).toMatch(/no backup/i);
+        expect(r.err).toContain("make prod-backup");
+        expect(r.err).toMatch(/ยังไม่มี backup/);
+        expect(r.err).not.toMatch(/ERROR:\s{2}/); // never an empty name again
+      }
+      expect(calls(log)).toEqual([]);
+    });
+
+    it("with a file given nothing changes: that file is verified, whatever is newest in the folder", () => {
+      const { cmd } = fakeCompose();
+      put(name("20260101-000000"));
+      put(name("20260103-000000"));
+      const given = path.join(dir(), name("20260101-000000"));
+      const r = run("verify.sh", [given], base(cmd, { BACKUP_DIR: dir() }));
+      expect(r.code).toBe(0);
+      expect(r.out).not.toMatch(/newest backup/);
+      expect(r.out.trim().split("\n").at(-1)).toBe(`backup OK (restorable): ${given}`);
+    });
+
+    it("the Makefile passes the backup folder, and restore still demands FILE and CONFIRM (a restore is never defaulted)", () => {
+      const mk = fs.readFileSync(path.join(repoRoot, "Makefile"), "utf8");
+      expect(mk).toMatch(/prod-backup-verify:[^\n]*\n\t@\$\(PROD_SCRIPT_ENV\) sh scripts\/prod\/verify\.sh '\$\(FILE\)'/);
+      expect(mk).toMatch(/PROD_SCRIPT_ENV = [^\n]*BACKUP_DIR=\$\(PROD_BACKUPS\)/);
+      const { cmd, log } = fakeCompose();
+      put(name("20260101-000000"));
+      const env = { COMPOSE_CMD: cmd, DB_NAME: DB, DB_USER: "ezh", BACKUP_DIR: dir() };
+      const none = run("restore.sh", ["", ""], env);
+      expect(none.code).not.toBe(0);
+      expect(none.err).toMatch(/say which file/);
+      const noConfirm = run("restore.sh", [path.join(dir(), name("20260101-000000")), ""], env);
+      expect(noConfirm.code).not.toBe(0);
+      expect(noConfirm.err).toContain(`CONFIRM=${DB}`);
+      const missing = run("restore.sh", [path.join(dir(), "nope.dump"), DB], env);
+      expect(missing.code).not.toBe(0);
+      expect(missing.err).toContain(path.join(dir(), "nope.dump"));
+      expect(calls(log)).toEqual([]);
+    });
+  });
+});
+
+// The pre-update backup is the safety net of an update, and for an owner who updates often it is the newest backup there is
+// (the automatic, verified one is skipped for 22 hours after it): so it is proven restorable before the update goes on.
+describe("pre-update.sh verifies the backup it takes", () => {
+  const dir = () => path.join(tmp, "backups");
+  const env = (cmd: string, extra: Record<string, string> = {}) => ({ COMPOSE_CMD: cmd, BACKUP_DIR: dir(), DB_NAME: DB, DB_USER: "ezh", MODE: "always", ...extra });
+  const files = () => (fs.existsSync(dir()) ? fs.readdirSync(dir()).sort() : []);
+
+  it("restores it into a scratch database after the dump and says it is verified", () => {
+    const { cmd, log } = fakeCompose();
+    const r = run("pre-update.sh", [], env(cmd));
+    expect(r.code, r.err).toBe(0);
+    const c = calls(log);
+    const dumpAt = c.findIndex((x) => x.includes("pg_dump"));
+    const verifyAt = c.findIndex((x) => /CREATE DATABASE ezh_verify_/.test(x));
+    expect(dumpAt).toBeGreaterThan(-1);
+    expect(verifyAt).toBeGreaterThan(dumpAt);
+    expect(c.some((x) => /DROP DATABASE .*ezh_verify_/.test(x))).toBe(true);
+    expect(files()).toHaveLength(1);
+    expect(files()[0]).toMatch(/-pre-update\.dump$/);
+    expect(r.out).toMatch(/pre-update backup verified/);
+    expect(r.out).toContain(path.join(dir(), files()[0]));
+  });
+
+  it("a backup that cannot be restored STOPS the update: non-zero exit, the file is set aside, the message says nothing was changed", () => {
     const { cmd } = fakeCompose();
-    expect(run("verify.sh", [path.join(tmp, "nope.dump")], base(cmd)).code).not.toBe(0);
+    const r = run("pre-update.sh", [], env(cmd, { FAKE_FAIL: "--exit-on-error" }));
+    expect(r.code).not.toBe(0);
+    expect(files()).toHaveLength(1);
+    expect(files()[0]).toMatch(/-pre-update\.dump\.verify-failed$/);
+    expect(r.err).toMatch(/could not be restored/);
+    expect(r.err).toMatch(/update (was|is) stopped/i);
+    expect(r.err).toMatch(/หยุดการอัปเดต/);
+  });
+
+  it("older pre-update backups are pruned only after the new one is verified", () => {
+    const { cmd } = fakeCompose();
+    fs.mkdirSync(dir(), { recursive: true });
+    for (let d = 1; d <= 5; d++) fs.writeFileSync(path.join(dir(), name(`2026010${d}-000000`, "pre-update")), "PGDMP-old");
+    expect(run("pre-update.sh", [], env(cmd, { FAKE_FAIL: "--exit-on-error" })).code).not.toBe(0);
+    expect(files().filter((f) => f.endsWith("-pre-update.dump"))).toHaveLength(5); // nothing lost when the new one is bad
+    expect(run("pre-update.sh", [], env(cmd)).code).toBe(0);
+    const kept = files().filter((f) => f.endsWith("-pre-update.dump"));
+    expect(kept).toHaveLength(5);
+    expect(kept).not.toContain(name("20260101-000000", "pre-update"));
+  });
+
+  it("VERIFY_PRE_UPDATE=0 turns the verification off (the way out if the scratch restore itself is the problem)", () => {
+    const { cmd, log } = fakeCompose();
+    const r = run("pre-update.sh", [], env(cmd, { VERIFY_PRE_UPDATE: "0" }));
+    expect(r.code).toBe(0);
+    expect(calls(log).some((x) => /ezh_verify_/.test(x))).toBe(false);
+    expect(r.out).not.toMatch(/verified/);
+    expect(files()[0]).toMatch(/-pre-update\.dump$/);
+  });
+
+  it("no backup, so no verification, when there is nothing to back up or no migration is pending", () => {
+    const { cmd, log } = fakeCompose();
+    expect(run("pre-update.sh", [], env(cmd, { FAKE_HAS_TABLE: "" })).code).toBe(0);
+    expect(run("pre-update.sh", [], env(cmd, { MODE: "if-pending", FAKE_JOURNAL_MAX: "2000", FAKE_DB_MAX: "2000" })).code).toBe(0);
+    expect(calls(log).some((x) => /ezh_verify_/.test(x))).toBe(false);
   });
 });
 
