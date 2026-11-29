@@ -11,7 +11,7 @@ const run = (ex: Exercise) => checkToInfinitive(buildContext(data([lessonFile(10
 
 describe("to-infinitive (error): the verb after going to / want to / need to / like to is the base form, and going to needs be", () => {
   it("flags a past, -s, -ing or second 'to' after the structure", () => {
-    for (const t of ["I am going to went home.", "She is going to goes home.", "She wants to goes home.", "I want to going home.", "He needs to visited Mali.", "We like to swimming.", "I am going to to swim.", "I want to to swim.", "They don't like to played."]) {
+    for (const t of ["I am going to went home.", "She is going to goes home.", "She wants to goes home.", "I want to going home.", "He needs to visited Mali.", "We like to swimming.", "I am going to to swim.", "I want to to swim.", "They don't like to played.", "We hope to going.", "She hates to waited."]) {
       const out = run(say(t));
       expect(out, t).toHaveLength(1);
       expect(out[0]).toMatchObject({ rule: "to-infinitive" });

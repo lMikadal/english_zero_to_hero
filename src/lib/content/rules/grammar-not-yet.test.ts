@@ -468,7 +468,7 @@ describe("going to + verb (days 99-100) and want / need / like to + verb (day 10
     }
   });
   it("want / need / like (and wants, needed ...) + to + a verb is gated at day 101; want / like + a noun is free", () => {
-    for (const t of ["I want to swim.", "She needs to swim.", "We like to play.", "He wanted to visit Mali.", "They don't want to go."]) {
+    for (const t of ["I hope to swim.", "We hate to play.", "She loves to swim.", "I want to swim.", "She needs to swim.", "We like to play.", "He wanted to visit Mali.", "They don't want to go."]) {
       expect(at(100, t), t).toHaveLength(1);
       expect(at(100, t)[0].message).toContain("day 101");
       expect(at(101, t), t).toEqual([]);
