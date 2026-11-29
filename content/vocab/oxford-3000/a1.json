@@ -9752,18 +9752,6 @@
     "collocations": ["a speed limit"]
   },
   {
-    "id": "v-queue",
-    "word": "queue",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/kjuː/", "uk": "/kjuː/" },
-    "th": "แถวคอย, คิว",
-    "topics": ["shopping"],
-    "examples": [{ "en": "There is a queue at the bank.", "th": "มีคิวที่ธนาคาร" }, { "en": "Please wait in the queue.", "th": "กรุณารอในคิว" }],
-    "collocations": ["wait in the queue"],
-    "forms": { "plural": "queues" }
-  },
-  {
     "id": "v-smoke",
     "word": "smoke",
     "pos": "verb",
@@ -9800,17 +9788,6 @@
     "forms": { "plural": "exits" }
   },
   {
-    "id": "v-fire",
-    "word": "fire",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈfaɪər/", "uk": "/ˈfaɪə/" },
-    "th": "ไฟ, ไฟไหม้",
-    "topics": ["places_city"],
-    "examples": [{ "en": "The fire is hot.", "th": "ไฟร้อน" }, { "en": "Fire! Call the police.", "th": "ไฟไหม้! โทรเรียกตำรวจ" }],
-    "collocations": ["a fire exit"]
-  },
-  {
     "id": "v-enter",
     "word": "enter",
     "pos": "verb",
@@ -9821,17 +9798,6 @@
     "examples": [{ "en": "Do not enter.", "th": "ห้ามเข้า" }, { "en": "Please enter the room.", "th": "เชิญเข้าห้อง" }],
     "collocations": ["do not enter"],
     "forms": { "past": "entered", "pastParticiple": "entered" }
-  },
-  {
-    "id": "v-noise",
-    "word": "noise",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/nɔɪz/", "uk": "/nɔɪz/" },
-    "th": "เสียงดัง",
-    "topics": ["places_city"],
-    "examples": [{ "en": "The car makes noise.", "th": "รถส่งเสียงดัง" }, { "en": "Please don't make noise.", "th": "กรุณาอย่าส่งเสียงดัง" }],
-    "collocations": ["make noise"]
   },
   {
     "id": "v-healthy",
@@ -9879,5 +9845,39 @@
     "examples": [{ "en": "I have a sore throat.", "th": "ฉันเจ็บคอ" }, { "en": "My leg is sore.", "th": "ขาของฉันปวด" }],
     "collocations": ["a sore leg"],
     "forms": { "comparative": "sorer", "superlative": "sorest" }
+  },
+  {
+    "id": "v-queue",
+    "word": "queue",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/kjuː/", "uk": "/kjuː/" },
+    "th": "แถวคอย, คิว",
+    "topics": ["shopping"],
+    "examples": [{ "en": "Leo is in the queue at the bank.", "th": "ลีโออยู่ในคิวที่ธนาคาร" }, { "en": "Please wait in the queue.", "th": "กรุณารอในคิว" }],
+    "collocations": ["wait in the queue"],
+    "forms": { "plural": "queues" }
+  },
+  {
+    "id": "v-fire",
+    "word": "fire",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈfaɪər/", "uk": "/ˈfaɪə/" },
+    "th": "ไฟไหม้, เพลิง",
+    "topics": ["places_city"],
+    "examples": [{ "en": "The fire is hot.", "th": "ไฟร้อน" }, { "en": "Fire! Call the police.", "th": "ไฟไหม้! โทรเรียกตำรวจ" }],
+    "collocations": ["a fire exit"]
+  },
+  {
+    "id": "v-noise",
+    "word": "noise",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/nɔɪz/", "uk": "/nɔɪz/" },
+    "th": "เสียงรบกวน, เสียงอึกทึก",
+    "topics": ["places_city"],
+    "examples": [{ "en": "The car makes noise.", "th": "รถส่งเสียงดัง" }, { "en": "Please don't make noise.", "th": "กรุณาอย่าส่งเสียงดัง" }],
+    "collocations": ["make noise"]
   }
 ]

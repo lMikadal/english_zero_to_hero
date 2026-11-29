@@ -1,0 +1,358 @@
+{
+  "day": 117,
+  "phase": 2,
+  "week": 17,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Rules at school, in the library and on the road",
+    "th": "กฎที่โรงเรียน ห้องสมุด และบนถนน"
+  },
+  "objectives": [
+    {
+      "en": "Talk about rules and signs: uniform, crossing, limit, queue, smoke, litter, exit, fire, enter, noise",
+      "th": "พูดเรื่องกฎและป้ายได้: uniform, crossing, limit, queue, smoke, litter, exit, fire, enter, noise"
+    },
+    {
+      "en": "Say rules with must, mustn't and have to, and tell mustn't from don't have to",
+      "th": "บอกกฎด้วย must, mustn't และ have to และแยก mustn't จาก don't have to ได้"
+    },
+    {
+      "en": "Stress the first syllable of limit, litter, exit and enter",
+      "th": "เน้นพยางค์แรกของ limit, litter, exit และ enter ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-uniform",
+    "v-crossing",
+    "v-limit",
+    "v-queue",
+    "v-smoke",
+    "v-litter",
+    "v-exit",
+    "v-fire",
+    "v-enter",
+    "v-noise"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in two-syllable words",
+        "th": "การเน้นเสียงคำสองพยางค์"
+      },
+      "exercises": [
+        {
+          "id": "d117-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "คำนามและกริยาสองพยางค์จำนวนมากเน้นพยางค์แรก: LIMit, LITter, EXit, ENter พยางค์แรกดังและยาวกว่า พยางค์หลังเบาและสั้น (ออกเสียงเป็น /ər/ หรือ /ɪt/) อย่าเน้นพยางค์หลังแบบ 'ลิ-มิต'",
+          "examples": [
+            "limit",
+            "litter",
+            "exit",
+            "enter"
+          ]
+        },
+        {
+          "id": "d117-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม limit เน้นพยางค์แรก (LIMit)"
+          },
+          "text": "The speed limit is fifty.",
+          "ipa": "/ðə spiːd ˈlɪmɪt ɪz ˈfɪfti/"
+        },
+        {
+          "id": "d117-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม litter เน้นพยางค์แรก (LITter)"
+          },
+          "text": "You mustn't litter or smoke.",
+          "ipa": "/ju ˈmʌsnt ˈlɪtər ɔːr smoʊk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: rules and signs",
+        "th": "ฟัง: กฎและป้าย"
+      },
+      "exercises": [
+        {
+          "id": "d117-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่านักเรียนต้องใส่อะไร"
+          },
+          "audioText": "Leo's school has rules. Students must wear a uniform. They mustn't use a phone in class. They have to be quiet in the library. They mustn't make noise.",
+          "question": {
+            "en": "What must students wear?",
+            "th": "นักเรียนต้องใส่อะไร"
+          },
+          "choices": [
+            "A uniform",
+            "A coat",
+            "A hat"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d117-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-uniform"
+            },
+            {
+              "vocabId": "v-crossing"
+            },
+            {
+              "vocabId": "v-limit"
+            },
+            {
+              "vocabId": "v-queue"
+            },
+            {
+              "vocabId": "v-smoke"
+            }
+          ]
+        },
+        {
+          "id": "d117-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าป้ายบอกว่าอะไร"
+          },
+          "audioText": "Leo: Look at the sign! It says: Do not enter. Rose: Then we mustn't enter. The exit is on the left. Come, Leo.",
+          "question": {
+            "en": "What does the sign say?",
+            "th": "ป้ายบอกว่าอะไร"
+          },
+          "choices": [
+            "Do not enter",
+            "Exit",
+            "Fire"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d117-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-litter"
+            },
+            {
+              "vocabId": "v-exit"
+            },
+            {
+              "vocabId": "v-fire"
+            },
+            {
+              "vocabId": "v-enter"
+            },
+            {
+              "vocabId": "v-noise"
+            }
+          ]
+        },
+        {
+          "id": "d117-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The fire exit is open. You mustn't litter."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: rules",
+        "th": "พูด: กฎ"
+      },
+      "exercises": [
+        {
+          "id": "d117-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Students must wear a uniform.",
+            "You mustn't make noise.",
+            "You have to queue.",
+            "The speed limit is fifty.",
+            "You must stop at the crossing.",
+            "You mustn't smoke.",
+            "You mustn't litter.",
+            "The fire exit is open.",
+            "Do not enter."
+          ]
+        },
+        {
+          "id": "d117-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกกฎของห้องสมุดหนึ่งข้อ พูดว่า You must ... หรือ You mustn't ..."
+          },
+          "prompt": "Say a rule in the library.",
+          "sampleAnswer": "You must be quiet in the library.",
+          "keywords": [
+            "must"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: library and road rules",
+        "th": "อ่าน: กฎห้องสมุดและกฎถนน"
+      },
+      "exercises": [
+        {
+          "id": "d117-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "The library has rules. You must be quiet. You mustn't make noise. You mustn't smoke. You have to queue at the desk. On the road, the speed limit is fifty. You must stop at the crossing. The fire exit is on the left.",
+          "questions": [
+            {
+              "question": {
+                "en": "What must you be in the library?",
+                "th": "ในห้องสมุดคุณต้องเป็นอย่างไร"
+              },
+              "choices": [
+                "Quiet",
+                "Fast",
+                "Loud"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where do you have to queue?",
+                "th": "คุณต้องเข้าคิวที่ไหน"
+              },
+              "choices": [
+                "At the desk",
+                "At the exit",
+                "At the crossing"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is the speed limit?",
+                "th": "จำกัดความเร็วเท่าไร"
+              },
+              "choices": [
+                "Fifty",
+                "Forty",
+                "Sixty"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: rules",
+        "th": "เขียน: กฎ"
+      },
+      "exercises": [
+        {
+          "id": "d117-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "must",
+            "You",
+            "stop",
+            "at",
+            "the",
+            "crossing"
+          ],
+          "answer": "You must stop at the crossing",
+          "statementOnly": true
+        },
+        {
+          "id": "d117-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ห้าม; ไม่ต้อง)"
+          },
+          "text": "You ___ make noise. You ___ have to pay.",
+          "answer": [
+            "mustn't",
+            "don't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d117-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ห้ามสูบบุหรี่",
+          "accept": [
+            "You mustn't smoke",
+            "You must not smoke",
+            "You can't smoke",
+            "No smoking"
+          ]
+        },
+        {
+          "id": "d117-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "นักเรียนต้องใส่เครื่องแบบ",
+          "accept": [
+            "Students must wear a uniform",
+            "Students have to wear a uniform",
+            "The students must wear a uniform",
+            "The students have to wear a uniform"
+          ]
+        },
+        {
+          "id": "d117-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณไม่ต้องเข้าคิว",
+          "accept": [
+            "You don't have to queue",
+            "You do not have to queue",
+            "You don't need to queue"
+          ]
+        }
+      ]
+    }
+  ]
+}
