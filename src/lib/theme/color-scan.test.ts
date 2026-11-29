@@ -29,6 +29,9 @@ describe("colour guard self-test: raw colours are caught", () => {
     ['"from-white"', "from-white"],
     ['"via-emerald-300/50"', "via-emerald-300"],
     ['"to-[#abc]"', "to-[#abc]"],
+    ['const C = "from-red-500/20";', "from-red-500"],
+    ['const C = "fill-slate-700/[0.4]";', "fill-slate-700"],
+    ['const C = "to-white/50";', "to-white"],
   ])("flags %s", (line, hit) => {
     const found = scan(line);
     expect(found.length).toBeGreaterThan(0);
