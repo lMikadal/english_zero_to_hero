@@ -1,0 +1,85 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import type { CompleteLessonResponse } from "@/lib/attempts/contract";
+import { CompletionScreen, type Completion } from "./CompletionScreen";
+
+const WORDS = [{ id: "v-hello", word: "hello", th: "สวัสดี" }, { id: "v-name", word: "name", th: "ชื่อ" }];
+const response: CompleteLessonResponse = {
+  progress: { day: 1, status: "done", score: 0.8, completedAt: "2026-11-25T10:00:00.000Z" }, streak: { current: 3, longest: 5 }, currentDay: 2, pendingCheckpoint: null,
+  summary: { wordsLearned: 5, plan: { status: "on_track", daysBehind: -1, projectedFinish: "2027-11-24" } },
+};
+const show = (result: Completion | null, words = WORDS) => render(<CompletionScreen day={1} result={result} localScore={0.5} onRetry={() => {}} newWords={words} />);
+/** DOM order: is `a` before `b`? */
+const before = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+
+describe("CompletionScreen: the lesson summary", () => {
+  it("done: score and streak as before, then the summary (words learned, plan, new words), then the same buttons", () => {
+    show({ status: "done", response });
+    const score = screen.getByText("คะแนนบทเรียน 80%");
+    const heading = screen.getByRole("heading", { level: 2, name: "สรุปวันนี้" });
+    const nextLesson = screen.getByRole("link", { name: "ไปบทถัดไป" });
+    expect(screen.getByText("สตรีค 3 วัน (นานที่สุด 5 วัน)")).toBeInTheDocument();
+    expect(screen.getByText("5 คำ")).toBeInTheDocument();
+    expect(screen.getByText("ทันแผน")).toBeInTheDocument();
+    expect(screen.getByText("คำใหม่วันนี้ (2)")).toBeInTheDocument();
+    expect(before(score, heading)).toBe(true);
+    expect(before(heading, nextLesson)).toBe(true);
+    expect(nextLesson).toHaveAttribute("href", "/day/2");
+    expect(screen.getByRole("link", { name: "กลับหน้าแรก" })).toHaveAttribute("href", "/");
+  });
+
+  it("done with no summary = not the first completion of this day (the server sends the summary only then): no summary block, everything else as before", () => {
+    const { summary: _, ...again } = response;
+    void _;
+    show({ status: "done", response: again });
+    expect(screen.queryByRole("heading", { level: 2, name: "สรุปวันนี้" })).toBeNull();
+    expect(screen.queryByText(/คำใหม่วันนี้/)).toBeNull();
+    expect(screen.queryByText("คำที่เรียนแล้ว")).toBeNull();
+    expect(screen.getByText("คะแนนบทเรียน 80%")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "ไปบทถัดไป" })).toBeInTheDocument();
+  });
+
+  it("queued offline: 'จะบันทึกเมื่อออนไลน์' and the list of new words, no number and no plan", () => {
+    show({ status: "queued" });
+    expect(screen.getByText("จะบันทึกเมื่อออนไลน์")).toBeInTheDocument();
+    expect(screen.getByText("คำใหม่วันนี้ (2)")).toBeInTheDocument();
+    expect(screen.queryByText("คำที่เรียนแล้ว")).toBeNull();
+    expect(screen.queryByText("แผน 365 วัน")).toBeNull();
+  });
+
+  it("still saving (no answer yet): the list is already there", () => {
+    show(null);
+    expect(screen.getByText("กำลังบันทึก…")).toBeInTheDocument();
+    expect(screen.getByText("คำใหม่วันนี้ (2)")).toBeInTheDocument();
+  });
+
+  it("saving failed, retry offered: the list stays", () => {
+    show({ status: "error" });
+    expect(screen.getByRole("button", { name: "ลองอีกครั้ง" })).toBeInTheDocument();
+    expect(screen.getByText("คำใหม่วันนี้ (2)")).toBeInTheDocument();
+  });
+
+  it("the server refused the completion (locked day): no summary of a lesson that was not saved", () => {
+    show({ status: "rejected", code: 409 });
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { level: 2, name: "สรุปวันนี้" })).toBeNull();
+    expect(screen.queryByText(/คำใหม่วันนี้/)).toBeNull();
+  });
+
+  it("a review day (no new words), done: the numbers only", () => {
+    show({ status: "done", response }, []);
+    expect(screen.getByText("5 คำ")).toBeInTheDocument();
+    expect(screen.queryByText(/คำใหม่วันนี้/)).toBeNull();
+  });
+
+  it("a review day queued offline: no summary block at all", () => {
+    show({ status: "queued" }, []);
+    expect(screen.queryByRole("heading", { level: 2, name: "สรุปวันนี้" })).toBeNull();
+  });
+
+  it("day 30 done with a checkpoint pending: the checkpoint button is still the primary action after the summary", () => {
+    show({ status: "done", response: { ...response, pendingCheckpoint: 30 } });
+    expect(screen.getByRole("link", { name: "ไปทำแบบทดสอบ" })).toHaveAttribute("href", "/checkpoint/30");
+    expect(before(screen.getByRole("heading", { level: 2, name: "สรุปวันนี้" }), screen.getByRole("link", { name: "ไปทำแบบทดสอบ" }))).toBe(true);
+  });
+});

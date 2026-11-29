@@ -216,6 +216,33 @@ describe("LessonPlayer", () => {
     expect(screen.getByRole("link", { name: /บทถัดไป/ })).toHaveAttribute("href", "/day/2");
   });
 
+  it("the completion screen lists the lesson's own words (lesson.vocab, in lesson order) from the vocabulary it was given, and the server's summary", async () => {
+    const lesson = lessonOf(["d001-listen-01"]);
+    expect(lesson.vocab.length).toBeGreaterThan(2);
+    // the lookup also holds a word of another lesson (a vocab_match pair): it is not a new word of today
+    const vocab = { ...Object.fromEntries(lesson.vocab.map((id) => [id, { word: id.slice(2), th: `ไทย-${id.slice(2)}`, ipa: { us: "", uk: "" } }])), "v-zebra": { word: "zebra", th: "ม้าลาย", ipa: { us: "", uk: "" } } };
+    const done = { ...(DONE as { response: CompleteLessonResponse }).response, summary: { wordsLearned: 5, plan: { status: "on_track" as const, daysBehind: -1, projectedFinish: "2027-11-24" } } };
+    const { sink } = fakeSink({ status: "done", response: done });
+    renderWithAudio(<LessonPlayer lesson={lesson} vocab={vocab} sink={sink} />, fakeAudio());
+    await answerListen01(true);
+    await next();
+    await userEvent.click(await screen.findByText(`คำใหม่วันนี้ (${lesson.vocab.length})`));
+    const items = within(screen.getByRole("list", { name: "คำใหม่วันนี้" })).getAllByRole("listitem");
+    expect(items.map((li) => li.textContent)).toEqual(lesson.vocab.map((id) => `${id.slice(2)}ไทย-${id.slice(2)}`));
+    expect(screen.getByText("5 คำ")).toBeInTheDocument();
+    expect(screen.queryByText("zebra")).toBeNull();
+  });
+
+  it("a word the lookup does not have is left out of the list rather than shown broken", async () => {
+    const lesson = lessonOf(["d001-listen-01"]);
+    const [first] = lesson.vocab;
+    const { sink } = fakeSink();
+    renderWithAudio(<LessonPlayer lesson={lesson} vocab={{ [first]: { word: "one", th: "หนึ่ง", ipa: { us: "", uk: "" } } }} sink={sink} />, fakeAudio());
+    await answerListen01(true);
+    await next();
+    expect(await screen.findByText("คำใหม่วันนี้ (1)")).toBeInTheDocument();
+  });
+
   it("the next-lesson link uses the server's currentDay, not day + 1", async () => {
     const { sink } = fakeSink({ status: "done", response: { ...(DONE as { response: CompleteLessonResponse }).response, currentDay: 5 } });
     renderWithAudio(<LessonPlayer lesson={lessonOf(["d001-listen-01"])} vocab={{}} sink={sink} />, fakeAudio());

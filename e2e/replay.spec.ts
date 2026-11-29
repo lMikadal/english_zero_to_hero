@@ -77,6 +77,7 @@ test("replaying one skill (reading) and then the whole lesson leaves the origina
   await playToEnd(page, replayDone(page));
   await expect(replayDone(page)).toBeVisible(SLOW);
   await expect(done(page)).toHaveCount(0); // not the first-time completion screen
+  await expect(page.getByRole("heading", { level: 2, name: "สรุปวันนี้" })).toHaveCount(0); // nor its lesson summary
   await expect(page.getByText(originalLine, { exact: true })).toBeVisible(SLOW);
   await expect(page.getByText(/^สตรีค \d+ วัน/)).toBeVisible(); // a whole lesson with stored answers counts
   await expect(page.getByRole("link", { name: "ไปบทถัดไป" })).toHaveCount(0);

@@ -34,6 +34,16 @@ test("a learner plays day 1 to the end, day 2 opens, day 3 stays locked", async 
   await expect(done(page)).toBeVisible(SLOW);
   await expect(page.getByText(/สตรีค 1 วัน/)).toBeVisible(SLOW);
   await expect(page.getByRole("link", { name: "ไปบทถัดไป" })).toHaveAttribute("href", "/day/2");
+  // the short summary: day 1 teaches 5 words, a learner who started today is on plan; the list opens on request and the way
+  // on is on screen without scrolling while it is closed
+  await expect(page.getByRole("heading", { level: 2, name: "สรุปวันนี้" })).toBeVisible();
+  await expect(page.getByText("คำที่เรียนแล้ว").locator("..")).toContainText("5 คำ");
+  await expect(page.getByText("แผน 365 วัน").locator("..")).toContainText("ทันแผน");
+  await expect(page.getByRole("link", { name: "ไปบทถัดไป" })).toBeInViewport();
+  const newWords = page.getByRole("list", { name: "คำใหม่วันนี้" });
+  await expect(newWords).toBeHidden();
+  await page.getByText("คำใหม่วันนี้ (5)").click();
+  await expect(newWords.getByRole("listitem")).toHaveCount(5);
   await expectNoHorizontalScroll(page, "completion");
 
   // the next-lesson link opens day 2's first step (no state carried over from day 1)
@@ -46,6 +56,7 @@ test("a learner plays day 1 to the end, day 2 opens, day 3 stays locked", async 
   await page.goto("/");
   await expect(page.getByText("วันที่ 2 / 365")).toBeVisible(SLOW);
   await expect(page.getByText("สตรีคต่อเนื่อง").locator("..")).toContainText("1 วัน");
+  await expect(page.getByText("คำที่เรียนแล้ว").locator(".."), "the same number as the lesson summary").toContainText("5");
   await expectNoHorizontalScroll(page, "home after day 1");
 
   // day 3 is locked until day 2 is done
