@@ -1,0 +1,356 @@
+{
+  "day": 103,
+  "phase": 2,
+  "week": 15,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Jobs: doctor, nurse, pilot, farmer",
+    "th": "อาชีพ: หมอ พยาบาล นักบิน เกษตรกร"
+  },
+  "objectives": [
+    {
+      "en": "Name jobs and workers: job, boss, nurse, farmer, pilot, singer, artist, dentist, police",
+      "th": "เรียกชื่ออาชีพและคนทำงานได้: job, boss, nurse, farmer, pilot, singer, artist, dentist, police"
+    },
+    {
+      "en": "Say what you want to be: I want to be a pilot",
+      "th": "บอกว่าอยากเป็นอะไรได้: I want to be a pilot"
+    },
+    {
+      "en": "Say the sound /dʒ/ in job and Japan",
+      "th": "ออกเสียง /dʒ/ ในคำว่า job และ Japan ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-job",
+    "v-boss",
+    "v-worker",
+    "v-nurse",
+    "v-farmer",
+    "v-pilot",
+    "v-singer",
+    "v-artist",
+    "v-dentist",
+    "v-police"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /dʒ/ in job",
+        "th": "เสียง /dʒ/ ใน job"
+      },
+      "exercises": [
+        {
+          "id": "d103-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "jh",
+          "ipa": "/dʒ/",
+          "tipTh": "job, jacket, juice และ jump ขึ้นต้นด้วย /dʒ/ ลิ้นแตะเพดานหลังเหงือกแล้วปล่อยลมพร้อมเสียงสั่นคอ (จ ที่ก้องคอ) ไม่ใช่ 'ช' เบา ๆ คนไทยมักออกเป็น /tʃ/ ทำให้ job ฟังเป็น chop",
+          "examples": [
+            "job",
+            "jacket",
+            "juice",
+            "jump"
+          ]
+        },
+        {
+          "id": "d103-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม job ขึ้นต้นด้วย /dʒ/"
+          },
+          "text": "Dan has a good job at the hospital.",
+          "ipa": "/dæn hæz ə ɡʊd dʒɑːb æt ðə ˈhɑːspɪtl/",
+          "phonemes": [
+            "jh"
+          ]
+        },
+        {
+          "id": "d103-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม job และ Japan ขึ้นต้นด้วย /dʒ/"
+          },
+          "text": "The job is in Japan.",
+          "ipa": "/ðə dʒɑːb ɪz ɪn dʒəˈpæn/",
+          "phonemes": [
+            "jh"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: jobs",
+        "th": "ฟัง: อาชีพ"
+      },
+      "exercises": [
+        {
+          "id": "d103-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโออยากเป็นอะไร"
+          },
+          "audioText": "Dan is a doctor. Rose is a teacher. Mali is an artist. Our neighbour is a singer. A farmer lives near the village. Leo wants to be a pilot. Leo's cousin wants to be a nurse.",
+          "question": {
+            "en": "What does Leo want to be?",
+            "th": "ลีโออยากเป็นอะไร"
+          },
+          "choices": [
+            "A pilot",
+            "A nurse",
+            "A dentist"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d103-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-job"
+            },
+            {
+              "vocabId": "v-boss"
+            },
+            {
+              "vocabId": "v-worker"
+            },
+            {
+              "vocabId": "v-nurse"
+            },
+            {
+              "vocabId": "v-farmer"
+            }
+          ]
+        },
+        {
+          "id": "d103-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครทำงานกับแดน"
+          },
+          "audioText": "Dan has a good job at the hospital. His boss is kind. The workers are busy. The nurse works with Dan. The dentist works near the bank. The police are in the street.",
+          "question": {
+            "en": "Who works with Dan?",
+            "th": "ใครทำงานกับแดน"
+          },
+          "choices": [
+            "The nurse",
+            "The farmer",
+            "The singer"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d103-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-pilot"
+            },
+            {
+              "vocabId": "v-singer"
+            },
+            {
+              "vocabId": "v-artist"
+            },
+            {
+              "vocabId": "v-dentist"
+            },
+            {
+              "vocabId": "v-police"
+            }
+          ]
+        },
+        {
+          "id": "d103-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Dan has a good job. His boss is kind."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: jobs",
+        "th": "พูด: อาชีพ"
+      },
+      "exercises": [
+        {
+          "id": "d103-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Dan is a doctor and Rose is a teacher.",
+            "Mali is an artist.",
+            "Leo wants to be a pilot.",
+            "The nurse works with Dan.",
+            "The farmer has a small farm.",
+            "The boss is kind and the workers are busy.",
+            "The dentist works near the bank.",
+            "The neighbour is a singer."
+          ]
+        },
+        {
+          "id": "d103-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกอาชีพของคุณและสิ่งที่อยากเป็น ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "What is your job? What do you want to be?",
+          "sampleAnswer": "I am a student. I want to be a doctor.",
+          "keywords": [
+            "want"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: people and jobs",
+        "th": "อ่าน: คนและอาชีพ"
+      },
+      "exercises": [
+        {
+          "id": "d103-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo wants to be a pilot. His cousin wants to be a nurse. Dan's boss is kind and the workers at the hospital are friendly. The dentist is near the bank. The police are near the bank too. Mali is an artist and she paints in Chiang Mai. The farmer near the village has a small farm. Our neighbour is a singer.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who is an artist?",
+                "th": "ใครเป็นศิลปิน"
+              },
+              "choices": [
+                "Mali",
+                "Dan",
+                "Rose"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where is the dentist?",
+                "th": "ทันตแพทย์อยู่ที่ไหน"
+              },
+              "choices": [
+                "Near the bank",
+                "Near the airport",
+                "In Chiang Mai"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who wants to be a nurse?",
+                "th": "ใครอยากเป็นพยาบาล"
+              },
+              "choices": [
+                "Leo",
+                "Leo's cousin",
+                "Nan"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: jobs",
+        "th": "เขียน: อาชีพ"
+      },
+      "exercises": [
+        {
+          "id": "d103-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "wants",
+            "My",
+            "cousin",
+            "to",
+            "be",
+            "a",
+            "nurse"
+          ],
+          "answer": "My cousin wants to be a nurse",
+          "statementOnly": true
+        },
+        {
+          "id": "d103-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (หมอ; เจ้านาย)"
+          },
+          "text": "Dan is a ___. His ___ is kind.",
+          "answer": [
+            "doctor",
+            "boss"
+          ]
+        },
+        {
+          "id": "d103-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโออยากเป็นนักบิน",
+          "accept": [
+            "Leo wants to be a pilot"
+          ]
+        },
+        {
+          "id": "d103-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มาลีเป็นศิลปิน",
+          "accept": [
+            "Mali is an artist",
+            "Mali's an artist"
+          ]
+        },
+        {
+          "id": "d103-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตำรวจเป็นมิตร",
+          "accept": [
+            "The police are friendly"
+          ]
+        }
+      ]
+    }
+  ]
+}
