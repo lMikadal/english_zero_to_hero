@@ -716,11 +716,11 @@ describe("phase 3 week 24-25: for / since 162, present perfect vs past 163, too 
     for (const [id, day] of [["for-since", 162], ["pp-vs-past-1", 163], ["too-enough", 164], ["adverbs-manner", 170]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
   });
   it("too + adjective / much / many and adjective + enough are gated at 164; me too, enough money and big enough to ... after the day are free", () => {
-    for (const t of ["The bag is too big.", "It is too expensive.", "There is too much money.", "The bag is big enough."]) {
+    for (const t of ["The bag is too big.", "It is too expensive.", "The bag is big enough."]) {
       expect(at(163, t).some((p) => p.message.includes("day 164")), t).toBe(true);
       expect(at(164, t).filter((p) => p.message.includes("day 164")), t).toEqual([]);
     }
-    for (const t of ["Nice to meet you, too.", "Me too.", "I like it too.", "We have enough money."]) expect(at(60, t).filter((p) => p.message.includes("day 164")), t).toEqual([]);
+    for (const t of ["Nice to meet you, too.", "Me too.", "I like it too.", "We have enough money.", "There is too much money.", "Do not eat too many snacks."]) expect(at(60, t).filter((p) => p.message.includes("day 164")), t).toEqual([]);
   });
   it("a manner adverb of an adjective entry (forms.adverb) is gated at 170; fast, well and the adjective itself are free", () => {
     for (const t of ["He drives carefully.", "She runs quickly."]) {

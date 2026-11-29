@@ -332,9 +332,9 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   }
   out.set("much + noun", { structure: "much-many", day: MUCH_MANY_DAY, verbs: nounWords, what: '"much" before a noun and "How much" + a noun (many, How many + a noun and "How much is it?" are older: "many" has been vocabulary since day 19)', fix: `Rewrite the sentence with a number ("two eggs") or "some", or explain "much" in the \`glossary\` of a read_passage.` });
   // too / enough (164): "too" before an adjective, adverb, much or many (not "me too"), and an adjective before "enough"
-  const adjWords = new Set<string>(["much", "many", "late", "early", "soon", "fast", "well"]);
+  const adjWords = new Set<string>(["late", "early", "soon", "fast", "well"]); // "too much / too many" are older (day 113, health advice) and stay free
   for (const { item } of ctx.bank.values()) if (item.pos === "adjective") adjWords.add(item.word.toLowerCase());
-  out.set("too + adjective", { structure: "too-enough", day: TOO_ENOUGH_DAY, adjectives: adjWords, what: '"too" before an adjective, much or many (too big, too much)', fix: `Rewrite the sentence with "very" ("It is very big"), or explain "too" in the \`glossary\` of a read_passage.` });
+  out.set("too + adjective", { structure: "too-enough", day: TOO_ENOUGH_DAY, adjectives: adjWords, what: '"too" before an adjective (too big, too expensive); "too much / too many" are older and free', fix: `Rewrite the sentence with "very" ("It is very big"), or explain "too" in the \`glossary\` of a read_passage.` });
   out.set("adjective + enough", { structure: "too-enough", day: TOO_ENOUGH_DAY, adjectives: adjWords, what: '"enough" after an adjective (big enough)', fix: `Rewrite the sentence without "enough" ("It is big"), or explain it in the \`glossary\` of a read_passage.` });
   // manner adverbs (170): the listed forms.adverb of every adjective entry that is not a word of its own (carefully, quickly; not fast, hard, well)
   for (const { item } of ctx.bank.values()) {
