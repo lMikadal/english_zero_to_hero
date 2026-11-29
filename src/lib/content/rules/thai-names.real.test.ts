@@ -52,6 +52,6 @@ describe("thai-names on the real lessons", () => {
     const { total, found, top } = measure((d) => d > 150);
     console.info(`thai-names recall, days > 150: ${found}/${total} = ${(found / total).toFixed(3)}; most-missed neighbours: ${top}`);
     expect(total, "the new lessons must contain Thai names").toBeGreaterThan(50);
-    expect(found / total, `add these neighbouring words to BEFORE / AFTER in thai-names.ts: ${top}`).toBeGreaterThanOrEqual(0.5);
+    expect(found / total, `add these neighbouring words to BEFORE / AFTER in thai-names.ts: ${top}`).toBeGreaterThanOrEqual(0.6);
   });
 });
