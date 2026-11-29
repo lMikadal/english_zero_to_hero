@@ -684,7 +684,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/əˈlɜːrdʒɪk/", "uk": "/əˈlɜːdʒɪk/" },
-    "th": "เป็นภูมิแพ้, แพ้ (อาหาร สัตว์ ฝุ่น)",
+    "th": "เป็นภูมิแพ้, ไวต่อสิ่งที่ทำให้แพ้",
     "topics": ["body_health"],
     "examples": [{ "en": "Nan is allergic to cats.", "th": "แนนแพ้แมว" }, { "en": "Are you allergic to cats?", "th": "คุณแพ้แมวไหม" }],
     "collocations": ["allergic to"],
