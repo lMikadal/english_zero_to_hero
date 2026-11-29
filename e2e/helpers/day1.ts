@@ -24,7 +24,8 @@ export async function expectNoHorizontalScroll(page: Page, where: string) {
   expect(overflow, `horizontal scroll at ${where}`).toBeLessThanOrEqual(0);
 }
 
-export const stepLabel = (page: Page) => page.locator("main h2").first();
+/** The player's step heading ("<section> ข้อ x / n"). By its text, not just "the first h2": the completion screen has an h2 of its own (the lesson summary). */
+export const stepLabel = (page: Page) => page.locator("main h2").filter({ hasText: /ข้อ \d+ \/ \d+/ }).first();
 export const done = (page: Page) => page.getByRole("heading", { level: 1, name: "จบบทเรียนแล้ว" });
 
 /**
