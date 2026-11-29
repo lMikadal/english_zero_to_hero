@@ -2434,6 +2434,7 @@
       "love you"
     ],
     "forms": {
+      "pattern": "both",
       "past": "loved",
       "pastParticiple": "loved"
     }
@@ -4066,7 +4067,7 @@
     "topics": ["feelings", "food_drink"],
     "examples": [{ "en": "I like fish.", "th": "ฉันชอบปลา" }, { "en": "My son likes bananas.", "th": "ลูกชายของฉันชอบกล้วย" }],
     "collocations": ["like fruit"],
-    "forms": { "past": "liked", "pastParticiple": "liked" }
+    "forms": { "pattern": "both", "past": "liked", "pastParticiple": "liked" }
   },
   {
     "id": "v-milk",
@@ -4401,7 +4402,7 @@
     "topics": ["shopping", "daily_routine"],
     "examples": [{ "en": "I need some milk.", "th": "ฉันต้องใช้นมสักหน่อย" }, { "en": "We need rice.", "th": "พวกเราต้องมีข้าว" }],
     "collocations": ["need some"],
-    "forms": { "past": "needed", "pastParticiple": "needed" }
+    "forms": { "pattern": "to", "past": "needed", "pastParticiple": "needed" }
   },
   {
     "id": "v-want",
@@ -4413,7 +4414,7 @@
     "topics": ["shopping", "daily_routine"],
     "examples": [{ "en": "I want some juice.", "th": "ฉันอยากได้น้ำผลไม้" }, { "en": "He wants a cake.", "th": "เขาอยากได้เค้ก" }],
     "collocations": ["want some"],
-    "forms": { "past": "wanted", "pastParticiple": "wanted" }
+    "forms": { "pattern": "to", "past": "wanted", "pastParticiple": "wanted" }
   },
   {
     "id": "v-pay",
@@ -4724,7 +4725,7 @@
     "topics": ["daily_routine"],
     "examples": [{ "en": "School starts early.", "th": "โรงเรียนเริ่มเช้า" }, { "en": "I start work early.", "th": "ฉันเริ่มทำงานแต่เช้า" }],
     "collocations": ["start work"],
-    "forms": { "past": "started", "pastParticiple": "started" }
+    "forms": { "pattern": "both", "past": "started", "pastParticiple": "started" }
   },
   {
     "id": "v-finish",
@@ -4736,7 +4737,7 @@
     "topics": ["daily_routine"],
     "examples": [{ "en": "School finishes late.", "th": "โรงเรียนเลิกดึก" }, { "en": "I finish my breakfast.", "th": "ฉันกินอาหารเช้าเสร็จ" }],
     "collocations": ["finish work"],
-    "forms": { "past": "finished", "pastParticiple": "finished" }
+    "forms": { "pattern": "ing", "past": "finished", "pastParticiple": "finished" }
   },
   {
     "id": "v-walk",
@@ -4968,7 +4969,7 @@
     "topics": ["travel_transport"],
     "examples": [{ "en": "The bus stops near my house.", "th": "รถบัสหยุดใกล้บ้านของฉัน" }, { "en": "Stop, please.", "th": "ช่วยหยุดหน่อย" }],
     "collocations": ["bus stop"],
-    "forms": { "past": "stopped", "pastParticiple": "stopped" }
+    "forms": { "pattern": "ing", "past": "stopped", "pastParticiple": "stopped" }
   },
   {
     "id": "v-ticket",
@@ -6948,7 +6949,8 @@
     "th": "สนุกกับ, เพลิดเพลินกับ",
     "topics": ["hobbies_sport"],
     "examples": [{ "en": "We enjoyed the film.", "th": "เราสนุกกับหนังเรื่องนี้" }, { "en": "Leo enjoys football.", "th": "ลีโอสนุกกับฟุตบอล" }],
-    "collocations": ["enjoy a film"]
+    "collocations": ["enjoy a film"],
+    "forms": { "pattern": "ing" }
   },
   {
     "id": "v-travel",
@@ -8534,7 +8536,8 @@
     "th": "ตัดสินใจ",
     "topics": ["communication"],
     "examples": [{ "en": "Rose is not going to decide today.", "th": "โรสจะไม่ตัดสินใจวันนี้" }, { "en": "We decided to stay.", "th": "เราตัดสินใจอยู่ต่อ" }],
-    "collocations": ["decide soon"]
+    "collocations": ["decide soon"],
+    "forms": { "pattern": "to" }
   },
   {
     "id": "v-concert",
@@ -8655,7 +8658,8 @@
     "th": "เกลียด, ไม่ชอบมาก",
     "topics": ["feelings"],
     "examples": [{ "en": "I hate to wait.", "th": "ฉันเกลียดการรอ" }, { "en": "Leo hates the traffic.", "th": "ลีโอเกลียดรถติด" }],
-    "collocations": ["hate noise"]
+    "collocations": ["hate noise"],
+    "forms": { "pattern": "both" }
   },
   {
     "id": "v-hope",
@@ -8666,7 +8670,8 @@
     "th": "หวัง, หวังว่า",
     "topics": ["feelings"],
     "examples": [{ "en": "We hope to visit Mali.", "th": "เราหวังว่าจะไปเยี่ยมมาลี" }, { "en": "I hope it is sunny.", "th": "ฉันหวังว่าอากาศจะแจ่มใส" }],
-    "collocations": ["I hope so"]
+    "collocations": ["I hope so"],
+    "forms": { "pattern": "to" }
   },
   {
     "id": "v-tour",
@@ -8971,7 +8976,8 @@
     "th": "สัญญา",
     "topics": ["communication"],
     "examples": [{ "en": "I promise I will help.", "th": "ฉันสัญญาว่าจะช่วย" }, { "en": "Rose promises to call Mali.", "th": "โรสสัญญาว่าจะโทรหามาลี" }],
-    "collocations": ["make a promise"]
+    "collocations": ["make a promise"],
+    "forms": { "pattern": "to" }
   },
   {
     "id": "v-probably",

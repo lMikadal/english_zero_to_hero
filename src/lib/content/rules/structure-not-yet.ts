@@ -18,14 +18,12 @@ export type StructureDetector = { id: string; day: number; what: string; test: (
 
 const PRON = "(?:i|you|he|she|it|we|they)";
 const SUBJECT_BEFORE_MODAL = new RegExp(`\\b(?:${PRON}|[a-z]+)\\s+(?:could|couldn't|could not)\\s+(?!you\\b|i\\b|we\\b|he\\b|she\\b|they\\b)`);
-const NOT_ING_VERB = new Set(["morning", "evening", "something", "anything", "everything", "nothing", "thing", "king", "ring", "spring", "wedding", "building", "meeting", "boring", "interesting", "amazing", "exciting", "surprising", "tiring", "relaxing", "terrifying"]);
 const ADJ_PARTICIPLES = new Set(["married", "lost", "tired", "bored", "interested", "excited", "worried", "scared", "surprised", "crowded", "closed", "open", "born", "dressed", "broken", "finished", "used", "ready", "relaxed", "shocked", "pleased", "satisfied", "confused", "disappointed", "embarrassed", "frightened", "amazed"]);
 const PHRASAL = /\b(?:look(?:s|ed|ing)?\s+(?:for|after|up|forward)|turn(?:s|ed|ing)?\s+(?:on|off|up|down)|pick(?:s|ed|ing)?\s+up|give(?:s|n)?\s+up|gave\s+up|put(?:s|ting)?\s+(?:on|off|out|away)|take(?:s|n)?\s+(?:off|out|away)|took\s+(?:off|out|away)|find(?:s|ing)?\s+out|found\s+out|set(?:s|ting)?\s+up|carry\s+on|switch(?:es|ed)?\s+(?:on|off)|fill(?:s|ed)?\s+in|throw(?:s|n)?\s+away|threw\s+away)\b/;
 const FUTURE_MARK = /\b(?:tomorrow|tonight|next\s+(?:week|month|year|weekend|summer|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|later|soon|this\s+(?:evening|weekend|afternoon)|on\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/;
 const BY_NOT_AGENT = /^(?:by\s+(?:\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight|then|bus|train|car|boat|taxi|plane|bike|air|sea|hand|myself|yourself|himself|herself|itself|ourselves|themselves|the\s+(?:end|time|way|side|sea|river|lake|window|door)))/;
 
 export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
-  { id: "past-continuous", day: 176, what: "the past continuous (was / were + -ing)", test: (s) => [...s.matchAll(/\b(?:was|were|wasn't|weren't)\s+(?:not\s+|never\s+)?([a-z]{3,})ing\b/g)].some((m) => !NOT_ING_VERB.has(`${m[1]}ing`)) },
   { id: "there-was-will-be", day: PHASE_4_DAY, what: "there was / there were / there will be", test: (s) => /\bthere\s+(?:was|were|wasn't|weren't|will\s+be|won't\s+be)\b|\bthere'll\s+be\b/.test(s) },
   {
     id: "passive", day: 225, what: "the passive (be + past participle: made by, has been rescued, is grown)",
@@ -41,7 +39,6 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
   },
   { id: "reported-speech", day: PHASE_4_DAY, what: "reported speech (said that / told me / asked if)", test: (s) => /\b(?:said|says|say)\s+that\b|\btold\s+(?:me|him|her|us|them|you)\b|\basked\s+(?:(?:me|him|her|us|them|you)\s+)?(?:if|whether)\b/.test(s) },
   { id: "bare-quote-command", day: PHASE_4_DAY, what: "a bare reported command (The referee says stop: use a verb, The referee stops the match)", test: (s) => /\b(?:referee|teacher|coach|police|guard|doctor|boss|manager)\s+(?:says|said)\s+(?:stop|go|wait|run|sit|stand)\b/.test(s) },
-  { id: "used-to", day: 177, what: "used to (past habit: I used to play)", test: (s) => /\bused\s+to\b/.test(s) },
   { id: "could-past-ability", day: 211, what: "could / couldn't / was able to for past ability", test: (s) => SUBJECT_BEFORE_MODAL.test(s) || /\b(?:was|were)\s+able\s+to\b/.test(s) },
   {
     id: "would-other", day: 204, what: "would / 'd outside would like (conditionals, habits)",
@@ -49,7 +46,6 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
       [...s.matchAll(/\b(?:i|you|he|she|we|they)'d\s+([a-z]+)/g)].some((m) => m[1] !== "like" && m[1] !== "love"),
   },
   { id: "might-may-shall", day: 260, what: "might / may / shall (possibility, offers)", test: (s) => /\bmight\b|\bshall\b/.test(s) || /\bmay\b/.test(s) },
-  { id: "verb-ing", day: 183, what: "verb + -ing (enjoy / stop / finish + -ing)", test: (s) => [...s.matchAll(/\b(?:enjoy|enjoys|enjoyed|stop|stops|stopped|finish|finishes|finished)\s+([a-z]{3,}ing)\b/g)].some((m) => !NOT_ING_VERB.has(m[1])) },
   { id: "as-as", day: 220, what: "as ... as (as tall as)", test: (s) => /\bas\s+[a-z]+\s+as\b/.test(s) },
   { id: "present-continuous-future", day: 198, what: "the present continuous for a future arrangement (I am meeting Ann on Friday)", test: (s) => /\b(?:am|is|are|'m|'re)\s+(?!going\b)(?:not\s+)?[a-z]{3,}ing\b/.test(s) && FUTURE_MARK.test(s) && !/\bgoing\s+to\b/.test(s) },
   { id: "past-perfect", day: PHASE_4_DAY, what: "the past perfect (had + past participle)", test: (s, h) => [...s.matchAll(/\bhad\s+(?:(?:never|already|just|not|also|ever)\s+)*([a-z]+)\b/g)].some((m) => m[1] !== "to" && (h.participles.has(m[1]) && !h.nouns.has(m[1])) && /^(?:been|gone|seen|eaten|done|taken|written|given|finished|visited|left|made|arrived|started|lost|forgotten|worked|played|lived)$/.test(m[1])) },
