@@ -74,7 +74,16 @@ function isColorLike(value: string): boolean {
   return /^#[0-9a-f]{3,8}$/.test(v) || /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color-mix)\(/.test(v) || NAMED_COLORS.has(v);
 }
 
-function checkClassToken(raw: string, tokens: Set<string>): string | null {
+/**
+ * Prefixes that ordinary identifiers also start with: a rule id "fill-blank-hint" or "to-infinitive" is not a class. For these the
+ * check "is this an invented token?" only runs in a file that has class names in it (className, class=, cn(, clsx(, cva(, twMerge(); a
+ * real Tailwind palette colour (to-red-500, fill-slate-700, from-white) and an arbitrary colour value are flagged in any file.
+ */
+const AMBIGUOUS_PREFIXES = new Set(["fill", "stroke", "from", "via", "to"]);
+const PALETTE_COLOR = /^(?:white|black|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(?:-\d{2,3})?)$/;
+const CLASS_CONTEXT = /\bclassName\b|\bclass=|\bcn\(|\bclsx\(|\bcva\(|\btwMerge\(|\bclassNames\b/;
+
+function checkClassToken(raw: string, tokens: Set<string>, classContext = true): string | null {
   if (raw.startsWith("--") || raw.endsWith(":")) return null; // CSS custom property or declaration name
   const colon = lastTopLevelColon(raw);
   let base = colon >= 0 ? raw.slice(colon + 1) : raw; // strip variants: hover:, has-[:checked]:, md:
@@ -86,6 +95,7 @@ function checkClassToken(raw: string, tokens: Set<string>): string | null {
   if (!/^[A-Za-z0-9.%[\]#:()_,\-/]+$/.test(rest)) return null; // not a class-like token (prose, punctuation)
   if (rest.startsWith("[")) return rest.endsWith("]") && isColorLike(rest.slice(1, -1)) ? base : null; // arbitrary value
   if (tokens.has(rest) || NEUTRAL_VALUES.has(rest)) return null;
+  if (AMBIGUOUS_PREFIXES.has(prefix) && !PALETTE_COLOR.test(rest) && !classContext) return null;
   if (NON_COLOR[prefix]?.test(rest)) return null;
   if (prefix === "bg" && rest === "") return null;
   return base;
@@ -106,9 +116,10 @@ export function findColorViolations(text: string, tokens: readonly string[]): st
     }
   }
   const set = new Set(tokens);
+  const classContext = CLASS_CONTEXT.test(text);
   for (const t of text.split(/[\s"'`{}(),;$<>=]+/)) {
     if (!t) continue;
-    const bad = checkClassToken(t, set);
+    const bad = checkClassToken(t, set, classContext);
     if (bad) out.push(bad);
   }
   return out;
