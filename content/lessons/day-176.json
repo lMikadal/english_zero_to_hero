@@ -121,7 +121,7 @@
             ],
             [
               "กำลังทำ (อดีต)",
-              "was / were + -ing",
+              "was / were + กริยา-ing",
               "I was cooking"
             ],
             [
@@ -131,7 +131,7 @@
             ],
             [
               "พร้อมกัน",
-              "while + was / were + -ing",
+              "while + was / were + กริยา-ing",
               "while Leo was reading"
             ]
           ]
@@ -142,7 +142,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าลีโอกำลังทำอะไรตอนที่โทรศัพท์ดัง"
           },
-          "audioText": "Leo: I was reading when the phone rang. Rose was cooking in the kitchen and Dan was watching TV. The alarm rang while we were eating. Then someone knocked at the door.",
+          "audioText": "Leo: I was reading when the phone rang. Rose was cooking in the kitchen and Dan was watching TV. The alarm rang while we were eating. Then a man knocked at the door.",
           "question": {
             "en": "What was Leo doing when the phone rang?",
             "th": "ลีโอกำลังทำอะไรตอนที่โทรศัพท์ดัง"
@@ -193,7 +193,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าเด็กชายกำลังทำอะไรตอนที่ล้ม"
           },
-          "audioText": "Rose: On Saturday I was walking to the market when I noticed a boy near the bridge. He was riding his bike when he fell. He shouted. He was not hurt, and he stood up.",
+          "audioText": "Rose: On Saturday I was walking to the market when I noticed a boy near the bridge. He was riding his bike when he fell. He shouted. He was not hurt and his bike did not break. He stood up.",
           "question": {
             "en": "What was the boy doing when he fell?",
             "th": "เด็กชายกำลังทำอะไรตอนที่ล้ม"
@@ -232,7 +232,7 @@
             "I was cooking when the phone rang.",
             "Leo was reading while Rose was cooking.",
             "The alarm rang at six.",
-            "Someone knocked at the door.",
+            "A man knocked at the door.",
             "They were playing football.",
             "Leo was riding his bike when he fell.",
             "He shouted.",
@@ -267,7 +267,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Last Saturday the family was at home. Dan was washing the car, and Rose was cooking in the kitchen. Leo was playing with his ball in the garden when it fell on the table. A cup broke. Leo shouted: \"Sorry!\" Rose noticed the cup and she smiled. Then the alarm rang: the rice was ready.",
+          "text": "Last Saturday the family was at home. Dan was washing the car, and Rose was cooking in the kitchen. Leo was playing with his ball in the garden when it fell on the table. A cup broke. Leo shouted: \"Sorry!\" A man knocked at the door. Rose noticed the cup and she smiled. Then the alarm rang: the rice was ready.",
           "questions": [
             {
               "question": {
@@ -382,6 +382,7 @@
           "th": "ลีโอกำลังขี่จักรยานตอนที่เขาล้ม",
           "accept": [
             "Leo was riding his bike when he fell",
+            "Leo was riding the bike when he fell",
             "When Leo fell he was riding his bike"
           ]
         }

@@ -1643,7 +1643,7 @@
     "ipa": { "us": "/waɪl/", "uk": "/waɪl/" },
     "th": "ในขณะที่",
     "topics": ["time_dates"],
-    "examples": [{ "en": "Leo read a book while Rose cooked.", "th": "ลีโออ่านหนังสือในขณะที่โรสทำอาหาร" }, { "en": "I was asleep while it rained.", "th": "ฉันหลับอยู่ในขณะที่ฝนตก" }],
+    "examples": [{ "en": "Leo read a book while Rose cooked.", "th": "ลีโออ่านหนังสือในขณะที่โรสทำอาหาร" }, { "en": "Leo was in his room while Dan was washing the car.", "th": "ลีโออยู่ในห้องของเขาในขณะที่แดนกำลังล้างรถ" }],
     "collocations": ["while + clause"]
   },
   {
@@ -1654,7 +1654,7 @@
     "ipa": { "us": "/rɪŋ/", "uk": "/rɪŋ/" },
     "th": "ดัง (โทรศัพท์ กระดิ่ง)",
     "topics": ["communication"],
-    "examples": [{ "en": "The phone rings.", "th": "โทรศัพท์ดัง" }, { "en": "The bell rang at nine.", "th": "กระดิ่งดังตอนเก้าโมง" }],
+    "examples": [{ "en": "The phone rings.", "th": "โทรศัพท์ดัง" }, { "en": "The phone rang at nine.", "th": "โทรศัพท์ดังตอนเก้าโมง" }],
     "collocations": ["the phone rings"],
     "forms": { "past": "rang", "pastParticiple": "rung" }
   },
@@ -1666,7 +1666,7 @@
     "ipa": { "us": "/nɑːk/", "uk": "/nɒk/" },
     "th": "เคาะ (ประตู)",
     "topics": ["home"],
-    "examples": [{ "en": "Someone knocks at the door.", "th": "มีคนเคาะประตู" }, { "en": "Leo knocked and went in.", "th": "ลีโอเคาะแล้วเข้าไป" }],
+    "examples": [{ "en": "A man knocks at the door.", "th": "ชายคนหนึ่งเคาะประตู" }, { "en": "Leo knocked and went in.", "th": "ลีโอเคาะแล้วเข้าไป" }],
     "collocations": ["knock at the door"]
   },
   {
@@ -1711,7 +1711,7 @@
     "ipa": { "us": "/əˈlɑːrm/", "uk": "/əˈlɑːm/" },
     "th": "เสียงเตือน, นาฬิกาปลุก",
     "topics": ["home"],
-    "examples": [{ "en": "The alarm rang at six.", "th": "นาฬิกาปลุกดังตอนหกโมง" }, { "en": "Leo turned off the alarm.", "th": "ลีโอปิดนาฬิกาปลุก" }],
+    "examples": [{ "en": "The alarm rang at six.", "th": "นาฬิกาปลุกดังตอนหกโมง" }, { "en": "The alarm is loud.", "th": "เสียงนาฬิกาปลุกดัง" }],
     "collocations": ["an alarm clock"],
     "forms": { "plural": "alarms" }
   },
