@@ -1745,7 +1745,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/kɪd/", "uk": "/kɪd/" },
-    "th": "เด็ก (ภาษาพูด)",
+    "th": "เด็ก ๆ (คำพูดทั่วไป)",
     "topics": ["people_family"],
     "examples": [{ "en": "The kids play football.", "th": "เด็ก ๆ เล่นฟุตบอล" }, { "en": "Rose was a kid in Bangkok.", "th": "โรสเป็นเด็กในกรุงเทพฯ" }],
     "collocations": ["a kid"],
@@ -1794,7 +1794,7 @@
     "ipa": { "us": "/ˌdʒenəˈreɪʃn/", "uk": "/ˌdʒenəˈreɪʃn/" },
     "th": "รุ่น, คนรุ่น",
     "topics": ["people_family"],
-    "examples": [{ "en": "Ray is from an old generation.", "th": "เรย์เป็นคนรุ่นเก่า" }, { "en": "Each generation is different.", "th": "คนแต่ละรุ่นต่างกัน" }],
+    "examples": [{ "en": "Ray is from an old generation.", "th": "เรย์เป็นคนรุ่นเก่า" }, { "en": "A new generation has new toys.", "th": "คนรุ่นใหม่มีของเล่นใหม่" }],
     "collocations": ["a new generation"],
     "forms": { "plural": "generations" }
   },
