@@ -509,3 +509,4 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 - `have-policy-accepts` (warning): ในสัปดาห์เดียวกัน ถ้าคำแปล มี (ที่คำตอบเป็น there is / there are) ข้อใดรับรูป have / has เป็นคำตอบสำรอง ("The room has a table") ข้อปฏิเสธ (ไม่มี) และข้อคำถาม (ไหม, กี่) ของสัปดาห์นั้นต้องรับรูปคู่ขนานด้วย ("We don't have any butter", "Do we have any oil")
 - แก้ผลบวกลวงของ `countability` จากรีวิวสัปดาห์ 18: `uncountable-plural` ไม่ตีว่า It rains / Mali waters เป็นพหูพจน์ (หลัง it / he / she / ชื่อ), `a-uncountable` ยอม a little + นามนับไม่ได้, `there-agreement` ยอม one hundred / one or two
 
+- ข้อเท็จจริงของตัวละครและโลกทั้งหมด (ตรวจด้วยเครื่องและยังไม่ตรวจ) อยู่ที่ [`docs/CAST.md`](./CAST.md) อ่านก่อนเขียนบทใหม่
