@@ -486,7 +486,7 @@
     "ipa": { "us": "/ˈhedlaɪn/", "uk": "/ˈhedlaɪn/" },
     "th": "พาดหัวข่าว",
     "topics": ["communication"],
-    "examples": [{ "en": "Leo reads the headline.", "th": "ลีโออ่านพาดหัวข่าว" }, { "en": "The headline is about the match.", "th": "พาดหัวข่าวเกี่ยวกับการแข่งขัน" }],
+    "examples": [{ "en": "Leo reads the headline.", "th": "ลีโออ่านพาดหัวข่าว" }, { "en": "The headline is big.", "th": "พาดหัวข่าวตัวใหญ่" }],
     "collocations": ["a news headline"],
     "forms": { "plural": "headlines" }
   },
@@ -496,9 +496,9 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈɑːrtɪkl/", "uk": "/ˈɑːtɪkl/" },
-    "th": "บทความ, ข่าว",
+    "th": "บทความ, ข่าวในหนังสือพิมพ์",
     "topics": ["communication"],
-    "examples": [{ "en": "I read an article about food.", "th": "ฉันอ่านบทความเรื่องอาหาร" }, { "en": "The article is short.", "th": "บทความนั้นสั้น" }],
+    "examples": [{ "en": "I read an article in the newspaper.", "th": "ฉันอ่านบทความในหนังสือพิมพ์" }, { "en": "The article is short.", "th": "บทความนั้นสั้น" }],
     "collocations": ["a newspaper article"],
     "forms": { "plural": "articles" }
   },
@@ -510,7 +510,7 @@
     "ipa": { "us": "/ˈæksɪdənt/", "uk": "/ˈæksɪdənt/" },
     "th": "อุบัติเหตุ",
     "topics": ["communication"],
-    "examples": [{ "en": "There was an accident on the road.", "th": "มีอุบัติเหตุบนถนน" }, { "en": "Nobody was hurt in the accident.", "th": "ไม่มีใครบาดเจ็บในอุบัติเหตุ" }],
+    "examples": [{ "en": "There was an accident on the road.", "th": "มีอุบัติเหตุบนถนน" }, { "en": "Rose was not hurt in the accident.", "th": "โรสไม่ได้บาดเจ็บในอุบัติเหตุ" }],
     "collocations": ["a road accident"],
     "forms": { "plural": "accidents" }
   },
@@ -557,7 +557,7 @@
     "ipa": { "us": "/ˈhæpən/", "uk": "/ˈhæpən/" },
     "th": "เกิดขึ้น",
     "topics": ["communication"],
-    "examples": [{ "en": "What happened?", "th": "เกิดอะไรขึ้น" }, { "en": "Nothing happens here.", "th": "ที่นี่ไม่มีอะไรเกิดขึ้น" }],
+    "examples": [{ "en": "What happened?", "th": "เกิดอะไรขึ้น" }, { "en": "What happens at six o'clock?", "th": "อะไรเกิดขึ้นตอนหกโมง" }],
     "collocations": ["what happened"]
   },
   {
@@ -590,7 +590,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ɪˈvent/", "uk": "/ɪˈvent/" },
-    "th": "งาน, เหตุการณ์",
+    "th": "งานพิเศษ, เหตุการณ์",
     "topics": ["communication"],
     "examples": [{ "en": "The festival is a big event.", "th": "เทศกาลเป็นงานใหญ่" }, { "en": "There is an event in the park.", "th": "มีงานในสวนสาธารณะ" }],
     "collocations": ["a big event"],
