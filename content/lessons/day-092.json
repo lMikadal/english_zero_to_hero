@@ -1,0 +1,399 @@
+{
+  "day": 92,
+  "phase": 2,
+  "week": 14,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Which is bigger? The comparative with -er and than",
+    "th": "อันไหนใหญ่กว่า: เปรียบเทียบด้วย -er และ than"
+  },
+  "objectives": [
+    {
+      "en": "Compare two things with a short adjective + -er + than",
+      "th": "เปรียบเทียบสองสิ่งด้วยคำคุณศัพท์สั้น + -er + than ได้"
+    },
+    {
+      "en": "Spell the -er forms: nice → nicer, easy → easier, big → bigger",
+      "th": "สะกดรูป -er ได้: nice → nicer, easy → easier, big → bigger"
+    },
+    {
+      "en": "Say the weak ending -er /ər/ (UK /ə/)",
+      "th": "ออกเสียงท้ายคำ -er แบบเบา /ər/ (อังกฤษ /ə/) ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-than",
+    "v-heavy",
+    "v-strong",
+    "v-high",
+    "v-loud",
+    "v-quiet",
+    "v-rich",
+    "v-poor"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The weak ending -er",
+        "th": "เสียงท้ายคำ -er แบบเบา"
+      },
+      "exercises": [
+        {
+          "id": "d092-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/ər/",
+          "tipTh": "คำเปรียบเทียบลงท้าย -er ออกเสียงเบาและสั้นเป็น /ər/ (อังกฤษ /ə/) ไม่ใช่ 'เออร์' เต็มเสียง heavier = HE-vi-er และ than ก็เบา (/ðən/) เน้นที่คำคุณศัพท์ก่อน -er เสียงเบาแบบเดียวกันอยู่ท้ายคำเหล่านี้",
+          "examples": [
+            "teacher",
+            "doctor",
+            "computer",
+            "newspaper"
+          ]
+        },
+        {
+          "id": "d092-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม heavier ลงท้ายเบา และ than ออกเสียงเบา (/ðən/)"
+          },
+          "text": "The bag is heavier than the book.",
+          "ipa": "/ðə bæɡ ɪz ˈheviər ðən ðə bʊk/",
+          "phonemes": [
+            "schwa"
+          ]
+        },
+        {
+          "id": "d092-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม stronger ลงท้ายเบา"
+          },
+          "text": "Dan is stronger than Leo.",
+          "ipa": "/dæn ɪz ˈstrɔːŋɡər ðən ˈliːoʊ/",
+          "phonemes": [
+            "schwa"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: which is more?",
+        "th": "ฟัง: อันไหนมากกว่า"
+      },
+      "exercises": [
+        {
+          "id": "d092-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "เปรียบเทียบ: -er + than",
+          "bodyTh": "ใช้เทียบสองสิ่ง: A + be + คำคุณศัพท์สั้น + -er + than + B (The bag is heavier than the book.)\nสะกด: ปกติเติม -er (tall → taller) ลงท้าย e เติม r (nice → nicer) พยัญชนะ + y เปลี่ยนเป็น ier (easy → easier) สั้น สระ + พยัญชนะตัวเดียว ซ้ำตัวท้าย (big → bigger)\nผิดบ่อย: The bag is more heavy than the book ✗ → The bag is heavier than the book ✓ และ Leo is taller that Dan ✗ → Leo is taller than Dan ✓",
+          "examples": [
+            {
+              "en": "Dan is taller than Rose.",
+              "th": "แดนสูงกว่าโรส"
+            },
+            {
+              "en": "The cafe is quieter than the market.",
+              "th": "ร้านกาแฟเงียบกว่าตลาด"
+            },
+            {
+              "en": "This room is nicer than that room.",
+              "th": "ห้องนี้ดีกว่าห้องนั้น"
+            },
+            {
+              "en": "Leo's bike is faster than Ray's bike.",
+              "th": "จักรยานของลีโอเร็วกว่าจักรยานของเรย์"
+            }
+          ],
+          "structures": [
+            "comparative"
+          ],
+          "table": [
+            [
+              "ท้ายคำ",
+              "วิธี",
+              "ตัวอย่าง"
+            ],
+            [
+              "ปกติ",
+              "เติม -er",
+              "tall → taller"
+            ],
+            [
+              "ลงท้าย e",
+              "เติม r",
+              "nice → nicer"
+            ],
+            [
+              "พยัญชนะ + y",
+              "y เป็น ier",
+              "easy → easier"
+            ],
+            [
+              "สั้น สระ + พยัญชนะ",
+              "ซ้ำท้าย + er",
+              "big → bigger"
+            ]
+          ]
+        },
+        {
+          "id": "d092-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครอายุมากกว่ามาลี"
+          },
+          "audioText": "Ray is seventy. Mali is sixty. Nan is forty. Ray is older than Mali. Mali is older than Nan.",
+          "question": {
+            "en": "Who is older than Mali?",
+            "th": "ใครอายุมากกว่ามาลี"
+          },
+          "choices": [
+            "Ray",
+            "Nan",
+            "Leo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d092-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-than"
+            },
+            {
+              "vocabId": "v-heavy"
+            },
+            {
+              "vocabId": "v-strong"
+            },
+            {
+              "vocabId": "v-high"
+            },
+            {
+              "vocabId": "v-loud"
+            },
+            {
+              "vocabId": "v-quiet"
+            },
+            {
+              "vocabId": "v-rich"
+            },
+            {
+              "vocabId": "v-poor"
+            }
+          ]
+        },
+        {
+          "id": "d092-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรเงียบกว่าร้านกาแฟ"
+          },
+          "audioText": "Last December the family went to a poor village near Chiang Mai. A rich tourist took a photo of the mountain. The mountain was higher than the hotel. Dan took a heavy bag because he is stronger than Leo. In the evening the radio in the cafe was louder than the guitar. The library was quieter than the cafe.",
+          "question": {
+            "en": "What was quieter than the cafe?",
+            "th": "อะไรเงียบกว่าร้านกาแฟ"
+          },
+          "choices": [
+            "The library",
+            "The market",
+            "The radio"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d092-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The village was poor. The radio is louder than the guitar."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: compare two things",
+        "th": "พูด: เปรียบเทียบสองสิ่ง"
+      },
+      "exercises": [
+        {
+          "id": "d092-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Ray is older than Mali.",
+            "Leo's bike is faster than Ray's bike.",
+            "The bag is heavier than the book.",
+            "Dan is stronger than Leo.",
+            "The mountain is higher than the hotel.",
+            "The library is quieter than the cafe.",
+            "The radio is louder than the guitar.",
+            "A rich tourist took a photo."
+          ]
+        },
+        {
+          "id": "d092-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เปรียบเทียบของสองอย่างของคุณ พูดว่า ... is bigger than ..."
+          },
+          "prompt": "Say: My bag is bigger than my book.",
+          "sampleAnswer": "My bag is bigger than my book.",
+          "keywords": [
+            "than"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a village near Chiang Mai",
+        "th": "อ่าน: หมู่บ้านใกล้เชียงใหม่"
+      },
+      "exercises": [
+        {
+          "id": "d092-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last December the family went to a poor village near Chiang Mai. It was quieter than Bangkok. Dan took a heavy bag because he is stronger than Leo. A rich tourist took a photo. The mountain was higher than the hotel.",
+          "questions": [
+            {
+              "question": {
+                "en": "How was the village?",
+                "th": "หมู่บ้านเป็นอย่างไร"
+              },
+              "choices": [
+                "Poor and quiet",
+                "Rich and loud",
+                "Heavy and high"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who took the heavy bag?",
+                "th": "ใครเอากระเป๋าหนัก"
+              },
+              "choices": [
+                "Leo",
+                "Dan",
+                "The tourist"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What was higher than the hotel?",
+                "th": "อะไรสูงกว่าโรงแรม"
+              },
+              "choices": [
+                "The village",
+                "The river",
+                "The mountain"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: comparing",
+        "th": "เขียน: เปรียบเทียบ"
+      },
+      "exercises": [
+        {
+          "id": "d092-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "The",
+            "bag",
+            "heavier",
+            "than",
+            "the",
+            "book"
+          ],
+          "answer": "The bag is heavier than the book",
+          "statementOnly": true
+        },
+        {
+          "id": "d092-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (แข็งแรง; เงียบ) เติม -er"
+          },
+          "text": "Dan is ___ than Leo. The library is ___ than the cafe.",
+          "answer": [
+            "stronger",
+            "quieter"
+          ]
+        },
+        {
+          "id": "d092-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนแข็งแรงกว่าลีโอ",
+          "accept": [
+            "Dan is stronger than Leo",
+            "Dan's stronger than Leo"
+          ]
+        },
+        {
+          "id": "d092-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ห้องสมุดเงียบกว่าร้านกาแฟ",
+          "accept": [
+            "The library is quieter than the cafe",
+            "The library is more quiet than the cafe"
+          ]
+        },
+        {
+          "id": "d092-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "จักรยานของลีโอเร็วกว่าจักรยานของเรย์",
+          "accept": [
+            "Leo's bike is faster than Ray's bike",
+            "Leo's bike is faster than Ray's"
+          ],
+          "strict": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "day": 94,
+  "phase": 2,
+  "week": 14,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Shopping 2: clothes and prices compared",
+    "th": "ซื้อของ 2: เปรียบเทียบเสื้อผ้าและราคา"
+  },
+  "objectives": [
+    {
+      "en": "Name more clothes: trousers, jeans, shorts, socks, sweater, scarf",
+      "th": "เรียกชื่อเสื้อผ้าเพิ่มได้: trousers, jeans, shorts, socks, sweater, scarf"
+    },
+    {
+      "en": "Compare clothes and prices in baht with -er and more",
+      "th": "เปรียบเทียบเสื้อผ้าและราคาเป็นบาทด้วย -er และ more ได้"
+    },
+    {
+      "en": "Say the plural endings -s /s/ and /z/",
+      "th": "ออกเสียงท้ายพหูพจน์ -s เป็น /s/ และ /z/ ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-trousers",
+    "v-jeans",
+    "v-shorts",
+    "v-socks",
+    "v-sweater",
+    "v-scarf",
+    "v-sale",
+    "v-receipt",
+    "v-store",
+    "v-wallet"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Plural endings: socks, shorts, jeans",
+        "th": "เสียงท้ายพหูพจน์: socks, shorts, jeans"
+      },
+      "exercises": [
+        {
+          "id": "d094-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "s",
+          "ipa": "/s/ /z/",
+          "tipTh": "socks และ shorts ลงท้ายด้วย /s/ (ไม่สั่นคอ) ส่วน jeans และ trousers ลงท้ายด้วย /z/ (สั่นคอ) คนไทยมักไม่ออกเสียง -s ท้ายคำ ทำให้ socks ฟังเป็น sock ให้ได้ยินเสียงท้ายทุกครั้ง",
+          "examples": [
+            "socks",
+            "shorts",
+            "jeans",
+            "trousers"
+          ]
+        },
+        {
+          "id": "d094-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม socks และ shorts ลงท้ายด้วย /s/"
+          },
+          "text": "These socks and shorts are cheap.",
+          "ipa": "/ðiːz sɑːks ænd ʃɔːrts ɑːr tʃiːp/",
+          "phonemes": [
+            "s"
+          ]
+        },
+        {
+          "id": "d094-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม jeans และ trousers ลงท้ายด้วย /z/"
+          },
+          "text": "The jeans and trousers are on sale.",
+          "ipa": "/ðə dʒiːnz ænd ˈtraʊzərz ɑːr ɑːn seɪl/",
+          "phonemes": [
+            "z"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: in the store",
+        "th": "ฟัง: ในห้าง"
+      },
+      "exercises": [
+        {
+          "id": "d094-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรถูกกว่ายีนส์"
+          },
+          "audioText": "Rose is in a store in Bangkok. The jeans cost eight hundred baht. The trousers cost nine hundred baht. The trousers are more expensive than the jeans. The shorts are cheaper than the jeans.",
+          "question": {
+            "en": "Which are cheaper than the jeans?",
+            "th": "อะไรถูกกว่ายีนส์"
+          },
+          "choices": [
+            "The shorts",
+            "The trousers",
+            "The scarf"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d094-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-trousers"
+            },
+            {
+              "vocabId": "v-jeans"
+            },
+            {
+              "vocabId": "v-shorts"
+            },
+            {
+              "vocabId": "v-socks"
+            },
+            {
+              "vocabId": "v-sweater"
+            }
+          ]
+        },
+        {
+          "id": "d094-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าอะไรลดราคา"
+          },
+          "audioText": "Nan: Excuse me, are the socks on sale? Man: Yes, the socks are on sale. Nan: Can I have a receipt, please? Man: Sure! Nan: Where is my wallet? It is in my bag.",
+          "question": {
+            "en": "What is on sale?",
+            "th": "อะไรลดราคา"
+          },
+          "choices": [
+            "The socks",
+            "The scarf",
+            "The sweater"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d094-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-scarf"
+            },
+            {
+              "vocabId": "v-sale"
+            },
+            {
+              "vocabId": "v-receipt"
+            },
+            {
+              "vocabId": "v-store"
+            },
+            {
+              "vocabId": "v-wallet"
+            }
+          ]
+        },
+        {
+          "id": "d094-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The trousers are more expensive than the jeans."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: compare clothes",
+        "th": "พูด: เปรียบเทียบเสื้อผ้า"
+      },
+      "exercises": [
+        {
+          "id": "d094-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The jeans cost eight hundred baht.",
+            "The trousers are more expensive than the jeans.",
+            "The shorts are cheaper than the jeans.",
+            "The socks are on sale.",
+            "The store has a sale.",
+            "Leo has a warm sweater and a red scarf.",
+            "The receipt is in my wallet.",
+            "Can I have a receipt, please?"
+          ]
+        },
+        {
+          "id": "d094-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เปรียบเทียบยีนส์กับกางเกงขาสั้น พูดว่า ... is more expensive than ... หรือ ... are cheaper than ..."
+          },
+          "prompt": "Are jeans cheaper than shorts?",
+          "sampleAnswer": "The jeans are more expensive than the shorts.",
+          "keywords": [
+            "than"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: shopping in Bangkok",
+        "th": "อ่าน: ซื้อของที่กรุงเทพฯ"
+      },
+      "exercises": [
+        {
+          "id": "d094-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last Saturday Leo went to a store in Bangkok with Rose. Leo bought a sweater and a scarf. The sweater cost seven hundred baht. The scarf cost three hundred baht. The sweater was more expensive than the scarf. Rose paid cash from her wallet. The store gave Rose a receipt.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Leo buy?",
+                "th": "ลีโอซื้ออะไร"
+              },
+              "choices": [
+                "Jeans and socks",
+                "A sweater and a scarf",
+                "Shorts and trousers"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "How much was the scarf?",
+                "th": "ผ้าพันคอราคาเท่าไร"
+              },
+              "choices": [
+                "Three hundred baht",
+                "Seven hundred baht",
+                "Nine hundred baht"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who paid?",
+                "th": "ใครจ่ายเงิน"
+              },
+              "choices": [
+                "Leo",
+                "Rose"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: clothes and prices",
+        "th": "เขียน: เสื้อผ้าและราคา"
+      },
+      "exercises": [
+        {
+          "id": "d094-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "are",
+            "The",
+            "shorts",
+            "cheaper",
+            "than",
+            "the",
+            "jeans"
+          ],
+          "answer": "The shorts are cheaper than the jeans",
+          "statementOnly": true
+        },
+        {
+          "id": "d094-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (เสื้อสเวตเตอร์; ผ้าพันคอ)"
+          },
+          "text": "Leo has a warm ___ and a red ___.",
+          "answer": [
+            "sweater",
+            "scarf"
+          ]
+        },
+        {
+          "id": "d094-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กางเกงยีนส์ถูกกว่ากางเกงขายาว",
+          "accept": [
+            "The jeans are cheaper than the trousers",
+            "Jeans are cheaper than trousers",
+            "Jeans are cheaper than the trousers"
+          ]
+        },
+        {
+          "id": "d094-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถุงเท้าลดราคา",
+          "accept": [
+            "The socks are on sale",
+            "Socks are on sale"
+          ]
+        },
+        {
+          "id": "d094-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ใบเสร็จอยู่ในกระเป๋าสตางค์ของฉัน",
+          "accept": [
+            "The receipt is in my wallet"
+          ]
+        }
+      ]
+    }
+  ]
+}

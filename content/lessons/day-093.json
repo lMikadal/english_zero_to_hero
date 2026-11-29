@@ -1,0 +1,397 @@
+{
+  "day": 93,
+  "phase": 2,
+  "week": 14,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "More expensive, better, worse",
+    "th": "แพงกว่า ดีกว่า แย่กว่า: more และรูปพิเศษ"
+  },
+  "objectives": [
+    {
+      "en": "Compare with more + a long adjective: more expensive than",
+      "th": "เปรียบเทียบด้วย more + คำคุณศัพท์ยาวได้: more expensive than"
+    },
+    {
+      "en": "Use the special forms good → better and bad → worse",
+      "th": "ใช้รูปพิเศษ good → better และ bad → worse ได้"
+    },
+    {
+      "en": "Put the stress on the right syllable in long adjectives",
+      "th": "ใส่การเน้นพยางค์ในคำคุณศัพท์ยาวให้ถูก"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-more",
+    "v-bad",
+    "v-interesting",
+    "v-boring",
+    "v-famous",
+    "v-dangerous",
+    "v-comfortable",
+    "v-modern"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in long adjectives",
+        "th": "การเน้นพยางค์ในคำคุณศัพท์ยาว"
+      },
+      "exercises": [
+        {
+          "id": "d093-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "คำคุณศัพท์ยาวต้องเน้นพยางค์ให้ถูก: INteresting, COMfortable, DANgerous, FAmous เน้นพยางค์แรก ส่วน exPENsive เน้นพยางค์ที่สอง คนไทยมักเน้นทุกพยางค์เท่ากัน ให้พยางค์ที่ไม่เน้นสั้นและเบา",
+          "examples": [
+            "interesting",
+            "comfortable",
+            "dangerous",
+            "famous"
+          ]
+        },
+        {
+          "id": "d093-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม interesting เน้นพยางค์แรก (INteresting)"
+          },
+          "text": "The film is more interesting than the book.",
+          "ipa": "/ðə fɪlm ɪz mɔːr ˈɪntrəstɪŋ ðən ðə bʊk/",
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "d093-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม comfortable เน้นพยางค์แรก (COMfortable)"
+          },
+          "text": "The sofa is more comfortable than the chair.",
+          "ipa": "/ðə ˈsoʊfə ɪz mɔːr ˈkʌmftərbl ðən ðə tʃer/",
+          "phonemes": [
+            "stress"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: more, better, worse",
+        "th": "ฟัง: more, better, worse"
+      },
+      "exercises": [
+        {
+          "id": "d093-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "เปรียบเทียบคำยาว: more ... than, better, worse",
+          "bodyTh": "คำคุณศัพท์ยาวใช้ more + คำคุณศัพท์ + than (ไม่เติม -er): The red bag is more expensive than the blue bag.\nบางคำเปลี่ยนรูป: good → better, bad → worse\nผิดบ่อย: The book is expensiver than the film ✗ → The book is more expensive than the film ✓ และ It is more better than that ✗ → It is better than that ✓",
+          "examples": [
+            {
+              "en": "The red bag is more expensive than the blue bag.",
+              "th": "กระเป๋าสีแดงแพงกว่ากระเป๋าสีน้ำเงิน"
+            },
+            {
+              "en": "The book is more interesting than the film.",
+              "th": "หนังสือเล่มนี้น่าสนใจกว่าหนัง"
+            },
+            {
+              "en": "The sofa is more comfortable than the chair.",
+              "th": "โซฟานั่งสบายกว่าเก้าอี้"
+            },
+            {
+              "en": "The weather is worse today than yesterday.",
+              "th": "วันนี้อากาศแย่กว่าเมื่อวาน"
+            }
+          ],
+          "structures": [
+            "comparative-more"
+          ],
+          "table": [
+            [
+              "ชนิด",
+              "วิธี",
+              "ตัวอย่าง"
+            ],
+            [
+              "คำคุณศัพท์ยาว",
+              "more + คำ + than",
+              "more expensive than"
+            ],
+            [
+              "good",
+              "better than",
+              "better than the film"
+            ],
+            [
+              "bad",
+              "worse than",
+              "worse than yesterday"
+            ],
+            [
+              "คำสั้น",
+              "-er (ไม่ใช้ more)",
+              "bigger than"
+            ]
+          ]
+        },
+        {
+          "id": "d093-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่ากระเป๋าใบไหนแพงกว่า"
+          },
+          "audioText": "The red bag costs nine hundred baht. The blue bag costs six hundred baht. The red bag is more expensive than the blue bag.",
+          "question": {
+            "en": "Which bag is more expensive?",
+            "th": "กระเป๋าใบไหนแพงกว่า"
+          },
+          "choices": [
+            "The red bag",
+            "The blue bag"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d093-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-more"
+            },
+            {
+              "vocabId": "v-bad"
+            },
+            {
+              "vocabId": "v-interesting"
+            },
+            {
+              "vocabId": "v-boring"
+            },
+            {
+              "vocabId": "v-famous"
+            },
+            {
+              "vocabId": "v-dangerous"
+            },
+            {
+              "vocabId": "v-comfortable"
+            },
+            {
+              "vocabId": "v-modern"
+            }
+          ]
+        },
+        {
+          "id": "d093-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรน่าสนใจกว่า"
+          },
+          "audioText": "The film was boring. The book is more interesting than the film. Last night the weather was bad. Today the weather is worse.",
+          "question": {
+            "en": "Which is more interesting?",
+            "th": "อะไรน่าสนใจกว่า"
+          },
+          "choices": [
+            "The book",
+            "The film"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d093-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The museum is more famous than the library. The road is dangerous."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: more than, better than",
+        "th": "พูด: more than, better than"
+      },
+      "exercises": [
+        {
+          "id": "d093-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The red bag is more expensive than the blue bag.",
+            "The book is more interesting than the film.",
+            "The film was boring.",
+            "The hospital is more modern than the hotel.",
+            "The museum is more famous than the library.",
+            "The sofa is more comfortable than the chair.",
+            "The road is dangerous.",
+            "The weather today is worse than yesterday."
+          ]
+        },
+        {
+          "id": "d093-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "พูดเปรียบเทียบหนังสือกับหนัง พูดว่า A ... is more interesting than a ..."
+          },
+          "prompt": "Is a book or a film more interesting?",
+          "sampleAnswer": "A book is more interesting than a film.",
+          "keywords": [
+            "more",
+            "than"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's weekend",
+        "th": "อ่าน: สุดสัปดาห์ของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d093-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last weekend Nan stayed at a modern hotel in Chiang Mai. The bed was more comfortable than her bed at home. The road near the hotel was dangerous. The traffic in Chiang Mai was better than the traffic in Bangkok. In the evening the film at the hotel was boring. Nan's book was more interesting than the film.",
+          "questions": [
+            {
+              "question": {
+                "en": "What was more interesting than the film?",
+                "th": "อะไรน่าสนใจกว่าหนัง"
+              },
+              "choices": [
+                "Nan's book",
+                "The traffic",
+                "The hotel"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Was the road near the hotel dangerous?",
+                "th": "ถนนใกล้โรงแรมอันตรายไหม"
+              },
+              "choices": [
+                "Yes, it was",
+                "No, it was not"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What was better than in Bangkok?",
+                "th": "อะไรดีกว่าที่กรุงเทพฯ"
+              },
+              "choices": [
+                "The road",
+                "The traffic",
+                "The film"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: more, better, worse",
+        "th": "เขียน: more, better, worse"
+      },
+      "exercises": [
+        {
+          "id": "d093-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "The",
+            "book",
+            "more",
+            "interesting",
+            "than",
+            "the",
+            "film"
+          ],
+          "answer": "The book is more interesting than the film",
+          "statementOnly": true
+        },
+        {
+          "id": "d093-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ดีกว่า; แย่กว่า) ใช้รูปพิเศษ"
+          },
+          "text": "The book is ___ than the film. Today is ___ than yesterday.",
+          "answer": [
+            "better",
+            "worse"
+          ]
+        },
+        {
+          "id": "d093-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กระเป๋าสีแดงแพงกว่ากระเป๋าสีน้ำเงิน",
+          "accept": [
+            "The red bag is more expensive than the blue bag",
+            "The red bag is more expensive than the blue one"
+          ]
+        },
+        {
+          "id": "d093-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พิพิธภัณฑ์มีชื่อเสียงกว่าห้องสมุด",
+          "accept": [
+            "The museum is more famous than the library"
+          ]
+        },
+        {
+          "id": "d093-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "วันนี้อากาศแย่กว่าเมื่อวาน",
+          "accept": [
+            "The weather today is worse than yesterday",
+            "Today the weather is worse than yesterday",
+            "The weather is worse today than yesterday"
+          ]
+        }
+      ]
+    }
+  ]
+}

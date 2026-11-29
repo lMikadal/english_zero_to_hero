@@ -46,3 +46,47 @@ export function checkPossessiveAccept(ctx: RuleContext): Problem[] {
   }
   return problems;
 }
+
+export const ELLIPTICAL_ACCEPT_RULE = "elliptical-accept";
+export const SYNONYM_COMPARATIVE_ACCEPT_RULE = "synonym-comparative-accept";
+
+/** "faster than Ray's bike": the elliptical "than Ray's" is as natural, so it must be accepted too. */
+export function checkEllipticalAccept(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type !== "translate_th_en") continue;
+        const m = /\bthan\s+([A-Za-z]+)['’]s\s+[a-z]+/.exec(ex.accept[0]);
+        if (!m) continue;
+        const elliptical = new RegExp(String.raw`\bthan\s+${m[1]}['’]s\s*$`, "i");
+        if (ex.accept.some((a) => elliptical.test(a.trim().replace(/[.!?]+$/, "")))) continue;
+        problems.push({ rule: ELLIPTICAL_ACCEPT_RULE, file, id: ex.id, severity: "warning", message: `the model answer "${ex.accept[0]}" repeats the noun after "than ${m[1]}'s": "...than ${m[1]}'s" (without the noun) is just as natural. Add it to accept.` });
+      }
+    }
+  }
+  return problems;
+}
+
+/** Thai เย็นกว่า / หนาวกว่า is both cooler and colder (both taught): the other one must be accepted. */
+const SYNONYMS: readonly { th: RegExp; a: string; b: string }[] = [{ th: /เย็นกว่า|หนาวกว่า/, a: "cooler", b: "colder" }];
+export function checkSynonymComparativeAccept(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type !== "translate_th_en") continue;
+        for (const { th, a, b } of SYNONYMS) {
+          if (!th.test(ex.th)) continue;
+          const first = ex.accept[0].toLowerCase();
+          const have = first.includes(a) ? a : first.includes(b) ? b : undefined;
+          if (!have) continue;
+          const other = have === a ? b : a;
+          if (ex.accept.some((x) => x.toLowerCase().includes(other))) continue;
+          problems.push({ rule: SYNONYM_COMPARATIVE_ACCEPT_RULE, file, id: ex.id, severity: "warning", message: `the Thai "${ex.th}" is both "${a}" and "${b}" (both taught), but accept has only "${have}". Add the "${other}" version.` });
+        }
+      }
+    }
+  }
+  return problems;
+}
