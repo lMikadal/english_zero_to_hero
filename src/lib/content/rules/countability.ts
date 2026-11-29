@@ -81,7 +81,7 @@ export function checkCountability(ctx: RuleContext): Problem[] {
           for (const sentence of f.text.split(/(?<=[.!?])\s+/)) {
             const t = tokenize(sentence);
             const add = (rule: string, message: string, severity?: "warning") => problems.push({ rule, file, id: ex.id, ...(severity ? { severity } : {}), message: `${f.field} "${sentence.trim()}": ${message}` });
-            const question = /\?\s*$/.test(sentence.trim());
+            const question = /\?\s*$/.test(sentence.trim()) || /^(?:is|are|was|were|do|does|did|can|could|will|would|should|must|have|has)$/.test(t[0] ?? ""); // an accepted answer has no question mark
             const negative = t.some((w) => NEGATION.has(w));
             t.forEach((w, i) => {
               const h = head(t, i + 1, s);
