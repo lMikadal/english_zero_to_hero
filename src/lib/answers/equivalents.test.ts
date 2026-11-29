@@ -36,7 +36,7 @@ describe("canonicalAnswer: contractions", () => {
   });
   it("'s before another past participle or an -ed word is left alone (ambiguous: the author must list both forms)", () => {
     expect(canonicalAnswer("he's tired")).toBe("he's tired");
-    expect(canonicalAnswer("it's gone")).toBe("it's gone");
+    expect(canonicalAnswer("it's done")).toBe("it's done");
     expect(canonicalAnswer("what's happened")).toBe("what's happened");
   });
   it("'d is only folded before like and love", () => {

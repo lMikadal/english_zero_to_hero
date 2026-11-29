@@ -98,7 +98,7 @@ export function sReading(tokens: readonly string[], i: number): "is" | "has" | n
   const t = tokens[i];
   if (t === undefined || !S_FORM.test(t)) return null;
   let next = tokens[i + 1];
-  if (next === "been" || next === "got") return "has";
+  if (next === "been" || next === "got" || (next !== undefined && PERFECT_ONLY.has(next))) return "has";
   if (t === "name's") return next !== undefined && isParticipleLike(next) ? null : "is";
   let j = i + 1;
   if (tokens[j] === "not") j++;
@@ -112,6 +112,8 @@ export function sReading(tokens: readonly string[], i: number): "is" | "has" | n
   if (!afterVery && next !== undefined && OBJECT_PRONOUNS.has(next) && /^(he|she|it)'s$/.test(t)) return "is";
   return next !== undefined && isSafeAfterS(next) ? "is" : null;
 }
+/** Participles that only the present perfect uses ("He's gone" = "He has gone"): 's before them is "has". Not: done, worn, drunk (adjectives too) and -ed words. */
+const PERFECT_ONLY = new Set(["gone", "seen", "eaten", "written", "taken", "given", "driven", "ridden", "spoken", "swum", "sung", "drawn", "forgotten"]);
 const WOULD = /^(i|you|he|she|we|they)'d$/;
 const NOT_ED = new Set(["speed", "breed", "indeed", "hundred", "need", "feed", "seed", "weed", "deed", "reed", "heed", "shed", "sled", "naked"]);
 

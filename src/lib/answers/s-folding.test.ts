@@ -131,7 +131,7 @@ describe("sReading: the one predicate", () => {
     expect(read("he's been here")).toBe("has");
     expect(read("he's not been here")).toBeNull();
     expect(read("he's never been here")).toBeNull();
-    expect(read("he's gone")).toBeNull();
+    expect(read("he's gone")).toBe("has"); expect(read("he's done")).toBeNull();
     expect(read("he's")).toBeNull();
     expect(read("he's very happy")).toBe("is");
     expect(read("he's not very happy")).toBe("is");
