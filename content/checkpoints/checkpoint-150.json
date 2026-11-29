@@ -300,6 +300,118 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        125,
+        132,
+        139,
+        146
+      ],
+      "exercises": [
+        {
+          "id": "c150-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Leo, is there any milk in the fridge? Leo: Yes, there is a carton of milk. Rose: Are there any eggs? Leo: No, there aren't any eggs. And there isn't much butter. Rose: Then we need some eggs and some butter.",
+          "question": {
+            "en": "What does Rose need?",
+            "th": "โรสต้องการอะไร"
+          },
+          "choices": [
+            "Milk and eggs",
+            "Eggs and butter",
+            "Milk and butter"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c150-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Receptionist: Good evening. Can I help you? Man: Yes, please. I would like a double room. Receptionist: How long would you like to stay? Man: Two nights. Receptionist: Would you like breakfast? Man: No, thank you. Is there wifi in the room? Receptionist: Yes, there is. It is free.",
+          "question": {
+            "en": "How long would the man like to stay?",
+            "th": "ผู้ชายคนนี้ต้องการพักนานเท่าไร"
+          },
+          "choices": [
+            "One night",
+            "Two weeks",
+            "Two nights"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c150-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "I am Nan. Last Monday my train was late and I had to take a taxi to school. It was expensive. Tomorrow I will have to get up early because I have a meeting at eight o'clock.",
+          "question": {
+            "en": "Why did Nan have to take a taxi?",
+            "th": "ทำไมแนนต้องนั่งแท็กซี่"
+          },
+          "choices": [
+            "Her train was late",
+            "She had a meeting",
+            "She got up late"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c150-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Man: Excuse me, I am lost. Which way is the hotel? Rose: Go straight along this road to the roundabout. The station is near the roundabout. The hotel is across the street from the station. Man: Are there any taxis? Rose: Yes, there are taxis in front of the hotel.",
+          "question": {
+            "en": "Where is the hotel?",
+            "th": "โรงแรมอยู่ที่ไหน"
+          },
+          "choices": [
+            "Next to the bank",
+            "Across the street from the station",
+            "Behind the library"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c150-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "Whose umbrella is this? It isn't mine. I think it is hers."
+        },
+        {
+          "id": "c150-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "How often do you go to the gym? I go twice a week."
+        },
+        {
+          "id": "c150-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "There isn't any bread, but there are a lot of eggs."
+        }
+      ]
     }
   ]
 }
