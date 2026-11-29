@@ -1,0 +1,402 @@
+{
+  "day": 121,
+  "phase": 2,
+  "week": 18,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Some and any: in the kitchen",
+    "th": "some และ any: ในห้องครัว"
+  },
+  "objectives": [
+    {
+      "en": "Say what there is with some and what there isn't with any: There is some milk. There isn't any butter",
+      "th": "บอกสิ่งที่มีด้วย some และที่ไม่มีด้วย any ได้: There is some milk. There isn't any butter"
+    },
+    {
+      "en": "Ask Is there any ...? and answer with there is / there isn't",
+      "th": "ถาม Is there any ...? และตอบด้วย there is / there isn't ได้"
+    },
+    {
+      "en": "Talk about the kitchen: butter, flour, oil, onion, garlic, recipe, cupboard",
+      "th": "พูดเรื่องห้องครัวได้: butter, flour, oil, onion, garlic, recipe, cupboard"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-any",
+    "v-butter",
+    "v-flour",
+    "v-oil",
+    "v-onion",
+    "v-garlic",
+    "v-recipe",
+    "v-cupboard"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /ʌ/ in some",
+        "th": "เสียง /ʌ/ ใน some"
+      },
+      "exercises": [
+        {
+          "id": "d121-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ah",
+          "ipa": "/ʌ/",
+          "tipTh": "some, much, onion และ oven สะกดด้วย o แต่ออกเสียงสั้น /ʌ/ (ปากเปิดครึ่ง ลิ้นอยู่กลางปาก) ไม่ใช่ 'โอ' หรือ 'ซอม' ต้องออกเป็น 'ซัม'",
+          "examples": [
+            "some",
+            "onion",
+            "oven",
+            "butter"
+          ]
+        },
+        {
+          "id": "d121-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม some และ butter มีเสียง /ʌ/"
+          },
+          "text": "There is some butter.",
+          "ipa": "/ðer ɪz sʌm ˈbʌtər/",
+          "phonemes": [
+            "ah"
+          ]
+        },
+        {
+          "id": "d121-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม any ขึ้นต้นด้วย /e/ (ไม่ใช่ 'แอ')"
+          },
+          "text": "There isn't any flour.",
+          "ipa": "/ðer ˈɪznt ˈeni ˈflaʊər/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: is there any?",
+        "th": "ฟัง: มี ... ไหม"
+      },
+      "exercises": [
+        {
+          "id": "d121-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "some / any: บางส่วน ไม่มีเลย",
+          "bodyTh": "some ใช้ในประโยคบอกเล่า There is some milk. any ใช้ในประโยคปฏิเสธและคำถาม There isn't any milk. Is there any milk?\nใช้กับนามนับไม่ได้ (some rice) และนามพหูพจน์ (some eggs) ส่วน a / an ใช้กับนามเอกพจน์เท่านั้น (an egg)\nผิดบ่อย: There isn't some rice ✗ → There isn't any rice ✓ และ I have a rice ✗ → I have some rice ✓",
+          "examples": [
+            {
+              "en": "There is some milk in the fridge.",
+              "th": "มีนมอยู่ในตู้เย็น"
+            },
+            {
+              "en": "There isn't any butter.",
+              "th": "ไม่มีเนยเลย"
+            },
+            {
+              "en": "Is there any flour?",
+              "th": "มีแป้งไหม"
+            },
+            {
+              "en": "There are some onions.",
+              "th": "มีหอมหัวใหญ่อยู่บ้าง"
+            }
+          ],
+          "structures": [
+            "some-any"
+          ],
+          "table": [
+            [
+              "ประโยค",
+              "ใช้",
+              "ตัวอย่าง"
+            ],
+            [
+              "บอกเล่า",
+              "some",
+              "There is some rice"
+            ],
+            [
+              "ปฏิเสธ",
+              "not any",
+              "There isn't any rice"
+            ],
+            [
+              "ถาม",
+              "any",
+              "Is there any rice?"
+            ],
+            [
+              "นับได้เอกพจน์",
+              "a / an",
+              "There is an egg"
+            ]
+          ]
+        },
+        {
+          "id": "d121-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่ามีเนยไหม"
+          },
+          "audioText": "Rose: I want to cook. I have a new recipe. Is there any flour? Leo: Yes, there is some flour and some oil in the cupboard. There isn't any butter. Rose: Are there any onions? Leo: There are two onions and some garlic near the fridge.",
+          "question": {
+            "en": "Is there any butter?",
+            "th": "มีเนยไหม"
+          },
+          "choices": [
+            "Yes, there is",
+            "No, there isn't"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "d121-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-any"
+            },
+            {
+              "vocabId": "v-butter"
+            },
+            {
+              "vocabId": "v-flour"
+            },
+            {
+              "vocabId": "v-oil"
+            },
+            {
+              "vocabId": "v-onion"
+            },
+            {
+              "vocabId": "v-garlic"
+            },
+            {
+              "vocabId": "v-recipe"
+            },
+            {
+              "vocabId": "v-cupboard"
+            }
+          ]
+        },
+        {
+          "id": "d121-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าโรสจะซื้ออะไร"
+          },
+          "audioText": "Dan: Is there any coffee? Rose: Yes, there is some coffee in the cupboard. There isn't any tea. I will buy some tea.",
+          "question": {
+            "en": "What will Rose buy?",
+            "th": "โรสจะซื้ออะไร"
+          },
+          "choices": [
+            "Some tea",
+            "Some coffee",
+            "Some oil"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d121-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "There is some oil in the cupboard. There isn't any garlic."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: some and any",
+        "th": "พูด: some และ any"
+      },
+      "exercises": [
+        {
+          "id": "d121-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "There is some milk.",
+            "There isn't any butter.",
+            "Is there any flour? Yes, there is.",
+            "There are some onions.",
+            "There aren't any eggs.",
+            "Is there any oil? No, there isn't.",
+            "I have some garlic.",
+            "The recipe is easy.",
+            "The cupboard is full."
+          ]
+        },
+        {
+          "id": "d121-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบว่าในตู้เย็นของคุณมีนมไหม ตอบ Yes, there is some milk. หรือ No, there isn't any milk."
+          },
+          "prompt": "Is there any milk in your fridge?",
+          "sampleAnswer": "Yes, there is some milk.",
+          "keywords": [
+            "there"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Rose's new recipe",
+        "th": "อ่าน: สูตรอาหารใหม่ของโรส"
+      },
+      "exercises": [
+        {
+          "id": "d121-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Rose has a new recipe. She needs some flour, some butter and some oil. There is some flour and some oil in the cupboard. There isn't any butter at home. There are two onions and some garlic near the fridge. Leo says: \"I will buy some butter.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What is there in the cupboard?",
+                "th": "ในตู้มีอะไร"
+              },
+              "choices": [
+                "Flour and oil",
+                "Butter and garlic",
+                "Onions and eggs"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Is there any butter at home?",
+                "th": "ที่บ้านมีเนยไหม"
+              },
+              "choices": [
+                "Yes, there is",
+                "No, there isn't"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who will buy the butter?",
+                "th": "ใครจะซื้อเนย"
+              },
+              "choices": [
+                "Leo",
+                "Dan",
+                "Rose"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: some and any",
+        "th": "เขียน: some และ any"
+      },
+      "exercises": [
+        {
+          "id": "d121-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "There",
+            "some",
+            "milk",
+            "in",
+            "the",
+            "fridge"
+          ],
+          "answer": "There is some milk in the fridge",
+          "statementOnly": true
+        },
+        {
+          "id": "d121-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย some หรือ any (มีบ้าง; ไม่มีเลย)"
+          },
+          "text": "There is ___ rice. There isn't ___ butter.",
+          "answer": [
+            "some",
+            "any"
+          ]
+        },
+        {
+          "id": "d121-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ในตู้มีแป้งอยู่บ้าง",
+          "accept": [
+            "There is some flour in the cupboard",
+            "In the cupboard there is some flour",
+            "There's some flour in the cupboard",
+            "In the cupboard there's some flour",
+            "We have some flour in the cupboard"
+          ]
+        },
+        {
+          "id": "d121-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ไม่มีเนยเลย",
+          "accept": [
+            "There isn't any butter",
+            "There is not any butter",
+            "There's no butter",
+            "There is no butter",
+            "There isn't any butter at home",
+            "We don't have any butter"
+          ]
+        },
+        {
+          "id": "d121-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มีน้ำมันไหม",
+          "accept": [
+            "Is there any oil",
+            "Do we have any oil",
+            "Do you have any oil"
+          ]
+        }
+      ]
+    }
+  ]
+}

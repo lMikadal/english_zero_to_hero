@@ -75,6 +75,10 @@ export const MUST_DAY = 114;
 export const HAVE_TO_DAY = 115;
 /** "had to" and "will have to" are NOT in the outline yet: day 130 (week 19, the review of all tenses) is a PLACEHOLDER, so the gate is a warning. */
 export const HAVE_TO_PAST_FUTURE_DAY = 130;
+/** Week 18 (phase 2): there is / there are on day 120, some / any on day 121, much / many / a lot of on day 122. */
+export const THERE_DAY = 120;
+export const SOME_ANY_DAY = 121;
+export const MUCH_MANY_DAY = 122;
 
 /** Week 15 (phase 2): going to + verb on day 99, its questions and negatives on day 100, want / need / like to + verb on day 101. */
 export const GOING_TO_DAY = 99;
@@ -114,6 +118,9 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   must: { day: MUST_DAY, what: "must / mustn't + a base verb for rules and strong duty (You must stop. You mustn't run)" },
   "have-to": { day: HAVE_TO_DAY, what: "have to / has to / don't have to + a base verb (I have to work. She has to cook. You don't have to come)" },
   "have-to-past-future": { day: HAVE_TO_PAST_FUTURE_DAY, what: "had to and will have to + a base verb (I had to go. We will have to wait); the day is a placeholder (week 19 tense review)" },
+  "there-is-are": { day: THERE_DAY, what: "there is / there are for what exists (There is a park. There are two chairs. Is there a park? Yes, there is)" },
+  "some-any": { day: SOME_ANY_DAY, what: "some in statements, any in negatives and questions (There is some milk. There isn't any milk. Is there any milk?)" },
+  "much-many": { day: MUCH_MANY_DAY, what: "many + plural nouns, much + uncountable nouns, a lot of, How much / How many + a noun (many eggs, much water, a lot of rice)" },
   "frequency-adverb": { day: FREQUENCY_ADVERB_DAY, what: "adverbs of frequency (always, usually, often, sometimes, never) and their place before the main verb / after be" },
 };
 
@@ -161,6 +168,8 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
   will: { structure: "will", day: WILL_DAY, what: 'the modal "will" / "won\'t" / \'ll (predictions, promises, decisions)', fix: `Rewrite the sentence in the present or with "going to" (taught), or explain "will" in the \`glossary\` of a read_passage.` },
   should: { structure: "should", day: SHOULD_DAY, what: 'the modal "should" / "shouldn\'t" (advice)', fix: `Rewrite the sentence as a plain statement ("Sleep early" or "It is good to sleep early" is not A1: use "I sleep early"), or explain "should" in the \`glossary\` of a read_passage.` },
   must: { structure: "must", day: MUST_DAY, what: 'the modal "must" / "mustn\'t" (rules, strong duty)', fix: `Rewrite the sentence without "must" (for example "We stop here"), or explain "must" in the \`glossary\` of a read_passage.` },
+  there: { structure: "there-is-are", day: THERE_DAY, what: '"there is" / "there are" / "there\'s" (what exists)', fix: `Rewrite the sentence with "have" or a place ("I have a park near my house", "The park is near my house"), or explain "there is" in the \`glossary\` of a read_passage.` },
+  any: { structure: "some-any", day: SOME_ANY_DAY, what: 'the word "any" (negatives and questions)', fix: `Rewrite the sentence with "no" or a name of the thing ("I have no milk"), or explain "any" in the \`glossary\` of a read_passage.` },
   could: { structure: "can-request", day: CAN_REQUEST_DAY, what: 'the polite request "Could you ...?" / "Could I ...?"', fix: `Rewrite the sentence without "could" (use "please": "Help me, please"), or explain "could" in the \`glossary\` of a read_passage.` },
   "can (request)": { structure: "can-request", day: CAN_REQUEST_DAY, what: 'a request or permission with can ("Can I have ...?", "Can we ...?", "Can you ..., please?")', fix: `Rewrite the sentence as a statement ("I want the menu, please") or explain the request in the \`glossary\` of a read_passage.` },
   than: { structure: "comparative", day: COMPARATIVE_DAY, what: 'the word "than" of the comparative', fix: `Rewrite the sentence without a comparison (for example "This bag is big"), or explain "than" in the \`glossary\` of a read_passage.` },
@@ -250,6 +259,14 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   out.set("want to + verb", { structure: "infinitive-want", day: INFINITIVE_WANT_DAY, verbs: verbBases, what: '"want / need / like to" + a base verb', fix: `Use a noun ("I want rice", "I like football") or "like swimming", or explain the form in the \`glossary\` of a read_passage.` });
   out.set("have to + verb", { structure: "have-to", day: HAVE_TO_DAY, verbs: verbBases, what: '"have / has / had to" + a base verb (duty)', fix: `Rewrite the sentence with a plain verb ("I work") or with "need to" ("I need to work", taught), or explain "have to" in the \`glossary\` of a read_passage.` });
   out.set("had to / will have to + verb", { structure: "have-to-past-future", day: HAVE_TO_PAST_FUTURE_DAY, severity: "warning", verbs: verbBases, what: '"had to" and "will have to" + a base verb (the day is a placeholder: the outline does not teach them yet)', fix: `Rewrite the sentence with the present "have to" ("I have to go") or "must", or explain the form in the \`glossary\` of a read_passage.` });
+  const nounWords = new Set<string>();
+  for (const { item } of ctx.bank.values()) {
+    if (item.pos !== "noun") continue;
+    const w = item.word.toLowerCase();
+    nounWords.add(w);
+    for (const pl of [item.forms?.plural, `${w}s`, `${w}es`, /[^aeiou]y$/.test(w) ? `${w.slice(0, -1)}ies` : undefined]) if (pl) nounWords.add(pl.toLowerCase());
+  }
+  out.set("much + noun", { structure: "much-many", day: MUCH_MANY_DAY, verbs: nounWords, what: '"much" before a noun and "How much" + a noun (many, How many + a noun and "How much is it?" are older: "many" has been vocabulary since day 19)', fix: `Rewrite the sentence with a number ("two eggs") or "some", or explain "much" in the \`glossary\` of a read_passage.` });
   out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
   out.set("most + adjective", { structure: "superlative", day: SUPERLATIVE_DAY, adjectives: mostAdj, what: `the superlative with "most" + a long adjective (the most expensive; superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "most" in the \`glossary\` of a read_passage.` });
   return out;
@@ -303,6 +320,8 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
         const negative = t[i - 1] === "not";
         if (gq && (question || negative) && !allowedStructures.has(gq.structure) && !found.includes("going to (question or negative)")) found.push("going to (question or negative)");
       }
+      const mm = gate.get("much + noun");
+      if (mm && w === "much" && mm.verbs?.has(t[i + 1] ?? "") && !["too", "so", "as", "very"].includes(t[i - 1] ?? "") && !allowedStructures.has(mm.structure) && !found.includes("much + noun")) found.push("much + noun");
       const ht = gate.get("have to + verb");
       const pf = gate.get("had to / will have to + verb");
       if (ht && pf && ["have", "has", "had"].includes(w) && t[i + 1] === "to" && ht.verbs?.has(t[i + 2] ?? "")) {

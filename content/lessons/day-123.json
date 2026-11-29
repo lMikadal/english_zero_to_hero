@@ -1,0 +1,349 @@
+{
+  "day": 123,
+  "phase": 2,
+  "week": 18,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Containers and amounts: a bottle of, a piece of",
+    "th": "ภาชนะและปริมาณ: a bottle of, a piece of"
+  },
+  "objectives": [
+    {
+      "en": "Say amounts of uncountable things: a bottle of water, a loaf of bread, a piece of cake",
+      "th": "บอกปริมาณของสิ่งที่นับไม่ได้: a bottle of water, a loaf of bread, a piece of cake"
+    },
+    {
+      "en": "Name containers and pieces: packet, tin, jar, carton, loaf, slice, piece, bar, pot",
+      "th": "เรียกภาชนะและชิ้นได้: packet, tin, jar, carton, loaf, slice, piece, bar, pot"
+    },
+    {
+      "en": "Say the final /s/ in piece and slice",
+      "th": "ออกเสียง /s/ ท้ายคำใน piece และ slice ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-packet",
+    "v-tin",
+    "v-jar",
+    "v-carton",
+    "v-loaf",
+    "v-slice",
+    "v-piece",
+    "v-bar",
+    "v-pot"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The final /s/ in piece and slice",
+        "th": "เสียง /s/ ท้ายคำใน piece และ slice"
+      },
+      "exercises": [
+        {
+          "id": "d123-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "s",
+          "ipa": "/s/",
+          "tipTh": "piece และ slice ลงท้ายด้วย /s/ ปล่อยลมผ่านฟันเบา ๆ โดยไม่สั่นคอและไม่ใส่เสียงสระเพิ่ม (ไม่ใช่ 'พีซ' หรือ 'สไลซ์ซึ') เสียงเดียวกันอยู่ท้ายคำ glass, rice และ juice",
+          "examples": [
+            "piece",
+            "slice",
+            "glass",
+            "rice"
+          ]
+        },
+        {
+          "id": "d123-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม piece ลงท้ายด้วย /s/"
+          },
+          "text": "A piece of cake.",
+          "ipa": "/ə piːs əv keɪk/",
+          "phonemes": [
+            "s"
+          ]
+        },
+        {
+          "id": "d123-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม slice และ glass ลงท้ายด้วย /s/"
+          },
+          "text": "A slice of pizza and a glass of juice.",
+          "ipa": "/ə slaɪs əv ˈpiːtsə ænd ə ɡlæs əv dʒuːs/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: shopping and snacks",
+        "th": "ฟัง: ซื้อของและของว่าง"
+      },
+      "exercises": [
+        {
+          "id": "d123-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าในตู้มีอะไร"
+          },
+          "audioText": "Rose: We need a loaf of bread, a carton of milk, a packet of noodles and a tin of soup. Dan: Is there any coffee? Rose: There is a jar of coffee in the cupboard.",
+          "question": {
+            "en": "What is there in the cupboard?",
+            "th": "ในตู้มีอะไร"
+          },
+          "choices": [
+            "A jar of coffee",
+            "A tin of soup",
+            "A packet of noodles"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d123-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-packet"
+            },
+            {
+              "vocabId": "v-tin"
+            },
+            {
+              "vocabId": "v-jar"
+            },
+            {
+              "vocabId": "v-carton"
+            },
+            {
+              "vocabId": "v-loaf"
+            }
+          ]
+        },
+        {
+          "id": "d123-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าโรสอยากได้อะไร"
+          },
+          "audioText": "Leo: I want a piece of cake and a bar of chocolate. Dan: I want a cup of coffee and a slice of pizza. Rose: I want a pot of tea.",
+          "question": {
+            "en": "What does Rose want?",
+            "th": "โรสอยากได้อะไร"
+          },
+          "choices": [
+            "A pot of tea",
+            "A cup of coffee",
+            "A glass of milk"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d123-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-slice"
+            },
+            {
+              "vocabId": "v-piece"
+            },
+            {
+              "vocabId": "v-bar"
+            },
+            {
+              "vocabId": "v-pot"
+            }
+          ]
+        },
+        {
+          "id": "d123-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I want a bar of chocolate and a jar of coffee."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: amounts",
+        "th": "พูด: ปริมาณ"
+      },
+      "exercises": [
+        {
+          "id": "d123-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "A bottle of water.",
+            "A glass of milk.",
+            "A cup of tea and a pot of tea.",
+            "A bowl of rice.",
+            "A packet of noodles and a tin of soup.",
+            "A jar of coffee.",
+            "A loaf of bread and a slice of pizza.",
+            "A piece of cake.",
+            "A bar of chocolate and a carton of milk."
+          ]
+        },
+        {
+          "id": "d123-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณอยากกินหรืออยากดื่มหนึ่งอย่าง พูดว่า I want a ... of ..."
+          },
+          "prompt": "What do you want?",
+          "sampleAnswer": "I want a glass of water.",
+          "keywords": [
+            "want"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: at the supermarket",
+        "th": "อ่าน: ที่ซูเปอร์มาร์เก็ต"
+      },
+      "exercises": [
+        {
+          "id": "d123-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Rose is at the supermarket. She wants a loaf of bread, a carton of milk, a packet of noodles and a tin of soup. The bread is thirty baht. The carton of milk is forty baht. The packet of noodles is ten baht and the tin of soup is twenty baht. She has a hundred baht.",
+          "questions": [
+            {
+              "question": {
+                "en": "How much is the carton of milk?",
+                "th": "นมหนึ่งกล่องราคาเท่าไร"
+              },
+              "choices": [
+                "Forty baht",
+                "Thirty baht",
+                "Twenty baht"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is in the tin?",
+                "th": "ในกระป๋องมีอะไร"
+              },
+              "choices": [
+                "Soup",
+                "Milk",
+                "Noodles"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How much is the packet of noodles?",
+                "th": "บะหมี่หนึ่งซองราคาเท่าไร"
+              },
+              "choices": [
+                "Ten baht",
+                "Twenty baht",
+                "Thirty baht"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: amounts",
+        "th": "เขียน: ปริมาณ"
+      },
+      "exercises": [
+        {
+          "id": "d123-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "a",
+            "I",
+            "want",
+            "glass",
+            "of",
+            "water"
+          ],
+          "answer": "I want a glass of water",
+          "statementOnly": true
+        },
+        {
+          "id": "d123-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ขวด; กา)"
+          },
+          "text": "I want a ___ of water. She has a ___ of tea.",
+          "answer": [
+            "bottle",
+            "pot"
+          ]
+        },
+        {
+          "id": "d123-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันอยากได้ขนมปังหนึ่งก้อน",
+          "accept": [
+            "I want a loaf of bread"
+          ]
+        },
+        {
+          "id": "d123-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันอยากได้ช็อกโกแลตหนึ่งแท่ง",
+          "accept": [
+            "I want a bar of chocolate"
+          ]
+        },
+        {
+          "id": "d123-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มีนมกี่กล่อง",
+          "accept": [
+            "How many cartons of milk are there",
+            "How many cartons of milk do we have"
+          ]
+        }
+      ]
+    }
+  ]
+}

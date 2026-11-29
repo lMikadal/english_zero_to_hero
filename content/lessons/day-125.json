@@ -1,0 +1,363 @@
+{
+  "day": 125,
+  "phase": 2,
+  "week": 18,
+  "type": "review",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 18 review: there is, some, any, much, many",
+    "th": "ทบทวนสัปดาห์ที่ 18: there is, some, any, much, many"
+  },
+  "objectives": [
+    {
+      "en": "Say what there is and isn't with there is / there are, some and any",
+      "th": "บอกว่ามีและไม่มีอะไรด้วย there is / there are, some และ any ได้"
+    },
+    {
+      "en": "Choose a / an, some, much, many or a lot of by the noun, and ask How much / How many",
+      "th": "เลือก a / an, some, much, many หรือ a lot of ตามคำนามได้ และถาม How much / How many ได้"
+    },
+    {
+      "en": "Say weak are and of: There are a lot of eggs",
+      "th": "ออกเสียง are และ of เบาได้: There are a lot of eggs"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d125-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม are ออกเสียงเบา (/ər/) และเน้นที่ lot"
+          },
+          "text": "There are a lot of eggs.",
+          "ipa": "/ðer ər ə ˈlɑːt əv eɡz/"
+        },
+        {
+          "id": "d125-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม any ขึ้นต้นด้วย /e/ และ butter มีเสียง /ʌ/"
+          },
+          "text": "Is there any butter? No, there isn't.",
+          "ipa": "/ɪz ðer ˈeni ˈbʌtər noʊ ðer ˈɪznt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d125-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "a / some / any และ much / many: เลือกอย่างไร",
+          "bodyTh": "a / an ใช้กับนามนับได้เอกพจน์ (a lamp) some ใช้กับนามนับไม่ได้และพหูพจน์ในประโยคบอกเล่า (some rice) any ใช้ในประโยคปฏิเสธและคำถาม\nmany + พหูพจน์ (many eggs) much + นามนับไม่ได้ (much water) a lot of ใช้ได้ทั้งสองแบบ\nนามนับไม่ได้ไม่มี a และไม่มี s: ใช้ a bottle of, a piece of แทน\nผิดบ่อย: The furnitures are new ✗ → The furniture is new ✓ และ I need an advice ✗ → I need some advice ✓",
+          "examples": [
+            {
+              "en": "There is a lamp and some milk.",
+              "th": "มีโคมไฟหนึ่งดวงและนมอยู่บ้าง"
+            },
+            {
+              "en": "There aren't any eggs.",
+              "th": "ไม่มีไข่เลย"
+            },
+            {
+              "en": "There are a lot of eggs and a lot of rice.",
+              "th": "มีไข่เยอะและข้าวเยอะ"
+            },
+            {
+              "en": "How much rice? How many eggs?",
+              "th": "ข้าวเท่าไร ไข่กี่ฟอง"
+            }
+          ],
+          "structures": [
+            "there-is-are",
+            "some-any",
+            "much-many"
+          ],
+          "table": [
+            [
+              "ชนิดนาม",
+              "ใช้",
+              "ตัวอย่าง"
+            ],
+            [
+              "นับได้ เอกพจน์",
+              "a / an",
+              "a lamp"
+            ],
+            [
+              "นับได้ พหูพจน์",
+              "many / some",
+              "many eggs"
+            ],
+            [
+              "นับไม่ได้",
+              "much / some",
+              "much water"
+            ],
+            [
+              "ทั้งสองแบบ",
+              "a lot of",
+              "a lot of rice"
+            ],
+            [
+              "ปฏิเสธ คำถาม",
+              "any",
+              "Is there any milk?"
+            ]
+          ]
+        },
+        {
+          "id": "d125-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าในตู้มีอะไร"
+          },
+          "audioText": "There is a big fridge and an oven in the kitchen. There is a cupboard near the oven. There is some flour and some oil in the cupboard. There isn't any butter. There are some onions and some garlic in the fridge. Rose has a new recipe.",
+          "question": {
+            "en": "What is there in the cupboard?",
+            "th": "ในตู้มีอะไร"
+          },
+          "choices": [
+            "Flour and oil",
+            "Butter and onions",
+            "A lamp and a mirror"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d125-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าข้าวหนึ่งกิโลราคาเท่าไร"
+          },
+          "audioText": "Rose is at the stall. Rose: How much is a kilo of rice? Woman: Forty baht. Rose wants a bunch of bananas, a loaf of bread, a carton of milk, a packet of noodles and a tin of soup. Leo has some coins.",
+          "question": {
+            "en": "How much is a kilo of rice?",
+            "th": "ข้าวหนึ่งกิโลราคาเท่าไร"
+          },
+          "choices": [
+            "Forty baht",
+            "Thirty baht",
+            "Fifty baht"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d125-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรอยู่ตรงหัวมุม"
+          },
+          "audioText": "Ann: What is there in your neighbourhood? Leo: There is a bakery on the corner and a pharmacy near the park. There is a temple and a playground near the school. There is a fountain and a statue in the square. There are two benches. There is a big mall and a tower in the city.",
+          "question": {
+            "en": "What is on the corner?",
+            "th": "อะไรอยู่ตรงหัวมุม"
+          },
+          "choices": [
+            "A bakery",
+            "A pharmacy",
+            "A temple"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d125-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "There is a jar of coffee and a pot of tea. I want a slice of pizza."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d125-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "There are a lot of eggs.",
+            "There isn't any butter.",
+            "Is there any oil?",
+            "How much is a kilo of rice?",
+            "How many coins are there?",
+            "A bar of chocolate and a piece of cake.",
+            "There is a lot of news and information.",
+            "The furniture is new.",
+            "The mirror and the curtains are clean."
+          ]
+        },
+        {
+          "id": "d125-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่ามีอะไรอยู่ในห้องครัวของคุณ พูดว่า There is a ... and some ..."
+          },
+          "prompt": "What is there in your kitchen?",
+          "sampleAnswer": "There is a fridge and some rice.",
+          "keywords": [
+            "there"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d125-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's room is small. There is a lamp on the desk and a mirror near the door. There is a shelf near the window. There are a lot of books on the shelf. There are two curtains on the window. The furniture is new.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is near the door?",
+                "th": "อะไรอยู่ใกล้ประตู"
+              },
+              "choices": [
+                "A mirror",
+                "A lamp",
+                "A shelf"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Are there many books on the shelf?",
+                "th": "บนชั้นมีหนังสือมากไหม"
+              },
+              "choices": [
+                "Yes, there are",
+                "No, there aren't"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How many curtains are there?",
+                "th": "มีผ้าม่านกี่ผืน"
+              },
+              "choices": [
+                "Two",
+                "One",
+                "Three"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d125-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "There",
+            "a",
+            "tower",
+            "in",
+            "the",
+            "city"
+          ],
+          "answer": "There is a tower in the city",
+          "statementOnly": true
+        },
+        {
+          "id": "d125-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย any, much หรือ many (ไม่มีเลย; น้ำ; ไข่)"
+          },
+          "text": "There isn't ___ butter. How ___ water? How ___ eggs?",
+          "answer": [
+            "any",
+            "much",
+            "many"
+          ]
+        },
+        {
+          "id": "d125-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ไม่มีน้ำมันเลย",
+          "accept": [
+            "There isn't any oil",
+            "There is no oil",
+            "There's no oil",
+            "We don't have any oil"
+          ]
+        },
+        {
+          "id": "d125-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มีไข่เยอะมากบนแผงขายของ",
+          "accept": [
+            "There are a lot of eggs on the stall",
+            "There are many eggs on the stall",
+            "On the stall there are a lot of eggs"
+          ]
+        },
+        {
+          "id": "d125-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ข้าวหนึ่งกิโลราคาเท่าไร",
+          "accept": [
+            "How much is a kilo of rice",
+            "How much is one kilo of rice"
+          ]
+        }
+      ]
+    }
+  ]
+}

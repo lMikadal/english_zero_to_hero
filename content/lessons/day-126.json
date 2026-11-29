@@ -1,0 +1,220 @@
+{
+  "day": 126,
+  "phase": 2,
+  "week": 18,
+  "type": "challenge",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 18 challenge: what is there?",
+    "th": "ภารกิจสัปดาห์ที่ 18: มีอะไรบ้าง"
+  },
+  "objectives": [
+    {
+      "en": "Understand talk about rooms, shops and neighbourhoods with there is / there are",
+      "th": "เข้าใจบทสนทนาเรื่องห้อง ร้านค้า และย่านที่อยู่ที่ใช้ there is / there are ได้"
+    },
+    {
+      "en": "Ask and answer with Is there any ...? How much ...? How many ...?",
+      "th": "ถามและตอบด้วย Is there any ...? How much ...? How many ...? ได้"
+    },
+    {
+      "en": "Write about your room or your neighbourhood",
+      "th": "เขียนเรื่องห้องหรือย่านของตัวเองได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d126-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม there ขึ้นต้นด้วย /ð/ (ลิ้นแตะฟันบน)"
+          },
+          "text": "Is there a lift in your apartment?",
+          "ipa": "/ɪz ðer ə lɪft ɪn jɔːr əˈpɑːrtmənt/"
+        },
+        {
+          "id": "d126-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม are ออกเสียงเบา (/ər/)"
+          },
+          "text": "How many people are there?",
+          "ipa": "/haʊ ˈmeni ˈpiːpl ər ðer/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen to descriptions",
+        "th": "ฟังคำบรรยาย"
+      },
+      "exercises": [
+        {
+          "id": "d126-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าในอพาร์ตเมนต์มีลิฟต์ไหม"
+          },
+          "audioText": "Dan: Is there a lift in your apartment? Leo's cousin: Yes, there is. There is a lift and a small balcony. There isn't a big kitchen. There is a mall near my apartment and there are a lot of people in the street.",
+          "question": {
+            "en": "Is there a lift in the cousin's apartment?",
+            "th": "ในอพาร์ตเมนต์ของลูกพี่ลูกน้องมีลิฟต์ไหม"
+          },
+          "choices": [
+            "Yes, there is",
+            "No, there isn't"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d126-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสจะซื้ออะไร"
+          },
+          "audioText": "Rose: There isn't any rice and there isn't much oil. I will buy a kilo of rice, a bottle of oil and a bunch of bananas. Leo: How much is the oil? Rose: It is sixty baht.",
+          "question": {
+            "en": "What will Rose buy?",
+            "th": "โรสจะซื้ออะไร"
+          },
+          "choices": [
+            "Rice, oil and bananas",
+            "Milk and bread",
+            "Tea and coffee"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d126-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Is there any milk? There are a lot of eggs."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Shadow and speak",
+        "th": "พูดตามและพูดเอง"
+      },
+      "exercises": [
+        {
+          "id": "d126-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Is there a lift in your apartment?",
+            "Yes, there is. There is a balcony.",
+            "There isn't any butter.",
+            "How much is a kilo of rice?",
+            "How many people are there?",
+            "There are a lot of benches.",
+            "There is a pharmacy near the park.",
+            "A loaf of bread and a bar of chocolate.",
+            "There is a lot of information."
+          ]
+        },
+        {
+          "id": "d126-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่ามีอะไรอยู่ในห้องของคุณหรือในย่านของคุณ พูดอย่างน้อย 2 ประโยคด้วย There is / There are"
+          },
+          "prompt": "What is there in your room or your neighbourhood?",
+          "sampleAnswer": "There is a lamp and a shelf. There are two chairs.",
+          "keywords": [
+            "there"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read a message",
+        "th": "อ่านข้อความ"
+      },
+      "exercises": [
+        {
+          "id": "d126-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo wrote a message to Mali: \"Hello Mali! There is a market near our house. There is a stall with a lot of fruit. Rose buys a kilo of rice and a bunch of bananas every week. There is a bakery on the corner and a temple near the school. I like our neighbourhood. Leo\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who wrote the message?",
+                "th": "ใครเขียนข้อความ"
+              },
+              "choices": [
+                "Leo",
+                "Mali",
+                "Rose"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is there near the house?",
+                "th": "ใกล้บ้านมีอะไร"
+              },
+              "choices": [
+                "A market",
+                "A tower",
+                "A mall"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Rose buy every week?",
+                "th": "โรสซื้ออะไรทุกสัปดาห์"
+              },
+              "choices": [
+                "Rice and bananas",
+                "Milk and bread",
+                "Eggs and tea"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write about a place",
+        "th": "เขียนเรื่องสถานที่"
+      },
+      "exercises": [
+        {
+          "id": "d126-write-01",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5–6 ประโยค บรรยายห้องหรือย่านของคุณ มีอะไรบ้าง (There is / There are) มีอะไรที่ไม่มี (There isn't any ...) ใช้ some, any, much, many หรือ a lot of ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write 5–6 sentences. Describe your room or your neighbourhood: what is there? What isn't there?",
+          "minWords": 25
+        }
+      ]
+    }
+  ]
+}

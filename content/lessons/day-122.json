@@ -1,0 +1,398 @@
+{
+  "day": 122,
+  "phase": 2,
+  "week": 18,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Much, many and a lot of: at the market",
+    "th": "much, many และ a lot of: ที่ตลาด"
+  },
+  "objectives": [
+    {
+      "en": "Use many with plural nouns, much with uncountable nouns and a lot of with both",
+      "th": "ใช้ many กับนามพหูพจน์ much กับนามนับไม่ได้ และ a lot of กับทั้งสองแบบได้"
+    },
+    {
+      "en": "Ask How many ...? and How much ...? and say prices in baht",
+      "th": "ถาม How many ...? และ How much ...? และบอกราคาเป็นบาทได้"
+    },
+    {
+      "en": "Say the weak of in a lot of /əv/",
+      "th": "ออกเสียง of เบา /əv/ ใน a lot of ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-lot",
+    "v-kilo",
+    "v-stall",
+    "v-bunch",
+    "v-coin",
+    "v-news",
+    "v-information"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak of in a lot of",
+        "th": "of เบาใน a lot of"
+      },
+      "exercises": [
+        {
+          "id": "d122-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/əv/",
+          "tipTh": "of ในประโยคจริงออกเสียงเบาเป็น /əv/ (ไม่ใช่ 'ออฟ') และ a lot of ต่อกันเป็น /ə ˈlɑːt əv/ เน้นที่ lot เท่านั้น",
+          "examples": [
+            "of",
+            "a lot of",
+            "bunch of",
+            "kilo of"
+          ]
+        },
+        {
+          "id": "d122-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม of ออกเสียงเบา (/əv/) และเน้นที่ lot"
+          },
+          "text": "There are a lot of eggs.",
+          "ipa": "/ðer ər ə ˈlɑːt əv eɡz/",
+          "phonemes": [
+            "schwa"
+          ]
+        },
+        {
+          "id": "d122-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม of ออกเสียงเบา (/əv/)"
+          },
+          "text": "How much is a kilo of rice?",
+          "ipa": "/haʊ mʌtʃ ɪz ə ˈkiːloʊ əv raɪs/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: at the market",
+        "th": "ฟัง: ที่ตลาด"
+      },
+      "exercises": [
+        {
+          "id": "d122-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "much / many / a lot of: มากแค่ไหน",
+          "bodyTh": "many ใช้กับนามพหูพจน์ (many eggs) much ใช้กับนามนับไม่ได้ (much water) much ส่วนใหญ่ใช้ในประโยคปฏิเสธและคำถาม ประโยคบอกเล่าใช้ a lot of ได้ทั้งสองแบบ: a lot of eggs, a lot of water\nถาม How many + พหูพจน์? How much + นามนับไม่ได้? How much ถามราคาด้วย\nผิดบ่อย: How many water? ✗ → How much water? ✓ และ I don't have many money ✗ → I don't have much money ✓",
+          "examples": [
+            {
+              "en": "There are many eggs.",
+              "th": "มีไข่เยอะ"
+            },
+            {
+              "en": "There isn't much water.",
+              "th": "ไม่มีน้ำมาก"
+            },
+            {
+              "en": "How many eggs are there?",
+              "th": "มีไข่กี่ฟอง"
+            },
+            {
+              "en": "I have a lot of money.",
+              "th": "ฉันมีเงินเยอะ"
+            }
+          ],
+          "structures": [
+            "much-many"
+          ],
+          "table": [
+            [
+              "ใช้กับ",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "พหูพจน์",
+              "many",
+              "many eggs"
+            ],
+            [
+              "นับไม่ได้",
+              "much",
+              "much water"
+            ],
+            [
+              "ทั้งสองแบบ",
+              "a lot of",
+              "a lot of rice"
+            ],
+            [
+              "ถามจำนวน",
+              "How many ...?",
+              "How many eggs?"
+            ],
+            [
+              "ถามปริมาณ ราคา",
+              "How much ...?",
+              "How much rice?"
+            ]
+          ]
+        },
+        {
+          "id": "d122-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าข้าวหนึ่งกิโลราคาเท่าไร"
+          },
+          "audioText": "At the stall: Rose: How much is a kilo of rice? Woman: It is forty baht. Rose: Two kilos, please. And how many eggs are there in the box? Woman: There are ten eggs. Rose: I will take the eggs.",
+          "question": {
+            "en": "How much is a kilo of rice?",
+            "th": "ข้าวหนึ่งกิโลราคาเท่าไร"
+          },
+          "choices": [
+            "Forty baht",
+            "Fifty baht",
+            "Ten baht"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d122-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-lot"
+            },
+            {
+              "vocabId": "v-kilo"
+            },
+            {
+              "vocabId": "v-stall"
+            },
+            {
+              "vocabId": "v-bunch"
+            },
+            {
+              "vocabId": "v-coin"
+            },
+            {
+              "vocabId": "v-news"
+            },
+            {
+              "vocabId": "v-information"
+            }
+          ]
+        },
+        {
+          "id": "d122-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่ามีรูปภาพมากไหม"
+          },
+          "audioText": "Leo: There is a lot of news in the newspaper today. Ann: Is there much information in it? Leo: Yes, there is. There aren't many pictures.",
+          "question": {
+            "en": "Are there many pictures in the newspaper?",
+            "th": "ในหนังสือพิมพ์มีรูปภาพมากไหม"
+          },
+          "choices": [
+            "No, there aren't",
+            "Yes, there are"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d122-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "There is a lot of news and information. How many coins are there?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: how much, how many",
+        "th": "พูด: how much, how many"
+      },
+      "exercises": [
+        {
+          "id": "d122-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "How much is a kilo of rice?",
+            "Forty baht, please.",
+            "How many eggs are there?",
+            "There are ten eggs.",
+            "There isn't much water.",
+            "There are a lot of coins.",
+            "I want a bunch of bananas.",
+            "I have a lot of homework.",
+            "There is a lot of information. The news is good."
+          ]
+        },
+        {
+          "id": "d122-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบว่ามีเงินในกระเป๋าเงินของคุณมากไหม ตอบ There is a lot of money. หรือ There isn't much money."
+          },
+          "prompt": "Is there much money in your wallet?",
+          "sampleAnswer": "There isn't much money.",
+          "keywords": [
+            "much"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: at a stall",
+        "th": "อ่าน: ที่แผงขายของ"
+      },
+      "exercises": [
+        {
+          "id": "d122-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Rose and Leo are at a stall. Rose wants a kilo of rice and a bunch of bananas. The rice is forty baht a kilo. The bunch of bananas is thirty baht. There are a lot of eggs on the stall. Leo has some coins. He pays the woman.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Rose want?",
+                "th": "โรสอยากได้อะไร"
+              },
+              "choices": [
+                "Rice and bananas",
+                "Eggs and milk",
+                "Tea and coffee"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How much is the bunch of bananas?",
+                "th": "กล้วยหนึ่งหวีราคาเท่าไร"
+              },
+              "choices": [
+                "Thirty baht",
+                "Forty baht",
+                "Ten baht"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo have?",
+                "th": "ลีโอมีอะไร"
+              },
+              "choices": [
+                "Some coins",
+                "A lot of eggs",
+                "A kilo of rice"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: much, many, a lot of",
+        "th": "เขียน: much, many, a lot of"
+      },
+      "exercises": [
+        {
+          "id": "d122-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "are",
+            "How",
+            "many",
+            "eggs",
+            "there"
+          ],
+          "answer": "How many eggs are there"
+        },
+        {
+          "id": "d122-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย much หรือ many (น้ำ; ไข่)"
+          },
+          "text": "How ___ water is there? How ___ eggs are there?",
+          "answer": [
+            "much",
+            "many"
+          ]
+        },
+        {
+          "id": "d122-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ไม่มีน้ำมาก",
+          "accept": [
+            "There isn't much water",
+            "There is not much water",
+            "There's not much water",
+            "We don't have much water"
+          ]
+        },
+        {
+          "id": "d122-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มีไข่เยอะมาก",
+          "accept": [
+            "There are a lot of eggs",
+            "There are many eggs",
+            "There are lots of eggs",
+            "We have a lot of eggs",
+            "We have many eggs"
+          ]
+        },
+        {
+          "id": "d122-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ข้าวหนึ่งกิโลราคาเท่าไร",
+          "accept": [
+            "How much is a kilo of rice",
+            "How much is one kilo of rice"
+          ]
+        }
+      ]
+    }
+  ]
+}

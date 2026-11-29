@@ -149,6 +149,8 @@ export const vocabItemSchema = z.strictObject({
   examples: z.array(bilingual).min(1),
   collocations: z.array(text).optional(),
   forms: z.record(z.string(), text).optional(),
+  /** Nouns only: "uncountable" (rice, advice: no a / an, no plural, much not many), "countable", or "both" (coffee, fish). Unmarked = not checked. */
+  countability: z.enum(["countable", "uncountable", "both"]).optional(),
 });
 export const vocabFileSchema = z.array(vocabItemSchema);
 
