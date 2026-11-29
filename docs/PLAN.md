@@ -203,4 +203,5 @@
 - [ ] สัปดาห์ที่ 21 (day-141..147) เขียนแล้ว รอตรวจ (49 คำใหม่: next to / in front of / across (การ์ดวัน 141), ถามทางและบอกทาง (142), โรงแรม, บ้านและเพื่อนบ้าน, ธรรมชาติ 2; กฎ place-prepositions และประตู next to / along / through)
 - [ ] สัปดาห์ที่ 22 (day-148..150) เขียนแล้ว รอตรวจ (14 คำใหม่ ทบทวนเฟส 2 ไม่มีไวยากรณ์ใหม่; กฎ: วันทบทวนของสัปดาห์ปิดเฟสสอนคำใหม่ได้ และ week-recycle ตรวจสัปดาห์ 3 วัน; วัน 150 เป็นวัน checkpoint 5)
 - [ ] สัปดาห์ 22b–23 (day-151..161, เฟส 3) เขียนแล้ว รอตรวจ (24 + 37 = 61 คำใหม่ใน `a2.json`; present perfect 151, ช่อง 3 152, ถาม 155, just / already / yet 156, been / gone 157; วัน 154 ทบทวน 160 ทบทวน 161 ภารกิจ); กฎใหม่ `present-perfect-form`, `extra-accept-words`, `structure-not-yet` ดู `docs/CONTENT_SCHEMA.md`
+- [ ] สัปดาห์ 24–25 (day-162..175, เฟส 3) เขียนแล้ว รอตรวจ (38 + 40 = 78 คำใหม่ใน `a2.json`; for / since 162, present perfect กับอดีต 163 และ 169, too / enough 164, manner adverbs 170; ทบทวน 167 และ 174 ภารกิจ 168 และ 175); กฎใหม่ `for-since-form`, `manner-adverb-form` (รวม too-enough-form) และประตู too / enough / adverbs-manner
 
