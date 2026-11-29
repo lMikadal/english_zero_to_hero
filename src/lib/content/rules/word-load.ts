@@ -82,7 +82,23 @@ export function checkWeekRecycle(ctx: RuleContext, fromWeek = WEEK_RECYCLE_FROM_
     if (week < fromWeek) continue;
     const review = days.filter((d) => d.lesson.type === "review" || d.lesson.type === "challenge");
     const teaching = days.filter((d) => d.lesson.type === "lesson");
-    if (review.length === 0 || teaching.length === 0) continue;
+    if (review.length === 0) continue;
+    if (teaching.length === 0) {
+      // a closing week of review and challenge days only (days 148-150): a word taught on one of them must come back on a LATER day of the week
+      const missingLater = review.flatMap((d) => d.lesson.vocab.flatMap((id) => {
+        const entry = ctx.bank.get(id);
+        if (!entry) return [];
+        const later = review.filter((x) => x.lesson.day > d.lesson.day);
+        if (later.length === 0) return []; // the last day: word-exposure covers it
+        const seenLater = new Set(later.flatMap((x) => tokensByExercise(x.lesson).flatMap((e) => e.tokens)));
+        return [...usageForms(entry.item)].some((f) => seenLater.has(f)) ? [] : [`"${entry.item.word}" (day ${d.lesson.day})`];
+      }));
+      if (missingLater.length > 0) problems.push({
+        rule: WEEK_RECYCLE_RULE, file: review[review.length - 1].file, severity: "warning",
+        message: `week ${week}: ${missingLater.join(", ")} ${missingLater.length === 1 ? "is" : "are"} taught on a review day but does not come back on a later day of the week (days ${review.map((d) => d.lesson.day).join(", ")}) outside vocab_match. Use every new word again on a later day.`,
+      });
+      continue;
+    }
     const seen = new Set(review.flatMap((d) => tokensByExercise(d.lesson).flatMap((e) => e.tokens)));
     const missing = teaching.flatMap((d) => d.lesson.vocab.flatMap((id) => {
       const entry = ctx.bank.get(id);
