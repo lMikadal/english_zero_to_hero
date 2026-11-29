@@ -9,7 +9,7 @@ import { checkedEnglish, grammarGates } from "./grammar-not-yet";
 import { tokenize } from "./lexicon";
 
 export const TO_INFINITIVE_RULE = "to-infinitive";
-const WANT = new Set(["want", "wants", "wanted", "need", "needs", "needed", "like", "likes", "liked"]);
+const WANT = new Set(["want", "wants", "wanted", "need", "needs", "needed", "like", "likes", "liked", "hope", "hopes", "hoped", "hate", "hates", "hated", "love", "loves", "loved"]);
 const BAD_STRUCTURES = new Set(["third-person-s", "es-ending", "past-regular", "past-irregular"]);
 const SUBJECTS = new Set(["i", "you", "he", "she", "it", "we", "they", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 

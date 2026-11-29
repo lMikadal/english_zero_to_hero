@@ -72,7 +72,7 @@ export const SUPERLATIVE_DAY = 106;
 export const GOING_TO_DAY = 99;
 export const GOING_TO_QUESTION_DAY = 100;
 export const INFINITIVE_WANT_DAY = 101;
-const WANT_VERBS = new Set(["want", "wants", "wanted", "need", "needs", "needed", "like", "likes", "liked"]);
+const WANT_VERBS = new Set(["want", "wants", "wanted", "need", "needs", "needed", "like", "likes", "liked", "hope", "hopes", "hoped", "hate", "hates", "hated", "love", "loves", "loved"]);
 
 /**
  * The grammar structures a grammar_note can explain (`structures` ids) and the first day each is allowed. Every gate below
