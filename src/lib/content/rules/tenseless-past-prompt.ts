@@ -26,6 +26,8 @@ export function checkTenselessPastPrompt(ctx: RuleContext): Problem[] {
         if (ex.type !== "translate_th_en") continue;
         // present perfect (have / has + participle): the Thai เคย / ไม่เคย / แล้ว carries the tense, a past marker would be wrong
         if (/\b(?:have|has)\b(?!\s+to\b)/i.test(ex.accept[0]) || /'ve\b/i.test(ex.accept[0])) continue;
+        // past continuous (was / were + -ing): กำลัง ... ตอนที่ / ขณะที่ in the Thai carries the tense
+        if (/\b(?:was|were)\s+(?:not\s+|never\s+)?[a-z]{3,}ing\b/i.test(ex.accept[0])) continue;
         const past = usedForms(ex.accept[0], gate).filter((f) => PAST_STRUCTURES.has(gate.get(f)!.structure));
         if (past.length === 0 || PAST_MARKERS.some((m) => ex.th.includes(m))) continue;
         problems.push({

@@ -5,7 +5,7 @@ import { buildContext } from "./context";
 import { checkQuestionOrder, checkSubjectQuestion } from "./question-order";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
-const bank = [...["live", "stay", "come", "want", "like", "happen", "wake", "work", "go", "leave", "ring", "fall", "arrive"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb" })), vocabItem({ id: "v-time", word: "time" }), vocabItem({ id: "v-colour", word: "colour" })];
+const bank = [vocabItem({ id: "v-ring", word: "ring", pos: "verb", forms: { past: "rang", pastParticiple: "rung" } }), ...["live", "stay", "come", "want", "like", "happen", "wake", "work", "go", "leave", "fall", "arrive"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb" })), vocabItem({ id: "v-time", word: "time" }), vocabItem({ id: "v-colour", word: "colour" })];
 const say = (text: string): Exercise => ({ id: exId(134, "speak"), type: "repeat_after_me", instruction, text });
 const ctx = (text: string) => buildContext(data([lessonFile(134, [], [say(text)])], [vocabFile(bank)]));
 
@@ -28,7 +28,8 @@ describe("question-word-order (error): a question word needs do / does / did / b
 
 describe("question-word-order: When + a clause + a main clause is not a question (week 26)", () => {
   it("is quiet for 'When the phone rang I was cooking' and 'When Leo fell he was riding his bike' as an accepted answer", () => {
-    for (const t of ["When the phone rang I was cooking", "When Leo fell he was riding his bike", "When you arrived he left"]) expect(checkQuestionOrder(ctx(t)), t).toEqual([]);
+    const acc = (t: string) => checkQuestionOrder(buildContext(data([lessonFile(176, [], [{ id: exId(176, "write"), type: "translate_th_en", instruction, th: "ก", accept: ["Ok it", t] } as Exercise])], [vocabFile(bank)])));
+    for (const t of ["When the phone rang I was cooking", "When Leo fell he was riding his bike", "When you arrived he left"]) expect(acc(t), t).toEqual([]);
   });
   it("still flags a real question with the wrong order", () => {
     for (const t of ["When you arrive?", "When you leave work?"]) expect(checkQuestionOrder(ctx(t)).length, t).toBe(1);
