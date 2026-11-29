@@ -1,0 +1,351 @@
+{
+  "day": 128,
+  "phase": 2,
+  "week": 19,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "At the airport: departure, delay, security",
+    "th": "ที่สนามบิน: departure, delay, security"
+  },
+  "objectives": [
+    {
+      "en": "Talk about the airport: terminal, departure, arrival, boarding, security, delay, trolley, visa",
+      "th": "พูดเรื่องสนามบินได้: terminal, departure, arrival, boarding, security, delay, trolley, visa"
+    },
+    {
+      "en": "Understand an announcement: There is a delay. Boarding is at the gate",
+      "th": "เข้าใจประกาศได้: There is a delay. Boarding is at the gate"
+    },
+    {
+      "en": "Stress the second syllable of departure, arrival, delay and announcement",
+      "th": "เน้นพยางค์ที่สองของ departure, arrival, delay และ announcement ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-departure",
+    "v-arrival",
+    "v-terminal",
+    "v-boarding",
+    "v-security",
+    "v-delay",
+    "v-trolley",
+    "v-visa",
+    "v-announcement",
+    "v-journey"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in departure and delay",
+        "th": "การเน้นเสียงใน departure และ delay"
+      },
+      "exercises": [
+        {
+          "id": "d128-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "คำเหล่านี้เน้นพยางค์ที่สอง: deˈPARture, arˈRIval, deˈLAY และ anˈNOUNCEment ต่างจาก LIMit และ LITter ที่เน้นพยางค์แรก พยางค์แรกเบาและสั้น ออกเป็น /dɪ/ หรือ /ə/",
+          "examples": [
+            "departure",
+            "arrival",
+            "delay",
+            "announcement"
+          ]
+        },
+        {
+          "id": "d128-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม departure เน้นพยางค์ที่สอง (deˈPARture)"
+          },
+          "text": "The departure is at ten o'clock.",
+          "ipa": "/ðə dɪˈpɑːrtʃər ɪz æt ten əˈklɑːk/"
+        },
+        {
+          "id": "d128-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม delay เน้นพยางค์ที่สอง (deˈLAY)"
+          },
+          "text": "There is a delay.",
+          "ipa": "/ðer ɪz ə dɪˈleɪ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Nan at the airport",
+        "th": "ฟัง: แนนที่สนามบิน"
+      },
+      "exercises": [
+        {
+          "id": "d128-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าเที่ยวบินออกกี่โมง"
+          },
+          "audioText": "Nan: I am in terminal two. The departure is at ten o'clock and the arrival is at twelve o'clock. I have to queue at the desk. Rose: Do you need a visa? Nan: No, I don't. Chiang Mai is in Thailand. I only need my passport and the boarding pass.",
+          "question": {
+            "en": "What time is the departure?",
+            "th": "เที่ยวบินออกกี่โมง"
+          },
+          "choices": [
+            "Ten o'clock",
+            "Nine o'clock",
+            "Six o'clock"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d128-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-departure"
+            },
+            {
+              "vocabId": "v-arrival"
+            },
+            {
+              "vocabId": "v-terminal"
+            },
+            {
+              "vocabId": "v-boarding"
+            },
+            {
+              "vocabId": "v-security"
+            }
+          ]
+        },
+        {
+          "id": "d128-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังประกาศแล้วตอบว่าเที่ยวบินล่าช้าเท่าไร"
+          },
+          "audioText": "Announcement: There is a delay. The flight to Chiang Mai is one hour late. Boarding is at gate five. Passengers must wait at the gate. Nan: One hour. The journey is one hour too. I will have lunch.",
+          "question": {
+            "en": "How late is the flight?",
+            "th": "เที่ยวบินล่าช้าเท่าไร"
+          },
+          "choices": [
+            "One hour",
+            "Two hours",
+            "Three hours"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d128-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-delay"
+            },
+            {
+              "vocabId": "v-trolley"
+            },
+            {
+              "vocabId": "v-visa"
+            },
+            {
+              "vocabId": "v-announcement"
+            },
+            {
+              "vocabId": "v-journey"
+            }
+          ]
+        },
+        {
+          "id": "d128-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Listen to the announcement. The arrival is at twelve o'clock. Leo has a trolley."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at the airport",
+        "th": "พูด: ที่สนามบิน"
+      },
+      "exercises": [
+        {
+          "id": "d128-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The departure is at ten o'clock.",
+            "The arrival is at twelve o'clock.",
+            "There is a delay.",
+            "The terminal is big.",
+            "Boarding is at the gate.",
+            "There is a long queue at security.",
+            "The luggage is on the trolley.",
+            "Do you need a visa?",
+            "The journey is one hour.",
+            "Listen to the announcement."
+          ]
+        },
+        {
+          "id": "d128-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่ต้องแสดงที่สนามบิน พูดว่า You must show ..."
+          },
+          "prompt": "What must you show at the airport?",
+          "sampleAnswer": "You must show your passport.",
+          "keywords": [
+            "must"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's flight",
+        "th": "อ่าน: เที่ยวบินของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d128-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan is at the airport. She is going to Chiang Mai. The terminal is big and there is a long queue at security. Rose and Leo are with her. Leo has the luggage on a trolley. Then there is an announcement: there is a delay of one hour. Boarding is at the gate. The journey is one hour.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where is the long queue?",
+                "th": "คิวยาวอยู่ที่ไหน"
+              },
+              "choices": [
+                "At security",
+                "At the gate",
+                "At the desk"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who has the luggage on a trolley?",
+                "th": "ใครเข็นกระเป๋าบนรถเข็น"
+              },
+              "choices": [
+                "Leo",
+                "Rose",
+                "Nan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How long is the journey?",
+                "th": "การเดินทางนานแค่ไหน"
+              },
+              "choices": [
+                "One hour",
+                "Two hours",
+                "Three hours"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: at the airport",
+        "th": "เขียน: ที่สนามบิน"
+      },
+      "exercises": [
+        {
+          "id": "d128-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "There",
+            "a",
+            "delay",
+            "today"
+          ],
+          "answer": "There is a delay today",
+          "statementOnly": true
+        },
+        {
+          "id": "d128-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (คิว; เวลาออก)"
+          },
+          "text": "There is a long ___ at security. The ___ is at ten o'clock.",
+          "answer": [
+            "queue",
+            "departure"
+          ]
+        },
+        {
+          "id": "d128-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มีความล่าช้า",
+          "accept": [
+            "There is a delay",
+            "There's a delay"
+          ]
+        },
+        {
+          "id": "d128-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณต้องใช้วีซ่าไหม",
+          "accept": [
+            "Do you need a visa",
+            "Do you have to have a visa"
+          ]
+        },
+        {
+          "id": "d128-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฟังประกาศ",
+          "accept": [
+            "Listen to the announcement"
+          ]
+        }
+      ]
+    }
+  ]
+}
