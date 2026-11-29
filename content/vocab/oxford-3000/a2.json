@@ -980,7 +980,7 @@
     "ipa": { "us": "/ɪnˈvent/", "uk": "/ɪnˈvent/" },
     "th": "ประดิษฐ์",
     "topics": ["work_study"],
-    "examples": [{ "en": "Who invented the phone?", "th": "ใครประดิษฐ์โทรศัพท์" }, { "en": "People invent new things.", "th": "ผู้คนประดิษฐ์ของใหม่ ๆ" }],
+    "examples": [{ "en": "Who invented the phone?", "th": "ใครประดิษฐ์โทรศัพท์" }, { "en": "People invent new games.", "th": "ผู้คนประดิษฐ์เกมใหม่ ๆ" }],
     "collocations": ["invent a machine"]
   },
   {
@@ -1003,7 +1003,7 @@
     "ipa": { "us": "/ˈempaɪər/", "uk": "/ˈempaɪə/" },
     "th": "จักรวรรดิ",
     "topics": ["people_family"],
-    "examples": [{ "en": "The empire was big.", "th": "จักรวรรดิใหญ่โต" }, { "en": "The queen ruled the empire.", "th": "พระราชินีปกครองจักรวรรดิ" }],
+    "examples": [{ "en": "The empire was big.", "th": "จักรวรรดิใหญ่โต" }, { "en": "The queen lived in the empire.", "th": "พระราชินีอาศัยอยู่ในจักรวรรดิ" }],
     "collocations": ["a big empire"],
     "forms": { "plural": "empires" }
   },
@@ -1061,7 +1061,7 @@
     "ipa": { "us": "/skɪld/", "uk": "/skɪld/" },
     "th": "ชำนาญ, มีฝีมือ",
     "topics": ["work_study"],
-    "examples": [{ "en": "Mali is a skilled painter.", "th": "มาลีเป็นช่างวาดที่มีฝีมือ" }, { "en": "A skilled worker is important.", "th": "คนงานที่มีฝีมือสำคัญ" }],
+    "examples": [{ "en": "Mali is a skilled artist.", "th": "มาลีเป็นศิลปินที่มีฝีมือ" }, { "en": "A skilled worker is important.", "th": "คนงานที่มีฝีมือสำคัญ" }],
     "collocations": ["a skilled worker"],
     "forms": { "gradable": "no" }
   },
