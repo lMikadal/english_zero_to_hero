@@ -151,7 +151,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าเที่ยวบินนานเท่าไร"
           },
-          "audioText": "Ann: What is the distance from Bangkok to Chiang Mai? How far is it? Leo: It is seven hundred kilometres. Ann: How long is the flight? Leo: It is one hour. Ann: And how long is the train? Leo: It is thirteen hours.",
+          "audioText": "Ann: What is the distance from Bangkok to Chiang Mai? How far is it? Leo: Wait a second. It is seven hundred kilometres. Ann: How long is the flight? Leo: It is one hour. Ann: And how long is the journey by train? Leo: It is thirteen hours.",
           "question": {
             "en": "How long is the flight?",
             "th": "เที่ยวบินนานเท่าไร"
@@ -214,8 +214,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "How far is it? It is two kilometres. Wait one minute. Wait a second.",
-          "strict": true
+          "audioText": "How far is it? It is two kilometres. Wait one minute."
         }
       ]
     },

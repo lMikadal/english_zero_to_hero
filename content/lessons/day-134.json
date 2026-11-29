@@ -147,7 +147,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าลูกพี่ลูกน้องของลีโออยู่ที่ไหน"
           },
-          "audioText": "Dan: Welcome to the interview. Where do you live? Leo's cousin: I live in an apartment in Bangkok. Dan: How old are you? Leo's cousin: I am twenty-five. Dan: Are you married? Leo's cousin: No, I am single. Dan: Why would you like to be a nurse? Leo's cousin: I like to help people.",
+          "audioText": "Dan: Welcome to the interview. Where do you live? Leo's cousin: I live in an apartment in Bangkok. Dan: How old are you? Leo's cousin: I am twenty-five. Dan: Why would you like to be a nurse? Leo's cousin: I like to help people.",
           "question": {
             "en": "Where does Leo's cousin live?",
             "th": "ลูกพี่ลูกน้องของลีโออยู่ที่ไหน"
@@ -198,7 +198,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าลูกพี่ลูกน้องของลีโอแต่งงานแล้วไหม"
           },
-          "audioText": "Leo: I want to introduce my cousin. Ann: Nice to meet you. I have a question. Is he married? Leo's cousin: No, I am single.",
+          "audioText": "Leo: I want to introduce my cousin. Ann: Nice to meet you. I have a question. Is he married? Leo: No, he is single. Ann: And Dan and Rose? Leo: They are married.",
           "question": {
             "en": "Is Leo's cousin married?",
             "th": "ลูกพี่ลูกน้องของลีโอแต่งงานแล้วไหม"
@@ -275,7 +275,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo's cousin has an interview at the hospital. The interview is at nine o'clock. Dan asks some questions. Where does he live? He lives in an apartment in Bangkok. How old is he? His age is twenty-five. Is he married? No, he is single. He gives Dan his address and his surname. Leo introduces his cousin to Ann.",
+          "text": "Leo's cousin has an interview at the hospital. The interview is at nine o'clock. Dan asks some questions. Where does he live? He lives in an apartment in Bangkok. How old is he? He is twenty-five. He gives Dan his age, his address and his surname. After the interview Leo introduces his cousin to Ann. Dan and Rose are married and Leo's cousin is single.",
           "questions": [
             {
               "question": {
@@ -303,12 +303,13 @@
             },
             {
               "question": {
-                "en": "Is Leo's cousin married?",
-                "th": "ลูกพี่ลูกน้องของลีโอแต่งงานแล้วไหม"
+                "en": "Who does Leo introduce his cousin to?",
+                "th": "ลีโอแนะนำลูกพี่ลูกน้องให้ใคร"
               },
               "choices": [
-                "No, he is single",
-                "Yes, he is married"
+                "Ann",
+                "Rose",
+                "Nan"
               ],
               "answer": 0
             }
@@ -357,7 +358,8 @@
           },
           "th": "คุณอายุเท่าไร",
           "accept": [
-            "How old are you"
+            "How old are you",
+            "What is your age"
           ]
         },
         {
@@ -381,7 +383,8 @@
           },
           "th": "ใครอยู่ในกรุงเทพฯ",
           "accept": [
-            "Who lives in Bangkok"
+            "Who lives in Bangkok",
+            "Who is in Bangkok"
           ]
         }
       ]

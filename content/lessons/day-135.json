@@ -204,14 +204,14 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่ากระเป๋าใบไหนเป็นของแนน"
           },
-          "audioText": "Mali: Which bag is yours, Rose? Rose: The green bag is mine. Mali: And which bag is Nan's? Rose: The pink bag is hers.",
+          "audioText": "Mali: Which bag is yours, Rose? Rose: The blue bag is mine. Mali: And which bag is Nan's? Rose: The pink bag is hers.",
           "question": {
             "en": "Which bag is Nan's?",
             "th": "กระเป๋าใบไหนเป็นของแนน"
           },
           "choices": [
             "The pink bag",
-            "The green bag",
+            "The blue bag",
             "The red bag"
           ],
           "answer": 0
@@ -278,7 +278,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "On the teacher's desk there is a red bag, a blue umbrella and a phone. The red bag is Ann's. The umbrella is Leo's. The teacher asks: \"Who is the owner of the phone?\" Nan says: \"It is mine.\"",
+          "text": "On the teacher's desk there is a red bag, a blue umbrella and a phone. The red bag is Ann's. The umbrella is Leo's. Ann asks: \"Who is the owner of the phone?\" Nan says: \"It is mine.\"",
           "questions": [
             {
               "question": {
@@ -376,7 +376,8 @@
           "th": "รถคันนี้เป็นของเรา",
           "accept": [
             "The car is ours",
-            "This car is ours"
+            "This car is ours",
+            "This is our car"
           ]
         },
         {

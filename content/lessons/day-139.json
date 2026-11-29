@@ -129,7 +129,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าลูกพี่ลูกน้องของลีโออายุเท่าไร"
           },
-          "audioText": "Dan: This is the interview. I have a question. What is your surname? What is your address? How old are you? Are you married? Leo's cousin: I am twenty-five. I am single. Dan: I want to introduce my colleague.",
+          "audioText": "Dan: This is the interview. I have a question. What is your surname? What is your address? How old are you? Leo's cousin: I am twenty-five. Dan: I want to introduce my colleague.",
           "question": {
             "en": "How old is Leo's cousin?",
             "th": "ลูกพี่ลูกน้องของลีโออายุเท่าไร"
@@ -147,7 +147,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่ามือถือสีดำเป็นของใคร"
           },
-          "audioText": "Ann: Whose mobile is this? Leo: Which one? Ann: The black mobile. Leo: It is not mine. It is hers. Ann: Who is the owner? Leo: Nan is the owner. The battery is empty. Send a text to Nan. Ann: Is the charger yours? Leo: No, it is theirs.",
+          "audioText": "Ann: Whose mobile is this? Leo: Which one? Ann: The black mobile. Leo: It is not mine. It is Nan's. It is hers. Ann: Who is the owner? Leo: Nan is the owner. The battery is empty. Send a text to Nan. Ann: Is the charger yours? Leo: No, it is Rose and Dan's. It is theirs.",
           "question": {
             "en": "Whose is the black mobile?",
             "th": "มือถือสีดำเป็นของใคร"
@@ -183,8 +183,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "The distance is two kilometres. Wait a second. I call Mali twice a week.",
-          "strict": true
+          "audioText": "The distance is two kilometres. I call Mali twice a week."
         }
       ]
     },
@@ -210,7 +209,9 @@
             "My schedule is busy today.",
             "Please reply to my email.",
             "Please contact me.",
-            "There is no signal."
+            "There is no signal.",
+            "Wait a second, please.",
+            "Dan and Rose are married. Leo's cousin is single."
           ]
         },
         {
@@ -324,7 +325,8 @@
           },
           "th": "คุณอยู่ที่ไหน",
           "accept": [
-            "Where do you live"
+            "Where do you live",
+            "Where are you"
           ]
         },
         {
@@ -336,7 +338,8 @@
           "th": "กระเป๋าใบนี้เป็นของฉัน",
           "accept": [
             "This bag is mine",
-            "The bag is mine"
+            "The bag is mine",
+            "This is my bag"
           ]
         },
         {
