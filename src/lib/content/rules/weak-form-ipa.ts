@@ -26,7 +26,10 @@ export function checkWeakFormIpa(ctx: RuleContext): Problem[] {
           const inText = new RegExp(String.raw`\b${word}\b(?!['’]t)`, "i").test(ex.text);
           if (named && inText && STRONG_FORMS[word] && forms.some((f) => ex.ipa!.includes(f))) {
             // a strong form inside the sentence contradicts "weak"; the last word may be strong ("Yes, I can.")
-            const strongAt = words.findIndex((w, i) => i < words.length - 1 && STRONG_FORMS[word]!.includes(w.replace(/^[ˈˌ]/, "")) && !(word === "to" && /^[ˈˌ]?[aeiouæɑɒɔəɜɪʊʌɛɐɚɝ]/.test(words[i + 1] ?? "")));
+            const textWords = ex.text.toLowerCase().replace(/[’‘ʼ´`]/g, "'").match(/[a-z]+(?:'[a-z]+)*/g) ?? [];
+            // the IPA token and the text word at the same position must be the named word: /tuː/ of "too" / "two" is not a strong "to"
+            const isNamed = (i: number) => textWords.length !== words.length || textWords[i] === word;
+            const strongAt = words.findIndex((w, i) => i < words.length - 1 && isNamed(i) && STRONG_FORMS[word]!.includes(w.replace(/^[ˈˌ]/, "")) && !(word === "to" && /^[ˈˌ]?[aeiouæɑɒɔəɜɪʊʌɛɐɚɝ]/.test(words[i + 1] ?? "")));
             if (strongAt >= 0) problems.push({ rule: WEAK_FORM_IPA_RULE, file, id: ex.id, message: `the instruction calls "${word}" weak but the IPA ${ex.ipa} has the strong /${words[strongAt]}/ inside the sentence. Use the weak form (${forms.map((f) => `/${f}/`).join(" or ")}); only a sentence-final "${word}" (Yes, I can.) or "to" before a vowel is strong.` });
           }
           if (!named || !inText || forms.some((f) => ex.ipa!.includes(f))) continue;
