@@ -129,3 +129,12 @@ describe("multi-word entries", () => {
     expect(u.has("up")).toBe(false);
   });
 });
+
+describe("tokenize: pronoun + 'd is would (I'd like, we'd like)", () => {
+  it("expands I'd / you'd / he'd / she'd / we'd / they'd to the pronoun and would, but not a name + 'd", () => {
+    expect(tokenize("I'd like tea")).toEqual(["i", "would", "like", "tea"]);
+    expect(tokenize("She'd like to swim")).toEqual(["she", "would", "like", "to", "swim"]);
+    expect(tokenize("They’d like it")).toEqual(["they", "would", "like", "it"]);
+    expect(tokenize("Leo'd like tea")).not.toContain("would");
+  });
+});
