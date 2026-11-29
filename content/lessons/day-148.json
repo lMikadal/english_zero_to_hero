@@ -71,7 +71,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าอาทิตย์ที่แล้วลีโอกินอะไรหลังแข่ง"
           },
-          "audioText": "Last Saturday Leo played football in the club. Suddenly it rained. Finally the match stopped and everyone went home. Afterwards Leo ate pizza.",
+          "audioText": "Last Saturday Leo played football in the club. Suddenly it started to rain. Finally the match stopped and everyone went home. Afterwards Leo ate pizza.",
           "question": {
             "en": "What did Leo eat afterwards?",
             "th": "ลีโอกินอะไรหลังจากนั้น"
@@ -149,7 +149,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "Suddenly it rained. Finally everyone went home. Nobody was at the market."
+          "audioText": "Suddenly it started to rain. Finally everyone went home. Nobody was at the market."
         }
       ]
     },
@@ -167,7 +167,7 @@
             "th": "พูดตามทันทีทีละประโยค"
           },
           "lines": [
-            "Suddenly it rained.",
+            "Suddenly it started to rain.",
             "Finally the match stopped.",
             "Afterwards we ate pizza.",
             "Everyone went home.",
@@ -205,7 +205,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Yesterday Leo played football in the club. Suddenly it rained and everyone went home. Finally Leo ate pizza. Today Leo is at home and he is doing his homework. Tomorrow he will play football again and Dan will watch.",
+          "text": "Yesterday Leo played football in the club. Suddenly it started to rain and everyone went home. Finally Leo ate pizza. Today Leo is at home and he is doing his homework. Tomorrow he will play football again and Dan will watch.",
           "questions": [
             {
               "question": {
@@ -263,9 +263,11 @@
           "words": [
             "it",
             "Suddenly",
-            "rained"
+            "started",
+            "to",
+            "rain"
           ],
-          "answer": "Suddenly it rained",
+          "answer": "Suddenly it started to rain",
           "statementOnly": true
         },
         {

@@ -12056,17 +12056,6 @@
     "collocations": ["everyone"]
   },
   {
-    "id": "v-nobody",
-    "word": "nobody",
-    "pos": "pronoun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈnoʊbɑːdi/", "uk": "/ˈnəʊbədi/" },
-    "th": "ไม่มีใคร",
-    "topics": ["people_family"],
-    "examples": [{ "en": "Nobody is in the office.", "th": "ไม่มีใครอยู่ในออฟฟิศ" }, { "en": "Nobody knows the answer.", "th": "ไม่มีใครรู้คำตอบ" }],
-    "collocations": ["nobody"]
-  },
-  {
     "id": "v-perhaps",
     "word": "perhaps",
     "pos": "adverb",
@@ -12171,5 +12160,16 @@
     "topics": ["greetings"],
     "examples": [{ "en": "Congratulations, Leo!", "th": "ขอแสดงความยินดีนะลีโอ" }, { "en": "Congratulations!", "th": "ขอแสดงความยินดี" }],
     "collocations": ["Congratulations!"]
+  },
+  {
+    "id": "v-nobody",
+    "word": "nobody",
+    "pos": "pronoun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈnoʊbɑːdi/", "uk": "/ˈnəʊbədi/" },
+    "th": "ไม่มีใคร",
+    "topics": ["people_family"],
+    "examples": [{ "en": "Nobody is in the office.", "th": "ไม่มีใครอยู่ในออฟฟิศ" }, { "en": "Nobody is at home.", "th": "ไม่มีใครอยู่บ้าน" }],
+    "collocations": ["nobody"]
   }
 ]
