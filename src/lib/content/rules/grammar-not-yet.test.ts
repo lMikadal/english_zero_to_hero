@@ -395,15 +395,15 @@ describe("can (week 13): ability on day 85, requests (Can I / Can we / Can you .
   });
 });
 
-describe("comparatives (week 14): -er and than on day 92, more + adjective and better / worse on day 93, superlatives not yet (day 99)", () => {
+describe("comparatives (week 14): -er and than on day 92, more + adjective and better / worse on day 93, superlatives not yet (day 106)", () => {
   const adj = (word: string, comparative: string, superlative: string) => vocabItem({ id: `v-${word}`, word, pos: "adjective", forms: { comparative, superlative } });
   const bank = [...BANK, adj("big", "bigger", "biggest"), adj("easy", "easier", "easiest"), adj("expensive", "more expensive", "most expensive"), adj("good", "better", "best"), vocabItem({ id: "v-better", word: "better", pos: "adjective", forms: { gradable: "no" } }), adj("cheap", "cheaper", "cheapest")];
   const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
   it("registers the structures and the days", () => {
-    expect([COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY]).toEqual([92, 93, 99]);
+    expect([COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY]).toEqual([92, 93, 106]);
     expect(GRAMMAR_STRUCTURES.comparative).toMatchObject({ day: 92 });
     expect(GRAMMAR_STRUCTURES["comparative-more"]).toMatchObject({ day: 93 });
-    expect(GRAMMAR_STRUCTURES.superlative).toMatchObject({ day: 99 });
+    expect(GRAMMAR_STRUCTURES.superlative).toMatchObject({ day: 106 });
   });
   it("the listed -er comparative and than are gated at day 92", () => {
     for (const t of ["The dog is bigger.", "This bag is cheaper than that bag.", "It is easier.", "Leo is taller than me."]) {
@@ -429,11 +429,11 @@ describe("comparatives (week 14): -er and than on day 92, more + adjective and b
     expect(check(on(92, say(92, t)), withBad)[0].message).toContain("day 93");
     expect(check(on(93, say(93, t)), withBad)).toEqual([]);
   });
-  it("the superlative (-est, most + adjective, best) is not taught before day 99", () => {
+  it("the superlative (-est, most + adjective, best) is not taught before day 106", () => {
     for (const t of ["It is the biggest dog.", "This is the cheapest bag.", "It is the most expensive bag.", "He is the best player."]) {
-      expect(at(98, t), t).toHaveLength(1);
-      expect(at(98, t)[0].message).toContain("day 99");
-      expect(at(99, t), t).toEqual([]);
+      expect(at(105, t), t).toHaveLength(1);
+      expect(at(105, t)[0].message).toContain("day 106");
+      expect(at(106, t), t).toEqual([]);
     }
   });
   it("an extra accepted answer may use them, the model answer may not", () => {
