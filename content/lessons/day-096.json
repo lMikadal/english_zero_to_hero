@@ -65,8 +65,8 @@
           "instruction": {
             "th": "ฟังแล้วพูดตาม apartment เน้นพยางค์ที่สอง และ balcony เน้นพยางค์แรก"
           },
-          "text": "Nan has an apartment with a balcony.",
-          "ipa": "/næn hæz ən əˈpɑːrtmənt wɪð ə ˈbælkəni/",
+          "text": "Leo's cousin has an apartment with a balcony.",
+          "ipa": "/ˈliːoʊz ˈkʌzn hæz ən əˈpɑːrtmənt wɪð ə ˈbælkəni/",
           "phonemes": [
             "stress"
           ]
@@ -96,12 +96,12 @@
           "id": "d096-listen-01",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังแล้วตอบว่าอพาร์ตเมนต์ของแนนมีอะไร"
+            "th": "ฟังแล้วตอบว่าอพาร์ตเมนต์ของลูกพี่ลูกน้องของลีโอมีอะไร"
           },
-          "audioText": "Nan has an apartment in Bangkok. The neighbourhood is noisy and crowded. The apartment has a lift and a balcony. Nan's rent is high. The city is noisier than the countryside.",
+          "audioText": "Leo's cousin has an apartment in Bangkok. The neighbourhood is noisy and crowded. The apartment has a lift and a balcony. His rent is high. The city is noisier than the countryside.",
           "question": {
-            "en": "What does Nan's apartment have?",
-            "th": "อพาร์ตเมนต์ของแนนมีอะไร"
+            "en": "What does the cousin's apartment have?",
+            "th": "อพาร์ตเมนต์ของลูกพี่ลูกน้องมีอะไร"
           },
           "choices": [
             "A lift and a balcony",
@@ -200,7 +200,7 @@
             "th": "พูดตามทันทีทีละประโยค"
           },
           "lines": [
-            "Nan has an apartment.",
+            "Leo's cousin has an apartment.",
             "The apartment has a lift and a balcony.",
             "The neighbourhood is noisy and crowded.",
             "The lift is faster than the stairs.",
@@ -227,8 +227,8 @@
     {
       "skill": "reading",
       "title": {
-        "en": "Read: Nan's apartment",
-        "th": "อ่าน: อพาร์ตเมนต์ของแนน"
+        "en": "Read: the cousin's apartment",
+        "th": "อ่าน: อพาร์ตเมนต์ของลูกพี่ลูกน้อง"
       },
       "exercises": [
         {
@@ -237,12 +237,12 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Nan lives in an apartment in Bangkok. The neighbourhood is noisy and the market is crowded. The lift is faster than the stairs. Nan likes the balcony. Last weekend Nan went to the countryside near Chiang Mai. It was quieter than her neighbourhood. She saw a farm and she enjoyed the sunshine.",
+          "text": "Leo's cousin lives in an apartment in Bangkok. The neighbourhood is noisy and the market is crowded. The lift is faster than the stairs. He likes the balcony. Last weekend he went to the countryside near Chiang Mai. It was quieter than his neighbourhood. He saw a farm and he enjoyed the sunshine.",
           "questions": [
             {
               "question": {
-                "en": "Where does Nan live?",
-                "th": "แนนอยู่ที่ไหน"
+                "en": "Where does Leo's cousin live?",
+                "th": "ลูกพี่ลูกน้องของลีโออยู่ที่ไหน"
               },
               "choices": [
                 "In an apartment in Bangkok",
@@ -265,8 +265,8 @@
             },
             {
               "question": {
-                "en": "What was quieter than Nan's neighbourhood?",
-                "th": "อะไรเงียบกว่าย่านของแนน"
+                "en": "What was quieter than his neighbourhood?",
+                "th": "อะไรเงียบกว่าย่านของเขา"
               },
               "choices": [
                 "The countryside",

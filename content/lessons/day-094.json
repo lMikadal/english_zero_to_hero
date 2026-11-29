@@ -80,7 +80,7 @@
           "text": "The jeans and trousers are on sale.",
           "ipa": "/ðə dʒiːnz ænd ˈtraʊzərz ɑːr ɑːn seɪl/",
           "phonemes": [
-            "s"
+            "z"
           ]
         }
       ]
@@ -323,7 +323,9 @@
           },
           "th": "กางเกงยีนส์ถูกกว่ากางเกงขายาว",
           "accept": [
-            "The jeans are cheaper than the trousers"
+            "The jeans are cheaper than the trousers",
+            "Jeans are cheaper than trousers",
+            "Jeans are cheaper than the trousers"
           ]
         },
         {
@@ -334,7 +336,8 @@
           },
           "th": "ถุงเท้าลดราคา",
           "accept": [
-            "The socks are on sale"
+            "The socks are on sale",
+            "Socks are on sale"
           ]
         },
         {

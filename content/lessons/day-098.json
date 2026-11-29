@@ -155,7 +155,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Nan wrote a message to Rose: \"Hello Rose! My apartment in Bangkok is noisier than Mali's house in Chiang Mai. The lift is faster than the stairs, and the balcony is small. Chiang Mai is cooler and quieter. The weather was wonderful last weekend. Nan\"",
+          "text": "Leo's cousin wrote a message to Rose: \"Hello Rose! My apartment in Bangkok is noisier than Mali's house in Chiang Mai. The lift is faster than the stairs, and the balcony is small. Chiang Mai is cooler and quieter. The weather was wonderful last weekend.\"",
           "questions": [
             {
               "question": {
@@ -164,7 +164,7 @@
               },
               "choices": [
                 "Rose",
-                "Nan",
+                "Leo's cousin",
                 "Mali"
               ],
               "answer": 1
@@ -175,7 +175,7 @@
                 "th": "อะไรเสียงดังกว่าบ้านของมาลี"
               },
               "choices": [
-                "Nan's apartment",
+                "The cousin's apartment",
                 "The countryside",
                 "The lift"
               ],

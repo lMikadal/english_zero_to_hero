@@ -363,7 +363,8 @@
           },
           "th": "กระเป๋าสีแดงแพงกว่ากระเป๋าสีน้ำเงิน",
           "accept": [
-            "The red bag is more expensive than the blue bag"
+            "The red bag is more expensive than the blue bag",
+            "The red bag is more expensive than the blue one"
           ]
         },
         {

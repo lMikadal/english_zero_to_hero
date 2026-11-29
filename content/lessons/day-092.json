@@ -204,9 +204,9 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าอะไรเงียบกว่าร้านกาแฟ"
           },
-          "audioText": "The bag is heavier than the book. Dan is stronger than Leo. The mountain is higher than the hotel. The radio is louder than the guitar. The library is quieter than the cafe. The village was poor. A rich tourist took a photo.",
+          "audioText": "Last December the family went to a poor village near Chiang Mai. A rich tourist took a photo of the mountain. The mountain was higher than the hotel. Dan took a heavy bag because he is stronger than Leo. In the evening the radio in the cafe was louder than the guitar. The library was quieter than the cafe.",
           "question": {
-            "en": "What is quieter than the cafe?",
+            "en": "What was quieter than the cafe?",
             "th": "อะไรเงียบกว่าร้านกาแฟ"
           },
           "choices": [
@@ -376,7 +376,8 @@
           },
           "th": "ห้องสมุดเงียบกว่าร้านกาแฟ",
           "accept": [
-            "The library is quieter than the cafe"
+            "The library is quieter than the cafe",
+            "The library is more quiet than the cafe"
           ]
         },
         {
@@ -387,8 +388,10 @@
           },
           "th": "จักรยานของลีโอเร็วกว่าจักรยานของเรย์",
           "accept": [
-            "Leo's bike is faster than Ray's bike"
-          ]
+            "Leo's bike is faster than Ray's bike",
+            "Leo's bike is faster than Ray's"
+          ],
+          "strict": true
         }
       ]
     }

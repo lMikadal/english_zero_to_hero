@@ -164,7 +164,7 @@
             "th": "พูดตามทันทีทีละประโยค"
           },
           "lines": [
-            "Nan has an apartment with a lift and a balcony.",
+            "Leo's cousin has an apartment with a lift and a balcony.",
             "The neighbourhood is noisy and crowded.",
             "The lift is faster than the stairs.",
             "The rent in the city is higher than in the village.",
@@ -203,7 +203,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Last December Leo went to Chiang Mai. The temperature was fifteen degrees. Leo wore a warm sweater and a red scarf. The weather was cooler than in Bangkok and the sky was blue. Mali's house was quieter than Nan's apartment.",
+          "text": "Last December Leo went to Chiang Mai. The temperature was fifteen degrees. Leo wore a warm sweater and a red scarf. The weather was cooler than in Bangkok and the sky was blue. Mali's house was quieter than the cousin's apartment.",
           "questions": [
             {
               "question": {
@@ -230,8 +230,8 @@
             },
             {
               "question": {
-                "en": "What was quieter than Nan's apartment?",
-                "th": "อะไรเงียบกว่าอพาร์ตเมนต์ของแนน"
+                "en": "What was quieter than the cousin's apartment?",
+                "th": "อะไรเงียบกว่าอพาร์ตเมนต์ของลูกพี่ลูกน้อง"
               },
               "choices": [
                 "Mali's house",
@@ -290,7 +290,8 @@
           },
           "th": "ชนบทเงียบกว่าเมือง",
           "accept": [
-            "The countryside is quieter than the city"
+            "The countryside is quieter than the city",
+            "The countryside is more quiet than the city"
           ]
         },
         {
@@ -301,7 +302,8 @@
           },
           "th": "กระเป๋าใบนี้หนักกว่ากระเป๋าใบนั้น",
           "accept": [
-            "This bag is heavier than that bag"
+            "This bag is heavier than that bag",
+            "This bag is heavier than that one"
           ]
         },
         {

@@ -96,7 +96,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าที่ไหนเย็นกว่า"
           },
-          "audioText": "In July it is rainy in Bangkok. The temperature is thirty degrees. In December Chiang Mai is cold and dry. The temperature is fifteen degrees. Chiang Mai is cooler than Bangkok.",
+          "audioText": "In December it is cool in Bangkok. The temperature is thirty degrees. Chiang Mai is cold and dry. The temperature is fifteen degrees. Chiang Mai is cooler than Bangkok.",
           "question": {
             "en": "Which place is cooler?",
             "th": "ที่ไหนเย็นกว่า"
@@ -305,7 +305,8 @@
           "accept": [
             "The temperature today is thirty degrees",
             "Today the temperature is thirty degrees",
-            "It is thirty degrees today"
+            "It is thirty degrees today",
+            "Today it is thirty degrees"
           ]
         },
         {
@@ -317,7 +318,9 @@
           "th": "เชียงใหม่เย็นกว่ากรุงเทพฯ",
           "accept": [
             "Chiang Mai is cooler than Bangkok",
-            "Chiang Mai's cooler than Bangkok"
+            "Chiang Mai's cooler than Bangkok",
+            "Chiang Mai is colder than Bangkok",
+            "Chiang Mai's colder than Bangkok"
           ]
         },
         {
