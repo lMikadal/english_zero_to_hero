@@ -118,6 +118,10 @@ describe("week-recycle for a closing week of review and challenge days only (day
     expect(out[0].message).not.toContain('"pen"'); // the words of the last day have no later day: word-exposure covers them
     expect(out[0].message).not.toContain('"cat"'); // cat comes back on day 149
   });
+  it("days 151-154 belong to the next phase: their words need not come back on days 148-150, and the closing days are their own group", () => {
+    const ls = [...closing("A pen and a dog and a cat."), lesson(152, ["v-cat"], [say(152, "A cat."), match(152, ["v-cat"])]), lesson(154, [], [say(154, "Hi.")], "review")];
+    expect(checkWeekRecycle(ctx(ls, words("cat", "dog", "pen")))).toEqual([]);
+  });
   it("a week with no new words stays quiet", () => {
     expect(checkWeekRecycle(ctx([lesson(148, [], [say(148, "Hi.")], "review"), lesson(150, [], [say(150, "Hi.")], "challenge")]))).toEqual([]);
   });
