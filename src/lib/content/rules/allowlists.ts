@@ -114,3 +114,9 @@ export const ALWAYS_ALLOWED: ReadonlySet<string> = new Set([
 export const BLOCKED_WORDS: readonly string[] = [
   "hell", "damn", "shit", "fuck", "bitch", "bastard", "whore", "slut", "cunt", "nigger", "faggot",
 ];
+
+/**
+ * Words that may appear in an EXTRA accepted answer (accept[1..]) although no lesson has taught them yet: rule "extra-accept-words"
+ * (warning). A learner who knows more may type them, so only add a word here when it is a natural alternative on purpose.
+ */
+export const EXTRA_ACCEPT_ALLOWED: ReadonlySet<string> = new Set<string>([]);
