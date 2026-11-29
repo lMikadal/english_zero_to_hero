@@ -11420,5 +11420,16 @@
     "examples": [{ "en": "Leo's cousin is single.", "th": "ลูกพี่ลูกน้องของลีโอโสด" }, { "en": "Are you single?", "th": "คุณโสดไหม" }],
     "collocations": ["single and happy"],
     "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-hers",
+    "word": "hers",
+    "pos": "pronoun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/hɜːrz/", "uk": "/hɜːz/" },
+    "th": "ของเธอ",
+    "topics": ["function_words"],
+    "examples": [{ "en": "The pink bag is hers.", "th": "กระเป๋าสีชมพูเป็นของเธอ" }, { "en": "Is this hers?", "th": "นี่ของเธอใช่ไหม" }],
+    "collocations": ["it is hers"]
   }
 ]
