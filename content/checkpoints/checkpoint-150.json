@@ -412,6 +412,77 @@
           "audioText": "There isn't any bread, but there are a lot of eggs."
         }
       ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        126,
+        133,
+        140,
+        147
+      ],
+      "exercises": [
+        {
+          "id": "c150-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด คำถามที่ขึ้นต้นด้วย Which เสียงท้ายประโยคลง คำถามที่ตอบ Yes/No เสียงท้ายประโยคขึ้น (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "Excuse me, which way is the station?",
+            "It is straight ahead, near the roundabout.",
+            "Is it far?",
+            "No, it isn't. It is across the street from the hotel."
+          ],
+          "phonemes": [
+            "intonation"
+          ]
+        },
+        {
+          "id": "c150-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง of เบา ๆ และเน้นพยางค์ที่สองของ reporters กับ departure (ไม่นับคะแนน)"
+          },
+          "text": "There are a lot of reporters at the departure gate.",
+          "ipa": "/ðer ər ə lɑːt əv rɪˈpɔːrtərz ət ðə dɪˈpɑːrtʃər ɡeɪt/",
+          "phonemes": [
+            "schwa",
+            "stress"
+          ]
+        },
+        {
+          "id": "c150-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What would you like to eat tonight? What would you like to be in the future?",
+          "sampleAnswer": "I would like some fried rice and a glass of water. In the future I would like to be a chef.",
+          "keywords": [
+            "would",
+            "like"
+          ]
+        },
+        {
+          "id": "c150-speak-04",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What is there in your neighbourhood? How often do you go to the market?",
+          "sampleAnswer": "There is a bakery and a small park in my neighbourhood. There are a lot of shops. I go to the market twice a week.",
+          "keywords": [
+            "there",
+            "week"
+          ]
+        }
+      ]
     }
   ]
 }
