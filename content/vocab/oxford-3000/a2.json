@@ -1842,7 +1842,7 @@
     "ipa": { "us": "/ˈkærəktər/", "uk": "/ˈkærəktə/" },
     "th": "ตัวละคร",
     "topics": ["communication"],
-    "examples": [{ "en": "The main character is a boy.", "th": "ตัวละครหลักเป็นเด็กชาย" }, { "en": "I like the characters in this book.", "th": "ฉันชอบตัวละครในหนังสือเล่มนี้" }],
+    "examples": [{ "en": "The character is a boy.", "th": "ตัวละครเป็นเด็กชาย" }, { "en": "I like the characters in this book.", "th": "ฉันชอบตัวละครในหนังสือเล่มนี้" }],
     "collocations": ["a main character"],
     "forms": { "plural": "characters" }
   },
@@ -1854,7 +1854,7 @@
     "ipa": { "us": "/ˈhɪroʊ/", "uk": "/ˈhɪərəʊ/" },
     "th": "ฮีโร่, ผู้กล้า",
     "topics": ["communication"],
-    "examples": [{ "en": "The hero is brave.", "th": "ฮีโร่กล้าหาญ" }, { "en": "Leo wants to be a hero.", "th": "ลีโออยากเป็นฮีโร่" }],
+    "examples": [{ "en": "The hero is brave.", "th": "ฮีโร่กล้าหาญ" }, { "en": "A hero helps people.", "th": "ฮีโร่ช่วยเหลือผู้คน" }],
     "collocations": ["a brave hero"],
     "forms": { "plural": "heroes" }
   },

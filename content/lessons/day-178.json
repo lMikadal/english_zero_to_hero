@@ -1,0 +1,351 @@
+{
+  "day": 178,
+  "phase": 3,
+  "week": 26,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Telling a story: hero, magic and an ending",
+    "th": "เล่าเรื่อง: ฮีโร่ เวทมนตร์ และตอนจบ"
+  },
+  "objectives": [
+    {
+      "en": "Tell a short story with a beginning and an ending, using the past simple and the past continuous",
+      "th": "เล่าเรื่องสั้นที่มีตอนเริ่มและตอนจบด้วยอดีตและ past continuous ได้"
+    },
+    {
+      "en": "Use story words: story, character, hero, magic, legend, beginning, ending, imagine",
+      "th": "ใช้คำเกี่ยวกับเรื่องเล่าได้: story, character, hero, magic, legend, beginning, ending, imagine"
+    },
+    {
+      "en": "Say the sound /dʒ/ in magic, imagine and legend",
+      "th": "ออกเสียง /dʒ/ ใน magic, imagine และ legend ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-story",
+    "v-character",
+    "v-hero",
+    "v-ending",
+    "v-magic",
+    "v-imagine",
+    "v-legend",
+    "v-beginning"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /dʒ/",
+        "th": "เสียง /dʒ/"
+      },
+      "exercises": [
+        {
+          "id": "d178-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "g",
+          "ipa": "/dʒ/",
+          "tipTh": "magic /ˈmædʒɪk/, imagine /ɪˈmædʒɪn/ และ legend /ˈledʒənd/ มีเสียง /dʒ/ (ลิ้นแตะเพดานแล้วปล่อยลมพร้อมเสียงก้อง) ไม่ใช่ /ɡ/ และ /dʒ/ ต่างจาก /tʃ/ ใน teacher ตรงที่ใช้เสียงก้อง",
+          "examples": [
+            "magic",
+            "imagine",
+            "legend",
+            "character"
+          ]
+        },
+        {
+          "id": "d178-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม magic เสียง /dʒ/"
+          },
+          "text": "He found a magic box.",
+          "ipa": "/hi faʊnd ə ˈmædʒɪk bɑːks/"
+        },
+        {
+          "id": "d178-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม imagine เน้นพยางค์ที่สอง"
+          },
+          "text": "I can imagine the forest.",
+          "ipa": "/aɪ kæn ɪˈmædʒɪn ðə ˈfɔːrɪst/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: stories",
+        "th": "ฟัง: เรื่องเล่า"
+      },
+      "exercises": [
+        {
+          "id": "d178-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทอมกำลังทำอะไรตอนที่เจอกล่อง"
+          },
+          "audioText": "Ann: This is my story. The hero is a boy. His name is Tom. At the beginning, Tom was walking in the forest when he found a magic box. A small bird was sleeping on the box. Tom opened it and he found a map. Then he gave the map to Mali and Mali was happy.",
+          "question": {
+            "en": "What was Tom doing when he found the box?",
+            "th": "ทอมกำลังทำอะไรตอนที่เจอกล่อง"
+          },
+          "choices": [
+            "Walking in the forest",
+            "Sleeping",
+            "Swimming"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d178-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-story"
+            },
+            {
+              "vocabId": "v-character"
+            },
+            {
+              "vocabId": "v-hero"
+            },
+            {
+              "vocabId": "v-ending"
+            },
+            {
+              "vocabId": "v-magic"
+            },
+            {
+              "vocabId": "v-imagine"
+            },
+            {
+              "vocabId": "v-legend"
+            },
+            {
+              "vocabId": "v-beginning"
+            }
+          ]
+        },
+        {
+          "id": "d178-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่ากษัตริย์กำลังทำอะไรตอนที่พระราชินีมาถึง"
+          },
+          "audioText": "Rose: This legend is old. A king was building a palace when a queen arrived. She imagined a garden near the palace. The ending is happy: the king built the garden.",
+          "question": {
+            "en": "What was the king doing when the queen arrived?",
+            "th": "กษัตริย์กำลังทำอะไรตอนที่พระราชินีมาถึง"
+          },
+          "choices": [
+            "Building a palace",
+            "Sleeping",
+            "Cooking"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d178-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าตัวละครที่แอนชอบที่สุดคือใคร"
+          },
+          "audioText": "Leo: I like the characters in your story. Ann: Thank you. Tom is the hero and the bird is my favourite character. The ending is happy.",
+          "question": {
+            "en": "Who is Ann's favourite character?",
+            "th": "ตัวละครที่แอนชอบที่สุดคือใคร"
+          },
+          "choices": [
+            "The bird",
+            "Tom",
+            "The king"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d178-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "At the beginning, Tom was walking in the forest."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: tell a story",
+        "th": "พูด: เล่าเรื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d178-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "This is my story.",
+            "The hero is a boy. His name is Tom.",
+            "At the beginning, Tom was walking in the forest.",
+            "He found a magic box.",
+            "A small bird was sleeping on the box.",
+            "I can imagine the forest.",
+            "The ending is happy.",
+            "There is an old legend.",
+            "The bird is my favourite character."
+          ]
+        },
+        {
+          "id": "d178-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เริ่มเล่าเรื่อง พูดว่า The hero is ..."
+          },
+          "prompt": "Imagine a story. Who is the hero?",
+          "sampleAnswer": "The hero is a girl.",
+          "keywords": [
+            "hero"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's story",
+        "th": "อ่าน: เรื่องของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d178-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo is writing a story for class. At the beginning, a girl was walking home when it started to rain. She saw a small cat under a tree. The cat was sitting in the rain. The girl is the hero and she is brave: she took the cat home. The ending is happy. Rose likes the characters and the magic of the story. She says it is like an old legend.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who is the hero?",
+                "th": "ใครเป็นฮีโร่"
+              },
+              "choices": [
+                "A girl",
+                "A cat",
+                "A king"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What was the cat doing?",
+                "th": "แมวกำลังทำอะไร"
+              },
+              "choices": [
+                "Sitting in the rain",
+                "Sleeping at home",
+                "Walking home"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How is the ending?",
+                "th": "ตอนจบเป็นอย่างไร"
+              },
+              "choices": [
+                "Happy",
+                "Sad",
+                "Angry"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: a story",
+        "th": "เขียน: เรื่องเล่า"
+      },
+      "exercises": [
+        {
+          "id": "d178-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "He",
+            "was",
+            "walking",
+            "in",
+            "the",
+            "forest"
+          ],
+          "answer": "He was walking in the forest",
+          "statementOnly": true
+        },
+        {
+          "id": "d178-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย was หรือ were (นก; ทอมกับมาลี)"
+          },
+          "text": "The bird ___ sleeping and Tom and Mali ___ eating.",
+          "answer": [
+            "was",
+            "were"
+          ]
+        },
+        {
+          "id": "d178-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฮีโร่ของเรื่องเป็นเด็กชาย ชื่อของเขาคือทอม",
+          "accept": [
+            "The hero of the story is a boy. His name is Tom",
+            "The hero of the story is a boy and his name is Tom"
+          ]
+        },
+        {
+          "id": "d178-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตอนจบมีความสุข",
+          "accept": [
+            "The ending is happy"
+          ]
+        },
+        {
+          "id": "d178-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ทอมกำลังเดินในป่าตอนที่เขาเจอกล่องวิเศษ",
+          "accept": [
+            "Tom was walking in the forest when he found a magic box"
+          ]
+        }
+      ]
+    }
+  ]
+}
