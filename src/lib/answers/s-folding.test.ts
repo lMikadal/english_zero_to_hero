@@ -181,3 +181,12 @@ describe("a name's + been is has been (a possessive cannot be followed by been)"
     expect(matchesAny("Nan is been to Chiang Mai", ["Nan's been to Chiang Mai"])).toBe(false);
   });
 });
+
+describe("an adjective and its adverb are never the same answer (week 25)", () => {
+  it("He drives careful is wrong for He drives carefully, She sings good for She sings well, and the other way round", () => {
+    for (const [a, b] of [["He drives careful", "He drives carefully"], ["She sings good", "She sings well"], ["He runs quick", "He runs quickly"], ["He speaks easy", "He speaks easily"]]) {
+      expect(matchesAny(a, [b]), a).toBe(false);
+      expect(matchesAny(b, [a]), b).toBe(false);
+    }
+  });
+});
