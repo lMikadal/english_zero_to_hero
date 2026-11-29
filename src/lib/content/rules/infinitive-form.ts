@@ -53,23 +53,26 @@ export function checkInfinitiveForm(ctx: RuleContext): Problem[] {
   return problems;
 }
 
-/** Verbs that are also nouns ("need help", "want a swim", "like dance"): not caught by want-bare-verb. */
-const NOUN_CAPABLE = new Set(["help", "rest", "answer", "hope", "hurt", "cost", "love", "dance", "swim", "call", "visit", "wait", "walk", "drink", "ride", "run", "order", "start", "stop", "turn", "smile", "laugh", "jump", "camp", "hike", "climb", "pass", "show", "try", "look", "watch", "play", "work", "study", "talk", "travel", "cook", "paint", "draw", "rain", "snow", "return", "move", "finish", "leave", "pay", "plan", "use", "carry", "hate", "need", "want", "like", "stay", "cut", "pack", "sing", "close", "open", "park"]);
+/**
+ * Bank verbs that are also used as BARE uncountable nouns right after want / need / like ("I need help", "I like rain", "We need sleep", "I want paint"):
+ * the only words want-bare-verb lets through. Countable readings need a determiner ("a swim", "a drink"), so "I want swim / play / visit / travel /
+ * cook / watch / study / drink" are errors. Add a word here only when a bare noun use after want / need / like is natural.
+ */
+export const BARE_NOUN_VERBS: ReadonlySet<string> = new Set(["help", "rest", "work", "sleep", "rain", "snow", "love", "paint", "fun"]);
 export const WANT_BARE_VERB_RULE = "want-bare-verb";
 
 /** want / need / like (hope, hate, love) + a bare verb without "to": "I want go", "She needs buy" (the Thai speaker leaves out to). */
 export function checkWantBareVerb(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
-  const bankNouns = new Set<string>();
-  for (const { item } of ctx.bank.values()) if (item.pos === "noun") bankNouns.add(item.word.toLowerCase());
   const verbs = grammarGates(ctx).get("going to + verb")?.verbs ?? new Set<string>();
-  const bare = (w: string) => verbs.has(w) && !NOUN_CAPABLE.has(w) && !bankNouns.has(w);
+  const bare = (w: string) => verbs.has(w) && !BARE_NOUN_VERBS.has(w);
   for (const { file, sections } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) {
         if (ex.type === "grammar_note") continue;
         for (const f of checkedEnglish(ex)) {
           for (const sentence of f.text.split(/(?<=[.!?])\s+/)) {
+            if (sentence.includes("___")) continue; // a blank is the missing "to" itself
             const t = tokenize(sentence);
             const at = t.findIndex((w, i) => WANT.has(w) && bare(t[i + 1] ?? ""));
             if (at >= 0) problems.push({ rule: WANT_BARE_VERB_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": after "${t[at]}" a verb needs "to" ("${t[at]} to ${t[at + 1]}": I want to go, She needs to buy).` });

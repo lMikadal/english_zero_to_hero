@@ -8657,7 +8657,7 @@
     "ipa": { "us": "/ɡaɪd/", "uk": "/ɡaɪd/" },
     "th": "ไกด์, มัคคุเทศก์",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "The guide is going to show the museum to Leo.", "th": "ไกด์จะพาลีโอชมพิพิธภัณฑ์" }, { "en": "The guide was friendly.", "th": "ไกด์เป็นมิตร" }],
+    "examples": [{ "en": "The guide is going to show Leo the museum.", "th": "ไกด์จะพาลีโอชมพิพิธภัณฑ์" }, { "en": "The guide was friendly.", "th": "ไกด์เป็นมิตร" }],
     "collocations": ["a tour guide"]
   },
   {

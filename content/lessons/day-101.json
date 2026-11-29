@@ -222,7 +222,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "I want to remember the name. She needs to explain it."
+          "audioText": "I want to remember the name. She needs to explain it. He wants to move."
         }
       ]
     },
@@ -240,7 +240,7 @@
             "th": "พูดตามทันทีทีละประโยค"
           },
           "lines": [
-            "I need to remember the passport.",
+            "I need to remember my passport.",
             "She needs to carry the suitcase.",
             "We like to play football.",
             "Leo hates to wait.",
@@ -257,7 +257,7 @@
             "th": "บอกสิ่งที่คุณอยากทำพรุ่งนี้ ขึ้นต้นว่า I want to ... ตอบตามจริงหรือแต่งเรื่องก็ได้"
           },
           "prompt": "What do you want to do tomorrow?",
-          "sampleAnswer": "I want to move the sofa.",
+          "sampleAnswer": "I want to visit Mali.",
           "keywords": [
             "want"
           ]

@@ -238,3 +238,8 @@ Rules added: `arrange-question`, `sound-words`, `phoneme-tags`, `cast-consistenc
 - Accepts: the week has no "Name is not" answer without its "Name's not" form (scanned over days 99-105: none missing after the fixes).
 - Follow-up with the other cast-table ideas (trips, map): who wants to be what is now a table, trips and the map are still open.
 
+## Week 15 round 2 (PR #75)
+
+- `want-bare-verb` is stricter: the exclusion is now the closed list `BARE_NOUN_VERBS` (help, rest, work, sleep, rain, snow, love, paint, fun: verbs used as bare uncountable nouns after want / need / like), and the blanket "any verb that is also a noun entry" exclusion is gone, so "I want swim / play / visit / travel / cook / watch / study / drink" are errors; nouns that are not verbs (water, music, rice) never were an issue. A sentence with a blank (fill_blank "I want ___ swim") is not read. Old-week hits: none (the one hit was week 15's own blank, now skipped).
+- `weak-form-ipa`: the vowel class for the "tə before a vowel" check includes the r-coloured vowels ɚ and ɝ.
+
