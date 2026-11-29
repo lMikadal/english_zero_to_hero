@@ -675,7 +675,7 @@ describe("present perfect (phase 3): have + participle 151, questions 155, just 
   it("registers the days and the structures", () => {
     expect([PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY]).toEqual([151, 155, 156, 157]);
     for (const [id, day] of [["present-perfect", 151], ["past-participle", 152], ["present-perfect-question", 155], ["just-already-yet", 156], ["been-gone", 157]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
-    expect(PARTICIPLE_DAYS).toMatchObject({ been: 151, seen: 152, eaten: 152, gone: 157 });
+    expect(PARTICIPLE_DAYS).toMatchObject({ been: 151, seen: 152, eaten: 152, flown: 152, taken: 153, gone: 157 });
   });
   it("have / has + a participle (regular, or equal to the past) is gated at 151; have + a noun, have to and a tired adjective are free", () => {
     for (const t of ["I have visited Mali.", "She has never visited Mali.", "We have bought a bag.", "I've visited Mali.", "She has not visited Mali."]) {

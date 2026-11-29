@@ -94,7 +94,7 @@ export const BEEN_GONE_DAY = 157;
  * (bought, made, had, met, paid, found, sent ...) and the regular -ed ones are NOT here: only the structure "have + participle" (day 151) gates them.
  */
 export const PARTICIPLE_DAYS: Readonly<Record<string, number>> = {
-  been: 151, seen: 152, done: 152, eaten: 152, taken: 153, written: 153, given: 153,
+  been: 151, seen: 152, done: 152, eaten: 152, flown: 152, taken: 153, written: 153, given: 153,
   driven: 155, ridden: 155, spoken: 156, swum: 156, worn: 156, sung: 156, drunk: 156, drawn: 157, forgotten: 157, gone: BEEN_GONE_DAY,
 };
 /** Week 18 (phase 2): there is / there are on day 120, some / any on day 121, much / many / a lot of on day 122. */
