@@ -8861,18 +8861,6 @@
     "collocations": ["an airline pilot"]
   },
   {
-    "id": "v-clever",
-    "word": "clever",
-    "pos": "adjective",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈklevər/", "uk": "/ˈklevə/" },
-    "th": "ฉลาด, เก่ง (คิดเร็ว)",
-    "topics": ["feelings"],
-    "examples": [{ "en": "Nan is clever.", "th": "แนนฉลาด" }, { "en": "Leo is the cleverest boy in the class.", "th": "ลีโอเป็นเด็กชายที่ฉลาดที่สุดในห้อง" }],
-    "collocations": ["a clever boy"],
-    "forms": { "comparative": "cleverer", "superlative": "cleverest" }
-  },
-  {
     "id": "v-polite",
     "word": "polite",
     "pos": "adjective",
@@ -8883,18 +8871,6 @@
     "examples": [{ "en": "The waiter is polite.", "th": "พนักงานสุภาพ" }, { "en": "Leo is the politest boy in the class.", "th": "ลีโอเป็นเด็กชายที่สุภาพที่สุดในห้อง" }],
     "collocations": ["a polite boy"],
     "forms": { "comparative": "politer", "superlative": "politest" }
-  },
-  {
-    "id": "v-popular",
-    "word": "popular",
-    "pos": "adjective",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈpɑːpjələr/", "uk": "/ˈpɒpjələ/" },
-    "th": "ได้รับความนิยม, คนนิยม",
-    "topics": ["places_city"],
-    "examples": [{ "en": "The cafe is popular.", "th": "ร้านกาแฟเป็นที่นิยม" }, { "en": "The market is the most popular place in the town.", "th": "ตลาดเป็นสถานที่ที่คนนิยมที่สุดในเมือง" }],
-    "collocations": ["a popular cafe"],
-    "forms": { "comparative": "more popular", "superlative": "most popular" }
   },
   {
     "id": "v-important",
@@ -9365,5 +9341,29 @@
     "topics": ["technology"],
     "examples": [{ "en": "This app is popular.", "th": "แอปนี้เป็นที่นิยม" }, { "en": "Leo will download the app.", "th": "ลีโอจะดาวน์โหลดแอป" }],
     "collocations": ["a phone app"]
+  },
+  {
+    "id": "v-clever",
+    "word": "clever",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈklevər/", "uk": "/ˈklevə/" },
+    "th": "ฉลาด, หัวไว",
+    "topics": ["feelings"],
+    "examples": [{ "en": "Nan is clever.", "th": "แนนฉลาด" }, { "en": "Leo is the cleverest boy in the class.", "th": "ลีโอเป็นเด็กชายที่ฉลาดที่สุดในห้อง" }],
+    "collocations": ["a clever boy"],
+    "forms": { "comparative": "cleverer", "superlative": "cleverest" }
+  },
+  {
+    "id": "v-popular",
+    "word": "popular",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈpɑːpjələr/", "uk": "/ˈpɒpjələ/" },
+    "th": "ได้รับความนิยม, คนนิยม",
+    "topics": ["places_city"],
+    "examples": [{ "en": "The cafe is popular.", "th": "ร้านกาแฟเป็นที่นิยม" }, { "en": "The market is the most popular in the town.", "th": "ตลาดเป็นที่นิยมที่สุดในเมือง" }],
+    "collocations": ["a popular cafe"],
+    "forms": { "comparative": "more popular", "superlative": "most popular" }
   }
 ]
