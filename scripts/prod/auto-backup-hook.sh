@@ -13,6 +13,7 @@
 #     Without it `timeout` stops the whole group.
 #   - Ctrl-C in the terminal reaches this script, not the background group: the trap below passes it on.
 #   - exit 124 (time limit) or 137 (had to be killed) is reported as a timeout; the run could not record that itself.
+#   - interrupted itself, it ends with 128 + the signal (INT 130, TERM 143, HUP 129) after stopping the run.
 # The systemd timer does not come through here (it runs auto-backup-run.sh; no terminal, limit TimeoutStartSec).
 # Environment: everything auto-backup.sh takes (COMPOSE_CMD, DB_NAME, DB_USER, BACKUP_DIR, KEEP_AUTO, LOG_FILE, STATE_FILE),
 # AUTO_BACKUP_TIMEOUT (seconds, default 300), STATUS_TARGET (the make target named in the warning, default prod-backup-auto-status).
@@ -20,6 +21,8 @@ set -u
 here=$(dirname "$0")
 secs="${AUTO_BACKUP_TIMEOUT:-300}"
 case "$secs" in ''|*[!0-9]*|0*) secs=300 ;; esac
+lock_wait="${AUTO_BACKUP_LOCK_WAIT:-20}" # seconds to wait for a stopped run to let go of the lock
+case "$lock_wait" in ''|*[!0-9]*) lock_wait=20 ;; esac
 log_file="${LOG_FILE:-}"
 status_target="${STATUS_TARGET:-prod-backup-auto-status}"
 STATE_FILE="${STATE_FILE:-}"
@@ -28,9 +31,13 @@ export STATE_FILE
 
 before=$(cat "$STATE_FILE" 2> /dev/null | cksum)
 
-timeout -k 10 "$secs" sh "$here/auto-backup.sh" < /dev/null &
+run_id="hook-$$-$(date +%s)"
+AUTO_BACKUP_RUN_ID="$run_id" timeout -k 10 "$secs" sh "$here/auto-backup.sh" < /dev/null &
 pid=$!
-trap 'kill "$pid" 2> /dev/null; wait "$pid" 2> /dev/null; exit 130' INT TERM HUP
+stop() { kill "$pid" 2> /dev/null; wait "$pid" 2> /dev/null; exit "$1"; } # 128 + the signal
+trap 'stop 130' INT
+trap 'stop 143' TERM
+trap 'stop 129' HUP
 wait "$pid"
 rc=$?
 trap - INT TERM HUP
@@ -49,13 +56,22 @@ where="${log_file:+ Log: $log_file.}"
 case "$rc" in
   124|137)
     # the stopped run may need a moment to die; it must not keep the lock into the next run ("already running")
-    still=""
+    # If the lock is still held after the wait, the lock file says by whom: this run's id = a part of it survived (report it);
+    # anything else = another automatic backup (the hourly timer) has started meanwhile, which is fine.
+    still=""; other=""
+    lock="${log_file%.log}.lock"
     if [ -n "$log_file" ] && command -v flock > /dev/null 2>&1; then
-      flock -w 20 "${log_file%.log}.lock" true 2> /dev/null || still=" A part of the stopped run is still alive and holds ${log_file%.log}.lock: until it ends, automatic backups are skipped."
+      if ! flock -w "$lock_wait" "$lock" true 2> /dev/null; then
+        if [ "$(head -n 1 "$lock" 2> /dev/null)" = "$run_id" ]; then
+          still=" A part of the stopped run is still alive and holds $lock: until it ends, automatic backups are skipped."
+        else
+          other=" (another automatic backup is running now)"
+        fi
+      fi
     fi
     # "no verified backup": a run stopped during verification leaves its -auto file behind, unverified
     record "timed out after $secs s and was stopped before it finished (a docker or pg_dump call took too long). No verified backup came out of this run.$still"
-    echo "WARNING: the automatic backup timed out after $secs s and was stopped before it finished.$still$where Details: make $status_target. A backup by hand: make ${status_target%-auto-status} (backup อัตโนมัติหมดเวลา $secs วินาที จึงถูกหยุด รอบนี้ยังไม่มี backup ที่ตรวจแล้ว)"
+    echo "WARNING: the automatic backup timed out after $secs s and was stopped before it finished$other.$still$where Details: make $status_target. A backup by hand: make ${status_target%-auto-status} (backup อัตโนมัติหมดเวลา $secs วินาที จึงถูกหยุด รอบนี้ยังไม่มี backup ที่ตรวจแล้ว)"
     ;;
   *)
     after=$(cat "$STATE_FILE" 2> /dev/null | cksum)

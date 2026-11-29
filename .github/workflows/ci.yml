@@ -210,6 +210,7 @@ jobs:
       # the automatic backup of prod-up, which every run without a terminal (this job, the unit tests) had passed
       # (docs/FINDINGS.md, scripts/prod/tty.test.ts). MIN_AGE_HOURS=0: the round trip above has just made backups.
       - name: "Under a terminal: prod-up takes its automatic backup, a manual backup works"
+        timeout-minutes: 10
         run: |
           script -qec "MIN_AGE_HOURS=0 make ci-up AUTO_ON_UP=1 AUTO_BACKUP_TIMEOUT=120 && make ci-backup && make ci-backup-auto-status" /dev/null < /dev/null
           grep -q '^result=ok$' data/backup-auto-ci.state
