@@ -29,7 +29,7 @@ case "$(basename "$file")" in
 esac
 
 # shellcheck disable=SC2086
-$COMPOSE_CMD exec -T postgres pg_isready -U "$DB_USER" > /dev/null 2>&1 \
+$COMPOSE_CMD exec -T postgres pg_isready -U "$DB_USER" < /dev/null > /dev/null 2>&1 \
   || fail "postgres is not running. Start the stack first: make prod-up  (ฐานข้อมูลไม่ได้รันอยู่ ให้สั่ง make prod-up ก่อน)"
 
 work=$(mktemp -d "${TMPDIR:-/tmp}/ezh-restore.XXXXXX")
@@ -69,7 +69,7 @@ $COMPOSE_CMD exec -T postgres pg_restore --data-only -n drizzle -t __drizzle_mig
   || fail "cannot read the migration list inside $file. ไฟล์ backup อ่านรายการ migration ไม่ได้"
 dumpmax=$(awk '/^COPY /{c=1;next} /^\\\.$/{c=0} c{ if ($3+0>m) m=$3+0 } END{printf "%.0f", m}' "$work/migrations.sql")
 # shellcheck disable=SC2086
-$COMPOSE_CMD run --rm --no-deps -T --entrypoint cat migrate /app/migrations/meta/_journal.json > "$work/journal.json" \
+$COMPOSE_CMD run --rm --no-deps -T --entrypoint cat migrate /app/migrations/meta/_journal.json < /dev/null > "$work/journal.json" \
   || fail "cannot read the migration list of the app image. Build it first: make prod-build (ยังไม่ได้ build image)"
 journalmax=$(grep -o '"when": *[0-9]*' "$work/journal.json" | grep -o '[0-9]*$' | sort -n | tail -n 1)
 [ -n "$journalmax" ] || fail "the migration list of the app image is empty or unreadable"

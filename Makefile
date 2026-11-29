@@ -147,6 +147,9 @@ PROD_AUTO_TAG = $(if $(filter ezh_prod,$(PROD_PROJECT)),,-$(patsubst ezh_%,%,$(P
 PROD_AUTO_ENV = KEEP_AUTO='$(PROD_KEEP_AUTO)' STATE_FILE=data/backup-auto$(PROD_AUTO_TAG).state LOG_FILE=data/backup-auto$(PROD_AUTO_TAG).log UNIT=ezh-$(patsubst ezh_%,%,$(PROD_PROJECT))-backup
 # prod-up / prod-down take an automatic backup when the newest one is old; only for the real app by default (stage: make stage-up AUTO_ON_UP=1)
 AUTO_ON_UP ?= $(if $(filter ezh_prod,$(PROD_PROJECT)),1,0)
+# The hook (scripts/prod/auto-backup-hook.sh) stops that backup after this many seconds, says so, and never fails the target.
+# It is a script, not `timeout ... sh auto-backup.sh` here: under a bare `timeout` the backup hung on a terminal (docs/FINDINGS.md).
+AUTO_BACKUP_TIMEOUT ?= 300
 PROD_SCRIPT_ENV = COMPOSE_CMD='$(PROD)' DB_NAME='$(PROD_DB)' DB_USER='$(PROD_USER)' BACKUP_DIR=$(PROD_BACKUPS) APP_BIND='$(PROD_BIND)' APP_PORT='$(PROD_PORT)' KEEP='$(PROD_KEEP)'
 
 prod: prod-init prod-build prod-up ## Production, one command: create .env.prod if missing, build the image, start it
@@ -171,7 +174,7 @@ prod-up: prod-check ## Start production (backup if migrations are pending, then 
 	$(PROD) up -d --wait
 	@echo "$(if $(filter ezh_prod,$(PROD_PROJECT)),production,stage ($(PROD_PROJECT))) is up: http://$(PROD_BIND):$(PROD_PORT)"
 	@sh scripts/prod/access-check.sh --note '$(PROD_ALLOWED)'
-	@if [ '$(AUTO_ON_UP)' = 1 ]; then $(PROD_SCRIPT_ENV) $(PROD_AUTO_ENV) timeout 300 sh scripts/prod/auto-backup.sh || echo "WARNING: the automatic backup failed: make $(PROD_PROJECT:ezh_%=%)-backup-auto-status (backup อัตโนมัติล้มเหลว)"; fi
+	@if [ '$(AUTO_ON_UP)' = 1 ]; then $(PROD_SCRIPT_ENV) $(PROD_AUTO_ENV) AUTO_BACKUP_TIMEOUT='$(AUTO_BACKUP_TIMEOUT)' STATUS_TARGET='$(PROD_PROJECT:ezh_%=%)-backup-auto-status' sh scripts/prod/auto-backup-hook.sh; fi
 
 prod-update: prod-check ## After git pull: backup (if data exists), build, start. THE way to update
 	@# only LOOK for a subnet clash first (stops nothing); the one-time network move itself happens inside prod-up, after backup and build
@@ -181,7 +184,7 @@ prod-update: prod-check ## After git pull: backup (if data exists), build, start
 	@$(MAKE) --no-print-directory prod-up SKIP=1 PROD_ENV='$(PROD_ENV)' PROD_PROJECT='$(PROD_PROJECT)'
 
 prod-down: ## Stop production (containers are removed, the database volume is kept); takes an automatic backup first when the newest is old
-	@if [ '$(AUTO_ON_UP)' = 1 ]; then $(PROD_SCRIPT_ENV) $(PROD_AUTO_ENV) timeout 300 sh scripts/prod/auto-backup.sh || echo "WARNING: the automatic backup failed: make $(PROD_PROJECT:ezh_%=%)-backup-auto-status (backup อัตโนมัติล้มเหลว)"; fi
+	@if [ '$(AUTO_ON_UP)' = 1 ]; then $(PROD_SCRIPT_ENV) $(PROD_AUTO_ENV) AUTO_BACKUP_TIMEOUT='$(AUTO_BACKUP_TIMEOUT)' STATUS_TARGET='$(PROD_PROJECT:ezh_%=%)-backup-auto-status' sh scripts/prod/auto-backup-hook.sh; fi
 	$(PROD) down
 
 prod-logs: ## Follow production logs
