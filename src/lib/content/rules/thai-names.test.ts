@@ -18,6 +18,12 @@ describe("thaiNameMismatches: a near-miss of a listed Thai spelling, found betwe
     expect(names("ตอบว่าเคธอยู่ที่ไหน", ["Leo", "Nan", "Ann", "Dan", "Pim", "Rose"], { ...forms, Kate: "เคท" })).toEqual([]);
     expect(thaiNameMismatches("ตอบว่าเคธอยู่ที่ไหน", { Kate: "เคท" })).toEqual([{ found: "เคธ", name: "Kate" }]);
   });
+  it("finds a spoiled name before the advice and rule words ควร and ห้าม (week 17)", () => {
+    expect(names("แนนควรพักผ่อน")).toEqual([]);
+    expect(names("ลีโอห้ามวิ่ง")).toEqual([]);
+    expect(names("ลีโอวควรพักผ่อน")).toEqual([["ลีโอว", "Leo"]]);
+    expect(names("นันห้ามวิ่ง")).toEqual([["นัน", "Nan"]]);
+  });
   it("accepts the exact spelling, and a name followed by a word that starts like a letter of it (ลีโอ + อยู่)", () => {
     expect(names("ลูกบอลของลีโออยู่ที่ไหน")).toEqual([]);
     expect(names("แนนอายุเท่าไร")).toEqual([]);
