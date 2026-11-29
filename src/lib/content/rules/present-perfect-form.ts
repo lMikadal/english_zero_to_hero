@@ -75,7 +75,9 @@ export function checkPresentPerfectForm(ctx: RuleContext): Problem[] {
             }
             const whenQuestion = t[0] === "when" && (t[1] === "have" || t[1] === "has");
             if (perfect || whenQuestion) {
-              const time = /\b(?:yesterday|ago)\b/i.test(sentence) || /\blast\s+(?:week|month|year|night|monday|tuesday|wednesday|thursday|friday|saturday|sunday|december|summer|time)\b/i.test(sentence) || /\bin\s+(?:19|20)\d\d\b/.test(sentence) || whenQuestion;
+              // only the clause(s) with have / has count: "My cousin graduated two years ago and he has worked there since November" is fine
+              const perfectClauses = sentence.split(/,|;|\band\b|\bbut\b|\bthen\b/i).filter((c) => /\b(?:have|has)\b|'ve\b/i.test(c)).join(" . ") || sentence;
+              const time = /\b(?:yesterday|ago)\b/i.test(perfectClauses) || /\blast\s+(?:week|month|year|night|monday|tuesday|wednesday|thursday|friday|saturday|sunday|december|summer|time)\b/i.test(perfectClauses) || /\bin\s+(?:19|20)\d\d\b/.test(perfectClauses) || whenQuestion;
               if (time) add(PRESENT_PERFECT_TIME_RULE, `the present perfect does not go with a finished time ("yesterday", "last week", "in 2020", "two days ago", "When ...?"): use the past simple ("I saw him yesterday").`);
               if (!question && hv.some((i) => t[i + 1] === "ever") && !SUPERLATIVE_OR_FIRST.test(sentence)) add(PRESENT_PERFECT_FORM_RULE, `"ever" belongs in questions ("Have you ever ...?") and after a superlative ("the best food I have ever eaten"): in a statement say "never" ("I have never been").`);
               if (sentence.split(/,|;|\band\b/i).some((clause) => { const c = tokenize(clause); return c.includes("never") && (c.includes("not") || /n.t\b/.test(clause)); })) add(PRESENT_PERFECT_FORM_RULE, `"never" already says no: not "have not never" (I have never been / I have not been).`);
