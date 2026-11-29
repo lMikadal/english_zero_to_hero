@@ -4,6 +4,8 @@ import { CONTRACTIONS } from "@/lib/answers/equivalents";
 import type { VocabItem } from "../schema";
 
 const CONTRACTED = new Map<string, string[]>(CONTRACTIONS.map(([c, full]) => [c, full.split(" ")]));
+// I'd / you'd / he'd / she'd / we'd / they'd are "would" in this course ("I'd like"); grading folds 'd only before like / love, so the rules read the same way. A name + 'd is not expanded.
+for (const p of ["i", "you", "he", "she", "we", "they"]) CONTRACTED.set(`${p}'d`, [p, "would"]);
 
 /**
  * Lower-case word tokens of learner-facing English. Contractions become their words (I'm -> i am), a possessive 's

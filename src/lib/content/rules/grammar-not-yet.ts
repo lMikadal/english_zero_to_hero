@@ -174,10 +174,6 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
   there: { structure: "there-is-are", day: THERE_DAY, what: '"there is" / "there are" / "there\'s" (what exists)', fix: `Rewrite the sentence with "have" or a place ("I have a park near my house", "The park is near my house"), or explain "there is" in the \`glossary\` of a read_passage.` },
   any: { structure: "some-any", day: SOME_ANY_DAY, what: 'the word "any" (negatives and questions)', fix: `Rewrite the sentence with "no" or a name of the thing ("I have no milk"), or explain "any" in the \`glossary\` of a read_passage.` },
   would: { structure: "would-like", day: WOULD_LIKE_DAY, what: 'the modal "would" / "wouldn\'t" (would like)', fix: `Rewrite the sentence with "want" ("I want tea") or "Do you want ...?", or explain "would like" in the \`glossary\` of a read_passage.` },
-  ...Object.fromEntries(["i'd", "you'd", "he'd", "she'd", "we'd", "they'd"].map((w) => [w, {
-    structure: "would-like", day: WOULD_LIKE_DAY, what: `the contraction "${w}" (would: ${w} like)`,
-    fix: `Rewrite the sentence with "want" ("I want tea"), or explain "${w} like" in the \`glossary\` of a read_passage.`,
-  } satisfies GrammarGate])),
   could: { structure: "can-request", day: CAN_REQUEST_DAY, what: 'the polite request "Could you ...?" / "Could I ...?"', fix: `Rewrite the sentence without "could" (use "please": "Help me, please"), or explain "could" in the \`glossary\` of a read_passage.` },
   "can (request)": { structure: "can-request", day: CAN_REQUEST_DAY, what: 'a request or permission with can ("Can I have ...?", "Can we ...?", "Can you ..., please?")', fix: `Rewrite the sentence as a statement ("I want the menu, please") or explain the request in the \`glossary\` of a read_passage.` },
   than: { structure: "comparative", day: COMPARATIVE_DAY, what: 'the word "than" of the comparative', fix: `Rewrite the sentence without a comparison (for example "This bag is big"), or explain "than" in the \`glossary\` of a read_passage.` },
