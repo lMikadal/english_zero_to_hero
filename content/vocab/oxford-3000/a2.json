@@ -2270,7 +2270,7 @@
     "ipa": { "us": "/soʊ/", "uk": "/səʊ/" },
     "th": "ดังนั้น, เลยทำให้ (บอกผล)",
     "topics": ["communication"],
-    "examples": [{ "en": "I was tired, so I slept.", "th": "ฉันเหนื่อย ฉันเลยนอน" }, { "en": "It rained, so we stayed home.", "th": "ฝนตก เราเลยอยู่บ้าน" }],
+    "examples": [{ "en": "I was tired, so I slept.", "th": "ฉันเหนื่อย ฉันเลยนอน" }, { "en": "It was cold, so we wore jackets.", "th": "อากาศหนาว เราเลยใส่แจ็กเก็ต" }],
     "collocations": ["so I slept"]
   },
   {
@@ -2315,7 +2315,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/əˈpɑːlədʒaɪz/", "uk": "/əˈpɒlədʒaɪz/" },
-    "th": "ขอโทษ (อย่างเป็นทางการ)",
+    "th": "ขออภัย (ทางการ)",
     "topics": ["communication"],
     "examples": [{ "en": "Leo apologised to Rose.", "th": "ลีโอขอโทษโรส" }, { "en": "I apologise for the delay.", "th": "ฉันขออภัยที่ล่าช้า" }],
     "collocations": ["apologise for"],
@@ -2329,7 +2329,7 @@
     "ipa": { "us": "/kəmˈpleɪn/", "uk": "/kəmˈpleɪn/" },
     "th": "บ่น, ร้องเรียน",
     "topics": ["communication"],
-    "examples": [{ "en": "Do not complain.", "th": "อย่าบ่น" }, { "en": "The customer complained about the bill.", "th": "ลูกค้าร้องเรียนเรื่องใบเสร็จ" }],
+    "examples": [{ "en": "Do not complain.", "th": "อย่าบ่น" }, { "en": "The customer complained to the waiter.", "th": "ลูกค้าร้องเรียนกับบริกร" }],
     "collocations": ["complain about"]
   },
   {
