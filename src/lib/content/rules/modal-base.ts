@@ -111,7 +111,7 @@ export function checkHaveToForm(ctx: RuleContext): Problem[] {
               const prev = t[k] ?? "";
               if (prev === "must" || prev === "should") why = `"${prev} have to" says the duty twice: use "${prev}" or "have to"`;
               else if (w === "has" && (PLURAL_SUBJECTS.has(prev) || DO_FORMS.has(prev) || DO_FORMS.has(t[k - 1] ?? ""))) why = `"has to" goes with he / she / it (He has to go); with I / you / we / they and after do / does / did use "have to"`;
-              else if (w === "have" && SINGULAR_SUBJECTS.has(prev) && !t.slice(Math.max(0, k - 3), k).some((x) => DO_FORMS.has(x)) && t[k - 1] !== "and") why = `"have to" goes with I / you / we / they; with he / she / it or a name say "has to" (Rose has to cook)`;
+              else if (w === "have" && SINGULAR_SUBJECTS.has(prev) && !t.slice(Math.max(0, k - 3), k).some((x) => DO_FORMS.has(x) || x === "will") && t[k - 1] !== "and") why = `"have to" goes with I / you / we / they; with he / she / it or a name say "has to" (Rose has to cook)`;
             });
             if (why) problems.push({ rule: HAVE_TO_FORM_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": ${why}.` });
           }
