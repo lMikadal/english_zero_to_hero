@@ -1,0 +1,336 @@
+{
+  "day": 173,
+  "phase": 3,
+  "week": 25,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Sport: a match, a league and a marathon",
+    "th": "กีฬา: แมตช์ ลีก และมาราธอน"
+  },
+  "objectives": [
+    {
+      "en": "Talk about matches: referee, league, tournament, defeat, injured, cheer",
+      "th": "พูดเรื่องการแข่งขันได้: referee, league, tournament, defeat, injured, cheer"
+    },
+    {
+      "en": "Talk about fitness and a marathon, and tell what happened last Saturday and what has not happened yet",
+      "th": "พูดเรื่องความฟิตและมาราธอน และเล่าสิ่งที่เกิดเมื่อวันเสาร์ที่แล้วและสิ่งที่ยังไม่เกิดได้"
+    },
+    {
+      "en": "Say the stress in referee, tournament and marathon",
+      "th": "เน้นเสียงใน referee, tournament และ marathon ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-referee",
+    "v-league",
+    "v-defeat",
+    "v-injured",
+    "v-fitness",
+    "v-marathon",
+    "v-tournament",
+    "v-cheer"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in sport words",
+        "th": "การเน้นเสียงในคำกีฬา"
+      },
+      "exercises": [
+        {
+          "id": "d173-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "referee",
+          "ipa": "/ˌrefəˈriː/",
+          "tipTh": "referee มีเน้นหลักที่พยางค์สุดท้าย /ˌrefəˈriː/ ส่วน tournament /ˈtɔːrnəmənt/ และ marathon /ˈmærəθɑːn/ เน้นพยางค์แรก และ marathon มีเสียง /θ/ ตรงกลาง ไม่ใช่ /t/",
+          "examples": [
+            "referee",
+            "tournament",
+            "marathon",
+            "league"
+          ]
+        },
+        {
+          "id": "d173-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม referee เน้นพยางค์สุดท้าย"
+          },
+          "text": "The referee says stop.",
+          "ipa": "/ðə ˌrefəˈriː sez stɑːp/"
+        },
+        {
+          "id": "d173-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม marathon มีเสียง /θ/"
+          },
+          "text": "Dan wants to run a marathon.",
+          "ipa": "/dæn wɑːnts tə rʌn ə ˈmærəθɑːn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a match and fitness",
+        "th": "ฟัง: การแข่งขันและความฟิต"
+      },
+      "exercises": [
+        {
+          "id": "d173-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครเอาชนะทีมสีแดง"
+          },
+          "audioText": "Ann: Our team played the red team last Saturday. The referee said stop, and one player was injured. Our team defeated the red team and the fans cheered loudly. The league has a tournament in May.",
+          "question": {
+            "en": "Who defeated the red team?",
+            "th": "ใครเอาชนะทีมสีแดง"
+          },
+          "choices": [
+            "Our team",
+            "The red team",
+            "The referee"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d173-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-referee"
+            },
+            {
+              "vocabId": "v-league"
+            },
+            {
+              "vocabId": "v-defeat"
+            },
+            {
+              "vocabId": "v-injured"
+            },
+            {
+              "vocabId": "v-fitness"
+            },
+            {
+              "vocabId": "v-marathon"
+            },
+            {
+              "vocabId": "v-tournament"
+            },
+            {
+              "vocabId": "v-cheer"
+            }
+          ]
+        },
+        {
+          "id": "d173-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนอยากวิ่งอะไร"
+          },
+          "audioText": "Dan: I want to be fit. Fitness is important. I have swum every Sunday and I want to run a marathon. A marathon is long. I have not run a marathon yet.",
+          "question": {
+            "en": "What does Dan want to run?",
+            "th": "แดนอยากวิ่งอะไร"
+          },
+          "choices": [
+            "A marathon",
+            "A race at school",
+            "A tournament"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d173-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Our team defeated the red team. The referee was kind."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: matches and fitness",
+        "th": "พูด: การแข่งขันและความฟิต"
+      },
+      "exercises": [
+        {
+          "id": "d173-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Our team defeated the red team.",
+            "The referee says stop.",
+            "One player is injured.",
+            "We cheer for our team.",
+            "The league starts in March.",
+            "The tournament is in May.",
+            "Fitness is important.",
+            "A marathon is long.",
+            "Dan wants to run a marathon."
+          ]
+        },
+        {
+          "id": "d173-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกกีฬาที่คุณชอบ พูดว่า I like ..."
+          },
+          "prompt": "What sport do you like?",
+          "sampleAnswer": "I like football.",
+          "keywords": [
+            "like"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the school tournament",
+        "th": "อ่าน: การแข่งขันของโรงเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d173-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Today Leo's team plays in the school tournament. Last Saturday the team defeated the red team in the league, and one player was injured. The referee is kind and the fans cheer loudly. Rose cheers for Leo, and Dan likes fitness. He wants to run a marathon next year. He has not run a marathon yet.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who defeated the red team last Saturday?",
+                "th": "ใครเอาชนะทีมสีแดงเมื่อวันเสาร์ที่แล้ว"
+              },
+              "choices": [
+                "Leo's team",
+                "Ann's team",
+                "The referee"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who cheers for Leo?",
+                "th": "ใครเชียร์ลีโอ"
+              },
+              "choices": [
+                "Rose",
+                "The referee",
+                "Ann"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What has Dan not run yet?",
+                "th": "แดนยังไม่เคยวิ่งอะไร"
+              },
+              "choices": [
+                "A marathon",
+                "A race",
+                "A league"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: matches and fitness",
+        "th": "เขียน: การแข่งขันและความฟิต"
+      },
+      "exercises": [
+        {
+          "id": "d173-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Our",
+            "team",
+            "defeated",
+            "the",
+            "red",
+            "team"
+          ],
+          "answer": "Our team defeated the red team",
+          "statementOnly": true
+        },
+        {
+          "id": "d173-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (เมื่อวันเสาร์ที่แล้วจบแล้ว; ยังไม่เคย)"
+          },
+          "text": "Our team ___ the red team last Saturday. Dan ___ not run a marathon yet.",
+          "answer": [
+            "defeated",
+            "has"
+          ]
+        },
+        {
+          "id": "d173-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ทีมของเราเอาชนะทีมสีแดงเมื่อวันเสาร์ที่แล้ว",
+          "accept": [
+            "Our team defeated the red team last Saturday"
+          ]
+        },
+        {
+          "id": "d173-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนยังไม่เคยวิ่งมาราธอน",
+          "accept": [
+            "Dan has not run a marathon yet",
+            "Dan hasn't run a marathon yet",
+            "Dan's not run a marathon yet",
+            "Dan has never run a marathon",
+            "Dan's never run a marathon"
+          ]
+        },
+        {
+          "id": "d173-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ความฟิตสำคัญ",
+          "accept": [
+            "Fitness is important"
+          ]
+        }
+      ]
+    }
+  ]
+}

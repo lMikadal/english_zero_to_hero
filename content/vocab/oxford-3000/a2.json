@@ -1548,7 +1548,7 @@
     "ipa": { "us": "/ˌrefəˈriː/", "uk": "/ˌrefəˈriː/" },
     "th": "ผู้ตัดสิน",
     "topics": ["hobbies_sport"],
-    "examples": [{ "en": "The referee blows the whistle.", "th": "ผู้ตัดสินเป่านกหวีด" }, { "en": "The referee is fair.", "th": "ผู้ตัดสินยุติธรรม" }],
+    "examples": [{ "en": "The referee says stop.", "th": "ผู้ตัดสินสั่งหยุด" }, { "en": "The referee is kind.", "th": "ผู้ตัดสินใจดี" }],
     "collocations": ["a referee"],
     "forms": { "plural": "referees" }
   },
