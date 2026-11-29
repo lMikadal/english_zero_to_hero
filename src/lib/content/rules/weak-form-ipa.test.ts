@@ -72,3 +72,14 @@ describe("weak-form-ipa: must /məst/", () => {
     expect(run(rep("ฟังแล้วพูดตาม must ออกเสียงเบา", "You must stop.", "/ju məst stɑːp/"))).toEqual([]);
   });
 });
+
+describe("weak-form-ipa: too / two (/tuː/) are not a strong 'to'", () => {
+  it("is quiet when the strong /tuː/ belongs to too or two", () => {
+    expect(run(rep("ฟังแล้วพูดตาม to ออกเสียงเบา", "I want to buy two books.", "/aɪ wɑːnt tə baɪ tuː bʊks/"))).toEqual([]);
+    expect(run(rep("ฟังแล้วพูดตาม to ออกเสียงเบา", "I want to go too, Leo.", "/aɪ wɑːnt tə ɡoʊ tuː ˈliːoʊ/"))).toEqual([]);
+  });
+  it("still flags a strong to that is the word to", () => {
+    expect(run(rep("ฟังแล้วพูดตาม to ออกเสียงเบา", "I want to go and to eat.", "/aɪ wɑːnt tə ɡoʊ ænd tuː go/"))).toHaveLength(1);
+    expect(run(rep("ฟังแล้วพูดตาม to ออกเสียงเบา", "I want to go to Leo.", "/aɪ wɑːnt tə ɡoʊ tuː ˈliːoʊ/"))).toHaveLength(1);
+  });
+});
