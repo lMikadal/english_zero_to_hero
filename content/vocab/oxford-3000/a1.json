@@ -8683,17 +8683,6 @@
     "collocations": ["a small tent"]
   },
   {
-    "id": "v-backpack",
-    "word": "backpack",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈbækpæk/", "uk": "/ˈbækpæk/" },
-    "th": "เป้สะพายหลัง",
-    "topics": ["travel_transport"],
-    "examples": [{ "en": "Leo is going to carry a backpack.", "th": "ลีโอจะสะพายเป้" }, { "en": "The backpack is lighter than the suitcase.", "th": "เป้เบากว่ากระเป๋าเดินทาง" }],
-    "collocations": ["a blue backpack"]
-  },
-  {
     "id": "v-abroad",
     "word": "abroad",
     "pos": "adverb",
@@ -8703,28 +8692,6 @@
     "topics": ["travel_transport"],
     "examples": [{ "en": "Dan wants to travel abroad.", "th": "แดนอยากเดินทางไปต่างประเทศ" }, { "en": "Nan went abroad last year.", "th": "ปีที่แล้วแนนไปต่างประเทศ" }],
     "collocations": ["travel abroad"]
-  },
-  {
-    "id": "v-gate",
-    "word": "gate",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ɡeɪt/", "uk": "/ɡeɪt/" },
-    "th": "ประตู (ที่สนามบิน หรือประตูรั้ว)",
-    "topics": ["travel_transport"],
-    "examples": [{ "en": "The plane is going to leave from the gate soon.", "th": "เครื่องบินจะออกจากประตูในไม่ช้า" }, { "en": "The garden has a small gate.", "th": "สวนมีประตูเล็ก ๆ" }],
-    "collocations": ["at the gate"]
-  },
-  {
-    "id": "v-luggage",
-    "word": "luggage",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈlʌɡɪdʒ/", "uk": "/ˈlʌɡɪdʒ/" },
-    "th": "สัมภาระ, กระเป๋าเดินทาง (รวม)",
-    "topics": ["travel_transport"],
-    "examples": [{ "en": "The luggage is heavy.", "th": "สัมภาระหนัก" }, { "en": "We need to carry the luggage.", "th": "เราต้องหิ้วสัมภาระ" }],
-    "collocations": ["heavy luggage"]
   },
   {
     "id": "v-hike",
@@ -8859,5 +8826,38 @@
     "examples": [{ "en": "The police are near the bank.", "th": "ตำรวจอยู่ใกล้ธนาคาร" }, { "en": "The police are friendly.", "th": "ตำรวจเป็นมิตร" }],
     "collocations": ["call the police"],
     "forms": { "plural": "police" }
+  },
+  {
+    "id": "v-backpack",
+    "word": "backpack",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈbækpæk/", "uk": "/ˈbækpæk/" },
+    "th": "เป้สะพายหลัง",
+    "topics": ["travel_transport"],
+    "examples": [{ "en": "Leo is going to carry a backpack.", "th": "ลีโอจะสะพายเป้" }, { "en": "The backpack is smaller than the suitcase.", "th": "เป้เล็กกว่ากระเป๋าเดินทาง" }],
+    "collocations": ["a blue backpack"]
+  },
+  {
+    "id": "v-gate",
+    "word": "gate",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ɡeɪt/", "uk": "/ɡeɪt/" },
+    "th": "ประตูขึ้นเครื่อง, ประตูรั้ว",
+    "topics": ["travel_transport"],
+    "examples": [{ "en": "The plane is going to leave from the gate soon.", "th": "เครื่องบินจะออกจากประตูในไม่ช้า" }, { "en": "The garden has a small gate.", "th": "สวนมีประตูเล็ก ๆ" }],
+    "collocations": ["at the gate"]
+  },
+  {
+    "id": "v-luggage",
+    "word": "luggage",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈlʌɡɪdʒ/", "uk": "/ˈlʌɡɪdʒ/" },
+    "th": "สัมภาระ, ของที่เอาไปเดินทาง",
+    "topics": ["travel_transport"],
+    "examples": [{ "en": "The luggage is heavy.", "th": "สัมภาระหนัก" }, { "en": "We need to carry the luggage.", "th": "เราต้องหิ้วสัมภาระ" }],
+    "collocations": ["heavy luggage"]
   }
 ]

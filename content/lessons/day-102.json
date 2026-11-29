@@ -1,0 +1,357 @@
+{
+  "day": 102,
+  "phase": 2,
+  "week": 15,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Holiday plans: tour, tent, luggage",
+    "th": "แผนวันหยุด: ทัวร์ เต็นท์ สัมภาระ"
+  },
+  "objectives": [
+    {
+      "en": "Talk about holiday plans with going to and want to",
+      "th": "พูดเรื่องแผนวันหยุดด้วย going to และ want to ได้"
+    },
+    {
+      "en": "Name travel things: tour, guide, tent, backpack, luggage, gate, souvenir",
+      "th": "เรียกชื่อของและสถานที่ในการเดินทางได้: tour, guide, tent, backpack, luggage, gate, souvenir"
+    },
+    {
+      "en": "Put the stress on the first part of compound nouns: PASSport, SUITcase",
+      "th": "เน้นพยางค์แรกของคำประสม: PASSport, SUITcase"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-tour",
+    "v-guide",
+    "v-souvenir",
+    "v-tent",
+    "v-backpack",
+    "v-abroad",
+    "v-gate",
+    "v-luggage",
+    "v-hike",
+    "v-passenger"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in compound nouns",
+        "th": "การเน้นพยางค์ในคำประสม"
+      },
+      "exercises": [
+        {
+          "id": "d102-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "คำประสมที่เป็นคำนามเน้นพยางค์แรก: PASSport, SUITcase, BACKpack, AIRport พยางค์หลังสั้นและเบา คนไทยมักเน้นทั้งสองส่วนเท่ากัน ให้เน้นส่วนแรกแล้วลดเสียงส่วนหลัง",
+          "examples": [
+            "suitcase",
+            "passport",
+            "backpack",
+            "airport"
+          ]
+        },
+        {
+          "id": "d102-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม backpack เน้นพยางค์แรก (BACKpack)"
+          },
+          "text": "Leo is going to carry a backpack.",
+          "ipa": "/ˈliːoʊ ɪz ˈɡoʊɪŋ tə ˈkæri ə ˈbækpæk/",
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "d102-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม passport และ suitcase เน้นพยางค์แรก"
+          },
+          "text": "The passport is in the suitcase.",
+          "ipa": "/ðə ˈpæspɔːrt ɪz ɪn ðə ˈsuːtkeɪs/",
+          "phonemes": [
+            "stress"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: holiday plans",
+        "th": "ฟัง: แผนวันหยุด"
+      },
+      "exercises": [
+        {
+          "id": "d102-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนจะหิ้วอะไร"
+          },
+          "audioText": "Next month Nan is going to hike near the lake. She is going to carry a tent and a backpack. A guide is going to go with Nan.",
+          "question": {
+            "en": "What is Nan going to carry?",
+            "th": "แนนจะหิ้วอะไร"
+          },
+          "choices": [
+            "A tent and a backpack",
+            "A suitcase",
+            "Heavy luggage"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d102-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-tour"
+            },
+            {
+              "vocabId": "v-guide"
+            },
+            {
+              "vocabId": "v-souvenir"
+            },
+            {
+              "vocabId": "v-tent"
+            },
+            {
+              "vocabId": "v-backpack"
+            }
+          ]
+        },
+        {
+          "id": "d102-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าผู้โดยสารรออยู่ที่ไหน"
+          },
+          "audioText": "At the airport the passengers wait at the gate. The plane is going to leave soon. The luggage is heavy. A tourist wants to buy a souvenir. The tour guide is going to explain the tour.",
+          "question": {
+            "en": "Where do the passengers wait?",
+            "th": "ผู้โดยสารรออยู่ที่ไหน"
+          },
+          "choices": [
+            "At the gate",
+            "At the market",
+            "At the hotel"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d102-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-abroad"
+            },
+            {
+              "vocabId": "v-gate"
+            },
+            {
+              "vocabId": "v-luggage"
+            },
+            {
+              "vocabId": "v-hike"
+            },
+            {
+              "vocabId": "v-passenger"
+            }
+          ]
+        },
+        {
+          "id": "d102-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The guide is going to explain the tour. I want to buy a souvenir."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: holiday plans",
+        "th": "พูด: แผนวันหยุด"
+      },
+      "exercises": [
+        {
+          "id": "d102-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Nan is going to hike near the lake.",
+            "She is going to carry a tent and a backpack.",
+            "The tour guide is going to explain the tour.",
+            "The passengers are at the gate.",
+            "The luggage is heavy.",
+            "Dan wants to travel abroad.",
+            "Rose wants to buy a souvenir.",
+            "Are you going to hike on Sunday?"
+          ]
+        },
+        {
+          "id": "d102-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบว่าคุณจะไปเที่ยวต่างประเทศไหม ตอบ Yes, I am. หรือ No, I'm not. แล้วพูดต่ออีกประโยค"
+          },
+          "prompt": "Are you going to travel abroad?",
+          "sampleAnswer": "No, I'm not. I am going to stay at home.",
+          "keywords": [
+            "going"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: next year",
+        "th": "อ่าน: ปีหน้า"
+      },
+      "exercises": [
+        {
+          "id": "d102-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Next year Dan wants to travel abroad to England. He is going to take a flight with a big suitcase. Rose wants to buy a souvenir in England. Leo is going to hike near the lake with a tent and a backpack. The tour guide is going to explain the tour.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who is going to hike?",
+                "th": "ใครจะเดินป่า"
+              },
+              "choices": [
+                "Dan",
+                "Leo",
+                "Rose"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What does Dan want to do?",
+                "th": "แดนอยากทำอะไร"
+              },
+              "choices": [
+                "Travel abroad",
+                "Buy a tent",
+                "Explain the tour"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Rose want to buy?",
+                "th": "โรสอยากซื้ออะไร"
+              },
+              "choices": [
+                "A suitcase",
+                "A passport",
+                "A souvenir"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: holiday plans",
+        "th": "เขียน: แผนวันหยุด"
+      },
+      "exercises": [
+        {
+          "id": "d102-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "My",
+            "luggage",
+            "heavy"
+          ],
+          "answer": "My luggage is heavy",
+          "statementOnly": true
+        },
+        {
+          "id": "d102-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (เป้สะพายหลัง; ต่างประเทศ)"
+          },
+          "text": "Leo is going to carry a ___. Dan wants to travel ___.",
+          "answer": [
+            "backpack",
+            "abroad"
+          ]
+        },
+        {
+          "id": "d102-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สัปดาห์หน้าแนนจะเดินป่าใกล้ทะเลสาบ",
+          "accept": [
+            "Nan is going to hike near the lake next week",
+            "Next week Nan is going to hike near the lake",
+            "Nan's going to hike near the lake next week",
+            "Next week Nan's going to hike near the lake"
+          ]
+        },
+        {
+          "id": "d102-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผู้โดยสารรออยู่ที่ประตู",
+          "accept": [
+            "The passengers are waiting at the gate",
+            "The passengers wait at the gate"
+          ]
+        },
+        {
+          "id": "d102-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนอยากเดินทางไปต่างประเทศปีหน้า",
+          "accept": [
+            "Dan wants to travel abroad next year",
+            "Next year Dan wants to travel abroad"
+          ]
+        }
+      ]
+    }
+  ]
+}
