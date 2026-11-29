@@ -1,0 +1,358 @@
+{
+  "day": 154,
+  "phase": 3,
+  "week": 22,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: my travel experiences",
+    "th": "ทบทวน: ประสบการณ์เดินทางของฉัน"
+  },
+  "objectives": [
+    {
+      "en": "Say what you have done and never done with have / has + a past participle",
+      "th": "บอกสิ่งที่เคยทำและไม่เคยทำด้วย have / has + กริยาช่อง 3 ได้"
+    },
+    {
+      "en": "Use seen, eaten, done, flown, taken, written and given in the right form",
+      "th": "ใช้ seen, eaten, done, flown, taken, written และ given ให้ถูกรูป"
+    },
+    {
+      "en": "Talk about trips with the words from days 151 to 153",
+      "th": "พูดเรื่องการเดินทางด้วยคำศัพท์จากวันที่ 151 ถึง 153 ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d154-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม have เสียงเบา /həv/"
+          },
+          "text": "It is the best adventure I have ever had.",
+          "ipa": "/ɪt ɪz ðə best ədˈventʃər aɪ həv ˈevər hæd/"
+        },
+        {
+          "id": "d154-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม won /wʌn/ และ flown /floʊn/"
+          },
+          "text": "Leo has won a prize and Nan has flown to Chiang Mai.",
+          "ipa": "/ˈliːoʊ həz wʌn ə praɪz ənd næn həz floʊn tə ˌtʃiːæŋ ˈmaɪ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d154-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "have / has + กริยาช่อง 3: ทบทวน",
+          "bodyTh": "บอกสิ่งที่เคยทำ ไม่บอกเวลา: have / has + ช่อง 3 I have visited Chiang Mai. Nan has been sightseeing. ไม่เคย: have / has never + ช่อง 3 ช่อง 3 ต่างจากอดีต: seen eaten done flown been taken written given\nผิดบ่อย: I have saw a waterfall ✗ → I have seen a waterfall ✓ และ I have ever been to Japan ✗ → I have never been to Japan ✓",
+          "examples": [
+            {
+              "en": "I have never been to a foreign country.",
+              "th": "ฉันไม่เคยไปต่างประเทศ"
+            },
+            {
+              "en": "Nan has taken a lot of photos.",
+              "th": "แนนเคยถ่ายรูปมาเยอะ"
+            },
+            {
+              "en": "Leo has won a prize.",
+              "th": "ลีโอเคยได้รางวัล"
+            },
+            {
+              "en": "It is the best adventure I have ever had.",
+              "th": "นี่คือการผจญภัยที่ดีที่สุดที่ฉันเคยมี"
+            }
+          ],
+          "structures": [
+            "present-perfect",
+            "past-participle"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "เคย",
+              "have / has + ช่อง 3",
+              "I have visited Chiang Mai"
+            ],
+            [
+              "ไม่เคย",
+              "have / has never + ช่อง 3",
+              "I have never been to Japan"
+            ],
+            [
+              "ที่สุดที่เคย",
+              "the best ... I have ever + ช่อง 3",
+              "It is the best adventure I have ever had"
+            ]
+          ]
+        },
+        {
+          "id": "d154-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนเคยไปที่ไหน"
+          },
+          "audioText": "Rose: Nan has visited an ancient palace and she has tried local food. She loves the culture. It is the best experience she has ever had. It was a great adventure. Dan has never been to a foreign country.",
+          "question": {
+            "en": "What did Nan visit?",
+            "th": "แนนไปเที่ยวที่ไหน"
+          },
+          "choices": [
+            "An ancient palace",
+            "A gym",
+            "A hospital"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d154-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าครอบครัวไปเกาะอย่างไร"
+          },
+          "audioText": "Leo: My team has won a match and I have won a prize. I have brought my prize to school. I have spent a lot of time on football. Nan has flown to Chiang Mai. We have sailed to the island. Mali and I have explored a cave and we have discovered a small path.",
+          "question": {
+            "en": "How did the family go to the island?",
+            "th": "ครอบครัวไปเกาะอย่างไร"
+          },
+          "choices": [
+            "By boat",
+            "By train",
+            "By plane"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d154-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครไม่เคยเห็นป่าดงดิบ"
+          },
+          "audioText": "Rose: Nan has taken a lot of photos of the scenery. She has been sightseeing with a guidebook. She has visited ruins and she has seen local traditions. I have never been on a cruise. Leo has never seen a desert or a jungle.",
+          "question": {
+            "en": "Who has never seen a jungle?",
+            "th": "ใครไม่เคยเห็นป่าดงดิบ"
+          },
+          "choices": [
+            "Leo",
+            "Nan",
+            "Mali"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d154-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "We have been sightseeing. We have explored the ruins."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d154-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have never been to a foreign country.",
+            "Nan has taken a lot of photos.",
+            "Leo has won a prize.",
+            "We have sailed to the island.",
+            "I have seen a jungle.",
+            "I have been on a cruise.",
+            "We have discovered a small path.",
+            "I have spent a lot of money.",
+            "It is the best adventure I have ever had."
+          ]
+        },
+        {
+          "id": "d154-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสถานที่ที่คุณไม่เคยไป พูดว่า I have never been to ..."
+          },
+          "prompt": "Say where you have never been.",
+          "sampleAnswer": "I have never been to a desert.",
+          "keywords": [
+            "never"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d154-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Rose: Nan has been to Chiang Mai twice. She has taken a lot of photos of the scenery and she has visited ancient ruins. She has given a gift to Mali. I have never been on a cruise, and Dan has never been to a foreign country. We have a plan: Dan has bought a guidebook and we want to go sightseeing next year.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who has given a gift to Mali?",
+                "th": "ใครให้ของขวัญมาลี"
+              },
+              "choices": [
+                "Nan",
+                "Rose",
+                "Dan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What has Dan bought?",
+                "th": "แดนซื้ออะไร"
+              },
+              "choices": [
+                "A guidebook",
+                "A ticket",
+                "A cruise"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When do they want to go sightseeing?",
+                "th": "พวกเขาอยากไปเที่ยวชมสถานที่เมื่อไร"
+              },
+              "choices": [
+                "Next year",
+                "Next week",
+                "Yesterday"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d154-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "have",
+            "never",
+            "been",
+            "to",
+            "a",
+            "desert"
+          ],
+          "answer": "I have never been to a desert",
+          "statementOnly": true
+        },
+        {
+          "id": "d154-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย ever หรือ never (เคย; ไม่เคย)"
+          },
+          "text": "It is the best adventure I have ___ had. Dan has ___ been to a foreign country.",
+          "answer": [
+            "ever",
+            "never"
+          ]
+        },
+        {
+          "id": "d154-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนไม่เคยไปต่างประเทศ",
+          "accept": [
+            "Dan has never been to a foreign country",
+            "Dan has never been abroad",
+            "Dan's never been to a foreign country",
+            "Dan's never been abroad"
+          ]
+        },
+        {
+          "id": "d154-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันเคยแล่นเรือไปเกาะ",
+          "accept": [
+            "I have sailed to the island"
+          ]
+        },
+        {
+          "id": "d154-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แนนเคยถ่ายรูปทิวทัศน์มาเยอะมาก",
+          "accept": [
+            "Nan has taken a lot of photos of the scenery"
+          ]
+        },
+        {
+          "id": "d154-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 3 ประโยค บอกสิ่งที่คุณเคยทำและไม่เคยทำ (I have ... I have never ...) ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write three sentences. What have you done? What have you never done?",
+          "minWords": 12
+        }
+      ]
+    }
+  ]
+}
