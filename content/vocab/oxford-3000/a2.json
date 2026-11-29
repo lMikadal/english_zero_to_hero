@@ -1937,7 +1937,7 @@
     "ipa": { "us": "/ˈstʌmbl/", "uk": "/ˈstʌmbl/" },
     "th": "สะดุด",
     "topics": ["hobbies_sport"],
-    "examples": [{ "en": "Leo stumbled on a stone.", "th": "ลีโอสะดุดก้อนหิน" }, { "en": "Be careful, do not stumble.", "th": "ระวังนะ อย่าสะดุด" }],
+    "examples": [{ "en": "Leo stumbled on the stairs.", "th": "ลีโอสะดุดบนบันได" }, { "en": "Be careful, do not stumble.", "th": "ระวังนะ อย่าสะดุด" }],
     "collocations": ["stumble on"]
   },
   {
@@ -1996,7 +1996,7 @@
     "ipa": { "us": "/skrætʃ/", "uk": "/skrætʃ/" },
     "th": "รอยขีดข่วน",
     "topics": ["body_health"],
-    "examples": [{ "en": "The cat has a scratch on its face.", "th": "แมวมีรอยข่วนบนหน้า" }, { "en": "It is only a scratch.", "th": "เป็นแค่รอยข่วน" }],
+    "examples": [{ "en": "Leo has a scratch on his hand.", "th": "ลีโอมีรอยข่วนที่มือ" }, { "en": "It is only a scratch.", "th": "เป็นแค่รอยข่วน" }],
     "collocations": ["a small scratch"],
     "forms": { "plural": "scratches" }
   },
