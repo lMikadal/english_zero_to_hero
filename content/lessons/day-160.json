@@ -142,7 +142,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าแดนกินหรือยัง"
           },
-          "audioText": "Rose: Dan has been busy recently, and lately he comes home late. I have just called him. He has already left the hospital. He has not eaten yet. I have not seen him this week.",
+          "audioText": "Rose: Dan has been busy recently, and lately he comes home late. I have just called him. He has already left the hospital. He has not eaten yet.",
           "question": {
             "en": "Has Dan eaten yet?",
             "th": "แดนกินหรือยัง"

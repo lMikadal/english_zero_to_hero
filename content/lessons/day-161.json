@@ -169,7 +169,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo has written a short article in the school newspaper. The headline is: Flood near the river. He has written that it happened at six o'clock and that the police have rescued ten people. Dan has read the article and he says it is good. The winner of the school event, Ann, has won a prize. A patient at Dan's hospital has had an operation and has recovered. He has a bandage on his hand.",
+          "text": "Leo has written a short article in the school newspaper. The headline is: Flood near the river. His article says: it happened at six o'clock. The police have rescued ten people. Dan has read the article and he says it is good. The winner of the school event, Ann, has won a prize. A patient at Dan's hospital has had an operation and has recovered. He has a bandage on his hand.",
           "questions": [
             {
               "question": {
@@ -268,7 +268,8 @@
           },
           "th": "ฉันเคยเป็นไข้หวัดใหญ่",
           "accept": [
-            "I have had the flu"
+            "I have had the flu",
+            "I have had flu"
           ]
         },
         {

@@ -317,6 +317,7 @@
           "th": "ผู้ป่วยหายแล้ว",
           "accept": [
             "The patient has recovered",
+            "The patient's recovered",
             "The patient has already recovered",
             "The patient recovered"
           ]

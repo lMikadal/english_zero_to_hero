@@ -326,13 +326,13 @@
           "words": [
             "I",
             "have",
-            "taken",
+            "given",
             "a",
-            "lot",
-            "of",
-            "photos"
+            "gift",
+            "to",
+            "Mali"
           ],
-          "answer": "I have taken a lot of photos",
+          "answer": "I have given a gift to Mali",
           "statementOnly": true
         },
         {
@@ -379,7 +379,8 @@
           "th": "ฉันเคยไปเที่ยวชมโบราณสถาน",
           "accept": [
             "I have visited ancient ruins",
-            "I have visited the ruins"
+            "I have visited the ruins",
+            "I have been to the ruins"
           ]
         }
       ]

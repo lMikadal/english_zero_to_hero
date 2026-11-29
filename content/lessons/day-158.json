@@ -158,7 +158,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าผู้ชนะได้อะไร"
           },
-          "audioText": "Radio: Now the sport news. There is a big football event in the town today. The winner has won a prize. There has been a small earthquake near the mountain. No one has been hurt. The police have rescued two tourists from the river.",
+          "audioText": "Radio: Now the sport news. There is a big football event in the town today. The winner has won a prize. There has been a small earthquake near the mountain. The people are safe. The police have rescued two tourists from the river.",
           "question": {
             "en": "What has the winner won?",
             "th": "ผู้ชนะได้อะไร"
@@ -344,6 +344,7 @@
           "accept": [
             "The police have already rescued two people",
             "The police have rescued two people already",
+            "The police have rescued two people",
             "The police already rescued two people"
           ]
         }

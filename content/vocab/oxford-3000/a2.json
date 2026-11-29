@@ -5,7 +5,7 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈevər/", "uk": "/ˈevə/" },
-    "th": "เคย (ใช้ในคำถาม)",
+    "th": "เคย (ในคำถาม และหลัง the best ... I have ever)",
     "topics": ["time_dates"],
     "examples": [{ "en": "It is the best trip I have ever had.", "th": "นี่คือทริปที่ดีที่สุดที่ฉันเคยมี" }, { "en": "This is the biggest palace I have ever visited.", "th": "นี่คือพระราชวังที่ใหญ่ที่สุดที่ฉันเคยไปเที่ยว" }],
     "collocations": ["the best I have ever"]
@@ -18,7 +18,7 @@
     "ipa": { "us": "/ɪkˈspɪriəns/", "uk": "/ɪkˈspɪəriəns/" },
     "th": "ประสบการณ์",
     "topics": ["communication"],
-    "examples": [{ "en": "Climbing a mountain is a great experience.", "th": "การปีนเขาเป็นประสบการณ์ที่ยอดเยี่ยม" }, { "en": "It was a new experience.", "th": "มันเป็นประสบการณ์ใหม่" }],
+    "examples": [{ "en": "It was a great experience.", "th": "มันเป็นประสบการณ์ที่ยอดเยี่ยม" }, { "en": "It was a new experience.", "th": "มันเป็นประสบการณ์ใหม่" }],
     "collocations": ["a great experience"],
     "forms": { "plural": "experiences" }
   },
@@ -339,7 +339,7 @@
     "ipa": { "us": "/ˈsevrəl/", "uk": "/ˈsevrəl/" },
     "th": "จำนวนหนึ่ง (มากกว่าสอง)",
     "topics": ["numbers_money"],
-    "examples": [{ "en": "I have several friends in Chiang Mai.", "th": "ฉันมีเพื่อนหลายคนที่เชียงใหม่" }, { "en": "Dan has visited several countries.", "th": "แดนไปมาหลายประเทศ" }],
+    "examples": [{ "en": "I have several friends in Chiang Mai.", "th": "ฉันมีเพื่อนหลายคนที่เชียงใหม่" }, { "en": "Dan has visited several cities.", "th": "แดนไปมาหลายเมือง" }],
     "collocations": ["several times"]
   },
   {
@@ -427,7 +427,7 @@
     "ipa": { "us": "/ˌoʊvərˈsiːz/", "uk": "/ˌəʊvəˈsiːz/" },
     "th": "ต่างแดน (ข้ามทะเล)",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "Dan wants to work overseas.", "th": "แดนอยากทำงานต่างประเทศ" }, { "en": "My cousin lives overseas.", "th": "ลูกพี่ลูกน้องของฉันอยู่ต่างประเทศ" }],
+    "examples": [{ "en": "Dan wants to work overseas.", "th": "แดนอยากทำงานต่างประเทศ" }, { "en": "Many people work overseas.", "th": "คนจำนวนมากทำงานต่างแดน" }],
     "collocations": ["live overseas"]
   },
   {
@@ -471,7 +471,7 @@
     "word": "post office",
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
-    "ipa": { "us": "/poʊst ˈɑːfɪs/", "uk": "/pəʊst ˈɒfɪs/" },
+    "ipa": { "us": "/ˈpoʊst ˌɑːfɪs/", "uk": "/ˈpəʊst ˌɒfɪs/" },
     "th": "ที่ทำการไปรษณีย์",
     "topics": ["places_city"],
     "examples": [{ "en": "The post office is next to the bank.", "th": "ที่ทำการไปรษณีย์อยู่ติดกับธนาคาร" }, { "en": "Dan went to the post office.", "th": "แดนไปที่ทำการไปรษณีย์" }],
@@ -510,7 +510,7 @@
     "ipa": { "us": "/ˈæksɪdənt/", "uk": "/ˈæksɪdənt/" },
     "th": "อุบัติเหตุ",
     "topics": ["communication"],
-    "examples": [{ "en": "There has been an accident on the road.", "th": "เกิดอุบัติเหตุบนถนน" }, { "en": "Rose was not hurt in the accident.", "th": "โรสไม่ได้บาดเจ็บในอุบัติเหตุ" }],
+    "examples": [{ "en": "There has been an accident on the road.", "th": "เกิดอุบัติเหตุบนถนน" }, { "en": "The driver was not hurt in the accident.", "th": "คนขับไม่ได้บาดเจ็บในอุบัติเหตุ" }],
     "collocations": ["a road accident"],
     "forms": { "plural": "accidents" }
   },

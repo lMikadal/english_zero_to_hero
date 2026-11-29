@@ -336,11 +336,11 @@
           "words": [
             "I",
             "have",
-            "won",
-            "a",
-            "prize"
+            "done",
+            "my",
+            "homework"
           ],
-          "answer": "I have won a prize",
+          "answer": "I have done my homework",
           "statementOnly": true
         },
         {
