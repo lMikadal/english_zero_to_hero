@@ -1,0 +1,356 @@
+{
+  "day": 146,
+  "phase": 2,
+  "week": 21,
+  "type": "review",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 21 review: places, ways, the hotel and nature",
+    "th": "ทบทวนสัปดาห์ที่ 21: สถานที่ ทางไป โรงแรม และธรรมชาติ"
+  },
+  "objectives": [
+    {
+      "en": "Say where things are and give directions with next to, in front of, across, along, through, down",
+      "th": "บอกที่ตั้งและบอกทางด้วย next to, in front of, across, along, through, down ได้"
+    },
+    {
+      "en": "Use the words of the hotel, the neighbours and nature",
+      "th": "ใช้คำเกี่ยวกับโรงแรม เพื่อนบ้าน และธรรมชาติได้"
+    },
+    {
+      "en": "Stress the right syllable and say /iː/ /ɪ/, /w/ /v/ and /ʃ/ clearly",
+      "th": "เน้นเสียงให้ถูกและออกเสียง /iː/ /ɪ/, /w/ /v/ และ /ʃ/ ให้ชัดได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d146-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม which และ way ขึ้นต้นด้วย /w/"
+          },
+          "text": "Which way is the hotel?",
+          "ipa": "/wɪtʃ weɪ ɪz ðə hoʊˈtel/"
+        },
+        {
+          "id": "d146-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม waterfall เน้นพยางค์แรก และ of ออกเสียงเบา (/əv/)"
+          },
+          "text": "The waterfall is in front of the cave.",
+          "ipa": "/ðə ˈwɔːtərfɔːl ɪz ɪn frʌnt əv ðə keɪv/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d146-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ที่ตั้งและทิศทาง",
+          "bodyTh": "ที่ตั้ง: next to, in front of, across (the street) from, over; ทบทวน near, behind, between, opposite\nบอกทาง: Go straight. Go along the street. Go through the market. Go into the bank. Turn left at the junction. ใช้กริยาเดิมและไม่ใส่ you\nผิดบ่อย: in front the bank ✗ → in front of the bank ✓ และ You turns left ✗ → Turn left ✓",
+          "examples": [
+            {
+              "en": "The bank is next to the shop.",
+              "th": "ธนาคารอยู่ติดกับร้านค้า"
+            },
+            {
+              "en": "The cafe is across the street from the bank.",
+              "th": "คาเฟ่อยู่ฝั่งตรงข้ามถนนจากธนาคาร"
+            },
+            {
+              "en": "Go straight along this road.",
+              "th": "ตรงไปตามถนนสายนี้"
+            },
+            {
+              "en": "Go through the market.",
+              "th": "ผ่านตลาดไป"
+            }
+          ],
+          "structures": [
+            "prepositions-place",
+            "directions"
+          ],
+          "table": [
+            [
+              "ใช้เมื่อ",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ติดกับ",
+              "next to",
+              "The bank is next to the shop"
+            ],
+            [
+              "ข้างหน้า ฝั่งตรงข้าม",
+              "in front of, across from",
+              "The cafe is across the street from the bank"
+            ],
+            [
+              "ไปตาม ผ่าน",
+              "along, through",
+              "Go along the street"
+            ],
+            [
+              "ตรงไป เลี้ยว",
+              "straight, turn left at",
+              "Turn left at the junction"
+            ]
+          ]
+        },
+        {
+          "id": "d146-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรงแรมอยู่ที่ไหน"
+          },
+          "audioText": "Nan: Excuse me, I am lost. Which way is the hotel? Man: The hotel is across the street from the station. Go straight along this road and through the market. Turn right at the junction and walk on the pavement. The roundabout is ahead. Go down the road. The hotel is on the other side. A taxi is in front of the hotel.",
+          "question": {
+            "en": "Where is the hotel?",
+            "th": "โรงแรมอยู่ที่ไหน"
+          },
+          "choices": [
+            "Across the street from the station",
+            "Next to the bank",
+            "Near the airport"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d146-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าในห้องมีอะไร"
+          },
+          "audioText": "Guest: Good evening. I have a booking. Receptionist: Is it a double room? Guest: Yes. Is it available? Receptionist: Yes, it is. The reception is in the lobby. There is a fan and wifi in the room. The receptionist is friendly and the other guests are quiet. There is shampoo and soap in the bathroom.",
+          "question": {
+            "en": "What is there in the room?",
+            "th": "ในห้องมีอะไร"
+          },
+          "choices": [
+            "A fan and wifi",
+            "A pool",
+            "A kitchen"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d146-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรอยู่ใกล้รั้ว"
+          },
+          "audioText": "Leo: The doorbell! Rose: It is the neighbour. She waves from the yard. There is a parcel on the ground near the fence. Neighbour: Can you lend me a pen? Rose: Yes, I will lend you a pen.",
+          "question": {
+            "en": "What is near the fence?",
+            "th": "อะไรอยู่ใกล้รั้ว"
+          },
+          "choices": [
+            "A parcel",
+            "A cat",
+            "A bike"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d146-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "A frog is on the path. The waterfall is on the hill."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d146-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The bank is next to the shop.",
+            "Go straight along the street.",
+            "Go into the bank.",
+            "I have a booking.",
+            "Is a double room available?",
+            "Can I share your umbrella?",
+            "The cat is on the roof.",
+            "The path goes through the field.",
+            "An insect is on the coconut."
+          ]
+        },
+        {
+          "id": "d146-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกทางไปสถานี พูดสองประโยค"
+          },
+          "prompt": "Say the way to the station.",
+          "sampleAnswer": "Go straight. Turn left at the roundabout.",
+          "keywords": [
+            "straight"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d146-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Sunday Leo and Dan walk along a path through a field to a hill. A buffalo is in the field and a butterfly is on a flower. There is a waterfall on the hill and a cave near it. A duck, a frog and a turtle are near the water. Leo drinks coconut water and an insect is on the coconut.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where is the buffalo?",
+                "th": "ควายอยู่ที่ไหน"
+              },
+              "choices": [
+                "In the field",
+                "In the cave",
+                "On the hill"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is near the waterfall?",
+                "th": "อะไรอยู่ใกล้น้ำตก"
+              },
+              "choices": [
+                "A cave",
+                "A temple",
+                "A hotel"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who walks to the hill?",
+                "th": "ใครเดินไปเนินเขา"
+              },
+              "choices": [
+                "Leo and Dan",
+                "Rose and Nan",
+                "Mali and Ray"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d146-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "The",
+            "cafe",
+            "across",
+            "from",
+            "the",
+            "bank"
+          ],
+          "answer": "The cafe is across from the bank",
+          "statementOnly": true
+        },
+        {
+          "id": "d146-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ไปตาม; ผ่าน; เข้าไปใน)"
+          },
+          "text": "Go ___ the street. Go ___ the market. Go ___ the bank.",
+          "answer": [
+            "along",
+            "through",
+            "into"
+          ]
+        },
+        {
+          "id": "d146-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตรงไปแล้วเลี้ยวซ้ายที่ทางแยก",
+          "accept": [
+            "Go straight and turn left at the junction",
+            "Go straight. Turn left at the junction"
+          ]
+        },
+        {
+          "id": "d146-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โรงแรมอยู่ฝั่งตรงข้ามถนนจากสถานี",
+          "accept": [
+            "The hotel is across the street from the station",
+            "The hotel is opposite the station",
+            "The hotel is across from the station"
+          ]
+        },
+        {
+          "id": "d146-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันหลงทาง",
+          "accept": [
+            "I am lost",
+            "I'm lost"
+          ]
+        }
+      ]
+    }
+  ]
+}

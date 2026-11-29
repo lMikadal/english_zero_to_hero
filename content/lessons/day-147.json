@@ -1,0 +1,221 @@
+{
+  "day": 147,
+  "phase": 2,
+  "week": 21,
+  "type": "challenge",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 21 challenge: finding the way",
+    "th": "ภารกิจสัปดาห์ที่ 21: หาทาง"
+  },
+  "objectives": [
+    {
+      "en": "Understand directions and where things are",
+      "th": "เข้าใจการบอกทางและที่ตั้งของสิ่งต่าง ๆ ได้"
+    },
+    {
+      "en": "Ask the way and say where a place is",
+      "th": "ถามทางและบอกที่ตั้งของสถานที่ได้"
+    },
+    {
+      "en": "Write directions from your house",
+      "th": "เขียนบอกทางจากบ้านของคุณได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d147-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม which way ขึ้นต้นด้วย /w/"
+          },
+          "text": "Excuse me, which way is the museum?",
+          "ipa": "/ɪkˈskjuːz mi wɪtʃ weɪ ɪz ðə mjuˈziːəm/"
+        },
+        {
+          "id": "d147-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม behind และ library ให้ชัด"
+          },
+          "text": "The museum is behind the library.",
+          "ipa": "/ðə mjuˈziːəm ɪz bɪˈhaɪnd ðə ˈlaɪbreri/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen to directions",
+        "th": "ฟังบอกทาง"
+      },
+      "exercises": [
+        {
+          "id": "d147-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าสนามบินอยู่ทิศไหน"
+          },
+          "audioText": "Leo: Which direction is the airport? Dan: It is in the west. The airport is far from the town. Leo: Is the market in the middle of the town? Dan: Yes, it is. The map of the town is over the sofa.",
+          "question": {
+            "en": "Which direction is the airport?",
+            "th": "สนามบินอยู่ทิศไหน"
+          },
+          "choices": [
+            "West",
+            "East",
+            "North"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d147-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าธนาคารอยู่ระหว่างอะไร"
+          },
+          "audioText": "Ann: Excuse me, where is the bank? Man: The bank is between the hospital and the shop. The cafe is across the street from the bank. Turn left at the junction and go straight.",
+          "question": {
+            "en": "Where is the bank?",
+            "th": "ธนาคารอยู่ที่ไหน"
+          },
+          "choices": [
+            "Between the hospital and the shop",
+            "Next to the airport",
+            "Behind the library"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d147-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Which direction is the airport? The map is over the sofa."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Shadow and speak",
+        "th": "พูดตามและพูดเอง"
+      },
+      "exercises": [
+        {
+          "id": "d147-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Which direction is the airport?",
+            "The market is in the middle of the town.",
+            "The map is over the sofa.",
+            "Excuse me, which way is the museum?",
+            "The museum is behind the library.",
+            "Turn right at the junction.",
+            "The hotel is across the street from the station.",
+            "Can you lend me a pen?",
+            "Go through the market."
+          ]
+        },
+        {
+          "id": "d147-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ถามทางไปห้องสมุด พูดว่า Excuse me, which way is the library?"
+          },
+          "prompt": "Ask the way to the library.",
+          "sampleAnswer": "Excuse me, which way is the library?",
+          "keywords": [
+            "way"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read a message",
+        "th": "อ่านข้อความ"
+      },
+      "exercises": [
+        {
+          "id": "d147-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo wrote a message to Mali: \"Hello Mali! There is a fence and a small yard near our house. The neighbour waves to me every morning. Next December I will walk with you on the path to the waterfall. Please lend me your umbrella. Leo\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who wrote the message?",
+                "th": "ใครเขียนข้อความ"
+              },
+              "choices": [
+                "Leo",
+                "Mali",
+                "Rose"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where will Leo and Mali walk?",
+                "th": "ลีโอกับมาลีจะเดินไปไหน"
+              },
+              "choices": [
+                "To the waterfall",
+                "To the airport",
+                "To the museum"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo ask Mali?",
+                "th": "ลีโอขออะไรจากมาลี"
+              },
+              "choices": [
+                "To lend him an umbrella",
+                "To send a parcel",
+                "To open the door"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write directions",
+        "th": "เขียนบอกทาง"
+      },
+      "exercises": [
+        {
+          "id": "d147-write-01",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5–6 ประโยค บอกทางจากบ้านของคุณไปสถานที่หนึ่ง (Go straight ... Turn left at ...) และบอกว่าที่นั่นอยู่ติดกับอะไร (next to ...) ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write 5–6 sentences. Say the way from your house to a place. Say what is next to it.",
+          "minWords": 25
+        }
+      ]
+    }
+  ]
+}
