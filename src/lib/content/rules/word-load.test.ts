@@ -126,6 +126,16 @@ describe("week-recycle for a closing week of review and challenge days only (day
     expect(out[0].message).not.toContain("day 148");
     expect(out[0].message).toContain("days 154");
   });
+  it("week 9 (days 57-63): day 60 is a lesson in the middle of the week, so the words of days 57-61 must come back on days 62-63", () => {
+    const ls = [
+      lesson(57, [], [say(57, "Hi.")]), lesson(58, ["v-cat"], [say(58, "A cat."), match(58, ["v-cat"])]), lesson(59, [], [say(59, "Hi.")]), lesson(60, [], [say(60, "Hi.")]), lesson(61, [], [say(61, "Hi.")]),
+      lesson(62, [], [say(62, "A dog.")], "review"), lesson(63, [], [say(63, "A pen.")], "challenge"),
+    ];
+    const out = checkWeekRecycle(ctx(ls, words("cat", "dog", "pen")), 6);
+    expect(out).toHaveLength(1);
+    expect(out[0].message).toContain('"cat" (day 58)');
+    expect(out[0].message).toContain("week 9");
+  });
   it("a week with no new words stays quiet", () => {
     expect(checkWeekRecycle(ctx([lesson(148, [], [say(148, "Hi.")], "review"), lesson(150, [], [say(150, "Hi.")], "challenge")]))).toEqual([]);
   });
