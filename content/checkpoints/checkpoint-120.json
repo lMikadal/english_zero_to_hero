@@ -356,6 +356,118 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        97,
+        104,
+        111,
+        118
+      ],
+      "exercises": [
+        {
+          "id": "c120-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan is in a clothes store. The black jeans are six hundred baht. The blue jeans are on sale. They are four hundred baht. The black jeans are more comfortable than the blue jeans. Nan buys the blue jeans because they are cheaper.",
+          "question": {
+            "en": "Which jeans are cheaper?",
+            "th": "กางเกงยีนส์ตัวไหนถูกกว่า"
+          },
+          "choices": [
+            "The black jeans",
+            "The blue jeans",
+            "The grey jeans"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c120-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: What are you going to do on Sunday, Nan? Nan: I am going to have a picnic in the park. Rose: Are you going to cook? Nan: No, I'm not. I am going to buy sandwiches at the market.",
+          "question": {
+            "en": "What is Nan going to buy?",
+            "th": "แนนจะซื้ออะไร"
+          },
+          "choices": [
+            "Sandwiches",
+            "Noodles",
+            "Fruit"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c120-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "This is the weather forecast. Tomorrow it will rain in Bangkok in the morning. In the evening the wind will be strong. In Chiang Mai it won't rain. It will be cool and dry.",
+          "question": {
+            "en": "Where will it rain tomorrow?",
+            "th": "พรุ่งนี้ฝนจะตกที่ไหน"
+          },
+          "choices": [
+            "In Chiang Mai",
+            "In England",
+            "In Bangkok"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c120-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Leo, you have to tidy your room today. Leo: Do I have to sweep the floor too? Rose: No, you don't have to. Dan will do it. And you must do your homework before dinner. Leo: Sure!",
+          "question": {
+            "en": "What doesn't Leo have to do?",
+            "th": "ลีโอไม่ต้องทำอะไร"
+          },
+          "choices": [
+            "Tidy his room",
+            "Do his homework",
+            "Sweep the floor"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c120-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "This is the cheapest sweater in the store. It is also the warmest."
+        },
+        {
+          "id": "c120-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "I want to be a nurse. I am going to study science."
+        },
+        {
+          "id": "c120-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "You mustn't smoke here. You have to go outside."
+        }
+      ]
     }
   ]
 }
