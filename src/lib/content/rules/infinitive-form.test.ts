@@ -2,19 +2,19 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkToInfinitive } from "./to-infinitive";
+import { checkInfinitiveForm } from "./infinitive-form";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const verbs = [vocabItem({ id: "v-go", word: "go", pos: "verb", forms: { past: "went" } }), vocabItem({ id: "v-swim", word: "swim", pos: "verb" }), vocabItem({ id: "v-visit", word: "visit", pos: "verb" }), vocabItem({ id: "v-play", word: "play", pos: "verb" })];
 const say = (text: string): Exercise => ({ id: exId(101, "speak"), type: "repeat_after_me", instruction, text });
-const run = (ex: Exercise) => checkToInfinitive(buildContext(data([lessonFile(101, [], [ex])], [vocabFile(verbs)])));
+const run = (ex: Exercise) => checkInfinitiveForm(buildContext(data([lessonFile(101, [], [ex])], [vocabFile(verbs)])));
 
-describe("to-infinitive (error): the verb after going to / want to / need to / like to is the base form, and going to needs be", () => {
+describe("infinitive-form (error): the verb after going to / want to / need to / like to is the base form, and going to needs be", () => {
   it("flags a past, -s, -ing or second 'to' after the structure", () => {
     for (const t of ["I am going to went home.", "She is going to goes home.", "She wants to goes home.", "I want to going home.", "He needs to visited Mali.", "We like to swimming.", "I am going to to swim.", "I want to to swim.", "They don't like to played.", "We hope to going.", "She hates to visited."]) {
       const out = run(say(t));
       expect(out, t).toHaveLength(1);
-      expect(out[0]).toMatchObject({ rule: "to-infinitive" });
+      expect(out[0]).toMatchObject({ rule: "infinitive-form" });
     }
   });
   it("flags a missing be before going to + verb", () => {
