@@ -21,6 +21,14 @@ describe("weak-form-ipa (error): an instruction that says a word is weak needs t
       expect(out[0]).toMatchObject({ rule: "weak-form-ipa" });
     }
   });
+  it("tə directly before a vowel-initial word is an error (it is /tu/ there)", () => {
+    for (const ipa of ["/aɪ æm ˈɡoʊɪŋ tə iːt/", "/ər ju ˈɡoʊɪŋ tə ɪnˈvaɪt næn/", "/ʃi wɑːnts tə ˈɑːnsər/"]) {
+      const out = run(rep("ฟังแล้วพูดตาม", "I am going to eat.", ipa));
+      expect(out, ipa).toHaveLength(1);
+      expect(out[0].message).toContain("/tu/");
+    }
+    for (const ipa of ["/aɪ æm ˈɡoʊɪŋ tu iːt/", "/aɪ æm ˈɡoʊɪŋ tə swɪm/", "/ʃi wɑːnts tə ˈvɪzɪt næn/"]) expect(run(rep("ฟังแล้วพูดตาม", "I am going to eat.", ipa)), ipa).toEqual([]);
+  });
   it("is quiet with the weak form in the IPA, or when the instruction does not call the word weak", () => {
     expect(run(rep("ฟังแล้วพูดตาม can ไม่เน้นในประโยคถาม", "Can I have the menu?", "/kən aɪ hæv ðə ˈmenju/"))).toEqual([]);
     // "เบา ๆ" also means "lightly": it is only a weak cue when it follows the named word

@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkInfinitiveForm } from "./infinitive-form";
+import { checkInfinitiveForm, checkWantBareVerb } from "./infinitive-form";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const verbs = [vocabItem({ id: "v-go", word: "go", pos: "verb", forms: { past: "went" } }), vocabItem({ id: "v-swim", word: "swim", pos: "verb" }), vocabItem({ id: "v-visit", word: "visit", pos: "verb" }), vocabItem({ id: "v-play", word: "play", pos: "verb" })];
@@ -22,6 +22,10 @@ describe("infinitive-form (error): the verb after going to / want to / need to /
       expect(run(say(t)), t).toHaveLength(1);
     }
   });
+  it("flags 'not going to' without be, and a noun subject without be", () => {
+    for (const t of ["I not going to swim.", "He not going to visit Mali.", "My mother going to pack.", "The passenger going to swim.", "Our neighbour going to go."]) expect(run(say(t)), t).toHaveLength(1);
+    for (const t of ["I am not going to swim.", "My mother is going to pack.", "The passengers are not going to swim.", "Is the passenger going to swim?"]) expect(run(say(t)), t).toEqual([]);
+  });
   it("is quiet for the right forms, for going to + place and for -ing after like", () => {
     for (const t of ["I am going to swim.", "She is going to visit Mali.", "She wants to go home.", "We like to play.", "He needs to swim.", "I'm going to the market.", "They are going to go.", "Are you going to swim?", "I like swimming.", "He is going home.", "I want to the market.", "Leo's going to visit Mali.", "Rose's going to swim.", "Are Rose and Dan going to swim?", "When are Leo and Nan going to decide?"]) expect(run(say(t)), t).toEqual([]);
     const blank = { id: exId(101, "write", 2), type: "fill_blank", instruction, text: "I ___ going to swim.", answer: ["am"] } as Exercise;
@@ -30,5 +34,20 @@ describe("infinitive-form (error): the verb after going to / want to / need to /
   it("reads every accepted answer", () => {
     const ex = { id: exId(101, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["I want to swim", "I want to swims"] } as Exercise;
     expect(run(ex)).toHaveLength(1);
+  });
+});
+
+describe("want-bare-verb (error): want / need / like + a verb needs to", () => {
+  const verbs2 = [vocabItem({ id: "v-go", word: "go", pos: "verb" }), vocabItem({ id: "v-buy", word: "buy", pos: "verb" }), vocabItem({ id: "v-eat", word: "eat", pos: "verb" }), vocabItem({ id: "v-help", word: "help", pos: "verb" }), vocabItem({ id: "v-swim", word: "swim", pos: "verb" }), vocabItem({ id: "v-rice", word: "rice" })];
+  const runW = (ex: Exercise) => checkWantBareVerb(buildContext(data([lessonFile(101, [], [ex])], [vocabFile(verbs2)])));
+  it("flags want / wants / needs / likes + a bare verb", () => {
+    for (const t of ["I want go home.", "She needs buy a bag.", "We like eat rice.", "He wanted go.", "They don't want go."]) {
+      const out = runW(say(t));
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "want-bare-verb" });
+    }
+  });
+  it("is quiet with to, with a noun, and for verbs that are also nouns (help, swim)", () => {
+    for (const t of ["I want to go home.", "She needs to buy a bag.", "We like rice.", "I need help.", "I want a swim.", "We like to eat.", "I want it."]) expect(runW(say(t)), t).toEqual([]);
   });
 });
