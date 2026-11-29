@@ -153,7 +153,9 @@ export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillPr
         />
       );
     }
-    return <CompletionScreen day={lesson.day} result={completion} localScore={firstAttemptScore(state)} onRetry={complete} />;
+    // the lesson's own words in lesson order; a word the lookup lacks is left out
+    const newWords = lesson.vocab.flatMap((id) => (vocab[id] ? [{ id, word: vocab[id].word, th: vocab[id].th }] : []));
+    return <CompletionScreen day={lesson.day} result={completion} localScore={firstAttemptScore(state)} onRetry={complete} newWords={newWords} />;
   }
 
   const item = currentItem(state);
