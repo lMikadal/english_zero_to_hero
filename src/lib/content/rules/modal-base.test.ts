@@ -2,10 +2,10 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkHaveToForm, checkModalBase, checkModalDoSupport } from "./modal-base";
+import { checkHaveToForm, checkModalBase, checkModalDoSupport, checkWouldLikeForm } from "./modal-base";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
-const verbs = ["swim", "go", "cook"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb", forms: w === "go" ? { past: "went" } : undefined }));
+const verbs = [...["swim", "go", "cook"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb", forms: w === "go" ? { past: "went" } : undefined })), vocabItem({ id: "v-lesson", word: "lesson", forms: { plural: "lessons" } })];
 const say = (text: string): Exercise => ({ id: exId(85, "speak"), type: "repeat_after_me", instruction, text });
 const run = (ex: Exercise) => checkModalBase(buildContext(data([lessonFile(85, [], [ex])], [vocabFile(verbs)])));
 
@@ -63,6 +63,32 @@ describe("have-to-form (error): has to with he / she / it / a name, have to with
     }
   });
   it("is quiet for the right forms, will have to and have + a noun", () => {
-    for (const t of ["He has to go.", "Rose has to cook.", "I have to go.", "They have to swim.", "Does she have to go?", "He doesn't have to go.", "We don't have to go.", "I will have to go.", "She has a bag to carry.", "Dan always has to work.", "Leo and Dan have to go.", "What doesn't Leo have to do?", "Does Leo have to go?", "Why does Rose have to go?", "He ___ have to sweep.", "Do Leo and Rose have to go?"]) expect(runWith(checkHaveToForm, t), t).toEqual([]);
+    for (const t of ["He has to go.", "Rose has to cook.", "I have to go.", "They have to swim.", "Does she have to go?", "He doesn't have to go.", "We don't have to go.", "I will have to go.", "She has a bag to carry.", "Dan always has to work.", "Leo and Dan have to go.", "What doesn't Leo have to do?", "Does Leo have to go?", "Why does Rose have to go?", "He ___ have to sweep.", "Do Leo and Rose have to go?", "What will Nan have to do?", "Nan will have to go.", "Leo won't have to wait.", "She will not have to go."]) expect(runWith(checkHaveToForm, t), t).toEqual([]);
+  });
+});
+
+describe("modal-base: would takes the base form too", () => {
+  it("flags would + to / -s / -ed / -ing / the past", () => {
+    for (const t of ["She would goes.", "I would to go.", "He wouldn't went.", "We would swimming."]) {
+      const out = runWith(checkModalBase, t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "modal-base" });
+    }
+  });
+  it("is quiet for would like and would + base", () => {
+    for (const t of ["I would like tea.", "Would you like tea?", "She would go.", "I wouldn't go.", "Yes, I would."]) expect(runWith(checkModalBase, t), t).toEqual([]);
+  });
+});
+
+describe("would-like-form (error): would like + noun or to + verb, never would like + a bare verb, -ing or would likes", () => {
+  it("flags would like go, would likes, would to like, would like swimming and I'd like go", () => {
+    for (const t of ["I would like go.", "She would likes tea.", "I would to like tea.", "I would like swimming.", "I'd like go.", "Would you likes tea?", "He would liked tea.", "We'd like swim.", "I would like swimming every day.", "I'd like cooking for you.", "She would like dancing tomorrow."]) {
+      const out = runWith(checkWouldLikeForm, t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "would-like-form" });
+    }
+  });
+  it("is quiet for the right forms and for plain like", () => {
+    for (const t of ["I would like to go.", "I would like some tea.", "Would you like a tea?", "Would you like to swim?", "I'd like to swim.", "I would like it.", "I don't like swimming.", "She likes tea.", "I would like you to go.", "I'd like tea.", "I would like cooking lessons.", "Yes, I would."]) expect(runWith(checkWouldLikeForm, t), t).toEqual([]);
   });
 });

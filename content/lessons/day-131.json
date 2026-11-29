@@ -1,0 +1,354 @@
+{
+  "day": 131,
+  "phase": 2,
+  "week": 19,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Jobs: I would like to be a chef",
+    "th": "อาชีพ: I would like to be a chef"
+  },
+  "objectives": [
+    {
+      "en": "Name jobs: chef, manager, engineer, mechanic, scientist, lawyer, reporter, dancer, cleaner, designer",
+      "th": "เรียกชื่ออาชีพได้: chef, manager, engineer, mechanic, scientist, lawyer, reporter, dancer, cleaner, designer"
+    },
+    {
+      "en": "Say what job you would like to have: I would like to be a scientist",
+      "th": "บอกอาชีพที่อยากเป็นได้: I would like to be a scientist"
+    },
+    {
+      "en": "Stress the right syllable of reporter, designer, mechanic and engineer",
+      "th": "เน้นพยางค์ให้ถูกใน reporter, designer, mechanic และ engineer ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-chef",
+    "v-manager",
+    "v-engineer",
+    "v-mechanic",
+    "v-scientist",
+    "v-lawyer",
+    "v-reporter",
+    "v-dancer",
+    "v-cleaner",
+    "v-designer"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in job words",
+        "th": "การเน้นเสียงในคำอาชีพ"
+      },
+      "exercises": [
+        {
+          "id": "d131-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "reporter, designer และ mechanic เน้นพยางค์ที่สอง (reˈPORTer, deˈSIGNer, meˈCHANic) ส่วน engineer เน้นพยางค์สุดท้าย (engiˈNEER) ต่างจาก manager, scientist และ dancer ที่เน้นพยางค์แรก",
+          "examples": [
+            "reporter",
+            "designer",
+            "mechanic",
+            "engineer"
+          ]
+        },
+        {
+          "id": "d131-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม reporter เน้นพยางค์ที่สอง (reˈPORTer)"
+          },
+          "text": "The reporter is at the airport.",
+          "ipa": "/ðə rɪˈpɔːrtər ɪz æt ði ˈerpɔːrt/"
+        },
+        {
+          "id": "d131-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม engineer เน้นพยางค์สุดท้าย (engiˈNEER)"
+          },
+          "text": "My uncle is an engineer.",
+          "ipa": "/maɪ ˈʌŋkl ɪz ən ˌendʒɪˈnɪr/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: jobs",
+        "th": "ฟัง: อาชีพ"
+      },
+      "exercises": [
+        {
+          "id": "d131-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าแอนอยากเป็นอะไร"
+          },
+          "audioText": "Teacher: What would you like to be? Ann: I would like to be a scientist. Leo: I would like to be a pilot. Ann: My mother is a lawyer. Leo: My father is a doctor and my mother is a teacher.",
+          "question": {
+            "en": "What would Ann like to be?",
+            "th": "แอนอยากเป็นอะไร"
+          },
+          "choices": [
+            "A scientist",
+            "A pilot",
+            "A lawyer"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d131-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-chef"
+            },
+            {
+              "vocabId": "v-manager"
+            },
+            {
+              "vocabId": "v-engineer"
+            },
+            {
+              "vocabId": "v-mechanic"
+            },
+            {
+              "vocabId": "v-scientist"
+            }
+          ]
+        },
+        {
+          "id": "d131-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครทำงานในร้านอาหาร"
+          },
+          "audioText": "A chef works in a restaurant. A manager works in an office. A reporter writes the news. A cleaner works in a hotel. A mechanic works with cars.",
+          "question": {
+            "en": "Who works in a restaurant?",
+            "th": "ใครทำงานในร้านอาหาร"
+          },
+          "choices": [
+            "A chef",
+            "A reporter",
+            "A cleaner"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d131-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-lawyer"
+            },
+            {
+              "vocabId": "v-reporter"
+            },
+            {
+              "vocabId": "v-dancer"
+            },
+            {
+              "vocabId": "v-cleaner"
+            },
+            {
+              "vocabId": "v-designer"
+            }
+          ]
+        },
+        {
+          "id": "d131-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I would like to be a chef. My mother is a lawyer. The dancer is very good."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: jobs",
+        "th": "พูด: อาชีพ"
+      },
+      "exercises": [
+        {
+          "id": "d131-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "A chef works in a restaurant.",
+            "A manager works in an office.",
+            "A mechanic works with cars.",
+            "A reporter writes the news.",
+            "A cleaner works in a hotel.",
+            "My uncle is an engineer.",
+            "I would like to be a scientist.",
+            "Leo would like to be a pilot.",
+            "The dancer is very good.",
+            "The designer is clever."
+          ]
+        },
+        {
+          "id": "d131-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกอาชีพที่คุณอยากเป็น พูดว่า I would like to be a ..."
+          },
+          "prompt": "What would you like to be?",
+          "sampleAnswer": "I would like to be a designer.",
+          "keywords": [
+            "would"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: jobs in Leo's class",
+        "th": "อ่าน: อาชีพในห้องของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d131-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's class has a lesson on jobs. Ann would like to be a scientist. Leo would like to be a pilot. Ann's mother is a lawyer. Leo's cousin would like to be a nurse. The reporter writes the news. The chef cooks in a restaurant. The manager works in an office. The mechanic works with cars. The engineer is in the office. The cleaner works in a hotel. The dancer and the designer are artists.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who would like to be a scientist?",
+                "th": "ใครอยากเป็นนักวิทยาศาสตร์"
+              },
+              "choices": [
+                "Ann",
+                "Leo",
+                "Leo's cousin"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who would like to be a nurse?",
+                "th": "ใครอยากเป็นพยาบาล"
+              },
+              "choices": [
+                "Leo's cousin",
+                "Ann",
+                "Leo"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does the reporter write?",
+                "th": "นักข่าวเขียนอะไร"
+              },
+              "choices": [
+                "The news",
+                "A recipe",
+                "A diary"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: jobs",
+        "th": "เขียน: อาชีพ"
+      },
+      "exercises": [
+        {
+          "id": "d131-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "would",
+            "I",
+            "like",
+            "to",
+            "be",
+            "a",
+            "chef"
+          ],
+          "answer": "I would like to be a chef",
+          "statementOnly": true
+        },
+        {
+          "id": "d131-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (เชฟ; นักข่าว)"
+          },
+          "text": "A ___ cooks in a restaurant. A ___ writes the news.",
+          "answer": [
+            "chef",
+            "reporter"
+          ]
+        },
+        {
+          "id": "d131-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันอยากเป็นนักวิทยาศาสตร์",
+          "accept": [
+            "I would like to be a scientist",
+            "I'd like to be a scientist",
+            "I want to be a scientist"
+          ]
+        },
+        {
+          "id": "d131-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโออยากเป็นนักบิน",
+          "accept": [
+            "Leo would like to be a pilot",
+            "Leo wants to be a pilot"
+          ]
+        },
+        {
+          "id": "d131-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แม่ของแอนเป็นทนายความ",
+          "accept": [
+            "Ann's mother is a lawyer"
+          ]
+        }
+      ]
+    }
+  ]
+}

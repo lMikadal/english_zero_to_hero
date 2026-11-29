@@ -1,0 +1,401 @@
+{
+  "day": 127,
+  "phase": 2,
+  "week": 19,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Would like: ordering politely",
+    "th": "would like: สั่งและขออย่างสุภาพ"
+  },
+  "objectives": [
+    {
+      "en": "Ask politely: I would like some tea. I'd like to order",
+      "th": "ขออย่างสุภาพได้: I would like some tea. I'd like to order"
+    },
+    {
+      "en": "Offer and answer: Would you like some tea? Yes, please. No, thank you",
+      "th": "เสนอและตอบได้: Would you like some tea? Yes, please. No, thank you"
+    },
+    {
+      "en": "Order in a restaurant: curry, sauce, fried, vegetarian, starter, reservation, chilli",
+      "th": "สั่งอาหารในร้านได้: curry, sauce, fried, vegetarian, starter, reservation, chilli"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-would",
+    "v-curry",
+    "v-sauce",
+    "v-fried",
+    "v-vegetarian",
+    "v-starter",
+    "v-reservation",
+    "v-chilli"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The contraction I'd like",
+        "th": "รูปย่อ I'd like"
+      },
+      "exercises": [
+        {
+          "id": "d127-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "d",
+          "ipa": "/d/",
+          "tipTh": "'d ใน I'd like ออกเสียงสั้น ๆ เป็น /d/ ต่อกับ I เป็น /aɪd/ ส่วน would อ่านว่า /wʊd/ มี l ในตัวสะกดแต่ไม่ออกเสียง เสียง /d/ ท้ายคำแบบเดียวกันอยู่ในคำเหล่านี้",
+          "examples": [
+            "would",
+            "food",
+            "red",
+            "bed"
+          ]
+        },
+        {
+          "id": "d127-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม I'd ลงท้ายด้วย /d/"
+          },
+          "text": "I'd like some tea.",
+          "ipa": "/aɪd laɪk sʌm tiː/",
+          "phonemes": [
+            "d"
+          ]
+        },
+        {
+          "id": "d127-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม would ออกเสียงสั้น /wʊd/ ไม่มีเสียง l"
+          },
+          "text": "Would you like some tea?",
+          "ipa": "/wʊd ju laɪk sʌm tiː/",
+          "phonemes": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: at the restaurant",
+        "th": "ฟัง: ที่ร้านอาหาร"
+      },
+      "exercises": [
+        {
+          "id": "d127-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "would like: ขอและเสนออย่างสุภาพ",
+          "bodyTh": "I would like + นาม ขอสิ่งหนึ่ง I would like some tea. I would like to + กริยา อยากทำ I would like to order. ย่อ I'd like (กับสรรพนาม ชื่อเขียนเต็ม Leo would like)\nถาม Would you like ...? ตอบ Yes, please. / No, thank you. เสนอใช้ some: Would you like some tea?\nwant ตรงกว่า would like สุภาพกว่า\nผิดบ่อย: I would like go ✗ → I would like to go ✓ และ She would likes tea ✗ → She would like tea ✓",
+          "examples": [
+            {
+              "en": "I would like some tea.",
+              "th": "ฉันอยากได้ชาหน่อย"
+            },
+            {
+              "en": "I'd like to order.",
+              "th": "ฉันอยากสั่งอาหาร"
+            },
+            {
+              "en": "Would you like some tea?",
+              "th": "คุณอยากได้ชาไหม"
+            },
+            {
+              "en": "Would you like a starter? Yes, please.",
+              "th": "คุณอยากได้อาหารเรียกน้ำย่อยไหม อยากได้"
+            }
+          ],
+          "structures": [
+            "would-like"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ขอ",
+              "I would like + นาม",
+              "I would like some tea"
+            ],
+            [
+              "อยากทำ",
+              "I would like to + กริยา",
+              "I would like to order"
+            ],
+            [
+              "เสนอ",
+              "Would you like ...?",
+              "Would you like some tea?"
+            ],
+            [
+              "ตอบ",
+              "Yes, please. / No, thank you.",
+              "Yes, please."
+            ]
+          ]
+        },
+        {
+          "id": "d127-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าแนนอยากได้อะไร"
+          },
+          "audioText": "Dan: Good evening. I have a reservation at seven o'clock. Waiter: Welcome. Would you like a starter? Rose: Yes, please. I would like a soup. Nan: I'd like the vegetarian curry, please. Waiter: Would you like it spicy? Nan: No, thank you. I don't like chilli.",
+          "question": {
+            "en": "What would Nan like?",
+            "th": "แนนอยากได้อะไร"
+          },
+          "choices": [
+            "The vegetarian curry",
+            "The fried rice",
+            "The soup"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d127-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-would"
+            },
+            {
+              "vocabId": "v-curry"
+            },
+            {
+              "vocabId": "v-sauce"
+            },
+            {
+              "vocabId": "v-fried"
+            },
+            {
+              "vocabId": "v-vegetarian"
+            },
+            {
+              "vocabId": "v-starter"
+            },
+            {
+              "vocabId": "v-reservation"
+            },
+            {
+              "vocabId": "v-chilli"
+            }
+          ]
+        },
+        {
+          "id": "d127-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าแดนอยากดื่มอะไร"
+          },
+          "audioText": "Waiter: Would you like some drinks? Rose: I would like a pot of tea, please. Dan: I'd like a cup of coffee. Leo: I would like a glass of juice. Waiter: Would you like some sauce with the fried rice? Dan: Yes, please.",
+          "question": {
+            "en": "What would Dan like to drink?",
+            "th": "แดนอยากดื่มอะไร"
+          },
+          "choices": [
+            "A cup of coffee",
+            "A pot of tea",
+            "A glass of juice"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d127-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I would like fried rice. Would you like some sauce?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: ordering",
+        "th": "พูด: สั่งอาหาร"
+      },
+      "exercises": [
+        {
+          "id": "d127-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I would like some tea.",
+            "I'd like to order.",
+            "Would you like a starter? Yes, please.",
+            "Would you like some sauce? No, thank you.",
+            "I'd like the vegetarian curry.",
+            "I would like fried rice.",
+            "I don't like chilli.",
+            "I have a reservation.",
+            "The curry is spicy."
+          ]
+        },
+        {
+          "id": "d127-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณอยากดื่มอะไร พูดว่า I would like ..."
+          },
+          "prompt": "What would you like to drink?",
+          "sampleAnswer": "I would like a glass of water.",
+          "keywords": [
+            "would"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a dinner out",
+        "th": "อ่าน: มื้อค่ำนอกบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d127-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Saturday the family is at a restaurant. Dan has a reservation at seven o'clock. The waiter says: \"Would you like a starter?\" Rose says: \"Yes, please. I would like a soup.\" Dan would like fried rice and a cup of coffee. Nan doesn't eat meat. She would like the vegetarian curry. She doesn't like chilli.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who has a reservation?",
+                "th": "ใครจองไว้"
+              },
+              "choices": [
+                "Dan",
+                "Rose",
+                "Nan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What would Rose like?",
+                "th": "โรสอยากได้อะไร"
+              },
+              "choices": [
+                "A soup",
+                "Fried rice",
+                "A curry"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who would like the vegetarian curry?",
+                "th": "ใครอยากได้แกงมังสวิรัติ"
+              },
+              "choices": [
+                "Nan",
+                "Dan",
+                "Leo"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: would like",
+        "th": "เขียน: would like"
+      },
+      "exercises": [
+        {
+          "id": "d127-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "would",
+            "I",
+            "like",
+            "some",
+            "tea"
+          ],
+          "answer": "I would like some tea",
+          "statementOnly": true
+        },
+        {
+          "id": "d127-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (อยากได้; เสนอ)"
+          },
+          "text": "I ___ like tea, please. ___ you like a starter?",
+          "answer": [
+            "would",
+            "Would"
+          ]
+        },
+        {
+          "id": "d127-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันอยากได้ซุปหนึ่งถ้วย",
+          "accept": [
+            "I would like a bowl of soup",
+            "I'd like a bowl of soup",
+            "I want a bowl of soup"
+          ]
+        },
+        {
+          "id": "d127-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณอยากได้ชาไหม",
+          "accept": [
+            "Would you like some tea",
+            "Would you like tea",
+            "Would you like a cup of tea",
+            "Do you want some tea",
+            "Do you want tea"
+          ]
+        },
+        {
+          "id": "d127-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโออยากสั่งอาหาร",
+          "accept": [
+            "Leo would like to order",
+            "Leo wants to order"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "day": 133,
+  "phase": 2,
+  "week": 19,
+  "type": "challenge",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 19 challenge: a trip and a job",
+    "th": "ภารกิจสัปดาห์ที่ 19: การเดินทางและอาชีพ"
+  },
+  "objectives": [
+    {
+      "en": "Understand talk about a delay, a mistake and a job with would like, had to and will have to",
+      "th": "เข้าใจบทสนทนาเรื่องความล่าช้า ความผิดพลาด และอาชีพที่ใช้ would like, had to และ will have to ได้"
+    },
+    {
+      "en": "Offer, ask and answer politely: Would you like ...? Yes, please",
+      "th": "เสนอ ถาม และตอบอย่างสุภาพได้: Would you like ...? Yes, please"
+    },
+    {
+      "en": "Write about the past, the future and the job you would like",
+      "th": "เขียนเรื่องอดีต อนาคต และอาชีพที่อยากเป็นได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d133-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม would ไม่ออกเสียง l"
+          },
+          "text": "Would you like some tea?",
+          "ipa": "/wʊd ju laɪk sʌm tiː/"
+        },
+        {
+          "id": "d133-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม will ออกเสียงเบา (/wəl/) และ to ออกเสียงเบา"
+          },
+          "text": "I will have to wait.",
+          "ipa": "/aɪ wəl hæv tə weɪt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen to a trip and a job",
+        "th": "ฟังเรื่องการเดินทางและอาชีพ"
+      },
+      "exercises": [
+        {
+          "id": "d133-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าแดนลืมอะไร"
+          },
+          "audioText": "Dan: There is a delay. We will have to wait one hour. Would you like some tea, Rose? Rose: Yes, please. Dan: I forgot my headphones. Rose: Don't worry. You are not in trouble. Don't lose your ticket. We don't want to miss the flight.",
+          "question": {
+            "en": "What did Dan forget?",
+            "th": "แดนลืมอะไร"
+          },
+          "choices": [
+            "His headphones",
+            "His diary",
+            "His ticket"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d133-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าลูกพี่ลูกน้องของลีโออยากเป็นอะไร"
+          },
+          "audioText": "Dan: What would you like to be? Leo's cousin: I would like to be a nurse. My friend is a mechanic and his manager is kind. Dan: A cleaner and a chef work in a hospital too. Leo's cousin: A manager works there too.",
+          "question": {
+            "en": "What would Leo's cousin like to be?",
+            "th": "ลูกพี่ลูกน้องของลีโออยากเป็นอะไร"
+          },
+          "choices": [
+            "A nurse",
+            "A mechanic",
+            "A chef"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d133-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Would you like some tea? I had to wait. I will have to go."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Shadow and speak",
+        "th": "พูดตามและพูดเอง"
+      },
+      "exercises": [
+        {
+          "id": "d133-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Would you like some tea? Yes, please.",
+            "I would like to be a designer.",
+            "I forgot my diary.",
+            "Don't lose your ticket.",
+            "I will have to wait.",
+            "The dancer is very good.",
+            "The scientist, the engineer and the lawyer are clever.",
+            "The reporter writes the news.",
+            "Rose will cancel the reservation.",
+            "I missed the bus yesterday."
+          ]
+        },
+        {
+          "id": "d133-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณต้องทำเมื่อวานนี้และสิ่งที่จะต้องทำพรุ่งนี้ พูดอย่างน้อย 2 ประโยค"
+          },
+          "prompt": "What did you have to do yesterday? What will you have to do tomorrow?",
+          "sampleAnswer": "Yesterday I had to wait. Tomorrow I will have to get up early.",
+          "keywords": [
+            "had",
+            "will"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read a message",
+        "th": "อ่านข้อความ"
+      },
+      "exercises": [
+        {
+          "id": "d133-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo wrote a message to Mali: \"Hello Mali! Next December we will go to Chiang Mai by plane. We will have to get up early and queue at security. Dan would like some coffee at the airport and Rose would like some tea. I would like to be a pilot and sit near the window. I will see you soon. Leo\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Where will the family go?",
+                "th": "ครอบครัวจะไปไหน"
+              },
+              "choices": [
+                "To Chiang Mai",
+                "To an island",
+                "To Bangkok"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What would Dan like at the airport?",
+                "th": "แดนอยากได้อะไรที่สนามบิน"
+              },
+              "choices": [
+                "Some coffee",
+                "Some tea",
+                "Some juice"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What would Leo like to be?",
+                "th": "ลีโออยากเป็นอะไร"
+              },
+              "choices": [
+                "A pilot",
+                "A chef",
+                "A nurse"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write about you",
+        "th": "เขียนเรื่องของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d133-write-01",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5–6 ประโยค บอกสิ่งที่คุณอยากได้หรืออยากเป็น (would like) สิ่งที่คุณต้องทำเมื่อวาน (had to) และสิ่งที่จะต้องทำพรุ่งนี้ (will have to) ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write 5–6 sentences. What would you like? What did you have to do yesterday? What will you have to do tomorrow?",
+          "minWords": 25
+        }
+      ]
+    }
+  ]
+}

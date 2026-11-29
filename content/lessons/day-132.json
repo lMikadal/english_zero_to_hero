@@ -1,0 +1,360 @@
+{
+  "day": 132,
+  "phase": 2,
+  "week": 19,
+  "type": "review",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 19 review: would like, had to, will have to",
+    "th": "ทบทวนสัปดาห์ที่ 19: would like, had to, will have to"
+  },
+  "objectives": [
+    {
+      "en": "Order and offer politely with would like and Would you like ...?",
+      "th": "สั่งและเสนออย่างสุภาพด้วย would like และ Would you like ...? ได้"
+    },
+    {
+      "en": "Say what you had to do and will have to do, and tell mustn't from don't have to",
+      "th": "บอกสิ่งที่เคยต้องทำและจะต้องทำได้ และแยก mustn't จาก don't have to ได้"
+    },
+    {
+      "en": "Talk about a restaurant, the airport and a flight",
+      "th": "พูดเรื่องร้านอาหาร สนามบิน และเที่ยวบินได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d132-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม would ไม่ออกเสียง l และ blanket มี /ŋk/"
+          },
+          "text": "I would like a blanket and a pillow.",
+          "ipa": "/aɪ wʊd laɪk ə ˈblæŋkɪt ænd ə ˈpɪloʊ/"
+        },
+        {
+          "id": "d132-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม will ออกเสียงเบา (/wəl/) และ to ออกเสียงเบา"
+          },
+          "text": "I had to wait and I will have to go.",
+          "ipa": "/aɪ hæd tə weɪt ænd aɪ wəl hæv tə ɡoʊ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d132-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "would like และ had to / will have to",
+          "bodyTh": "would like = ขอหรือเสนออย่างสุภาพ I would like some tea. Would you like some tea? want ตรงกว่า\nhad to = ต้อง (อดีต) will have to = จะต้อง (อนาคต) must ใช้กับปัจจุบัน ห้าม = mustn't ไม่ต้อง = don't / didn't / won't have to\nผิดบ่อย: I would like go ✗ → I would like to go ✓ และ I will has to go ✗ → I will have to go ✓",
+          "examples": [
+            {
+              "en": "Would you like a starter? Yes, please.",
+              "th": "คุณอยากได้อาหารเรียกน้ำย่อยไหม อยากได้"
+            },
+            {
+              "en": "I'd like to order.",
+              "th": "ฉันอยากสั่งอาหาร"
+            },
+            {
+              "en": "I had to wait.",
+              "th": "ฉันต้องรอ"
+            },
+            {
+              "en": "We will have to go early.",
+              "th": "เราจะต้องไปเช้า"
+            }
+          ],
+          "structures": [
+            "would-like",
+            "have-to-past-future"
+          ],
+          "table": [
+            [
+              "ใช้เมื่อ",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ขอ เสนอ",
+              "would like",
+              "I would like some tea"
+            ],
+            [
+              "ต้อง อดีต",
+              "had to",
+              "I had to wait"
+            ],
+            [
+              "ต้อง อนาคต",
+              "will have to",
+              "I will have to wait"
+            ],
+            [
+              "ห้าม",
+              "mustn't",
+              "You mustn't run"
+            ],
+            [
+              "ไม่ต้อง",
+              "don't / didn't have to",
+              "You don't have to run"
+            ]
+          ]
+        },
+        {
+          "id": "d132-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าใครอยากได้ข้าวผัด"
+          },
+          "audioText": "Dan: Good evening. I have a reservation. Waiter: Would you like a starter? Rose: I would like a soup. Nan: I'd like the vegetarian curry with some sauce. I don't like chilli. Dan: I'd like the fried rice.",
+          "question": {
+            "en": "Who would like fried rice?",
+            "th": "ใครอยากได้ข้าวผัด"
+          },
+          "choices": [
+            "Dan",
+            "Rose",
+            "Nan"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d132-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนต้องใช้วีซ่าไหม"
+          },
+          "audioText": "Nan is in terminal two. The departure is at ten o'clock. There is a delay. The queue at security is long. Nan has her boarding pass. She does not need a visa. The announcement says the arrival is at twelve o'clock. Leo has the luggage on a trolley. The journey is one hour.",
+          "question": {
+            "en": "Does Nan need a visa?",
+            "th": "แนนต้องใช้วีซ่าไหม"
+          },
+          "choices": [
+            "No, she doesn't",
+            "Yes, she does"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d132-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลูกเรือให้อะไรแนน"
+          },
+          "audioText": "Nan finds her seat and wears her seat belt. The cabin is cold. The crew gives her a blanket and a pillow. She puts her headphones in her bag. The plane will land soon.",
+          "question": {
+            "en": "What does the crew give Nan?",
+            "th": "ลูกเรือให้อะไรแนน"
+          },
+          "choices": [
+            "A blanket and a pillow",
+            "A snack",
+            "Her headphones"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d132-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "My seat is near the window. Wear your seat belt."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d132-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I would like to be a chef.",
+            "Would you like a starter?",
+            "I'd like the vegetarian curry.",
+            "I don't like chilli.",
+            "I have a reservation.",
+            "The departure is at ten o'clock.",
+            "There is a delay at security.",
+            "I would like a blanket and a pillow.",
+            "The plane will land soon."
+          ]
+        },
+        {
+          "id": "d132-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณอยากได้ที่ร้านอาหาร พูดว่า I would like ..."
+          },
+          "prompt": "What would you like at a restaurant?",
+          "sampleAnswer": "I would like fried rice and a glass of water.",
+          "keywords": [
+            "would"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d132-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan is on the plane. Her seat is near the window. The crew is friendly. The cabin is cold and Nan would like a blanket. She wears her seat belt and puts her headphones in her bag. Then the plane will land.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is cold?",
+                "th": "อะไรเย็น"
+              },
+              "choices": [
+                "The cabin",
+                "The seat",
+                "The bag"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Nan wear?",
+                "th": "แนนสวมอะไร"
+              },
+              "choices": [
+                "Her seat belt",
+                "Her blanket",
+                "Her pillow"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will the plane do?",
+                "th": "เครื่องบินจะทำอะไร"
+              },
+              "choices": [
+                "Land",
+                "Wait",
+                "Cancel"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d132-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "The",
+            "departure",
+            "at",
+            "ten",
+            "o'clock"
+          ],
+          "answer": "The departure is at ten o'clock",
+          "statementOnly": true
+        },
+        {
+          "id": "d132-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ลูกเรือ; ที่นั่ง)"
+          },
+          "text": "The ___ is friendly. My ___ is near the window.",
+          "answer": [
+            "crew",
+            "seat"
+          ]
+        },
+        {
+          "id": "d132-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันอยากได้แกงมังสวิรัติ",
+          "accept": [
+            "I would like a vegetarian curry",
+            "I'd like a vegetarian curry",
+            "I would like the vegetarian curry",
+            "I'd like the vegetarian curry",
+            "I want a vegetarian curry",
+            "I want the vegetarian curry"
+          ]
+        },
+        {
+          "id": "d132-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันจองไว้แล้ว",
+          "accept": [
+            "I have a reservation"
+          ]
+        },
+        {
+          "id": "d132-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ที่ด่านตรวจมีคิวยาว",
+          "accept": [
+            "There is a long queue at security",
+            "There's a long queue at security"
+          ]
+        }
+      ]
+    }
+  ]
+}

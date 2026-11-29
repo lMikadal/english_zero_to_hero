@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -537,19 +537,18 @@ describe("should (day 113), must (day 114), have to (day 115)", () => {
   });
 });
 
-describe("had to and will have to are a separate not-yet gate (placeholder day 130)", () => {
+describe("had to and will have to are a separate not-yet gate (day 130)", () => {
   const bank = [...BANK, verb("swim"), verb("go"), verb("sleep"), verb("cook")];
   const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
-  it("registers the placeholder day and a warning severity", () => {
+  it("registers day 130", () => {
     expect(HAVE_TO_PAST_FUTURE_DAY).toBe(130);
     expect(GRAMMAR_STRUCTURES["have-to-past-future"]).toMatchObject({ day: 130 });
   });
-  it("had to / will have to / won't have to are gated at day 130 (a warning: the day is a placeholder), have to is not", () => {
+  it("had to / will have to / won't have to are gated at day 130 have to is not", () => {
     for (const t of ["I had to go.", "She had to sleep.", "I will have to go.", "He won't have to swim.", "We'll have to sleep."]) {
       const out = at(120, t);
       expect(out, t).toHaveLength(1);
       expect(out[0].message).toContain("day 130");
-      expect(out[0].severity).toBe("warning");
       expect(at(130, t), t).toEqual([]);
     }
     for (const t of ["I have to go.", "She has to sleep.", "Do you have to swim?", "He doesn't have to go."]) {
@@ -590,5 +589,33 @@ describe("there is / there are (120), some / any (121), much / many (122)", () =
     for (const t of ["Many cats are small.", "I have many friends.", "How many cats do you have?", "How much is the milk?", "Thank you very much.", "The milk is too much.", "I like it very much.", "I eat too much sugar and too many eggs."]) {
       expect(at(60, t).filter((p) => p.message.includes("day 122")), t).toEqual([]);
     }
+  });
+});
+
+describe("would like (day 127): would, I'd like, Would you like", () => {
+  const bank = [...BANK, verb("swim"), verb("go"), vocabItem({ id: "v-tea", word: "tea", pos: "noun" })];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  it("registers the day and the structure", () => {
+    expect(WOULD_LIKE_DAY).toBe(127);
+    expect(GRAMMAR_STRUCTURES["would-like"]).toMatchObject({ day: 127 });
+  });
+  it("would, wouldn't and the pronoun contractions I'd / you'd / he'd / she'd / we'd / they'd are gated at day 127", () => {
+    for (const t of ["I would like tea.", "Would you like some tea?", "I'd like tea.", "She'd like to swim.", "We'd like tea.", "They'd like to go.", "You'd like it.", "He'd like tea.", "I wouldn't like it."]) {
+      expect(at(126, t), t).toHaveLength(1);
+      expect(at(126, t)[0].message).toContain("day 127");
+      expect(at(127, t), t).toEqual([]);
+    }
+  });
+});
+
+describe("had to / will have to: the day is real now (130)", () => {
+  const bank = [...BANK, verb("go")];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  it("is an error (not a placeholder warning) before day 130 and free from it", () => {
+    const out = at(129, "I had to go.");
+    expect(out).toHaveLength(1);
+    expect(out[0].severity).toBeUndefined();
+    expect(out[0].message).not.toContain("placeholder");
+    expect(at(130, "I had to go. We will have to go.")).toEqual([]);
   });
 });

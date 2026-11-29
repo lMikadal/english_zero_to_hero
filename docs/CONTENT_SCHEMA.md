@@ -509,3 +509,10 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 - `have-policy-accepts` (warning): ในสัปดาห์เดียวกัน ถ้าคำแปล มี (ที่คำตอบเป็น there is / there are) ข้อใดรับรูป have / has เป็นคำตอบสำรอง ("The room has a table") ข้อปฏิเสธ (ไม่มี) และข้อคำถาม (ไหม, กี่) ของสัปดาห์นั้นต้องรับรูปคู่ขนานด้วย ("We don't have any butter", "Do we have any oil")
 - แก้ผลบวกลวงของ `countability` จากรีวิวสัปดาห์ 18: `uncountable-plural` ไม่ตีว่า It rains / Mali waters เป็นพหูพจน์ (หลัง it / he / she / ชื่อ), `a-uncountable` ยอม a little + นามนับไม่ได้, `there-agreement` ยอม one hundred / one or two
 
+- ข้อเท็จจริงของตัวละครและโลกทั้งหมด (ตรวจด้วยเครื่องและยังไม่ตรวจ) อยู่ที่ [`docs/CAST.md`](./CAST.md) อ่านก่อนเขียนบทใหม่
+
+### กฎเพิ่มจากสัปดาห์ 19 (would like, had to / will have to)
+- ประตู `would-like` (วัน 127): would, wouldn't และ I'd / you'd / he'd / she'd / we'd / they'd (ตัวแยกคำขยาย pronoun + 'd เป็น would; ชื่อ + 'd ไม่ขยาย ให้เขียน Leo would เต็ม) ประตู `have-to-past-future` เป็นของจริงตั้งแต่วัน 130 (error ไม่ใช่ warning)
+- `modal-base` ครอบคลุม would ("would goes", "would to go"); `would-like-form` (error): would likes / would liked, would to like, would like + กริยาเปล่า (would like go) หรือ -ing ท้ายประโยค (would like swimming), I'd like go; "Do you would like" จับโดย `modal-do-support`
+- `have-to-form`: ยอมรับ "What will Nan have to do?" (ชื่อหลัง will); `uncountable-plural` จับ "Leo's homeworks" (ตรวจ 's ในข้อความดิบ)
+- `domestic-flight` (warning): ข้อความที่มีเที่ยวบิน/เครื่องบิน/สนามบิน และสถานที่ไทย (Bangkok, Chiang Mai, Phuket) แต่พูดถึงพาสปอร์ตที่ต้องใช้/ลืม/ทำหาย/แสดง หรือวีซ่า จะถูกเตือน (เที่ยวบินในประเทศใช้บัตรประชาชน) ไม่เตือนเมื่อมี England / abroad / in Thailand ในข้อความเดียวกัน; `would-like-form` จับ would like + -ing ก่อนคำที่ไม่ใช่คำนามของ bank

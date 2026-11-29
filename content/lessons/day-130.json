@@ -1,0 +1,392 @@
+{
+  "day": 130,
+  "phase": 2,
+  "week": 19,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Past, now, future: had to and will have to",
+    "th": "อดีต ปัจจุบัน อนาคต: had to และ will have to"
+  },
+  "objectives": [
+    {
+      "en": "Say what you had to do and will have to do: I had to wait. We will have to go",
+      "th": "บอกสิ่งที่เคยต้องทำและจะต้องทำได้: I had to wait. We will have to go"
+    },
+    {
+      "en": "Tell a short story in the past, the present and the future",
+      "th": "เล่าเรื่องสั้นด้วยอดีต ปัจจุบัน และอนาคตได้"
+    },
+    {
+      "en": "Say the weak to in had to and will have to",
+      "th": "ออกเสียง to เบาใน had to และ will have to ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-forget",
+    "v-miss",
+    "v-lose",
+    "v-diary",
+    "v-trouble",
+    "v-cancel"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak to in had to",
+        "th": "to เบาใน had to"
+      },
+      "exercises": [
+        {
+          "id": "d130-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/tə/",
+          "tipTh": "to ในประโยคจริงออกเสียงเบาเป็น /tə/ เช่น had to = /hæd tə/ และ will have to = /wəl hæv tə/ ไม่ใช่ 'ทู' เสียง /tə/ แบบเดียวกันอยู่ใน going to และ want to ที่เรียนมาแล้ว",
+          "examples": [
+            "to",
+            "today",
+            "tomorrow",
+            "together"
+          ]
+        },
+        {
+          "id": "d130-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม had to ต่อกัน และ to ออกเสียงเบา"
+          },
+          "text": "I had to wait.",
+          "ipa": "/aɪ hæd tə weɪt/",
+          "phonemes": [
+            "schwa"
+          ]
+        },
+        {
+          "id": "d130-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม will ออกเสียงเบา (/wəl/) และ to ออกเสียงเบา"
+          },
+          "text": "We will have to go.",
+          "ipa": "/wi wəl hæv tə ɡoʊ/",
+          "phonemes": [
+            "schwa"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Nan's three days",
+        "th": "ฟัง: สามวันของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d130-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "had to / will have to: เคยต้อง จะต้อง",
+          "bodyTh": "had to = ต้องทำ ในอดีต I had to wait. will have to = จะต้องทำ ในอนาคต I will have to wait. ใช้กับทุกประธาน (ไม่เปลี่ยนเป็น has) must ไม่มีรูปอดีต\nปฏิเสธ: didn't have to = ไม่ต้อง (อดีต) won't have to = จะไม่ต้อง (อนาคต)\nผิดบ่อย: I had to waited ✗ → I had to wait ✓ และ I will has to go ✗ → I will have to go ✓",
+          "examples": [
+            {
+              "en": "I had to wait.",
+              "th": "ฉันต้องรอ (เมื่อก่อน)"
+            },
+            {
+              "en": "We will have to go early.",
+              "th": "เราจะต้องไปเช้า"
+            },
+            {
+              "en": "Leo didn't have to wear a uniform.",
+              "th": "ลีโอไม่ต้องใส่เครื่องแบบ"
+            },
+            {
+              "en": "They won't have to queue.",
+              "th": "พวกเขาจะไม่ต้องเข้าคิว"
+            }
+          ],
+          "structures": [
+            "have-to-past-future"
+          ],
+          "table": [
+            [
+              "เวลา",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "อดีต",
+              "had to + กริยา",
+              "I had to wait"
+            ],
+            [
+              "อนาคต",
+              "will have to + กริยา",
+              "I will have to wait"
+            ],
+            [
+              "ไม่ต้อง อดีต",
+              "didn't have to",
+              "I didn't have to wait"
+            ],
+            [
+              "ไม่ต้อง อนาคต",
+              "won't have to",
+              "I won't have to wait"
+            ]
+          ]
+        },
+        {
+          "id": "d130-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนลืมอะไร"
+          },
+          "audioText": "Nan: On Friday I went to the airport. I forgot my phone. My boarding pass was on my phone. I had to go home. I was in trouble. I missed the flight. I did not lose my ticket. Today I have my phone and my ticket. Tomorrow I will see Mali in Chiang Mai.",
+          "question": {
+            "en": "What did Nan forget?",
+            "th": "แนนลืมอะไร"
+          },
+          "choices": [
+            "Her phone",
+            "Her ticket",
+            "Her diary"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d130-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-forget"
+            },
+            {
+              "vocabId": "v-miss"
+            },
+            {
+              "vocabId": "v-lose"
+            },
+            {
+              "vocabId": "v-diary"
+            },
+            {
+              "vocabId": "v-trouble"
+            },
+            {
+              "vocabId": "v-cancel"
+            }
+          ]
+        },
+        {
+          "id": "d130-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบว่าครอบครัวจะต้องทำอะไรเดือนธันวาคมหน้า"
+          },
+          "audioText": "Rose: Next December we will have to get up early. Dan: Yes, we will. We will have to be at the airport at six o'clock. Leo: Do I have to wear a uniform? Rose: No, you don't. You will have to carry your bag. Dan: Don't forget your diary, Leo. Don't lose it. We will not cancel the flight.",
+          "question": {
+            "en": "What will the family have to do next December?",
+            "th": "ครอบครัวจะต้องทำอะไรเดือนธันวาคมหน้า"
+          },
+          "choices": [
+            "Get up early",
+            "Wear a uniform",
+            "Cancel the flight"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d130-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I had to wait. We will have to go early. Rose will cancel the reservation."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: yesterday, today, tomorrow",
+        "th": "พูด: เมื่อวาน วันนี้ พรุ่งนี้"
+      },
+      "exercises": [
+        {
+          "id": "d130-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I had to wait.",
+            "She had to go home.",
+            "We will have to wait.",
+            "I will have to get up early.",
+            "Don't forget your diary.",
+            "I missed the flight.",
+            "Don't lose your ticket.",
+            "I am in trouble.",
+            "Rose will cancel the reservation."
+          ]
+        },
+        {
+          "id": "d130-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งหนึ่งที่คุณต้องทำเมื่อวานนี้ พูดว่า Yesterday I had to ..."
+          },
+          "prompt": "What did you have to do yesterday?",
+          "sampleAnswer": "Yesterday I had to wake up early.",
+          "keywords": [
+            "had"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's diary",
+        "th": "อ่าน: ไดอารี่ของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d130-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan writes in her diary. Friday: I went to the airport. I forgot my phone. My boarding pass was on my phone. I was in trouble and I had to go home. I missed the flight. Saturday: Today I am at home. I have my phone and my ticket. Sunday: Tomorrow I will go to Chiang Mai. I will have to get up at five o'clock. I will see Mali.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Nan forget?",
+                "th": "แนนลืมอะไร"
+              },
+              "choices": [
+                "Her phone",
+                "Her ticket",
+                "Her diary"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will Nan have to do on Monday?",
+                "th": "แนนจะต้องทำอะไรวันจันทร์"
+              },
+              "choices": [
+                "Get up at five o'clock",
+                "Go home",
+                "Cancel the flight"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who will Nan see?",
+                "th": "แนนจะพบใคร"
+              },
+              "choices": [
+                "Mali",
+                "Ray",
+                "Ann"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: had to, will have to",
+        "th": "เขียน: had to, will have to"
+      },
+      "exercises": [
+        {
+          "id": "d130-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "had",
+            "I",
+            "to",
+            "wait"
+          ],
+          "answer": "I had to wait",
+          "statementOnly": true
+        },
+        {
+          "id": "d130-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย had หรือ will (อดีต; อนาคต)"
+          },
+          "text": "I ___ to go yesterday. I ___ have to go tomorrow.",
+          "answer": [
+            "had",
+            "will"
+          ]
+        },
+        {
+          "id": "d130-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานฉันต้องรอ",
+          "accept": [
+            "Yesterday I had to wait",
+            "I had to wait yesterday"
+          ]
+        },
+        {
+          "id": "d130-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พรุ่งนี้เราจะต้องตื่นเช้า",
+          "accept": [
+            "Tomorrow we will have to get up early",
+            "We will have to get up early tomorrow",
+            "Tomorrow we will have to wake up early",
+            "We will have to wake up early tomorrow"
+          ]
+        },
+        {
+          "id": "d130-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานลีโอไม่ต้องใส่เครื่องแบบ",
+          "accept": [
+            "Leo didn't have to wear a uniform yesterday",
+            "Leo did not have to wear a uniform yesterday",
+            "Yesterday Leo didn't have to wear a uniform",
+            "Yesterday Leo did not have to wear a uniform"
+          ]
+        }
+      ]
+    }
+  ]
+}

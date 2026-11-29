@@ -69,7 +69,7 @@ describe("countability: many / a / plural with the marker of the bank", () => {
 describe("countability: false positives from the week 18 review", () => {
   it("uncountable-plural does not read a verb as a plural (It rains, It snows, Mali waters the garden)", () => {
     for (const t of ["It rains in July.", "It snows in winter.", "Mali waters the garden.", "She always waters the park.", "It never rains here.", "Dan sometimes waters the park."]) expect(rules(t).filter((r) => r.startsWith("uncountable-plural")), t).toEqual([]);
-    for (const t of ["I need two advices.", "We buy furnitures.", "She has many homeworks."]) expect(rules(t).filter((r) => r.startsWith("uncountable-plural")), t).toHaveLength(1);
+    for (const t of ["I need two advices.", "We buy furnitures.", "She has many homeworks.", "Leo's homeworks are here.", "Rose’s furnitures are new.", "It is Dan's luggages."]) expect(rules(t).filter((r) => r.startsWith("uncountable-plural")), t).toHaveLength(1);
   });
   it("a-uncountable allows a little, a bit of, a lot of and a container of", () => {
     for (const t of ["I have a little money.", "I have a little rice.", "I need a little advice.", "I have a bit of rice.", "There is a lot of rice.", "I have a bottle of water.", "A little rain is fine."]) expect(rules(t).filter((r) => r.startsWith("a-uncountable")), t).toEqual([]);

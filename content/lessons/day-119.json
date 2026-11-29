@@ -65,13 +65,13 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่าต้องแสดงอะไรที่สนามบิน"
           },
-          "audioText": "Dan: Next December we will go to Chiang Mai by plane. At the airport we have to queue at the desk. You must show your passport. You mustn't take a knife in your bag. Leo: Do I have to wear a sweater? Dan: Yes, you do. It will be cool in Chiang Mai.",
+          "audioText": "Dan: Next December we will go to Chiang Mai by plane. At the airport we have to queue at the desk. You must show your ticket. You mustn't take a knife in your bag. Leo: Do I have to wear a sweater? Dan: Yes, you do. It will be cool in Chiang Mai.",
           "question": {
             "en": "What must you show at the airport?",
             "th": "ต้องแสดงอะไรที่สนามบิน"
           },
           "choices": [
-            "Your passport",
+            "Your ticket",
             "Your homework",
             "Your helmet"
           ],
@@ -138,7 +138,7 @@
           "lines": [
             "What should I do?",
             "I think you should rest.",
-            "You must show your passport.",
+            "You must show your ticket.",
             "Do I have to go? Yes, you do.",
             "You mustn't take a knife.",
             "Leo has to pack the suitcase.",
@@ -173,7 +173,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo wrote a message to Mali: \"Hello Mali! Next December we will visit you by plane. At the airport we have to queue at the desk and we must show our passport. Dan says: You should drink water on the plane. Don't worry, Mali. I will be careful. Leo\"",
+          "text": "Leo wrote a message to Mali: \"Hello Mali! Next December we will visit you by plane. At the airport we have to queue at the desk and we must show our tickets. Dan says: You should drink water on the plane. Don't worry, Mali. I will be careful. Leo\"",
           "questions": [
             {
               "question": {
