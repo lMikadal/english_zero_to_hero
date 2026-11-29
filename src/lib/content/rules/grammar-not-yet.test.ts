@@ -582,12 +582,12 @@ describe("there is / there are (120), some / any (121), much / many (122)", () =
       expect(at(121, t).filter((p) => p.message.includes("day 121")), t).toEqual([]);
     }
   });
-  it("many / much + a noun is gated at day 122; the old chunks stay free (How many cats, How much is it, too much, very much, not much?)", () => {
-    for (const t of ["Many cats are small.", "I don't have much milk.", "How much milk do you want?", "There aren't many eggs."]) {
+  it("much + a noun is gated at day 122; many is old vocabulary (day 19) and stays free, as do How many cats, How much is it, too much, very much", () => {
+    for (const t of ["I don't have much milk.", "How much milk do you want?", "We don't have much water."]) {
       expect(at(121, t).some((p) => p.message.includes("day 122")), t).toBe(true);
       expect(at(122, t).filter((p) => p.message.includes("day 122")), t).toEqual([]);
     }
-    for (const t of ["How many cats do you have?", "How much is the milk?", "Thank you very much.", "The milk is too much.", "I like it very much.", "I eat too much sugar and too many eggs."]) {
+    for (const t of ["Many cats are small.", "I have many friends.", "How many cats do you have?", "How much is the milk?", "Thank you very much.", "The milk is too much.", "I like it very much.", "I eat too much sugar and too many eggs."]) {
       expect(at(60, t).filter((p) => p.message.includes("day 122")), t).toEqual([]);
     }
   });
