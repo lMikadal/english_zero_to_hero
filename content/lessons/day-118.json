@@ -1,0 +1,367 @@
+{
+  "day": 118,
+  "phase": 2,
+  "week": 17,
+  "type": "review",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 17 review: should, must and have to",
+    "th": "ทบทวนสัปดาห์ที่ 17: should, must และ have to"
+  },
+  "objectives": [
+    {
+      "en": "Choose should, must or have to: advice, rules and duty",
+      "th": "เลือก should, must หรือ have to ได้: คำแนะนำ กฎ และหน้าที่"
+    },
+    {
+      "en": "Tell mustn't (not allowed) from don't have to (not needed)",
+      "th": "แยก mustn't (ห้าม) จาก don't have to (ไม่ต้อง) ได้"
+    },
+    {
+      "en": "Say the weak must /məst/, have to as /ˈhæf tə/ and the silent l in should",
+      "th": "ออกเสียง must แบบเบา /məst/, have to เป็น /ˈhæf tə/ และ should ที่ไม่ออกเสียง l ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d118-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม should ไม่ออกเสียง l และ must ออกเสียงเบา (/məst/)"
+          },
+          "text": "You should rest and you must stop.",
+          "ipa": "/ju ʃʊd rest ænd ju məst stɑːp/"
+        },
+        {
+          "id": "d118-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม have to ต่อกัน v เป็น /f/ และ to ออกเสียงเบา"
+          },
+          "text": "I have to tidy my room.",
+          "ipa": "/aɪ ˈhæf tə ˈtaɪdi maɪ ruːm/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d118-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "should / must / have to: เลือกใช้",
+          "bodyTh": "should = คำแนะนำ You should rest. must = กฎหรือหน้าที่สำคัญ You must stop. have to = ต้องทำ She has to iron.\nห้าม = mustn't ไม่ต้อง = don't have to: You mustn't run (ห้ามวิ่ง) ≠ You don't have to run (ไม่ต้องวิ่ง)\nไทย ต้อง ใช้ must หรือ have to ก็ได้\nผิดบ่อย: He musts go ✗ → He must go ✓ และ She have to go ✗ → She has to go ✓",
+          "examples": [
+            {
+              "en": "You should rest.",
+              "th": "คุณควรพักผ่อน"
+            },
+            {
+              "en": "You must stop at the crossing.",
+              "th": "คุณต้องหยุดตรงทางข้าม"
+            },
+            {
+              "en": "She has to iron the clothes.",
+              "th": "เธอต้องรีดผ้า"
+            },
+            {
+              "en": "You mustn't run, but you don't have to run fast.",
+              "th": "คุณห้ามวิ่ง แต่ไม่ต้องวิ่งเร็ว"
+            }
+          ],
+          "structures": [
+            "should",
+            "must",
+            "have-to"
+          ],
+          "table": [
+            [
+              "ใช้เมื่อ",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "แนะนำ",
+              "should",
+              "You should rest"
+            ],
+            [
+              "กฎ หน้าที่",
+              "must",
+              "You must stop"
+            ],
+            [
+              "ต้องทำ",
+              "have to",
+              "I have to tidy"
+            ],
+            [
+              "ห้าม",
+              "mustn't",
+              "You mustn't run"
+            ],
+            [
+              "ไม่ต้อง",
+              "don't have to",
+              "You don't have to run"
+            ]
+          ]
+        },
+        {
+          "id": "d118-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนควรกินอะไร"
+          },
+          "audioText": "Nan has a fever, a sore throat and a pain in her leg. Dan gives good advice: I think you should rest, Nan. You shouldn't go to the gym. You should drink water and take a vitamin. Don't worry.",
+          "question": {
+            "en": "What should Nan take?",
+            "th": "แนนควรกินอะไร"
+          },
+          "choices": [
+            "A vitamin",
+            "A snack",
+            "A ticket"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d118-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าป้ายบอกว่าอะไร"
+          },
+          "audioText": "Leo rides his bike on a busy road. The sign says: Danger. The speed limit is fifty. It is the rule: Leo must wear a helmet. He must stop at the crossing and cross the road. He mustn't ride fast. Speed is dangerous. He must be careful and safe.",
+          "question": {
+            "en": "What does the sign say?",
+            "th": "ป้ายบอกว่าอะไร"
+          },
+          "choices": [
+            "Danger",
+            "Exit",
+            "Stop"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d118-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครต้องกวาดพื้น"
+          },
+          "audioText": "Rose has to do the laundry and iron. Dan has to sweep the floor and empty the bin. Leo has to tidy his room and put the rubbish in the bin. Housework is boring. At school Leo wears a uniform. He has to queue at the desk in the library.",
+          "question": {
+            "en": "Who has to sweep the floor?",
+            "th": "ใครต้องกวาดพื้น"
+          },
+          "choices": [
+            "Dan",
+            "Rose",
+            "Leo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d118-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "You mustn't smoke or litter. You should do exercise."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d118-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "You should eat a healthy diet.",
+            "Don't eat too many snacks.",
+            "You must wear a helmet.",
+            "You don't have to run.",
+            "You mustn't make noise.",
+            "The fire exit is on the left.",
+            "Do not enter.",
+            "I have enough time.",
+            "That is a problem."
+          ]
+        },
+        {
+          "id": "d118-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกงานบ้านที่คุณต้องทำที่บ้าน พูดว่า I have to ..."
+          },
+          "prompt": "What do you have to do at home?",
+          "sampleAnswer": "I have to tidy my room and empty the bin.",
+          "keywords": [
+            "have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d118-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Ann is Leo's friend at school. She has a problem: she doesn't sleep enough. Rose gives advice: \"You should go to bed early. You shouldn't eat too many snacks. You should do exercise and be fit.\" Ann says: \"I think I will try. Thank you.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What is Ann's problem?",
+                "th": "ปัญหาของแอนคืออะไร"
+              },
+              "choices": [
+                "She doesn't sleep enough",
+                "She has a fever",
+                "She has a sore throat"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who gives advice?",
+                "th": "ใครให้คำแนะนำ"
+              },
+              "choices": [
+                "Rose",
+                "Dan",
+                "Nan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What shouldn't Ann eat?",
+                "th": "แอนไม่ควรกินอะไร"
+              },
+              "choices": [
+                "Too many snacks",
+                "Fruit",
+                "Rice"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d118-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "has",
+            "My",
+            "father",
+            "to",
+            "sweep",
+            "the",
+            "floor"
+          ],
+          "answer": "My father has to sweep the floor",
+          "statementOnly": true
+        },
+        {
+          "id": "d118-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ควร; ห้าม; ไม่ต้อง)"
+          },
+          "text": "You ___ rest. You ___ smoke. You ___ have to queue.",
+          "answer": [
+            "should",
+            "mustn't",
+            "don't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d118-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณควรออกกำลังกายและกินอาหารที่ดีต่อสุขภาพ",
+          "accept": [
+            "You should do exercise and eat healthy food",
+            "You should eat healthy food and do exercise"
+          ]
+        },
+        {
+          "id": "d118-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอไม่ต้องเทถังขยะ",
+          "accept": [
+            "Leo doesn't have to empty the bin",
+            "Leo does not have to empty the bin",
+            "Leo doesn't need to empty the bin",
+            "Leo does not need to empty the bin"
+          ]
+        },
+        {
+          "id": "d118-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ห้ามเข้า",
+          "accept": [
+            "Do not enter",
+            "Don't enter",
+            "You mustn't enter",
+            "You must not enter",
+            "You can't enter"
+          ]
+        }
+      ]
+    }
+  ]
+}
