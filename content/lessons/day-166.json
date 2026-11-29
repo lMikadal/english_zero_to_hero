@@ -1,0 +1,352 @@
+{
+  "day": 166,
+  "phase": 3,
+  "week": 24,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Moving house: boxes, a deposit and a viewing",
+    "th": "ย้ายบ้าน: กล่อง เงินมัดจำ และการดูห้อง"
+  },
+  "objectives": [
+    {
+      "en": "Talk about moving house: removal, unpack, decorate, settle, tenant, deposit, agent, viewing",
+      "th": "พูดเรื่องย้ายบ้านได้: removal, unpack, decorate, settle, tenant, deposit, agent, viewing"
+    },
+    {
+      "en": "Choose the tense: last Saturday (past simple) and today, for one week (present perfect)",
+      "th": "เลือกกาลให้ถูก: last Saturday (อดีต) และ today, for one week (present perfect)"
+    },
+    {
+      "en": "Say the endings -ed after unpacked, decorated and settled: /t/, /ɪd/, /d/",
+      "th": "ออกเสียงท้ายคำ -ed ของ unpacked, decorated และ settled: /t/, /ɪd/, /d/ ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-unpack",
+    "v-decorate",
+    "v-tenant",
+    "v-deposit",
+    "v-agent",
+    "v-viewing",
+    "v-removal",
+    "v-settle"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The endings -ed: /t/, /d/ and /ɪd/",
+        "th": "เสียงท้ายคำ -ed: /t/ /d/ และ /ɪd/"
+      },
+      "exercises": [
+        {
+          "id": "d166-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "-ed",
+          "ipa": "/ɪd/",
+          "tipTh": "unpacked ลงท้าย /t/ (ต่อจากเสียงไม่ก้อง), settled และ moved ลงท้าย /d/ (ต่อจากเสียงก้อง), decorated ลงท้าย /ɪd/ (ต่อจาก t และ d) ฟังเสียงท้ายทุกครั้งเพราะบอกว่าเป็นอดีตหรือช่อง 3",
+          "examples": [
+            "unpacked",
+            "settled",
+            "moved",
+            "decorated"
+          ]
+        },
+        {
+          "id": "d166-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม unpacked ลงท้าย /t/"
+          },
+          "text": "I have unpacked three boxes today.",
+          "ipa": "/aɪ həv ʌnˈpækt θriː ˈbɑːksɪz təˈdeɪ/"
+        },
+        {
+          "id": "d166-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม decorated ลงท้าย /ɪd/"
+          },
+          "text": "He has decorated the living room.",
+          "ipa": "/hi həz ˈdekəreɪtɪd ðə ˈlɪvɪŋ ruːm/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: moving day",
+        "th": "ฟัง: วันย้ายบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d166-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าวันนี้ลูกพี่ลูกน้องแกะกล่องไปกี่กล่อง"
+          },
+          "audioText": "Leo: My cousin moved last Saturday. Dan and I carried the boxes. The removal took one day. Cousin: Thank you! I have unpacked three boxes today. I have not decorated the kitchen yet.",
+          "question": {
+            "en": "How many boxes has the cousin unpacked today?",
+            "th": "วันนี้ลูกพี่ลูกน้องแกะกล่องไปกี่กล่อง"
+          },
+          "choices": [
+            "Three",
+            "One",
+            "Ten"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d166-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-unpack"
+            },
+            {
+              "vocabId": "v-decorate"
+            },
+            {
+              "vocabId": "v-tenant"
+            },
+            {
+              "vocabId": "v-deposit"
+            },
+            {
+              "vocabId": "v-agent"
+            },
+            {
+              "vocabId": "v-viewing"
+            },
+            {
+              "vocabId": "v-removal"
+            },
+            {
+              "vocabId": "v-settle"
+            }
+          ]
+        },
+        {
+          "id": "d166-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าผู้เช่าจ่ายเงินมัดจำเมื่อไร"
+          },
+          "audioText": "Agent: You are the new tenant. The deposit is two months of rent. Cousin: I paid the deposit last week. Agent: The viewing was on Monday, and the landlord was happy.",
+          "question": {
+            "en": "When did the cousin pay the deposit?",
+            "th": "ผู้เช่าจ่ายเงินมัดจำเมื่อไร"
+          },
+          "choices": [
+            "Last week",
+            "On Monday",
+            "Today"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d166-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลูกพี่ลูกน้องอยู่แฟลตมานานเท่าไร"
+          },
+          "audioText": "Rose: Has your cousin settled in the new flat? Leo: Yes, he has. He has lived there for one week. He has decorated the living room in blue. The flat is not too small now.",
+          "question": {
+            "en": "How long has the cousin lived in the flat?",
+            "th": "ลูกพี่ลูกน้องอยู่แฟลตมานานเท่าไร"
+          },
+          "choices": [
+            "For one week",
+            "Since March",
+            "For two years"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d166-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I have unpacked the boxes. I have not decorated the kitchen yet."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: moving house",
+        "th": "พูด: ย้ายบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d166-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The removal took one day.",
+            "We carried the boxes.",
+            "I have unpacked three boxes today.",
+            "I have not decorated the kitchen yet.",
+            "The agent showed him the flat.",
+            "The tenant paid the deposit last week.",
+            "He has settled in the new flat.",
+            "He has lived there for one week.",
+            "The flat is not too small now.",
+            "The viewing was on Monday."
+          ]
+        },
+        {
+          "id": "d166-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามนี้ พูดว่า No, I haven't. หรือ Yes, I have."
+          },
+          "prompt": "Have you decorated your room?",
+          "sampleAnswer": "No, I haven't decorated it yet.",
+          "keywords": [
+            "yet"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the cousin's new flat",
+        "th": "อ่าน: แฟลตใหม่ของลูกพี่ลูกน้อง"
+      },
+      "exercises": [
+        {
+          "id": "d166-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's cousin moved to flat three last Saturday. Dan and Leo carried the boxes and the removal took one day. The cousin is the new tenant. He paid the deposit last week, and the viewing was on Monday. Today he has unpacked three boxes and he has decorated the living room in blue. He has lived in the flat for one week and he has settled in. The flat is big enough and it is not too small. The agent says the landlord is happy.",
+          "questions": [
+            {
+              "question": {
+                "en": "When did the cousin pay the deposit?",
+                "th": "ลูกพี่ลูกน้องจ่ายเงินมัดจำเมื่อไร"
+              },
+              "choices": [
+                "Last week",
+                "Today",
+                "On Saturday"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What has the cousin decorated?",
+                "th": "ลูกพี่ลูกน้องตกแต่งอะไรแล้ว"
+              },
+              "choices": [
+                "The living room",
+                "The kitchen",
+                "The garage"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How long has he lived in the flat?",
+                "th": "เขาอยู่แฟลตมานานเท่าไร"
+              },
+              "choices": [
+                "For one week",
+                "For one year",
+                "Since Monday"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: moving house",
+        "th": "เขียน: ย้ายบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d166-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "have",
+            "unpacked",
+            "three",
+            "boxes"
+          ],
+          "answer": "I have unpacked three boxes",
+          "statementOnly": true
+        },
+        {
+          "id": "d166-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย for หรือ since (เป็นเวลา one week; ตั้งแต่ last Saturday)"
+          },
+          "text": "He has lived in the flat ___ one week. He has lived there ___ last Saturday.",
+          "answer": [
+            "for",
+            "since"
+          ]
+        },
+        {
+          "id": "d166-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผู้เช่าจ่ายเงินมัดจำเมื่อสัปดาห์ที่แล้ว",
+          "accept": [
+            "The tenant paid the deposit last week"
+          ]
+        },
+        {
+          "id": "d166-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันยังไม่ได้ตกแต่งห้อง",
+          "accept": [
+            "I have not decorated the room yet",
+            "I haven't decorated the room yet"
+          ]
+        },
+        {
+          "id": "d166-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลูกพี่ลูกน้องของฉันอยู่แฟลตมาหนึ่งสัปดาห์แล้ว",
+          "accept": [
+            "My cousin has lived in the flat for one week",
+            "My cousin has lived in the flat for a week"
+          ]
+        }
+      ]
+    }
+  ]
+}

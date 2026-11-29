@@ -1,0 +1,314 @@
+{
+  "day": 168,
+  "phase": 3,
+  "week": 24,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: tell the story of a career or a move",
+    "th": "ภารกิจ: เล่าเรื่องอาชีพหรือการย้ายบ้าน"
+  },
+  "objectives": [
+    {
+      "en": "Tell a short story with for, since, ago and last year, choosing the present perfect or the past simple",
+      "th": "เล่าเรื่องสั้นด้วย for, since, ago และ last year โดยเลือก present perfect หรืออดีตให้ถูก"
+    },
+    {
+      "en": "Use the words of the week: employer, promote, resign, invent, build, tenant, deposit, viewing",
+      "th": "ใช้คำของสัปดาห์ได้: employer, promote, resign, invent, build, tenant, deposit, viewing"
+    },
+    {
+      "en": "Write four sentences about a career or a move",
+      "th": "เขียนประโยค 4 ประโยคเกี่ยวกับอาชีพหรือการย้ายบ้านได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d168-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม promoted เน้นพยางค์ที่สอง"
+          },
+          "text": "The hospital promoted Dan two years ago.",
+          "ipa": "/ðə ˈhɑːspɪtl prəˈmoʊtɪd dæn tuː jɪrz əˈɡoʊ/"
+        },
+        {
+          "id": "d168-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม -ed ท้ายคำ"
+          },
+          "text": "I have unpacked the boxes and I have decorated the flat.",
+          "ipa": "/aɪ həv ʌnˈpækt ðə ˈbɑːksɪz ənd aɪ həv ˈdekəreɪtɪd ðə flæt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: careers, inventions and a move",
+        "th": "ฟัง: อาชีพ สิ่งประดิษฐ์ และการย้ายบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d168-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนสอนมานานเท่าไร"
+          },
+          "audioText": "Nan: I have taught for twelve years. It is a good profession. My employer promoted me last year. A skilled teacher is important. My friend resigned from a company two years ago.",
+          "question": {
+            "en": "How long has Nan taught?",
+            "th": "แนนสอนมานานเท่าไร"
+          },
+          "choices": [
+            "For twelve years",
+            "For two years",
+            "Since last year"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d168-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังไกด์แล้วตอบว่าตอนนี้หอคอยเป็นอะไร"
+          },
+          "audioText": "Guide: A man invented this clock two centuries ago. He built a tower for it. The queen of the empire liked the clock. Today the tower is a museum.",
+          "question": {
+            "en": "What is the tower today?",
+            "th": "ตอนนี้หอคอยเป็นอะไร"
+          },
+          "choices": [
+            "A museum",
+            "A bank",
+            "A hotel"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d168-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าการขนย้ายใช้เวลานานเท่าไร"
+          },
+          "audioText": "Cousin: I am a tenant now. I paid the deposit last week and the agent showed me the flat at the viewing. The removal took one day. Today I have unpacked three boxes and I have decorated the living room. I have settled in.",
+          "question": {
+            "en": "How long did the removal take?",
+            "th": "การขนย้ายใช้เวลานานเท่าไร"
+          },
+          "choices": [
+            "One day",
+            "One week",
+            "Two days"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d168-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I have unpacked the boxes. The agent showed me the flat."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: tell your story",
+        "th": "พูด: เล่าเรื่องของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d168-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The employer promoted Nan.",
+            "Mali is a skilled artist.",
+            "The manager resigned last week.",
+            "A man invented a clock.",
+            "He built a tower.",
+            "The empire was big.",
+            "The tenant paid the deposit.",
+            "The viewing was on Monday.",
+            "I have settled in the flat."
+          ]
+        },
+        {
+          "id": "d168-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณทำวันนี้ พูดว่า I have ... today."
+          },
+          "prompt": "What have you done today?",
+          "sampleAnswer": "I have unpacked a box today.",
+          "keywords": [
+            "have"
+          ]
+        },
+        {
+          "id": "d168-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณอยากได้บ้านแบบไหน พูดว่า I want a ... flat."
+          },
+          "prompt": "What flat do you want?",
+          "sampleAnswer": "I want a spacious flat.",
+          "keywords": [
+            "spacious"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a year of change",
+        "th": "อ่าน: หนึ่งปีแห่งการเปลี่ยนแปลง"
+      },
+      "exercises": [
+        {
+          "id": "d168-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "The cousin writes a diary of his year. He graduated two years ago. He worked for a company and he resigned last year. His employer now is the hospital. He has worked there since November, and he has a good profession. Last Saturday he moved. The removal took one day. He paid the deposit last week and the agent showed him the flat at the viewing. Today he has unpacked three boxes and he has decorated the living room. He has settled in.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did he do last year?",
+                "th": "เมื่อปีที่แล้วเขาทำอะไร"
+              },
+              "choices": [
+                "He resigned from a company",
+                "He graduated",
+                "He retired"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who showed him the flat?",
+                "th": "ใครพาเขาดูแฟลต"
+              },
+              "choices": [
+                "The agent",
+                "The landlord",
+                "Dan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Since when has he worked at the hospital?",
+                "th": "เขาทำงานที่โรงพยาบาลตั้งแต่เมื่อไร"
+              },
+              "choices": [
+                "Since November",
+                "For two years",
+                "Since Saturday"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: your story",
+        "th": "เขียน: เรื่องของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d168-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "tenant",
+            "paid",
+            "the",
+            "deposit"
+          ],
+          "answer": "The tenant paid the deposit",
+          "statementOnly": true
+        },
+        {
+          "id": "d168-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย for หรือ since (ตั้งแต่ November; เป็นเวลา one week)"
+          },
+          "text": "He has worked at the hospital ___ November. He has lived in the flat ___ one week.",
+          "answer": [
+            "since",
+            "for"
+          ]
+        },
+        {
+          "id": "d168-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผู้จัดการลาออกเมื่อปีที่แล้ว",
+          "accept": [
+            "The manager resigned last year"
+          ]
+        },
+        {
+          "id": "d168-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันตกแต่งห้องนั่งเล่นแล้ว",
+          "accept": [
+            "I have decorated the living room",
+            "I decorated the living room"
+          ]
+        },
+        {
+          "id": "d168-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลูกพี่ลูกน้องของฉันเป็นผู้เช่ามาหนึ่งสัปดาห์แล้ว",
+          "accept": [
+            "My cousin has been a tenant for one week",
+            "My cousin has been a tenant for a week"
+          ]
+        },
+        {
+          "id": "d168-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค เล่าเรื่องอาชีพหรือการย้ายบ้าน ใช้ for, since, last year หรือ ago ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about a career or a move. Use for, since, last year or ago.",
+          "minWords": 20
+        }
+      ]
+    }
+  ]
+}

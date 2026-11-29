@@ -89,15 +89,21 @@ export const PRESENT_PERFECT_DAY = 151;
 export const PP_QUESTION_DAY = 155;
 export const JUST_ALREADY_YET_DAY = 156;
 export const BEEN_GONE_DAY = 157;
+/** Week 24 (phase 3): for / since with a duration 162, present perfect vs past simple (finished vs unfinished time) 163, too / enough 164. Week 25: manner adverbs 170. */
+export const FOR_SINCE_DAY = 162;
+export const PP_VS_PAST_DAY = 163;
+export const TOO_ENOUGH_DAY = 164;
+export const ADVERB_MANNER_DAY = 170;
+/** Manner adverbs that lesson titles and objectives have used since week 8 as plain collocations ("Ask politely", "say it clearly"): never gated. */
+const LEXICAL_ADVERBS: ReadonlySet<string> = new Set(["politely", "clearly"]);
 /**
  * Irregular participles that differ from the past form, and the first day each is allowed (like IRREGULAR_PAST_DAYS). Participles that equal the past form
  * (bought, made, had, met, paid, found, sent ...) and the regular -ed ones are NOT here: only the structure "have + participle" (day 151) gates them.
  */
 export const PARTICIPLE_DAYS: Readonly<Record<string, number>> = {
   been: 151, seen: 152, done: 152, eaten: 152, flown: 152, taken: 153, written: 153, given: 153, ridden: 155, gone: BEEN_GONE_DAY,
-  // placeholders: not taught in weeks 22b-23 (rule participle-practice: do not unlock what no day practises). Week 24 (career and history, day 162) and
-  // week 25 (short biographies and sport, day 169) are the natural homes; move the day when that week is written.
-  driven: 162, spoken: 162, worn: 162, swum: 169, sung: 169, drunk: 169, drawn: 169, forgotten: 169,
+  // week 24 (day 162: driven, spoken, worn practised in for / since sentences about work) and week 25 (forgotten 169 narratives, drunk 170, sung and drawn 171 biographies, swum 172 sport)
+  driven: 162, spoken: 162, worn: 162, forgotten: 169, drunk: 170, sung: 171, drawn: 171, swum: 172,
 };
 /** Week 18 (phase 2): there is / there are on day 120, some / any on day 121, much / many / a lot of on day 122. */
 export const THERE_DAY = 120;
@@ -156,6 +162,11 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "present-perfect-question": { day: PP_QUESTION_DAY, what: "present perfect questions and short answers (Have you ever visited Mali? Yes, I have. No, I haven't)" },
   "just-already-yet": { day: JUST_ALREADY_YET_DAY, what: "just, already and yet with the present perfect (I have just arrived. She has already eaten. I have not eaten yet)" },
   "been-gone": { day: BEEN_GONE_DAY, what: "has been to (visited and came back) and has gone to (is there now); the participle gone" },
+  "for-since": { day: FOR_SINCE_DAY, what: "for + a length of time and since + a starting point with the present perfect (I have lived here for ten years / since 2019)" },
+  "pp-vs-past-1": { day: PP_VS_PAST_DAY, what: "present perfect for a time that is not finished (today, this week, so far) against the past simple for a finished time (yesterday, in 2019)" },
+  "pp-vs-past-2": { day: 169, what: "telling a life story: the past simple for finished events and the present perfect for what is still true (Mali was born in Chiang Mai. She has painted for thirty years)" },
+  "too-enough": { day: TOO_ENOUGH_DAY, what: "too + adjective (too big) and adjective + enough (big enough)" },
+  "adverbs-manner": { day: ADVERB_MANNER_DAY, what: "adverbs of manner (carefully, quickly, easily) and their comparison (more quickly)" },
   "frequency-adverb": { day: FREQUENCY_ADVERB_DAY, what: "adverbs of frequency (always, usually, often, sometimes, never) and their place before the main verb / after be" },
 };
 
@@ -322,6 +333,17 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
     for (const pl of [item.forms?.plural, `${w}s`, `${w}es`, /[^aeiou]y$/.test(w) ? `${w.slice(0, -1)}ies` : undefined]) if (pl) nounWords.add(pl.toLowerCase());
   }
   out.set("much + noun", { structure: "much-many", day: MUCH_MANY_DAY, verbs: nounWords, what: '"much" before a noun and "How much" + a noun (many, How many + a noun and "How much is it?" are older: "many" has been vocabulary since day 19)', fix: `Rewrite the sentence with a number ("two eggs") or "some", or explain "much" in the \`glossary\` of a read_passage.` });
+  // too / enough (164): "too" before an adjective, adverb, much or many (not "me too"), and an adjective before "enough"
+  const adjWords = new Set<string>(["late", "early", "soon", "fast", "well"]); // "too much / too many" are older (day 113, health advice) and stay free
+  for (const { item } of ctx.bank.values()) if (item.pos === "adjective") adjWords.add(item.word.toLowerCase());
+  out.set("too + adjective", { structure: "too-enough", day: TOO_ENOUGH_DAY, adjectives: adjWords, what: '"too" before an adjective (too big, too expensive); "too much / too many" are older and free', fix: `Rewrite the sentence with "very" ("It is very big"), or explain "too" in the \`glossary\` of a read_passage.` });
+  out.set("adjective + enough", { structure: "too-enough", day: TOO_ENOUGH_DAY, adjectives: adjWords, what: '"enough" after an adjective (big enough)', fix: `Rewrite the sentence without "enough" ("It is big"), or explain it in the \`glossary\` of a read_passage.` });
+  // manner adverbs (170): the listed forms.adverb of every adjective entry that is not a word of its own (carefully, quickly; not fast, hard, well)
+  for (const { item } of ctx.bank.values()) {
+    const adv = item.forms?.adverb?.toLowerCase();
+    if (item.pos !== "adjective" || !adv || bankWords.has(adv) || ALWAYS_ALLOWED.has(adv) || adv === item.word.toLowerCase() || out.has(adv) || LEXICAL_ADVERBS.has(adv)) continue;
+    out.set(adv, { structure: "adverbs-manner", day: ADVERB_MANNER_DAY, what: `the manner adverb "${adv}" of "${item.word}" (adverbs of manner come on day ${ADVERB_MANNER_DAY})`, fix: `Rewrite the sentence with the adjective ("He is careful") or with "well" / "fast", or explain "${adv}" in the \`glossary\` of a read_passage.` });
+  }
   out.set("next to", { structure: "prepositions-place", day: PREP_PLACE_DAY, what: '"next to" (beside)', fix: `Use "near" or "between" (taught), or explain "next to" in the \`glossary\` of a read_passage.` });
   // present perfect: every participle of the bank (listed, or the regular -ed form), plus been / gone
   const participles = new Set<string>(["been", "gone"]);
@@ -395,6 +417,9 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
         if (hq && startsQuestion && !allowedStructures.has(hq.structure) && !found.includes("have question")) found.push("have question");
       }
       if (hq && t.length <= 5 && (t[t.length - 1] === "have" || t[t.length - 1] === "has" || (t[t.length - 1] === "not" && (t[t.length - 2] === "have" || t[t.length - 2] === "has"))) && (t[0] === "yes" || t[0] === "no") && t.some((x) => ["i", "you", "he", "she", "we", "they", "it"].includes(x)) && i === t.length - 1 && !allowedStructures.has(hq.structure) && !found.includes("have question")) found.push("have question");
+      const tj = gate.get("too + adjective"), ae = gate.get("adjective + enough");
+      if (tj && w === "too" && tj.adjectives?.has(t[i + 1] ?? "") && !allowedStructures.has(tj.structure) && !found.includes("too + adjective")) found.push("too + adjective");
+      if (ae && w === "enough" && ae.adjectives?.has(t[i - 1] ?? "") && !allowedStructures.has(ae.structure) && !found.includes("adjective + enough")) found.push("adjective + enough");
       const nt = gate.get("next to");
       if (nt && w === "next" && t[i + 1] === "to" && !allowedStructures.has(nt.structure) && !found.includes("next to")) found.push("next to");
       const mm = gate.get("much + noun");

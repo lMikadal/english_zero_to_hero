@@ -1,0 +1,347 @@
+{
+  "day": 165,
+  "phase": 3,
+  "week": 24,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Careers and inventions",
+    "th": "อาชีพและสิ่งประดิษฐ์"
+  },
+  "objectives": [
+    {
+      "en": "Talk about careers: employer, promote, resign, profession, skilled",
+      "th": "พูดเรื่องอาชีพได้: employer, promote, resign, profession, skilled"
+    },
+    {
+      "en": "Talk about history: invent, build, empire, with the past simple for finished times and for / since",
+      "th": "พูดเรื่องประวัติศาสตร์ได้: invent, build, empire โดยใช้อดีตกับเวลาที่จบแล้ว และ for / since"
+    },
+    {
+      "en": "Stress the second syllable of invent, employer, resign and promote",
+      "th": "เน้นพยางค์ที่สองของ invent, employer, resign และ promote ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-invent",
+    "v-empire",
+    "v-employer",
+    "v-promote",
+    "v-resign",
+    "v-profession",
+    "v-skilled"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress on the second syllable",
+        "th": "การเน้นพยางค์ที่สอง"
+      },
+      "exercises": [
+        {
+          "id": "d165-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "invent",
+          "ipa": "/ɪnˈvent/",
+          "tipTh": "กริยา invent, resign, promote และนาม employer เน้นพยางค์ที่สอง: inVENT /ɪnˈvent/, reSIGN /rɪˈzaɪn/, proMOTE /prəˈmoʊt/, emPLOYer /ɪmˈplɔɪər/ พยางค์แรกเบาและสั้น คนไทยมักเน้นพยางค์แรก",
+          "examples": [
+            "invent",
+            "resign",
+            "promote",
+            "employer"
+          ]
+        },
+        {
+          "id": "d165-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม resigned เน้นพยางค์ที่สอง"
+          },
+          "text": "The manager resigned last week.",
+          "ipa": "/ðə ˈmænɪdʒər rɪˈzaɪnd læst wiːk/"
+        },
+        {
+          "id": "d165-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม promoted เน้นพยางค์ที่สอง"
+          },
+          "text": "The hospital promoted Dan two years ago.",
+          "ipa": "/ðə ˈhɑːspɪtl prəˈmoʊtɪd dæn tuː jɪrz əˈɡoʊ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: careers and history",
+        "th": "ฟัง: อาชีพและประวัติศาสตร์"
+      },
+      "exercises": [
+        {
+          "id": "d165-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่ามาลีวาดภาพมานานเท่าไร"
+          },
+          "audioText": "Rose: Mali is a skilled artist. She has painted for thirty years. She started her career in Chiang Mai. She has no employer.",
+          "question": {
+            "en": "How long has Mali painted?",
+            "th": "มาลีวาดภาพมานานเท่าไร"
+          },
+          "choices": [
+            "For thirty years",
+            "Since March",
+            "For six years"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d165-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-invent"
+            },
+            {
+              "vocabId": "v-empire"
+            },
+            {
+              "vocabId": "v-employer"
+            },
+            {
+              "vocabId": "v-promote"
+            },
+            {
+              "vocabId": "v-resign"
+            },
+            {
+              "vocabId": "v-profession"
+            },
+            {
+              "vocabId": "v-skilled"
+            }
+          ]
+        },
+        {
+          "id": "d165-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครเลื่อนตำแหน่งแนน"
+          },
+          "audioText": "Dan: What is your profession, Nan? Nan: I am a teacher. I have taught for twelve years. My employer is a big school. The school promoted me last year. Dan: I have worked at the hospital for eight years. The hospital promoted me two years ago.",
+          "question": {
+            "en": "Who promoted Nan?",
+            "th": "ใครเลื่อนตำแหน่งแนน"
+          },
+          "choices": [
+            "The school",
+            "The hospital",
+            "The company"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d165-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังไกด์แล้วตอบว่าชายคนนั้นสร้างอะไร"
+          },
+          "audioText": "Guide: A man invented this clock two centuries ago. He built the tower in the town. The queen liked the clock. In the empire, many people wanted a clock. Today the tower is a museum.",
+          "question": {
+            "en": "What did the man build?",
+            "th": "ชายคนนั้นสร้างอะไร"
+          },
+          "choices": [
+            "A tower",
+            "A palace",
+            "A bridge"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d165-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "A man invented a clock. He built a tower."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: careers and history",
+        "th": "พูด: อาชีพและประวัติศาสตร์"
+      },
+      "exercises": [
+        {
+          "id": "d165-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Mali is a skilled artist.",
+            "She has painted for thirty years.",
+            "The hospital promoted Dan two years ago.",
+            "Nan has taught for twelve years.",
+            "A good employer is kind.",
+            "The manager resigned last week.",
+            "Teaching is a good profession.",
+            "A man invented a clock.",
+            "He built a tower.",
+            "The empire was big."
+          ]
+        },
+        {
+          "id": "d165-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกอาชีพของคุณ พูดว่า I am a ..."
+          },
+          "prompt": "What is your profession?",
+          "sampleAnswer": "I am a student.",
+          "keywords": [
+            "am"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: skilled workers",
+        "th": "อ่าน: คนทำงานที่มีฝีมือ"
+      },
+      "exercises": [
+        {
+          "id": "d165-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's family has many skilled workers. Dan has worked at the hospital for eight years, and the hospital promoted him two years ago. His employer is kind. Rose has taught English for six years. Nan has taught since she was twenty-eight. Teaching is a good profession. Mali is a skilled artist and she has painted for thirty years. Leo's cousin worked for a company, and he resigned last year. Then he applied for a job at the hospital. In the history of the empire, a queen liked skilled workers too.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who has painted for thirty years?",
+                "th": "ใครวาดภาพมาสามสิบปีแล้ว"
+              },
+              "choices": [
+                "Mali",
+                "Rose",
+                "Nan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When did the hospital promote Dan?",
+                "th": "โรงพยาบาลเลื่อนตำแหน่งแดนเมื่อไร"
+              },
+              "choices": [
+                "Two years ago",
+                "Last week",
+                "Since March"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the cousin do last year?",
+                "th": "ลูกพี่ลูกน้องทำอะไรเมื่อปีที่แล้ว"
+              },
+              "choices": [
+                "He resigned from a company",
+                "He graduated",
+                "He retired"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: careers and history",
+        "th": "เขียน: อาชีพและประวัติศาสตร์"
+      },
+      "exercises": [
+        {
+          "id": "d165-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "A",
+            "man",
+            "invented",
+            "a",
+            "clock"
+          ],
+          "answer": "A man invented a clock",
+          "statementOnly": true
+        },
+        {
+          "id": "d165-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย for หรือ since (เป็นเวลา eight years; ตั้งแต่ she was twenty-eight)"
+          },
+          "text": "Dan has worked at the hospital ___ eight years. Nan has taught ___ she was twenty-eight.",
+          "answer": [
+            "for",
+            "since"
+          ]
+        },
+        {
+          "id": "d165-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โรงพยาบาลเลื่อนตำแหน่งแดนเมื่อสองปีที่แล้ว",
+          "accept": [
+            "The hospital promoted Dan two years ago"
+          ]
+        },
+        {
+          "id": "d165-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มาลีวาดภาพมาสามสิบปีแล้ว",
+          "accept": [
+            "Mali has painted for thirty years",
+            "Mali's painted for thirty years"
+          ]
+        },
+        {
+          "id": "d165-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผู้จัดการลาออกเมื่อสัปดาห์ที่แล้ว",
+          "accept": [
+            "The manager resigned last week"
+          ]
+        }
+      ]
+    }
+  ]
+}

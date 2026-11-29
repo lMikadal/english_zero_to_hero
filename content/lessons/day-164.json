@@ -1,0 +1,386 @@
+{
+  "day": 164,
+  "phase": 3,
+  "week": 24,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Too small or big enough? Choosing a flat",
+    "th": "เล็กเกินไปหรือใหญ่พอ: เลือกแฟลต"
+  },
+  "objectives": [
+    {
+      "en": "Say too + adjective: The flat is too small. And adjective + enough: It is big enough",
+      "th": "พูด too + คำคุณศัพท์: The flat is too small. และคำคุณศัพท์ + enough: It is big enough ได้"
+    },
+    {
+      "en": "Use enough before a noun and too ... to + verb: We have enough money. It is too small to live in",
+      "th": "ใช้ enough หน้านามและ too ... to + กริยา: We have enough money. It is too small to live in ได้"
+    },
+    {
+      "en": "Talk about flats: flat, garage, landlord, furnished, tiny, spacious, afford",
+      "th": "พูดเรื่องแฟลตได้: flat, garage, landlord, furnished, tiny, spacious, afford"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-too",
+    "v-afford",
+    "v-flat",
+    "v-garage",
+    "v-landlord",
+    "v-furnished",
+    "v-tiny",
+    "v-spacious"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sounds /uː/ and /ʌ/",
+        "th": "เสียง /uː/ และ /ʌ/"
+      },
+      "exercises": [
+        {
+          "id": "d164-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "too",
+          "ipa": "/uː/",
+          "tipTh": "too /tuː/ มีเสียง /uː/ ยาว (ปากห่อกลม) และ enough /ɪˈnʌf/ มีเสียง /ʌ/ สั้นและ /f/ ท้ายคำ ไม่ใช่ /ɡ/ คนไทยมักออก enough เป็น /ɪˈnɔːf/ หรือ /ɪˈnaʊ/",
+          "examples": [
+            "too",
+            "enough",
+            "tiny",
+            "spacious"
+          ]
+        },
+        {
+          "id": "d164-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม too เสียงยาว /tuː/"
+          },
+          "text": "The flat is too small.",
+          "ipa": "/ðə flæt ɪz tuː smɔːl/"
+        },
+        {
+          "id": "d164-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม enough ลงท้าย /f/"
+          },
+          "text": "It is big enough.",
+          "ipa": "/ɪt ɪz bɪɡ ɪˈnʌf/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: too or enough?",
+        "th": "ฟัง: too หรือ enough"
+      },
+      "exercises": [
+        {
+          "id": "d164-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "too และ enough: เล็กเกินไป หรือใหญ่พอ",
+          "bodyTh": "too + คำคุณศัพท์ = เกินไป The flat is too small. คำคุณศัพท์ + enough = พอ It is big enough. enough + นาม: We have enough money. ตามด้วย to + กริยาได้: It is too small to live in.\nผิดบ่อย: The flat is enough big ✗ → The flat is big enough ✓ และ The flat is too much small ✗ → The flat is too small ✓",
+          "examples": [
+            {
+              "en": "The flat is too small.",
+              "th": "แฟลตเล็กเกินไป"
+            },
+            {
+              "en": "It is big enough.",
+              "th": "ใหญ่พอ"
+            },
+            {
+              "en": "We have enough money.",
+              "th": "เรามีเงินพอ"
+            },
+            {
+              "en": "The kitchen is too small to cook in.",
+              "th": "ห้องครัวเล็กเกินกว่าจะทำอาหารได้"
+            }
+          ],
+          "structures": [
+            "too-enough"
+          ],
+          "table": [
+            [
+              "คำ",
+              "ความหมาย",
+              "ตัวอย่าง"
+            ],
+            [
+              "very",
+              "มาก (ยังใช้ได้)",
+              "The flat is very small"
+            ],
+            [
+              "too",
+              "เกินไป (ใช้ไม่ได้)",
+              "The flat is too small"
+            ],
+            [
+              "enough",
+              "พอ",
+              "The flat is big enough"
+            ]
+          ]
+        },
+        {
+          "id": "d164-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมลูกพี่ลูกน้องไม่เอาแฟลตกว้าง ๆ"
+          },
+          "audioText": "Landlord: This is flat one. Cousin: It is tiny! It is too small. Landlord: Flat two is spacious. Cousin: It is big enough. The rent is too expensive. I can't afford it.",
+          "question": {
+            "en": "Why can't the cousin take flat two?",
+            "th": "ทำไมลูกพี่ลูกน้องไม่เอาแฟลตหลังที่สอง"
+          },
+          "choices": [
+            "It is too expensive",
+            "It is too small",
+            "It has no garage"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d164-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-too"
+            },
+            {
+              "vocabId": "v-afford"
+            },
+            {
+              "vocabId": "v-flat"
+            },
+            {
+              "vocabId": "v-garage"
+            },
+            {
+              "vocabId": "v-landlord"
+            },
+            {
+              "vocabId": "v-furnished"
+            },
+            {
+              "vocabId": "v-tiny"
+            },
+            {
+              "vocabId": "v-spacious"
+            }
+          ]
+        },
+        {
+          "id": "d164-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแฟลตหมายเลขสามใหญ่พอไหม"
+          },
+          "audioText": "Dan: Is flat three good? Cousin: Yes. It is near the hospital and it is big enough. The landlord is kind, and the flat is furnished. It has no garage. I don't have a car.",
+          "question": {
+            "en": "Is flat three big enough?",
+            "th": "แฟลตหมายเลขสามใหญ่พอไหม"
+          },
+          "choices": [
+            "Yes, it is.",
+            "No, it isn't.",
+            "No, it is too small."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d164-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The flat is too small. We can't afford a big flat."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: too and enough",
+        "th": "พูด: too และ enough"
+      },
+      "exercises": [
+        {
+          "id": "d164-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The flat is too small.",
+            "It is big enough.",
+            "We have enough money.",
+            "I can't afford a big flat.",
+            "The kitchen is too small to cook in.",
+            "The flat is spacious and furnished.",
+            "The landlord is kind.",
+            "The room is tiny.",
+            "The flat has no garage."
+          ]
+        },
+        {
+          "id": "d164-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามนี้ พูดว่า It is too small. หรือ It is big enough."
+          },
+          "prompt": "Is your room big enough?",
+          "sampleAnswer": "It is big enough.",
+          "keywords": [
+            "enough"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: looking for a flat",
+        "th": "อ่าน: หาแฟลต"
+      },
+      "exercises": [
+        {
+          "id": "d164-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's cousin wants to move. His apartment in Bangkok is noisy and far from the hospital, and he wants a flat near the hospital. The landlord shows him three flats. Flat one is tiny. It is too small. Flat two is spacious. It is too expensive and he can't afford it. Flat three is furnished and big enough. The landlord is kind. The flat has no garage and the cousin has no car.",
+          "questions": [
+            {
+              "question": {
+                "en": "Which flat is too small?",
+                "th": "แฟลตหลังไหนเล็กเกินไป"
+              },
+              "choices": [
+                "Flat one",
+                "Flat two",
+                "Flat three"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which flat can the cousin afford?",
+                "th": "ลูกพี่ลูกน้องซื้อ (เช่า) แฟลตหลังไหนไหว"
+              },
+              "choices": [
+                "Flat three",
+                "Flat two",
+                "Flat one"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does flat three have?",
+                "th": "แฟลตหมายเลขสามมีอะไร"
+              },
+              "choices": [
+                "Furniture",
+                "A garage",
+                "A balcony"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: too and enough",
+        "th": "เขียน: too และ enough"
+      },
+      "exercises": [
+        {
+          "id": "d164-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "flat",
+            "is",
+            "big",
+            "enough"
+          ],
+          "answer": "The flat is big enough",
+          "statementOnly": true
+        },
+        {
+          "id": "d164-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย too หรือ enough (เกินไป; พอ)"
+          },
+          "text": "The kitchen is ___ small. The living room is big ___.",
+          "answer": [
+            "too",
+            "enough"
+          ]
+        },
+        {
+          "id": "d164-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แฟลตนี้เล็กเกินไป",
+          "accept": [
+            "The flat is too small",
+            "This flat is too small"
+          ]
+        },
+        {
+          "id": "d164-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ห้องนี้ใหญ่พอ",
+          "accept": [
+            "This room is big enough",
+            "The room is big enough"
+          ]
+        },
+        {
+          "id": "d164-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ห้องครัวเล็กเกินไปที่จะทำอาหาร",
+          "accept": [
+            "The kitchen is too small to cook in",
+            "The kitchen is too small to cook"
+          ]
+        }
+      ]
+    }
+  ]
+}

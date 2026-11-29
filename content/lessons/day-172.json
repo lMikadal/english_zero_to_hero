@@ -1,0 +1,332 @@
+{
+  "day": 172,
+  "phase": 3,
+  "week": 25,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Sport: a race, a medal and a record",
+    "th": "กีฬา: การแข่งขัน เหรียญ และสถิติ"
+  },
+  "objectives": [
+    {
+      "en": "Talk about sport: athlete, champion, medal, race, coach, training, record, competition",
+      "th": "พูดเรื่องกีฬาได้: athlete, champion, medal, race, coach, training, record, competition"
+    },
+    {
+      "en": "Use the present perfect with for and since, and the past simple with last year",
+      "th": "ใช้ present perfect กับ for และ since และอดีตกับ last year ได้"
+    },
+    {
+      "en": "Say the sounds /tʃ/ in champion and coach, and /dʒ/ in athlete's neighbour sounds",
+      "th": "ออกเสียง /tʃ/ ใน champion และ coach ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-athlete",
+    "v-champion",
+    "v-medal",
+    "v-race",
+    "v-coach",
+    "v-training",
+    "v-record",
+    "v-competition"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /tʃ/ in champion and coach",
+        "th": "เสียง /tʃ/ ใน champion และ coach"
+      },
+      "exercises": [
+        {
+          "id": "d172-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ch",
+          "ipa": "/tʃ/",
+          "tipTh": "champion /ˈtʃæmpiən/ และ coach /koʊtʃ/ มีเสียง /tʃ/ (ลิ้นแตะเพดานแล้วปล่อยลม) เหมือน ช ช้าง แต่ทั้งสองคำเน้นพยางค์แรก และ medal /ˈmedl/ ลงท้ายเสียง /l/ ไม่ใช่ /n/",
+          "examples": [
+            "champion",
+            "coach",
+            "medal",
+            "race"
+          ]
+        },
+        {
+          "id": "d172-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม medal ลงท้าย /l/"
+          },
+          "text": "Leo won a medal in the school race.",
+          "ipa": "/ˈliːoʊ wʌn ə ˈmedl ɪn ðə skuːl reɪs/"
+        },
+        {
+          "id": "d172-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม swum /swʌm/"
+          },
+          "text": "Dan has swum every Sunday for five years.",
+          "ipa": "/dæn həz swʌm ˈevri ˈsʌndeɪ fər faɪv jɪrz/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: sport",
+        "th": "ฟัง: กีฬา"
+      },
+      "exercises": [
+        {
+          "id": "d172-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอได้เหรียญเมื่อไร"
+          },
+          "audioText": "Leo: Our coach is kind. Training starts at six on Saturday. Our team has won three matches this year, and I won a medal in the school race last year. I have worked hard and I have played football since I was six.",
+          "question": {
+            "en": "When did Leo win a medal?",
+            "th": "ลีโอได้เหรียญเมื่อไร"
+          },
+          "choices": [
+            "Last year",
+            "This year",
+            "Yesterday"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d172-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-athlete"
+            },
+            {
+              "vocabId": "v-champion"
+            },
+            {
+              "vocabId": "v-medal"
+            },
+            {
+              "vocabId": "v-race"
+            },
+            {
+              "vocabId": "v-coach"
+            },
+            {
+              "vocabId": "v-training"
+            },
+            {
+              "vocabId": "v-record"
+            },
+            {
+              "vocabId": "v-competition"
+            }
+          ]
+        },
+        {
+          "id": "d172-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนว่ายน้ำทุกวันอาทิตย์มานานเท่าไร"
+          },
+          "audioText": "Dan: There is a swimming competition on Sunday. I have swum every Sunday for five years. I am not an athlete. I swim for fun, and I want a new record.",
+          "question": {
+            "en": "How long has Dan swum every Sunday?",
+            "th": "แดนว่ายน้ำทุกวันอาทิตย์มานานเท่าไร"
+          },
+          "choices": [
+            "For five years",
+            "Since March",
+            "For one year"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d172-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The coach is kind. Training starts at six."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: sport",
+        "th": "พูด: กีฬา"
+      },
+      "exercises": [
+        {
+          "id": "d172-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The coach is kind.",
+            "Training starts at six.",
+            "Leo won a medal in the school race last year.",
+            "Our team is the champion.",
+            "An athlete is fit.",
+            "Dan has swum every Sunday for five years.",
+            "There is a swimming competition on Sunday.",
+            "Ann has a new record.",
+            "I have played football since I was six."
+          ]
+        },
+        {
+          "id": "d172-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามนี้ พูดว่า I am an athlete. หรือ I am not an athlete."
+          },
+          "prompt": "Are you an athlete?",
+          "sampleAnswer": "No, I am not an athlete.",
+          "keywords": [
+            "athlete"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the school race",
+        "th": "อ่าน: การแข่งขันวิ่งของโรงเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d172-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "There is a swimming competition on Sunday. Dan has swum every Sunday for five years, and he wants a new record. At school, Leo won a medal in the race last year. His coach is kind, and training starts at six on Saturday. This year the champion of the race is Ann. She is an athlete: she runs quickly and she has a new record. Leo has played football since he was six.",
+          "questions": [
+            {
+              "question": {
+                "en": "How long has Dan swum every Sunday?",
+                "th": "แดนว่ายน้ำทุกวันอาทิตย์มานานเท่าไร"
+              },
+              "choices": [
+                "For five years",
+                "For one year",
+                "Since last year"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who is the champion of the race this year?",
+                "th": "ใครเป็นแชมป์การแข่งขันวิ่งปีนี้"
+              },
+              "choices": [
+                "Ann",
+                "Leo",
+                "Dan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When does training start on Saturday?",
+                "th": "การฝึกซ้อมวันเสาร์เริ่มกี่โมง"
+              },
+              "choices": [
+                "At six",
+                "At nine",
+                "At ten"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: sport",
+        "th": "เขียน: กีฬา"
+      },
+      "exercises": [
+        {
+          "id": "d172-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "have",
+            "swum",
+            "every",
+            "Sunday"
+          ],
+          "answer": "I have swum every Sunday",
+          "statementOnly": true
+        },
+        {
+          "id": "d172-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย swum หรือ won (ว่ายน้ำ; ชนะ)"
+          },
+          "text": "Dan has ___ every Sunday for five years. Leo has ___ a medal.",
+          "answer": [
+            "swum",
+            "won"
+          ]
+        },
+        {
+          "id": "d172-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ทีมของเราเป็นแชมป์",
+          "accept": [
+            "Our team is the champion"
+          ]
+        },
+        {
+          "id": "d172-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอได้เหรียญเมื่อปีที่แล้ว",
+          "accept": [
+            "Leo won a medal last year"
+          ]
+        },
+        {
+          "id": "d172-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนว่ายน้ำทุกวันอาทิตย์มาห้าปีแล้ว",
+          "accept": [
+            "Dan has swum every Sunday for five years",
+            "Dan's swum every Sunday for five years"
+          ]
+        }
+      ]
+    }
+  ]
+}

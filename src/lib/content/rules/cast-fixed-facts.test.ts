@@ -134,6 +134,13 @@ describe("cast-fixed-facts: how each person gets to school / work (route table)"
   });
 });
 
+describe("cast-fixed-facts: the cousin lives in a furnished flat near the hospital from day 166 (moved last Saturday)", () => {
+  it("is quiet for the flat, the move, the job and the hospital; still warns for she / her and a school scene", () => {
+    for (const t of ["Leo's cousin moved to a furnished flat near the hospital.", "Leo's cousin has worked at the hospital since November.", "Leo's cousin graduated two years ago and resigned from a company last year.", "Leo's cousin is the new tenant. He paid the deposit last week."]) expect(run(t), t).toEqual([]);
+    for (const t of ["Leo's cousin moved to a flat. She is a tenant.", "Leo's cousin has a flat near the school.", "Leo's cousin goes to class in the flat."]) expect(run(t).length, t).toBeGreaterThan(0);
+  });
+});
+
 describe("cast-fixed-facts: Leo's cousin is a man and an adult (days 89, 96, 103, 105)", () => {
   it("warns for she / her with the cousin and for a school scene", () => {
     for (const t of ["Leo's cousin is a nurse. She works at the hospital.", "Leo's cousin has her own apartment.", "Leo's cousin goes to school by bus.", "Leo's cousin wears a uniform in class."]) {

@@ -1,0 +1,394 @@
+{
+  "day": 162,
+  "phase": 3,
+  "week": 24,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "I have lived here for ten years: for and since",
+    "th": "ฉันอยู่มาสิบปีแล้ว: for และ since"
+  },
+  "objectives": [
+    {
+      "en": "Say how long something has gone on with for + a length of time: I have worked here for eight years",
+      "th": "บอกว่าสิ่งหนึ่งเกิดมานานเท่าไรด้วย for + ช่วงเวลา: I have worked here for eight years"
+    },
+    {
+      "en": "Say when it started with since + a point in time: I have worked here since March",
+      "th": "บอกว่าเริ่มเมื่อไรด้วย since + จุดเริ่มต้น: I have worked here since March"
+    },
+    {
+      "en": "Talk about work and a career, and say driven, spoken and worn",
+      "th": "พูดเรื่องงานและอาชีพได้ และใช้ driven, spoken และ worn ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-for",
+    "v-since",
+    "v-company",
+    "v-career",
+    "v-retire",
+    "v-graduate",
+    "v-apply",
+    "v-pension"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak for and the ending of since",
+        "th": "for เสียงเบา และเสียงท้ายของ since"
+      },
+      "exercises": [
+        {
+          "id": "d162-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "since",
+          "ipa": "/sɪns/",
+          "tipTh": "since /sɪns/ ลงท้ายเสียง /s/ ชัด คนไทยมักไม่ออกเสียงท้ายจนฟังเหมือน sin ส่วน for ในประโยคออกเสียงเบา /fər/ ไม่ใช่ /fɔːr/ และมักรวมกับคำถัดไป: for ten years",
+          "examples": [
+            "since",
+            "for",
+            "company",
+            "career"
+          ]
+        },
+        {
+          "id": "d162-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม for เสียงเบา /fər/"
+          },
+          "text": "I have lived in Bangkok for ten years.",
+          "ipa": "/aɪ həv lɪvd ɪn bæŋˈkɑːk fər ten jɪrz/"
+        },
+        {
+          "id": "d162-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม since ลงท้าย /s/ ชัด"
+          },
+          "text": "Dan has worked at the hospital since Monday.",
+          "ipa": "/dæn həz wɜːrkt æt ðə ˈhɑːspɪtl sɪns ˈmʌndeɪ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: how long?",
+        "th": "ฟัง: นานเท่าไร"
+      },
+      "exercises": [
+        {
+          "id": "d162-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "for และ since: ทำมานานเท่าไร ตั้งแต่เมื่อไร",
+          "bodyTh": "for + ช่วงเวลา (ten years, two weeks), since + จุดเริ่มต้น (Monday, March, last year) ใช้กับ have / has + ช่อง 3 สำหรับสิ่งที่เริ่มในอดีตและยังเป็นอยู่ I have lived in Bangkok for ten years. = I have lived in Bangkok since March.\nผิดบ่อย: I live in Bangkok since March ✗ → I have lived in Bangkok since March ✓ และ I have lived in Bangkok since two years ✗ → I have lived in Bangkok for two years ✓",
+          "examples": [
+            {
+              "en": "I have lived in Bangkok for ten years.",
+              "th": "ฉันอยู่กรุงเทพฯ มาสิบปีแล้ว"
+            },
+            {
+              "en": "Dan has worked at the hospital since Monday.",
+              "th": "แดนทำงานที่โรงพยาบาลมาตั้งแต่วันจันทร์"
+            },
+            {
+              "en": "Leo has played football since he was six.",
+              "th": "ลีโอเล่นฟุตบอลมาตั้งแต่อายุหกขวบ"
+            },
+            {
+              "en": "Rose has taught English for six years.",
+              "th": "โรสสอนภาษาอังกฤษมาหกปีแล้ว"
+            }
+          ],
+          "structures": [
+            "for-since"
+          ],
+          "table": [
+            [
+              "คำ",
+              "ใช้กับ",
+              "ตัวอย่าง"
+            ],
+            [
+              "for",
+              "ช่วงเวลา",
+              "for ten years"
+            ],
+            [
+              "since",
+              "จุดเริ่มต้น",
+              "since March"
+            ],
+            [
+              "How long ...?",
+              "ถามระยะเวลา",
+              "How long have you lived in Bangkok?"
+            ]
+          ]
+        },
+        {
+          "id": "d162-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนทำงานที่โรงพยาบาลมานานเท่าไร"
+          },
+          "audioText": "Leo: How long has Dan worked at the hospital? Rose: He has worked there for eight years. He has driven the blue car for five years. I have taught English for six years. Ray retired ten years ago and he has a small pension. He has worn his old hat for ten years.",
+          "question": {
+            "en": "How long has Dan worked at the hospital?",
+            "th": "แดนทำงานที่โรงพยาบาลมานานเท่าไร"
+          },
+          "choices": [
+            "For eight years",
+            "Since Monday",
+            "For two years"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d162-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-for"
+            },
+            {
+              "vocabId": "v-since"
+            },
+            {
+              "vocabId": "v-company"
+            },
+            {
+              "vocabId": "v-career"
+            },
+            {
+              "vocabId": "v-retire"
+            },
+            {
+              "vocabId": "v-graduate"
+            },
+            {
+              "vocabId": "v-apply"
+            },
+            {
+              "vocabId": "v-pension"
+            }
+          ]
+        },
+        {
+          "id": "d162-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลูกพี่ลูกน้องทำงานที่โรงพยาบาลตั้งแต่เมื่อไร"
+          },
+          "audioText": "Rose: Your cousin graduated two years ago. He worked for a small company, and then he applied for a job at the hospital. He has worked there since November. He loves his new career.",
+          "question": {
+            "en": "Since when has the cousin worked at the hospital?",
+            "th": "ลูกพี่ลูกน้องทำงานที่โรงพยาบาลตั้งแต่เมื่อไร"
+          },
+          "choices": [
+            "Since November",
+            "For two years",
+            "Since Monday"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d162-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "We have lived in Bangkok for ten years. I have worked at the hospital since Monday."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: for and since",
+        "th": "พูด: for และ since"
+      },
+      "exercises": [
+        {
+          "id": "d162-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have lived in Bangkok for ten years.",
+            "Dan has worked at the hospital for eight years.",
+            "Rose has taught English for six years.",
+            "Leo has played football since he was six.",
+            "Ray retired ten years ago.",
+            "Ray has worn his old hat for ten years.",
+            "Dan has driven the blue car for five years.",
+            "My cousin has worked at the hospital since November.",
+            "Rose has spoken English for many years.",
+            "My cousin worked for a small company.",
+            "He applied for a job.",
+            "He loves his career.",
+            "Ray has a small pension.",
+            "My cousin graduated two years ago."
+          ]
+        },
+        {
+          "id": "d162-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามนี้ พูดว่า I have studied English for ... years."
+          },
+          "prompt": "How long have you studied English?",
+          "sampleAnswer": "I have studied English for two years.",
+          "keywords": [
+            "for"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: how long?",
+        "th": "อ่าน: นานเท่าไร"
+      },
+      "exercises": [
+        {
+          "id": "d162-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's family has worked for many years. Dan has worked at the hospital for eight years and he has driven the blue car for five years. Rose has taught English for six years, and she has spoken English every day. Ray retired ten years ago. He has a small pension and he has worn his old hat for ten years. Leo's cousin graduated two years ago. He worked for a small company and then he applied for a job at the hospital. He has worked there since November and he loves his new career. Leo has played football since he was six.",
+          "questions": [
+            {
+              "question": {
+                "en": "How long has Rose taught English?",
+                "th": "โรสสอนภาษาอังกฤษมานานเท่าไร"
+              },
+              "choices": [
+                "For six years",
+                "For ten years",
+                "Since November"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who retired ten years ago?",
+                "th": "ใครเกษียณเมื่อสิบปีที่แล้ว"
+              },
+              "choices": [
+                "Ray",
+                "Dan",
+                "Rose"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Since when has the cousin worked at the hospital?",
+                "th": "ลูกพี่ลูกน้องทำงานที่โรงพยาบาลตั้งแต่เมื่อไร"
+              },
+              "choices": [
+                "Since November",
+                "For eight years",
+                "Since he was six"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: for and since",
+        "th": "เขียน: for และ since"
+      },
+      "exercises": [
+        {
+          "id": "d162-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย driven, spoken หรือ worn (ขับ; พูด; ใส่)"
+          },
+          "text": "Dan has ___ the blue car for five years. Rose has ___ English for six years. Ray has ___ his old hat for ten years.",
+          "answer": [
+            "driven",
+            "spoken",
+            "worn"
+          ]
+        },
+        {
+          "id": "d162-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "have",
+            "lived",
+            "in",
+            "Bangkok",
+            "for",
+            "ten",
+            "years"
+          ],
+          "answer": "I have lived in Bangkok for ten years",
+          "statementOnly": true
+        },
+        {
+          "id": "d162-write-03",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย for หรือ since (เป็นเวลา eight years; ตั้งแต่ November)"
+          },
+          "text": "Dan has worked at the hospital ___ eight years. The cousin has worked there ___ November.",
+          "answer": [
+            "for",
+            "since"
+          ]
+        },
+        {
+          "id": "d162-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันอยู่กรุงเทพฯ มาสิบปีแล้ว",
+          "accept": [
+            "I have lived in Bangkok for ten years"
+          ]
+        },
+        {
+          "id": "d162-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอเล่นฟุตบอลมาตั้งแต่อายุหกขวบ",
+          "accept": [
+            "Leo has played football since he was six",
+            "Leo's played football since he was six"
+          ]
+        }
+      ]
+    }
+  ]
+}

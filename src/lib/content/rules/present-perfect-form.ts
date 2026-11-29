@@ -15,6 +15,7 @@ export const PRESENT_PERFECT_TIME_RULE = "present-perfect-time";
 export const PRESENT_PERFECT_FORM_RULE = "present-perfect-form";
 export const BEEN_GONE_PERSON_RULE = "been-gone-person";
 export const FINISHED_TIME_REPLY_RULE = "finished-time-reply";
+export const IN_THIS_PERIOD_RULE = "in-this-period";
 const PAST_QUESTION = /\b(?:did|was|were)\b/i;
 const FINISHED_WORD = /\b(?:yesterday|ago|last\s+\w+|on\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|in\s+(?:19|20)\d\d)\b/i;
 const ADVERBS = new Set(["not", "never", "already", "just", "ever", "also", "always", "still", "really", "yet"]);
@@ -73,9 +74,12 @@ export function checkPresentPerfectForm(ctx: RuleContext): Problem[] {
                 if (w === "gone" && (PLURAL.has(prev) && prev !== "they" || (question && i === 0 && ["you", "i", "we"].includes(t[i + 1] ?? "")))) add(BEEN_GONE_PERSON_RULE, `"I / we have gone to" says the speaker is still there; for a visit that is over say "have been to" ("I have been to Japan").`, "warning");
               }
             }
+            if (perfect && /\bin this (?:decade|week|month|year|century|morning|afternoon)\b/i.test(sentence)) add(IN_THIS_PERIOD_RULE, `with the present perfect say "This decade the town has built ..." / "She has eaten rice this week" (no "in"): "in this decade" is not the natural order here.`, "warning");
             const whenQuestion = t[0] === "when" && (t[1] === "have" || t[1] === "has");
             if (perfect || whenQuestion) {
-              const time = /\b(?:yesterday|ago)\b/i.test(sentence) || /\blast\s+(?:week|month|year|night|monday|tuesday|wednesday|thursday|friday|saturday|sunday|december|summer|time)\b/i.test(sentence) || /\bin\s+(?:19|20)\d\d\b/.test(sentence) || whenQuestion;
+              // only the clause(s) with have / has count: "My cousin graduated two years ago and he has worked there since November" is fine
+              const perfectClauses = sentence.split(/,|;|\band\b|\bbut\b|\bthen\b/i).filter((c) => /\b(?:have|has)\b|'ve\b/i.test(c)).join(" . ") || sentence;
+              const time = /\b(?:yesterday|ago)\b/i.test(perfectClauses) || /\blast\s+(?:week|month|year|night|monday|tuesday|wednesday|thursday|friday|saturday|sunday|december|summer|time)\b/i.test(perfectClauses) || /\bin\s+(?:19|20)\d\d\b/.test(perfectClauses) || whenQuestion;
               if (time) add(PRESENT_PERFECT_TIME_RULE, `the present perfect does not go with a finished time ("yesterday", "last week", "in 2020", "two days ago", "When ...?"): use the past simple ("I saw him yesterday").`);
               if (!question && hv.some((i) => t[i + 1] === "ever") && !SUPERLATIVE_OR_FIRST.test(sentence)) add(PRESENT_PERFECT_FORM_RULE, `"ever" belongs in questions ("Have you ever ...?") and after a superlative ("the best food I have ever eaten"): in a statement say "never" ("I have never been").`);
               if (sentence.split(/,|;|\band\b/i).some((clause) => { const c = tokenize(clause); return c.includes("never") && (c.includes("not") || /n.t\b/.test(clause)); })) add(PRESENT_PERFECT_FORM_RULE, `"never" already says no: not "have not never" (I have never been / I have not been).`);

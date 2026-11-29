@@ -32,7 +32,7 @@
     "topics": ["greetings", "feelings"],
     "examples": [{ "en": "Nice to meet you.", "th": "ยินดีที่ได้รู้จัก" }],
     "collocations": ["nice to meet you", "a nice day"],
-    "forms": { "comparative": "nicer", "superlative": "nicest" }
+    "forms": { "adverb": "nicely", "comparative": "nicer", "superlative": "nicest" }
   },
   {
     "id": "v-meet",
@@ -102,7 +102,7 @@
     "topics": ["greetings", "feelings"],
     "examples": [{"en": "This pen is good.", "th": "ปากกาด้ามนี้ดี"}, {"en": "I'm good, thank you.", "th": "ฉันสบายดี ขอบคุณ"}],
     "collocations": ["good morning", "a good friend"],
-    "forms": {"comparative": "better", "superlative": "best"}
+    "forms": {"adverb": "well", "comparative": "better", "superlative": "best"}
   },
   {
     "id": "v-bed",
@@ -1652,7 +1652,7 @@
     "collocations": [
       "happy day"
     ],
-    "forms": {
+    "forms": {"adverb": "happily", 
       "comparative": "happier",
       "superlative": "happiest"
     }
@@ -4700,7 +4700,7 @@
     "topics": ["time_dates"],
     "examples": [{ "en": "I get up early.", "th": "ฉันตื่นเช้า" }, { "en": "School starts early.", "th": "โรงเรียนเริ่มเช้า" }],
     "collocations": ["get up early"],
-    "forms": { "comparative": "earlier", "superlative": "earliest" }
+    "forms": { "adverb": "early", "comparative": "earlier", "superlative": "earliest" }
   },
   {
     "id": "v-late",
@@ -4712,7 +4712,7 @@
     "topics": ["time_dates"],
     "examples": [{ "en": "I go to bed late.", "th": "ฉันเข้านอนดึก" }, { "en": "The bus is late.", "th": "รถบัสมาสาย" }],
     "collocations": ["go to bed late"],
-    "forms": { "comparative": "later", "superlative": "latest" }
+    "forms": { "adverb": "late", "comparative": "later", "superlative": "latest" }
   },
   {
     "id": "v-start",
@@ -6252,7 +6252,7 @@
     "topics": ["hobbies_sport"],
     "examples": [{ "en": "The train is fast.", "th": "รถไฟเร็ว" }, { "en": "My bike is fast.", "th": "จักรยานของฉันเร็ว" }],
     "collocations": ["a fast train"],
-    "forms": { "comparative": "faster", "superlative": "fastest" }
+    "forms": { "adverb": "fast", "comparative": "faster", "superlative": "fastest" }
   },
   {
     "id": "v-slow",
@@ -6264,7 +6264,7 @@
     "topics": ["hobbies_sport"],
     "examples": [{ "en": "The bus is slow.", "th": "รถบัสช้า" }, { "en": "Ray's bike is slow.", "th": "จักรยานของเรย์ช้า" }],
     "collocations": ["a slow bus"],
-    "forms": { "comparative": "slower", "superlative": "slowest" }
+    "forms": { "adverb": "slowly", "comparative": "slower", "superlative": "slowest" }
   },
   {
     "id": "v-party",
@@ -6878,7 +6878,7 @@
     "topics": ["feelings"],
     "examples": [{ "en": "Leo was sad.", "th": "ลีโอเศร้า" }, { "en": "The film was sad.", "th": "หนังเรื่องนี้เศร้า" }],
     "collocations": ["feel sad"],
-    "forms": { "comparative": "sadder", "superlative": "saddest" }
+    "forms": { "adverb": "sadly", "comparative": "sadder", "superlative": "saddest" }
   },
   {
     "id": "v-angry",
@@ -6890,7 +6890,7 @@
     "topics": ["feelings"],
     "examples": [{ "en": "Ray was angry.", "th": "เรย์โกรธ" }, { "en": "Rose was not angry.", "th": "โรสไม่ได้โกรธ" }],
     "collocations": ["very angry"],
-    "forms": { "comparative": "angrier", "superlative": "angriest" }
+    "forms": { "adverb": "angrily", "comparative": "angrier", "superlative": "angriest" }
   },
   {
     "id": "v-sick",
@@ -7432,7 +7432,7 @@
     "topics": ["feelings"],
     "examples": [{ "en": "English is not easy.", "th": "ภาษาอังกฤษไม่ง่าย" }, { "en": "The game is easy.", "th": "เกมนี้ง่าย" }],
     "collocations": ["an easy game"],
-    "forms": { "comparative": "easier", "superlative": "easiest" }
+    "forms": { "adverb": "easily", "comparative": "easier", "superlative": "easiest" }
   },
   {
     "id": "v-only",
@@ -7728,7 +7728,7 @@
     "topics": ["people_family"],
     "examples": [{ "en": "Mali is kind.", "th": "มาลีใจดี" }, { "en": "The neighbour was kind.", "th": "เพื่อนบ้านใจดี" }],
     "collocations": ["a kind person"],
-    "forms": { "comparative": "kinder", "superlative": "kindest" }
+    "forms": { "adverb": "kindly", "comparative": "kinder", "superlative": "kindest" }
   },
   {
     "id": "v-lazy",
@@ -7740,7 +7740,7 @@
     "topics": ["people_family"],
     "examples": [{ "en": "The cat is lazy.", "th": "แมวขี้เกียจ" }, { "en": "Leo was lazy yesterday.", "th": "เมื่อวานลีโอขี้เกียจ" }],
     "collocations": ["a lazy day"],
-    "forms": { "comparative": "lazier", "superlative": "laziest" }
+    "forms": { "adverb": "lazily", "comparative": "lazier", "superlative": "laziest" }
   },
   {
     "id": "v-shy",
@@ -7924,7 +7924,7 @@
     "topics": ["feelings"],
     "examples": [{ "en": "The bag is heavy.", "th": "กระเป๋าหนัก" }, { "en": "The bag is heavier than the book.", "th": "กระเป๋าหนักกว่าหนังสือ" }],
     "collocations": ["a heavy bag"],
-    "forms": { "comparative": "heavier", "superlative": "heaviest" }
+    "forms": { "adverb": "heavily", "comparative": "heavier", "superlative": "heaviest" }
   },
   {
     "id": "v-strong",
@@ -7936,7 +7936,7 @@
     "topics": ["body_health"],
     "examples": [{ "en": "Dan is strong.", "th": "แดนแข็งแรง" }, { "en": "Dan is stronger than Leo.", "th": "แดนแข็งแรงกว่าลีโอ" }],
     "collocations": ["a strong man"],
-    "forms": { "comparative": "stronger", "superlative": "strongest" }
+    "forms": { "adverb": "strongly", "comparative": "stronger", "superlative": "strongest" }
   },
   {
     "id": "v-loud",
@@ -7948,7 +7948,7 @@
     "topics": ["feelings"],
     "examples": [{ "en": "The radio is loud.", "th": "วิทยุเสียงดัง" }, { "en": "The radio is louder than the guitar.", "th": "วิทยุเสียงดังกว่ากีตาร์" }],
     "collocations": ["a loud radio"],
-    "forms": { "comparative": "louder", "superlative": "loudest" }
+    "forms": { "adverb": "loudly", "comparative": "louder", "superlative": "loudest" }
   },
   {
     "id": "v-quiet",
@@ -7960,7 +7960,7 @@
     "topics": ["feelings"],
     "examples": [{ "en": "The library is quiet.", "th": "ห้องสมุดเงียบ" }, { "en": "The library is quieter than the cafe.", "th": "ห้องสมุดเงียบกว่าร้านกาแฟ" }],
     "collocations": ["a quiet room"],
-    "forms": { "comparative": "quieter", "superlative": "quietest" }
+    "forms": { "adverb": "quietly", "comparative": "quieter", "superlative": "quietest" }
   },
   {
     "id": "v-rich",
@@ -8007,7 +8007,7 @@
     "topics": ["feelings"],
     "examples": [{ "en": "The weather was bad.", "th": "อากาศแย่" }, { "en": "The noodles are worse than the pasta.", "th": "ก๋วยเตี๋ยวแย่กว่าพาสต้า" }],
     "collocations": ["a bad day"],
-    "forms": { "comparative": "worse", "superlative": "worst" }
+    "forms": { "adverb": "badly", "comparative": "worse", "superlative": "worst" }
   },
   {
     "id": "v-interesting",
@@ -8067,7 +8067,7 @@
     "topics": ["home"],
     "examples": [{ "en": "The sofa is comfortable.", "th": "โซฟาตัวนี้นั่งสบาย" }, { "en": "The sofa is more comfortable than the chair.", "th": "โซฟานั่งสบายกว่าเก้าอี้" }],
     "collocations": ["a comfortable chair"],
-    "forms": { "comparative": "more comfortable", "superlative": "most comfortable" }
+    "forms": { "adverb": "comfortably", "comparative": "more comfortable", "superlative": "most comfortable" }
   },
   {
     "id": "v-modern",
@@ -8310,7 +8310,7 @@
     "topics": ["places_city"],
     "examples": [{ "en": "The city is noisy.", "th": "เมืองเสียงดัง" }, { "en": "The city is noisier than the village.", "th": "เมืองเสียงดังกว่าหมู่บ้าน" }],
     "collocations": ["a noisy street"],
-    "forms": { "comparative": "noisier", "superlative": "noisiest" }
+    "forms": { "adverb": "noisily", "comparative": "noisier", "superlative": "noisiest" }
   },
   {
     "id": "v-crowded",
@@ -8901,7 +8901,7 @@
     "topics": ["people_family"],
     "examples": [{ "en": "The waiter is polite.", "th": "พนักงานสุภาพ" }, { "en": "Leo is the politest boy in the class.", "th": "ลีโอเป็นเด็กชายที่สุภาพที่สุดในห้อง" }],
     "collocations": ["a polite boy"],
-    "forms": { "comparative": "politer", "superlative": "politest" }
+    "forms": { "adverb": "politely", "comparative": "politer", "superlative": "politest" }
   },
   {
     "id": "v-important",
@@ -9443,7 +9443,7 @@
     "topics": ["feelings"],
     "examples": [{ "en": "Be careful on the road.", "th": "ระวังบนถนนนะ" }, { "en": "Leo is a careful boy.", "th": "ลีโอเป็นเด็กที่ระมัดระวัง" }],
     "collocations": ["be careful"],
-    "forms": { "comparative": "more careful", "superlative": "most careful" }
+    "forms": { "adverb": "carefully", "comparative": "more careful", "superlative": "most careful" }
   },
   {
     "id": "v-enough",
@@ -9510,7 +9510,7 @@
     "topics": ["feelings"],
     "examples": [{ "en": "The road is safe.", "th": "ถนนปลอดภัย" }, { "en": "Be safe, Leo.", "th": "ปลอดภัยนะลีโอ" }],
     "collocations": ["a safe place"],
-    "forms": { "comparative": "safer", "superlative": "safest" }
+    "forms": { "adverb": "safely", "comparative": "safer", "superlative": "safest" }
   },
   {
     "id": "v-helmet",

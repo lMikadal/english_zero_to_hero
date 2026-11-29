@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -675,7 +675,7 @@ describe("present perfect (phase 3): have + participle 151, questions 155, just 
   it("registers the days and the structures", () => {
     expect([PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY]).toEqual([151, 155, 156, 157]);
     for (const [id, day] of [["present-perfect", 151], ["past-participle", 152], ["present-perfect-question", 155], ["just-already-yet", 156], ["been-gone", 157]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
-    expect(PARTICIPLE_DAYS).toMatchObject({ been: 151, seen: 152, eaten: 152, flown: 152, taken: 153, ridden: 155, driven: 162, spoken: 162, worn: 162, swum: 169, sung: 169, drunk: 169, drawn: 169, forgotten: 169, gone: 157 });
+    expect(PARTICIPLE_DAYS).toMatchObject({ been: 151, seen: 152, eaten: 152, flown: 152, taken: 153, ridden: 155, driven: 162, spoken: 162, worn: 162, swum: 172, sung: 171, drunk: 170, drawn: 171, forgotten: 169, gone: 157 });
   });
   it("have / has + a participle (regular, or equal to the past) is gated at 151; have + a noun, have to and a tired adjective are free", () => {
     for (const t of ["I have visited Mali.", "She has never visited Mali.", "We have bought a bag.", "I've visited Mali.", "She has not visited Mali."]) {
@@ -704,5 +704,32 @@ describe("present perfect (phase 3): have + participle 151, questions 155, just 
       expect(at(155, t).some((p) => p.message.includes("day 156")), t).toBe(true);
       expect(at(156, t).filter((p) => p.message.includes("day 156")), t).toEqual([]);
     }
+  });
+});
+
+describe("phase 3 week 24-25: for / since 162, present perfect vs past 163, too / enough 164, manner adverbs 170", () => {
+  const adj = (word: string, extra: Record<string, string> = {}) => vocabItem({ id: `v-${word}`, word, pos: "adjective", forms: { comparative: `${word}er`, superlative: `${word}est`, ...extra } });
+  const bank = [...BANK, adj("big"), adj("expensive"), adj("careful", { adverb: "carefully" }), adj("quick", { adverb: "quickly" }), adj("fast", { adverb: "fast" }), adj("good", { adverb: "well" }), vocabItem({ id: "v-well", word: "well", pos: "adverb" }), vocabItem({ id: "v-money", word: "money", pos: "noun" })];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  it("registers the days and the structures", () => {
+    expect([FOR_SINCE_DAY, PP_VS_PAST_DAY, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY]).toEqual([162, 163, 164, 170]);
+    expect(GRAMMAR_STRUCTURES["pp-vs-past-2"]).toMatchObject({ day: 169 });
+    for (const [id, day] of [["for-since", 162], ["pp-vs-past-1", 163], ["too-enough", 164], ["adverbs-manner", 170]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
+  });
+  it("too + adjective / much / many and adjective + enough are gated at 164; me too, enough money and big enough to ... after the day are free", () => {
+    for (const t of ["The bag is too big.", "It is too expensive.", "The bag is big enough."]) {
+      expect(at(163, t).some((p) => p.message.includes("day 164")), t).toBe(true);
+      expect(at(164, t).filter((p) => p.message.includes("day 164")), t).toEqual([]);
+    }
+    for (const t of ["Nice to meet you, too.", "Me too.", "I like it too.", "We have enough money.", "There is too much money.", "Do not eat too many snacks."]) expect(at(60, t).filter((p) => p.message.includes("day 164")), t).toEqual([]);
+  });
+  it("a manner adverb of an adjective entry (forms.adverb) is gated at 170; fast, well and the adjective itself are free", () => {
+    for (const t of ["He drives carefully.", "She runs quickly."]) {
+      expect(at(169, t).some((p) => p.message.includes("day 170")), t).toBe(true);
+      expect(at(170, t).filter((p) => p.message.includes("day 170")), t).toEqual([]);
+    }
+    // politely (days 86-148) and clearly (days 64, 146, 148) are everyday collocations of lesson titles and objectives ("Ask politely"): never gated
+    for (const t of ["Ask politely.", "Say it clearly."]) expect(check(on(60, say(60, t)), [...bank, adj("polite", { adverb: "politely" }), adj("clear", { adverb: "clearly" })]).filter((p) => p.message.includes("day 170")), t).toEqual([]);
+    for (const t of ["He runs fast.", "She sings well.", "The bag is careful."]) expect(at(60, t).filter((p) => p.message.includes("day 170")), t).toEqual([]);
   });
 });

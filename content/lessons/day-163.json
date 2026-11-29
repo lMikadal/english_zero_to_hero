@@ -1,0 +1,383 @@
+{
+  "day": 163,
+  "phase": 3,
+  "week": 24,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Today or yesterday? Present perfect or past",
+    "th": "วันนี้หรือเมื่อวาน: present perfect หรืออดีต"
+  },
+  "objectives": [
+    {
+      "en": "Choose the present perfect for a time that is not finished (today, this week) and the past simple for a finished time (yesterday, three centuries ago)",
+      "th": "เลือก present perfect เมื่อเวลายังไม่จบ (today, this week) และอดีตเมื่อเวลาจบแล้ว (yesterday, three centuries ago) ได้"
+    },
+    {
+      "en": "Talk about history: a king, a queen, a ruler, a war, a century, a decade",
+      "th": "พูดเรื่องประวัติศาสตร์ได้: king, queen, ruler, war, century, decade"
+    },
+    {
+      "en": "Say the weak has /həz/ and the -ed endings of worked and built",
+      "th": "ออกเสียง has เบา /həz/ และเสียงท้ายของ worked และ built ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-king",
+    "v-queen",
+    "v-war",
+    "v-century",
+    "v-decade",
+    "v-ruler",
+    "v-build"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak has and taught",
+        "th": "has เสียงเบา และ taught"
+      },
+      "exercises": [
+        {
+          "id": "d163-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "has",
+          "ipa": "/həz/",
+          "tipTh": "has ในประโยคออกเสียงเบา /həz/ ไม่ใช่ /hæz/ ส่วนอดีตของ teach คือ taught /tɔːt/ เสียงยาวและไม่มี -ed: Rose has taught (present perfect) แต่ Rose taught (อดีต) ฟังต่างกันที่ has เบา ๆ ข้างหน้า",
+          "examples": [
+            "has",
+            "taught",
+            "built",
+            "worked"
+          ]
+        },
+        {
+          "id": "d163-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม has เสียงเบา /həz/"
+          },
+          "text": "Rose has taught three classes today.",
+          "ipa": "/roʊz həz tɔːt θriː ˈklæsɪz təˈdeɪ/"
+        },
+        {
+          "id": "d163-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม taught ไม่มี has"
+          },
+          "text": "Rose taught two classes yesterday.",
+          "ipa": "/roʊz tɔːt tuː ˈklæsɪz ˈjestərdeɪ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: has done or did?",
+        "th": "ฟัง: has ทำแล้ว หรือ ทำ (อดีต)"
+      },
+      "exercises": [
+        {
+          "id": "d163-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "present perfect หรืออดีต: เวลาจบแล้วหรือยัง",
+          "bodyTh": "เวลายังไม่จบ หรือไม่บอกเวลา ใช้ present perfect: today, this week, ever, never, for, since Rose has taught three classes today.\nเวลาจบแล้ว ใช้อดีต: yesterday, last week, two years ago Rose taught two classes yesterday.\nผิดบ่อย: Rose has taught two classes yesterday ✗ → Rose taught two classes yesterday ✓ และ Leo played football since he was six ✗ → Leo has played football since he was six ✓",
+          "examples": [
+            {
+              "en": "Rose has taught three classes today.",
+              "th": "วันนี้โรสสอนไปสามคลาสแล้ว"
+            },
+            {
+              "en": "Rose taught two classes yesterday.",
+              "th": "เมื่อวานโรสสอนสองคลาส"
+            },
+            {
+              "en": "Leo has played football this week.",
+              "th": "สัปดาห์นี้ลีโอเล่นฟุตบอลมาแล้ว"
+            },
+            {
+              "en": "A king lived in the palace three centuries ago.",
+              "th": "กษัตริย์ประทับในพระราชวังเมื่อสามศตวรรษที่แล้ว"
+            }
+          ],
+          "structures": [
+            "pp-vs-past-1"
+          ],
+          "table": [
+            [
+              "เวลา",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ยังไม่จบ",
+              "has / have + ช่อง 3",
+              "I have worked today"
+            ],
+            [
+              "จบแล้ว",
+              "อดีต",
+              "I worked yesterday"
+            ],
+            [
+              "ไม่บอกเวลา",
+              "has / have + ช่อง 3",
+              "I have been to Japan"
+            ]
+          ]
+        },
+        {
+          "id": "d163-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าวันนี้โรสสอนไปกี่คลาส"
+          },
+          "audioText": "Leo: Rose, have you taught today? Rose: Yes, I have. I have taught three classes today. I taught two classes yesterday. Dan: I have worked ten hours this week. I worked at home on Sunday.",
+          "question": {
+            "en": "How many classes has Rose taught today?",
+            "th": "วันนี้โรสสอนไปกี่คลาส"
+          },
+          "choices": [
+            "Three",
+            "Two",
+            "Ten"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d163-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-king"
+            },
+            {
+              "vocabId": "v-queen"
+            },
+            {
+              "vocabId": "v-war"
+            },
+            {
+              "vocabId": "v-century"
+            },
+            {
+              "vocabId": "v-decade"
+            },
+            {
+              "vocabId": "v-ruler"
+            },
+            {
+              "vocabId": "v-build"
+            }
+          ]
+        },
+        {
+          "id": "d163-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังไกด์แล้วตอบว่าใครอยู่ในพระราชวังเมื่อสองศตวรรษที่แล้ว"
+          },
+          "audioText": "Guide: Welcome to the palace. A king lived in it three centuries ago. A queen lived in it two centuries ago. The war was long, and the palace was empty. This decade the town has built a new library, and many tourists have visited the palace this year.",
+          "question": {
+            "en": "Who lived in the palace two centuries ago?",
+            "th": "ใครอาศัยอยู่ในพระราชวังเมื่อสองศตวรรษที่แล้ว"
+          },
+          "choices": [
+            "A queen",
+            "A king",
+            "A ruler"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d163-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I have taught three classes today. I taught two classes yesterday."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: today or yesterday?",
+        "th": "พูด: วันนี้หรือเมื่อวาน"
+      },
+      "exercises": [
+        {
+          "id": "d163-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have taught three classes today.",
+            "I taught two classes yesterday.",
+            "Leo has played football this week.",
+            "Leo played football on Saturday.",
+            "A king lived in the palace three centuries ago.",
+            "A queen lived in the palace.",
+            "The war was long.",
+            "This decade the town has built a new library.",
+            "A ruler built a bridge."
+          ]
+        },
+        {
+          "id": "d163-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณทำวันนี้ พูดว่า I have ... today."
+          },
+          "prompt": "What have you done today?",
+          "sampleAnswer": "I have studied English today.",
+          "keywords": [
+            "have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the history of the town",
+        "th": "อ่าน: ประวัติของเมือง"
+      },
+      "exercises": [
+        {
+          "id": "d163-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo is reading the history of the town. A king lived in a palace in the town three centuries ago. Two centuries ago a queen lived in the palace, and a ruler built a bridge near the river. The war was long and the people were poor. This decade the town has built a new hospital and a big library, and many tourists have visited the palace this year.",
+          "questions": [
+            {
+              "question": {
+                "en": "When did the king live in the palace?",
+                "th": "กษัตริย์ประทับในพระราชวังเมื่อไร"
+              },
+              "choices": [
+                "Three centuries ago",
+                "This year",
+                "Yesterday"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who built the bridge?",
+                "th": "ใครสร้างสะพาน"
+              },
+              "choices": [
+                "A ruler",
+                "A queen",
+                "A king"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What has the town built this decade?",
+                "th": "เมืองสร้างอะไรในทศวรรษนี้"
+              },
+              "choices": [
+                "A hospital and a library",
+                "A palace",
+                "A bridge"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: has taught or taught?",
+        "th": "เขียน: has taught หรือ taught"
+      },
+      "exercises": [
+        {
+          "id": "d163-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "She",
+            "has",
+            "taught",
+            "three",
+            "classes",
+            "today"
+          ],
+          "answer": "She has taught three classes today",
+          "statementOnly": true
+        },
+        {
+          "id": "d163-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (วันนี้ยังไม่จบ; เมื่อวานจบแล้ว)"
+          },
+          "text": "Rose ___ taught three classes today. She ___ two classes yesterday.",
+          "answer": [
+            "has",
+            "taught"
+          ]
+        },
+        {
+          "id": "d163-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผู้ปกครองสร้างสะพานเมื่อสามศตวรรษที่แล้ว",
+          "accept": [
+            "The ruler built a bridge three centuries ago",
+            "A ruler built a bridge three centuries ago"
+          ]
+        },
+        {
+          "id": "d163-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "วันนี้ลีโอเล่นฟุตบอลสองครั้งแล้ว",
+          "accept": [
+            "Leo has played football twice today",
+            "Leo's played football twice today",
+            "Leo played football twice today"
+          ]
+        },
+        {
+          "id": "d163-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานโรสสอนสองคลาส",
+          "accept": [
+            "Rose taught two classes yesterday"
+          ]
+        }
+      ]
+    }
+  ]
+}
