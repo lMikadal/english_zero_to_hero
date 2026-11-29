@@ -206,6 +206,15 @@ jobs:
       - name: Backup, change, restore round trip (with marker)
         run: make ci-roundtrip
 
+      # The same scripts from a TERMINAL (a pseudo-terminal from util-linux `script`): the owner's first real `make prod` hung in
+      # the automatic backup of prod-up, which every run without a terminal (this job, the unit tests) had passed
+      # (docs/FINDINGS.md, scripts/prod/tty.test.ts). MIN_AGE_HOURS=0: the round trip above has just made backups.
+      - name: "Under a terminal: prod-up takes its automatic backup, a manual backup works"
+        run: |
+          script -qec "MIN_AGE_HOURS=0 make ci-up AUTO_ON_UP=1 AUTO_BACKUP_TIMEOUT=120 && make ci-backup && make ci-backup-auto-status" /dev/null < /dev/null
+          grep -q '^result=ok$' data/backup-auto-ci.state
+          ls backups-ci/*-auto.dump
+
       - name: Production logs (on failure)
         if: failure()
         run: docker compose -p ezh_ci -f docker-compose.prod.yml --env-file .env.ci logs --no-color --tail=200 || true

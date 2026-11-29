@@ -29,7 +29,7 @@ esac
 BASE_URL="http://${APP_BIND:-127.0.0.1}:${APP_PORT:?}"
 dir="backups-$target"
 fail() { echo "ROUNDTRIP FAIL: $*" >&2; exit 1; }
-q() { $COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d "$DB_NAME" -tAc "$1"; }
+q() { $COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d "$DB_NAME" -tAc "$1" < /dev/null; }
 marker() { q "select current from streaks where user_id = 'roundtrip-marker'"; }
 work=$(mktemp -d "${TMPDIR:-/tmp}/ezh-roundtrip.XXXXXX")
 

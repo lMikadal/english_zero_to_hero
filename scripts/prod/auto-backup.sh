@@ -8,6 +8,8 @@
 # A failure exits 1 (systemd shows it), is written to the log and to STATE_FILE (make prod-status shows "FAILED at ...").
 # Environment (set by the Makefile): COMPOSE_CMD, DB_NAME, DB_USER, BACKUP_DIR, KEEP_AUTO (default 14), LOG_FILE, STATE_FILE;
 # optional: MIN_AGE_HOURS (22), DOCKER_CMD (docker), VERIFY (full | list | none; default full).
+# Every docker call is given its stdin (/dev/null or the dump file): `docker compose exec -T` reads stdin, and a read from the
+# terminal in a background process group stops the script (see auto-backup-hook.sh; guard: scripts/prod/tty.test.ts).
 set -eu
 umask 077
 : "${COMPOSE_CMD:?COMPOSE_CMD is not set}" "${DB_NAME:?DB_NAME is not set}" "${DB_USER:?DB_USER is not set}"
@@ -64,24 +66,24 @@ if [ -z "$active_cmd" ]; then
   if command -v systemctl > /dev/null 2>&1 && systemctl cat docker.service > /dev/null 2>&1; then active_cmd="systemctl is-active --quiet docker.service"; else active_cmd="true"; fi
 fi
 $active_cmd || skip "the Docker service is not active, nothing to back up (Docker ไม่ได้เปิดอยู่ ข้ามไปก่อน)"
-"$docker_cmd" info > /dev/null 2>&1 || fail "Docker is up but 'docker info' fails (permission or daemon problem: is this user in the docker group?)"
+"$docker_cmd" info < /dev/null > /dev/null 2>&1 || fail "Docker is up but 'docker info' fails (permission or daemon problem: is this user in the docker group?)"
 # shellcheck disable=SC2086
-running=$($COMPOSE_CMD ps --status running -q postgres 2>&1) || fail "cannot ask docker compose about the stack: $running"
+running=$($COMPOSE_CMD ps --status running -q postgres < /dev/null 2>&1) || fail "cannot ask docker compose about the stack: $running"
 [ -n "$running" ] || skip "the production stack is not running (make prod-up), nothing to back up (ยังไม่ได้ make prod-up ข้ามไปก่อน)"
 # shellcheck disable=SC2086
-has=$($COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d "$DB_NAME" -tAc "select to_regclass('drizzle.__drizzle_migrations')" 2>&1) || fail "cannot read the database: $has"
+has=$($COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d "$DB_NAME" -tAc "select to_regclass('drizzle.__drizzle_migrations')" < /dev/null 2>&1) || fail "cannot read the database: $has"
 [ -n "$has" ] || skip "no data yet (first install), nothing to back up"
 
 now=$(date -u +%s)
 
 # leftover scratch databases from an interrupted verification (older than an hour) are dropped
 # shellcheck disable=SC2086
-for sdb in $($COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d postgres -tAc "select datname from pg_database where datname like 'ezh_verify_%'" 2> /dev/null || true); do
+for sdb in $($COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d postgres -tAc "select datname from pg_database where datname like 'ezh_verify_%'" < /dev/null 2> /dev/null || true); do
   ep="${sdb#ezh_verify_}"; ep="${ep%%_*}"
   case "$ep" in ''|*[!0-9]*) continue ;; esac
   if [ $((now - ep)) -gt 3600 ]; then
     # shellcheck disable=SC2086
-    $COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d postgres -c "DROP DATABASE IF EXISTS $sdb WITH (FORCE)" > /dev/null 2>&1 && log "dropped leftover scratch database $sdb" || true
+    $COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d postgres -c "DROP DATABASE IF EXISTS $sdb WITH (FORCE)" < /dev/null > /dev/null 2>&1 && log "dropped leftover scratch database $sdb" || true
   fi
 done
 

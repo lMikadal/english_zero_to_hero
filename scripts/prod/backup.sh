@@ -29,8 +29,9 @@ tmp="$file.partial"
 trap 'rm -f "$tmp"' EXIT
 
 # custom format is compressed and lets pg_restore restore it safely in one transaction
+# stdin is /dev/null: `exec -T` reads stdin, and must never read the terminal (scripts/prod/tty.test.ts)
 # shellcheck disable=SC2086
-$COMPOSE_CMD exec -T postgres pg_dump -U "$DB_USER" -d "$DB_NAME" --format=custom --compress=9 > "$tmp"
+$COMPOSE_CMD exec -T postgres pg_dump -U "$DB_USER" -d "$DB_NAME" --format=custom --compress=9 < /dev/null > "$tmp"
 [ -s "$tmp" ] || { echo "ERROR: pg_dump produced an empty file" >&2; exit 1; }
 mv "$tmp" "$file"
 trap - EXIT

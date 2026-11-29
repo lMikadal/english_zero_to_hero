@@ -71,7 +71,7 @@ if [ -n "${PROBE_EXEC:-}" ]; then
   probe() { # <what> <header>...: run from another container, must be refused with 403
     what="$1"; shift
     # shellcheck disable=SC2086
-    out=$($PROBE_EXEC wget -S -O /dev/null "$@" "$url" 2>&1 || true)
+    out=$($PROBE_EXEC wget -S -O /dev/null "$@" "$url" < /dev/null 2>&1 || true)
     case "$out" in
       *"HTTP/1.1 403"*) echo "access: another container $what was refused (403)" ;;
       *) fail "another container on the network $what was not refused: $out" ;;
