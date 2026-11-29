@@ -535,5 +535,5 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 - ประตูคำ `next to`, front, across, over (วัน 141) และ along, through, into, down, straight (วัน 142); คำเก่า (near, behind, between, opposite, turn left at) ไม่ถูกตรวจ; วัตถุประสงค์ของวัน 17 ที่ใช้ "into" แบบอื่นถูกปรับถ้อยคำ
 
 ### สัปดาห์ปิดเฟส 2 (วัน 148-150, สัปดาห์ที่ 22 มี 3 วัน)
-- วันที่ ≥ 148 ในสัปดาห์ที่ไม่มีวัน `lesson` สอนคำใหม่ได้ในวัน `review` / `challenge` (ปกติเป็น error); `week-recycle` ของสัปดาห์แบบนี้ต้องให้คำที่สอนในวันหนึ่งกลับมาในวันหลังของสัปดาห์เดียวกัน (นอก vocab_match)
+- วัน 148-150 สอนคำใหม่ได้ในวัน `review` / `challenge` (วันอื่นเป็น error); วัน 151-154 อยู่สัปดาห์ปฏิทินเดียวกับ 148-150 แต่เป็นเฟส 3 `week-recycle` จึงแยกกลุ่มที่สิ้นสุดเฟส (วัน 60, 150, 270) และกลุ่มที่มีแต่วัน review / challenge ต้องให้คำที่สอนในวันหนึ่งกลับมาในวันหลังของกลุ่ม (นอก vocab_match)
 
