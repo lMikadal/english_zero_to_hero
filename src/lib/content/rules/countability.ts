@@ -96,7 +96,8 @@ export function checkCountability(ctx: RuleContext): Problem[] {
               if ((w === "a" || w === "an") && t[i + 1] !== "little" && h && s.uncountable.has(h.word) && (t[h.at + 1] === undefined || STOP.has(t[h.at + 1]))) add("a-uncountable", `"${h.word}" is uncountable: no "${w}" (say "some ${h.word}", or "a bottle of ..." for a container).`);
               const stem = [w.replace(/s$/, ""), w.replace(/es$/, "")].find((x) => x !== w && s.uncountable.has(x));
               const verbPosition = ["it", "he", "she", ...NAMES].includes(t[i - 1] ?? "") || (FREQUENCY.has(t[i - 1] ?? "") && ["it", "he", "she", ...NAMES].includes(t[i - 2] ?? "")); // "It rains", "Mali waters the park"
-              if (stem && !s.uncountable.has(w) && !verbPosition) add("uncountable-plural", `"${w}" does not exist: "${stem}" is uncountable (no plural).`);
+              const possessed = new RegExp(String.raw`[A-Za-z]+['’]s\s+${w}\b`, "i").test(sentence); // "Leo's homeworks": the tokenizer drops the 's, the raw text keeps it
+              if (stem && !s.uncountable.has(w) && (!verbPosition || possessed)) add("uncountable-plural", `"${w}" does not exist: "${stem}" is uncountable (no plural).`);
               if (w === "some" && negative && !question && !t.includes("of")) add("some-any-use", `"some" in a negative: "any" is usual ("I don't have any money"), but "some" can be right in a polite offer.`, "warning");
               if (w === "any" && i > 0 && !negative && !question && !t.includes("if") && t[i - 1] !== "of") add("some-any-use", `"any" in a plain statement means "whichever" ("any day"): for "a few / a little" use "some".`, "warning");
             });
