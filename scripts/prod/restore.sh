@@ -17,7 +17,7 @@ here=$(dirname "$0")
 fail() { echo "ERROR: $*" >&2; exit 1; }
 
 [ -n "$file" ] || fail "say which file. Example: make prod-restore FILE=backups/<name>.dump CONFIRM=$DB_NAME"
-[ -s "$file" ] || fail "$file does not exist or is empty"
+[ -s "$file" ] || fail "the backup file \"$file\" does not exist or is empty (ไม่พบไฟล์ หรือไฟล์ว่าง)"
 if [ "$confirm" != "$DB_NAME" ]; then
   echo "ERROR: restoring REPLACES everything in database \"$DB_NAME\" with the contents of $file." >&2
   echo "To confirm, run: make prod-restore FILE=$file CONFIRM=$DB_NAME" >&2
