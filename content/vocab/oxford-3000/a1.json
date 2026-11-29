@@ -10002,17 +10002,6 @@
     "forms": { "plural": "ovens" }
   },
   {
-    "id": "v-any",
-    "word": "any",
-    "pos": "determiner",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈeni/", "uk": "/ˈeni/" },
-    "th": "ใด ๆ, บ้าง (ใช้ในประโยคปฏิเสธและคำถาม)",
-    "topics": ["function_words"],
-    "examples": [{ "en": "There isn't any milk.", "th": "ไม่มีนมเลย" }, { "en": "Is there any flour?", "th": "มีแป้งไหม" }],
-    "collocations": ["not any"]
-  },
-  {
     "id": "v-butter",
     "word": "butter",
     "pos": "noun",
@@ -10419,5 +10408,16 @@
     "examples": [{ "en": "There is a big mall in the city.", "th": "มีห้างสรรพสินค้าใหญ่ในเมือง" }, { "en": "The mall is crowded.", "th": "ห้างสรรพสินค้าคนแน่น" }],
     "collocations": ["a shopping mall"],
     "forms": { "plural": "malls" }
+  },
+  {
+    "id": "v-any",
+    "word": "any",
+    "pos": "determiner",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈeni/", "uk": "/ˈeni/" },
+    "th": "ใด ๆ, เลย (ใช้ในประโยคปฏิเสธและคำถาม)",
+    "topics": ["function_words"],
+    "examples": [{ "en": "There isn't any milk.", "th": "ไม่มีนมเลย" }, { "en": "Is there any flour?", "th": "มีแป้งไหม" }],
+    "collocations": ["not any"]
   }
 ]

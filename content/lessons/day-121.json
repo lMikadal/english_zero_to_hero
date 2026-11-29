@@ -150,7 +150,7 @@
           "instruction": {
             "th": "ฟังบทสนทนาแล้วตอบว่ามีเนยไหม"
           },
-          "audioText": "Rose: I want to cook. Is there any flour? Leo: Yes, there is some flour and some oil in the cupboard. There isn't any butter. Rose: Are there any onions? Leo: There are two onions and some garlic near the fridge.",
+          "audioText": "Rose: I want to cook. I have a new recipe. Is there any flour? Leo: Yes, there is some flour and some oil in the cupboard. There isn't any butter. Rose: Are there any onions? Leo: There are two onions and some garlic near the fridge.",
           "question": {
             "en": "Is there any butter?",
             "th": "มีเนยไหม"
