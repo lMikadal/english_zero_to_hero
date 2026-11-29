@@ -28,6 +28,9 @@ describe("present-perfect-form: the classic mistakes of Thai learners", () => {
     for (const t of ["No, I have never visited Mali.", "No, I haven't visited Mali.", "No, never."]) expect(rules(t).filter((r) => r.startsWith("present-perfect-form")), t).toEqual([]);
     for (const t of ["I haven't never seen it.", "She has not never been."]) expect(rules(t), t).toContain("present-perfect-form:error");
   });
+  it("never and not in two different clauses is not a double negative", () => {
+    for (const t of ["Leo has never visited Mali, and he has not seen it yet.", "I have never been to Japan, and I have not eaten yet."]) expect(rules(t).filter((r) => r.startsWith("present-perfect-form")), t).toEqual([]);
+  });
   it("did you ever is an error as a model answer, an extra accept is allowed", () => {
     expect(rules("Did you ever go to Japan?")).toContain("present-perfect-form:error");
     const ex = { id: exId(155, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["Have you ever been to Japan", "Did you ever go to Japan"] } as Exercise;

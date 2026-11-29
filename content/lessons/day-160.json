@@ -1,0 +1,365 @@
+{
+  "day": 160,
+  "phase": 3,
+  "week": 23,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: experiences, just, already, yet, been and gone",
+    "th": "ทบทวน: ประสบการณ์ just already yet been และ gone"
+  },
+  "objectives": [
+    {
+      "en": "Ask and answer about experience: Have you ever skied? Yes, I have. No, I haven't",
+      "th": "ถามและตอบเรื่องประสบการณ์ได้: Have you ever skied? Yes, I have. No, I haven't"
+    },
+    {
+      "en": "Use just, already and yet in the right place",
+      "th": "ใช้ just, already และ yet ให้ถูกที่ได้"
+    },
+    {
+      "en": "Choose been or gone: I have been to the gallery. Dan has gone to the post office",
+      "th": "เลือก been หรือ gone ให้ถูก: I have been to the gallery. Dan has gone to the post office"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d160-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม have เสียงเบา /həv/ และขึ้นเสียงท้ายประโยค"
+          },
+          "text": "Have you ever skied?",
+          "ipa": "/həv ju ˈevər skiːd/"
+        },
+        {
+          "id": "d160-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม been /bɪn/ และ yet /jet/"
+          },
+          "text": "I have not been to the theatre yet.",
+          "ipa": "/aɪ həv nɑːt bɪn tə ðə ˈθiːətər jet/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d160-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "present perfect: ทบทวนสัปดาห์ 23",
+          "bodyTh": "ถาม: Have / Has + ประธาน + ever + ช่อง 3 ...? ตอบ Yes, I have. / No, I haven't. just = เพิ่ง, already = แล้ว, not ... yet = ยังไม่ been to = ไปแล้วกลับมา, gone to = ไปแล้วยังไม่กลับ\nผิดบ่อย: I have went to the theatre ✗ → I have been to the theatre ✓ และ Yes, I do. ✗ → Yes, I have. ✓",
+          "examples": [
+            {
+              "en": "Have you ever skied?",
+              "th": "คุณเคยเล่นสกีไหม"
+            },
+            {
+              "en": "I have just arrived.",
+              "th": "ฉันเพิ่งมาถึง"
+            },
+            {
+              "en": "I have not eaten yet.",
+              "th": "ฉันยังไม่ได้กิน"
+            },
+            {
+              "en": "Dan has gone to the post office.",
+              "th": "แดนไปที่ทำการไปรษณีย์แล้ว"
+            }
+          ],
+          "structures": [
+            "present-perfect-question",
+            "just-already-yet",
+            "been-gone"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ถาม",
+              "Have you ever + ช่อง 3",
+              "Have you ever skied?"
+            ],
+            [
+              "เพิ่ง แล้ว ยัง",
+              "just / already / yet",
+              "I have just arrived"
+            ],
+            [
+              "ไปแล้วกลับมา",
+              "have been to",
+              "I have been to the gallery"
+            ],
+            [
+              "ไปแล้วยังไม่กลับ",
+              "has gone to",
+              "Dan has gone to the post office"
+            ]
+          ]
+        },
+        {
+          "id": "d160-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแอนเคยเล่นสกีไหม"
+          },
+          "audioText": "Leo: Have you ever skied, Ann? Ann: Yes, I have. I have skied several times. It was exciting and amazing. Leo: Have you ever been in a cave? Ann: Yes, I have. It was dark and scary. Leo: Have you ever eaten unusual food? Ann: Yes, I have. I have tried fried insects.",
+          "question": {
+            "en": "Has Ann ever skied?",
+            "th": "แอนเคยเล่นสกีไหม"
+          },
+          "choices": [
+            "Yes, she has.",
+            "No, she hasn't.",
+            "No, she didn't."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d160-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนกินหรือยัง"
+          },
+          "audioText": "Rose: Dan has been busy recently, and lately he comes home late. I have just called him. He has already left the hospital. He has not eaten yet. I have not seen him this week.",
+          "question": {
+            "en": "Has Dan eaten yet?",
+            "th": "แดนกินหรือยัง"
+          },
+          "choices": [
+            "No, he hasn't.",
+            "Yes, he has.",
+            "Yes, he did."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d160-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครไปที่ทำการไปรษณีย์"
+          },
+          "audioText": "Rose: Dan has gone to the post office. Leo has been to the gallery and the stadium. I have been to the theatre. Dan has never been overseas. Nan is away this week.",
+          "question": {
+            "en": "Who has gone to the post office?",
+            "th": "ใครไปที่ทำการไปรษณีย์"
+          },
+          "choices": [
+            "Dan",
+            "Leo",
+            "Rose"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d160-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I have not been to the theatre yet. I have already been to the stadium."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d160-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Have you ever skied?",
+            "Yes, I have. It was exciting.",
+            "No, I haven't.",
+            "I have already eaten.",
+            "I have not eaten yet.",
+            "I have just arrived.",
+            "He has gone to the post office.",
+            "I have been to the gallery.",
+            "It was amazing."
+          ]
+        },
+        {
+          "id": "d160-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามนี้ พูดว่า Yes, I have. หรือ No, I haven't."
+          },
+          "prompt": "Have you been to the theatre?",
+          "sampleAnswer": "Yes, I have.",
+          "keywords": [
+            "have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d160-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo has just come home from the stadium. He has already done his homework, and he has been to the post office. Ann has skied several times and she has been overseas. She says it was exciting and amazing. Leo has never flown, and he has not been overseas yet. He wants to try unusual food. Rose has been busy lately and she has been to the gallery recently with Nan.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who has skied several times?",
+                "th": "ใครเคยเล่นสกีหลายครั้ง"
+              },
+              "choices": [
+                "Ann",
+                "Leo",
+                "Rose"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where has Leo just come home from?",
+                "th": "ลีโอเพิ่งกลับบ้านจากที่ไหน"
+              },
+              "choices": [
+                "The stadium",
+                "The gallery",
+                "The theatre"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Has Leo been overseas yet?",
+                "th": "ลีโอไปต่างประเทศหรือยัง"
+              },
+              "choices": [
+                "No, he hasn't.",
+                "Yes, he has.",
+                "Yes, he did."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d160-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Have",
+            "you",
+            "ever",
+            "been",
+            "to",
+            "the",
+            "theatre"
+          ],
+          "answer": "Have you ever been to the theatre"
+        },
+        {
+          "id": "d160-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย been หรือ gone (ไปแล้วกลับมาแล้ว; ไปแล้วยังไม่กลับ)"
+          },
+          "text": "I have ___ to the gallery. Dan has ___ to the post office. He is not at home.",
+          "answer": [
+            "been",
+            "gone"
+          ]
+        },
+        {
+          "id": "d160-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณเคยเล่นสกีไหม",
+          "accept": [
+            "Have you ever skied",
+            "Did you ever ski"
+          ]
+        },
+        {
+          "id": "d160-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันยังไม่ได้ไปโรงละคร",
+          "accept": [
+            "I have not been to the theatre yet",
+            "I haven't been to the theatre yet"
+          ]
+        },
+        {
+          "id": "d160-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอเพิ่งกลับบ้านจากสนามกีฬา",
+          "accept": [
+            "Leo has just come home from the stadium",
+            "Leo's just come home from the stadium",
+            "Leo has just come back from the stadium",
+            "Leo's just come back from the stadium"
+          ]
+        },
+        {
+          "id": "d160-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค บอกประสบการณ์ของคุณ (I have ... I have never ... I have already ... I have not ... yet) ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about your experiences. Use I have ..., I have never ..., I have already ... and I have not ... yet.",
+          "minWords": 20
+        }
+      ]
+    }
+  ]
+}
