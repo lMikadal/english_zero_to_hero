@@ -324,3 +324,13 @@ Rules added: `arrange-question`, `sound-words`, `phoneme-tags`, `cast-consistenc
 - Skipped on purpose: a rule that a question naming a weekday matches the entry that states the fact (needs scene parsing); added to the scene-aware follow-up of week 18.
 - CAST.md: facts of weeks 1-18 added with their source days; "Nan plays the piano" has sources (d76 "Nan played the piano", d85 "Nan can play the piano"); not found and left out: "Nan alone in Chiang Mai" (the lessons say she went by train and stayed at a small hotel, d72, d80).
 
+## Week 20 (days 134-140): question words, design decisions
+
+- **Plan:** 134 card `question-words` (order, subject questions) + interviews (8 words); 135 card `which-whose` + mine / yours / ours / theirs / hers (8); 136 card `how-questions` + kilometre, minute, second, once, twice, distance (6); 137 at work (10); 138 phone and email, numbers and spelling (11); 139 review; 140 challenge. Total 43 words, bank 841.
+- **New words vs review:** `which` and `whose` are new (gated day 135); who, what, where, when, why, how and how often / long / far / old are old chunks (how often 16 uses, how old 57): no gate, the week makes them a system with order, subject questions and answers.
+- **Subject questions** (Who lives in Bangkok? vs Who does Leo like?) are taught in the day-134 card because "Who does live ...?" is the mirror error of "Where you live?" and subject questions (Who is that? Who wants tea?) are everywhere at A1; embedded questions (I know where you live) are not taught and not read by the rules.
+- Rules (tests first, red runs in the commits): `question-word-order`, `subject-question`, `which` / `whose` gates. Old hits: none for the order rules; four old titles and objectives used "which" as a relative word (d57, d62, d92, d106) and were reworded.
+- Small items: `domestic-flight` now reads any passport sentence beside a Chiang Mai flight (no old hits); `v-trouble` example; CAST.md birthdays (d52).
+- Oxford level doubts: question, interview, address, surname, introduce, age, married, single; which, whose, mine, yours, ours, theirs, hers, owner; kilometre, minute, second, once, twice, distance; colleague, employee, salary, schedule, deadline, report, task, project, client, printer; mobile, send, reply, attachment, inbox, battery, charger, signal, contact, text, dot (likeliest outside A1: colleague, employee, deadline, client, attachment, inbox, charger, signal).
+- Pace: 43 words (8 + 8 + 6 + 10 + 11), bank 841; at about 43 a week it reaches about 930 at day 150.
+
