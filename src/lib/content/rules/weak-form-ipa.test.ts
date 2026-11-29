@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkWeakFormIpa } from "./weak-form-ipa";
+import { checkWeakFormIpa, WEAK_FORMS } from "./weak-form-ipa";
 import { data, exId, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const rep = (th: string, text: string, ipa: string): Exercise => ({ id: exId(86, "pron", 2), type: "repeat_after_me", instruction: { th }, text, ipa }) as Exercise;
@@ -16,6 +16,7 @@ describe("weak-form-ipa (error): an instruction that says a word is weak needs t
       ["ฟังแล้วพูดตาม were ออกเสียงเบา (/wər/)", "They were here.", "/ðeɪ wɜːr hɪr/"],
       ["are ออกเสียงเบามาก", "What are you doing?", "/wʌt ɑːr ju ˈduːɪŋ/"],
       ["ฟังแล้วพูดตาม will ออกเสียงเบา (/wəl/)", "I will help.", "/aɪ wɪl help/"],
+      ["ฟังแล้วพูดตาม must ออกเสียงเบา (/məst/)", "You must stop.", "/ju mʌst stɑːp/"],
     ] as const) {
       const out = run(rep(th, text, ipa));
       expect(out, text).toHaveLength(1);
@@ -58,5 +59,16 @@ describe("weak-form-ipa: a strong can / to inside the sentence is wrong when the
     expect(run(rep("ฟังแล้วพูดตาม can ออกเสียงเบา", "I can swim and yes, I can.", "/aɪ kən swɪm ænd jes aɪ kæn/"))).toEqual([]);
     expect(run(rep("ฟังแล้วพูดตาม to ออกเสียงเบา", "I want to go.", "/aɪ wɑːnt tə ɡoʊ/"))).toEqual([]);
     expect(run(rep("ฟังแล้วพูดตาม to ออกเสียงเบา", "I want to go and to eat.", "/aɪ wɑːnt tə ɡoʊ ænd tu iːt/"))).toEqual([]);
+  });
+});
+
+describe("weak-form-ipa: must /məst/", () => {
+  it("is in the table and a weak must needs /məst/", () => {
+    expect(WEAK_FORMS.must).toEqual(["məst"]);
+    expect(run(rep("ฟังแล้วพูดตาม must ออกเสียงเบา (/məst/)", "You must stop.", "/ju məst stɑːp/"))).toEqual([]);
+  });
+  it("flags a strong /mʌst/ inside the sentence, not a sentence-final one", () => {
+    expect(run(rep("ฟังแล้วพูดตาม must ออกเสียงเบา", "You must stop and you must go.", "/ju məst stɑːp ænd ju mʌst ɡoʊ/"))).toHaveLength(1);
+    expect(run(rep("ฟังแล้วพูดตาม must ออกเสียงเบา", "You must stop.", "/ju məst stɑːp/"))).toEqual([]);
   });
 });
