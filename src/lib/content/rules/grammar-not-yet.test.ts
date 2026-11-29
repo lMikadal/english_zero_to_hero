@@ -727,6 +727,8 @@ describe("phase 3 week 24-25: for / since 162, present perfect vs past 163, too 
       expect(at(169, t).some((p) => p.message.includes("day 170")), t).toBe(true);
       expect(at(170, t).filter((p) => p.message.includes("day 170")), t).toEqual([]);
     }
+    // politely (days 86-148) and clearly (days 64, 146, 148) are everyday collocations of lesson titles and objectives ("Ask politely"): never gated
+    for (const t of ["Ask politely.", "Say it clearly."]) expect(check(on(60, say(60, t)), [...bank, adj("polite", { adverb: "politely" }), adj("clear", { adverb: "clearly" })]).filter((p) => p.message.includes("day 170")), t).toEqual([]);
     for (const t of ["He runs fast.", "She sings well.", "The bag is careful."]) expect(at(60, t).filter((p) => p.message.includes("day 170")), t).toEqual([]);
   });
 });
