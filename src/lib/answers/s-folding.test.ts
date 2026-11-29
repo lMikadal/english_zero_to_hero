@@ -174,3 +174,10 @@ describe("'s before won / flown / brought / bought / spent / had (never an adjec
     expect(matchesAny("Leo is won a prize", ["Leo's won a prize"])).toBe(false);
   });
 });
+
+describe("a name's + been is has been (a possessive cannot be followed by been)", () => {
+  it("Nan's been to Chiang Mai = Nan has been to Chiang Mai, but Nan is been is wrong", () => {
+    expect(matchesAny("Nan has been to Chiang Mai", ["Nan's been to Chiang Mai"])).toBe(true);
+    expect(matchesAny("Nan is been to Chiang Mai", ["Nan's been to Chiang Mai"])).toBe(false);
+  });
+});

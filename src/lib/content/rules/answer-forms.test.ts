@@ -162,6 +162,7 @@ describe("answer-forms: Name + participle converges (no ping-pong, never prints 
   it("a name before a perfect-only participle is folded by grading: Leo has won / Nan has flown need no 's accept, Ann has visited still does", () => {
     expect(check(translate(["Leo has won a prize"]))).toEqual([]);
     expect(check(translate(["Nan has flown to Chiang Mai"]))).toEqual([]);
+    expect(check(translate(["Nan has been to Chiang Mai"]))).toEqual([]);
     expect(check(translate(["Ann has visited Mali"]))).toHaveLength(1);
   });
   it("no message of any firing in a table contains '<name or pronoun> is <participle>'", () => {
