@@ -153,7 +153,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าครอบครัวจะเดินทางอย่างไร"
           },
-          "audioText": "Next December the family is going to visit Mali in Chiang Mai. This time they are going to travel by plane. Rose is going to pack the suitcase tonight. Dan is going to show the passport. The flight is going to leave soon.",
+          "audioText": "Next December the family is going to visit Mali in Chiang Mai. This time they are going to travel by plane. Rose is going to pack the suitcase tonight. Dan is going to show the tickets. Next year Dan is going to travel to England and he is going to need his passport. The flight is going to leave soon.",
           "question": {
             "en": "How is the family going to travel?",
             "th": "ครอบครัวจะเดินทางอย่างไร"
@@ -244,7 +244,7 @@
             "Leo is going to visit Mali.",
             "We are going to travel by plane.",
             "Rose is going to pack the suitcase tonight.",
-            "Dan is going to show his passport.",
+            "Next year Dan is going to need his passport.",
             "The flight is going to leave soon.",
             "I am going to call you later.",
             "It is going to rain."
@@ -277,7 +277,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Next December the family is going to visit Mali again. This time they are going to travel by plane. Rose is going to pack the suitcase tonight. Leo is going to take his bag and his passport. Dan is going to call the airport later. Mali is going to make soup.",
+          "text": "Next December the family is going to visit Mali again. This time they are going to travel by plane. Rose is going to pack the suitcase tonight. Leo is going to take his bag and his phone. Dan is going to take his passport to England next year. Dan is going to call the airport later. Mali is going to make soup.",
           "questions": [
             {
               "question": {

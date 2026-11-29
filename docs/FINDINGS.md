@@ -314,3 +314,13 @@ Rules added: `arrange-question`, `sound-words`, `phoneme-tags`, `cast-consistenc
 - Pace: 42 words (8 + 10 + 8 + 6 + 10), bank 798; at about 42 a week it reaches about 930 at day 150 (target about 1,000).
 - Oxford level doubts: would (A1), curry, sauce, fried, vegetarian, starter, reservation, chilli; departure, arrival, terminal, boarding, security, delay, trolley, visa, announcement, journey; seat, belt, crew, cabin, blanket, pillow, headphones, land; forget, miss, lose, diary, trouble, cancel; chef, manager, engineer, mechanic, scientist, lawyer, reporter, dancer, cleaner, designer (likeliest outside A1: trolley, reservation, vegetarian, terminal, headphones, cabin, crew, mechanic, designer, scientist).
 
+## Week 19 review fixes (PR #83)
+
+- **Plan for the report:** put the plan of a week in the first lines of the report (coordinator's process note).
+- Domestic flight: a Thai resident needs no passport or visa for Bangkok to Chiang Mai. Nan now forgets her PHONE (the boarding pass is on it); the visa moves to Dan's England plan (d128; he wants to travel to England, d102); the passport stays exposed there (d128 speaking, d099 listening, shadowing and reading with Dan's England trip). New warning `domestic-flight`; its old hits were d099-listen-02 and d119-listen-01 (family trip with a passport), fixed with tickets (d099, d119 listening, shadowing and reading; the d119 answer is "Your ticket") and Dan's England passport (d099).
+- Other must-fixes: d130 Q2 is Monday (the Sunday entry says "Tomorrow"), d133 hospital jobs (a cleaner, a chef and a manager; scientist, engineer and lawyer are recycled in a d133 shadowing line), `want` accepted for อยากได้ in d127-write-03 and d132-write-03 (every อยาก translation of the week already had it).
+- Should-fixes: "seat belt" on the plane (d129, d132, `v-belt`), Dan forgets his headphones (d133), "On Friday", no "They did not cancel it.", the engineer example is "My uncle is an engineer.", the d127 pron example is "bed", two vocab examples with a real time.
+- `would-like-form` now flags would like + -ing before any word that is not a noun of the bank (swimming every day), not before a noun ("cooking lessons").
+- Skipped on purpose: a rule that a question naming a weekday matches the entry that states the fact (needs scene parsing); added to the scene-aware follow-up of week 18.
+- CAST.md: facts of weeks 1-18 added with their source days; "Nan plays the piano" has sources (d76 "Nan played the piano", d85 "Nan can play the piano"); not found and left out: "Nan alone in Chiang Mai" (the lessons say she went by train and stayed at a small hotel, d72, d80).
+

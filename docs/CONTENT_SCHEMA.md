@@ -515,4 +515,4 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 - ประตู `would-like` (วัน 127): would, wouldn't และ I'd / you'd / he'd / she'd / we'd / they'd (ตัวแยกคำขยาย pronoun + 'd เป็น would; ชื่อ + 'd ไม่ขยาย ให้เขียน Leo would เต็ม) ประตู `have-to-past-future` เป็นของจริงตั้งแต่วัน 130 (error ไม่ใช่ warning)
 - `modal-base` ครอบคลุม would ("would goes", "would to go"); `would-like-form` (error): would likes / would liked, would to like, would like + กริยาเปล่า (would like go) หรือ -ing ท้ายประโยค (would like swimming), I'd like go; "Do you would like" จับโดย `modal-do-support`
 - `have-to-form`: ยอมรับ "What will Nan have to do?" (ชื่อหลัง will); `uncountable-plural` จับ "Leo's homeworks" (ตรวจ 's ในข้อความดิบ)
-
+- `domestic-flight` (warning): ข้อความที่มีเที่ยวบิน/เครื่องบิน/สนามบิน และสถานที่ไทย (Bangkok, Chiang Mai, Phuket) แต่พูดถึงพาสปอร์ตที่ต้องใช้/ลืม/ทำหาย/แสดง หรือวีซ่า จะถูกเตือน (เที่ยวบินในประเทศใช้บัตรประชาชน) ไม่เตือนเมื่อมี England / abroad / in Thailand ในข้อความเดียวกัน; `would-like-form` จับ would like + -ing ก่อนคำที่ไม่ใช่คำนามของ bank
