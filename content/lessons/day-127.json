@@ -49,7 +49,7 @@
           },
           "phoneme": "d",
           "ipa": "/d/",
-          "tipTh": "'d ใน I'd like ออกเสียงสั้น ๆ เป็น /d/ ต่อกับ I เป็น /aɪd/ และ would ในประโยคเต็มเบา เป็น /wʊd/ ตัว l ไม่มี เสียง /d/ ท้ายคำแบบเดียวกันอยู่ในคำเหล่านี้",
+          "tipTh": "'d ใน I'd like ออกเสียงสั้น ๆ เป็น /d/ ต่อกับ I เป็น /aɪd/ ส่วน would อ่านว่า /wʊd/ มี l ในตัวสะกดแต่ไม่ออกเสียง เสียง /d/ ท้ายคำแบบเดียวกันอยู่ในคำเหล่านี้",
           "examples": [
             "would",
             "food",
@@ -278,7 +278,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "On Saturday the family is at a restaurant. Dan has a reservation at seven o'clock. The waiter says: \"Would you like a starter?\" Rose says: \"Yes, please. I would like a soup.\" Dan would like fried rice and a cup of coffee. Nan doesn't eat meat. She would like the vegetarian curry.",
+          "text": "On Saturday the family is at a restaurant. Dan has a reservation at seven o'clock. The waiter says: \"Would you like a starter?\" Rose says: \"Yes, please. I would like a soup.\" Dan would like fried rice and a cup of coffee. Nan doesn't eat meat. She would like the vegetarian curry. She doesn't like chilli.",
           "questions": [
             {
               "question": {
@@ -349,7 +349,7 @@
           "instruction": {
             "th": "เติมคำ (อยากได้; เสนอ)"
           },
-          "text": "I ___ like some tea. ___ you like some tea?",
+          "text": "I ___ like tea, please. ___ you like a starter?",
           "answer": [
             "would",
             "Would"
