@@ -1,0 +1,408 @@
+{
+  "day": 99,
+  "phase": 2,
+  "week": 15,
+  "type": "lesson",
+  "cefr": "A1",
+  "title": {
+    "en": "Plans: I am going to ...",
+    "th": "แผนของฉัน: I am going to ..."
+  },
+  "objectives": [
+    {
+      "en": "Say a plan with am / is / are + going to + a base verb",
+      "th": "บอกแผนด้วย am / is / are + going to + กริยาเดิมได้"
+    },
+    {
+      "en": "Use tomorrow, tonight, next week and soon with plans",
+      "th": "ใช้ tomorrow, tonight, next week และ soon กับแผนได้"
+    },
+    {
+      "en": "Say the weak word to /tə/ in going to",
+      "th": "ออกเสียงคำเล็ก to เป็น /tə/ ใน going to ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-tonight",
+    "v-soon",
+    "v-later",
+    "v-plane",
+    "v-passport",
+    "v-flight",
+    "v-pack",
+    "v-suitcase"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The weak word to in going to",
+        "th": "คำเล็ก to ใน going to"
+      },
+      "exercises": [
+        {
+          "id": "d099-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/tə/",
+          "tipTh": "ใน going to ... คำ to ไม่เน้น ออกเสียงเบาและสั้นเป็น /tə/ (ทะ) เน้นที่ going และกริยา: I am GOing to SWIM ไม่ใช่ 'ไอ แอม โก-อิ้ง ทู สวิม' เต็มเสียงทุกคำ การพูดเร็วจะได้ยินเป็น 'gonna' แต่ในการเขียนใช้ going to เสมอ เสียงเบา /ə/ แบบเดียวกันอยู่ในคำเหล่านี้ ก่อนเสียงสระ to ออกเป็น /tu/ สั้น ๆ (going to eat)",
+          "examples": [
+            "teacher",
+            "doctor",
+            "computer",
+            "newspaper"
+          ]
+        },
+        {
+          "id": "d099-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม to ออกเสียงเบา (/tə/) เน้นที่ going และ swim"
+          },
+          "text": "I am going to swim.",
+          "ipa": "/aɪ æm ˈɡoʊɪŋ tə swɪm/",
+          "phonemes": [
+            "schwa"
+          ]
+        },
+        {
+          "id": "d099-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม to ออกเสียงเบา (/tə/)"
+          },
+          "text": "She is going to visit Mali.",
+          "ipa": "/ʃi ɪz ˈɡoʊɪŋ tə ˈvɪzɪt ˈmɑːli/",
+          "phonemes": [
+            "schwa"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: next December",
+        "th": "ฟัง: ธันวาคมหน้า"
+      },
+      "exercises": [
+        {
+          "id": "d099-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "แผนในอนาคต: am / is / are + going to",
+          "bodyTh": "ใช้บอกแผนหรือสิ่งที่ตั้งใจจะทำ (tomorrow) และสิ่งที่กำลังจะเกิดเพราะเห็นหลักฐาน: ประธาน + am / is / are + going to + กริยาเดิม (I am going to swim.)\nระวัง: going to + สถานที่ (I am going to the market) คือ be + go แปลว่ากำลังไป ถ้ามีคำบอกเวลาอนาคตก็เป็นแผนได้ (I am going to the market tomorrow) ส่วน going to + กริยา เป็นแผนเสมอ\nผิดบ่อย: I going to swim ✗ → I am going to swim ✓",
+          "examples": [
+            {
+              "en": "Tomorrow I am going to swim.",
+              "th": "พรุ่งนี้ฉันจะว่ายน้ำ"
+            },
+            {
+              "en": "Leo is going to visit Mali next month.",
+              "th": "เดือนหน้าลีโอจะไปเยี่ยมมาลี"
+            },
+            {
+              "en": "We are going to travel by plane.",
+              "th": "เราจะเดินทางด้วยเครื่องบิน"
+            },
+            {
+              "en": "It is going to rain.",
+              "th": "ฝนกำลังจะตก"
+            }
+          ],
+          "structures": [
+            "going-to"
+          ],
+          "table": [
+            [
+              "ประธาน",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "I",
+              "am going to",
+              "I am going to pack"
+            ],
+            [
+              "he / she / it / ชื่อคน",
+              "is going to",
+              "Leo is going to pack"
+            ],
+            [
+              "you / we / they",
+              "are going to",
+              "We are going to travel"
+            ],
+            [
+              "ฟ้าฝน อากาศ",
+              "is going to",
+              "It is going to rain"
+            ]
+          ]
+        },
+        {
+          "id": "d099-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าครอบครัวจะเดินทางอย่างไร"
+          },
+          "audioText": "Next December the family is going to visit Mali in Chiang Mai. This time they are going to travel by plane. Rose is going to pack the suitcase tonight. Dan is going to show the passport. The flight is going to leave soon.",
+          "question": {
+            "en": "How is the family going to travel?",
+            "th": "ครอบครัวจะเดินทางอย่างไร"
+          },
+          "choices": [
+            "By plane",
+            "By train",
+            "By bus"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d099-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-tonight"
+            },
+            {
+              "vocabId": "v-soon"
+            },
+            {
+              "vocabId": "v-later"
+            },
+            {
+              "vocabId": "v-plane"
+            },
+            {
+              "vocabId": "v-passport"
+            },
+            {
+              "vocabId": "v-flight"
+            },
+            {
+              "vocabId": "v-pack"
+            },
+            {
+              "vocabId": "v-suitcase"
+            }
+          ]
+        },
+        {
+          "id": "d099-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครจะจัดกระเป๋า"
+          },
+          "audioText": "It is Friday. Rose is going to pack the suitcase tonight. Leo is going to take his bag. Dan is going to call the airport later. The flight is going to leave at nine o'clock.",
+          "question": {
+            "en": "Who is going to pack the suitcase?",
+            "th": "ใครจะจัดกระเป๋าเดินทาง"
+          },
+          "choices": [
+            "Rose",
+            "Dan",
+            "Leo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d099-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The flight is going to leave soon. I am going to pack later."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my plans",
+        "th": "พูด: แผนของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d099-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I am going to swim tomorrow.",
+            "Leo is going to visit Mali.",
+            "We are going to travel by plane.",
+            "Rose is going to pack the suitcase tonight.",
+            "Dan is going to show his passport.",
+            "The flight is going to leave soon.",
+            "I am going to call you later.",
+            "It is going to rain."
+          ]
+        },
+        {
+          "id": "d099-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "พูดแผนของพรุ่งนี้ ขึ้นต้นว่า I am going to ... ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Say: Tomorrow I am going to ...",
+          "sampleAnswer": "I am going to swim tomorrow.",
+          "keywords": [
+            "going"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a plan for December",
+        "th": "อ่าน: แผนเดือนธันวาคม"
+      },
+      "exercises": [
+        {
+          "id": "d099-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Next December the family is going to visit Mali again. This time they are going to travel by plane. Rose is going to pack the suitcase tonight. Leo is going to take his bag and his passport. Dan is going to call the airport later. Mali is going to make soup.",
+          "questions": [
+            {
+              "question": {
+                "en": "When is Rose going to pack the suitcase?",
+                "th": "โรสจะจัดกระเป๋าเมื่อไร"
+              },
+              "choices": [
+                "Tonight",
+                "Soon",
+                "Later"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who is going to call the airport?",
+                "th": "ใครจะโทรหาสนามบิน"
+              },
+              "choices": [
+                "Leo",
+                "Dan",
+                "Mali"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who is going to make soup?",
+                "th": "ใครจะทำซุป"
+              },
+              "choices": [
+                "Mali",
+                "Rose",
+                "Dan"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: plans",
+        "th": "เขียน: แผน"
+      },
+      "exercises": [
+        {
+          "id": "d099-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "is",
+            "My",
+            "mother",
+            "going",
+            "to",
+            "pack",
+            "tonight"
+          ],
+          "answer": "My mother is going to pack tonight",
+          "statementOnly": true
+        },
+        {
+          "id": "d099-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ใช้ be ให้ถูก)"
+          },
+          "text": "I ___ going to pack. She ___ going to swim.",
+          "answer": [
+            "am",
+            "is"
+          ]
+        },
+        {
+          "id": "d099-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พรุ่งนี้ฉันจะว่ายน้ำ",
+          "accept": [
+            "I am going to swim tomorrow",
+            "Tomorrow I am going to swim",
+            "I'm going to swim tomorrow",
+            "Tomorrow I'm going to swim"
+          ]
+        },
+        {
+          "id": "d099-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เดือนหน้าลีโอจะไปเยี่ยมมาลี",
+          "accept": [
+            "Leo is going to visit Mali next month",
+            "Next month Leo is going to visit Mali",
+            "Leo's going to visit Mali next month",
+            "Next month Leo's going to visit Mali"
+          ]
+        },
+        {
+          "id": "d099-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คืนนี้โรสจะจัดกระเป๋าเดินทาง",
+          "accept": [
+            "Rose is going to pack the suitcase tonight",
+            "Tonight Rose is going to pack the suitcase",
+            "Rose is going to pack her suitcase tonight",
+            "Tonight Rose is going to pack her suitcase",
+            "Rose's going to pack her suitcase tonight",
+            "Tonight Rose's going to pack her suitcase",
+            "Rose's going to pack the suitcase tonight",
+            "Tonight Rose's going to pack the suitcase"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,10 @@ export function checkWeakFormIpa(ctx: RuleContext): Problem[] {
     for (const section of sections) {
       for (const ex of section.exercises) {
         if (ex.type !== "repeat_after_me" || !ex.ipa) continue;
+        // /tə/ before a vowel is /tu/ ("going to eat"): a vowel-initial word right after tə
+        const words = ex.ipa.replace(/[\/]/g, "").split(/\s+/).filter(Boolean);
+        const before = words.findIndex((w, i) => w === "tə" && /^[ˈˌ]?[aeiouæɑɒɔəɜɪʊʌɛɐɚɝ]/.test(words[i + 1] ?? ""));
+        if (before >= 0) problems.push({ rule: WEAK_FORM_IPA_RULE, file, id: ex.id, message: `the IPA ${ex.ipa} has "tə" before the vowel-initial "${words[before + 1]}": to is /tu/ before a vowel (going to eat = /tu iːt/). Write /tu/.` });
         for (const [word, forms] of Object.entries(WEAK_FORMS)) {
           // the weak cue must follow the named word ("can ไม่เน้น", "was ออกเสียงเบา"): "เบา ๆ" elsewhere means "lightly"
           const named = new RegExp(String.raw`(^|[^A-Za-z'])${word}(?![A-Za-z'])\s*(?:ออกเสียง)?\s*(?:เบา|ไม่เน้น|อ่อน|weak)`, "i").test(ex.instruction.th.replace(/can't|can’t/gi, ""));

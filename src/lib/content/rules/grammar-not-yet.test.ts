@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -439,5 +439,40 @@ describe("comparatives (week 14): -er and than on day 92, more + adjective and b
   it("an extra accepted answer may use them, the model answer may not", () => {
     const tr = { id: exId(80, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["The bag is big", "The bag is bigger than the cup"] } as Exercise;
     expect(check(on(80, tr), bank)).toEqual([]);
+  });
+});
+
+describe("going to + verb (days 99-100) and want / need / like to + verb (day 101)", () => {
+  const bank = [...BANK, verb("go"), verb("play"), verb("swim"), verb("visit"), verb("work"), verb("want"), verb("need"), verb("like"), vocabItem({ id: "v-market", word: "market" }), vocabItem({ id: "v-rain", word: "rain" })];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  it("registers the days and the structures", () => {
+    expect([GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY]).toEqual([99, 100, 101]);
+    expect(GRAMMAR_STRUCTURES["going-to"]).toMatchObject({ day: 99 });
+    expect(GRAMMAR_STRUCTURES["going-to-question"]).toMatchObject({ day: 100 });
+    expect(GRAMMAR_STRUCTURES["infinitive-want"]).toMatchObject({ day: 101 });
+  });
+  it("going to + a base verb is gated at day 99", () => {
+    for (const t of ["I am going to swim.", "She is going to visit Mali.", "We are going to play football.", "It is going to rain.", "They are going to go home."]) {
+      expect(at(98, t), t).toHaveLength(1);
+      expect(at(98, t)[0].message).toContain("day 99");
+      expect(at(99, t), t).toEqual([]);
+    }
+  });
+  it("going to + a PLACE is the present continuous of go and stays free (also 'going to work')", () => {
+    for (const t of ["I am going to the market.", "She is going to school.", "We are going to Chiang Mai.", "He is going to work.", "I am going home."]) expect(at(70, t), t).toEqual([]);
+  });
+  it("questions and negatives with going to are gated at day 100", () => {
+    for (const t of ["Are you going to swim?", "Is she going to visit Mali?", "I am not going to swim.", "He isn't going to play.", "We aren't going to go.", "What are you going to do?"]) {
+      expect(at(99, t).some((p) => p.message.includes("day 100")), t).toBe(true);
+      expect(at(100, t), t).toEqual([]);
+    }
+  });
+  it("want / need / like (and wants, needed ...) + to + a verb is gated at day 101; want / like + a noun is free", () => {
+    for (const t of ["I hope to swim.", "We hate to play.", "She loves to swim.", "I want to swim.", "She needs to swim.", "We like to play.", "He wanted to visit Mali.", "They don't want to go."]) {
+      expect(at(100, t), t).toHaveLength(1);
+      expect(at(100, t)[0].message).toContain("day 101");
+      expect(at(101, t), t).toEqual([]);
+    }
+    expect(at(60, "I want rice. We like the market. I need a bag. I want to the market.")).toEqual([]);
   });
 });

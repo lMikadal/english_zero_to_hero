@@ -1,0 +1,221 @@
+{
+  "day": 105,
+  "phase": 2,
+  "week": 15,
+  "type": "challenge",
+  "cefr": "A1",
+  "title": {
+    "en": "Week 15 challenge: my plans and my dream job",
+    "th": "ภารกิจสัปดาห์ที่ 15: แผนของฉันและงานในฝัน"
+  },
+  "objectives": [
+    {
+      "en": "Understand a talk about plans and a short message",
+      "th": "เข้าใจบทสนทนาเรื่องแผนและข้อความสั้น ๆ ได้"
+    },
+    {
+      "en": "Ask and answer with Are you going to ...? and What do you want to be?",
+      "th": "ถามและตอบด้วย Are you going to ...? และ What do you want to be? ได้"
+    },
+    {
+      "en": "Write about your plans and what you want to be",
+      "th": "เขียนเกี่ยวกับแผนและสิ่งที่อยากเป็นได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d105-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม to ออกเสียงเบา"
+          },
+          "text": "Are you going to hike on Sunday?",
+          "ipa": "/ər ju ˈɡoʊɪŋ tə haɪk ɑːn ˈsʌndeɪ/"
+        },
+        {
+          "id": "d105-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม want to ต่อกัน และ to ออกเสียงเบา"
+          },
+          "text": "What do you want to be?",
+          "ipa": "/wʌt də ju wɑːnt tə bi/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen to plans",
+        "th": "ฟังแผน"
+      },
+      "exercises": [
+        {
+          "id": "d105-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครจะแบกเต็นท์"
+          },
+          "audioText": "Rose: Are you going to hike on Sunday, Leo? Leo: Maybe. I need to ask Dan. Rose: Are you going to carry the tent? Leo: No, I am not. Dan is going to carry the tent and I am going to carry the backpack.",
+          "question": {
+            "en": "Who is going to carry the tent?",
+            "th": "ใครจะแบกเต็นท์"
+          },
+          "choices": [
+            "Dan",
+            "Leo",
+            "Rose"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d105-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลูกพี่ลูกน้องของลีโออยากเป็นอะไร"
+          },
+          "audioText": "Nan: What does your cousin want to be, Leo? Leo: He wants to be a nurse. He is going to visit the hospital next week. Nan: Is he going to meet Dan? Leo: Yes, he is.",
+          "question": {
+            "en": "What does Leo's cousin want to be?",
+            "th": "ลูกพี่ลูกน้องของลีโออยากเป็นอะไร"
+          },
+          "choices": [
+            "A nurse",
+            "A pilot",
+            "A dentist"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d105-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Are you going to hike on Sunday? Maybe. I want to ask Dan."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Shadow and speak",
+        "th": "พูดตามและพูดเอง"
+      },
+      "exercises": [
+        {
+          "id": "d105-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Are you going to hike on Sunday?",
+            "Maybe. I need to ask Dan.",
+            "Dan is going to carry the tent.",
+            "I am going to carry the backpack.",
+            "What do you want to be?",
+            "I want to be a pilot.",
+            "He is going to visit the hospital.",
+            "Yes, he is."
+          ]
+        },
+        {
+          "id": "d105-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกแผนสัปดาห์หน้าและสิ่งที่อยากเป็น ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "What are you going to do next week? What do you want to be?",
+          "sampleAnswer": "Next week I am going to swim. I want to be a pilot.",
+          "keywords": [
+            "going",
+            "want"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read a message",
+        "th": "อ่านข้อความ"
+      },
+      "exercises": [
+        {
+          "id": "d105-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Dan wrote a message to Rose: \"Hello Rose! Next month I am going to hike near the lake with Leo. We are going to carry a tent and a backpack. I want to pack the luggage next week. Are you going to cook? Dan\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who wrote the message?",
+                "th": "ใครเขียนข้อความ"
+              },
+              "choices": [
+                "Rose",
+                "Dan",
+                "Leo"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What is Dan going to do next month?",
+                "th": "เดือนหน้าแดนจะทำอะไร"
+              },
+              "choices": [
+                "Hike near the lake",
+                "Visit Mali",
+                "Travel abroad"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When does Dan want to pack the luggage?",
+                "th": "แดนอยากจัดสัมภาระเมื่อไร"
+              },
+              "choices": [
+                "Next week",
+                "Next month",
+                "Tomorrow"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write about your plans",
+        "th": "เขียนเกี่ยวกับแผน"
+      },
+      "exercises": [
+        {
+          "id": "d105-write-01",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5–6 ประโยคเกี่ยวกับแผนของคุณ สัปดาห์หน้าจะทำอะไร อยากเป็นอะไร และพรุ่งนี้ต้องทำอะไร ใช้ going to และ want to ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write 5–6 sentences. What are you going to do next week? What do you want to be? What do you need to do tomorrow?",
+          "minWords": 25
+        }
+      ]
+    }
+  ]
+}

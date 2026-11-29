@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkCastFixedFacts, FIXED_FACTS, FIXED_HOMES } from "./cast-fixed-facts";
+import { checkCastFixedFacts, FIXED_DREAMS, FIXED_FACTS, FIXED_HOMES } from "./cast-fixed-facts";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const say = (text: string): Exercise => ({ id: exId(78, "speak"), type: "repeat_after_me", instruction, text });
@@ -37,5 +37,25 @@ describe("cast-fixed-facts: homes (Nan lives in a house, not an apartment)", () 
   });
   it("is quiet for the cousin's apartment, for houses and for other people", () => {
     for (const t of ["Leo's cousin has an apartment in Bangkok.", "Nan lives in a small house.", "Nan visited the apartment.", "Dan has an apartment.", "Tom lives in an apartment."]) expect(run(t), t).toEqual([]);
+  });
+});
+
+describe("cast-fixed-facts: dreams (Leo wants to be a pilot, his cousin a nurse) and vocab examples", () => {
+  it("lists them", () => expect(FIXED_DREAMS.map((d) => d.who)).toEqual(["Leo", "Leo's cousin"]));
+  it("warns for another job", () => {
+    for (const t of ["Leo wants to be a nurse.", "Leo's cousin wants to be a singer.", "Leo wants to be a doctor."]) {
+      const out = run(t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "cast-fixed-facts", severity: "warning" });
+    }
+  });
+  it("is quiet for the right jobs and other people", () => {
+    for (const t of ["Leo wants to be a pilot.", "Leo's cousin wants to be a nurse.", "Nan wants to be a singer.", "Leo wants to be a pilot and Leo's cousin wants to be a nurse."]) expect(run(t), t).toEqual([]);
+  });
+  it("reads the examples of a vocab entry too", () => {
+    const item = { ...vocabItem({ id: "v-singer", word: "singer", examples: ["Leo's cousin wants to be a singer."] }) };
+    const out = checkCastFixedFacts(buildContext(data([lessonFile(103, ["v-singer"], [say("Hello.")])], [vocabFile([item])])));
+    expect(out).toHaveLength(1);
+    expect(out[0].id).toBe("v-singer");
   });
 });

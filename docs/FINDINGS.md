@@ -216,3 +216,30 @@ Rules added: `arrange-question`, `sound-words`, `phoneme-tags`, `cast-consistenc
 - Outline split decided by the orchestrator: week 15 = going to statements (99), going to questions and negatives (100), want / need / like to + verb (101); week 16 = superlative (106), will (107), will vs going to contrasted on the review day; week 18 = there is / there are (120), some / any (121), much / many (122). The `superlative` gate placeholder is now day 106 (code, test, CONTENT_SCHEMA).
 - d095-listen-01 says "warm" in Bangkok in December (30 degrees is not cool); the key (Chiang Mai is cooler) is unchanged.
 
+## Week 15 (days 99-105): going to and want to, design decisions
+
+- Gates (tests first, red shown): `going-to` day 99, `going-to-question` day 100, `infinitive-want` day 101, all sentence-level (the keys "going to + verb", "going to (question or negative)", "want to + verb").
+- Rule for "going to" + PLACE: only "going to" followed by a base verb of the bank (any verb entry, plus be / have / do and the weather verbs rain / snow) is the new structure; "I am going to the market" is the present continuous of go (legal since day 64) and is left alone. Words that are both a verb and a noun: only `work` is a real ambiguity ("going to work" = to the workplace), so `work` is excluded (a false negative on purpose: "I am going to work hard" would not be caught); `walk`, `play`, `drink`, `watch`, `visit`, `stay`, `rest`, `call` cannot be a place after "to", so they are treated as verbs. False positives on days 1-98: none (no old text, accept, vocab example, checkpoint or Thai string contains "going to" or "want / need / like to" at all).
+- Old content: the lessons since week 6 did avoid "want / need / like to + verb"; there are no allowlists, exemptions or lints for "to + verb" anywhere in the rules (checked by search), so nothing had to be removed or re-dated.
+- Rule `infinitive-form` (error): after "going to" and after want / need / like / hope / hate / love (all forms) + "to", the next word must not be a past, -s, -ing or a second "to"; "going to + verb" needs a be in the five words before it ("I going to swim" is an error; "Leo's going to" and a fill_blank blank are not); accepts included.
+- hope / hate / love + to + verb were added to the want-to gate (they appear in the day-101 words); "would like to" stays for week 19.
+- Cast and plan facts: next December the family is going to visit Mali again, this time by plane (last time by train); Dan wants to travel abroad (England) next year, Rose wants a souvenir there; Leo wants to be a pilot, his cousin a nurse; Nan is going to hike near the lake with a tent; the dentist and the police are near the bank. The cousin's apartment is not used this week.
+- Practice: every structure has fill-in, translation and arrange items (going to: d99-write-01/02/03/04/05, d100-write-01..05; want to: d101-write-01..05), the questions use am / is / are in short answers.
+- Oxford level doubts: tonight, soon, later, plane, passport, flight, pack, suitcase, maybe, invite, decide, concert, festival, picnic, outside, carry, move, remember, answer, return, explain, hate, hope, tour, guide, souvenir, tent, backpack, abroad, gate, luggage, hike, passenger, job, boss, worker, nurse, farmer, pilot, singer, artist, dentist, police (likeliest A2: passenger, luggage, hike, souvenir, abroad, tour, festival, picnic, concert, flight, suitcase, boss, worker).
+- Pace: 43 words (8 + 7 + 8 + 10 + 10), bank 624 after day 103; at about 43 a week, days 106-150 add about 270, so about 890 at day 150 (target about 1,000; 55 a week would be needed).
+
+- The rule is named `infinitive-form`, not `to-infinitive`: the colour scan of `src/` reads `to-<word>` as a Tailwind gradient class (`to-red-500`), so any identifier or string starting with `to-` fails `src/lib/theme/color-scan.test.ts`.
+
+## Week 15 review fixes (PR #75)
+
+- New rules: `want-bare-verb` (error), the missing-be check of `infinitive-form` extended ("I not going to", noun subjects), the `tə` before a vowel check of `weak-form-ipa` (error, all repeat_after_me items), and a `FIXED_DREAMS` table in `cast-fixed-facts` (Leo a pilot, his cousin a nurse; the model fits: "<who> wants to be a <job>"). Old-week hits: none; every hit was week 15's own (v-singer, d101-pron-03, d104-pron-01); the only extra find was a false positive of my own ("Leo's not going to ..." is "Leo is not": the contracted be is now recognised after "'s not").
+- `cast-fixed-facts` already read the examples of every taught vocab word (they all are taught by a lesson); the v-singer slip was a new fact (a job), now in the table, plus a test that proves the examples are read.
+- Weak "to" before a vowel is /tu/ (going to eat), checked from now on in every repeat item.
+- Accepts: the week has no "Name is not" answer without its "Name's not" form (scanned over days 99-105: none missing after the fixes).
+- Follow-up with the other cast-table ideas (trips, map): who wants to be what is now a table, trips and the map are still open.
+
+## Week 15 round 2 (PR #75)
+
+- `want-bare-verb` is stricter: the exclusion is now the closed list `BARE_NOUN_VERBS` (help, rest, work, sleep, rain, snow, love, paint, fun: verbs used as bare uncountable nouns after want / need / like), and the blanket "any verb that is also a noun entry" exclusion is gone, so "I want swim / play / visit / travel / cook / watch / study / drink" are errors; nouns that are not verbs (water, music, rice) never were an issue. A sentence with a blank (fill_blank "I want ___ swim") is not read. Old-week hits: none (the one hit was week 15's own blank, now skipped).
+- `weak-form-ipa`: the vowel class for the "tə before a vowel" check includes the r-coloured vowels ɚ and ɝ.
+
