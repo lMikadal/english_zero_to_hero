@@ -9321,18 +9321,6 @@
     "collocations": ["a phone app"]
   },
   {
-    "id": "v-clever",
-    "word": "clever",
-    "pos": "adjective",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈklevər/", "uk": "/ˈklevə/" },
-    "th": "ฉลาด, หัวไว",
-    "topics": ["feelings"],
-    "examples": [{ "en": "Nan is clever.", "th": "แนนฉลาด" }, { "en": "Leo is the cleverest boy in the class.", "th": "ลีโอเป็นเด็กชายที่ฉลาดที่สุดในห้อง" }],
-    "collocations": ["a clever boy"],
-    "forms": { "comparative": "cleverer", "superlative": "cleverest" }
-  },
-  {
     "id": "v-popular",
     "word": "popular",
     "pos": "adjective",
@@ -9365,5 +9353,17 @@
     "topics": ["work_study"],
     "examples": [{ "en": "We have a test tomorrow.", "th": "พรุ่งนี้เรามีสอบ" }, { "en": "The test is easy.", "th": "ข้อสอบง่าย" }],
     "collocations": ["a maths test"]
+  },
+  {
+    "id": "v-clever",
+    "word": "clever",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈklevər/", "uk": "/ˈklevə/" },
+    "th": "ฉลาด, หัวไว",
+    "topics": ["feelings"],
+    "examples": [{ "en": "Ann is clever.", "th": "แอนฉลาด" }, { "en": "Ann is the cleverest girl in the class.", "th": "แอนเป็นเด็กหญิงที่ฉลาดที่สุดในห้อง" }],
+    "collocations": ["a clever boy"],
+    "forms": { "comparative": "cleverer", "superlative": "cleverest" }
   }
 ]

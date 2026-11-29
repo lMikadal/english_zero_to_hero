@@ -132,13 +132,13 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าใครฉลาดที่สุดในห้อง"
           },
-          "audioText": "Nan is the cleverest in the class and Leo is the politest. The river is the widest and the lake is the deepest. The thinnest book is the most important. The market is popular. It is the best in the world. Leo promises he will help. The forecast says it will probably rain. Rose believes the forecast and Dan agrees. Dan offers to cook. In the future Leo will be a pilot.",
+          "audioText": "Ann is the cleverest in the class and Leo is the politest. The river is the widest and the lake is the deepest. The thinnest book is the most important. The market is popular. It is the best in the world. Leo promises he will help. The forecast says it will probably rain. Rose believes the forecast and Dan agrees. Dan offers to cook. In the future Leo will be a pilot.",
           "question": {
             "en": "Who is the cleverest in the class?",
             "th": "ใครฉลาดที่สุดในห้อง"
           },
           "choices": [
-            "Nan",
+            "Ann",
             "Leo",
             "Rose"
           ],
@@ -242,7 +242,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo is going to buy a keyboard online tonight. Rose says: \"I will help you.\" Dan says: \"I will pay.\" Nan says that Leo is the cleverest boy in the class. The forecast says it will rain tomorrow.",
+          "text": "Leo is going to buy a keyboard online tonight. Rose says: \"I will help you.\" Dan says: \"I will pay.\" Ann says that Leo is the politest boy in the class. The forecast says it will rain tomorrow.",
           "questions": [
             {
               "question": {

@@ -204,7 +204,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าอะไรลึกที่สุด"
           },
-          "audioText": "Leo's class has a trip. Nan is the cleverest and Leo is the politest. The market is the most popular in the town. The river is the widest and the lake is the deepest. Today is the most important day.",
+          "audioText": "Leo's class has a trip. Ann is the cleverest and Leo is the politest. The market is the most popular in the town. The river is the widest and the lake is the deepest. Today is the most important day.",
           "question": {
             "en": "What is the deepest?",
             "th": "อะไรลึกที่สุด"
@@ -243,7 +243,7 @@
             "Ray is the oldest in the family.",
             "Leo is the youngest in the family.",
             "Leo's bike is the fastest.",
-            "Nan is the cleverest and Leo is the politest.",
+            "Ann is the cleverest and Leo is the politest.",
             "The market is the most popular in the town.",
             "The river is the widest and the lake is the deepest.",
             "This is the best cafe in the world.",
@@ -277,7 +277,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo's family is big. Ray is the oldest and Leo is the youngest. Dan is the strongest of the three: Rose, Dan and Leo. Leo's bike is the fastest. Nan is the cleverest in the class and Leo is the politest. The market is the most popular in the town. The lake is the deepest and the river is the widest. The most important day is Saturday. The thinnest book is on the table.",
+          "text": "Leo's family is big. Ray is the oldest and Leo is the youngest. Dan is the strongest of the three: Rose, Dan and Leo. Leo's bike is the fastest. Ann is the cleverest in the class and Leo is the politest. The market is the most popular in the town. The lake is the deepest and the river is the widest. The most important day is Saturday. The thinnest book is on the table.",
           "questions": [
             {
               "question": {
