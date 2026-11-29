@@ -7,8 +7,8 @@
     "ipa": { "us": "/ˈevər/", "uk": "/ˈevə/" },
     "th": "เคย (ใช้ในคำถาม)",
     "topics": ["time_dates"],
-    "examples": [{ "en": "Have you ever been to Japan?", "th": "คุณเคยไปญี่ปุ่นไหม" }, { "en": "Have you ever eaten spicy food?", "th": "คุณเคยกินอาหารเผ็ดไหม" }],
-    "collocations": ["have you ever"]
+    "examples": [{ "en": "It is the best trip I have ever had.", "th": "นี่คือทริปที่ดีที่สุดที่ฉันเคยมี" }, { "en": "This is the biggest palace I have ever visited.", "th": "นี่คือพระราชวังที่ใหญ่ที่สุดที่ฉันเคยไปเที่ยว" }],
+    "collocations": ["the best I have ever"]
   },
   {
     "id": "v-experience",
@@ -18,7 +18,7 @@
     "ipa": { "us": "/ɪkˈspɪriəns/", "uk": "/ɪkˈspɪəriəns/" },
     "th": "ประสบการณ์",
     "topics": ["communication"],
-    "examples": [{ "en": "Climbing a mountain is a great experience.", "th": "การปีนเขาเป็นประสบการณ์ที่ยอดเยี่ยม" }, { "en": "It was a new experience for Leo.", "th": "มันเป็นประสบการณ์ใหม่สำหรับลีโอ" }],
+    "examples": [{ "en": "Climbing a mountain is a great experience.", "th": "การปีนเขาเป็นประสบการณ์ที่ยอดเยี่ยม" }, { "en": "It was a new experience.", "th": "มันเป็นประสบการณ์ใหม่" }],
     "collocations": ["a great experience"],
     "forms": { "plural": "experiences" }
   },
@@ -40,7 +40,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈfɔːrən/", "uk": "/ˈfɒrən/" },
-    "th": "ต่างประเทศ",
+    "th": "ต่างชาติ, ของต่างประเทศ",
     "topics": ["travel_transport"],
     "examples": [{ "en": "Dan wants to visit a foreign country.", "th": "แดนอยากไปเที่ยวต่างประเทศ" }, { "en": "Leo learns a foreign language.", "th": "ลีโอเรียนภาษาต่างประเทศ" }],
     "collocations": ["a foreign country"],
@@ -54,8 +54,8 @@
     "ipa": { "us": "/ˈkʌltʃər/", "uk": "/ˈkʌltʃə/" },
     "th": "วัฒนธรรม",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "Every country has its own culture.", "th": "ทุกประเทศมีวัฒนธรรมของตัวเอง" }, { "en": "Rose likes Thai culture.", "th": "โรสชอบวัฒนธรรมไทย" }],
-    "collocations": ["Thai culture"],
+    "examples": [{ "en": "Chiang Mai has a rich culture.", "th": "เชียงใหม่มีวัฒนธรรมที่ร่ำรวย" }, { "en": "Rose likes the culture of Chiang Mai.", "th": "โรสชอบวัฒนธรรมของเชียงใหม่" }],
+    "collocations": ["local culture"],
     "forms": { "plural": "cultures" }
   },
   {
@@ -66,7 +66,7 @@
     "ipa": { "us": "/ˈloʊkl/", "uk": "/ˈləʊkl/" },
     "th": "ท้องถิ่น",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "We ate local food.", "th": "เรากินอาหารท้องถิ่น" }, { "en": "Mali knows a local guide.", "th": "มาลีรู้จักไกด์ท้องถิ่น" }],
+    "examples": [{ "en": "We ate local food.", "th": "เรากินอาหารท้องถิ่น" }, { "en": "Mali has a local guide.", "th": "มาลีมีไกด์ท้องถิ่น" }],
     "collocations": ["local food"],
     "forms": { "gradable": "no" }
   },

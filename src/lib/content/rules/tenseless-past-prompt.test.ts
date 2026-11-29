@@ -29,6 +29,13 @@ describe("tenseless-past-prompt (warning): a past model answer needs a past mark
     expect(run(tr("เราสนุกกับหนัง", ["We enjoy the film"]))).toEqual([]);
     expect(run(tr("ฉันกำลังรอ", ["I am waiting"]))).toEqual([]);
   });
+  it("is quiet for a present perfect model answer (have / has + participle): the Thai เคย / แล้ว / ไม่เคย carries that tense, not a past marker", () => {
+    expect(run(tr("ฉันเคยไปเที่ยวเชียงใหม่", ["I have visited Chiang Mai"]))).toEqual([]);
+    expect(run(tr("นี่คือทริปที่ดีที่สุดที่ฉันเคยไปเที่ยว", ["It is the best trip I have ever visited"]))).toEqual([]);
+    expect(run(tr("มาลีไม่เคยปีนภูเขา", ["Mali has never climbed a mountain"]))).toEqual([]);
+    expect(run(tr("ฉันต้องไปเที่ยว", ["I have to visit"]))).toEqual([]);
+    expect(run(tr("เราสนุกกับหนังเรื่องนี้", ["We enjoyed the film"]))).toHaveLength(1);
+  });
   it("lists its markers in one place", () => {
     expect(PAST_MARKERS).toContain("เมื่อวาน");
     expect(PAST_MARKERS).toContain("ที่แล้ว");
