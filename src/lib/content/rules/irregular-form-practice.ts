@@ -11,8 +11,13 @@ export const IRREGULAR_FORM_PRACTICE_RULE = "irregular-form-practice";
 export const MIN_USES = 3;
 
 export function checkIrregularFormPractice(ctx: RuleContext): Problem[] {
+  return checkFormPractice(ctx, IRREGULAR_PAST_DAYS, IRREGULAR_FORM_PRACTICE_RULE, "the irregular past");
+}
+
+/** Shared by irregular-form-practice and participle-practice: every form of `table` whose day has a lesson needs MIN_USES uses in its week and one production item. */
+export function checkFormPractice(ctx: RuleContext, table: Readonly<Record<string, number>>, rule: string, label: string): Problem[] {
   const problems: Problem[] = [];
-  for (const [form, day] of Object.entries(IRREGULAR_PAST_DAYS)) {
+  for (const [form, day] of Object.entries(table)) {
     const home = ctx.lessons.find((l) => l.lesson.day === day);
     if (!home) continue;
     const week = ctx.lessons.filter((l) => l.lesson.week === home.lesson.week);
@@ -32,8 +37,8 @@ export function checkIrregularFormPractice(ctx: RuleContext): Problem[] {
     }
     if (uses >= MIN_USES && produced >= 1) continue;
     problems.push({
-      rule: IRREGULAR_FORM_PRACTICE_RULE, file: home.file, id: `d${String(day).padStart(3, "0")}`, severity: "warning",
-      message: `the irregular past "${form}" (taught on day ${day}) is used ${uses} time(s) and produced in ${produced} production item(s) in week ${home.lesson.week}: it needs at least ${MIN_USES} uses and one production item (a fill_blank answer, a translation or arrange model answer, or a dictation). Add it to an existing item.`,
+      rule, file: home.file, id: `d${String(day).padStart(3, "0")}`, severity: "warning",
+      message: `${label} "${form}" (taught on day ${day}) is used ${uses} time(s) and produced in ${produced} production item(s) in week ${home.lesson.week}: it needs at least ${MIN_USES} uses and one production item (a fill_blank answer, a translation or arrange model answer, or a dictation). Add it to an existing item.`,
     });
   }
   return problems;
