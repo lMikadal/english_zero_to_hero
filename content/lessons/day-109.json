@@ -96,12 +96,12 @@
           "id": "d109-listen-01",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังแล้วตอบว่าสัตว์อะไรใหญ่ที่สุด"
+            "th": "ฟังแล้วตอบว่าสัตว์อะไรใหญ่ที่สุดในป่า"
           },
           "audioText": "The cow is on the farm. The horse is faster than the cow. The elephant is not on the farm. The elephant is the biggest animal in the forest. The mouse is the smallest animal on the farm.",
           "question": {
-            "en": "What is the biggest animal?",
-            "th": "สัตว์อะไรใหญ่ที่สุด"
+            "en": "What is the biggest animal in the forest?",
+            "th": "สัตว์อะไรใหญ่ที่สุดในป่า"
           },
           "choices": [
             "The elephant",
