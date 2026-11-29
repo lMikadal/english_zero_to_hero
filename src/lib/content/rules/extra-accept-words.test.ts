@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
 import { checkExtraAcceptWords } from "./extra-accept-words";
+import { EXTRA_ACCEPT_ALLOWED } from "./allowlists";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const items = [vocabItem({ id: "v-hello", word: "hello" }), vocabItem({ id: "v-cat", word: "cat" })];
@@ -23,5 +24,14 @@ describe("extra-accept-words (warning): an untaught WORD in an extra accepted an
   it("covers the extra accepts of arrange_words and dictation too", () => {
     const aw = { id: exId(1, "write"), type: "arrange_words", instruction, words: ["Hello", "cat"], answer: "Hello cat", accept: ["Hello zebra"] } as Exercise;
     expect(run(aw)).toHaveLength(1);
+  });
+  it("the allowlist is per exercise and word (with a reason): the same word elsewhere still warns", () => {
+    const key = `${exId(1, "write")}:zebra`;
+    EXTRA_ACCEPT_ALLOWED[key] = "test only";
+    try {
+      expect(run(tr(["Hello cat", "Hello zebra"]))).toEqual([]);
+      const other = { ...tr(["Hello cat", "Hello zebra"]), id: exId(1, "write", 2) } as Exercise;
+      expect(run(other)).toHaveLength(1);
+    } finally { delete EXTRA_ACCEPT_ALLOWED[key]; }
   });
 });
