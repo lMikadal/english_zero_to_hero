@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useExerciseAudio } from "@/components/audio/AudioControls";
 import { CHIP } from "@/components/ui/button-styles";
 import { checkSentence, MAX_MODEL_SENTENCES, MAX_SENTENCE_CHARS, MIN_SENTENCE_WORDS } from "@/lib/answers/sentence-check";
@@ -51,8 +51,18 @@ export function UseInSentence({ exercise, vocab, onAnswer, onContinue, result }:
   const field = useRef<HTMLTextAreaElement>(null);
   const bottom = useRef<HTMLDivElement>(null);
   const ratingRow = useRef<HTMLDivElement>(null);
-  // the model sentences push the rating buttons down, on a small phone under the action bar: show them
-  useEffect(() => { if (checked) keepInView(ratingRow.current); }, [checked]);
+  const models = useRef<HTMLDivElement>(null);
+  const modelsTitle = useId();
+  const ratingHint = useId();
+  // The check button is gone once it is pressed. Without this, focus falls to <body> and a screen reader says nothing about
+  // what appeared: focus goes to the model sentences (named by their title, described by the line that asks for the rating);
+  // the next stop is the first rating button. preventScroll: the scrolling is done just below.
+  // The model sentences also push the rating buttons down, on a small phone under the action bar: show them.
+  useEffect(() => {
+    if (!checked) return;
+    models.current?.focus({ preventScroll: true });
+    keepInView(ratingRow.current);
+  }, [checked]);
   useEffect(() => {
     const vv = window.visualViewport;
     const onResize = () => keepAboveKeyboard(bottom.current, field.current);
@@ -118,15 +128,16 @@ export function UseInSentence({ exercise, vocab, onAnswer, onContinue, result }:
       />
       {checked ? (
         <>
-          <Card pad="px-4 py-3">
-            <p className="text-[13px] text-muted">ตัวอย่างประโยค</p>
+          {/* outline-none: focus is put here by script only (tabIndex -1), the card must look the same as before */}
+          <Card ref={models} pad="px-4 py-3" role="group" tabIndex={-1} aria-labelledby={modelsTitle} aria-describedby={ratingHint} className="outline-none">
+            <p id={modelsTitle} className="text-[13px] text-muted">ตัวอย่างประโยค</p>
             <ul aria-label="ตัวอย่างประโยค" className="mt-1 flex flex-col gap-2.5">
               {samples.map((s) => (
                 <li key={s.en}><p lang="en" className="break-words text-[17px] leading-snug text-fg">{s.en}</p><p className="text-sm leading-relaxed text-muted">{s.th}</p></li>
               ))}
             </ul>
           </Card>
-          <p className="text-[13px] text-muted">เทียบกับตัวอย่าง แล้วประเมินประโยคของตัวเอง</p>
+          <p id={ratingHint} className="text-[13px] text-muted">เทียบกับตัวอย่าง แล้วประเมินประโยคของตัวเอง</p>
           <SelfRating ref={ratingRow} chosen={rating} locked={locked} onRate={rate} labels={WRITING_LABELS} />
         </>
       ) : (
