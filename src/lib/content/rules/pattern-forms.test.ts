@@ -39,6 +39,13 @@ describe("pattern-forms: past continuous, used to, verb patterns, a few / a litt
     expect(rules("We stopped to swim.")).toContain("gerund-infinitive-form:warning");
     for (const t of ["I enjoy swimming.", "She finished cooking.", "I want to swim.", "He decided to go home.", "I like swimming.", "I like to swim.", "I want water.", "Stop swimming."]) expect(fired(t, "gerund-infinitive-form"), t).toBe(false);
   });
+  it("gerund-infinitive-form: suggest + pronoun + to is an error; keep to the left is not a verb pattern (PR #91 review)", () => {
+    const more = [...bank, vb("suggest", "ing"), vb("keep", "ing")];
+    const r = (t: string) => checkPatternForms(buildContext(data([lessonFile(183, [], [say(t)])], [vocabFile(more)]))).map((p) => `${p.rule}:${p.severity ?? "error"}`);
+    for (const t of ["He suggested me to go home.", "I suggest you to walk.", "Dan suggests him to go early.", "She suggested us to wait."]) expect(r(t), t).toContain("gerund-infinitive-form:error");
+    for (const t of ["Keep to the left.", "Keep to your right.", "I suggest going home.", "Dan suggested it to Leo.", "Keep walking."]) expect(r(t), t).toEqual([]);
+    expect(r("Keep to walk."), "keep + to + verb").toContain("gerund-infinitive-form:error");
+  });
   it("few-little-form: a few + uncountable, a little + plural, a bare few / little before a noun is a warning", () => {
     for (const t of ["I have a few money.", "I have a few water.", "I have a little friends.", "I have a little cats."]) expect(rules(t), t).toContain("few-little-form:error");
     for (const t of ["I have few friends.", "I have little money."]) expect(rules(t), t).toContain("few-little-form:warning");
