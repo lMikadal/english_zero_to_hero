@@ -109,6 +109,18 @@ export async function playStep(page: Page, ex: Ex) {
       await page.getByRole("button", { name: "พูดได้" }).click();
       await page.getByRole("button", { name: "ถัดไป" }).click();
       return;
+    case "roleplay": {
+      // a scripted conversation: answer every turn aloud, then save the goals as they are (never skipped for the lack of a voice)
+      const turns = ex.turns as unknown[] | undefined;
+      if (!turns) return void (await page.getByRole("button", { name: "ข้าม", exact: true }).click());
+      for (let i = 0; i < turns.length; i++) {
+        await page.getByRole("button", { name: "พูดแล้ว", exact: true }).click();
+        await page.getByRole("group", { name: `คำตอบของคุณ ตาที่ ${i + 1}`, exact: true }).waitFor();
+      }
+      await page.getByRole("button", { name: "บันทึกผล", exact: true }).click();
+      await page.getByRole("button", { name: "ถัดไป" }).click();
+      return;
+    }
     case "read_passage": {
       const questions = ex.questions as { choices: string[]; answer: number }[];
       for (const [i, q] of questions.entries()) await radio(page.getByRole("radiogroup", { name: `คำถามที่ ${i + 1}` }), q.choices[q.answer]).click();
