@@ -1,0 +1,372 @@
+{
+  "day": 199,
+  "phase": 3,
+  "week": 29,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Weather: thunder, lightning and a rainbow",
+    "th": "สภาพอากาศ: ฟ้าร้อง ฟ้าแลบ และรุ้งกินน้ำ"
+  },
+  "objectives": [
+    {
+      "en": "Talk about the weather and what you will do: If there is lightning, I will go inside",
+      "th": "พูดเรื่องสภาพอากาศและสิ่งที่จะทำ: If there is lightning, I will go inside"
+    },
+    {
+      "en": "Use the words lightning, humid, blow, shine, rise, rainbow, sunset and shade",
+      "th": "ใช้คำว่า lightning, humid, blow, shine, rise, rainbow, sunset และ shade ได้"
+    },
+    {
+      "en": "Say the short sound in wind and humid",
+      "th": "ออกเสียงสระสั้นใน wind และ humid ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-lightning",
+    "v-humid",
+    "v-blow",
+    "v-shine",
+    "v-rise",
+    "v-rainbow",
+    "v-sunset",
+    "v-shade"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The short sound in wind and humid",
+        "th": "เสียงสระสั้นใน wind และ humid"
+      },
+      "exercises": [
+        {
+          "id": "d199-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ih",
+          "ipa": "/ɪ/",
+          "tipTh": "wind, humid, will และ if มีเสียง /ɪ/ สั้น ปากผ่อนคลาย ไม่ลากเสียง ส่วนคำว่า heat และ freeze เป็นเสียงยาว ต้องยิ้มกว้างและลากเสียง",
+          "examples": [
+            "wind",
+            "humid",
+            "will",
+            "if"
+          ]
+        },
+        {
+          "id": "d199-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม if, wind, it และ will มีเสียง /ɪ/ สั้น"
+          },
+          "text": "If the wind blows, it will be cool.",
+          "ipa": "/ɪf ðə wɪnd bloʊz ɪt wɪl bi kuːl/",
+          "phonemes": [
+            "ih"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the weather today",
+        "th": "ฟัง: สภาพอากาศวันนี้"
+      },
+      "exercises": [
+        {
+          "id": "d199-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังพยากรณ์อากาศแล้วตอบว่าคืนนี้อาจมีอะไร"
+          },
+          "audioText": "Forecast: Good morning. Today it is hot and humid. The sun will shine in the morning. In the afternoon the temperature will rise to thirty-five degrees. If the wind blows from the sea, the evening will be cool. Tonight a storm is possible, with thunder and lightning.",
+          "question": {
+            "en": "What is possible tonight?",
+            "th": "คืนนี้อาจมีอะไร"
+          },
+          "choices": [
+            "A storm",
+            "Snow",
+            "Fog"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d199-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-lightning"
+            },
+            {
+              "vocabId": "v-humid"
+            },
+            {
+              "vocabId": "v-blow"
+            },
+            {
+              "vocabId": "v-shine"
+            },
+            {
+              "vocabId": "v-rise"
+            },
+            {
+              "vocabId": "v-rainbow"
+            },
+            {
+              "vocabId": "v-sunset"
+            },
+            {
+              "vocabId": "v-shade"
+            }
+          ]
+        },
+        {
+          "id": "d199-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเราเห็นรุ้งกินน้ำเมื่อไร"
+          },
+          "audioText": "Leo: Look, Rose! A rainbow! Rose: Yes. When the sun shines after the rain, we sometimes see a rainbow. Leo: It is beautiful. Can we watch the sunset, too? Rose: If the sky is clear, we will watch the sunset from the garden.",
+          "question": {
+            "en": "When do we sometimes see a rainbow?",
+            "th": "เราเห็นรุ้งกินน้ำเมื่อไร"
+          },
+          "choices": [
+            "When the sun shines after the rain",
+            "When it snows",
+            "At night"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d199-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเรย์จะไปไหนถ้ามีฟ้าแลบ"
+          },
+          "audioText": "Ray: It is very hot today. I will sit in the shade under the big tree. If there is lightning, I will go inside: it is dangerous under a tree. Mali: The wind is blowing now. It will rain soon.",
+          "question": {
+            "en": "Where will Ray go if there is lightning?",
+            "th": "เรย์จะไปไหนถ้ามีฟ้าแลบ"
+          },
+          "choices": [
+            "Inside",
+            "Under the tree",
+            "To the beach"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d199-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The sun is shining and the wind is blowing."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: the weather",
+        "th": "พูด: สภาพอากาศ"
+      },
+      "exercises": [
+        {
+          "id": "d199-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "It is hot and humid today.",
+            "The sun will shine in the morning.",
+            "The temperature will rise.",
+            "The wind blows from the sea.",
+            "There is thunder and lightning.",
+            "Look, a rainbow!",
+            "We will watch the sunset.",
+            "I will sit in the shade.",
+            "If there is lightning, go inside.",
+            "When the sun shines after the rain, we see a rainbow."
+          ]
+        },
+        {
+          "id": "d199-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสภาพอากาศวันนี้ พูดว่า Today it is ..."
+          },
+          "prompt": "Is it hot and humid today?",
+          "sampleAnswer": "Yes, today it is hot and humid.",
+          "keywords": [
+            "today"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a hot day in Bangkok",
+        "th": "อ่าน: วันที่อากาศร้อนในกรุงเทพฯ"
+      },
+      "exercises": [
+        {
+          "id": "d199-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "It is a hot, humid day in Bangkok. The sun is shining and the temperature is rising. Ray is sitting in the shade under a tree, and Leo is playing football. In the afternoon the wind starts to blow and the sky is dark. Rose says: \"If there is thunder and lightning, come inside.\" It rains for an hour. After the rain, the sun shines again and Leo sees a rainbow. In the evening the family watches the sunset from the garden.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where is Ray sitting?",
+                "th": "เรย์นั่งอยู่ที่ไหน"
+              },
+              "choices": [
+                "In the shade",
+                "In the sun",
+                "In the car"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo see after the rain?",
+                "th": "ลีโอเห็นอะไรหลังฝนตก"
+              },
+              "choices": [
+                "A rainbow",
+                "Lightning",
+                "Snow"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does the family watch in the evening?",
+                "th": "ตอนเย็นครอบครัวดูอะไร"
+              },
+              "choices": [
+                "The sunset",
+                "A film",
+                "A match"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: the weather",
+        "th": "เขียน: สภาพอากาศ"
+      },
+      "exercises": [
+        {
+          "id": "d199-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "If",
+            "the",
+            "wind",
+            "blows",
+            "it",
+            "will",
+            "be",
+            "cool"
+          ],
+          "answer": "If the wind blows it will be cool",
+          "statementOnly": true,
+          "accept": [
+            "It will be cool if the wind blows"
+          ]
+        },
+        {
+          "id": "d199-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาปัจจุบัน (ส่องแสง; พัด)"
+          },
+          "text": "The sun ___ in the morning. The wind ___ from the sea.",
+          "answer": [
+            "shines",
+            "blows"
+          ]
+        },
+        {
+          "id": "d199-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "วันนี้อากาศร้อนและชื้น",
+          "accept": [
+            "It is hot and humid today",
+            "Today it is hot and humid",
+            "The weather is hot and humid today",
+            "Today the weather is hot and humid",
+            "Today is hot and humid"
+          ]
+        },
+        {
+          "id": "d199-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้ามีฟ้าแลบ ฉันจะเข้าไปข้างใน",
+          "accept": [
+            "If there is lightning, I will go inside",
+            "If there is lightning, I am going to go inside",
+            "I will go inside if there is lightning",
+            "I am going to go inside if there is lightning"
+          ]
+        },
+        {
+          "id": "d199-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เราจะดูพระอาทิตย์ตกถ้าท้องฟ้าแจ่มใส",
+          "accept": [
+            "We will watch the sunset if the sky is clear",
+            "We will see the sunset if the sky is clear",
+            "We are going to watch the sunset if the sky is clear",
+            "We are going to see the sunset if the sky is clear",
+            "If the sky is clear, we will watch the sunset",
+            "If the sky is clear, we will see the sunset",
+            "If the sky is clear, we are going to watch the sunset",
+            "If the sky is clear, we are going to see the sunset"
+          ]
+        },
+        {
+          "id": "d199-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-lightning"
+        }
+      ]
+    }
+  ]
+}
