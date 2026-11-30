@@ -1,0 +1,421 @@
+{
+  "day": 190,
+  "phase": 3,
+  "week": 28,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "If you heat ice, it melts: facts",
+    "th": "ถ้าทำให้น้ำแข็งร้อน มันก็ละลาย: ข้อเท็จจริง"
+  },
+  "objectives": [
+    {
+      "en": "Say facts, habits and rules with if + present, present: If you heat ice, it melts",
+      "th": "พูดข้อเท็จจริง นิสัย และกฎด้วย if + ปัจจุบัน, ปัจจุบัน: If you heat ice, it melts"
+    },
+    {
+      "en": "Put the if part first (with a comma) or second (no comma): Ice melts if you heat it",
+      "th": "วางส่วน if ไว้หน้า (มีจุลภาค) หรือไว้หลัง (ไม่มีจุลภาค) ได้: Ice melts if you heat it"
+    },
+    {
+      "en": "Stress the important words in a sentence with if: heat, ice, melts",
+      "th": "เน้นเสียงคำสำคัญในประโยค if ได้: heat, ice, melts"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-if",
+    "v-heat",
+    "v-melt",
+    "v-boil",
+    "v-freeze",
+    "v-mix",
+    "v-fact",
+    "v-true"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sentence stress with if",
+        "th": "การเน้นเสียงในประโยค if"
+      },
+      "exercises": [
+        {
+          "id": "d190-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "ในประโยคเงื่อนไข เน้นคำที่มีความหมาย (กริยาและนาม) เช่น heat, ice, melts ส่วน if, you, it พูดเบาและเร็ว แล้วหยุดสั้น ๆ ตรงจุลภาค คนไทยมักเน้นทุกคำเท่ากัน ทำให้ฟังแข็ง",
+          "examples": [
+            "If you heat ice, it melts.",
+            "If you heat water, it boils."
+          ]
+        },
+        {
+          "id": "d190-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้น heat, ice และ melts แล้วหยุดสั้น ๆ ตรงจุลภาค"
+          },
+          "text": "If you heat ice, it melts.",
+          "ipa": "/ɪf ju hiːt aɪs ɪt melts/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: is it a fact?",
+        "th": "ฟัง: เป็นข้อเท็จจริงไหม"
+      },
+      "exercises": [
+        {
+          "id": "d190-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "if + ปัจจุบัน, ปัจจุบัน: สิ่งที่เป็นจริงเสมอ",
+          "bodyTh": "ใช้พูดข้อเท็จจริง นิสัย และกฎ: If + ประธาน + กริยาปัจจุบัน, ประธาน + กริยาปัจจุบัน If you heat ice, it melts. สลับลำดับได้ ไม่ต้องมีจุลภาค: Ice melts if you heat it. ภาษาไทยมักพูดว่า ถ้า ... ก็ ...\nผิดบ่อย: If you heat ice, it melt ✗ → If you heat ice, it melts ✓ และ If you will heat ice, it melts ✗ → If you heat ice, it melts ✓",
+          "examples": [
+            {
+              "en": "If you heat ice, it melts.",
+              "th": "ถ้าเราทำให้น้ำแข็งร้อน มันก็ละลาย"
+            },
+            {
+              "en": "Ice melts if you heat it.",
+              "th": "น้ำแข็งละลายถ้าเราทำให้มันร้อน"
+            },
+            {
+              "en": "If it rains, the road is wet.",
+              "th": "ถ้าฝนตก ถนนก็เปียก"
+            },
+            {
+              "en": "If I drink coffee at night, I can't sleep.",
+              "th": "ถ้าฉันดื่มกาแฟตอนกลางคืน ฉันก็นอนไม่หลับ"
+            }
+          ],
+          "structures": [
+            "zero-conditional"
+          ],
+          "table": [
+            [
+              "ส่วน",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "เงื่อนไข",
+              "if + ปัจจุบัน",
+              "If you heat ice,"
+            ],
+            [
+              "ผล",
+              "ปัจจุบัน",
+              "it melts"
+            ],
+            [
+              "สลับลำดับ",
+              "ผล + if + ปัจจุบัน",
+              "Ice melts if you heat it"
+            ]
+          ]
+        },
+        {
+          "id": "d190-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเกิดอะไรขึ้นถ้าเราทำให้น้ำแข็งร้อน"
+          },
+          "audioText": "Teacher: Today we learn some facts. If you heat ice, it melts. If you heat water, it boils. Water freezes if it is very cold. Is it true, Leo? Leo: Yes, it is true. It is a fact.",
+          "question": {
+            "en": "What happens if you heat ice?",
+            "th": "เกิดอะไรขึ้นถ้าเราทำให้น้ำแข็งร้อน"
+          },
+          "choices": [
+            "It melts.",
+            "It freezes.",
+            "It breaks."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d190-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-if"
+            },
+            {
+              "vocabId": "v-heat"
+            },
+            {
+              "vocabId": "v-melt"
+            },
+            {
+              "vocabId": "v-boil"
+            },
+            {
+              "vocabId": "v-freeze"
+            },
+            {
+              "vocabId": "v-mix"
+            },
+            {
+              "vocabId": "v-fact"
+            },
+            {
+              "vocabId": "v-true"
+            }
+          ]
+        },
+        {
+          "id": "d190-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าผสมสีน้ำเงินกับสีเหลืองแล้วได้สีอะไร"
+          },
+          "audioText": "Ann: I like colours. If you mix blue and yellow, you make green. If you mix red and white, you make pink. Leo: Is that a fact? Ann: Yes, it is true. Mix the colours and look!",
+          "question": {
+            "en": "What colour do you make if you mix blue and yellow?",
+            "th": "ถ้าผสมสีน้ำเงินกับสีเหลืองจะได้สีอะไร"
+          },
+          "choices": [
+            "Green",
+            "Pink",
+            "Orange"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d190-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If you heat ice, it melts. It is a fact."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: facts and habits",
+        "th": "พูด: ข้อเท็จจริงและนิสัย"
+      },
+      "exercises": [
+        {
+          "id": "d190-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "If you heat ice, it melts.",
+            "Ice melts if you heat it.",
+            "If you heat water, it boils.",
+            "Water freezes if it is very cold.",
+            "If you mix blue and yellow, you make green.",
+            "Is it true?",
+            "Yes, it is a fact.",
+            "If it rains, the road is wet.",
+            "If I drink coffee at night, I can't sleep."
+          ]
+        },
+        {
+          "id": "d190-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณทำอะไรถ้าคุณเหนื่อย พูดว่า If I am tired, I ..."
+          },
+          "prompt": "What do you do if you are tired?",
+          "sampleAnswer": "If I am tired, I go to bed early.",
+          "keywords": [
+            "if"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's science class",
+        "th": "อ่าน: ชั่วโมงวิทยาศาสตร์ของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d190-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo likes science. Today his teacher shows the class some facts. If you heat ice, it melts. If you heat water, it boils. Water freezes if it is very cold. Then Ann mixes two colours: if you mix blue and yellow, you make green. Leo asks: \"Is it true?\" He tries it, and it is true. Leo writes the facts in his notebook.",
+          "questions": [
+            {
+              "question": {
+                "en": "What happens if you heat water?",
+                "th": "เกิดอะไรขึ้นถ้าเราทำให้น้ำร้อน"
+              },
+              "choices": [
+                "It boils.",
+                "It freezes.",
+                "It breaks."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What colour do you make if you mix blue and yellow?",
+                "th": "ถ้าผสมสีน้ำเงินกับสีเหลืองจะได้สีอะไร"
+              },
+              "choices": [
+                "Green",
+                "Pink",
+                "Red"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where does Leo write the facts?",
+                "th": "ลีโอเขียนข้อเท็จจริงไว้ที่ไหน"
+              },
+              "choices": [
+                "In his notebook",
+                "On the wall",
+                "In a letter"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: if + present, present",
+        "th": "เขียน: if + ปัจจุบัน, ปัจจุบัน"
+      },
+      "exercises": [
+        {
+          "id": "d190-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "If",
+            "you",
+            "heat",
+            "ice",
+            "it",
+            "melts"
+          ],
+          "answer": "If you heat ice it melts",
+          "statementOnly": true,
+          "accept": [
+            "Ice melts if you heat it"
+          ]
+        },
+        {
+          "id": "d190-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาปัจจุบัน (ละลาย; เดือด)"
+          },
+          "text": "If you heat ice, it ___. Water ___ if you heat it.",
+          "answer": [
+            "melts",
+            "boils"
+          ]
+        },
+        {
+          "id": "d190-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าเราทำให้น้ำแข็งร้อน มันก็ละลาย",
+          "accept": [
+            "If you heat ice, it melts",
+            "If you heat the ice, it melts",
+            "If we heat ice, it melts",
+            "If we heat the ice, it melts",
+            "Ice melts if you heat it",
+            "Ice melts if we heat it",
+            "The ice melts if you heat it",
+            "The ice melts if we heat it",
+            "When you heat ice, it melts",
+            "When you heat the ice, it melts",
+            "When we heat ice, it melts",
+            "When we heat the ice, it melts",
+            "Ice melts when you heat it",
+            "Ice melts when we heat it",
+            "The ice melts when you heat it",
+            "The ice melts when we heat it"
+          ]
+        },
+        {
+          "id": "d190-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าฝนตก ถนนก็เปียก",
+          "accept": [
+            "If it rains, the road is wet",
+            "If it rains, the street is wet",
+            "The road is wet if it rains",
+            "The street is wet if it rains",
+            "When it rains, the road is wet",
+            "When it rains, the street is wet",
+            "The road is wet when it rains",
+            "The street is wet when it rains",
+            "If it rains, the roads are wet",
+            "If it rains, the streets are wet",
+            "The roads are wet if it rains",
+            "The streets are wet if it rains"
+          ]
+        },
+        {
+          "id": "d190-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าฉันดื่มกาแฟตอนกลางคืน ฉันก็นอนไม่หลับ",
+          "accept": [
+            "If I drink coffee at night, I can't sleep",
+            "If I drink coffee at night, I do not sleep",
+            "When I drink coffee at night, I can't sleep",
+            "When I drink coffee at night, I do not sleep",
+            "I can't sleep if I drink coffee at night",
+            "I can't sleep when I drink coffee at night",
+            "I do not sleep if I drink coffee at night",
+            "I do not sleep when I drink coffee at night",
+            "At night I can't sleep if I drink coffee",
+            "At night I can't sleep when I drink coffee",
+            "At night I do not sleep if I drink coffee",
+            "At night I do not sleep when I drink coffee"
+          ]
+        },
+        {
+          "id": "d190-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-freeze"
+        }
+      ]
+    }
+  ]
+}
