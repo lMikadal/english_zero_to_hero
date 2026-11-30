@@ -5,6 +5,7 @@
 //                          is a frequency and passes), "be used to" (not taught). "What do you use to clean it?" (use + to of purpose) is not the habit.
 //   gerund-infinitive-form the pattern table is the bank: forms.pattern "ing" (enjoy, finish, stop, mind ...), "to" (want, hope, decide ...), "both" (like, love, hate).
 //                          "enjoy to swim", "finished to eat", "want swimming", "decided going"; "stop to + verb" is a WARNING (a different meaning, not taught).
+//                          "suggest me / you / him ... to go" is an error (suggest going); "keep to the left" (to + a noun phrase) passes.
 //   few-little-form        "a few money" / "a few water", "a little friends"; WARNING: a bare "few friends" / "little money" (the negative meaning is not taught).
 //   because-so-form        "Because I was tired, so I slept" (Thai เพราะ ... จึง ...: one connector only), "because of it rained" (because of + a NOUN).
 import type { Problem } from "../loader";
@@ -17,6 +18,8 @@ export const USED_TO_FORM_RULE = "used-to-form";
 export const GERUND_INFINITIVE_FORM_RULE = "gerund-infinitive-form";
 export const FEW_LITTLE_FORM_RULE = "few-little-form";
 export const BECAUSE_SO_FORM_RULE = "because-so-form";
+const PERSON_OBJECTS = new Set(["me", "you", "him", "her", "us", "them"]);
+const NOUN_PHRASE_STARTS = new Set(["the", "a", "an", "my", "your", "his", "her", "our", "their", "this", "that", "these", "those"]);
 
 export function checkPatternForms(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
@@ -55,7 +58,10 @@ export function checkPatternForms(ctx: RuleContext): Problem[] {
             if (/\bused\s+to\b[^.?!]*\b(?:once|twice|\w+\s+times)\b(?!\s+(?:a|an|every|per)\b)/.test(s)) add(USED_TO_FORM_RULE, `"used to" is a habit, not a counted event: for "three times" use the past simple ("I went there three times").`);
             if (/\b(?:am|is|are|was|were|i'm|you're|we're|they're|he's|she's|it's)\s+(?:not\s+)?used\s+to\b/.test(s)) add(USED_TO_FORM_RULE, `"be used to + -ing" (I am used to cooking) is not taught; "used to + a base verb" is the past habit.`);
             t.forEach((w, i) => {
-              if (ingVerbs.has(w) && t[i + 1] === "to" && t[i + 2] !== undefined && !ingForms.has(t[i + 2])) {
+              // "suggest me to go": Thai แนะนำให้ฉันไป; English is "suggest going" ("suggested it to Leo" has no person + to + verb, so "it" is not listed)
+              if (/^suggest(?:s|ed|ing)?$/.test(w) && PERSON_OBJECTS.has(t[i + 1] ?? "") && t[i + 2] === "to") add(GERUND_INFINITIVE_FORM_RULE, `"suggest" has no person + to: say "suggest going" ("Dan suggests going early"), not "suggest ${t[i + 1]} to go".`);
+              // "keep to the left": to + a noun phrase is a preposition, not the to of a verb
+              if (ingVerbs.has(w) && t[i + 1] === "to" && t[i + 2] !== undefined && !ingForms.has(t[i + 2]) && !NOUN_PHRASE_STARTS.has(t[i + 2])) {
                 if (w.startsWith("stop")) add(GERUND_INFINITIVE_FORM_RULE, `"stop to + verb" means stop in order to (a different meaning, not taught); "stop swimming" is the habit of day 183.`, "warning");
                 else add(GERUND_INFINITIVE_FORM_RULE, `"${w}" is followed by a verb-ing, not "to" ("enjoy swimming", "finish cooking").`);
               }
