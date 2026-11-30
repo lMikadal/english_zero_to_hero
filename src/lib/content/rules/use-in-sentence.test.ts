@@ -9,9 +9,12 @@ import { data, exId, instruction, lessonFile, vocabFile, vocabItem, type WordSpe
 
 type Sample = { en: string; th: string };
 const item = (day: number, samples?: Sample[], vocabId = "v-visit", n = 1): Exercise => ({ id: exId(day, "write", n), type: "use_in_sentence", instruction, vocabId, prompt: "เล่าว่าเคยไปเยี่ยมใคร", ...(samples ? { samples } : {}) });
-const WORDS: WordSpec[] = [{ id: "v-visit", pos: "verb", forms: { past: "visited", pastParticiple: "visited" } }, { id: "v-friend" }, { id: "v-my", word: "my", pos: "determiner" }, { id: "v-we", word: "we", pos: "pronoun" }, { id: "v-old", word: "old", pos: "adjective" }];
-const ctx = (day: number, exercises: Exercise[]) => buildContext(data([lessonFile(day, WORDS.map((w) => w.id), exercises)], [vocabFile(WORDS.map(vocabItem))]));
-const run = (day: number, exercises: Exercise[]) => checkUseInSentence(ctx(day, exercises));
+const VISIT: WordSpec = { id: "v-visit", pos: "verb", forms: { past: "visited", pastParticiple: "visited" }, examples: ["We visit my friend.", "We visit my old friend."] };
+const WORDS: WordSpec[] = [VISIT, { id: "v-friend" }, { id: "v-my", word: "my", pos: "determiner" }, { id: "v-we", word: "we", pos: "pronoun" }, { id: "v-old", word: "old", pos: "adjective" }];
+const ctx = (day: number, exercises: Exercise[], words = WORDS) => buildContext(data([lessonFile(day, words.map((w) => w.id), exercises)], [vocabFile(words.map(vocabItem))]));
+const run = (day: number, exercises: Exercise[], words = WORDS) => checkUseInSentence(ctx(day, exercises, words));
+/** The bank with other examples for "visit". */
+const withExamples = (...examples: string[]): WordSpec[] => [{ ...VISIT, examples }, ...WORDS.slice(1)];
 const good: Sample = { en: "We visited my old friend.", th: "เราไปเยี่ยมเพื่อนเก่าของฉัน" };
 
 describe("use-in-sentence (the model sentences of a use_in_sentence item)", () => {
@@ -60,6 +63,44 @@ describe("use-in-sentence (the model sentences of a use_in_sentence item)", () =
     const out = run(172, [item(172, [good]), item(172, [good], "v-visit", 2)]);
     expect(out).toHaveLength(1);
     expect(out[0]).toMatchObject({ id: "d172-write-02" });
+  });
+});
+
+// Review of PR #92 (S4): without `samples` the player shows the bank entry's first two examples as the model sentences
+// (UseInSentence.tsx). They are then model sentences like any other and must pass the learner's own check.
+describe("use-in-sentence: an item without samples falls back to the bank's first two examples", () => {
+  const errors = (out: ReturnType<typeof run>) => out.filter((p) => p.severity !== "warning");
+
+  it("is an ERROR when a fallback example does not hold a form of the word (in any phase: an early lesson gets no warning but does get this)", () => {
+    for (const day of [40, 172]) {
+      const out = errors(run(day, [item(day)], withExamples("We visit my friend.", "My friend is old.")));
+      expect(out, `day ${day}`).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "use-in-sentence", id: exId(day, "write", 1) });
+      expect(out[0].message).toContain("v-visit");
+      expect(out[0].message).toContain("examples[1]");
+      expect(out[0].message).toContain("My friend is old.");
+      expect(out[0].message).toContain("samples");
+    }
+  });
+
+  it("is an ERROR when a fallback example has fewer than three words", () => {
+    const out = errors(run(40, [item(40)], withExamples("We visited.", "We visit my friend.")));
+    expect(out).toHaveLength(1);
+    expect(out[0].message).toContain("examples[0]");
+    expect(out[0].message).toContain("3 words");
+  });
+
+  it("reads only the two examples the player shows: a third one is not checked", () => {
+    expect(run(40, [item(40)], withExamples("We visit my friend.", "We visit my old friend.", "My friend is old."))).toEqual([]);
+  });
+
+  it("does not read the bank's examples when the item has its own samples", () => {
+    expect(run(172, [item(172, [good])], withExamples("My friend is old.", "A."))).toEqual([]);
+  });
+
+  it("a negative in a fallback example holds its modal (the bank's \"Leo can't cook.\" for can)", () => {
+    const words: WordSpec[] = [{ id: "v-can", pos: "modal verb", examples: ["I can swim.", "Leo can't cook."] }];
+    expect(run(40, [item(40, undefined, "v-can")], words)).toEqual([]);
   });
 });
 
