@@ -295,7 +295,7 @@ Request: `{ attempts: AttemptInput[] }` 1–50 รายการ (`PostAttempts
 | `sessionId` | uuid | สร้างครั้งเดียวต่อการเล่นบท |
 | `source` | `lesson\|drill\|retest\|checkpoint\|practice\|checkpoint_retake` | default `lesson` (ต้องตรง `AttemptSource` ใน `src/db/schema.ts`) ข้อสอบ `c…` ต้องใช้ `checkpoint` หรือ `checkpoint_retake` เท่านั้น และ `d…` ห้ามใช้สองค่านี้ (ผิด = `rejected` `invalid`) |
 | `attemptNo` | `1 \| 2` | default 1; 2 = รอบทวนท้ายบท |
-| `answer` | union ตาม `kind` | `choice{selected}`, `choices{selected[]}`, `pairs{selected[]: a\|b}`, `text{text}`, `texts{texts[]}`, `match{pairs: {vocabId: vocabId}}`, `self{rating: ok\|unsure, recordingId?}` |
+| `answer` | union ตาม `kind` | `choice{selected}`, `choices{selected[]}`, `pairs{selected[]: a\|b}`, `text{text}`, `texts{texts[]}`, `match{pairs: {vocabId: vocabId}}`, `self{rating: ok\|unsure, recordingId?, text?}` (`text` = ประโยคของ `use_in_sentence`, ไม่บังคับ: client รุ่นเก่าและคิวออฟไลน์ที่ค้างอยู่ไม่มี field นี้และยังใช้ได้) |
 | `durationMs` | int 0..3 600 000 | ไม่บังคับ client วัดด้วยนาฬิกา monotonic (`performance.now()`) แล้วครอบด้วย `clampDurationMs()` ก่อนส่งเสมอ (ปล่อยเครื่องข้ามคืนหรือปรับนาฬิกาแล้วค่าจึงไม่หลุดช่วง) |
 | `createdAt` | ISO 8601 datetime | `Z` หรือ offset ตัวเลข (`+07:00`) ปีต้องอยู่ช่วง 1900–2100 (นอกช่วง = `invalid` เฉพาะรายการนั้น; ปี 0000 เก็บใน Postgres ไม่ได้) server ตัดค่าให้อยู่ใน `[max(now − 30 วัน, start_date ของ profile ที่เที่ยงคืนท้องถิ่น), now]` (ไม่มีส่วนเผื่ออนาคต เพราะค่านี้กำหนดวันที่ปฏิทิน) |
 
@@ -430,7 +430,8 @@ Response `200` (`CompleteCheckpointResponse`): `{ result: { sessionId, afterDay,
 | `repeat_after_me`, `shadowing`, `speak_answer` | `self` | `rating === "ok"` / `null` |
 | `free_write` | `text` | จำนวนคำ `>= minWords` / `null` |
 | `spell_word` | `text` | ถูก = ตรงกับตัวสะกดที่ยอมรับของคำในคลัง (`acceptedSpellings`: `word`, ตัวสะกดอีกแบบของ entry, คู่ UK/US) หลัง normalize; `score` 1 หรือ 0; กลับมาในรอบทบทวน (attempt 2) ได้; `gradeExercise` รับตัวค้นคำเป็นอาร์กิวเมนต์ที่สาม (เครื่อง: `VocabLookup` ของหน้า, server: คลังคำ) หาคำไม่เจอ = `unsupported` |
-| `phoneme_intro`, `roleplay`, `use_in_sentence` | - | ไม่มี attempt (`unsupported`) |
+| `use_in_sentence` | `self` + `text` (ประโยคที่พิมพ์ ไม่เกิน 500 ตัวอักษร) | `rating === "ok"` / `null` (ไม่นับในคะแนนบท ไม่อยู่ในรอบทบทวน เหมือน `speak_answer`); ต้องมี `text` ที่ผ่าน `checkSentence` (มีรูปหนึ่งของคำ, อย่างน้อย 3 คำ, ไม่เกินความยาว) ซึ่งเครื่องตรวจก่อนให้ประเมิน และ server ตรวจซ้ำด้วยฟังก์ชันเดียวกันกับคำในคลัง ไม่ผ่านหรือไม่มี `text` = `kind_mismatch`; หาคำไม่เจอ = `unsupported`; ประเภทพูด (`repeat_after_me`, `shadowing`, `speak_answer`) ที่ส่ง `text` มา = `kind_mismatch` |
+| `phoneme_intro`, `roleplay` | - | ไม่มี attempt (`unsupported`) |
 
 ความยาว/ชุด key ของ `selected`/`texts`/`pairs` ที่ไม่ตรงกับ exercise (ทุกชนิดหลายรายการรวม `vocab_match`) และ index นอกช่วงของ `listen_choose` เป็น `kind_mismatch` (UI ส่งเฉพาะคำตอบที่ครบ) `correctAnswerText(ex)` คืน `string[]` หนึ่งรายการต่อข้อ (ไม่รวมด้วย `,` เพราะตัวเลือกมีจุลภาคเอง เช่น "M, A, I") และคืน `[]` เมื่อไม่มีอะไรให้เฉลย
 

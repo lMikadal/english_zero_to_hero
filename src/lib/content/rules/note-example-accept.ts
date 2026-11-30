@@ -14,7 +14,7 @@ export const NOTE_EXAMPLE_ACCEPT_RULE = "note-example-accept";
  * Hits on days that were merged before this rule existed and that the writer of PR #91 was not allowed to edit: reported as a
  * WARNING until the owner decides (the fix is one more accepted answer). Remove the id when the item is fixed; do not add new ones.
  */
-export const NOTE_EXAMPLE_ACCEPT_PENDING: readonly string[] = ["d115-write-04"];
+export const NOTE_EXAMPLE_ACCEPT_PENDING: readonly string[] = [];
 
 export function checkNoteExampleAccept(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];

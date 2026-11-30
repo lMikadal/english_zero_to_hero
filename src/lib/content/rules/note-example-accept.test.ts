@@ -36,12 +36,13 @@ describe("note-example-accept (error): a card example whose Thai is a translate 
   });
 });
 
-describe("note-example-accept: known hits on merged days are warnings until the owner decides (NOTE_EXAMPLE_ACCEPT_PENDING)", () => {
-  it("d115-write-04 is reported as a warning, any other item as an error", () => {
-    expect(NOTE_EXAMPLE_ACCEPT_PENDING).toEqual(["d115-write-04"]);
+describe("note-example-accept: no merged day is exempt any more (NOTE_EXAMPLE_ACCEPT_PENDING is empty)", () => {
+  it("d115-write-04 without the card's sentence is an error like any other item", () => {
+    expect(NOTE_EXAMPLE_ACCEPT_PENDING).toEqual([]);
     const th = "คุณไม่ต้องกวาดพื้น";
     const out = run([115, [tr(115, th, ["You don't have to sweep the floor"]), note(115, [{ en: "You don't have to sweep.", th }])]]);
     expect(out).toHaveLength(1);
-    expect(out[0]).toMatchObject({ rule: "note-example-accept", id: "d115-write-04", severity: "warning" });
+    expect(out[0]).toMatchObject({ rule: "note-example-accept", id: "d115-write-04" });
+    expect(out[0]?.severity).not.toBe("warning");
   });
 });

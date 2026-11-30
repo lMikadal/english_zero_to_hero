@@ -6,7 +6,7 @@ export function vocabIdsFor(lesson: Lesson): string[] {
   for (const section of lesson.sections) {
     for (const ex of section.exercises) {
       if (ex.type === "vocab_match") for (const p of ex.pairs) ids.add(p.vocabId);
-      else if (ex.type === "spell_word") ids.add(ex.vocabId);
+      else if (ex.type === "spell_word" || ex.type === "use_in_sentence") ids.add(ex.vocabId);
     }
   }
   return [...ids];

@@ -4,6 +4,7 @@ import type { LessonPlan } from "@/lib/progress/lesson-plan";
 // docs/ARCHITECTURE.md section 5.1.
 import { z } from "zod";
 import type { Grade } from "@/lib/answers/grade";
+import { MAX_SENTENCE_CHARS } from "@/lib/answers/sentence-check";
 import { isCheckpointDay } from "@/lib/content/checkpoint-schema";
 import { EXERCISE_ID_PATTERN } from "@/lib/content/schema";
 
@@ -40,7 +41,12 @@ export const attemptAnswerSchema = z.discriminatedUnion("kind", [
     kind: z.literal("match"),
     pairs: z.record(storable(100), storable(100)).refine((o) => Object.keys(o).length <= 20, "too many pairs"),
   }),
-  z.strictObject({ kind: z.literal("self"), rating: z.enum(["ok", "unsure"]), recordingId: z.uuid().optional() }),
+  // `text`: the sentence the learner typed and then rated (use_in_sentence), kept so it can be graded again later. Optional:
+  // the speaking types and older clients send none. It is untrusted learner text: stored as data, capped, never executed.
+  // The cap is the same NUMBER as the device's but not the same unit: the textarea's maxLength and checkSentence count UTF-16
+  // units (an emoji is 2), zod's .max counts code points (an emoji is 1). So this contract is the looser of the two: a text
+  // the device accepted is never refused here for its length; checkSentence on the server is what holds the 500-unit limit.
+  z.strictObject({ kind: z.literal("self"), rating: z.enum(["ok", "unsure"]), recordingId: z.uuid().optional(), text: storable(MAX_SENTENCE_CHARS).optional() }),
 ]);
 export type AttemptAnswer = z.infer<typeof attemptAnswerSchema>;
 

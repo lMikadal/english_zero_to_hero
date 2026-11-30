@@ -3,11 +3,15 @@
  * "พูดได้" is the accent (primary) button and "ยังไม่คล่อง" the outlined one, as in the design; the chosen one gets a ring.
  * mt-auto puts the pair at the bottom of the step.
  */
+import type { Ref } from "react";
 import { buttonClass } from "@/components/ui/button-styles";
 
+/** The speaking labels; a self-rating of something else (a written sentence) passes its own pair. */
+const SPEAKING = { ok: "พูดได้", unsure: "ยังไม่คล่อง" } as const;
+
 export function SelfRating({
-  chosen, locked, onRate,
-}: { chosen: "ok" | "unsure" | null; locked: boolean; onRate(rating: "ok" | "unsure"): void }) {
+  chosen, locked, onRate, labels = SPEAKING, ref,
+}: { chosen: "ok" | "unsure" | null; locked: boolean; onRate(rating: "ok" | "unsure"): void; labels?: { ok: string; unsure: string }; ref?: Ref<HTMLDivElement> }) {
   const button = (r: "ok" | "unsure", label: string) => (
     <button
       type="button"
@@ -20,9 +24,9 @@ export function SelfRating({
     </button>
   );
   return (
-    <div className="mt-auto flex gap-2.5">
-      {button("ok", "พูดได้")}
-      {button("unsure", "ยังไม่คล่อง")}
+    <div ref={ref} className="mt-auto flex gap-2.5">
+      {button("ok", labels.ok)}
+      {button("unsure", labels.unsure)}
     </div>
   );
 }

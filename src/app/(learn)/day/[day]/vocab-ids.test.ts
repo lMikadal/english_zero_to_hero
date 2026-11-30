@@ -3,6 +3,12 @@ import { readLesson } from "@/lib/answers/test-content";
 import { vocabIdsFor } from "./vocab-ids";
 
 describe("vocabIdsFor", () => {
+  it("also returns the word of a use_in_sentence exercise", () => {
+    const base = readLesson(6);
+    const lesson = { ...base, sections: [...base.sections, { skill: "writing" as const, title: { en: "Write", th: "เขียน" }, exercises: [{ id: "d006-write-09", type: "use_in_sentence" as const, instruction: { th: "แต่งประโยค" }, vocabId: "v-colour", prompt: "เล่าเรื่องสี" }] }] };
+    expect(vocabIdsFor(lesson)).toContain("v-colour");
+  });
+
   it("also returns the word of a spell_word exercise (a review day spells a word taught on an earlier day)", () => {
     const base = readLesson(6);
     const lesson = { ...base, sections: [...base.sections, { skill: "listening" as const, title: { en: "Spelling", th: "สะกดคำ" }, exercises: [{ id: "d006-vocab-09", type: "spell_word" as const, instruction: { th: "ฟังแล้วสะกดคำ" }, vocabId: "v-colour" }] }] };
