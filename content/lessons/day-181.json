@@ -312,7 +312,9 @@
             "The alarm rang while I was sleeping",
             "The alarm rang when I was sleeping",
             "While I was sleeping the alarm rang",
-            "I was sleeping when the alarm rang"
+            "I was sleeping when the alarm rang",
+            "When I was sleeping, the alarm rang",
+            "When the alarm rang, I was sleeping"
           ]
         },
         {

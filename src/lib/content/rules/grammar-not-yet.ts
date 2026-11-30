@@ -124,7 +124,7 @@ export const isPresentContinuousFuture = (s: string, ingForms?: ReadonlySet<stri
 const CLAUSE_NAMES = PROPER_NAMES.map((n) => n.toLowerCase()).join("|");
 /** The subject that opens a clause after a conjunction: a subject pronoun, a cast name, or a determiner + one noun. */
 export const CLAUSE_SUBJECT = `(?:(?:i|you|he|she|it|we|they|${CLAUSE_NAMES})|(?:the|my|your|his|her|our|their|a|an)\\s+[a-z]+)`;
-const INDIRECT_IF = /\b(?:say|says|said|asked|ask|asks|know|knows|knew|wonder|wonders|sure|see|check|tell|tells|told)\s+(?:(?:me|him|her|us|them|you)\s+)?if\b/;
+const INDIRECT_IF = /\b(?:say|says|said|asked|ask|asks|know|knows|knew|wonder|wonders|sure|see|check|tell|tells|told)\s+(?:(?:me|him|her|us|them|you|[a-z]+)\s+)?if\b/;
 /** "if" that opens a condition (not "as if", "what if", "asked if", "know if"). */
 export const hasConditionIf = (s: string): boolean => /(?<!\bas\s)(?<!\bwhat\s)\bif\b/.test(s) && !INDIRECT_IF.test(s);
 // "will" / "going to" as the future of a verb, not as a word a lesson objective talks about ("Use will and going to when you talk about school", day 108)

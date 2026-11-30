@@ -370,7 +370,10 @@
             "You must not cross the road when the light is red",
             "You can't cross the road when the light is red",
             "Don't cross the road when the light is red",
-            "Do not cross the road when the light is red"
+            "Do not cross the road when the light is red",
+            "When the light is red, you mustn't cross the road",
+            "When the light is red, you can't cross the road",
+            "When the light is red, don't cross the road"
           ]
         },
         {
