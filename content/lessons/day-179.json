@@ -80,7 +80,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าลีโอมีอะไร"
           },
-          "audioText": "Leo: Yesterday I was running near the bathroom when I slipped on the wet floor. I have a small bruise on my arm. Dan looked at my arm and said it was only a bruise. It was not an emergency.",
+          "audioText": "Leo: Last Saturday I was playing football when I slipped on the wet ground. I have a small bruise on my arm. Dan looked at my arm and said it was only a bruise. It was not an emergency.",
           "question": {
             "en": "What does Leo have?",
             "th": "ลีโอมีอะไร"
@@ -221,7 +221,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "On Saturday Leo was playing football when he slipped on the wet ground. He has a small bruise on his arm and a scratch on his hand. Dan looked at the scratch. It was not an emergency and Leo did not need an ambulance. Dan says: \"Leo, do not be careless. Play carefully.\" Leo smiled.",
+          "text": "Last Saturday Leo was playing football when he slipped on the wet ground. He has a small bruise on his arm and a scratch on his hand. Dan looked at the bruise and the scratch. It was not an emergency and Leo did not need an ambulance. Dan says: \"Leo, do not be careless. Play carefully.\" Leo smiled.",
           "questions": [
             {
               "question": {

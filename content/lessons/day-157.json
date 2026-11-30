@@ -337,9 +337,9 @@
           "id": "d157-write-03",
           "type": "translate_th_en",
           "instruction": {
-            "th": "แปลเป็นภาษาอังกฤษ"
+            "th": "แปลเป็นภาษาอังกฤษ (ตอนนี้แดนยังไม่กลับมา)"
           },
-          "th": "แดนไปที่ทำการไปรษณีย์แล้ว เขายังไม่กลับ",
+          "th": "แดนไปที่ทำการไปรษณีย์แล้ว",
           "accept": [
             "Dan has gone to the post office",
             "Dan's gone to the post office"

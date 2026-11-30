@@ -5,7 +5,7 @@ import { buildContext } from "./context";
 import { checkQuestionOrder, checkSubjectQuestion } from "./question-order";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
-const bank = [vocabItem({ id: "v-fall", word: "fall", pos: "verb", forms: { past: "fell", pastParticiple: "fallen" } }), vocabItem({ id: "v-ring", word: "ring", pos: "verb", forms: { past: "rang", pastParticiple: "rung" } }), ...["live", "stay", "come", "want", "like", "happen", "wake", "work", "go", "leave", "arrive"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb" })), vocabItem({ id: "v-time", word: "time" }), vocabItem({ id: "v-colour", word: "colour" })];
+const bank = [vocabItem({ id: "v-fall", word: "fall", pos: "verb", forms: { past: "fell", pastParticiple: "fallen" } }), vocabItem({ id: "v-ring", word: "ring", pos: "verb", forms: { past: "rang", pastParticiple: "rung" } }), vocabItem({ id: "v-see", word: "see", pos: "verb", forms: { past: "saw", pastParticiple: "seen" } }), ...["sleep", "live", "stay", "come", "want", "like", "happen", "wake", "work", "go", "leave", "arrive"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb" })), vocabItem({ id: "v-time", word: "time" }), vocabItem({ id: "v-colour", word: "colour" })];
 const say = (text: string): Exercise => ({ id: exId(134, "speak"), type: "repeat_after_me", instruction, text });
 const ctx = (text: string) => buildContext(data([lessonFile(134, [], [say(text)])], [vocabFile(bank)]));
 
@@ -39,6 +39,16 @@ describe("question-word-order: When + a clause + a main clause is not a question
   });
   it("still flags a real question with the wrong order", () => {
     for (const t of ["When you arrive?", "When you leave work?"]) expect(checkQuestionOrder(ctx(t)).length, t).toBe(1);
+  });
+  it("is quiet when the main clause starts with a determiner right after a verb form: 'When Leo was sleeping the alarm rang' (checkpoint 180 review)", () => {
+    const acc = (t: string) => checkQuestionOrder(buildContext(data([lessonFile(179, [], [{ id: exId(179, "write"), type: "translate_th_en", instruction, th: "ก", accept: ["Ok it", t] } as Exercise])], [vocabFile(bank)])));
+    for (const t of ["When Leo was sleeping the alarm rang", "When Leo was sleeping the alarm clock rang", "When Leo was sleeping his alarm rang", "When he was sleeping an alarm rang", "When you arrived a man was sleeping"]) expect(acc(t), t).toEqual([]);
+    expect(checkQuestionOrder(ctx("When Leo was sleeping the alarm rang.")), "a statement in a text").toEqual([]);
+  });
+  it("still flags a wrong question whose object starts with a determiner: with '?', or with no verb after the determiner", () => {
+    for (const t of ["When you saw the man?", "When Leo was sleeping the alarm rang?", "Where you are going?", "Where you saw the man?"]) expect(checkQuestionOrder(ctx(t)).length, t).toBe(1);
+    const acc = (t: string) => checkQuestionOrder(buildContext(data([lessonFile(179, [], [{ id: exId(179, "write"), type: "translate_th_en", instruction, th: "ก", accept: ["Ok it", t] } as Exercise])], [vocabFile(bank)])));
+    for (const t of ["When you saw the man", "Where Leo was sleeping the alarm rang"]) expect(acc(t).length, t).toBe(1);
   });
 });
 
