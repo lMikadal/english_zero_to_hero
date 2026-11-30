@@ -72,6 +72,44 @@ describe("UseInSentence", () => {
     expect(p.onAnswer).not.toHaveBeenCalled();
   });
 
+  // Review of PR #92 (S5): "ตรวจคำตอบ" unmounts itself, so focus fell to <body> and a screen reader said nothing about the
+  // model sentences and the two rating buttons that had just appeared.
+  it("after the check, focus moves to the model sentences (a named group described by the rating hint), without a focus ring and without scrolling", async () => {
+    const focus = vi.spyOn(HTMLElement.prototype, "focus");
+    try {
+      renderWithAudio(<UseInSentence {...props()} />, fakeAudio(true));
+      await userEvent.type(box(), "I visited Phuket.");
+      expect(screen.queryByRole("group", { name: "ตัวอย่างประโยค" })).toBeNull();
+      focus.mockClear();
+      await userEvent.click(check());
+      const group = screen.getByRole("group", { name: "ตัวอย่างประโยค" });
+      expect(document.activeElement).toBe(group);
+      expect(document.activeElement).not.toBe(document.body);
+      expect(group).toHaveAttribute("tabindex", "-1"); // reachable by script only: not a new tab stop
+      expect(group).toHaveAccessibleDescription("เทียบกับตัวอย่าง แล้วประเมินประโยคของตัวเอง");
+      expect(within(group).getByRole("list", { name: "ตัวอย่างประโยค" })).toBeInTheDocument();
+      expect(group.className).toContain("outline-none"); // no visual change: the global :focus-visible ring is not drawn on the card
+      expect(focus.mock.contexts.at(-1)).toBe(group);
+      expect(focus.mock.calls.at(-1)).toEqual([{ preventScroll: true }]); // the scroll is keepInView's job (the rating row)
+      // the next stop for the keyboard and the screen reader is the first rating button
+      await userEvent.tab();
+      expect(document.activeElement).toBe(screen.getByRole("button", { name: "เขียนได้" }));
+    } finally {
+      focus.mockRestore();
+    }
+  });
+
+  it("focus is moved once, by the check: rating does not pull it back to the model sentences", async () => {
+    renderWithAudio(<UseInSentence {...props()} />, fakeAudio(true));
+    await userEvent.type(box(), "I visited Phuket.");
+    await userEvent.click(check());
+    const unsure = screen.getByRole("button", { name: "ยังไม่มั่นใจ" });
+    unsure.focus();
+    await userEvent.keyboard("{Enter}");
+    expect(unsure).toHaveAttribute("aria-pressed", "true");
+    expect(document.activeElement).not.toBe(screen.getByRole("group", { name: "ตัวอย่างประโยค" }));
+  });
+
   it("the rating is the answer: one attempt that carries the rating AND the typed sentence (so it can be graded again later)", async () => {
     const p = props();
     renderWithAudio(<UseInSentence {...p} />, fakeAudio(true));
