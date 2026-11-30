@@ -366,3 +366,111 @@ test("spell_word in a phase-3 lesson: a wrong spelling shows where it differs, c
   await expect(page.getByRole("heading", { level: 1, name: "จบการเล่นซ้ำแล้ว" })).toBeVisible(SLOW);
   await expect(page.getByText(/^คะแนนรอบนี้ \d+%$/)).toBeVisible(SLOW);
 });
+
+// ---- use_in_sentence (phase 3). Same reason to live here as spell_word above, and it runs after it: that test left the
+// learner with day 161 finished; this one finishes the days up to 172 the same way.
+const SENTENCE_DAY = 172;
+const SENTENCE_ID = "d172-write-06";
+
+test("use_in_sentence in a phase-3 lesson: the requirements gate the check, the model sentences come before the self-rating, the sentence is stored unscored and is not retried", async ({ page, request: api }) => {
+  test.setTimeout(300_000);
+  type Item = { id: string; type: string; instruction: { th: string }; vocabId?: string; prompt?: string; samples?: { en: string; th: string }[]; [k: string]: unknown };
+  const lesson = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content/lessons", `day-${SENTENCE_DAY}.json`), "utf8")) as { sections: { skill: string; exercises: Item[] }[] };
+  const writing = lesson.sections.find((s) => s.exercises.some((e) => e.id === SENTENCE_ID));
+  expect(writing?.skill, `${SENTENCE_ID} is in the writing section of day ${SENTENCE_DAY}`).toBe("writing");
+  const item = writing!.exercises.find((e) => e.id === SENTENCE_ID)!;
+  expect(item.type).toBe("use_in_sentence");
+  expect(item.samples?.length, "the item gives its own model sentences").toBeGreaterThanOrEqual(1);
+  const vocabDir = path.join(process.cwd(), "content/vocab");
+  const entry = (fs.readdirSync(vocabDir, { recursive: true }) as string[]).filter((f) => f.endsWith(".json"))
+    .flatMap((f) => JSON.parse(fs.readFileSync(path.join(vocabDir, f), "utf8")) as { id: string; word: string; th: string }[]).find((w) => w.id === item.vocabId);
+  expect(entry, `${item.vocabId} is in the vocabulary bank`).toBeDefined();
+  const { word, th } = entry!;
+
+  for (let day = SPELL_DAY + 1; day <= SENTENCE_DAY; day++) {
+    const res = await api.post("/api/lessons/complete", { data: { day, sessionId: crypto.randomUUID(), completedAt: new Date().toISOString() }, timeout: API_TIMEOUT });
+    expect(res.status(), `POST /api/lessons/complete day ${day}`).toBe(200);
+    const pending = ((await res.json()) as { pendingCheckpoint: number | null }).pendingCheckpoint;
+    if (pending !== null) await sitCheckpointByApi(api, pending);
+  }
+
+  // what the page sends for this exercise, and what the server answers
+  const sent: { answer: unknown; result?: Record<string, unknown> }[] = [];
+  page.on("response", (response) => {
+    const request = response.request();
+    if (request.method() !== "POST" || new URL(response.url()).pathname !== "/api/attempts") return;
+    void (async () => {
+      const attempts = (request.postDataJSON() as { attempts: { id: string; exerciseId: string; answer: unknown }[] }).attempts;
+      const results = response.status() === 200 ? ((await response.json()) as { results: ({ id: string } & Record<string, unknown>)[] }).results : [];
+      for (const a of attempts) if (a.exerciseId === SENTENCE_ID) sent.push({ answer: a.answer, result: results.find((r) => r.id === a.id) ?? { httpStatus: response.status() } });
+    })().catch(() => {});
+  });
+
+  await page.goto(`/day/${SENTENCE_DAY}?skill=writing`);
+  await expect(page.getByText("เล่นซ้ำ · เขียน", { exact: true })).toBeVisible(SLOW);
+  for (const ex of writing!.exercises) {
+    if (ex.id === SENTENCE_ID) break;
+    await expect(page.getByRole("heading", { level: 3 }).first(), `${ex.id}: instruction`).toHaveText(ex.instruction.th, SLOW);
+    const before = await stepLabel(page).innerText();
+    await playStep(page, ex);
+    await expect.poll(async () => (await stepLabel(page).innerText()) !== before, SLOW).toBe(true);
+  }
+
+  // before typing: the word, its Thai meaning, the Thai prompt, both requirements open, the check disabled, no model sentence yet
+  const box = page.getByRole("textbox", { name: "เขียนประโยคของคุณ" });
+  const needs = page.getByRole("list", { name: "สิ่งที่ประโยคต้องมี" }).getByRole("listitem");
+  const samples = page.getByRole("list", { name: "ตัวอย่างประโยค" });
+  const check = page.getByRole("button", { name: "ตรวจคำตอบ" });
+  await expect(page.getByRole("heading", { level: 3 }).first()).toHaveText(item.instruction.th, SLOW);
+  await expect(page.getByText(word, { exact: true })).toBeVisible();
+  await expect(page.getByText(th, { exact: true })).toBeVisible();
+  await expect(page.getByTestId("sentence-prompt")).toHaveText(item.prompt!);
+  await expect(needs).toHaveCount(2);
+  await expect(needs.nth(0)).toHaveAttribute("data-met", "false");
+  await expect(needs.nth(1)).toHaveAttribute("data-met", "false");
+  await expect(check).toBeDisabled();
+  await expect(samples).toHaveCount(0);
+  // the learner's own spelling is what gets stored: the keyboard must not fix it
+  await expect(box).toHaveAttribute("spellcheck", "false");
+  await expect(box).toHaveAttribute("autocorrect", "off");
+  await expect(box).toHaveAttribute("autocapitalize", "none");
+
+  // three words without the word: the check stays shut
+  await box.fill("I like sport.");
+  await expect(needs.nth(0)).toHaveAttribute("data-met", "false");
+  await expect(needs.nth(1)).toHaveAttribute("data-met", "true");
+  await expect(check).toBeDisabled();
+  await expectNoHorizontalScroll(page, "use_in_sentence with a requirement not met");
+
+  // a sentence with the word, typed the learner's way (no capitals): model sentences first, then the two ratings
+  const mine = `my ${word} has worked hard since march.`;
+  await box.fill(mine);
+  await expect(needs.nth(0)).toHaveAttribute("data-met", "true");
+  await expect(check).toBeEnabled();
+  expect(sent, "nothing is sent before the learner rates").toEqual([]);
+  await check.click();
+  await expect(samples.getByRole("listitem")).toHaveCount(item.samples!.length, SLOW);
+  for (const s of item.samples!) {
+    await expect(samples).toContainText(s.en);
+    await expect(samples).toContainText(s.th);
+  }
+  const ok = page.getByRole("button", { name: "เขียนได้", exact: true });
+  await expect(ok).toBeVisible();
+  await expect(page.getByRole("button", { name: "ยังไม่มั่นใจ", exact: true })).toBeVisible();
+  const samplesBox = await samples.boundingBox();
+  const okBox = await ok.boundingBox();
+  expect(samplesBox!.y + samplesBox!.height, "the model sentences are above the rating buttons").toBeLessThanOrEqual(okBox!.y);
+  await expect(box).toHaveValue(mine);
+  await expectNoHorizontalScroll(page, "use_in_sentence with the model sentences");
+
+  await ok.click();
+  await expect(page.locator("#step-feedback")).toContainText("บันทึกแล้ว", SLOW);
+  await expect.poll(() => sent.length, SLOW).toBe(1);
+  expect(sent[0].answer).toEqual({ kind: "self", rating: "ok", text: mine });
+  expect(sent[0].result).toMatchObject({ status: "created", correct: true, score: null });
+  await page.getByRole("button", { name: "ถัดไป" }).click();
+
+  // self-rated: no retry round, the replay ends
+  await expect(page.getByRole("heading", { level: 1, name: "จบการเล่นซ้ำแล้ว" })).toBeVisible(SLOW);
+  await expect(page.getByText("ทบทวนข้อที่ตอบผิด")).toHaveCount(0);
+});

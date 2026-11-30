@@ -123,6 +123,11 @@ export async function playStep(page: Page, ex: Ex) {
       }
       return checkAndNext(page);
     }
+    case "fill_blank": {
+      const answers = ex.answer as string[];
+      for (const [i, a] of answers.entries()) await page.getByRole("textbox", { name: answers.length > 1 ? `ช่องว่างที่ ${i + 1}` : "ช่องว่าง", exact: true }).fill(a);
+      return checkAndNext(page);
+    }
     case "translate_th_en": {
       await page.getByRole("textbox", { name: "คำแปลภาษาอังกฤษ" }).fill((ex.accept as string[])[0]);
       return checkAndNext(page);
