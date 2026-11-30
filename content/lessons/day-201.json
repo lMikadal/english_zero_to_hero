@@ -1,0 +1,371 @@
+{
+  "day": 201,
+  "phase": 3,
+  "week": 29,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Promises: I will keep my word",
+    "th": "คำสัญญา: ฉันจะรักษาคำพูด"
+  },
+  "objectives": [
+    {
+      "en": "Make and keep promises with will: I promise I will keep your secret",
+      "th": "ให้สัญญาและรักษาสัญญาด้วย will: I promise I will keep your secret"
+    },
+    {
+      "en": "Say what happens if a promise is broken: If you break a promise, say sorry",
+      "th": "บอกว่าจะเกิดอะไรถ้าผิดสัญญา: If you break a promise, say sorry"
+    },
+    {
+      "en": "Use the words secret, depend, serious, word, fault, forgive, responsible and disappointed",
+      "th": "ใช้คำว่า secret, depend, serious, word, fault, forgive, responsible และ disappointed ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-secret",
+    "v-depend",
+    "v-serious",
+    "v-word",
+    "v-fault",
+    "v-forgive",
+    "v-responsible",
+    "v-disappointed"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The long sound in secret and keep",
+        "th": "เสียงสระยาวใน secret และ keep"
+      },
+      "exercises": [
+        {
+          "id": "d201-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ee",
+          "ipa": "/iː/",
+          "tipTh": "secret, keep, please และ leave มีเสียง /iː/ ยาว ยิ้มกว้างและลากเสียง ส่วนคำว่า forgive และ if เป็นเสียงสั้น ถ้าออก leave สั้นเกินไปจะฟังเป็นอีกคำหนึ่ง",
+          "examples": [
+            "secret",
+            "keep",
+            "please",
+            "leave"
+          ]
+        },
+        {
+          "id": "d201-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม please, keep และ secret มีเสียง /iː/ ยาว"
+          },
+          "text": "Please keep my secret.",
+          "ipa": "/pliːz kiːp maɪ ˈsiːkrət/",
+          "phonemes": [
+            "ee"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: promises",
+        "th": "ฟัง: คำสัญญา"
+      },
+      "exercises": [
+        {
+          "id": "d201-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอจะให้อะไรแอนถ้าเธอเก็บความลับ"
+          },
+          "audioText": "Leo: Ann, I have a secret. Rose and I are baking a cake for Ray on Friday. It is a surprise. Ann: I will not say a word. I promise. Leo: Thank you. If you keep the secret, I will give you a piece of cake.",
+          "question": {
+            "en": "What will Leo give Ann if she keeps the secret?",
+            "th": "ลีโอจะให้อะไรแอนถ้าเธอเก็บความลับ"
+          },
+          "choices": [
+            "A piece of cake",
+            "A toy car",
+            "A chess game"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d201-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-secret"
+            },
+            {
+              "vocabId": "v-depend"
+            },
+            {
+              "vocabId": "v-serious"
+            },
+            {
+              "vocabId": "v-word"
+            },
+            {
+              "vocabId": "v-fault"
+            },
+            {
+              "vocabId": "v-forgive"
+            },
+            {
+              "vocabId": "v-responsible"
+            },
+            {
+              "vocabId": "v-disappointed"
+            }
+          ]
+        },
+        {
+          "id": "d201-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าครั้งที่แล้วลีโอรู้สึกอย่างไร"
+          },
+          "audioText": "Leo: Will you come to my match next week, Dan? Dan: It depends on my work. If I finish early, I will come. Leo: Last time you did not come, and I was disappointed. Dan: I am sorry. It was my fault. This time I will come: I give you my word. Leo: Are you serious? Dan: Yes, I am serious.",
+          "question": {
+            "en": "How did Leo feel last time?",
+            "th": "ครั้งที่แล้วลีโอรู้สึกอย่างไร"
+          },
+          "choices": [
+            "Disappointed",
+            "Happy",
+            "Proud"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d201-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนลืมอะไร"
+          },
+          "audioText": "Rose: A promise is serious. If you make a promise, keep your word. If you break a promise, say sorry. Nan: I agree. Last month I forgot a meeting with a friend. It was my fault. I apologised, and she forgave me. Now I am more responsible: I write every date in my diary.",
+          "question": {
+            "en": "What did Nan forget?",
+            "th": "แนนลืมอะไร"
+          },
+          "choices": [
+            "A meeting with a friend",
+            "Her diary",
+            "A secret"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d201-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I will keep my word. I promise."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: promises",
+        "th": "พูด: คำสัญญา"
+      },
+      "exercises": [
+        {
+          "id": "d201-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I will keep the secret.",
+            "I will not say a word.",
+            "I give you my word.",
+            "Are you serious?",
+            "It depends on my work.",
+            "It was my fault.",
+            "Please forgive me.",
+            "I forgive you.",
+            "Leo was disappointed.",
+            "Nan is responsible.",
+            "If you make a promise, keep your word."
+          ]
+        },
+        {
+          "id": "d201-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ให้สัญญากับเพื่อนหนึ่งข้อ พูดว่า I promise I will ..."
+          },
+          "prompt": "What do you promise your friend?",
+          "sampleAnswer": "I promise I will keep your secret.",
+          "keywords": [
+            "promise"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's promise",
+        "th": "อ่าน: คำสัญญาของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d201-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo made a promise to Rose: \"I will tidy my room before dinner.\" He played with his cars instead, and he forgot. Rose was disappointed. Leo said: \"I am sorry. It was my fault. Please forgive me.\" Rose forgave him: \"A promise is serious, Leo. If you give your word, keep it.\" Now Leo is more responsible. Tonight he will tidy his room before he plays. He also has a secret: the cake for Ray. He will not say a word. It depends on Ann, too: she must keep the secret.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why was Rose disappointed?",
+                "th": "ทำไมโรสผิดหวัง"
+              },
+              "choices": [
+                "Leo did not tidy his room.",
+                "Leo broke a cup.",
+                "Leo was late."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo say?",
+                "th": "ลีโอพูดว่าอะไร"
+              },
+              "choices": [
+                "It was my fault.",
+                "It was your fault.",
+                "I forgot the cake."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Leo's secret?",
+                "th": "ความลับของลีโอคืออะไร"
+              },
+              "choices": [
+                "The cake for Ray",
+                "A new toy",
+                "A bad test"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: promises",
+        "th": "เขียน: คำสัญญา"
+      },
+      "exercises": [
+        {
+          "id": "d201-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ความผิด; ให้อภัย)"
+          },
+          "text": "It was my ___. Please ___ me.",
+          "answer": [
+            "fault",
+            "forgive"
+          ]
+        },
+        {
+          "id": "d201-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันสัญญาว่าจะเก็บความลับของคุณ",
+          "accept": [
+            "I promise I will keep your secret",
+            "I promise to keep your secret",
+            "I promise that I will keep your secret",
+            "I promise I am going to keep your secret"
+          ]
+        },
+        {
+          "id": "d201-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าคุณให้สัญญา จงรักษาคำพูด",
+          "accept": [
+            "If you make a promise, keep your word",
+            "If you make a promise, keep your promise",
+            "Keep your word if you make a promise",
+            "Keep your promise if you make a promise",
+            "If you promise, keep your word",
+            "Keep your word if you promise",
+            "When you make a promise, keep your word",
+            "When you make a promise, keep your promise",
+            "Keep your word when you make a promise",
+            "Keep your promise when you make a promise"
+          ]
+        },
+        {
+          "id": "d201-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มันเป็นความผิดของฉัน ได้โปรดยกโทษให้ฉัน",
+          "accept": [
+            "It is my fault. Please forgive me",
+            "It was my fault. Please forgive me",
+            "It is my fault. Forgive me, please",
+            "It was my fault. Forgive me, please"
+          ]
+        },
+        {
+          "id": "d201-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-forgive",
+          "prompt": "เขียนหนึ่งประโยคบอกว่าคุณจะให้อภัยเพื่อน ถ้าเขาทำอะไร ใช้ If + กริยาปัจจุบัน แล้วอีกครึ่งประโยคใช้ will forgive",
+          "samples": [
+            {
+              "en": "If you say sorry, I will forgive you.",
+              "th": "ถ้าคุณขอโทษ ฉันจะให้อภัยคุณ"
+            },
+            {
+              "en": "Rose will forgive Leo if he tells the truth.",
+              "th": "โรสจะให้อภัยลีโอถ้าเขาพูดความจริง"
+            }
+          ]
+        },
+        {
+          "id": "d201-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-responsible"
+        }
+      ]
+    }
+  ]
+}
