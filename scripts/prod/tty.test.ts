@@ -331,6 +331,16 @@ describe("static guard: no docker call in scripts/prod reads the terminal by acc
 // looks for backups (`*.dump`) sees it. A run killed in the middle (time limit, Ctrl-C, power loss) used to leave a complete
 // `-auto.dump` that nobody had verified, and the 22-hour rule trusted it (docs/FINDINGS.md, 2026-11-29).
 describe("an automatic backup that was never verified is not a backup", () => {
+  // Guard: in these tests every reading of the clock is one second later than the one before. A test that builds the same
+  // file name from two readings (`put(nameAt(30, ...))`, then `nameAt(30, ...)` again in the assertion) fails here EVERY
+  // time, instead of only when a second happens to turn between the two (seen three times on 2026-11-30 in full runs).
+  beforeEach(() => {
+    const real = Date.now.bind(Date);
+    let readings = 0;
+    vi.spyOn(Date, "now").mockImplementation(() => real() + readings++ * 1000);
+  });
+  afterEach(() => vi.restoreAllMocks());
+
   const hook = (e: Record<string, string>) => onTerminal(`${sh("auto-backup-hook.sh")}; echo rc=$?`, e);
   const all = () => (fs.existsSync(backups()) ? fs.readdirSync(backups()).sort() : []);
   const autos = () => all().filter((f) => f.endsWith("-auto.dump"));
