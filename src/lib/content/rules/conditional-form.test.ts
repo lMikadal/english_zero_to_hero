@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkClauseOrderAccept, checkConditionalForm, checkUnlessIfNotAccept } from "./conditional-form";
+import { checkClauseOrderAccept, checkConditionalForm, checkUnlessIfNotAccept, checkZeroWhenAccept } from "./conditional-form";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const vb = (word: string) => vocabItem({ id: `v-${word}`, word, pos: "verb" });
@@ -66,3 +66,19 @@ describe("unless-if-not-accept (error): a translation that accepts unless also a
     expect(run(["If it rains, we will stay home"])).toEqual([]);
   });
 });
+
+describe("zero-when-accept (error): Thai ถ้า ... ก็ ... with an If + present, present model answer also accepts When in both orders", () => {
+  const run = (th: string, accept: string[]) => checkZeroWhenAccept(ctxOf(tr(accept, th))).map((p) => p.rule);
+  const TH = "ถ้าพืชไม่มีน้ำ มันก็ตาย";
+  it("asks for the When answers", () => {
+    expect(run(TH, ["If a plant has no water, it dies", "A plant dies if it has no water"])).toEqual(["zero-when-accept"]);
+    expect(run(TH, ["If a plant has no water, it dies", "A plant dies if it has no water", "When a plant has no water, it dies"])).toEqual(["zero-when-accept"]);
+    expect(run(TH, ["If a plant has no water, it dies", "A plant dies if it has no water", "When a plant has no water, it dies", "A plant dies when it has no water"])).toEqual([]);
+  });
+  it("is quiet for a first conditional (will), an imperative Thai without ก็, and a model that is not If-first", () => {
+    expect(run("ถ้าฝนตก ฉันก็จะอยู่บ้าน", ["If it rains, I will stay home", "I will stay home if it rains"])).toEqual([]);
+    expect(run("ถ้าฝนตก ฉันจะอยู่บ้าน", ["If it rains, I stay home"])).toEqual([]);
+    expect(run(TH, ["A plant dies without water"])).toEqual([]);
+  });
+});
+

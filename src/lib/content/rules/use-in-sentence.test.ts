@@ -123,3 +123,21 @@ describe("the samples are learner-visible model text: the text rules read them",
     expect(checkGrammarNotYet(ctx(20, [item(20)]))).toEqual([]);
   });
 });
+
+describe("use-in-sentence-prompt (warning): a prompt that says ขึ้นต้นด้วย If / When and a sample that does not start with it", () => {
+  const WORDS2: WordSpec[] = [...WORDS, { id: "v-if", word: "if", pos: "conjunction" }, { id: "v-when", word: "when", pos: "adverb" }, { id: "v-happy", word: "happy", pos: "adjective" }, { id: "v-be", word: "be", pos: "verb", forms: { present: "am / is / are" } }];
+  const it2 = (prompt: string, samples: Sample[]): Exercise => ({ id: exId(193, "write"), type: "use_in_sentence", instruction, vocabId: "v-visit", prompt, samples });
+  const rules = (prompt: string, samples: Sample[]) => run(193, [it2(prompt, samples)], WORDS2).map((p) => `${p.rule}:${p.severity ?? "error"}`);
+  const a: Sample = { en: "If we visit my friend, we are happy.", th: "ถ้าเราไปเยี่ยมเพื่อนของฉัน เราก็มีความสุข" };
+  const b: Sample = { en: "We are happy if we visit my friend.", th: "เรามีความสุขถ้าเราไปเยี่ยมเพื่อนของฉัน" };
+  const w: Sample = { en: "When we visit my friend, we are happy.", th: "เมื่อเราไปเยี่ยมเพื่อนของฉัน เราก็มีความสุข" };
+  it("warns for the sample that starts with another word", () => {
+    expect(rules("เขียนหนึ่งประโยค ขึ้นต้นด้วย If หรือ When + กริยาปัจจุบัน", [a, b])).toEqual(["use-in-sentence-prompt:warning"]);
+    expect(rules("เขียนหนึ่งประโยค ขึ้นต้นด้วย If + กริยาปัจจุบัน", [w])).toEqual(["use-in-sentence-prompt:warning"]);
+  });
+  it("is quiet when every sample starts with a named word, or the prompt does not fix the first word", () => {
+    expect(rules("เขียนหนึ่งประโยค ขึ้นต้นด้วย If หรือ When + กริยาปัจจุบัน", [a, w])).toEqual([]);
+    expect(rules("เขียนหนึ่งประโยค ใช้ If + กริยาปัจจุบัน", [a, b])).toEqual([]);
+  });
+});
+
