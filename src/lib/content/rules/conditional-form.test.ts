@@ -48,7 +48,9 @@ describe("clause-order-accept (error): a typed answer with an if / unless / when
   it("is quiet when both orders are accepted (with or without the comma, contracted or not, with the name and the pronoun swapped)", () => {
     for (const ex of [tr(["I will call you when I arrive", "When I arrive, I will call you"]), tr(["If it rains, I'll stay home", "I will stay home if it rains"]), tr(["I'll call you when I arrive", "When I arrive I will call you"]),
       arrange("I was cooking when the phone rang", ["When the phone rang I was cooking"]), tr(["Leo was riding his bike when he fell", "When Leo fell he was riding his bike"]),
-      tr(["Leo was riding his bike when he fell", "When he fell Leo was riding his bike"]), tr(["If Leo is late, he runs", "Leo runs if he is late"])]) expect(run(ex), JSON.stringify(ex)).toEqual([]);
+      tr(["Leo was riding his bike when he fell", "When he fell Leo was riding his bike"]), tr(["If Leo is late, he runs", "Leo runs if he is late"]),
+      tr(["If you heat ice, it melts", "Ice melts if you heat it"]), arrange("Water boils if you heat it", ["If you heat water it boils"]), tr(["A plant dies if it has no water", "If a plant has no water, it dies"]),
+      tr(["If you respect people, they respect you", "People respect you if you respect them"])]) expect(run(ex), JSON.stringify(ex)).toEqual([]);
   });
   it("is quiet on what is not one reversible clause pair", () => {
     for (const a of ["I do not know when he arrives", "When will you arrive", "I brush my teeth before bed", "Leo was playing football when he slipped, so he has a bruise", "What do you do after school", "Tell me if you are tired", "I look after my sister", "Call me when you arrive because I worry"]) expect(run(tr([a])), a).toEqual([]);

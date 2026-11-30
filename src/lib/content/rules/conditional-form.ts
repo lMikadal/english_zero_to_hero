@@ -73,11 +73,16 @@ const CONJ = new Set(["if", "unless", "when", "while", "before", "after"]);
 const CLAUSE_OPENERS = new Set([...SUBJECT_PRONOUNS, ...NAMES, "the", "my", "your", "his", "her", "our", "their", "a", "an", "this", "that", "there"]);
 const INDIRECT = /\b(?:know|knows|knew|tell|tells|told|ask|asks|asked|wonder|wonders|sure|remember|remembers|say|says|said|see|idea|about)\s+(?:(?:me|him|her|us|them|you)\s+)?(?:when|if)\b/;
 const OTHER_CONNECTOR = /\b(?:so|because|but)\b/;
-const THIRD = new Set(["he", "she", "it", "they"]);
+const SUBJECT_OF: Readonly<Record<string, string>> = { he: "he", she: "she", it: "it", they: "they", him: "he", her: "she", them: "they" };
+const OBJECT_OF: Readonly<Record<string, string>> = { he: "him", she: "her", it: "it", they: "them" };
 const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
 const low = (w: string) => (w === "I" || NAMES.has(w.toLowerCase()) ? w : w[0].toLowerCase() + w.slice(1));
 
-/** The other clause order(s) of `raw`, or [] when `raw` is not one main clause + one reversible clause. The first is the plain reversal; a second swaps a name and its pronoun. */
+/**
+ * The other clause order(s) of `raw`, or [] when `raw` is not one main clause + one reversible clause. The first is the plain reversal;
+ * the others move the noun phrase to the first clause and the pronoun to the second, as a speaker does ("Ice melts if you heat it" /
+ * "If you heat ice, it melts"; "Leo was riding when he fell" / "When Leo fell, he was riding"). The noun phrase is tried as 1 and 2 words.
+ */
 export function reversedClauseOrders(raw: string, finite: ReadonlySet<string>): string[] {
   const s = raw.trim().replace(/[.!?]+$/, "");
   const lower = s.replace(/[’]/g, "'").toLowerCase();
@@ -96,7 +101,14 @@ export function reversedClauseOrders(raw: string, finite: ReadonlySet<string>): 
     const main = clean(tokens.slice(0, i)), sub = clean(tokens.slice(i + 1)), conj = cap(words[i]);
     if (sub.length < 2) return [];
     const out = [`${conj} ${sub.join(" ")}, ${[low(main[0]), ...main.slice(1)].join(" ")}`];
-    if (NAMES.has(main[0].toLowerCase()) && THIRD.has(sub[0].toLowerCase())) out.push(`${conj} ${main[0]} ${sub.slice(1).join(" ")}, ${sub[0].toLowerCase()} ${main.slice(1).join(" ")}`);
+    const p = sub.findIndex((w) => SUBJECT_OF[w.toLowerCase()] !== undefined);
+    if (p >= 0) {
+      for (const n of [1, 2]) {
+        if (main.length <= n) continue;
+        const np = [low(main[0]), ...main.slice(1, n)];
+        out.push(`${conj} ${[...sub.slice(0, p), ...np, ...sub.slice(p + 1)].join(" ")}, ${SUBJECT_OF[sub[p].toLowerCase()]} ${main.slice(n).join(" ")}`);
+      }
+    }
     return out;
   }
   if (i === 0) {
@@ -104,7 +116,16 @@ export function reversedClauseOrders(raw: string, finite: ReadonlySet<string>): 
     if (comma < 1 || comma === tokens.length - 1) return [];
     const sub = clean(tokens.slice(1, comma + 1)), main = clean(tokens.slice(comma + 1)), conj = words[0];
     const out = [`${cap(main[0])} ${main.slice(1).join(" ")} ${conj} ${sub.join(" ")}`.replace(/\s+/g, " ")];
-    if (NAMES.has(sub[0].toLowerCase()) && THIRD.has(main[0].toLowerCase())) out.push(`${sub[0]} ${main.slice(1).join(" ")} ${conj} ${main[0].toLowerCase()} ${sub.slice(1).join(" ")}`);
+    const pronoun = main[0].toLowerCase();
+    if (OBJECT_OF[pronoun] !== undefined) {
+      for (let k = 0; k < sub.length; k++) {
+        for (const n of [1, 2]) {
+          if (k + n > sub.length) continue;
+          const np = sub.slice(k, k + n);
+          out.push(`${[cap(np[0]), ...np.slice(1)].join(" ")} ${main.slice(1).join(" ")} ${conj} ${[...sub.slice(0, k), k === 0 ? pronoun : OBJECT_OF[pronoun], ...sub.slice(k + n)].join(" ")}`);
+        }
+      }
+    }
     return out;
   }
   return [];
@@ -126,7 +147,7 @@ export function checkClauseOrderAccept(ctx: RuleContext): Problem[] {
           asked.add(norm(variants[0]));
           problems.push({
             rule: CLAUSE_ORDER_ACCEPT_RULE, file, id: ex.id,
-            message: `"${a}" is accepted but the same sentence in the other clause order is not, so a learner who types "${variants[0]}" is marked wrong (the grader does not reorder clauses). Add ${variants.map((v) => `"${v}"`).join(" or ")} to accept.`,
+            message: `"${a}" is accepted but the same sentence in the other clause order is not, so a learner who types "${variants[0]}" is marked wrong (the grader does not reorder clauses). Add ${variants.slice(0, 2).map((v) => `"${v}"`).join(" or ")} to accept (a noun and its pronoun may change places).`,
           });
         }
       }
