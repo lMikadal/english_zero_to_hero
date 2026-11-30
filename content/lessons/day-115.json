@@ -379,7 +379,10 @@
           "accept": [
             "You don't have to sweep the floor",
             "You do not have to sweep the floor",
-            "You don't need to sweep the floor"
+            "You don't need to sweep the floor",
+            "You don't have to sweep",
+            "You do not have to sweep",
+            "You don't need to sweep"
           ]
         },
         {

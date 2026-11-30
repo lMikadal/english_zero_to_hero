@@ -325,6 +325,25 @@
             "Dan has swum every Sunday for five years",
             "Dan's swum every Sunday for five years"
           ]
+        },
+        {
+          "id": "d172-write-06",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-coach",
+          "prompt": "เขียนหนึ่งประโยคเล่าว่าโค้ชคนหนึ่งทำอะไร หรือเป็นโค้ชมานานเท่าไร ใช้ coach เป็นคำนาม (คนที่เป็นโค้ช เช่น Our coach, my coach) แล้วใช้ has + กริยาช่อง 3 กับ for หรือ since",
+          "samples": [
+            {
+              "en": "Our coach has worked at the school for five years.",
+              "th": "โค้ชของเราทำงานที่โรงเรียนมาห้าปีแล้ว"
+            },
+            {
+              "en": "He has been my coach since March.",
+              "th": "เขาเป็นโค้ชของฉันตั้งแต่เดือนมีนาคม"
+            }
+          ]
         }
       ]
     }
