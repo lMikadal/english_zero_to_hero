@@ -638,7 +638,7 @@
           "instruction": {
             "th": "อ่านบทสนทนาแล้วตอบคำถาม"
           },
-          "text": "Leo comes into the kitchen. He has a bruise on his arm.\nRose: Leo! What has happened to your arm?\nLeo: I was running when I slipped on the wet floor. It is only a small bruise.\nRose: Has Dan seen it yet?\nLeo: Yes, he has. He has just looked at it. He says it is not an emergency.\nRose: Good. But you were not careful enough. You should walk slowly on a wet floor.\nLeo: Sorry. I will be more careful.",
+          "text": "Leo comes home from football. He has a bruise on his arm.\nRose: Leo! What has happened to your arm?\nLeo: I was playing football when I slipped on the wet ground. It is only a small bruise.\nRose: Has Dan seen it yet?\nLeo: Yes, he has. He has just looked at it. He says it is not an emergency.\nRose: Good. But you were not careful enough. You should play carefully on wet ground.\nLeo: Sorry. I will be more careful.",
           "questions": [
             {
               "question": {
@@ -658,8 +658,8 @@
                 "th": "ลีโอกำลังทำอะไรตอนที่เขาลื่น"
               },
               "choices": [
-                "He was running",
                 "He was playing football",
+                "He was running to school",
                 "He was washing the floor"
               ],
               "answer": 0
@@ -732,7 +732,7 @@
           "id": "c180-write-03",
           "type": "arrange_words",
           "instruction": {
-            "th": "เรียงคำให้เป็นประโยคบอกเล่า (เรื่องเมื่อก่อน)"
+            "th": "เรียงคำให้เป็นประโยคปฏิเสธ (เรื่องเมื่อก่อน)"
           },
           "words": [
             "use",
@@ -781,7 +781,7 @@
           "instruction": {
             "th": "เติมคำที่บอกวิธีทำ (adverb) โดยเปลี่ยนจากคำคุณศัพท์ในประโยคข้างหน้า"
           },
-          "text": "Dan is a careful driver. He drives ___. Leo is a good football player. He plays football ___. Ray is slow nowadays. He walks ___. Rose's English is fluent. She speaks English ___.",
+          "text": "Dan is a careful driver. He drives ___. Leo is a good football player. He plays football ___. Ray is slow on his feet nowadays. He walks ___. Rose's English is fluent. She speaks English ___.",
           "answer": [
             "carefully",
             "well",
@@ -844,9 +844,7 @@
             "In the past I played the piano",
             "In the past I played piano",
             "I played the piano before",
-            "I played piano before",
-            "I played the piano",
-            "I played piano"
+            "I played piano before"
           ]
         },
         {
@@ -870,7 +868,11 @@
             "The alarm clock rang while Leo was sleeping",
             "While Leo was sleeping the alarm clock rang",
             "The alarm rang when Leo was sleeping",
-            "The alarm clock rang when Leo was sleeping"
+            "The alarm clock rang when Leo was sleeping",
+            "When Leo was sleeping the alarm rang",
+            "When Leo was sleeping the alarm clock rang",
+            "When Leo was sleeping his alarm rang",
+            "When Leo was sleeping his alarm clock rang"
           ]
         },
         {
