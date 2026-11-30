@@ -201,7 +201,7 @@
             "th": "บอกความทรงจำที่ดีของคุณ พูดว่า My happy memory is ..."
           },
           "prompt": "What is your happy memory?",
-          "sampleAnswer": "My happy memory is the island.",
+          "sampleAnswer": "My happy memory is the trip to the island.",
           "keywords": [
             "memory"
           ]

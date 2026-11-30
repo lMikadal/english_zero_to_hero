@@ -371,12 +371,12 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "เมื่อวานลีโอขอโทษโรสเพราะเขาทำถ้วยแตก",
+          "th": "เมื่อวันเสาร์ที่แล้วลีโอขอโทษโรสเพราะเขาทำถ้วยแตก",
           "accept": [
-            "Leo apologised to Rose yesterday because he broke a cup",
-            "Yesterday Leo apologised to Rose because he broke a cup",
-            "Leo apologised to Rose yesterday because he broke the cup",
-            "Yesterday Leo apologised to Rose because he broke the cup"
+            "Leo apologised to Rose last Saturday because he broke a cup",
+            "Last Saturday Leo apologised to Rose because he broke a cup",
+            "Leo apologised to Rose last Saturday because he broke the cup",
+            "Last Saturday Leo apologised to Rose because he broke the cup"
           ]
         },
         {

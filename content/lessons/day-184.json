@@ -62,7 +62,7 @@
             "th": "ฟังแล้วพูดตาม a few ติดกัน"
           },
           "text": "I have a few friends.",
-          "ipa": "/aɪ həv ə fjuː frendz/"
+          "ipa": "/aɪ hæv ə fjuː frendz/"
         }
       ]
     },
@@ -131,7 +131,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าแดนใส่น้ำตาลในกาแฟเท่าไร"
           },
-          "audioText": "Rose: Leo has a few friends at school. We have a little time before dinner. Dan puts a spoonful of sugar in his coffee. There is plenty of rice. How much sugar does Dan put in his coffee?",
+          "audioText": "Rose: Leo has a few friends at school. We have a little time before dinner. Dan puts a spoonful of sugar in his coffee. There is plenty of rice.",
           "question": {
             "en": "How much sugar does Dan put in his coffee?",
             "th": "แดนใส่น้ำตาลในกาแฟเท่าไร"

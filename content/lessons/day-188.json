@@ -319,12 +319,12 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "เมื่อวานลีโอทำถ้วยแตก เขาเลยขอโทษ",
+          "th": "เมื่อวันเสาร์ที่แล้วลีโอทำถ้วยแตก เขาเลยขอโทษ",
           "accept": [
-            "Leo broke a cup yesterday, so he apologised",
-            "Yesterday Leo broke a cup, so he apologised",
-            "Leo broke the cup yesterday, so he apologised",
-            "Yesterday Leo broke the cup, so he apologised"
+            "Leo broke a cup last Saturday, so he apologised",
+            "Last Saturday Leo broke a cup, so he apologised",
+            "Leo broke the cup last Saturday, so he apologised",
+            "Last Saturday Leo broke the cup, so he apologised"
           ]
         },
         {

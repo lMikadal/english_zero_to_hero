@@ -81,7 +81,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าทอมกำลังทำอะไรตอนที่เจอกล่อง"
           },
-          "audioText": "Ann: This is my story. The hero is a boy. His name is Tom. At the beginning, Tom was walking in the forest when he found a magic box. A small bird was sleeping on the box. Tom opened it and he found a map. Then he gave the map to Mali and Mali was happy.",
+          "audioText": "Ann: This is my story. The hero is a boy. His name is Tom. At the beginning, Tom was walking in the forest when he found a magic box. A small bird was sleeping on the box. Tom opened it and he found a map. Then he gave the map to Pim and Pim was happy.",
           "question": {
             "en": "What was Tom doing when he found the box?",
             "th": "ทอมกำลังทำอะไรตอนที่เจอกล่อง"
@@ -224,7 +224,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo is writing a story for class. At the beginning, a girl was walking home when it started to rain. She saw a small cat under a tree. The cat was sitting in the rain. The girl is the hero and she is brave: she took the cat home. The ending is happy. Rose likes the characters and the magic of the story. She says it is like an old legend.",
+          "text": "Leo is writing a story for class. At the beginning, a girl was walking home when it started to rain. She saw a small cat under a tree. The cat was sitting in the rain. The girl is the hero and she is brave: she took the cat home. The ending is happy. Rose likes the characters of the story. She says it is like an old legend.",
           "questions": [
             {
               "question": {
@@ -252,8 +252,8 @@
             },
             {
               "question": {
-                "en": "How is the ending?",
-                "th": "ตอนจบเป็นอย่างไร"
+                "en": "Is the ending happy or sad?",
+                "th": "ตอนจบมีความสุขหรือเศร้า"
               },
               "choices": [
                 "Happy",
@@ -294,9 +294,9 @@
           "id": "d178-write-02",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมคำด้วย was หรือ were (นก; ทอมกับมาลี)"
+            "th": "เติมคำด้วย was หรือ were (นก; ทอมกับพิม)"
           },
-          "text": "The bird ___ sleeping and Tom and Mali ___ eating.",
+          "text": "The bird ___ sleeping and Tom and Pim ___ eating.",
           "answer": [
             "was",
             "were"

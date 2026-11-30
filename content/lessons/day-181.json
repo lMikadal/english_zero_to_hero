@@ -147,8 +147,8 @@
           },
           "audioText": "Ann: My story has a hero and a magic box. At the beginning, the hero was walking in a forest. I can imagine the ending: it is happy. The characters are in an old legend.",
           "question": {
-            "en": "How is the ending?",
-            "th": "ตอนจบเป็นอย่างไร"
+            "en": "Is the ending happy or sad?",
+            "th": "ตอนจบมีความสุขหรือเศร้า"
           },
           "choices": [
             "Happy",
