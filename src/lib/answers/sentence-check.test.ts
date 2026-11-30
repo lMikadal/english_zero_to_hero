@@ -59,8 +59,26 @@ describe("checkSentence (use_in_sentence: the checks that need no AI)", () => {
     expect(checkSentence("This soup is more delicious.", delicious).hasWord).toBe(true);
     expect(checkSentence("There is no cake left.", favourite).hasWord).toBe(false);
   });
-  it("KNOWN LIMIT (no AI): the same spelling with another meaning counts: the noun \"can\" is satisfied by the modal", () => {
+  it("a two-word entry needs BOTH words: the head word in any form, the other word as written (get up is not satisfied by get)", () => {
+    const getUp = { word: "get up", pos: "verb", forms: { past: "got up", pastParticiple: "got up" } };
+    const postOffice = { word: "post office", pos: "noun", forms: { plural: "post offices" } };
+    expect(checkSentence("I get a book today.", getUp).hasWord).toBe(false);
+    expect(checkSentence("Look up at me.", getUp).hasWord).toBe(false);
+    expect(checkSentence("I got up at six.", getUp).hasWord).toBe(true);
+    expect(checkSentence("She gets up early.", getUp).hasWord).toBe(true);
+    expect(checkSentence("Get him up now.", getUp).hasWord).toBe(true); // the two words may be apart
+    expect(checkSentence("My office is big.", postOffice).hasWord).toBe(false);
+    expect(checkSentence("The post offices are closed.", postOffice).hasWord).toBe(true);
+  });
+  it("a headword with an apostrophe is matched as written (o'clock)", () => {
+    const oclock = { word: "o'clock", pos: "adverb" };
+    expect(checkSentence("It is nine o'clock.", oclock).hasWord).toBe(true);
+    expect(checkSentence("It is nine o’clock.", oclock).hasWord).toBe(true);
+    expect(checkSentence("The clock is old.", oclock).hasWord).toBe(false);
+  });
+  it("KNOWN LIMIT (no AI): the same spelling with another meaning counts: the noun \"can\" is satisfied by the modal, \"leave\" by the direction \"left\"", () => {
     expect(checkSentence("I can swim well.", { word: "can", pos: "noun", forms: { plural: "cans" } }).hasWord).toBe(true);
+    expect(checkSentence("Turn left at the bank.", { word: "leave", pos: "verb", forms: { past: "left", pastParticiple: "left" } }).hasWord).toBe(true);
   });
   it("empty, the word alone, or two words: not enough; words are counted as in free_write", () => {
     expect(checkSentence("", visit)).toMatchObject({ words: 0, hasWord: false, ok: false });
