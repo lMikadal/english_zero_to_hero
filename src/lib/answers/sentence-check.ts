@@ -6,6 +6,7 @@
 //  - digits ("11" is not "eleven"): the tokens are letters only;
 //  - contractions ("I'm" does not hold "am"): tokens are compared as written, only a 's on the word itself is looked
 //    through (my friend's house);
+//  - (one fold IS added to the lexicon's forms: a verb's doubled final consonant, see sentenceForms)
 //  - the helper word of a two-word form ("more delicious" does not make "more" a form of "delicious").
 // A two-word entry needs its other word too, as written, anywhere in the sentence ("get up" is not used by "I get a book").
 // Known limit without AI: the same spelling with another meaning counts (the noun "can" is satisfied by the modal, "leave"
@@ -18,8 +19,16 @@ export const MIN_SENTENCE_WORDS = 3;
 /** The longest sentence that is stored (the attempts contract caps the text at the same number). */
 export const MAX_SENTENCE_CHARS = 500;
 
+/** winning, planned, travelled: one vowel + one consonant (never w, x, y) at the end of a verb. */
+const DOUBLES = /[^aeiou][aeiou][^aeiouwxy]$/;
+
 export function sentenceForms(entry: FormSource): Set<string> {
   const forms = usageForms(entry);
+  // The lexicon doubles a final consonant only for the few verbs the content rules needed. A learner's sentence must not be
+  // refused because "winning" is missing there, so here the doubled -ing / -ed of any such verb counts as well.
+  const parts = entry.word.toLowerCase().trim().split(/\s+/);
+  const head = parts[headIndex(entry)] ?? "";
+  if (entry.pos === "verb" && DOUBLES.test(head)) for (const end of ["ing", "ed"]) forms.add(`${head}${head.slice(-1)}${end}`);
   if (entry.word.trim().split(/\s+/).length > 1) return forms; // head-word logic of the lexicon
   const alternatives = listedAlternatives(entry);
   const own = new Set([entry.word.toLowerCase(), ...alternatives.filter((a) => !/\s/.test(a))]);
