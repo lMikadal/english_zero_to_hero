@@ -69,7 +69,7 @@ const words = (item: FormSource) => item.word.toLowerCase().split(/\s+/).filter(
 export const listedAlternatives = (item: FormSource) => Object.entries(item.forms ?? {}).filter(([k]) => k !== "gradable").map(([, v]) => v).flatMap((v) => v.toLowerCase().split("/").map((x) => x.trim()).filter(Boolean));
 
 /** The word of a multi-word headword that inflects: the first for a verb (wake up), the last otherwise (ice cream). */
-function headIndex(item: FormSource): number {
+export function headIndex(item: FormSource): number {
   const n = words(item).length;
   return item.pos === "verb" && n > 1 ? 0 : n - 1;
 }

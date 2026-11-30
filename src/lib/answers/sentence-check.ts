@@ -7,8 +7,10 @@
 //  - contractions ("I'm" does not hold "am"): tokens are compared as written, only a 's on the word itself is looked
 //    through (my friend's house);
 //  - the helper word of a two-word form ("more delicious" does not make "more" a form of "delicious").
-// Known limit without AI: the same spelling with another meaning counts (the noun "can" is satisfied by the modal).
-import { listedAlternatives, usageForms, type FormSource } from "@/lib/content/rules/lexicon";
+// A two-word entry needs its other word too, as written, anywhere in the sentence ("get up" is not used by "I get a book").
+// Known limit without AI: the same spelling with another meaning counts (the noun "can" is satisfied by the modal, "leave"
+// by the direction "left").
+import { headIndex, listedAlternatives, usageForms, type FormSource } from "@/lib/content/rules/lexicon";
 import { countWords } from "./words";
 
 /** Fewer words than this is not a sentence. */
@@ -37,7 +39,10 @@ export type SentenceCheck = { words: number; hasWord: boolean; enoughWords: bool
 
 export function checkSentence(text: string, entry: FormSource, minWords = MIN_SENTENCE_WORDS): SentenceCheck {
   const forms = sentenceForms(entry);
-  const hasWord = tokens(text).some((t) => forms.has(t));
+  const written = tokens(text);
+  const parts = entry.word.toLowerCase().trim().split(/\s+/);
+  const rest = parts.filter((_, i) => i !== headIndex(entry));
+  const hasWord = written.some((t) => forms.has(t)) && rest.every((p) => written.includes(p));
   const words = countWords(text);
   const enoughWords = words >= minWords;
   const tooLong = text.trim().length > MAX_SENTENCE_CHARS;
