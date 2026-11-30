@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -764,5 +764,36 @@ describe("phase 3 week 26-27: past continuous 176, used to 177, verb + -ing 183,
     expect(has(184, "We stayed home because of the rain.", 185)).toBe(true);
     expect(has(185, "We stayed home because of the rain.", 185)).toBe(false);
     expect(has(100, "We stayed home because it rained.", 185)).toBe(false);
+  });
+});
+
+describe("phase 3 week 28-29: zero conditional 190, time clauses 191, first conditional and unless 197, present continuous for the future 198", () => {
+  const vb = (word: string) => vocabItem({ id: `v-${word}`, word, pos: "verb" });
+  const bank = [vb("heat"), vb("melt"), vb("arrive"), vb("call"), vb("eat"), vb("finish"), vb("play"), vb("stay"), vb("stop"), vb("hurry"), vb("meet"), vb("visit"), vb("leave"), vb("work"), vb("cook"), vb("ring"),
+    vocabItem({ id: "v-bus", word: "bus", pos: "noun" }), vocabItem({ id: "v-lunch", word: "lunch", pos: "noun" }), vocabItem({ id: "v-class", word: "class", pos: "noun" })];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  const has = (day: number, t: string, d: number) => at(day, t).some((p) => p.message.includes(`first allowed on day ${d}`));
+  it("registers the days and the structures", () => {
+    expect([ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY]).toEqual([190, 191, 197, 198]);
+    for (const [id, day] of [["zero-conditional", 190], ["time-clauses", 191], ["first-conditional", 197], ["present-continuous-future", 198]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
+  });
+  it("if + a clause is gated at 190 (an error, not a warning); asked if / know if and when + present are free", () => {
+    for (const t of ["If you heat ice, it melts.", "Ice melts if you heat it.", "What happens if you heat ice?"]) { expect(has(189, t, 190), t).toBe(true); expect(has(190, t, 190), t).toBe(false); }
+    expect(at(189, "If you heat ice, it melts.").every((p) => p.severity !== "warning")).toBe(true);
+    for (const t of ["I asked if he was ready.", "I do not know if it is open.", "You mustn't cross the road when the light is red.", "He keeps walking when it is hot."]) { expect(has(100, t, 190), t).toBe(false); expect(has(100, t, 191), t).toBe(false); }
+  });
+  it("a time clause about the future (will / going to + when + present) and before / after + a clause are gated at 191", () => {
+    for (const t of ["I will call you when I arrive.", "When I arrive, I will call you.", "I'll call you when Leo arrives.", "I wash my hands before I eat.", "After he finishes school, he plays football.", "Leo is going to play after he finishes his homework.", "We eat after the bus arrives.", "Dan calls Rose before Leo arrives."]) {
+      expect(has(190, t, 191), t).toBe(true); expect(has(191, t, 191), t).toBe(false);
+    }
+    for (const t of ["I brush my teeth before bed.", "After lunch I play.", "When will you arrive?", "I was cooking when the phone rang.", "Look after it carefully.", "The class before lunch is big.", "I left school when I was a teenager.", "After you!", "We meet after the bus stop.", "I will look after you."]) expect(has(100, t, 191), t).toBe(false);
+  });
+  it("if / unless + will (the first conditional) and every unless are gated at 197; the zero conditional is not", () => {
+    for (const t of ["If it rains, I will stay home.", "I'll stay home if it rains.", "We won't play unless it stops.", "Unless you hurry, you will be late.", "Do not call unless you are ill."]) { expect(has(196, t, 197), t).toBe(true); expect(has(197, t, 197), t).toBe(false); }
+    for (const t of ["If you heat ice, it melts.", "I will call you when I arrive."]) expect(has(196, t, 197), t).toBe(false);
+  });
+  it("the present continuous with a future time expression is gated at 198; now / going to are free", () => {
+    for (const t of ["I am meeting Ann on Friday.", "We are visiting Mali next week.", "She is leaving tomorrow.", "I'm not working tomorrow.", "Are you meeting Ann tonight?"]) { expect(has(197, t, 198), t).toBe(true); expect(has(198, t, 198), t).toBe(false); }
+    for (const t of ["I am cooking now.", "We are going to visit Mali tomorrow.", "She is working.", "He is going home tomorrow."]) expect(has(150, t, 198), t).toBe(false);
   });
 });
