@@ -31,6 +31,10 @@ describe("question-word-order: When + a clause + a main clause is not a question
     const acc = (t: string) => checkQuestionOrder(buildContext(data([lessonFile(176, [], [{ id: exId(176, "write"), type: "translate_th_en", instruction, th: "ก", accept: ["Ok it", t] } as Exercise])], [vocabFile(bank)])));
     for (const t of ["When the phone rang I was cooking", "When Leo fell he was riding his bike", "When you arrived he left"]) expect(acc(t), t).toEqual([]);
   });
+  it("is quiet when the when-clause ends in an object: the main clause is a subject + was / were / a verb (week 26 review)", () => {
+    const acc = (t: string) => checkQuestionOrder(buildContext(data([lessonFile(178, [], [{ id: exId(178, "write"), type: "translate_th_en", instruction, th: "ก", accept: ["Ok it", t] } as Exercise])], [vocabFile(bank)])));
+    for (const t of ["When Tom found a magic box he was walking in the forest", "When Leo saw the bus he left"]) expect(acc(t), t).toEqual([]);
+  });
   it("still flags a real question with the wrong order", () => {
     for (const t of ["When you arrive?", "When you leave work?"]) expect(checkQuestionOrder(ctx(t)).length, t).toBe(1);
   });
