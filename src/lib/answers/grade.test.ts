@@ -96,9 +96,46 @@ describe("gradeExercise on real days 1-7 content", () => {
     expect(isRetryable("grammar_note")).toBe(false);
   });
 
-  it("roleplay is unsupported", () => {
-    const rp = { id: "d001-speak-09", type: "roleplay", instruction: { th: "ก" }, scenario: { en: "x", th: "ก" }, aiRole: "x", goals: [{ en: "x", th: "ก" }] } as Exercise;
-    expect(gradeExercise(rp, ok)).toEqual({ error: "unsupported" });
+  describe("roleplay: one self-rated answer for the whole scripted conversation (never scored, like speak_answer)", () => {
+    const bi = { en: "x", th: "ก" };
+    const turn = { partner: { en: "Hello!" }, sample: { en: "Hi!", th: "สวัสดี" } };
+    const bare = { id: "d001-speak-09", type: "roleplay", instruction: { th: "ก" }, scenario: bi, aiRole: "x", goals: [bi, bi] } as Exercise;
+    const rp = { ...bare, turns: [turn, turn, turn] } as Exercise;
+    const spoken = { mode: "spoken" } as const;
+    const typed = (text: string) => ({ mode: "typed", text }) as const;
+    const answer = (turns: ({ mode: "spoken" } | { mode: "typed"; text: string })[], goals: boolean[]): AttemptAnswer => ({ kind: "roleplay", turns, goals });
+
+    it("without scripted turns it is unsupported, whatever the answer", () => {
+      expect(gradeExercise(bare, ok)).toEqual({ error: "unsupported" });
+      expect(gradeExercise(bare, answer([spoken, spoken, spoken], [true, true]))).toEqual({ error: "unsupported" });
+    });
+    it("correct = every goal ticked; the score is always null", () => {
+      expect(gradeExercise(rp, answer([spoken, typed("Hi there"), spoken], [true, true]))).toEqual({ correct: true, score: null });
+      expect(gradeExercise(rp, answer([spoken, spoken, spoken], [true, false]))).toEqual({ correct: false, score: null });
+      expect(gradeExercise(rp, answer([typed("a"), typed("b"), typed("c")], [false, false]))).toEqual({ correct: false, score: null });
+    });
+    it("the answer must fit the lesson: one entry per turn and one tick per goal", () => {
+      const mismatch = { error: "kind_mismatch" };
+      expect(gradeExercise(rp, answer([spoken, spoken], [true, true]))).toEqual(mismatch);
+      expect(gradeExercise(rp, answer([spoken, spoken, spoken, spoken], [true, true]))).toEqual(mismatch);
+      expect(gradeExercise(rp, answer([spoken, spoken, spoken], [true]))).toEqual(mismatch);
+      expect(gradeExercise(rp, answer([spoken, spoken, spoken], [true, true, true]))).toEqual(mismatch);
+      expect(gradeExercise(rp, ok)).toEqual(mismatch);
+      expect(gradeExercise(rp, { kind: "text", text: "Hi" })).toEqual(mismatch);
+    });
+    it("a typed reply is what the device lets through: not blank, not padded, at most 200 characters", () => {
+      const mismatch = { error: "kind_mismatch" };
+      expect(gradeExercise(rp, answer([typed("   "), spoken, spoken], [true, true]))).toEqual(mismatch);
+      expect(gradeExercise(rp, answer([typed(" Hi "), spoken, spoken], [true, true]))).toEqual(mismatch);
+      expect(gradeExercise(rp, answer([typed("x".repeat(200)), spoken, spoken], [true, true]))).toEqual({ correct: true, score: null });
+      expect(gradeExercise(rp, answer([typed("x".repeat(201)), spoken, spoken], [true, true]))).toEqual(mismatch);
+    });
+    it("never retried, and a roleplay answer fits no other type", () => {
+      expect(isRetryable("roleplay")).toBe(false);
+      expect(isAttemptNoAllowed("roleplay", 2)).toBe(false);
+      const speak = { id: "d001-speak-02", type: "speak_answer", instruction: { th: "ก" }, prompt: "Hi?", sampleAnswer: "Hi." } as Exercise;
+      expect(gradeExercise(speak, answer([spoken, spoken, spoken], [true, true]))).toEqual({ error: "kind_mismatch" });
+    });
   });
 
   describe("use_in_sentence: self-rated like speak_answer (never scored), but only a sentence that passes the automatic checks is an answer", () => {

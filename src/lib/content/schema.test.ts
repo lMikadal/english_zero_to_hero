@@ -153,6 +153,36 @@ describe("exerciseSchema", () => {
     expect(ok([{ en: "A.", th: "ก", note: "x" }])).toBe(false);
   });
 
+  it("roleplay: `turns` is optional (absent = not playable yet); when given it is 3 to 5 scripted turns", () => {
+    const base = valid.roleplay as object;
+    const turn = { partner: { en: "Hello! What would you like?", th: "รับอะไรดีคะ" }, sample: { en: "A coffee, please.", th: "ขอกาแฟครับ" }, hint: { th: "บอกเครื่องดื่ม" } };
+    const ok = (turns: unknown) => exerciseSchema.safeParse({ ...base, turns }).success;
+    expect(exerciseSchema.safeParse(base).success).toBe(true); // the files written before turns existed still load
+    expect(ok([turn, turn, turn])).toBe(true);
+    expect(ok([turn, turn, turn, turn, turn])).toBe(true);
+    expect(ok([turn, turn])).toBe(false);
+    expect(ok([turn, turn, turn, turn, turn, turn])).toBe(false);
+    expect(ok([])).toBe(false);
+    const one = (t: unknown) => ok([t, turn, turn]);
+    expect(one({ partner: { en: "Hello!" }, sample: turn.sample })).toBe(true); // the partner's Thai and the hint are optional
+    expect(one({ partner: { en: "Hello!", th: "Hello" }, sample: turn.sample })).toBe(false); // a Thai field holds Thai
+    expect(one({ partner: turn.partner, sample: { en: "A coffee, please." } })).toBe(false); // the sample's Thai is required
+    expect(one({ partner: turn.partner, sample: { en: "", th: "ขอกาแฟครับ" } })).toBe(false); // no empty sample
+    expect(one({ partner: { en: " ", th: "ก" }, sample: turn.sample })).toBe(false);
+    expect(one({ partner: turn.partner, sample: turn.sample, hint: { th: "say it" } })).toBe(false);
+    expect(one({ partner: turn.partner, sample: turn.sample, hint: { th: "บอก", en: "Say" } })).toBe(false);
+    expect(one({ ...turn, note: "x" })).toBe(false);
+    expect(one({ partner: turn.partner })).toBe(false);
+  });
+
+  it("roleplay: at most 6 goals (the checklist the learner ticks; the attempts contract holds the same number)", () => {
+    const goal = { en: "Order a drink", th: "สั่งเครื่องดื่ม" };
+    const ok = (n: number) => exerciseSchema.safeParse({ ...(valid.roleplay as object), goals: Array(n).fill(goal) }).success;
+    expect(ok(6)).toBe(true);
+    expect(ok(7)).toBe(false);
+    expect(ok(0)).toBe(false);
+  });
+
   it("rejects a malformed vocab id reference", () => {
     expect(exerciseSchema.safeParse({ ...(valid.spell_word as object), vocabId: "hello" }).success).toBe(false);
   });
