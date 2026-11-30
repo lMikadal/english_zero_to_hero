@@ -27,5 +27,6 @@ describe("pc-future-time (warning): Thai จะ + a present continuous model ans
     expect(run("ฉันกำลังอ่านหนังสือ", ["I am reading a book"])).toEqual([]);
     expect(run("ฝนกำลังจะตก", ["It is going to rain"])).toEqual([]);
     expect(run("ฉันจะพบแอนวันศุกร์", ["I will meet Ann on Friday"])).toEqual([]);
+    expect(run("ถ้ามีฟ้าแลบ ฉันจะเข้าไปข้างใน", ["If there is lightning, I will go inside"])).toEqual([]); // "is lightning" is be + a noun
   });
 });

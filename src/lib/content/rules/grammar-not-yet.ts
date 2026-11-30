@@ -113,7 +113,7 @@ export const PC_FUTURE_DAY = 198;
 /** A future time expression: with it, "am / is / are + verb-ing" is the present continuous for the future. Shared with rule "future-arrangement". */
 export const FUTURE_MARK = /\b(?:tomorrow|tonight|next\s+[a-z]+|later|soon|this\s+(?:evening|weekend|afternoon)|on\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/;
 /** -ing words that are not a verb in progress after "be": "The party is this evening", "It is interesting". */
-const NOT_A_VERB_ING = new Set(["morning", "evening", "thing", "something", "anything", "nothing", "everything", "interesting", "boring", "exciting", "amazing", "surprising", "tiring", "building", "wedding", "ceiling", "spring", "during", "king", "ring", "string", "wing", "willing", "missing"]);
+const NOT_A_VERB_ING = new Set(["morning", "evening", "thing", "something", "anything", "nothing", "everything", "interesting", "boring", "exciting", "amazing", "surprising", "tiring", "building", "wedding", "ceiling", "spring", "during", "king", "ring", "string", "wing", "willing", "missing", "lightning", "ceiling"]);
 const BE_ING = new RegExp(`\\b(?:am|is|are|'m|'re|'s|isn't|aren't)\\s+(?:(?:i|you|he|she|it|we|they|${PROPER_NAMES.map((n) => n.toLowerCase()).join("|")})\\s+)?(?:not\\s+)?([a-z]{3,}ing)\\b`, "g");
 /** The verb-ing words of a present continuous in `s` (lower case): after am / is / are (+ a subject in a question) (+ not); never "going" (going to / going home is older). With `ingForms`, only those words count. */
 export function presentContinuousVerbs(s: string, ingForms?: ReadonlySet<string>): string[] {
