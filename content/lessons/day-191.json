@@ -1,0 +1,420 @@
+{
+  "day": 191,
+  "phase": 3,
+  "week": 28,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "I will call you when I arrive: when, before, after",
+    "th": "ฉันจะโทรหาคุณเมื่อฉันไปถึง: when, before, after"
+  },
+  "objectives": [
+    {
+      "en": "Talk about the future with when / before / after + the present: I will call you when I arrive",
+      "th": "พูดถึงอนาคตด้วย when / before / after + ปัจจุบัน: I will call you when I arrive"
+    },
+    {
+      "en": "Say the order of your daily routine: Before I go to bed, I brush my teeth",
+      "th": "บอกลำดับกิจวัตรประจำวันได้: Before I go to bed, I brush my teeth"
+    },
+    {
+      "en": "Stress the important words and say when, before and after lightly",
+      "th": "เน้นเสียงคำสำคัญ และพูด when, before, after เบา ๆ ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-brush",
+    "v-relax",
+    "v-prepare",
+    "v-lock",
+    "v-check",
+    "v-feel",
+    "v-routine",
+    "v-daily"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sentence stress with when and before",
+        "th": "การเน้นเสียงในประโยค when และ before"
+      },
+      "exercises": [
+        {
+          "id": "d191-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "ในประโยคที่มี when, before, after เน้นกริยาและนามสำคัญ เช่น call, arrive, bed, teeth ส่วน when, I, you, will พูดเบา ถ้าขึ้นต้นด้วย when หรือ before ให้หยุดสั้น ๆ ตรงจุลภาค",
+          "examples": [
+            "I will call you when I arrive.",
+            "Before I go to bed, I brush my teeth."
+          ]
+        },
+        {
+          "id": "d191-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้น call และ arrive"
+          },
+          "text": "I will call you when I arrive.",
+          "ipa": "/aɪ wɪl kɔːl ju wen aɪ əˈraɪv/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: when, before, after",
+        "th": "ฟัง: when, before, after"
+      },
+      "exercises": [
+        {
+          "id": "d191-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "when / before / after + ปัจจุบัน (พูดถึงอนาคต)",
+          "bodyTh": "หลัง when, before, after ใช้กริยาปัจจุบัน แม้พูดถึงอนาคต อีกครึ่งใช้ will ได้: I will call you when I arrive. เมื่อ / ตอนที่ / พอ = when ก่อน = before หลัง = after ขึ้นต้นด้วยคำเหล่านี้ได้: Before I go to bed, I brush my teeth.\nผิดบ่อย: I will call you when I will arrive ✗ → I will call you when I arrive ✓ และ After I will finish work, I will relax ✗ → After I finish work, I will relax ✓",
+          "examples": [
+            {
+              "en": "I will call you when I arrive.",
+              "th": "ฉันจะโทรหาคุณเมื่อฉันไปถึง"
+            },
+            {
+              "en": "When I arrive, I will call you.",
+              "th": "พอฉันไปถึง ฉันจะโทรหาคุณ"
+            },
+            {
+              "en": "Before I go to bed, I brush my teeth.",
+              "th": "ก่อนเข้านอน ฉันแปรงฟัน"
+            },
+            {
+              "en": "After I finish work, I will relax.",
+              "th": "หลังเลิกงาน ฉันจะพักให้สบาย"
+            }
+          ],
+          "structures": [
+            "time-clauses"
+          ],
+          "table": [
+            [
+              "คำ",
+              "ความหมาย",
+              "ตัวอย่าง"
+            ],
+            [
+              "when",
+              "เมื่อ, ตอนที่, พอ",
+              "when I arrive"
+            ],
+            [
+              "before",
+              "ก่อน",
+              "before I go to bed"
+            ],
+            [
+              "after",
+              "หลัง",
+              "after I finish work"
+            ]
+          ]
+        },
+        {
+          "id": "d191-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนจะโทรหาโรสเมื่อไร"
+          },
+          "audioText": "Dan: I am leaving now. I will call you when I arrive at the hospital. Rose: Thank you. Please lock the door before you leave. Dan: I always lock the door before I leave. After I finish work, I will relax at home.",
+          "question": {
+            "en": "When will Dan call Rose?",
+            "th": "แดนจะโทรหาโรสเมื่อไร"
+          },
+          "choices": [
+            "When he arrives at the hospital",
+            "Before he leaves home",
+            "After he finishes work"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d191-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-brush"
+            },
+            {
+              "vocabId": "v-relax"
+            },
+            {
+              "vocabId": "v-prepare"
+            },
+            {
+              "vocabId": "v-lock"
+            },
+            {
+              "vocabId": "v-check"
+            },
+            {
+              "vocabId": "v-feel"
+            },
+            {
+              "vocabId": "v-routine"
+            },
+            {
+              "vocabId": "v-daily"
+            }
+          ]
+        },
+        {
+          "id": "d191-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอทำอะไรก่อนเข้านอน"
+          },
+          "audioText": "Leo: This is my daily routine. Before I go to school, I brush my teeth and check my bag. After I finish my homework, I relax and read a book. I feel happy when I finish early. Before I go to bed, I prepare my clothes for the next day.",
+          "question": {
+            "en": "What does Leo do before he goes to bed?",
+            "th": "ลีโอทำอะไรก่อนเข้านอน"
+          },
+          "choices": [
+            "He prepares his clothes.",
+            "He locks the door.",
+            "He calls Dan."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d191-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I will call you when I arrive. Before I go to bed, I brush my teeth."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my daily routine",
+        "th": "พูด: กิจวัตรประจำวันของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d191-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I will call you when I arrive.",
+            "When I arrive, I will call you.",
+            "Before I go to bed, I brush my teeth.",
+            "After I finish work, I will relax.",
+            "Lock the door before you leave.",
+            "Check your bag before you go.",
+            "I feel tired after I run.",
+            "It is my daily routine.",
+            "I will prepare dinner when I come home."
+          ]
+        },
+        {
+          "id": "d191-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณทำอะไรก่อนเข้านอน พูดว่า Before I go to bed, I ..."
+          },
+          "prompt": "What do you do before you go to bed?",
+          "sampleAnswer": "Before I go to bed, I brush my teeth.",
+          "keywords": [
+            "before"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Rose's daily routine",
+        "th": "อ่าน: กิจวัตรประจำวันของโรส"
+      },
+      "exercises": [
+        {
+          "id": "d191-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Rose has a busy daily routine. Before she leaves home, she prepares breakfast and checks her bag. She locks the door when she leaves. After she arrives at school, she teaches English. She feels tired when she comes home, so she relaxes with a cup of tea. Before she goes to bed, she brushes her teeth. Tomorrow is Saturday: when she wakes up, she will go to the market.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Rose do before she leaves home?",
+                "th": "โรสทำอะไรก่อนออกจากบ้าน"
+              },
+              "choices": [
+                "She prepares breakfast and checks her bag.",
+                "She teaches English.",
+                "She goes to the market."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How does Rose feel when she comes home?",
+                "th": "โรสรู้สึกอย่างไรเมื่อกลับถึงบ้าน"
+              },
+              "choices": [
+                "Tired",
+                "Hungry",
+                "Angry"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will Rose do when she wakes up tomorrow?",
+                "th": "พรุ่งนี้โรสจะทำอะไรเมื่อตื่นนอน"
+              },
+              "choices": [
+                "She will go to the market.",
+                "She will teach English.",
+                "She will lock the door."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: when, before, after + present",
+        "th": "เขียน: when, before, after + ปัจจุบัน"
+      },
+      "exercises": [
+        {
+          "id": "d191-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "will",
+            "call",
+            "you",
+            "when",
+            "I",
+            "arrive"
+          ],
+          "answer": "I will call you when I arrive",
+          "statementOnly": true,
+          "accept": [
+            "When I arrive I will call you"
+          ]
+        },
+        {
+          "id": "d191-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาปัจจุบันหลัง when และ before (ไปถึง; เข้านอน)"
+          },
+          "text": "I will call you when I ___. Before I ___ to bed, I brush my teeth.",
+          "answer": [
+            "arrive",
+            "go"
+          ]
+        },
+        {
+          "id": "d191-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันจะโทรหาคุณเมื่อฉันไปถึง",
+          "accept": [
+            "I will call you when I arrive",
+            "I am going to call you when I arrive",
+            "When I arrive, I will call you",
+            "When I arrive, I am going to call you"
+          ]
+        },
+        {
+          "id": "d191-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ก่อนเข้านอน ฉันแปรงฟัน",
+          "accept": [
+            "Before I go to bed, I brush my teeth",
+            "I brush my teeth before I go to bed",
+            "I brush my teeth before bed",
+            "Before bed I brush my teeth",
+            "Before going to bed, I brush my teeth",
+            "I brush my teeth before going to bed"
+          ]
+        },
+        {
+          "id": "d191-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หลังเลิกงาน แดนจะพักผ่อนที่บ้าน",
+          "accept": [
+            "After Dan finishes work, he will relax at home",
+            "After Dan finishes work, he will rest at home",
+            "After Dan finishes work, he is going to relax at home",
+            "After Dan finishes work, he is going to rest at home",
+            "Dan will relax at home after he finishes work",
+            "Dan will rest at home after he finishes work",
+            "Dan is going to relax at home after he finishes work",
+            "Dan is going to rest at home after he finishes work",
+            "Dan's going to relax at home after he finishes work",
+            "Dan's going to rest at home after he finishes work",
+            "After he finishes work, Dan will relax at home",
+            "After he finishes work, Dan will rest at home",
+            "After he finishes work, Dan is going to relax at home",
+            "After he finishes work, Dan is going to rest at home",
+            "After he finishes work, Dan's going to relax at home",
+            "After he finishes work, Dan's going to rest at home",
+            "After work Dan will relax at home",
+            "After work Dan will rest at home",
+            "After work Dan is going to relax at home",
+            "After work Dan is going to rest at home",
+            "After work Dan's going to relax at home",
+            "After work Dan's going to rest at home",
+            "Dan will relax at home after work",
+            "Dan will rest at home after work",
+            "Dan is going to relax at home after work",
+            "Dan is going to rest at home after work",
+            "Dan's going to relax at home after work",
+            "Dan's going to rest at home after work"
+          ]
+        },
+        {
+          "id": "d191-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-routine"
+        }
+      ]
+    }
+  ]
+}
