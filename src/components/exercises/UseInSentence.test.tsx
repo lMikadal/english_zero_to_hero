@@ -157,4 +157,34 @@ describe("UseInSentence", () => {
       vi.unstubAllGlobals();
     }
   });
+
+  // Two model sentences of two lines each make the screen taller than a 360 x 740 phone: after "ตรวจคำตอบ" the rating
+  // buttons landed under the sticky action bar (seen on the stage stack). The page moves just enough to show them.
+  it("after the check, the rating buttons are scrolled into the visible area when they are below it, and the page is left alone when they are not", async () => {
+    const scrollBy = vi.fn();
+    vi.stubGlobal("scrollBy", scrollBy);
+    Object.defineProperty(window, "innerHeight", { value: 740, configurable: true });
+    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect");
+    try {
+      rect.mockReturnValue({ bottom: 746, top: 697, left: 0, right: 0, width: 0, height: 49, x: 0, y: 697, toJSON: () => ({}) });
+      const first = renderWithAudio(<UseInSentence {...props()} />, fakeAudio(true));
+      await userEvent.type(box(), "I visited Phuket.");
+      scrollBy.mockClear();
+      await userEvent.click(check());
+      expect(scrollBy).toHaveBeenCalledTimes(1);
+      const [arg] = scrollBy.mock.calls[0] as [{ top: number }];
+      expect(arg.top).toBeGreaterThanOrEqual(746 - 740);
+      expect(arg.top).toBeLessThanOrEqual(746 - 740 + 64);
+      first.unmount();
+      rect.mockReturnValue({ bottom: 600, top: 551, left: 0, right: 0, width: 0, height: 49, x: 0, y: 551, toJSON: () => ({}) });
+      renderWithAudio(<UseInSentence {...props()} />, fakeAudio(true));
+      await userEvent.type(box(), "I visited Phuket.");
+      scrollBy.mockClear();
+      await userEvent.click(check());
+      expect(scrollBy).not.toHaveBeenCalled();
+    } finally {
+      rect.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
 });
