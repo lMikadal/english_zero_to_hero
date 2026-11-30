@@ -87,6 +87,52 @@ describe("checkSentence (use_in_sentence: the checks that need no AI)", () => {
     expect(sentenceForms({ word: "read", pos: "verb" }).has("readding")).toBe(false);
     expect(sentenceForms({ word: "win", pos: "noun" }).has("winning")).toBe(false);
   });
+  // Review of PR #92 (S1): the app takes US spellings elsewhere (spell_word), so a US-spelled plural or past is the word too.
+  it("the other spelling of the bank entry inflects like the headword: colors, centers, neighbors, theaters, kilometers, grayer", () => {
+    const colour = { word: "colour", pos: "noun", forms: { plural: "colours", usSpelling: "color" } };
+    const centre = { word: "centre", pos: "noun", forms: { usSpelling: "center" } };
+    const neighbour = { word: "neighbour", pos: "noun", forms: { usSpelling: "neighbor" } };
+    const theatre = { word: "theatre", pos: "noun", forms: { plural: "theatres", usSpelling: "theater" } };
+    const kilometre = { word: "kilometre", pos: "noun", forms: { plural: "kilometres", usSpelling: "kilometer" } };
+    const grey = { word: "grey", pos: "adjective", forms: { comparative: "greyer", superlative: "greyest", usSpelling: "gray" } };
+    const mom = { word: "mom", pos: "noun", forms: { ukSpelling: "mum" } };
+    expect(checkSentence("I like the colors here.", colour).hasWord).toBe(true);
+    expect(checkSentence("The city has two centers.", centre).hasWord).toBe(true);
+    expect(checkSentence("My neighbors are kind.", neighbour).hasWord).toBe(true);
+    expect(checkSentence("There are two theaters here.", theatre).hasWord).toBe(true);
+    expect(checkSentence("We walked five kilometers today.", kilometre).hasWord).toBe(true);
+    expect(checkSentence("The sky is grayer today.", grey).hasWord).toBe(true);
+    expect(checkSentence("The moms are here now.", mom).hasWord).toBe(true);
+    expect(checkSentence("Their mums are here now.", mom).hasWord).toBe(true);
+    // nothing but the entry's own inflections, respelled
+    expect([...sentenceForms(colour)].sort()).toEqual(["color", "colors", "colour", "colours"]);
+    expect([...sentenceForms(grey)].sort()).toEqual(["gray", "grayer", "grayest", "grey", "greyer", "greyest"]);
+    expect([...sentenceForms(favourite)].sort()).toEqual(["favorite", "favourite"]);
+    expect(checkSentence("I colored the picture.", colour).hasWord).toBe(false); // a noun gets no -ed
+  });
+  it("a verb whose listed past doubles a final l the UK way also counts undoubled, the US way: traveled, traveling, canceled", () => {
+    const travel = { word: "travel", pos: "verb", forms: { past: "travelled", pastParticiple: "travelled" } };
+    const cancel = { word: "cancel", pos: "verb", forms: { past: "cancelled", pastParticiple: "cancelled" } };
+    expect(checkSentence("I traveled to Japan.", travel).hasWord).toBe(true);
+    expect(checkSentence("We are traveling to Japan.", travel).hasWord).toBe(true);
+    expect(checkSentence("They canceled the flight.", cancel).hasWord).toBe(true);
+    expect(checkSentence("She is canceling it now.", cancel).hasWord).toBe(true);
+    expect(checkSentence("I travelled to Japan.", travel).hasWord).toBe(true);
+  });
+  it("the undoubled form is NOT added where it is another word or no US spelling: hop is not hoped / hoping, plan is not planed, stop is not stoped", () => {
+    const hop = { word: "hop", pos: "verb", forms: { past: "hopped", pastParticiple: "hopped" } };
+    const plan = { word: "plan", pos: "verb", forms: { past: "planned", pastParticiple: "planned" } };
+    const stop = { word: "stop", pos: "verb", forms: { past: "stopped", pastParticiple: "stopped" } };
+    const star = { word: "star", pos: "verb", forms: { past: "starred", pastParticiple: "starred" } };
+    expect(checkSentence("I hoped for rain.", hop).hasWord).toBe(false);
+    expect(checkSentence("I am hoping for rain.", hop).hasWord).toBe(false);
+    expect(checkSentence("He planed the wood.", plan).hasWord).toBe(false);
+    expect(sentenceForms(stop).has("stoped")).toBe(false);
+    expect(checkSentence("He stared at me.", star).hasWord).toBe(false);
+    expect(checkSentence("We are staring at it.", star).hasWord).toBe(false);
+    // one-syllable verbs in -l double in both spellings: no "feled"-like form either
+    expect(sentenceForms({ word: "fill", pos: "verb" }).has("filed")).toBe(false);
+  });
   it("KNOWN LIMIT (no AI): the same spelling with another meaning counts: the noun \"can\" is satisfied by the modal, \"leave\" by the direction \"left\"", () => {
     expect(checkSentence("I can swim well.", { word: "can", pos: "noun", forms: { plural: "cans" } }).hasWord).toBe(true);
     expect(checkSentence("Turn left at the bank.", { word: "leave", pos: "verb", forms: { past: "left", pastParticiple: "left" } }).hasWord).toBe(true);
