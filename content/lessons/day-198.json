@@ -1,0 +1,416 @@
+{
+  "day": 198,
+  "phase": 3,
+  "week": 29,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "I am meeting Ann on Friday: arrangements",
+    "th": "ฉันจะไปพบแอนวันศุกร์: การนัดหมาย"
+  },
+  "objectives": [
+    {
+      "en": "Talk about fixed arrangements with am / is / are + -ing and a future time: I am meeting Ann on Friday",
+      "th": "พูดถึงสิ่งที่นัดไว้แล้วด้วย am / is / are + -ing และคำบอกเวลาอนาคต: I am meeting Ann on Friday"
+    },
+    {
+      "en": "Tell an arrangement (am meeting) from a plan (going to) and a promise or a decision made now (will)",
+      "th": "แยกสิ่งที่นัดไว้แล้ว (am meeting) ออกจากแผนที่ตั้งใจ (going to) และคำสัญญาหรือการตัดสินใจตอนพูด (will) ได้"
+    },
+    {
+      "en": "Say the long sound in meet, meeting and see",
+      "th": "ออกเสียงสระยาวใน meet, meeting และ see ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-appointment",
+    "v-date",
+    "v-arrange",
+    "v-join",
+    "v-attend",
+    "v-invitation",
+    "v-accept"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The long sound in meet and see",
+        "th": "เสียงสระยาวใน meet และ see"
+      },
+      "exercises": [
+        {
+          "id": "d198-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ee",
+          "ipa": "/iː/",
+          "tipTh": "meet, meeting, see และ week มีเสียง /iː/ ยาว ยิ้มกว้างและลากเสียง ต่างจากเสียงสั้นใน it และ will ถ้าออกสั้น meet จะฟังเป็นอีกคำหนึ่ง",
+          "examples": [
+            "meet",
+            "meeting",
+            "see",
+            "week"
+          ]
+        },
+        {
+          "id": "d198-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม meeting มีเสียง /iː/ ยาว"
+          },
+          "text": "I am meeting Ann on Friday.",
+          "ipa": "/aɪ æm ˈmiːtɪŋ æn ɑːn ˈfraɪdeɪ/",
+          "phonemes": [
+            "ee"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: arrangements",
+        "th": "ฟัง: การนัดหมาย"
+      },
+      "exercises": [
+        {
+          "id": "d198-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "am / is / are + -ing: นัดไว้แล้วในอนาคต",
+          "bodyTh": "ใช้ am / is / are + กริยา-ing กับคำบอกเวลาอนาคต เมื่อนัดหรือจัดไว้แล้ว (รู้วัน เวลา หรือคนที่นัด): I am meeting Ann on Friday. ต้องมีคำบอกเวลาอนาคต ไม่อย่างนั้นจะหมายถึงตอนนี้ แผนที่ตั้งใจ = going to ตัดสินใจตอนพูดหรือสัญญา = will\nผิดบ่อย: I meeting Ann on Friday ✗ → I am meeting Ann on Friday ✓ และ I meet Ann tomorrow ✗ → I am meeting Ann tomorrow ✓",
+          "examples": [
+            {
+              "en": "I am meeting Ann on Friday.",
+              "th": "ฉันจะไปพบแอนวันศุกร์ (นัดไว้แล้ว)"
+            },
+            {
+              "en": "Dan is visiting the dentist tomorrow.",
+              "th": "แดนจะไปหาหมอฟันพรุ่งนี้ (มีนัดแล้ว)"
+            },
+            {
+              "en": "We are having a picnic on Saturday.",
+              "th": "เราจะไปปิกนิกวันเสาร์ (นัดไว้แล้ว)"
+            },
+            {
+              "en": "Are you coming tonight?",
+              "th": "คืนนี้คุณจะมาไหม"
+            }
+          ],
+          "structures": [
+            "present-continuous-future"
+          ],
+          "table": [
+            [
+              "ความหมาย",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "นัดไว้แล้ว",
+              "am / is / are + -ing + เวลา",
+              "I am meeting Ann on Friday"
+            ],
+            [
+              "แผนที่ตั้งใจ",
+              "going to + กริยา",
+              "I am going to save money"
+            ],
+            [
+              "สัญญา / ตัดสินใจตอนนี้",
+              "will + กริยา",
+              "I will help you"
+            ]
+          ]
+        },
+        {
+          "id": "d198-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอจะไปพบแอนเมื่อไร"
+          },
+          "audioText": "Leo: I am meeting Ann on Friday. We are playing chess at her house at four. Rose: Good. Dan has an appointment tomorrow: he is visiting the dentist at ten. And we are having a picnic on Saturday. Nan is joining us: she accepted my invitation.",
+          "question": {
+            "en": "When is Leo meeting Ann?",
+            "th": "ลีโอจะไปพบแอนเมื่อไร"
+          },
+          "choices": [
+            "On Friday",
+            "Tomorrow",
+            "On Saturday"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d198-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-appointment"
+            },
+            {
+              "vocabId": "v-date"
+            },
+            {
+              "vocabId": "v-arrange"
+            },
+            {
+              "vocabId": "v-join"
+            },
+            {
+              "vocabId": "v-attend"
+            },
+            {
+              "vocabId": "v-invitation"
+            },
+            {
+              "vocabId": "v-accept"
+            }
+          ]
+        },
+        {
+          "id": "d198-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมโรสไปกับแนนวันอาทิตย์ไม่ได้"
+          },
+          "audioText": "Nan: Rose, are you free on Sunday? I am attending a concert in the park, and I have two tickets. Can you join me? Rose: Thank you for the invitation, Nan. I am sorry, I can't accept. Dan is swimming in a race on Sunday, and Leo and I are watching him. Nan: No problem. We can arrange a new date. Rose: Yes, please. I will write the date in my diary.",
+          "question": {
+            "en": "Why can't Rose join Nan on Sunday?",
+            "th": "ทำไมโรสไปกับแนนวันอาทิตย์ไม่ได้"
+          },
+          "choices": [
+            "She is watching Dan in a race.",
+            "She is visiting the dentist.",
+            "She is working."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d198-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I am meeting Ann on Friday. Dan has an appointment tomorrow."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my arrangements",
+        "th": "พูด: สิ่งที่ฉันนัดไว้"
+      },
+      "exercises": [
+        {
+          "id": "d198-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I am meeting Ann on Friday.",
+            "Dan is visiting the dentist tomorrow.",
+            "He has an appointment at ten.",
+            "We are having a picnic on Saturday.",
+            "Are you coming tonight?",
+            "Can you join us?",
+            "Nan is attending a concert on Sunday.",
+            "Thank you for the invitation.",
+            "I accept.",
+            "We can arrange a new date.",
+            "What is the date today?"
+          ]
+        },
+        {
+          "id": "d198-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณนัดไว้สุดสัปดาห์นี้ พูดว่า I am ...-ing on Saturday."
+          },
+          "prompt": "What are you doing this weekend?",
+          "sampleAnswer": "I am meeting my friends on Saturday.",
+          "keywords": [
+            "am"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a busy week",
+        "th": "อ่าน: สัปดาห์ที่ยุ่ง"
+      },
+      "exercises": [
+        {
+          "id": "d198-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Rose looks at the calendar. It is a busy week. Tomorrow Dan is visiting the dentist: his appointment is at ten. On Friday Leo is meeting Ann, and they are playing chess. On Saturday the family is having a picnic, and Nan is joining them. Nan accepted the invitation yesterday. On Sunday Dan is swimming in a race, so he can't attend Nan's concert. Rose writes every date in her diary. She arranges the week carefully.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is Dan doing tomorrow?",
+                "th": "พรุ่งนี้แดนจะทำอะไร"
+              },
+              "choices": [
+                "He is visiting the dentist.",
+                "He is swimming in a race.",
+                "He is meeting Ann."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who is joining the picnic on Saturday?",
+                "th": "ใครจะมาร่วมปิกนิกวันเสาร์"
+              },
+              "choices": [
+                "Nan",
+                "Ann",
+                "Mali"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why can't Dan attend the concert?",
+                "th": "ทำไมแดนไปคอนเสิร์ตไม่ได้"
+              },
+              "choices": [
+                "He is swimming in a race.",
+                "He is ill.",
+                "He has an appointment."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: arrangements",
+        "th": "เขียน: การนัดหมาย"
+      },
+      "exercises": [
+        {
+          "id": "d198-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "am",
+            "meeting",
+            "Ann",
+            "on",
+            "Friday"
+          ],
+          "answer": "I am meeting Ann on Friday",
+          "statementOnly": true,
+          "accept": [
+            "On Friday I am meeting Ann"
+          ]
+        },
+        {
+          "id": "d198-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม am, is หรือ are (นัดไว้แล้ว)"
+          },
+          "text": "Dan ___ visiting the dentist tomorrow. We ___ having a picnic on Saturday.",
+          "answer": [
+            "is",
+            "are"
+          ]
+        },
+        {
+          "id": "d198-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันจะไปพบแอนวันศุกร์ (นัดไว้แล้ว)",
+          "accept": [
+            "I am meeting Ann on Friday",
+            "I am seeing Ann on Friday",
+            "On Friday I am meeting Ann",
+            "On Friday I am seeing Ann",
+            "I am going to meet Ann on Friday",
+            "I am going to see Ann on Friday",
+            "I will meet Ann on Friday",
+            "I will see Ann on Friday",
+            "On Friday I am going to meet Ann",
+            "On Friday I am going to see Ann",
+            "On Friday I will meet Ann",
+            "On Friday I will see Ann"
+          ]
+        },
+        {
+          "id": "d198-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พรุ่งนี้แดนมีนัดกับหมอฟัน",
+          "accept": [
+            "Dan has an appointment with the dentist tomorrow",
+            "Dan has an appointment at the dentist tomorrow",
+            "Tomorrow Dan has an appointment with the dentist",
+            "Tomorrow Dan has an appointment at the dentist",
+            "Dan has a dentist appointment tomorrow",
+            "Tomorrow Dan has a dentist appointment"
+          ]
+        },
+        {
+          "id": "d198-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เราจะไปปิกนิกวันเสาร์ (นัดไว้แล้ว)",
+          "accept": [
+            "We are having a picnic on Saturday",
+            "On Saturday we are having a picnic",
+            "We are going to have a picnic on Saturday",
+            "We will have a picnic on Saturday",
+            "On Saturday we are going to have a picnic",
+            "On Saturday we will have a picnic",
+            "We are going on a picnic on Saturday",
+            "We are going for a picnic on Saturday",
+            "On Saturday we are going on a picnic",
+            "On Saturday we are going for a picnic",
+            "We will go on a picnic on Saturday",
+            "We will go for a picnic on Saturday",
+            "On Saturday we will go on a picnic",
+            "On Saturday we will go for a picnic"
+          ]
+        },
+        {
+          "id": "d198-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-appointment"
+        }
+      ]
+    }
+  ]
+}
