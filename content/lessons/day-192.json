@@ -1,0 +1,366 @@
+{
+  "day": 192,
+  "phase": 3,
+  "week": 28,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Science: plants, the earth and the moon",
+    "th": "วิทยาศาสตร์: พืช โลก และดวงจันทร์"
+  },
+  "objectives": [
+    {
+      "en": "Say facts about nature with if / when + present: If a plant has no water, it dies",
+      "th": "พูดข้อเท็จจริงเรื่องธรรมชาติด้วย if / when + ปัจจุบัน: If a plant has no water, it dies"
+    },
+    {
+      "en": "Use the words plant, grow, seed, air, earth, moon, around and die",
+      "th": "ใช้คำว่า plant, grow, seed, air, earth, moon, around และ die ได้"
+    },
+    {
+      "en": "Stress the important words in a long sentence: plants, need, water, light",
+      "th": "เน้นเสียงคำสำคัญในประโยคยาวได้: plants, need, water, light"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-plant",
+    "v-grow",
+    "v-seed",
+    "v-air",
+    "v-earth",
+    "v-moon",
+    "v-around",
+    "v-die"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sentence stress in facts",
+        "th": "การเน้นเสียงในประโยคข้อเท็จจริง"
+      },
+      "exercises": [
+        {
+          "id": "d192-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "ประโยคภาษาอังกฤษมีจังหวะหนักเบา เน้นคำเนื้อหา เช่น plants, need, water, light และพูด and, if, a, it เบา ๆ ส่วน earth ลงท้ายด้วยเสียงลิ้นแตะฟัน ไม่ใช่เสียง ด หรือ ส",
+          "examples": [
+            "Plants need water and light.",
+            "If a plant has no water, it dies."
+          ]
+        },
+        {
+          "id": "d192-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้น plants, need, water และ light"
+          },
+          "text": "Plants need water and light.",
+          "ipa": "/plænts niːd ˈwɔːtər ənd laɪt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: plants, the earth and the moon",
+        "th": "ฟัง: พืช โลก และดวงจันทร์"
+      },
+      "exercises": [
+        {
+          "id": "d192-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเกิดอะไรขึ้นถ้าพืชไม่มีน้ำ"
+          },
+          "audioText": "Mali: I love my garden. Plants need water, air and light. If a plant has no water, it dies. I put a seed in the ground and I give it water every day. When a seed has water and light, it grows.",
+          "question": {
+            "en": "What happens if a plant has no water?",
+            "th": "เกิดอะไรขึ้นถ้าพืชไม่มีน้ำ"
+          },
+          "choices": [
+            "It dies.",
+            "It grows.",
+            "It melts."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d192-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-plant"
+            },
+            {
+              "vocabId": "v-grow"
+            },
+            {
+              "vocabId": "v-seed"
+            },
+            {
+              "vocabId": "v-air"
+            },
+            {
+              "vocabId": "v-earth"
+            },
+            {
+              "vocabId": "v-moon"
+            },
+            {
+              "vocabId": "v-around"
+            },
+            {
+              "vocabId": "v-die"
+            }
+          ]
+        },
+        {
+          "id": "d192-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรโคจรรอบโลก"
+          },
+          "audioText": "Teacher: We live on the earth. The earth goes around the sun, and the moon goes around the earth. When it is night, we often see the moon. There is no air on the moon, so plants can't grow there.",
+          "question": {
+            "en": "What goes around the earth?",
+            "th": "อะไรโคจรรอบโลก"
+          },
+          "choices": [
+            "The moon",
+            "The sun",
+            "The air"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d192-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอรดน้ำต้นไม้เมื่อไร"
+          },
+          "audioText": "Leo: I have a small plant in my room. Before I go to school, I give it water. Ann: Do not give it a lot of water. If a plant has too much water, it can die. Leo: Thank you, Ann. I love my plant.",
+          "question": {
+            "en": "When does Leo give his plant water?",
+            "th": "ลีโอรดน้ำต้นไม้เมื่อไร"
+          },
+          "choices": [
+            "Before he goes to school",
+            "After he comes home",
+            "At night"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d192-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Plants need water and light. The moon goes around the earth."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: facts about nature",
+        "th": "พูด: ข้อเท็จจริงเรื่องธรรมชาติ"
+      },
+      "exercises": [
+        {
+          "id": "d192-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Plants need water, air and light.",
+            "If a plant has no water, it dies.",
+            "When a seed has water, it grows.",
+            "Mali puts a seed in the ground.",
+            "We live on the earth.",
+            "The earth goes around the sun.",
+            "The moon goes around the earth.",
+            "There is no air on the moon.",
+            "Trees grow slowly."
+          ]
+        },
+        {
+          "id": "d192-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าพืชต้องการอะไร พูดว่า Plants need ..."
+          },
+          "prompt": "What do plants need?",
+          "sampleAnswer": "Plants need water, air and light.",
+          "keywords": [
+            "need"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Mali's garden",
+        "th": "อ่าน: สวนของมาลี"
+      },
+      "exercises": [
+        {
+          "id": "d192-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Mali has a garden in Chiang Mai. In March she puts seeds in the ground. When a seed has water and light, it grows. Plants need air, too. If Mali forgets the water, the plants die, so she gives them water every morning before the sun is hot. At night Mali sits in her garden and looks at the moon. She says: \"The moon goes around the earth, and I walk around my garden.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What does a seed need to grow?",
+                "th": "เมล็ดต้องการอะไรจึงจะงอก"
+              },
+              "choices": [
+                "Water and light",
+                "Sugar and salt",
+                "Snow"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When does Mali give the plants water?",
+                "th": "มาลีรดน้ำต้นไม้เมื่อไร"
+              },
+              "choices": [
+                "Every morning",
+                "Every night",
+                "Once a week"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What goes around the earth?",
+                "th": "อะไรโคจรรอบโลก"
+              },
+              "choices": [
+                "The moon",
+                "The sun",
+                "The garden"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: facts about nature",
+        "th": "เขียน: ข้อเท็จจริงเรื่องธรรมชาติ"
+      },
+      "exercises": [
+        {
+          "id": "d192-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "moon",
+            "goes",
+            "around",
+            "the",
+            "earth"
+          ],
+          "answer": "The moon goes around the earth",
+          "statementOnly": true
+        },
+        {
+          "id": "d192-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาปัจจุบัน (ตาย; เติบโต)"
+          },
+          "text": "If a plant has no water, it ___. A seed ___ when it has water and light.",
+          "answer": [
+            "dies",
+            "grows"
+          ]
+        },
+        {
+          "id": "d192-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พืชต้องการน้ำ อากาศ และแสง",
+          "accept": [
+            "Plants need water, air and light",
+            "A plant needs water, air and light",
+            "Plants need water, air and sunshine"
+          ]
+        },
+        {
+          "id": "d192-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าพืชไม่มีน้ำ มันก็ตาย",
+          "accept": [
+            "If a plant has no water, it dies",
+            "If a plant does not have water, it dies",
+            "If a plant does not have any water, it dies",
+            "A plant dies if it has no water",
+            "A plant dies if it does not have water",
+            "A plant dies if it does not have any water",
+            "If plants have no water, they die",
+            "If plants do not have water, they die",
+            "If plants do not have any water, they die",
+            "Plants die if they have no water",
+            "Plants die if they do not have water",
+            "Plants die if they do not have any water",
+            "If a plant has no water, it will die",
+            "If the plant has no water, it will die",
+            "A plant will die if it has no water",
+            "The plant will die if it has no water"
+          ]
+        },
+        {
+          "id": "d192-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ดวงจันทร์โคจรรอบโลก",
+          "accept": [
+            "The moon goes around the earth",
+            "The moon moves around the earth",
+            "The moon travels around the earth"
+          ]
+        },
+        {
+          "id": "d192-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-earth"
+        }
+      ]
+    }
+  ]
+}
