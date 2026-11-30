@@ -33,7 +33,7 @@ const DOUBLING = new Set(["sit", "stop", "plan", "run", "get", "put", "swim", "b
  * -es only after s/x/z/ch/sh/o, y->ies, -ing/-ed with e-drop, doubling only for DOUBLING. The entry's own
  * `forms` win: a noun that lists its plural gets no -s, a verb that lists its past gets no -ed.
  */
-function regularForms(base: string, item: FormSource): string[] {
+export function regularForms(base: string, item: FormSource): string[] {
   const pos = item.pos;
   const listed = item.forms ?? {};
   const out: string[] = [];

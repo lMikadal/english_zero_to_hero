@@ -6,12 +6,13 @@
 //  - digits ("11" is not "eleven"): the tokens are letters only;
 //  - contractions ("I'm" does not hold "am"): tokens are compared as written, only a 's on the word itself is looked
 //    through (my friend's house);
-//  - (one fold IS added to the lexicon's forms: a verb's doubled final consonant, see sentenceForms)
+//  - (two folds ARE added to the lexicon's forms, see sentenceForms: a verb's doubled final consonant, and the entry's other
+//    spelling inflected like the headword: colors, grayer, traveled)
 //  - the helper word of a two-word form ("more delicious" does not make "more" a form of "delicious").
 // A two-word entry needs its other word too, as written, anywhere in the sentence ("get up" is not used by "I get a book").
 // Known limit without AI: the same spelling with another meaning counts (the noun "can" is satisfied by the modal, "leave"
 // by the direction "left").
-import { headIndex, listedAlternatives, usageForms, type FormSource } from "@/lib/content/rules/lexicon";
+import { headIndex, listedAlternatives, regularForms, usageForms, type FormSource } from "@/lib/content/rules/lexicon";
 import { countWords } from "./words";
 
 /** Fewer words than this is not a sentence. */
@@ -22,6 +23,34 @@ export const MAX_SENTENCE_CHARS = 500;
 /** winning, planned, travelled: one vowel + one consonant (never w, x, y) at the end of a verb. */
 const DOUBLES = /[^aeiou][aeiou][^aeiouwxy]$/;
 
+/**
+ * travel, cancel: more than one syllable, ending in one vowel + l. British spelling doubles that l (travelled), American does
+ * not (traveled). Only this shape: undoubling any other listed past would make another word (hopped -> hoped, planned -> planed).
+ */
+const L_UNDOUBLED_IN_US = /[aeiou].*[^aeiou][aeiou]l$/;
+const SPELLING_KEYS = ["usSpelling", "ukSpelling"];
+
+/**
+ * The entry's other spelling (colour -> color) inflected like the headword: its regular -s / -ing / -ed where the entry lists
+ * none, and every listed form that is headword + ending, respelled (colours -> colors, greyer -> grayer). Nothing else.
+ */
+function otherSpellingForms(entry: FormSource, head: string): string[] {
+  const listed = Object.entries(entry.forms ?? {});
+  const out: string[] = [];
+  for (const key of SPELLING_KEYS) {
+    const other = entry.forms?.[key]?.toLowerCase().trim();
+    if (!other || /\s/.test(other)) continue;
+    out.push(...regularForms(other, entry));
+    for (const [k, value] of listed) {
+      if (k === "gradable" || SPELLING_KEYS.includes(k)) continue;
+      for (const form of value.toLowerCase().split("/").map((x) => x.trim())) {
+        if (form.length > head.length && form.startsWith(head) && !/\s/.test(form)) out.push(`${other}${form.slice(head.length)}`);
+      }
+    }
+  }
+  return out;
+}
+
 export function sentenceForms(entry: FormSource): Set<string> {
   const forms = usageForms(entry);
   // The lexicon doubles a final consonant only for the few verbs the content rules needed. A learner's sentence must not be
@@ -31,6 +60,9 @@ export function sentenceForms(entry: FormSource): Set<string> {
   if (entry.pos === "verb" && DOUBLES.test(head)) for (const end of ["ing", "ed"]) forms.add(`${head}${head.slice(-1)}${end}`);
   if (entry.word.trim().split(/\s+/).length > 1) return forms; // head-word logic of the lexicon
   const alternatives = listedAlternatives(entry);
+  // The app takes both spellings elsewhere (spell_word): "colors" and "traveled" are the word as well.
+  for (const f of otherSpellingForms(entry, head)) forms.add(f);
+  if (entry.pos === "verb" && L_UNDOUBLED_IN_US.test(head) && alternatives.includes(`${head}led`)) for (const end of ["ed", "ing"]) forms.add(`${head}${end}`);
   const own = new Set([entry.word.toLowerCase(), ...alternatives.filter((a) => !/\s/.test(a))]);
   for (const a of alternatives) {
     const parts = a.split(/\s+/);
