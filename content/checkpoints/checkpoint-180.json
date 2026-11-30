@@ -1,0 +1,929 @@
+{
+  "afterDay": 180,
+  "cefr": "A2",
+  "title": {
+    "en": "Checkpoint 6: days 151–180",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 6: วันที่ 151–180"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        154,
+        160,
+        167,
+        174
+      ],
+      "exercises": [
+        {
+          "id": "c180-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "seen",
+              "b": "sin",
+              "answer": "a"
+            },
+            {
+              "a": "sit",
+              "b": "seat",
+              "answer": "a"
+            },
+            {
+              "a": "rich",
+              "b": "reach",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "seen",
+            "ee",
+            "ih"
+          ]
+        },
+        {
+          "id": "c180-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงต้นคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "yet",
+              "b": "jet",
+              "answer": "b"
+            },
+            {
+              "a": "Jess",
+              "b": "yes",
+              "answer": "b"
+            },
+            {
+              "a": "jeer",
+              "b": "year",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "just",
+            "y"
+          ]
+        },
+        {
+          "id": "c180-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "ball",
+              "b": "bowl",
+              "answer": "a"
+            },
+            {
+              "a": "woke",
+              "b": "walk",
+              "answer": "b"
+            },
+            {
+              "a": "bought",
+              "b": "boat",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "gone",
+            "or",
+            "ou"
+          ]
+        },
+        {
+          "id": "c180-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีเสียง s ท้ายคำหรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "sin",
+              "b": "since",
+              "answer": "b"
+            },
+            {
+              "a": "once",
+              "b": "one",
+              "answer": "a"
+            },
+            {
+              "a": "ten",
+              "b": "tense",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "since",
+            "s"
+          ]
+        },
+        {
+          "id": "c180-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "soon",
+              "b": "sun",
+              "answer": "a"
+            },
+            {
+              "a": "rum",
+              "b": "room",
+              "answer": "b"
+            },
+            {
+              "a": "school",
+              "b": "skull",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "too",
+            "ah"
+          ]
+        },
+        {
+          "id": "c180-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "burn",
+              "b": "born",
+              "answer": "b"
+            },
+            {
+              "a": "short",
+              "b": "shirt",
+              "answer": "b"
+            },
+            {
+              "a": "warm",
+              "b": "worm",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "born",
+            "er"
+          ]
+        },
+        {
+          "id": "c180-pron-07",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "chair",
+              "b": "share",
+              "answer": "a"
+            },
+            {
+              "a": "wash",
+              "b": "watch",
+              "answer": "b"
+            },
+            {
+              "a": "catch",
+              "b": "cash",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "ch",
+            "sh"
+          ]
+        },
+        {
+          "id": "c180-pron-08",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "egg",
+              "b": "edge",
+              "answer": "b"
+            },
+            {
+              "a": "badge",
+              "b": "bag",
+              "answer": "a"
+            },
+            {
+              "a": "ledge",
+              "b": "leg",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "g",
+            "jh"
+          ]
+        },
+        {
+          "id": "c180-pron-09",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีเสียง -ed ท้ายคำหรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "stay",
+              "b": "stayed",
+              "answer": "b"
+            },
+            {
+              "a": "climbed",
+              "b": "climb",
+              "answer": "b"
+            },
+            {
+              "a": "packed",
+              "b": "pack",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "-ed",
+            "d",
+            "t"
+          ]
+        },
+        {
+          "id": "c180-pron-10",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "taught",
+              "b": "thought",
+              "answer": "b"
+            },
+            {
+              "a": "tenth",
+              "b": "tent",
+              "answer": "a"
+            },
+            {
+              "a": "thank",
+              "b": "tank",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "author",
+            "th",
+            "t"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        154,
+        160,
+        167,
+        174
+      ],
+      "exercises": [
+        {
+          "id": "c180-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Dan, have you ever been abroad? Dan: No, I haven't. I have never been to a foreign country, but I have already bought a guidebook. I want to visit England. Rose: Have you ever been on a cruise? Dan: No, I haven't. Have you? Rose: No, I haven't. But I have been to the theatre.",
+          "question": {
+            "en": "What has Dan done?",
+            "th": "แดนเคยทำอะไรมาแล้ว"
+          },
+          "choices": [
+            "He has been abroad",
+            "He has bought a guidebook",
+            "He has been on a cruise"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c180-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาทางโทรศัพท์แล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Hello, Rose. Is Dan at home? Rose: No, he isn't. He has gone to the post office. Nan: Has Leo finished school yet? Rose: Yes, he has. He has just come home, but he has not done his homework yet.",
+          "question": {
+            "en": "Who is not at home now?",
+            "th": "ตอนนี้ใครไม่อยู่บ้าน"
+          },
+          "choices": [
+            "Rose",
+            "Leo",
+            "Dan"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c180-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo: My cousin graduated two years ago. Then he worked for a small company, but he resigned last year. He has worked at the hospital since November. My father is a doctor there. He has worked at the hospital for eight years.",
+          "question": {
+            "en": "How long has Leo's father worked at the hospital?",
+            "th": "พ่อของลีโอทำงานที่โรงพยาบาลมานานเท่าไรแล้ว"
+          },
+          "choices": [
+            "Since November",
+            "For eight years",
+            "For two years"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c180-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังโรสเล่าเรื่องวันเสาร์ที่แล้ว แล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Last Saturday I was cooking in the kitchen and Dan was washing the car. Leo was playing with his ball in the garden. The ball fell on the table and a cup broke. Leo shouted: Sorry! It was an accident.",
+          "question": {
+            "en": "Why did the cup break?",
+            "th": "ทำไมถ้วยแตก"
+          },
+          "choices": [
+            "Dan was washing it",
+            "The cup was too old",
+            "Leo's ball fell on the table"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c180-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "There has just been an accident near the stadium. An ambulance has already arrived.",
+          "accept": [
+            "There's just been an accident near the stadium. An ambulance has already arrived."
+          ]
+        },
+        {
+          "id": "c180-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "She has lived in this flat since March. It is big enough for two people.",
+          "accept": [
+            "She's lived in this flat since March. It is big enough for two people."
+          ]
+        },
+        {
+          "id": "c180-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "I was cooking dinner when I broke a glass. I was not careful enough."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        161,
+        168,
+        175
+      ],
+      "exercises": [
+        {
+          "id": "c180-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด have กับ has กลางประโยคออกเสียงเบา ส่วน haven't ออกเสียงเต็มและมีเสียง n ก่อน t (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "Have you ever seen a waterfall?",
+            "No, I haven't, but I have seen a big river.",
+            "Has your father ever been abroad?",
+            "Yes, he has. He has been to Japan twice."
+          ],
+          "phonemes": [
+            "have",
+            "haven't",
+            "has"
+          ]
+        },
+        {
+          "id": "c180-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง was กับ to เบา ๆ used to มีเสียง s ไม่ใช่ z และ -ly ท้ายคำออกเสียงเหมือน ลี (ไม่นับคะแนน)"
+          },
+          "text": "I was driving slowly when it started to rain. I used to drive too quickly.",
+          "ipa": "/aɪ wəz ˈdraɪvɪŋ ˈsloʊli wen ɪt ˈstɑːrtɪd tə reɪn aɪ juːst tə draɪv tuː ˈkwɪkli/",
+          "phonemes": [
+            "was",
+            "used to",
+            "-ly"
+          ]
+        },
+        {
+          "id": "c180-speak-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์สุดท้ายของ referee และเน้นพยางค์แรกของ accident กับ ambulance (ไม่นับคะแนน)"
+          },
+          "text": "The referee saw the accident and called an ambulance.",
+          "ipa": "/ðə ˌrefəˈriː sɔː ði ˈæksɪdənt ənd kɔːld ən ˈæmbjələns/",
+          "phonemes": [
+            "referee",
+            "accident",
+            "ambulance"
+          ]
+        },
+        {
+          "id": "c180-speak-04",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์ที่สองของ employer กับ promoted และพยางค์ที่สามของ unforgettable ส่วน -tion ท้ายคำ competition ออกเสียงสั้น ๆ เป็นพยางค์เดียว (ไม่นับคะแนน)"
+          },
+          "text": "My employer promoted me after the competition. It was an unforgettable day.",
+          "ipa": "/maɪ ɪmˈplɔɪər prəˈmoʊtɪd mi ˈæftər ðə ˌkɑːmpəˈtɪʃn ɪt wəz ən ˌʌnfərˈɡetəbl deɪ/",
+          "phonemes": [
+            "invent",
+            "-tion",
+            "unforgettable"
+          ]
+        },
+        {
+          "id": "c180-speak-05",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "Have you ever been abroad? How long have you lived in your town?",
+          "sampleAnswer": "No, I haven't. I have never been abroad, but I have been to Chiang Mai twice. I have lived in my town for ten years.",
+          "keywords": [
+            "have",
+            "lived"
+          ]
+        },
+        {
+          "id": "c180-speak-06",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What did you use to do when you were a kid? What were you doing at eight o'clock last night?",
+          "sampleAnswer": "When I was a kid, I used to play in the garden every day. At eight o'clock last night I was watching TV.",
+          "keywords": [
+            "used",
+            "was"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        154,
+        160,
+        167,
+        174
+      ],
+      "exercises": [
+        {
+          "id": "c180-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องแฟลตใหม่ของลูกพี่ลูกน้องของลีโอ แล้วตอบคำถาม"
+          },
+          "text": "Leo's cousin moved last Saturday. His old apartment was too noisy and it was too far from the hospital. His new flat is near the hospital. It is furnished and it is big enough, but it does not have a garage. Dan and Leo carried the boxes. The cousin has already unpacked three boxes and he has decorated the living room in blue. He has not decorated the kitchen yet. He has lived in the flat for a week. The landlord is kind.",
+          "questions": [
+            {
+              "question": {
+                "en": "What was wrong with the old apartment?",
+                "th": "อะพาร์ตเมนต์เก่ามีปัญหาอะไร"
+              },
+              "choices": [
+                "It was too small",
+                "It was too noisy",
+                "It was too expensive"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What has the cousin not done yet?",
+                "th": "ลูกพี่ลูกน้องยังไม่ได้ทำอะไร"
+              },
+              "choices": [
+                "He has not decorated the kitchen",
+                "He has not unpacked any boxes",
+                "He has not decorated the living room"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How long has the cousin lived in the new flat?",
+                "th": "ลูกพี่ลูกน้องอยู่แฟลตใหม่มานานเท่าไรแล้ว"
+              },
+              "choices": [
+                "For a year",
+                "Since November",
+                "For a week"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c180-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องชีวิตของเรย์ แล้วตอบคำถาม"
+          },
+          "text": "Ray is seventy. He was born in a small village. He left school when he was a teenager and he married when he was twenty-five. He retired ten years ago and he has a small pension. Ray used to run every morning. Last year he had an operation on his leg. He has recovered, but he does not run nowadays. He walks slowly every day and he has a nap after lunch. He has worn his old hat for ten years.",
+          "questions": [
+            {
+              "question": {
+                "en": "When did Ray retire?",
+                "th": "เรย์เกษียณเมื่อไร"
+              },
+              "choices": [
+                "Ten years ago",
+                "Last year",
+                "When he was twenty-five"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What happened last year?",
+                "th": "ปีที่แล้วเกิดอะไรขึ้น"
+              },
+              "choices": [
+                "Ray married",
+                "Ray left school",
+                "Ray had an operation"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "What does Ray do every day nowadays?",
+                "th": "ทุกวันนี้เรย์ทำอะไรทุกวัน"
+              },
+              "choices": [
+                "He runs",
+                "He walks slowly",
+                "He works in the village"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "c180-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านบทสนทนาแล้วตอบคำถาม"
+          },
+          "text": "Leo comes home from football. He has a bruise on his arm.\nRose: Leo! What has happened to your arm?\nLeo: I was playing football when I slipped on the wet ground. It is only a small bruise.\nRose: Has Dan seen it yet?\nLeo: Yes, he has. He has just looked at it. He says it is not an emergency.\nRose: Good. But you were not careful enough. You should play carefully on wet ground.\nLeo: Sorry. I will be more careful.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where is Leo's bruise?",
+                "th": "รอยฟกช้ำของลีโออยู่ที่ไหน"
+              },
+              "choices": [
+                "On his leg",
+                "On his head",
+                "On his arm"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "What was Leo doing when he slipped?",
+                "th": "ลีโอกำลังทำอะไรตอนที่เขาลื่น"
+              },
+              "choices": [
+                "He was playing football",
+                "He was running to school",
+                "He was washing the floor"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who has looked at the bruise?",
+                "th": "ใครดูรอยฟกช้ำแล้ว"
+              },
+              "choices": [
+                "The coach",
+                "Dan",
+                "A nurse"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        154,
+        160,
+        167,
+        174
+      ],
+      "exercises": [
+        {
+          "id": "c180-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "have",
+            "How",
+            "long",
+            "you",
+            "lived",
+            "in",
+            "this",
+            "town"
+          ],
+          "answer": "How long have you lived in this town"
+        },
+        {
+          "id": "c180-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "finished",
+            "Has",
+            "yet",
+            "Leo",
+            "his",
+            "homework"
+          ],
+          "answer": "Has Leo finished his homework yet"
+        },
+        {
+          "id": "c180-write-03",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคปฏิเสธ (เรื่องเมื่อก่อน)"
+          },
+          "words": [
+            "use",
+            "I",
+            "didn't",
+            "to",
+            "like",
+            "vegetables"
+          ],
+          "answer": "I didn't use to like vegetables",
+          "accept": [
+            "Didn't I use to like vegetables"
+          ]
+        },
+        {
+          "id": "c180-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในวงเล็บให้ถูกรูป: อดีต, ช่อง 3 หรือ have / has + ช่อง 3"
+          },
+          "text": "I have never ___ (see) an earthquake. Ann has ___ (fly) several times. Dan ___ (drive) the blue car for five years. He drives it every day. Ray ___ (retire) ten years ago.",
+          "answer": [
+            "seen",
+            "flown",
+            "has driven",
+            "retired"
+          ]
+        },
+        {
+          "id": "c180-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เลือกคำในวงเล็บเติมในช่องว่าง"
+          },
+          "text": "Dan is not at home. He has ___ (been / gone) to the post office. I can't play football now. I have not finished my homework ___ (already / yet). Nan has taught ___ (for / since) twelve years. Leo is nine. He is not old ___ (too / enough) to drive a car.",
+          "answer": [
+            "gone",
+            "yet",
+            "for",
+            "enough"
+          ]
+        },
+        {
+          "id": "c180-write-06",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำที่บอกวิธีทำ (adverb) โดยเปลี่ยนจากคำคุณศัพท์ในประโยคข้างหน้า"
+          },
+          "text": "Dan is a careful driver. He drives ___. Leo is a good football player. He plays football ___. Ray is old and slow nowadays. He walks ___. Rose's English is fluent. She speaks English ___.",
+          "answer": [
+            "carefully",
+            "well",
+            "slowly",
+            "fluently"
+          ]
+        },
+        {
+          "id": "c180-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณเคยเห็นน้ำท่วมไหม",
+          "accept": [
+            "Have you ever seen a flood",
+            "Have you seen a flood",
+            "Have you ever seen a flood before",
+            "Have you seen a flood before",
+            "Have you ever seen floods",
+            "Did you ever see a flood"
+          ]
+        },
+        {
+          "id": "c180-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "รถพยาบาลเพิ่งมาถึง",
+          "accept": [
+            "The ambulance has just arrived",
+            "An ambulance has just arrived",
+            "The ambulance just arrived",
+            "An ambulance just arrived",
+            "The ambulance has just come",
+            "An ambulance has just come",
+            "The ambulance just came",
+            "An ambulance just came"
+          ]
+        },
+        {
+          "id": "c180-write-09",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (เรื่องที่ทำเป็นประจำเมื่อก่อน ตอนนี้ไม่ทำแล้ว)"
+          },
+          "th": "เมื่อก่อนฉันเล่นเปียโน",
+          "accept": [
+            "I used to play the piano",
+            "I used to play piano",
+            "In the past I used to play the piano",
+            "In the past I used to play piano",
+            "I used to play the piano in the past",
+            "I used to play piano in the past",
+            "I used to play the piano before",
+            "I used to play piano before",
+            "I played the piano in the past",
+            "I played piano in the past",
+            "In the past I played the piano",
+            "In the past I played piano",
+            "I played the piano before",
+            "I played piano before"
+          ]
+        },
+        {
+          "id": "c180-write-10",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอกำลังนอนหลับตอนที่นาฬิกาปลุกดัง",
+          "accept": [
+            "Leo was sleeping when the alarm rang",
+            "When the alarm rang Leo was sleeping",
+            "Leo was sleeping when the alarm clock rang",
+            "When the alarm clock rang Leo was sleeping",
+            "Leo was sleeping when his alarm rang",
+            "When his alarm rang Leo was sleeping",
+            "Leo was sleeping when his alarm clock rang",
+            "When his alarm clock rang Leo was sleeping",
+            "The alarm rang while Leo was sleeping",
+            "While Leo was sleeping the alarm rang",
+            "The alarm clock rang while Leo was sleeping",
+            "While Leo was sleeping the alarm clock rang",
+            "The alarm rang when Leo was sleeping",
+            "The alarm clock rang when Leo was sleeping",
+            "When Leo was sleeping the alarm rang",
+            "When Leo was sleeping the alarm clock rang",
+            "When Leo was sleeping his alarm rang",
+            "When Leo was sleeping his alarm clock rang"
+          ]
+        },
+        {
+          "id": "c180-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-earthquake"
+            },
+            {
+              "vocabId": "v-bandage"
+            },
+            {
+              "vocabId": "v-landlord"
+            },
+            {
+              "vocabId": "v-referee"
+            },
+            {
+              "vocabId": "v-bruise"
+            }
+          ]
+        },
+        {
+          "id": "c180-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-scenery"
+            },
+            {
+              "vocabId": "v-headline"
+            },
+            {
+              "vocabId": "v-pension"
+            },
+            {
+              "vocabId": "v-anniversary"
+            },
+            {
+              "vocabId": "v-legend"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
