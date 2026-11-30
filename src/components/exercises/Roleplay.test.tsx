@@ -231,8 +231,7 @@ describe("Roleplay (scripted, no AI)", () => {
 
   it("a roleplay without turns that reaches the component anyway can be skipped, never answered", async () => {
     const p = props();
-    const { turns: _turns, ...bare } = exercise;
-    renderWithAudio(<Roleplay {...p} exercise={bare} />, fakeAudio(true));
+    renderWithAudio(<Roleplay {...p} exercise={{ ...exercise, turns: undefined }} />, fakeAudio(true));
     await userEvent.click(screen.getByRole("button", { name: "ข้าม" }));
     expect(p.onContinue).toHaveBeenCalledTimes(1);
     expect(p.onAnswer).not.toHaveBeenCalled();

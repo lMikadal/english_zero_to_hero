@@ -31,6 +31,7 @@ type AnswerByType = {
   shadowing: Kind<"self">;
   speak_answer: Kind<"self">;
   use_in_sentence: Kind<"self">;
+  roleplay: Kind<"roleplay">;
 };
 
 /** The answer kind a type produces; `never` for types that have no attempt (phoneme_intro, unsupported types). */

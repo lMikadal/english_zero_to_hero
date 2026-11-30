@@ -79,9 +79,9 @@ describe("gradeExercise on real days 1-7 content", () => {
   it("covers every type that appears in days 1-7", () => {
     const types = new Set(allExercises().map((e) => e.exercise.type));
     expect([...types].filter((t) => t !== "phoneme_intro" && !(t in cases))).toEqual([]);
-    // grammar_note and spell_word are supported but not used in days 1-7
-    expect([...types].sort()).toEqual([...SUPPORTED_TYPES].filter((t) => t !== "grammar_note" && t !== "spell_word" && t !== "use_in_sentence").sort());
-    expect(SUPPORTED_TYPES).toHaveLength(16);
+    // grammar_note, spell_word, use_in_sentence and roleplay are supported but not used in days 1-7
+    expect([...types].sort()).toEqual([...SUPPORTED_TYPES].filter((t) => t !== "grammar_note" && t !== "spell_word" && t !== "use_in_sentence" && t !== "roleplay").sort());
+    expect(SUPPORTED_TYPES).toHaveLength(17);
   });
 
   it("phoneme_intro has no attempt row: it is unsupported for grading", () => {
