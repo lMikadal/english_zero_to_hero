@@ -780,13 +780,13 @@ describe("phase 3 week 28-29: zero conditional 190, time clauses 191, first cond
   it("if + a clause is gated at 190 (an error, not a warning); asked if / know if and when + present are free", () => {
     for (const t of ["If you heat ice, it melts.", "Ice melts if you heat it.", "What happens if you heat ice?"]) { expect(has(189, t, 190), t).toBe(true); expect(has(190, t, 190), t).toBe(false); }
     expect(at(189, "If you heat ice, it melts.").every((p) => p.severity !== "warning")).toBe(true);
-    for (const t of ["I asked if he was ready.", "I do not know if it is open.", "You mustn't cross the road when the light is red.", "He keeps walking when it is hot."]) { expect(has(100, t, 190), t).toBe(false); expect(has(100, t, 191), t).toBe(false); }
+    for (const t of ["I asked if he was ready.", "I do not know if it is open.", "Say if you are a student, a teacher or a doctor.", "You mustn't cross the road when the light is red.", "He keeps walking when it is hot."]) { expect(has(100, t, 190), t).toBe(false); expect(has(100, t, 191), t).toBe(false); }
   });
   it("a time clause about the future (will / going to + when + present) and before / after + a clause are gated at 191", () => {
     for (const t of ["I will call you when I arrive.", "When I arrive, I will call you.", "I'll call you when Leo arrives.", "I wash my hands before I eat.", "After he finishes school, he plays football.", "Leo is going to play after he finishes his homework.", "We eat after the bus arrives.", "Dan calls Rose before Leo arrives."]) {
       expect(has(190, t, 191), t).toBe(true); expect(has(191, t, 191), t).toBe(false);
     }
-    for (const t of ["I brush my teeth before bed.", "After lunch I play.", "When will you arrive?", "I was cooking when the phone rang.", "Look after it carefully.", "The class before lunch is big.", "I left school when I was a teenager.", "After you!", "We meet after the bus stop.", "I will look after you."]) expect(has(100, t, 191), t).toBe(false);
+    for (const t of ["I brush my teeth before bed.", "After lunch I play.", "When will you arrive?", "I was cooking when the phone rang.", "Look after it carefully.", "The class before lunch is big.", "I left school when I was a teenager.", "After you!", "We meet after the bus stop.", "I will look after you.", "Use the most, will and going to when you talk about school."]) expect(has(100, t, 191), t).toBe(false);
   });
   it("if / unless + will (the first conditional) and every unless are gated at 197; the zero conditional is not", () => {
     for (const t of ["If it rains, I will stay home.", "I'll stay home if it rains.", "We won't play unless it stops.", "Unless you hurry, you will be late.", "Do not call unless you are ill."]) { expect(has(196, t, 197), t).toBe(true); expect(has(197, t, 197), t).toBe(false); }
