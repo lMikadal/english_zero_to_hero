@@ -1,0 +1,350 @@
+{
+  "day": 179,
+  "phase": 3,
+  "week": 26,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Small accidents: a bruise, a scratch, an emergency",
+    "th": "อุบัติเหตุเล็ก ๆ: รอยช้ำ รอยข่วน เหตุฉุกเฉิน"
+  },
+  "objectives": [
+    {
+      "en": "Tell a small accident with the past continuous and the past simple: I was running when I slipped",
+      "th": "เล่าอุบัติเหตุเล็ก ๆ ด้วย past continuous และอดีตได้: I was running when I slipped"
+    },
+    {
+      "en": "Use accident words: slip, stumble, bruise, scratch, careless, emergency, ambulance",
+      "th": "ใช้คำเกี่ยวกับอุบัติเหตุได้: slip, stumble, bruise, scratch, careless, emergency, ambulance"
+    },
+    {
+      "en": "Say the stress in ambulance (first syllable) and emergency (second syllable)",
+      "th": "เน้นเสียง ambulance (พยางค์แรก) และ emergency (พยางค์ที่สอง) ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-slip",
+    "v-stumble",
+    "v-ambulance",
+    "v-bruise",
+    "v-emergency",
+    "v-careless",
+    "v-scratch"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in ambulance and emergency",
+        "th": "การเน้นเสียงใน ambulance และ emergency"
+      },
+      "exercises": [
+        {
+          "id": "d179-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ambulance",
+          "ipa": "/ˈæm/",
+          "tipTh": "ambulance เน้นพยางค์แรก AMbulance /ˈæmbjələns/ ส่วน emergency เน้นพยางค์ที่สอง eMERgency /ɪˈmɜːrdʒənsi/ และ careless /ˈkerləs/ ลงท้ายเสียงเบา /ləs/ ไม่ใช่ /lɛs/",
+          "examples": [
+            "ambulance",
+            "emergency",
+            "careless",
+            "scratch"
+          ]
+        },
+        {
+          "id": "d179-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ambulance เน้นพยางค์แรก"
+          },
+          "text": "Call an ambulance.",
+          "ipa": "/kɔːl ən ˈæmbjələns/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: small accidents",
+        "th": "ฟัง: อุบัติเหตุเล็ก ๆ"
+      },
+      "exercises": [
+        {
+          "id": "d179-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอมีอะไร"
+          },
+          "audioText": "Leo: Yesterday I was running near the bathroom when I slipped on the wet floor. I have a small bruise on my arm. Dan looked at my arm and said it was only a bruise. It was not an emergency.",
+          "question": {
+            "en": "What does Leo have?",
+            "th": "ลีโอมีอะไร"
+          },
+          "choices": [
+            "A small bruise",
+            "A big bandage",
+            "A broken arm"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d179-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-slip"
+            },
+            {
+              "vocabId": "v-stumble"
+            },
+            {
+              "vocabId": "v-ambulance"
+            },
+            {
+              "vocabId": "v-bruise"
+            },
+            {
+              "vocabId": "v-emergency"
+            },
+            {
+              "vocabId": "v-careless"
+            },
+            {
+              "vocabId": "v-scratch"
+            }
+          ]
+        },
+        {
+          "id": "d179-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าววิทยุแล้วตอบว่าอะไรมาเร็ว"
+          },
+          "audioText": "Radio: A man was crossing the road near the market when a careless driver came. The man stumbled and fell, and an ambulance came quickly. The man is fine. He has a scratch on his hand.",
+          "question": {
+            "en": "What came quickly?",
+            "th": "อะไรมาเร็ว"
+          },
+          "choices": [
+            "An ambulance",
+            "A bus",
+            "A taxi"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d179-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแดนแล้วตอบว่าต้องเรียกอะไรเมื่อมีเหตุฉุกเฉิน"
+          },
+          "audioText": "Dan: In an emergency, call an ambulance. Do not be careless: do not run on a wet floor. A small scratch or a bruise is not an emergency.",
+          "question": {
+            "en": "What do you call in an emergency?",
+            "th": "เมื่อมีเหตุฉุกเฉินต้องเรียกอะไร"
+          },
+          "choices": [
+            "An ambulance",
+            "A taxi",
+            "A teacher"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d179-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Call an ambulance in an emergency."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: small accidents",
+        "th": "พูด: อุบัติเหตุเล็ก ๆ"
+      },
+      "exercises": [
+        {
+          "id": "d179-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I slipped on the wet floor.",
+            "Leo has a small bruise on his arm.",
+            "It is not an emergency.",
+            "Call an ambulance.",
+            "The man stumbled and fell.",
+            "Do not stumble on the stairs.",
+            "A careless driver is dangerous.",
+            "Leo has a scratch on his hand.",
+            "I was running when I slipped.",
+            "Do not be careless."
+          ]
+        },
+        {
+          "id": "d179-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามนี้ พูดว่า Yes, I have. หรือ No, I haven't."
+          },
+          "prompt": "Have you ever had a bruise?",
+          "sampleAnswer": "Yes, I have.",
+          "keywords": [
+            "have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo slipped",
+        "th": "อ่าน: ลีโอลื่น"
+      },
+      "exercises": [
+        {
+          "id": "d179-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Saturday Leo was playing football when he slipped on the wet ground. He has a small bruise on his arm and a scratch on his hand. Dan looked at the scratch. It was not an emergency and Leo did not need an ambulance. Dan says: \"Leo, do not be careless. Play carefully.\" Leo smiled.",
+          "questions": [
+            {
+              "question": {
+                "en": "What was Leo doing when he slipped?",
+                "th": "ลีโอกำลังทำอะไรตอนที่ลื่น"
+              },
+              "choices": [
+                "Playing football",
+                "Running to school",
+                "Cooking"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Did Leo need an ambulance?",
+                "th": "ลีโอต้องใช้รถพยาบาลไหม"
+              },
+              "choices": [
+                "No, he didn't.",
+                "Yes, he did.",
+                "Yes, he does."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo have on his arm?",
+                "th": "ลีโอมีอะไรที่แขน"
+              },
+              "choices": [
+                "A bruise",
+                "A bandage",
+                "A scratch"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: small accidents",
+        "th": "เขียน: อุบัติเหตุเล็ก ๆ"
+      },
+      "exercises": [
+        {
+          "id": "d179-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "slipped",
+            "on",
+            "the",
+            "wet",
+            "floor"
+          ],
+          "answer": "I slipped on the wet floor",
+          "statementOnly": true
+        },
+        {
+          "id": "d179-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (กำลังวิ่ง; ลื่น)"
+          },
+          "text": "I ___ running when I ___.",
+          "answer": [
+            "was",
+            "slipped"
+          ]
+        },
+        {
+          "id": "d179-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอมีรอยช้ำเล็ก ๆ ที่แขน",
+          "accept": [
+            "Leo has a small bruise on his arm",
+            "Leo has a small bruise on the arm"
+          ]
+        },
+        {
+          "id": "d179-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "นี่ไม่ใช่เหตุฉุกเฉิน",
+          "accept": [
+            "This is not an emergency",
+            "It is not an emergency",
+            "It's not an emergency"
+          ]
+        },
+        {
+          "id": "d179-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอกำลังเล่นฟุตบอลตอนที่เขาลื่น",
+          "accept": [
+            "Leo was playing football when he slipped",
+            "When Leo slipped he was playing football"
+          ]
+        },
+        {
+          "id": "d179-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-emergency"
+        }
+      ]
+    }
+  ]
+}

@@ -138,3 +138,13 @@ describe("tokenize: pronoun + 'd is would (I'd like, we'd like)", () => {
     expect(tokenize("Leo'd like tea")).not.toContain("would");
   });
 });
+
+describe("forms.pattern is a marker (ing / to / both), not a word form", () => {
+  it("does not make 'to', 'ing' or 'both' a surface form of the verb", () => {
+    const forms = surfaceForms(vocabItem({ id: "v-want", word: "want", pos: "verb", forms: { pattern: "to", past: "wanted" } }));
+    expect(forms.has("to")).toBe(false);
+    expect(forms.has("wanted")).toBe(true);
+    expect(surfaceForms(vocabItem({ id: "v-like", word: "like", pos: "verb", forms: { pattern: "both" } })).has("both")).toBe(false);
+  });
+});
+

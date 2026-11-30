@@ -1,0 +1,378 @@
+{
+  "day": 184,
+  "phase": 3,
+  "week": 27,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "A few friends, a little time",
+    "th": "เพื่อนสองสามคน เวลานิดหน่อย"
+  },
+  "objectives": [
+    {
+      "en": "Use a few with plural nouns and a little with uncountable nouns: a few friends, a little water",
+      "th": "ใช้ a few กับนามพหูพจน์ และ a little กับนามนับไม่ได้ได้: a few friends, a little water"
+    },
+    {
+      "en": "Remember many (countable) and much (uncountable), and say plenty of, a handful of and a spoonful of",
+      "th": "ทบทวน many (นับได้) และ much (นับไม่ได้) และใช้ plenty of, a handful of, a spoonful of ได้"
+    },
+    {
+      "en": "Say /fjuː/ in few and the quick /t/ in little",
+      "th": "ออกเสียง /fjuː/ ใน few และ /t/ ที่เร็วใน little ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-few",
+    "v-plenty",
+    "v-amount",
+    "v-handful",
+    "v-spoonful",
+    "v-crowd"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The words few and little",
+        "th": "คำว่า few และ little"
+      },
+      "exercises": [
+        {
+          "id": "d184-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "few",
+          "ipa": "/fjuː/",
+          "tipTh": "few /fjuː/ ขึ้นต้นด้วย /f/ แล้ว /j/ ไม่ใช่ /fɪu/ และ a few พูดติดกัน /əˈfjuː/ ส่วน little /ˈlɪtl/ ตัว t สั้นและเบามาก (ในอเมริกันคล้าย /d/) ท้ายคำเป็น /l/ ไม่ใช่ /n/",
+          "examples": [
+            "few",
+            "little",
+            "plenty",
+            "crowd"
+          ]
+        },
+        {
+          "id": "d184-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม a few ติดกัน"
+          },
+          "text": "I have a few friends.",
+          "ipa": "/aɪ hæv ə fjuː frendz/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a few or a little?",
+        "th": "ฟัง: a few หรือ a little"
+      },
+      "exercises": [
+        {
+          "id": "d184-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "a few และ a little: มีอยู่บ้าง",
+          "bodyTh": "a few + นามนับได้พหูพจน์ = มีอยู่บ้าง a few friends. a little + นามนับไม่ได้ = มีอยู่นิดหน่อย a little water. มาก: many + นับได้ (many friends), much + นับไม่ได้ (How much water?) a lot of ใช้ได้ทั้งสอง\nผิดบ่อย: a few water ✗ → a little water ✓ และ a little friends ✗ → a few friends ✓",
+          "examples": [
+            {
+              "en": "I have a few friends.",
+              "th": "ฉันมีเพื่อนอยู่สองสามคน"
+            },
+            {
+              "en": "We have a little time.",
+              "th": "เรามีเวลาอยู่นิดหน่อย"
+            },
+            {
+              "en": "How many friends do you have?",
+              "th": "คุณมีเพื่อนกี่คน"
+            },
+            {
+              "en": "How much time do you have?",
+              "th": "คุณมีเวลาเท่าไร"
+            }
+          ],
+          "structures": [
+            "few-little"
+          ],
+          "table": [
+            [
+              "คำ",
+              "ใช้กับ",
+              "ตัวอย่าง"
+            ],
+            [
+              "a few",
+              "นามนับได้ (พหูพจน์)",
+              "a few friends"
+            ],
+            [
+              "a little",
+              "นามนับไม่ได้",
+              "a little water"
+            ],
+            [
+              "many / much",
+              "นับได้ / นับไม่ได้",
+              "many friends, much water"
+            ]
+          ]
+        },
+        {
+          "id": "d184-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนใส่น้ำตาลในกาแฟเท่าไร"
+          },
+          "audioText": "Rose: Leo has a few friends at school. We have a little time before dinner. Dan puts a spoonful of sugar in his coffee. There is plenty of rice.",
+          "question": {
+            "en": "How much sugar does Dan put in his coffee?",
+            "th": "แดนใส่น้ำตาลในกาแฟเท่าไร"
+          },
+          "choices": [
+            "A spoonful",
+            "A handful",
+            "A lot"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d184-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-few"
+            },
+            {
+              "vocabId": "v-plenty"
+            },
+            {
+              "vocabId": "v-amount"
+            },
+            {
+              "vocabId": "v-handful"
+            },
+            {
+              "vocabId": "v-spoonful"
+            },
+            {
+              "vocabId": "v-crowd"
+            }
+          ]
+        },
+        {
+          "id": "d184-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนต้องการอะไร"
+          },
+          "audioText": "Nan: There is a big crowd at the market today. I need a few bananas and a little salt. Rose: We have plenty of rice. Take a handful of rice and a spoonful of sugar, Leo. A small amount of salt is enough.",
+          "question": {
+            "en": "What does Nan need?",
+            "th": "แนนต้องการอะไร"
+          },
+          "choices": [
+            "A few bananas and a little salt",
+            "Plenty of rice",
+            "A crowd"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d184-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I have a few friends and a little time."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: a few and a little",
+        "th": "พูด: a few และ a little"
+      },
+      "exercises": [
+        {
+          "id": "d184-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have a few friends.",
+            "I have a little time.",
+            "There is a little water.",
+            "Leo has a few toys.",
+            "We have plenty of rice.",
+            "Dan puts a spoonful of sugar in his coffee.",
+            "Take a handful of rice.",
+            "There is a crowd at the stadium.",
+            "The amount of salt is small."
+          ]
+        },
+        {
+          "id": "d184-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณมีเพื่อนกี่คน พูดว่า I have a few friends."
+          },
+          "prompt": "Do you have a lot of friends?",
+          "sampleAnswer": "I have a few friends.",
+          "keywords": [
+            "few"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: at the market",
+        "th": "อ่าน: ที่ตลาด"
+      },
+      "exercises": [
+        {
+          "id": "d184-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo is at the market with Rose on Saturday morning. There is a big crowd. Rose needs a few bananas and a little salt. They have plenty of rice at home. Leo has a few coins and he buys a small cake. A small amount of sugar is in the cake. Rose takes a handful of rice and a spoonful of sugar for dinner.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Rose need?",
+                "th": "โรสต้องการอะไร"
+              },
+              "choices": [
+                "A few bananas and a little salt",
+                "Plenty of rice",
+                "A big cake"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What do they have plenty of at home?",
+                "th": "ที่บ้านพวกเขามีอะไรเหลือเฟือ"
+              },
+              "choices": [
+                "Rice",
+                "Salt",
+                "Bananas"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo have?",
+                "th": "ลีโอมีอะไร"
+              },
+              "choices": [
+                "A few coins",
+                "A big crowd",
+                "A little salt"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: a few or a little?",
+        "th": "เขียน: a few หรือ a little"
+      },
+      "exercises": [
+        {
+          "id": "d184-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "have",
+            "a",
+            "few",
+            "friends"
+          ],
+          "answer": "I have a few friends",
+          "statementOnly": true
+        },
+        {
+          "id": "d184-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย few หรือ little (เพื่อน นับได้; เวลา นับไม่ได้)"
+          },
+          "text": "I have a ___ friends. I have a ___ time.",
+          "answer": [
+            "few",
+            "little"
+          ]
+        },
+        {
+          "id": "d184-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันมีเพื่อนอยู่สองสามคน",
+          "accept": [
+            "I have a few friends"
+          ]
+        },
+        {
+          "id": "d184-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มีน้ำอยู่นิดหน่อย",
+          "accept": [
+            "There is a little water",
+            "I have a little water",
+            "We have a little water"
+          ]
+        },
+        {
+          "id": "d184-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เรามีข้าวเหลือเฟือ",
+          "accept": [
+            "We have plenty of rice",
+            "We have a lot of rice",
+            "We have lots of rice"
+          ]
+        },
+        {
+          "id": "d184-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-amount"
+        }
+      ]
+    }
+  ]
+}

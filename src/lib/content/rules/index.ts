@@ -1,6 +1,7 @@
 // All content rule families, in the order they are reported. Each is a pure function of the RuleContext.
 import type { ContentData, Problem } from "../loader";
 import { buildContext } from "./context";
+import { checkAFewThai } from "./a-few-thai";
 import { checkAnswerForms } from "./answer-forms";
 import { checkArrangeQuestion } from "./arrange-question";
 import { checkArrangeWords } from "./arrange-words";
@@ -17,7 +18,10 @@ import { checkStressClaims } from "./stress-claims";
 import { checkWordBlocklist } from "./word-blocklist";
 import { checkGrammarNotYet } from "./grammar-not-yet";
 import { checkPhonemeTagSounds, checkPhonemeTags } from "./phoneme-tags";
+import { checkNoteExampleAccept } from "./note-example-accept";
+import { checkPhonemeIntroExamples } from "./phoneme-intro-examples";
 import { checkPhraseLint } from "./phrase-lint";
+import { checkReviewDictation } from "./review-dictation";
 import { checkStativeContinuous } from "./stative-continuous";
 import { checkStrictContraction } from "./strict-contraction";
 import { checkTryOn } from "./try-on";
@@ -32,6 +36,7 @@ import { checkPossessivePairAccept } from "./possessive-pair-accept";
 import { checkPhaseReviewCoverage } from "./phase-review-coverage";
 import { checkPresentPerfectForm } from "./present-perfect-form";
 import { checkMannerAdverbForm } from "./manner-adverb-form";
+import { checkPatternForms } from "./pattern-forms";
 import { checkDurationFacts } from "./duration-facts";
 import { checkForSinceForm } from "./for-since-form";
 import { checkParticiplePractice } from "./participle-practice";
@@ -67,5 +72,5 @@ import { checkTaughtWords, checkVocabUsedOnItsDay } from "./taught-words";
 
 export function checkContentRules(data: ContentData): Problem[] {
   const ctx = buildContext(data);
-  return [...checkSpellWord(ctx), ...checkUseInSentence(ctx), ...checkTaughtWords(ctx), ...checkGrammarNotYet(ctx), ...checkGrammarNote(ctx), ...checkGrammarNoteRequired(ctx), ...checkGrammarNoteLength(ctx), ...checkWordBlocklist(ctx), ...checkFrontedVariant(ctx), ...checkMinimalPairAccents(ctx), ...checkStressClaims(ctx), ...checkVocabUsedOnItsDay(ctx), ...checkGlossUniqueness(ctx), ...checkPronunciation(ctx), ...checkSoundWords(ctx), ...checkPhonemeTags(ctx), ...checkPhonemeTagSounds(ctx), ...checkPhraseLint(ctx), ...checkTryOn(ctx), ...checkStativeContinuous(ctx), ...checkStrictContraction(ctx), ...checkTenselessPastPrompt(ctx), ...checkBathVowel(ctx), ...checkWrongPastForm(ctx), ...checkDidPast(ctx), ...checkLiteralEscape(ctx), ...checkModalBase(ctx), ...checkModalDoSupport(ctx), ...checkHaveToForm(ctx), ...checkWouldLikeForm(ctx), ...checkWrongComparative(ctx), ...checkWrongSuperlative(ctx), ...checkMissingTheSuperlative(ctx), ...checkSuperlativeGroup(ctx), ...checkInfinitiveForm(ctx), ...checkWantBareVerb(ctx), ...checkCardPairMismatch(ctx), ...checkTimeOfDayAccept(ctx), ...checkPossessiveAccept(ctx), ...checkEllipticalAccept(ctx), ...checkSynonymComparativeAccept(ctx), ...checkWeakFormIpa(ctx), ...checkRequestFillBlank(ctx), ...checkBlankChoices(ctx), ...checkBedGloss(ctx), ...checkCountability(ctx), ...checkStrictSpelling(ctx), ...checkSuddenlyTense(ctx), ...checkPlacePrepositions(ctx), ...checkPhaseReviewCoverage(ctx), ...checkPresentPerfectForm(ctx), ...checkExtraAcceptWords(ctx), ...checkParticiplePractice(ctx), ...checkForSinceForm(ctx), ...checkDurationFacts(ctx), ...checkMannerAdverbForm(ctx), ...checkStructureNotYet(ctx), ...checkPossessivePairAccept(ctx), ...checkQuestionOrder(ctx), ...checkSubjectQuestion(ctx), ...checkDomesticFlight(ctx), ...checkHavePolicyAccepts(ctx), ...checkProhibitionAccepts(ctx), ...checkCastFixedFacts(ctx), ...checkIrregularFormPractice(ctx), ...checkArrangeWords(ctx), ...checkArrangeQuestion(ctx), ...checkAnswerForms(ctx), ...checkCast(ctx), ...checkCastProps(ctx), ...checkCastFacts(ctx), ...checkThaiNames(ctx), ...checkVocabForms(ctx), ...checkVocabSpelling(ctx), ...checkWordExposure(ctx), ...checkWeekRecycle(ctx), ...checkVocabMatch(ctx), ...checkNewWordsPerDay(ctx), ...checkCheckpoints(ctx)];
+  return [...checkSpellWord(ctx), ...checkUseInSentence(ctx), ...checkReviewDictation(ctx), ...checkTaughtWords(ctx), ...checkGrammarNotYet(ctx), ...checkGrammarNote(ctx), ...checkGrammarNoteRequired(ctx), ...checkGrammarNoteLength(ctx), ...checkNoteExampleAccept(ctx), ...checkWordBlocklist(ctx), ...checkFrontedVariant(ctx), ...checkMinimalPairAccents(ctx), ...checkStressClaims(ctx), ...checkVocabUsedOnItsDay(ctx), ...checkGlossUniqueness(ctx), ...checkPronunciation(ctx), ...checkSoundWords(ctx), ...checkPhonemeTags(ctx), ...checkPhonemeTagSounds(ctx), ...checkPhonemeIntroExamples(ctx), ...checkPhraseLint(ctx), ...checkTryOn(ctx), ...checkStativeContinuous(ctx), ...checkStrictContraction(ctx), ...checkTenselessPastPrompt(ctx), ...checkBathVowel(ctx), ...checkWrongPastForm(ctx), ...checkDidPast(ctx), ...checkLiteralEscape(ctx), ...checkModalBase(ctx), ...checkModalDoSupport(ctx), ...checkHaveToForm(ctx), ...checkWouldLikeForm(ctx), ...checkWrongComparative(ctx), ...checkWrongSuperlative(ctx), ...checkMissingTheSuperlative(ctx), ...checkSuperlativeGroup(ctx), ...checkInfinitiveForm(ctx), ...checkWantBareVerb(ctx), ...checkCardPairMismatch(ctx), ...checkTimeOfDayAccept(ctx), ...checkPossessiveAccept(ctx), ...checkEllipticalAccept(ctx), ...checkSynonymComparativeAccept(ctx), ...checkWeakFormIpa(ctx), ...checkRequestFillBlank(ctx), ...checkBlankChoices(ctx), ...checkBedGloss(ctx), ...checkCountability(ctx), ...checkStrictSpelling(ctx), ...checkSuddenlyTense(ctx), ...checkPlacePrepositions(ctx), ...checkPhaseReviewCoverage(ctx), ...checkPresentPerfectForm(ctx), ...checkExtraAcceptWords(ctx), ...checkParticiplePractice(ctx), ...checkForSinceForm(ctx), ...checkDurationFacts(ctx), ...checkPatternForms(ctx), ...checkAFewThai(ctx), ...checkMannerAdverbForm(ctx), ...checkStructureNotYet(ctx), ...checkPossessivePairAccept(ctx), ...checkQuestionOrder(ctx), ...checkSubjectQuestion(ctx), ...checkDomesticFlight(ctx), ...checkHavePolicyAccepts(ctx), ...checkProhibitionAccepts(ctx), ...checkCastFixedFacts(ctx), ...checkIrregularFormPractice(ctx), ...checkArrangeWords(ctx), ...checkArrangeQuestion(ctx), ...checkAnswerForms(ctx), ...checkCast(ctx), ...checkCastProps(ctx), ...checkCastFacts(ctx), ...checkThaiNames(ctx), ...checkVocabForms(ctx), ...checkVocabSpelling(ctx), ...checkWordExposure(ctx), ...checkWeekRecycle(ctx), ...checkVocabMatch(ctx), ...checkNewWordsPerDay(ctx), ...checkCheckpoints(ctx)];
 }

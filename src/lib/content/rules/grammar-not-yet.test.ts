@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -731,5 +731,38 @@ describe("phase 3 week 24-25: for / since 162, present perfect vs past 163, too 
     // politely (days 86-148) and clearly (days 64, 146, 148) are everyday collocations of lesson titles and objectives ("Ask politely"): never gated
     for (const t of ["Ask politely.", "Say it clearly."]) expect(check(on(60, say(60, t)), [...bank, adj("polite", { adverb: "politely" }), adj("clear", { adverb: "clearly" })]).filter((p) => p.message.includes("day 170")), t).toEqual([]);
     for (const t of ["He runs fast.", "She sings well.", "The bag is careful."]) expect(at(60, t).filter((p) => p.message.includes("day 170")), t).toEqual([]);
+  });
+});
+
+describe("phase 3 week 26-27: past continuous 176, used to 177, verb + -ing 183, a little 184, because of 185", () => {
+  const vb = (word: string, pattern?: string) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms: pattern ? { pattern } : undefined });
+  const bank = [vb("cook"), vb("play"), vb("swim"), vb("enjoy", "ing"), vb("finish", "ing"), vb("stop", "ing"), vb("want", "to"), vb("like", "both"), vb("decide", "to"),
+    vocabItem({ id: "v-water", word: "water", pos: "noun", countability: "uncountable" }), vocabItem({ id: "v-cat", word: "cat", pos: "noun" }), vocabItem({ id: "v-tired", word: "tired", pos: "adjective", forms: { gradable: "no" } })];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  const has = (day: number, t: string, d: number) => at(day, t).some((p) => p.message.includes(`day ${d}`));
+  it("registers the days and the structures", () => {
+    expect([PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY]).toEqual([176, 177, 183, 184, 185]);
+    for (const [id, day] of [["past-continuous", 176], ["used-to", 177], ["gerund-infinitive", 183], ["few-little", 184], ["so-because", 185]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
+  });
+  it("was / were + a bank -ing form is gated at 176; the present continuous and -ing adjectives are free", () => {
+    for (const t of ["I was cooking when Leo came.", "They were playing football.", "She wasn't swimming."]) { expect(has(175, t, 176), t).toBe(true); expect(has(176, t, 176), t).toBe(false); }
+    for (const t of ["I am cooking.", "It was an exciting day.", "He was tired."]) expect(has(100, t, 176), t).toBe(false);
+  });
+  it("used to is gated at 177", () => {
+    for (const t of ["I used to play football.", "Did you use to swim?", "She didn't use to cook."]) { expect(has(176, t, 177), t).toBe(true); expect(has(177, t, 177), t).toBe(false); }
+    expect(has(100, "I use the lamp to read.", 177)).toBe(false);
+  });
+  it("a verb with forms.pattern ing followed by an -ing form is gated at 183; like + -ing and want to stay free", () => {
+    for (const t of ["Leo enjoys swimming.", "I finished cooking.", "Stop playing."]) { expect(has(182, t, 183), t).toBe(true); expect(has(183, t, 183), t).toBe(false); }
+    for (const t of ["I like swimming.", "I want to swim.", "I enjoy tea.", "She is stopping the car."]) expect(has(100, t, 183), t).toBe(false);
+  });
+  it("a little + an uncountable noun is gated at 184 (a little shy, a little cat are older)", () => {
+    for (const t of ["I have a little water."]) { expect(has(183, t, 184), t).toBe(true); expect(has(184, t, 184), t).toBe(false); }
+    for (const t of ["I have a little cat.", "I am a little tired.", "He is funny and a little shy.", "It is a little yellow bird."]) expect(has(100, t, 184), t).toBe(false); // "a little shy" is older (day 89) and "a little cat" is small
+  });
+  it("because of is gated at 185; because + a clause is free", () => {
+    expect(has(184, "We stayed home because of the rain.", 185)).toBe(true);
+    expect(has(185, "We stayed home because of the rain.", 185)).toBe(false);
+    expect(has(100, "We stayed home because it rained.", 185)).toBe(false);
   });
 });

@@ -9,7 +9,7 @@ import { tokenize } from "./lexicon";
 
 export const STATIVE_CONTINUOUS_RULE = "stative-continuous";
 export const STATIVE_ING: readonly string[] = ["finding", "knowing", "liking", "wanting", "needing", "loving", "hating", "costing", "understanding", "believing"];
-const BE = new Set(["am", "is", "are"]);
+const BE = new Set(["am", "is", "are", "was", "were"]);
 
 export const statefulContinuous = (text: string): string[] => {
   const t = tokenize(text);

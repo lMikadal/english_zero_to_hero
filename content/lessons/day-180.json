@@ -1,0 +1,346 @@
+{
+  "day": 180,
+  "phase": 3,
+  "week": 26,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Memories: the photo album and the island trip",
+    "th": "ความทรงจำ: อัลบั้มรูปและทริปไปเกาะ"
+  },
+  "objectives": [
+    {
+      "en": "Tell a memory with the past simple, the past continuous and used to: We were sailing when it started to rain",
+      "th": "เล่าความทรงจำด้วยอดีต past continuous และ used to ได้: We were sailing when it started to rain"
+    },
+    {
+      "en": "Use memory words: memory, album, treasure, unforgettable, reunion, celebrate, anniversary",
+      "th": "ใช้คำเกี่ยวกับความทรงจำได้: memory, album, treasure, unforgettable, reunion, celebrate, anniversary"
+    },
+    {
+      "en": "Say the stress in unforgettable (third syllable) and anniversary (third syllable)",
+      "th": "เน้นเสียง unforgettable และ anniversary ที่พยางค์ที่สามได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-memory",
+    "v-album",
+    "v-treasure",
+    "v-unforgettable",
+    "v-reunion",
+    "v-celebrate",
+    "v-anniversary"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Long words: unforgettable and anniversary",
+        "th": "คำยาว: unforgettable และ anniversary"
+      },
+      "exercises": [
+        {
+          "id": "d180-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "unforgettable",
+          "ipa": "/ˌʌnfərˈɡetəbl/",
+          "tipTh": "unforgettable มีเสียงเน้นหลักที่พยางค์ที่สาม unforGETtable /ˌʌnfərˈɡetəbl/ ส่วน anniversary เน้นพยางค์ที่สามเช่นกัน anniVERsary /ˌænɪˈvɜːrsəri/ พยางค์อื่นเบาและสั้น",
+          "examples": [
+            "unforgettable",
+            "anniversary",
+            "memory",
+            "reunion"
+          ]
+        },
+        {
+          "id": "d180-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม unforgettable เน้นพยางค์ที่สาม"
+          },
+          "text": "It was an unforgettable day.",
+          "ipa": "/ɪt wəz ən ˌʌnfərˈɡetəbl deɪ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: memories",
+        "th": "ฟัง: ความทรงจำ"
+      },
+      "exercises": [
+        {
+          "id": "d180-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าครอบครัวกำลังทำอะไรตอนที่ฝนเริ่มตก"
+          },
+          "audioText": "Leo: I remember the trip to the island in March. It was unforgettable. We were sailing when it started to rain. I used to hate the sea. Now I like it.",
+          "question": {
+            "en": "What was the family doing when it started to rain?",
+            "th": "ครอบครัวกำลังทำอะไรตอนที่ฝนเริ่มตก"
+          },
+          "choices": [
+            "Sailing",
+            "Swimming",
+            "Eating"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d180-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-memory"
+            },
+            {
+              "vocabId": "v-album"
+            },
+            {
+              "vocabId": "v-treasure"
+            },
+            {
+              "vocabId": "v-unforgettable"
+            },
+            {
+              "vocabId": "v-reunion"
+            },
+            {
+              "vocabId": "v-celebrate"
+            },
+            {
+              "vocabId": "v-anniversary"
+            }
+          ]
+        },
+        {
+          "id": "d180-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่างานรวมญาติจัดเมื่อไร"
+          },
+          "audioText": "Mali: We have a family reunion in May. At the reunion we celebrate Leo's birthday. My treasure is an old photo album.",
+          "question": {
+            "en": "When is the family reunion?",
+            "th": "งานรวมญาติจัดเมื่อไร"
+          },
+          "choices": [
+            "In May",
+            "In March",
+            "In June"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d180-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนกับโรสทำอะไรทุกปี"
+          },
+          "audioText": "Dan: We married ten years ago. Every year we celebrate our anniversary with a family dinner. It is a happy memory.",
+          "question": {
+            "en": "What do Dan and Rose do every year?",
+            "th": "แดนกับโรสทำอะไรทุกปี"
+          },
+          "choices": [
+            "They celebrate their anniversary",
+            "They have a reunion",
+            "They go to the island"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d180-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "This is a happy memory. We celebrate every year."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: memories",
+        "th": "พูด: ความทรงจำ"
+      },
+      "exercises": [
+        {
+          "id": "d180-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "This is a happy memory.",
+            "This is our photo album.",
+            "It was an unforgettable day.",
+            "The old photo is a treasure.",
+            "We have a family reunion in May.",
+            "We celebrate Leo's birthday.",
+            "We were sailing when it started to rain.",
+            "I used to hate the sea.",
+            "Ray has a good memory.",
+            "Dan and Rose celebrate their anniversary."
+          ]
+        },
+        {
+          "id": "d180-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกความทรงจำที่ดีของคุณ พูดว่า My happy memory is ..."
+          },
+          "prompt": "What is your happy memory?",
+          "sampleAnswer": "My happy memory is the trip to the island.",
+          "keywords": [
+            "memory"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the photo album",
+        "th": "อ่าน: อัลบั้มรูป"
+      },
+      "exercises": [
+        {
+          "id": "d180-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Rose is looking at the family photo album with Leo. This photo is from the trip to the island in March. They were sailing when it started to rain. It was an unforgettable day. Leo used to hate the sea and now he likes it. This photo is from the family reunion last May: they celebrated Leo's birthday. Dan and Rose celebrate their anniversary every year. Rose says: \"These photos are a treasure.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "When was the trip to the island?",
+                "th": "ทริปไปเกาะเมื่อไร"
+              },
+              "choices": [
+                "In March",
+                "Last May",
+                "In December"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What were they doing when it started to rain?",
+                "th": "พวกเขากำลังทำอะไรตอนที่ฝนเริ่มตก"
+              },
+              "choices": [
+                "Sailing",
+                "Eating",
+                "Sleeping"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did they celebrate at the reunion?",
+                "th": "พวกเขาฉลองอะไรในงานรวมญาติ"
+              },
+              "choices": [
+                "Leo's birthday",
+                "An anniversary",
+                "A new flat"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: memories",
+        "th": "เขียน: ความทรงจำ"
+      },
+      "exercises": [
+        {
+          "id": "d180-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "This",
+            "is",
+            "a",
+            "happy",
+            "memory"
+          ],
+          "answer": "This is a happy memory",
+          "statementOnly": true
+        },
+        {
+          "id": "d180-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (กำลังแล่นเรือ; เมื่อก่อนเกลียด)"
+          },
+          "text": "We ___ sailing when it started to rain. Leo ___ to hate the sea.",
+          "answer": [
+            "were",
+            "used"
+          ]
+        },
+        {
+          "id": "d180-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "นี่คืออัลบั้มรูปของเรา",
+          "accept": [
+            "This is our photo album"
+          ]
+        },
+        {
+          "id": "d180-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันจำทริปไปเกาะได้",
+          "accept": [
+            "I remember the trip to the island",
+            "I remember the island trip"
+          ]
+        },
+        {
+          "id": "d180-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อก่อนลีโอเกลียดทะเล",
+          "accept": [
+            "Leo used to hate the sea"
+          ]
+        },
+        {
+          "id": "d180-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-anniversary"
+        }
+      ]
+    }
+  ]
+}

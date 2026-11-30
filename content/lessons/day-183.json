@@ -1,0 +1,390 @@
+{
+  "day": 183,
+  "phase": 3,
+  "week": 27,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "I enjoy swimming, I want to swim",
+    "th": "ฉันชอบว่ายน้ำ ฉันอยากว่ายน้ำ: -ing หรือ to"
+  },
+  "objectives": [
+    {
+      "en": "Use verb + -ing after enjoy, finish, stop, mind, keep, practise, avoid and suggest",
+      "th": "ใช้ กริยา + -ing หลัง enjoy, finish, stop, mind, keep, practise, avoid และ suggest ได้"
+    },
+    {
+      "en": "Use verb + to + base verb after want, hope, decide, manage and refuse; like, love, hate, prefer and begin take both",
+      "th": "ใช้ กริยา + to + กริยาช่อง 1 หลัง want, hope, decide, manage และ refuse ได้ ส่วน like, love, hate, prefer และ begin ใช้ได้ทั้งสองแบบ"
+    },
+    {
+      "en": "Say the ending -ing /ɪŋ/ and the weak to /tə/",
+      "th": "ออกเสียง -ing /ɪŋ/ และ to เสียงเบา /tə/ ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-mind",
+    "v-keep",
+    "v-practise",
+    "v-avoid",
+    "v-manage",
+    "v-refuse",
+    "v-prefer",
+    "v-begin",
+    "v-suggest"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The ending -ing and the weak to",
+        "th": "เสียงท้าย -ing และ to แบบเบา"
+      },
+      "exercises": [
+        {
+          "id": "d183-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "-ing",
+          "ipa": "/ɪŋ/",
+          "tipTh": "-ing ลงท้ายด้วย /ɪŋ/ (เสียงขึ้นจมูก) ไม่ใช่ /ɪn/ และ to ในประโยคออกเสียงเบา /tə/: I want to swim /aɪ wɑːnt tə swɪm/ ฟังแล้วเปรียบกับ swimming /ˈswɪmɪŋ/",
+          "examples": [
+            "swimming",
+            "playing",
+            "to swim",
+            "hope to"
+          ]
+        },
+        {
+          "id": "d183-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม playing ลงท้าย /ɪŋ/"
+          },
+          "text": "Leo enjoys playing football.",
+          "ipa": "/ˈliːoʊ ɪnˈdʒɔɪz ˈpleɪɪŋ ˈfʊtbɔːl/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: -ing or to?",
+        "th": "ฟัง: -ing หรือ to"
+      },
+      "exercises": [
+        {
+          "id": "d183-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "กริยาที่ตามด้วย -ing และ to",
+          "bodyTh": "ตามด้วย -ing: enjoy, finish, stop, mind, keep, practise, avoid, suggest I enjoy swimming. ตามด้วย to + กริยา: want, hope, decide, manage, refuse I want to swim. like, love, hate, prefer, begin ใช้ได้ทั้งสองแบบ\nผิดบ่อย: I enjoy to swim ✗ → I enjoy swimming ✓ และ I want swimming ✗ → I want to swim ✓",
+          "examples": [
+            {
+              "en": "I enjoy swimming.",
+              "th": "ฉันชอบว่ายน้ำ"
+            },
+            {
+              "en": "Leo enjoys playing football.",
+              "th": "ลีโอชอบเล่นฟุตบอล"
+            },
+            {
+              "en": "Leo hopes to be a pilot.",
+              "th": "ลีโอหวังว่าจะเป็นนักบิน"
+            },
+            {
+              "en": "I like swimming. I like to swim.",
+              "th": "ฉันชอบว่ายน้ำ (พูดได้ทั้งสองแบบ)"
+            }
+          ],
+          "structures": [
+            "gerund-infinitive"
+          ],
+          "table": [
+            [
+              "ตามด้วย",
+              "กริยา",
+              "ตัวอย่าง"
+            ],
+            [
+              "กริยา-ing",
+              "enjoy, finish, stop, mind, keep",
+              "I enjoy swimming"
+            ],
+            [
+              "to + กริยา",
+              "want, hope, decide, manage, refuse",
+              "I want to swim"
+            ],
+            [
+              "ได้ทั้งสอง",
+              "like, love, hate, prefer, begin",
+              "I like swimming"
+            ]
+          ]
+        },
+        {
+          "id": "d183-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอหวังจะเป็นอะไร"
+          },
+          "audioText": "Rose: Dan enjoys swimming and he wants to run a marathon. Leo enjoys playing football and he hopes to be a pilot. Ray enjoys walking. I practise English every day, and I don't mind waiting. Leo refuses to eat carrots.",
+          "question": {
+            "en": "What does Leo hope to be?",
+            "th": "ลีโอหวังจะเป็นอะไร"
+          },
+          "choices": [
+            "A pilot",
+            "A doctor",
+            "A teacher"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d183-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-mind"
+            },
+            {
+              "vocabId": "v-keep"
+            },
+            {
+              "vocabId": "v-practise"
+            },
+            {
+              "vocabId": "v-avoid"
+            },
+            {
+              "vocabId": "v-suggest"
+            }
+          ]
+        },
+        {
+          "id": "d183-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-manage"
+            },
+            {
+              "vocabId": "v-refuse"
+            },
+            {
+              "vocabId": "v-prefer"
+            },
+            {
+              "vocabId": "v-begin"
+            }
+          ]
+        },
+        {
+          "id": "d183-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนเสนอให้ทำอะไร"
+          },
+          "audioText": "Dan: The match begins at ten. Keep walking, Leo! Avoid running on the wet floor. I suggest going home. Do you mind waiting? Leo managed to open the door. I prefer to walk. Rose prefers tea to coffee.",
+          "question": {
+            "en": "What does Dan suggest?",
+            "th": "แดนเสนอให้ทำอะไร"
+          },
+          "choices": [
+            "Going home",
+            "Waiting",
+            "Running"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: -ing or to?",
+        "th": "พูด: -ing หรือ to"
+      },
+      "exercises": [
+        {
+          "id": "d183-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I enjoy swimming.",
+            "Leo enjoys playing football.",
+            "He hopes to be a pilot.",
+            "Dan wants to run a marathon.",
+            "I practise English every day.",
+            "Do you mind waiting?",
+            "Keep walking.",
+            "Leo refuses to eat carrots.",
+            "I prefer to walk.",
+            "Avoid running on the wet floor.",
+            "Leo managed to open the door.",
+            "The match begins at ten.",
+            "I suggest going home."
+          ]
+        },
+        {
+          "id": "d183-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณชอบทำ พูดว่า I enjoy ..."
+          },
+          "prompt": "What do you enjoy doing?",
+          "sampleAnswer": "I enjoy swimming.",
+          "keywords": [
+            "enjoy"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Saturday plans",
+        "th": "อ่าน: แผนวันเสาร์"
+      },
+      "exercises": [
+        {
+          "id": "d183-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo has a plan for Saturday. He wants to play football and he hopes to win. He enjoys playing and he practises every week. The match begins at ten. He doesn't mind getting up early and he avoids running on wet ground. Dan suggests walking to the stadium. Leo prefers to walk. Dan suggests going early. He keeps walking when it is hot, and he manages to arrive early.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Leo hope to do?",
+                "th": "ลีโอหวังจะทำอะไร"
+              },
+              "choices": [
+                "Win",
+                "Swim",
+                "Cook"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Dan suggest?",
+                "th": "แดนเสนอให้ทำอะไร"
+              },
+              "choices": [
+                "Walking to the stadium",
+                "Taking a taxi",
+                "Staying home"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo prefer?",
+                "th": "ลีโอชอบอะไรมากกว่า"
+              },
+              "choices": [
+                "To walk",
+                "To drive",
+                "To fly"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: -ing or to?",
+        "th": "เขียน: -ing หรือ to"
+      },
+      "exercises": [
+        {
+          "id": "d183-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (enjoy ตามด้วย -ing; hope ตามด้วย to)"
+          },
+          "text": "Leo enjoys ___ football. He hopes ___ be a pilot.",
+          "answer": [
+            "playing",
+            "to"
+          ]
+        },
+        {
+          "id": "d183-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันชอบว่ายน้ำ",
+          "accept": [
+            "I enjoy swimming",
+            "I like swimming",
+            "I like to swim"
+          ]
+        },
+        {
+          "id": "d183-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอหวังจะเป็นนักบิน",
+          "accept": [
+            "Leo hopes to be a pilot"
+          ]
+        },
+        {
+          "id": "d183-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอไม่ยอมกินแครอท",
+          "accept": [
+            "Leo refuses to eat carrots",
+            "Leo won't eat carrots"
+          ]
+        },
+        {
+          "id": "d183-write-06",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนเลี่ยงการขับรถตอนกลางคืน",
+          "accept": [
+            "Dan avoids driving at night",
+            "At night Dan avoids driving"
+          ]
+        },
+        {
+          "id": "d183-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-practise"
+        }
+      ]
+    }
+  ]
+}
