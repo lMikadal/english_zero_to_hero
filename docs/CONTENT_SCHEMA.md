@@ -110,9 +110,20 @@
 - warning: บทเดียวมี `spell_word` เกิน 3 ข้อ (`SPELL_WORD_MAX_PER_LESSON`; ตัวเลขนี้ปรับกับผู้เขียนเนื้อหาได้)
 - ห้ามใช้ในแบบทดสอบประจำเดือน (กฎกลุ่ม `checkpoint` เดิม)
 
+### `use-in-sentence`: ประโยคตัวอย่าง (`samples`) ของข้อ `use_in_sentence`
+ไฟล์ `src/lib/content/rules/use-in-sentence.ts` (การตรวจว่าคำมีในคลังและสอนแล้วในบทเดียวกันหรือวันก่อนหน้า อยู่ในกฎเดิมของ `validate.ts`)
+- **schema:** `samples` ไม่บังคับ (บทเก่าที่ไม่มียังใช้ได้) ถ้ามีต้องเป็น 1–2 รายการ `{ en, th }` และ `th` ต้องมีข้อความไทย
+- **`samples[].en` เป็นข้อความอังกฤษที่ผู้เรียนเห็น** เหมือน `text` / `sampleAnswer`: กฎ `taught-words` (ใช้เฉพาะคำที่สอนแล้ว), กฎไวยากรณ์ตามวัน (`grammar-not-yet`, `structure-not-yet`) และกฎข้อความอื่นทุกกฎอ่านมันผ่าน `learner-text.ts`
+- error: ตัวอย่างไม่มีรูปใดของคำเป้าหมาย หรือมีน้อยกว่า 3 คำ (ตรวจด้วย `checkSentence` ตัวเดียวกับที่ตัวเล่นและ server ใช้กับประโยคของผู้เรียน: ตัวอย่างต้องผ่านเกณฑ์เดียวกับที่ขอจากผู้เรียน)
+- error: ตัวอย่างสองประโยคเหมือนกัน; คำเดียวกันเป็น `use_in_sentence` สองข้อในบทเดียว
+- warning: ข้อในเฟส 3 (วัน 151 ขึ้นไป, `USE_IN_SENTENCE_SAMPLES_FROM_DAY`) ที่ไม่มี `samples`: ผู้เรียนจะเห็นตัวอย่างของคำในคลัง ซึ่งมักไม่ได้ใช้โครงสร้างของบท
+- **"รูปของคำ" ที่นับ** (`sentenceForms` ใน `src/lib/answers/sentence-check.ts`, จาก `usageForms` ของ `lexicon.ts`): `word`, รูปใน `forms` ของคำ, และ -s / -es / -ing / -ed ปกติ ไม่สนตัวพิมพ์เล็กใหญ่ และมองผ่าน `'s` ท้ายคำ (my friend's) **ไม่นับ:** ตัวเลข (`11` ไม่ใช่ eleven), รูปย่อ (`I'm` ไม่มี am), คำช่วยของรูปสองคำ (`more` ของ more delicious), เครื่องหมาย `gradable: "no"`, คำที่มีคำนั้นซ่อนอยู่ข้างใน (visitors ไม่ใช่ visit) คำสองคำ (get up, post office) ต้องมี**ทั้งสองคำ**ในประโยค (คำหลักผันได้ อีกคำตามที่เขียน อยู่ห่างกันได้) **ข้อจำกัดที่รู้ (ไม่มี AI):** คำที่สะกดเหมือนกันแต่คนละความหมายนับว่ามี (can กระป๋อง / can สามารถ; left ของ leave / left ซ้าย) จึงควรเลี่ยงคำแบบนี้เป็นคำเป้าหมาย
+- **คำตอบ:** `{ kind: "self", rating, text }` `text` คือประโยคที่ผู้เรียนพิมพ์ (ตัดช่องว่างหัวท้าย, ไม่เกิน 500 ตัวอักษร `MAX_SENTENCE_CHARS`) server ตรวจด้วย `checkSentence` เดียวกันก่อนเก็บ ประโยคที่ไม่ผ่านไม่ถูกเก็บ (`kind_mismatch`) ข้อความเก็บเป็นข้อมูลล้วน ๆ และแสดงเป็นข้อความเท่านั้น (ไม่เคยเป็น HTML)
+- ห้ามใช้ในแบบทดสอบประจำเดือน (กฎกลุ่ม `checkpoint` เดิม)
+
 ### `taught-words`: ใช้เฉพาะคำที่สอนแล้ว
 - **ประโยคตัวอย่างของคำ (`examples[].en`)** ใช้ได้เฉพาะคำที่สอนแล้ว *ภายในวันเดียวกับที่คำนั้นถูกสอน* หรือก่อนหน้า
-- **ข้อความอังกฤษที่ผู้เรียนเห็น/ได้ยินใน exercise** (`text`, `audioText`, `lines`, `prompt`, `sampleAnswer`, `choices`, `answer`, เฉลยแรกของ `translate_th_en`) ใช้ได้เฉพาะคำที่สอนภายในวันของบทนั้นหรือก่อนหน้า
+- **ข้อความอังกฤษที่ผู้เรียนเห็น/ได้ยินใน exercise** (`text`, `audioText`, `lines`, `prompt`, `sampleAnswer`, `samples[].en`, `choices`, `answer`, เฉลยแรกของ `translate_th_en`) ใช้ได้เฉพาะคำที่สอนภายในวันของบทนั้นหรือก่อนหน้า
 - รูปผันถือเป็นคำเดียวกัน: พหูพจน์/`-s`/`-es`/`-ing`/`-ed` ปกติ รูปใน `forms` ของคำ (`am / is / are` ของ `be`) และคำย่อ (`I'm` = I + am) `Sam's` นับเป็น `Sam`
 - **ได้รับยกเว้น:** คำใน `src/lib/content/rules/allowlists.ts`: `FUNCTION_WORDS` (a, an, the, and, or, but, of, to, at, baht), `A1_WORDS_WITHOUT_ENTRY_YET` (I, you, it, this, that, my, your, what, who, have, too: คำ A1 ที่ยังไม่มี entry), `NUMBER_WORDS_WITHOUT_ENTRY` (11–19 และสิบๆ), `PROPER_NAMES`, ตัวอักษร a–z, และ `USED_BEFORE_TAUGHT` (คำที่มี entry แต่เนื้อหาใช้ก่อนวันสอน: คำ → วันสุดท้ายที่ยังใช้ได้ เช่น `is: 7`) คำที่อธิบายไทยไว้ใน `glossary` ของบทอ่านนั้น ข้อความ `{ en, th }` ที่มีไทยกำกับ (`question`, `scenario`, `goals`), `prompt` ของ `free_write`/`use_in_sentence` (instruction ไทยบอกงานซ้ำอยู่แล้ว) และคำฝึกเสียงล้วน (`phoneme_intro.examples`, `minimal_pair`)
 - รายการใน `allowlists.ts` ต้อง **หดลง**: เทสต์ `allowlists.stale.test.ts` ล้มเมื่อคำในรายการ (ยกเว้นชื่อและตัวอักษร) มี entry ในคลังแล้ว หรือเมื่อคำใน `USED_BEFORE_TAUGHT` ไม่มี entry, ไม่ถูกใช้ก่อนวันสอนอีกแล้ว หรือวันจำกัดไม่ตรงกับการใช้จริง ห้ามเพิ่มคำเพื่อให้ผ่านโดยไม่คิด: สอนคำก่อน หรือเขียนประโยคใหม่
@@ -489,7 +500,7 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 | `free_write` | `prompt`, `minWords`, `rubric?` | เขียนอิสระ (AI ตรวจ) |
 | `vocab_match` | `pairs: [{ vocabId }]` | จับคู่คำกับความหมายไทย |
 | `spell_word` | `vocabId` | ฟังเสียงแล้วสะกดคำ (เล่นได้แล้ว: ตรวจอัตโนมัติ 0/1 กับตัวสะกดของคำในคลัง, กลับมาในรอบทบทวนเหมือน `dictation`; เครื่องไม่มีเสียงอังกฤษ = แสดงคำใบ้ ตัวแรก + จำนวนตัวอักษร ไม่ข้าม) กฎ: หัวข้อ `spell-word` คู่มือเขียน: [AUTHORING_PHASE3_TYPES.md](AUTHORING_PHASE3_TYPES.md) |
-| `use_in_sentence` | `vocabId`, `prompt` | แต่งประโยคด้วยคำที่กำหนด (AI ตรวจ) (ยังเล่นไม่ได้: ตัวเล่นแสดง "ยังไม่รองรับ") |
+| `use_in_sentence` | `vocabId`, `prompt`, `samples?: [{ en, th }]` (1–2) | แต่งประโยคด้วยคำที่กำหนด (เล่นได้แล้ว ไม่ใช้ AI: ผู้เรียนเห็นคำ + ความหมายไทย + `prompt` ภาษาไทย พิมพ์ประโยค เครื่องตรวจว่ามีรูปหนึ่งของคำและมีอย่างน้อย 3 คำ แล้วแสดงประโยคตัวอย่าง (`samples`; ไม่มี = ตัวอย่าง 2 ประโยคแรกของคำในคลัง) ให้เทียบ แล้วประเมินตนเอง "เขียนได้ / ยังไม่มั่นใจ"; `score` เป็น `null` เหมือน `speak_answer`: ไม่นับในคะแนนบท ไม่กลับมาในรอบทบทวน) กฎ: หัวข้อ `use-in-sentence` คู่มือเขียน: [AUTHORING_PHASE3_TYPES.md](AUTHORING_PHASE3_TYPES.md) |
 | `grammar_note` | `titleTh`, `bodyTh`, `table?`, `examples[]`, `structures[]` | การ์ดอธิบายไวยากรณ์ (แสดงอย่างเดียว ไม่มีคำถาม ไม่มี attempt ไม่มีคะแนน เหมือน `phoneme_intro`) |
 
 **ข้อความที่ต้องมีเสียง** (`text`, `audioText`, `lines`, `examples`, รวมถึง `word` และ `examples[].en` ในคลังคำศัพท์ ทั้งเสียง US และ UK) จะถูกสร้างเป็นไฟล์ TTS โดยอัตโนมัติด้วย `pnpm audio:generate`
