@@ -2091,7 +2091,7 @@
     "ipa": { "us": "/maɪnd/", "uk": "/maɪnd/" },
     "th": "ถือสา, ว่า (Do you mind -ing?)",
     "topics": ["communication"],
-    "examples": [{ "en": "Do you mind waiting?", "th": "คุณจะว่าอะไรไหมถ้ารอ" }, { "en": "I don't mind walking.", "th": "ฉันไม่ถือที่จะเดิน" }],
+    "examples": [{ "en": "Do you mind waiting?", "th": "คุณจะว่าอะไรไหมถ้ารอ" }, { "en": "I don't mind walking.", "th": "ฉันไม่ว่าอะไรถ้าต้องเดิน" }],
     "collocations": ["do you mind"],
     "forms": { "pattern": "ing" }
   },
@@ -2447,7 +2447,7 @@
     "ipa": { "us": "/æmˈbɪʃn/", "uk": "/æmˈbɪʃn/" },
     "th": "ความทะเยอทะยาน, เป้าหมายใหญ่",
     "topics": ["work_study"],
-    "examples": [{ "en": "Leo has a big ambition.", "th": "ลีโอมีความทะเยอทะยานใหญ่" }, { "en": "My ambition is to speak English.", "th": "เป้าหมายของฉันคือพูดภาษาอังกฤษ" }],
+    "examples": [{ "en": "Leo has a big ambition.", "th": "ลีโอมีเป้าหมายใหญ่" }, { "en": "My ambition is to speak English.", "th": "เป้าหมายของฉันคือพูดภาษาอังกฤษ" }],
     "collocations": ["a big ambition"],
     "forms": { "plural": "ambitions" }
   },

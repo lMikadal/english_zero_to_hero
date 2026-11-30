@@ -255,7 +255,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo broke a cup on Saturday. He was honest, so he apologised to Rose. Rose was not angry because Leo was honest. It was an accident. The cause was the ball: it fell on the table. At a restaurant, a customer complained. The reason was the cold soup. The waiter apologised, and the result was good: the customer was happy.",
+          "text": "Leo broke a cup on Saturday. He was honest, so he apologised to Rose. Rose was not angry because Leo was honest. It was an accident. The cause was his ball: it fell on the table. At a restaurant, a customer complained. The reason was the cold soup. The waiter apologised, and the result was good: the customer was happy.",
           "questions": [
             {
               "question": {
@@ -376,7 +376,11 @@
             "Leo apologised to Rose last Saturday because he broke a cup",
             "Last Saturday Leo apologised to Rose because he broke a cup",
             "Leo apologised to Rose last Saturday because he broke the cup",
-            "Last Saturday Leo apologised to Rose because he broke the cup"
+            "Last Saturday Leo apologised to Rose because he broke the cup",
+            "Leo apologised to Rose on Saturday because he broke a cup",
+            "On Saturday Leo apologised to Rose because he broke a cup",
+            "Leo apologised to Rose on Saturday because he broke the cup",
+            "On Saturday Leo apologised to Rose because he broke the cup"
           ]
         },
         {
