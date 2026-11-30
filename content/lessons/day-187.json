@@ -150,7 +150,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าลีโออยากพัฒนาอะไร"
           },
-          "audioText": "Leo: I wish to be a pilot. I have a chance to win the tournament in May. It is a good opportunity. I want to improve my football. I practise every Saturday.",
+          "audioText": "Leo: My ambition is to be a pilot. I have a chance to win the tournament in May. It is a good opportunity. I want to improve my football. I practise every Saturday. Rose: I wish you a good game, Leo.",
           "question": {
             "en": "What does Leo want to improve?",
             "th": "ลีโออยากพัฒนาอะไร"
@@ -312,7 +312,11 @@
             "Dan intends to visit England next year",
             "Dan intends to go to England next year",
             "Dan is going to visit England next year",
-            "Dan's going to visit England next year"
+            "Dan's going to visit England next year",
+            "Next year Dan intends to visit England",
+            "Next year Dan intends to go to England",
+            "Dan is going to go to England next year",
+            "Dan's going to go to England next year"
           ]
         },
         {
@@ -321,7 +325,7 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ความทะเยอทะยานของลีโอคือการเป็นนักบิน",
+          "th": "เป้าหมายใหญ่ของลีโอคือการเป็นนักบิน",
           "accept": [
             "Leo's ambition is to be a pilot"
           ]
@@ -334,7 +338,8 @@
           },
           "th": "ฉันอยากพัฒนาภาษาอังกฤษ",
           "accept": [
-            "I want to improve my English"
+            "I want to improve my English",
+            "I would like to improve my English"
           ]
         },
         {

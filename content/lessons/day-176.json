@@ -49,7 +49,7 @@
           },
           "phoneme": "was",
           "ipa": "/wəz/",
-          "tipTh": "ในประโยค was ออกเสียงเบา /wəz/ และ were ออกเสียงเบา /wər/ ไม่ใช่ /wɑːz/ และ /wer/ ส่วน -ing ลงท้าย /ɪŋ/ เหมือน cooking /ˈkʊkɪŋ/ ฟังแล้วเปรียบกับ I cooked ที่ไม่มี was",
+          "tipTh": "ในประโยค was ออกเสียงเบา /wəz/ และ were ออกเสียงเบา /wər/ ไม่ใช่ /wɑːz/ และ /wɜːr/ ส่วน -ing ลงท้าย /ɪŋ/ เหมือน cooking /ˈkʊkɪŋ/ ฟังแล้วเปรียบกับ I cooked ที่ไม่มี was",
           "examples": [
             "was",
             "were",
@@ -361,7 +361,9 @@
           "th": "ลีโอกำลังอ่านหนังสือขณะที่โรสกำลังทำอาหาร",
           "accept": [
             "Leo was reading while Rose was cooking",
-            "Leo was reading a book while Rose was cooking"
+            "Leo was reading a book while Rose was cooking",
+            "While Rose was cooking Leo was reading",
+            "While Rose was cooking Leo was reading a book"
           ]
         },
         {
@@ -374,7 +376,8 @@
           "accept": [
             "Leo was riding his bike when he fell",
             "Leo was riding the bike when he fell",
-            "When Leo fell he was riding his bike"
+            "When Leo fell he was riding his bike",
+            "Leo was riding a bike when he fell"
           ]
         },
         {

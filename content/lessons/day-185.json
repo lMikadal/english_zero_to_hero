@@ -180,7 +180,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าทำไมลูกค้าร้องเรียน"
           },
-          "audioText": "Customer: I want to complain. Waiter: What is the reason? Customer: The soup is cold. Waiter: I apologise. I will bring a hot soup. Customer: Thank you. The result is good: I am happy.",
+          "audioText": "Customer: I want to complain. Waiter: What is the reason? Customer: The soup is cold. Waiter: I apologise. I will bring some hot soup. Customer: Thank you. The result is good: I am happy.",
           "question": {
             "en": "Why does the customer complain?",
             "th": "ทำไมลูกค้าร้องเรียน"
@@ -255,7 +255,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo broke a cup on Saturday. He was honest, so he apologised to Rose. Rose was not angry because Leo was honest. The reason was clear: the cup was old. The cause was not Leo. At a restaurant, a customer complained because the soup was cold. The waiter apologised, and the result was good: the customer was happy.",
+          "text": "Leo broke a cup on Saturday. He was honest, so he apologised to Rose. Rose was not angry because Leo was honest. It was an accident. The cause was the ball: it fell on the table. At a restaurant, a customer complained. The reason was the cold soup. The waiter apologised, and the result was good: the customer was happy.",
           "questions": [
             {
               "question": {
@@ -358,7 +358,11 @@
             "We stayed home yesterday because of the bad weather",
             "Yesterday we stayed home because of the bad weather",
             "We stayed home yesterday because the weather was bad",
-            "Yesterday we stayed home because the weather was bad"
+            "Yesterday we stayed home because the weather was bad",
+            "We stayed at home yesterday because of the bad weather",
+            "Yesterday we stayed at home because of the bad weather",
+            "We stayed at home yesterday because the weather was bad",
+            "Yesterday we stayed at home because the weather was bad"
           ]
         },
         {

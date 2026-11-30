@@ -347,7 +347,8 @@
           "th": "มีน้ำอยู่นิดหน่อย",
           "accept": [
             "There is a little water",
-            "I have a little water"
+            "I have a little water",
+            "We have a little water"
           ]
         },
         {
@@ -358,7 +359,9 @@
           },
           "th": "เรามีข้าวเหลือเฟือ",
           "accept": [
-            "We have plenty of rice"
+            "We have plenty of rice",
+            "We have a lot of rice",
+            "We have lots of rice"
           ]
         },
         {

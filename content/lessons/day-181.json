@@ -311,7 +311,8 @@
           "accept": [
             "The alarm rang while I was sleeping",
             "The alarm rang when I was sleeping",
-            "While I was sleeping the alarm rang"
+            "While I was sleeping the alarm rang",
+            "I was sleeping when the alarm rang"
           ]
         },
         {
@@ -334,7 +335,8 @@
           "th": "คุณเคยอ่านนิทานเรื่องนี้ไหม",
           "accept": [
             "Have you ever read this story",
-            "Did you ever read this story"
+            "Did you ever read this story",
+            "Have you read this story"
           ]
         },
         {

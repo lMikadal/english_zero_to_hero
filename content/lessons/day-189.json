@@ -170,7 +170,7 @@
               "choices": [
                 "Small cars",
                 "Photos",
-                "Toys"
+                "Scarves"
               ],
               "answer": 0
             },
@@ -268,7 +268,8 @@
           "th": "ลีโอกำลังเล่นฟุตบอลตอนที่เขาลื่น เขาเลยมีรอยช้ำ",
           "accept": [
             "Leo was playing football when he slipped, so he has a bruise",
-            "Leo was playing football when he slipped so he has a bruise"
+            "Leo was playing football when he slipped so he has a bruise",
+            "Leo was playing football when he slipped, so he got a bruise"
           ]
         },
         {

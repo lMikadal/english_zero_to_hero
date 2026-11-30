@@ -317,20 +317,6 @@
       },
       "exercises": [
         {
-          "id": "d183-write-01",
-          "type": "arrange_words",
-          "instruction": {
-            "th": "เรียงคำให้เป็นประโยค"
-          },
-          "words": [
-            "I",
-            "enjoy",
-            "swimming"
-          ],
-          "answer": "I enjoy swimming",
-          "statementOnly": true
-        },
-        {
           "id": "d183-write-02",
           "type": "fill_blank",
           "instruction": {
@@ -374,7 +360,20 @@
           },
           "th": "ลีโอไม่ยอมกินแครอท",
           "accept": [
-            "Leo refuses to eat carrots"
+            "Leo refuses to eat carrots",
+            "Leo won't eat carrots"
+          ]
+        },
+        {
+          "id": "d183-write-06",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนเลี่ยงการขับรถตอนกลางคืน",
+          "accept": [
+            "Dan avoids driving at night",
+            "At night Dan avoids driving"
           ]
         },
         {

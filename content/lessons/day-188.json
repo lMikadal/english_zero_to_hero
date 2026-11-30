@@ -131,16 +131,16 @@
           "id": "d188-listen-03",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังแล้วตอบว่าลีโอกินอะไร"
+            "th": "ฟังแล้วตอบว่าลีโอมีอะไร"
           },
-          "audioText": "Nan: There is a big crowd at the stadium. Plenty of fans cheer loudly and a few fans have a little water. The amount of money for a ticket is small. Leo has a handful of rice and a spoonful of soup.",
+          "audioText": "Nan: There is a big crowd at the stadium. Plenty of fans are cheering loudly. The ticket costs a small amount of money. Leo has a handful of coins for a snack, and Dan puts a spoonful of sugar in his coffee.",
           "question": {
             "en": "What does Leo have?",
-            "th": "ลีโอกินอะไร"
+            "th": "ลีโอมีอะไร"
           },
           "choices": [
-            "Rice and soup",
-            "Water",
+            "A handful of coins",
+            "A spoonful of sugar",
             "A ticket"
           ],
           "answer": 0
@@ -322,7 +322,9 @@
           "th": "เมื่อวานลีโอทำถ้วยแตก เขาเลยขอโทษ",
           "accept": [
             "Leo broke a cup yesterday, so he apologised",
-            "Yesterday Leo broke a cup, so he apologised"
+            "Yesterday Leo broke a cup, so he apologised",
+            "Leo broke the cup yesterday, so he apologised",
+            "Yesterday Leo broke the cup, so he apologised"
           ]
         },
         {
@@ -331,7 +333,7 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ฉันไม่ถือที่จะรอ",
+          "th": "ฉันไม่ว่าอะไรถ้าต้องรอ",
           "accept": [
             "I don't mind waiting",
             "I do not mind waiting"

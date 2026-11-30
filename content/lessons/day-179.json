@@ -221,7 +221,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "On Saturday Leo was playing football when he slipped on the wet ground. He has a small bruise on his leg and a scratch on his hand. His coach looked at the scratch. It was not an emergency and Leo did not need an ambulance. Dan says: \"Leo, do not be careless. Play carefully.\" Leo smiled.",
+          "text": "On Saturday Leo was playing football when he slipped on the wet ground. He has a small bruise on his arm and a scratch on his hand. Dan looked at the scratch. It was not an emergency and Leo did not need an ambulance. Dan says: \"Leo, do not be careless. Play carefully.\" Leo smiled.",
           "questions": [
             {
               "question": {
@@ -249,8 +249,8 @@
             },
             {
               "question": {
-                "en": "What does Leo have on his leg?",
-                "th": "ลีโอมีอะไรที่ขา"
+                "en": "What does Leo have on his arm?",
+                "th": "ลีโอมีอะไรที่แขน"
               },
               "choices": [
                 "A bruise",
@@ -332,7 +332,8 @@
           },
           "th": "ลีโอกำลังเล่นฟุตบอลตอนที่เขาลื่น",
           "accept": [
-            "Leo was playing football when he slipped"
+            "Leo was playing football when he slipped",
+            "When Leo slipped he was playing football"
           ]
         },
         {

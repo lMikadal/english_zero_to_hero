@@ -2482,7 +2482,7 @@
     "ipa": { "us": "/wɪʃ/", "uk": "/wɪʃ/" },
     "th": "ปรารถนา, อยากให้",
     "topics": ["feelings"],
-    "examples": [{ "en": "I wish you a happy birthday.", "th": "ฉันขออวยพรให้คุณสุขสันต์วันเกิด" }, { "en": "Leo wishes to be a pilot.", "th": "ลีโออยากเป็นนักบิน" }],
+    "examples": [{ "en": "I wish you a happy birthday.", "th": "ฉันขออวยพรให้คุณสุขสันต์วันเกิด" }, { "en": "We wish you a good trip.", "th": "พวกเราขอให้คุณเดินทางอย่างมีความสุข" }],
     "collocations": ["I wish"]
   },
   {
