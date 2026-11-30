@@ -5,9 +5,11 @@
 //  - error: a sample that the learner's own check would refuse: it does not hold a form of the target word, or it has fewer
 //    than three words (checkSentence, the very function the player and the server run).
 //  - error: the same sample twice; the same word in two use_in_sentence items of one lesson.
+//  - error: an item with no `samples` whose fallback would be refused the same way: the player then shows the bank entry's
+//    first MAX_MODEL_SENTENCES examples as the model sentences, so those must hold the word and be sentences too.
 //  - warning: an item from day USE_IN_SENTENCE_SAMPLES_FROM_DAY on (phase 3) with no `samples`: the player falls back to the
 //    bank entry's examples, which often do not show the lesson's grammar point.
-import { checkSentence, MIN_SENTENCE_WORDS } from "@/lib/answers/sentence-check";
+import { checkSentence, MAX_MODEL_SENTENCES, MIN_SENTENCE_WORDS } from "@/lib/answers/sentence-check";
 import type { Problem } from "../loader";
 import type { RuleContext } from "./context";
 
@@ -29,6 +31,14 @@ export function checkUseInSentence(ctx: RuleContext): Problem[] {
         if (lesson.day >= USE_IN_SENTENCE_SAMPLES_FROM_DAY) {
           problems.push({ rule: USE_IN_SENTENCE_RULE, severity: "warning", file, id: ex.id, message: `no samples: the learner will see the vocabulary entry's own examples of "${entry.word}", which may not show this lesson's structure. Add one or two samples that do.` });
         }
+        // what the player shows instead (UseInSentence.tsx): the same check as for a sample
+        entry.examples.slice(0, MAX_MODEL_SENTENCES).forEach((example, i) => {
+          const check = checkSentence(example.en, entry);
+          const where = `no samples, so the learner sees ${ex.vocabId} examples[${i}] ("${example.en}") as a model sentence, but it`;
+          const fix = `Add samples to this item, or change the example in the vocabulary bank.`;
+          if (!check.hasWord) error(`${where} does not hold a form of "${entry.word}" that the learner's own check accepts. ${fix}`);
+          else if (!check.ok) error(`${where} would not pass the learner's own check: it needs at least ${MIN_SENTENCE_WORDS} words. ${fix}`);
+        });
         continue;
       }
       ex.samples.forEach((sample, i) => {

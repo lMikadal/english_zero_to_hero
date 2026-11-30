@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useExerciseAudio } from "@/components/audio/AudioControls";
 import { CHIP } from "@/components/ui/button-styles";
-import { checkSentence, MAX_SENTENCE_CHARS, MIN_SENTENCE_WORDS } from "@/lib/answers/sentence-check";
+import { checkSentence, MAX_MODEL_SENTENCES, MAX_SENTENCE_CHARS, MIN_SENTENCE_WORDS } from "@/lib/answers/sentence-check";
 import type { ExerciseProps } from "./types";
 import { AudioCard } from "./ui/AudioCard";
 import { Card } from "./ui/Card";
@@ -12,7 +12,6 @@ import { Instruction } from "./ui/Instruction";
 import { MixedText } from "./ui/MixedText";
 import { SelfRating } from "./ui/SelfRating";
 
-const MAX_SAMPLES = 2;
 const WRITING_LABELS = { ok: "เขียนได้", unsure: "ยังไม่มั่นใจ" } as const;
 /** Kept free under the check button: the player's sticky action bar (its bottom padding) lies over the last pixels of the screen. */
 const BAR_ROOM = 40;
@@ -75,7 +74,7 @@ export function UseInSentence({ exercise, vocab, onAnswer, onContinue, result }:
   }
 
   const state = checkSentence(text, { word: entry.word, pos: entry.pos, forms: entry.forms });
-  const samples = (exercise.samples ?? entry.examples ?? []).slice(0, MAX_SAMPLES);
+  const samples = (exercise.samples ?? entry.examples ?? []).slice(0, MAX_MODEL_SENTENCES);
   const locked = rating !== null || result !== undefined;
   const reveal = () => keepAboveKeyboard(bottom.current, field.current);
   const check = () => { if (state.ok && !checked) setChecked(true); };

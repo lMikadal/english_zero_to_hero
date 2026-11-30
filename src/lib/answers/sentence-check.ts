@@ -16,6 +16,8 @@
 import { headIndex, listedAlternatives, regularForms, usageForms, type FormSource } from "@/lib/content/rules/lexicon";
 import { countWords } from "./words";
 
+/** How many model sentences the player shows after the check: the item's `samples`, else the bank entry's first examples. */
+export const MAX_MODEL_SENTENCES = 2;
 /** Fewer words than this is not a sentence. */
 export const MIN_SENTENCE_WORDS = 3;
 /** The longest sentence that is stored (the attempts contract caps the text at the same number). */
