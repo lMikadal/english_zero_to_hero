@@ -16,6 +16,7 @@ const QW = new Set(["what", "where", "when", "why", "how", "which", "whose", "wh
 const AUX = new Set(["do", "does", "did", "is", "are", "am", "was", "were", "can", "could", "will", "would", "should", "must", "have", "has", "had"]);
 const PREPOSITIONS = new Set(["of", "in", "on", "at", "to", "for", "with", "from", "by", "near"]); // "Which part of the word is stronger?": the noun phrase after a preposition is not the subject
 const DETERMINERS = new Set(["the", "my", "your", "his", "her", "our", "their", "this", "that", "these", "those"]);
+const MAIN_CLAUSE_DETERMINERS = new Set([...DETERMINERS, "a", "an"]); // only for the when-clause exception: "What a nice day!" must not read "a" as a subject
 const SUBJECTS = new Set(["i", "you", "he", "she", "we", "they", "it", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 
 const stripLabel = (s: string) => s.replace(/^\s*[A-Z][A-Za-z']*(?:\s[A-Za-z]+)?:\s*/, "");
@@ -62,6 +63,9 @@ export function checkQuestionOrder(ctx: RuleContext): Problem[] {
         // "When the phone rang I was cooking", "When Tom found a box he was walking": a when-clause followed by a main clause (a later subject right
         // after a verb, or right before a helper / a verb) is a statement, not a question
         if (t[0] === "when" && t.slice(k + 1).some((w, j, arr) => j > 0 && SUBJECTS.has(w) && (forms.has(arr[j - 1]) || AUX.has(arr[j + 1] ?? "") || forms.has(arr[j + 1] ?? "")))) break;
+        // "When Leo was sleeping the alarm rang": the main clause may also start with a determiner right after a verb form, as long as a verb or a helper
+        // follows it ("When you saw the man" has none) and the sentence is not written as a question ("When you saw the man?")
+        if (t[0] === "when" && !sentence.includes("?") && t.slice(k + 1).some((w, j, arr) => j > 0 && MAIN_CLAUSE_DETERMINERS.has(w) && forms.has(arr[j - 1]) && arr.slice(j + 1).some((x) => forms.has(x) || AUX.has(x)))) break;
         if (t[k + 1] !== undefined) problems.push({ rule: QUESTION_WORD_ORDER_RULE, file, id, message: `${field} "${sentence}": after a question word the helper (do / does / did / is / are) comes BEFORE the subject: "Where do you live?", "What are you doing?", not "Where you live?".` });
         break;
       }
