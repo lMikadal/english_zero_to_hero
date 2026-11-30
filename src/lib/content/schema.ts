@@ -89,8 +89,9 @@ export const vocabMatchSchema = z.strictObject({
 export const spellWordSchema = z.strictObject({
   ...base, type: z.literal("spell_word"), vocabId,
 });
+/** `samples`: one or two model sentences shown after the learner's own (before the self-rating). Absent = the bank entry's first two examples. */
 export const useInSentenceSchema = z.strictObject({
-  ...base, type: z.literal("use_in_sentence"), vocabId, prompt: text,
+  ...base, type: z.literal("use_in_sentence"), vocabId, prompt: text, samples: z.array(bilingual).min(1).max(2).optional(),
 });
 
 /**

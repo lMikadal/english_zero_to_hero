@@ -1,14 +1,16 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useExerciseAudio } from "@/components/audio/AudioControls";
-import { checkSentence, MIN_SENTENCE_WORDS } from "@/lib/answers/sentence-check";
-import { AudioCard } from "../ui/AudioCard";
-import { Card } from "../ui/Card";
-import { CheckButton } from "../ui/CheckButton";
-import { ExerciseShell } from "../ui/ExerciseShell";
-import { Instruction } from "../ui/Instruction";
-import { SelfRating } from "../ui/SelfRating";
-import type { Phase3Entry, Phase3Props, SentenceAnswer, UseInSentenceExercise } from "./types";
+import { CHIP } from "@/components/ui/button-styles";
+import { checkSentence, MAX_SENTENCE_CHARS, MIN_SENTENCE_WORDS } from "@/lib/answers/sentence-check";
+import type { ExerciseProps } from "./types";
+import { AudioCard } from "./ui/AudioCard";
+import { Card } from "./ui/Card";
+import { CheckButton } from "./ui/CheckButton";
+import { ExerciseShell } from "./ui/ExerciseShell";
+import { Instruction } from "./ui/Instruction";
+import { MixedText } from "./ui/MixedText";
+import { SelfRating } from "./ui/SelfRating";
 
 const MAX_SAMPLES = 2;
 const WRITING_LABELS = { ok: "เขียนได้", unsure: "ยังไม่มั่นใจ" } as const;
@@ -30,20 +32,20 @@ function keepAboveKeyboard(target: HTMLElement | null, field: HTMLElement | null
 
 /**
  * Write a sentence with the word. No AI: the device checks only what it can be sure of (a form of the word is in it, it has
- * three words), then shows model sentences ABOVE the two rating buttons and the learner rates their own sentence. The rating
- * is the answer; the typed sentence travels with it so a later AI check can grade it again.
+ * three words; the server checks the same before it stores anything), then shows model sentences ABOVE the two rating buttons
+ * and the learner rates their own sentence. The rating is the answer; the typed sentence travels with it so a later AI check
+ * can grade it again. Never scored, never retried (like speak_answer).
+ * The box keeps the learner's OWN writing: autocorrect, spellcheck and automatic capitals are all off, so what is stored is
+ * what the learner can do, not what the keyboard fixed.
  */
-export function UseInSentence({ exercise, entry, onAnswer, result }: Phase3Props<UseInSentenceExercise, SentenceAnswer> & { entry: Phase3Entry }) {
-  const audio = useExerciseAudio(entry.word);
+export function UseInSentence({ exercise, vocab, onAnswer, onContinue, result }: ExerciseProps<"use_in_sentence">) {
+  const entry = vocab[exercise.vocabId];
+  const audio = useExerciseAudio(entry?.word ?? "");
   const [text, setText] = useState("");
   const [checked, setChecked] = useState(false);
   const [rating, setRating] = useState<"ok" | "unsure" | null>(null);
-  const state = checkSentence(text, entry);
-  const samples = (exercise.samples ?? entry.examples ?? []).slice(0, MAX_SAMPLES);
-  const locked = rating !== null || result !== undefined;
   const field = useRef<HTMLTextAreaElement>(null);
   const bottom = useRef<HTMLDivElement>(null);
-  const reveal = () => keepAboveKeyboard(bottom.current, field.current);
   useEffect(() => {
     const vv = window.visualViewport;
     const onResize = () => keepAboveKeyboard(bottom.current, field.current);
@@ -51,6 +53,23 @@ export function UseInSentence({ exercise, entry, onAnswer, result }: Phase3Props
     return () => vv?.removeEventListener("resize", onResize);
   }, []);
 
+  if (!entry || !entry.pos) {
+    // content:validate refuses an item whose word is not in the bank; if one gets here anyway the learner can go on
+    return (
+      <ExerciseShell>
+        <Instruction th={exercise.instruction.th} en={exercise.instruction.en} />
+        <div className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-[13px] leading-relaxed text-hint-fg">
+          <p>ข้อนี้ยังเล่นไม่ได้ ข้ามไปก่อนได้</p>
+          <div className="mt-2"><button type="button" className={CHIP} onClick={onContinue}>ข้าม</button></div>
+        </div>
+      </ExerciseShell>
+    );
+  }
+
+  const state = checkSentence(text, { word: entry.word, pos: entry.pos, forms: entry.forms });
+  const samples = (exercise.samples ?? entry.examples ?? []).slice(0, MAX_SAMPLES);
+  const locked = rating !== null || result !== undefined;
+  const reveal = () => keepAboveKeyboard(bottom.current, field.current);
   const check = () => { if (state.ok && !checked) setChecked(true); };
   const rate = (r: "ok" | "unsure") => {
     if (locked) return;
@@ -72,19 +91,21 @@ export function UseInSentence({ exercise, entry, onAnswer, result }: Phase3Props
         <p lang="en" className="break-words text-2xl font-bold leading-snug">{entry.word}</p>
         <p className="text-[15px] leading-relaxed text-muted">{entry.th}</p>
       </AudioCard>
-      <p className="text-pretty text-[15px] leading-relaxed text-fg">{exercise.prompt}</p>
+      <p data-testid="sentence-prompt" className="text-pretty text-[15px] leading-relaxed text-fg"><MixedText text={exercise.prompt} /></p>
       <textarea
+        ref={field}
         aria-label="เขียนประโยคของคุณ"
         lang="en"
         rows={3}
-        autoCapitalize="sentences"
+        maxLength={MAX_SENTENCE_CHARS}
+        autoCapitalize="none"
         autoCorrect="off"
+        autoComplete="off"
         spellCheck={false}
         value={text}
         readOnly={checked}
         aria-readonly={checked || undefined}
         onChange={(e) => setText(e.target.value)}
-        ref={field}
         onFocus={reveal}
         className="min-h-24 w-full resize-none rounded-xl border border-control bg-surface p-3.5 text-base leading-normal text-fg read-only:bg-card"
       />

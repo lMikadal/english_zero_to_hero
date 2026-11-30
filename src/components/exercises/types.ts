@@ -9,7 +9,11 @@ import type { ExerciseOf, ExerciseType } from "@/lib/content/schema";
  * What the player knows of a word. `spellings` = every spelling that is right for it (acceptedSpellings: the headword, the
  * entry's other spelling, the UK/US pair): what `spell_word` is graded against. The page's lookup (getVocabLookup) always sets it.
  */
-export type VocabLookup = Record<string, { word: string; th: string; ipa: { us: string; uk: string }; spellings?: readonly string[] }>;
+export type VocabLookup = Record<string, {
+  word: string; th: string; ipa: { us: string; uk: string }; spellings?: readonly string[];
+  /** For use_in_sentence: what the sentence check builds the word's forms from, and (at most two) examples as fallback model sentences. */
+  pos?: string; forms?: Record<string, string>; examples?: readonly { en: string; th: string }[];
+}>;
 
 type Kind<K extends AttemptAnswer["kind"]> = Extract<AttemptAnswer, { kind: K }>;
 type AnswerByType = {
@@ -26,6 +30,7 @@ type AnswerByType = {
   repeat_after_me: Kind<"self">;
   shadowing: Kind<"self">;
   speak_answer: Kind<"self">;
+  use_in_sentence: Kind<"self">;
 };
 
 /** The answer kind a type produces; `never` for types that have no attempt (phoneme_intro, unsupported types). */

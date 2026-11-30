@@ -38,7 +38,7 @@ export function exerciseEnglishText(ex: Exercise): string[] {
     case "fill_blank": return [ex.text, ...ex.answer];
     case "translate_th_en": return [...ex.accept];
     case "free_write": return [ex.prompt];
-    case "use_in_sentence": return [ex.prompt];
+    case "use_in_sentence": return [ex.prompt, ...(ex.samples ?? []).map((s) => s.en)];
     case "grammar_note": return ex.examples.map((e) => e.en);
     case "vocab_match":
     case "spell_word": return [];

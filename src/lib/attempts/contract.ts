@@ -4,6 +4,7 @@ import type { LessonPlan } from "@/lib/progress/lesson-plan";
 // docs/ARCHITECTURE.md section 5.1.
 import { z } from "zod";
 import type { Grade } from "@/lib/answers/grade";
+import { MAX_SENTENCE_CHARS } from "@/lib/answers/sentence-check";
 import { isCheckpointDay } from "@/lib/content/checkpoint-schema";
 import { EXERCISE_ID_PATTERN } from "@/lib/content/schema";
 
@@ -40,7 +41,9 @@ export const attemptAnswerSchema = z.discriminatedUnion("kind", [
     kind: z.literal("match"),
     pairs: z.record(storable(100), storable(100)).refine((o) => Object.keys(o).length <= 20, "too many pairs"),
   }),
-  z.strictObject({ kind: z.literal("self"), rating: z.enum(["ok", "unsure"]), recordingId: z.uuid().optional() }),
+  // `text`: the sentence the learner typed and then rated (use_in_sentence), kept so it can be graded again later. Optional:
+  // the speaking types and older clients send none. It is untrusted learner text: stored as data, capped, never executed.
+  z.strictObject({ kind: z.literal("self"), rating: z.enum(["ok", "unsure"]), recordingId: z.uuid().optional(), text: storable(MAX_SENTENCE_CHARS).optional() }),
 ]);
 export type AttemptAnswer = z.infer<typeof attemptAnswerSchema>;
 

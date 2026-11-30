@@ -66,7 +66,7 @@ const words = (item: FormSource) => item.word.toLowerCase().split(/\s+/).filter(
 
 /** Each listed form ("am / is / are", "woke up") as separate alternatives. */
 /** `gradable` is a marker ("no"), not a word form. */
-const listedAlternatives = (item: FormSource) => Object.entries(item.forms ?? {}).filter(([k]) => k !== "gradable").map(([, v]) => v).flatMap((v) => v.toLowerCase().split("/").map((x) => x.trim()).filter(Boolean));
+export const listedAlternatives = (item: FormSource) => Object.entries(item.forms ?? {}).filter(([k]) => k !== "gradable").map(([, v]) => v).flatMap((v) => v.toLowerCase().split("/").map((x) => x.trim()).filter(Boolean));
 
 /** The word of a multi-word headword that inflects: the first for a verb (wake up), the last otherwise (ice cream). */
 function headIndex(item: FormSource): number {
