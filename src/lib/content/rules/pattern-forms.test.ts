@@ -22,6 +22,14 @@ describe("pattern-forms: past continuous, used to, verb patterns, a few / a litt
     for (const t of ["I use to play football.", "I didn't used to cook.", "Did you used to swim?", "I used to going home.", "I used to play football three times.", "I am used to cooking.", "She was used to swimming."]) expect(fired(t, "used-to-form"), t).toBe(true);
     for (const t of ["I used to play football.", "I didn't use to cook.", "Did you use to swim?", "I use the lamp to read.", "I used to play football every day.", "We used to go there every summer."]) expect(fired(t, "used-to-form"), t).toBe(false);
   });
+  it("used-to-form: a count followed by a / an / every / per is the frequency of a habit, not a finished count (PR #91 review)", () => {
+    for (const t of ["Ray used to swim twice a week.", "I used to go there three times a year.", "We used to call Mali once every month.", "Dan used to run twice per week.", "She used to cook once an hour."]) expect(fired(t, "used-to-form"), t).toBe(false);
+    for (const t of ["I used to go there twice.", "Ray used to swim twice.", "I used to play football three times.", "He used to visit Japan once.", "I used to go there twice and now I stay at home."]) expect(fired(t, "used-to-form"), t).toBe(true);
+  });
+  it("used-to-form: 'What do you use to clean it?' is use + to (purpose), not the habit (PR #91 review)", () => {
+    for (const t of ["What do you use to clean it?", "What does she use to cook rice?", "Which pan do you use to cook?"]) expect(fired(t, "used-to-form"), t).toBe(false);
+    for (const t of ["I use to play football.", "What you use to do?", "They use to swim every day."]) expect(fired(t, "used-to-form"), t).toBe(true);
+  });
   it("used-to-form: didn't used to is fine as an extra accepted answer", () => {
     const ex = { id: exId(177, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["I didn't use to cook", "I didn't used to cook"] } as Exercise;
     expect(checkPatternForms(buildContext(data([lessonFile(177, [], [ex])], [vocabFile(bank)])))).toEqual([]);
