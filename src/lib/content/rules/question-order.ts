@@ -59,8 +59,9 @@ export function checkQuestionOrder(ctx: RuleContext): Problem[] {
     for (let k = 1; k <= 4 && k < t.length; k++) {
       if (AUX.has(t[k]) || forms.has(t[k]) || PREPOSITIONS.has(t[k])) break; // QW + auxiliary + subject: right; QW + verb: a subject question
       if (SUBJECTS.has(t[k]) || DETERMINERS.has(t[k])) { // a pronoun, a name or a noun phrase ("Where the market is?", "Where your bag is?")
-        // "When the phone rang I was cooking": a when-clause followed by a main clause (a verb, then a subject) is a statement, not a question
-        if (t[0] === "when" && t.slice(k + 1).some((w, j, arr) => j > 0 && SUBJECTS.has(w) && forms.has(arr[j - 1]))) break;
+        // "When the phone rang I was cooking", "When Tom found a box he was walking": a when-clause followed by a main clause (a later subject right
+        // after a verb, or right before a helper / a verb) is a statement, not a question
+        if (t[0] === "when" && t.slice(k + 1).some((w, j, arr) => j > 0 && SUBJECTS.has(w) && (forms.has(arr[j - 1]) || AUX.has(arr[j + 1] ?? "") || forms.has(arr[j + 1] ?? "")))) break;
         if (t[k + 1] !== undefined) problems.push({ rule: QUESTION_WORD_ORDER_RULE, file, id, message: `${field} "${sentence}": after a question word the helper (do / does / did / is / are) comes BEFORE the subject: "Where do you live?", "What are you doing?", not "Where you live?".` });
         break;
       }
