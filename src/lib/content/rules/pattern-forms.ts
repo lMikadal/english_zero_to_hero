@@ -1,7 +1,8 @@
 // Rules of weeks 26-27 (days 176-189), all ERRORS unless marked: the classic mistakes of Thai learners.
 //   past-continuous-form   "I were cooking", "They was swimming" (was / were agreement).
 //   used-to-form           "I use to ..." without did, "didn't used to" (the model says "didn't use to"; an EXTRA accepted answer may use "didn't used to"),
-//                          "used to" + -ing, "used to" with a finished count ("three times": a habit is not counted), "be used to" (not taught).
+//                          "used to" + -ing, "used to" with a finished count ("three times": a habit is not counted; "twice a week / every month / per year"
+//                          is a frequency and passes), "be used to" (not taught). "What do you use to clean it?" (use + to of purpose) is not the habit.
 //   gerund-infinitive-form the pattern table is the bank: forms.pattern "ing" (enjoy, finish, stop, mind ...), "to" (want, hope, decide ...), "both" (like, love, hate).
 //                          "enjoy to swim", "finished to eat", "want swimming", "decided going"; "stop to + verb" is a WARNING (a different meaning, not taught).
 //   few-little-form        "a few money" / "a few water", "a little friends"; WARNING: a bare "few friends" / "little money" (the negative meaning is not taught).
@@ -45,10 +46,13 @@ export function checkPatternForms(ctx: RuleContext): Problem[] {
             const add = (rule: string, message: string, severity?: "warning") => problems.push({ rule, file, id: ex.id, ...(severity ? { severity } : {}), message: `${f.field} "${sentence.trim()}": ${message}` });
             const extra = isExtraAccept(ex, f.field);
             if (/\b(?:i|he|she|it)\s+were\s+(?:not\s+)?[a-z]+ing\b/.test(s) || /\b(?:you|we|they)\s+was\s+(?:not\s+)?[a-z]+ing\b/.test(s)) add(PAST_CONTINUOUS_FORM_RULE, `"was" goes with I / he / she / it and "were" with you / we / they ("I was cooking", "They were swimming").`);
-            if (/\b(?:i|you|he|she|it|we|they)\s+use\s+to\b/.test(s) && !/\bdid(?:n't|\s+not)?\b/.test(s)) add(USED_TO_FORM_RULE, `the habit is "used to" ("I used to play"); after did / didn't it is "use to" ("Did you use to swim?").`);
+            // "What do you use to clean it?", "Which pan do you use to cook?": use + to of purpose after a what / which object, not the habit
+            const purposeQuestion = /\b(?:what|which(?:\s+\w+)?)\s+(?:do|does|can|could|should|will)\s+(?:i|you|he|she|it|we|they)\s+use\s+to\b/.test(s);
+            if (!purposeQuestion && /\b(?:i|you|he|she|it|we|they)\s+use\s+to\b/.test(s) && !/\bdid(?:n't|\s+not)?\b/.test(s)) add(USED_TO_FORM_RULE, `the habit is "used to" ("I used to play"); after did / didn't it is "use to" ("Did you use to swim?").`);
             if (!extra && /\bdid(?:n't|\s+not)?\s+(?:\w+\s+)?used\s+to\b/.test(s)) add(USED_TO_FORM_RULE, `after did / didn't write "use to" ("I didn't use to cook", "Did you use to swim?"); "didn't used to" is only an extra accepted answer.`);
             if (/\bused\s+to\s+[a-z]+ing\b/.test(s) && !/\b(?:am|is|are|was|were|i'm|you're|we're|they're|he's|she's|it's)\s+(?:not\s+)?used\s+to\b/.test(s)) add(USED_TO_FORM_RULE, `"used to" is followed by the base verb ("I used to play"), not -ing.`);
-            if (/\bused\s+to\b[^.?!]*\b(?:once|twice|\w+\s+times)\b/.test(s)) add(USED_TO_FORM_RULE, `"used to" is a habit, not a counted event: for "three times" use the past simple ("I went there three times").`);
+            // a count followed by a / an / every / per is how often the habit happened ("used to swim twice a week"), not a finished count
+            if (/\bused\s+to\b[^.?!]*\b(?:once|twice|\w+\s+times)\b(?!\s+(?:a|an|every|per)\b)/.test(s)) add(USED_TO_FORM_RULE, `"used to" is a habit, not a counted event: for "three times" use the past simple ("I went there three times").`);
             if (/\b(?:am|is|are|was|were|i'm|you're|we're|they're|he's|she's|it's)\s+(?:not\s+)?used\s+to\b/.test(s)) add(USED_TO_FORM_RULE, `"be used to + -ing" (I am used to cooking) is not taught; "used to + a base verb" is the past habit.`);
             t.forEach((w, i) => {
               if (ingVerbs.has(w) && t[i + 1] === "to" && t[i + 2] !== undefined && !ingForms.has(t[i + 2])) {
