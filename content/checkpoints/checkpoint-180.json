@@ -1,0 +1,311 @@
+{
+  "afterDay": 180,
+  "cefr": "A2",
+  "title": {
+    "en": "Checkpoint 6: days 151–180",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 6: วันที่ 151–180"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        154,
+        160,
+        167,
+        174
+      ],
+      "exercises": [
+        {
+          "id": "c180-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "seen",
+              "b": "sin",
+              "answer": "a"
+            },
+            {
+              "a": "sit",
+              "b": "seat",
+              "answer": "a"
+            },
+            {
+              "a": "rich",
+              "b": "reach",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "seen",
+            "ee",
+            "ih"
+          ]
+        },
+        {
+          "id": "c180-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงต้นคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "yet",
+              "b": "jet",
+              "answer": "b"
+            },
+            {
+              "a": "Jess",
+              "b": "yes",
+              "answer": "b"
+            },
+            {
+              "a": "jeer",
+              "b": "year",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "just",
+            "y"
+          ]
+        },
+        {
+          "id": "c180-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "ball",
+              "b": "bowl",
+              "answer": "a"
+            },
+            {
+              "a": "woke",
+              "b": "walk",
+              "answer": "b"
+            },
+            {
+              "a": "bought",
+              "b": "boat",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "gone",
+            "or",
+            "ou"
+          ]
+        },
+        {
+          "id": "c180-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีเสียง s ท้ายคำหรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "sin",
+              "b": "since",
+              "answer": "b"
+            },
+            {
+              "a": "once",
+              "b": "one",
+              "answer": "a"
+            },
+            {
+              "a": "ten",
+              "b": "tense",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "since",
+            "s"
+          ]
+        },
+        {
+          "id": "c180-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "soon",
+              "b": "sun",
+              "answer": "a"
+            },
+            {
+              "a": "rum",
+              "b": "room",
+              "answer": "b"
+            },
+            {
+              "a": "school",
+              "b": "skull",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "too",
+            "ah"
+          ]
+        },
+        {
+          "id": "c180-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "burn",
+              "b": "born",
+              "answer": "b"
+            },
+            {
+              "a": "short",
+              "b": "shirt",
+              "answer": "b"
+            },
+            {
+              "a": "warm",
+              "b": "worm",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "born",
+            "er"
+          ]
+        },
+        {
+          "id": "c180-pron-07",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "chair",
+              "b": "share",
+              "answer": "a"
+            },
+            {
+              "a": "wash",
+              "b": "watch",
+              "answer": "b"
+            },
+            {
+              "a": "catch",
+              "b": "cash",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "ch",
+            "sh"
+          ]
+        },
+        {
+          "id": "c180-pron-08",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "egg",
+              "b": "edge",
+              "answer": "b"
+            },
+            {
+              "a": "badge",
+              "b": "bag",
+              "answer": "a"
+            },
+            {
+              "a": "ledge",
+              "b": "leg",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "g",
+            "jh"
+          ]
+        },
+        {
+          "id": "c180-pron-09",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีเสียง -ed ท้ายคำหรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "stay",
+              "b": "stayed",
+              "answer": "b"
+            },
+            {
+              "a": "climbed",
+              "b": "climb",
+              "answer": "b"
+            },
+            {
+              "a": "packed",
+              "b": "pack",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "-ed",
+            "d",
+            "t"
+          ]
+        },
+        {
+          "id": "c180-pron-10",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "taught",
+              "b": "thought",
+              "answer": "b"
+            },
+            {
+              "a": "tenth",
+              "b": "tent",
+              "answer": "a"
+            },
+            {
+              "a": "thank",
+              "b": "tank",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "author",
+            "th",
+            "t"
+          ]
+        }
+      ]
+    }
+  ]
+}
