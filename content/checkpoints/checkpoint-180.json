@@ -525,6 +525,160 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        154,
+        160,
+        167,
+        174
+      ],
+      "exercises": [
+        {
+          "id": "c180-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องแฟลตใหม่ของลูกพี่ลูกน้องของลีโอ แล้วตอบคำถาม"
+          },
+          "text": "Leo's cousin moved last Saturday. His old apartment was too noisy and it was too far from the hospital. His new flat is near the hospital. It is furnished and it is big enough, but it does not have a garage. Dan and Leo carried the boxes. The cousin has already unpacked three boxes and he has decorated the living room in blue. He has not decorated the kitchen yet. He has lived in the flat for a week. The landlord is kind.",
+          "questions": [
+            {
+              "question": {
+                "en": "What was wrong with the old apartment?",
+                "th": "อะพาร์ตเมนต์เก่ามีปัญหาอะไร"
+              },
+              "choices": [
+                "It was too small",
+                "It was too noisy",
+                "It was too expensive"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What has the cousin not done yet?",
+                "th": "ลูกพี่ลูกน้องยังไม่ได้ทำอะไร"
+              },
+              "choices": [
+                "He has not decorated the kitchen",
+                "He has not unpacked any boxes",
+                "He has not decorated the living room"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How long has the cousin lived in the new flat?",
+                "th": "ลูกพี่ลูกน้องอยู่แฟลตใหม่มานานเท่าไรแล้ว"
+              },
+              "choices": [
+                "For a year",
+                "Since November",
+                "For a week"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c180-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องชีวิตของเรย์ แล้วตอบคำถาม"
+          },
+          "text": "Ray is seventy. He was born in a small village. He left school when he was a teenager and he married when he was twenty-five. He retired ten years ago and he has a small pension. Ray used to run every morning. Last year he had an operation on his leg. He has recovered, but he does not run nowadays. He walks slowly every day and he has a nap after lunch. He has worn his old hat for ten years.",
+          "questions": [
+            {
+              "question": {
+                "en": "When did Ray retire?",
+                "th": "เรย์เกษียณเมื่อไร"
+              },
+              "choices": [
+                "Ten years ago",
+                "Last year",
+                "When he was twenty-five"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What happened last year?",
+                "th": "ปีที่แล้วเกิดอะไรขึ้น"
+              },
+              "choices": [
+                "Ray married",
+                "Ray left school",
+                "Ray had an operation"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "What does Ray do every day nowadays?",
+                "th": "ทุกวันนี้เรย์ทำอะไรทุกวัน"
+              },
+              "choices": [
+                "He runs",
+                "He walks slowly",
+                "He works in the village"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "c180-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านบทสนทนาแล้วตอบคำถาม"
+          },
+          "text": "Leo comes into the kitchen. He has a bruise on his arm.\nRose: Leo! What has happened to your arm?\nLeo: I was running when I slipped on the wet floor. It is only a small bruise.\nRose: Has Dan seen it yet?\nLeo: Yes, he has. He has just looked at it. He says it is not an emergency.\nRose: Good. But you were not careful enough. You should walk slowly on a wet floor.\nLeo: Sorry. I will be more careful.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where is Leo's bruise?",
+                "th": "รอยฟกช้ำของลีโออยู่ที่ไหน"
+              },
+              "choices": [
+                "On his leg",
+                "On his head",
+                "On his arm"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "What was Leo doing when he slipped?",
+                "th": "ลีโอกำลังทำอะไรตอนที่เขาลื่น"
+              },
+              "choices": [
+                "He was running",
+                "He was playing football",
+                "He was washing the floor"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who has looked at the bruise?",
+                "th": "ใครดูรอยฟกช้ำแล้ว"
+              },
+              "choices": [
+                "The coach",
+                "Dan",
+                "A nurse"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }
