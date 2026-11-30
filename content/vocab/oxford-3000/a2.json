@@ -3012,7 +3012,7 @@
     "ipa": { "us": "/ˌɪnˈsaɪd/", "uk": "/ˌɪnˈsaɪd/" },
     "th": "ข้างใน, ในอาคาร",
     "topics": ["home"],
-    "examples": [{ "en": "It is raining. Come inside.", "th": "ฝนตกแล้ว เข้ามาข้างในเถอะ" }, { "en": "We will stay inside today.", "th": "วันนี้เราจะอยู่ข้างใน" }],
+    "examples": [{ "en": "It is cold. Come inside.", "th": "อากาศหนาว เข้ามาข้างในเถอะ" }, { "en": "We will stay inside today.", "th": "วันนี้เราจะอยู่ข้างใน" }],
     "collocations": ["stay inside"]
   },
   {
@@ -3209,7 +3209,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/raɪz/", "uk": "/raɪz/" },
-    "th": "ขึ้น, สูงขึ้น",
+    "th": "สูงขึ้น, ลอยขึ้น",
     "topics": ["weather_nature"],
     "examples": [{ "en": "The sun rises in the east.", "th": "ดวงอาทิตย์ขึ้นทางทิศตะวันออก" }, { "en": "The temperature is rising.", "th": "อุณหภูมิกำลังสูงขึ้น" }],
     "collocations": ["the sun rises"],
@@ -3433,7 +3433,7 @@
     "ipa": { "us": "/ˌdɪsəˈpɔɪntɪd/", "uk": "/ˌdɪsəˈpɔɪntɪd/" },
     "th": "ผิดหวัง",
     "topics": ["feelings"],
-    "examples": [{ "en": "Rose was disappointed.", "th": "โรสผิดหวัง" }, { "en": "Leo is disappointed because it is raining.", "th": "ลีโอผิดหวังเพราะฝนกำลังตก" }],
+    "examples": [{ "en": "Rose was disappointed.", "th": "โรสผิดหวัง" }, { "en": "Leo is disappointed because he lost the match.", "th": "ลีโอผิดหวังเพราะเขาแพ้การแข่งขัน" }],
     "collocations": ["feel disappointed"],
     "forms": { "comparative": "more disappointed", "superlative": "most disappointed" }
   }
