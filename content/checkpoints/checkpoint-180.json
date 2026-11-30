@@ -424,6 +424,107 @@
           "audioText": "I was cooking dinner when I broke a glass. I was not careful enough."
         }
       ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        161,
+        168,
+        175
+      ],
+      "exercises": [
+        {
+          "id": "c180-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด have กับ has กลางประโยคออกเสียงเบา ส่วน haven't ออกเสียงเต็มและมีเสียง n ก่อน t (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "Have you ever seen a waterfall?",
+            "No, I haven't, but I have seen a big river.",
+            "Has your father ever been abroad?",
+            "Yes, he has. He has been to Japan twice."
+          ],
+          "phonemes": [
+            "have",
+            "haven't",
+            "has"
+          ]
+        },
+        {
+          "id": "c180-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง was กับ to เบา ๆ used to มีเสียง s ไม่ใช่ z และ -ly ท้ายคำออกเสียงเหมือน ลี (ไม่นับคะแนน)"
+          },
+          "text": "I was driving slowly when it started to rain. I used to drive too quickly.",
+          "ipa": "/aɪ wəz ˈdraɪvɪŋ ˈsloʊli wen ɪt ˈstɑːrtɪd tə reɪn aɪ juːst tə draɪv tuː ˈkwɪkli/",
+          "phonemes": [
+            "was",
+            "used to",
+            "-ly"
+          ]
+        },
+        {
+          "id": "c180-speak-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์สุดท้ายของ referee และเน้นพยางค์แรกของ accident กับ ambulance (ไม่นับคะแนน)"
+          },
+          "text": "The referee saw the accident and called an ambulance.",
+          "ipa": "/ðə ˌrefəˈriː sɔː ði ˈæksɪdənt ənd kɔːld ən ˈæmbjələns/",
+          "phonemes": [
+            "referee",
+            "accident",
+            "ambulance"
+          ]
+        },
+        {
+          "id": "c180-speak-04",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์ที่สองของ employer กับ promoted และพยางค์ที่สามของ unforgettable ส่วน -tion ท้ายคำ competition ออกเสียงสั้น ๆ เป็นพยางค์เดียว (ไม่นับคะแนน)"
+          },
+          "text": "My employer promoted me after the competition. It was an unforgettable day.",
+          "ipa": "/maɪ ɪmˈplɔɪər prəˈmoʊtɪd mi ˈæftər ðə ˌkɑːmpəˈtɪʃn ɪt wəz ən ˌʌnfərˈɡetəbl deɪ/",
+          "phonemes": [
+            "invent",
+            "-tion",
+            "unforgettable"
+          ]
+        },
+        {
+          "id": "c180-speak-05",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "Have you ever been abroad? How long have you lived in your town?",
+          "sampleAnswer": "No, I haven't. I have never been abroad, but I have been to Chiang Mai twice. I have lived in my town for ten years.",
+          "keywords": [
+            "have",
+            "lived"
+          ]
+        },
+        {
+          "id": "c180-speak-06",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What did you use to do when you were a kid? What were you doing at eight o'clock last night?",
+          "sampleAnswer": "When I was a kid, I used to play in the garden every day. At eight o'clock last night I was watching TV.",
+          "keywords": [
+            "used",
+            "was"
+          ]
+        }
+      ]
     }
   ]
 }
