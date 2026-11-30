@@ -43,6 +43,9 @@ export const attemptAnswerSchema = z.discriminatedUnion("kind", [
   }),
   // `text`: the sentence the learner typed and then rated (use_in_sentence), kept so it can be graded again later. Optional:
   // the speaking types and older clients send none. It is untrusted learner text: stored as data, capped, never executed.
+  // The cap is the same NUMBER as the device's but not the same unit: the textarea's maxLength and checkSentence count UTF-16
+  // units (an emoji is 2), zod's .max counts code points (an emoji is 1). So this contract is the looser of the two: a text
+  // the device accepted is never refused here for its length; checkSentence on the server is what holds the 500-unit limit.
   z.strictObject({ kind: z.literal("self"), rating: z.enum(["ok", "unsure"]), recordingId: z.uuid().optional(), text: storable(MAX_SENTENCE_CHARS).optional() }),
 ]);
 export type AttemptAnswer = z.infer<typeof attemptAnswerSchema>;

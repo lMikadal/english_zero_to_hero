@@ -20,7 +20,10 @@ import { countWords } from "./words";
 export const MAX_MODEL_SENTENCES = 2;
 /** Fewer words than this is not a sentence. */
 export const MIN_SENTENCE_WORDS = 3;
-/** The longest sentence that is stored (the attempts contract caps the text at the same number). */
+/**
+ * The longest sentence that is stored, in UTF-16 units (`.length`, what the textarea's maxLength counts too). The attempts
+ * contract carries the same number but counts code points, so it is looser and never refuses what passed here.
+ */
 export const MAX_SENTENCE_CHARS = 500;
 
 /** winning, planned, travelled: one vowel + one consonant (never w, x, y) at the end of a verb. */
