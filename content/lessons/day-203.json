@@ -1,0 +1,315 @@
+{
+  "day": 203,
+  "phase": 3,
+  "week": 29,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: plan a day and make a promise",
+    "th": "ภารกิจ: วางแผนหนึ่งวันและให้สัญญา"
+  },
+  "objectives": [
+    {
+      "en": "Plan a day with am / is / are + -ing, if ... will and unless",
+      "th": "วางแผนหนึ่งวันด้วย am / is / are + -ing, if ... will และ unless"
+    },
+    {
+      "en": "Use the words of days 200 and 201: organise, list, remind, surprise, secret, word, fault, forgive",
+      "th": "ใช้คำของวันที่ 200 และ 201 ได้: organise, list, remind, surprise, secret, word, fault, forgive"
+    },
+    {
+      "en": "Write four sentences: a plan and a promise",
+      "th": "เขียน 4 ประโยค: แผนหนึ่งอย่างและคำสัญญาหนึ่งข้อ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d203-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม will เสียง /ɪ/ สั้น และ keep เสียง /iː/ ยาว"
+          },
+          "text": "I will keep my word.",
+          "ipa": "/aɪ wɪl kiːp maɪ wɜːrd/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a plan and a promise",
+        "th": "ฟัง: แผนและคำสัญญา"
+      },
+      "exercises": [
+        {
+          "id": "d203-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังโรสแล้วตอบว่าคืนนี้โรสกับลีโอจะทำอะไร"
+          },
+          "audioText": "Rose: I am organising a picnic for tomorrow and everyone is coming. This is my list: bread, fruit, juice and extra cups. Leo and I are baking a cake tonight: it is a surprise for Ray. Dan, please remind me: I must buy fruit. If it rains, we will have the picnic at home instead.",
+          "question": {
+            "en": "What are Rose and Leo doing tonight?",
+            "th": "คืนนี้โรสกับลีโอจะทำอะไร"
+          },
+          "choices": [
+            "Baking a cake",
+            "Buying fruit",
+            "Having a picnic"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d203-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมโรสผิดหวังเมื่อสัปดาห์ที่แล้ว"
+          },
+          "audioText": "Leo: Ann, can you keep a secret? Ann: Yes, I will not say a word. Leo: We have a surprise for Ray. Ann: Are you serious? I love surprises! Leo: Last week I forgot a promise and Rose was disappointed. It was my fault, and she forgave me. Now I am more responsible. Ann: Will the picnic be in the park? Leo: It depends on the weather.",
+          "question": {
+            "en": "Why was Rose disappointed last week?",
+            "th": "ทำไมโรสผิดหวังเมื่อสัปดาห์ที่แล้ว"
+          },
+          "choices": [
+            "Leo forgot a promise.",
+            "Leo broke a cup.",
+            "The cake was bad."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d203-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I will keep my word. Everyone is coming tomorrow."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my plan and my promise",
+        "th": "พูด: แผนและคำสัญญาของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d203-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I am organising a picnic.",
+            "Everyone is coming.",
+            "It is on my list.",
+            "Remind me, please.",
+            "Bring extra cups.",
+            "We are baking a cake tonight.",
+            "It is a surprise.",
+            "We will eat at home instead.",
+            "Keep the secret.",
+            "I will not say a word.",
+            "It depends on the weather.",
+            "It was my fault.",
+            "Please forgive me."
+          ]
+        },
+        {
+          "id": "d203-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณนัดไว้วันเสาร์ พูดว่า On Saturday I am ...-ing"
+          },
+          "prompt": "What are you doing on Saturday?",
+          "sampleAnswer": "On Saturday I am meeting my friends in the park.",
+          "keywords": [
+            "am"
+          ]
+        },
+        {
+          "id": "d203-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ให้สัญญาหนึ่งข้อ พูดว่า I promise I will ..."
+          },
+          "prompt": "What is your promise?",
+          "sampleAnswer": "I promise I will be responsible.",
+          "keywords": [
+            "promise"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo writes on Friday night",
+        "th": "อ่าน: ลีโอเขียนคืนวันศุกร์"
+      },
+      "exercises": [
+        {
+          "id": "d203-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Tomorrow is a big day. We are having a picnic in the park and everyone is coming. Rose organised it, and I helped with the list. If it rains, we will eat at home instead. Tonight I baked a cake with Rose: it is a surprise for Ray, and it is a secret. I gave Rose my word: I will not eat the cake before the picnic! If I eat it, she will be disappointed and it will be my fault. I am serious. I want to be responsible. Ann says it depends on the cake: if it is chocolate, she will not forgive me unless I share it.",
+          "questions": [
+            {
+              "question": {
+                "en": "What will the family do if it rains?",
+                "th": "ครอบครัวจะทำอะไรถ้าฝนตก"
+              },
+              "choices": [
+                "They will eat at home.",
+                "They will cancel the picnic.",
+                "They will go to school."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is the surprise for Ray?",
+                "th": "เซอร์ไพรส์สำหรับเรย์คืออะไร"
+              },
+              "choices": [
+                "A cake",
+                "A list",
+                "A blanket"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo give Rose?",
+                "th": "ลีโอให้อะไรกับโรส"
+              },
+              "choices": [
+                "His word",
+                "His cake",
+                "His list"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my plan and my promise",
+        "th": "เขียน: แผนและคำสัญญาของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d203-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Everyone",
+            "is",
+            "coming",
+            "to",
+            "the",
+            "picnic"
+          ],
+          "answer": "Everyone is coming to the picnic",
+          "statementOnly": true
+        },
+        {
+          "id": "d203-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย on และ will (ขึ้นอยู่กับ; จะ)"
+          },
+          "text": "It depends ___ the weather. If I break my promise, Rose ___ be disappointed.",
+          "answer": [
+            "on",
+            "will"
+          ]
+        },
+        {
+          "id": "d203-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พรุ่งนี้ทุกคนจะมาปิกนิก (นัดไว้แล้ว)",
+          "accept": [
+            "Everyone is coming to the picnic tomorrow",
+            "Tomorrow everyone is coming to the picnic",
+            "Everyone is going to come to the picnic tomorrow",
+            "Everyone will come to the picnic tomorrow",
+            "Tomorrow everyone is going to come to the picnic",
+            "Tomorrow everyone will come to the picnic"
+          ]
+        },
+        {
+          "id": "d203-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มันขึ้นอยู่กับสภาพอากาศ",
+          "accept": [
+            "It depends on the weather",
+            "That depends on the weather"
+          ]
+        },
+        {
+          "id": "d203-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันจะรักษาคำพูด",
+          "accept": [
+            "I will keep my word",
+            "I will keep my promise",
+            "I am going to keep my word",
+            "I am going to keep my promise"
+          ]
+        },
+        {
+          "id": "d203-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค วางแผนไปเที่ยวหนึ่งวันและให้สัญญาหนึ่งข้อ ใช้ am / is / are + -ing, if ... will, unless และ I promise ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences: plan a day and make a promise. Use am / is / are + -ing, if ... will, unless and I promise.",
+          "minWords": 20
+        },
+        {
+          "id": "d203-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-disappointed"
+        },
+        {
+          "id": "d203-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-serious"
+        }
+      ]
+    }
+  ]
+}
