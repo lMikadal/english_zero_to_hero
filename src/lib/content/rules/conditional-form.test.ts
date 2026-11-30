@@ -1,0 +1,66 @@
+// @vitest-environment node
+import { describe, expect, it } from "vitest";
+import type { Exercise } from "../schema";
+import { buildContext } from "./context";
+import { checkClauseOrderAccept, checkConditionalForm, checkUnlessIfNotAccept } from "./conditional-form";
+import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
+
+const vb = (word: string) => vocabItem({ id: `v-${word}`, word, pos: "verb" });
+const BANK = [vb("rain"), vb("arrive"), vb("call"), vb("eat"), vb("finish"), vb("stay"), vb("hurry"), vb("cook"), vb("fall"), vb("ride"), vb("go"), vb("wash")];
+const ctxOf = (ex: Exercise) => buildContext(data([lessonFile(197, [], [ex])], [vocabFile(BANK)]));
+const say = (text: string): Exercise => ({ id: exId(197, "speak"), type: "repeat_after_me", instruction, text });
+const tr = (accept: string[], th = "ประโยค"): Exercise => ({ id: exId(197, "write"), type: "translate_th_en", instruction, th, accept });
+const arrange = (answer: string, accept?: string[]): Exercise => ({ id: exId(197, "write", 2), type: "arrange_words", instruction, words: answer.split(" "), answer, ...(accept ? { accept } : {}) });
+const form = (t: string) => checkConditionalForm(ctxOf(say(t))).map((p) => `${p.rule}:${p.severity ?? "error"}`);
+
+describe("conditional-form (error): will in the if / time clause, and unless + not", () => {
+  it("flags will / won't / 'll right after if, unless, when, before, after, until, as soon as + subject", () => {
+    for (const t of ["If it will rain, I will stay home.", "I will stay home if it will rain.", "I will call you when I will arrive.", "When I'll arrive, I'll call you.", "I will wash my hands before I will eat.",
+      "After he will finish school, he will play.", "We will go unless it will rain.", "If Leo won't come, we will go.", "Wait until the bus will arrive.", "If the bus will come, we will go."]) expect(form(t), t).toEqual(["conditional-form:error"]);
+  });
+  it("is quiet on the correct forms, on questions with when, on indirect questions and on a zero conditional with will for a general fact", () => {
+    for (const t of ["If it rains, I will stay home.", "I will call you when I arrive.", "When will you arrive?", "I do not know when he will arrive.", "Tell me when you will come.", "I do not know if he will come.", "Ask Leo if he will play.",
+      "If you heat ice, it melts.", "If you heat ice, it will melt.", "Before lunch we will play.", "After school I will call you.", "We will go unless it rains.", "Will you call me when you arrive?"]) expect(form(t), t).toEqual([]);
+  });
+  it("flags a negative inside the unless clause (a double negative), not a negative in the main clause", () => {
+    for (const t of ["We will go unless it does not rain.", "Unless you don't hurry, you will be late.", "I won't go unless you never call.", "Unless it doesn't rain we will go."]) expect(form(t), t).toEqual(["conditional-form:error"]);
+    for (const t of ["We will not go unless it stops.", "Unless you hurry, you will not catch the bus.", "Unless it rains we will not stay home.", "You can't go unless you finish.", "Unless Leo arrives Dan will not cook."]) expect(form(t), t).toEqual([]);
+  });
+  it("does not read a grammar card (it shows the mistake on purpose)", () => {
+    const card: Exercise = { id: exId(197, "listen"), type: "grammar_note", instruction, titleTh: "ก", bodyTh: "ข", examples: [{ en: "If it will rain, I will stay home.", th: "ค" }], structures: ["first-conditional"] };
+    expect(checkConditionalForm(ctxOf(card))).toEqual([]);
+  });
+});
+
+describe("clause-order-accept (error): a typed answer with an if / unless / when / before / after / while clause accepts both clause orders", () => {
+  const run = (ex: Exercise) => checkClauseOrderAccept(ctxOf(ex));
+  it("asks for the fronted clause when only the main-clause-first order is accepted, and the other way round", () => {
+    const a = run(tr(["I will call you when I arrive"]));
+    expect(a.map((p) => p.rule)).toEqual(["clause-order-accept"]);
+    expect(a[0].message).toContain("When I arrive, I will call you");
+    const b = run(tr(["If it rains, I will stay home"]));
+    expect(b).toHaveLength(1);
+    expect(b[0].message).toContain("I will stay home if it rains");
+    expect(run(arrange("I was cooking when the phone rang"))).toHaveLength(1);
+    expect(run(tr(["I wash my hands before I eat"]))).toHaveLength(1);
+    expect(run(tr(["We will go unless it rains", "We will go if it does not rain", "If it does not rain, we will go"]))).toHaveLength(1);
+  });
+  it("is quiet when both orders are accepted (with or without the comma, contracted or not, with the name and the pronoun swapped)", () => {
+    for (const ex of [tr(["I will call you when I arrive", "When I arrive, I will call you"]), tr(["If it rains, I'll stay home", "I will stay home if it rains"]), tr(["I'll call you when I arrive", "When I arrive I will call you"]),
+      arrange("I was cooking when the phone rang", ["When the phone rang I was cooking"]), tr(["Leo was riding his bike when he fell", "When Leo fell he was riding his bike"]),
+      tr(["Leo was riding his bike when he fell", "When he fell Leo was riding his bike"]), tr(["If Leo is late, he runs", "Leo runs if he is late"])]) expect(run(ex), JSON.stringify(ex)).toEqual([]);
+  });
+  it("is quiet on what is not one reversible clause pair", () => {
+    for (const a of ["I do not know when he arrives", "When will you arrive", "I brush my teeth before bed", "Leo was playing football when he slipped, so he has a bruise", "What do you do after school", "Tell me if you are tired", "I look after my sister", "Call me when you arrive because I worry"]) expect(run(tr([a])), a).toEqual([]);
+  });
+});
+
+describe("unless-if-not-accept (error): a translation that accepts unless also accepts if ... not", () => {
+  const run = (accept: string[]) => checkUnlessIfNotAccept(ctxOf(tr(accept))).map((p) => p.rule);
+  it("asks for the if ... not answer", () => {
+    expect(run(["We will go unless it rains", "Unless it rains, we will go"])).toEqual(["unless-if-not-accept"]);
+    expect(run(["We will go unless it rains", "We will go if it does not rain"])).toEqual([]);
+    expect(run(["We will go unless it rains", "We'll go if it doesn't rain"])).toEqual([]);
+    expect(run(["If it rains, we will stay home"])).toEqual([]);
+  });
+});
