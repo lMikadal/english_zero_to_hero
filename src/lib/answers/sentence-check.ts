@@ -4,8 +4,9 @@
 // "A form of the word" is what the content rules mean by it (lexicon.ts usageForms): the headword, the forms the bank entry
 // lists, and its regular -s / -es / -ing / -ed; a two-word entry counts by its head word. Deliberately NOT folded here:
 //  - digits ("11" is not "eleven"): the tokens are letters only;
-//  - contractions ("I'm" does not hold "am"): tokens are compared as written, only a 's on the word itself is looked
-//    through (my friend's house);
+//  - contractions of a pronoun ("I'm" does not hold "am", "he's" / "I'd" are ambiguous): tokens are compared as written,
+//    only a 's on the word itself is looked through (my friend's house). A NEGATIVE is different: it is one auxiliary and
+//    nothing else, so can't / cannot hold "can", won't "will", doesn't "does" (see NEGATIVES);
 //  - (two folds ARE added to the lexicon's forms, see sentenceForms: a verb's doubled final consonant, and the entry's other
 //    spelling inflected like the headword: colors, grayer, traveled)
 //  - the helper word of a two-word form ("more delicious" does not make "more" a form of "delicious").
@@ -71,9 +72,27 @@ export function sentenceForms(entry: FormSource): Set<string> {
   return forms;
 }
 
-/** Lower-case letter tokens as written; a trailing 's is dropped (friend's -> friend). No contraction is expanded. */
+/**
+ * A negative and the one auxiliary or modal it is made of, as written (doesn't holds "does", which counts for "do" only because
+ * "does" is a form of that entry; isn't counts for "be" only when the entry lists "is"). A closed list: 's and 'd are not here.
+ */
+const NEGATIVES: Record<string, string> = {
+  "can't": "can", cannot: "can", "won't": "will", "shan't": "shall",
+  "don't": "do", "doesn't": "does", "didn't": "did",
+  "mustn't": "must", "shouldn't": "should", "couldn't": "could", "wouldn't": "would",
+  "haven't": "have", "hasn't": "has", "hadn't": "had",
+  "isn't": "is", "aren't": "are", "wasn't": "was", "weren't": "were",
+};
+
+/**
+ * Lower-case letter tokens as written; a trailing 's is dropped (friend's -> friend). A negative is followed by its auxiliary
+ * (can't -> can't, can); no other contraction is expanded. Any apostrophe the keyboard gives (' or ’) is the same.
+ */
 function tokens(text: string): string[] {
-  return (text.toLowerCase().replace(/[’‘ʼ´`]/g, "'").match(/[a-z]+(?:'[a-z]+)*/g) ?? []).map((t) => (t.endsWith("'s") ? t.slice(0, -2) : t));
+  return (text.toLowerCase().replace(/[’‘ʼ´`]/g, "'").match(/[a-z]+(?:'[a-z]+)*/g) ?? []).flatMap((t) => {
+    if (t.endsWith("'s")) return [t.slice(0, -2)];
+    return Object.hasOwn(NEGATIVES, t) ? [t, NEGATIVES[t]] : [t];
+  });
 }
 
 export type SentenceCheck = { words: number; hasWord: boolean; enoughWords: boolean; tooLong: boolean; ok: boolean };
