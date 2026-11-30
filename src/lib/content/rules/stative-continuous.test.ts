@@ -20,3 +20,18 @@ describe("stative-continuous (warning): find, know, like, want, need, love, cost
     for (const t of ["Leo always finds his key.", "I like rice.", "Leo is reading.", "Rose is making a cake.", "She wants a coat.", "The finding is good."]) expect(run(say(t)), t).toEqual([]);
   });
 });
+
+describe("stative-continuous also reads was / were (week 26)", () => {
+  it("warns for was knowing / were wanting / was not liking", () => {
+    for (const t of ["I was knowing the answer.", "They were wanting tea.", "She was not liking rice.", "We were needing help."]) {
+      const out = checkStativeContinuous(buildContext(data([lessonFile(176, [], [{ id: exId(176, "speak"), type: "repeat_after_me", instruction, text: t } as Exercise])], [vocabFile([vocabItem({ id: "v-cat" })])])));
+      expect(out, t).toHaveLength(1);
+    }
+  });
+  it("is quiet for an action verb in the past continuous", () => {
+    for (const t of ["I was cooking when the phone rang.", "They were playing football."]) {
+      expect(checkStativeContinuous(buildContext(data([lessonFile(176, [], [{ id: exId(176, "speak"), type: "repeat_after_me", instruction, text: t } as Exercise])], [vocabFile([vocabItem({ id: "v-cat" })])]))), t).toEqual([]);
+    }
+  });
+});
+

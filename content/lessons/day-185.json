@@ -1,0 +1,397 @@
+{
+  "day": 185,
+  "phase": 3,
+  "week": 27,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "I was tired, so I slept: reasons",
+    "th": "ฉันเหนื่อย ฉันเลยนอน: เหตุผล"
+  },
+  "objectives": [
+    {
+      "en": "Give a reason with because + a clause and a result with so + a clause: I slept because I was tired. I was tired, so I slept",
+      "th": "บอกเหตุด้วย because + ประโยค และบอกผลด้วย so + ประโยค: I slept because I was tired. I was tired, so I slept"
+    },
+    {
+      "en": "Use only ONE connector: not Because ..., so ...",
+      "th": "ใช้ตัวเชื่อมเพียงตัวเดียว: ไม่ใช้ Because ..., so ..."
+    },
+    {
+      "en": "Use because of + a noun, and the words reason, result, cause, apologise, complain, honest",
+      "th": "ใช้ because of + นาม และคำว่า reason, result, cause, apologise, complain, honest ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-so",
+    "v-reason",
+    "v-result",
+    "v-cause",
+    "v-apologise",
+    "v-complain",
+    "v-honest"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sounds in because and reason",
+        "th": "เสียงใน because และ reason"
+      },
+      "exercises": [
+        {
+          "id": "d185-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "because",
+          "ipa": "/bɪˈkɔːz/",
+          "tipTh": "because /bɪˈkɔːz/ เน้นพยางค์ที่สองและลงท้ายด้วย /z/ ไม่ใช่ /s/ ส่วน reason /ˈriːzn/ ก็ลงท้าย /zn/ และ so /soʊ/ ออกเสียงยาว (ไม่ใช่ /sɔː/) คนไทยมักไม่ออกเสียงท้ายของ because",
+          "examples": [
+            "because",
+            "reason",
+            "so",
+            "cause"
+          ]
+        },
+        {
+          "id": "d185-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม because ลงท้าย /z/"
+          },
+          "text": "I slept because I was tired.",
+          "ipa": "/aɪ slept bɪˈkɔːz aɪ wəz ˈtaɪərd/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: reasons and results",
+        "th": "ฟัง: เหตุและผล"
+      },
+      "exercises": [
+        {
+          "id": "d185-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "because และ so: เหตุและผล",
+          "bodyTh": "because บอกเหตุ (ตามด้วยประโยค): I slept because I was tired. so บอกผล: I was tired, so I slept. ใช้ตัวเชื่อมตัวเดียว (เพราะ ... จึง ... ภาษาอังกฤษมีตัวเดียว) because of + นาม: because of the rain\nผิดบ่อย: Because I was tired, so I slept ✗ → Because I was tired, I slept ✓ และ I stayed home because of it rained ✗ → I stayed home because it rained ✓",
+          "examples": [
+            {
+              "en": "I slept because I was tired.",
+              "th": "ฉันนอนเพราะฉันเหนื่อย"
+            },
+            {
+              "en": "I was tired, so I slept.",
+              "th": "ฉันเหนื่อย ฉันเลยนอน"
+            },
+            {
+              "en": "Because I was tired, I slept.",
+              "th": "เพราะฉันเหนื่อย ฉันจึงนอน"
+            },
+            {
+              "en": "We stayed home because of the bad weather.",
+              "th": "เราอยู่บ้านเพราะอากาศไม่ดี"
+            }
+          ],
+          "structures": [
+            "so-because"
+          ],
+          "table": [
+            [
+              "คำ",
+              "ตามด้วย",
+              "ตัวอย่าง"
+            ],
+            [
+              "because",
+              "ประโยค (เหตุ)",
+              "I slept because I was tired"
+            ],
+            [
+              "so",
+              "ประโยค (ผล)",
+              "I was tired, so I slept"
+            ],
+            [
+              "because of",
+              "นาม",
+              "because of the rain"
+            ]
+          ]
+        },
+        {
+          "id": "d185-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมโรสเหนื่อย"
+          },
+          "audioText": "Rose: I am tired because I have taught six classes today. Leo stayed home yesterday because he was ill. We stayed home because of the bad weather. The cause is the wind. Dan came home late because a patient needed him. Leo broke a cup, so he apologised.",
+          "question": {
+            "en": "Why is Rose tired?",
+            "th": "ทำไมโรสเหนื่อย"
+          },
+          "choices": [
+            "She has taught six classes today.",
+            "She was ill.",
+            "She came home late."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d185-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-so"
+            },
+            {
+              "vocabId": "v-reason"
+            },
+            {
+              "vocabId": "v-result"
+            },
+            {
+              "vocabId": "v-cause"
+            },
+            {
+              "vocabId": "v-apologise"
+            },
+            {
+              "vocabId": "v-complain"
+            },
+            {
+              "vocabId": "v-honest"
+            }
+          ]
+        },
+        {
+          "id": "d185-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมลูกค้าร้องเรียน"
+          },
+          "audioText": "Customer: I want to complain. Waiter: What is the reason? Customer: The soup is cold. Waiter: I apologise. I will bring some hot soup. Customer: Thank you. The result is good: I am happy.",
+          "question": {
+            "en": "Why does the customer complain?",
+            "th": "ทำไมลูกค้าร้องเรียน"
+          },
+          "choices": [
+            "The soup is cold.",
+            "The waiter is rude.",
+            "The bill is big."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d185-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I was tired, so I slept. I slept because I was tired."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: because and so",
+        "th": "พูด: because และ so"
+      },
+      "exercises": [
+        {
+          "id": "d185-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I was tired, so I slept.",
+            "I slept because I was tired.",
+            "We stayed home because of the bad weather.",
+            "Dan came home late because a patient needed him.",
+            "Leo broke a cup, so he apologised.",
+            "Leo is honest.",
+            "What is the reason?",
+            "The cause is the rain.",
+            "The result is good.",
+            "Do not complain."
+          ]
+        },
+        {
+          "id": "d185-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกเหตุผลที่คุณมีความสุขวันนี้ พูดว่า I am happy because ..."
+          },
+          "prompt": "Why are you happy today?",
+          "sampleAnswer": "I am happy because I have a holiday.",
+          "keywords": [
+            "because"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo is honest",
+        "th": "อ่าน: ลีโอซื่อสัตย์"
+      },
+      "exercises": [
+        {
+          "id": "d185-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo broke a cup on Saturday. He was honest, so he apologised to Rose. Rose was not angry because Leo was honest. It was an accident. The cause was his ball: it fell on the table. At a restaurant, a customer complained. The reason was the cold soup. The waiter apologised, and the result was good: the customer was happy.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did Leo apologise?",
+                "th": "ทำไมลีโอขอโทษ"
+              },
+              "choices": [
+                "He broke a cup",
+                "He was late",
+                "He was ill"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why was Rose not angry?",
+                "th": "ทำไมโรสไม่โกรธ"
+              },
+              "choices": [
+                "Because Leo was honest",
+                "Because the cup was new",
+                "Because Dan was home"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why did the customer complain?",
+                "th": "ทำไมลูกค้าร้องเรียน"
+              },
+              "choices": [
+                "The soup was cold",
+                "The waiter was late",
+                "The bill was big"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: because or so?",
+        "th": "เขียน: because หรือ so"
+      },
+      "exercises": [
+        {
+          "id": "d185-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "was",
+            "tired",
+            "so",
+            "I",
+            "slept"
+          ],
+          "answer": "I was tired so I slept",
+          "statementOnly": true
+        },
+        {
+          "id": "d185-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย because หรือ so (เพราะ; เลย)"
+          },
+          "text": "I slept ___ I was tired. I was tired, ___ I slept.",
+          "answer": [
+            "because",
+            "so"
+          ]
+        },
+        {
+          "id": "d185-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานฉันเหนื่อย ฉันเลยนอน",
+          "accept": [
+            "Yesterday I was tired, so I slept",
+            "I was tired yesterday, so I slept",
+            "Yesterday I slept because I was tired",
+            "I slept yesterday because I was tired"
+          ]
+        },
+        {
+          "id": "d185-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานเราอยู่บ้านเพราะอากาศไม่ดี",
+          "accept": [
+            "We stayed home yesterday because of the bad weather",
+            "Yesterday we stayed home because of the bad weather",
+            "We stayed home yesterday because the weather was bad",
+            "Yesterday we stayed home because the weather was bad",
+            "We stayed at home yesterday because of the bad weather",
+            "Yesterday we stayed at home because of the bad weather",
+            "We stayed at home yesterday because the weather was bad",
+            "Yesterday we stayed at home because the weather was bad"
+          ]
+        },
+        {
+          "id": "d185-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวันเสาร์ที่แล้วลีโอขอโทษโรสเพราะเขาทำถ้วยแตก",
+          "accept": [
+            "Leo apologised to Rose last Saturday because he broke a cup",
+            "Last Saturday Leo apologised to Rose because he broke a cup",
+            "Leo apologised to Rose last Saturday because he broke the cup",
+            "Last Saturday Leo apologised to Rose because he broke the cup",
+            "Leo apologised to Rose on Saturday because he broke a cup",
+            "On Saturday Leo apologised to Rose because he broke a cup",
+            "Leo apologised to Rose on Saturday because he broke the cup",
+            "On Saturday Leo apologised to Rose because he broke the cup"
+          ]
+        },
+        {
+          "id": "d185-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-apologise"
+        }
+      ]
+    }
+  ]
+}

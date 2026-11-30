@@ -1,0 +1,394 @@
+{
+  "day": 176,
+  "phase": 3,
+  "week": 26,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "I was cooking when the phone rang",
+    "th": "ฉันกำลังทำอาหารตอนที่โทรศัพท์ดัง"
+  },
+  "objectives": [
+    {
+      "en": "Say what was in progress in the past with was / were + -ing: I was cooking",
+      "th": "บอกสิ่งที่กำลังทำอยู่ในอดีตด้วย was / were + -ing: I was cooking"
+    },
+    {
+      "en": "Join it with when and while: I was cooking when the phone rang; Leo was reading while Rose was cooking",
+      "th": "เชื่อมด้วย when และ while ได้: I was cooking when the phone rang; Leo was reading while Rose was cooking"
+    },
+    {
+      "en": "Say the weak was /wəz/ and were /wər/",
+      "th": "ออกเสียง was /wəz/ และ were /wər/ แบบเบาได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-while",
+    "v-ring",
+    "v-knock",
+    "v-shout",
+    "v-fall",
+    "v-notice",
+    "v-alarm",
+    "v-break"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak was and were",
+        "th": "was และ were เสียงเบา"
+      },
+      "exercises": [
+        {
+          "id": "d176-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "was",
+          "ipa": "/wəz/",
+          "tipTh": "ในประโยค was ออกเสียงเบา /wəz/ และ were ออกเสียงเบา /wər/ ไม่ใช่ /wɑːz/ และ /wɜːr/ ส่วน -ing ลงท้าย /ɪŋ/ เหมือน cooking /ˈkʊkɪŋ/ ฟังแล้วเปรียบกับ I cooked ที่ไม่มี was",
+          "examples": [
+            "was",
+            "were",
+            "cooking",
+            "knocked"
+          ]
+        },
+        {
+          "id": "d176-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม was เสียงเบา /wəz/"
+          },
+          "text": "I was cooking when the phone rang.",
+          "ipa": "/aɪ wəz ˈkʊkɪŋ wen ðə foʊn ræŋ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: what were they doing?",
+        "th": "ฟัง: พวกเขากำลังทำอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d176-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "was / were + -ing: กำลังทำอยู่ในอดีต",
+          "bodyTh": "was / were + กริยา-ing = กำลังทำอยู่ตอนนั้น I was cooking. They were playing. สิ่งที่แทรกเข้ามาใช้อดีต: I was cooking when the phone rang. while = ขณะที่สองอย่างทำพร้อมกัน: Leo was reading while Rose was cooking.\nผิดบ่อย: I cooking when the phone rang ✗ → I was cooking when the phone rang ✓ และ They was playing ✗ → They were playing ✓",
+          "examples": [
+            {
+              "en": "I was cooking when the phone rang.",
+              "th": "ฉันกำลังทำอาหารตอนที่โทรศัพท์ดัง"
+            },
+            {
+              "en": "Leo was reading while Rose was cooking.",
+              "th": "ลีโอกำลังอ่านหนังสือขณะที่โรสกำลังทำอาหาร"
+            },
+            {
+              "en": "They were playing when the alarm rang.",
+              "th": "พวกเขากำลังเล่นอยู่ตอนที่นาฬิกาปลุกดัง"
+            },
+            {
+              "en": "She was not sleeping.",
+              "th": "เธอไม่ได้กำลังนอน"
+            }
+          ],
+          "structures": [
+            "past-continuous"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "กำลังทำ (อดีต)",
+              "was / were + กริยา-ing",
+              "I was cooking"
+            ],
+            [
+              "แทรกเข้ามา",
+              "อดีต",
+              "the phone rang"
+            ],
+            [
+              "พร้อมกัน",
+              "while + was / were + กริยา-ing",
+              "while Leo was reading"
+            ]
+          ]
+        },
+        {
+          "id": "d176-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอกำลังทำอะไรตอนที่โทรศัพท์ดัง"
+          },
+          "audioText": "Leo: I was reading when the phone rang. Rose was cooking in the kitchen and Dan was watching TV. The alarm rang while we were eating. Then a man knocked at the door.",
+          "question": {
+            "en": "What was Leo doing when the phone rang?",
+            "th": "ลีโอกำลังทำอะไรตอนที่โทรศัพท์ดัง"
+          },
+          "choices": [
+            "Reading",
+            "Cooking",
+            "Watching TV"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d176-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-while"
+            },
+            {
+              "vocabId": "v-ring"
+            },
+            {
+              "vocabId": "v-knock"
+            },
+            {
+              "vocabId": "v-shout"
+            },
+            {
+              "vocabId": "v-fall"
+            },
+            {
+              "vocabId": "v-notice"
+            },
+            {
+              "vocabId": "v-alarm"
+            },
+            {
+              "vocabId": "v-break"
+            }
+          ]
+        },
+        {
+          "id": "d176-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเด็กชายกำลังทำอะไรตอนที่ล้ม"
+          },
+          "audioText": "Rose: On Saturday I was walking to the market when I noticed a boy near the bridge. He was riding his bike when he fell. He shouted. He was not hurt and his bike did not break. He stood up.",
+          "question": {
+            "en": "What was the boy doing when he fell?",
+            "th": "เด็กชายกำลังทำอะไรตอนที่ล้ม"
+          },
+          "choices": [
+            "Riding his bike",
+            "Walking to the market",
+            "Selling fruit"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d176-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I was cooking when the phone rang."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what was happening?",
+        "th": "พูด: เกิดอะไรขึ้นตอนนั้น"
+      },
+      "exercises": [
+        {
+          "id": "d176-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I was cooking when the phone rang.",
+            "Leo was reading while Rose was cooking.",
+            "The alarm rang at six.",
+            "A man knocked at the door.",
+            "They were playing football.",
+            "Leo was riding his bike when he fell.",
+            "He shouted.",
+            "Rose noticed a red bag.",
+            "Do not break the glass."
+          ]
+        },
+        {
+          "id": "d176-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณกำลังทำอะไรเมื่อคืนตอนเก้าโมง พูดว่า I was ..."
+          },
+          "prompt": "What were you doing at nine o'clock last night?",
+          "sampleAnswer": "I was sleeping at nine o'clock.",
+          "keywords": [
+            "was"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Saturday at home",
+        "th": "อ่าน: วันเสาร์ที่บ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d176-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last Saturday the family was at home. Dan was washing the car, and Rose was cooking in the kitchen. Leo was playing with his ball in the garden when it fell on the table. A cup broke. Leo shouted: \"Sorry!\" A man knocked at the door. Rose noticed the cup and she smiled. Then the alarm rang: the rice was ready.",
+          "questions": [
+            {
+              "question": {
+                "en": "What was Dan doing?",
+                "th": "แดนกำลังทำอะไร"
+              },
+              "choices": [
+                "Washing the car",
+                "Cooking",
+                "Playing with a ball"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What broke?",
+                "th": "อะไรแตก"
+              },
+              "choices": [
+                "A cup",
+                "A plate",
+                "A window"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What was Leo doing when the ball fell?",
+                "th": "ลีโอกำลังทำอะไรตอนที่ลูกบอลตก"
+              },
+              "choices": [
+                "Playing with his ball",
+                "Reading",
+                "Cooking"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: was / were + -ing",
+        "th": "เขียน: was / were + -ing"
+      },
+      "exercises": [
+        {
+          "id": "d176-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "was",
+            "cooking",
+            "when",
+            "the",
+            "phone",
+            "rang"
+          ],
+          "answer": "I was cooking when the phone rang",
+          "statementOnly": true,
+          "accept": [
+            "When the phone rang I was cooking"
+          ]
+        },
+        {
+          "id": "d176-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (กำลังทำอยู่ = was; ดัง = อดีต)"
+          },
+          "text": "I ___ cooking when the phone ___.",
+          "answer": [
+            "was",
+            "rang"
+          ]
+        },
+        {
+          "id": "d176-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันกำลังทำอาหารตอนที่โทรศัพท์ดัง",
+          "accept": [
+            "I was cooking when the phone rang",
+            "When the phone rang I was cooking"
+          ]
+        },
+        {
+          "id": "d176-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอกำลังอ่านหนังสือขณะที่โรสกำลังทำอาหาร",
+          "accept": [
+            "Leo was reading while Rose was cooking",
+            "Leo was reading a book while Rose was cooking",
+            "While Rose was cooking Leo was reading",
+            "While Rose was cooking Leo was reading a book"
+          ]
+        },
+        {
+          "id": "d176-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอกำลังขี่จักรยานตอนที่เขาล้ม",
+          "accept": [
+            "Leo was riding his bike when he fell",
+            "Leo was riding the bike when he fell",
+            "When Leo fell he was riding his bike",
+            "Leo was riding a bike when he fell"
+          ]
+        },
+        {
+          "id": "d176-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-knock"
+        }
+      ]
+    }
+  ]
+}

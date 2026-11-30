@@ -94,6 +94,12 @@ export const FOR_SINCE_DAY = 162;
 export const PP_VS_PAST_DAY = 163;
 export const TOO_ENOUGH_DAY = 164;
 export const ADVERB_MANNER_DAY = 170;
+/** Week 26 (phase 3): past continuous (was / were + -ing, when / while) 176, used to 177. Week 27: verb + -ing / to patterns 183, a few / a little 184, so / because 185. */
+export const PAST_CONTINUOUS_DAY = 176;
+export const USED_TO_DAY = 177;
+export const GERUND_DAY = 183;
+export const FEW_LITTLE_DAY = 184;
+export const SO_BECAUSE_DAY = 185;
 /** Manner adverbs that lesson titles and objectives have used since week 8 as plain collocations ("Ask politely", "say it clearly"): never gated. */
 const LEXICAL_ADVERBS: ReadonlySet<string> = new Set(["politely", "clearly"]);
 /**
@@ -165,6 +171,11 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "for-since": { day: FOR_SINCE_DAY, what: "for + a length of time and since + a starting point with the present perfect (I have lived here for ten years / since 2019)" },
   "pp-vs-past-1": { day: PP_VS_PAST_DAY, what: "present perfect for a time that is not finished (today, this week, so far) against the past simple for a finished time (yesterday, in 2019)" },
   "pp-vs-past-2": { day: 169, what: "telling a life story: the past simple for finished events and the present perfect for what is still true (Mali was born in Chiang Mai. She has painted for thirty years)" },
+  "past-continuous": { day: PAST_CONTINUOUS_DAY, what: "the past continuous (was / were + verb-ing: I was cooking when the phone rang)" },
+  "used-to": { day: USED_TO_DAY, what: "used to + a base verb for a past habit that is over (I used to play football)" },
+  "gerund-infinitive": { day: GERUND_DAY, what: "verb + -ing or + to by pattern (enjoy swimming, finish cooking; want to swim, decide to go)" },
+  "few-little": { day: FEW_LITTLE_DAY, what: "a few + plural noun and a little + uncountable noun (a few friends, a little water)" },
+  "so-because": { day: SO_BECAUSE_DAY, what: "so for a result and because + clause / because of + noun (I was tired, so I slept)" },
   "too-enough": { day: TOO_ENOUGH_DAY, what: "too + adjective (too big) and adjective + enough (big enough)" },
   "adverbs-manner": { day: ADVERB_MANNER_DAY, what: "adverbs of manner (carefully, quickly, easily) and their comparison (more quickly)" },
   "frequency-adverb": { day: FREQUENCY_ADVERB_DAY, what: "adverbs of frequency (always, usually, often, sometimes, never) and their place before the main verb / after be" },
@@ -344,6 +355,21 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
     if (item.pos !== "adjective" || !adv || bankWords.has(adv) || ALWAYS_ALLOWED.has(adv) || adv === item.word.toLowerCase() || out.has(adv) || LEXICAL_ADVERBS.has(adv)) continue;
     out.set(adv, { structure: "adverbs-manner", day: ADVERB_MANNER_DAY, what: `the manner adverb "${adv}" of "${item.word}" (adverbs of manner come on day ${ADVERB_MANNER_DAY})`, fix: `Rewrite the sentence with the adjective ("He is careful") or with "well" / "fast", or explain "${adv}" in the \`glossary\` of a read_passage.` });
   }
+  // week 26-27: the -ing forms of the bank verbs, the verbs that take -ing (forms.pattern), uncountable nouns and adjectives
+  const ingForms = new Set<string>(), ingVerbs = new Set<string>(), uncountable = new Set<string>(), allAdjectives = new Set<string>();
+  for (const { item } of ctx.bank.values()) {
+    if (item.pos === "verb") {
+      for (const f of surfaceForms(item)) if (/ing$/.test(f) && f !== item.word.toLowerCase()) ingForms.add(f);
+      if (item.forms?.pattern === "ing") for (const f of surfaceForms(item)) if (!/ing$/.test(f)) ingVerbs.add(f);
+    }
+    if (item.pos === "noun" && item.countability === "uncountable") uncountable.add(item.word.toLowerCase());
+    if (item.pos === "adjective") allAdjectives.add(item.word.toLowerCase());
+  }
+  out.set("was / were + -ing", { structure: "past-continuous", day: PAST_CONTINUOUS_DAY, verbs: ingForms, what: '"was / were" + a verb-ing (the past continuous: I was cooking)', fix: `Rewrite the sentence in the past simple ("I cooked") or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("used to", { structure: "used-to", day: USED_TO_DAY, what: '"used to" (a past habit that is over)', fix: `Rewrite the sentence in the past simple with a time word ("I played football when I was six") or explain it in the \`glossary\` of a read_passage.` });
+  out.set("verb + -ing", { structure: "gerund-infinitive", day: GERUND_DAY, verbs: ingForms, adjectives: ingVerbs, what: '"enjoy / finish / stop / mind ..." + a verb-ing (enjoy swimming)', fix: `Use a noun ("I enjoy football") or "like" + -ing (taught), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("a little + noun", { structure: "few-little", day: FEW_LITTLE_DAY, verbs: uncountable, adjectives: allAdjectives, what: '"a little" before an uncountable noun (a little water); "a little shy" is older (day 89)', fix: `Use "some" ("some water") or "very" / no word ("I am tired"), or explain it in the \`glossary\` of a read_passage.` });
+  out.set("because of", { structure: "so-because", day: SO_BECAUSE_DAY, what: '"because of" + a noun', fix: `Use "because" + a clause ("because it rained"), or explain "because of" in the \`glossary\` of a read_passage.` });
   out.set("next to", { structure: "prepositions-place", day: PREP_PLACE_DAY, what: '"next to" (beside)', fix: `Use "near" or "between" (taught), or explain "next to" in the \`glossary\` of a read_passage.` });
   // present perfect: every participle of the bank (listed, or the regular -ed form), plus been / gone
   const participles = new Set<string>(["been", "gone"]);
@@ -417,6 +443,12 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
         if (hq && startsQuestion && !allowedStructures.has(hq.structure) && !found.includes("have question")) found.push("have question");
       }
       if (hq && t.length <= 5 && (t[t.length - 1] === "have" || t[t.length - 1] === "has" || (t[t.length - 1] === "not" && (t[t.length - 2] === "have" || t[t.length - 2] === "has"))) && (t[0] === "yes" || t[0] === "no") && t.some((x) => ["i", "you", "he", "she", "we", "they", "it"].includes(x)) && i === t.length - 1 && !allowedStructures.has(hq.structure) && !found.includes("have question")) found.push("have question");
+      const pc = gate.get("was / were + -ing"), ut = gate.get("used to"), vi = gate.get("verb + -ing"), al = gate.get("a little + noun"), bo = gate.get("because of");
+      if (pc && (w === "was" || w === "were" || w === "wasn't" || w === "weren't") && pc.verbs?.has(t[i + 1] === "not" || t[i + 1] === "never" ? (t[i + 2] ?? "") : (t[i + 1] ?? "")) && !allowedStructures.has(pc.structure) && !found.includes("was / were + -ing")) found.push("was / were + -ing");
+      if (ut && (w === "used" || w === "use") && t[i + 1] === "to" && !(w === "use" && !["did", "didn't", "didnt"].includes(t[i - 1] ?? "") && t[i - 2] !== "did") && !allowedStructures.has(ut.structure) && !found.includes("used to")) found.push("used to");
+      if (vi && vi.adjectives?.has(w) && vi.verbs?.has(t[i + 1] ?? "") && !allowedStructures.has(vi.structure) && !found.includes("verb + -ing")) found.push("verb + -ing");
+      if (al && w === "little" && t[i - 1] === "a" && al.verbs?.has(t[i + 1] ?? "") && !allowedStructures.has(al.structure) && !found.includes("a little + noun")) found.push("a little + noun");
+      if (bo && w === "because" && t[i + 1] === "of" && !allowedStructures.has(bo.structure) && !found.includes("because of")) found.push("because of");
       const tj = gate.get("too + adjective"), ae = gate.get("adjective + enough");
       if (tj && w === "too" && tj.adjectives?.has(t[i + 1] ?? "") && !allowedStructures.has(tj.structure) && !found.includes("too + adjective")) found.push("too + adjective");
       if (ae && w === "enough" && ae.adjectives?.has(t[i - 1] ?? "") && !allowedStructures.has(ae.structure) && !found.includes("adjective + enough")) found.push("adjective + enough");

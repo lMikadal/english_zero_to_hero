@@ -1,0 +1,362 @@
+{
+  "day": 181,
+  "phase": 3,
+  "week": 26,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: was doing, used to and telling a story",
+    "th": "ทบทวน: กำลังทำ เมื่อก่อนเคย และการเล่าเรื่อง"
+  },
+  "objectives": [
+    {
+      "en": "Use the past continuous with when and while: The alarm rang while I was sleeping",
+      "th": "ใช้ past continuous กับ when และ while ได้: The alarm rang while I was sleeping"
+    },
+    {
+      "en": "Use used to for past habits, and tell it apart from the present perfect (เคย ... มาแล้ว)",
+      "th": "ใช้ used to กับนิสัยในอดีต และแยกจาก present perfect (เคย ... มาแล้ว) ได้"
+    },
+    {
+      "en": "Tell a short story with a hero, a beginning and an ending",
+      "th": "เล่าเรื่องสั้นที่มีฮีโร่ ตอนเริ่ม และตอนจบได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d181-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม was เสียงเบา /wəz/"
+          },
+          "text": "The alarm rang while I was sleeping.",
+          "ipa": "/ði əˈlɑːrm ræŋ waɪl aɪ wəz ˈsliːpɪŋ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d181-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: past continuous, used to และ เคย",
+          "bodyTh": "was / were + กริยา-ing = กำลังทำอยู่ในอดีต สิ่งที่แทรกเข้ามาใช้อดีต I was sleeping when the alarm rang. used to + กริยาช่อง 1 = เมื่อก่อน ตอนนี้ไม่แล้ว I used to have a toy. เคย ... มาแล้ว (ประสบการณ์) = have + ช่อง 3\nผิดบ่อย: I sleeping when the alarm rang ✗ → I was sleeping when the alarm rang ✓ และ I use to have a toy ✗ → I used to have a toy ✓",
+          "examples": [
+            {
+              "en": "I was sleeping when the alarm rang.",
+              "th": "ฉันกำลังนอนตอนที่นาฬิกาปลุกดัง"
+            },
+            {
+              "en": "Leo was reading while Rose was cooking.",
+              "th": "ลีโอกำลังอ่านหนังสือขณะที่โรสกำลังทำอาหาร"
+            },
+            {
+              "en": "I used to have a red toy.",
+              "th": "เมื่อก่อนฉันมีของเล่นสีแดง"
+            },
+            {
+              "en": "Have you ever visited Japan?",
+              "th": "คุณเคยไปญี่ปุ่นไหม"
+            }
+          ],
+          "structures": [
+            "past-continuous",
+            "used-to"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "กำลังทำ (อดีต)",
+              "was / were + กริยา-ing",
+              "I was sleeping"
+            ],
+            [
+              "เมื่อก่อน",
+              "used to + กริยา",
+              "I used to have a toy"
+            ],
+            [
+              "เคยไปมาแล้ว",
+              "have + ช่อง 3",
+              "I have visited Japan"
+            ]
+          ]
+        },
+        {
+          "id": "d181-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรดังตอนที่ลีโอกำลังนอน"
+          },
+          "audioText": "Leo: The alarm rang while I was sleeping. I was running down the stairs when I fell. A cup broke. Rose shouted: Be careful! Dan noticed the cup. A man knocked at the door and the phone rang.",
+          "question": {
+            "en": "What rang while Leo was sleeping?",
+            "th": "อะไรดังตอนที่ลีโอกำลังนอน"
+          },
+          "choices": [
+            "The alarm",
+            "The phone",
+            "The door"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d181-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเมื่อก่อนโรสเล่นอะไร"
+          },
+          "audioText": "Rose: When I was a kid, I used to play with a toy car. Nowadays kids have a phone. My grandmother's house was traditional and we used to light a candle at night. Ray has a nap after lunch. It is a good habit. Our generation used to write letters.",
+          "question": {
+            "en": "What did Rose use to play with?",
+            "th": "เมื่อก่อนโรสเล่นอะไร"
+          },
+          "choices": [
+            "A toy car",
+            "A phone",
+            "A ball"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d181-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าตอนจบของเรื่องเป็นอย่างไร"
+          },
+          "audioText": "Ann: My story has a hero and a magic box. At the beginning, the hero was walking in a forest. I can imagine the ending: it is happy. The characters are in an old legend.",
+          "question": {
+            "en": "Is the ending happy or sad?",
+            "th": "ตอนจบมีความสุขหรือเศร้า"
+          },
+          "choices": [
+            "Happy",
+            "Sad",
+            "Long"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d181-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The alarm rang while I was sleeping. I used to have a red toy."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d181-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The alarm rang while I was sleeping.",
+            "I was running when I fell.",
+            "A man knocked at the door.",
+            "I used to have a red toy.",
+            "Nowadays I play football.",
+            "Did you use to swim?",
+            "The hero was walking in the forest.",
+            "The ending is happy.",
+            "It is an old legend."
+          ]
+        },
+        {
+          "id": "d181-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณกำลังทำอะไรเมื่อหกโมงเช้าวันนี้ พูดว่า I was ..."
+          },
+          "prompt": "What were you doing at six o'clock this morning?",
+          "sampleAnswer": "I was sleeping at six o'clock.",
+          "keywords": [
+            "was"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d181-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "This morning the alarm rang while Leo was sleeping. A man knocked at the door when Rose was cooking. Leo used to hate getting up early. Nowadays it is a habit. At school Leo reads Ann a story. The hero is a brave boy and the ending is happy. Ann used to play with a toy and now she likes football.",
+          "questions": [
+            {
+              "question": {
+                "en": "What rang while Leo was sleeping?",
+                "th": "อะไรดังตอนที่ลีโอกำลังนอน"
+              },
+              "choices": [
+                "The alarm",
+                "The phone",
+                "The radio"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who knocked at the door?",
+                "th": "ใครเคาะประตู"
+              },
+              "choices": [
+                "A man",
+                "Dan",
+                "Ann"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo read to Ann?",
+                "th": "ลีโออ่านอะไรให้แอนฟัง"
+              },
+              "choices": [
+                "A story",
+                "A letter",
+                "A menu"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d181-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "alarm",
+            "rang",
+            "while",
+            "I",
+            "was",
+            "sleeping"
+          ],
+          "answer": "The alarm rang while I was sleeping",
+          "statementOnly": true,
+          "accept": [
+            "While I was sleeping the alarm rang"
+          ]
+        },
+        {
+          "id": "d181-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (กำลังนอน; ดัง)"
+          },
+          "text": "Leo ___ sleeping when the alarm ___.",
+          "answer": [
+            "was",
+            "rang"
+          ]
+        },
+        {
+          "id": "d181-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "นาฬิกาปลุกดังตอนที่ฉันกำลังนอน",
+          "accept": [
+            "The alarm rang while I was sleeping",
+            "The alarm rang when I was sleeping",
+            "While I was sleeping the alarm rang",
+            "I was sleeping when the alarm rang"
+          ]
+        },
+        {
+          "id": "d181-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อก่อนฉันมีของเล่นสีแดง",
+          "accept": [
+            "I used to have a red toy"
+          ]
+        },
+        {
+          "id": "d181-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณเคยอ่านนิทานเรื่องนี้ไหม",
+          "accept": [
+            "Have you ever read this story",
+            "Did you ever read this story",
+            "Have you read this story"
+          ]
+        },
+        {
+          "id": "d181-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค เกี่ยวกับวัยเด็กของคุณ ใช้ used to, was / were + -ing และ nowadays ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about your childhood. Use used to, was / were + -ing and nowadays.",
+          "minWords": 20
+        },
+        {
+          "id": "d181-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-legend"
+        }
+      ]
+    }
+  ]
+}

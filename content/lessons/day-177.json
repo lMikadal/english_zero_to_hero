@@ -1,0 +1,386 @@
+{
+  "day": 177,
+  "phase": 3,
+  "week": 26,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "I used to play football: past habits",
+    "th": "เมื่อก่อนฉันเล่นฟุตบอล: นิสัยในอดีต"
+  },
+  "objectives": [
+    {
+      "en": "Say a past habit that is over with used to + a base verb: Ray used to run every morning",
+      "th": "บอกนิสัยในอดีตที่ตอนนี้ไม่ทำแล้วด้วย used to + กริยาช่อง 1: Ray used to run every morning"
+    },
+    {
+      "en": "Make questions and negatives: Did you use to swim? I didn't use to cook",
+      "th": "ถามและปฏิเสธได้: Did you use to swim? I didn't use to cook"
+    },
+    {
+      "en": "Tell the difference between used to (เมื่อก่อน) and the present perfect (เคย ... มาแล้ว)",
+      "th": "แยก used to (เมื่อก่อน) ออกจาก present perfect (เคย ... มาแล้ว) ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-toy",
+    "v-kid",
+    "v-habit",
+    "v-nowadays",
+    "v-traditional",
+    "v-generation",
+    "v-candle",
+    "v-nap"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound of used to",
+        "th": "เสียงของ used to"
+      },
+      "exercises": [
+        {
+          "id": "d177-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "used to",
+          "ipa": "/juːst tə/",
+          "tipTh": "used to ออกเสียง /juːst tə/ มี /s/ ไม่ใช่ /z/ แล้วตามด้วย to เสียงเบา /tə/ เหมือนคำเดียว ส่วน did you use to ใช้ use /juːs/ ไม่มี d ท้ายคำ",
+          "examples": [
+            "used to",
+            "use to",
+            "toy",
+            "habit"
+          ]
+        },
+        {
+          "id": "d177-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม used to เสียง /juːst tə/"
+          },
+          "text": "I used to play football.",
+          "ipa": "/aɪ juːst tə pleɪ ˈfʊtbɔːl/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the past and now",
+        "th": "ฟัง: เมื่อก่อนและตอนนี้"
+      },
+      "exercises": [
+        {
+          "id": "d177-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "used to: เมื่อก่อนเคยทำ ตอนนี้ไม่แล้ว",
+          "bodyTh": "used to + กริยาช่อง 1 = เมื่อก่อนทำเป็นประจำ ตอนนี้ไม่ทำแล้ว I used to play football. Ray used to run. ปฏิเสธ/ถาม ใช้ use (ไม่มี d): I didn't use to cook. Did you use to swim? ไม่ใช่ เคย (ประสบการณ์) = I have visited Japan\nผิดบ่อย: I use to play football ✗ → I used to play football ✓ และ Did you used to swim? ✗ → Did you use to swim? ✓",
+          "examples": [
+            {
+              "en": "I used to play football.",
+              "th": "เมื่อก่อนฉันเล่นฟุตบอล"
+            },
+            {
+              "en": "Ray used to run every morning.",
+              "th": "เมื่อก่อนเรย์วิ่งทุกเช้า"
+            },
+            {
+              "en": "I didn't use to cook.",
+              "th": "เมื่อก่อนฉันไม่ทำอาหาร"
+            },
+            {
+              "en": "Did you use to swim?",
+              "th": "เมื่อก่อนคุณว่ายน้ำไหม"
+            }
+          ],
+          "structures": [
+            "used-to"
+          ],
+          "table": [
+            [
+              "ความหมาย",
+              "ภาษาไทย",
+              "ภาษาอังกฤษ"
+            ],
+            [
+              "นิสัยในอดีต",
+              "เมื่อก่อน ... ตอนนี้ไม่แล้ว",
+              "I used to play football"
+            ],
+            [
+              "ประสบการณ์",
+              "เคย ... มาแล้ว",
+              "I have visited Japan"
+            ]
+          ]
+        },
+        {
+          "id": "d177-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเมื่อก่อนเรย์ทำอะไรทุกเช้า"
+          },
+          "audioText": "Leo: Ray used to run every morning. He doesn't run nowadays. He walks slowly and he has a nap after lunch. Walking is a good habit. I used to have a red toy. Now I play football.",
+          "question": {
+            "en": "What did Ray use to do every morning?",
+            "th": "เมื่อก่อนเรย์ทำอะไรทุกเช้า"
+          },
+          "choices": [
+            "Run",
+            "Swim",
+            "Cook"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d177-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-toy"
+            },
+            {
+              "vocabId": "v-kid"
+            },
+            {
+              "vocabId": "v-habit"
+            },
+            {
+              "vocabId": "v-nowadays"
+            },
+            {
+              "vocabId": "v-traditional"
+            },
+            {
+              "vocabId": "v-generation"
+            },
+            {
+              "vocabId": "v-candle"
+            },
+            {
+              "vocabId": "v-nap"
+            }
+          ]
+        },
+        {
+          "id": "d177-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเมื่อก่อนโรสเป็นอย่างไร"
+          },
+          "audioText": "Rose: When I was a kid, I used to be shy. I didn't use to speak English. Now I speak English fluently. My grandmother's house was traditional and she used to light a candle at night. My generation used to write letters. Nowadays we write messages.",
+          "question": {
+            "en": "What did Rose use to be?",
+            "th": "เมื่อก่อนโรสเป็นอย่างไร"
+          },
+          "choices": [
+            "Shy",
+            "Loud",
+            "Rude"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d177-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Nowadays Leo walks to school. He used to have a red toy."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: I used to ...",
+        "th": "พูด: เมื่อก่อนฉัน ..."
+      },
+      "exercises": [
+        {
+          "id": "d177-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I used to play football.",
+            "Ray used to run every morning.",
+            "Nowadays he walks slowly.",
+            "Leo used to hate swimming.",
+            "Did you use to swim?",
+            "I didn't use to cook.",
+            "Rose used to be shy.",
+            "Kids used to play with a toy car.",
+            "Ray used to light a candle at night.",
+            "Walking is a good habit.",
+            "The houses were traditional.",
+            "My generation used to write letters.",
+            "Ray has a nap after lunch."
+          ]
+        },
+        {
+          "id": "d177-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณเคยทำตอนเด็ก พูดว่า I used to ..."
+          },
+          "prompt": "What did you use to do when you were a kid?",
+          "sampleAnswer": "I used to play football.",
+          "keywords": [
+            "used"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ray remembers",
+        "th": "อ่าน: เรย์นึกถึงอดีต"
+      },
+      "exercises": [
+        {
+          "id": "d177-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo asks Ray: \"Where were you born?\" Ray was born in a small village. In his generation, the houses were traditional and kids used to light a candle at night. Kids used to walk to school and they didn't use to have many toys. Walking is a good habit. Ray used to run every morning. Nowadays he walks slowly and he has a nap after lunch. Leo says: \"I used to have a red toy. Now I play football.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Ray use to do every morning?",
+                "th": "เมื่อก่อนเรย์ทำอะไรทุกเช้า"
+              },
+              "choices": [
+                "Run",
+                "Swim",
+                "Paint"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Ray do after lunch nowadays?",
+                "th": "ทุกวันนี้เรย์ทำอะไรหลังอาหารกลางวัน"
+              },
+              "choices": [
+                "He has a nap",
+                "He runs",
+                "He cooks"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Did kids use to have many toys in Ray's generation?",
+                "th": "เด็กรุ่นของเรย์มีของเล่นเยอะไหม"
+              },
+              "choices": [
+                "No, they didn't.",
+                "Yes, they did.",
+                "Yes, they do."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: used to or have?",
+        "th": "เขียน: used to หรือ have"
+      },
+      "exercises": [
+        {
+          "id": "d177-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "used",
+            "to",
+            "play",
+            "football"
+          ],
+          "answer": "I used to play football",
+          "statementOnly": true
+        },
+        {
+          "id": "d177-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย used หรือ have (เมื่อก่อน ตอนนี้ไม่แล้ว; เคยไปมาแล้ว)"
+          },
+          "text": "Ray ___ to run every morning. I ___ visited Japan.",
+          "answer": [
+            "used",
+            "have"
+          ]
+        },
+        {
+          "id": "d177-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อก่อนเรย์วิ่งทุกเช้า",
+          "accept": [
+            "Ray used to run every morning",
+            "Every morning Ray used to run"
+          ]
+        },
+        {
+          "id": "d177-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณเคยไปญี่ปุ่นไหม",
+          "accept": [
+            "Have you ever been to Japan",
+            "Did you ever go to Japan",
+            "Have you ever visited Japan",
+            "Have you visited Japan",
+            "Have you been to Japan"
+          ]
+        },
+        {
+          "id": "d177-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อก่อนลีโอเกลียดการว่ายน้ำ",
+          "accept": [
+            "Leo used to hate swimming"
+          ]
+        },
+        {
+          "id": "d177-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-traditional"
+        }
+      ]
+    }
+  ]
+}
