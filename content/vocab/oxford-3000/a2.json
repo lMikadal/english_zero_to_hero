@@ -2199,7 +2199,7 @@
     "ipa": { "us": "/fjuː/", "uk": "/fjuː/" },
     "th": "ไม่กี่ (a few = มีอยู่บ้าง)",
     "topics": ["numbers_money"],
-    "examples": [{ "en": "I have a few friends.", "th": "ฉันมีเพื่อนอยู่ไม่กี่คน" }, { "en": "Leo has a few toys.", "th": "ลีโอมีของเล่นอยู่ไม่กี่ชิ้น" }],
+    "examples": [{ "en": "I have a few friends.", "th": "ฉันมีเพื่อนอยู่สองสามคน" }, { "en": "Leo has a few toys.", "th": "ลีโอมีของเล่นอยู่สองสามชิ้น" }],
     "collocations": ["a few"]
   },
   {

@@ -156,6 +156,14 @@
             "Long"
           ],
           "answer": 0
+        },
+        {
+          "id": "d181-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The alarm rang while I was sleeping. I used to have a red toy."
         }
       ]
     },
@@ -345,14 +353,6 @@
             "th": "ฟังแล้วสะกดคำ"
           },
           "vocabId": "v-legend"
-        },
-        {
-          "id": "d181-vocab-02",
-          "type": "spell_word",
-          "instruction": {
-            "th": "ฟังแล้วสะกดคำ"
-          },
-          "vocabId": "v-scratch"
         }
       ]
     }

@@ -355,7 +355,10 @@
           "th": "คุณเคยไปญี่ปุ่นไหม",
           "accept": [
             "Have you ever been to Japan",
-            "Did you ever go to Japan"
+            "Did you ever go to Japan",
+            "Have you ever visited Japan",
+            "Have you visited Japan",
+            "Have you been to Japan"
           ]
         },
         {

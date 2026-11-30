@@ -6,7 +6,7 @@
   "cefr": "A2",
   "title": {
     "en": "A few friends, a little time",
-    "th": "เพื่อนอยู่ไม่กี่คน เวลาอยู่นิดหน่อย"
+    "th": "เพื่อนสองสามคน เวลานิดหน่อย"
   },
   "objectives": [
     {
@@ -84,7 +84,7 @@
           "examples": [
             {
               "en": "I have a few friends.",
-              "th": "ฉันมีเพื่อนอยู่ไม่กี่คน"
+              "th": "ฉันมีเพื่อนอยู่สองสามคน"
             },
             {
               "en": "We have a little time.",
@@ -333,7 +333,7 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ฉันมีเพื่อนอยู่ไม่กี่คน",
+          "th": "ฉันมีเพื่อนอยู่สองสามคน",
           "accept": [
             "I have a few friends"
           ]

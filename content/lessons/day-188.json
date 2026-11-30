@@ -65,7 +65,7 @@
             },
             {
               "en": "I have a few friends and a little time.",
-              "th": "ฉันมีเพื่อนไม่กี่คนและมีเวลานิดหน่อย"
+              "th": "ฉันมีเพื่อนสองสามคนและมีเวลานิดหน่อย"
             },
             {
               "en": "I slept because I was tired.",
@@ -151,7 +151,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าเหตุผลที่โรสไม่โกรธคืออะไร"
           },
-          "audioText": "Rose: Leo broke a cup, so he apologised. The cause was the wet floor. Leo is honest and that is the reason I was not angry. A customer wants to complain because the soup is cold. The result is good: he is happy.",
+          "audioText": "Rose: Leo broke a cup, so he apologised. The cause was his ball. Leo is honest and that is the reason I was not angry. A customer wants to complain because the soup is cold. The result is good: he is happy.",
           "question": {
             "en": "What is the reason Rose was not angry?",
             "th": "เหตุผลที่โรสไม่โกรธคืออะไร"
@@ -162,6 +162,14 @@
             "Dan was home."
           ],
           "answer": 0
+        },
+        {
+          "id": "d188-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I was tired, so I slept. I have a few friends."
         }
       ]
     },
@@ -222,7 +230,7 @@
             {
               "question": {
                 "en": "Why do a few fans complain?",
-                "th": "ทำไมแฟน ๆ ไม่กี่คนบ่น"
+                "th": "ทำไมแฟน ๆ สองสามคนบ่น"
               },
               "choices": [
                 "They can't see.",
@@ -300,7 +308,7 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ฉันมีเพื่อนอยู่ไม่กี่คนและมีเวลานิดหน่อย",
+          "th": "ฉันมีเพื่อนสองสามคนและมีเวลานิดหน่อย",
           "accept": [
             "I have a few friends and a little time"
           ]
@@ -340,14 +348,6 @@
         },
         {
           "id": "d188-vocab-01",
-          "type": "spell_word",
-          "instruction": {
-            "th": "ฟังแล้วสะกดคำ"
-          },
-          "vocabId": "v-because"
-        },
-        {
-          "id": "d188-vocab-02",
           "type": "spell_word",
           "instruction": {
             "th": "ฟังแล้วสะกดคำ"
