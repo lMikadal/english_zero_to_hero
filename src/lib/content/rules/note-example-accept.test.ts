@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkNoteExampleAccept } from "./note-example-accept";
+import { checkNoteExampleAccept, NOTE_EXAMPLE_ACCEPT_PENDING } from "./note-example-accept";
 import { data, exId, instruction, lessonFile, vocabFile } from "./test-support";
 
 const note = (day: number, examples: { en: string; th: string }[]): Exercise => ({ id: exId(day, "listen"), type: "grammar_note", instruction, titleTh: "ก", bodyTh: "ข", examples, structures: ["x"] });
@@ -33,5 +33,15 @@ describe("note-example-accept (error): a card example whose Thai is a translate 
   it("reports every prompt that shares the Thai", () => {
     const out = run([177, [tr(177, JAPAN, ["Have you ever been to Japan"]), note(177, [{ en: "Have you ever visited Japan?", th: JAPAN }])]], [181, [{ ...tr(181, JAPAN, ["Have you been to Japan"]), id: exId(181, "write", 2) } as Exercise]]);
     expect(out.map((p) => p.id)).toEqual(["d177-write-04", "d181-write-02"]);
+  });
+});
+
+describe("note-example-accept: known hits on merged days are warnings until the owner decides (NOTE_EXAMPLE_ACCEPT_PENDING)", () => {
+  it("d115-write-04 is reported as a warning, any other item as an error", () => {
+    expect(NOTE_EXAMPLE_ACCEPT_PENDING).toEqual(["d115-write-04"]);
+    const th = "คุณไม่ต้องกวาดพื้น";
+    const out = run([115, [tr(115, th, ["You don't have to sweep the floor"]), note(115, [{ en: "You don't have to sweep.", th }])]]);
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({ rule: "note-example-accept", id: "d115-write-04", severity: "warning" });
   });
 });
