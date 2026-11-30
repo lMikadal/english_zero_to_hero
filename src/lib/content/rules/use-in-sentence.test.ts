@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
+import { checkGrammarNotYet } from "./grammar-not-yet";
 import { checkTaughtWords } from "./taught-words";
 import { checkUseInSentence, USE_IN_SENTENCE_SAMPLES_FROM_DAY } from "./use-in-sentence";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem, type WordSpec } from "./test-support";
@@ -70,5 +71,14 @@ describe("the samples are learner-visible model text: the text rules read them",
   });
   it("and is quiet when every word of the sample is taught", () => {
     expect(checkTaughtWords(ctx(172, [item(172, [good])]))).toEqual([]);
+  });
+  it("the grammar gates read a sample like any other model text: \"has\" before day 29 is flagged, from day 29 it is not", () => {
+    const sample = [{ en: "My friend has visited us.", th: "เพื่อนของฉันมาเยี่ยมเราแล้ว" }];
+    const early = checkGrammarNotYet(ctx(20, [item(20, sample)]));
+    expect(early.some((p) => p.id === "d020-write-01" && /\bhas\b/.test(p.message))).toBe(true);
+    expect(checkGrammarNotYet(ctx(172, [item(172, sample)])).filter((p) => /\bhas\b/.test(p.message))).toEqual([]);
+  });
+  it("without samples the grammar gates have nothing of the item to flag but its prompt", () => {
+    expect(checkGrammarNotYet(ctx(20, [item(20)]))).toEqual([]);
   });
 });
