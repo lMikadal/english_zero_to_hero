@@ -241,8 +241,8 @@
             },
             {
               "partner": {
-                "en": "Great! What sport do you like?",
-                "th": "เยี่ยมเลย คุณชอบกีฬาอะไร"
+                "en": "I see. What sport do you like?",
+                "th": "อย่างนี้นี่เอง แล้วคุณชอบกีฬาอะไร"
               },
               "sample": {
                 "en": "I like football. I play every Sunday.",
