@@ -679,6 +679,249 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        154,
+        160,
+        167,
+        174
+      ],
+      "exercises": [
+        {
+          "id": "c180-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "have",
+            "How",
+            "long",
+            "you",
+            "lived",
+            "in",
+            "this",
+            "town"
+          ],
+          "answer": "How long have you lived in this town"
+        },
+        {
+          "id": "c180-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "finished",
+            "Has",
+            "yet",
+            "Leo",
+            "his",
+            "homework"
+          ],
+          "answer": "Has Leo finished his homework yet"
+        },
+        {
+          "id": "c180-write-03",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคบอกเล่า (เรื่องเมื่อก่อน)"
+          },
+          "words": [
+            "use",
+            "I",
+            "didn't",
+            "to",
+            "like",
+            "vegetables"
+          ],
+          "answer": "I didn't use to like vegetables",
+          "accept": [
+            "Didn't I use to like vegetables"
+          ]
+        },
+        {
+          "id": "c180-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในวงเล็บให้ถูกรูป: อดีต, ช่อง 3 หรือ have / has + ช่อง 3"
+          },
+          "text": "I have never ___ (see) an earthquake. Ann has ___ (fly) several times. Dan ___ (drive) the blue car for five years. He drives it every day. Ray ___ (retire) ten years ago.",
+          "answer": [
+            "seen",
+            "flown",
+            "has driven",
+            "retired"
+          ]
+        },
+        {
+          "id": "c180-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เลือกคำในวงเล็บเติมในช่องว่าง"
+          },
+          "text": "Dan is not at home. He has ___ (been / gone) to the post office. I can't play football now. I have not finished my homework ___ (already / yet). Nan has taught ___ (for / since) twelve years. Leo is nine. He is not old ___ (too / enough) to drive a car.",
+          "answer": [
+            "gone",
+            "yet",
+            "for",
+            "enough"
+          ]
+        },
+        {
+          "id": "c180-write-06",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำที่บอกวิธีทำ (adverb) โดยเปลี่ยนจากคำคุณศัพท์ในประโยคข้างหน้า"
+          },
+          "text": "Dan is a careful driver. He drives ___. Leo is a good football player. He plays football ___. Ray is slow nowadays. He walks ___. Rose's English is fluent. She speaks English ___.",
+          "answer": [
+            "carefully",
+            "well",
+            "slowly",
+            "fluently"
+          ]
+        },
+        {
+          "id": "c180-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณเคยเห็นน้ำท่วมไหม",
+          "accept": [
+            "Have you ever seen a flood",
+            "Have you seen a flood",
+            "Have you ever seen a flood before",
+            "Have you seen a flood before",
+            "Have you ever seen floods",
+            "Did you ever see a flood"
+          ]
+        },
+        {
+          "id": "c180-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "รถพยาบาลเพิ่งมาถึง",
+          "accept": [
+            "The ambulance has just arrived",
+            "An ambulance has just arrived",
+            "The ambulance just arrived",
+            "An ambulance just arrived",
+            "The ambulance has just come",
+            "An ambulance has just come",
+            "The ambulance just came",
+            "An ambulance just came"
+          ]
+        },
+        {
+          "id": "c180-write-09",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (เรื่องที่ทำเป็นประจำเมื่อก่อน ตอนนี้ไม่ทำแล้ว)"
+          },
+          "th": "เมื่อก่อนฉันเล่นเปียโน",
+          "accept": [
+            "I used to play the piano",
+            "I used to play piano",
+            "In the past I used to play the piano",
+            "In the past I used to play piano",
+            "I used to play the piano in the past",
+            "I used to play piano in the past",
+            "I used to play the piano before",
+            "I used to play piano before",
+            "I played the piano in the past",
+            "I played piano in the past",
+            "In the past I played the piano",
+            "In the past I played piano",
+            "I played the piano before",
+            "I played piano before",
+            "I played the piano",
+            "I played piano"
+          ]
+        },
+        {
+          "id": "c180-write-10",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอกำลังนอนหลับตอนที่นาฬิกาปลุกดัง",
+          "accept": [
+            "Leo was sleeping when the alarm rang",
+            "When the alarm rang Leo was sleeping",
+            "Leo was sleeping when the alarm clock rang",
+            "When the alarm clock rang Leo was sleeping",
+            "Leo was sleeping when his alarm rang",
+            "When his alarm rang Leo was sleeping",
+            "Leo was sleeping when his alarm clock rang",
+            "When his alarm clock rang Leo was sleeping",
+            "The alarm rang while Leo was sleeping",
+            "While Leo was sleeping the alarm rang",
+            "The alarm clock rang while Leo was sleeping",
+            "While Leo was sleeping the alarm clock rang",
+            "The alarm rang when Leo was sleeping",
+            "The alarm clock rang when Leo was sleeping"
+          ]
+        },
+        {
+          "id": "c180-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-earthquake"
+            },
+            {
+              "vocabId": "v-bandage"
+            },
+            {
+              "vocabId": "v-landlord"
+            },
+            {
+              "vocabId": "v-referee"
+            },
+            {
+              "vocabId": "v-bruise"
+            }
+          ]
+        },
+        {
+          "id": "c180-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-scenery"
+            },
+            {
+              "vocabId": "v-headline"
+            },
+            {
+              "vocabId": "v-pension"
+            },
+            {
+              "vocabId": "v-anniversary"
+            },
+            {
+              "vocabId": "v-legend"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
