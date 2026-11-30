@@ -1,0 +1,414 @@
+{
+  "day": 197,
+  "phase": 3,
+  "week": 29,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "If it rains, I will stay home",
+    "th": "ถ้าฝนตก ฉันจะอยู่บ้าน"
+  },
+  "objectives": [
+    {
+      "en": "Talk about what may happen with if + present, will: If it rains, I will stay home",
+      "th": "พูดถึงสิ่งที่อาจเกิดขึ้นด้วย if + ปัจจุบัน, will: If it rains, I will stay home"
+    },
+    {
+      "en": "Use unless (if ... not): We will go unless it rains",
+      "th": "ใช้ unless (ถ้าไม่ / เว้นแต่) ได้: We will go unless it rains"
+    },
+    {
+      "en": "Say the short sound in if, it and will",
+      "th": "ออกเสียงสระสั้นใน if, it และ will ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-unless",
+    "v-inside",
+    "v-expect",
+    "v-possible",
+    "v-thunder",
+    "v-fog",
+    "v-definitely"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The short sound in if, it and will",
+        "th": "เสียงสระสั้นใน if, it และ will"
+      },
+      "exercises": [
+        {
+          "id": "d197-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ih",
+          "ipa": "/ɪ/",
+          "tipTh": "if, it, will และ inside มีเสียง /ɪ/ สั้น ปากผ่อนคลาย ไม่ยิ้มกว้าง และไม่ลากเสียง คนไทยมักออกเป็นเสียงยาว ทำให้ it ฟังเป็น eat และ will ฟังเป็น wheel",
+          "examples": [
+            "if",
+            "it",
+            "will",
+            "inside"
+          ]
+        },
+        {
+          "id": "d197-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม if, it และ will มีเสียง /ɪ/ สั้น"
+          },
+          "text": "If it rains, I will stay inside.",
+          "ipa": "/ɪf ɪt reɪnz aɪ wɪl steɪ ˌɪnˈsaɪd/",
+          "phonemes": [
+            "ih"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: if it rains",
+        "th": "ฟัง: ถ้าฝนตก"
+      },
+      "exercises": [
+        {
+          "id": "d197-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "if + ปัจจุบัน, will: สิ่งที่อาจเกิดในอนาคต",
+          "bodyTh": "พูดถึงสิ่งที่อาจเกิด: If + ปัจจุบัน, will + กริยา If it rains, I will stay home. หลัง if ไม่ใช้ will สลับลำดับได้: I will stay home if it rains. unless = ถ้าไม่ / เว้นแต่ (ไม่ใส่ not ซ้ำ): We will go unless it rains = We will go if it does not rain.\nผิดบ่อย: If it will rain, I will stay home ✗ → If it rains, I will stay home ✓ และ We will go unless it will rain ✗ → We will go unless it rains ✓",
+          "examples": [
+            {
+              "en": "If it rains, I will stay home.",
+              "th": "ถ้าฝนตก ฉันจะอยู่บ้าน"
+            },
+            {
+              "en": "I will stay home if it rains.",
+              "th": "ฉันจะอยู่บ้านถ้าฝนตก"
+            },
+            {
+              "en": "We will go unless it rains.",
+              "th": "เราจะไป เว้นแต่ฝนตก"
+            },
+            {
+              "en": "If you do not take an umbrella, you will be wet.",
+              "th": "ถ้าคุณไม่เอาร่มไป คุณจะเปียก"
+            }
+          ],
+          "structures": [
+            "first-conditional"
+          ],
+          "table": [
+            [
+              "ส่วน",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "เงื่อนไข",
+              "if + ปัจจุบัน",
+              "If it rains,"
+            ],
+            [
+              "ผล",
+              "will + กริยา",
+              "I will stay home"
+            ],
+            [
+              "ถ้าไม่",
+              "unless + ปัจจุบัน",
+              "unless it rains"
+            ]
+          ]
+        },
+        {
+          "id": "d197-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าครอบครัวจะทำอะไรถ้าฝนตก"
+          },
+          "audioText": "Rose: Look at the forecast, Dan. Tomorrow it will probably rain. Dan: If it rains, we will stay inside. If it is sunny, we will go to the park. Rose: I expect rain in the afternoon. We will have a picnic in the morning unless it rains. Leo: Is thunder possible? Rose: Yes, it is possible.",
+          "question": {
+            "en": "What will the family do if it rains?",
+            "th": "ครอบครัวจะทำอะไรถ้าฝนตก"
+          },
+          "choices": [
+            "They will stay inside.",
+            "They will go to the park.",
+            "They will go to the beach."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d197-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-unless"
+            },
+            {
+              "vocabId": "v-inside"
+            },
+            {
+              "vocabId": "v-expect"
+            },
+            {
+              "vocabId": "v-possible"
+            },
+            {
+              "vocabId": "v-thunder"
+            },
+            {
+              "vocabId": "v-fog"
+            },
+            {
+              "vocabId": "v-definitely"
+            }
+          ]
+        },
+        {
+          "id": "d197-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนจะไปถึงก่อนกี่โมงถ้ารถไฟไม่สาย"
+          },
+          "audioText": "Nan: There is fog this morning, and I expect a storm later. I will take my umbrella. Unless the train is late, I will definitely arrive before nine. If there is thunder, I will stay inside the station.",
+          "question": {
+            "en": "When will Nan arrive unless the train is late?",
+            "th": "แนนจะไปถึงเมื่อไรถ้ารถไฟไม่สาย"
+          },
+          "choices": [
+            "Before nine",
+            "After ten",
+            "At eleven"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d197-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If it rains, I will stay home. We will go unless it rains."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: if and unless",
+        "th": "พูด: if และ unless"
+      },
+      "exercises": [
+        {
+          "id": "d197-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "If it rains, I will stay home.",
+            "I will stay home if it rains.",
+            "We will go unless it rains.",
+            "If it is sunny, we will go to the park.",
+            "If there is thunder, we will stay inside.",
+            "I expect rain tomorrow.",
+            "Is it possible?",
+            "There is fog this morning.",
+            "I will definitely come.",
+            "If you do not take an umbrella, you will be wet."
+          ]
+        },
+        {
+          "id": "d197-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณจะทำอะไรถ้าพรุ่งนี้ฝนตก พูดว่า If it rains tomorrow, I will ..."
+          },
+          "prompt": "What will you do if it rains tomorrow?",
+          "sampleAnswer": "If it rains tomorrow, I will stay home.",
+          "keywords": [
+            "will"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the forecast for Saturday",
+        "th": "อ่าน: พยากรณ์อากาศวันเสาร์"
+      },
+      "exercises": [
+        {
+          "id": "d197-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Saturday the family wants to have a picnic in the park. Rose reads the forecast: fog in the morning and a storm in the afternoon are possible. Dan says: \"If it rains, we will have the picnic inside. Unless there is thunder, Leo will play football after lunch.\" Leo expects a sunny day. He says: \"It will definitely be sunny!\" Rose smiles: \"If you are right, I will buy you an ice cream.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What will the family do if it rains?",
+                "th": "ครอบครัวจะทำอะไรถ้าฝนตก"
+              },
+              "choices": [
+                "They will have the picnic inside.",
+                "They will go to the beach.",
+                "They will stay in bed."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo expect?",
+                "th": "ลีโอคาดว่าอากาศจะเป็นอย่างไร"
+              },
+              "choices": [
+                "A sunny day",
+                "A storm",
+                "Fog"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will Rose buy if Leo is right?",
+                "th": "โรสจะซื้ออะไรถ้าลีโอพูดถูก"
+              },
+              "choices": [
+                "An ice cream",
+                "A football",
+                "An umbrella"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: if + present, will",
+        "th": "เขียน: if + ปัจจุบัน, will"
+      },
+      "exercises": [
+        {
+          "id": "d197-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "If",
+            "it",
+            "rains",
+            "I",
+            "will",
+            "stay",
+            "home"
+          ],
+          "answer": "If it rains I will stay home",
+          "statementOnly": true,
+          "accept": [
+            "I will stay home if it rains"
+          ]
+        },
+        {
+          "id": "d197-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย is และ will (หลัง if ใช้ปัจจุบัน; จะ)"
+          },
+          "text": "If it ___ sunny tomorrow, we ___ go to the park.",
+          "answer": [
+            "is",
+            "will"
+          ]
+        },
+        {
+          "id": "d197-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าฝนตก ฉันจะอยู่บ้าน",
+          "accept": [
+            "If it rains, I will stay home",
+            "If it rains, I will stay at home",
+            "If it rains, I am going to stay home",
+            "If it rains, I am going to stay at home",
+            "I will stay home if it rains",
+            "I will stay at home if it rains",
+            "I am going to stay home if it rains",
+            "I am going to stay at home if it rains"
+          ]
+        },
+        {
+          "id": "d197-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เราจะไป เว้นแต่ฝนตก",
+          "accept": [
+            "We will go unless it rains",
+            "We are going to go unless it rains",
+            "Unless it rains, we will go",
+            "Unless it rains, we are going to go",
+            "We will go if it does not rain",
+            "We are going to go if it does not rain",
+            "If it does not rain, we will go",
+            "If it does not rain, we are going to go"
+          ]
+        },
+        {
+          "id": "d197-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าพรุ่งนี้แดดออก เราจะไปสวนสาธารณะ",
+          "accept": [
+            "If it is sunny tomorrow, we will go to the park",
+            "If it is sunny tomorrow, we are going to go to the park",
+            "We will go to the park if it is sunny tomorrow",
+            "We are going to go to the park if it is sunny tomorrow",
+            "If tomorrow is sunny, we will go to the park",
+            "If tomorrow is sunny, we are going to go to the park",
+            "We will go to the park if tomorrow is sunny",
+            "We are going to go to the park if tomorrow is sunny",
+            "We will go to the park tomorrow if it is sunny",
+            "We are going to go to the park tomorrow if it is sunny",
+            "If it is sunny, we will go to the park tomorrow",
+            "If it is sunny, we are going to go to the park tomorrow",
+            "Tomorrow we will go to the park if it is sunny",
+            "Tomorrow we are going to go to the park if it is sunny"
+          ]
+        },
+        {
+          "id": "d197-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-definitely"
+        }
+      ]
+    }
+  ]
+}
