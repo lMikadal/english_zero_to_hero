@@ -32,7 +32,7 @@ export type AttemptsContent = {
   getCheckpoint(afterDay: number): Checkpoint | null;
   getTaughtWords(day: number): ReadonlyMap<string, string>;
   /** The bank entry of a word an exercise names by id (spell_word is graded against its spellings). Default: the content files. */
-  getVocab?(vocabId: string): SpellEntry | null;
+  getVocab?(vocabId: string): (SpellEntry & { pos?: string }) | null;
 };
 // wrappers, not the functions themselves: each call goes through the module, so a test can spy on the repo
 const repoContent: AttemptsContent = { getLesson: (d) => getLesson(d), getCheckpoint: (d) => getCheckpoint(d), getTaughtWords: (d) => getTaughtWords(d), getVocab: (id) => getVocabEntry(id) };
@@ -73,7 +73,7 @@ export async function handlePostAttempts(body: unknown, { db, userId, now, conte
   const gradeWords = (vocabId: string) => {
     try {
       const entry = (content.getVocab ?? getVocabEntry)(vocabId);
-      return entry ? { spellings: acceptedSpellings(entry) } : null;
+      return entry ? { word: entry.word, pos: entry.pos, forms: entry.forms, spellings: acceptedSpellings(entry) } : null;
     } catch (err) {
       console.error(`[attempts] vocabulary entry ${vocabId} failed to load:`, err);
       return null;

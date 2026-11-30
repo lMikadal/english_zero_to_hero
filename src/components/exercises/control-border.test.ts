@@ -14,8 +14,8 @@ describe("text field borders use the control token", () => {
     return [...src.matchAll(/<(input|textarea)\b[\s\S]*?\/>/g)].map((m) => ({ file: f, tag: m[0] }));
   });
 
-  it("finds the five text fields (FillBlank, Dictation, TranslateThEn, FreeWrite, SpellWord)", () => {
-    expect(new Set(fields.map((x) => x.file))).toEqual(new Set(["FillBlank.tsx", "Dictation.tsx", "TranslateThEn.tsx", "FreeWrite.tsx", "SpellWord.tsx"]));
+  it("finds the six text fields (FillBlank, Dictation, TranslateThEn, FreeWrite, SpellWord, UseInSentence)", () => {
+    expect(new Set(fields.map((x) => x.file))).toEqual(new Set(["FillBlank.tsx", "Dictation.tsx", "TranslateThEn.tsx", "FreeWrite.tsx", "SpellWord.tsx", "UseInSentence.tsx"]));
   });
 
   it.each(fields.map((x) => [x.file, x.tag] as const))("%s: field has border-control and no border-line", (_file, tag) => {

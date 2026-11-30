@@ -30,7 +30,11 @@ it("ExerciseProps carries the exercise, the vocab lookup, onAnswer and an option
   expectTypeOf<ExerciseProps<"dictation">["onContinue"]>().toEqualTypeOf<() => void>();
   expectTypeOf<ExerciseProps<"phoneme_intro">["onContinue"]>().toEqualTypeOf<() => void>();
   expectTypeOf<ExerciseProps<"dictation">["result"]>().toEqualTypeOf<Grade | undefined>();
-  expectTypeOf<VocabLookup[string]>().toEqualTypeOf<{ word: string; th: string; ipa: { us: string; uk: string }; spellings?: readonly string[] }>();
+  expectTypeOf<VocabLookup[string]>().toEqualTypeOf<{
+    word: string; th: string; ipa: { us: string; uk: string }; spellings?: readonly string[];
+    pos?: string; forms?: Record<string, string>; examples?: readonly { en: string; th: string }[];
+  }>();
+  expectTypeOf<AnswerFor<"use_in_sentence">>().toEqualTypeOf<Kind<"self">>();
   expectTypeOf<AnswerFor<"spell_word">>().toEqualTypeOf<Kind<"text">>();
   expectTypeOf<ExerciseType>().not.toBeNever();
   expect(true).toBe(true);

@@ -19,15 +19,26 @@ const week1: Lesson[] = [1, 2, 3, 4, 5, 6, 7].map((d) => {
 });
 
 describe("registry", () => {
-  it("registers the 13 types used in week 1, the grammar_note card and spell_word", () => {
+  it("registers the 13 types used in week 1, the grammar_note card, spell_word and use_in_sentence", () => {
     expect([...REGISTERED_TYPES].sort()).toEqual([...SUPPORTED_TYPES].sort());
-    expect(REGISTERED_TYPES).toHaveLength(15);
+    expect(REGISTERED_TYPES).toHaveLength(16);
     expect(isRegistered("spell_word")).toBe(true);
+    expect(isRegistered("use_in_sentence")).toBe(true);
   });
 
-  it("roleplay and use_in_sentence are still not registered (the player shows them as unsupported)", () => {
+  it("roleplay is still not registered (the player shows it as unsupported)", () => {
     expect(isRegistered("roleplay")).toBe(false);
-    expect(isRegistered("use_in_sentence")).toBe(false);
+  });
+
+  it("use_in_sentence renders from the page's vocab lookup, which carries the part of speech, the forms and two examples", () => {
+    const vocab = getVocabLookup(["v-meet"]);
+    expect(vocab["v-meet"]).toMatchObject({ pos: "verb", forms: expect.objectContaining({ past: "met" }) });
+    expect(vocab["v-meet"].examples!.length).toBeGreaterThan(0);
+    expect(vocab["v-meet"].examples!.length).toBeLessThanOrEqual(2);
+    const out = renderExercise({ id: "d172-write-06", type: "use_in_sentence", instruction: { th: "แต่งประโยค" }, vocabId: "v-meet", prompt: "เล่าว่าพบใคร" }, { vocab, onAnswer: () => {}, onContinue: () => {} });
+    const view = render(<AudioProvider source={createSilentAudioSource()}>{out}</AudioProvider>);
+    expect(view.container.textContent).toContain("meet");
+    view.unmount();
   });
 
   it("spell_word renders from the page's vocab lookup, which carries the spellings its grading needs", () => {

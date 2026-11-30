@@ -80,8 +80,8 @@ describe("gradeExercise on real days 1-7 content", () => {
     const types = new Set(allExercises().map((e) => e.exercise.type));
     expect([...types].filter((t) => t !== "phoneme_intro" && !(t in cases))).toEqual([]);
     // grammar_note and spell_word are supported but not used in days 1-7
-    expect([...types].sort()).toEqual([...SUPPORTED_TYPES].filter((t) => t !== "grammar_note" && t !== "spell_word").sort());
-    expect(SUPPORTED_TYPES).toHaveLength(15);
+    expect([...types].sort()).toEqual([...SUPPORTED_TYPES].filter((t) => t !== "grammar_note" && t !== "spell_word" && t !== "use_in_sentence").sort());
+    expect(SUPPORTED_TYPES).toHaveLength(16);
   });
 
   it("phoneme_intro has no attempt row: it is unsupported for grading", () => {
@@ -96,10 +96,38 @@ describe("gradeExercise on real days 1-7 content", () => {
     expect(isRetryable("grammar_note")).toBe(false);
   });
 
-  it("roleplay and use_in_sentence are unsupported", () => {
+  it("roleplay is unsupported", () => {
     const rp = { id: "d001-speak-09", type: "roleplay", instruction: { th: "ก" }, scenario: { en: "x", th: "ก" }, aiRole: "x", goals: [{ en: "x", th: "ก" }] } as Exercise;
     expect(gradeExercise(rp, ok)).toEqual({ error: "unsupported" });
-    expect(gradeExercise({ id: "d001-write-09", type: "use_in_sentence", instruction: { th: "ก" }, vocabId: "v-cat", prompt: "x" }, text("a cat"))).toEqual({ error: "unsupported" });
+  });
+
+  describe("use_in_sentence: self-rated like speak_answer (never scored), but only a sentence that passes the automatic checks is an answer", () => {
+    const item = { id: "d172-write-06", type: "use_in_sentence", instruction: { th: "ก" }, vocabId: "v-visit", prompt: "ก" } as const;
+    const words = (id: string) => (id === "v-visit" ? { word: "visit", pos: "verb", forms: { past: "visited" } } : undefined);
+    const self = (rating: "ok" | "unsure", t?: string): AttemptAnswer => ({ kind: "self", rating, ...(t === undefined ? {} : { text: t }) });
+    it("a sentence with a form of the word and three words: correct follows the rating, the score is always null", () => {
+      expect(gradeExercise(item, self("ok", "I visited Phuket."), words)).toEqual({ correct: true, score: null });
+      expect(gradeExercise(item, self("unsure", "I visited Phuket."), words)).toEqual({ correct: false, score: null });
+    });
+    it("no empty credit: no text, an empty text, too few words, or no form of the word is not an answer to this exercise", () => {
+      for (const t of [undefined, "", "   ", "I visited.", "I like tea a lot.", "I have 3 cats."]) expect(gradeExercise(item, self("ok", t), words), String(t)).toEqual({ error: "kind_mismatch" });
+    });
+    it("another kind of answer is a mismatch; without a lookup, or for an unknown word, it cannot be checked: unsupported", () => {
+      expect(gradeExercise(item, text("I visited Phuket."), words)).toEqual({ error: "kind_mismatch" });
+      expect(gradeExercise(item, self("ok", "I visited Phuket."))).toEqual({ error: "unsupported" });
+      expect(gradeExercise({ ...item, vocabId: "v-ghost" }, self("ok", "I visited Phuket."), words)).toEqual({ error: "unsupported" });
+      expect(gradeExercise(item, self("ok", "I visited Phuket."), () => ({ word: "visit" }))).toEqual({ error: "unsupported" }); // no part of speech: the forms cannot be built
+    });
+    it("is not retryable and reveals nothing in the feedback bar", () => {
+      expect(isRetryable("use_in_sentence")).toBe(false);
+      expect(isAttemptNoAllowed("use_in_sentence", 2)).toBe(false);
+      expect(correctAnswerText(item)).toEqual([]);
+    });
+    it("the speaking types take no text: a self answer WITH text is not their answer", () => {
+      const speak = get("d001-speak-02");
+      expect(gradeExercise(speak, self("ok"))).toEqual({ correct: true, score: null });
+      expect(gradeExercise(speak, self("ok", "hello there friend"))).toEqual({ error: "kind_mismatch" });
+    });
   });
 
   describe("spell_word: graded 0 / 1 against the spellings of its word, which the caller looks up (the exercise holds only the vocab id)", () => {

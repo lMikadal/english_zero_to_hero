@@ -4,6 +4,8 @@
 import type { AttemptAnswer } from "@/lib/attempts/contract";
 import type { Exercise, ExerciseType } from "@/lib/content/schema";
 import { matchesAny } from "./normalize";
+import { checkSentence } from "./sentence-check";
+import { countWords } from "./words";
 import { isSpelledRight } from "./spell-word";
 
 /**
@@ -16,10 +18,10 @@ export type GradeError = { error: "kind_mismatch" | "unsupported" };
 /** Shown to the learner but never stored as an attempt. */
 export const UNGRADED_TYPES = ["phoneme_intro", "grammar_note"] as const;
 
-/** The 13 types that appear in days 1-7, the grammar_note card and spell_word. Others (roleplay, use_in_sentence) are `unsupported`. */
+/** The 13 types that appear in days 1-7, the grammar_note card, spell_word and use_in_sentence. roleplay is `unsupported`. */
 export const SUPPORTED_TYPES = [
   "phoneme_intro", "minimal_pair", "repeat_after_me", "listen_choose", "dictation", "shadowing", "speak_answer",
-  "read_passage", "arrange_words", "fill_blank", "translate_th_en", "free_write", "vocab_match", "grammar_note", "spell_word",
+  "read_passage", "arrange_words", "fill_blank", "translate_th_en", "free_write", "vocab_match", "grammar_note", "spell_word", "use_in_sentence",
 ] as const satisfies readonly ExerciseType[];
 
 /** Auto-graded types: the only ones that come back in the end-of-lesson retry round. */
@@ -31,9 +33,7 @@ export function isRetryable(type: ExerciseType): boolean {
   return (RETRYABLE_TYPES as readonly string[]).includes(type);
 }
 
-export function countWords(s: string): number {
-  return s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-}
+export { countWords } from "./words";
 
 const MISMATCH: GradeError = { error: "kind_mismatch" };
 
@@ -48,7 +48,7 @@ const exact = (ok: boolean): Grade => ({ correct: ok, score: ok ? 1 : 0 });
  * The words an exercise names only by vocab id (spell_word): the caller looks them up, the device in the page's VocabLookup
  * and the server in the bank, so both grade against the same spellings. An entry without `spellings` counts by its `word`.
  */
-export type GradeWords = (vocabId: string) => { word?: string; spellings?: readonly string[] } | null | undefined;
+export type GradeWords = (vocabId: string) => { word?: string; spellings?: readonly string[]; pos?: string; forms?: Record<string, string> } | null | undefined;
 
 export function gradeExercise(ex: Exercise, answer: AttemptAnswer, words?: GradeWords): Grade | GradeError {
   switch (ex.type) {
@@ -86,11 +86,21 @@ export function gradeExercise(ex: Exercise, answer: AttemptAnswer, words?: Grade
     case "repeat_after_me":
     case "shadowing":
     case "speak_answer":
-      return answer.kind === "self" ? { correct: answer.rating === "ok", score: null } : MISMATCH;
+      // the speaking types take the rating only; a typed text belongs to use_in_sentence
+      return answer.kind === "self" && answer.text === undefined ? { correct: answer.rating === "ok", score: null } : MISMATCH;
+    case "use_in_sentence": {
+      // Self-rated like speak_answer (never scored), but the rating only counts for a sentence that passes the automatic
+      // checks (a form of the word, three words, the size cap): the device asks for that before it shows the rating buttons,
+      // so anything else is not an answer to this exercise.
+      if (answer.kind !== "self" || answer.text === undefined) return MISMATCH;
+      const entry = words?.(ex.vocabId);
+      if (!entry?.word || !entry.pos) return { error: "unsupported" };
+      return checkSentence(answer.text, { word: entry.word, pos: entry.pos, forms: entry.forms }).ok ? { correct: answer.rating === "ok", score: null } : MISMATCH;
+    }
     case "free_write":
       return answer.kind === "text" ? { correct: countWords(answer.text) >= ex.minWords, score: null } : MISMATCH;
     default:
-      return { error: "unsupported" }; // phoneme_intro, grammar_note, roleplay, use_in_sentence
+      return { error: "unsupported" }; // phoneme_intro, grammar_note, roleplay
   }
 }
 

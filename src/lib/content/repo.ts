@@ -81,7 +81,12 @@ export function getVocabLookup(ids: readonly string[], root = defaultRoot()): Vo
   const out: VocabLookup = {};
   for (const id of ids) {
     const v = index.get(id);
-    if (v) out[id] = { word: v.word, th: v.th, ipa: { us: v.ipa.us, uk: v.ipa.uk }, spellings: acceptedSpellings(v) };
+    if (v) {
+      out[id] = {
+        word: v.word, th: v.th, ipa: { us: v.ipa.us, uk: v.ipa.uk }, spellings: acceptedSpellings(v),
+        pos: v.pos, forms: { ...(v.forms ?? {}) }, examples: v.examples.slice(0, 2).map((e) => ({ en: e.en, th: e.th })),
+      };
+    }
   }
   return out;
 }

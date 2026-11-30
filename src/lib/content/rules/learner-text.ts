@@ -33,8 +33,9 @@ export function learnerEnglish(ex: Exercise): LearnerField[] {
     case "fill_blank": return [{ field: "text", text: ex.text }, ...list("answer", ex.answer)];
     case "translate_th_en": return [{ field: "accept[0]", text: ex.accept[0] }];
     // the Thai instruction restates the task, so the English prompt is a bilingual task statement
-    case "free_write":
-    case "use_in_sentence": return [{ field: "prompt", text: ex.prompt, bilingual: true }];
+    case "free_write": return [{ field: "prompt", text: ex.prompt, bilingual: true }];
+    // the model sentences are learner-visible English like any other: every text rule reads them
+    case "use_in_sentence": return [{ field: "prompt", text: ex.prompt, bilingual: true }, ...(ex.samples ?? []).map((s, i) => ({ field: `samples[${i}].en`, text: s.en }))];
     // the English of a grammar card: the examples, and every table cell that has no Thai letter
     case "grammar_note":
       return [
