@@ -462,6 +462,12 @@ test("use_in_sentence in a phase-3 lesson: the requirements gate the check, the 
   expect(samplesBox!.y + samplesBox!.height, "the model sentences are above the rating buttons").toBeLessThanOrEqual(okBox!.y);
   await expect(box).toHaveValue(mine);
   await expectNoHorizontalScroll(page, "use_in_sentence with the model sentences");
+  // the page itself brought the rating buttons above the action bar (read without Playwright scrolling to them)
+  await expect.poll(() => ok.evaluate((b) => {
+    const r = b.getBoundingClientRect();
+    const at = document.elementFromPoint(r.left + r.width / 2, r.bottom - 3);
+    return r.bottom <= window.innerHeight && at !== null && (at === b || b.contains(at));
+  }), { ...SLOW, message: "the rating buttons are on screen and not covered, without scrolling by hand" }).toBe(true);
 
   await ok.click();
   await expect(page.locator("#step-feedback")).toContainText("บันทึกแล้ว", SLOW);

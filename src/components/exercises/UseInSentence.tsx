@@ -23,7 +23,12 @@ const BAR_ROOM = 40;
  * area changes (the keyboard opening resizes `visualViewport`, not always the layout viewport).
  */
 function keepAboveKeyboard(target: HTMLElement | null, field: HTMLElement | null) {
-  if (!target || document.activeElement !== field) return;
+  if (document.activeElement === field) keepInView(target);
+}
+
+/** Scrolls just enough to bring the bottom of `target` above the action bar (and the keyboard); nothing when it already is. */
+function keepInView(target: HTMLElement | null) {
+  if (!target) return;
   const vv = window.visualViewport;
   const visibleBottom = (vv ? vv.offsetTop + vv.height : window.innerHeight) - BAR_ROOM;
   const hidden = target.getBoundingClientRect().bottom - visibleBottom;
@@ -46,6 +51,9 @@ export function UseInSentence({ exercise, vocab, onAnswer, onContinue, result }:
   const [rating, setRating] = useState<"ok" | "unsure" | null>(null);
   const field = useRef<HTMLTextAreaElement>(null);
   const bottom = useRef<HTMLDivElement>(null);
+  const ratingRow = useRef<HTMLDivElement>(null);
+  // the model sentences push the rating buttons down, on a small phone under the action bar: show them
+  useEffect(() => { if (checked) keepInView(ratingRow.current); }, [checked]);
   useEffect(() => {
     const vv = window.visualViewport;
     const onResize = () => keepAboveKeyboard(bottom.current, field.current);
@@ -120,7 +128,7 @@ export function UseInSentence({ exercise, vocab, onAnswer, onContinue, result }:
             </ul>
           </Card>
           <p className="text-[13px] text-muted">เทียบกับตัวอย่าง แล้วประเมินประโยคของตัวเอง</p>
-          <SelfRating chosen={rating} locked={locked} onRate={rate} labels={WRITING_LABELS} />
+          <SelfRating ref={ratingRow} chosen={rating} locked={locked} onRate={rate} labels={WRITING_LABELS} />
         </>
       ) : (
         <div ref={bottom} className="flex flex-1 flex-col gap-4">
