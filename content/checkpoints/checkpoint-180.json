@@ -781,7 +781,7 @@
           "instruction": {
             "th": "เติมคำที่บอกวิธีทำ (adverb) โดยเปลี่ยนจากคำคุณศัพท์ในประโยคข้างหน้า"
           },
-          "text": "Dan is a careful driver. He drives ___. Leo is a good football player. He plays football ___. Ray is slow on his feet nowadays. He walks ___. Rose's English is fluent. She speaks English ___.",
+          "text": "Dan is a careful driver. He drives ___. Leo is a good football player. He plays football ___. Ray is old and slow nowadays. He walks ___. Rose's English is fluent. She speaks English ___.",
           "answer": [
             "carefully",
             "well",
