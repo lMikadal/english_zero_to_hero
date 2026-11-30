@@ -422,7 +422,8 @@ test("use_in_sentence in a phase-3 lesson: the requirements gate the check, the 
   const samples = page.getByRole("list", { name: "ตัวอย่างประโยค" });
   const check = page.getByRole("button", { name: "ตรวจคำตอบ" });
   await expect(page.getByRole("heading", { level: 3 }).first()).toHaveText(item.instruction.th, SLOW);
-  await expect(page.getByText(word, { exact: true })).toBeVisible();
+  // the word card comes first; the prompt below it may name the word again ("ใช้ coach เป็นคำนาม")
+  await expect(page.getByText(word, { exact: true }).first()).toBeVisible();
   await expect(page.getByText(th, { exact: true })).toBeVisible();
   await expect(page.getByTestId("sentence-prompt")).toHaveText(item.prompt!);
   await expect(needs).toHaveCount(2);
@@ -450,6 +451,8 @@ test("use_in_sentence in a phase-3 lesson: the requirements gate the check, the 
   expect(sent, "nothing is sent before the learner rates").toEqual([]);
   await check.click();
   await expect(samples.getByRole("listitem")).toHaveCount(item.samples!.length, SLOW);
+  // the check button is gone: focus is on the model sentences, not on <body> (a screen reader then reads what appeared)
+  await expect(page.getByRole("group", { name: "ตัวอย่างประโยค" })).toBeFocused();
   for (const s of item.samples!) {
     await expect(samples).toContainText(s.en);
     await expect(samples).toContainText(s.th);
