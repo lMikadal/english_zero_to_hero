@@ -306,6 +306,124 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        154,
+        160,
+        167,
+        174
+      ],
+      "exercises": [
+        {
+          "id": "c180-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Dan, have you ever been abroad? Dan: No, I haven't. I have never been to a foreign country, but I have already bought a guidebook. I want to visit England. Rose: Have you ever been on a cruise? Dan: No, I haven't. Have you? Rose: No, I haven't. But I have been to the theatre.",
+          "question": {
+            "en": "What has Dan done?",
+            "th": "แดนเคยทำอะไรมาแล้ว"
+          },
+          "choices": [
+            "He has been abroad",
+            "He has bought a guidebook",
+            "He has been on a cruise"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c180-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาทางโทรศัพท์แล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Hello, Rose. Is Dan at home? Rose: No, he isn't. He has gone to the post office. Nan: Has Leo finished school yet? Rose: Yes, he has. He has just come home, but he has not done his homework yet.",
+          "question": {
+            "en": "Who is not at home now?",
+            "th": "ตอนนี้ใครไม่อยู่บ้าน"
+          },
+          "choices": [
+            "Rose",
+            "Leo",
+            "Dan"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c180-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo: My cousin graduated two years ago. Then he worked for a small company, but he resigned last year. He has worked at the hospital since November. My father is a doctor there. He has worked at the hospital for eight years.",
+          "question": {
+            "en": "How long has Leo's father worked at the hospital?",
+            "th": "พ่อของลีโอทำงานที่โรงพยาบาลมานานเท่าไรแล้ว"
+          },
+          "choices": [
+            "Since November",
+            "For eight years",
+            "For two years"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c180-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังโรสเล่าเรื่องวันเสาร์ที่แล้ว แล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Last Saturday I was cooking in the kitchen and Dan was washing the car. Leo was playing with his ball in the garden. The ball fell on the table and a cup broke. Leo shouted: Sorry! It was an accident.",
+          "question": {
+            "en": "Why did the cup break?",
+            "th": "ทำไมถ้วยแตก"
+          },
+          "choices": [
+            "Dan was washing it",
+            "The cup was too old",
+            "Leo's ball fell on the table"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c180-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "There has just been an accident near the stadium. An ambulance has already arrived.",
+          "accept": [
+            "There's just been an accident near the stadium. An ambulance has already arrived."
+          ]
+        },
+        {
+          "id": "c180-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "She has lived in this flat since March. It is big enough for two people.",
+          "accept": [
+            "She's lived in this flat since March. It is big enough for two people."
+          ]
+        },
+        {
+          "id": "c180-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "I was cooking dinner when I broke a glass. I was not careful enough."
+        }
+      ]
     }
   ]
 }
