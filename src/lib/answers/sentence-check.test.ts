@@ -43,6 +43,36 @@ describe("checkSentence (use_in_sentence: the checks that need no AI)", () => {
     expect(checkSentence("I have 11 cats.", eleven).hasWord).toBe(false);
     expect(checkSentence("I have eleven cats.", eleven).hasWord).toBe(true);
   });
+  // Review of PR #92 (S3): a negative is unambiguous (unlike 's and 'd), and "I can't swim." is the natural sentence for "can".
+  it("a n't negative and \"cannot\" hold their auxiliary or modal: can't / cannot -> can, won't -> will, don't -> do", () => {
+    const modal = (word: string) => ({ word, pos: "modal verb" });
+    const doAux = { word: "do", pos: "auxiliary verb", forms: { past: "did", pastParticiple: "done" } };
+    const have = { word: "have", pos: "verb", forms: { past: "had", pastParticiple: "had", thirdPerson: "has" } };
+    for (const s of ["I can't swim well.", "I cannot swim well.", "I can’t swim well.", "CAN'T you swim?"]) expect(checkSentence(s, modal("can")).hasWord, s).toBe(true);
+    for (const s of ["She won't go.", "She won’t go there."]) expect(checkSentence(s, modal("will")).hasWord, s).toBe(true);
+    expect(checkSentence("You mustn't run in the library.", modal("must")).hasWord).toBe(true);
+    expect(checkSentence("You shouldn't eat that.", modal("should")).hasWord).toBe(true);
+    expect(checkSentence("I couldn't sleep well.", modal("could")).hasWord).toBe(true);
+    expect(checkSentence("He wouldn't help us.", modal("would")).hasWord).toBe(true);
+    for (const s of ["I don't like fish.", "She doesn't like fish.", "We didn't go out.", "We didn’t go out."]) expect(checkSentence(s, doAux).hasWord, s).toBe(true);
+    for (const s of ["I haven't seen it.", "She hasn't seen it.", "They hadn't seen it."]) expect(checkSentence(s, have).hasWord, s).toBe(true);
+    // be: only because the bank entry lists is / are / was / were as its forms
+    for (const s of ["It isn't far away.", "They aren't at home.", "He wasn't at school.", "We weren't at home."]) expect(checkSentence(s, be).hasWord, s).toBe(true);
+    expect(checkSentence("It isn't far away.", { word: "be", pos: "verb" }).hasWord).toBe(false);
+  });
+  it("a negative holds ONLY its own auxiliary: can't is not will, won't is not want, don't is not have", () => {
+    expect(checkSentence("I can't swim well.", { word: "will", pos: "modal verb" }).hasWord).toBe(false);
+    expect(checkSentence("She won't go there.", { word: "want", pos: "verb" }).hasWord).toBe(false);
+    expect(checkSentence("She won't go there.", { word: "win", pos: "verb", forms: { past: "won", pastParticiple: "won" } }).hasWord).toBe(false);
+    expect(checkSentence("I don't like fish.", { word: "have", pos: "verb", forms: { past: "had", thirdPerson: "has" } }).hasWord).toBe(false);
+    expect(checkSentence("I can't swim well.", { word: "not", pos: "adverb" }).hasWord).toBe(false);
+  });
+  it("'s and 'd stay folded away: they are ambiguous (he's = he is / he has, I'd = I would / I had)", () => {
+    expect(checkSentence("He's been here before.", { word: "have", pos: "verb", forms: { past: "had", thirdPerson: "has" } }).hasWord).toBe(false);
+    expect(checkSentence("He's happy today.", be).hasWord).toBe(false);
+    expect(checkSentence("I'd like some tea.", { word: "would", pos: "modal verb" }).hasWord).toBe(false);
+    expect(checkSentence("I'd seen it before.", { word: "have", pos: "verb", forms: { past: "had", thirdPerson: "has" } }).hasWord).toBe(false);
+  });
   it("a contraction is not unfolded: I'm does not hold a form of be, I've does not hold have", () => {
     expect(checkSentence("I'm happy today.", be).hasWord).toBe(false);
     expect(checkSentence("They're my friends now.", be).hasWord).toBe(false);
