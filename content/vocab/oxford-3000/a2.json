@@ -4452,7 +4452,7 @@
     "ipa": { "us": "/ˈbɪznəs/", "uk": "/ˈbɪznəs/" },
     "th": "ธุรกิจ, กิจการ",
     "topics": ["work_study", "numbers_money"],
-    "examples": [{ "en": "The shop does good business.", "th": "ร้านนี้ค้าขายดี" }, { "en": "Nan's father has a small business.", "th": "พ่อของแนนมีธุรกิจเล็ก ๆ" }],
+    "examples": [{ "en": "The shop does good business.", "th": "ร้านนี้ค้าขายดี" }, { "en": "My father has a small business.", "th": "พ่อของฉันมีธุรกิจเล็ก ๆ" }],
     "countability": "both",
     "collocations": ["do business"],
     "forms": { "plural": "businesses" }
@@ -4685,7 +4685,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ɪksˈtʃeɪndʒ/", "uk": "/ɪksˈtʃeɪndʒ/" },
-    "th": "เปลี่ยนสินค้า, แลกเปลี่ยน",
+    "th": "เปลี่ยนสินค้า (เอาไปแลกเป็นชิ้นอื่น), แลกเปลี่ยน",
     "topics": ["shopping"],
     "examples": [{ "en": "Can I exchange this shirt?", "th": "ฉันขอเปลี่ยนเสื้อตัวนี้ได้ไหม" }, { "en": "Rose exchanged the jacket.", "th": "โรสเปลี่ยนแจ็กเก็ต" }],
     "collocations": ["exchange a shirt"]

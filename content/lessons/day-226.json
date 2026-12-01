@@ -220,7 +220,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Mali has a friend with a small tea farm on a hill near Chiang Mai. Last Sunday Mali visited the farm. Tea is grown on the hill, and the leaves are picked by hand early in the morning. First the farmers fill big bags with leaves. Then the leaves are heated, and they are put in a machine. It is a long process. Then the tea is packed in small boxes, and the boxes are sent to shops by truck. Some tea is sold in Chiang Mai, and some is exported. Mali bought a box for Rose because Rose drinks tea every day.",
+          "text": "Mali has a friend with a small tea farm on a hill near Chiang Mai. Last Sunday Mali visited the farm. Tea is grown on the hill. First the leaves are picked by hand early in the morning, and the farmers fill big bags with leaves. Then the leaves are heated, and they are put in a machine. It is a long process. Then the tea is packed in small boxes, and the boxes are sent to shops by truck. Some tea is sold in Chiang Mai, and some is exported. Mali bought a box for Rose because Rose drinks tea every day.",
           "questions": [
             {
               "question": {
@@ -346,8 +346,8 @@
           "prompt": "เขียนหนึ่งประโยคบอกขั้นตอนแรกของการทำสินค้าหรืออาหารอย่างหนึ่ง ขึ้นต้นด้วย First และใช้ is / are + กริยาช่อง 3",
           "samples": [
             {
-              "en": "First the leaves are picked by hand.",
-              "th": "อันดับแรก ใบชาถูกเก็บด้วยมือ"
+              "en": "First the rice is washed in water.",
+              "th": "อันดับแรก ข้าวถูกล้างด้วยน้ำ"
             },
             {
               "en": "First the oranges are washed by a machine.",

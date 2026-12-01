@@ -233,7 +233,7 @@
             "The spoons are made of metal.",
             "Wood is a good material.",
             "This product is made in Thailand.",
-            "I like this chair and its colour."
+            "I like this chair. Its colour is beautiful."
           ]
         },
         {
@@ -263,7 +263,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo and Ann have a school project about products. They visit a small factory near Leo's house. The factory produces tables and chairs. The tables are made of wood, and the chairs are made of metal and plastic. A man shows them the factory. \"The wood is brought from the north of Thailand,\" he says. \"The chairs are made in the factory, but the tables are made by hand.\" Leo likes a small blue chair and its colour. The products are sold in shops in Bangkok. Ann writes in her book: \"Wood is a good material, but plastic is cheap.\"",
+          "text": "Leo and Ann have a school project about products. They visit a small factory near Leo's house. The factory produces tables and chairs. The tables are made of wood, and the chairs are made of metal and plastic. A man shows them the factory. \"The wood is brought from the north of Thailand,\" he says. \"The chairs are made in the factory, but the tables are made by hand.\" Leo likes a small blue chair. Its colour is beautiful. The products are sold in shops in Bangkok. Ann writes in her book: \"Wood is a good material, but plastic is cheap.\"",
           "questions": [
             {
               "question": {

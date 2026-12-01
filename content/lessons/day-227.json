@@ -414,7 +414,9 @@
             "Add an egg and stir it",
             "Add an egg and stir",
             "Add an egg and then stir it",
-            "Add an egg and then stir"
+            "Add an egg and then stir",
+            "Add the eggs then stir them",
+            "Add the eggs then stir"
           ]
         },
         {
@@ -423,12 +425,14 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ก๋วยเตี๋ยวผัดในกระทะร้อน",
+          "th": "ก๋วยเตี๋ยวจานนี้ผัดในกระทะร้อน",
           "accept": [
             "The noodles are cooked in a hot pan",
             "The noodles are fried in a hot pan",
             "Noodles are cooked in a hot pan",
             "Noodles are fried in a hot pan",
+            "These noodles are cooked in a hot pan",
+            "These noodles are fried in a hot pan",
             "They cook the noodles in a hot pan",
             "They cook noodles in a hot pan",
             "They fry the noodles in a hot pan",

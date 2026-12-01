@@ -298,7 +298,7 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ชีสนี้นำเข้ามา",
+          "th": "ชีสนี้เป็นของนำเข้า",
           "accept": [
             "This cheese is imported",
             "This cheese's imported",
@@ -325,15 +325,15 @@
             "th": "แต่งประโยคด้วยคำนี้"
           },
           "vocabId": "v-honey",
-          "prompt": "เขียนหนึ่งประโยคบอกว่าคุณกินหรือดื่มอะไรกับน้ำผึ้ง",
+          "prompt": "เขียนหนึ่งประโยคบอกว่าน้ำผึ้งที่คุณกินมาจากไหน ใช้ is + กริยาช่อง 3 (เช่น sold, imported, produced)",
           "samples": [
             {
-              "en": "I drink tea with honey.",
-              "th": "ฉันดื่มชาใส่น้ำผึ้ง"
+              "en": "This honey is produced in Chiang Mai.",
+              "th": "น้ำผึ้งนี้ผลิตที่เชียงใหม่"
             },
             {
-              "en": "I eat yoghurt with honey and nuts.",
-              "th": "ฉันกินโยเกิร์ตกับน้ำผึ้งและถั่ว"
+              "en": "Our honey is sold at the market.",
+              "th": "น้ำผึ้งของเราขายที่ตลาด"
             }
           ]
         },

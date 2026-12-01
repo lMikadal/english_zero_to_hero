@@ -12187,7 +12187,7 @@
     "ipa": { "us": "/ɪts/", "uk": "/ɪts/" },
     "th": "ของมัน",
     "topics": ["function_words"],
-    "examples": [{ "en": "The cat is in its bed.", "th": "แมวอยู่ในที่นอนของมัน" }, { "en": "I like this phone and its colour.", "th": "ฉันชอบโทรศัพท์เครื่องนี้และสีของมัน" }],
+    "examples": [{ "en": "The cat is in its bed.", "th": "แมวอยู่ในที่นอนของมัน" }, { "en": "This phone is nice. I like its colour.", "th": "โทรศัพท์เครื่องนี้สวย ฉันชอบสีของมัน" }],
     "collocations": ["its colour"]
   },
   {
