@@ -109,10 +109,17 @@ export function reversedClauseOrders(raw: string, finite: ReadonlySet<string>): 
     const out = [`${conj} ${sub.join(" ")}, ${[low(main[0]), ...main.slice(1)].join(" ")}`];
     const p = sub.findIndex((w) => SUBJECT_OF[w.toLowerCase()] !== undefined);
     if (p >= 0) {
-      for (const n of [1, 2]) {
+      const pro = SUBJECT_OF[sub[p].toLowerCase()];
+      for (const n of [1, 2, 3]) {
         if (main.length <= n) continue;
         const np = [low(main[0]), ...main.slice(1, n)];
-        out.push(`${conj} ${[...sub.slice(0, p), ...np, ...sub.slice(p + 1)].join(" ")}, ${SUBJECT_OF[sub[p].toLowerCase()]} ${main.slice(n).join(" ")}`);
+        out.push(`${conj} ${[...sub.slice(0, p), ...np, ...sub.slice(p + 1)].join(" ")}, ${pro} ${main.slice(n).join(" ")}`);
+      }
+      // "Leo's tired if he …": the name and its verb are one token ("If Leo goes …, he's tired" / "he is tired")
+      const named = /^(.+)'s$/.exec(main[0].replace(/[’]/g, "'"));
+      if (named && NAMES.has(named[1].toLowerCase())) {
+        const front = `${conj} ${[...sub.slice(0, p), named[1], ...sub.slice(p + 1)].join(" ")},`;
+        out.push(`${front} ${pro}'s ${main.slice(1).join(" ")}`, `${front} ${pro} is ${main.slice(1).join(" ")}`);
       }
     }
     return out;
@@ -121,18 +128,33 @@ export function reversedClauseOrders(raw: string, finite: ReadonlySet<string>): 
     const comma = tokens.findIndex((t) => t.endsWith(","));
     if (comma < 1 || comma === tokens.length - 1) return [];
     const sub = clean(tokens.slice(1, comma + 1)), main = clean(tokens.slice(comma + 1)), conj = words[0];
-    const out = [`${cap(main[0])} ${main.slice(1).join(" ")} ${conj} ${sub.join(" ")}`.replace(/\s+/g, " ")];
-    const pronoun = main[0].toLowerCase();
+    const plain = `${cap(main[0])} ${main.slice(1).join(" ")} ${conj} ${sub.join(" ")}`.replace(/\s+/g, " ");
+    // "he's tired" / "they're sorry": the pronoun and its verb are one token; split them so the name can take the pronoun's place
+    // ("If Leo goes to bed late, he's tired" / "Leo's tired if he goes to bed late" or "Leo is tired if …")
+    const contracted = /^(i|you|he|she|it|we|they)'(s|re|m)$/.exec(main[0].toLowerCase().replace(/[’]/g, "'"));
+    const pronoun = contracted ? contracted[1] : main[0].toLowerCase();
+    const BE: Record<string, string> = { s: "is", re: "are", m: "am" };
+    const rests: { joinNoun: (np: string[]) => string }[] = contracted
+      ? [
+          { joinNoun: (np) => `${np.join(" ")} ${BE[contracted[2]]} ${main.slice(1).join(" ")}` },
+          ...(contracted[2] === "s" ? [{ joinNoun: (np: string[]) => `${np.join(" ")}'s ${main.slice(1).join(" ")}` }] : []),
+        ]
+      : [{ joinNoun: (np) => `${np.join(" ")} ${main.slice(1).join(" ")}` }];
+    const preferred: string[] = [], other: string[] = [];
     if (OBJECT_OF[pronoun] !== undefined) {
       for (let k = 0; k < sub.length; k++) {
-        for (const n of [1, 2]) {
+        for (const n of [1, 2, 3]) {
           if (k + n > sub.length) continue;
           const np = sub.slice(k, k + n);
-          out.push(`${[cap(np[0]), ...np.slice(1)].join(" ")} ${main.slice(1).join(" ")} ${conj} ${[...sub.slice(0, k), k === 0 ? pronoun : OBJECT_OF[pronoun], ...sub.slice(k + n)].join(" ")}`);
+          const npCap = [cap(np[0]), ...np.slice(1)];
+          // the subject of the fronted clause, when it is a name or a noun phrase (not a pronoun), is what a speaker moves
+          const natural = k === 0 && !SUBJECT_PRONOUNS.has(np[0].toLowerCase()) && /^(he|she|it|they)$/.test(pronoun);
+          for (const r of rests) (natural ? preferred : other).push(`${r.joinNoun(npCap)} ${conj} ${[...sub.slice(0, k), k === 0 ? pronoun : OBJECT_OF[pronoun], ...sub.slice(k + n)].join(" ")}`.replace(/\s+/g, " "));
         }
       }
     }
-    return out;
+    // the first variant is the one the message suggests: a name-first sentence beats the plain reversal ("He's tired if Leo …" is wrong English)
+    return [...preferred, plain, ...other];
   }
   return [];
 }
