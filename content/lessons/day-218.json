@@ -1,0 +1,460 @@
+{
+  "day": 218,
+  "phase": 3,
+  "week": 32,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Make or do? Housework and work",
+    "th": "make หรือ do: งานบ้านและงาน"
+  },
+  "objectives": [
+    {
+      "en": "Choose make or do with the right noun: make a mistake, make the bed, do homework, do the dishes",
+      "th": "เลือก make หรือ do ให้ถูกกับคำนาม: make a mistake, make the bed, do homework, do the dishes"
+    },
+    {
+      "en": "Talk about chores at home and jobs at work",
+      "th": "พูดเรื่องงานบ้านและงานที่ทำงานได้"
+    },
+    {
+      "en": "Say the sound at the start of chore and at the end of research",
+      "th": "ออกเสียงต้นคำ chore และท้ายคำ research ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-about",
+    "v-mess",
+    "v-chore",
+    "v-business",
+    "v-favour",
+    "v-research",
+    "v-dust",
+    "v-vacuum"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound in chore and research",
+        "th": "เสียงใน chore และ research"
+      },
+      "exercises": [
+        {
+          "id": "d218-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ch",
+          "ipa": "/tʃ/",
+          "tipTh": "chore, research, lunch และ kitchen มีเสียง /tʃ/ ลิ้นแตะเพดานปากกักลมไว้แล้วปล่อยแรง ๆ ต่างจากเสียงใน wash และ dishes ที่ลมไหลยาวไม่มีการกัก คนไทยมักออกสองเสียงนี้เหมือนกัน",
+          "examples": [
+            "chore",
+            "research",
+            "lunch",
+            "kitchen"
+          ]
+        },
+        {
+          "id": "d218-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม chores และ lunch มีเสียง /tʃ/"
+          },
+          "text": "I do my chores before lunch.",
+          "ipa": "/aɪ duː maɪ tʃɔːrz bɪˈfɔːr lʌntʃ/",
+          "phonemes": [
+            "ch"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: who does what?",
+        "th": "ฟัง: ใครทำอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d218-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "make กับ do: ใช้กับคำนามคนละชุด",
+          "bodyTh": "make = สร้างหรือทำให้เกิดสิ่งใหม่: make a cake, make a mistake, make a decision, make the bed, make a mess, make a list do = ทำงานหรือกิจกรรม: do homework, do the dishes, do the laundry, do the shopping, do research, do me a favour ภาษาไทยใช้ ทำ ทั้งสองแบบ จึงต้องจำเป็นคู่\nผิดบ่อย: I did a mistake ✗ → I made a mistake ✓ และ I make my homework ✗ → I do my homework ✓",
+          "examples": [
+            {
+              "en": "I made a mistake.",
+              "th": "ฉันทำผิดพลาด"
+            },
+            {
+              "en": "Leo does his homework after dinner.",
+              "th": "ลีโอทำการบ้านหลังอาหารเย็น"
+            },
+            {
+              "en": "Rose makes dinner, and Dan does the dishes.",
+              "th": "โรสทำอาหารเย็น และแดนล้างจาน"
+            },
+            {
+              "en": "Can you do me a favour?",
+              "th": "ช่วยอะไรฉันหน่อยได้ไหม"
+            }
+          ],
+          "structures": [
+            "make-do"
+          ],
+          "table": [
+            [
+              "make (สร้าง ทำให้เกิด)",
+              "do (งาน กิจกรรม)"
+            ],
+            [
+              "make a mistake",
+              "do homework"
+            ],
+            [
+              "make the bed",
+              "do the dishes"
+            ],
+            [
+              "make a decision",
+              "do the laundry"
+            ],
+            [
+              "make a list",
+              "do the shopping"
+            ],
+            [
+              "make a mess",
+              "do me a favour"
+            ]
+          ]
+        },
+        {
+          "id": "d218-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครล้างจาน"
+          },
+          "audioText": "Rose: We all do chores at home. I make dinner, and Dan does the dishes. Leo makes his bed and does his homework. On Saturday Dan vacuums the floor and Leo dusts the shelves. Leo: And I make a mess! Rose: Yes, you do.",
+          "question": {
+            "en": "Who does the dishes?",
+            "th": "ใครล้างจาน"
+          },
+          "choices": [
+            "Dan",
+            "Rose",
+            "Leo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d218-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-about"
+            },
+            {
+              "vocabId": "v-mess"
+            },
+            {
+              "vocabId": "v-chore"
+            },
+            {
+              "vocabId": "v-business"
+            },
+            {
+              "vocabId": "v-favour"
+            },
+            {
+              "vocabId": "v-research"
+            },
+            {
+              "vocabId": "v-dust"
+            },
+            {
+              "vocabId": "v-vacuum"
+            }
+          ]
+        },
+        {
+          "id": "d218-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนค้นคว้าเรื่องอะไร"
+          },
+          "audioText": "Nan: I am doing research about food in Thailand for my class. Can you do me a favour, Rose? Rose: Yes. What is it? Nan: Please tell me about the market near your house. Rose: It is a good market. A lot of small shops do business there. I will make a list for you.",
+          "question": {
+            "en": "What is Nan's research about?",
+            "th": "แนนค้นคว้าเรื่องอะไร"
+          },
+          "choices": [
+            "Food in Thailand",
+            "History",
+            "Music"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d218-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I made a mistake. I must do my homework again."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: chores",
+        "th": "พูด: งานบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d218-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I made a mistake.",
+            "Leo does his homework after dinner.",
+            "Rose makes dinner, and Dan does the dishes.",
+            "Can you do me a favour?",
+            "I make my bed every morning.",
+            "Do not make a mess.",
+            "Leo dusts the shelves.",
+            "Dan vacuums the floor.",
+            "Nan is doing research.",
+            "Tell me about your chores.",
+            "The shop does good business."
+          ]
+        },
+        {
+          "id": "d218-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: แบ่งงานบ้านกับเพื่อนร่วมบ้าน"
+          },
+          "scenario": {
+            "en": "You and a new flatmate talk about the housework.",
+            "th": "คุณกับเพื่อนร่วมบ้านคนใหม่คุยกันเรื่องงานบ้าน"
+          },
+          "aiRole": "a new flatmate",
+          "goals": [
+            {
+              "en": "Say which chores you do",
+              "th": "บอกงานบ้านที่คุณทำ"
+            },
+            {
+              "en": "Answer a request about the laundry",
+              "th": "ตอบคำขอเรื่องซักผ้า"
+            },
+            {
+              "en": "Say who makes dinner",
+              "th": "บอกว่าใครทำอาหารเย็น"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hi! We must share the chores. What do you do at home?",
+                "th": "สวัสดี เราต้องแบ่งงานบ้านกัน ปกติคุณทำอะไรที่บ้าน"
+              },
+              "sample": {
+                "en": "I do the dishes, and I make my bed every morning.",
+                "th": "ฉันล้างจาน และเก็บที่นอนทุกเช้า"
+              },
+              "hint": {
+                "th": "บอกงานบ้านที่คุณทำ ใช้ do หรือ make"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. Can you do the laundry this week?",
+                "th": "อย่างนี้นี่เอง สัปดาห์นี้คุณซักผ้าได้ไหม"
+              },
+              "sample": {
+                "en": "Yes, I can do the laundry. Can you vacuum the floor?",
+                "th": "ได้ ฉันซักผ้าได้ คุณดูดฝุ่นพื้นได้ไหม"
+              },
+              "hint": {
+                "th": "ตอบว่าทำได้หรือไม่ได้ แล้วขอให้เขาทำงานอื่น"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. Who makes dinner tonight?",
+                "th": "โอเค แล้วคืนนี้ใครทำอาหารเย็น"
+              },
+              "sample": {
+                "en": "I will make dinner. You can do the shopping.",
+                "th": "ฉันจะทำอาหารเย็นเอง คุณไปซื้อของก็ได้"
+              },
+              "hint": {
+                "th": "บอกว่าใครทำอาหารเย็น"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: chore day",
+        "th": "อ่าน: วันทำงานบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d218-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Sunday is chore day in Leo's house. Rose makes a list, and everyone does a job. Dan does the laundry and vacuums the floor. Rose does the shopping and makes lunch. Leo makes his bed, dusts his shelves and does his homework. Today Leo makes a big mess in the kitchen: he wants to make a cake for Rose. \"Do me a favour,\" says Dan. \"Do not make a cake before you do your homework.\" In the evening the house is clean. Rose says: \"Now tell me about your week.\" Leo says: \"I did research about cakes. A cake shop is good business!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who does the laundry?",
+                "th": "ใครซักผ้า"
+              },
+              "choices": [
+                "Dan",
+                "Rose",
+                "Leo"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo want to make?",
+                "th": "ลีโออยากทำอะไร"
+              },
+              "choices": [
+                "A cake",
+                "A list",
+                "Lunch"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What must Leo do before he makes a cake?",
+                "th": "ลีโอต้องทำอะไรก่อนทำเค้ก"
+              },
+              "choices": [
+                "His homework",
+                "The shopping",
+                "The dishes"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: make or do?",
+        "th": "เขียน: make หรือ do"
+      },
+      "exercises": [
+        {
+          "id": "d218-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วยรูปของ make หรือ do (ทำผิดพลาด; ทำการบ้าน)"
+          },
+          "text": "I ___ a mistake yesterday. Leo ___ his homework every day.",
+          "answer": [
+            "made",
+            "does"
+          ]
+        },
+        {
+          "id": "d218-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานฉันทำผิดพลาด",
+          "accept": [
+            "Yesterday I made a mistake",
+            "I made a mistake yesterday"
+          ]
+        },
+        {
+          "id": "d218-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนล้างจานทุกเย็น",
+          "accept": [
+            "Dan does the dishes every evening",
+            "Dan washes the dishes every evening",
+            "Every evening Dan does the dishes",
+            "Every evening Dan washes the dishes"
+          ]
+        },
+        {
+          "id": "d218-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ช่วยอะไรฉันหน่อยได้ไหม",
+          "accept": [
+            "Can you do me a favour",
+            "Can you do me a favour, please",
+            "Could you do me a favour",
+            "Could you do me a favour, please",
+            "Can you help me",
+            "Can you help me, please",
+            "Could you help me",
+            "Could you help me, please"
+          ]
+        },
+        {
+          "id": "d218-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-mess",
+          "prompt": "เขียนหนึ่งประโยคเล่าว่าใครทำห้องไหนรก ใช้ make a mess (ใช้ make ไม่ใช่ do)",
+          "samples": [
+            {
+              "en": "Leo makes a mess in the kitchen.",
+              "th": "ลีโอทำห้องครัวรก"
+            },
+            {
+              "en": "The kids made a mess in my room.",
+              "th": "เด็ก ๆ ทำห้องของฉันรก"
+            }
+          ]
+        },
+        {
+          "id": "d218-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-business"
+        }
+      ]
+    }
+  ]
+}
