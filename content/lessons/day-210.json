@@ -1,0 +1,328 @@
+{
+  "day": 210,
+  "phase": 3,
+  "week": 30,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: my dream and my opinion",
+    "th": "ภารกิจ: ความฝันและความคิดเห็นของฉัน"
+  },
+  "objectives": [
+    {
+      "en": "Tell your dream with if + past, would",
+      "th": "เล่าความฝันของคุณด้วย if + กริยาช่อง 2, would"
+    },
+    {
+      "en": "Compare two options and give your opinion with but",
+      "th": "เปรียบเทียบสองทางเลือกและบอกความคิดเห็นโดยใช้ but"
+    },
+    {
+      "en": "Write four sentences about your dream and one difficult choice",
+      "th": "เขียน 4 ประโยคเกี่ยวกับความฝันและทางเลือกที่ยากหนึ่งอย่าง"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d210-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม I'd มีเสียง d ต่อท้าย"
+          },
+          "text": "I'd sail across the ocean.",
+          "ipa": "/aɪd seɪl əˈkrɔːs ði ˈoʊʃn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: dreams and opinions",
+        "th": "ฟัง: ความฝันและความคิดเห็น"
+      },
+      "exercises": [
+        {
+          "id": "d210-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแอนจะบินไปที่ไหน"
+          },
+          "audioText": "Ann: If I had a rocket, I would fly into space and visit another planet. Leo: If I had a boat, I would sail across the ocean to a castle. Ann: A castle? I would have a robot with a magic power. Leo: My castle would be bigger than your rocket!",
+          "question": {
+            "en": "Where would Ann fly?",
+            "th": "แอนจะบินไปที่ไหน"
+          },
+          "choices": [
+            "Into space",
+            "Across the ocean",
+            "To a castle"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d210-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าข้อเสียของค่ายฟุตบอลคืออะไร"
+          },
+          "audioText": "Dan: Compare the two options, Leo. The football camp has one advantage: you would play every day. The disadvantage is the price. The chess camp is cheap, but it is short. Rose: What is the difference in price? Dan: It is big. Rose: In my opinion, the chess camp is better. Leo: I disagree, but I have a solution: I would go to the chess camp and play football at home!",
+          "question": {
+            "en": "What is the disadvantage of the football camp?",
+            "th": "ข้อเสียของค่ายฟุตบอลคืออะไร"
+          },
+          "choices": [
+            "The price",
+            "It is short.",
+            "It is far."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d210-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If I had a rocket, I would visit another planet.",
+          "accept": [
+            "If I had a rocket, I'd visit another planet."
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my dream and my opinion",
+        "th": "พูด: ความฝันและความคิดเห็นของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d210-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "If I had a rocket, I would fly into space.",
+            "I would visit another planet.",
+            "I would sail across the ocean.",
+            "I would live in a castle.",
+            "My robot would have a magic power.",
+            "Compare the two options.",
+            "What is the difference?",
+            "It has one advantage.",
+            "The disadvantage is the price.",
+            "In my opinion, it is better.",
+            "I disagree, but I have a solution."
+          ]
+        },
+        {
+          "id": "d210-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกความฝันของคุณ พูดว่า If I had ..., I would ..."
+          },
+          "prompt": "What would you do if you had a boat?",
+          "sampleAnswer": "If I had a boat, I would sail across the ocean.",
+          "keywords": [
+            "would"
+          ]
+        },
+        {
+          "id": "d210-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกความคิดเห็น: อยู่ในเมืองหรืออยู่ชนบทดีกว่า พูดว่า In my opinion, ..."
+          },
+          "prompt": "Which is better, the city or the countryside?",
+          "sampleAnswer": "In my opinion, the countryside is better, but the city has more jobs.",
+          "keywords": [
+            "opinion"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo writes about his dream",
+        "th": "อ่าน: ลีโอเขียนเรื่องความฝัน"
+      },
+      "exercises": [
+        {
+          "id": "d210-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "My name is Leo. I have a dream: I want to be a pilot. If I had a rocket, I would fly into space and look at our planet. I would see the blue ocean. If I had a magic power, I would build a castle on another planet, and a robot would live with me. Ann disagrees. In her opinion, space is boring. She compares space and the sea. The sea has one advantage: it has fish! The disadvantage of space is the cold. We have a solution: I would fly the rocket, and she would sail a boat. The difference is not important. We are friends.",
+          "questions": [
+            {
+              "question": {
+                "en": "What would Leo build?",
+                "th": "ลีโอจะสร้างอะไร"
+              },
+              "choices": [
+                "A castle",
+                "A boat",
+                "A school"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Ann's opinion?",
+                "th": "แอนมีความคิดเห็นอย่างไร"
+              },
+              "choices": [
+                "Space is boring.",
+                "Space is beautiful.",
+                "The sea is cold."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What would Ann sail?",
+                "th": "แอนจะแล่นอะไร"
+              },
+              "choices": [
+                "A boat",
+                "A rocket",
+                "A castle"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my dream and my opinion",
+        "th": "เขียน: ความฝันและความคิดเห็นของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d210-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "would",
+            "sail",
+            "across",
+            "the",
+            "ocean",
+            "if",
+            "I",
+            "had",
+            "a",
+            "boat"
+          ],
+          "answer": "I would sail across the ocean if I had a boat",
+          "statementOnly": true,
+          "accept": [
+            "If I had a boat I would sail across the ocean"
+          ]
+        },
+        {
+          "id": "d210-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (เรื่องสมมติ: กริยาช่อง 2 ของ have; อวกาศ)"
+          },
+          "text": "If I ___ a rocket, I would fly into ___.",
+          "answer": [
+            "had",
+            "space"
+          ]
+        },
+        {
+          "id": "d210-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สมมติว่าฉันมีเรือ ฉันจะแล่นเรือข้ามมหาสมุทร",
+          "accept": [
+            "If I had a boat, I would sail across the ocean",
+            "If I had a boat, I would sail over the ocean",
+            "If I had a boat, I would cross the ocean",
+            "If I had a boat, I'd sail across the ocean",
+            "If I had a boat, I'd sail over the ocean",
+            "If I had a boat, I'd cross the ocean",
+            "I would sail across the ocean if I had a boat",
+            "I would sail over the ocean if I had a boat",
+            "I would cross the ocean if I had a boat",
+            "I'd sail across the ocean if I had a boat",
+            "I'd sail over the ocean if I had a boat",
+            "I'd cross the ocean if I had a boat"
+          ]
+        },
+        {
+          "id": "d210-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ข้อเสียคือราคา",
+          "accept": [
+            "The disadvantage is the price",
+            "The price is the disadvantage"
+          ]
+        },
+        {
+          "id": "d210-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันไม่เห็นด้วย แต่ฉันมีทางแก้",
+          "accept": [
+            "I disagree, but I have a solution",
+            "I do not agree, but I have a solution"
+          ]
+        },
+        {
+          "id": "d210-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค เล่าความฝันของคุณและทางเลือกที่ยากหนึ่งอย่าง ใช้ If I had ..., I would ..., In my opinion และ but ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about your dream and one difficult choice. Use If I had ..., I would ..., In my opinion and but.",
+          "minWords": 20
+        },
+        {
+          "id": "d210-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-advantage"
+        },
+        {
+          "id": "d210-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-solution"
+        }
+      ]
+    }
+  ]
+}
