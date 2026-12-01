@@ -1,6 +1,6 @@
-import { screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MAX_ROLEPLAY_REPLY_CHARS } from "@/lib/answers/roleplay";
 import { attemptAnswerSchema } from "@/lib/attempts/contract";
 import { gradeExercise } from "@/lib/answers/grade";
@@ -8,6 +8,15 @@ import type { ExerciseOf } from "@/lib/content/schema";
 import { missingLangEn, thaiUnderEn } from "./a11y-check";
 import { Roleplay } from "./Roleplay";
 import { fakeAudio, renderWithAudio } from "./test-helpers";
+import { TAP_GUARD_MS, tapClock } from "./ui/tap-guard";
+
+// The component ignores a tap that follows an answer too closely (a double tap). Tests tap as fast as they can, so the clock
+// the guard reads moves a full second every time it is read; a test about the guard itself stops it (`clock.step = 0`).
+const clock = { t: 0, step: 1000 };
+beforeEach(() => {
+  clock.step = 1000;
+  vi.spyOn(tapClock, "now").mockImplementation(() => (clock.t += clock.step));
+});
 
 const exercise: ExerciseOf<"roleplay"> = {
   id: "d151-speak-04", type: "roleplay", instruction: { th: "ฝึกสนทนา: สั่งกาแฟ" },
@@ -185,6 +194,120 @@ describe("Roleplay (scripted, no AI)", () => {
       rect.mockRestore();
       vi.unstubAllGlobals();
     }
+  });
+
+  // Review of PR #96 (S1): after an answer the two buttons of the next turn appear where the old ones were, so the second tap
+  // of a double tap answered a turn whose partner line the learner had not even seen.
+  describe("one tap answers one turn", () => {
+    it("a double tap on พูดแล้ว answers one turn, not two", async () => {
+      renderWithAudio(<Roleplay {...props()} />, fakeAudio(true));
+      clock.step = 0;
+      await userEvent.dblClick(said());
+      expect(screen.getAllByRole("group", { name: /^คำตอบของคุณ ตาที่/ })).toHaveLength(1);
+      expect(screen.getByText("ตาที่ 2 / 3")).toBeInTheDocument();
+    });
+
+    it(`a tap on the NEW buttons within ${TAP_GUARD_MS} ms of an answer is ignored (both buttons); a deliberate tap after that works`, async () => {
+      renderWithAudio(<Roleplay {...props()} />, fakeAudio(true));
+      clock.step = 0;
+      await userEvent.click(said());
+      await userEvent.click(said()); // queried again: the button of turn 2
+      clock.t += TAP_GUARD_MS - 1;
+      await userEvent.click(said());
+      await userEvent.click(typeInstead());
+      expect(screen.queryByRole("textbox")).toBeNull();
+      expect(screen.getAllByRole("group", { name: /^คำตอบของคุณ ตาที่/ })).toHaveLength(1);
+      clock.t += 1;
+      await userEvent.click(said());
+      expect(reply(2)).toBeInTheDocument();
+      expect(screen.getByText("ตาที่ 3 / 3")).toBeInTheDocument();
+    });
+
+    it("the same after a typed answer (ส่ง, or Enter held down): the next turn is not answered by the same gesture", async () => {
+      renderWithAudio(<Roleplay {...props()} />, fakeAudio(true));
+      await userEvent.click(typeInstead());
+      clock.step = 0;
+      await userEvent.type(box(), "Coffee{Enter}");
+      await userEvent.click(said());
+      await userEvent.click(typeInstead());
+      expect(screen.getAllByRole("group", { name: /^คำตอบของคุณ ตาที่/ })).toHaveLength(1);
+      expect(screen.queryByRole("textbox")).toBeNull();
+    });
+
+    it("a key held down on พูดแล้ว or พิมพ์แทน does not repeat the press", () => {
+      renderWithAudio(<Roleplay {...props()} />, fakeAudio(true));
+      for (const button of [said(), typeInstead()]) {
+        expect(fireEvent.keyDown(button, { key: "Enter", repeat: true })).toBe(false); // default prevented
+        expect(fireEvent.keyDown(button, { key: " ", repeat: true })).toBe(false);
+        expect(fireEvent.keyDown(button, { key: "Enter" })).toBe(true);
+      }
+    });
+  });
+
+  // Owner's decision (2026-12-01, "เพิ่มปุ่มย้อน"): "พิมพ์แทน" is not a one-way door.
+  describe("ย้อนกลับ: from the text box back to the two buttons of that turn", () => {
+    const back = () => screen.getByRole("button", { name: "ย้อนกลับ" });
+
+    it("is there only while the text box is open: not before, not after the turn is answered, not at the goals", async () => {
+      renderWithAudio(<Roleplay {...props()} />, fakeAudio(true));
+      expect(screen.queryByRole("button", { name: "ย้อนกลับ" })).toBeNull();
+      await userEvent.click(typeInstead());
+      expect(back()).toHaveAttribute("type", "button"); // never submits the reply
+      expect(back().className).toContain("min-h-11"); // 44px touch target
+      await userEvent.type(box(), "Coffee{Enter}");
+      expect(screen.queryByRole("button", { name: "ย้อนกลับ" })).toBeNull();
+      for (let i = 0; i < 2; i++) await userEvent.click(said());
+      expect(screen.queryByRole("button", { name: "ย้อนกลับ" })).toBeNull();
+    });
+
+    it("comes after ส่ง in the page, so it is not what Enter or the first tap reaches", async () => {
+      renderWithAudio(<Roleplay {...props()} />, fakeAudio(true));
+      await userEvent.click(typeInstead());
+      const send = screen.getByRole("button", { name: "ส่ง" });
+      expect(send.compareDocumentPosition(back()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(send.closest("form")!.contains(back())).toBe(false);
+    });
+
+    it("returns to พูดแล้ว / พิมพ์แทน with focus on พูดแล้ว, answers nothing and throws the draft away", async () => {
+      const p = props();
+      renderWithAudio(<Roleplay {...p} />, fakeAudio(true));
+      await userEvent.click(typeInstead());
+      await userEvent.type(box(), "Iced cof");
+      await userEvent.click(back());
+      expect(screen.queryByRole("textbox")).toBeNull();
+      expect(document.activeElement).toBe(said());
+      expect(typeInstead()).toBeInTheDocument();
+      expect(screen.getByText("ตาที่ 1 / 3")).toBeInTheDocument();
+      expect(screen.queryByRole("group", { name: /^คำตอบของคุณ ตาที่/ })).toBeNull();
+      expect(screen.queryByText("Iced cof")).toBeNull();
+      await userEvent.click(typeInstead());
+      expect(box()).toHaveValue(""); // the draft is gone, not kept for later
+      expect(p.onAnswer).not.toHaveBeenCalled();
+    });
+
+    it("the turn can then be answered aloud and is stored as spoken", async () => {
+      const p = props();
+      renderWithAudio(<Roleplay {...p} />, fakeAudio(true));
+      await userEvent.click(typeInstead());
+      await userEvent.type(box(), "Iced cof");
+      await userEvent.click(back());
+      for (let i = 0; i < 3; i++) await userEvent.click(said());
+      expect(within(reply(1)).getByText("(พูดตอบแล้ว)")).toBeInTheDocument();
+      await userEvent.click(screen.getByRole("button", { name: "บันทึกผล" }));
+      expect(p.onAnswer).toHaveBeenCalledWith({ kind: "roleplay", turns: [{ mode: "spoken" }, { mode: "spoken" }, { mode: "spoken" }], goals: [false, false] });
+    });
+
+    it("a double tap on ย้อนกลับ does not answer the turn: พูดแล้ว appears under the finger and ignores that tap", async () => {
+      renderWithAudio(<Roleplay {...props()} />, fakeAudio(true));
+      await userEvent.click(typeInstead());
+      clock.step = 0;
+      await userEvent.click(back());
+      await userEvent.click(said());
+      expect(screen.queryByRole("group", { name: /^คำตอบของคุณ ตาที่/ })).toBeNull();
+      clock.t += TAP_GUARD_MS;
+      await userEvent.click(said());
+      expect(reply(1)).toBeInTheDocument();
+    });
   });
 
   it("after the last turn: the goals as a checklist, none ticked; nothing is sent until the learner saves it", async () => {

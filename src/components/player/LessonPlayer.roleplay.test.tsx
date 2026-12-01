@@ -2,8 +2,9 @@
 // never in the retry round, like speak_answer). A roleplay without scripted turns stays "ยังไม่รองรับ".
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fakeAudio, renderWithAudio } from "@/components/exercises/test-helpers";
+import { tapClock } from "@/components/exercises/ui/tap-guard";
 import { get, readLesson } from "@/lib/answers/test-content";
 import { attemptInputSchema, type AttemptInput } from "@/lib/attempts/contract";
 import type { Exercise, Lesson } from "@/lib/content/schema";
@@ -11,6 +12,9 @@ import type { SyncSink } from "@/lib/offline/sink";
 import { LessonPlayer } from "./LessonPlayer";
 
 vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+// the double-tap guard of the roleplay reads this clock; the tests tap at once, so every reading is a second later
+let tapTime = 0;
+beforeEach(() => { vi.spyOn(tapClock, "now").mockImplementation(() => (tapTime += 1000)); });
 
 const bare: Exercise = {
   id: "d001-speak-08", type: "roleplay", instruction: { th: "ฝึกสนทนา: ทักทาย" }, scenario: { en: "You meet Sam.", th: "คุณเจอแซม" }, aiRole: "a new friend",
@@ -26,20 +30,20 @@ const scripted: Exercise = {
 };
 const lessonOf = (...exercises: Exercise[]): Lesson => ({ ...readLesson(1), sections: [{ skill: "speaking", title: { en: "Speak", th: "พูด" }, exercises }] });
 
-function setup(mode: "lesson" | "practice" = "lesson", lesson = lessonOf(scripted, get("d001-listen-01") as Exercise)) {
+function setup(mode: "lesson" | "practice" = "lesson", lesson = lessonOf(scripted, get("d001-listen-01") as Exercise), practice?: { skill: "speaking"; result: Awaited<ReturnType<SyncSink["completePractice"]>> }) {
   const sent: AttemptInput[] = [];
   const sink = {
     // fire and forget, as in the real sink: the player never waits for (or sees) the server's verdict on an attempt
     sendAttempt: vi.fn((a: AttemptInput) => { sent.push(a); }),
     completeLesson: vi.fn(async () => ({ status: "queued" as const })),
-    completePractice: vi.fn(async () => ({ status: "queued" as const })),
+    completePractice: vi.fn(async () => practice?.result ?? ({ status: "queued" as const })),
     completeCheckpoint: async () => ({ status: "queued" as const }),
     sendReview: () => {},
     completeReview: async () => ({ status: "queued" as const }),
     pendingCount: () => 0,
     subscribe: () => () => {},
   } satisfies SyncSink;
-  renderWithAudio(<LessonPlayer lesson={lesson} vocab={{}} sink={sink} mode={mode} onReplay={() => {}} />, fakeAudio(true));
+  renderWithAudio(<LessonPlayer lesson={lesson} vocab={{}} sink={sink} mode={mode} skill={practice?.skill} onReplay={() => {}} />, fakeAudio(true));
   return { sent, sink };
 }
 const said = () => userEvent.click(screen.getByRole("button", { name: "พูดแล้ว" }));
@@ -110,5 +114,20 @@ describe("LessonPlayer: roleplay", () => {
     await talk();
     await save();
     expect(sent.map((a) => a.exerciseId)).toEqual(["d001-speak-09"]);
+  });
+
+  // Review of PR #96 (N2): the completion screen of a skill replay knew "self-rated" only as kind "self".
+  it("a speaking replay whose only answer is a roleplay ends with the self-rated line, not with \"no scored items\"", async () => {
+    const result = {
+      status: "done" as const,
+      response: { session: { sessionId: "s", day: 1, skill: "speaking" as const, score: null, graded: 0 }, lessonScore: 1, streak: { current: 1, longest: 1 }, countedForStreak: false },
+    };
+    setup("practice", lessonOf(scripted), { skill: "speaking", result });
+    await talk();
+    await save();
+    await next();
+    await screen.findByText("จบการเล่นซ้ำแล้ว");
+    expect(screen.getByText("ส่วนนี้ประเมินตัวเอง ไม่มีคะแนน")).toBeInTheDocument();
+    expect(screen.queryByText("ส่วนนี้ไม่มีข้อที่ให้คะแนน")).toBeNull();
   });
 });
