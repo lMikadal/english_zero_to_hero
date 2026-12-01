@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { PlayButtons, useExerciseAudio } from "@/components/audio/AudioControls";
 import { buttonClass, CHIP } from "@/components/ui/button-styles";
 import { MAX_ROLEPLAY_REPLY_CHARS } from "@/lib/answers/roleplay";
@@ -8,6 +8,7 @@ import { Card } from "./ui/Card";
 import { ExerciseShell } from "./ui/ExerciseShell";
 import { Instruction } from "./ui/Instruction";
 import { keepInView } from "./ui/keep-in-view";
+import { TAP_GUARD_MS, tapClock } from "./ui/tap-guard";
 import { FIELD, fieldToneClass } from "./ui/tone";
 
 const SMALL = "text-[12px] font-medium text-muted";
@@ -18,6 +19,9 @@ const SMALL = "text-[12px] font-medium text-muted";
  * learner ticks the goals they met and saves. ONE attempt for the whole exercise (how each turn was answered, what was
  * typed, the ticks), never one per turn. Never scored, never retried (like speak_answer). With no English voice the lines
  * are text only and the conversation works the same.
+ * One tap answers one turn: the buttons of the next turn appear where the old ones were, so a tap within TAP_GUARD_MS of an
+ * answer (the second half of a double tap) is ignored. "ย้อนกลับ" leaves the text box for the two buttons again; it answers
+ * nothing and throws the draft away.
  * The text box keeps the learner's OWN writing (autocorrect, spellcheck and automatic capitals off); what was typed is
  * rendered as text, never as markup.
  */
@@ -33,6 +37,9 @@ export function Roleplay({ exercise, onAnswer, onContinue, result }: ExercisePro
   const tail = useRef<HTMLDivElement>(null);
   const lastReply = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
+  const saidButton = useRef<HTMLButtonElement>(null);
+  const lastAction = useRef(Number.NEGATIVE_INFINITY); // when the last answer (or "ย้อนกลับ") happened, on tapClock
+  const cameBack = useRef(false);
 
   // An answer puts a reply bubble, the sample and the partner's next line (or the goals) on the page and removes the button
   // that was pressed. Focus goes to the reply that just appeared (a named group) so a screen reader reads on from there
@@ -45,7 +52,12 @@ export function Roleplay({ exercise, onAnswer, onContinue, result }: ExercisePro
   }, [replies.length]);
   // The text box opens the on-screen keyboard: keep the box and "ส่ง" above it (the keyboard resizes visualViewport).
   useEffect(() => {
-    if (!typing) return;
+    if (!typing) {
+      // "ย้อนกลับ" removed the box that had focus: put it on the first of the two buttons, not on <body>
+      if (cameBack.current) saidButton.current?.focus({ preventScroll: true });
+      cameBack.current = false;
+      return;
+    }
     keepInView(tail.current);
     const vv = window.visualViewport;
     const onResize = () => { if (document.activeElement === field.current) keepInView(tail.current); };
@@ -68,7 +80,16 @@ export function Roleplay({ exercise, onAnswer, onContinue, result }: ExercisePro
 
   const finished = replies.length >= turns.length;
   const locked = sent || result !== undefined;
-  const reply = (text: string | null) => { setReplies((r) => [...r, text]); setTyping(false); setDraft(""); };
+  const tooSoon = () => tapClock.now() - lastAction.current < TAP_GUARD_MS;
+  const reply = (text: string | null) => {
+    if (tooSoon()) return;
+    lastAction.current = tapClock.now();
+    setReplies((r) => [...r, text]); setTyping(false); setDraft("");
+  };
+  const openBox = () => { if (!tooSoon()) setTyping(true); };
+  const back = () => { lastAction.current = tapClock.now(); cameBack.current = true; setTyping(false); setDraft(""); };
+  // a key held down must not press the button again and again (the guard above would let it through after 400 ms)
+  const noRepeat = (e: KeyboardEvent<HTMLButtonElement>) => { if (e.repeat && (e.key === "Enter" || e.key === " ")) e.preventDefault(); };
   const send = () => { const text = draft.trim(); if (text !== "") reply(text); };
   const finish = () => {
     if (locked) return;
@@ -116,18 +137,25 @@ export function Roleplay({ exercise, onAnswer, onContinue, result }: ExercisePro
               <span className="shrink-0 font-medium">ตาที่ {replies.length + 1} / {turns.length}</span>
             </p>
             {typing ? (
-              <form className="grid grid-cols-[minmax(0,1fr)_auto] gap-2" onSubmit={(e) => { e.preventDefault(); send(); }}>
-                <input
-                  ref={field} type="text" value={draft} onChange={(e) => setDraft(e.target.value)} lang="en" aria-label="พิมพ์คำตอบของคุณ" autoFocus
-                  maxLength={MAX_ROLEPLAY_REPLY_CHARS} autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false}
-                  onFocus={() => keepInView(tail.current)} className={`${FIELD} ${fieldToneClass("idle")}`}
-                />
-                <button type="submit" disabled={draft.trim() === ""} className={buttonClass("primary", "px-5")}>ส่ง</button>
-              </form>
+              <>
+                <form className="grid grid-cols-[minmax(0,1fr)_auto] gap-2" onSubmit={(e) => { e.preventDefault(); send(); }}>
+                  <input
+                    ref={field} type="text" value={draft} onChange={(e) => setDraft(e.target.value)} lang="en" aria-label="พิมพ์คำตอบของคุณ" autoFocus
+                    maxLength={MAX_ROLEPLAY_REPLY_CHARS} autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false}
+                    onFocus={() => keepInView(tail.current)} className={`${FIELD} ${fieldToneClass("idle")}`}
+                  />
+                  <button type="submit" disabled={draft.trim() === ""} className={buttonClass("primary", "px-5")}>ส่ง</button>
+                </form>
+                {/* under the box, at the left: away from "ส่ง", and outside the form so Enter never reaches it */}
+                <button type="button" onClick={back} className="-mt-1 inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg px-1.5 text-[13px] font-medium text-muted">
+                  <span aria-hidden="true">←</span>ย้อนกลับ
+                </button>
+              </>
             ) : (
-              <div className="flex gap-2.5">
-                <button type="button" onClick={() => reply(null)} className={buttonClass("primary", "flex-1")}>พูดแล้ว</button>
-                <button type="button" onClick={() => setTyping(true)} className={buttonClass("secondary", "flex-1")}>พิมพ์แทน</button>
+              // keyed by the turn: the next turn gets new buttons, a tap already on its way to the old ones goes nowhere
+              <div key={replies.length} className="flex gap-2.5">
+                <button ref={saidButton} type="button" onClick={() => reply(null)} onKeyDown={noRepeat} className={buttonClass("primary", "flex-1")}>พูดแล้ว</button>
+                <button type="button" onClick={openBox} onKeyDown={noRepeat} className={buttonClass("secondary", "flex-1")}>พิมพ์แทน</button>
               </div>
             )}
           </>

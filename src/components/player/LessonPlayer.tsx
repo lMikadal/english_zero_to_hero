@@ -149,7 +149,7 @@ export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillPr
       return (
         <PracticeCompletionScreen
           day={lesson.day} skill={skill} result={practiceCompletion} localScore={firstAttemptScore(state)}
-          selfRated={Object.values(state.answers).some((r) => r.answer.kind === "self")} onRetry={complete} onReplay={onReplay}
+          selfRated={Object.values(state.answers).some((r) => r.answer.kind === "self" || r.answer.kind === "roleplay")} onRetry={complete} onReplay={onReplay}
         />
       );
     }
