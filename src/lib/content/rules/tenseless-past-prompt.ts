@@ -14,7 +14,7 @@ export const TENSELESS_PAST_PROMPT_RULE = "tenseless-past-prompt";
  * counted back in time (วันก่อน, สัปดาห์ก่อน, เดือนก่อน, ปีก่อน, ชั่วโมงก่อน) . A bare "ก่อน" and a
  * bare "เมื่อ" are NOT markers (ก่อน = before, เมื่อไร = when).
  */
-export const PAST_MARKERS: readonly string[] = ["เมื่อวาน", "เมื่อคืน", "เมื่อก่อน", "ที่แล้ว", "วันก่อน", "สัปดาห์ก่อน", "เดือนก่อน", "ปีก่อน", "ชั่วโมงก่อน", "คืนก่อน"];
+export const PAST_MARKERS: readonly string[] = ["เมื่อวาน", "เมื่อคืน", "เมื่อก่อน", "ที่แล้ว", "วันก่อน", "สัปดาห์ก่อน", "เดือนก่อน", "ปีก่อน", "ชั่วโมงก่อน", "คืนก่อน", "ตอนเด็ก", "ขวบ"]; // ตอนเด็ก / ตอนหกขวบ: a time of life that is over (week 31, could)
 const PAST_STRUCTURES = new Set(["past-be", "past-regular", "past-did", "past-irregular"]);
 
 export function checkTenselessPastPrompt(ctx: RuleContext): Problem[] {

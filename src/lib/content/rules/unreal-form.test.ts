@@ -54,6 +54,8 @@ describe("second conditional and the older rules", () => {
     expect(go("สมมติว่าฉันมีเงินเยอะ ฉันจะซื้อบ้าน", ["If I had a lot of money, I would buy a house"])).toEqual([]);
     expect(go("ถ้าฉันเป็นคุณ ฉันจะพัก", ["If I were you, I'd rest"])).toEqual([]);
     expect(go("ฉันมีแมว", ["I had a cat"])).toEqual(["tenseless-past-prompt"]);
+    expect(go("ตอนเด็กฉันมีแมว", ["I had a cat when I was a kid"])).toEqual([]); // ตอนเด็ก and ตอน ... ขวบ are past markers
+    expect(go("ตอนหกขวบฉันมีแมว", ["I had a cat when I was six"])).toEqual([]);
   });
   it("clause-order-accept reads he'd as he would when a name and its pronoun change places", async () => {
     const { checkClauseOrderAccept } = await import("./conditional-form");
