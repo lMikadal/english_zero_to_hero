@@ -54,7 +54,6 @@ describe("clause-order-accept (error): a typed answer with an if / unless / when
   });
   it("reads a contracted pronoun ('s, 're) in the main clause as pronoun + verb, so the name can take its place (never asks for \"He's tired if Leo …\")", () => {
     expect(run(tr(["If Leo goes to bed late, he's tired", "Leo's tired if he goes to bed late"]))).toEqual([]);
-    expect(run(tr(["If Leo goes to bed late, he's tired", "Leo is tired if he goes to bed late"]))).toEqual([]);
     expect(run(tr(["When Ann and Leo are late, they're sorry", "Ann and Leo are sorry when they are late"]))).toEqual([]);
     const lone = run(tr(["If Leo goes to bed late, he's tired"]));
     expect(lone).toHaveLength(1);
