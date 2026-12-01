@@ -3904,7 +3904,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈeɪbl/", "uk": "/ˈeɪbl/" },
-    "th": "สามารถ (be able to = ทำได้)",
+    "th": "ทำได้ (be able to)",
     "topics": ["communication"],
     "examples": [{ "en": "Dan was able to finish early.", "th": "แดนทำงานเสร็จเร็วได้" }, { "en": "I am able to help you.", "th": "ฉันช่วยคุณได้" }],
     "collocations": ["be able to"],
@@ -4354,9 +4354,9 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/pərˈfɔːrm/", "uk": "/pəˈfɔːm/" },
-    "th": "แสดง (บนเวที)",
+    "th": "แสดงบนเวที, ขึ้นแสดง",
     "topics": ["hobbies_sport"],
-    "examples": [{ "en": "Ann performs a song.", "th": "แอนแสดงร้องเพลง" }, { "en": "The singers perform at the theatre.", "th": "นักร้องแสดงที่โรงละคร" }],
+    "examples": [{ "en": "Ann performs at the school show.", "th": "แอนขึ้นแสดงในงานของโรงเรียน" }, { "en": "The singers perform at the theatre.", "th": "นักร้องแสดงที่โรงละคร" }],
     "collocations": ["perform a song"]
   },
   {
@@ -4391,7 +4391,7 @@
     "ipa": { "us": "/dʒʌdʒ/", "uk": "/dʒʌdʒ/" },
     "th": "กรรมการตัดสิน, ผู้พิพากษา",
     "topics": ["work_study", "hobbies_sport"],
-    "examples": [{ "en": "The judge gives a prize.", "th": "กรรมการมอบรางวัล" }, { "en": "The judges liked the song.", "th": "กรรมการชอบเพลงนี้" }],
+    "examples": [{ "en": "The judge gives a prize.", "th": "กรรมการมอบรางวัล" }, { "en": "The judges liked the show.", "th": "กรรมการชอบการแสดงนี้" }],
     "collocations": ["the judges"],
     "forms": { "plural": "judges" }
   },
