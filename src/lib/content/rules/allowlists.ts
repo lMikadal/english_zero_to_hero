@@ -145,3 +145,10 @@ export const EXTRA_ACCEPT_ALLOWED: Record<string, string> = {
   "c150-write-08:away": "far away = far",
   "d195-write-05:out": "go out = leave (the Thai is ออกไป); asked for by the PR #95 review",
 };
+
+/**
+ * Exercises where "I am boring / interesting ..." really means the person causes the feeling (rule "ed-ing-feeling", a warning).
+ * exercise id -> the reason. Empty: no lesson needs it so far.
+ */
+export const ED_ING_FEELING_ALLOWED: Readonly<Record<string, string>> = {};
+

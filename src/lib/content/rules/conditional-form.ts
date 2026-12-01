@@ -186,7 +186,7 @@ export function checkZeroWhenAccept(ctx: RuleContext): Problem[] {
       for (const ex of section.exercises) {
         if (ex.type !== "translate_th_en" || !/ถ้า.*ก็/.test(ex.th)) continue;
         const answers = ex.accept.map((a) => a.replace(/[’]/g, "'").toLowerCase().trim());
-        if (!/^if\s/.test(answers[0]) || /\b(?:will|won't)\b|'ll\b|\bgoing\s+to\b/.test(answers[0])) continue;
+        if (!/^if\s/.test(answers[0]) || /\b(?:will|won't|would|wouldn't|could|couldn't)\b|'(?:ll|d)\b|\bgoing\s+to\b/.test(answers[0])) continue; // a first or second conditional is not a general truth
         const front = answers.some((a) => /^when\s/.test(a)), back = answers.some((a) => !/^when\s/.test(a) && /\swhen\s/.test(a));
         if (front && back) continue;
         problems.push({
