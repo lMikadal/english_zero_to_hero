@@ -52,6 +52,14 @@ describe("clause-order-accept (error): a typed answer with an if / unless / when
       tr(["If you heat ice, it melts", "Ice melts if you heat it"]), arrange("Water boils if you heat it", ["If you heat water it boils"]), tr(["A plant dies if it has no water", "If a plant has no water, it dies"]),
       tr(["If you respect people, they respect you", "People respect you if you respect them"])]) expect(run(ex), JSON.stringify(ex)).toEqual([]);
   });
+  it("reads a contracted pronoun ('s, 're) in the main clause as pronoun + verb, so the name can take its place (never asks for \"He's tired if Leo …\")", () => {
+    expect(run(tr(["If Leo goes to bed late, he's tired", "Leo's tired if he goes to bed late"]))).toEqual([]);
+    expect(run(tr(["If Leo goes to bed late, he's tired", "Leo is tired if he goes to bed late"]))).toEqual([]);
+    expect(run(tr(["When Ann and Leo are late, they're sorry", "Ann and Leo are sorry when they are late"]))).toEqual([]);
+    const lone = run(tr(["If Leo goes to bed late, he's tired"]));
+    expect(lone).toHaveLength(1);
+    expect(lone[0].message).not.toContain("\"He's tired if Leo");
+  });
   it("is quiet on what is not one reversible clause pair", () => {
     for (const a of ["I do not know when he arrives", "When will you arrive", "I brush my teeth before bed", "Leo was playing football when he slipped, so he has a bruise", "What do you do after school", "Tell me if you are tired", "I look after my sister", "Call me when you arrive because I worry"]) expect(run(tr([a])), a).toEqual([]);
   });
