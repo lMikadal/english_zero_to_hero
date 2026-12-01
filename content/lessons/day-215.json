@@ -1,0 +1,372 @@
+{
+  "day": 215,
+  "phase": 3,
+  "week": 31,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "On the stage: the school show",
+    "th": "บนเวที: งานแสดงของโรงเรียน"
+  },
+  "objectives": [
+    {
+      "en": "Tell what happened at a show with could, couldn't and was able to",
+      "th": "เล่าเหตุการณ์ในงานแสดงด้วย could, couldn't และ was able to"
+    },
+    {
+      "en": "Say how people felt with -ed adjectives: nervous, confident, shocked, amazed",
+      "th": "บอกความรู้สึกของคนด้วยคำคุณศัพท์: nervous, confident, shocked, amazed"
+    },
+    {
+      "en": "Say the ending of clapped and shocked",
+      "th": "ออกเสียงท้ายคำ clapped และ shocked ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-audience",
+    "v-stage",
+    "v-perform",
+    "v-performance",
+    "v-confident",
+    "v-judge",
+    "v-clap",
+    "v-shocked"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The ending of clapped and shocked",
+        "th": "เสียงท้ายของ clapped และ shocked"
+      },
+      "exercises": [
+        {
+          "id": "d215-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "t",
+          "ipa": "/t/",
+          "tipTh": "-ed หลังเสียงไม่ก้อง เช่น p, k, s ออกเสียง /t/ และไม่เพิ่มพยางค์: clapped, shocked, relaxed, embarrassed คนไทยมักอ่านว่า เอ็ด หรือไม่ออกเสียงท้าย",
+          "examples": [
+            "clapped",
+            "shocked",
+            "relaxed",
+            "embarrassed"
+          ]
+        },
+        {
+          "id": "d215-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม clapped และ shocked ลงท้าย /t/"
+          },
+          "text": "The audience clapped, and Leo was shocked.",
+          "ipa": "/ði ˈɔːdiəns klæpt ənd ˈliːoʊ wəz ʃɑːkt/",
+          "phonemes": [
+            "t"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the school show",
+        "th": "ฟัง: งานแสดงของโรงเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d215-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าคืนนี้แอนจะทำอะไร"
+          },
+          "audioText": "Rose: Tonight is the school show. Leo is performing a magic show on the stage tonight. Dan: Is he nervous? Rose: A little. Ann is singing tonight, too. She is very confident. Dan: Who are the judges? Rose: Three teachers. I hope the audience claps for Leo!",
+          "question": {
+            "en": "What is Ann doing tonight?",
+            "th": "คืนนี้แอนจะทำอะไร"
+          },
+          "choices": [
+            "She is singing.",
+            "She is performing magic.",
+            "She is a judge."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d215-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-audience"
+            },
+            {
+              "vocabId": "v-stage"
+            },
+            {
+              "vocabId": "v-perform"
+            },
+            {
+              "vocabId": "v-performance"
+            },
+            {
+              "vocabId": "v-confident"
+            },
+            {
+              "vocabId": "v-judge"
+            },
+            {
+              "vocabId": "v-clap"
+            },
+            {
+              "vocabId": "v-shocked"
+            }
+          ]
+        },
+        {
+          "id": "d215-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าไพ่อยู่ที่ไหน"
+          },
+          "audioText": "Leo: I was so nervous on the stage! The audience was big. I couldn't find the card, and I was embarrassed. Then I was able to find it in my hat, and the audience clapped. Ann: Your performance was amazing. I was shocked when the card was in your hat! Leo: You were confident, Ann. The judges loved your performance.",
+          "question": {
+            "en": "Where was the card?",
+            "th": "ไพ่อยู่ที่ไหน"
+          },
+          "choices": [
+            "In Leo's hat",
+            "On the stage",
+            "In Ann's bag"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d215-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครได้รางวัล"
+          },
+          "audioText": "Judge: Thank you for a wonderful evening. Every performance was good. Ann, you are a confident singer, and you have a prize. Leo, your magic was surprising. The audience was shocked, and you have a prize, too! Leo: Me? I am amazed!",
+          "question": {
+            "en": "Who has a prize?",
+            "th": "ใครได้รางวัล"
+          },
+          "choices": [
+            "Ann and Leo",
+            "Only Ann",
+            "The judges"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d215-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The audience clapped. It was a great performance."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: on the stage",
+        "th": "พูด: บนเวที"
+      },
+      "exercises": [
+        {
+          "id": "d215-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Leo is performing on the stage.",
+            "Ann is confident.",
+            "The audience was big.",
+            "The judges are teachers.",
+            "The audience clapped.",
+            "It was a great performance.",
+            "I was shocked.",
+            "Leo was nervous, but he was able to find the card.",
+            "Ann performed on the stage."
+          ]
+        },
+        {
+          "id": "d215-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณจะรู้สึกอย่างไรถ้าได้แสดงบนเวที พูดว่า If I performed on a stage, I would feel ..."
+          },
+          "prompt": "How would you feel if you performed on a stage?",
+          "sampleAnswer": "If I performed on a stage, I would feel nervous.",
+          "keywords": [
+            "would"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the school show",
+        "th": "อ่าน: งานแสดงของโรงเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d215-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Friday evening the school had a show. Rose, Dan and Ray sat in the audience. Ann sang on the stage. She was confident, and the judges smiled. Then Leo stood on the stage. He was nervous. In his magic show he couldn't find the card, and the audience was quiet. Leo was embarrassed, but he did not quit. Then he was able to find the card in his hat! The audience clapped and Ray shouted: \"Amazing!\" The judges gave Ann a prize, and they gave Leo a prize, too. Leo was shocked. \"It was a great performance,\" said Rose.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who sat in the audience?",
+                "th": "ใครนั่งดูอยู่ในกลุ่มผู้ชม"
+              },
+              "choices": [
+                "Rose, Dan and Ray",
+                "Ann and Leo",
+                "Nan and Mali"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How did Leo feel when he couldn't find the card?",
+                "th": "ลีโอรู้สึกอย่างไรตอนที่หาไพ่ไม่เจอ"
+              },
+              "choices": [
+                "Embarrassed",
+                "Confident",
+                "Bored"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where did Leo find the card?",
+                "th": "ลีโอเจอไพ่ที่ไหน"
+              },
+              "choices": [
+                "In his hat",
+                "In his bag",
+                "On the floor"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: on the stage",
+        "th": "เขียน: บนเวที"
+      },
+      "exercises": [
+        {
+          "id": "d215-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "audience",
+            "clapped",
+            "and",
+            "Leo",
+            "was",
+            "shocked"
+          ],
+          "answer": "The audience clapped and Leo was shocked",
+          "statementOnly": true
+        },
+        {
+          "id": "d215-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (มั่นใจ; ปรบมือ)"
+          },
+          "text": "Ann was ___ on the stage, and the audience ___.",
+          "answer": [
+            "confident",
+            "clapped"
+          ]
+        },
+        {
+          "id": "d215-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อคืนผู้ชมปรบมือให้ลีโอ",
+          "accept": [
+            "Last night the audience clapped for Leo",
+            "The audience clapped for Leo last night"
+          ]
+        },
+        {
+          "id": "d215-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อคืนลีโอประหม่า แต่เขาหาไพ่เจอจนได้",
+          "accept": [
+            "Last night Leo was nervous, but he was able to find the card",
+            "Last night Leo was nervous, but he managed to find the card",
+            "Leo was nervous last night, but he was able to find the card",
+            "Leo was nervous last night, but he managed to find the card"
+          ]
+        },
+        {
+          "id": "d215-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สมมติว่าฉันได้แสดงบนเวที ฉันจะประหม่า",
+          "accept": [
+            "If I performed on a stage, I would be nervous",
+            "If I performed on a stage, I would feel nervous",
+            "If I performed on a stage, I'd be nervous",
+            "If I performed on a stage, I'd feel nervous",
+            "If I performed on the stage, I would be nervous",
+            "If I performed on the stage, I would feel nervous",
+            "If I performed on the stage, I'd be nervous",
+            "If I performed on the stage, I'd feel nervous",
+            "I would be nervous if I performed on a stage",
+            "I would be nervous if I performed on the stage",
+            "I would feel nervous if I performed on a stage",
+            "I would feel nervous if I performed on the stage",
+            "I'd be nervous if I performed on a stage",
+            "I'd be nervous if I performed on the stage",
+            "I'd feel nervous if I performed on a stage",
+            "I'd feel nervous if I performed on the stage"
+          ]
+        },
+        {
+          "id": "d215-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-audience"
+        }
+      ]
+    }
+  ]
+}
