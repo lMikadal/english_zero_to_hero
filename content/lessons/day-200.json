@@ -1,0 +1,369 @@
+{
+  "day": 200,
+  "phase": 3,
+  "week": 29,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Plans: organising a picnic",
+    "th": "แผน: จัดปิกนิก"
+  },
+  "objectives": [
+    {
+      "en": "Talk about plans and arrangements: Everyone is coming on Saturday. If it rains, we will eat at home instead",
+      "th": "พูดเรื่องแผนและสิ่งที่นัดไว้: Everyone is coming on Saturday. If it rains, we will eat at home instead"
+    },
+    {
+      "en": "Use the words organise, surprise, list, remind, extra, instead, bake and everyone",
+      "th": "ใช้คำว่า organise, surprise, list, remind, extra, instead, bake และ everyone ได้"
+    },
+    {
+      "en": "Say the long sound in meet, eat and week",
+      "th": "ออกเสียงสระยาวใน meet, eat และ week ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-organise",
+    "v-surprise",
+    "v-list",
+    "v-remind",
+    "v-extra",
+    "v-instead",
+    "v-bake",
+    "v-everyone"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The long sound in meet, eat and week",
+        "th": "เสียงสระยาวใน meet, eat และ week"
+      },
+      "exercises": [
+        {
+          "id": "d200-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ee",
+          "ipa": "/iː/",
+          "tipTh": "meet, eat, week และ see มีเสียง /iː/ ยาว ยิ้มกว้างและลากเสียง ส่วนคำว่า list และ picnic เป็นเสียงสั้น ปากผ่อนคลาย ไม่ลากเสียง",
+          "examples": [
+            "meet",
+            "eat",
+            "week",
+            "see"
+          ]
+        },
+        {
+          "id": "d200-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม meeting และ weekend มีเสียง /iː/ ยาว"
+          },
+          "text": "We are meeting at the park this weekend.",
+          "ipa": "/wi ɑːr ˈmiːtɪŋ ət ðə pɑːrk ðɪs ˈwiːkend/",
+          "phonemes": [
+            "ee"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: plans for the picnic",
+        "th": "ฟัง: แผนปิกนิก"
+      },
+      "exercises": [
+        {
+          "id": "d200-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนจะเอาอะไรไป"
+          },
+          "audioText": "Rose: I am organising a picnic for Saturday. Everyone is coming: Ray, Nan and Ann, too. I have a list: bread, fruit, juice and a blanket. Dan: I will bring extra water. Rose: Thank you. Please remind me tomorrow: I must buy fruit.",
+          "question": {
+            "en": "What will Dan bring?",
+            "th": "แดนจะเอาอะไรไป"
+          },
+          "choices": [
+            "Extra water",
+            "A cake",
+            "A blanket"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d200-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-organise"
+            },
+            {
+              "vocabId": "v-surprise"
+            },
+            {
+              "vocabId": "v-list"
+            },
+            {
+              "vocabId": "v-remind"
+            },
+            {
+              "vocabId": "v-extra"
+            },
+            {
+              "vocabId": "v-instead"
+            },
+            {
+              "vocabId": "v-bake"
+            },
+            {
+              "vocabId": "v-everyone"
+            }
+          ]
+        },
+        {
+          "id": "d200-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเซอร์ไพรส์นี้ทำให้ใคร"
+          },
+          "audioText": "Leo: Can we bake a cake for the picnic? Rose: Yes, we can bake a cake on Friday evening. It will be a surprise for Ray. Leo: If we bake a chocolate cake, everyone will be happy.",
+          "question": {
+            "en": "Who is the surprise for?",
+            "th": "เซอร์ไพรส์นี้ทำให้ใคร"
+          },
+          "choices": [
+            "Ray",
+            "Nan",
+            "Dan"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d200-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าถ้าฝนตกจะจัดปิกนิกที่ไหน"
+          },
+          "audioText": "Dan: The forecast is bad. If it rains on Saturday, we will have the picnic at home instead. Rose: Good. I will write it on the list. Nan: I am bringing an extra umbrella on Saturday. Remind me on Friday, please.",
+          "question": {
+            "en": "Where will the picnic be if it rains?",
+            "th": "ถ้าฝนตกจะจัดปิกนิกที่ไหน"
+          },
+          "choices": [
+            "At home",
+            "In the park",
+            "At school"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d200-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Everyone is coming to the picnic on Saturday."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: plans",
+        "th": "พูด: แผน"
+      },
+      "exercises": [
+        {
+          "id": "d200-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I am organising a picnic.",
+            "Everyone is coming.",
+            "I have a list.",
+            "I will bring extra water.",
+            "Remind me tomorrow, please.",
+            "We can bake a cake on Friday.",
+            "It is a surprise for Ray.",
+            "If it rains, we will eat at home instead.",
+            "What is on the list?"
+          ]
+        },
+        {
+          "id": "d200-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณจะเอาไปปิกนิก พูดว่า I will bring ..."
+          },
+          "prompt": "What will you bring to the picnic?",
+          "sampleAnswer": "I will bring fruit and extra water.",
+          "keywords": [
+            "bring"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Rose organises a picnic",
+        "th": "อ่าน: โรสจัดปิกนิก"
+      },
+      "exercises": [
+        {
+          "id": "d200-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Rose is organising a picnic in the park for Saturday. Everyone is coming. On Friday evening Rose and Leo are baking a chocolate cake: it is a surprise for Ray. Rose writes a list: bread, fruit, juice, a blanket and extra cups. Dan reminds her: \"The forecast is bad.\" Rose has a plan: \"If it rains, we will have the picnic at home instead. Unless there is a storm, we will meet at ten.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What are Rose and Leo doing on Friday evening?",
+                "th": "เย็นวันศุกร์โรสกับลีโอจะทำอะไร"
+              },
+              "choices": [
+                "They are baking a cake.",
+                "They are having a picnic.",
+                "They are meeting Ann."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is the surprise for Ray?",
+                "th": "เซอร์ไพรส์สำหรับเรย์คืออะไร"
+              },
+              "choices": [
+                "A chocolate cake",
+                "A blanket",
+                "A list"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will they do if it rains?",
+                "th": "ถ้าฝนตกพวกเขาจะทำอะไร"
+              },
+              "choices": [
+                "They will have the picnic at home.",
+                "They will go to the beach.",
+                "They will cancel the cake."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: plans",
+        "th": "เขียน: แผน"
+      },
+      "exercises": [
+        {
+          "id": "d200-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (แทน; เตือนให้จำ)"
+          },
+          "text": "If it rains, we will eat at home ___. Please ___ me tomorrow.",
+          "answer": [
+            "instead",
+            "remind"
+          ]
+        },
+        {
+          "id": "d200-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โรสกำลังจัดปิกนิกสำหรับวันเสาร์",
+          "accept": [
+            "Rose is organising a picnic for Saturday",
+            "Rose is arranging a picnic for Saturday",
+            "Rose's organising a picnic for Saturday",
+            "Rose's arranging a picnic for Saturday"
+          ]
+        },
+        {
+          "id": "d200-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ทุกคนจะมาวันเสาร์ (นัดไว้แล้ว)",
+          "accept": [
+            "Everyone is coming on Saturday",
+            "On Saturday everyone is coming",
+            "Everyone is going to come on Saturday",
+            "Everyone will come on Saturday",
+            "On Saturday everyone is going to come",
+            "On Saturday everyone will come"
+          ]
+        },
+        {
+          "id": "d200-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าฝนตก เราจะกินที่บ้านแทน",
+          "accept": [
+            "If it rains, we will eat at home instead",
+            "If it rains, we will eat at home",
+            "If it rains, we are going to eat at home instead",
+            "If it rains, we are going to eat at home",
+            "We will eat at home instead if it rains",
+            "We will eat at home if it rains",
+            "We are going to eat at home instead if it rains",
+            "We are going to eat at home if it rains"
+          ]
+        },
+        {
+          "id": "d200-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-remind",
+          "prompt": "เขียนหนึ่งประโยคบอกว่าคุณจะเตือนใครให้จำ ถ้าเกิดอะไรขึ้น ใช้ If + กริยาปัจจุบัน แล้วอีกครึ่งประโยคใช้ will remind",
+          "samples": [
+            {
+              "en": "If you forget the list, I will remind you.",
+              "th": "ถ้าคุณลืมรายการ ฉันจะเตือนคุณ"
+            },
+            {
+              "en": "I will remind Dan if he is late.",
+              "th": "ฉันจะเตือนแดนถ้าเขามาสาย"
+            }
+          ]
+        },
+        {
+          "id": "d200-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-surprise"
+        }
+      ]
+    }
+  ]
+}

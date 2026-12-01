@@ -377,7 +377,9 @@
             "Leo was riding his bike when he fell",
             "Leo was riding the bike when he fell",
             "When Leo fell he was riding his bike",
-            "Leo was riding a bike when he fell"
+            "Leo was riding a bike when he fell",
+            "When Leo fell, he was riding the bike",
+            "When Leo fell, he was riding a bike"
           ]
         },
         {

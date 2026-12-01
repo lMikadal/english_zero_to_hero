@@ -59,13 +59,13 @@ describe("day page", () => {
   });
 
   it("shows a friendly screen, not a crash, when the day has no lesson yet", async () => {
-    await show("200");
+    await show("365");
     expect(screen.getByText("ยังไม่มีบทเรียนของวันนี้")).toBeInTheDocument();
   });
 
   it("checks the lock before looking for a lesson", async () => {
     getCurrentDay.mockResolvedValue(1);
-    await show("200");
+    await show("365");
     expect(screen.getByText(/ยังไม่ปลดล็อก/)).toBeInTheDocument();
   });
 });
@@ -130,7 +130,7 @@ describe("day page replay", () => {
   });
 
   it("keeps the no-lesson screen for a finished day whose file is missing", async () => {
-    await show("200");
+    await show("365");
     expect(screen.getByText("ยังไม่มีบทเรียนของวันนี้")).toBeInTheDocument();
   });
 });

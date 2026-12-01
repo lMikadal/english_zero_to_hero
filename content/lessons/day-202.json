@@ -1,0 +1,421 @@
+{
+  "day": 202,
+  "phase": 3,
+  "week": 29,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: if ... will, unless and am meeting",
+    "th": "ทบทวน: if ... will, unless และ am meeting"
+  },
+  "objectives": [
+    {
+      "en": "Talk about what may happen with if / unless + present, will: If it rains, we will stay inside",
+      "th": "พูดถึงสิ่งที่อาจเกิดขึ้นด้วย if / unless + ปัจจุบัน, will: If it rains, we will stay inside"
+    },
+    {
+      "en": "Talk about fixed arrangements with am / is / are + -ing and a future time",
+      "th": "พูดถึงสิ่งที่นัดไว้แล้วด้วย am / is / are + -ing และคำบอกเวลาอนาคต"
+    },
+    {
+      "en": "Tell the short sound in it from the long sound in eat",
+      "th": "แยกเสียงสั้นใน it ออกจากเสียงยาวใน eat ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up: short and long",
+        "th": "วอร์มอัป: เสียงสั้นและเสียงยาว"
+      },
+      "exercises": [
+        {
+          "id": "d202-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "it",
+              "b": "eat",
+              "answer": "b"
+            },
+            {
+              "a": "sit",
+              "b": "seat",
+              "answer": "a"
+            },
+            {
+              "a": "slip",
+              "b": "sleep",
+              "answer": "b"
+            },
+            {
+              "a": "hit",
+              "b": "heat",
+              "answer": "a"
+            },
+            {
+              "a": "fit",
+              "b": "feet",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "ih",
+            "ee"
+          ]
+        },
+        {
+          "id": "d202-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม if, it, will เสียง /ɪ/ สั้น และ meet เสียง /iː/ ยาว"
+          },
+          "text": "If it rains, we will meet inside.",
+          "ipa": "/ɪf ɪt reɪnz wi wɪl miːt ˌɪnˈsaɪd/",
+          "phonemes": [
+            "ih",
+            "ee"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d202-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: if + ปัจจุบัน, will และ am / is / are + -ing (นัดไว้แล้ว)",
+          "bodyTh": "อาจเกิดในอนาคต: If + ปัจจุบัน, will If it rains, I will stay home. unless = ถ้าไม่ / เว้นแต่ We will go unless it rains. นัดไว้แล้ว: am / is / are + -ing + คำบอกเวลา I am meeting Ann on Friday. แผน = going to สัญญา = will\nผิดบ่อย: If it will rain, I will stay home ✗ → If it rains, I will stay home ✓ และ I meeting Ann on Friday ✗ → I am meeting Ann on Friday ✓",
+          "examples": [
+            {
+              "en": "If it rains, I will stay home.",
+              "th": "ถ้าฝนตก ฉันจะอยู่บ้าน"
+            },
+            {
+              "en": "We will go unless it rains.",
+              "th": "เราจะไป เว้นแต่ฝนตก"
+            },
+            {
+              "en": "I am meeting Ann on Friday.",
+              "th": "ฉันจะไปพบแอนวันศุกร์ (นัดไว้แล้ว)"
+            },
+            {
+              "en": "I will keep my word.",
+              "th": "ฉันจะรักษาคำพูด"
+            }
+          ],
+          "structures": [
+            "first-conditional",
+            "present-continuous-future"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "อาจเกิด",
+              "if + ปัจจุบัน, will",
+              "If it rains, I will stay home"
+            ],
+            [
+              "ถ้าไม่",
+              "unless + ปัจจุบัน",
+              "unless it rains"
+            ],
+            [
+              "นัดไว้แล้ว",
+              "am / is / are + กริยา-ing",
+              "I am meeting Ann on Friday"
+            ],
+            [
+              "สัญญา",
+              "will + กริยา",
+              "I will keep my word"
+            ]
+          ]
+        },
+        {
+          "id": "d202-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังพยากรณ์อากาศแล้วตอบว่าคืนนี้อาจมีอะไร"
+          },
+          "audioText": "Forecast: This morning there is fog, and it is hot and humid. The sun will shine later and the temperature will rise. A storm with thunder and lightning is possible tonight. If the wind blows from the sea, it will definitely be cool.",
+          "question": {
+            "en": "What is possible tonight?",
+            "th": "คืนนี้อาจมีอะไร"
+          },
+          "choices": [
+            "A storm with thunder and lightning",
+            "Snow",
+            "Fog"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d202-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าพรุ่งนี้แดนจะทำอะไร"
+          },
+          "audioText": "Rose: It is a busy week. Dan has an appointment tomorrow: he is visiting the dentist. Leo is meeting Ann on Friday. Nan sent an invitation: she is attending a concert on Sunday. I can't accept, so we will arrange a new date. On Saturday we are having a picnic unless it rains, and Nan is joining us. If it rains, we will stay inside.",
+          "question": {
+            "en": "What is Dan doing tomorrow?",
+            "th": "พรุ่งนี้แดนจะทำอะไร"
+          },
+          "choices": [
+            "He is visiting the dentist.",
+            "He is meeting Ann.",
+            "He is attending a concert."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d202-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If it rains, we will stay inside. I am meeting Ann on Friday."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d202-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "If it rains, I will stay home.",
+            "We will go unless it rains.",
+            "It is hot and humid.",
+            "The sun will shine and the temperature will rise.",
+            "I will sit in the shade.",
+            "We will watch the sunset.",
+            "I am meeting Ann on Friday.",
+            "Dan has an appointment tomorrow.",
+            "Nan is joining us on Saturday.",
+            "I expect a rainbow after the rain."
+          ]
+        },
+        {
+          "id": "d202-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณนัดไว้พรุ่งนี้ และสิ่งที่จะทำถ้าฝนตก"
+          },
+          "prompt": "What are you doing tomorrow, and what will you do if it rains?",
+          "sampleAnswer": "I am meeting a friend tomorrow. If it rains, we will stay inside.",
+          "keywords": [
+            "if"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d202-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "It is Friday evening. Tomorrow the family is having a picnic in the park, and Nan is joining them. Rose reads the forecast: the morning will be humid with some fog, and the sun will shine later. In the afternoon thunder and lightning are possible. Dan says: \"Unless there is a storm, we will stay in the park. We will sit in the shade when the temperature rises. If the wind blows hard, we will go home.\" Leo expects a rainbow after the rain. \"And we will definitely watch the sunset!\" he says.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who is joining the family tomorrow?",
+                "th": "พรุ่งนี้ใครจะมาร่วมกับครอบครัว"
+              },
+              "choices": [
+                "Nan",
+                "Leo's cousin",
+                "Mali"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where will they sit when the temperature rises?",
+                "th": "พวกเขาจะนั่งที่ไหนเมื่ออุณหภูมิสูงขึ้น"
+              },
+              "choices": [
+                "In the shade",
+                "In the car",
+                "In the sun"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will they do if the wind blows hard?",
+                "th": "พวกเขาจะทำอะไรถ้าลมพัดแรง"
+              },
+              "choices": [
+                "They will go home.",
+                "They will play football.",
+                "They will watch the sunset."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d202-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "We",
+            "will",
+            "go",
+            "unless",
+            "it",
+            "rains"
+          ],
+          "answer": "We will go unless it rains",
+          "statementOnly": true,
+          "accept": [
+            "Unless it rains we will go"
+          ]
+        },
+        {
+          "id": "d202-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (หลัง if ใช้ปัจจุบัน; am, is หรือ are + -ing)"
+          },
+          "text": "If it ___, we will stay inside. I ___ meeting Ann on Friday.",
+          "answer": [
+            "rains",
+            "am"
+          ]
+        },
+        {
+          "id": "d202-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าฝนตก เราจะอยู่ข้างใน",
+          "accept": [
+            "If it rains, we will stay inside",
+            "If it rains, we are going to stay inside",
+            "We will stay inside if it rains",
+            "We are going to stay inside if it rains"
+          ]
+        },
+        {
+          "id": "d202-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เราจะไปปิกนิก เว้นแต่ฝนตก",
+          "accept": [
+            "We will have a picnic unless it rains",
+            "We will go on a picnic unless it rains",
+            "We will go for a picnic unless it rains",
+            "We are going to have a picnic unless it rains",
+            "We are going to go on a picnic unless it rains",
+            "We are going to go for a picnic unless it rains",
+            "Unless it rains, we will have a picnic",
+            "Unless it rains, we will go on a picnic",
+            "Unless it rains, we will go for a picnic",
+            "Unless it rains, we are going to have a picnic",
+            "Unless it rains, we are going to go on a picnic",
+            "Unless it rains, we are going to go for a picnic",
+            "We will have a picnic if it does not rain",
+            "We will go on a picnic if it does not rain",
+            "We will go for a picnic if it does not rain",
+            "We are going to have a picnic if it does not rain",
+            "We are going to go on a picnic if it does not rain",
+            "We are going to go for a picnic if it does not rain",
+            "If it does not rain, we will have a picnic",
+            "If it does not rain, we will go on a picnic",
+            "If it does not rain, we will go for a picnic",
+            "If it does not rain, we are going to have a picnic",
+            "If it does not rain, we are going to go on a picnic",
+            "If it does not rain, we are going to go for a picnic"
+          ]
+        },
+        {
+          "id": "d202-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แนนจะมาร่วมกับเราวันเสาร์ (นัดไว้แล้ว)",
+          "accept": [
+            "Nan is joining us on Saturday",
+            "Nan's joining us on Saturday",
+            "On Saturday Nan is joining us",
+            "On Saturday Nan's joining us",
+            "Nan is going to join us on Saturday",
+            "Nan's going to join us on Saturday",
+            "Nan will join us on Saturday",
+            "On Saturday Nan is going to join us",
+            "On Saturday Nan's going to join us",
+            "On Saturday Nan will join us"
+          ]
+        },
+        {
+          "id": "d202-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค เกี่ยวกับแผนสุดสัปดาห์ของคุณ ใช้ if ... will, unless และ am / is / are + -ing ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about your weekend. Use if ... will, unless, and am / is / are + -ing.",
+          "minWords": 20
+        },
+        {
+          "id": "d202-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-possible"
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 // word-level grammar gates cannot see. Each detector is narrow on purpose (a missed hit is cheaper than a noisy rule); "day 271" is the
 // placeholder for phase 4 (not in the phase-3 outline). Structures that cannot be found cheaply (verb + to / bare infinitive patterns,
 // "so / such", future "will" for decisions, noun clauses after "know / think") are NOT here: leave them to the reviewer.
+// Conditionals (if / unless) and the present continuous for the future were detectors here until weeks 28-29; they are now ERROR gates of grammar-not-yet.
 import type { Problem } from "../loader";
 import type { Exercise } from "../schema";
 import { isParticipleLike } from "@/lib/answers/equivalents";
@@ -20,7 +21,6 @@ const PRON = "(?:i|you|he|she|it|we|they)";
 const SUBJECT_BEFORE_MODAL = new RegExp(`\\b(?:${PRON}|[a-z]+)\\s+(?:could|couldn't|could not)\\s+(?!you\\b|i\\b|we\\b|he\\b|she\\b|they\\b)`);
 const ADJ_PARTICIPLES = new Set(["married", "lost", "tired", "bored", "interested", "excited", "worried", "scared", "surprised", "crowded", "closed", "open", "born", "dressed", "broken", "finished", "used", "ready", "relaxed", "shocked", "pleased", "satisfied", "confused", "disappointed", "embarrassed", "frightened", "amazed"]);
 const PHRASAL = /\b(?:look(?:s|ed|ing)?\s+(?:for|after|up|forward)|turn(?:s|ed|ing)?\s+(?:on|off|up|down)|pick(?:s|ed|ing)?\s+up|give(?:s|n)?\s+up|gave\s+up|put(?:s|ting)?\s+(?:on|off|out|away)|take(?:s|n)?\s+(?:off|out|away)|took\s+(?:off|out|away)|find(?:s|ing)?\s+out|found\s+out|set(?:s|ting)?\s+up|carry\s+on|switch(?:es|ed)?\s+(?:on|off)|fill(?:s|ed)?\s+in|throw(?:s|n)?\s+away|threw\s+away)\b/;
-const FUTURE_MARK = /\b(?:tomorrow|tonight|next\s+(?:week|month|year|weekend|summer|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|later|soon|this\s+(?:evening|weekend|afternoon)|on\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/;
 const BY_NOT_AGENT = /^(?:by\s+(?:\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight|then|bus|train|car|boat|taxi|plane|bike|air|sea|hand|myself|yourself|himself|herself|itself|ourselves|themselves|the\s+(?:end|time|way|side|sea|river|lake|window|door)))/;
 
 export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
@@ -32,7 +32,6 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
       [...s.matchAll(/\b(?:has|have|had)\s+(?:not\s+|never\s+|just\s+|already\s+)*been\s+(?:(?:not|never|just|already|also)\s+)*([a-z]+)\b/g)].some((m) => (h.participles.has(m[1]) || isParticipleLike(m[1])) && !h.adjectives.has(m[1]) && !ADJ_PARTICIPLES.has(m[1]) && m[1] !== "been") ||
       [...s.matchAll(/\b(?:is|are|was|were)\s+(?:not\s+)?(made|built|written|sold|grown|invented|discovered)\b/g)].length > 0,
   },
-  { id: "conditional-if", day: 190, what: "if / unless clauses (conditionals)", test: (s) => /(?<!\bas\s)(?<!\bwhat\s)\b(?:if|unless)\b/.test(s) && !/\b(?:asked|ask|asks|know|knows|knew)\s+(?:\w+\s+)?if\b/.test(s) },
   {
     id: "relative-clause", day: 239, what: "a relative clause (noun + who / which / that / where / whose + verb)",
     test: (s, h) => !s.trim().endsWith("?") && [...s.matchAll(/\b([a-z]+)\s+(?:,\s*)?(who|which|that|where|whose)\s+([a-z]+)/g)].some((m) => h.nouns.has(m[1]) && !(m[2] === "that" && /^(?:is|are|was|were)$/.test(m[3]) && false)),
@@ -47,7 +46,6 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
   },
   { id: "might-may-shall", day: 260, what: "might / may / shall (possibility, offers)", test: (s) => /\bmight\b|\bshall\b/.test(s) || /\bmay\b/.test(s) },
   { id: "as-as", day: 220, what: "as ... as (as tall as)", test: (s) => /\bas\s+[a-z]+\s+as\b/.test(s) },
-  { id: "present-continuous-future", day: 198, what: "the present continuous for a future arrangement (I am meeting Ann on Friday)", test: (s) => /\b(?:am|is|are|'m|'re)\s+(?!going\b)(?:not\s+)?[a-z]{3,}ing\b/.test(s) && FUTURE_MARK.test(s) && !/\bgoing\s+to\b/.test(s) },
   { id: "past-perfect", day: PHASE_4_DAY, what: "the past perfect (had + past participle)", test: (s, h) => [...s.matchAll(/\bhad\s+(?:(?:never|already|just|not|also|ever)\s+)*([a-z]+)\b/g)].some((m) => m[1] !== "to" && (h.participles.has(m[1]) && !h.nouns.has(m[1])) && /^(?:been|gone|seen|eaten|done|taken|written|given|finished|visited|left|made|arrived|started|lost|forgotten|worked|played|lived)$/.test(m[1])) },
   { id: "contracted-perfect", day: 151, what: "'s / 've before a past participle (He's been, I've seen)", test: (s) => /\b(?:he|she|it|there|that|who|what|where|i|you|we|they)'(?:s|ve)\s+(?:never\s+|already\s+|just\s+|not\s+|also\s+)?(?:been|gone|seen|eaten|written|taken|given|driven|ridden|spoken|swum|sung|drawn|forgotten|flown|done)\b/.test(s) },
   { id: "have-got", day: PHASE_4_DAY, what: "have got / has got", test: (s) => /\b(?:have|has|haven't|hasn't)\s+(?:not\s+)?got\b|\b(?:i|you|we|they|he|she|it)'(?:ve|s)\s+(?:not\s+)?got\b/.test(s) },

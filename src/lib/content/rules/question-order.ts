@@ -62,6 +62,7 @@ export function checkQuestionOrder(ctx: RuleContext): Problem[] {
       if (SUBJECTS.has(t[k]) || DETERMINERS.has(t[k])) { // a pronoun, a name or a noun phrase ("Where the market is?", "Where your bag is?")
         // "When the phone rang I was cooking", "When Tom found a box he was walking": a when-clause followed by a main clause (a later subject right
         // after a verb, or right before a helper / a verb) is a statement, not a question
+        if (t[0] === "when" && /,/.test(sentence)) break; // "When the light is red, don't cross the road": a fronted when-clause with its comma is a statement
         if (t[0] === "when" && t.slice(k + 1).some((w, j, arr) => j > 0 && SUBJECTS.has(w) && (forms.has(arr[j - 1]) || AUX.has(arr[j + 1] ?? "") || forms.has(arr[j + 1] ?? "")))) break;
         // "When Leo was sleeping the alarm rang": the main clause may also start with a determiner right after a verb form, as long as a verb or a helper
         // follows it ("When you saw the man" has none) and the sentence is not written as a question ("When you saw the man?")

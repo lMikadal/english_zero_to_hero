@@ -13,7 +13,7 @@
 // that also has a noun entry in the bank ("play") gets no generated form. ERROR, except entries marked severity "warning".
 import type { Problem } from "../loader";
 import type { RuleContext } from "./context";
-import { ALWAYS_ALLOWED } from "./allowlists";
+import { ALWAYS_ALLOWED, PROPER_NAMES } from "./allowlists";
 import { glossedWords, learnerEnglish, type LearnerField } from "./learner-text";
 import type { Exercise } from "../schema";
 import { surfaceForms, tokenize } from "./lexicon";
@@ -100,6 +100,45 @@ export const USED_TO_DAY = 177;
 export const GERUND_DAY = 183;
 export const FEW_LITTLE_DAY = 184;
 export const SO_BECAUSE_DAY = 185;
+/**
+ * Week 28 (phase 3): the zero conditional (if + present, present) 190, time clauses about the future (when / before / after + present) 191.
+ * Week 29: the first conditional (if / unless + present, will) 197, the present continuous for a fixed future arrangement 198.
+ * Older and therefore NOT gated: "when + present" for a general truth (day 114 "when the light is red", day 183 "when it is hot"),
+ * "when + past" (days 169-189), before / after + a noun (day 46), and "asked if / know if" (indirect questions, left to structure-not-yet).
+ */
+export const ZERO_CONDITIONAL_DAY = 190;
+export const TIME_CLAUSES_DAY = 191;
+export const FIRST_CONDITIONAL_DAY = 197;
+export const PC_FUTURE_DAY = 198;
+/** A future time expression: with it, "am / is / are + verb-ing" is the present continuous for the future. Shared with rule "future-arrangement". */
+export const FUTURE_MARK = /\b(?:tomorrow|tonight|next\s+[a-z]+|later|soon|this\s+(?:evening|weekend|afternoon)|on\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/;
+/** -ing words that are not a verb in progress after "be": "The party is this evening", "It is interesting". */
+const NOT_A_VERB_ING = new Set(["morning", "evening", "thing", "something", "anything", "nothing", "everything", "interesting", "boring", "exciting", "amazing", "surprising", "tiring", "building", "wedding", "ceiling", "spring", "during", "king", "ring", "string", "wing", "willing", "missing", "lightning", "ceiling"]);
+const BE_ING = new RegExp(`\\b(?:am|is|are|'m|'re|'s|isn't|aren't)\\s+(?:(?:i|you|he|she|it|we|they|${PROPER_NAMES.map((n) => n.toLowerCase()).join("|")})\\s+)?(?:not\\s+)?([a-z]{3,}ing)\\b`, "g");
+/** The verb-ing words of a present continuous in `s` (lower case): after am / is / are (+ a subject in a question) (+ not); never "going" (going to / going home is older). With `ingForms`, only those words count. */
+export function presentContinuousVerbs(s: string, ingForms?: ReadonlySet<string>): string[] {
+  return [...s.matchAll(BE_ING)].map((m) => m[1]).filter((w) => w !== "going" && !NOT_A_VERB_ING.has(w) && (!ingForms || ingForms.has(w) || w === "raining" || w === "snowing"));
+}
+/** The present continuous with a future time expression and no "going to": "I am meeting Ann on Friday". */
+export const isPresentContinuousFuture = (s: string, ingForms?: ReadonlySet<string>): boolean => presentContinuousVerbs(s, ingForms).length > 0 && FUTURE_MARK.test(s) && !/\bgoing\s+to\b/.test(s);
+const CLAUSE_NAMES = PROPER_NAMES.map((n) => n.toLowerCase()).join("|");
+/** The subject that opens a clause after a conjunction: a subject pronoun, a cast name, or a determiner + one noun. */
+export const CLAUSE_SUBJECT = `(?:(?:i|you|he|she|it|we|they|${CLAUSE_NAMES})|(?:the|my|your|his|her|our|their|a|an)\\s+[a-z]+)`;
+const INDIRECT_IF = /\b(?:say|says|said|asked|ask|asks|know|knows|knew|wonder|wonders|sure|see|check|tell|tells|told)\s+(?:(?:me|him|her|us|them|you|[a-z]+)\s+)?if\b/;
+/** "if" that opens a condition (not "as if", "what if", "asked if", "know if"). */
+export const hasConditionIf = (s: string): boolean => /(?<!\bas\s)(?<!\bwhat\s)\bif\b/.test(s) && !INDIRECT_IF.test(s);
+// "will" / "going to" as the future of a verb, not as a word a lesson objective talks about ("Use will and going to when you talk about school", day 108)
+const FUTURE_AUX = /\b(?:will|won't)\s+(?!and\b|or\b|when\b)[a-z]|'ll\s|\bgoing\s+to\s+(?!and\b|or\b|when\b)[a-z]/;
+/** before / after + a subject + a finite verb ("before I eat", "after the bus arrives"); "after lunch", "look after it" and "after the bus stop" are not clauses. */
+export function hasBeforeAfterClause(s: string, finite: ReadonlySet<string>): boolean {
+  for (const m of s.matchAll(new RegExp(`\\b(?:before|after)\\s+(${CLAUSE_SUBJECT})\\s+([a-z']+)`, "g"))) {
+    const nounSubject = /\s/.test(m[1]); // "the bus": the next word is a verb only when it is marked (arrives, arrived, is)
+    if (finite.has(m[2]) && (!nounSubject || /(?:s|ed)$/.test(m[2]) || /^(?:is|are|was|were|has|had|does|did|can|will)$/.test(m[2]))) return true;
+  }
+  return false;
+}
+/** when + a subject + a present verb in a sentence about the future (will / 'll / going to): "I will call you when I arrive". */
+export const hasFutureWhenClause = (s: string): boolean => new RegExp(`\\bwhen\\s+${CLAUSE_SUBJECT}\\s+(?!will\\b|was\\b|were\\b|did\\b|had\\b)[a-z']+`).test(s) && FUTURE_AUX.test(s);
 /** Manner adverbs that lesson titles and objectives have used since week 8 as plain collocations ("Ask politely", "say it clearly"): never gated. */
 const LEXICAL_ADVERBS: ReadonlySet<string> = new Set(["politely", "clearly"]);
 /**
@@ -175,6 +214,10 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "used-to": { day: USED_TO_DAY, what: "used to + a base verb for a past habit that is over (I used to play football)" },
   "gerund-infinitive": { day: GERUND_DAY, what: "verb + -ing or + to by pattern (enjoy swimming, finish cooking; want to swim, decide to go)" },
   "few-little": { day: FEW_LITTLE_DAY, what: "a few + plural noun and a little + uncountable noun (a few friends, a little water)" },
+  "zero-conditional": { day: ZERO_CONDITIONAL_DAY, what: "the zero conditional: if / when + present, present for facts, habits and rules (If you heat ice, it melts)" },
+  "time-clauses": { day: TIME_CLAUSES_DAY, what: "time clauses: when / before / after + the present for the future (I will call you when I arrive; before I eat)" },
+  "first-conditional": { day: FIRST_CONDITIONAL_DAY, what: "the first conditional: if / unless + present, will (If it rains, I will stay home. We will go unless it rains)" },
+  "present-continuous-future": { day: PC_FUTURE_DAY, what: "the present continuous for a fixed future arrangement (I am meeting Ann on Friday)" },
   "so-because": { day: SO_BECAUSE_DAY, what: "so for a result and because + clause / because of + noun (I was tired, so I slept)" },
   "too-enough": { day: TOO_ENOUGH_DAY, what: "too + adjective (too big) and adjective + enough (big enough)" },
   "adverbs-manner": { day: ADVERB_MANNER_DAY, what: "adverbs of manner (carefully, quickly, easily) and their comparison (more quickly)" },
@@ -370,6 +413,13 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   out.set("verb + -ing", { structure: "gerund-infinitive", day: GERUND_DAY, verbs: ingForms, adjectives: ingVerbs, what: '"enjoy / finish / stop / mind ..." + a verb-ing (enjoy swimming)', fix: `Use a noun ("I enjoy football") or "like" + -ing (taught), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("a little + noun", { structure: "few-little", day: FEW_LITTLE_DAY, verbs: uncountable, adjectives: allAdjectives, what: '"a little" before an uncountable noun (a little water); "a little shy" is older (day 89)', fix: `Use "some" ("some water") or "very" / no word ("I am tired"), or explain it in the \`glossary\` of a read_passage.` });
   out.set("because of", { structure: "so-because", day: SO_BECAUSE_DAY, what: '"because of" + a noun', fix: `Use "because" + a clause ("because it rained"), or explain "because of" in the \`glossary\` of a read_passage.` });
+  // weeks 28-29: conditionals, time clauses and the present continuous for the future (sentence-level keys, see usedForms)
+  const finite = new Set<string>(["am", "is", "are", "was", "were", "have", "has", "had", "do", "does", "did", "can", "will", "must", "should"]);
+  for (const { item } of ctx.bank.values()) if (item.pos === "verb") for (const f of surfaceForms(item)) if (!/ing$/.test(f)) finite.add(f);
+  out.set("if + clause", { structure: "zero-conditional", day: ZERO_CONDITIONAL_DAY, what: 'a condition with "if" (If you heat ice, it melts)', fix: `Rewrite the sentence with "when" + the present ("When it is hot, we swim") or as two sentences, or explain "if" in the \`glossary\` of a read_passage.` });
+  out.set("when / before / after + clause (time clause)", { structure: "time-clauses", day: TIME_CLAUSES_DAY, verbs: finite, what: 'a time clause: when + the present in a sentence about the future, or before / after + a clause (I will call you when I arrive; before I eat)', fix: `Use before / after + a noun ("after lunch", "before school") or two sentences ("I will arrive. Then I will call you"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("if / unless + will", { structure: "first-conditional", day: FIRST_CONDITIONAL_DAY, what: 'the first conditional (if + present, will) and "unless"', fix: `Keep both halves in the present for a general fact ("If it rains, the road is wet"), or use two sentences, or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("present continuous (future)", { structure: "present-continuous-future", day: PC_FUTURE_DAY, verbs: ingForms, what: "the present continuous with a future time expression (I am meeting Ann on Friday)", fix: `Use "going to" or "will" ("I am going to meet Ann on Friday"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("next to", { structure: "prepositions-place", day: PREP_PLACE_DAY, what: '"next to" (beside)', fix: `Use "near" or "between" (taught), or explain "next to" in the \`glossary\` of a read_passage.` });
   // present perfect: every participle of the bank (listed, or the regular -ed form), plus been / gone
   const participles = new Set<string>(["been", "gone"]);
@@ -466,6 +516,19 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
       }
       if (wt && WANT_VERBS.has(w) && t[i + 1] === "to" && wt.verbs?.has(t[i + 2] ?? "") && !allowedStructures.has(wt.structure) && !found.includes("want to + verb")) found.push("want to + verb");
     });
+  }
+  // weeks 28-29: if + clause (190), time clauses (191), if / unless + will (197), the present continuous for the future (198)
+  for (const raw of text.split(/(?<=[.!?])\s+|\n+/)) {
+    const s = raw.replace(/[’]/g, "'").toLowerCase();
+    const add = (key: string, hit: boolean) => {
+      const g = gate.get(key);
+      if (g && hit && !allowedStructures.has(g.structure) && !found.includes(key)) found.push(key);
+    };
+    const condition = hasConditionIf(s);
+    add("if + clause", condition);
+    add("when / before / after + clause (time clause)", hasFutureWhenClause(s) || hasBeforeAfterClause(s, gate.get("when / before / after + clause (time clause)")?.verbs ?? new Set()));
+    add("if / unless + will", /\bunless\b/.test(s) || (condition && (/\b(?:will|won't)\b|'ll\b/.test(s))));
+    add("present continuous (future)", isPresentContinuousFuture(s, gate.get("present continuous (future)")?.verbs));
   }
   // more / most + a bank adjective, and "better than": sentence-level keys
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {

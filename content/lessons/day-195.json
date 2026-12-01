@@ -1,0 +1,444 @@
+{
+  "day": 195,
+  "phase": 3,
+  "week": 28,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: if + present, and when / before / after",
+    "th": "ทบทวน: if + ปัจจุบัน และ when / before / after"
+  },
+  "objectives": [
+    {
+      "en": "Say facts and habits with if / when + present, present: If you heat ice, it melts",
+      "th": "พูดข้อเท็จจริงและนิสัยด้วย if / when + ปัจจุบัน, ปัจจุบัน: If you heat ice, it melts"
+    },
+    {
+      "en": "Talk about the future with when / before / after + the present: I will call you when I arrive",
+      "th": "พูดถึงอนาคตด้วย when / before / after + ปัจจุบัน: I will call you when I arrive"
+    },
+    {
+      "en": "Use the science and routine words of days 190 to 192",
+      "th": "ใช้คำเรื่องวิทยาศาสตร์และกิจวัตรของวันที่ 190 ถึง 192 ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d195-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้น water, boils และ heat"
+          },
+          "text": "Water boils if you heat it.",
+          "ipa": "/ˈwɔːtər bɔɪlz ɪf ju hiːt ɪt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d195-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: if + ปัจจุบัน และ when / before / after + ปัจจุบัน",
+          "bodyTh": "ข้อเท็จจริง นิสัย กฎ: if / when + ปัจจุบัน, ปัจจุบัน If you heat ice, it melts. พูดถึงอนาคต: หลัง when, before, after ใช้ปัจจุบัน อีกครึ่งใช้ will ได้ I will call you when I arrive. สลับลำดับสองครึ่งได้เสมอ\nผิดบ่อย: If you heat ice, it melt ✗ → If you heat ice, it melts ✓ และ I will call you when I will arrive ✗ → I will call you when I arrive ✓",
+          "examples": [
+            {
+              "en": "If you heat ice, it melts.",
+              "th": "ถ้าเราให้ความร้อนกับน้ำแข็ง มันก็ละลาย"
+            },
+            {
+              "en": "A plant dies if it has no water.",
+              "th": "พืชตายถ้ามันไม่มีน้ำ"
+            },
+            {
+              "en": "I will call you when I arrive.",
+              "th": "ฉันจะโทรหาคุณเมื่อฉันไปถึง"
+            },
+            {
+              "en": "Before I go to bed, I brush my teeth.",
+              "th": "ก่อนเข้านอน ฉันแปรงฟัน"
+            }
+          ],
+          "structures": [
+            "zero-conditional",
+            "time-clauses"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ข้อเท็จจริง",
+              "if + ปัจจุบัน, ปัจจุบัน",
+              "If you heat ice, it melts"
+            ],
+            [
+              "นิสัย",
+              "when + ปัจจุบัน, ปัจจุบัน",
+              "When I feel stressed, I stay calm"
+            ],
+            [
+              "อนาคต",
+              "will ... when + ปัจจุบัน",
+              "I will call you when I arrive"
+            ]
+          ]
+        },
+        {
+          "id": "d195-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าผสมสีแดงกับสีขาวแล้วได้สีอะไร"
+          },
+          "audioText": "Teacher: Is it true? If you heat ice, it melts. Yes, it is a fact. If you heat water, it boils. Water freezes if it is very cold. If you mix red and white, you make pink. If a plant has no water, it dies.",
+          "question": {
+            "en": "What colour do you make if you mix red and white?",
+            "th": "ถ้าผสมสีแดงกับสีขาวจะได้สีอะไร"
+          },
+          "choices": [
+            "Pink",
+            "Green",
+            "Orange"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d195-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเมล็ดต้องการอะไร"
+          },
+          "audioText": "Mali: A seed needs water, air and light. When it has them, it grows. The earth goes around the sun and the moon goes around the earth. Plants do not grow on the moon.",
+          "question": {
+            "en": "What does a seed need?",
+            "th": "เมล็ดต้องการอะไร"
+          },
+          "choices": [
+            "Water, air and light",
+            "Sugar and salt",
+            "The moon"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d195-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอทำอะไรก่อนไปโรงเรียน"
+          },
+          "audioText": "Leo: This is my daily routine. Before I go to school, I brush my teeth and check my bag. Rose locks the door when we leave. After I finish my homework, I relax. I feel happy when I prepare my bag early. Dan: I will call you when I arrive at the hospital, Leo.",
+          "question": {
+            "en": "What does Leo do before he goes to school?",
+            "th": "ลีโอทำอะไรก่อนไปโรงเรียน"
+          },
+          "choices": [
+            "He brushes his teeth and checks his bag.",
+            "He relaxes.",
+            "He calls Dan."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d195-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If you heat ice, it melts. I will call you when I arrive."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d195-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "If you heat ice, it melts.",
+            "Water boils if you heat it.",
+            "Water freezes if it is very cold.",
+            "If you mix blue and yellow, you make green.",
+            "It is a fact. It is true.",
+            "A seed grows when it has water and light.",
+            "The moon goes around the earth.",
+            "Before I go to bed, I brush my teeth.",
+            "I will call you when I arrive.",
+            "After I finish work, I will relax."
+          ]
+        },
+        {
+          "id": "d195-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณจะทำหลังเรียนบทนี้จบ พูดว่า After I finish this lesson, I will ..."
+          },
+          "prompt": "What will you do after you finish this lesson?",
+          "sampleAnswer": "After I finish this lesson, I will relax.",
+          "keywords": [
+            "after"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d195-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo has a daily routine. Before he goes to school, he gives his plant water. If a plant has no water, it dies, and Leo loves his plant. At school he learns facts: ice melts if you heat it, and water freezes if it is very cold. The moon goes around the earth: it is true. After he finishes his homework, he relaxes. Tonight Dan will come home late. When Dan arrives, Leo will show him his notebook.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Leo do before he goes to school?",
+                "th": "ลีโอทำอะไรก่อนไปโรงเรียน"
+              },
+              "choices": [
+                "He gives his plant water.",
+                "He does his homework.",
+                "He calls Dan."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What happens to ice if you heat it?",
+                "th": "เกิดอะไรขึ้นกับน้ำแข็งถ้าเราให้ความร้อนกับมัน"
+              },
+              "choices": [
+                "It melts.",
+                "It freezes.",
+                "It grows."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will Leo do when Dan arrives?",
+                "th": "ลีโอจะทำอะไรเมื่อแดนมาถึง"
+              },
+              "choices": [
+                "He will show him his notebook.",
+                "He will go to bed.",
+                "He will lock the door."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d195-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Water",
+            "boils",
+            "if",
+            "you",
+            "heat",
+            "it"
+          ],
+          "answer": "Water boils if you heat it",
+          "statementOnly": true,
+          "accept": [
+            "If you heat water it boils"
+          ]
+        },
+        {
+          "id": "d195-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาปัจจุบัน (ทำให้ร้อน; ไปถึง)"
+          },
+          "text": "If you ___ ice, it melts. I will call you when I ___.",
+          "answer": [
+            "heat",
+            "arrive"
+          ]
+        },
+        {
+          "id": "d195-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "น้ำเดือดถ้าเราให้ความร้อนกับมัน",
+          "accept": [
+            "Water boils if you heat it",
+            "Water boils if we heat it",
+            "If you heat water, it boils",
+            "If we heat water, it boils",
+            "Water boils when you heat it",
+            "Water boils when we heat it",
+            "When you heat water, it boils",
+            "When we heat water, it boils",
+            "If you heat water, it will boil",
+            "If we heat water, it will boil",
+            "Water will boil if you heat it",
+            "Water will boil if we heat it"
+          ]
+        },
+        {
+          "id": "d195-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หลังทำการบ้านเสร็จ ลีโอจะพักผ่อน",
+          "accept": [
+            "After Leo finishes his homework, he will relax",
+            "After Leo finishes his homework, he will rest",
+            "After Leo finishes his homework, he is going to relax",
+            "After Leo finishes his homework, he is going to rest",
+            "After Leo finishes the homework, he will relax",
+            "After Leo finishes the homework, he will rest",
+            "After Leo finishes the homework, he is going to relax",
+            "After Leo finishes the homework, he is going to rest",
+            "Leo will relax after he finishes his homework",
+            "Leo will relax after he finishes the homework",
+            "Leo will rest after he finishes his homework",
+            "Leo will rest after he finishes the homework",
+            "Leo is going to relax after he finishes his homework",
+            "Leo is going to relax after he finishes the homework",
+            "Leo is going to rest after he finishes his homework",
+            "Leo is going to rest after he finishes the homework",
+            "Leo's going to relax after he finishes his homework",
+            "Leo's going to relax after he finishes the homework",
+            "Leo's going to rest after he finishes his homework",
+            "Leo's going to rest after he finishes the homework",
+            "After he finishes his homework, Leo will relax",
+            "After he finishes his homework, Leo will rest",
+            "After he finishes his homework, Leo is going to relax",
+            "After he finishes his homework, Leo is going to rest",
+            "After he finishes his homework, Leo's going to relax",
+            "After he finishes his homework, Leo's going to rest",
+            "After he finishes the homework, Leo will relax",
+            "After he finishes the homework, Leo will rest",
+            "After he finishes the homework, Leo is going to relax",
+            "After he finishes the homework, Leo is going to rest",
+            "After he finishes the homework, Leo's going to relax",
+            "After he finishes the homework, Leo's going to rest",
+            "After his homework Leo will relax",
+            "After his homework Leo will rest",
+            "After his homework Leo is going to relax",
+            "After his homework Leo is going to rest",
+            "After his homework Leo's going to relax",
+            "After his homework Leo's going to rest",
+            "After the homework Leo will relax",
+            "After the homework Leo will rest",
+            "After the homework Leo is going to relax",
+            "After the homework Leo is going to rest",
+            "After the homework Leo's going to relax",
+            "After the homework Leo's going to rest",
+            "Leo will relax after his homework",
+            "Leo will relax after the homework",
+            "Leo will rest after his homework",
+            "Leo will rest after the homework",
+            "Leo is going to relax after his homework",
+            "Leo is going to relax after the homework",
+            "Leo is going to rest after his homework",
+            "Leo is going to rest after the homework",
+            "Leo's going to relax after his homework",
+            "Leo's going to relax after the homework",
+            "Leo's going to rest after his homework",
+            "Leo's going to rest after the homework",
+            "After Leo does his homework, he will relax",
+            "After Leo does his homework, he will rest",
+            "After Leo does the homework, he will relax",
+            "After Leo does the homework, he will rest",
+            "Leo will relax after he does his homework",
+            "Leo will relax after he does the homework",
+            "Leo will rest after he does his homework",
+            "Leo will rest after he does the homework"
+          ]
+        },
+        {
+          "id": "d195-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันจะล็อกประตูก่อนออกไป",
+          "accept": [
+            "I will lock the door before I leave",
+            "I will lock the door before I go",
+            "I will lock the door before I go out",
+            "I am going to lock the door before I leave",
+            "I am going to lock the door before I go",
+            "I am going to lock the door before I go out",
+            "Before I leave, I will lock the door",
+            "Before I leave, I am going to lock the door",
+            "Before I go, I will lock the door",
+            "Before I go, I am going to lock the door",
+            "Before I go out, I will lock the door",
+            "Before I go out, I am going to lock the door",
+            "I will lock the door before leaving",
+            "Before leaving, I will lock the door"
+          ]
+        },
+        {
+          "id": "d195-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค เกี่ยวกับกิจวัตรของคุณและข้อเท็จจริงที่คุณรู้ ใช้ if, when, before และ after ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about your routine and a fact you know. Use if, when, before and after.",
+          "minWords": 20
+        },
+        {
+          "id": "d195-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-prepare"
+        }
+      ]
+    }
+  ]
+}
