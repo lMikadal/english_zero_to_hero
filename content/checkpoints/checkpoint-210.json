@@ -1,0 +1,308 @@
+{
+  "afterDay": 210,
+  "cefr": "A2",
+  "title": {
+    "en": "Checkpoint 7: days 181–210",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 7: วันที่ 181–210"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        188,
+        195,
+        202,
+        209
+      ],
+      "exercises": [
+        {
+          "id": "c210-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "will",
+              "b": "wheel",
+              "answer": "b"
+            },
+            {
+              "a": "least",
+              "b": "list",
+              "answer": "b"
+            },
+            {
+              "a": "fill",
+              "b": "feel",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "ih",
+            "ee"
+          ]
+        },
+        {
+          "id": "c210-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำว่าเป็นเสียงขึ้นจมูกแบบ -ing หรือเสียง n"
+          },
+          "pairs": [
+            {
+              "a": "win",
+              "b": "wing",
+              "answer": "b"
+            },
+            {
+              "a": "thing",
+              "b": "thin",
+              "answer": "a"
+            },
+            {
+              "a": "kin",
+              "b": "king",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "-ing",
+            "ng",
+            "n"
+          ]
+        },
+        {
+          "id": "c210-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน เสียงสั้นแบบ would หรือเสียงยาว"
+          },
+          "pairs": [
+            {
+              "a": "pull",
+              "b": "pool",
+              "answer": "a"
+            },
+            {
+              "a": "fool",
+              "b": "full",
+              "answer": "a"
+            },
+            {
+              "a": "look",
+              "b": "Luke",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "u",
+            "oo"
+          ]
+        },
+        {
+          "id": "c210-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีเสียง d ท้ายคำหรือไม่ (เสียงเดียวกับ 'd ใน I'd)"
+          },
+          "pairs": [
+            {
+              "a": "see",
+              "b": "seed",
+              "answer": "b"
+            },
+            {
+              "a": "paid",
+              "b": "pay",
+              "answer": "a"
+            },
+            {
+              "a": "why",
+              "b": "wide",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "d"
+          ]
+        },
+        {
+          "id": "c210-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (debt ตัว b ไม่ออกเสียง)"
+          },
+          "pairs": [
+            {
+              "a": "debt",
+              "b": "date",
+              "answer": "a"
+            },
+            {
+              "a": "wait",
+              "b": "wet",
+              "answer": "a"
+            },
+            {
+              "a": "pen",
+              "b": "pain",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "debt",
+            "eh"
+          ]
+        },
+        {
+          "id": "c210-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำว่าเป็น z (เหมือนท้ายคำ because) หรือ s"
+          },
+          "pairs": [
+            {
+              "a": "rise",
+              "b": "rice",
+              "answer": "a"
+            },
+            {
+              "a": "ice",
+              "b": "eyes",
+              "answer": "b"
+            },
+            {
+              "a": "price",
+              "b": "prize",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "because",
+            "z",
+            "s"
+          ]
+        },
+        {
+          "id": "c210-pron-07",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีเสียง y หน้าสระเหมือนใน few หรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "food",
+              "b": "feud",
+              "answer": "a"
+            },
+            {
+              "a": "hue",
+              "b": "who",
+              "answer": "a"
+            },
+            {
+              "a": "coot",
+              "b": "cute",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "few",
+            "y"
+          ]
+        },
+        {
+          "id": "c210-pron-08",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "so",
+              "b": "saw",
+              "answer": "a"
+            },
+            {
+              "a": "law",
+              "b": "low",
+              "answer": "a"
+            },
+            {
+              "a": "cold",
+              "b": "called",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "ou",
+            "or"
+          ]
+        },
+        {
+          "id": "c210-pron-09",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "worth",
+              "b": "worse",
+              "answer": "a"
+            },
+            {
+              "a": "mouse",
+              "b": "mouth",
+              "answer": "b"
+            },
+            {
+              "a": "path",
+              "b": "pass",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "th",
+            "s"
+          ]
+        },
+        {
+          "id": "c210-pron-10",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "look",
+              "b": "luck",
+              "answer": "b"
+            },
+            {
+              "a": "tuck",
+              "b": "took",
+              "answer": "b"
+            },
+            {
+              "a": "put",
+              "b": "putt",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "u",
+            "ah"
+          ]
+        }
+      ]
+    }
+  ]
+}
