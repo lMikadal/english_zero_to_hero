@@ -36,10 +36,10 @@
           "id": "d196-pron-01",
           "type": "repeat_after_me",
           "instruction": {
-            "th": "ฟังแล้วพูดตาม เน้น feel, stress และ calm"
+            "th": "ฟังแล้วพูดตาม เน้น feel, stressed และ calm"
           },
-          "text": "When I feel stress, I stay calm.",
-          "ipa": "/wen aɪ fiːl stres aɪ steɪ kɑːm/"
+          "text": "When I feel stressed, I stay calm.",
+          "ipa": "/wen aɪ fiːl strest aɪ steɪ kɑːm/"
         }
       ]
     },
@@ -56,7 +56,7 @@
           "instruction": {
             "th": "ฟังแดนแล้วตอบว่าถ้าแดนนอนหลับดีเขาจะมีอะไร"
           },
-          "audioText": "Dan: I am a doctor, so health is important in my life. I have regular meals and I keep a healthy weight. If I sleep well, I have a lot of energy. I do not drink coffee at night because I stay awake. When I feel stress, I stay calm.",
+          "audioText": "Dan: I am a doctor, so health is important in my life. I have regular meals and I keep a healthy weight. If I sleep well, I have a lot of energy. I do not drink coffee at night because I stay awake. When I feel stressed, I stay calm.",
           "question": {
             "en": "What does Dan have if he sleeps well?",
             "th": "ถ้าแดนนอนหลับดีเขาจะมีอะไร"
@@ -115,7 +115,7 @@
             "I keep a healthy weight.",
             "I have regular meals.",
             "Coffee keeps me awake.",
-            "When I feel stress, I stay calm.",
+            "When I feel stressed, I stay calm.",
             "Tell the truth.",
             "Do not tell a lie.",
             "Respect your family.",
@@ -222,15 +222,15 @@
             "When",
             "I",
             "feel",
-            "stress",
+            "stressed",
             "I",
             "stay",
             "calm"
           ],
-          "answer": "When I feel stress I stay calm",
+          "answer": "When I feel stressed I stay calm",
           "statementOnly": true,
           "accept": [
-            "I stay calm when I feel stress"
+            "I stay calm when I feel stressed"
           ]
         },
         {
@@ -262,7 +262,11 @@
             "When I sleep well, I have a lot of energy",
             "When I sleep well, I have lots of energy",
             "I have a lot of energy when I sleep well",
-            "I have lots of energy when I sleep well"
+            "I have lots of energy when I sleep well",
+            "If I sleep well, I will have a lot of energy",
+            "If I sleep well, I will have lots of energy",
+            "I will have a lot of energy if I sleep well",
+            "I will have lots of energy if I sleep well"
           ]
         },
         {
@@ -295,7 +299,15 @@
             "If you tell the truth, people will trust you",
             "If you tell the truth, other people will trust you",
             "People will trust you if you tell the truth",
-            "Other people will trust you if you tell the truth"
+            "Other people will trust you if you tell the truth",
+            "When you tell the truth, people trust you",
+            "When you tell the truth, other people trust you",
+            "When you speak the truth, people trust you",
+            "When you speak the truth, other people trust you",
+            "People trust you when you tell the truth",
+            "People trust you when you speak the truth",
+            "Other people trust you when you tell the truth",
+            "Other people trust you when you speak the truth"
           ]
         },
         {

@@ -45,7 +45,7 @@
           "id": "d193-pron-01",
           "type": "phoneme_intro",
           "instruction": {
-            "th": "ฟังและสังเกตรูปปาก"
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
           },
           "phoneme": "stress",
           "ipa": "/ˈ/",
@@ -81,7 +81,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าถ้านอนหลับดีจะมีอะไร"
           },
-          "audioText": "Dan: Good habits are important for your health. If you sleep well, you have a lot of energy. If you eat well and walk every day, you keep a healthy weight. When you feel stress, stay calm and go for a walk.",
+          "audioText": "Dan: Good habits are important for your health. If you sleep well, you have a lot of energy. If you eat well and walk every day, you keep a healthy weight. When you feel stressed, stay calm and go for a walk.",
           "question": {
             "en": "What do you have if you sleep well?",
             "th": "ถ้านอนหลับดีจะมีอะไร"
@@ -132,7 +132,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าทำไมแนนดื่มกาแฟเฉพาะตอนเช้า"
           },
-          "audioText": "Nan: My life is busy, so I have a regular routine. I go to the gym twice a week. If I drink coffee at night, I stay awake, so I only drink coffee in the morning. When I feel stress, I knit and I feel calm.",
+          "audioText": "Nan: My life is busy, so I have a regular routine. I go to the gym twice a week. If I drink coffee at night, I stay awake, so I only drink coffee in the morning. When I feel stressed, I knit and I feel calm.",
           "question": {
             "en": "Why does Nan only drink coffee in the morning?",
             "th": "ทำไมแนนดื่มกาแฟเฉพาะตอนเช้า"
@@ -189,7 +189,7 @@
             "Good habits are important for your health.",
             "If you sleep well, you have a lot of energy.",
             "If I drink coffee at night, I stay awake.",
-            "When I feel stress, I go for a walk.",
+            "When I feel stressed, I go for a walk.",
             "Stay calm.",
             "Nan has a regular routine.",
             "Dan keeps a healthy weight.",
@@ -201,10 +201,10 @@
           "id": "d193-speak-02",
           "type": "speak_answer",
           "instruction": {
-            "th": "บอกว่าคุณทำอะไรเมื่อรู้สึกเครียด พูดว่า When I feel stress, I ..."
+            "th": "บอกว่าคุณทำอะไรเมื่อรู้สึกเครียด พูดว่า When I feel stressed, I ..."
           },
-          "prompt": "What do you do when you feel stress?",
-          "sampleAnswer": "When I feel stress, I go for a walk.",
+          "prompt": "What do you do when you feel stressed?",
+          "sampleAnswer": "When I feel stressed, I go for a walk.",
           "keywords": [
             "when"
           ]
@@ -224,7 +224,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Dan is a doctor, and he has good habits. He swims every Sunday and he eats regular meals, so he keeps a healthy weight. He drinks coffee in the morning. He does not drink coffee at night: if he drinks coffee at night, he stays awake. His life is busy and he sometimes feels stress. When he feels stress, he stays calm and goes for a walk. Dan says: \"Good health gives you energy for a happy life.\"",
+          "text": "Dan is a doctor, and he has good habits. He swims every Sunday and he eats regular meals, so he keeps a healthy weight. He drinks coffee in the morning. He does not drink coffee at night: if he drinks coffee at night, he stays awake. His life is busy and he sometimes feels stressed. When he feels stressed, he stays calm and goes for a walk. Dan says: \"Good health gives you energy for a happy life.\"",
           "questions": [
             {
               "question": {
@@ -240,7 +240,7 @@
             },
             {
               "question": {
-                "en": "What does Dan do when he feels stress?",
+                "en": "What does Dan do when he feels stressed?",
                 "th": "แดนทำอะไรเมื่อรู้สึกเครียด"
               },
               "choices": [
@@ -316,7 +316,13 @@
             "At night I do not sleep if I drink coffee",
             "At night I do not sleep when I drink coffee",
             "At night I am awake if I drink coffee",
-            "At night I am awake when I drink coffee"
+            "At night I am awake when I drink coffee",
+            "If I drink coffee at night, I will stay awake",
+            "If I drink coffee at night, I will not sleep",
+            "I will stay awake if I drink coffee at night",
+            "I will not sleep if I drink coffee at night",
+            "At night I will stay awake if I drink coffee",
+            "At night I will not sleep if I drink coffee"
           ]
         },
         {
@@ -340,13 +346,21 @@
           },
           "th": "เมื่อฉันรู้สึกเครียด ฉันออกไปเดินเล่น",
           "accept": [
+            "When I feel stressed, I go for a walk",
+            "When I feel stressed, I take a walk",
+            "When I feel stressed, I go for a walk outside",
             "When I feel stress, I go for a walk",
             "When I feel stress, I take a walk",
             "When I feel stress, I go for a walk outside",
+            "I go for a walk when I feel stressed",
             "I go for a walk when I feel stress",
+            "I take a walk when I feel stressed",
             "I take a walk when I feel stress",
+            "I go for a walk outside when I feel stressed",
             "I go for a walk outside when I feel stress",
+            "If I feel stressed, I go for a walk",
             "If I feel stress, I go for a walk",
+            "I go for a walk if I feel stressed",
             "I go for a walk if I feel stress"
           ]
         },
@@ -364,8 +378,8 @@
               "th": "เมื่อฉันกินอาหารเช้า ฉันมีแรงทำงาน"
             },
             {
-              "en": "I have more energy if I walk every morning.",
-              "th": "ฉันมีแรงมากขึ้นถ้าฉันเดินทุกเช้า"
+              "en": "If I walk every morning, I have more energy.",
+              "th": "ถ้าฉันเดินทุกเช้า ฉันก็มีแรงมากขึ้น"
             }
           ]
         },

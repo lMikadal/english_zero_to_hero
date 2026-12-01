@@ -6,7 +6,7 @@
   "cefr": "A2",
   "title": {
     "en": "If you heat ice, it melts: facts",
-    "th": "ถ้าทำให้น้ำแข็งร้อน มันก็ละลาย: ข้อเท็จจริง"
+    "th": "ถ้าให้ความร้อนกับน้ำแข็ง มันก็ละลาย: ข้อเท็จจริง"
   },
   "objectives": [
     {
@@ -45,7 +45,7 @@
           "id": "d190-pron-01",
           "type": "phoneme_intro",
           "instruction": {
-            "th": "ฟังและสังเกตรูปปาก"
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
           },
           "phoneme": "stress",
           "ipa": "/ˈ/",
@@ -84,11 +84,11 @@
           "examples": [
             {
               "en": "If you heat ice, it melts.",
-              "th": "ถ้าเราทำให้น้ำแข็งร้อน มันก็ละลาย"
+              "th": "ถ้าเราให้ความร้อนกับน้ำแข็ง มันก็ละลาย"
             },
             {
               "en": "Ice melts if you heat it.",
-              "th": "น้ำแข็งละลายถ้าเราทำให้มันร้อน"
+              "th": "น้ำแข็งละลายถ้าเราให้ความร้อนกับมัน"
             },
             {
               "en": "If it rains, the road is wet.",
@@ -129,12 +129,12 @@
           "id": "d190-listen-02",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังแล้วตอบว่าเกิดอะไรขึ้นถ้าเราทำให้น้ำแข็งร้อน"
+            "th": "ฟังแล้วตอบว่าเกิดอะไรขึ้นถ้าเราให้ความร้อนกับน้ำแข็ง"
           },
           "audioText": "Teacher: Today we learn some facts. If you heat ice, it melts. If you heat water, it boils. Water freezes if it is very cold. Is it true, Leo? Leo: Yes, it is true. It is a fact.",
           "question": {
             "en": "What happens if you heat ice?",
-            "th": "เกิดอะไรขึ้นถ้าเราทำให้น้ำแข็งร้อน"
+            "th": "เกิดอะไรขึ้นถ้าเราให้ความร้อนกับน้ำแข็ง"
           },
           "choices": [
             "It melts.",
@@ -261,7 +261,7 @@
             {
               "question": {
                 "en": "What happens if you heat water?",
-                "th": "เกิดอะไรขึ้นถ้าเราทำให้น้ำร้อน"
+                "th": "เกิดอะไรขึ้นถ้าเราให้ความร้อนกับน้ำ"
               },
               "choices": [
                 "It boils.",
@@ -343,7 +343,7 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ถ้าเราทำให้น้ำแข็งร้อน มันก็ละลาย",
+          "th": "ถ้าเราให้ความร้อนกับน้ำแข็ง มันก็ละลาย",
           "accept": [
             "If you heat ice, it melts",
             "If you heat the ice, it melts",
@@ -353,6 +353,14 @@
             "Ice melts if we heat it",
             "The ice melts if you heat it",
             "The ice melts if we heat it",
+            "If you heat ice, it will melt",
+            "If you heat the ice, it will melt",
+            "If we heat ice, it will melt",
+            "If we heat the ice, it will melt",
+            "Ice will melt if you heat it",
+            "Ice will melt if we heat it",
+            "The ice will melt if you heat it",
+            "The ice will melt if we heat it",
             "When you heat ice, it melts",
             "When you heat the ice, it melts",
             "When we heat ice, it melts",
@@ -382,7 +390,11 @@
             "If it rains, the roads are wet",
             "If it rains, the streets are wet",
             "The roads are wet if it rains",
-            "The streets are wet if it rains"
+            "The streets are wet if it rains",
+            "If it rains, the road will be wet",
+            "If it rains, the street will be wet",
+            "The road will be wet if it rains",
+            "The street will be wet if it rains"
           ]
         },
         {
@@ -404,7 +416,10 @@
             "At night I can't sleep if I drink coffee",
             "At night I can't sleep when I drink coffee",
             "At night I do not sleep if I drink coffee",
-            "At night I do not sleep when I drink coffee"
+            "At night I do not sleep when I drink coffee",
+            "If I drink coffee at night, I will not sleep",
+            "I will not sleep if I drink coffee at night",
+            "At night I will not sleep if I drink coffee"
           ]
         },
         {

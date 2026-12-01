@@ -45,7 +45,7 @@
           "id": "d191-pron-01",
           "type": "phoneme_intro",
           "instruction": {
-            "th": "ฟังและสังเกตรูปปาก"
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
           },
           "phoneme": "stress",
           "ipa": "/ˈ/",

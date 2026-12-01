@@ -45,7 +45,7 @@
           "id": "d192-pron-01",
           "type": "phoneme_intro",
           "instruction": {
-            "th": "ฟังและสังเกตรูปปาก"
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
           },
           "phoneme": "stress",
           "ipa": "/ˈ/",
@@ -227,7 +227,7 @@
             {
               "question": {
                 "en": "What does a seed need to grow?",
-                "th": "เมล็ดต้องการอะไรจึงจะงอก"
+                "th": "เมล็ดต้องการอะไรจึงจะเติบโต"
               },
               "choices": [
                 "Water and light",
@@ -324,19 +324,45 @@
             "If a plant has no water, it dies",
             "If a plant does not have water, it dies",
             "If a plant does not have any water, it dies",
+            "If the plant has no water, it dies",
+            "If the plant does not have water, it dies",
+            "If the plant does not have any water, it dies",
+            "When a plant has no water, it dies",
+            "When a plant does not have water, it dies",
+            "When a plant does not have any water, it dies",
+            "When the plant has no water, it dies",
+            "When the plant does not have water, it dies",
+            "When the plant does not have any water, it dies",
             "A plant dies if it has no water",
             "A plant dies if it does not have water",
             "A plant dies if it does not have any water",
+            "A plant dies when it has no water",
+            "A plant dies when it does not have water",
+            "A plant dies when it does not have any water",
+            "The plant dies if it has no water",
+            "The plant dies if it does not have water",
+            "The plant dies if it does not have any water",
+            "The plant dies when it has no water",
+            "The plant dies when it does not have water",
+            "The plant dies when it does not have any water",
             "If plants have no water, they die",
             "If plants do not have water, they die",
             "If plants do not have any water, they die",
+            "When plants have no water, they die",
+            "When plants do not have water, they die",
+            "When plants do not have any water, they die",
             "Plants die if they have no water",
             "Plants die if they do not have water",
             "Plants die if they do not have any water",
+            "Plants die when they have no water",
+            "Plants die when they do not have water",
+            "Plants die when they do not have any water",
             "If a plant has no water, it will die",
             "If the plant has no water, it will die",
             "A plant will die if it has no water",
-            "The plant will die if it has no water"
+            "The plant will die if it has no water",
+            "If plants have no water, they will die",
+            "Plants will die if they have no water"
           ]
         },
         {

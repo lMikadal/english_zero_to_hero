@@ -45,7 +45,7 @@
           "id": "d194-pron-01",
           "type": "phoneme_intro",
           "instruction": {
-            "th": "ฟังและสังเกตรูปปาก"
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
           },
           "phoneme": "stress",
           "ipa": "/ˈ/",
@@ -307,7 +307,11 @@
             "If you respect people, they will respect you",
             "If you respect other people, they will respect you",
             "People will respect you if you respect them",
-            "Other people will respect you if you respect them"
+            "Other people will respect you if you respect them",
+            "When you respect people, they respect you",
+            "When you respect other people, they respect you",
+            "People respect you when you respect them",
+            "Other people respect you when you respect them"
           ]
         },
         {
@@ -333,17 +337,29 @@
           "th": "คนขับรถหยุดเมื่อสัญญาณไฟเป็นสีแดง",
           "accept": [
             "Drivers stop when the light is red",
+            "Drivers stop when the traffic light is red",
             "A driver stops when the light is red",
+            "A driver stops when the traffic light is red",
             "When the light is red, drivers stop",
             "When the light is red, a driver stops",
+            "When the traffic light is red, drivers stop",
+            "When the traffic light is red, a driver stops",
             "Drivers stop at a red light",
+            "Drivers stop at a red traffic light",
             "Drivers stop at the red light",
+            "Drivers stop at the red traffic light",
             "A driver stops at a red light",
+            "A driver stops at a red traffic light",
             "A driver stops at the red light",
+            "A driver stops at the red traffic light",
             "Drivers stop if the light is red",
+            "Drivers stop if the traffic light is red",
             "A driver stops if the light is red",
+            "A driver stops if the traffic light is red",
             "If the light is red, drivers stop",
-            "If the light is red, a driver stops"
+            "If the light is red, a driver stops",
+            "If the traffic light is red, drivers stop",
+            "If the traffic light is red, a driver stops"
           ]
         },
         {
@@ -360,8 +376,8 @@
               "th": "ถ้าเพื่อนซื่อสัตย์ ฉันก็ไว้ใจเขา"
             },
             {
-              "en": "I trust people if they keep a promise.",
-              "th": "ฉันไว้ใจคนที่รักษาสัญญา"
+              "en": "I trust people if they keep their promises.",
+              "th": "ฉันไว้ใจคนอื่นถ้าเขารักษาสัญญา"
             }
           ]
         },

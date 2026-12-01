@@ -57,11 +57,11 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "ทบทวน: if + ปัจจุบัน และ when / before / after + ปัจจุบัน",
-          "bodyTh": "ข้อเท็จจริง นิสัย กฎ: if / when + ปัจจุบัน, ปัจจุบัน If you heat ice, it melts. พูดถึงอนาคต: หลัง when, before, after ใช้ปัจจุบัน อีกครึ่งใช้ will ได้ I will call you when I arrive. สลับลำดับสองครึ่งได้เสมอ\nผิดบ่อย: If you heat ice, it will melts ✗ → If you heat ice, it melts ✓ และ I will call you when I will arrive ✗ → I will call you when I arrive ✓",
+          "bodyTh": "ข้อเท็จจริง นิสัย กฎ: if / when + ปัจจุบัน, ปัจจุบัน If you heat ice, it melts. พูดถึงอนาคต: หลัง when, before, after ใช้ปัจจุบัน อีกครึ่งใช้ will ได้ I will call you when I arrive. สลับลำดับสองครึ่งได้เสมอ\nผิดบ่อย: If you heat ice, it melt ✗ → If you heat ice, it melts ✓ และ I will call you when I will arrive ✗ → I will call you when I arrive ✓",
           "examples": [
             {
               "en": "If you heat ice, it melts.",
-              "th": "ถ้าเราทำให้น้ำแข็งร้อน มันก็ละลาย"
+              "th": "ถ้าเราให้ความร้อนกับน้ำแข็ง มันก็ละลาย"
             },
             {
               "en": "A plant dies if it has no water.",
@@ -94,7 +94,7 @@
             [
               "นิสัย",
               "when + ปัจจุบัน, ปัจจุบัน",
-              "When I feel stress, I stay calm"
+              "When I feel stressed, I stay calm"
             ],
             [
               "อนาคต",
@@ -237,7 +237,7 @@
             {
               "question": {
                 "en": "What happens to ice if you heat it?",
-                "th": "เกิดอะไรขึ้นกับน้ำแข็งถ้าเราทำให้มันร้อน"
+                "th": "เกิดอะไรขึ้นกับน้ำแข็งถ้าเราให้ความร้อนกับมัน"
               },
               "choices": [
                 "It melts.",
@@ -307,7 +307,7 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "น้ำเดือดถ้าเราทำให้มันร้อน",
+          "th": "น้ำเดือดถ้าเราให้ความร้อนกับมัน",
           "accept": [
             "Water boils if you heat it",
             "Water boils if we heat it",
@@ -316,7 +316,11 @@
             "Water boils when you heat it",
             "Water boils when we heat it",
             "When you heat water, it boils",
-            "When we heat water, it boils"
+            "When we heat water, it boils",
+            "If you heat water, it will boil",
+            "If we heat water, it will boil",
+            "Water will boil if you heat it",
+            "Water will boil if we heat it"
           ]
         },
         {
@@ -403,12 +407,16 @@
           "accept": [
             "I will lock the door before I leave",
             "I will lock the door before I go",
+            "I will lock the door before I go out",
             "I am going to lock the door before I leave",
             "I am going to lock the door before I go",
+            "I am going to lock the door before I go out",
             "Before I leave, I will lock the door",
             "Before I leave, I am going to lock the door",
             "Before I go, I will lock the door",
             "Before I go, I am going to lock the door",
+            "Before I go out, I will lock the door",
+            "Before I go out, I am going to lock the door",
             "I will lock the door before leaving",
             "Before leaving, I will lock the door"
           ]
