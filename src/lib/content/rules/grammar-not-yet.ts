@@ -121,6 +121,28 @@ export const IF_I_WERE_DAY = 205;
 export const BUT_DAY = 206;
 export const COULD_ABLE_DAY = 211;
 export const ED_ING_DAY = 212;
+/**
+ * Week 32 (phase 3): make / do collocations 218 (a card id only: make soup, make a mistake, do homework, do the laundry are older), both / either /
+ * neither / nor 219 (new words: taught-words is their word gate, the entries below make the card required), as ... as 220.
+ * Week 33: the present passive (is / are + past participle, by + agent) 225. The past and perfect passive stay in structure-not-yet (232).
+ */
+export const MAKE_DO_DAY = 218;
+export const BOTH_EITHER_DAY = 219;
+export const AS_AS_DAY = 220;
+export const PASSIVE_PRESENT_DAY = 225;
+/** as + one word + as ("as tall as", "as fast as you can"); "works as a doctor" has no second as. */
+export const hasAsAs = (s: string): boolean => /\bas\s+[a-z]+\s+as\b/.test(s);
+/** Participle-shaped words that are adjectives after be ("The shop is closed", "Dan is married", "Mali was born"): never a passive by themselves. */
+export const ADJECTIVE_PARTICIPLES: ReadonlySet<string> = new Set(["married", "lost", "tired", "bored", "interested", "excited", "worried", "scared", "surprised", "crowded", "closed", "open", "born", "dressed", "broken", "finished", "ready", "relaxed", "shocked", "pleased", "satisfied", "confused", "disappointed", "embarrassed", "frightened", "amazed", "annoyed", "damaged", "furnished", "fried", "injured", "skilled", "allowed", "called", "done", "gone", "locked", "hurt"]);
+/** am / is / are (+ not / adverb) + a past participle of a bank verb that is not an adjective; with by + agent any participle counts. */
+export function hasPresentPassive(s: string, participles: ReadonlySet<string>, adjectives: ReadonlySet<string>): boolean {
+  for (const m of s.matchAll(/\b(?:am|is|are|isn't|aren't|'s|'re)\s+(?:not\s+)?(?:(?:always|usually|often|sometimes|never|also|still)\s+)?([a-z]+)\b(\s+by\s+(?!bus\b|train\b|car\b|boat\b|taxi\b|plane\b|bike\b|hand\b|the\s+(?:sea|river|lake|window|door)\b)[a-z]+)?/g)) {
+    if (!participles.has(m[1])) continue;
+    if (m[2] !== undefined && m[1] !== "born") return true;
+    if (!adjectives.has(m[1]) && !ADJECTIVE_PARTICIPLES.has(m[1])) return true;
+  }
+  return false;
+}
 /** would / wouldn't / 'd + a verb that is not like / love ("I would buy", "What would you buy?", "I'd go"); "would like", "What would Nan like?" are older. */
 export const hasWouldBeyondLike = (s: string): boolean =>
   [...s.matchAll(/\bwould(?:n't|\s+not)?\s+([a-z]+)(?:\s+([a-z]+))?/g)].some((m) => !(m[1] === "like" || m[1] === "love" || m[2] === "like" || m[2] === "love")) ||
@@ -192,6 +214,10 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "do-does-question": { day: THIRD_PERSON_S_DAY, what: 'Present Simple questions with does ("What does she do?")' },
   "do-not": { day: THIRD_PERSON_S_DAY, what: 'negative do-support ("do not" / "don\'t")' },
   but: { day: BUT_DAY, what: 'the linking word "but" for a contrast (I like tea, but I do not like coffee)' },
+  "make-do": { day: MAKE_DO_DAY, what: "make and do with their nouns (make a mistake, make the bed, do homework, do the dishes)" },
+  "both-either-neither": { day: BOTH_EITHER_DAY, what: "both ... and, either ... or, neither ... nor (Both Leo and Ann like chess. Neither Dan nor Rose is tired)" },
+  "as-as": { day: AS_AS_DAY, what: "as + adjective / adverb + as and not as ... as (Leo is as tall as Ann. The train is not as fast as the plane)" },
+  "passive-present": { day: PASSIVE_PRESENT_DAY, what: "the present passive: is / are + past participle, by + the doer (Rice is grown in Thailand. The bags are made by hand)" },
   "second-conditional": { day: SECOND_CONDITIONAL_DAY, what: "the second conditional: if + past, would + verb for an unreal or unlikely present or future (If I had a million baht, I would buy a house)" },
   "if-i-were": { day: IF_I_WERE_DAY, what: 'were with I / he / she / it in an unreal condition, and the advice phrase "If I were you, I would ..."' },
   "could-able": { day: COULD_ABLE_DAY, what: "could / couldn't for a general past ability and was / were able to for managing on one occasion (I could swim when I was six. I was able to open the door)" },
@@ -315,6 +341,10 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
   ...Object.fromEntries(["just", "already", "yet"].map((w) => [w, {
     structure: "just-already-yet", day: JUST_ALREADY_YET_DAY, what: `the word "${w}" (present perfect)`,
     fix: `Rewrite the sentence without "${w}", or explain it in the \`glossary\` of a read_passage.`,
+  } satisfies GrammarGate])),
+  ...Object.fromEntries(["both", "either", "neither", "nor"].map((w) => [w, {
+    structure: "both-either-neither", day: BOTH_EITHER_DAY, what: `the word "${w}" (both ... and, either ... or, neither ... nor)`,
+    fix: `Use "and" / "or" / two sentences ("Leo likes chess. Ann likes chess, too"), or explain "${w}" in the \`glossary\` of a read_passage.`,
   } satisfies GrammarGate])),
   could: { structure: "can-request", day: CAN_REQUEST_DAY, what: 'the polite request "Could you ...?" / "Could I ...?"', fix: `Rewrite the sentence without "could" (use "please": "Help me, please"), or explain "could" in the \`glossary\` of a read_passage.` },
   "can (request)": { structure: "can-request", day: CAN_REQUEST_DAY, what: 'a request or permission with can ("Can I have ...?", "Can we ...?", "Can you ..., please?")', fix: `Rewrite the sentence as a statement ("I want the menu, please") or explain the request in the \`glossary\` of a read_passage.` },
@@ -447,6 +477,8 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   out.set("if / unless + will", { structure: "first-conditional", day: FIRST_CONDITIONAL_DAY, what: 'the first conditional (if + present, will) and "unless"', fix: `Keep both halves in the present for a general fact ("If it rains, the road is wet"), or use two sentences, or explain the form in the \`glossary\` of a read_passage.` });
   out.set("present continuous (future)", { structure: "present-continuous-future", day: PC_FUTURE_DAY, verbs: ingForms, what: "the present continuous with a future time expression (I am meeting Ann on Friday)", fix: `Use "going to" or "will" ("I am going to meet Ann on Friday"), or explain the form in the \`glossary\` of a read_passage.` });
   // weeks 30-31: would beyond would like (204), if I were (205), could / was able to for past ability (211); sentence-level keys, see usedForms
+  // weeks 32-33: as ... as (220) and the present passive (225); sentence-level keys, see usedForms
+  out.set("as ... as", { structure: "as-as", day: AS_AS_DAY, what: '"as" + adjective / adverb + "as" (as tall as)', fix: `Use a comparative ("Leo is taller than Ann") or "the same" is not taught either: say "Leo and Ann are tall", or explain the form in the \`glossary\` of a read_passage.` });
   out.set("would + verb (second conditional)", { structure: "second-conditional", day: SECOND_CONDITIONAL_DAY, what: '"would" / "wouldn\'t" / \'d + a verb other than like (the second conditional: I would buy a house)', fix: `Use "would like" (taught), "want to" or the first conditional ("If I have time, I will go"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("if I were", { structure: "if-i-were", day: IF_I_WERE_DAY, what: '"were" after if I / he / she / it (If I were you, If he were rich)', fix: `Use another verb in the past ("If I had time", "If he lived here"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("could / was able to (past ability)", { structure: "could-able", day: COULD_ABLE_DAY, what: '"could" / "couldn\'t" for past ability and "was / were able to"', fix: `Use "can" in the present ("I can swim") or "managed to" (taught), or explain the form in the \`glossary\` of a read_passage.` });
@@ -459,6 +491,7 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
     if (pp) for (const x of pp.toLowerCase().split("/")) participles.add(x.trim());
     else for (const f of surfaceForms(item)) if (/ed$/.test(f) && f !== item.word.toLowerCase()) participles.add(f);
   }
+  out.set("is / are + participle (passive)", { structure: "passive-present", day: PASSIVE_PRESENT_DAY, verbs: participles, adjectives: allAdjectives, what: 'the present passive (is / are + past participle: Rice is grown in Thailand)', fix: `Use the active with they / people ("They grow rice in Thailand"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("have + participle", { structure: "present-perfect", day: PRESENT_PERFECT_DAY, verbs: participles, what: '"have / has" + a past participle (I have visited, she has never eaten)', fix: `Rewrite the sentence in the past simple ("I visited Mali") or the present, or explain the present perfect in the \`glossary\` of a read_passage.` });
   out.set("have question", { structure: "present-perfect-question", day: PP_QUESTION_DAY, verbs: participles, what: 'a present perfect question or short answer (Have you ...? Yes, I have. No, I haven\'t)', fix: `Use a statement ("I have visited Mali"), or explain the question in the \`glossary\` of a read_passage.` });
   out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
@@ -558,6 +591,9 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
     add("if + clause", condition);
     add("when / before / after + clause (time clause)", hasFutureWhenClause(s) || hasBeforeAfterClause(s, gate.get("when / before / after + clause (time clause)")?.verbs ?? new Set()));
     add("if / unless + will", /\bunless\b/.test(s) || (condition && (/\b(?:will|won't)\b|'ll\b/.test(s))));
+    add("as ... as", hasAsAs(s));
+    const pv = gate.get("is / are + participle (passive)");
+    add("is / are + participle (passive)", !!pv && hasPresentPassive(s, pv.verbs ?? new Set(), pv.adjectives ?? new Set()));
     add("would + verb (second conditional)", hasWouldBeyondLike(s));
     add("if I were", hasUnrealWere(s));
     add("could / was able to (past ability)", hasPastAbility(s));
