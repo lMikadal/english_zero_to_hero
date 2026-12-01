@@ -1,0 +1,362 @@
+{
+  "day": 228,
+  "phase": 3,
+  "week": 33,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Handmade: silk, silver and leather",
+    "th": "งานทำมือ: ผ้าไหม เครื่องเงิน และเครื่องหนัง"
+  },
+  "objectives": [
+    {
+      "en": "Describe handmade products: The scarf is made of silk. The bags are made by hand",
+      "th": "บรรยายสินค้าทำมือ: The scarf is made of silk. The bags are made by hand"
+    },
+    {
+      "en": "Talk about jewellery, gold and silver, and the design of a gift",
+      "th": "พูดเรื่องเครื่องประดับ ทอง เงิน และการออกแบบของขวัญ"
+    },
+    {
+      "en": "Say the /d/ at the end of gold and sold",
+      "th": "ออกเสียง /d/ ท้ายคำ gold และ sold ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-design",
+    "v-silk",
+    "v-leather",
+    "v-jewellery",
+    "v-gold",
+    "v-silver",
+    "v-handmade",
+    "v-ring-noun",
+    "v-package"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The /d/ in gold and sold",
+        "th": "เสียง /d/ ใน gold และ sold"
+      },
+      "exercises": [
+        {
+          "id": "d228-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม gold และ sold ลงท้ายด้วย /d/ ออกเสียงก้องสั้น ๆ"
+          },
+          "text": "Gold and silver are sold in this shop.",
+          "ipa": "/ɡoʊld ənd ˈsɪlvər ɑːr soʊld ɪn ðɪs ʃɑːp/",
+          "phonemes": [
+            "d"
+          ]
+        },
+        {
+          "id": "d228-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม made ลงท้ายด้วย /d/ ต่อเสียงเข้ากับ of"
+          },
+          "text": "The bag is made of leather.",
+          "ipa": "/ðə bæɡ ɪz meɪd əv ˈleðər/",
+          "phonemes": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: at the market",
+        "th": "ฟัง: ที่ตลาด"
+      },
+      "exercises": [
+        {
+          "id": "d228-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าผู้หญิงพูดถึงผ้าพันคอว่าอย่างไร"
+          },
+          "audioText": "Leo: Look at these scarves, Rose. They are made of silk. Rose: Are they handmade? Woman: Yes. They are made by hand in a village near Chiang Mai. Leo: I like the design. Rose: I will buy one for Mali. Woman: I can put it in a nice package for you.",
+          "question": {
+            "en": "What does the woman say about the scarves?",
+            "th": "ผู้หญิงพูดถึงผ้าพันคอว่าอย่างไร"
+          },
+          "choices": [
+            "They are made by hand near Chiang Mai.",
+            "They are made by a machine in Bangkok.",
+            "They are made of leather."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d228-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-design"
+            },
+            {
+              "vocabId": "v-silk"
+            },
+            {
+              "vocabId": "v-leather"
+            },
+            {
+              "vocabId": "v-jewellery"
+            }
+          ]
+        },
+        {
+          "id": "d228-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-gold"
+            },
+            {
+              "vocabId": "v-silver"
+            },
+            {
+              "vocabId": "v-handmade"
+            },
+            {
+              "vocabId": "v-ring-noun"
+            },
+            {
+              "vocabId": "v-package"
+            }
+          ]
+        },
+        {
+          "id": "d228-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนซื้ออะไร"
+          },
+          "audioText": "Dan: How much is this leather belt? Man: It is eight hundred baht. It is handmade, and the leather is very good. Dan: And this silver ring? Man: Silver jewellery is cheaper than gold jewellery. This ring is five hundred baht. Dan: I will take the belt, please.",
+          "question": {
+            "en": "What does Dan buy?",
+            "th": "แดนซื้ออะไร"
+          },
+          "choices": [
+            "The leather belt",
+            "The silver ring",
+            "A gold ring"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d228-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "This scarf is made of silk. It is handmade."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: handmade things",
+        "th": "พูด: ของทำมือ"
+      },
+      "exercises": [
+        {
+          "id": "d228-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "These scarves are made of silk.",
+            "They are made by hand.",
+            "I like the design.",
+            "The belt is made of leather.",
+            "Silver jewellery is cheaper than gold jewellery.",
+            "Gold is very expensive.",
+            "The ring is made of silver.",
+            "It is a handmade bag.",
+            "Gold and silver are sold in this shop.",
+            "I can put it in a nice package."
+          ]
+        },
+        {
+          "id": "d228-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าเรื่องของขวัญทำมือที่คุณได้รับ บอกว่าทำจากอะไร"
+          },
+          "prompt": "Tell me about a handmade gift.",
+          "sampleAnswer": "My friend gave me a handmade bag. It is made of leather.",
+          "keywords": [
+            "made"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a gift for Mali",
+        "th": "อ่าน: ของขวัญให้มาลี"
+      },
+      "exercises": [
+        {
+          "id": "d228-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Rose and Leo want to buy a gift for Mali. At the market there are a lot of handmade products. The silk scarves are made in a village near Chiang Mai, and the leather bags are made by hand in Bangkok. The market sells gold and silver rings, too, but gold is very expensive. Leo likes a leather bag and its design, but it is too expensive. Rose chooses a blue silk scarf. The woman at the market puts it in a beautiful package. \"Mali will love it,\" says Leo.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Rose choose?",
+                "th": "โรสเลือกอะไร"
+              },
+              "choices": [
+                "A silk scarf",
+                "A leather bag",
+                "A gold ring"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does Leo not choose the leather bag?",
+                "th": "ทำไมลีโอไม่เลือกกระเป๋าหนัง"
+              },
+              "choices": [
+                "It is too expensive.",
+                "He does not like the design.",
+                "It is not handmade."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does the woman put the scarf in?",
+                "th": "ผู้หญิงใส่ผ้าพันคอไว้ในอะไร"
+              },
+              "choices": [
+                "A beautiful package",
+                "A leather bag",
+                "A box of tea"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: handmade products",
+        "th": "เขียน: สินค้าทำมือ"
+      },
+      "exercises": [
+        {
+          "id": "d228-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ผ้าไหม; ทำด้วยมือ)"
+          },
+          "text": "This scarf is made of ___. It is ___.",
+          "answer": [
+            "silk",
+            "handmade"
+          ]
+        },
+        {
+          "id": "d228-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "leather",
+            "bags",
+            "are",
+            "made",
+            "by",
+            "hand"
+          ],
+          "answer": "The leather bags are made by hand",
+          "statementOnly": true
+        },
+        {
+          "id": "d228-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผ้าพันคอผืนนี้ทำจากผ้าไหม",
+          "accept": [
+            "This scarf is made of silk",
+            "This scarf is made from silk",
+            "This scarf's made of silk",
+            "This scarf's made from silk",
+            "This is a silk scarf"
+          ]
+        },
+        {
+          "id": "d228-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เครื่องประดับเงินถูกกว่าเครื่องประดับทอง",
+          "accept": [
+            "Silver jewellery is cheaper than gold",
+            "Silver jewellery is cheaper than gold jewellery",
+            "Gold jewellery is more expensive than silver",
+            "Gold jewellery is more expensive than silver jewellery",
+            "Silver jewellery is not as expensive as gold",
+            "Silver jewellery is not as expensive as gold jewellery"
+          ]
+        },
+        {
+          "id": "d228-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-design",
+          "prompt": "เขียนหนึ่งประโยคบอกว่าคุณชอบหรือไม่ชอบการออกแบบของของชิ้นหนึ่ง ใช้ design",
+          "samples": [
+            {
+              "en": "I like the design of this bag.",
+              "th": "ฉันชอบการออกแบบของกระเป๋าใบนี้"
+            },
+            {
+              "en": "The design of my phone is simple.",
+              "th": "การออกแบบโทรศัพท์ของฉันเรียบง่าย"
+            }
+          ]
+        },
+        {
+          "id": "d228-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-leather"
+        }
+      ]
+    }
+  ]
+}
