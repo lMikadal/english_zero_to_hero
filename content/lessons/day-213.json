@@ -1,0 +1,379 @@
+{
+  "day": 213,
+  "phase": 3,
+  "week": 31,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Feelings: nervous, amazed, embarrassed",
+    "th": "ความรู้สึก: ประหม่า ทึ่ง อาย"
+  },
+  "objectives": [
+    {
+      "en": "Talk about feelings with -ed adjectives and their causes with -ing adjectives",
+      "th": "พูดเรื่องความรู้สึกด้วยคำคุณศัพท์ -ed และบอกสาเหตุด้วยคำคุณศัพท์ -ing"
+    },
+    {
+      "en": "Use the words embarrassed, frightened, annoyed, amazed, nervous, lonely and feeling",
+      "th": "ใช้คำว่า embarrassed, frightened, annoyed, amazed, nervous, lonely และ feeling ได้"
+    },
+    {
+      "en": "Say the ending of frightened, annoyed and amazed",
+      "th": "ออกเสียงท้ายคำ frightened, annoyed และ amazed ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-embarrassed",
+    "v-embarrassing",
+    "v-frightened",
+    "v-frightening",
+    "v-annoyed",
+    "v-annoying",
+    "v-amazed",
+    "v-nervous",
+    "v-lonely",
+    "v-feeling"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The ending of frightened and annoyed",
+        "th": "เสียงท้ายของ frightened และ annoyed"
+      },
+      "exercises": [
+        {
+          "id": "d213-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "d",
+          "ipa": "/d/",
+          "tipTh": "-ed หลังเสียงก้อง เช่น n, z และเสียงสระ ออกเสียง /d/ เบา ๆ ไม่เพิ่มพยางค์: frightened, annoyed, amazed, surprised อย่าอ่านว่า เอ็ด และอย่าตัดเสียงท้ายทิ้ง",
+          "examples": [
+            "frightened",
+            "annoyed",
+            "amazed",
+            "surprised"
+          ]
+        },
+        {
+          "id": "d213-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม frightened และ annoyed ลงท้าย /d/"
+          },
+          "text": "Leo was frightened and Dan was annoyed.",
+          "ipa": "/ˈliːoʊ wəz ˈfraɪtnd ənd dæn wəz əˈnɔɪd/",
+          "phonemes": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: how did they feel?",
+        "th": "ฟัง: พวกเขารู้สึกอย่างไร"
+      },
+      "exercises": [
+        {
+          "id": "d213-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเมื่อคืนลีโอรู้สึกอย่างไร"
+          },
+          "audioText": "Leo: Last night the thunder was frightening. I was frightened, and I couldn't sleep. Rose: The lightning was amazing. I was amazed. Dan: I was annoyed because the noise was annoying. I have an early meeting today.",
+          "question": {
+            "en": "How did Leo feel last night?",
+            "th": "เมื่อคืนลีโอรู้สึกอย่างไร"
+          },
+          "choices": [
+            "Frightened",
+            "Amazed",
+            "Annoyed"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d213-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-embarrassed"
+            },
+            {
+              "vocabId": "v-embarrassing"
+            },
+            {
+              "vocabId": "v-frightened"
+            },
+            {
+              "vocabId": "v-frightening"
+            },
+            {
+              "vocabId": "v-annoyed"
+            }
+          ]
+        },
+        {
+          "id": "d213-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-annoying"
+            },
+            {
+              "vocabId": "v-amazed"
+            },
+            {
+              "vocabId": "v-nervous"
+            },
+            {
+              "vocabId": "v-lonely"
+            },
+            {
+              "vocabId": "v-feeling"
+            }
+          ]
+        },
+        {
+          "id": "d213-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมแอนอาย"
+          },
+          "audioText": "Ann: Yesterday I waved at a man at the market. I thought he was my uncle, but he was not. It was so embarrassing! Leo: Were you embarrassed? Ann: Yes, very. My face was red. Leo: Do not worry. It is a funny feeling, but everyone has embarrassing days.",
+          "question": {
+            "en": "Why was Ann embarrassed?",
+            "th": "ทำไมแอนอาย"
+          },
+          "choices": [
+            "The man was not her uncle.",
+            "She was late.",
+            "She lost her bag."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d213-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The thunder was frightening, and Leo was frightened."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my feelings",
+        "th": "พูด: ความรู้สึกของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d213-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The thunder was frightening.",
+            "Leo was frightened.",
+            "The noise is annoying.",
+            "Dan was annoyed.",
+            "It was so embarrassing!",
+            "Ann was embarrassed.",
+            "I was amazed.",
+            "Leo feels nervous before a match.",
+            "Mali sometimes feels lonely.",
+            "It is a good feeling."
+          ]
+        },
+        {
+          "id": "d213-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณรู้สึกอย่างไรก่อนสอบ พูดว่า I feel ... before an exam."
+          },
+          "prompt": "How do you feel before an exam?",
+          "sampleAnswer": "I feel nervous before an exam.",
+          "keywords": [
+            "feel"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo calls Mali",
+        "th": "อ่าน: ลีโอโทรหามาลี"
+      },
+      "exercises": [
+        {
+          "id": "d213-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Mali lives in Chiang Mai, and she sometimes feels lonely. Leo calls her twice a week. Today he says: \"I have a match tomorrow and I feel nervous.\" Mali says: \"That is a good feeling. It helps you play well.\" Then Leo tells her a story: \"Last night the storm was frightening. The cat was frightened, and it sat under my bed. Dan was annoyed because the thunder was loud, but I was amazed: the sky was white!\" Mali laughs. \"Were you frightened, too?\" Leo is a little embarrassed. \"Yes,\" he says. \"It is not embarrassing,\" says Mali. \"Storms are frightening. And annoying!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "How does Mali sometimes feel?",
+                "th": "บางครั้งมาลีรู้สึกอย่างไร"
+              },
+              "choices": [
+                "Lonely",
+                "Annoyed",
+                "Amazed"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does Leo feel nervous?",
+                "th": "ทำไมลีโอรู้สึกประหม่า"
+              },
+              "choices": [
+                "He has a match tomorrow.",
+                "He has an exam tomorrow.",
+                "He lost the cat."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where did the cat sit?",
+                "th": "แมวไปนั่งที่ไหน"
+              },
+              "choices": [
+                "Under Leo's bed",
+                "In the garden",
+                "On the sofa"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my feelings",
+        "th": "เขียน: ความรู้สึกของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d213-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย frightening หรือ frightened (น่าหวาดกลัว; กลัว)"
+          },
+          "text": "The thunder was ___. Leo was ___.",
+          "answer": [
+            "frightening",
+            "frightened"
+          ]
+        },
+        {
+          "id": "d213-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เสียงนั้นน่ารำคาญ",
+          "accept": [
+            "The noise is annoying",
+            "That noise is annoying"
+          ]
+        },
+        {
+          "id": "d213-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันรู้สึกประหม่าก่อนสอบ",
+          "accept": [
+            "I feel nervous before an exam",
+            "I feel nervous before exams",
+            "I feel nervous before the exam",
+            "I feel nervous before a test",
+            "I feel nervous before tests",
+            "I am nervous before an exam",
+            "I am nervous before exams",
+            "I am nervous before the exam",
+            "I am nervous before a test",
+            "I am nervous before tests",
+            "Before an exam I feel nervous",
+            "Before an exam I am nervous",
+            "Before exams I feel nervous",
+            "Before exams I am nervous",
+            "Before the exam I feel nervous",
+            "Before the exam I am nervous",
+            "Before a test I feel nervous",
+            "Before a test I am nervous",
+            "Before tests I feel nervous",
+            "Before tests I am nervous"
+          ]
+        },
+        {
+          "id": "d213-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "บางครั้งมาลีรู้สึกเหงา",
+          "accept": [
+            "Mali sometimes feels lonely",
+            "Sometimes Mali feels lonely",
+            "Mali is sometimes lonely",
+            "Mali's sometimes lonely",
+            "Sometimes Mali is lonely",
+            "Sometimes Mali's lonely"
+          ]
+        },
+        {
+          "id": "d213-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-embarrassed",
+          "prompt": "เขียนหนึ่งประโยคเล่าว่าคุณอายตอนไหน ใช้ embarrassed บอกความรู้สึกของคุณ (I was / I feel embarrassed) แล้วบอกเหตุด้วย when หรือ because",
+          "samples": [
+            {
+              "en": "I feel embarrassed when I forget a name.",
+              "th": "ฉันรู้สึกอายเมื่อลืมชื่อคน"
+            },
+            {
+              "en": "I was embarrassed because I was late.",
+              "th": "ฉันอายเพราะฉันมาสาย"
+            }
+          ]
+        },
+        {
+          "id": "d213-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-frightened"
+        }
+      ]
+    }
+  ]
+}

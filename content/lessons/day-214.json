@@ -1,0 +1,393 @@
+{
+  "day": 214,
+  "phase": 3,
+  "week": 31,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Abilities: beginner or expert?",
+    "th": "ความสามารถ: มือใหม่หรือผู้เชี่ยวชาญ"
+  },
+  "objectives": [
+    {
+      "en": "Talk about what you can do now and what you could do in the past",
+      "th": "พูดถึงสิ่งที่ทำได้ตอนนี้และสิ่งที่เคยทำได้ในอดีต"
+    },
+    {
+      "en": "Use the words expert, beginner, progress, instrument, repair, count, dive, strength and effort",
+      "th": "ใช้คำว่า expert, beginner, progress, instrument, repair, count, dive, strength และ effort ได้"
+    },
+    {
+      "en": "Say the extra syllable in counted and the ending of repaired",
+      "th": "ออกเสียงพยางค์ที่เพิ่มใน counted และเสียงท้ายของ repaired ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-expert",
+    "v-beginner",
+    "v-progress",
+    "v-instrument",
+    "v-repair",
+    "v-count",
+    "v-dive",
+    "v-strength",
+    "v-effort"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The ending of counted and repaired",
+        "th": "เสียงท้ายของ counted และ repaired"
+      },
+      "exercises": [
+        {
+          "id": "d214-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "id",
+          "ipa": "/ɪd/",
+          "tipTh": "-ed หลังเสียง t หรือ d เพิ่มพยางค์ /ɪd/: counted, needed, started, wanted ส่วน repaired และ dived ไม่เพิ่มพยางค์ ลงท้ายด้วยเสียง d เบา ๆ เท่านั้น",
+          "examples": [
+            "counted",
+            "needed",
+            "started",
+            "wanted"
+          ]
+        },
+        {
+          "id": "d214-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม counted ลงท้าย /ɪd/ ส่วน repaired ลงท้าย /d/"
+          },
+          "text": "Leo counted the coins and Ray repaired the bike.",
+          "ipa": "/ˈliːoʊ ˈkaʊntɪd ðə kɔɪnz ənd reɪ rɪˈperd ðə baɪk/",
+          "phonemes": [
+            "id",
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: what can you do?",
+        "th": "ฟัง: คุณทำอะไรได้"
+      },
+      "exercises": [
+        {
+          "id": "d214-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเรย์ซ่อมอะไรไม่ได้"
+          },
+          "audioText": "Leo: Ray, you are an expert! You repaired my bike in ten minutes. Ray: I am not an expert. When I was young, I could repair a bike and a radio. I couldn't repair a car. Leo: I am a beginner. Can you teach me? Ray: Yes. It needs effort, but you will make progress.",
+          "question": {
+            "en": "What couldn't Ray repair?",
+            "th": "เรย์ซ่อมอะไรไม่ได้"
+          },
+          "choices": [
+            "A car",
+            "A bike",
+            "A radio"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d214-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-expert"
+            },
+            {
+              "vocabId": "v-beginner"
+            },
+            {
+              "vocabId": "v-progress"
+            },
+            {
+              "vocabId": "v-instrument"
+            },
+            {
+              "vocabId": "v-repair"
+            }
+          ]
+        },
+        {
+          "id": "d214-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-count"
+            },
+            {
+              "vocabId": "v-dive"
+            },
+            {
+              "vocabId": "v-strength"
+            },
+            {
+              "vocabId": "v-effort"
+            }
+          ]
+        },
+        {
+          "id": "d214-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนทำอะไรไม่ได้"
+          },
+          "audioText": "Nan: I play the piano. It is my instrument. When I was a beginner, I couldn't play well. I practised every day, and I made progress. Dan: I can swim, but I can't dive. I do not have the strength in my legs. Nan: You do not need strength. You need a teacher and a little effort.",
+          "question": {
+            "en": "What can't Dan do?",
+            "th": "แดนทำอะไรไม่ได้"
+          },
+          "choices": [
+            "Dive",
+            "Swim",
+            "Play the piano"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d214-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "He is a beginner, but he is making progress."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my abilities",
+        "th": "พูด: ความสามารถของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d214-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Ray is an expert.",
+            "Leo is a beginner at chess.",
+            "He is making progress.",
+            "The piano is an instrument.",
+            "Ray repaired my bike.",
+            "Leo could count to a hundred when he was four.",
+            "Dan can swim, but he can't dive.",
+            "Swimming is good for your strength.",
+            "It needs effort."
+          ]
+        },
+        {
+          "id": "d214-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณทำไม่ได้ตอนเด็ก แต่ตอนนี้ทำได้ พูดว่า I couldn't ..., but now I can."
+          },
+          "prompt": "What couldn't you do when you were a kid?",
+          "sampleAnswer": "I couldn't cook when I was a kid, but now I can.",
+          "keywords": [
+            "couldn't"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo makes progress",
+        "th": "อ่าน: ลีโอก้าวหน้า"
+      },
+      "exercises": [
+        {
+          "id": "d214-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo is a beginner at chess. A month ago he played chess with Ann every day, but he couldn't win a game. Ann is not an expert, but she practises every day. Leo makes an effort, and he is making progress: yesterday he was able to win a game! Leo has other abilities, too. He could count to a hundred when he was four, and he could swim when he was seven. He can't dive, and he can't play an instrument. \"I do not have the strength to dive,\" he says. Ray laughs: \"You do not need strength. You need a teacher, but not me: I can't swim!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who is a beginner at chess?",
+                "th": "ใครเป็นมือใหม่เรื่องหมากรุก"
+              },
+              "choices": [
+                "Leo",
+                "Ann",
+                "Ray"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What was Leo able to do yesterday?",
+                "th": "เมื่อวานลีโอทำอะไรได้"
+              },
+              "choices": [
+                "Win a game",
+                "Dive",
+                "Repair a bike"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What could Leo do when he was four?",
+                "th": "ตอนสี่ขวบลีโอทำอะไรได้"
+              },
+              "choices": [
+                "Count to a hundred",
+                "Swim",
+                "Play an instrument"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my abilities",
+        "th": "เขียน: ความสามารถของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d214-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (มือใหม่; ความก้าวหน้า)"
+          },
+          "text": "Leo is a ___ at chess, but he is making ___.",
+          "answer": [
+            "beginner",
+            "progress"
+          ]
+        },
+        {
+          "id": "d214-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เรย์ซ่อมจักรยานได้ แต่เขาซ่อมรถไม่ได้",
+          "accept": [
+            "Ray can repair a bike, but he can't repair a car",
+            "Ray can repair a bike, but he can't repair cars",
+            "Ray can repair a bike, but he can't repair the car",
+            "Ray can repair a bike, but he is not able to repair a car",
+            "Ray can repair a bike, but he is not able to repair cars",
+            "Ray can repair a bike, but he is not able to repair the car",
+            "Ray can repair bikes, but he can't repair a car",
+            "Ray can repair bikes, but he can't repair cars",
+            "Ray can repair bikes, but he can't repair the car",
+            "Ray can repair bikes, but he is not able to repair a car",
+            "Ray can repair bikes, but he is not able to repair cars",
+            "Ray can repair bikes, but he is not able to repair the car",
+            "Ray can repair the bike, but he can't repair a car",
+            "Ray can repair the bike, but he can't repair cars",
+            "Ray can repair the bike, but he can't repair the car",
+            "Ray can repair the bike, but he is not able to repair a car",
+            "Ray can repair the bike, but he is not able to repair cars",
+            "Ray can repair the bike, but he is not able to repair the car"
+          ]
+        },
+        {
+          "id": "d214-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตอนสี่ขวบลีโอนับถึงร้อยได้",
+          "accept": [
+            "Leo could count to a hundred when he was four",
+            "Leo could count to a hundred when he was four years old",
+            "Leo could count to one hundred when he was four",
+            "Leo could count to one hundred when he was four years old",
+            "Leo was able to count to a hundred when he was four",
+            "Leo was able to count to a hundred when he was four years old",
+            "Leo was able to count to one hundred when he was four",
+            "Leo was able to count to one hundred when he was four years old",
+            "When Leo was four, he could count to a hundred",
+            "When Leo was four, he could count to one hundred",
+            "When Leo was four, he was able to count to a hundred",
+            "When Leo was four, he was able to count to one hundred",
+            "When Leo was four years old, he could count to a hundred",
+            "When Leo was four years old, he could count to one hundred",
+            "When Leo was four years old, he was able to count to a hundred",
+            "When Leo was four years old, he was able to count to one hundred",
+            "When he was four, Leo could count to a hundred",
+            "When he was four, Leo could count to one hundred",
+            "When he was four, Leo was able to count to a hundred",
+            "When he was four, Leo was able to count to one hundred",
+            "When he was four years old, Leo could count to a hundred",
+            "When he was four years old, Leo could count to one hundred",
+            "When he was four years old, Leo was able to count to a hundred",
+            "When he was four years old, Leo was able to count to one hundred"
+          ]
+        },
+        {
+          "id": "d214-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอกำลังก้าวหน้า",
+          "accept": [
+            "Leo is making progress",
+            "Leo's making progress",
+            "Leo is improving",
+            "Leo's improving"
+          ]
+        },
+        {
+          "id": "d214-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-effort",
+          "prompt": "เขียนหนึ่งประโยคเล่าสิ่งที่เมื่อก่อนคุณทำไม่ได้ แต่พยายามจนทำได้ ใช้คำว่า effort (เช่น make an effort) กับ couldn't หรือ was able to",
+          "samples": [
+            {
+              "en": "I couldn't swim, but I made an effort, and now I can.",
+              "th": "ฉันเคยว่ายน้ำไม่เป็น แต่ฉันพยายาม และตอนนี้ฉันว่ายได้แล้ว"
+            },
+            {
+              "en": "I made an effort, and I was able to pass the exam.",
+              "th": "ฉันพยายาม และฉันก็สอบผ่าน"
+            }
+          ]
+        },
+        {
+          "id": "d214-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-strength"
+        }
+      ]
+    }
+  ]
+}

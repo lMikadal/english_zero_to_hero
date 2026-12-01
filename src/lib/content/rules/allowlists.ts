@@ -10,7 +10,7 @@
  */
 export const FUNCTION_WORDS: readonly string[] = [
   "a", "an", "the", // articles
-  "and", "or", "but", // conjunctions
+  "and", "or", // conjunctions ("but" has an entry since day 206)
   "of", "to", "at", // prepositions
   "baht", // the currency of the learner's country, used in the number lessons (a loanword, not an Oxford word)
 ];
@@ -37,6 +37,7 @@ export const USED_BEFORE_TAUGHT: Readonly<Record<string, number>> = {
   yes: 9, no: 9, // Yes / No answer choices in the day-3 and day-4 reading questions; v-yes, v-no are taught on day 10
   // day-1 patterns ("This is a pen", "I have a cat"); the entries arrive with the week-3 grammar (days 15-17)
   this: 14, have: 15,
+  but: 180, // never used in a lesson before its day (206), but the monthly checkpoints 060-180 use it (c090-listen-04, c120-read-01 ...)
   too: 159, // "Nice to meet you, too" (day 1) and "too much / too many" (days 113-118); v-too is taught on day 164 (too + adjective)
   // 11-19 are first heard as the -teen pattern in the pronunciation sections of days 10-11; cards come in week 3
   eleven: 10, twelve: 14, thirteen: 13, fourteen: 14, fifteen: 11, sixteen: 10, seventeen: 10, eighteen: 10, nineteen: 10,
@@ -144,4 +145,15 @@ export const EXTRA_ACCEPT_ALLOWED: Record<string, string> = {
   "d149-write-05:word": "the word tall = tall",
   "c150-write-08:away": "far away = far",
   "d195-write-05:out": "go out = leave (the Thai is ออกไป); asked for by the PR #95 review",
+  "d216-write-05:afraid": "กลัว = afraid, the most common answer of a Thai learner (PR #98 review); the word has no entry yet",
+  "d216-write-05:scared": "กลัว = scared (PR #98 review); the word has no entry yet",
+  "d211-write-04:as": "as a child / as a kid = when she was a child (PR #98 review)",
+  "d216-write-03:as": "as a child = when I was a child (PR #98 review)",
 };
+
+/**
+ * Exercises where "I am boring / interesting ..." really means the person causes the feeling (rule "ed-ing-feeling", a warning).
+ * exercise id -> the reason. Empty: no lesson needs it so far.
+ */
+export const ED_ING_FEELING_ALLOWED: Readonly<Record<string, string>> = {};
+

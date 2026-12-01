@@ -1,0 +1,486 @@
+{
+  "day": 211,
+  "phase": 3,
+  "week": 31,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "I could swim when I was six: past ability",
+    "th": "ตอนหกขวบฉันว่ายน้ำได้: ความสามารถในอดีต"
+  },
+  "objectives": [
+    {
+      "en": "Talk about a general ability in the past with could and couldn't: I could swim when I was six",
+      "th": "พูดถึงความสามารถทั่วไปในอดีตด้วย could และ couldn't: I could swim when I was six"
+    },
+    {
+      "en": "Say what you managed to do on one occasion with was / were able to: Leo was able to solve every problem",
+      "th": "บอกสิ่งที่ทำสำเร็จในครั้งหนึ่งด้วย was / were able to: Leo was able to solve every problem"
+    },
+    {
+      "en": "Say the ending of reached and escaped",
+      "th": "ออกเสียงท้ายคำ reached และ escaped ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-able",
+    "v-ability",
+    "v-skill",
+    "v-fail",
+    "v-succeed",
+    "v-escape",
+    "v-reach",
+    "v-solve"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The ending of reached and escaped",
+        "th": "เสียงท้ายของ reached และ escaped"
+      },
+      "exercises": [
+        {
+          "id": "d211-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "t",
+          "ipa": "/t/",
+          "tipTh": "-ed หลังเสียงไม่ก้อง เช่น p, k, s, sh, ch ออกเสียงเป็น /t/ และไม่เพิ่มพยางค์: escaped, reached, helped, washed คนไทยมักอ่านว่า เอ็ด หรือไม่ออกเสียงท้ายเลย",
+          "examples": [
+            "escaped",
+            "reached",
+            "helped",
+            "washed"
+          ]
+        },
+        {
+          "id": "d211-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม reached ลงท้าย /t/ ไม่เพิ่มพยางค์"
+          },
+          "text": "Leo reached the shelf.",
+          "ipa": "/ˈliːoʊ riːtʃt ðə ʃelf/",
+          "phonemes": [
+            "t"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: what could they do?",
+        "th": "ฟัง: พวกเขาทำอะไรได้"
+      },
+      "exercises": [
+        {
+          "id": "d211-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "could และ was able to: ทำได้ในอดีต",
+          "bodyTh": "could + กริยา = ทำได้ (ความสามารถทั่วไปในอดีต): I could swim when I was six. ทำไม่ได้ใช้ couldn't ได้ทุกกรณี ถ้าทำสำเร็จครั้งเดียวในสถานการณ์หนึ่ง ใช้ was / were able to + กริยา: The door was locked, but I was able to open it.\nผิดบ่อย: I could to swim ✗ → I could swim ✓ และ Yesterday I could finish my homework ✗ → Yesterday I was able to finish my homework ✓",
+          "examples": [
+            {
+              "en": "I could swim when I was six.",
+              "th": "ตอนหกขวบฉันว่ายน้ำได้"
+            },
+            {
+              "en": "Rose couldn't speak English when she was a kid.",
+              "th": "ตอนเด็กโรสพูดภาษาอังกฤษไม่ได้"
+            },
+            {
+              "en": "The test was difficult, but Leo was able to solve every problem.",
+              "th": "ข้อสอบยาก แต่ลีโอแก้โจทย์ได้ทุกข้อ"
+            },
+            {
+              "en": "Could you ride a bike when you were five?",
+              "th": "ตอนห้าขวบคุณขี่จักรยานได้ไหม"
+            }
+          ],
+          "structures": [
+            "could-able"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ทำได้ทั่วไป (อดีต)",
+              "could + กริยา",
+              "I could swim when I was six"
+            ],
+            [
+              "ทำสำเร็จครั้งหนึ่ง",
+              "was / were able to + กริยา",
+              "I was able to open the door"
+            ],
+            [
+              "ทำไม่ได้",
+              "couldn't + กริยา",
+              "I couldn't find my keys"
+            ]
+          ]
+        },
+        {
+          "id": "d211-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าตอนหนุ่ม ๆ เรย์ทำอะไรได้"
+          },
+          "audioText": "Ray: When I was young, I could run very fast. I could climb every tree in the village. I can't run now, but I can walk every morning. Leo: Could you swim? Ray: No, I couldn't. My village had no pool. Once a cow escaped from the farm, and I was able to bring it home.",
+          "question": {
+            "en": "What could Ray do when he was young?",
+            "th": "ตอนหนุ่ม ๆ เรย์ทำอะไรได้"
+          },
+          "choices": [
+            "He could run very fast.",
+            "He could swim.",
+            "He could drive a car."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d211-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-able"
+            },
+            {
+              "vocabId": "v-ability"
+            },
+            {
+              "vocabId": "v-skill"
+            },
+            {
+              "vocabId": "v-fail"
+            },
+            {
+              "vocabId": "v-succeed"
+            },
+            {
+              "vocabId": "v-escape"
+            },
+            {
+              "vocabId": "v-reach"
+            },
+            {
+              "vocabId": "v-solve"
+            }
+          ]
+        },
+        {
+          "id": "d211-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอสอบตกไหม"
+          },
+          "audioText": "Rose: Yesterday Leo had a maths test. It was very difficult. A lot of students failed, but Leo did not fail. He was able to solve every problem. Dan: Good job, Leo! Rose: He has a lot of ability, and he studied hard. Maths is a skill. If you work hard, you succeed.",
+          "question": {
+            "en": "Did Leo fail the test?",
+            "th": "ลีโอสอบตกไหม"
+          },
+          "choices": [
+            "No, he was able to solve every problem.",
+            "Yes, he failed.",
+            "Yes, the test was easy."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d211-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I could swim when I was six. I was able to open the door."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: I could, I couldn't",
+        "th": "พูด: I could, I couldn't"
+      },
+      "exercises": [
+        {
+          "id": "d211-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I could swim when I was six.",
+            "Rose couldn't speak English when she was a kid.",
+            "Leo was able to solve every problem.",
+            "He did not fail the test.",
+            "If you work hard, you succeed.",
+            "The cat was able to escape.",
+            "Leo couldn't reach the shelf.",
+            "Cooking is an important skill.",
+            "Ann has the ability to run fast.",
+            "Could you ride a bike when you were five?"
+          ]
+        },
+        {
+          "id": "d211-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณทำได้ตอนสิบขวบ พูดว่า When I was ten, I could ..."
+          },
+          "prompt": "What could you do when you were ten?",
+          "sampleAnswer": "When I was ten, I could ride a bike.",
+          "keywords": [
+            "could"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Rose couldn't speak English",
+        "th": "อ่าน: เมื่อก่อนโรสพูดภาษาอังกฤษไม่ได้"
+      },
+      "exercises": [
+        {
+          "id": "d211-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "When Rose was a kid, she was shy and she couldn't speak English. She could read a little, but she couldn't say a word. When a tourist asked her a question, she wanted to escape. Her teacher said: \"You have the ability. Speaking is a skill, and you can learn it.\" Rose practised every day. She failed one test, but she did not quit. A year later she was able to pass the exam, and she could speak to tourists. Now Rose is a teacher. She says to her students: \"I couldn't speak English, but I succeeded. You will reach your goal, too.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What couldn't Rose do when she was a kid?",
+                "th": "ตอนเด็กโรสทำอะไรไม่ได้"
+              },
+              "choices": [
+                "She couldn't speak English.",
+                "She couldn't read.",
+                "She couldn't walk."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Did Rose quit when she failed a test?",
+                "th": "โรสเลิกเรียนไหมเมื่อสอบตก"
+              },
+              "choices": [
+                "No, she did not.",
+                "Yes, she did.",
+                "Yes, she was tired."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What was Rose able to do a year later?",
+                "th": "หนึ่งปีต่อมาโรสทำอะไรได้"
+              },
+              "choices": [
+                "She was able to pass the exam.",
+                "She was able to teach maths.",
+                "She was able to fly."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: could or was able to",
+        "th": "เขียน: could หรือ was able to"
+      },
+      "exercises": [
+        {
+          "id": "d211-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "could",
+            "swim",
+            "when",
+            "I",
+            "was",
+            "six"
+          ],
+          "answer": "I could swim when I was six",
+          "statementOnly": true,
+          "accept": [
+            "When I was six I could swim"
+          ]
+        },
+        {
+          "id": "d211-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย could หรือ able (ทำได้ทั่วไปในอดีต; ทำสำเร็จครั้งหนึ่ง)"
+          },
+          "text": "When I was six, I ___ swim. Yesterday Leo was ___ to solve every problem.",
+          "answer": [
+            "could",
+            "able"
+          ]
+        },
+        {
+          "id": "d211-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตอนหกขวบฉันว่ายน้ำได้",
+          "accept": [
+            "I could swim when I was six",
+            "I could swim when I was six years old",
+            "I was able to swim when I was six",
+            "I was able to swim when I was six years old",
+            "When I was six, I could swim",
+            "When I was six, I was able to swim",
+            "When I was six years old, I could swim",
+            "When I was six years old, I was able to swim"
+          ]
+        },
+        {
+          "id": "d211-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตอนเด็กโรสพูดภาษาอังกฤษไม่ได้",
+          "accept": [
+            "Rose could not speak English when she was a kid",
+            "Rose could not speak English when she was a child",
+            "Rose could not speak English when she was young",
+            "Rose was not able to speak English when she was a kid",
+            "Rose was not able to speak English when she was a child",
+            "Rose was not able to speak English when she was young",
+            "When Rose was a kid, she could not speak English",
+            "When Rose was a kid, she was not able to speak English",
+            "When Rose was a child, she could not speak English",
+            "When Rose was a child, she was not able to speak English",
+            "When Rose was young, she could not speak English",
+            "When Rose was young, she was not able to speak English",
+            "When she was a kid, Rose could not speak English",
+            "When she was a kid, Rose was not able to speak English",
+            "When she was a child, Rose could not speak English",
+            "When she was a child, Rose was not able to speak English",
+            "When she was young, Rose could not speak English",
+            "When she was young, Rose was not able to speak English",
+            "Rose could not speak English as a child",
+            "Rose could not speak English as a kid",
+            "Rose was not able to speak English as a child",
+            "Rose was not able to speak English as a kid",
+            "As a child, Rose could not speak English",
+            "As a child, Rose was not able to speak English",
+            "As a kid, Rose could not speak English",
+            "As a kid, Rose was not able to speak English"
+          ]
+        },
+        {
+          "id": "d211-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ทำสำเร็จครั้งหนึ่ง: was able to หรือ managed to)"
+          },
+          "th": "เมื่อวานข้อสอบยาก แต่ลีโอแก้โจทย์ได้ทุกข้อ",
+          "accept": [
+            "Yesterday the test was difficult, but Leo was able to solve every problem",
+            "Yesterday the test was difficult, but Leo was able to solve all the problems",
+            "Yesterday the test was difficult, but Leo was able to answer every question",
+            "Yesterday the test was difficult, but Leo was able to answer all the questions",
+            "Yesterday the test was difficult, but Leo managed to solve every problem",
+            "Yesterday the test was difficult, but Leo managed to solve all the problems",
+            "Yesterday the test was difficult, but Leo managed to answer every question",
+            "Yesterday the test was difficult, but Leo managed to answer all the questions",
+            "The test was difficult yesterday, but Leo was able to solve every problem",
+            "The test was difficult yesterday, but Leo was able to solve all the problems",
+            "The test was difficult yesterday, but Leo was able to answer every question",
+            "The test was difficult yesterday, but Leo was able to answer all the questions",
+            "The test was difficult yesterday, but Leo managed to solve every problem",
+            "The test was difficult yesterday, but Leo managed to solve all the problems",
+            "The test was difficult yesterday, but Leo managed to answer every question",
+            "The test was difficult yesterday, but Leo managed to answer all the questions",
+            "The test was hard yesterday, but Leo was able to solve every problem",
+            "The test was hard yesterday, but Leo was able to solve all the problems",
+            "The test was hard yesterday, but Leo was able to answer every question",
+            "The test was hard yesterday, but Leo was able to answer all the questions",
+            "The test was hard yesterday, but Leo managed to solve every problem",
+            "The test was hard yesterday, but Leo managed to solve all the problems",
+            "The test was hard yesterday, but Leo managed to answer every question",
+            "The test was hard yesterday, but Leo managed to answer all the questions",
+            "The exam was difficult yesterday, but Leo was able to solve every problem",
+            "The exam was difficult yesterday, but Leo was able to solve all the problems",
+            "The exam was difficult yesterday, but Leo was able to answer every question",
+            "The exam was difficult yesterday, but Leo was able to answer all the questions",
+            "The exam was difficult yesterday, but Leo managed to solve every problem",
+            "The exam was difficult yesterday, but Leo managed to solve all the problems",
+            "The exam was difficult yesterday, but Leo managed to answer every question",
+            "The exam was difficult yesterday, but Leo managed to answer all the questions",
+            "The exam was hard yesterday, but Leo was able to solve every problem",
+            "The exam was hard yesterday, but Leo was able to solve all the problems",
+            "The exam was hard yesterday, but Leo was able to answer every question",
+            "The exam was hard yesterday, but Leo was able to answer all the questions",
+            "The exam was hard yesterday, but Leo managed to solve every problem",
+            "The exam was hard yesterday, but Leo managed to solve all the problems",
+            "The exam was hard yesterday, but Leo managed to answer every question",
+            "The exam was hard yesterday, but Leo managed to answer all the questions",
+            "Yesterday the test was hard, but Leo was able to solve every problem",
+            "Yesterday the test was hard, but Leo was able to solve all the problems",
+            "Yesterday the test was hard, but Leo was able to answer every question",
+            "Yesterday the test was hard, but Leo was able to answer all the questions",
+            "Yesterday the test was hard, but Leo managed to solve every problem",
+            "Yesterday the test was hard, but Leo managed to solve all the problems",
+            "Yesterday the test was hard, but Leo managed to answer every question",
+            "Yesterday the test was hard, but Leo managed to answer all the questions",
+            "Yesterday the exam was difficult, but Leo was able to solve every problem",
+            "Yesterday the exam was difficult, but Leo was able to solve all the problems",
+            "Yesterday the exam was difficult, but Leo was able to answer every question",
+            "Yesterday the exam was difficult, but Leo was able to answer all the questions",
+            "Yesterday the exam was difficult, but Leo managed to solve every problem",
+            "Yesterday the exam was difficult, but Leo managed to solve all the problems",
+            "Yesterday the exam was difficult, but Leo managed to answer every question",
+            "Yesterday the exam was difficult, but Leo managed to answer all the questions",
+            "Yesterday the exam was hard, but Leo was able to solve every problem",
+            "Yesterday the exam was hard, but Leo was able to solve all the problems",
+            "Yesterday the exam was hard, but Leo was able to answer every question",
+            "Yesterday the exam was hard, but Leo was able to answer all the questions",
+            "Yesterday the exam was hard, but Leo managed to solve every problem",
+            "Yesterday the exam was hard, but Leo managed to solve all the problems",
+            "Yesterday the exam was hard, but Leo managed to answer every question",
+            "Yesterday the exam was hard, but Leo managed to answer all the questions"
+          ]
+        },
+        {
+          "id": "d211-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-succeed"
+        }
+      ]
+    }
+  ]
+}

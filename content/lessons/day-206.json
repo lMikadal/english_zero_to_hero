@@ -1,0 +1,387 @@
+{
+  "day": 206,
+  "phase": 3,
+  "week": 30,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Money: cheap, but good",
+    "th": "เรื่องเงิน: ถูก แต่ดี"
+  },
+  "objectives": [
+    {
+      "en": "Join two ideas that do not agree with but: The hotel is small, but it is clean",
+      "th": "เชื่อมสองอย่างที่ขัดกันด้วย but: The hotel is small, but it is clean"
+    },
+    {
+      "en": "Talk about money: waste, loan, debt, discount, account, worth, luxury",
+      "th": "พูดเรื่องเงินได้: waste, loan, debt, discount, account, worth, luxury"
+    },
+    {
+      "en": "Say debt with a silent b",
+      "th": "ออกเสียง debt โดยไม่ออกเสียง b ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-but",
+    "v-waste",
+    "v-loan",
+    "v-debt",
+    "v-discount",
+    "v-account",
+    "v-worth",
+    "v-luxury"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The silent letters in debt and would",
+        "th": "ตัวอักษรที่ไม่ออกเสียงใน debt และ would"
+      },
+      "exercises": [
+        {
+          "id": "d206-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "debt",
+          "ipa": "/det/",
+          "tipTh": "debt ตัว b ไม่ออกเสียง พูดว่า /det/ เหมือนไม่มี b ส่วน would, could และ should ตัว l ก็ไม่ออกเสียง",
+          "examples": [
+            "debt",
+            "would",
+            "could",
+            "should"
+          ]
+        },
+        {
+          "id": "d206-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม debt ไม่ออกเสียง b"
+          },
+          "text": "I would pay the debt, but I have no money.",
+          "ipa": "/aɪ wʊd peɪ ðə det bʌt aɪ hæv noʊ ˈmʌni/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: money",
+        "th": "ฟัง: เรื่องเงิน"
+      },
+      "exercises": [
+        {
+          "id": "d206-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "but: แต่ (สองอย่างที่ขัดกัน)",
+          "bodyTh": "but เชื่อมสองอย่างที่ขัดหรือต่างกัน วางไว้ตรงกลาง และใส่จุลภาคหน้า but เมื่อเชื่อมสองประโยค: I like tea, but I do not like coffee. ถ้าเชื่อมคำคุณศัพท์สองคำ ไม่ต้องมีประธานซ้ำ: The hotel is small but clean.\nผิดบ่อย: I like tea, but not like coffee ✗ → I like tea, but I do not like coffee ✓ และ The hotel is small, but it clean ✗ → The hotel is small, but it is clean ✓",
+          "examples": [
+            {
+              "en": "I like tea, but I do not like coffee.",
+              "th": "ฉันชอบชา แต่ฉันไม่ชอบกาแฟ"
+            },
+            {
+              "en": "The hotel is small but clean.",
+              "th": "โรงแรมเล็กแต่สะอาด"
+            },
+            {
+              "en": "The flight is expensive, but Dan saves money every month.",
+              "th": "ตั๋วเครื่องบินแพง แต่แดนเก็บเงินทุกเดือน"
+            },
+            {
+              "en": "I would buy it, but I have no money.",
+              "th": "ฉันก็อยากซื้อ แต่ฉันไม่มีเงิน"
+            }
+          ],
+          "structures": [
+            "but"
+          ],
+          "table": [
+            [
+              "ใช้เชื่อม",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "สองประโยค",
+              "ประโยค, but + ประโยค",
+              "I like tea, but I do not like coffee"
+            ],
+            [
+              "สองคำคุณศัพท์",
+              "คำ + but + คำ",
+              "small but clean"
+            ]
+          ]
+        },
+        {
+          "id": "d206-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมแดนไม่อยากกู้เงิน"
+          },
+          "audioText": "Dan: I want to visit England, but the flight is expensive. I do not want a loan from the bank: a loan is a debt. I put money in my account every month. Rose: Good. A big hotel is a luxury. It is not worth the money. Dan: I agree. I would stay in a big hotel if I were rich, but I am not rich!",
+          "question": {
+            "en": "Why does Dan not want a loan?",
+            "th": "ทำไมแดนไม่อยากกู้เงิน"
+          },
+          "choices": [
+            "A loan is a debt.",
+            "The bank is closed.",
+            "He is rich."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d206-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-but"
+            },
+            {
+              "vocabId": "v-waste"
+            },
+            {
+              "vocabId": "v-loan"
+            },
+            {
+              "vocabId": "v-debt"
+            },
+            {
+              "vocabId": "v-discount"
+            },
+            {
+              "vocabId": "v-account"
+            },
+            {
+              "vocabId": "v-worth"
+            },
+            {
+              "vocabId": "v-luxury"
+            }
+          ]
+        },
+        {
+          "id": "d206-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสจะทำอย่างไรกับเงิน"
+          },
+          "audioText": "Leo: Look, Rose! This toy car has a discount today. Can I buy it? Rose: You have a lot of toy cars, Leo. Do not waste your money. Leo: It is cheap, and it is beautiful! Rose: It is your choice, but if I were you, I would save the money. Leo: You are right. It is not worth it.",
+          "question": {
+            "en": "What would Rose do with the money?",
+            "th": "โรสจะทำอย่างไรกับเงิน"
+          },
+          "choices": [
+            "She would save it.",
+            "She would buy the toy car.",
+            "She would give it to Ann."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d206-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The hotel is small, but it is clean."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: but",
+        "th": "พูด: but"
+      },
+      "exercises": [
+        {
+          "id": "d206-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I like tea, but I do not like coffee.",
+            "The hotel is small but clean.",
+            "The flight is expensive, but Dan saves money.",
+            "Do not waste your money.",
+            "A loan is a debt.",
+            "The shop has a discount today.",
+            "I have a bank account.",
+            "It is not worth the money.",
+            "A big hotel is a luxury.",
+            "I would buy it, but I have no money."
+          ]
+        },
+        {
+          "id": "d206-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณชอบและสิ่งที่คุณไม่ชอบ เชื่อมด้วย but"
+          },
+          "prompt": "Do you like tea and coffee?",
+          "sampleAnswer": "I like tea, but I do not like coffee.",
+          "keywords": [
+            "but"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Dan's plan for England",
+        "th": "อ่าน: แผนไปอังกฤษของแดน"
+      },
+      "exercises": [
+        {
+          "id": "d206-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Dan has a dream: he wants to visit England in spring. The flight is expensive, but Dan has a plan. He does not want a loan, because a loan is a debt. He puts money in his bank account every month, and he does not waste money. Last week he found a hotel with a discount. It is small but clean. Rose asks: \"Is a bigger hotel worth the money?\" Dan laughs. \"A big hotel is a luxury. I would stay in a palace if I were rich, but I am a doctor, not a king!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Why does Dan not want a loan?",
+                "th": "ทำไมแดนไม่อยากกู้เงิน"
+              },
+              "choices": [
+                "A loan is a debt.",
+                "He has no bank.",
+                "He is rich."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where does Dan put money every month?",
+                "th": "แดนฝากเงินไว้ที่ไหนทุกเดือน"
+              },
+              "choices": [
+                "In his bank account",
+                "In a box",
+                "In a hotel"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Is the hotel with a discount big?",
+                "th": "โรงแรมที่มีส่วนลดใหญ่ไหม"
+              },
+              "choices": [
+                "No, it is small but clean.",
+                "Yes, it is a luxury.",
+                "Yes, it is a palace."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: but",
+        "th": "เขียน: but"
+      },
+      "exercises": [
+        {
+          "id": "d206-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "hotel",
+            "is",
+            "small",
+            "but",
+            "clean"
+          ],
+          "answer": "The hotel is small but clean",
+          "statementOnly": true
+        },
+        {
+          "id": "d206-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย but หรือ because (แต่; เพราะ)"
+          },
+          "text": "I like tea, ___ I do not like coffee. Dan saves money ___ the flight is expensive.",
+          "answer": [
+            "but",
+            "because"
+          ]
+        },
+        {
+          "id": "d206-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันชอบชา แต่ฉันไม่ชอบกาแฟ",
+          "accept": [
+            "I like tea, but I do not like coffee",
+            "I like tea but not coffee"
+          ]
+        },
+        {
+          "id": "d206-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โรงแรมเล็กแต่สะอาด",
+          "accept": [
+            "The hotel is small but clean",
+            "The hotel is small, but it is clean",
+            "The hotel is small but it is clean"
+          ]
+        },
+        {
+          "id": "d206-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตั๋วเครื่องบินแพง แต่แดนมีแผน",
+          "accept": [
+            "The flight is expensive, but Dan has a plan",
+            "The plane ticket is expensive, but Dan has a plan",
+            "The flight ticket is expensive, but Dan has a plan",
+            "The ticket is expensive, but Dan has a plan",
+            "The plane tickets are expensive, but Dan has a plan",
+            "The flight tickets are expensive, but Dan has a plan"
+          ]
+        },
+        {
+          "id": "d206-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-debt"
+        }
+      ]
+    }
+  ]
+}

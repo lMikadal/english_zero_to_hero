@@ -110,6 +110,26 @@ export const ZERO_CONDITIONAL_DAY = 190;
 export const TIME_CLAUSES_DAY = 191;
 export const FIRST_CONDITIONAL_DAY = 197;
 export const PC_FUTURE_DAY = 198;
+/**
+ * Week 30 (phase 3): the second conditional (if + past, would) 204, "If I were you" (were with I / he / she / it) 205, the linking word but 206
+ * (never used before day 206 and never given a day by the curriculum until the PR #95 review: a word entry and a short card).
+ * Week 31: could / couldn't for past ability and was / were able to 211, -ed / -ing adjectives 212 (a card id only: the adjectives are
+ * vocabulary, so taught-words is their gate). Older and NOT gated: would like (127), Could you / Could I ...? requests (86).
+ */
+export const SECOND_CONDITIONAL_DAY = 204;
+export const IF_I_WERE_DAY = 205;
+export const BUT_DAY = 206;
+export const COULD_ABLE_DAY = 211;
+export const ED_ING_DAY = 212;
+/** would / wouldn't / 'd + a verb that is not like / love ("I would buy", "What would you buy?", "I'd go"); "would like", "What would Nan like?" are older. */
+export const hasWouldBeyondLike = (s: string): boolean =>
+  [...s.matchAll(/\bwould(?:n't|\s+not)?\s+([a-z]+)(?:\s+([a-z]+))?/g)].some((m) => !(m[1] === "like" || m[1] === "love" || m[2] === "like" || m[2] === "love")) ||
+  [...s.matchAll(/\b(?:i|you|he|she|we|they|it)'d\s+([a-z]+)/g)].some((m) => m[1] !== "like" && m[1] !== "love");
+/** if I / he / she / it were: the unreal "were" (we / you / they were is the plain past form). */
+export const hasUnrealWere = (s: string): boolean => /\bif\s+(?:i|he|she|it)\s+(?:were|weren't)\b/.test(s);
+/** could / couldn't after a subject (not the request "Could you / I / we ...?") and was / were able to. */
+export const hasPastAbility = (s: string): boolean =>
+  /\b(?!(?:and|or|use|word|words)\b)[a-z]+\s+(?:could|couldn't|could\s+not)\s+(?!you\b|i\b|we\b|he\b|she\b|they\b)/.test(s) || /\b(?:was|were|wasn't|weren't)\s+(?:not\s+)?able\s+to\b/.test(s);
 /** A future time expression: with it, "am / is / are + verb-ing" is the present continuous for the future. Shared with rule "future-arrangement". */
 export const FUTURE_MARK = /\b(?:tomorrow|tonight|next\s+[a-z]+|later|soon|this\s+(?:evening|weekend|afternoon)|on\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/;
 /** -ing words that are not a verb in progress after "be": "The party is this evening", "It is interesting". */
@@ -171,7 +191,11 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "es-ending": { day: THIRD_PERSON_S_DAY, what: "the Present Simple -es / -ies of he / she / it (goes, watches, studies)" },
   "do-does-question": { day: THIRD_PERSON_S_DAY, what: 'Present Simple questions with does ("What does she do?")' },
   "do-not": { day: THIRD_PERSON_S_DAY, what: 'negative do-support ("do not" / "don\'t")' },
-  but: { day: THIRD_PERSON_S_DAY, what: 'the linking word "but"' },
+  but: { day: BUT_DAY, what: 'the linking word "but" for a contrast (I like tea, but I do not like coffee)' },
+  "second-conditional": { day: SECOND_CONDITIONAL_DAY, what: "the second conditional: if + past, would + verb for an unreal or unlikely present or future (If I had a million baht, I would buy a house)" },
+  "if-i-were": { day: IF_I_WERE_DAY, what: 'were with I / he / she / it in an unreal condition, and the advice phrase "If I were you, I would ..."' },
+  "could-able": { day: COULD_ABLE_DAY, what: "could / couldn't for a general past ability and was / were able to for managing on one occasion (I could swim when I was six. I was able to open the door)" },
+  "ed-ing-adjectives": { day: ED_ING_DAY, what: "-ed adjectives for how a person feels and -ing adjectives for what causes the feeling (I am bored. The film is boring)" },
   "clock-time": { day: CLOCK_TIME_DAY, what: "telling the time (What time is it? It is seven o'clock / half past seven)" },
   "time-prepositions": { day: TIME_PREPOSITION_DAY, what: "at / on / in with times, days and months (at seven o'clock, on Monday, in May)" },
   "present-continuous": { day: PRESENT_CONTINUOUS_DAY, what: "the present continuous statement (am / is / are + verb-ing: She is reading)" },
@@ -235,6 +259,8 @@ export type GrammarGate = {
   fix: string;
   /** "warning" when the day is not from the curriculum (a decision still to be taken). */
   severity?: "warning";
+  /** Read in lessons only: the monthly checkpoints 090-180 used the form before the curriculum gave it a day (see `but`). */
+  lessonsOnly?: true;
   /** Only a form right after am / is / are (also after "not"): "is raining", not "I like swimming" or "the morning". */
   afterBe?: true;
   /** For the synthetic keys "more + adjective" / "most + adjective": the bank adjectives that take them. */
@@ -258,7 +284,7 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
     fix: `Use "am not" / "is not" / "are not" (for example "I am not a doctor"), or explain the form in the \`glossary\` of a read_passage.`,
   },
   but: {
-    structure: "but", day: THIRD_PERSON_S_DAY, severity: "warning", what: 'the linking word "but" (the curriculum does not give its day: 36 is a placeholder, ask the curriculum owner)',
+    structure: "but", day: BUT_DAY, lessonsOnly: true, what: 'the linking word "but" (taught on day 206 with its card)',
     fix: `Use two short sentences, or explain "but" in the \`glossary\` of a read_passage.`,
   },
   "o'clock": {
@@ -420,6 +446,10 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   out.set("when / before / after + clause (time clause)", { structure: "time-clauses", day: TIME_CLAUSES_DAY, verbs: finite, what: 'a time clause: when + the present in a sentence about the future, or before / after + a clause (I will call you when I arrive; before I eat)', fix: `Use before / after + a noun ("after lunch", "before school") or two sentences ("I will arrive. Then I will call you"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("if / unless + will", { structure: "first-conditional", day: FIRST_CONDITIONAL_DAY, what: 'the first conditional (if + present, will) and "unless"', fix: `Keep both halves in the present for a general fact ("If it rains, the road is wet"), or use two sentences, or explain the form in the \`glossary\` of a read_passage.` });
   out.set("present continuous (future)", { structure: "present-continuous-future", day: PC_FUTURE_DAY, verbs: ingForms, what: "the present continuous with a future time expression (I am meeting Ann on Friday)", fix: `Use "going to" or "will" ("I am going to meet Ann on Friday"), or explain the form in the \`glossary\` of a read_passage.` });
+  // weeks 30-31: would beyond would like (204), if I were (205), could / was able to for past ability (211); sentence-level keys, see usedForms
+  out.set("would + verb (second conditional)", { structure: "second-conditional", day: SECOND_CONDITIONAL_DAY, what: '"would" / "wouldn\'t" / \'d + a verb other than like (the second conditional: I would buy a house)', fix: `Use "would like" (taught), "want to" or the first conditional ("If I have time, I will go"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("if I were", { structure: "if-i-were", day: IF_I_WERE_DAY, what: '"were" after if I / he / she / it (If I were you, If he were rich)', fix: `Use another verb in the past ("If I had time", "If he lived here"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("could / was able to (past ability)", { structure: "could-able", day: COULD_ABLE_DAY, what: '"could" / "couldn\'t" for past ability and "was / were able to"', fix: `Use "can" in the present ("I can swim") or "managed to" (taught), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("next to", { structure: "prepositions-place", day: PREP_PLACE_DAY, what: '"next to" (beside)', fix: `Use "near" or "between" (taught), or explain "next to" in the \`glossary\` of a read_passage.` });
   // present perfect: every participle of the bank (listed, or the regular -ed form), plus been / gone
   const participles = new Set<string>(["been", "gone"]);
@@ -528,6 +558,9 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
     add("if + clause", condition);
     add("when / before / after + clause (time clause)", hasFutureWhenClause(s) || hasBeforeAfterClause(s, gate.get("when / before / after + clause (time clause)")?.verbs ?? new Set()));
     add("if / unless + will", /\bunless\b/.test(s) || (condition && (/\b(?:will|won't)\b|'ll\b/.test(s))));
+    add("would + verb (second conditional)", hasWouldBeyondLike(s));
+    add("if I were", hasUnrealWere(s));
+    add("could / was able to (past ability)", hasPastAbility(s));
     add("present continuous (future)", isPresentContinuousFuture(s, gate.get("present continuous (future)")?.verbs));
   }
   // more / most + a bank adjective, and "better than": sentence-level keys
@@ -602,7 +635,7 @@ export function checkGrammarNotYet(ctx: RuleContext): Problem[] {
       if (forms.length) report(file, `d${String(lesson.day).padStart(3, "0")}`, lesson.day, `${field} "${text}"`, forms);
     }
   }
-  for (const { file, day, sections } of ctx.units) {
+  for (const { file, day, sections, kind } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) {
         const glossed = new Set(glossedWords(ex).flatMap(tokenize));
@@ -610,7 +643,7 @@ export function checkGrammarNotYet(ctx: RuleContext): Problem[] {
         for (const f of checkedEnglish(ex)) {
           if (f.drill || f.bilingual) continue;
           if (isExtraAccept(ex, f.field)) continue;
-          const forms = early(f.text, day, gate, glossed, noteStructures);
+          const forms = early(f.text, day, gate, glossed, noteStructures).filter((form) => !(kind === "checkpoint" && gate.get(form)!.lessonsOnly));
           if (forms.length) report(file, ex.id, day, `${f.field} "${f.text}"`, forms);
         }
       }

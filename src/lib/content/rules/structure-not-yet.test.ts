@@ -15,9 +15,7 @@ const POSITIVE: [string, string][] = [
   ["passive", "No one has been hurt."], ["passive", "Three people have been rescued."], ["passive", "The house has been built."], ["passive", "Rice is grown in Thailand."], ["passive", "The bag is made of paper."],
   ["bare-quote-command", "The referee says stop."], ["bare-quote-command", "The teacher said wait."],
   ["relative-clause", "The man who lives here is a doctor."], ["relative-clause", "This is the place where we met."], ["relative-clause", "The book that is on the table is mine."], ["relative-clause", "The woman whose bag is red is Ann."],
-  ["reported-speech", "He said that he was tired."], ["reported-speech", "She told me a story."], ["reported-speech", "Leo asked if I was ready."],
-  ["could-past-ability", "I could swim when I was six."], ["could-past-ability", "She couldn't walk."], ["could-past-ability", "He was able to walk."],
-  ["would-other", "I would go home."], ["would-other", "I'd go home."], ["would-other", "She wouldn't know."],
+  ["reported-speech", "He said that he was tired."], ["reported-speech", "She told me that she was late."], ["reported-speech", "Leo asked if I was ready."],
   ["might-may-shall", "It might rain."], ["might-may-shall", "May I sit here?"], ["might-may-shall", "We may go."], ["might-may-shall", "Shall we go?"],
   ["as-as", "Leo is as tall as Dan."],
   ["past-perfect", "I had finished my homework."], ["past-perfect", "She had never seen it."],
@@ -50,6 +48,8 @@ describe("structure-not-yet detectors: every structure the validator should hold
     expect(STRUCTURE_DETECTORS.find((d) => d.id === "reported-speech")?.day).toBe(271);
     // conditionals (190, 197) and the present continuous for the future (198) are ERROR gates of grammar-not-yet since weeks 28-29, not warnings here
     expect(STRUCTURE_DETECTORS.filter((d) => d.id === "conditional-if" || d.id === "present-continuous-future")).toEqual([]);
+    // would outside would like (204) and could / was able to (211) are ERROR gates of grammar-not-yet since weeks 30-31
+    expect(STRUCTURE_DETECTORS.filter((d) => d.id === "would-other" || d.id === "could-past-ability")).toEqual([]);
   });
   it.each(POSITIVE)("%s fires on: %s", (id, sentence) => expect(ids(sentence), sentence).toContain(id));
   it.each(NEGATIVE)("is quiet on: %s", (sentence) => expect(ids(sentence), sentence).toEqual([]));

@@ -14,7 +14,7 @@ export const TENSELESS_PAST_PROMPT_RULE = "tenseless-past-prompt";
  * counted back in time (วันก่อน, สัปดาห์ก่อน, เดือนก่อน, ปีก่อน, ชั่วโมงก่อน) . A bare "ก่อน" and a
  * bare "เมื่อ" are NOT markers (ก่อน = before, เมื่อไร = when).
  */
-export const PAST_MARKERS: readonly string[] = ["เมื่อวาน", "เมื่อคืน", "เมื่อก่อน", "ที่แล้ว", "วันก่อน", "สัปดาห์ก่อน", "เดือนก่อน", "ปีก่อน", "ชั่วโมงก่อน", "คืนก่อน"];
+export const PAST_MARKERS: readonly string[] = ["เมื่อวาน", "เมื่อคืน", "เมื่อก่อน", "ที่แล้ว", "วันก่อน", "สัปดาห์ก่อน", "เดือนก่อน", "ปีก่อน", "ชั่วโมงก่อน", "คืนก่อน", "ตอนเด็ก", "ขวบ"]; // ตอนเด็ก / ตอนหกขวบ: a time of life that is over (week 31, could)
 const PAST_STRUCTURES = new Set(["past-be", "past-regular", "past-did", "past-irregular"]);
 
 export function checkTenselessPastPrompt(ctx: RuleContext): Problem[] {
@@ -28,6 +28,8 @@ export function checkTenselessPastPrompt(ctx: RuleContext): Problem[] {
         if (/\b(?:have|has)\b(?!\s+to\b)/i.test(ex.accept[0]) || /'ve\b/i.test(ex.accept[0])) continue;
         // past continuous (was / were + -ing): กำลัง ... ตอนที่ / ขณะที่ in the Thai carries the tense
         if (/\b(?:was|were)\s+(?:not\s+|never\s+)?[a-z]{3,}ing\b/i.test(ex.accept[0])) continue;
+        // second conditional (if + past, would): the past form is unreal, not past time; the Thai carries สมมติว่า / ถ้าฉันเป็นคุณ instead
+        if (/\bif\b/i.test(ex.accept[0]) && /\bwould(?:n't)?\b|'d\b/i.test(ex.accept[0])) continue;
         const past = usedForms(ex.accept[0], gate).filter((f) => PAST_STRUCTURES.has(gate.get(f)!.structure));
         if (past.length === 0 || PAST_MARKERS.some((m) => ex.th.includes(m))) continue;
         problems.push({

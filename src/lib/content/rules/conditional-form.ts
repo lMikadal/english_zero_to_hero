@@ -72,7 +72,8 @@ export function checkConditionalForm(ctx: RuleContext): Problem[] {
   return problems;
 }
 
-const norm = (s: string) => canonicalAnswer(normalizeAnswer(s));
+const expandModals = (s: string) => s.replace(/\b([A-Za-z]+)['’]d\b(?!\s+(?:been|better)\b)/g, "$1 would").replace(/\b([A-Za-z]+)['’]ll\b/g, "$1 will");
+const norm = (s: string) => canonicalAnswer(normalizeAnswer(expandModals(s)));
 const CONJ = new Set(["if", "unless", "when", "while", "before", "after"]);
 const CLAUSE_OPENERS = new Set([...SUBJECT_PRONOUNS, ...NAMES, "the", "my", "your", "his", "her", "our", "their", "a", "an", "this", "that", "there"]);
 const INDIRECT = /\b(?:know|knows|knew|tell|tells|told|ask|asks|asked|wonder|wonders|sure|remember|remembers|say|says|said|see|idea|about)\s+(?:(?:me|him|her|us|them|you)\s+)?(?:when|if)\b/;
@@ -91,7 +92,8 @@ export function reversedClauseOrders(raw: string, finite: ReadonlySet<string>): 
   const s = raw.trim().replace(/[.!?]+$/, "");
   const lower = s.replace(/[’]/g, "'").toLowerCase();
   if (INDIRECT.test(lower) || OTHER_CONNECTOR.test(lower)) return [];
-  const tokens = s.split(/\s+/);
+  // "he'd fly" / "I'll call": read as "he would fly" / "I will call", so a noun and its pronoun can still change places ("Leo would fly anywhere if he had a plane")
+  const tokens = expandModals(s).split(/\s+/);
   const words = tokens.map((t) => t.replace(/,/g, "").toLowerCase());
   const at = words.flatMap((w, i) => {
     if (!CONJ.has(w) || !CLAUSE_OPENERS.has(words[i + 1] ?? "")) return [];
@@ -186,7 +188,7 @@ export function checkZeroWhenAccept(ctx: RuleContext): Problem[] {
       for (const ex of section.exercises) {
         if (ex.type !== "translate_th_en" || !/ถ้า.*ก็/.test(ex.th)) continue;
         const answers = ex.accept.map((a) => a.replace(/[’]/g, "'").toLowerCase().trim());
-        if (!/^if\s/.test(answers[0]) || /\b(?:will|won't)\b|'ll\b|\bgoing\s+to\b/.test(answers[0])) continue;
+        if (!/^if\s/.test(answers[0]) || /\b(?:will|won't|would|wouldn't|could|couldn't)\b|'(?:ll|d)\b|\bgoing\s+to\b/.test(answers[0])) continue; // a first or second conditional is not a general truth
         const front = answers.some((a) => /^when\s/.test(a)), back = answers.some((a) => !/^when\s/.test(a) && /\swhen\s/.test(a));
         if (front && back) continue;
         problems.push({

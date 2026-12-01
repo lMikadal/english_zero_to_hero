@@ -1,0 +1,146 @@
+// Rules from the PR #98 review (weeks 30-31).
+//  "pos-sense"               (WARNING) a bank word whose ONLY entry is a verb, used as a noun: right after a / an / the / my / your / his / her /
+//                                      our / their, or after one adjective or noun modifier ("your excuses", "a surprising show", "the school show").
+//                                      taught-words passes such a word on its spelling, but the learner has only met the verb ("Excuse me", "show me").
+//                                      Not flagged: the nouns of NOUN_USE_OK, everyday nouns that the lessons have used since phase 1 and whose meaning
+//                                      is the verb's ("a walk", "a drink", "my work"): give a word a noun entry instead of adding it there.
+//  "but-comma"               (WARNING) but + subject + verb with no comma before it, in a grammar card (examples and the ✓ side of a ผิดบ่อย pair)
+//                                      and in the model answer of a translate_th_en. Extra accepted answers are not read: the grader ignores commas.
+//  "reported-speech-not-yet" (ERROR)   says / said (that) + subject + could / would / was / were / had before phase 4 (docs/CURRICULUM.md: reported
+//                                      speech is deferred to phase 4, day 271). A direct quote (colon, comma or quotation mark after said) is fine,
+//                                      and so is says + a present clause ("Ray says a calm life is a good life").
+//  "thai-synonym-accept"     (WARNING) a translate_th_en whose Thai has a word of THAI_SYNONYMS (กลัว: afraid / scared / frightened) and whose accept
+//                                      list has one of the family must accept every member that is TAUGHT by that day. One family for now; add a row.
+import type { Problem } from "../loader";
+import { PROPER_NAMES } from "./allowlists";
+import type { RuleContext } from "./context";
+import { checkedEnglish, isExtraAccept } from "./grammar-not-yet";
+import { tokenize } from "./lexicon";
+import { PHASE_4_DAY } from "./structure-not-yet";
+
+export const POS_SENSE_RULE = "pos-sense";
+export const BUT_COMMA_RULE = "but-comma";
+export const REPORTED_SPEECH_NOT_YET_RULE = "reported-speech-not-yet";
+export const THAI_SYNONYM_ACCEPT_RULE = "thai-synonym-accept";
+
+const DETERMINERS = new Set(["a", "an", "the", "my", "your", "his", "our", "their"]);
+const PREPOSITIONS = new Set(["at", "in", "on", "for", "with", "of", "and", "too"]);
+const AUXILIARIES = new Set(["do", "does", "did", "will", "can", "could", "should", "must", "would", "to"]);
+/** Verb-only bank words whose noun use is the same idea and has been in the lessons since phase 1-2 (counted on days 1-217, see docs/FINDINGS.md). */
+// counted on 217 lessons + 6 checkpoints (2026-12-01): promise 13 uses since day 107, work 3, hurt 3 ("his stomach hurt"), pass 1 (boarding pass), drink 1
+export const NOUN_USE_OK: ReadonlySet<string> = new Set(["walk", "promise", "work", "hurt", "pass", "drink"]);
+
+export function checkPosSense(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  const nouns = new Set<string>(), verbs = new Set<string>(), adjectives = new Set<string>(), others = new Set<string>();
+  for (const { item } of ctx.bank.values()) {
+    const word = item.word.toLowerCase();
+    if (word.includes(" ")) continue;
+    if (item.pos === "verb") verbs.add(word);
+    else others.add(word);
+    if (item.pos === "noun") nouns.add(word);
+    if (item.pos === "adjective") adjectives.add(word);
+  }
+  const verbOnly = (t: string): string | undefined => [t, t.replace(/s$/, ""), t.replace(/es$/, "")].find((x) => verbs.has(x) && !others.has(x) && !NOUN_USE_OK.has(x));
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type === "grammar_note") continue;
+        for (const f of checkedEnglish(ex)) {
+          if (f.drill || f.bilingual || isExtraAccept(ex, f.field)) continue;
+          for (const sentence of f.text.split(/(?<=[.!?:])\s+|\n+/)) {
+            const t = tokenize(sentence);
+            const hit = t.flatMap((d, i) => {
+              if (!DETERMINERS.has(d)) return [];
+              const direct = verbOnly(t[i + 1] ?? "");
+              const pluralAfterA = (d === "a" || d === "an") && direct !== t[i + 1]; // "a cooks": a letter or a table cell, not a noun phrase
+              if (direct && !pluralAfterA && !nouns.has(t[i + 2] ?? "")) return [`${d} ${t[i + 1]}`];
+              // after an adjective any form; after a noun only the base form ("the school show"): "the bus stops" is a subject and its verb
+              const next = t[i + 2] ?? "";
+              const compound = nouns.has(t[i + 1] ?? "") && verbs.has(next) && (t[i + 3] === undefined || PREPOSITIONS.has(t[i + 3])) && !t.slice(0, i).some((x) => AUXILIARIES.has(x));
+              const after = adjectives.has(t[i + 1] ?? "") || compound ? verbOnly(next) : undefined;
+              return after && !nouns.has(t[i + 3] ?? "") ? [`${d} ${t[i + 1]} ${t[i + 2]}`] : [];
+            })[0];
+            if (hit) problems.push({ rule: POS_SENSE_RULE, file, id: ex.id, severity: "warning", message: `${f.field} "${sentence.trim()}": "${hit}" uses a word as a noun, but the vocab bank only has it as a verb, so the learner has not met this sense. Reword it, or give the word a noun entry (like v-rain-verb / v-show-noun) and teach it.` });
+          }
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+const SUBJECTS = `(?:i|you|he|she|it|we|they|${PROPER_NAMES.map((n) => n.toLowerCase()).join("|")})`;
+const BUT_CLAUSE = new RegExp(`[a-z']\\s+but\\s+${SUBJECTS}\\s+[a-z']+`);
+const missingComma = (s: string) => BUT_CLAUSE.test(s.replace(/[’]/g, "'").toLowerCase());
+
+export function checkButComma(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        const texts: [string, string][] = [];
+        if (ex.type === "grammar_note") {
+          ex.examples.forEach((e, i) => texts.push([`examples[${i}].en`, e.en]));
+          // the ✓ side of each "wrong ✗ → right ✓" pair
+          for (const m of ex.bodyTh.matchAll(/→\s*([^✓✗→]+?)\s*✓/g)) texts.push(["bodyTh ✓", m[1]]);
+        } else if (ex.type === "translate_th_en") texts.push(["accept[0]", ex.accept[0]]);
+        for (const [field, text] of texts) {
+          if (missingComma(text)) problems.push({ rule: BUT_COMMA_RULE, file, id: ex.id, severity: "warning", message: `${field} "${text}": but joins two clauses here, so it takes a comma before it ("The hotel is small, but it is clean"). No comma only between two words ("small but clean").` });
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+const REPORTED = new RegExp(`\\b(?:says|say|said)\\s+(?:that\\s+)?(?:${SUBJECTS}|(?:the|my|his|her|our|their)\\s+[a-z]+)\\s+(?:could|couldn't|would|wouldn't|was|wasn't|were|weren't|had)\\b`);
+
+export function checkReportedSpeechNotYet(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, day, sections } of ctx.units) {
+    if (day >= PHASE_4_DAY) continue;
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type === "grammar_note") continue;
+        for (const f of checkedEnglish(ex)) {
+          if (f.drill || f.bilingual) continue;
+          for (const sentence of f.text.split(/(?<=[.!?])\s+|\n+/)) {
+            if (!REPORTED.test(sentence.replace(/[’]/g, "'").toLowerCase())) continue;
+            problems.push({ rule: REPORTED_SPEECH_NOT_YET_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": reported speech (says / said + a clause in the past or with could / would) is taught in phase 4 (day ${PHASE_4_DAY}). Use a direct quote (He said: "I was nervous.") or tell it as a fact ("He was nervous").` });
+          }
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+/** Thai word -> the English words a learner may choose. `not` = Thai prefixes that make it another word (น่ากลัว = scary). */
+export const THAI_SYNONYMS: readonly { th: string; not: RegExp; en: readonly string[] }[] = [
+  { th: "กลัว", not: /น่า(?:หวาด)?กลัว/g, en: ["afraid", "scared", "frightened"] },
+];
+
+export function checkThaiSynonymAccept(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  const taughtDay = new Map<string, number>();
+  for (const [id, { day }] of ctx.taughtIn) {
+    const word = ctx.bank.get(id)?.item.word.toLowerCase();
+    if (word && !taughtDay.has(word)) taughtDay.set(word, day);
+  }
+  for (const { file, day, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type !== "translate_th_en") continue;
+        for (const family of THAI_SYNONYMS) {
+          if (!ex.th.replace(family.not, "").includes(family.th)) continue;
+          const used = new Set(ex.accept.flatMap((a) => tokenize(a)));
+          if (!family.en.some((w) => used.has(w))) continue;
+          const missing = family.en.filter((w) => (taughtDay.get(w) ?? Infinity) <= day && !used.has(w));
+          if (missing.length) problems.push({ rule: THAI_SYNONYM_ACCEPT_RULE, file, id: ex.id, severity: "warning", message: `th "${ex.th}" has ${family.th}, which a learner may translate as ${family.en.join(" / ")}; accept has no answer with ${missing.map((w) => `"${w}"`).join(", ")} (taught by day ${day}). Add the answer(s).` });
+        }
+      }
+    }
+  }
+  return problems;
+}

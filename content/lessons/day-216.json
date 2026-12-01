@@ -1,0 +1,388 @@
+{
+  "day": 216,
+  "phase": 3,
+  "week": 31,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: could, was able to, bored and boring",
+    "th": "ทบทวน: could, was able to, bored และ boring"
+  },
+  "objectives": [
+    {
+      "en": "Talk about past ability with could, couldn't and was able to",
+      "th": "พูดถึงความสามารถในอดีตด้วย could, couldn't และ was able to"
+    },
+    {
+      "en": "Choose -ed for a feeling and -ing for its cause: I am bored, the film is boring",
+      "th": "เลือก -ed กับความรู้สึก และ -ing กับสิ่งที่ทำให้รู้สึก: I am bored, the film is boring"
+    },
+    {
+      "en": "Say the three sounds of -ed: interested, surprised, relaxed",
+      "th": "ออกเสียง -ed ทั้งสามแบบได้: interested, surprised, relaxed"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d216-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม -ed สามแบบ: interested /ɪd/, surprised /d/, relaxed /t/"
+          },
+          "text": "I was interested, surprised and relaxed.",
+          "ipa": "/aɪ wəz ˈɪntrəstɪd sərˈpraɪzd ənd rɪˈlækst/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d216-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: could / was able to และ -ed / -ing",
+          "bodyTh": "ความสามารถทั่วไปในอดีต: could + กริยา I could swim when I was six. ทำสำเร็จครั้งหนึ่ง: was / were able to I was able to open the door. ทำไม่ได้: couldn't ความรู้สึกของคน: -ed I am bored. สิ่งที่ทำให้รู้สึก: -ing The film is boring.\nผิดบ่อย: I could to swim ✗ → I could swim ✓ และ ฉันเบื่อ: I am boring ✗ → I am bored ✓",
+          "examples": [
+            {
+              "en": "I could swim when I was six.",
+              "th": "ตอนหกขวบฉันว่ายน้ำได้"
+            },
+            {
+              "en": "The test was difficult, but Leo was able to solve every problem.",
+              "th": "ข้อสอบยาก แต่ลีโอแก้โจทย์ได้ทุกข้อ"
+            },
+            {
+              "en": "I am bored.",
+              "th": "ฉันเบื่อ"
+            },
+            {
+              "en": "The film is boring.",
+              "th": "หนังน่าเบื่อ"
+            }
+          ],
+          "structures": [
+            "could-able",
+            "ed-ing-adjectives"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ทำได้ทั่วไป (อดีต)",
+              "could + กริยา",
+              "I could swim"
+            ],
+            [
+              "ทำสำเร็จครั้งหนึ่ง",
+              "was / were able to + กริยา",
+              "I was able to escape"
+            ],
+            [
+              "ความรู้สึก",
+              "คำคุณศัพท์ -ed",
+              "I am interested"
+            ],
+            [
+              "สิ่งที่ทำให้รู้สึก",
+              "คำคุณศัพท์ -ing",
+              "It is interesting"
+            ]
+          ]
+        },
+        {
+          "id": "d216-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าตอนเด็กโรสทำอะไรไม่ได้"
+          },
+          "audioText": "Rose: When I was a kid, I couldn't speak English. I failed one test, but I did not quit. Speaking is a skill. I had the ability, and I succeeded. On Monday Leo was able to solve every problem in his maths test. This morning the cat climbed a tall tree, but Leo was able to reach it.",
+          "question": {
+            "en": "What couldn't Rose do when she was a kid?",
+            "th": "ตอนเด็กโรสทำอะไรไม่ได้"
+          },
+          "choices": [
+            "Speak English",
+            "Read",
+            "Cook"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d216-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าคืนนี้แนนรู้สึกอย่างไร"
+          },
+          "audioText": "Nan: The new schedule is confusing, and I am confused. Yesterday was a tiring day, but I had a surprising gift: flowers! I was surprised and excited. Tonight I am listening to relaxing music. I feel relaxed. I am interested in music.",
+          "question": {
+            "en": "How does Nan feel tonight?",
+            "th": "คืนนี้แนนรู้สึกอย่างไร"
+          },
+          "choices": [
+            "Relaxed",
+            "Confused",
+            "Annoyed"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d216-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครหงุดหงิด"
+          },
+          "audioText": "Leo: The storm on Tuesday was frightening. I was frightened and Dan was annoyed. The noise was annoying. Ann had an embarrassing day: she was embarrassed at the market. I feel nervous before a match, and Mali sometimes feels lonely. Rose was amazed: the lightning was beautiful. Every feeling has a reason.",
+          "question": {
+            "en": "Who was annoyed?",
+            "th": "ใครหงุดหงิด"
+          },
+          "choices": [
+            "Dan",
+            "Leo",
+            "Ann"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d216-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I was able to solve the problem. The film was boring."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d216-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I could swim when I was six.",
+            "I couldn't speak English.",
+            "Leo was able to solve every problem.",
+            "I am bored.",
+            "The film is boring.",
+            "I am interested in science.",
+            "It was a tiring day.",
+            "The news was surprising.",
+            "The thunder was frightening.",
+            "It is a good feeling."
+          ]
+        },
+        {
+          "id": "d216-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณทำได้ตอนเด็ก และสิ่งที่คุณสนใจตอนนี้"
+          },
+          "prompt": "What could you do when you were a kid, and what are you interested in now?",
+          "sampleAnswer": "I could ride a bike when I was a kid. Now I am interested in music.",
+          "keywords": [
+            "could"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d216-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo writes in his diary. \"This week was exciting. On Monday I had a difficult maths test. I was nervous, but I was able to solve every problem. I did not fail! On Tuesday the storm was frightening and I couldn't sleep. On Wednesday I was bored: it rained, and my book was boring. Ann told me an embarrassing story, and I laughed. On Thursday Ray repaired my bike. It is a good skill, and Ray says I have the ability to learn it. I was surprised! Now I feel relaxed. It is a good feeling.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What was Leo able to do on Monday?",
+                "th": "วันจันทร์ลีโอทำอะไรได้"
+              },
+              "choices": [
+                "Solve every problem",
+                "Sleep well",
+                "Repair a car"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why was Leo bored on Wednesday?",
+                "th": "ทำไมวันพุธลีโอเบื่อ"
+              },
+              "choices": [
+                "It rained, and his book was boring.",
+                "He had a test.",
+                "Ann was late."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How does Leo feel now?",
+                "th": "ตอนนี้ลีโอรู้สึกอย่างไร"
+              },
+              "choices": [
+                "Relaxed",
+                "Frightened",
+                "Embarrassed"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d216-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Yesterday",
+            "Leo",
+            "was",
+            "able",
+            "to",
+            "solve",
+            "every",
+            "problem"
+          ],
+          "answer": "Yesterday Leo was able to solve every problem",
+          "statementOnly": true
+        },
+        {
+          "id": "d216-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย could และ boring (ทำได้ในอดีต; น่าเบื่อ)"
+          },
+          "text": "When I was six, I ___ swim. The film was ___, so I was bored.",
+          "answer": [
+            "could",
+            "boring"
+          ]
+        },
+        {
+          "id": "d216-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตอนเด็กฉันขี่จักรยานไม่ได้",
+          "accept": [
+            "I could not ride a bike when I was a kid",
+            "I could not ride a bike when I was a child",
+            "I could not ride a bike when I was young",
+            "I was not able to ride a bike when I was a kid",
+            "I was not able to ride a bike when I was a child",
+            "I was not able to ride a bike when I was young",
+            "When I was a kid, I could not ride a bike",
+            "When I was a kid, I was not able to ride a bike",
+            "When I was a child, I could not ride a bike",
+            "When I was a child, I was not able to ride a bike",
+            "When I was young, I could not ride a bike",
+            "When I was young, I was not able to ride a bike",
+            "I could not ride a bike as a child",
+            "I was not able to ride a bike as a child",
+            "As a child, I could not ride a bike",
+            "As a child, I was not able to ride a bike"
+          ]
+        },
+        {
+          "id": "d216-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันสนใจวิทยาศาสตร์ แต่หนังสือเล่มนี้น่าเบื่อ",
+          "accept": [
+            "I am interested in science, but this book is boring",
+            "I am interested in science, but the book is boring"
+          ]
+        },
+        {
+          "id": "d216-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อคืนพายุน่ากลัว และลีโอก็กลัว",
+          "accept": [
+            "Last night the storm was frightening, and Leo was frightened",
+            "Last night the storm was frightening, and Leo was afraid",
+            "Last night the storm was frightening, and Leo was scared",
+            "The storm was frightening last night, and Leo was frightened",
+            "The storm was frightening last night, and Leo was afraid",
+            "The storm was frightening last night, and Leo was scared",
+            "The storm was scary last night, and Leo was frightened",
+            "The storm was scary last night, and Leo was afraid",
+            "The storm was scary last night, and Leo was scared",
+            "Last night the storm was scary, and Leo was frightened",
+            "Last night the storm was scary, and Leo was afraid",
+            "Last night the storm was scary, and Leo was scared"
+          ]
+        },
+        {
+          "id": "d216-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค เล่าสิ่งที่คุณทำได้และทำไม่ได้ตอนเด็ก และความรู้สึกของคุณในสัปดาห์นี้ ใช้ could, couldn't, was able to และคำคุณศัพท์ -ed / -ing ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about what you could and couldn't do when you were a kid, and how you felt this week. Use I could ..., I couldn't ..., I was able to ... and -ed / -ing adjectives.",
+          "minWords": 20
+        },
+        {
+          "id": "d216-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-interested"
+        }
+      ]
+    }
+  ]
+}
