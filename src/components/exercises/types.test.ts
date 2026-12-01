@@ -19,6 +19,7 @@ it("AnswerFor maps each graded type to the answer kind that gradeExercise expect
   expectTypeOf<AnswerFor<"repeat_after_me">>().toEqualTypeOf<Kind<"self">>();
   expectTypeOf<AnswerFor<"shadowing">>().toEqualTypeOf<Kind<"self">>();
   expectTypeOf<AnswerFor<"speak_answer">>().toEqualTypeOf<Kind<"self">>();
+  expectTypeOf<AnswerFor<"roleplay">>().toEqualTypeOf<Kind<"roleplay">>();
   expectTypeOf<AnswerFor<"phoneme_intro">>().toEqualTypeOf<never>();
   expect(true).toBe(true);
 });

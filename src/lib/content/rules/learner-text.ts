@@ -23,7 +23,16 @@ export function learnerEnglish(ex: Exercise): LearnerField[] {
     case "dictation": return [{ field: "audioText", text: ex.audioText }];
     case "shadowing": return list("lines", ex.lines);
     case "speak_answer": return [{ field: "prompt", text: ex.prompt }, { field: "sampleAnswer", text: ex.sampleAnswer }];
-    case "roleplay": return [bi("scenario", ex.scenario.en), ...ex.goals.map((g, i) => bi(`goals[${i}]`, g.en))];
+    // The scripted turns are model text the learner hears, reads and is expected to produce: never "bilingual", even where a
+    // Thai line stands next to them. A hint is Thai, but an English word inside it is learner-visible English too.
+    case "roleplay":
+      return [
+        bi("scenario", ex.scenario.en), ...ex.goals.map((g, i) => bi(`goals[${i}]`, g.en)),
+        ...(ex.turns ?? []).flatMap((t, i) => [
+          { field: `turns[${i}].partner.en`, text: t.partner.en }, { field: `turns[${i}].sample.en`, text: t.sample.en },
+          ...(t.hint ? [{ field: `turns[${i}].hint.th`, text: t.hint.th }] : []),
+        ]),
+      ];
     case "read_passage":
       return [
         { field: "text", text: ex.text },

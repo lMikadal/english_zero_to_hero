@@ -20,7 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { expect, request, test, type APIRequestContext, type Page } from "@playwright/test";
 import { counter, exercisesOf, expectStored, loadCheckpoint, playSitting, resultHeading, resumeNumber, watchAttempts } from "./helpers/checkpoint";
-import { SLOW, expectNoHorizontalScroll, playStep, stepLabel } from "./helpers/day1";
+import { SLOW, expectNoHorizontalScroll, playStep, stepLabel, ROLEPLAY_TAP_GAP_MS } from "./helpers/day1";
 
 const baseURL = process.env.BASE_URL ?? "http://localhost:3000";
 const API_TIMEOUT = 90_000;
@@ -482,4 +482,155 @@ test("use_in_sentence in a phase-3 lesson: the requirements gate the check, the 
   // self-rated: no retry round, the replay ends
   await expect(page.getByRole("heading", { level: 1, name: "จบการเล่นซ้ำแล้ว" })).toBeVisible(SLOW);
   await expect(page.getByText("ทบทวนข้อที่ตอบผิด")).toHaveCount(0);
+});
+
+// ---- roleplay (phase 3). Same reason to live here as the two above, and it runs after them: that test left the learner
+// with day 172 finished; this one finishes day 173.
+const ROLEPLAY_DAY = 173;
+const ROLEPLAY_ID = "d173-speak-03";
+
+test("roleplay in a phase-3 lesson: a scripted conversation on one page, a sample after each answer, the goals self-rated, ONE attempt stored unscored and not retried", async ({ page, request: api }) => {
+  test.setTimeout(300_000);
+  type Turn = { partner: { en: string; th?: string }; sample: { en: string; th: string }; hint?: { th: string } };
+  type Item = { id: string; type: string; instruction: { th: string }; scenario?: { en: string; th: string }; goals?: { en: string; th: string }[]; turns?: Turn[]; [k: string]: unknown };
+  const lesson = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content/lessons", `day-${ROLEPLAY_DAY}.json`), "utf8")) as { sections: { skill: string; exercises: Item[] }[] };
+  const speaking = lesson.sections.find((s) => s.exercises.some((e) => e.id === ROLEPLAY_ID));
+  expect(speaking?.skill, `${ROLEPLAY_ID} is in the speaking section of day ${ROLEPLAY_DAY}`).toBe("speaking");
+  const item = speaking!.exercises.find((e) => e.id === ROLEPLAY_ID)!;
+  expect(item.type).toBe("roleplay");
+  const turns = item.turns!;
+  const goals = item.goals!;
+  expect(turns.length, "this test plays three turns: aloud, typed, aloud").toBe(3);
+  expect(goals.length).toBe(3);
+
+  for (let day = SENTENCE_DAY + 1; day <= ROLEPLAY_DAY; day++) {
+    const res = await api.post("/api/lessons/complete", { data: { day, sessionId: crypto.randomUUID(), completedAt: new Date().toISOString() }, timeout: API_TIMEOUT });
+    expect(res.status(), `POST /api/lessons/complete day ${day}`).toBe(200);
+    const pending = ((await res.json()) as { pendingCheckpoint: number | null }).pendingCheckpoint;
+    if (pending !== null) await sitCheckpointByApi(api, pending);
+  }
+
+  // what the page sends for this exercise, and what the server answers
+  const sent: { answer: unknown; result?: Record<string, unknown> }[] = [];
+  page.on("response", (response) => {
+    const request = response.request();
+    if (request.method() !== "POST" || new URL(response.url()).pathname !== "/api/attempts") return;
+    void (async () => {
+      const attempts = (request.postDataJSON() as { attempts: { id: string; exerciseId: string; answer: unknown }[] }).attempts;
+      const results = response.status() === 200 ? ((await response.json()) as { results: ({ id: string } & Record<string, unknown>)[] }).results : [];
+      for (const a of attempts) if (a.exerciseId === ROLEPLAY_ID) sent.push({ answer: a.answer, result: results.find((r) => r.id === a.id) ?? { httpStatus: response.status() } });
+    })().catch(() => {});
+  });
+
+  await page.goto(`/day/${ROLEPLAY_DAY}?skill=speaking`);
+  await expect(page.getByText("เล่นซ้ำ · พูด", { exact: true })).toBeVisible(SLOW);
+  for (const ex of speaking!.exercises) {
+    if (ex.id === ROLEPLAY_ID) break;
+    await expect(page.getByRole("heading", { level: 3 }).first(), `${ex.id}: instruction`).toHaveText(ex.instruction.th, SLOW);
+    const before = await stepLabel(page).innerText();
+    await playStep(page, ex);
+    await expect.poll(async () => (await stepLabel(page).innerText()) !== before, SLOW).toBe(true);
+  }
+
+  // Every English line is looked up inside its own part of the page (the conversation list, one reply group, the goals):
+  // the same words come back in a partner line, a sample and what the learner types.
+  const talk = page.getByRole("list", { name: "บทสนทนา" });
+  const line = (i: number) => talk.getByRole("listitem").nth(i);
+  const reply = (n: number) => page.getByRole("group", { name: `คำตอบของคุณ ตาที่ ${n}`, exact: true });
+  const said = page.getByRole("button", { name: "พูดแล้ว", exact: true });
+  const typeInstead = page.getByRole("button", { name: "พิมพ์แทน", exact: true });
+  const checklist = page.getByRole("group", { name: "ทำได้ตามเป้าหมายไหม" });
+  const save = page.getByRole("button", { name: "บันทึกผล", exact: true });
+  /** On screen and not under the sticky action bar, read without Playwright scrolling to it. */
+  const reachable = (target: typeof said, message: string) => expect.poll(() => target.evaluate((b) => {
+    const r = b.getBoundingClientRect();
+    const at = document.elementFromPoint(r.left + r.width / 2, r.bottom - 3);
+    return r.top >= 0 && r.bottom <= window.innerHeight && at !== null && (at === b || b.contains(at));
+  }), { ...SLOW, message }).toBe(true);
+
+  // the start: the scenario, the partner's first line with its hint, nothing of the later turns
+  await expect(page.getByRole("heading", { level: 3 }).first()).toHaveText(item.instruction.th, SLOW);
+  await expect(page.getByText(item.scenario!.th, { exact: true })).toBeVisible();
+  await expect(talk.getByRole("listitem")).toHaveCount(1);
+  await expect(line(0)).toContainText(turns[0].partner.en);
+  await expect(page.getByText(turns[0].hint!.th, { exact: true })).toBeVisible();
+  await expect(page.getByText("ตาที่ 1 / 3", { exact: true })).toBeVisible();
+  await expect(reply(1)).toHaveCount(0);
+  await expect(checklist).toHaveCount(0);
+  await expectNoHorizontalScroll(page, "roleplay at the start");
+
+  // turn 1, aloud: the sample appears with focus on it, the partner's next line follows, and the two buttons are reachable
+  // a double tap: the second tap finds the buttons of turn 2 under it and must answer nothing
+  // (focus is asserted on turns 2 and 3: here the second tap itself puts focus on the button it lands on)
+  await said.dblclick();
+  await expect(reply(1)).toBeVisible(SLOW);
+  await expect(reply(1)).toContainText("(พูดตอบแล้ว)");
+  await expect(reply(1)).toContainText(turns[0].sample.en);
+  await expect(reply(1)).toContainText(turns[0].sample.th);
+  await expect(talk.getByRole("listitem")).toHaveCount(2);
+  await expect(line(1)).toContainText(turns[1].partner.en);
+  await expect(page.getByText("ตาที่ 2 / 3", { exact: true })).toBeVisible();
+  await reachable(said, "after turn 1 the two buttons are on screen and not covered, without scrolling by hand");
+
+  await expect(reply(2)).toHaveCount(0);
+  await page.waitForTimeout(ROLEPLAY_TAP_GAP_MS);
+
+  // "พิมพ์แทน" is not a one-way door: ย้อนกลับ throws the draft away and brings the two buttons back, focus on พูดแล้ว
+  await typeInstead.click();
+  const box = page.getByRole("textbox", { name: "พิมพ์คำตอบของคุณ" });
+  await box.fill("i lik");
+  await page.getByRole("button", { name: "ย้อนกลับ", exact: true }).click();
+  await expect(box).toHaveCount(0);
+  await expect(said).toBeFocused();
+  await expect(reply(2)).toHaveCount(0);
+  await page.waitForTimeout(ROLEPLAY_TAP_GAP_MS);
+
+  // turn 2, typed the learner's way (no capitals, no full stop): the keyboard must not fix it
+  await typeInstead.click();
+  await expect(box).toBeFocused();
+  await expect(box).toHaveValue("");
+  await expect(page.getByRole("button", { name: "ย้อนกลับ", exact: true })).toBeVisible();
+  await expect(box).toHaveAttribute("spellcheck", "false");
+  await expect(box).toHaveAttribute("autocorrect", "off");
+  await expect(box).toHaveAttribute("autocapitalize", "none");
+  const send = page.getByRole("button", { name: "ส่ง", exact: true });
+  await expect(send).toBeDisabled();
+  const mine = "i like football <b>too</b>";
+  await box.fill(mine);
+  await expectNoHorizontalScroll(page, "roleplay while typing");
+  await send.click();
+  await expect(reply(2)).toBeFocused(SLOW);
+  await expect(reply(2).getByText(mine, { exact: true })).toBeVisible(); // shown as text: the tags are characters
+  await expect(reply(2).locator("b")).toHaveCount(0);
+  await expect(reply(2)).toContainText(turns[1].sample.en);
+  await expect(line(2)).toContainText(turns[2].partner.en);
+  await reachable(said, "after turn 2 the two buttons are on screen and not covered");
+  await page.waitForTimeout(ROLEPLAY_TAP_GAP_MS);
+
+  // turn 3, aloud: the conversation is over, the goals checklist and the save button are reachable; nothing was sent so far
+  await said.click();
+  await expect(reply(3)).toBeFocused(SLOW);
+  await expect(reply(3)).toContainText(turns[2].sample.en);
+  await expect(said).toHaveCount(0);
+  const ticks = checklist.getByRole("checkbox");
+  await expect(ticks).toHaveCount(goals.length);
+  for (const g of goals) await expect(checklist).toContainText(g.th);
+  await reachable(save, "after the last turn the save button is on screen and not covered");
+  expect(sent, "nothing is sent before the learner saves").toEqual([]);
+  await ticks.nth(0).check();
+  await ticks.nth(2).check();
+  await expectNoHorizontalScroll(page, "roleplay with the goals checklist");
+
+  await save.click();
+  await expect(page.locator("#step-feedback")).toContainText("บันทึกแล้ว", SLOW);
+  await expect.poll(() => sent.length, SLOW).toBe(1);
+  expect(sent[0].answer).toEqual({ kind: "roleplay", turns: [{ mode: "spoken" }, { mode: "typed", text: mine }, { mode: "spoken" }], goals: [true, false, true] });
+  expect(sent[0].result).toMatchObject({ status: "created", correct: false, score: null });
+  await expect(ticks.nth(0)).toBeDisabled();
+  await page.getByRole("button", { name: "ถัดไป" }).click();
+
+  // self-rated: no retry round although a goal was left unticked; the replay ends, and only one attempt was ever sent
+  await expect(page.getByRole("heading", { level: 1, name: "จบการเล่นซ้ำแล้ว" })).toBeVisible(SLOW);
+  await expect(page.getByText("ทบทวนข้อที่ตอบผิด")).toHaveCount(0);
+  expect(sent).toHaveLength(1);
 });

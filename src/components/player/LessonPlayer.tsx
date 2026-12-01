@@ -10,7 +10,7 @@ import {
 import type { ExerciseType, Lesson } from "@/lib/content/schema";
 import type { SyncSink } from "@/lib/offline/sink";
 import { REPLAY_SKILL_LABEL_TH, replaySections } from "@/lib/practice/replay";
-import { isRegistered, renderExercise } from "@/components/exercises/registry";
+import { canPlay, renderExercise } from "@/components/exercises/registry";
 import type { VocabLookup } from "@/components/exercises/types";
 import { CompletionScreen, type Completion } from "./CompletionScreen";
 import { PlayerFrame } from "./PlayerFrame";
@@ -49,7 +49,7 @@ export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillPr
   const [skill] = useState(mode === "practice" ? skillProp : null);
   const [state, dispatch] = useReducer(playerReducer, undefined, () =>
     createPlayerState({
-      lesson, sections: mode === "practice" ? replaySections(lesson, skill) : undefined, sessionId: newId(), now: clock(), isSupported: isRegistered,
+      lesson, sections: mode === "practice" ? replaySections(lesson, skill) : undefined, sessionId: newId(), now: clock(), isSupported: canPlay,
     }),
   );
   const [completion, setCompletion] = useState<Completion | null>(null);
@@ -149,7 +149,7 @@ export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillPr
       return (
         <PracticeCompletionScreen
           day={lesson.day} skill={skill} result={practiceCompletion} localScore={firstAttemptScore(state)}
-          selfRated={Object.values(state.answers).some((r) => r.answer.kind === "self")} onRetry={complete} onReplay={onReplay}
+          selfRated={Object.values(state.answers).some((r) => r.answer.kind === "self" || r.answer.kind === "roleplay")} onRetry={complete} onReplay={onReplay}
         />
       );
     }

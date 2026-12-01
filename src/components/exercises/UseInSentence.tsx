@@ -9,13 +9,11 @@ import { Card } from "./ui/Card";
 import { CheckButton } from "./ui/CheckButton";
 import { ExerciseShell } from "./ui/ExerciseShell";
 import { Instruction } from "./ui/Instruction";
+import { keepInView } from "./ui/keep-in-view";
 import { MixedText } from "./ui/MixedText";
 import { SelfRating } from "./ui/SelfRating";
 
 const WRITING_LABELS = { ok: "เขียนได้", unsure: "ยังไม่มั่นใจ" } as const;
-/** Kept free under the check button: the player's sticky action bar (its bottom padding) lies over the last pixels of the screen. */
-const BAR_ROOM = 40;
-
 /**
  * With the keyboard up (about 440px left at 360px) the word card, the prompt, the box and the button do not all fit. While the
  * box has focus, keep the bottom of `target` (the check button) inside the visible area: on focus and whenever the visible
@@ -23,15 +21,6 @@ const BAR_ROOM = 40;
  */
 function keepAboveKeyboard(target: HTMLElement | null, field: HTMLElement | null) {
   if (document.activeElement === field) keepInView(target);
-}
-
-/** Scrolls just enough to bring the bottom of `target` above the action bar (and the keyboard); nothing when it already is. */
-function keepInView(target: HTMLElement | null) {
-  if (!target) return;
-  const vv = window.visualViewport;
-  const visibleBottom = (vv ? vv.offsetTop + vv.height : window.innerHeight) - BAR_ROOM;
-  const hidden = target.getBoundingClientRect().bottom - visibleBottom;
-  if (hidden > 0) window.scrollBy({ top: hidden, behavior: "instant" });
 }
 
 /**

@@ -1,6 +1,7 @@
 // Zod schemas for lesson and vocab files. Keep in sync with docs/CONTENT_SCHEMA.md.
 // Every object is strict: unknown keys are errors, so typos in content are caught.
 import { z } from "zod";
+import { ROLEPLAY_MAX_GOALS, ROLEPLAY_MAX_TURNS, ROLEPLAY_MIN_TURNS } from "@/lib/answers/roleplay";
 
 export const CEFR_LEVELS = ["preA1", "A1", "A2", "B1", "B2", "C1"] as const;
 export const VOCAB_LEVELS = ["A1", "A2", "B1", "B2", "C1"] as const;
@@ -58,9 +59,20 @@ export const speakAnswerSchema = z.strictObject({
   ...base, type: z.literal("speak_answer"),
   prompt: text, sampleAnswer: text, keywords: z.array(text).min(1).optional(),
 });
+/** One scripted turn: what the partner says (shown and voiced), a model reply shown after the learner's own, and an optional Thai hint for the reply. */
+export const roleplayTurnSchema = z.strictObject({
+  partner: z.strictObject({ en: text, th: thai.optional() }),
+  sample: bilingual,
+  hint: z.strictObject({ th: thai }).optional(),
+});
+/**
+ * `turns`: the scripted conversation (no AI). Absent = not playable yet (the player shows "ยังไม่รองรับ"); `aiRole` is kept
+ * for a later AI mode. `goals` are what the learner ticks at the end.
+ */
 export const roleplaySchema = z.strictObject({
   ...base, type: z.literal("roleplay"),
-  scenario: bilingual, aiRole: text, goals: z.array(bilingual).min(1),
+  scenario: bilingual, aiRole: text, goals: z.array(bilingual).min(1).max(ROLEPLAY_MAX_GOALS),
+  turns: z.array(roleplayTurnSchema).min(ROLEPLAY_MIN_TURNS).max(ROLEPLAY_MAX_TURNS).optional(),
 });
 export const readPassageSchema = z.strictObject({
   ...base, type: z.literal("read_passage"),

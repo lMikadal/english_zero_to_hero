@@ -14,6 +14,7 @@ vi.mock("@/components/exercises/registry", async () => {
   type Handlers = { onAnswer(a: unknown): void; onContinue(): void };
   return {
     isRegistered: () => true,
+    canPlay: () => true,
     renderExercise: (ex: { type: string; answer?: number }, p: Handlers) => {
       const wrong = { kind: "choice", selected: ex.answer === 0 ? 1 : 0 };
       return h("div", null,

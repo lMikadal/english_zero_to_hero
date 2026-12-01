@@ -13,7 +13,7 @@ const RIGHT: Grade = { correct: true, score: 1 };
 const WRONG: Grade = { correct: false, score: 0 };
 const ANSWER: AttemptAnswer = { kind: "choice", selected: 0 };
 const SUPPORTED = new Set(["phoneme_intro", "listen_choose", "dictation", "repeat_after_me", "minimal_pair", "shadowing"]);
-const isSupported = (t: string) => SUPPORTED.has(t);
+const isSupported = (e: Pick<Exercise, "type">) => SUPPORTED.has(e.type);
 
 function lessonOf(ids: string[]): Lesson {
   const exercises = ids.map(get) as Exercise[];
@@ -158,7 +158,16 @@ describe("playerReducer", () => {
     const s = createPlayerState({ lesson: readLesson(3), sessionId: SESSION, now: 0, isSupported });
     const types = s.items.filter((i) => !i.step.supported).map((i) => i.step.exercise.type);
     expect(types.length).toBeGreaterThan(0);
-    expect(types.every((t) => !isSupported(t))).toBe(true);
+    expect(types.every((type) => !isSupported({ type }))).toBe(true);
+  });
+
+  it("asks about the exercise, not only its type: one roleplay with scripted turns is supported, one without is not", () => {
+    const bi = { en: "x", th: "ก" };
+    const bare = { id: "d001-speak-08", type: "roleplay", instruction: { th: "ก" }, scenario: bi, aiRole: "x", goals: [bi] } as Exercise;
+    const turn = { partner: { en: "Hi!" }, sample: { en: "Hello!", th: "สวัสดี" } };
+    const scripted = { ...bare, id: "d001-speak-09", turns: [turn, turn, turn] } as Exercise;
+    const steps = buildSteps({ sections: [{ skill: "speaking", title: bi, exercises: [bare, scripted] }] }, (e) => e.type === "roleplay" && e.turns !== undefined);
+    expect(steps.map((x) => x.supported)).toEqual([false, true]);
   });
 
   it("firstAttemptScore averages only first-try scores and ignores null scores", () => {

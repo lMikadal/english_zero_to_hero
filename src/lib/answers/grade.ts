@@ -4,6 +4,7 @@
 import type { AttemptAnswer } from "@/lib/attempts/contract";
 import type { Exercise, ExerciseType } from "@/lib/content/schema";
 import { matchesAny } from "./normalize";
+import { MAX_ROLEPLAY_REPLY_CHARS } from "./roleplay";
 import { checkSentence } from "./sentence-check";
 import { countWords } from "./words";
 import { isSpelledRight } from "./spell-word";
@@ -18,10 +19,10 @@ export type GradeError = { error: "kind_mismatch" | "unsupported" };
 /** Shown to the learner but never stored as an attempt. */
 export const UNGRADED_TYPES = ["phoneme_intro", "grammar_note"] as const;
 
-/** The 13 types that appear in days 1-7, the grammar_note card, spell_word and use_in_sentence. roleplay is `unsupported`. */
+/** The 13 types that appear in days 1-7, the grammar_note card, spell_word, use_in_sentence and roleplay (a roleplay without scripted `turns` is still `unsupported`). */
 export const SUPPORTED_TYPES = [
   "phoneme_intro", "minimal_pair", "repeat_after_me", "listen_choose", "dictation", "shadowing", "speak_answer",
-  "read_passage", "arrange_words", "fill_blank", "translate_th_en", "free_write", "vocab_match", "grammar_note", "spell_word", "use_in_sentence",
+  "read_passage", "arrange_words", "fill_blank", "translate_th_en", "free_write", "vocab_match", "grammar_note", "spell_word", "use_in_sentence", "roleplay",
 ] as const satisfies readonly ExerciseType[];
 
 /** Auto-graded types: the only ones that come back in the end-of-lesson retry round. */
@@ -97,10 +98,19 @@ export function gradeExercise(ex: Exercise, answer: AttemptAnswer, words?: Grade
       if (!entry?.word || !entry.pos) return { error: "unsupported" };
       return checkSentence(answer.text, { word: entry.word, pos: entry.pos, forms: entry.forms }).ok ? { correct: answer.rating === "ok", score: null } : MISMATCH;
     }
+    case "roleplay": {
+      // One self-rated answer for the whole scripted conversation, never scored (like speak_answer). `correct` = the learner
+      // ticked every goal. The answer must fit THIS lesson's script (one entry per turn, one tick per goal) and a typed reply
+      // must be what the device lets through (trimmed, not empty, within the cap): anything else is not an answer to it.
+      if (!ex.turns) return { error: "unsupported" }; // no script: the future AI mode
+      if (answer.kind !== "roleplay" || answer.turns.length !== ex.turns.length || answer.goals.length !== ex.goals.length) return MISMATCH;
+      const typedOk = answer.turns.every((t) => t.mode !== "typed" || (t.text !== "" && t.text === t.text.trim() && t.text.length <= MAX_ROLEPLAY_REPLY_CHARS));
+      return typedOk ? { correct: answer.goals.every(Boolean), score: null } : MISMATCH;
+    }
     case "free_write":
       return answer.kind === "text" ? { correct: countWords(answer.text) >= ex.minWords, score: null } : MISMATCH;
     default:
-      return { error: "unsupported" }; // phoneme_intro, grammar_note, roleplay
+      return { error: "unsupported" }; // phoneme_intro, grammar_note
   }
 }
 
