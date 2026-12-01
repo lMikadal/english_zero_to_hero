@@ -1,0 +1,369 @@
+{
+  "day": 208,
+  "phase": 3,
+  "week": 30,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Deciding: advantages and disadvantages",
+    "th": "การตัดสินใจ: ข้อดีและข้อเสีย"
+  },
+  "objectives": [
+    {
+      "en": "Compare two options and give your opinion: In my opinion, the quiet hotel is better",
+      "th": "เปรียบเทียบสองทางเลือกและบอกความคิดเห็น: In my opinion, the quiet hotel is better"
+    },
+    {
+      "en": "Agree and disagree politely, and use but for the other side",
+      "th": "เห็นด้วยและไม่เห็นด้วยอย่างสุภาพ และใช้ but บอกอีกด้านหนึ่ง"
+    },
+    {
+      "en": "Say wouldn't with a short vowel and no l",
+      "th": "ออกเสียง wouldn't ด้วยสระสั้นและไม่ออกเสียง l ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-compare",
+    "v-difference",
+    "v-advantage",
+    "v-disadvantage",
+    "v-opinion",
+    "v-disagree",
+    "v-solution"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound of wouldn't",
+        "th": "เสียงของ wouldn't"
+      },
+      "exercises": [
+        {
+          "id": "d208-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "u",
+          "ipa": "/ʊ/",
+          "tipTh": "wouldn't มีเสียง /ʊ/ สั้นเหมือน would และ good ตัว l ไม่ออกเสียง แล้วต่อด้วย nt เบา ๆ ท้ายคำ คนไทยมักไม่ออกเสียงท้าย ทำให้ wouldn't ฟังเหมือน would",
+          "examples": [
+            "would",
+            "wouldn't",
+            "good",
+            "should"
+          ]
+        },
+        {
+          "id": "d208-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม wouldn't มีเสียง /ʊ/ สั้น และมีเสียง nt ท้ายคำ"
+          },
+          "text": "I wouldn't choose the big hotel.",
+          "ipa": "/aɪ ˈwʊdnt tʃuːz ðə bɪɡ hoʊˈtel/",
+          "phonemes": [
+            "u"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: which is better?",
+        "th": "ฟัง: อันไหนดีกว่า"
+      },
+      "exercises": [
+        {
+          "id": "d208-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสจะเลือกโรงแรมไหน"
+          },
+          "audioText": "Dan: I am comparing two hotels in England. The hotel near the station is cheap, but it is noisy. The hotel near the park is quiet, but it is more expensive. Rose: What is the difference in price? Dan: The difference is small. Rose: In my opinion, the quiet hotel is better. If I were you, I would choose it. Dan: I disagree. The cheap hotel has one big advantage: the price.",
+          "question": {
+            "en": "Which hotel would Rose choose?",
+            "th": "โรสจะเลือกโรงแรมไหน"
+          },
+          "choices": [
+            "The quiet hotel near the park",
+            "The cheap hotel near the station",
+            "A hotel near the sea"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d208-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-compare"
+            },
+            {
+              "vocabId": "v-difference"
+            },
+            {
+              "vocabId": "v-advantage"
+            },
+            {
+              "vocabId": "v-disadvantage"
+            },
+            {
+              "vocabId": "v-opinion"
+            },
+            {
+              "vocabId": "v-disagree"
+            },
+            {
+              "vocabId": "v-solution"
+            }
+          ]
+        },
+        {
+          "id": "d208-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าข้อเสียของเครื่องบินคืออะไร"
+          },
+          "audioText": "Nan: Every option has an advantage and a disadvantage. The train is cheap, but it is slow. The plane is fast, but it is expensive. What is your opinion, Rose? Rose: I would take the train if I had time. Nan: I disagree. I would fly. Time is money!",
+          "question": {
+            "en": "What is the disadvantage of the plane?",
+            "th": "ข้อเสียของเครื่องบินคืออะไร"
+          },
+          "choices": [
+            "It is expensive.",
+            "It is slow.",
+            "It is noisy."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d208-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทางแก้ของเรย์คืออะไร"
+          },
+          "audioText": "Leo: Ann and I disagree. I want to play football, but she wants to play chess. Ray: I have a solution. Play football today and chess tomorrow. Leo: That is a good idea! Ray: Compare the two options, and choose together.",
+          "question": {
+            "en": "What is Ray's solution?",
+            "th": "ทางแก้ของเรย์คืออะไร"
+          },
+          "choices": [
+            "Football today and chess tomorrow",
+            "Football every day",
+            "Chess every day"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d208-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "In my opinion, the quiet hotel is better."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my opinion",
+        "th": "พูด: ความคิดเห็นของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d208-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Compare the two hotels.",
+            "What is the difference?",
+            "The cheap hotel has one advantage.",
+            "The disadvantage is the noise.",
+            "In my opinion, the quiet hotel is better.",
+            "I disagree.",
+            "I have a solution.",
+            "If I were you, I would choose the quiet hotel.",
+            "The train is cheap, but it is slow."
+          ]
+        },
+        {
+          "id": "d208-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกความคิดเห็นของคุณ: รถไฟหรือเครื่องบินดีกว่า พูดว่า In my opinion, ... is better because ..."
+          },
+          "prompt": "Which is better, the train or the plane?",
+          "sampleAnswer": "In my opinion, the train is better because it is cheap.",
+          "keywords": [
+            "opinion"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: two hotels",
+        "th": "อ่าน: โรงแรมสองแห่ง"
+      },
+      "exercises": [
+        {
+          "id": "d208-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Dan compares two hotels for his trip. The hotel near the station is cheap, and it has a discount in spring. The disadvantage is the noise. The hotel near the park is quiet and clean, but it is more expensive. Dan asks the family for an opinion. Rose says: \"If I were you, I would choose the quiet hotel. You need to sleep well.\" Leo disagrees: \"I would choose the cheap hotel and buy football tickets!\" Ray has a solution: \"Stay three nights in the cheap hotel and two nights in the quiet hotel.\" Dan laughs. \"The difference in price is small. I will decide tomorrow.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What is the disadvantage of the cheap hotel?",
+                "th": "ข้อเสียของโรงแรมราคาถูกคืออะไร"
+              },
+              "choices": [
+                "The noise",
+                "The price",
+                "The park"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which hotel would Rose choose?",
+                "th": "โรสจะเลือกโรงแรมไหน"
+              },
+              "choices": [
+                "The quiet hotel",
+                "The cheap hotel",
+                "A palace"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Ray's solution?",
+                "th": "ทางแก้ของเรย์คืออะไร"
+              },
+              "choices": [
+                "Three nights in the cheap hotel and two in the quiet hotel",
+                "Five nights at home",
+                "Five nights in the cheap hotel"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my opinion",
+        "th": "เขียน: ความคิดเห็นของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d208-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "would",
+            "take",
+            "the",
+            "train",
+            "if",
+            "I",
+            "had",
+            "time"
+          ],
+          "answer": "I would take the train if I had time",
+          "statementOnly": true,
+          "accept": [
+            "If I had time I would take the train"
+          ]
+        },
+        {
+          "id": "d208-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (แต่; ความคิดเห็น)"
+          },
+          "text": "The train is cheap, ___ it is slow. In my ___, the plane is better.",
+          "answer": [
+            "but",
+            "opinion"
+          ]
+        },
+        {
+          "id": "d208-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "รถไฟถูกแต่ช้า",
+          "accept": [
+            "The train is cheap but slow",
+            "The train is cheap, but it is slow",
+            "Trains are cheap but slow",
+            "Trains are cheap, but they are slow"
+          ]
+        },
+        {
+          "id": "d208-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ในความคิดเห็นของฉัน โรงแรมที่เงียบดีกว่า",
+          "accept": [
+            "In my opinion, the quiet hotel is better",
+            "In my opinion, the quieter hotel is better",
+            "The quiet hotel is better in my opinion",
+            "The quieter hotel is better in my opinion",
+            "I think the quiet hotel is better",
+            "I think the quieter hotel is better"
+          ]
+        },
+        {
+          "id": "d208-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าฉันเป็นคุณ ฉันจะเลือกโรงแรมที่ถูก",
+          "accept": [
+            "If I were you, I would choose the cheap hotel",
+            "If I were you, I would choose the cheaper hotel",
+            "If I were you, I'd choose the cheap hotel",
+            "If I were you, I'd choose the cheaper hotel",
+            "I would choose the cheap hotel if I were you",
+            "I would choose the cheaper hotel if I were you",
+            "I'd choose the cheap hotel if I were you",
+            "I'd choose the cheaper hotel if I were you"
+          ]
+        },
+        {
+          "id": "d208-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-difference"
+        }
+      ]
+    }
+  ]
+}
