@@ -41,6 +41,14 @@ describe("tenseless-past-prompt (warning): a past model answer needs a past mark
     expect(run(tr("พวกเขากำลังเล่นฟุตบอล", ["They were playing football"]))).toEqual([]);
     expect(run(tr("เราสนุกกับหนังเรื่องนี้", ["We were at the film"]))).toHaveLength(1);
   });
+  it("is quiet for a present passive model answer (is / are + participle): the participle is not a past form", () => {
+    const bank = [...verbs, vocabItem({ id: "v-make", word: "make", pos: "verb", forms: { past: "made", pastParticiple: "made" } }), vocabItem({ id: "v-pick", word: "pick", pos: "verb" })];
+    const runP = (ex: Exercise) => checkTenselessPastPrompt(buildContext(data([lessonFile(226, [], [ex])], [vocabFile(bank)])));
+    expect(runP(tr("โต๊ะตัวนี้ทำจากไม้", ["This table is made of wood"]))).toEqual([]);
+    expect(runP(tr("ใบชาถูกเก็บด้วยมือ", ["The tea leaves are picked by hand"]))).toEqual([]);
+    expect(runP(tr("ใบชาพวกนี้ไม่ได้เก็บด้วยมือ", ["These leaves aren't picked by hand"]))).toEqual([]);
+    expect(runP(tr("เราไปเที่ยวโรงงาน โต๊ะทำด้วยมือ", ["We visited the factory, and the tables are made by hand"]))).toHaveLength(1);
+  });
   it("lists its markers in one place", () => {
     expect(PAST_MARKERS).toContain("เมื่อวาน");
     expect(PAST_MARKERS).toContain("ที่แล้ว");

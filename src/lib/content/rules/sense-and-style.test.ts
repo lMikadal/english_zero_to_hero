@@ -21,6 +21,13 @@ describe("pos-sense (warning): a bank word that is only a verb, used as a noun",
   it("is quiet on the verb use, on a word that also has a noun entry, and on the transparent nouns of the allowlist", () => {
     for (const t of ["Excuse me.", "Show me the map.", "The rain is heavy.", "I go for a walk.", "Ray can repair the bike.", "They show the film."]) expect(run(t), t).toEqual([]);
   });
+  it("reads the plural of a noun entry as that noun: the leaves (leaf) is not the verb leave", () => {
+    const bank = [w("leave", "verb"), vocabItem({ id: "v-leaf", word: "leaf", pos: "noun", forms: { plural: "leaves" } })];
+    const ctx = buildContext(data([lessonFile(226, [], [say("The leaves are picked by hand.", 226)])], [vocabFile(bank)]));
+    expect(checkPosSense(ctx)).toEqual([]);
+    const noLeaf = buildContext(data([lessonFile(226, [], [say("The leaves are picked by hand.", 226)])], [vocabFile([w("leave", "verb")])]));
+    expect(tags(checkPosSense(noLeaf))).toEqual(["pos-sense:warning"]);
+  });
 });
 
 describe("but-comma (warning): but + subject + verb without a comma, in a card and in the first accepted answer", () => {
