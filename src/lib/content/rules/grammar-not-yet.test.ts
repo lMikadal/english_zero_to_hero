@@ -829,7 +829,7 @@ describe("phase 3 week 32-33: make / do 218, both / either / neither 219, as ...
   const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
   const adj = (word: string) => vocabItem({ id: `v-${word}`, word, pos: "adjective", forms: { gradable: "no" } });
   const bank = [vb("grow", { past: "grew", pastParticiple: "grown" }), vb("make", { past: "made", pastParticiple: "made" }), vb("sell", { past: "sold", pastParticiple: "sold" }), vb("write", { past: "wrote", pastParticiple: "written" }),
-    vb("use"), vb("pick"), vb("close"), vb("marry"), vb("finish"), vb("like"), vb("break", { past: "broke", pastParticiple: "broken" }), vb("bear", { past: "bore", pastParticiple: "born" }),
+    vb("use"), vb("pick"), vb("fill"), vb("close"), vb("marry"), vb("finish"), vb("like"), vb("break", { past: "broke", pastParticiple: "broken" }), vb("bear", { past: "bore", pastParticiple: "born" }),
     adj("tired"), adj("bored"), adj("interested"), adj("married"), adj("closed"), adj("tall"), adj("expensive")];
   const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
   const has = (day: number, t: string, d: number) => at(day, t).some((p) => p.message.includes(`first allowed on day ${d}`));

@@ -131,6 +131,8 @@ export const MAKE_DO_DAY = 218;
 export const BOTH_EITHER_DAY = 219;
 export const AS_AS_DAY = 220;
 export const PASSIVE_PRESENT_DAY = 225;
+/** Week 34: passive questions (Is it made of wood? Where is rice grown?) 233. */
+export const PASSIVE_QUESTION_DAY = 233;
 /** as + one word + as ("as tall as", "as fast as you can"); "works as a doctor" has no second as. */
 export const hasAsAs = (s: string): boolean => /\bas\s+[a-z]+\s+as\b/.test(s);
 /** Participle-shaped words that are adjectives after be ("The shop is closed", "Dan is married", "Mali was born"): never a passive by themselves. */
@@ -141,6 +143,22 @@ export function hasPresentPassive(s: string, participles: ReadonlySet<string>, a
     if (!participles.has(m[1])) continue;
     if (m[2] !== undefined && m[1] !== "born") return true;
     if (!adjectives.has(m[1]) && !ADJECTIVE_PARTICIPLES.has(m[1])) return true;
+  }
+  return false;
+}
+/** A question with be + subject (one to three words) + a past participle of a bank verb that is not an adjective: "Is it made of wood?", "Where is rice grown?". */
+export function hasPassiveQuestion(s: string, participles: ReadonlySet<string>, adjectives: ReadonlySet<string>): boolean {
+  if (!/\?["”']?\s*$/.test(s)) return false;
+  const t = s.match(/[a-z']+/g) ?? [];
+  const BE = new Set(["is", "are", "isn't", "aren't"]);
+  for (let i = 0; i < t.length; i++) {
+    if (!BE.has(t[i])) continue;
+    for (let k = 2; k <= 4 && i + k < t.length; k++) {
+      const subject = t.slice(i + 1, i + k);
+      if (subject.some((w) => BE.has(w) || w === "not")) break;
+      const w = t[i + k];
+      if (participles.has(w) && !adjectives.has(w) && !ADJECTIVE_PARTICIPLES.has(w)) return true;
+    }
   }
   return false;
 }
@@ -218,6 +236,7 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "make-do": { day: MAKE_DO_DAY, what: "make and do with their nouns (make a mistake, make the bed, do homework, do the dishes)" },
   "both-either-neither": { day: BOTH_EITHER_DAY, what: "both ... and, either ... or, neither ... nor (Both Leo and Ann like chess. Neither Dan nor Rose is tired)" },
   "as-as": { day: AS_AS_DAY, what: "as + adjective / adverb + as and not as ... as (Leo is as tall as Ann. The train is not as fast as the plane)" },
+  "passive-question": { day: PASSIVE_QUESTION_DAY, what: "passive questions: is / are + subject + past participle (Is it made of wood? Where is rice grown?)" },
   "passive-present": { day: PASSIVE_PRESENT_DAY, what: "the present passive: is / are + past participle, by + the doer (Rice is grown in Thailand. The bags are made by hand)" },
   "second-conditional": { day: SECOND_CONDITIONAL_DAY, what: "the second conditional: if + past, would + verb for an unreal or unlikely present or future (If I had a million baht, I would buy a house)" },
   "if-i-were": { day: IF_I_WERE_DAY, what: 'were with I / he / she / it in an unreal condition, and the advice phrase "If I were you, I would ..."' },
@@ -487,6 +506,7 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
     else for (const f of surfaceForms(item)) if (/ed$/.test(f) && f !== item.word.toLowerCase()) participles.add(f);
   }
   out.set("is / are + participle (passive)", { structure: "passive-present", day: PASSIVE_PRESENT_DAY, verbs: participles, adjectives: allAdjectives, what: 'the present passive (is / are + past participle: Rice is grown in Thailand)', fix: `Use the active with they / people ("They grow rice in Thailand"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("is / are + subject + participle (passive question)", { structure: "passive-question", day: PASSIVE_QUESTION_DAY, verbs: participles, adjectives: allAdjectives, what: 'a passive question (Is it made of wood? Where is rice grown?)', fix: `Ask with an active verb ("What does Leo say about the table?", "Do people grow rice here?"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("have + participle", { structure: "present-perfect", day: PRESENT_PERFECT_DAY, verbs: participles, what: '"have / has" + a past participle (I have visited, she has never eaten)', fix: `Rewrite the sentence in the past simple ("I visited Mali") or the present, or explain the present perfect in the \`glossary\` of a read_passage.` });
   out.set("have question", { structure: "present-perfect-question", day: PP_QUESTION_DAY, verbs: participles, what: 'a present perfect question or short answer (Have you ...? Yes, I have. No, I haven\'t)', fix: `Use a statement ("I have visited Mali"), or explain the question in the \`glossary\` of a read_passage.` });
   out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
@@ -589,6 +609,8 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
     add("as ... as", hasAsAs(s));
     const pv = gate.get("is / are + participle (passive)");
     add("is / are + participle (passive)", !!pv && hasPresentPassive(s, pv.verbs ?? new Set(), pv.adjectives ?? new Set()));
+    const pq = gate.get("is / are + subject + participle (passive question)");
+    add("is / are + subject + participle (passive question)", !!pq && hasPassiveQuestion(s, pq.verbs ?? new Set(), pq.adjectives ?? new Set()));
     add("would + verb (second conditional)", hasWouldBeyondLike(s));
     add("if I were", hasUnrealWere(s));
     add("could / was able to (past ability)", hasPastAbility(s));
