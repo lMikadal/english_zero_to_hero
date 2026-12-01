@@ -10,8 +10,8 @@
   },
   "objectives": [
     {
-      "en": "Join two ideas that do not agree with but: The hotel is small, but it is clean",
-      "th": "เชื่อมสองอย่างที่ขัดกันด้วย but: The hotel is small, but it is clean"
+      "en": "Use but to join two sentences, with a comma: The hotel is small, but it is clean",
+      "th": "ใช้ but เชื่อมสองประโยคที่ขัดกัน โดยใส่จุลภาคหน้า but: The hotel is small, but it is clean"
     },
     {
       "en": "Talk about money: waste, loan, debt, discount, account, worth, luxury",
@@ -24,7 +24,6 @@
   ],
   "estimatedMinutes": 30,
   "vocab": [
-    "v-but",
     "v-waste",
     "v-loan",
     "v-debt",
@@ -148,9 +147,6 @@
           },
           "pairs": [
             {
-              "vocabId": "v-but"
-            },
-            {
               "vocabId": "v-waste"
             },
             {
@@ -254,7 +250,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Dan has a dream: he wants to visit England in spring. The flight is expensive, but Dan has a plan. He does not want a loan, because a loan is a debt. He puts money in his bank account every month, and he does not waste money. Last week he found a hotel with a discount. It is small but clean. Rose asks: \"Is a bigger hotel worth the money?\" Dan laughs. \"A big hotel is a luxury. I would stay in a palace if I were rich, but I am a doctor, not a king!\"",
+          "text": "Dan is going to visit England in spring. The flight is expensive, but Dan has a plan. He does not want a loan, because a loan is a debt. He puts money in his bank account every month, and he does not waste money. Last week he found a hotel with a discount. It is small but clean. Rose asks: \"Is a bigger hotel worth the money?\" Dan laughs. \"A big hotel is a luxury. I would stay in a palace if I were rich, but I am a doctor, not a king!\"",
           "questions": [
             {
               "question": {
