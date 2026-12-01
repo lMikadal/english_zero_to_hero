@@ -18,6 +18,10 @@
       "th": "เรียกชื่อของบนโต๊ะอาหารได้: plate, bowl, spoon, fork, knife, bottle"
     },
     {
+      "en": "Use but for two things that are different: I am thirsty, but I am not hungry",
+      "th": "ใช้ but (แต่) บอกสองอย่างที่ต่างกันได้: I am thirsty, but I am not hungry"
+    },
+    {
       "en": "Mix /ʃ/, /tʃ/ and /dʒ/ in short sentences",
       "th": "ออกเสียง /ʃ/ /tʃ/ /dʒ/ ในประโยคสั้น ๆ ปะปนกันได้"
     }
@@ -34,7 +38,8 @@
     "v-knife",
     "v-bottle",
     "v-bowl",
-    "v-thirsty"
+    "v-thirsty",
+    "v-but"
   ],
   "sections": [
     {
@@ -165,9 +170,9 @@
           "id": "d040-listen-02",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังแล้วตอบว่าอะไรราคาหกสิบบาท"
+            "th": "ฟังแล้วตอบว่าอะไรราคาหกสิบบาท (but = แต่)"
           },
-          "audioText": "I am thirsty. I want a glass of juice and a big bottle of water. The bill is sixty baht.",
+          "audioText": "I am thirsty, but I am not hungry. I want a glass of juice and a big bottle of water. The bill is sixty baht.",
           "question": {
             "en": "What is sixty baht?",
             "th": "อะไรราคาหกสิบบาท"
@@ -251,7 +256,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Rose, Dan and Leo order food in a restaurant. The waiter has the menu.\nWaiter: What do you want?\nDan: I want chicken and rice, please.\nRose: I want a bowl of soup and a bottle of water. I am thirsty.\nLeo: I want pizza and juice, please.\nThe waiter gives Dan a plate, a knife and a fork. He gives Rose a spoon. Dan says, \"The bill, please.\"",
+          "text": "Rose, Dan and Leo order food in a restaurant. The waiter has the menu.\nWaiter: What do you want?\nDan: I want chicken and rice, please.\nRose: I want a bowl of soup and a bottle of water. I am thirsty.\nLeo: I like chicken, but I want pizza and juice, please.\nThe waiter gives Dan a plate, a knife and a fork. He gives Rose a spoon. Dan says, \"The bill, please.\"",
           "questions": [
             {
               "question": {
@@ -336,6 +341,18 @@
           ]
         },
         {
+          "id": "d040-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (แต่ = but)"
+          },
+          "th": "ฉันชอบน้ำผลไม้ แต่ฉันไม่ชอบนม",
+          "accept": [
+            "I like juice, but I do not like milk",
+            "I like fruit juice, but I do not like milk"
+          ]
+        },
+        {
           "id": "d040-vocab-02",
           "type": "vocab_match",
           "instruction": {
@@ -356,6 +373,9 @@
             },
             {
               "vocabId": "v-thirsty"
+            },
+            {
+              "vocabId": "v-but"
             }
           ]
         }

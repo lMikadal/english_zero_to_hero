@@ -61,6 +61,9 @@ describe("grammar-note: structure ids, placement, table", () => {
     expect(out[0].message).toContain('structure "has" is not taught before day 29');
     expect(out[1].message).toContain("day 36");
     expect(checkGrammarNote(ctxOf([lessonWith(29, [[note(29, { structures: ["has"] })]])]))).toEqual([]);
+    // the WORD but is taught in week 6, but the card about joining two clauses with ", but" cannot come before day 206
+    expect(checkGrammarNote(ctxOf([lessonWith(40, [[note(40, { structures: ["but"] })]])]))[0].message).toContain('structure "but" is not taught before day 206');
+    expect(checkGrammarNote(ctxOf([lessonWith(206, [[note(206, { structures: ["but"] })]])]))).toEqual([]);
     expect(checkGrammarNote(ctxOf([lessonWith(36, [[note(36)]])]))).toEqual([]);
   });
   it("row 1 of a table is always the header and must be written in Thai: every header cell needs a Thai letter (error)", () => {

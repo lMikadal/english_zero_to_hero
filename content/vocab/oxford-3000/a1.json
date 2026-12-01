@@ -12094,7 +12094,7 @@
     "ipa": { "us": "/bʌt/", "uk": "/bʌt/" },
     "th": "แต่",
     "topics": ["function_words"],
-    "examples": [{ "en": "I like tea, but I do not like coffee.", "th": "ฉันชอบชา แต่ฉันไม่ชอบกาแฟ" }, { "en": "The hotel is small, but it is clean.", "th": "โรงแรมเล็ก แต่สะอาด" }],
+    "examples": [{ "en": "I like tea, but I do not like coffee.", "th": "ฉันชอบชา แต่ฉันไม่ชอบกาแฟ" }, { "en": "I am thirsty, but I am not hungry.", "th": "ฉันหิวน้ำ แต่ฉันไม่หิวข้าว" }],
     "collocations": ["..., but ..."]
   },
   {
