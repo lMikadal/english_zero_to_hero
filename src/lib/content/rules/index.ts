@@ -69,6 +69,7 @@ import { checkVocabSpelling } from "./vocab-spelling";
 import { checkSoundWords } from "./sound-words";
 import { checkSpellWord } from "./spell-word";
 import { checkCouldAbleForm, checkEdIngFeeling, checkSecondConditionalForm } from "./unreal-form";
+import { checkAsAsForm, checkBothEitherForm, checkMakeDoForm, checkPassiveForm } from "./collocation-forms";
 import { checkButComma, checkPosSense, checkReportedSpeechNotYet, checkThaiSynonymAccept } from "./sense-and-style";
 import { checkUseInSentence } from "./use-in-sentence";
 import { checkRoleplay } from "./roleplay";
@@ -147,6 +148,10 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkSecondConditionalForm(ctx),
     ...checkCouldAbleForm(ctx),
     ...checkEdIngFeeling(ctx),
+    ...checkMakeDoForm(ctx),
+    ...checkBothEitherForm(ctx),
+    ...checkAsAsForm(ctx),
+    ...checkPassiveForm(ctx),
     ...checkPosSense(ctx),
     ...checkButComma(ctx),
     ...checkReportedSpeechNotYet(ctx),
