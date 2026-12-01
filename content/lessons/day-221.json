@@ -1,0 +1,435 @@
+{
+  "day": 221,
+  "phase": 3,
+  "week": 32,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Complaints: the wrong size",
+    "th": "การร้องเรียน: ส่งของผิดขนาด"
+  },
+  "objectives": [
+    {
+      "en": "Make a polite complaint in a shop or on the phone: You delivered the wrong size",
+      "th": "ร้องเรียนอย่างสุภาพที่ร้านหรือทางโทรศัพท์: You delivered the wrong size"
+    },
+    {
+      "en": "Ask for a refund or an exchange: I would like a refund. Can I exchange it?",
+      "th": "ขอเงินคืนหรือขอเปลี่ยนสินค้า: I would like a refund. Can I exchange it?"
+    },
+    {
+      "en": "Say the sound in exchange and change",
+      "th": "ออกเสียงใน exchange และ change ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-wrong",
+    "v-complaint",
+    "v-refund",
+    "v-exchange",
+    "v-service",
+    "v-replace",
+    "v-deliver",
+    "v-delivery",
+    "v-damaged"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound in exchange",
+        "th": "เสียงใน exchange"
+      },
+      "exercises": [
+        {
+          "id": "d221-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ch",
+          "ipa": "/tʃ/",
+          "tipTh": "exchange, change, much และ which มีเสียง /tʃ/ กักลมแล้วปล่อยแรง ส่วน shirt และ shop เป็นเสียงลมยาว ไม่กักลม ถ้าออก exchange เป็นเสียงลมยาว ผู้ฟังจะงง",
+          "examples": [
+            "exchange",
+            "change",
+            "much",
+            "which"
+          ]
+        },
+        {
+          "id": "d221-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม exchange มีเสียง /tʃ/ ส่วน shirt มีเสียง /ʃ/"
+          },
+          "text": "Can I exchange this shirt?",
+          "ipa": "/kæn aɪ ɪksˈtʃeɪndʒ ðɪs ʃɜːrt/",
+          "phonemes": [
+            "ch",
+            "sh"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a complaint",
+        "th": "ฟัง: การร้องเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d221-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแจ็กเก็ตมีปัญหาอะไร"
+          },
+          "audioText": "Rose: Hello. I have a complaint. I ordered a blue jacket online, but you delivered the wrong colour. This jacket is green, and it is damaged. Man: I am very sorry. We can replace it, or we can give you a refund. Rose: Can I exchange it for the blue jacket? Man: Yes. The delivery is free.",
+          "question": {
+            "en": "What is wrong with the jacket?",
+            "th": "แจ็กเก็ตมีปัญหาอะไร"
+          },
+          "choices": [
+            "It is the wrong colour, and it is damaged.",
+            "It is the wrong size.",
+            "It is expensive."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d221-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-wrong"
+            },
+            {
+              "vocabId": "v-complaint"
+            },
+            {
+              "vocabId": "v-refund"
+            },
+            {
+              "vocabId": "v-exchange"
+            },
+            {
+              "vocabId": "v-service"
+            }
+          ]
+        },
+        {
+          "id": "d221-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-replace"
+            },
+            {
+              "vocabId": "v-deliver"
+            },
+            {
+              "vocabId": "v-delivery"
+            },
+            {
+              "vocabId": "v-damaged"
+            }
+          ]
+        },
+        {
+          "id": "d221-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าร้านทำอะไรให้แดน"
+          },
+          "audioText": "Dan: The service in this shop is very good. Last week I bought a phone, but the screen was damaged. The shop replaced it in one day. Nan: You are lucky. I bought a lamp online. The delivery was late, and it was the wrong lamp. I made a complaint, but I have not had a refund yet.",
+          "question": {
+            "en": "What did the shop do for Dan?",
+            "th": "ร้านทำอะไรให้แดน"
+          },
+          "choices": [
+            "It replaced his phone.",
+            "It gave him a refund.",
+            "It delivered a lamp."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d221-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "You delivered the wrong colour. I would like a refund."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: making a complaint",
+        "th": "พูด: การร้องเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d221-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have a complaint.",
+            "You delivered the wrong size.",
+            "The jacket is damaged.",
+            "I would like a refund.",
+            "Can I exchange it?",
+            "Can you replace it?",
+            "The delivery was late.",
+            "The service is very good.",
+            "When will you deliver it?"
+          ]
+        },
+        {
+          "id": "d221-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: โทรไปร้องเรียนร้านค้าออนไลน์"
+          },
+          "scenario": {
+            "en": "You bought a shirt online. It is the wrong size. You call the shop.",
+            "th": "คุณซื้อเสื้อออนไลน์ แต่ได้ขนาดผิด คุณจึงโทรไปที่ร้าน"
+          },
+          "aiRole": "a shop assistant on the phone",
+          "goals": [
+            {
+              "en": "Say what is wrong",
+              "th": "บอกว่ามีปัญหาอะไร"
+            },
+            {
+              "en": "Say the size you need",
+              "th": "บอกขนาดที่คุณต้องการ"
+            },
+            {
+              "en": "Ask for a refund or an exchange",
+              "th": "ขอเงินคืนหรือขอเปลี่ยนสินค้า"
+            },
+            {
+              "en": "Give your address",
+              "th": "บอกที่อยู่ของคุณ"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Good morning. How can I help you?",
+                "th": "สวัสดีตอนเช้า มีอะไรให้ช่วยไหม"
+              },
+              "sample": {
+                "en": "Good morning. I have a complaint. You delivered the wrong size.",
+                "th": "สวัสดี ฉันมีเรื่องร้องเรียน คุณส่งของมาผิดขนาด"
+              },
+              "hint": {
+                "th": "บอกว่าคุณมีเรื่องร้องเรียน และบอกปัญหา"
+              }
+            },
+            {
+              "partner": {
+                "en": "I am very sorry. What size do you need?",
+                "th": "ขอโทษจริง ๆ คุณต้องการขนาดไหน"
+              },
+              "sample": {
+                "en": "I need a small shirt. This shirt is too big.",
+                "th": "ฉันต้องการเสื้อตัวเล็ก ตัวนี้ใหญ่เกินไป"
+              },
+              "hint": {
+                "th": "บอกขนาดที่คุณต้องการ"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. Would you like a refund or a new shirt?",
+                "th": "เข้าใจแล้ว คุณต้องการเงินคืนหรือเสื้อตัวใหม่"
+              },
+              "sample": {
+                "en": "I would like to exchange it for a new shirt, please.",
+                "th": "ฉันขอเปลี่ยนเป็นเสื้อตัวใหม่"
+              },
+              "hint": {
+                "th": "เลือกว่าจะขอเงินคืนหรือขอเปลี่ยนสินค้า"
+              }
+            },
+            {
+              "partner": {
+                "en": "No problem. Can I have your address, please?",
+                "th": "ได้เลย ขอที่อยู่ของคุณหน่อย"
+              },
+              "sample": {
+                "en": "Yes. My address is ten Park Road.",
+                "th": "ได้ ที่อยู่ของฉันคือเลขที่สิบ ถนนพาร์ก"
+              },
+              "hint": {
+                "th": "บอกที่อยู่ของคุณ"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the green jacket",
+        "th": "อ่าน: แจ็กเก็ตสีเขียว"
+      },
+      "exercises": [
+        {
+          "id": "d221-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Rose ordered a blue jacket from an online shop. The delivery was fast, but the jacket was the wrong size and the wrong colour. It was green! The jacket was damaged, too. Rose called the shop and made a complaint. The woman was polite. \"We are very sorry,\" she said. \"We can give you a refund, or we can replace the jacket.\" Rose did not want a refund. She wanted to exchange the green jacket for a blue jacket. Two days later the shop delivered the blue jacket. \"The service was good,\" said Rose, \"but I will check the size twice next time.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What was wrong with the jacket?",
+                "th": "แจ็กเก็ตมีปัญหาอะไร"
+              },
+              "choices": [
+                "The size and the colour were wrong, and it was damaged.",
+                "The delivery was late.",
+                "It was expensive."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Rose want?",
+                "th": "โรสต้องการอะไร"
+              },
+              "choices": [
+                "To exchange the jacket",
+                "A refund",
+                "A new phone"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When did the shop deliver the blue jacket?",
+                "th": "ร้านส่งแจ็กเก็ตสีน้ำเงินมาเมื่อไร"
+              },
+              "choices": [
+                "Two days later",
+                "The same day",
+                "A week later"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: a complaint",
+        "th": "เขียน: การร้องเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d221-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ผิด; เงินคืน)"
+          },
+          "text": "You delivered the ___ size. I would like a ___.",
+          "answer": [
+            "wrong",
+            "refund"
+          ]
+        },
+        {
+          "id": "d221-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานคุณส่งของมาผิดขนาด",
+          "accept": [
+            "Yesterday you delivered the wrong size",
+            "Yesterday you delivered me the wrong size",
+            "Yesterday you sent the wrong size",
+            "Yesterday you sent me the wrong size",
+            "You delivered the wrong size yesterday",
+            "You delivered me the wrong size yesterday",
+            "You sent the wrong size yesterday",
+            "You sent me the wrong size yesterday"
+          ]
+        },
+        {
+          "id": "d221-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันขอเงินคืนได้ไหม",
+          "accept": [
+            "Can I have a refund",
+            "Can I have a refund, please",
+            "Could I have a refund",
+            "Could I have a refund, please",
+            "I would like a refund",
+            "I would like a refund, please"
+          ]
+        },
+        {
+          "id": "d221-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แจ็กเก็ตตัวนี้ชำรุด",
+          "accept": [
+            "This jacket is damaged",
+            "The jacket is damaged"
+          ]
+        },
+        {
+          "id": "d221-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-complaint",
+          "prompt": "เขียนหนึ่งประโยคเล่าว่าคุณร้องเรียนเพราะอะไร ใช้ complaint เป็นคำนามกับ make (made a complaint) แล้วบอกเหตุด้วย because",
+          "samples": [
+            {
+              "en": "I made a complaint because the delivery was late.",
+              "th": "ฉันร้องเรียนเพราะของมาส่งช้า"
+            },
+            {
+              "en": "Rose made a complaint because the jacket was damaged.",
+              "th": "โรสร้องเรียนเพราะแจ็กเก็ตชำรุด"
+            }
+          ]
+        },
+        {
+          "id": "d221-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-wrong"
+        }
+      ]
+    }
+  ]
+}
