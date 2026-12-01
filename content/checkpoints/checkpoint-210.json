@@ -420,6 +420,106 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        189,
+        196,
+        203,
+        210
+      ],
+      "exercises": [
+        {
+          "id": "c210-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด I'd, he'd, we'd คือ would แบบย่อ มีแค่เสียง d ต่อท้าย ไม่เพิ่มพยางค์ เทียบบรรทัดที่มี 'd กับบรรทัดที่ไม่มี ส่วน would กับ wouldn't ตัว l ไม่ออกเสียง (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "I take the train every day.",
+            "I'd take the train if I had time.",
+            "He'd choose the quiet hotel.",
+            "We'd stay for a week, but we wouldn't stay for a month."
+          ],
+          "phonemes": [
+            "d",
+            "u"
+          ]
+        },
+        {
+          "id": "c210-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นคำเนื้อหา heat, ice, melts, rains, stay, inside พูด if, you, it, we เบาและเร็ว แล้วหยุดสั้น ๆ ตรงจุลภาค if, it, will เป็นเสียงสั้น (ไม่นับคะแนน)"
+          },
+          "text": "If you heat ice, it melts. If it rains tomorrow, we will stay inside.",
+          "ipa": "/ɪf ju hiːt aɪs ɪt melts ɪf ɪt reɪnz təˈmɑːroʊ wi wɪl steɪ ˌɪnˈsaɪd/",
+          "phonemes": [
+            "stress",
+            "ih"
+          ]
+        },
+        {
+          "id": "c210-speak-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์ที่สองของ ambition และ photography ส่วน debt ตัว b ไม่ออกเสียง (ไม่นับคะแนน)"
+          },
+          "text": "My ambition is to study photography, but I do not want a debt.",
+          "ipa": "/maɪ æmˈbɪʃn ɪz tə ˈstʌdi fəˈtɑːɡrəfi bət aɪ duː nɑːt wɑːnt ə det/",
+          "phonemes": [
+            "ambition",
+            "photography",
+            "debt"
+          ]
+        },
+        {
+          "id": "c210-speak-04",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม few ขึ้นต้นด้วยเสียง f แล้วตามด้วยเสียง y ส่วน because ลงท้ายด้วยเสียง z และ -ing ลงท้ายด้วยเสียงขึ้นจมูก ไม่ใช่เสียง n (ไม่นับคะแนน)"
+          },
+          "text": "I enjoy cooking because a few friends are coming on Friday.",
+          "ipa": "/aɪ ɪnˈdʒɔɪ ˈkʊkɪŋ bɪˈkɔːz ə fjuː frendz ər ˈkʌmɪŋ ɑːn ˈfraɪdeɪ/",
+          "phonemes": [
+            "few",
+            "because",
+            "-ing"
+          ]
+        },
+        {
+          "id": "c210-speak-05",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What do you enjoy doing in your free time? What are you doing this weekend?",
+          "sampleAnswer": "I enjoy cooking because I love food. I am meeting a few friends on Saturday. If it rains, we will stay home.",
+          "keywords": [
+            "enjoy",
+            "am"
+          ]
+        },
+        {
+          "id": "c210-speak-06",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง เป็นเรื่องสมมติ แต่งเรื่องได้เต็มที่ (ไม่นับคะแนน)"
+          },
+          "prompt": "What would you do if you had a lot of money? I am very tired. What would you do if you were me?",
+          "sampleAnswer": "If I had a lot of money, I would buy a house near the sea, but I would not quit my job. If I were you, I would go to bed early.",
+          "keywords": [
+            "would",
+            "were"
+          ]
+        }
+      ]
     }
   ]
 }
