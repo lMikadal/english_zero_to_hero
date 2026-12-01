@@ -14,7 +14,7 @@
       "th": "เล่าเหตุการณ์ในงานแสดงด้วย could, couldn't และ was able to"
     },
     {
-      "en": "Say how people felt with -ed adjectives: nervous, confident, shocked, amazed",
+      "en": "Say how people felt: nervous, confident, shocked, amazed",
       "th": "บอกความรู้สึกของคนด้วยคำคุณศัพท์: nervous, confident, shocked, amazed"
     },
     {
@@ -309,6 +309,10 @@
             "quit"
           ],
           "answer": "On the stage Leo was shocked but he did not quit",
+          "accept": [
+            "Leo was shocked on the stage but he did not quit",
+            "Leo was shocked but he did not quit on the stage"
+          ],
           "statementOnly": true
         },
         {
