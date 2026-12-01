@@ -520,6 +520,160 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        188,
+        195,
+        202,
+        209
+      ],
+      "exercises": [
+        {
+          "id": "c210-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องงานอดิเรกและนิสัยของเรย์ แล้วตอบคำถาม"
+          },
+          "text": "Ray is seventy, but he has a lot of energy. He enjoys fishing, and he prefers cycling in the morning because the roads are quiet. He rides slowly, so he avoids busy roads. Before he leaves home, he checks his bike. He always takes a little water and a few bananas. After he eats lunch, he has a nap. When he wakes up, he has energy again. If Leo visits him in the afternoon, they do a puzzle. Ray keeps saying: \"If you have regular habits, you have a good life.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Why does Ray prefer cycling in the morning?",
+                "th": "ทำไมเรย์ชอบปั่นจักรยานตอนเช้ามากกว่า"
+              },
+              "choices": [
+                "He rides fast",
+                "The roads are quiet",
+                "He has a nap in the morning"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What does Ray do before he leaves home?",
+                "th": "เรย์ทำอะไรก่อนออกจากบ้าน"
+              },
+              "choices": [
+                "He checks his bike",
+                "He has a nap",
+                "He does a puzzle"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What happens if Leo visits Ray in the afternoon?",
+                "th": "ถ้าลีโอมาหาเรย์ตอนบ่าย จะเกิดอะไรขึ้น"
+              },
+              "choices": [
+                "They go fishing",
+                "They go cycling",
+                "They do a puzzle"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c210-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องแผนของเคทในสัปดาห์นี้ แล้วตอบคำถาม"
+          },
+          "text": "Kate has a busy week. On Monday she is visiting the dentist: her appointment is at nine. On Wednesday she is meeting her friend Tom at the museum. Tom sent the invitation last week, and Kate accepted it. On Friday evening she is attending a concert in the park. The forecast for Friday is not good: a storm is possible. Kate has a plan: \"I will go unless there is a storm. If there is thunder and lightning, I will stay home and watch a film instead.\" On Saturday she has no appointments. She will relax at home unless her boss calls.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is Kate doing on Wednesday?",
+                "th": "วันพุธเคทมีนัดทำอะไร"
+              },
+              "choices": [
+                "She is visiting the dentist",
+                "She is attending a concert",
+                "She is meeting Tom"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "What will Kate do if there is a storm on Friday?",
+                "th": "ถ้าวันศุกร์มีพายุ เคทจะทำอะไร"
+              },
+              "choices": [
+                "She will stay home and watch a film",
+                "She will attend the concert",
+                "She will visit the museum"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will Kate do on Saturday if her boss does not call?",
+                "th": "วันเสาร์เคทจะทำอะไรถ้าเจ้านายไม่โทรมา"
+              },
+              "choices": [
+                "She will work",
+                "She will relax at home",
+                "She will meet Tom"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "c210-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านบทสนทนาแล้วตอบคำถาม"
+          },
+          "text": "Ann and Leo are talking after school.\nAnn: I am in a difficult situation, Leo. The chess club has a trip on Saturday, but my grandmother is visiting us on Saturday, too. What would you do if you were me?\nLeo: If I were you, I would stay home. You can play chess every week, but your grandmother does not visit often.\nAnn: You are right. If I had a magic power, I would stay home and go on the trip, too, but I have no magic power!\nLeo: It is your choice, Ann.\nAnn: I will stay home, and I will go on the next trip.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who is visiting Ann's family on Saturday?",
+                "th": "วันเสาร์ใครจะมาเยี่ยมครอบครัวของแอน"
+              },
+              "choices": [
+                "Her grandmother",
+                "Her teacher",
+                "Leo"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What would Leo do if he were Ann?",
+                "th": "ถ้าลีโอเป็นแอน เขาจะทำอย่างไร"
+              },
+              "choices": [
+                "He would go on the trip",
+                "He would stay home",
+                "He would quit the chess club"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What would Ann do if she had a magic power?",
+                "th": "ถ้าแอนมีพลังวิเศษ เธอจะทำอะไร"
+              },
+              "choices": [
+                "She would play chess every week",
+                "She would fly to school",
+                "She would stay home and go on the trip, too"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
     }
   ]
 }
