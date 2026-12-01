@@ -38,4 +38,12 @@ describe("allowlists stay honest (real content)", () => {
     }
     expect(problems).toEqual([]);
   });
+
+  it('"but" is taught as a word before the day-60 checkpoint, is never used before that day (lessons and checkpoints), and has no exemption', () => {
+    const taught = ctx.taughtIn.get("v-but")?.day;
+    expect(taught).toBeDefined();
+    expect(taught!).toBeLessThan(60);
+    expect(untaughtUses(ctx, "but")).toEqual([]);
+    expect(Object.keys(USED_BEFORE_TAUGHT)).not.toContain("but");
+  });
 });

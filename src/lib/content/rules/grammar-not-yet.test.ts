@@ -32,8 +32,8 @@ describe("GRAMMAR_NOT_BEFORE (explicit table, first allowed day from docs/CURRIC
   it("has/have is week 5 (day 29), Present Simple week 6 (day 36)", () => {
     expect(GRAMMAR_NOT_BEFORE.has).toMatchObject({ day: 29 });
     expect(GRAMMAR_NOT_BEFORE.does).toMatchObject({ day: 36 });
-    expect(GRAMMAR_NOT_BEFORE.but).toMatchObject({ day: 206 }); // taught on day 206 (word + card); the day-36 placeholder warning is gone
-    expect(GRAMMAR_NOT_BEFORE.but.severity).toBeUndefined();
+    expect(GRAMMAR_NOT_BEFORE.but).toBeUndefined(); // "but" is a word (v-but, taught in week 6): taught-words is its gate, in lessons and checkpoints
+    expect(GRAMMAR_STRUCTURES.but).toMatchObject({ day: 206 }); // the card about joining two clauses with ", but" stays on day 206
   });
 });
 
@@ -106,11 +106,8 @@ describe("grammar-not-yet: forms that need a grammar point not yet taught", () =
   it("does not generate a form for a word that is also a noun entry (plays, works as nouns)", () => {
     expect(check(on(15, say(15, "He plays here.")))).toEqual([]);
   });
-  it("'but' is an ERROR before day 206 in a lesson; the monthly checkpoints (which used it from 090 on) are not read for it", () => {
-    const out = check(on(15, say(15, "I am small but happy.")));
-    expect(out).toHaveLength(1);
-    expect(out[0].severity).toBeUndefined();
-    expect(out[0].message).toContain('"but"');
+  it("'but' has no form gate (taught-words gates the word by the day of its entry): no lesson and no checkpoint is reported for it", () => {
+    expect(check(on(15, say(15, "I am small but happy."))).filter((p) => p.message.includes('"but"'))).toEqual([]);
     const cp = cpOf([{ id: "c090-speak-01", type: "repeat_after_me", instruction, text: "I am small but happy." }], 90);
     expect(checkGrammarNotYet(buildContext({ lessons: [], vocab: [vocabFile(BANK)], checkpoints: [cp] })).filter((p) => p.message.includes('"but"'))).toEqual([]);
   });
