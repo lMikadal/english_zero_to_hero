@@ -76,6 +76,9 @@ async function checkAndNext(page: Page) {
 }
 
 /** Answers the current step the way the lesson file says is right. Returns once the player has moved on or is about to. */
+/** A roleplay ignores a tap within 400 ms of the previous answer (its double-tap guard): a learner speaks for longer than that, a test must wait. */
+export const ROLEPLAY_TAP_GAP_MS = 450;
+
 export async function playStep(page: Page, ex: Ex) {
   switch (ex.type) {
     case "phoneme_intro":
@@ -109,6 +112,19 @@ export async function playStep(page: Page, ex: Ex) {
       await page.getByRole("button", { name: "พูดได้" }).click();
       await page.getByRole("button", { name: "ถัดไป" }).click();
       return;
+    case "roleplay": {
+      // a scripted conversation: answer every turn aloud, then save the goals as they are (never skipped for the lack of a voice)
+      const turns = ex.turns as unknown[] | undefined;
+      if (!turns) return void (await page.getByRole("button", { name: "ข้าม", exact: true }).click());
+      for (let i = 0; i < turns.length; i++) {
+        await page.getByRole("button", { name: "พูดแล้ว", exact: true }).click();
+        await page.getByRole("group", { name: `คำตอบของคุณ ตาที่ ${i + 1}`, exact: true }).waitFor();
+        await page.waitForTimeout(ROLEPLAY_TAP_GAP_MS);
+      }
+      await page.getByRole("button", { name: "บันทึกผล", exact: true }).click();
+      await page.getByRole("button", { name: "ถัดไป" }).click();
+      return;
+    }
     case "read_passage": {
       const questions = ex.questions as { choices: string[]; answer: number }[];
       for (const [i, q] of questions.entries()) await radio(page.getByRole("radiogroup", { name: `คำถามที่ ${i + 1}` }), q.choices[q.answer]).click();

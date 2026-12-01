@@ -183,6 +183,11 @@ describe("exerciseTagText (what implicit vocab tagging reads)", () => {
     const t = exerciseTagText(get("d001-read-01"));
     expect(t).toEqual([(get("d001-read-01") as { text: string }).text, "Ann"]);
   });
+  it("roleplay: the scenario, the goals and every scripted line (what the partner says and the sample reply)", () => {
+    const bi = { en: "At a cafe.", th: "ที่ร้านกาแฟ" };
+    const rp = { id: "d173-speak-03", type: "roleplay", instruction: { th: "ก" }, scenario: bi, aiRole: "a waiter", goals: [{ en: "Order a drink", th: "สั่งเครื่องดื่ม" }], turns: [{ partner: { en: "Hello!", th: "สวัสดี" }, sample: { en: "A tea, please.", th: "ขอชา" }, hint: { th: "สั่งชา" } }] } as Exercise;
+    expect(exerciseEnglishText(rp)).toEqual(["At a cafe.", "a waiter", "Order a drink", "Hello!", "A tea, please."]);
+  });
   it("other types are the same as exerciseEnglishText", () => {
     for (const id of ["d001-pron-02", "d001-listen-02", "d001-speak-02", "d003-write-03"]) expect(exerciseTagText(get(id))).toEqual(exerciseEnglishText(get(id)));
   });

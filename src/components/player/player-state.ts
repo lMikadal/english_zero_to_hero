@@ -8,7 +8,7 @@ import type { Exercise, Lesson, Section } from "@/lib/content/schema";
 export type Step = {
   exercise: Exercise;
   sectionTitle: { en: string; th: string };
-  /** False when no component is registered for the type: shown as "not supported", skippable, records nothing. */
+  /** False when no component is registered for the type, or this exercise cannot be played yet (a roleplay without turns): shown as "not supported", skippable, records nothing. */
   supported: boolean;
 };
 export type PlayItem = {
@@ -45,9 +45,9 @@ const isUngraded = (type: string) => (UNGRADED_TYPES as readonly string[]).inclu
 const item = (step: Step, attemptNo: 1 | 2): PlayItem => ({ step, attemptNo, key: `${step.exercise.id}-${attemptNo}` });
 
 /** `sections` (default: the lesson's own) lets a replay play one skill's sections. */
-export function buildSteps(lesson: Pick<Lesson, "sections">, isSupported: (type: Exercise["type"]) => boolean = () => true, sections: Section[] = lesson.sections): Step[] {
+export function buildSteps(lesson: Pick<Lesson, "sections">, isSupported: (exercise: Exercise) => boolean = () => true, sections: Section[] = lesson.sections): Step[] {
   return sections.flatMap((section) =>
-    section.exercises.map((exercise) => ({ exercise, sectionTitle: section.title, supported: isSupported(exercise.type) })),
+    section.exercises.map((exercise) => ({ exercise, sectionTitle: section.title, supported: isSupported(exercise) })),
   );
 }
 
@@ -58,7 +58,7 @@ export function createPlayerState(args: {
   sections?: Section[];
   sessionId: string;
   now: number;
-  isSupported?: (type: Exercise["type"]) => boolean;
+  isSupported?: (exercise: Exercise) => boolean;
   /** Default true. false (the monthly checkpoint, D5): no retry round after a wrong answer; the pass ends after the last exercise. */
   retry?: boolean;
   /** Exercise ids to step over (a resumed checkpoint sitting): the player starts at the first exercise not in the set. */

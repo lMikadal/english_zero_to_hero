@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { Card } from "@/components/exercises/ui/Card";
 import { CheckLabelContext } from "@/components/exercises/ui/CheckButton";
-import { isRegistered, renderExercise } from "@/components/exercises/registry";
+import { canPlay, renderExercise } from "@/components/exercises/registry";
 import type { VocabLookup } from "@/components/exercises/types";
 import { PlayerFrame } from "@/components/player/PlayerFrame";
 import { createPlayerState, currentItem, canAdvance, elapsedMs, playerReducer, recordsAttempt } from "@/components/player/player-state";
@@ -46,7 +46,7 @@ export type CheckpointPlayerProps = {
  */
 export function CheckpointPlayer({ checkpoint, vocab, sink, sessionId, skipIds, practised, clock = () => performance.now(), onDone, onRestart }: CheckpointPlayerProps) {
   const [state, dispatch] = useReducer(playerReducer, undefined, () =>
-    createPlayerState({ lesson: checkpoint, sessionId, now: clock(), isSupported: isRegistered, retry: false, skipIds }),
+    createPlayerState({ lesson: checkpoint, sessionId, now: clock(), isSupported: canPlay, retry: false, skipIds }),
   );
   const [result, setResult] = useState<Parameters<typeof completionOf>[0]>(null);
   const [sent] = useState(() => new Set<string>()); // step keys already sent: one answer per exercise per sitting

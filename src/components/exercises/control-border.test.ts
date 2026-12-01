@@ -11,11 +11,12 @@ const files = fs.readdirSync(dir).filter((f) => f.endsWith(".tsx") && !f.endsWit
 describe("text field borders use the control token", () => {
   const fields = files.flatMap((f) => {
     const src = fs.readFileSync(path.join(dir, f), "utf8");
-    return [...src.matchAll(/<(input|textarea)\b[\s\S]*?\/>/g)].map((m) => ({ file: f, tag: m[0] }));
+    // a checkbox is not a text field: the browser draws it (Roleplay's goals checklist)
+    return [...src.matchAll(/<(input|textarea)\b[\s\S]*?\/>/g)].filter((m) => !/type="checkbox"/.test(m[0])).map((m) => ({ file: f, tag: m[0] }));
   });
 
-  it("finds the six text fields (FillBlank, Dictation, TranslateThEn, FreeWrite, SpellWord, UseInSentence)", () => {
-    expect(new Set(fields.map((x) => x.file))).toEqual(new Set(["FillBlank.tsx", "Dictation.tsx", "TranslateThEn.tsx", "FreeWrite.tsx", "SpellWord.tsx", "UseInSentence.tsx"]));
+  it("finds the seven text fields (FillBlank, Dictation, TranslateThEn, FreeWrite, SpellWord, UseInSentence, Roleplay)", () => {
+    expect(new Set(fields.map((x) => x.file))).toEqual(new Set(["FillBlank.tsx", "Dictation.tsx", "TranslateThEn.tsx", "FreeWrite.tsx", "SpellWord.tsx", "UseInSentence.tsx", "Roleplay.tsx"]));
   });
 
   it.each(fields.map((x) => [x.file, x.tag] as const))("%s: field has border-control and no border-line", (_file, tag) => {

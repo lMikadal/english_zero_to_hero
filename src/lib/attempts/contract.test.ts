@@ -89,6 +89,46 @@ describe("attemptAnswerSchema", () => {
     expect(attemptAnswerSchema.safeParse({ kind: "self", rating: "ok", text: "ok", html: "<p>" }).success).toBe(false); // still strict
   });
 
+  describe("roleplay: one answer for the whole conversation", () => {
+    const rp = (turns: unknown, goals: unknown = [true, false], extra: object = {}) => attemptAnswerSchema.safeParse({ kind: "roleplay", turns, goals, ...extra }).success;
+    const spoken = { mode: "spoken" };
+    const typed = (text: unknown) => ({ mode: "typed", text });
+    it("each turn is spoken or typed (with its text); the goals are one tick each", () => {
+      expect(rp([spoken, typed("Water, please."), spoken])).toBe(true);
+      expect(rp([spoken, typed("<b>hi</b> & 'bye'"), spoken])).toBe(true); // stored as text, whatever it looks like
+      expect(rp([spoken], [true])).toBe(true); // the turn COUNT is the lesson's business (the grader), not the contract's
+    });
+    it("a turn is exactly one of the two shapes", () => {
+      expect(rp([{ mode: "spoken", text: "hi" }])).toBe(false);
+      expect(rp([{ mode: "typed" }])).toBe(false);
+      expect(rp([typed("")])).toBe(false);
+      expect(rp([typed(5)])).toBe(false);
+      expect(rp([{ mode: "sung" }])).toBe(false);
+      expect(rp([null])).toBe(false);
+      expect(rp(["hi"])).toBe(false);
+      expect(rp([{ mode: "typed", text: "hi", html: "<p>" }])).toBe(false);
+    });
+    it("caps: a typed reply of 200 characters, 5 turns, 6 goals; storable characters only", () => {
+      expect(rp([typed("x".repeat(200))])).toBe(true);
+      expect(rp([typed("x".repeat(201))])).toBe(false);
+      expect(rp([typed("a\u0000b")])).toBe(false);
+      expect(rp([typed("a\uD800b")])).toBe(false);
+      expect(rp(Array(5).fill(spoken))).toBe(true);
+      expect(rp(Array(6).fill(spoken))).toBe(false);
+      expect(rp([])).toBe(false);
+      expect(rp([spoken], Array(6).fill(true))).toBe(true);
+      expect(rp([spoken], Array(7).fill(true))).toBe(false);
+      expect(rp([spoken], [])).toBe(false);
+      expect(rp([spoken], ["yes"])).toBe(false);
+      expect(rp([spoken], [1])).toBe(false);
+    });
+    it("is strict: no other key, and both parts are required", () => {
+      expect(rp([spoken], [true], { rating: "ok" })).toBe(false);
+      expect(attemptAnswerSchema.safeParse({ kind: "roleplay", turns: [spoken] }).success).toBe(false);
+      expect(attemptAnswerSchema.safeParse({ kind: "roleplay", goals: [true] }).success).toBe(false);
+    });
+  });
+
   it("caps the number of match keys", () => {
     const pairs = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`v-w${i}`, `v-w${i}`]));
     expect(attemptAnswerSchema.safeParse({ kind: "match", pairs: pairs(20) }).success).toBe(true);

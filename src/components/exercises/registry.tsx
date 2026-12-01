@@ -1,9 +1,11 @@
 // Which exercise component renders which type. A plain switch (not a lookup table) so every case is checked
-// against the exercise's own type with no casts. A type that is missing (roleplay)
-// returns null and the player shows "ยังไม่รองรับ".
+// against the exercise's own type with no casts. A type that is missing returns null and the player shows
+// "ยังไม่รองรับ"; so does an exercise of a registered type that this version cannot play (a roleplay without `turns`): the
+// players ask `canPlay(exercise)`, never the type alone.
 import type { ReactNode } from "react";
 import type { Grade } from "@/lib/answers/grade";
 import type { AttemptAnswer } from "@/lib/attempts/contract";
+import { isPlayable } from "@/lib/answers/roleplay";
 import type { Exercise, ExerciseType } from "@/lib/content/schema";
 import { ArrangeWords } from "./ArrangeWords";
 import { Dictation } from "./Dictation";
@@ -15,6 +17,7 @@ import { MinimalPair } from "./MinimalPair";
 import { PhonemeIntro } from "./PhonemeIntro";
 import { ReadPassage } from "./ReadPassage";
 import { RepeatAfterMe } from "./RepeatAfterMe";
+import { Roleplay } from "./Roleplay";
 import { Shadowing } from "./Shadowing";
 import { SpeakAnswer } from "./SpeakAnswer";
 import { SpellWord } from "./SpellWord";
@@ -25,10 +28,12 @@ import { VocabMatch } from "./VocabMatch";
 
 export const REGISTERED_TYPES = [
   "phoneme_intro", "minimal_pair", "listen_choose", "dictation", "repeat_after_me", "shadowing", "speak_answer",
-  "read_passage", "arrange_words", "fill_blank", "translate_th_en", "free_write", "vocab_match", "grammar_note", "spell_word", "use_in_sentence",
+  "read_passage", "arrange_words", "fill_blank", "translate_th_en", "free_write", "vocab_match", "grammar_note", "spell_word", "use_in_sentence", "roleplay",
 ] as const satisfies readonly ExerciseType[];
 
 export const isRegistered = (type: ExerciseType): boolean => (REGISTERED_TYPES as readonly string[]).includes(type);
+/** What the players ask before they show an exercise: a component exists for the type AND this exercise's content is playable. */
+export const canPlay = (exercise: Exercise): boolean => isRegistered(exercise.type) && isPlayable(exercise);
 
 export type ExerciseHandlers = {
   vocab: VocabLookup;
@@ -57,6 +62,7 @@ export function renderExercise(exercise: Exercise, h: ExerciseHandlers): ReactNo
     case "grammar_note": return <GrammarNote exercise={exercise} {...h} />;
     case "spell_word": return <SpellWord exercise={exercise} {...h} />;
     case "use_in_sentence": return <UseInSentence exercise={exercise} {...h} />;
+    case "roleplay": return <Roleplay exercise={exercise} {...h} />;
     default: return null;
   }
 }

@@ -9,7 +9,7 @@ import { lessonSchema, type Lesson } from "@/lib/content/schema";
 import { getVocabLookup } from "@/lib/content/repo";
 import { AudioProvider } from "@/lib/audio/context";
 import { createSilentAudioSource } from "@/lib/audio/source";
-import { isRegistered, REGISTERED_TYPES, renderExercise } from "./registry";
+import { canPlay, isRegistered, REGISTERED_TYPES, renderExercise } from "./registry";
 
 // Every lesson file that exists for week 1, read from disk (not a hand-kept list).
 const lessonsDir = path.resolve(import.meta.dirname, "../../../content/lessons");
@@ -19,15 +19,29 @@ const week1: Lesson[] = [1, 2, 3, 4, 5, 6, 7].map((d) => {
 });
 
 describe("registry", () => {
-  it("registers the 13 types used in week 1, the grammar_note card, spell_word and use_in_sentence", () => {
+  it("registers the 13 types used in week 1, the grammar_note card, spell_word, use_in_sentence and roleplay", () => {
     expect([...REGISTERED_TYPES].sort()).toEqual([...SUPPORTED_TYPES].sort());
-    expect(REGISTERED_TYPES).toHaveLength(16);
+    expect(REGISTERED_TYPES).toHaveLength(17);
     expect(isRegistered("spell_word")).toBe(true);
     expect(isRegistered("use_in_sentence")).toBe(true);
+    expect(isRegistered("roleplay")).toBe(true);
   });
 
-  it("roleplay is still not registered (the player shows it as unsupported)", () => {
-    expect(isRegistered("roleplay")).toBe(false);
+  describe("canPlay: what the players ask (a registered type whose content this version can play)", () => {
+    const bi = { en: "Hello.", th: "สวัสดี" };
+    const bare = { id: "d173-speak-03", type: "roleplay" as const, instruction: { th: "ฝึกสนทนา" }, scenario: bi, aiRole: "a friend", goals: [bi] };
+    const turn = { partner: { en: "Hello! How are you?" }, sample: { en: "I am fine.", th: "สบายดี" } };
+    it("a roleplay without turns is not playable (the player shows it as unsupported); with turns it is, and it renders", () => {
+      expect(canPlay(bare)).toBe(false);
+      const scripted = { ...bare, turns: [turn, turn, turn] };
+      expect(canPlay(scripted)).toBe(true);
+      const view = render(<AudioProvider source={createSilentAudioSource()}>{renderExercise(scripted, { vocab: {}, onAnswer: () => {}, onContinue: () => {} })}</AudioProvider>);
+      expect(view.container.textContent).toContain("Hello! How are you?");
+      view.unmount();
+    });
+    it("every exercise of week 1 is playable", () => {
+      expect(week1.flatMap((l) => l.sections.flatMap((s) => s.exercises)).every(canPlay)).toBe(true);
+    });
   });
 
   it("use_in_sentence renders from the page's vocab lookup, which carries the part of speech, the forms and two examples", () => {

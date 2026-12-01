@@ -112,6 +112,8 @@ describe("banned types (item 5)", () => {
     ["phoneme_intro", { id: cpId("write", 4), type: "phoneme_intro", instruction, phoneme: "ae", ipa: "/æ/", tipTh: "ก", examples: ["cat"] }],
     ["free_write", { id: cpId("write", 4), type: "free_write", instruction, prompt: "Write.", minWords: 3 }],
     ["roleplay", { id: cpId("write", 4), type: "roleplay", instruction, scenario: { en: "Hello", th: "สวัสดี" }, aiRole: "friend", goals: [{ en: "Hello", th: "สวัสดี" }] }],
+    // a roleplay with scripted turns is playable in a lesson and still banned here: self-rated, takes minutes, shows samples
+    ["roleplay", { id: cpId("write", 4), type: "roleplay", instruction, scenario: { en: "Hello", th: "สวัสดี" }, aiRole: "friend", goals: [{ en: "Hello", th: "สวัสดี" }], turns: [1, 2, 3].map(() => ({ partner: { en: "Hello" }, sample: { en: "Hello cat", th: "สวัสดี" } })) }],
     ["spell_word", { id: cpId("write", 4), type: "spell_word", instruction, vocabId: "v-cat" }],
     ["use_in_sentence", { id: cpId("write", 4), type: "use_in_sentence", instruction, vocabId: "v-cat", prompt: "Use it." }],
     ["grammar_note", { id: cpId("write", 4), type: "grammar_note", instruction, titleTh: "ก", bodyTh: "ก", examples: [{ en: "Hello cat.", th: "ก" }], structures: ["third-person-s"] }],

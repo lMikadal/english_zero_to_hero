@@ -32,7 +32,7 @@ export function exerciseEnglishText(ex: Exercise): string[] {
     case "dictation": return [ex.audioText];
     case "shadowing": return [...ex.lines];
     case "speak_answer": return [ex.prompt, ex.sampleAnswer];
-    case "roleplay": return [ex.scenario.en, ex.aiRole, ...ex.goals.map((g) => g.en)];
+    case "roleplay": return [ex.scenario.en, ex.aiRole, ...ex.goals.map((g) => g.en), ...(ex.turns ?? []).flatMap((t) => [t.partner.en, t.sample.en])];
     case "read_passage": return [ex.text, ...ex.questions.flatMap((q) => [q.question.en, ...q.choices])];
     case "arrange_words": return [ex.answer, ...(ex.accept ?? [])];
     case "fill_blank": return [ex.text, ...ex.answer];

@@ -199,6 +199,73 @@
           "keywords": [
             "like"
           ]
+        },
+        {
+          "id": "d173-speak-03",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: คุยเรื่องกีฬากับเพื่อน"
+          },
+          "scenario": {
+            "en": "You meet a friend after a football match.",
+            "th": "คุณเจอเพื่อนหลังการแข่งขันฟุตบอล"
+          },
+          "aiRole": "a friend who likes sport",
+          "goals": [
+            {
+              "en": "Say what happened in the match",
+              "th": "เล่าว่าเกิดอะไรขึ้นในการแข่งขัน"
+            },
+            {
+              "en": "Say what sport you like",
+              "th": "บอกกีฬาที่คุณชอบ"
+            },
+            {
+              "en": "Say what you have not done yet",
+              "th": "บอกสิ่งที่คุณยังไม่เคยทำ"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hi! Did you watch the match last Saturday?",
+                "th": "สวัสดี คุณได้ดูการแข่งขันเมื่อวันเสาร์ที่แล้วไหม"
+              },
+              "sample": {
+                "en": "Yes, I did. Our team defeated the red team.",
+                "th": "ได้ดู ทีมของเราเอาชนะทีมสีแดง"
+              },
+              "hint": {
+                "th": "ตอบว่าได้ดู แล้วเล่าว่าทีมไหนชนะ"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. What sport do you like?",
+                "th": "อย่างนี้นี่เอง แล้วคุณชอบกีฬาอะไร"
+              },
+              "sample": {
+                "en": "I like football. I play every Sunday.",
+                "th": "ฉันชอบฟุตบอล ฉันเล่นทุกวันอาทิตย์"
+              },
+              "hint": {
+                "th": "บอกกีฬาที่คุณชอบ"
+              }
+            },
+            {
+              "partner": {
+                "en": "Have you ever run a marathon?",
+                "th": "คุณเคยวิ่งมาราธอนไหม"
+              },
+              "sample": {
+                "en": "No, I have not run a marathon yet.",
+                "th": "ยัง ฉันยังไม่เคยวิ่งมาราธอน"
+              },
+              "hint": {
+                "th": "ตอบว่าเคยหรือยังไม่เคย"
+              }
+            }
+          ]
         }
       ]
     },

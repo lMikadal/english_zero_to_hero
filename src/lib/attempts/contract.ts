@@ -4,6 +4,7 @@ import type { LessonPlan } from "@/lib/progress/lesson-plan";
 // docs/ARCHITECTURE.md section 5.1.
 import { z } from "zod";
 import type { Grade } from "@/lib/answers/grade";
+import { MAX_ROLEPLAY_REPLY_CHARS, ROLEPLAY_MAX_GOALS, ROLEPLAY_MAX_TURNS } from "@/lib/answers/roleplay";
 import { MAX_SENTENCE_CHARS } from "@/lib/answers/sentence-check";
 import { isCheckpointDay } from "@/lib/content/checkpoint-schema";
 import { EXERCISE_ID_PATTERN } from "@/lib/content/schema";
@@ -47,6 +48,18 @@ export const attemptAnswerSchema = z.discriminatedUnion("kind", [
   // units (an emoji is 2), zod's .max counts code points (an emoji is 1). So this contract is the looser of the two: a text
   // the device accepted is never refused here for its length; checkSentence on the server is what holds the 500-unit limit.
   z.strictObject({ kind: z.literal("self"), rating: z.enum(["ok", "unsure"]), recordingId: z.uuid().optional(), text: storable(MAX_SENTENCE_CHARS).optional() }),
+  // roleplay: ONE answer for the whole scripted conversation, never one per turn. `turns[i]` = how the learner answered turn i
+  // (aloud, or typed with the text); `goals[i]` = the learner's own tick for goal i. The contract only bounds the shape; that the
+  // counts match the lesson is the grader's job (gradeExercise, on the device and on the server). Typed text is untrusted
+  // learner text: stored as data, capped (code points here, UTF-16 units on the device: this is the looser), never executed.
+  z.strictObject({
+    kind: z.literal("roleplay"),
+    turns: z.array(z.discriminatedUnion("mode", [
+      z.strictObject({ mode: z.literal("spoken") }),
+      z.strictObject({ mode: z.literal("typed"), text: storable(MAX_ROLEPLAY_REPLY_CHARS).min(1) }),
+    ])).min(1).max(ROLEPLAY_MAX_TURNS),
+    goals: z.array(z.boolean()).min(1).max(ROLEPLAY_MAX_GOALS),
+  }),
 ]);
 export type AttemptAnswer = z.infer<typeof attemptAnswerSchema>;
 

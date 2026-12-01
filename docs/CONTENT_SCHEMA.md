@@ -29,7 +29,7 @@
 - `instruction` = `{ th, en? }`; `th` จำเป็น
 - `question` ของ `listen_choose` และ `read_passage.questions[]` เป็น `{ en, th }`; `choices` เป็น `string[]` อย่างน้อย 2 ตัว; `answer` เป็นเลข index (เริ่มที่ 0) ของ `choices`
 - `minimal_pair.pairs[].answer` เป็น `"a"` หรือ `"b"`
-- `roleplay`: `scenario` เป็น `{ en, th }`, `aiRole` เป็น string (อังกฤษ, ใช้เป็นคำสั่งให้ AI), `goals` เป็น `{ en, th }[]` อย่างน้อย 1
+- `roleplay`: `scenario` เป็น `{ en, th }`, `aiRole` เป็น string (อังกฤษ, เก็บไว้สำหรับโหมด AI ในอนาคต ผู้เรียนไม่เห็น), `goals` เป็น `{ en, th }[]` 1–6 รายการ, `turns` (ไม่บังคับ) เป็นบทสนทนา 3–5 ตา แต่ละตาเป็น `{ partner: { en, th? }, sample: { en, th }, hint?: { th } }` (ดูหัวข้อกฎ `roleplay`)
 - `free_write`: `prompt` เป็น string, `minWords` เป็นจำนวนเต็มบวก, `rubric` เป็น `string[]` (เกณฑ์ให้ AI ตรวจ) ใส่หรือไม่ก็ได้
 - `read_passage.glossary` เป็น `{ [word]: คำแปลไทย }`
 - `vocab_match.pairs` ต้องมีอย่างน้อย 2 คู่; `vocabId` ทุกที่ต้องตรง `^v-[a-z0-9]+(-[a-z0-9]+)*$`
@@ -109,6 +109,18 @@
 - error: คำเดียวกันถูกใช้เป็น `spell_word` สองข้อในบทเดียว
 - warning: บทเดียวมี `spell_word` เกิน 3 ข้อ (`SPELL_WORD_MAX_PER_LESSON`; ตัวเลขนี้ปรับกับผู้เขียนเนื้อหาได้)
 - ห้ามใช้ในแบบทดสอบประจำเดือน (กฎกลุ่ม `checkpoint` เดิม)
+
+### `roleplay`: บทสนทนาตามบท (`turns`) ของข้อ `roleplay`
+ไฟล์ `src/lib/content/rules/roleplay.ts`; ตัวเลขทั้งหมดอยู่ที่ `src/lib/answers/roleplay.ts` ที่เดียว (schema, สัญญา attempt, ตัวตรวจคำตอบ, ตัวเล่น และกฎนี้อ่านจากที่นั่น)
+- **schema:** `turns` ไม่บังคับ (ไฟล์เก่าที่ไม่มียังโหลดได้ แต่ข้อนั้นเล่นไม่ได้) ถ้ามีต้องเป็น **3–5 ตา**; `partner.en` และ `sample.en` ห้ามว่าง; `sample.th` บังคับและต้องมีข้อความไทย; `partner.th` และ `hint` ไม่บังคับ ถ้ามีต้องมีข้อความไทย; `goals` 1–6 รายการ
+- **`partner.en`, `sample.en` และ `hint.th` เป็นข้อความที่ผู้เรียนเห็น** (ไม่ถือเป็นข้อความสองภาษาแม้มีคำแปลกำกับ): กฎ `taught-words` (ใช้เฉพาะคำที่สอนแล้ว รวมคำอังกฤษที่แทรกใน `hint`), กฎไวยากรณ์ตามวัน (`grammar-not-yet`, `structure-not-yet`) และกฎข้อความอื่นทุกกฎอ่านผ่าน `learner-text.ts`; `scenario` และ `goals` ยังเป็นข้อความสองภาษาเหมือนเดิม
+- error: `sample` ซ้ำกับประโยคของคู่สนทนาในตาเดียวกัน (ไม่สนตัวพิมพ์และเครื่องหมาย): ตัวอย่างต้องเป็นสิ่งที่ผู้เรียน**ตอบ**
+- error: `sample.en` ยาวเกิน 200 ตัวอักษร (`MAX_ROLEPLAY_REPLY_CHARS`): ผู้เรียนพิมพ์ตามไม่ได้
+- warning: ข้อในเฟส 3 (วัน 151 ขึ้นไป, `ROLEPLAY_TURNS_FROM_DAY`) ที่ไม่มี `turns`: ผู้เรียนจะเห็น "ยังไม่รองรับ"
+- warning: `roleplay` ข้อที่สองขึ้นไปในบทเดียว (บทสนทนาใช้เวลาหลายนาที ให้มีบทละ 1 ข้อ)
+- **ไม่ได้ตรวจ:** ตัวอย่างคำตอบทำได้ตาม `goals` จริงหรือไม่ (ต้องเข้าใจความหมาย เป็นหน้าที่ผู้เขียนและผู้ตรวจ ดู `docs/FINDINGS.md`)
+- **คำตอบ:** `{ kind: "roleplay", turns: [{ mode: "spoken" } | { mode: "typed", text }], goals: boolean[] }` หนึ่ง attempt ต่อข้อ (ไม่ใช่ต่อตา): `turns[i]` บอกว่าตาที่ i ตอบด้วยเสียงหรือพิมพ์ (ข้อความที่พิมพ์ตัดช่องว่างหัวท้าย ไม่เกิน 200 ตัวอักษร), `goals[i]` คือเป้าหมายข้อที่ i ที่ผู้เรียนติ๊ก; เครื่องและ server ตรวจด้วย `gradeExercise` ตัวเดียวกัน: จำนวน `turns` และ `goals` ต้องเท่ากับของข้อในบท ไม่เช่นนั้นไม่ถูกเก็บ (`kind_mismatch`); `correct` = ติ๊กครบทุกเป้าหมาย; ข้อความที่พิมพ์เก็บเป็นข้อมูลล้วน ๆ และแสดงเป็นข้อความเสมอ (ไม่เป็น HTML)
+- ห้ามใช้ในแบบทดสอบประจำเดือน (กฎ `checkpoint`)
 
 ### `use-in-sentence`: ประโยคตัวอย่าง (`samples`) ของข้อ `use_in_sentence`
 ไฟล์ `src/lib/content/rules/use-in-sentence.ts` (การตรวจว่าคำมีในคลังและสอนแล้วในบทเดียวกันหรือวันก่อนหน้า อยู่ในกฎเดิมของ `validate.ts`)
@@ -493,7 +505,7 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 | `dictation` | `audioText`, `accept[]?` | ฟังแล้วพิมพ์ตาม |
 | `shadowing` | `lines[]` | พูดตามทันทีทีละบรรทัด |
 | `speak_answer` | `prompt`, `sampleAnswer`, `keywords[]?` | ตอบคำถามด้วยเสียง |
-| `roleplay` | `scenario`, `aiRole`, `goals[]` | คุยกับ AI (ยังเล่นไม่ได้: ตัวเล่นแสดง "ยังไม่รองรับ") |
+| `roleplay` | `scenario`, `aiRole`, `goals[]` (1–6), `turns?: [{ partner: { en, th? }, sample: { en, th }, hint?: { th } }]` (3–5) | บทสนทนาตามบท ไม่ใช้ AI (เล่นได้เมื่อมี `turns`: ผู้เรียนเห็นและฟังประโยคของคู่สนทนาทีละตา ตอบด้วยเสียงแล้วกด "พูดแล้ว" หรือกด "พิมพ์แทน" แล้วพิมพ์ จากนั้นเห็นตัวอย่างคำตอบของตานั้นและประโยคถัดไปของคู่สนทนา จบแล้วติ๊กเป้าหมาย (`goals`) ที่ทำได้และกด "บันทึกผล"; เก็บเป็น attempt เดียวต่อข้อ `score` เป็น `null` เหมือน `speak_answer`: ไม่นับในคะแนนบท ไม่กลับมาในรอบทบทวน) **ข้อที่ไม่มี `turns` ยังเล่นไม่ได้**: ตัวเล่นแสดง "ยังไม่รองรับ" (รอโหมด AI) กฎ: หัวข้อ `roleplay` คู่มือเขียน: [AUTHORING_PHASE3_TYPES.md](AUTHORING_PHASE3_TYPES.md) |
 | `read_passage` | `text`, `glossary?`, `questions[]` | อ่านแล้วตอบคำถาม |
 | `arrange_words` | `words[]`, `answer`, `accept[]?`, `statementOnly?` | เรียงคำให้เป็นประโยค (`accept` = ประโยคอื่นที่ถูก) |
 | `fill_blank` | `text` (ใช้ `___`), `answer[]` | เติมคำ |
