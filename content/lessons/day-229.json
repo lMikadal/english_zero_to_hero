@@ -1,0 +1,351 @@
+{
+  "day": 229,
+  "phase": 3,
+  "week": 33,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Food from near and far",
+    "th": "อาหารจากใกล้และไกล"
+  },
+  "objectives": [
+    {
+      "en": "Say where food is grown, made or imported: Coffee beans are grown in the north. This cheese is imported",
+      "th": "บอกว่าอาหารปลูก ทำ หรือนำเข้าจากที่ไหน: Coffee beans are grown in the north. This cheese is imported"
+    },
+    {
+      "en": "Talk about breakfast food: yoghurt, honey, nuts and lemon",
+      "th": "พูดเรื่องอาหารเช้า: yoghurt, honey, nuts และ lemon"
+    },
+    {
+      "en": "Say /t/ and /d/ at the end of words in a sentence",
+      "th": "ออกเสียง /t/ และ /d/ ท้ายคำในประโยคได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-import",
+    "v-bean",
+    "v-honey",
+    "v-lemon",
+    "v-mushroom",
+    "v-nut",
+    "v-cream",
+    "v-yoghurt"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "/t/ and /d/ in a sentence",
+        "th": "/t/ และ /d/ ในประโยค"
+      },
+      "exercises": [
+        {
+          "id": "d229-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม yoghurt และ fruit ลงท้ายด้วย /t/ ส่วน made ลงท้ายด้วย /d/"
+          },
+          "text": "The yoghurt is made with fruit.",
+          "ipa": "/ðə ˈjoʊɡərt ɪz meɪd wɪð fruːt/",
+          "phonemes": [
+            "t",
+            "d"
+          ]
+        },
+        {
+          "id": "d229-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม nuts มีเสียง /t/ ก่อน /s/ ส่วน imported ลงท้ายด้วย /ɪd/"
+          },
+          "text": "The nuts are imported.",
+          "ipa": "/ðə nʌts ɑːr ɪmˈpɔːrtɪd/",
+          "phonemes": [
+            "t",
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: where is it from?",
+        "th": "ฟัง: มาจากที่ไหน"
+      },
+      "exercises": [
+        {
+          "id": "d229-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสพูดถึงชีสว่าอย่างไร"
+          },
+          "audioText": "Leo: Where is this cheese from? Rose: It is imported. A lot of cheese is imported from other countries. Leo: And this yoghurt? Rose: It is made in Thailand. The milk comes from a farm in the north.",
+          "question": {
+            "en": "What does Rose say about the cheese?",
+            "th": "โรสพูดถึงชีสว่าอย่างไร"
+          },
+          "choices": [
+            "It is imported.",
+            "It is made in Thailand.",
+            "It is made from nuts."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d229-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-import"
+            },
+            {
+              "vocabId": "v-bean"
+            },
+            {
+              "vocabId": "v-honey"
+            },
+            {
+              "vocabId": "v-lemon"
+            }
+          ]
+        },
+        {
+          "id": "d229-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-mushroom"
+            },
+            {
+              "vocabId": "v-nut"
+            },
+            {
+              "vocabId": "v-cream"
+            },
+            {
+              "vocabId": "v-yoghurt"
+            }
+          ]
+        },
+        {
+          "id": "d229-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่ามาลีกินโยเกิร์ตกับอะไร"
+          },
+          "audioText": "Mali: Every morning I eat yoghurt with honey and nuts. The honey is from a farm near my house. I drink tea with lemon. Coffee beans are grown on the hills near Chiang Mai, but I do not drink coffee.",
+          "question": {
+            "en": "What does Mali eat with her yoghurt?",
+            "th": "มาลีกินโยเกิร์ตกับอะไร"
+          },
+          "choices": [
+            "Honey and nuts",
+            "Cream and lemon",
+            "Mushrooms"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d229-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Coffee beans are grown in the north of Thailand."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: food and where it is from",
+        "th": "พูด: อาหารและที่มา"
+      },
+      "exercises": [
+        {
+          "id": "d229-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "This cheese is imported.",
+            "The yoghurt is made in Thailand.",
+            "I eat yoghurt with honey and nuts.",
+            "I drink tea with lemon.",
+            "Coffee beans are grown on the hills.",
+            "Cream is made from milk.",
+            "The mushrooms are very fresh.",
+            "Thailand imports a lot of machines."
+          ]
+        },
+        {
+          "id": "d229-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณกินอะไรเป็นอาหารเช้า"
+          },
+          "prompt": "What do you eat for breakfast?",
+          "sampleAnswer": "I eat yoghurt with honey, and I drink tea with lemon.",
+          "keywords": [
+            "eat"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's mushroom soup",
+        "th": "อ่าน: ซุปเห็ดของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d229-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan cooks dinner for Rose. Nan does not eat meat, so she makes mushroom soup. The mushrooms are grown on a farm near Bangkok, and they are very fresh. She fries the mushrooms and an onion, and then she adds water and cream. The cream is imported, so it is expensive. For dessert there is yoghurt with honey, nuts and a little lemon. Rose tastes the soup. \"It is delicious!\" she says. \"Where is the honey from?\" \"It is from Chiang Mai,\" says Nan.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why is the cream expensive?",
+                "th": "ทำไมครีมราคาแพง"
+              },
+              "choices": [
+                "It is imported.",
+                "It is fresh.",
+                "It is from Chiang Mai."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is the dessert?",
+                "th": "ของหวานคืออะไร"
+              },
+              "choices": [
+                "Yoghurt with honey and nuts",
+                "Mushroom soup",
+                "A cake with cream"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where is the honey from?",
+                "th": "น้ำผึ้งมาจากที่ไหน"
+              },
+              "choices": [
+                "Chiang Mai",
+                "Bangkok",
+                "Another country"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: where food is from",
+        "th": "เขียน: ที่มาของอาหาร"
+      },
+      "exercises": [
+        {
+          "id": "d229-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (นำเข้า; เมล็ด)"
+          },
+          "text": "This cheese is ___. Coffee is made from ___.",
+          "answer": [
+            "imported",
+            "beans"
+          ]
+        },
+        {
+          "id": "d229-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Yoghurt",
+            "is",
+            "made",
+            "from",
+            "milk"
+          ],
+          "answer": "Yoghurt is made from milk",
+          "statementOnly": true
+        },
+        {
+          "id": "d229-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ชีสนี้นำเข้ามา",
+          "accept": [
+            "This cheese is imported",
+            "This cheese's imported",
+            "They import this cheese"
+          ]
+        },
+        {
+          "id": "d229-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เห็ดเหล่านี้ปลูกในประเทศไทย",
+          "accept": [
+            "These mushrooms are grown in Thailand",
+            "They grow these mushrooms in Thailand",
+            "People grow these mushrooms in Thailand"
+          ]
+        },
+        {
+          "id": "d229-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-honey",
+          "prompt": "เขียนหนึ่งประโยคบอกว่าคุณกินหรือดื่มอะไรกับน้ำผึ้ง",
+          "samples": [
+            {
+              "en": "I drink tea with honey.",
+              "th": "ฉันดื่มชาใส่น้ำผึ้ง"
+            },
+            {
+              "en": "I eat yoghurt with honey and nuts.",
+              "th": "ฉันกินโยเกิร์ตกับน้ำผึ้งและถั่ว"
+            }
+          ]
+        },
+        {
+          "id": "d229-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-mushroom"
+        }
+      ]
+    }
+  ]
+}
