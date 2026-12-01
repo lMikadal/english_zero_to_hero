@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -32,7 +32,8 @@ describe("GRAMMAR_NOT_BEFORE (explicit table, first allowed day from docs/CURRIC
   it("has/have is week 5 (day 29), Present Simple week 6 (day 36)", () => {
     expect(GRAMMAR_NOT_BEFORE.has).toMatchObject({ day: 29 });
     expect(GRAMMAR_NOT_BEFORE.does).toMatchObject({ day: 36 });
-    expect(GRAMMAR_NOT_BEFORE.but).toMatchObject({ severity: "warning" });
+    expect(GRAMMAR_NOT_BEFORE.but).toMatchObject({ day: 206 }); // taught on day 206 (word + card); the day-36 placeholder warning is gone
+    expect(GRAMMAR_NOT_BEFORE.but.severity).toBeUndefined();
   });
 });
 
@@ -797,3 +798,33 @@ describe("phase 3 week 28-29: zero conditional 190, time clauses 191, first cond
     for (const t of ["I am cooking now.", "We are going to visit Mali tomorrow.", "She is working.", "He is going home tomorrow."]) expect(has(150, t, 198), t).toBe(false);
   });
 });
+
+describe("phase 3 week 30-31: second conditional 204, if I were 205, but 206, could / was able to 211, -ed / -ing adjectives 212", () => {
+  const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
+  const bank = [vb("buy", { past: "bought", pastParticiple: "bought" }), vb("travel"), vb("win", { past: "won", pastParticiple: "won" }), vb("have", { past: "had", pastParticiple: "had" }), vb("go"), vb("rest"), vb("swim"), vb("walk"), vb("open"), vb("come"), vb("help"), vb("like"), vb("sit")];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  const has = (day: number, t: string, d: number) => at(day, t).some((p) => p.message.includes(`first allowed on day ${d}`));
+  it("registers the days and the structures", () => {
+    expect([SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY]).toEqual([204, 205, 206, 211, 212]);
+    for (const [id, day] of [["second-conditional", 204], ["if-i-were", 205], ["but", 206], ["could-able", 211], ["ed-ing-adjectives", 212]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
+  });
+  it("would / wouldn't / 'd + a verb other than like / love is gated at 204 (an error); would like stays day 127", () => {
+    for (const t of ["If I had a million baht, I would buy a house.", "I would travel if I won the lottery.", "I'd buy a boat.", "She wouldn't go.", "What would you buy?"]) { expect(has(203, t, 204), t).toBe(true); expect(has(204, t, 204), t).toBe(false); }
+    expect(at(203, "I would travel.").every((p) => p.severity !== "warning")).toBe(true);
+    for (const t of ["I would like tea.", "Would you like some tea?", "What would Nan like?", "I'd like a cake.", "I would love to come."]) expect(has(130, t, 204), t).toBe(false);
+  });
+  it("if I / he / she / it were is gated at 205; we / they / you were is the plain past", () => {
+    for (const t of ["If I were you, I would rest.", "If he were rich, he would travel.", "I would rest if I were you."]) { expect(has(204, t, 205), t).toBe(true); expect(has(205, t, 205), t).toBe(false); }
+    for (const t of ["If we were rich, we would travel.", "They were happy.", "If you were rich, you would travel."]) expect(has(204, t, 205), t).toBe(false);
+  });
+  it("but is gated at 206 as an error", () => {
+    const p = at(205, "I like tea, but I do not like coffee.");
+    expect(p.some((x) => x.message.includes("first allowed on day 206") && x.severity !== "warning")).toBe(true);
+    expect(has(206, "I like tea, but I do not like coffee.", 206)).toBe(false);
+  });
+  it("could / couldn't outside a request and was / were able to are gated at 211; requests stay day 86", () => {
+    for (const t of ["I could swim when I was six.", "She couldn't walk.", "He was able to open the door.", "We weren't able to come.", "Leo could not sit."]) { expect(has(210, t, 211), t).toBe(true); expect(has(211, t, 211), t).toBe(false); }
+    for (const t of ["Could you help me, please?", "Could I have some water?", "Could we sit here?"]) expect(has(100, t, 211), t).toBe(false);
+  });
+});
+
