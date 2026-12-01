@@ -1,0 +1,70 @@
+// @vitest-environment node
+import { describe, expect, it } from "vitest";
+import type { Exercise } from "../schema";
+import { buildContext } from "./context";
+import { checkButComma, checkPosSense, checkReportedSpeechNotYet, checkThaiSynonymAccept } from "./sense-and-style";
+import { structuresIn } from "./structure-not-yet";
+import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
+
+const w = (word: string, pos: string, id = `v-${word}`) => vocabItem({ id, word, pos });
+const BANK = [w("excuse", "verb"), w("show", "verb"), w("rain", "noun"), w("rain", "verb", "v-rain-verb"), w("walk", "verb"), w("school", "noun"), w("magic", "adjective"), w("repair", "verb"),
+  w("frightened", "adjective"), w("frightening", "adjective"), w("big", "adjective")];
+const tags = (ps: { rule?: string; severity?: string }[]) => ps.map((p) => `${p.rule}:${p.severity ?? "error"}`);
+const say = (text: string, day = 214): Exercise => ({ id: exId(day, "speak"), type: "repeat_after_me", instruction, text });
+const ctxOf = (ex: Exercise, day = 214, vocab: string[] = []) => buildContext(data([lessonFile(day, vocab, [ex])], [vocabFile(BANK)]));
+
+describe("pos-sense (warning): a bank word that is only a verb, used as a noun", () => {
+  const run = (t: string) => tags(checkPosSense(ctxOf(say(t))));
+  it("flags the verb-only word after a determiner or a possessive (+ one adjective or noun modifier)", () => {
+    for (const t of ["I can't repair your excuses!", "It was a surprising show.", "Leo is at the school show.", "He has a magic show."]) expect(run(t), t).toEqual(["pos-sense:warning"]);
+  });
+  it("is quiet on the verb use, on a word that also has a noun entry, and on the transparent nouns of the allowlist", () => {
+    for (const t of ["Excuse me.", "Show me the map.", "The rain is heavy.", "I go for a walk.", "Ray can repair the bike.", "They show the film."]) expect(run(t), t).toEqual([]);
+  });
+});
+
+describe("but-comma (warning): but + subject + verb without a comma, in a card and in the first accepted answer", () => {
+  const card = (bodyTh: string, examples: string[]): Exercise => ({ id: exId(206, "listen"), type: "grammar_note", instruction, titleTh: "ก", bodyTh, examples: examples.map((en) => ({ en, th: "ข" })), structures: ["but"] });
+  const tr = (accept: string[]): Exercise => ({ id: exId(206, "write"), type: "translate_th_en", instruction, th: "ก", accept });
+  const run = (ex: Exercise) => tags(checkButComma(ctxOf(ex, 206)));
+  it("reads the ✓ side of a card pair, card examples and accept[0]", () => {
+    expect(run(card("ผิดบ่อย: The hotel is small but it clean ✗ → The hotel is small but it is clean ✓", ["I like tea, but I do not like coffee."]))).toEqual(["but-comma:warning"]);
+    expect(run(card("ผิดบ่อย: The hotel is small, but it clean ✗ → The hotel is small, but it is clean ✓", ["The hotel is small but clean."]))).toEqual([]);
+    expect(run(card("ข", ["I like tea but I do not like coffee."]))).toEqual(["but-comma:warning"]);
+    expect(run(tr(["The train is cheap but it is slow", "The train is cheap, but it is slow"]))).toEqual(["but-comma:warning"]);
+    expect(run(tr(["The train is cheap, but it is slow", "The train is cheap but it is slow"]))).toEqual([]);
+    expect(run(tr(["The train is cheap but slow"]))).toEqual([]);
+  });
+});
+
+describe("reported-speech-not-yet (error): says / said (that) + subject + could / would / was / were / had", () => {
+  const run = (t: string, day = 217) => tags(checkReportedSpeechNotYet(ctxOf(say(t, day), day)));
+  it("flags reported speech before phase 4 and not after", () => {
+    for (const t of ["He says he could count the people.", "Rose said that she was tired.", "Dan said he would come.", "They say they were late.", "Ann said she had a cat."]) expect(run(t), t).toEqual(["reported-speech-not-yet:error"]);
+    expect(run("Rose said that she was tired.", 271)).toEqual([]);
+  });
+  it("is quiet on a direct quote and on says + a present clause", () => {
+    for (const t of ["He said: I was nervous.", "Rose says: \"I was tired.\"", "Ray says a calm life is a good life.", "Leo said sorry.", "She said, \"I would go.\""]) expect(run(t), t).toEqual([]);
+  });
+  it("told me a story is not reported speech for the old warning detector; told me that / told me to is", () => {
+    const h = { nouns: new Set<string>(), adjectives: new Set<string>(), participles: new Set<string>() };
+    const ids = (s: string) => structuresIn(s, h).map((d) => d.id);
+    expect(ids("Ann told me an embarrassing story.")).toEqual([]);
+    expect(ids("She told me that she was tired.")).toContain("reported-speech");
+    expect(ids("Dan told him to rest.")).toContain("reported-speech");
+  });
+});
+
+describe("thai-synonym-accept (warning): กลัว accepts every taught word of afraid / scared / frightened", () => {
+  const tr = (th: string, accept: string[]): Exercise => ({ id: exId(216, "write"), type: "translate_th_en", instruction, th, accept });
+  const run = (th: string, accept: string[], vocab = ["v-frightened", "v-frightening"]) => tags(checkThaiSynonymAccept(ctxOf(tr(th, accept), 216, vocab)));
+  it("asks for the taught synonyms that are missing", () => {
+    expect(run("ลีโอกลัว", ["Leo was afraid"])).toEqual(["thai-synonym-accept:warning"]);
+    expect(run("ลีโอกลัว", ["Leo was afraid", "Leo was frightened"])).toEqual([]);
+    expect(run("ลีโอกลัว", ["Leo was afraid"], [])).toEqual([]); // frightened is not taught yet: nothing to demand
+  });
+  it("น่ากลัว / น่าหวาดกลัว is the -ing side and is not this family; a Thai without กลัว is not read", () => {
+    expect(run("พายุน่ากลัว", ["The storm was scary"])).toEqual([]);
+    expect(run("ลีโอเหนื่อย", ["Leo was tired"])).toEqual([]);
+  });
+});

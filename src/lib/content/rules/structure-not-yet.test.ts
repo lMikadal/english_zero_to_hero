@@ -15,7 +15,7 @@ const POSITIVE: [string, string][] = [
   ["passive", "No one has been hurt."], ["passive", "Three people have been rescued."], ["passive", "The house has been built."], ["passive", "Rice is grown in Thailand."], ["passive", "The bag is made of paper."],
   ["bare-quote-command", "The referee says stop."], ["bare-quote-command", "The teacher said wait."],
   ["relative-clause", "The man who lives here is a doctor."], ["relative-clause", "This is the place where we met."], ["relative-clause", "The book that is on the table is mine."], ["relative-clause", "The woman whose bag is red is Ann."],
-  ["reported-speech", "He said that he was tired."], ["reported-speech", "She told me a story."], ["reported-speech", "Leo asked if I was ready."],
+  ["reported-speech", "He said that he was tired."], ["reported-speech", "She told me that she was late."], ["reported-speech", "Leo asked if I was ready."],
   ["might-may-shall", "It might rain."], ["might-may-shall", "May I sit here?"], ["might-may-shall", "We may go."], ["might-may-shall", "Shall we go?"],
   ["as-as", "Leo is as tall as Dan."],
   ["past-perfect", "I had finished my homework."], ["past-perfect", "She had never seen it."],
