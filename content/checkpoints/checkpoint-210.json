@@ -303,6 +303,123 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        188,
+        195,
+        202,
+        209
+      ],
+      "exercises": [
+        {
+          "id": "c210-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแดนเล่าเรื่องการออกกำลังกาย แล้วตอบคำถาม"
+          },
+          "audioText": "Dan: I enjoy swimming, so I swim every Sunday. I also want to run a marathon next year. I have a little time in the morning, but I avoid running at night because I am tired after work. Rose suggested running before breakfast.",
+          "question": {
+            "en": "Why does Dan avoid running at night?",
+            "th": "ทำไมแดนเลี่ยงการวิ่งตอนกลางคืน"
+          },
+          "choices": [
+            "He has a little time",
+            "He is tired after work",
+            "He swims every Sunday"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c210-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังมาลีเล่ากิจวัตรประจำวัน แล้วตอบคำถาม"
+          },
+          "audioText": "Mali: I have a daily routine. When I wake up, I drink a cup of tea. Before the sun is hot, I give my plants water. If a plant has no water, it dies. After I eat lunch, I paint. Before I go to bed, I sit in my garden and look at the moon.",
+          "question": {
+            "en": "What does Mali do before the sun is hot?",
+            "th": "มาลีทำอะไรก่อนแดดจะร้อน"
+          },
+          "choices": [
+            "She gives her plants water",
+            "She paints",
+            "She looks at the moon"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c210-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาทางโทรศัพท์แล้วตอบคำถาม"
+          },
+          "audioText": "Kate: Are you free on Saturday, Tom? Tom: No, I'm not. I am visiting my grandmother in the morning, and I am meeting a friend at two. Kate: And on Sunday? Tom: I am free on Sunday. Kate: Good. We are having a picnic in the park on Sunday. Will you join us? Tom: Yes, I will come unless it rains. If it rains, I will stay home.",
+          "question": {
+            "en": "What will Tom do on Sunday if it does not rain?",
+            "th": "วันอาทิตย์ทอมจะทำอะไรถ้าฝนไม่ตก"
+          },
+          "choices": [
+            "He will stay home",
+            "He will visit his grandmother",
+            "He will join the picnic"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c210-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบคำถาม"
+          },
+          "audioText": "Tom: I have a difficult decision, Kate. I can buy a new car, or I can travel for a month. What would you do if you were me? Kate: If I were you, I would travel. A new car is a luxury, but a trip is a happy memory. Tom: You are right. If I had more money, I would buy the car, too, but I can afford only one.",
+          "question": {
+            "en": "What would Kate do?",
+            "th": "เคทจะทำอย่างไร (ถ้าเธอเป็นทอม)"
+          },
+          "choices": [
+            "She would buy a new car",
+            "She would save the money",
+            "She would travel"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c210-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "I have a little time, so I will check my bag before I leave."
+        },
+        {
+          "id": "c210-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "We are having a picnic on Saturday unless it rains."
+        },
+        {
+          "id": "c210-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "If I were rich, I would travel, but I would not quit my job.",
+          "accept": [
+            "If I were rich, I'd travel, but I would not quit my job.",
+            "If I were rich, I'd travel, but I'd not quit my job.",
+            "If I were rich, I would travel, but I'd not quit my job."
+          ]
+        }
+      ]
     }
   ]
 }
