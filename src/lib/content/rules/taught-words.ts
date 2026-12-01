@@ -124,7 +124,7 @@ export function untaughtUses(ctx: RuleContext, token: string): number[] {
     const taught = ctx.taughtIn.get(id);
     if (taught) for (const ex of item.examples) visit(ex.en, taught.day);
   }
-  // lessons and the monthly checkpoints (a checkpoint is read as of its afterDay): "but" is used untaught only in checkpoints 090-180
+  // lessons and the monthly checkpoints (a checkpoint is read as of its afterDay)
   for (const { day, sections } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) for (const f of learnerEnglish(ex)) if (!f.drill && !f.bilingual) visit(f.text, day);
