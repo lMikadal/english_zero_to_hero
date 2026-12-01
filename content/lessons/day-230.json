@@ -1,0 +1,370 @@
+{
+  "day": 230,
+  "phase": 3,
+  "week": 33,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: how things are made",
+    "th": "ทบทวน: ของทำอย่างไร"
+  },
+  "objectives": [
+    {
+      "en": "Describe products and processes with is / are + past participle",
+      "th": "บรรยายสินค้าและขั้นตอนการผลิตด้วย is / are + กริยาช่อง 3"
+    },
+    {
+      "en": "Give a recipe with imperatives",
+      "th": "บอกสูตรอาหารด้วยประโยคคำสั่ง"
+    },
+    {
+      "en": "Say what things are made of: silk, leather, gold, silver, wood, metal",
+      "th": "บอกว่าของทำจากอะไร: silk, leather, gold, silver, wood, metal"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d230-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม picked และ packed ลงท้ายด้วย /t/ ส่วน exported ลงท้ายด้วย /ɪd/"
+          },
+          "text": "The tea is picked, packed and exported.",
+          "ipa": "/ðə tiː ɪz pɪkt pækt ənd ɪkˈspɔːrtɪd/",
+          "phonemes": [
+            "t",
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d230-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: is / are + กริยาช่อง 3",
+          "bodyTh": "passive = is / are + กริยาช่อง 3: Rice is grown in Thailand. บอกคนทำด้วย by: The scarves are made by hand. วัสดุ: made of wood, made from milk สูตรอาหารใช้ประโยคคำสั่ง ไม่ใช้ passive: Add the eggs. Stir the soup.\nผิดบ่อย: The leaves picked by hand ✗ → The leaves are picked by hand ✓ และ Rice is grow in Thailand ✗ → Rice is grown in Thailand ✓",
+          "examples": [
+            {
+              "en": "Rice is grown in Thailand.",
+              "th": "ข้าวปลูกในประเทศไทย"
+            },
+            {
+              "en": "The leaves are picked by hand.",
+              "th": "ใบชาถูกเก็บด้วยมือ"
+            },
+            {
+              "en": "Cream is made from milk.",
+              "th": "ครีมทำมาจากนม"
+            },
+            {
+              "en": "Add the eggs and stir them.",
+              "th": "ใส่ไข่แล้วคนให้เข้ากัน"
+            }
+          ],
+          "structures": [
+            "passive-present"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "บรรยายสินค้า",
+              "is / are + กริยาช่อง 3",
+              "The leaves are picked by hand."
+            ],
+            [
+              "วัสดุ",
+              "made of / made from",
+              "made of silk, made from milk"
+            ],
+            [
+              "สูตรอาหาร",
+              "ประโยคคำสั่ง",
+              "Add the eggs. Stir them."
+            ]
+          ]
+        },
+        {
+          "id": "d230-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนพูดถึงรถยนต์ว่าอย่างไร"
+          },
+          "audioText": "Nan: My uncle works in a car factory. A lot of cars are produced there. The cars are made of metal and plastic. They are made by machines and by people. Then they are sent to other cities by truck, and some are exported.",
+          "question": {
+            "en": "What does Nan say about the cars?",
+            "th": "แนนพูดถึงรถยนต์ว่าอย่างไร"
+          },
+          "choices": [
+            "Some are exported.",
+            "They are made of wood.",
+            "They are made by hand."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d230-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสผัดอะไรก่อน"
+          },
+          "audioText": "Rose: This is my recipe for mushroom soup. The ingredients are simple: mushrooms, water and cream. First fry the mushrooms in a pan. Add some water and stir. Then pour in the cream. Taste it, and serve it hot.",
+          "question": {
+            "en": "What does Rose fry first?",
+            "th": "โรสผัดอะไรก่อน"
+          },
+          "choices": [
+            "The mushrooms",
+            "The cream",
+            "The onions"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d230-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าผู้หญิงพูดถึงแหวนว่าอย่างไร"
+          },
+          "audioText": "Woman: These silk scarves are handmade, and I love their design. They are made in a village near Chiang Mai. The rings are made of silver. Silver jewellery is cheaper than gold jewellery. I can put your gift in a beautiful package.",
+          "question": {
+            "en": "What does the woman say about the rings?",
+            "th": "ผู้หญิงพูดถึงแหวนว่าอย่างไร"
+          },
+          "choices": [
+            "They are made of silver.",
+            "They are made of gold.",
+            "They are made of leather."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d230-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The leaves are picked by hand and packed in boxes."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d230-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Rice is grown in Thailand.",
+            "This product is made in a factory.",
+            "The table is made of wood.",
+            "First the leaves are picked by hand.",
+            "A machine fills the bottles.",
+            "Heat some oil in a pan.",
+            "Add the garlic and stir it.",
+            "Taste the soup, and serve it hot.",
+            "The belt is made of leather.",
+            "This cheese is imported.",
+            "I eat yoghurt with honey and nuts.",
+            "Wood is a good material.",
+            "It is a long process."
+          ]
+        },
+        {
+          "id": "d230-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บรรยายสินค้าที่มีชื่อเสียงของประเทศไทยหนึ่งอย่าง ใช้ is / are + กริยาช่อง 3"
+          },
+          "prompt": "Tell me about a famous product from Thailand.",
+          "sampleAnswer": "Silk from Thailand is famous. It is made by hand in small villages.",
+          "keywords": [
+            "made"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d230-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo writes about rice for his school project. \"Rice is grown in a lot of countries. In Thailand it is grown in fields, and farmers work very hard. Some rice is eaten in Thailand, and a lot of it is exported to other countries. Rice is an important product, and it is used in a lot of dishes. My favourite is fried rice. This is the recipe: heat some oil in a pan, add the garlic and fry it, add the eggs and the rice, and stir. Taste it, and serve it hot.\" At home Rose cooks the fried rice, and Leo helps her.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where does a lot of the rice from Thailand go?",
+                "th": "ข้าวจากประเทศไทยจำนวนมากไปที่ไหน"
+              },
+              "choices": [
+                "To other countries",
+                "To Leo's school",
+                "To Chiang Mai"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Leo's favourite rice dish?",
+                "th": "อาหารจานข้าวที่ลีโอชอบที่สุดคืออะไร"
+              },
+              "choices": [
+                "Fried rice",
+                "Rice soup",
+                "Rice with mushrooms"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who cooks the fried rice at home?",
+                "th": "ใครทำข้าวผัดที่บ้าน"
+              },
+              "choices": [
+                "Rose",
+                "Leo",
+                "Dan"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d230-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Cars",
+            "are",
+            "produced",
+            "in",
+            "this",
+            "factory"
+          ],
+          "answer": "Cars are produced in this factory",
+          "statementOnly": true
+        },
+        {
+          "id": "d230-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม is หรือ are และกริยาช่อง 3"
+          },
+          "text": "The leaves ___ picked by hand. Rice is ___ in Thailand.",
+          "answer": [
+            "are",
+            "grown"
+          ]
+        },
+        {
+          "id": "d230-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กระเป๋าใบนี้ทำจากหนัง",
+          "accept": [
+            "This bag is made of leather",
+            "This bag is made from leather",
+            "This bag's made of leather",
+            "This bag's made from leather",
+            "This is a leather bag"
+          ]
+        },
+        {
+          "id": "d230-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผัดกระเทียมหนึ่งนาที",
+          "accept": [
+            "Fry the garlic for one minute",
+            "Fry the garlic for a minute",
+            "Fry garlic for one minute",
+            "Fry garlic for a minute"
+          ]
+        },
+        {
+          "id": "d230-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผ้าพันคอเหล่านี้ทำด้วยมือ",
+          "accept": [
+            "These scarves are made by hand",
+            "These scarves are handmade",
+            "They make these scarves by hand",
+            "People make these scarves by hand"
+          ]
+        },
+        {
+          "id": "d230-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค บรรยายสินค้าหรืออาหารจากประเทศของคุณ บอกว่าทำจากอะไร ทำที่ไหน และทำอย่างไร ใช้ is / are + กริยาช่อง 3 ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about a product or a food from your country. Say what it is made of, where it is made and how it is made.",
+          "minWords": 20
+        },
+        {
+          "id": "d230-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-material"
+        }
+      ]
+    }
+  ]
+}
