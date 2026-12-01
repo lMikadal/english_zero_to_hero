@@ -1,0 +1,313 @@
+{
+  "day": 217,
+  "phase": 3,
+  "week": 31,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: my abilities and my feelings",
+    "th": "ภารกิจ: ความสามารถและความรู้สึกของฉัน"
+  },
+  "objectives": [
+    {
+      "en": "Tell what you can do, what you could do and what you were able to do",
+      "th": "เล่าสิ่งที่ทำได้ตอนนี้ สิ่งที่เคยทำได้ และสิ่งที่ทำสำเร็จ"
+    },
+    {
+      "en": "Use the words of days 214 and 215: beginner, progress, effort, stage, audience, perform, confident, shocked",
+      "th": "ใช้คำของวันที่ 214 และ 215 ได้: beginner, progress, effort, stage, audience, perform, confident, shocked"
+    },
+    {
+      "en": "Write four sentences about your abilities and your feelings",
+      "th": "เขียน 4 ประโยคเกี่ยวกับความสามารถและความรู้สึกของคุณ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d217-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม clapped ลงท้าย /t/ และ amazed ลงท้าย /d/"
+          },
+          "text": "The audience clapped and I was amazed.",
+          "ipa": "/ði ˈɔːdiəns klæpt ənd aɪ wəz əˈmeɪzd/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: abilities and feelings",
+        "th": "ฟัง: ความสามารถและความรู้สึก"
+      },
+      "exercises": [
+        {
+          "id": "d217-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแนนแล้วตอบว่าแนนรู้สึกอย่างไรบนเวที"
+          },
+          "audioText": "Nan: I am not an expert, but the piano is my instrument. When I was a beginner, I couldn't play well. It needed effort, and I made progress. Last month I performed on a stage. The audience clapped, and I felt confident.",
+          "question": {
+            "en": "How did Nan feel on the stage?",
+            "th": "แนนรู้สึกอย่างไรบนเวที"
+          },
+          "choices": [
+            "Confident",
+            "Shocked",
+            "Bored"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d217-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนทำอะไรไม่ได้"
+          },
+          "audioText": "Dan: Leo, the judges liked your performance. Leo: I was shocked! Dan: You have a lot of abilities. You could count to a hundred when you were four. Leo: But I can't repair a bike. Ray: I will teach you. Dan: And I can't dive! I do not have the strength.",
+          "question": {
+            "en": "What can't Dan do?",
+            "th": "แดนทำอะไรไม่ได้"
+          },
+          "choices": [
+            "Dive",
+            "Count",
+            "Swim"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d217-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I am a beginner, but I am making progress."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my abilities and my feelings",
+        "th": "พูด: ความสามารถและความรู้สึกของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d217-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I am not an expert.",
+            "I am a beginner, but I am making progress.",
+            "The piano is my instrument.",
+            "It needs effort.",
+            "Ray can repair a bike.",
+            "I can't dive.",
+            "I do not have the strength.",
+            "I performed on a stage.",
+            "The audience clapped.",
+            "The judges liked my performance.",
+            "I felt confident.",
+            "I was shocked."
+          ]
+        },
+        {
+          "id": "d217-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณยังเป็นมือใหม่ พูดว่า I am a beginner at ..., but ..."
+          },
+          "prompt": "What are you a beginner at?",
+          "sampleAnswer": "I am a beginner at chess, but I am making progress.",
+          "keywords": [
+            "beginner"
+          ]
+        },
+        {
+          "id": "d217-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณรู้สึกอย่างไรเมื่อมีคนปรบมือให้ พูดว่า I feel ... when ..."
+          },
+          "prompt": "How do you feel when people clap for you?",
+          "sampleAnswer": "I feel confident and excited when people clap for me.",
+          "keywords": [
+            "feel"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ann writes about the show",
+        "th": "อ่าน: แอนเขียนเรื่องงานแสดง"
+      },
+      "exercises": [
+        {
+          "id": "d217-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "My name is Ann. I am not an expert at chess, but I am not a beginner. Last Friday I performed at the school show: I sang. The stage was big and the audience was quiet. I was confident, but my legs had no strength! The judges were three teachers. When I finished, the audience clapped. I was shocked: the judges gave me a prize. My performance was not perfect, but I made an effort. Now I want to learn an instrument. Leo was at the show, too. He says he could count the people in the audience, but he couldn't count his mistakes. He can't dive and he can't repair a bike, but he is making progress at chess.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Ann do at the school show?",
+                "th": "แอนทำอะไรในงานแสดงของโรงเรียน"
+              },
+              "choices": [
+                "She sang.",
+                "She played chess.",
+                "She repaired a bike."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who were the judges?",
+                "th": "ใครเป็นกรรมการ"
+              },
+              "choices": [
+                "Three teachers",
+                "Three students",
+                "Ann's family"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Ann want to learn?",
+                "th": "แอนอยากเรียนอะไร"
+              },
+              "choices": [
+                "An instrument",
+                "Magic",
+                "Football"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my abilities and my feelings",
+        "th": "เขียน: ความสามารถและความรู้สึกของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d217-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "am",
+            "a",
+            "beginner",
+            "but",
+            "I",
+            "am",
+            "making",
+            "progress"
+          ],
+          "answer": "I am a beginner but I am making progress",
+          "statementOnly": true
+        },
+        {
+          "id": "d217-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ปรบมือ; ตกใจมาก)"
+          },
+          "text": "The audience ___ when Ann finished. The judges gave her a prize, and she was ___.",
+          "answer": [
+            "clapped",
+            "shocked"
+          ]
+        },
+        {
+          "id": "d217-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันดำน้ำไม่เป็น แต่ฉันว่ายน้ำได้",
+          "accept": [
+            "I can't dive, but I can swim",
+            "I am not able to dive, but I can swim"
+          ]
+        },
+        {
+          "id": "d217-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เปียโนเป็นเครื่องดนตรี",
+          "accept": [
+            "The piano is an instrument",
+            "A piano is an instrument"
+          ]
+        },
+        {
+          "id": "d217-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สัปดาห์ที่แล้วแอนแสดงบนเวทีและผู้ชมปรบมือ",
+          "accept": [
+            "Last week Ann performed on the stage and the audience clapped",
+            "Ann performed on the stage last week and the audience clapped",
+            "Ann performed on a stage last week and the audience clapped",
+            "Last week Ann performed on a stage and the audience clapped"
+          ]
+        },
+        {
+          "id": "d217-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค เล่าความสามารถของคุณและความรู้สึกเมื่อต้องแสดงต่อหน้าคนอื่น ใช้ could, couldn't, was able to และคำคุณศัพท์ -ed / -ing ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about your abilities and how you feel when you perform. Use I could ..., I couldn't ..., I was able to ... and -ed / -ing adjectives.",
+          "minWords": 20
+        },
+        {
+          "id": "d217-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-performance"
+        },
+        {
+          "id": "d217-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-confident"
+        }
+      ]
+    }
+  ]
+}
