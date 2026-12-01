@@ -260,7 +260,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo's cousin works at the hospital, and his dream is to be a nurse. Now he has a difficult decision. He has two options: he can study in the evening, or he can work more hours and save money. He asks Dan: \"What would you do if you were me?\" Dan thinks. \"It is your choice,\" he says. \"If I were you, I would study. It is a risk, and you would be tired. I think it is a good idea.\" The cousin smiles. \"If I were rich, I would not have this situation!\"",
+          "text": "Leo's cousin works at the hospital, and his dream is to be a nurse. Now he is in a difficult situation, and he must make a decision. He has two options: he can study in the evening, or he can work more hours and save money. He asks Dan: \"What would you do if you were me?\" Dan thinks. \"It is your choice,\" he says. \"If I were you, I would study. It is a risk, and you would be tired. I think it is a good idea.\" The cousin smiles. \"If I were rich, I would not have this problem!\"",
           "questions": [
             {
               "question": {
@@ -353,15 +353,19 @@
             "If I were you, I would rest",
             "If I were you, I would relax",
             "If I were you, I would take a rest",
+            "If I were you, I would have a rest",
             "If I were you, I'd rest",
             "If I were you, I'd relax",
             "If I were you, I'd take a rest",
+            "If I were you, I'd have a rest",
             "I would rest if I were you",
             "I would relax if I were you",
             "I would take a rest if I were you",
+            "I would have a rest if I were you",
             "I'd rest if I were you",
             "I'd relax if I were you",
-            "I'd take a rest if I were you"
+            "I'd take a rest if I were you",
+            "I'd have a rest if I were you"
           ]
         },
         {

@@ -136,13 +136,13 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าแดนจะทำอะไรถ้ามีเงินล้านบาท"
           },
-          "audioText": "Rose: What would you do if you won the lottery, Dan? Dan: If I had a million baht, I would visit England. I would not quit my job. Rose: I would buy a small house near the sea, and I would give some money to charity. Leo: I would own a plane and fly anywhere! Ray: My dream is small. I would buy a new bike.",
+          "audioText": "Rose: What would you do if you won the lottery, Dan? Dan: If I had a million baht, I would take everyone to England. I would not quit my job. Rose: I would buy a small house near the sea, and I would give some money to charity. Leo: I would own a plane and fly anywhere! Ray: My dream is small. I would buy a new bike.",
           "question": {
             "en": "What would Dan do if he had a million baht?",
             "th": "แดนจะทำอะไรถ้ามีเงินล้านบาท"
           },
           "choices": [
-            "He would visit England.",
+            "He would take everyone to England.",
             "He would quit his job.",
             "He would buy a plane."
           ],
@@ -263,7 +263,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "At dinner Rose asks the family a question: \"What would you do if you won the lottery?\" Dan earns a good salary at the hospital, and he likes his job. \"I would not quit,\" he says. \"If I had a million baht, I would visit England.\" Rose would buy a small house near the sea. She would give some money to charity, too. Leo has a big dream: he would own a plane and fly anywhere. Ray smiles. \"I do not need a million baht,\" he says. \"If I won the lottery, I would buy a new bike.\"",
+          "text": "At dinner Rose asks the family a question: \"What would you do if you won the lottery?\" Dan earns a good salary at the hospital, and he likes his job. \"I would not quit,\" he says. \"If I had a million baht, I would take everyone to England.\" Rose would buy a small house near the sea. She would give some money to charity, too. Leo has a big dream: he would own a plane and fly anywhere. Ray smiles. \"I do not need a million baht,\" he says. \"If I won the lottery, I would buy a new bike.\"",
           "questions": [
             {
               "question": {

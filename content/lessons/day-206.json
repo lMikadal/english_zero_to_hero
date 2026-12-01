@@ -49,12 +49,12 @@
           },
           "phoneme": "debt",
           "ipa": "/det/",
-          "tipTh": "debt ตัว b ไม่ออกเสียง พูดว่า /det/ เหมือนไม่มี b ส่วน would ตัว l ก็ไม่ออกเสียง และ worth ลงท้ายด้วยเสียงลิ้นแตะฟัน ไม่ใช่เสียง ท หรือ ส",
+          "tipTh": "debt ตัว b ไม่ออกเสียง พูดว่า /det/ เหมือนไม่มี b ส่วน would, could และ should ตัว l ก็ไม่ออกเสียง",
           "examples": [
             "debt",
             "would",
-            "worth",
-            "discount"
+            "could",
+            "should"
           ]
         },
         {
@@ -82,7 +82,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "but: แต่ (สองอย่างที่ขัดกัน)",
-          "bodyTh": "but เชื่อมสองอย่างที่ขัดหรือต่างกัน วางไว้ตรงกลาง และใส่จุลภาคหน้า but เมื่อเชื่อมสองประโยค: I like tea, but I do not like coffee. ถ้าเชื่อมคำคุณศัพท์สองคำ ไม่ต้องมีประธานซ้ำ: The hotel is small but clean.\nผิดบ่อย: I like tea, but not like coffee ✗ → I like tea, but I do not like coffee ✓ และ The hotel is small but it clean ✗ → The hotel is small but it is clean ✓",
+          "bodyTh": "but เชื่อมสองอย่างที่ขัดหรือต่างกัน วางไว้ตรงกลาง และใส่จุลภาคหน้า but เมื่อเชื่อมสองประโยค: I like tea, but I do not like coffee. ถ้าเชื่อมคำคุณศัพท์สองคำ ไม่ต้องมีประธานซ้ำ: The hotel is small but clean.\nผิดบ่อย: I like tea, but not like coffee ✗ → I like tea, but I do not like coffee ✓ และ The hotel is small, but it clean ✗ → The hotel is small, but it is clean ✓",
           "examples": [
             {
               "en": "I like tea, but I do not like coffee.",
@@ -367,8 +367,10 @@
           "accept": [
             "The flight is expensive, but Dan has a plan",
             "The plane ticket is expensive, but Dan has a plan",
+            "The flight ticket is expensive, but Dan has a plan",
             "The ticket is expensive, but Dan has a plan",
-            "The plane tickets are expensive, but Dan has a plan"
+            "The plane tickets are expensive, but Dan has a plan",
+            "The flight tickets are expensive, but Dan has a plan"
           ]
         },
         {

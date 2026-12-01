@@ -329,18 +329,26 @@
             "If I were a king, I'd live in a castle",
             "If I were the king, I would live in a castle",
             "If I were the king, I'd live in a castle",
+            "If I were king, I would live in a castle",
+            "If I were king, I'd live in a castle",
             "If I was a king, I would live in a castle",
             "If I was a king, I'd live in a castle",
             "If I was the king, I would live in a castle",
             "If I was the king, I'd live in a castle",
+            "If I was king, I would live in a castle",
+            "If I was king, I'd live in a castle",
             "I would live in a castle if I were a king",
             "I would live in a castle if I were the king",
+            "I would live in a castle if I were king",
             "I would live in a castle if I was a king",
             "I would live in a castle if I was the king",
+            "I would live in a castle if I was king",
             "I'd live in a castle if I were a king",
             "I'd live in a castle if I were the king",
+            "I'd live in a castle if I were king",
             "I'd live in a castle if I was a king",
-            "I'd live in a castle if I was the king"
+            "I'd live in a castle if I was the king",
+            "I'd live in a castle if I was king"
           ]
         },
         {
@@ -353,8 +361,12 @@
           "accept": [
             "Can I have another cup of tea",
             "Can I have another cup of tea, please",
+            "Can I have one more cup of tea",
+            "Can I have one more cup of tea, please",
             "Could I have another cup of tea",
-            "Could I have another cup of tea, please"
+            "Could I have another cup of tea, please",
+            "Could I have one more cup of tea",
+            "Could I have one more cup of tea, please"
           ]
         },
         {
