@@ -3480,7 +3480,7 @@
     "ipa": { "us": "/ˈlɑːtəri/", "uk": "/ˈlɒtəri/" },
     "th": "ลอตเตอรี่, สลากกินแบ่ง",
     "topics": ["numbers_money"],
-    "examples": [{ "en": "A lottery ticket is not expensive.", "th": "ลอตเตอรี่หนึ่งใบราคาไม่แพง" }, { "en": "If I won the lottery, I would buy a house.", "th": "ถ้าฉันถูกลอตเตอรี่ ฉันจะซื้อบ้าน" }],
+    "examples": [{ "en": "Dan does not buy lottery tickets.", "th": "แดนไม่ซื้อลอตเตอรี่" }, { "en": "If I won the lottery, I would buy a house.", "th": "ถ้าฉันถูกลอตเตอรี่ ฉันจะซื้อบ้าน" }],
     "collocations": ["win the lottery"]
   },
   {
@@ -3626,17 +3626,6 @@
     "forms": { "plural": "situations" }
   },
   {
-    "id": "v-but",
-    "word": "but",
-    "pos": "conjunction",
-    "oxford": { "list": "3000", "level": "A2" },
-    "ipa": { "us": "/bʌt/", "uk": "/bʌt/" },
-    "th": "แต่",
-    "topics": ["function_words"],
-    "examples": [{ "en": "I like tea, but I do not like coffee.", "th": "ฉันชอบชา แต่ฉันไม่ชอบกาแฟ" }, { "en": "The hotel is small, but it is clean.", "th": "โรงแรมเล็ก แต่สะอาด" }],
-    "collocations": ["..., but ..."]
-  },
-  {
     "id": "v-waste",
     "word": "waste",
     "pos": "verb",
@@ -3668,6 +3657,7 @@
     "th": "หนี้",
     "topics": ["numbers_money"],
     "examples": [{ "en": "He has no debt.", "th": "เขาไม่มีหนี้" }, { "en": "A loan is a debt.", "th": "เงินกู้ก็คือหนี้" }],
+    "countability": "both",
     "collocations": ["have a debt"],
     "forms": { "plural": "debts" }
   },
@@ -3679,7 +3669,7 @@
     "ipa": { "us": "/ˈdɪskaʊnt/", "uk": "/ˈdɪskaʊnt/" },
     "th": "ส่วนลด",
     "topics": ["shopping", "numbers_money"],
-    "examples": [{ "en": "The shop has a discount today.", "th": "วันนี้ร้านมีส่วนลด" }, { "en": "Students have a discount.", "th": "นักเรียนได้ส่วนลด" }],
+    "examples": [{ "en": "The shop has a discount today.", "th": "วันนี้ร้านมีส่วนลด" }, { "en": "There is a discount for students.", "th": "มีส่วนลดสำหรับนักเรียน" }],
     "collocations": ["a big discount"],
     "forms": { "plural": "discounts" }
   },
@@ -3715,7 +3705,7 @@
     "ipa": { "us": "/ˈlʌkʃəri/", "uk": "/ˈlʌkʃəri/" },
     "th": "ของฟุ่มเฟือย, ความหรูหรา",
     "topics": ["numbers_money"],
-    "examples": [{ "en": "A big hotel is a luxury.", "th": "โรงแรมใหญ่เป็นของฟุ่มเฟือย" }, { "en": "It is a luxury car.", "th": "มันเป็นรถหรู" }],
+    "examples": [{ "en": "A new car is a luxury for us.", "th": "รถคันใหม่เป็นของฟุ่มเฟือยสำหรับเรา" }, { "en": "It is a luxury car.", "th": "มันเป็นรถหรู" }],
     "countability": "both",
     "collocations": ["a luxury hotel"],
     "forms": { "plural": "luxuries" }
@@ -4008,7 +3998,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ɪkˈsaɪtɪd/", "uk": "/ɪkˈsaɪtɪd/" },
-    "th": "ตื่นเต้น (รู้สึกตื่นเต้น)",
+    "th": "ตื่นเต้น (ดีใจ อยากให้ถึงเร็ว ๆ)",
     "topics": ["feelings"],
     "examples": [{ "en": "I am excited.", "th": "ฉันตื่นเต้น" }, { "en": "Leo is excited because the match is tomorrow.", "th": "ลีโอตื่นเต้นเพราะพรุ่งนี้มีแข่ง" }],
     "collocations": ["feel excited"],
@@ -4188,7 +4178,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈnɜːrvəs/", "uk": "/ˈnɜːvəs/" },
-    "th": "ประหม่า, ตื่นเวที",
+    "th": "ประหม่า (ตื่นเต้นแบบกลัว ไม่ใช่ excited)",
     "topics": ["feelings"],
     "examples": [{ "en": "I am nervous before an exam.", "th": "ฉันประหม่าก่อนสอบ" }, { "en": "Leo feels nervous before a match.", "th": "ลีโอรู้สึกประหม่าก่อนแข่ง" }],
     "collocations": ["feel nervous"],
@@ -4406,6 +4396,18 @@
     "examples": [{ "en": "The audience clapped.", "th": "ผู้ชมปรบมือ" }, { "en": "Clap your hands.", "th": "ปรบมือสิ" }],
     "collocations": ["clap your hands"],
     "forms": { "past": "clapped", "pastParticiple": "clapped" }
+  },
+  {
+    "id": "v-show-noun",
+    "word": "show",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ʃoʊ/", "uk": "/ʃəʊ/" },
+    "th": "งานแสดง, โชว์",
+    "topics": ["hobbies_sport"],
+    "examples": [{ "en": "The school show is on Friday.", "th": "งานแสดงของโรงเรียนจัดวันศุกร์" }, { "en": "It was a great show.", "th": "เป็นโชว์ที่ยอดเยี่ยม" }],
+    "collocations": ["a school show"],
+    "forms": { "plural": "shows" }
   },
   {
     "id": "v-shocked",
