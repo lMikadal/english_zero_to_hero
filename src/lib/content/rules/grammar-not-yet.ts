@@ -111,8 +111,9 @@ export const TIME_CLAUSES_DAY = 191;
 export const FIRST_CONDITIONAL_DAY = 197;
 export const PC_FUTURE_DAY = 198;
 /**
- * Week 30 (phase 3): the second conditional (if + past, would) 204, "If I were you" (were with I / he / she / it) 205, the linking word but 206
- * (never used before day 206 and never given a day by the curriculum until the PR #95 review: a word entry and a short card).
+ * Week 30 (phase 3): the second conditional (if + past, would) 204, "If I were you" (were with I / he / she / it) 205, the card about
+ * joining two clauses with ", but" 206 (a card id only: the WORD but is vocabulary, v-but, taught on day 40, so taught-words is its gate
+ * in lessons and checkpoints; there is no form gate for it).
  * Week 31: could / couldn't for past ability and was / were able to 211, -ed / -ing adjectives 212 (a card id only: the adjectives are
  * vocabulary, so taught-words is their gate). Older and NOT gated: would like (127), Could you / Could I ...? requests (86).
  */
@@ -259,8 +260,6 @@ export type GrammarGate = {
   fix: string;
   /** "warning" when the day is not from the curriculum (a decision still to be taken). */
   severity?: "warning";
-  /** Read in lessons only: the monthly checkpoints 090-180 used the form before the curriculum gave it a day (see `but`). */
-  lessonsOnly?: true;
   /** Only a form right after am / is / are (also after "not"): "is raining", not "I like swimming" or "the morning". */
   afterBe?: true;
   /** For the synthetic keys "more + adjective" / "most + adjective": the bank adjectives that take them. */
@@ -282,10 +281,6 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
   "do not": {
     structure: "do-not", day: THIRD_PERSON_S_DAY, what: 'negative do-support ("do not" / "don\'t"): Present Simple negatives (questions such as "Do you ...?" are allowed earlier)',
     fix: `Use "am not" / "is not" / "are not" (for example "I am not a doctor"), or explain the form in the \`glossary\` of a read_passage.`,
-  },
-  but: {
-    structure: "but", day: BUT_DAY, lessonsOnly: true, what: 'the linking word "but" (taught on day 206 with its card)',
-    fix: `Use two short sentences, or explain "but" in the \`glossary\` of a read_passage.`,
   },
   "o'clock": {
     structure: "clock-time", day: CLOCK_TIME_DAY, what: 'telling the time with "o\'clock"',
@@ -635,7 +630,7 @@ export function checkGrammarNotYet(ctx: RuleContext): Problem[] {
       if (forms.length) report(file, `d${String(lesson.day).padStart(3, "0")}`, lesson.day, `${field} "${text}"`, forms);
     }
   }
-  for (const { file, day, sections, kind } of ctx.units) {
+  for (const { file, day, sections } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) {
         const glossed = new Set(glossedWords(ex).flatMap(tokenize));
@@ -643,7 +638,7 @@ export function checkGrammarNotYet(ctx: RuleContext): Problem[] {
         for (const f of checkedEnglish(ex)) {
           if (f.drill || f.bilingual) continue;
           if (isExtraAccept(ex, f.field)) continue;
-          const forms = early(f.text, day, gate, glossed, noteStructures).filter((form) => !(kind === "checkpoint" && gate.get(form)!.lessonsOnly));
+          const forms = early(f.text, day, gate, glossed, noteStructures);
           if (forms.length) report(file, ex.id, day, `${f.field} "${f.text}"`, forms);
         }
       }

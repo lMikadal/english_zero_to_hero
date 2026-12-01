@@ -816,10 +816,8 @@ describe("phase 3 week 30-31: second conditional 204, if I were 205, but 206, co
     for (const t of ["If I were you, I would rest.", "If he were rich, he would travel.", "I would rest if I were you."]) { expect(has(204, t, 205), t).toBe(true); expect(has(205, t, 205), t).toBe(false); }
     for (const t of ["If we were rich, we would travel.", "They were happy.", "If you were rich, you would travel."]) expect(has(204, t, 205), t).toBe(false);
   });
-  it("but is gated at 206 as an error", () => {
-    const p = at(205, "I like tea, but I do not like coffee.");
-    expect(p.some((x) => x.message.includes("first allowed on day 206") && x.severity !== "warning")).toBe(true);
-    expect(has(206, "I like tea, but I do not like coffee.", 206)).toBe(false);
+  it("but is not a form gate: the word is vocabulary (taught-words), only its card id is day 206 (rule grammar-note)", () => {
+    for (const day of [40, 205, 206]) expect(has(day, "I like tea, but I do not like coffee.", 206), String(day)).toBe(false);
   });
   it("could / couldn't outside a request and was / were able to are gated at 211; requests stay day 86", () => {
     for (const t of ["I could swim when I was six.", "She couldn't walk.", "He was able to open the door.", "We weren't able to come.", "Leo could not sit."]) { expect(has(210, t, 211), t).toBe(true); expect(has(211, t, 211), t).toBe(false); }

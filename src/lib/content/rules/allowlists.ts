@@ -10,7 +10,7 @@
  */
 export const FUNCTION_WORDS: readonly string[] = [
   "a", "an", "the", // articles
-  "and", "or", // conjunctions ("but" has an entry since day 206)
+  "and", "or", // conjunctions ("but" has an entry: v-but, day 40)
   "of", "to", "at", // prepositions
   "baht", // the currency of the learner's country, used in the number lessons (a loanword, not an Oxford word)
 ];
@@ -37,7 +37,6 @@ export const USED_BEFORE_TAUGHT: Readonly<Record<string, number>> = {
   yes: 9, no: 9, // Yes / No answer choices in the day-3 and day-4 reading questions; v-yes, v-no are taught on day 10
   // day-1 patterns ("This is a pen", "I have a cat"); the entries arrive with the week-3 grammar (days 15-17)
   this: 14, have: 15,
-  but: 180, // never used in a lesson before its day (206), but the monthly checkpoints 060-180 use it (c090-listen-04, c120-read-01 ...)
   too: 159, // "Nice to meet you, too" (day 1) and "too much / too many" (days 113-118); v-too is taught on day 164 (too + adjective)
   // 11-19 are first heard as the -teen pattern in the pronunciation sections of days 10-11; cards come in week 3
   eleven: 10, twelve: 14, thirteen: 13, fourteen: 14, fifteen: 11, sixteen: 10, seventeen: 10, eighteen: 10, nineteen: 10,

@@ -10,8 +10,8 @@
   },
   "objectives": [
     {
-      "en": "Join two ideas that do not agree with but: The hotel is small, but it is clean",
-      "th": "เชื่อมสองอย่างที่ขัดกันด้วย but: The hotel is small, but it is clean"
+      "en": "Use but to join two sentences, with a comma: The hotel is small, but it is clean",
+      "th": "ใช้ but เชื่อมสองประโยคที่ขัดกัน โดยใส่จุลภาคหน้า but: The hotel is small, but it is clean"
     },
     {
       "en": "Talk about money: waste, loan, debt, discount, account, worth, luxury",
@@ -24,7 +24,6 @@
   ],
   "estimatedMinutes": 30,
   "vocab": [
-    "v-but",
     "v-waste",
     "v-loan",
     "v-debt",
@@ -147,9 +146,6 @@
             "th": "จับคู่คำกับความหมายภาษาไทย"
           },
           "pairs": [
-            {
-              "vocabId": "v-but"
-            },
             {
               "vocabId": "v-waste"
             },
