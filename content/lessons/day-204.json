@@ -1,0 +1,418 @@
+{
+  "day": 204,
+  "phase": 3,
+  "week": 30,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "If I had a million baht, I would buy a house",
+    "th": "สมมติว่าฉันมีเงินล้านบาท ฉันจะซื้อบ้าน"
+  },
+  "objectives": [
+    {
+      "en": "Talk about an unreal or unlikely situation with if + past, would + verb: If I had a million baht, I would buy a house",
+      "th": "พูดเรื่องสมมติที่ไม่จริงหรือไม่น่าเกิดด้วย if + กริยาช่อง 2, would + กริยา: If I had a million baht, I would buy a house"
+    },
+    {
+      "en": "Ask about dreams: What would you do if you won the lottery?",
+      "th": "ถามเรื่องความฝันได้: What would you do if you won the lottery?"
+    },
+    {
+      "en": "Say would with a short vowel and no l",
+      "th": "ออกเสียง would ด้วยสระสั้นและไม่ออกเสียง l ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-dream",
+    "v-million",
+    "v-lottery",
+    "v-earn",
+    "v-own",
+    "v-quit",
+    "v-anywhere",
+    "v-charity"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound of would",
+        "th": "เสียงของ would"
+      },
+      "exercises": [
+        {
+          "id": "d204-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "u",
+          "ipa": "/ʊ/",
+          "tipTh": "would มีเสียง /ʊ/ สั้น ปากห่อเล็กน้อย และตัว l ไม่ออกเสียง ออกเสียงเหมือน good และ should คนไทยมักลากเสียงยาวหรือพยายามออกเสียง l",
+          "examples": [
+            "would",
+            "should",
+            "good",
+            "book"
+          ]
+        },
+        {
+          "id": "d204-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม would มีเสียง /ʊ/ สั้น ไม่ออกเสียง l"
+          },
+          "text": "I would buy a house.",
+          "ipa": "/aɪ wʊd baɪ ə haʊs/",
+          "phonemes": [
+            "u"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: what would you do?",
+        "th": "ฟัง: คุณจะทำอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d204-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "if + กริยาช่อง 2, would + กริยา: เรื่องสมมติ",
+          "bodyTh": "เรื่องที่ไม่จริงหรือไม่น่าเกิด: If + กริยาช่อง 2, would + กริยา If I had a million baht, I would buy a house. (จริง ๆ ฉันไม่มี) กริยาช่อง 2 ตรงนี้ไม่ใช่อดีต สลับลำดับได้ และ would ย่อเป็น 'd\nผิดบ่อย: If I would have money, I would buy a car ✗ → If I had money, I would buy a car ✓ และ If I have money, I would buy a car ✗ → If I had money, I would buy a car ✓",
+          "examples": [
+            {
+              "en": "If I had a million baht, I would buy a house.",
+              "th": "สมมติว่าฉันมีเงินล้านบาท ฉันจะซื้อบ้าน"
+            },
+            {
+              "en": "I would travel if I won the lottery.",
+              "th": "ฉันจะไปเที่ยวถ้าฉันถูกลอตเตอรี่"
+            },
+            {
+              "en": "If Leo had a plane, he would fly anywhere.",
+              "th": "สมมติว่าลีโอมีเครื่องบิน เขาจะบินไปที่ไหนก็ได้"
+            },
+            {
+              "en": "What would you do if you won the lottery?",
+              "th": "คุณจะทำอะไรถ้าคุณถูกลอตเตอรี่"
+            }
+          ],
+          "structures": [
+            "second-conditional"
+          ],
+          "table": [
+            [
+              "ส่วน",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "เงื่อนไข (สมมติ)",
+              "if + กริยาช่อง 2",
+              "If I had a million baht,"
+            ],
+            [
+              "ผล",
+              "would + กริยาช่อง 1",
+              "I would buy a house"
+            ],
+            [
+              "รูปย่อ",
+              "'d แทน would",
+              "I'd buy a house"
+            ]
+          ]
+        },
+        {
+          "id": "d204-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนจะทำอะไรถ้ามีเงินล้านบาท"
+          },
+          "audioText": "Rose: What would you do if you won the lottery, Dan? Dan: If I had a million baht, I would visit England. I would not quit my job. Rose: I would buy a small house near the sea, and I would give some money to charity. Leo: I would own a plane and fly anywhere! Ray: My dream is small. I would buy a new bike.",
+          "question": {
+            "en": "What would Dan do if he had a million baht?",
+            "th": "แดนจะทำอะไรถ้ามีเงินล้านบาท"
+          },
+          "choices": [
+            "He would visit England.",
+            "He would quit his job.",
+            "He would buy a plane."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d204-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-dream"
+            },
+            {
+              "vocabId": "v-million"
+            },
+            {
+              "vocabId": "v-lottery"
+            },
+            {
+              "vocabId": "v-earn"
+            },
+            {
+              "vocabId": "v-own"
+            },
+            {
+              "vocabId": "v-quit"
+            },
+            {
+              "vocabId": "v-anywhere"
+            },
+            {
+              "vocabId": "v-charity"
+            }
+          ]
+        },
+        {
+          "id": "d204-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแอนจะซื้ออะไรถ้าหาเงินได้เยอะ"
+          },
+          "audioText": "Ann: My dream is to own a big farm. If I earned a lot of money, I would buy horses. Leo: If I earned a million baht, I would buy a plane. Ann: A plane? You are nine! Leo: It is my dream. Ann: If I had a plane, I would not fly it. I would sell it and buy a farm.",
+          "question": {
+            "en": "What would Ann buy if she earned a lot of money?",
+            "th": "แอนจะซื้ออะไรถ้าหาเงินได้เยอะ"
+          },
+          "choices": [
+            "Horses",
+            "A plane",
+            "A bike"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d204-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If I had a lot of money, I would buy a house.",
+          "accept": [
+            "If I had a lot of money, I'd buy a house."
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my dream",
+        "th": "พูด: ความฝันของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d204-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "If I had a million baht, I would buy a house.",
+            "I would travel if I won the lottery.",
+            "What would you do if you won the lottery?",
+            "I would not quit my job.",
+            "My dream is to own a farm.",
+            "Dan earns a good salary.",
+            "I would give some money to charity.",
+            "If Leo had a plane, he would fly anywhere."
+          ]
+        },
+        {
+          "id": "d204-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณจะทำอะไรถ้ามีเงินล้านบาท พูดว่า If I had a million baht, I would ..."
+          },
+          "prompt": "What would you do if you had a million baht?",
+          "sampleAnswer": "If I had a million baht, I would buy a house.",
+          "keywords": [
+            "would"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: dreams at dinner",
+        "th": "อ่าน: คุยเรื่องความฝันตอนอาหารเย็น"
+      },
+      "exercises": [
+        {
+          "id": "d204-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "At dinner Rose asks the family a question: \"What would you do if you won the lottery?\" Dan earns a good salary at the hospital, and he likes his job. \"I would not quit,\" he says. \"If I had a million baht, I would visit England.\" Rose would buy a small house near the sea. She would give some money to charity, too. Leo has a big dream: he would own a plane and fly anywhere. Ray smiles. \"I do not need a million baht,\" he says. \"If I won the lottery, I would buy a new bike.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Would Dan quit his job?",
+                "th": "แดนจะเลิกทำงานไหม"
+              },
+              "choices": [
+                "No, he would not.",
+                "Yes, he would.",
+                "Yes, he does."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What would Rose buy?",
+                "th": "โรสจะซื้ออะไร"
+              },
+              "choices": [
+                "A small house near the sea",
+                "A plane",
+                "A new bike"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What would Ray buy if he won the lottery?",
+                "th": "เรย์จะซื้ออะไรถ้าถูกลอตเตอรี่"
+              },
+              "choices": [
+                "A new bike",
+                "A house",
+                "A car"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: if + past, would",
+        "th": "เขียน: if + กริยาช่อง 2, would"
+      },
+      "exercises": [
+        {
+          "id": "d204-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "If",
+            "I",
+            "had",
+            "a",
+            "million",
+            "baht",
+            "I",
+            "would",
+            "buy",
+            "a",
+            "house"
+          ],
+          "answer": "If I had a million baht I would buy a house",
+          "statementOnly": true,
+          "accept": [
+            "I would buy a house if I had a million baht"
+          ]
+        },
+        {
+          "id": "d204-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย had และ would (เรื่องสมมติ: หลัง if ใช้กริยาช่อง 2)"
+          },
+          "text": "If I ___ a million baht, I ___ buy a house.",
+          "answer": [
+            "had",
+            "would"
+          ]
+        },
+        {
+          "id": "d204-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สมมติว่าฉันมีเงินเยอะ ฉันจะซื้อบ้าน",
+          "accept": [
+            "If I had a lot of money, I would buy a house",
+            "If I had a lot of money, I'd buy a house",
+            "If I had lots of money, I would buy a house",
+            "If I had lots of money, I'd buy a house",
+            "If I had plenty of money, I would buy a house",
+            "If I had plenty of money, I'd buy a house",
+            "I would buy a house if I had a lot of money",
+            "I would buy a house if I had lots of money",
+            "I would buy a house if I had plenty of money",
+            "I'd buy a house if I had a lot of money",
+            "I'd buy a house if I had lots of money",
+            "I'd buy a house if I had plenty of money"
+          ]
+        },
+        {
+          "id": "d204-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สมมติว่าลีโอมีเครื่องบิน เขาจะบินไปที่ไหนก็ได้",
+          "accept": [
+            "If Leo had a plane, he would fly anywhere",
+            "If Leo had a plane, he'd fly anywhere",
+            "Leo would fly anywhere if he had a plane",
+            "If he had a plane, Leo would fly anywhere"
+          ]
+        },
+        {
+          "id": "d204-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-earn",
+          "prompt": "เขียนหนึ่งประโยคสมมติว่าคุณหาเงินได้เยอะ คุณจะทำอะไร ใช้ If I earned ... แล้วอีกครึ่งประโยคใช้ would + กริยา",
+          "samples": [
+            {
+              "en": "If I earned a lot of money, I would travel.",
+              "th": "ถ้าฉันหาเงินได้เยอะ ฉันจะไปเที่ยว"
+            },
+            {
+              "en": "If I earned a million baht, I would help my family.",
+              "th": "ถ้าฉันหาเงินได้ล้านบาท ฉันจะช่วยครอบครัว"
+            }
+          ]
+        },
+        {
+          "id": "d204-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-million"
+        }
+      ]
+    }
+  ]
+}
