@@ -48,7 +48,7 @@ export function checkPatternForms(ctx: RuleContext): Problem[] {
             const t = tokenize(sentence);
             const add = (rule: string, message: string, severity?: "warning") => problems.push({ rule, file, id: ex.id, ...(severity ? { severity } : {}), message: `${f.field} "${sentence.trim()}": ${message}` });
             const extra = isExtraAccept(ex, f.field);
-            if (/\b(?:i|he|she|it)\s+were\s+(?:not\s+)?[a-z]+ing\b/.test(s) || /\b(?:you|we|they)\s+was\s+(?:not\s+)?[a-z]+ing\b/.test(s)) add(PAST_CONTINUOUS_FORM_RULE, `"was" goes with I / he / she / it and "were" with you / we / they ("I was cooking", "They were swimming").`);
+            if (/\b(?:i|he|she|it)\s+were\s+(?:not\s+)?(?!king\b|interesting\b|boring\b)[a-z]+ing\b/.test(s) || /\b(?:you|we|they)\s+was\s+(?:not\s+)?[a-z]+ing\b/.test(s)) add(PAST_CONTINUOUS_FORM_RULE, `"was" goes with I / he / she / it and "were" with you / we / they ("I was cooking", "They were swimming").`);
             // "What do you use to clean it?", "Which pan do you use to cook?": use + to of purpose after a what / which object, not the habit
             const purposeQuestion = /\b(?:what|which(?:\s+\w+)?)\s+(?:do|does|can|could|should|will)\s+(?:i|you|he|she|it|we|they)\s+use\s+to\b/.test(s);
             if (!purposeQuestion && /\b(?:i|you|he|she|it|we|they)\s+use\s+to\b/.test(s) && !/\bdid(?:n't|\s+not)?\b/.test(s)) add(USED_TO_FORM_RULE, `the habit is "used to" ("I used to play"); after did / didn't it is "use to" ("Did you use to swim?").`);

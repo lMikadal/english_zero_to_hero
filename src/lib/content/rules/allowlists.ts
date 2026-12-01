@@ -145,6 +145,10 @@ export const EXTRA_ACCEPT_ALLOWED: Record<string, string> = {
   "d149-write-05:word": "the word tall = tall",
   "c150-write-08:away": "far away = far",
   "d195-write-05:out": "go out = leave (the Thai is ออกไป); asked for by the PR #95 review",
+  "d216-write-05:afraid": "กลัว = afraid, the most common answer of a Thai learner (PR #98 review); the word has no entry yet",
+  "d216-write-05:scared": "กลัว = scared (PR #98 review); the word has no entry yet",
+  "d211-write-04:as": "as a child / as a kid = when she was a child (PR #98 review)",
+  "d216-write-03:as": "as a child = when I was a child (PR #98 review)",
 };
 
 /**

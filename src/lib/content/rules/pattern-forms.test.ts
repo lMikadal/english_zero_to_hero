@@ -56,3 +56,15 @@ describe("pattern-forms: past continuous, used to, verb patterns, a few / a litt
     for (const t of ["Because I was tired, I slept.", "I was tired, so I slept.", "I slept because I was tired.", "We stayed home because of the rain.", "I was late because the bus was slow, so I ran."]) expect(fired(t, "because-so-form"), t).toBe(false);
   });
 });
+
+describe("past-continuous-form and the unreal were", () => {
+  it("'If I were king' is not a wrong past continuous (king is not a verb-ing)", async () => {
+    const { checkPatternForms } = await import("./pattern-forms");
+    const { buildContext } = await import("./context");
+    const { data, exId, instruction, lessonFile, vocabFile, vocabItem } = await import("./test-support");
+    const run = (text: string) => checkPatternForms(buildContext(data([lessonFile(207, [], [{ id: exId(207, "speak"), type: "repeat_after_me", instruction, text }])], [vocabFile([vocabItem({ id: "v-cook", word: "cook", pos: "verb" })])]))).map((p) => p.rule);
+    expect(run("If I were king, I would live in a castle.")).toEqual([]);
+    expect(run("I were cooking.")).toContain("past-continuous-form");
+  });
+});
+
