@@ -561,8 +561,9 @@ test("roleplay in a phase-3 lesson: a scripted conversation on one page, a sampl
 
   // turn 1, aloud: the sample appears with focus on it, the partner's next line follows, and the two buttons are reachable
   // a double tap: the second tap finds the buttons of turn 2 under it and must answer nothing
+  // (focus is asserted on turns 2 and 3: here the second tap itself puts focus on the button it lands on)
   await said.dblclick();
-  await expect(reply(1)).toBeFocused(SLOW);
+  await expect(reply(1)).toBeVisible(SLOW);
   await expect(reply(1)).toContainText("(พูดตอบแล้ว)");
   await expect(reply(1)).toContainText(turns[0].sample.en);
   await expect(reply(1)).toContainText(turns[0].sample.th);
