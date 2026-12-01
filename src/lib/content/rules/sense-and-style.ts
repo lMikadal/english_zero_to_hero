@@ -32,7 +32,7 @@ export const NOUN_USE_OK: ReadonlySet<string> = new Set(["walk", "promise", "wor
 
 export function checkPosSense(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
-  const nouns = new Set<string>(), verbs = new Set<string>(), adjectives = new Set<string>(), others = new Set<string>();
+  const nouns = new Set<string>(), verbs = new Set<string>(), adjectives = new Set<string>(), others = new Set<string>(), nounPlurals = new Set<string>(); // "leaves" (leaf) is not the verb leave
   for (const { item } of ctx.bank.values()) {
     const word = item.word.toLowerCase();
     if (word.includes(" ")) continue;
@@ -40,8 +40,9 @@ export function checkPosSense(ctx: RuleContext): Problem[] {
     else others.add(word);
     if (item.pos === "noun") nouns.add(word);
     if (item.pos === "adjective") adjectives.add(word);
+    if (item.pos === "noun" && item.forms?.plural) nounPlurals.add(item.forms.plural.toLowerCase());
   }
-  const verbOnly = (t: string): string | undefined => [t, t.replace(/s$/, ""), t.replace(/es$/, "")].find((x) => verbs.has(x) && !others.has(x) && !NOUN_USE_OK.has(x));
+  const verbOnly = (t: string): string | undefined => nounPlurals.has(t) ? undefined : [t, t.replace(/s$/, ""), t.replace(/es$/, "")].find((x) => verbs.has(x) && !others.has(x) && !NOUN_USE_OK.has(x));
   for (const { file, sections } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) {
