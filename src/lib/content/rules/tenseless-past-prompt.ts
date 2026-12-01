@@ -28,6 +28,8 @@ export function checkTenselessPastPrompt(ctx: RuleContext): Problem[] {
         if (/\b(?:have|has)\b(?!\s+to\b)/i.test(ex.accept[0]) || /'ve\b/i.test(ex.accept[0])) continue;
         // past continuous (was / were + -ing): กำลัง ... ตอนที่ / ขณะที่ in the Thai carries the tense
         if (/\b(?:was|were)\s+(?:not\s+|never\s+)?[a-z]{3,}ing\b/i.test(ex.accept[0])) continue;
+        // second conditional (if + past, would): the past form is unreal, not past time; the Thai carries สมมติว่า / ถ้าฉันเป็นคุณ instead
+        if (/\bif\b/i.test(ex.accept[0]) && /\bwould(?:n't)?\b|'d\b/i.test(ex.accept[0])) continue;
         const past = usedForms(ex.accept[0], gate).filter((f) => PAST_STRUCTURES.has(gate.get(f)!.structure));
         if (past.length === 0 || PAST_MARKERS.some((m) => ex.th.includes(m))) continue;
         problems.push({

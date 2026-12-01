@@ -62,6 +62,7 @@ export const ADJECTIVES: ReadonlySet<string> = new Set((
   "fast slow strong weak rich poor full empty open safe real true correct high low heavy light dark bright soft sweet delicious famous different same " +
   "special important interesting funny friendly careful lovely red blue green yellow black white brown pink orange purple grey gray hungry fun " +
   "daily regular awake fair possible humid extra serious responsible " +
+  "worth able tiring surprising confusing relaxing embarrassing frightening annoying nervous lonely confident " +
   "favourite favorite next last wonderful terrible windy dark spicy fresh lazy strange better boring dangerous comfortable modern noisy deep wide popular rainy cloudy sunny wet dry nervous healthy fit sore vegetarian single double available proud lucky shy polite honest clever smart cute proud brave calm crazy rude silly all foreign local ancient amazing scary exciting unusual allergic tiny spacious born brave gentle clear perfect proper fluent rude quick hard traditional careless unforgettable honest"
 ).split(" "));
 const NUMBER_WORD_SET = new Set<string>([...NUMBER_WORDS.flatMap(([, w]) => w.split(" ")), "zero", "hundred", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]);
@@ -134,7 +135,7 @@ export const PARTICIPLES: ReadonlySet<string> = new Set((
   "hung hidden knelt laid lain led leapt lent lit mistaken overcome proven proved quit rung rode sawn sewn shone shorn slain " +
   "slit smelt sown spat spelt spilt spun stolen strung strode swollen thrust trodden upset wept withdrawn " +
   "meant learnt learned beaten sought crept used died tied lied dyed lay laid swept wept leant leapt dwelt " +
-  "forgot got saw ate took gave knew wrote spoke broke chose drove flew grew threw drew rose rang sang swam wore began did went came was were drank woke ran fell broke rang rung kept froze blew forgave"
+  "forgot got saw ate took gave knew wrote spoke broke chose drove flew grew threw drew rose rang sang swam wore began did went came was were drank woke ran fell broke rang rung kept froze blew forgave chose quit"
 ).split(" "));
 
 /** A word after 's that may be a past participle (so 's may be "has"): the table, or an -ed word of 4+ letters. */

@@ -8,7 +8,7 @@ import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./tes
 
 const ctxOf = (ex: Exercise, day = 212) => buildContext(data([lessonFile(day, [], [ex])], [vocabFile([vocabItem({ id: "v-go", word: "go", pos: "verb" })])]));
 const say = (text: string, n = 1): Exercise => ({ id: exId(212, "speak", n), type: "repeat_after_me", instruction, text });
-const tags = (ps: { rule: string; severity?: string }[]) => ps.map((p) => `${p.rule}:${p.severity ?? "error"}`);
+const tags = (ps: { rule?: string; severity?: string }[]) => ps.map((p) => `${p.rule}:${p.severity ?? "error"}`);
 
 describe("second-conditional-form: would in the if clause (error), If I was you (warning)", () => {
   const run = (t: string) => tags(checkSecondConditionalForm(ctxOf(say(t))));
@@ -43,6 +43,22 @@ describe("ed-ing-feeling (warning): -ing for a person's feeling, -ed for a thing
   });
   it("is quiet on the right forms and on a person described by others", () => {
     for (const t of ["I am bored.", "The film is boring.", "I am interested in science.", "He is an interesting man.", "The teacher is interesting.", "It is tiring.", "I am tired.", "My job is boring."]) expect(run(t), t).toEqual([]);
+  });
+});
+
+describe("second conditional and the older rules", () => {
+  it("tenseless-past-prompt does not ask for a past marker: the past form is unreal", async () => {
+    const { checkTenselessPastPrompt } = await import("./tenseless-past-prompt");
+    const bank = [vocabItem({ id: "v-have", word: "have", pos: "verb", forms: { past: "had", pastParticiple: "had" } }), vocabItem({ id: "v-be", word: "be", pos: "verb", forms: { present: "am / is / are", past: "was / were", pastParticiple: "been" } }), vocabItem({ id: "v-buy", word: "buy", pos: "verb" })];
+    const go = (th: string, accept: string[]) => checkTenselessPastPrompt(buildContext(data([lessonFile(204, [], [{ id: exId(204, "write"), type: "translate_th_en", instruction, th, accept }])], [vocabFile(bank)]))).map((p) => p.rule);
+    expect(go("สมมติว่าฉันมีเงินเยอะ ฉันจะซื้อบ้าน", ["If I had a lot of money, I would buy a house"])).toEqual([]);
+    expect(go("ถ้าฉันเป็นคุณ ฉันจะพัก", ["If I were you, I'd rest"])).toEqual([]);
+    expect(go("ฉันมีแมว", ["I had a cat"])).toEqual(["tenseless-past-prompt"]);
+  });
+  it("clause-order-accept reads he'd as he would when a name and its pronoun change places", async () => {
+    const { checkClauseOrderAccept } = await import("./conditional-form");
+    const tr: Exercise = { id: exId(204, "write"), type: "translate_th_en", instruction, th: "ก", accept: ["If Leo had a plane, he'd fly anywhere", "Leo would fly anywhere if he had a plane"] };
+    expect(checkClauseOrderAccept(ctxOf(tr, 204))).toEqual([]);
   });
 });
 
