@@ -54,12 +54,12 @@
           "id": "d210-listen-01",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังแล้วตอบว่าแอนจะบินไปที่ไหน"
+            "th": "ฟังแล้วตอบว่าลีโอจะบินไปที่ไหน"
           },
-          "audioText": "Ann: If I had a rocket, I would fly into space and visit another planet. Leo: If I had a boat, I would sail across the ocean to a castle. Ann: A castle? I would have a robot with a magic power. Leo: My castle would be bigger than your rocket!",
+          "audioText": "Leo: If I had a rocket, I would fly into space and visit another planet. Ann: If I had a boat, I would sail across the ocean to a castle. Leo: A castle? I would have a robot with a magic power. Ann: My castle would be bigger than your rocket!",
           "question": {
-            "en": "Where would Ann fly?",
-            "th": "แอนจะบินไปที่ไหน"
+            "en": "Where would Leo fly?",
+            "th": "ลีโอจะบินไปที่ไหน"
           },
           "choices": [
             "Into space",
