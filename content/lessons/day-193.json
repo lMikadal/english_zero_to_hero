@@ -279,7 +279,7 @@
           "instruction": {
             "th": "เติมกริยาปัจจุบัน (มี; รู้สึก)"
           },
-          "text": "If you sleep well, you ___ a lot of energy. When I ___ stress, I go for a walk.",
+          "text": "If you sleep well, you ___ a lot of energy. When I ___ stressed, I go for a walk.",
           "answer": [
             "have",
             "feel"

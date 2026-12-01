@@ -362,7 +362,15 @@
             "A plant will die if it has no water",
             "The plant will die if it has no water",
             "If plants have no water, they will die",
-            "Plants will die if they have no water"
+            "Plants will die if they have no water",
+            "If a plant does not have water, it will die",
+            "If a plant does not have any water, it will die",
+            "If the plant does not have water, it will die",
+            "A plant will die if it does not have water",
+            "The plant will die if it does not have water",
+            "If plants do not have water, they will die",
+            "Plants will die if they do not have water",
+            "A plant will die if it does not have any water"
           ]
         },
         {
