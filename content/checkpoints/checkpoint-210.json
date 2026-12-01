@@ -674,6 +674,337 @@
           ]
         }
       ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        188,
+        195,
+        202,
+        209
+      ],
+      "exercises": [
+        {
+          "id": "c210-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม (ถามเรื่องที่นัดไว้แล้ว)"
+          },
+          "words": [
+            "are",
+            "What",
+            "you",
+            "doing",
+            "on",
+            "Saturday",
+            "evening"
+          ],
+          "answer": "What are you doing on Saturday evening",
+          "accept": [
+            "On Saturday evening what are you doing"
+          ]
+        },
+        {
+          "id": "c210-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคให้คำแนะนำ"
+          },
+          "words": [
+            "were",
+            "If",
+            "I",
+            "you",
+            "would",
+            "I",
+            "not",
+            "take",
+            "the",
+            "loan"
+          ],
+          "answer": "If I were you I would not take the loan",
+          "accept": [
+            "I would not take the loan if I were you"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "c210-write-03",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "mind",
+            "Do",
+            "you",
+            "waiting",
+            "for",
+            "a",
+            "few",
+            "minutes"
+          ],
+          "answer": "Do you mind waiting for a few minutes"
+        },
+        {
+          "id": "c210-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในวงเล็บให้ถูกรูป: กริยา-ing หรือ to + กริยา"
+          },
+          "text": "Mali enjoys ___ (work) in her garden. Dan hopes ___ (run) a marathon next year. Nan doesn't mind ___ (wait) for the train. Leo refuses ___ (eat) carrots.",
+          "answer": [
+            "working",
+            "to run",
+            "waiting",
+            "to eat"
+          ]
+        },
+        {
+          "id": "c210-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม few, little, so หรือ because ในช่องว่าง (แต่ละช่องดูจากประโยคของมันเอง บางคำใช้มากกว่าหนึ่งครั้ง)"
+          },
+          "text": "Leo has a ___ friends at school. We have a ___ time before the film starts. I was tired, ___ I went to bed early. Dan came home late ___ a patient needed him. We stayed inside ___ of the storm.",
+          "answer": [
+            "few",
+            "little",
+            "so",
+            "because",
+            "because"
+          ]
+        },
+        {
+          "id": "c210-write-06",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในวงเล็บให้ถูกรูป ช่องละหนึ่งคำ (ดูว่าเป็นเรื่องจริงเสมอ เรื่องที่อาจเกิดในอนาคต หรือเรื่องสมมติ)"
+          },
+          "text": "Ice ___ (melt) if you leave it in the sun. Leo will show Dan his notebook when Dan ___ (come) home. If it ___ (rain) on Saturday, we will eat at home. If Ann ___ (have) a farm, she would buy horses.",
+          "answer": [
+            "melts",
+            "comes",
+            "rains",
+            "had"
+          ]
+        },
+        {
+          "id": "c210-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (เรื่องที่เป็นจริงเสมอ)"
+          },
+          "th": "ถ้าลีโอเข้านอนดึก เขาก็รู้สึกเหนื่อย",
+          "accept": [
+            "If Leo goes to bed late, he feels tired",
+            "Leo feels tired if he goes to bed late",
+            "If Leo goes to bed late, he is tired",
+            "Leo is tired if he goes to bed late",
+            "If Leo goes to bed late, he will feel tired",
+            "Leo will feel tired if he goes to bed late",
+            "If Leo goes to bed late, he will be tired",
+            "Leo will be tired if he goes to bed late",
+            "If Leo goes to bed late, he's tired",
+            "Leo's tired if he goes to bed late",
+            "He's tired if Leo goes to bed late",
+            "If he goes to bed late, Leo's tired",
+            "He is tired if Leo goes to bed late",
+            "If he goes to bed late, Leo is tired",
+            "If Leo goes to sleep late, he feels tired",
+            "Leo feels tired if he goes to sleep late",
+            "If Leo goes to sleep late, he is tired",
+            "Leo is tired if he goes to sleep late",
+            "If Leo goes to sleep late, he will feel tired",
+            "Leo will feel tired if he goes to sleep late",
+            "If Leo goes to sleep late, he will be tired",
+            "Leo will be tired if he goes to sleep late",
+            "If Leo goes to sleep late, he's tired",
+            "Leo's tired if he goes to sleep late",
+            "He's tired if Leo goes to sleep late",
+            "If he goes to sleep late, Leo's tired",
+            "He is tired if Leo goes to sleep late",
+            "If he goes to sleep late, Leo is tired",
+            "When Leo goes to bed late, he feels tired",
+            "Leo feels tired when he goes to bed late",
+            "When Leo goes to bed late, he is tired",
+            "Leo is tired when he goes to bed late",
+            "When Leo goes to bed late, he will feel tired",
+            "Leo will feel tired when he goes to bed late",
+            "When Leo goes to bed late, he will be tired",
+            "Leo will be tired when he goes to bed late",
+            "When Leo goes to bed late, he's tired",
+            "Leo's tired when he goes to bed late",
+            "He's tired when Leo goes to bed late",
+            "When he goes to bed late, Leo's tired",
+            "He is tired when Leo goes to bed late",
+            "When he goes to bed late, Leo is tired",
+            "When Leo goes to sleep late, he feels tired",
+            "Leo feels tired when he goes to sleep late",
+            "When Leo goes to sleep late, he is tired",
+            "Leo is tired when he goes to sleep late",
+            "When Leo goes to sleep late, he will feel tired",
+            "Leo will feel tired when he goes to sleep late",
+            "When Leo goes to sleep late, he will be tired",
+            "Leo will be tired when he goes to sleep late",
+            "When Leo goes to sleep late, he's tired",
+            "Leo's tired when he goes to sleep late",
+            "He's tired when Leo goes to sleep late",
+            "When he goes to sleep late, Leo's tired",
+            "He is tired when Leo goes to sleep late",
+            "When he goes to sleep late, Leo is tired"
+          ]
+        },
+        {
+          "id": "c210-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พรุ่งนี้เราจะเล่นฟุตบอล เว้นแต่ฝนตก",
+          "accept": [
+            "We will play football tomorrow unless it rains",
+            "Tomorrow we will play football unless it rains",
+            "We will play football unless it rains tomorrow",
+            "Unless it rains, we will play football tomorrow",
+            "Unless it rains tomorrow, we will play football",
+            "We will play football tomorrow if it does not rain",
+            "Tomorrow we will play football if it does not rain",
+            "We will play football if it does not rain tomorrow",
+            "If it does not rain, we will play football tomorrow",
+            "If it does not rain tomorrow, we will play football",
+            "We are going to play football tomorrow unless it rains",
+            "Tomorrow we are going to play football unless it rains",
+            "We are going to play football unless it rains tomorrow",
+            "Unless it rains, we are going to play football tomorrow",
+            "Unless it rains tomorrow, we are going to play football",
+            "We are going to play football tomorrow if it does not rain",
+            "Tomorrow we are going to play football if it does not rain",
+            "We are going to play football if it does not rain tomorrow",
+            "If it does not rain, we are going to play football tomorrow",
+            "If it does not rain tomorrow, we are going to play football",
+            "We are playing football tomorrow unless it rains",
+            "Tomorrow we are playing football unless it rains",
+            "We are playing football unless it rains tomorrow",
+            "Unless it rains, we are playing football tomorrow",
+            "Unless it rains tomorrow, we are playing football",
+            "We are playing football tomorrow if it does not rain",
+            "Tomorrow we are playing football if it does not rain",
+            "We are playing football if it does not rain tomorrow",
+            "If it does not rain, we are playing football tomorrow",
+            "If it does not rain tomorrow, we are playing football"
+          ]
+        },
+        {
+          "id": "c210-write-09",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (เรื่องสมมติ: จริง ๆ ฉันไม่มีรถ)"
+          },
+          "th": "สมมติว่าฉันมีรถ ฉันจะขับรถไปทำงาน",
+          "accept": [
+            "If I had a car, I would drive to work",
+            "I would drive to work if I had a car",
+            "If I had a car, I would go to work by car",
+            "I would go to work by car if I had a car",
+            "If I had a car, I would drive my car to work",
+            "I would drive my car to work if I had a car",
+            "If I had a car, I would drive it to work",
+            "I would drive it to work if I had a car",
+            "If I had a car, I'd drive to work",
+            "I'd drive to work if I had a car",
+            "If I had a car, I'd go to work by car",
+            "I'd go to work by car if I had a car",
+            "If I had a car, I'd drive my car to work",
+            "I'd drive my car to work if I had a car",
+            "If I had a car, I'd drive it to work",
+            "I'd drive it to work if I had a car"
+          ]
+        },
+        {
+          "id": "c210-write-10",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันอยากไปงานเลี้ยง แต่ฉันไม่มีเวลา",
+          "accept": [
+            "I want to go to the party, but I do not have time",
+            "I want to go to the party, but I have no time",
+            "I want to go to the party, but I do not have any time",
+            "I want to go to the party, but I do not have the time",
+            "I would like to go to the party, but I do not have time",
+            "I would like to go to the party, but I have no time",
+            "I would like to go to the party, but I do not have any time",
+            "I would like to go to the party, but I do not have the time",
+            "I want to go to the party very much, but I do not have time",
+            "I want to go to the party very much, but I have no time",
+            "I want to go to the party very much, but I do not have any time",
+            "I want to go to the party very much, but I do not have the time",
+            "I would go to the party, but I do not have time",
+            "I would go to the party, but I have no time",
+            "I would go to the party, but I do not have any time",
+            "I would go to the party, but I do not have the time",
+            "I'd go to the party, but I do not have time",
+            "I'd go to the party, but I have no time",
+            "I'd go to the party, but I do not have any time",
+            "I'd go to the party, but I do not have the time"
+          ]
+        },
+        {
+          "id": "c210-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-ambition"
+            },
+            {
+              "vocabId": "v-budget"
+            },
+            {
+              "vocabId": "v-routine"
+            },
+            {
+              "vocabId": "v-seed"
+            },
+            {
+              "vocabId": "v-truth"
+            }
+          ]
+        },
+        {
+          "id": "c210-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-appointment"
+            },
+            {
+              "vocabId": "v-invitation"
+            },
+            {
+              "vocabId": "v-lightning"
+            },
+            {
+              "vocabId": "v-discount"
+            },
+            {
+              "vocabId": "v-advantage"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
