@@ -52,4 +52,11 @@ describe("present-perfect-form: the classic mistakes of Thai learners", () => {
     for (const t of ["I have gone to Japan.", "We have gone to Japan.", "Have you gone to Japan?"]) expect(rules(t), t).toContain("been-gone-person:warning");
     for (const t of ["He has gone to Japan.", "Leo has gone to the hospital.", "I have been to Japan."]) expect(rules(t).filter((r) => r.startsWith("been-gone-person")), t).toEqual([]);
   });
+  it("a cast name that is spelled like a past form is the name: Has Rose ever ridden a buffalo? (rose = the past of rise)", () => {
+    const withRise = [...bank, v("rise", { past: "rose", pastParticiple: "risen" }), v("ride", { past: "rode", pastParticiple: "ridden" })];
+    const go = (text: string) => checkPresentPerfectForm(buildContext(data([lessonFile(199, [], [say(text)])], [vocabFile(withRise)]))).map((p) => p.rule);
+    expect(go("Has Rose ever ridden a buffalo?")).toEqual([]);
+    expect(go("How long has Rose taught English?")).toEqual([]);
+    expect(go("I have rode a buffalo.")).toContain("present-perfect-form");
+  });
 });

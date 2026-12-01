@@ -16,6 +16,7 @@ import type { RuleContext } from "./context";
 export const USE_IN_SENTENCE_RULE = "use-in-sentence";
 export const USE_IN_SENTENCE_SAMPLES_FROM_DAY = 151;
 
+export const USE_IN_SENTENCE_PROMPT_RULE = "use-in-sentence-prompt";
 export function checkUseInSentence(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
   for (const { file, lesson } of ctx.lessons) {
@@ -25,6 +26,15 @@ export function checkUseInSentence(ctx: RuleContext): Problem[] {
       const error = (message: string) => problems.push({ rule: USE_IN_SENTENCE_RULE, file, id: ex.id, message });
       if (seen.has(ex.vocabId)) error(`${ex.vocabId} is the word of two use_in_sentence items in this lesson: one item per word.`);
       seen.add(ex.vocabId);
+      // "ขึ้นต้นด้วย If หรือ When": the prompt fixes the first word, so a model sentence that starts with another word contradicts it
+      const first = ex.prompt.match(/ขึ้นต้นด้วย\s+([A-Za-z]+)(?:\s+หรือ\s+([A-Za-z]+))?/);
+      if (first) {
+        const starts = [first[1], first[2]].filter(Boolean).map((w) => w.toLowerCase());
+        (ex.samples ?? []).forEach((sample, i) => {
+          if (starts.includes(sample.en.trim().split(/\s+/)[0].toLowerCase())) return;
+          problems.push({ rule: USE_IN_SENTENCE_PROMPT_RULE, file, id: ex.id, severity: "warning", message: `the prompt says the sentence starts with ${starts.map((w) => `"${w}"`).join(" or ")}, but samples[${i}] "${sample.en}" starts with another word. Start the sample with it, or change the prompt ("ใช้ If ..." instead of "ขึ้นต้นด้วย If ...").` });
+        });
+      }
       const entry = ctx.bank.get(ex.vocabId)?.item;
       if (!entry) continue; // reported by the reference check
       if (!ex.samples) {

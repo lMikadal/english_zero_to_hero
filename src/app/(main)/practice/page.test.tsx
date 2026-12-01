@@ -111,7 +111,7 @@ describe("practice page", () => {
     expect(within(rows()[0]).getByRole("link", { name: /^เล่นทั้งบท/ })).toBeInTheDocument();
   });
 
-  it.each([["no lesson file", 200], ["an invalid lesson file", 1]])("keeps the page alive for %s: row without title or links", async (_n, day) => {
+  it.each([["no lesson file", 365], ["an invalid lesson file", 1]])("keeps the page alive for %s: row without title or links", async (_n, day) => {
     if (day === 1) lessons.throwFor.add(1);
     listDoneDays.mockResolvedValue([done(day, 0.5), done(2, 0.9)]);
     const error = vi.spyOn(console, "error").mockImplementation(() => {});

@@ -247,7 +247,8 @@
           "accept": [
             "Call an ambulance in an emergency",
             "In an emergency call an ambulance",
-            "Call an ambulance when there is an emergency"
+            "Call an ambulance when there is an emergency",
+            "When there is an emergency, call an ambulance"
           ]
         },
         {

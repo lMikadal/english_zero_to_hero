@@ -36,6 +36,7 @@ export function checkPresentPerfectForm(ctx: RuleContext): Problem[] {
     if (pp.length === 0) for (const f of surfaceForms(item)) if (/ed$/.test(f) && f !== item.word.toLowerCase()) participles.add(f);
   }
   wrongPast.delete("was"); wrongPast.delete("were");
+  for (const n of PROPER_NAMES) wrongPast.delete(n.toLowerCase()); // "Has Rose ever ridden ...?": Rose the person, not the past of rise
   for (const { file, sections } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) {

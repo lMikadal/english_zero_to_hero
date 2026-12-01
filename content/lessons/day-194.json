@@ -1,0 +1,395 @@
+{
+  "day": 194,
+  "phase": 3,
+  "week": 28,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Rules of life: respect, trust and the truth",
+    "th": "กฎของชีวิต: ความเคารพ ความไว้ใจ และความจริง"
+  },
+  "objectives": [
+    {
+      "en": "Say rules of life with if + present, present: If you tell the truth, people trust you",
+      "th": "พูดกฎของชีวิตด้วย if + ปัจจุบัน, ปัจจุบัน: If you tell the truth, people trust you"
+    },
+    {
+      "en": "Use the words follow, law, respect, fair, truth, lie, trust and tell",
+      "th": "ใช้คำว่า follow, law, respect, fair, truth, lie, trust และ tell ได้"
+    },
+    {
+      "en": "Say the stress in respect and the ending of truth",
+      "th": "เน้นเสียง respect ถูกพยางค์ และออกเสียงท้ายคำ truth ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-follow",
+    "v-law",
+    "v-respect",
+    "v-fair",
+    "v-truth",
+    "v-lie",
+    "v-trust",
+    "v-tell"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in respect; the ending of truth",
+        "th": "การเน้นเสียงใน respect และเสียงท้ายของ truth"
+      },
+      "exercises": [
+        {
+          "id": "d194-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "respect เน้นพยางค์ที่สอง reSPECT ในประโยค if เน้นคำเนื้อหา เช่น tell, truth, people, trust และพูด if กับ you เบา ๆ ส่วน truth ลงท้ายด้วยเสียงลิ้นแตะฟันบน ไม่ใช่เสียง ท หรือ ส",
+          "examples": [
+            "respect",
+            "truth",
+            "If you tell the truth, people trust you."
+          ]
+        },
+        {
+          "id": "d194-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้น tell, truth, people และ trust"
+          },
+          "text": "If you tell the truth, people trust you.",
+          "ipa": "/ɪf ju tel ðə truːθ ˈpiːpl trʌst ju/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: rules of life",
+        "th": "ฟัง: กฎของชีวิต"
+      },
+      "exercises": [
+        {
+          "id": "d194-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเกิดอะไรขึ้นถ้าเราพูดความจริง"
+          },
+          "audioText": "Rose: Leo, these are my rules of life. If you respect people, they respect you. If you tell the truth, people trust you. If you tell a lie, people do not trust you. Be fair when you play with your friends.",
+          "question": {
+            "en": "What happens if you tell the truth?",
+            "th": "เกิดอะไรขึ้นถ้าเราพูดความจริง"
+          },
+          "choices": [
+            "People trust you.",
+            "People laugh.",
+            "People leave."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d194-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-follow"
+            },
+            {
+              "vocabId": "v-law"
+            },
+            {
+              "vocabId": "v-respect"
+            },
+            {
+              "vocabId": "v-fair"
+            },
+            {
+              "vocabId": "v-truth"
+            },
+            {
+              "vocabId": "v-lie"
+            },
+            {
+              "vocabId": "v-trust"
+            },
+            {
+              "vocabId": "v-tell"
+            }
+          ]
+        },
+        {
+          "id": "d194-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าคนขับรถทำอะไรเมื่อไฟแดง"
+          },
+          "audioText": "Nan: Every school has rules, and every country has laws. At my school, students follow the rules: if a student is late, the student says sorry. On the road, drivers follow the law: when the light is red, they stop. It is fair: the law is for all people.",
+          "question": {
+            "en": "What do drivers do when the light is red?",
+            "th": "คนขับรถทำอะไรเมื่อไฟแดง"
+          },
+          "choices": [
+            "They stop.",
+            "They drive fast.",
+            "They turn left."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d194-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรไม่ยุติธรรม"
+          },
+          "audioText": "Ann: When we play chess, we follow the rules, Leo. It is not fair if you take two turns. Leo: Sorry, Ann. I will be fair. Ann: Thank you. Tell me the truth: do you like chess? Leo: Yes, I do. Ann: Good. I trust you.",
+          "question": {
+            "en": "What is not fair?",
+            "th": "อะไรไม่ยุติธรรม"
+          },
+          "choices": [
+            "Taking two turns",
+            "Playing chess",
+            "Saying sorry"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d194-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Tell the truth. Follow the rules."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my rules of life",
+        "th": "พูด: กฎของชีวิตฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d194-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "If you respect people, they respect you.",
+            "If you tell the truth, people trust you.",
+            "Do not tell a lie.",
+            "Follow the rules.",
+            "Drivers follow the law.",
+            "Be fair.",
+            "It is not fair.",
+            "I trust you.",
+            "Tell me the truth."
+          ]
+        },
+        {
+          "id": "d194-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกกฎของชีวิตคุณหนึ่งข้อ พูดว่า If you ..., people ..."
+          },
+          "prompt": "What is your rule of life?",
+          "sampleAnswer": "If you respect people, they respect you.",
+          "keywords": [
+            "if"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ray's three rules",
+        "th": "อ่าน: กฎสามข้อของเรย์"
+      },
+      "exercises": [
+        {
+          "id": "d194-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Ray is seventy, and he has three rules of life. Rule one: tell the truth. If you tell a lie, people do not trust you. Rule two: respect all people, young and old. If you respect people, they respect you. Rule three: be fair and follow the law. Ray says: \"When I was young, I followed these rules, and I follow them today.\" Leo listens. He wants to follow Ray's rules, too.",
+          "questions": [
+            {
+              "question": {
+                "en": "What happens if you tell a lie?",
+                "th": "เกิดอะไรขึ้นถ้าเราโกหก"
+              },
+              "choices": [
+                "People do not trust you.",
+                "People respect you.",
+                "People follow you."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is rule two?",
+                "th": "กฎข้อสองคืออะไร"
+              },
+              "choices": [
+                "Respect all people",
+                "Tell a lie",
+                "Win every game"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who wants to follow Ray's rules?",
+                "th": "ใครอยากทำตามกฎของเรย์"
+              },
+              "choices": [
+                "Leo",
+                "Dan",
+                "Ann"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: rules of life",
+        "th": "เขียน: กฎของชีวิต"
+      },
+      "exercises": [
+        {
+          "id": "d194-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (คำโกหก; ทำตาม)"
+          },
+          "text": "If you tell a ___, people do not trust you. Drivers ___ the law.",
+          "answer": [
+            "lie",
+            "follow"
+          ]
+        },
+        {
+          "id": "d194-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าคุณเคารพคนอื่น คนอื่นก็เคารพคุณ",
+          "accept": [
+            "If you respect people, they respect you",
+            "If you respect other people, they respect you",
+            "People respect you if you respect them",
+            "Other people respect you if you respect them",
+            "If you respect people, people respect you",
+            "If you respect people, other people respect you",
+            "If you respect other people, people respect you",
+            "If you respect other people, other people respect you",
+            "People respect you if you respect people",
+            "People respect you if you respect other people",
+            "Other people respect you if you respect people",
+            "Other people respect you if you respect other people",
+            "If you respect people, they will respect you",
+            "If you respect other people, they will respect you",
+            "People will respect you if you respect them",
+            "Other people will respect you if you respect them",
+            "When you respect people, they respect you",
+            "When you respect other people, they respect you",
+            "People respect you when you respect them",
+            "Other people respect you when you respect them"
+          ]
+        },
+        {
+          "id": "d194-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พูดความจริงเสมอ",
+          "accept": [
+            "Always tell the truth",
+            "Always speak the truth",
+            "Tell the truth every time",
+            "Speak the truth every time"
+          ]
+        },
+        {
+          "id": "d194-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คนขับรถหยุดเมื่อสัญญาณไฟเป็นสีแดง",
+          "accept": [
+            "Drivers stop when the light is red",
+            "Drivers stop when the traffic light is red",
+            "A driver stops when the light is red",
+            "A driver stops when the traffic light is red",
+            "When the light is red, drivers stop",
+            "When the light is red, a driver stops",
+            "When the traffic light is red, drivers stop",
+            "When the traffic light is red, a driver stops",
+            "Drivers stop at a red light",
+            "Drivers stop at a red traffic light",
+            "Drivers stop at the red light",
+            "Drivers stop at the red traffic light",
+            "A driver stops at a red light",
+            "A driver stops at a red traffic light",
+            "A driver stops at the red light",
+            "A driver stops at the red traffic light",
+            "Drivers stop if the light is red",
+            "Drivers stop if the traffic light is red",
+            "A driver stops if the light is red",
+            "A driver stops if the traffic light is red",
+            "If the light is red, drivers stop",
+            "If the light is red, a driver stops",
+            "If the traffic light is red, drivers stop",
+            "If the traffic light is red, a driver stops"
+          ]
+        },
+        {
+          "id": "d194-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-trust",
+          "prompt": "เขียนหนึ่งประโยคบอกว่าคุณไว้ใจใคร ถ้าเขาทำอะไร ใช้ trust เป็นกริยา (ไว้ใจ) ในประโยค If + กริยาปัจจุบัน แล้วตามด้วยกริยาปัจจุบัน",
+          "samples": [
+            {
+              "en": "If a friend is honest, I trust him.",
+              "th": "ถ้าเพื่อนซื่อสัตย์ ฉันก็ไว้ใจเขา"
+            },
+            {
+              "en": "I trust people if they keep their promises.",
+              "th": "ฉันไว้ใจคนอื่นถ้าเขารักษาสัญญา"
+            }
+          ]
+        },
+        {
+          "id": "d194-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-truth"
+        }
+      ]
+    }
+  ]
+}

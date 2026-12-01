@@ -30,6 +30,8 @@ describe("question-word-order: When + a clause + a main clause is not a question
   it("is quiet for 'When the phone rang I was cooking' and 'When Leo fell he was riding his bike' as an accepted answer", () => {
     const acc = (t: string) => checkQuestionOrder(buildContext(data([lessonFile(176, [], [{ id: exId(176, "write"), type: "translate_th_en", instruction, th: "ก", accept: ["Ok it", t] } as Exercise])], [vocabFile(bank)])));
     for (const t of ["When the phone rang I was cooking", "When Leo fell he was riding his bike", "When you arrived he left"]) expect(acc(t), t).toEqual([]);
+    // a fronted when-clause with its comma and a main clause without a pronoun subject (an imperative, a noun phrase)
+    for (const t of ["When the light is red, don't cross the road", "When I was sleeping, the alarm rang", "When there is an emergency, call an ambulance"]) expect(acc(t), t).toEqual([]);
   });
   it("is quiet when the when-clause ends in an object: the main clause is a subject + was / were / a verb (week 26 review)", () => {
     const acc = (t: string) => checkQuestionOrder(buildContext(data([lessonFile(178, [], [{ id: exId(178, "write"), type: "translate_th_en", instruction, th: "ก", accept: ["Ok it", t] } as Exercise])], [vocabFile(bank)])));

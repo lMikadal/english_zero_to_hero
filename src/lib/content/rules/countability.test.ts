@@ -80,3 +80,18 @@ describe("countability: false positives from the week 18 review", () => {
     for (const t of ["There are one egg.", "There is one hundred people."]) expect(rules(t).filter((r) => r.startsWith("there-agreement")), t).toHaveLength(1);
   });
 });
+
+describe("countability: a word that is an uncountable noun AND a verb (rain, v-rain + v-rain-verb)", () => {
+  const bank = [vocabItem({ id: "v-rain", word: "rain", pos: "noun", countability: "uncountable" }), vocabItem({ id: "v-rain-verb", word: "rain", pos: "verb" }), vocabItem({ id: "v-homework", word: "homework", pos: "noun", countability: "uncountable" })];
+  const fill = (answer: string[]): Exercise => ({ id: exId(197, "write"), type: "fill_blank", instruction, text: "If it ___ tomorrow, I ___ stay home.", answer });
+  const go = (ex: Exercise) => checkCountability(buildContext(data([lessonFile(197, [], [ex])], [vocabFile(bank)]))).map((p) => p.rule);
+  it("the verb form alone as a fill_blank answer is not a plural noun", () => {
+    expect(go(fill(["rains", "will"]))).toEqual([]);
+    expect(go(say("It rains every day."))).toEqual([]);
+  });
+  it("a plural of an uncountable noun that has no verb entry is still an error, alone or in a sentence", () => {
+    expect(go(fill(["homeworks", "will"]))).toEqual(["uncountable-plural"]);
+    expect(go(say("We had heavy rains."))).toEqual(["uncountable-plural"]);
+  });
+});
+
