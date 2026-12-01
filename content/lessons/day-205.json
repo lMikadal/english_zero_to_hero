@@ -1,0 +1,422 @@
+{
+  "day": 205,
+  "phase": 3,
+  "week": 30,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "If I were you, I would rest: advice",
+    "th": "ถ้าฉันเป็นคุณ ฉันจะพักผ่อน: คำแนะนำ"
+  },
+  "objectives": [
+    {
+      "en": "Give advice with If I were you, I would + verb",
+      "th": "ให้คำแนะนำด้วย If I were you, I would + กริยา"
+    },
+    {
+      "en": "Use were with I, he, she and it in an unreal situation: If he were rich, he would travel",
+      "th": "ใช้ were กับ I, he, she และ it ในเรื่องสมมติ: If he were rich, he would travel"
+    },
+    {
+      "en": "Say the short form I'd with a clear d",
+      "th": "ออกเสียงรูปย่อ I'd ให้ได้ยินเสียง d ชัด"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-choose",
+    "v-choice",
+    "v-idea",
+    "v-option",
+    "v-decision",
+    "v-risk",
+    "v-situation"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The short form I'd",
+        "th": "รูปย่อ I'd"
+      },
+      "exercises": [
+        {
+          "id": "d205-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "d",
+          "ipa": "/d/",
+          "tipTh": "I would พูดเร็วเป็น I'd มีแค่เสียง /d/ ต่อท้าย I ไม่มีสระเพิ่ม ต้องแตะลิ้นให้ได้ยิน /d/ ก่อนกริยา ถ้าไม่ออก ผู้ฟังจะได้ยินเป็น I take แทน I'd take",
+          "examples": [
+            "I'd",
+            "you'd",
+            "would",
+            "decide"
+          ]
+        },
+        {
+          "id": "d205-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม I'd มีเสียง /d/ ต่อท้าย"
+          },
+          "text": "If I were you, I'd take the job.",
+          "ipa": "/ɪf aɪ wər ju aɪd teɪk ðə dʒɑːb/",
+          "phonemes": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: advice",
+        "th": "ฟัง: คำแนะนำ"
+      },
+      "exercises": [
+        {
+          "id": "d205-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "If I were you, I would ...: ให้คำแนะนำ",
+          "bodyTh": "ให้คำแนะนำอย่างสุภาพ: If I were you, I would + กริยา (ถ้าฉันเป็นคุณ ฉันจะ ...) If I were you, I would rest. ในเรื่องสมมติใช้ were กับทุกประธาน (I, he, she, it): If he were rich, he would travel. ปฏิเสธใช้ would not หรือ wouldn't\nผิดบ่อย: If I am you, I will rest ✗ → If I were you, I would rest ✓ และ If I were you, I rest ✗ → If I were you, I would rest ✓",
+          "examples": [
+            {
+              "en": "If I were you, I would rest.",
+              "th": "ถ้าฉันเป็นคุณ ฉันจะพักผ่อน"
+            },
+            {
+              "en": "If I were you, I would not take the risk.",
+              "th": "ถ้าฉันเป็นคุณ ฉันจะไม่เสี่ยง"
+            },
+            {
+              "en": "If he were rich, he would travel.",
+              "th": "ถ้าเขารวย เขาจะไปเที่ยว (แต่เขาไม่รวย)"
+            },
+            {
+              "en": "What would you do if you were me?",
+              "th": "ถ้าคุณเป็นฉัน คุณจะทำอย่างไร"
+            }
+          ],
+          "structures": [
+            "if-i-were"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "แนะนำ",
+              "If I were you, I would + กริยา",
+              "If I were you, I would rest"
+            ],
+            [
+              "แนะนำว่าอย่าทำ",
+              "I would not + กริยา",
+              "I would not take the risk"
+            ],
+            [
+              "ขอคำแนะนำ",
+              "What would you do ...?",
+              "What would you do if you were me?"
+            ]
+          ]
+        },
+        {
+          "id": "d205-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนจะทำอย่างไรถ้าเป็นลูกพี่ลูกน้อง"
+          },
+          "audioText": "Cousin: Dan, I have a difficult decision. I have two options. I can study to be a nurse in the evening, or I can work more hours and save money. Dan: It is your choice. If I were you, I would study. Cousin: It is a risk. I would be very tired. Dan: Yes. I think it is a good idea. Try it for one year.",
+          "question": {
+            "en": "What would Dan do?",
+            "th": "แดนจะทำอย่างไร"
+          },
+          "choices": [
+            "He would study.",
+            "He would work more hours.",
+            "He would quit."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d205-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-choose"
+            },
+            {
+              "vocabId": "v-choice"
+            },
+            {
+              "vocabId": "v-idea"
+            },
+            {
+              "vocabId": "v-option"
+            },
+            {
+              "vocabId": "v-decision"
+            },
+            {
+              "vocabId": "v-risk"
+            },
+            {
+              "vocabId": "v-situation"
+            }
+          ]
+        },
+        {
+          "id": "d205-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแอนจะเลือกชมรมไหน"
+          },
+          "audioText": "Leo: I am in a difficult situation, Ann. The science club meets on Monday, and the chess club meets on Monday, too. I must choose one. Ann: What is your choice? Leo: I have no idea. What would you do if you were me? Ann: If I were you, I would choose the science club. You love science, and you can play chess with me.",
+          "question": {
+            "en": "Which club would Ann choose?",
+            "th": "แอนจะเลือกชมรมไหน"
+          },
+          "choices": [
+            "The science club",
+            "The chess club",
+            "The football club"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d205-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If I were you, I would study.",
+          "accept": [
+            "If I were you, I'd study."
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: giving advice",
+        "th": "พูด: ให้คำแนะนำ"
+      },
+      "exercises": [
+        {
+          "id": "d205-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "If I were you, I would rest.",
+            "If I were you, I would not take the risk.",
+            "What would you do if you were me?",
+            "It is your choice.",
+            "It is a good idea.",
+            "I have two options.",
+            "It is a difficult decision.",
+            "I am in a difficult situation.",
+            "I must choose one."
+          ]
+        },
+        {
+          "id": "d205-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เพื่อนของคุณเหนื่อยมาก ให้คำแนะนำ พูดว่า If I were you, I would ..."
+          },
+          "prompt": "I am very tired. What would you do if you were me?",
+          "sampleAnswer": "If I were you, I would go to bed early.",
+          "keywords": [
+            "were"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a difficult decision",
+        "th": "อ่าน: การตัดสินใจที่ยาก"
+      },
+      "exercises": [
+        {
+          "id": "d205-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's cousin works at the hospital, and his dream is to be a nurse. Now he has a difficult decision. He has two options: he can study in the evening, or he can work more hours and save money. He asks Dan: \"What would you do if you were me?\" Dan thinks. \"It is your choice,\" he says. \"If I were you, I would study. It is a risk, and you would be tired. I think it is a good idea.\" The cousin smiles. \"If I were rich, I would not have this situation!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What is the cousin's dream?",
+                "th": "ความฝันของลูกพี่ลูกน้องคืออะไร"
+              },
+              "choices": [
+                "To be a nurse",
+                "To be a doctor",
+                "To be rich"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What would Dan do?",
+                "th": "แดนจะทำอย่างไร"
+              },
+              "choices": [
+                "He would study.",
+                "He would save money.",
+                "He would quit."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How many options does the cousin have?",
+                "th": "ลูกพี่ลูกน้องมีกี่ทางเลือก"
+              },
+              "choices": [
+                "Two",
+                "Three",
+                "One"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: If I were you",
+        "th": "เขียน: If I were you"
+      },
+      "exercises": [
+        {
+          "id": "d205-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "If",
+            "I",
+            "were",
+            "you",
+            "I",
+            "would",
+            "rest"
+          ],
+          "answer": "If I were you I would rest",
+          "statementOnly": true,
+          "accept": [
+            "I would rest if I were you"
+          ]
+        },
+        {
+          "id": "d205-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย were และ would (ถ้าฉันเป็นคุณ ฉันจะ ...)"
+          },
+          "text": "If I ___ you, I ___ take the job.",
+          "answer": [
+            "were",
+            "would"
+          ]
+        },
+        {
+          "id": "d205-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าฉันเป็นคุณ ฉันจะพักผ่อน",
+          "accept": [
+            "If I were you, I would rest",
+            "If I were you, I would relax",
+            "If I were you, I would take a rest",
+            "If I were you, I'd rest",
+            "If I were you, I'd relax",
+            "If I were you, I'd take a rest",
+            "I would rest if I were you",
+            "I would relax if I were you",
+            "I would take a rest if I were you",
+            "I'd rest if I were you",
+            "I'd relax if I were you",
+            "I'd take a rest if I were you"
+          ]
+        },
+        {
+          "id": "d205-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าฉันเป็นคุณ ฉันจะไม่เสี่ยง",
+          "accept": [
+            "If I were you, I would not take the risk",
+            "If I were you, I would not take a risk",
+            "If I were you, I would not take that risk",
+            "If I were you, I would not risk it",
+            "If I were you, I'd not take the risk",
+            "If I were you, I'd not take a risk",
+            "If I were you, I'd not take that risk",
+            "If I were you, I'd not risk it",
+            "I would not take the risk if I were you",
+            "I would not take a risk if I were you",
+            "I would not take that risk if I were you",
+            "I would not risk it if I were you",
+            "I'd not take the risk if I were you",
+            "I'd not take a risk if I were you",
+            "I'd not take that risk if I were you",
+            "I'd not risk it if I were you"
+          ]
+        },
+        {
+          "id": "d205-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าเขารวย เขาจะไปเที่ยว (แต่เขาไม่รวย)",
+          "accept": [
+            "If he were rich, he would travel",
+            "If he were rich, he'd travel",
+            "If he was rich, he would travel",
+            "If he was rich, he'd travel",
+            "He would travel if he were rich",
+            "He would travel if he was rich",
+            "He'd travel if he were rich",
+            "He'd travel if he was rich"
+          ]
+        },
+        {
+          "id": "d205-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-decision"
+        }
+      ]
+    }
+  ]
+}
