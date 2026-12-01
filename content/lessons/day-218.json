@@ -294,7 +294,7 @@
             },
             {
               "partner": {
-                "en": "I see. And who makes dinner tonight?",
+                "en": "I see. And who will make dinner tonight?",
                 "th": "อย่างนี้นี่เอง แล้วคืนนี้ใครทำอาหารเย็น"
               },
               "sample": {
@@ -322,7 +322,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Sunday is chore day in Leo's house. Rose makes a list, and everyone does a job. Dan does the laundry and vacuums the floor. Rose does the shopping and makes lunch. Leo makes his bed, dusts his shelves and does his homework. Today Leo makes a big mess in the kitchen: he wants to make a cake for Rose. \"Do me a favour,\" says Dan. \"Do not make a cake before you do your homework.\" In the evening the house is clean. Rose says: \"Now tell me about your week.\" Leo says: \"I did research about cakes. A cake shop is good business!\"",
+          "text": "Sunday is chore day in Leo's house. Rose makes a list, and everyone does a job. Dan does the laundry and vacuums the floor. Rose does the shopping and makes lunch. Leo makes his bed, dusts his shelves and does his homework. Today Leo makes a big mess in the kitchen: he wants to make a cake for Rose. \"Do me a favour,\" says Dan. \"Do not make a cake before you do your homework.\" In the evening the house is clean. Rose says: \"Now tell me about your week.\" Leo says: \"I did research about cakes. A cake shop is a good business!\"",
           "questions": [
             {
               "question": {

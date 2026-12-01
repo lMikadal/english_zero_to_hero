@@ -278,7 +278,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Dan compares a laptop and a tablet in a shop. Both devices are a famous brand. The tablet is as fast as the laptop, and it is not as heavy. The laptop is more powerful, but it is not as simple as the tablet. Dan does not understand the two prices: they are the same! The man in the shop says: \"The tablet is as useful as the laptop for email and films, but the laptop is better for work.\" Dan needs the device for work, so he chooses the laptop. Leo is sad: he wanted the tablet for games.",
+          "text": "Dan compares a laptop and a tablet in a shop. Both devices are from a famous brand. The tablet is as fast as the laptop, and it is not as heavy. The laptop is more powerful, but it is not as simple as the tablet. Dan does not understand the two prices: they are the same! The man in the shop says: \"The tablet is as useful as the laptop for email and films, but the laptop is better for work.\" Dan needs the device for work, so he chooses the laptop. Leo is sad: he wanted the tablet for games.",
           "questions": [
             {
               "question": {
@@ -363,10 +363,11 @@
           "accept": [
             "The tablet is not as heavy as the laptop",
             "A tablet is not as heavy as a laptop",
-            "A tablet is not as heavy as laptops",
-            "Tablets are not as heavy as a laptop",
             "Tablets are not as heavy as laptops",
-            "The laptop is heavier than the tablet"
+            "The laptop is heavier than the tablet",
+            "The laptop is heavier than a tablet",
+            "A laptop is heavier than the tablet",
+            "A laptop is heavier than a tablet"
           ]
         },
         {

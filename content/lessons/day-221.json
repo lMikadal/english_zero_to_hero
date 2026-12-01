@@ -93,7 +93,7 @@
           },
           "choices": [
             "It is the wrong colour, and it is damaged.",
-            "It is the wrong size.",
+            "It is the wrong brand.",
             "It is expensive."
           ],
           "answer": 0
@@ -365,12 +365,10 @@
           "th": "เมื่อวานคุณส่งของมาผิดขนาด",
           "accept": [
             "Yesterday you delivered the wrong size",
-            "Yesterday you delivered me the wrong size",
             "Yesterday you sent the wrong size",
-            "Yesterday you sent me the wrong size",
             "You delivered the wrong size yesterday",
-            "You delivered me the wrong size yesterday",
             "You sent the wrong size yesterday",
+            "Yesterday you sent me the wrong size",
             "You sent me the wrong size yesterday"
           ]
         },
@@ -386,6 +384,8 @@
             "Can I have a refund, please",
             "Could I have a refund",
             "Could I have a refund, please",
+            "May I have a refund",
+            "May I have a refund, please",
             "I would like a refund",
             "I would like a refund, please"
           ]

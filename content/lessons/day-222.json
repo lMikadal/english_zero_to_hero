@@ -293,7 +293,11 @@
           "th": "คลิกที่ลิงก์แล้วดาวน์โหลดเพลง",
           "accept": [
             "Click on the link and download the song",
-            "Click the link and download the song"
+            "Click the link and download the song",
+            "Click on the link and then download the song",
+            "Click on the link, then download the song",
+            "Click the link and then download the song",
+            "Click the link, then download the song"
           ]
         },
         {

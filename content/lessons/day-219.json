@@ -184,7 +184,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่ามีรองเท้าคู่ไหนถูกไหม"
           },
-          "audioText": "Man: Can I help you? Dan: Yes, please. I need shoes for my son. Man: We have two items in his size. Both are a good brand. Dan: Is either pair cheap? Man: I am sorry. Neither the black pair nor the white pair is cheap, but the quality is very good. Dan: I will take the white pair.",
+          "audioText": "Man: Can I help you? Dan: Yes, please. I need school shoes for my son. Man: We have two items in his size. Both are from a good brand. Dan: Is either pair cheap? Man: I am sorry. Neither the black pair nor the white pair is cheap, but the quality is very good. Dan: I will take the white pair.",
           "question": {
             "en": "Is either pair cheap?",
             "th": "มีรองเท้าคู่ไหนถูกไหม"
@@ -258,7 +258,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo needs new football shoes. At the shop he tries two pairs. Both pairs are his size, and both are a famous brand. The red pair is good quality, but it is expensive. The blue pair is cheap, but the quality is not good. Leo wants both! Dan says: \"You can have either the red pair or the blue pair. You can't have both.\" Leo thinks. Neither pair is perfect. Then he sees a white pair. It is neither expensive nor bad quality. It is the last item in his size. \"This pair!\" says Leo.",
+          "text": "Leo needs new football shoes. At the shop he tries two pairs. Both pairs are his size, and both are from a famous brand. The red pair is good quality, but it is expensive. The blue pair is cheap, but the quality is not good. Leo wants both! Dan says: \"You can have either the red pair or the blue pair. You can't have both.\" Leo thinks. Neither pair is perfect. Then he sees a white pair. It is neither expensive nor bad quality. It is the last item in his size. \"This pair!\" says Leo.",
           "questions": [
             {
               "question": {
@@ -371,7 +371,13 @@
             "You can drink either tea or coffee",
             "You can drink either coffee or tea",
             "You can have tea or coffee",
-            "You can have coffee or tea"
+            "You can have coffee or tea",
+            "You can choose tea or coffee",
+            "You can choose coffee or tea",
+            "You can take tea or coffee",
+            "You can take coffee or tea",
+            "You can drink tea or coffee",
+            "You can drink coffee or tea"
           ]
         },
         {
