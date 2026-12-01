@@ -12,6 +12,9 @@
 //                                 answer may swap a name and its pronoun ("Leo was riding when he fell" / "When Leo fell, he was riding").
 //                                 Not checked: sentences with so / because / but, indirect questions, a fronted clause written
 //                                 without its comma (the split point is unknown; its partner in the other order is checked instead).
+//  "zero-when-accept"     (ERROR) a translation whose Thai is ถ้า ... ก็ ... (a general truth, a habit, a rule) and whose model answer is
+//                                 If + present, present (no will / going to) must also accept the When form in both clause orders
+//                                 (docs/CURRICULUM.md, writing note of weeks 28-29). will in the main clause stays a manual extra.
 //  "unless-if-not-accept" (ERROR) a translation that accepts "unless" must also accept "if ... not" (Thai ถ้าไม่ / เว้นแต่ allows both).
 import { canonicalAnswer } from "@/lib/answers/equivalents";
 import { normalizeAnswer } from "@/lib/answers/normalize";
@@ -23,6 +26,7 @@ import { CLAUSE_SUBJECT, checkedEnglish, grammarGates, hasBeforeAfterClause, has
 export const CONDITIONAL_FORM_RULE = "conditional-form";
 export const CLAUSE_ORDER_ACCEPT_RULE = "clause-order-accept";
 export const UNLESS_IF_NOT_ACCEPT_RULE = "unless-if-not-accept";
+export const ZERO_WHEN_ACCEPT_RULE = "zero-when-accept";
 
 const NAMES = new Set(PROPER_NAMES.map((n) => n.toLowerCase()));
 const SUBJECT_PRONOUNS = new Set(["i", "you", "he", "she", "it", "we", "they"]);
@@ -174,3 +178,24 @@ export function checkUnlessIfNotAccept(ctx: RuleContext): Problem[] {
   }
   return problems;
 }
+
+export function checkZeroWhenAccept(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type !== "translate_th_en" || !/ถ้า.*ก็/.test(ex.th)) continue;
+        const answers = ex.accept.map((a) => a.replace(/[’]/g, "'").toLowerCase().trim());
+        if (!/^if\s/.test(answers[0]) || /\b(?:will|won't)\b|'ll\b|\bgoing\s+to\b/.test(answers[0])) continue;
+        const front = answers.some((a) => /^when\s/.test(a)), back = answers.some((a) => !/^when\s/.test(a) && /\swhen\s/.test(a));
+        if (front && back) continue;
+        problems.push({
+          rule: ZERO_WHEN_ACCEPT_RULE, file, id: ex.id,
+          message: `th "${ex.th}" is a general truth (ถ้า ... ก็ ...) and the model answer "${ex.accept[0]}" is If + present, present, but accept has no answer with "when" ${front ? "after the main clause" : back ? "at the start" : "in either clause order"}. A zero conditional can be said with when: add "When ..., ..." and "... when ...".`,
+        });
+      }
+    }
+  }
+  return problems;
+}
+

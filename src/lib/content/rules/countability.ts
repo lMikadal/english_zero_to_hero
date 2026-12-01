@@ -23,19 +23,20 @@ const NAMES = PROPER_NAMES.map((n) => n.toLowerCase());
 const FREQUENCY = new Set(["always", "usually", "often", "sometimes", "never", "also", "just"]);
 const IRREGULAR_PLURALS = ["people", "children", "men", "women", "feet", "teeth", "mice"];
 
-type Sets = { uncountable: Set<string>; plural: Set<string>; singular: Set<string>; adjectives: Set<string> };
+type Sets = { uncountable: Set<string>; plural: Set<string>; singular: Set<string>; adjectives: Set<string>; verbs: Set<string> };
 function sets(ctx: RuleContext): Sets {
-  const uncountable = new Set<string>(), plural = new Set<string>(IRREGULAR_PLURALS), singular = new Set<string>(), adjectives = new Set<string>(ADJECTIVES);
+  const uncountable = new Set<string>(), plural = new Set<string>(IRREGULAR_PLURALS), singular = new Set<string>(), adjectives = new Set<string>(ADJECTIVES), verbs = new Set<string>();
   for (const { item } of ctx.bank.values()) {
     const w = item.word.toLowerCase();
     if (item.pos === "adjective") adjectives.add(w);
+    if (item.pos === "verb") verbs.add(w);
     if (item.pos !== "noun") continue;
     if (item.countability === "uncountable") { uncountable.add(w); continue; }
     singular.add(w);
     for (const pl of [item.forms?.plural, `${w}s`, `${w}es`, /[^aeiou]y$/.test(w) ? `${w.slice(0, -1)}ies` : undefined]) if (pl) plural.add(pl.toLowerCase());
   }
   for (const w of uncountable) plural.delete(w);
-  return { uncountable, plural, singular, adjectives };
+  return { uncountable, plural, singular, adjectives, verbs };
 }
 
 /** The head noun after optional adjectives starting at index i, with its index. */
@@ -97,7 +98,8 @@ export function checkCountability(ctx: RuleContext): Problem[] {
               const stem = [w.replace(/s$/, ""), w.replace(/es$/, "")].find((x) => x !== w && s.uncountable.has(x));
               const verbPosition = ["it", "he", "she", ...NAMES].includes(t[i - 1] ?? "") || (FREQUENCY.has(t[i - 1] ?? "") && ["it", "he", "she", ...NAMES].includes(t[i - 2] ?? "")); // "It rains", "Mali waters the park"
               const possessed = new RegExp(String.raw`[A-Za-z]+['’]s\s+${w}\b`, "i").test(sentence); // "Leo's homeworks": the tokenizer drops the 's, the raw text keeps it
-              if (stem && !s.uncountable.has(w) && (!verbPosition || possessed)) add("uncountable-plural", `"${w}" does not exist: "${stem}" is uncountable (no plural).`);
+              const verbAlone = t.length === 1 && s.verbs.has(stem ?? ""); // "rains" as the one-word answer of a fill_blank, when the bank also has the verb rain
+              if (stem && !s.uncountable.has(w) && !verbAlone && (!verbPosition || possessed)) add("uncountable-plural", `"${w}" does not exist: "${stem}" is uncountable (no plural).`);
               if (w === "some" && negative && !question && !t.includes("of")) add("some-any-use", `"some" in a negative: "any" is usual ("I don't have any money"), but "some" can be right in a polite offer.`, "warning");
               if (w === "any" && i > 0 && !negative && !question && !t.includes("if") && t[i - 1] !== "of") add("some-any-use", `"any" in a plain statement means "whichever" ("any day"): for "a few / a little" use "some".`, "warning");
             });
