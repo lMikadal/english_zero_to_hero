@@ -61,7 +61,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "ทบทวน: is / are + กริยาช่อง 3",
-          "bodyTh": "passive = is / are + กริยาช่อง 3: Rice is grown in Thailand. บอกคนทำด้วย by: The scarves are made by hand. วัสดุ: made of wood, made from milk สูตรอาหารใช้ประโยคคำสั่ง ไม่ใช้ passive: Add the eggs. Stir the soup.\nผิดบ่อย: The leaves picked by hand ✗ → The leaves are picked by hand ✓ และ Rice is grow in Thailand ✗ → Rice is grown in Thailand ✓",
+          "bodyTh": "passive = is / are + กริยาช่อง 3: Rice is grown in Thailand. บอกคนทำด้วย by: The cakes are made by Rose. ทำด้วยมือ = made by hand วัสดุ: made of wood, made from milk สูตรอาหารใช้ประโยคคำสั่ง ไม่ใช้ passive: Add the eggs. Stir the soup.\nผิดบ่อย: The leaves picked by hand ✗ → The leaves are picked by hand ✓ และ Rice is grow in Thailand ✗ → Rice is grown in Thailand ✓",
           "examples": [
             {
               "en": "Rice is grown in Thailand.",
@@ -226,7 +226,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo writes about rice for his school project. \"Rice is grown in a lot of countries. In Thailand it is grown in fields, and farmers work very hard. Some rice is eaten in Thailand, and a lot of it is exported to other countries. Rice is an important product, and it is used in a lot of dishes. My favourite is fried rice. This is the recipe: heat some oil in a pan, add the garlic and fry it, add the eggs and the rice, and stir. Taste it, and serve it hot.\" At home Rose cooks the fried rice, and Leo helps her.",
+          "text": "Leo writes about rice for his school project. \"Rice is grown in a lot of countries. In Thailand it is grown in fields, and farmers work very hard. A lot of rice is eaten in Thailand, and a lot of it is exported to other countries, too. Rice is an important product, and it is used in a lot of dishes. My favourite is fried rice. This is the recipe: heat some oil in a pan, add the garlic and fry it, add the eggs and the rice, and stir. Taste it, and serve it hot.\" At home Rose cooks the fried rice, and Leo helps her.",
           "questions": [
             {
               "question": {

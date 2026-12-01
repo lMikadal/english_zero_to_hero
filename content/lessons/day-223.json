@@ -110,7 +110,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าใครทำห้องครัวรก"
           },
-          "audioText": "Rose: On Sunday we do the chores. Dan vacuums the floor and I dust the shelves. Leo makes his bed, and then he makes a mess in the kitchen! Nan is doing research about food. I did her a favour: I made a list of shops. A lot of small shops do business at the market.",
+          "audioText": "Rose: On Sunday we do the chores. Dan vacuums the floor and does the laundry. Leo makes his bed, and then he makes a mess in the kitchen! Nan is doing research about food. I did her a favour: I made a list of shops. A lot of small shops do business at the market.",
           "question": {
             "en": "Who makes a mess?",
             "th": "ใครทำห้องครัวรก"
@@ -126,17 +126,17 @@
           "id": "d223-listen-03",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังแล้วตอบว่ามีรองเท้าคู่ไหนถูกไหม"
+            "th": "ฟังแล้วตอบว่ามีรองเท้าคู่ไหนดีครบทุกอย่างไหม"
           },
-          "audioText": "Dan: Both pairs of shoes are a good brand. Neither the red pair nor the blue pair is cheap. Leo can have either the red pair or the blue pair. The white pair is the last item in his size, and the quality is good.",
+          "audioText": "Dan: The red pair is good quality, but it is expensive. The blue pair is cheap, but the quality is not good. Neither pair is perfect. Leo can have either the red pair or the blue pair. The white pair is the last item in his size, and the quality is good.",
           "question": {
-            "en": "Is either the red pair or the blue pair cheap?",
-            "th": "รองเท้าคู่สีแดงหรือสีน้ำเงินมีคู่ไหนถูกไหม"
+            "en": "Is either the red pair or the blue pair perfect?",
+            "th": "รองเท้าคู่สีแดงหรือสีน้ำเงินมีคู่ไหนดีครบทุกอย่างไหม"
           },
           "choices": [
-            "No, neither pair is cheap.",
-            "Yes, both pairs are cheap.",
-            "Yes, the red pair is cheap."
+            "No, neither pair is perfect.",
+            "Yes, both pairs are perfect.",
+            "Yes, the red pair is perfect."
           ],
           "answer": 0
         },
@@ -221,7 +221,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Nan wants a new device. She does research about two tablets on the internet. Both tablets are a good brand, and both are good quality. The black tablet is as fast as the white tablet, but it is not as simple. Neither tablet is cheap. Nan can buy either the black tablet or the white tablet. The prices are the same, so the decision is difficult. She asks Rose: \"Do me a favour. Tell me about your tablet.\" Rose says: \"My tablet is the same as the white tablet. It is as powerful as a small laptop, and it is very useful.\" Nan makes a decision: she will buy the white tablet.",
+          "text": "Nan wants a new device. She does research about two tablets on the internet. Both tablets are from a good brand, and both are good quality. The black tablet is as fast as the white tablet, but it is not as simple. Neither tablet is cheap. Nan can buy either the black tablet or the white tablet. The prices are the same, so the decision is difficult. She asks Rose: \"Do me a favour. Tell me about your tablet.\" Rose says: \"My tablet is the same as the white tablet. It is as powerful as a small laptop, and it is very useful.\" Nan makes a decision: she will buy the white tablet.",
           "questions": [
             {
               "question": {
@@ -332,12 +332,8 @@
             "The laptop is not as simple as the tablet",
             "The laptop is not as easy as the tablet",
             "A laptop is not as simple as a tablet",
-            "A laptop is not as simple as tablets",
             "A laptop is not as easy as a tablet",
-            "A laptop is not as easy as tablets",
-            "Laptops are not as simple as a tablet",
             "Laptops are not as simple as tablets",
-            "Laptops are not as easy as a tablet",
             "Laptops are not as easy as tablets",
             "The tablet is simpler than the laptop",
             "The tablet is easier than the laptop"
@@ -353,8 +349,10 @@
           "accept": [
             "Leo does his homework after dinner",
             "Leo does the homework after dinner",
+            "Leo does homework after dinner",
             "After dinner Leo does his homework",
-            "After dinner Leo does the homework"
+            "After dinner Leo does the homework",
+            "After dinner Leo does homework"
           ]
         },
         {
