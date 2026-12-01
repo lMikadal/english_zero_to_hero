@@ -20,7 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { expect, request, test, type APIRequestContext, type Page } from "@playwright/test";
 import { counter, exercisesOf, expectStored, loadCheckpoint, playSitting, resultHeading, resumeNumber, watchAttempts } from "./helpers/checkpoint";
-import { SLOW, expectNoHorizontalScroll, playStep, stepLabel } from "./helpers/day1";
+import { SLOW, expectNoHorizontalScroll, playStep, stepLabel, ROLEPLAY_TAP_GAP_MS } from "./helpers/day1";
 
 const baseURL = process.env.BASE_URL ?? "http://localhost:3000";
 const API_TIMEOUT = 90_000;
@@ -570,10 +570,27 @@ test("roleplay in a phase-3 lesson: a scripted conversation on one page, a sampl
   await expect(page.getByText("ตาที่ 2 / 3", { exact: true })).toBeVisible();
   await reachable(said, "after turn 1 the two buttons are on screen and not covered, without scrolling by hand");
 
-  // turn 2, typed the learner's way (no capitals, no full stop): the keyboard must not fix it
+  // a tap that follows the answer at once (the second half of a double tap) answers nothing
+  await said.click();
+  await expect(reply(2)).toHaveCount(0);
+  await expect(page.getByText("ตาที่ 2 / 3", { exact: true })).toBeVisible();
+  await page.waitForTimeout(ROLEPLAY_TAP_GAP_MS);
+
+  // "พิมพ์แทน" is not a one-way door: ย้อนกลับ throws the draft away and brings the two buttons back, focus on พูดแล้ว
   await typeInstead.click();
   const box = page.getByRole("textbox", { name: "พิมพ์คำตอบของคุณ" });
+  await box.fill("i lik");
+  await page.getByRole("button", { name: "ย้อนกลับ", exact: true }).click();
+  await expect(box).toHaveCount(0);
+  await expect(said).toBeFocused();
+  await expect(reply(2)).toHaveCount(0);
+  await page.waitForTimeout(ROLEPLAY_TAP_GAP_MS);
+
+  // turn 2, typed the learner's way (no capitals, no full stop): the keyboard must not fix it
+  await typeInstead.click();
   await expect(box).toBeFocused();
+  await expect(box).toHaveValue("");
+  await expect(page.getByRole("button", { name: "ย้อนกลับ", exact: true })).toBeVisible();
   await expect(box).toHaveAttribute("spellcheck", "false");
   await expect(box).toHaveAttribute("autocorrect", "off");
   await expect(box).toHaveAttribute("autocapitalize", "none");
@@ -589,6 +606,7 @@ test("roleplay in a phase-3 lesson: a scripted conversation on one page, a sampl
   await expect(reply(2)).toContainText(turns[1].sample.en);
   await expect(line(2)).toContainText(turns[2].partner.en);
   await reachable(said, "after turn 2 the two buttons are on screen and not covered");
+  await page.waitForTimeout(ROLEPLAY_TAP_GAP_MS);
 
   // turn 3, aloud: the conversation is over, the goals checklist and the save button are reachable; nothing was sent so far
   await said.click();
