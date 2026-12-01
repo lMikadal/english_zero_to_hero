@@ -1,0 +1,402 @@
+{
+  "day": 225,
+  "phase": 3,
+  "week": 33,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Made in Thailand: products and materials",
+    "th": "ผลิตในประเทศไทย: สินค้าและวัสดุ"
+  },
+  "objectives": [
+    {
+      "en": "Describe products with is / are + past participle: Rice is grown in Thailand. The table is made of wood",
+      "th": "บรรยายสินค้าด้วย is / are + กริยาช่อง 3: Rice is grown in Thailand. The table is made of wood"
+    },
+    {
+      "en": "Say what a thing is made of: wood, metal, plastic",
+      "th": "บอกว่าของทำจากอะไร: wood, metal, plastic"
+    },
+    {
+      "en": "Say the /t/ at the end of product and what",
+      "th": "ออกเสียง /t/ ท้ายคำ product และ what ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-product",
+    "v-produce",
+    "v-factory",
+    "v-material",
+    "v-plastic",
+    "v-metal",
+    "v-wood",
+    "v-its"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The /t/ at the end of product",
+        "th": "เสียง /t/ ท้ายคำ product"
+      },
+      "exercises": [
+        {
+          "id": "d225-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "t",
+          "ipa": "/t/",
+          "tipTh": "product, eight, white และ what ลงท้ายด้วย /t/ คนไทยมักกักเสียงไว้จนไม่ได้ยิน ให้แตะปลายลิ้นที่ปุ่มเหงือกแล้วปล่อยเบา ๆ ถ้าคำถัดไปขึ้นต้นด้วยสระ ให้ต่อเสียงไปเลย: product is ฟังเป็น pro-duc-tis",
+          "examples": [
+            "product",
+            "eight",
+            "white",
+            "what"
+          ]
+        },
+        {
+          "id": "d225-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ต่อเสียง /t/ ของ product เข้ากับ is"
+          },
+          "text": "This product is made of metal.",
+          "ipa": "/ðɪs ˈprɑːdʌkt ɪz meɪd əv ˈmetl/",
+          "phonemes": [
+            "t",
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: materials",
+        "th": "ฟัง: วัสดุ"
+      },
+      "exercises": [
+        {
+          "id": "d225-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "is / are + กริยาช่อง 3: เมื่อสิ่งของสำคัญกว่าคนทำ",
+          "bodyTh": "passive = is / are + กริยาช่อง 3 ใช้เมื่อสนใจสิ่งของ ไม่สนใจว่าใครทำ: Rice is grown in Thailand. บอกคนทำด้วย by: The cakes are made by Rose. ทำจากวัสดุ = made of: The table is made of wood. ถ้าวัตถุดิบเปลี่ยนรูปไปแล้ว ใช้ made from: Paper is made from wood.\nผิดบ่อย: Rice grown in Thailand ✗ → Rice is grown in Thailand ✓ และ The cakes are make by Rose ✗ → The cakes are made by Rose ✓",
+          "examples": [
+            {
+              "en": "Rice is grown in Thailand.",
+              "th": "ข้าวปลูกในประเทศไทย"
+            },
+            {
+              "en": "Cars are produced in this factory.",
+              "th": "รถยนต์ผลิตในโรงงานนี้"
+            },
+            {
+              "en": "The table is made of wood.",
+              "th": "โต๊ะทำจากไม้"
+            },
+            {
+              "en": "The cakes are made by Rose.",
+              "th": "เค้กเหล่านี้โรสเป็นคนทำ"
+            }
+          ],
+          "structures": [
+            "passive-present"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ไม่บอกคนทำ",
+              "is / are + กริยาช่อง 3",
+              "Rice is grown in Thailand."
+            ],
+            [
+              "บอกคนทำ",
+              "... by + คนทำ",
+              "The cakes are made by Rose."
+            ],
+            [
+              "วัสดุ",
+              "made of / made from",
+              "made of wood, made from wood"
+            ]
+          ]
+        },
+        {
+          "id": "d225-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอพูดถึงขวดว่าอย่างไร"
+          },
+          "audioText": "Ann: Our school project is about products. What material is this table? Leo: It is made of wood. Ann: And this bottle? Leo: It is made of plastic. Plastic is made from oil. Ann: And the spoons are made of metal.",
+          "question": {
+            "en": "What does Leo say about the bottle?",
+            "th": "ลีโอพูดถึงขวดว่าอย่างไร"
+          },
+          "choices": [
+            "It is made of plastic.",
+            "It is made of wood.",
+            "It is made of metal."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d225-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-product"
+            },
+            {
+              "vocabId": "v-produce"
+            },
+            {
+              "vocabId": "v-factory"
+            },
+            {
+              "vocabId": "v-material"
+            },
+            {
+              "vocabId": "v-plastic"
+            },
+            {
+              "vocabId": "v-metal"
+            },
+            {
+              "vocabId": "v-wood"
+            },
+            {
+              "vocabId": "v-its"
+            }
+          ]
+        },
+        {
+          "id": "d225-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรงงานผลิตอะไร"
+          },
+          "audioText": "Nan: My uncle works in a factory near Bangkok. Rose: What does the factory produce? Nan: Cars. A lot of cars are produced in Thailand. The cars are made of metal and plastic, and the factory sells its cars in a lot of countries.",
+          "question": {
+            "en": "What does the factory produce?",
+            "th": "โรงงานผลิตอะไร"
+          },
+          "choices": [
+            "Cars",
+            "Phones",
+            "Bottles"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d225-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The table is made of wood. Rice is grown in Thailand."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: products and materials",
+        "th": "พูด: สินค้าและวัสดุ"
+      },
+      "exercises": [
+        {
+          "id": "d225-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Rice is grown in Thailand.",
+            "Cars are produced in this factory.",
+            "The table is made of wood.",
+            "The cakes are made by Rose.",
+            "The bottle is made of plastic.",
+            "Plastic is made from oil.",
+            "The spoons are made of metal.",
+            "Wood is a good material.",
+            "This product is made in Thailand.",
+            "I like this chair and its colour."
+          ]
+        },
+        {
+          "id": "d225-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าโต๊ะของคุณทำจากอะไร พูดว่า My table is made of ..."
+          },
+          "prompt": "Tell me about your table.",
+          "sampleAnswer": "My table is made of wood.",
+          "keywords": [
+            "made"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a small factory",
+        "th": "อ่าน: โรงงานเล็ก ๆ"
+      },
+      "exercises": [
+        {
+          "id": "d225-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo and Ann have a school project about products. They visit a small factory near Leo's house. The factory produces tables and chairs. The tables are made of wood, and the chairs are made of metal and plastic. A man shows them the factory. \"The wood is brought from the north of Thailand,\" he says. \"The chairs are made in the factory, but the tables are made by hand.\" Leo likes a small blue chair and its colour. The products are sold in shops in Bangkok. Ann writes in her book: \"Wood is a good material, but plastic is cheap.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What does the factory produce?",
+                "th": "โรงงานผลิตอะไร"
+              },
+              "choices": [
+                "Tables and chairs",
+                "Cars",
+                "Bottles"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does the man say about the tables?",
+                "th": "ผู้ชายพูดถึงโต๊ะว่าอย่างไร"
+              },
+              "choices": [
+                "They are made by hand.",
+                "They are made of plastic.",
+                "They are made in Japan."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where does the factory sell its products?",
+                "th": "โรงงานขายสินค้าที่ไหน"
+              },
+              "choices": [
+                "In shops in Bangkok",
+                "In Japan",
+                "In the north of Thailand"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: is / are + past participle",
+        "th": "เขียน: is / are + กริยาช่อง 3"
+      },
+      "exercises": [
+        {
+          "id": "d225-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาช่อง 3 (ปลูก; ทำ)"
+          },
+          "text": "Rice is ___ in Thailand. The table is ___ of wood.",
+          "answer": [
+            "grown",
+            "made"
+          ]
+        },
+        {
+          "id": "d225-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "table",
+            "is",
+            "made",
+            "of",
+            "wood"
+          ],
+          "answer": "The table is made of wood",
+          "statementOnly": true
+        },
+        {
+          "id": "d225-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ข้าวปลูกในประเทศไทย",
+          "accept": [
+            "Rice is grown in Thailand",
+            "They grow rice in Thailand",
+            "People grow rice in Thailand",
+            "Thailand grows rice"
+          ]
+        },
+        {
+          "id": "d225-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โต๊ะตัวนี้ทำจากไม้",
+          "accept": [
+            "This table is made of wood",
+            "This table is made from wood",
+            "This table's made of wood",
+            "This table's made from wood"
+          ]
+        },
+        {
+          "id": "d225-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-metal",
+          "prompt": "เขียนหนึ่งประโยคบอกว่าของในบ้านคุณชิ้นหนึ่งทำจากโลหะ ใช้ is / are made of metal",
+          "samples": [
+            {
+              "en": "My bike is made of metal.",
+              "th": "จักรยานของฉันทำจากโลหะ"
+            },
+            {
+              "en": "The spoons in my kitchen are made of metal.",
+              "th": "ช้อนในครัวของฉันทำจากโลหะ"
+            }
+          ]
+        },
+        {
+          "id": "d225-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-factory"
+        }
+      ]
+    }
+  ]
+}
