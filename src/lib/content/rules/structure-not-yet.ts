@@ -34,7 +34,7 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
     id: "relative-clause", day: 239, what: "a relative clause (noun + who / which / that / where / whose + verb)",
     test: (s, h) => !s.trim().endsWith("?") && [...s.matchAll(/\b([a-z]+)\s+(?:,\s*)?(who|which|that|where|whose)\s+([a-z]+)/g)].some((m) => h.nouns.has(m[1]) && !(m[2] === "that" && /^(?:is|are|was|were)$/.test(m[3]) && false)),
   },
-  { id: "reported-speech", day: PHASE_4_DAY, what: "reported speech (said that / told me / asked if)", test: (s) => /\b(?:said|says|say)\s+that\b|\btold\s+(?:me|him|her|us|them|you)\b|\basked\s+(?:(?:me|him|her|us|them|you)\s+)?(?:if|whether)\b/.test(s) },
+  { id: "reported-speech", day: PHASE_4_DAY, what: "reported speech (said that / told me / asked if)", test: (s) => /\b(?:said|says|say)\s+that\b|\btold\s+(?:me|him|her|us|them|you)\s+(?:that|to|i|you|he|she|it|we|they)\b|\basked\s+(?:(?:me|him|her|us|them|you)\s+)?(?:if|whether)\b/.test(s) },
   { id: "bare-quote-command", day: PHASE_4_DAY, what: "a bare reported command (The referee says stop: use a verb, The referee stops the match)", test: (s) => /\b(?:referee|teacher|coach|police|guard|doctor|boss|manager)\s+(?:says|said)\s+(?:stop|go|wait|run|sit|stand)\b/.test(s) },
   { id: "might-may-shall", day: 260, what: "might / may / shall (possibility, offers)", test: (s) => /\bmight\b|\bshall\b/.test(s) || /\bmay\b/.test(s) },
   { id: "as-as", day: 220, what: "as ... as (as tall as)", test: (s) => /\bas\s+[a-z]+\s+as\b/.test(s) },

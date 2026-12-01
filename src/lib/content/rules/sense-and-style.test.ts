@@ -8,7 +8,7 @@ import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./tes
 
 const w = (word: string, pos: string, id = `v-${word}`) => vocabItem({ id, word, pos });
 const BANK = [w("excuse", "verb"), w("show", "verb"), w("rain", "noun"), w("rain", "verb", "v-rain-verb"), w("walk", "verb"), w("school", "noun"), w("magic", "adjective"), w("repair", "verb"),
-  w("frightened", "adjective"), w("frightening", "adjective"), w("big", "adjective")];
+  w("surprising", "adjective"), w("frightened", "adjective"), w("frightening", "adjective"), w("big", "adjective")];
 const tags = (ps: { rule?: string; severity?: string }[]) => ps.map((p) => `${p.rule}:${p.severity ?? "error"}`);
 const say = (text: string, day = 214): Exercise => ({ id: exId(day, "speak"), type: "repeat_after_me", instruction, text });
 const ctxOf = (ex: Exercise, day = 214, vocab: string[] = []) => buildContext(data([lessonFile(day, vocab, [ex])], [vocabFile(BANK)]));
