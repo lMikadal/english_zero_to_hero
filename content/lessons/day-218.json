@@ -285,17 +285,17 @@
                 "th": "อย่างนี้นี่เอง สัปดาห์นี้คุณซักผ้าได้ไหม"
               },
               "sample": {
-                "en": "Yes, I can do the laundry. Can you vacuum the floor?",
-                "th": "ได้ ฉันซักผ้าได้ คุณดูดฝุ่นพื้นได้ไหม"
+                "en": "Yes, I can do the laundry this week.",
+                "th": "ได้ สัปดาห์นี้ฉันซักผ้าได้"
               },
               "hint": {
-                "th": "ตอบว่าทำได้หรือไม่ได้ แล้วขอให้เขาทำงานอื่น"
+                "th": "ตอบว่าซักผ้าได้หรือไม่ได้"
               }
             },
             {
               "partner": {
-                "en": "I see. Who makes dinner tonight?",
-                "th": "โอเค แล้วคืนนี้ใครทำอาหารเย็น"
+                "en": "I see. And who makes dinner tonight?",
+                "th": "อย่างนี้นี่เอง แล้วคืนนี้ใครทำอาหารเย็น"
               },
               "sample": {
                 "en": "I will make dinner. You can do the shopping.",

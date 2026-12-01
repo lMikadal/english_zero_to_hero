@@ -56,7 +56,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าร้านทำอะไร"
           },
-          "audioText": "Nan: I bought a tablet online. The delivery was late, and they delivered the wrong tablet. The screen was damaged, too. I made a complaint. The service was good: they did not give me a refund, but they replaced the tablet. I can exchange it in thirty days.",
+          "audioText": "Nan: I bought a tablet online. The delivery was late, and they delivered the wrong tablet. The screen was damaged, too. I made a complaint. The service was good: they did not give me a refund, but they replaced the tablet.",
           "question": {
             "en": "What did the shop do?",
             "th": "ร้านทำอะไร"

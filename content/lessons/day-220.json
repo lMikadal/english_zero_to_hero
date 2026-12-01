@@ -62,10 +62,10 @@
           "id": "d220-pron-02",
           "type": "repeat_after_me",
           "instruction": {
-            "th": "ฟังแล้วพูดตาม cheap และ chair มีเสียง /tʃ/"
+            "th": "ฟังแล้วพูดตาม watch และ cheap มีเสียง /tʃ/"
           },
-          "text": "The tablet is as cheap as the chair.",
-          "ipa": "/ðə ˈtæblət ɪz æz tʃiːp æz ðə tʃer/",
+          "text": "This watch is as cheap as that watch.",
+          "ipa": "/ðɪs wɑːtʃ ɪz əz tʃiːp əz ðæt wɑːtʃ/",
           "phonemes": [
             "ch"
           ]
@@ -278,7 +278,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Dan compares a laptop and a tablet in a shop. Both devices are a famous brand. The tablet is as fast as the laptop, and it is not as heavy. The laptop is more powerful, but it is not as simple as the tablet. Dan does not understand the two prices: they are the same! The man in the shop says: \"The tablet is as useful as the laptop for email and films, but the laptop is better for work.\" Dan needs the device for work, so he chooses the laptop. Leo is sad: a tablet is as good as a toy.",
+          "text": "Dan compares a laptop and a tablet in a shop. Both devices are a famous brand. The tablet is as fast as the laptop, and it is not as heavy. The laptop is more powerful, but it is not as simple as the tablet. Dan does not understand the two prices: they are the same! The man in the shop says: \"The tablet is as useful as the laptop for email and films, but the laptop is better for work.\" Dan needs the device for work, so he chooses the laptop. Leo is sad: he wanted the tablet for games.",
           "questions": [
             {
               "question": {

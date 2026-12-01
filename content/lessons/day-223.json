@@ -201,7 +201,7 @@
             "th": "บอกงานบ้านที่คุณทำ และงานบ้านที่คุณไม่ชอบ ใช้ do หรือ make"
           },
           "prompt": "Which chores do you do at home?",
-          "sampleAnswer": "I do the dishes and I make my bed, but I do not like the laundry.",
+          "sampleAnswer": "I do the dishes and make my bed, but I do not like doing the laundry.",
           "keywords": [
             "do"
           ]
@@ -327,14 +327,20 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "แล็ปท็อปไม่เรียบง่ายเท่าแท็บเล็ต",
+          "th": "แล็ปท็อปไม่ง่ายเท่าแท็บเล็ต",
           "accept": [
             "The laptop is not as simple as the tablet",
+            "The laptop is not as easy as the tablet",
             "A laptop is not as simple as a tablet",
             "A laptop is not as simple as tablets",
+            "A laptop is not as easy as a tablet",
+            "A laptop is not as easy as tablets",
             "Laptops are not as simple as a tablet",
             "Laptops are not as simple as tablets",
-            "The tablet is simpler than the laptop"
+            "Laptops are not as easy as a tablet",
+            "Laptops are not as easy as tablets",
+            "The tablet is simpler than the laptop",
+            "The tablet is easier than the laptop"
           ]
         },
         {
