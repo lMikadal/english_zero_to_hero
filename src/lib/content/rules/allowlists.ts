@@ -143,4 +143,5 @@ export const EXTRA_ACCEPT_ALLOWED: Record<string, string> = {
   "d124-write-05:area": "area = neighbourhood",
   "d149-write-05:word": "the word tall = tall",
   "c150-write-08:away": "far away = far",
+  "d195-write-05:out": "go out = leave (the Thai is ออกไป); asked for by the PR #95 review",
 };

@@ -2540,7 +2540,7 @@
     "ipa": { "us": "/ɪf/", "uk": "/ɪf/" },
     "th": "ถ้า",
     "topics": ["function_words"],
-    "examples": [{ "en": "If you heat ice, it melts.", "th": "ถ้าเราทำให้น้ำแข็งร้อน มันก็ละลาย" }, { "en": "If it rains, the road is wet.", "th": "ถ้าฝนตก ถนนก็เปียก" }],
+    "examples": [{ "en": "If you heat ice, it melts.", "th": "ถ้าเราให้ความร้อนกับน้ำแข็ง มันก็ละลาย" }, { "en": "If it rains, the road is wet.", "th": "ถ้าฝนตก ถนนก็เปียก" }],
     "collocations": ["if + clause"]
   },
   {
@@ -2848,11 +2848,12 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/stres/", "uk": "/stres/" },
-    "th": "ความเครียด",
+    "th": "ความเครียด (stressed = เครียด)",
     "topics": ["feelings", "body_health"],
-    "examples": [{ "en": "I feel stress before an exam.", "th": "ฉันรู้สึกเครียดก่อนสอบ" }, { "en": "A walk is good for stress.", "th": "การเดินเล่นช่วยคลายเครียด" }],
+    "examples": [{ "en": "I feel stressed before an exam.", "th": "ฉันรู้สึกเครียดก่อนสอบ" }, { "en": "A walk is good for stress.", "th": "การเดินเล่นช่วยคลายเครียด" }],
     "countability": "uncountable",
-    "collocations": ["feel stress"]
+    "collocations": ["feel stressed", "a lot of stress"],
+    "forms": { "adjective": "stressed" }
   },
   {
     "id": "v-weight",
@@ -2994,6 +2995,17 @@
     "forms": { "past": "told", "pastParticiple": "told" }
   },
   {
+    "id": "v-rain-verb",
+    "word": "rain",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/reɪn/", "uk": "/reɪn/" },
+    "th": "ฝนตกลงมา",
+    "topics": ["weather_nature"],
+    "examples": [{ "en": "It rains a lot in May.", "th": "เดือนพฤษภาคมฝนตกเยอะ" }, { "en": "It is raining now.", "th": "ตอนนี้ฝนกำลังตก" }],
+    "collocations": ["it is raining"]
+  },
+  {
     "id": "v-unless",
     "word": "unless",
     "pos": "conjunction",
@@ -3012,7 +3024,7 @@
     "ipa": { "us": "/ˌɪnˈsaɪd/", "uk": "/ˌɪnˈsaɪd/" },
     "th": "ข้างใน, ในอาคาร",
     "topics": ["home"],
-    "examples": [{ "en": "It is cold. Come inside.", "th": "อากาศหนาว เข้ามาข้างในเถอะ" }, { "en": "We will stay inside today.", "th": "วันนี้เราจะอยู่ข้างใน" }],
+    "examples": [{ "en": "It is raining. Come inside.", "th": "ฝนตกแล้ว เข้ามาข้างในเถอะ" }, { "en": "We will stay inside today.", "th": "วันนี้เราจะอยู่ข้างใน" }],
     "collocations": ["stay inside"]
   },
   {
@@ -3071,7 +3083,7 @@
     "ipa": { "us": "/ˈdefɪnətli/", "uk": "/ˈdefɪnətli/" },
     "th": "แน่นอน, อย่างแน่นอน",
     "topics": ["communication"],
-    "examples": [{ "en": "I will definitely come.", "th": "ฉันจะมาแน่นอน" }, { "en": "It will definitely rain today.", "th": "วันนี้ฝนตกแน่นอน" }],
+    "examples": [{ "en": "I will definitely come.", "th": "ฉันจะมาแน่นอน" }, { "en": "It will definitely rain today.", "th": "วันนี้ฝนจะตกแน่นอน" }],
     "collocations": ["definitely come"]
   },
   {
@@ -3092,7 +3104,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/deɪt/", "uk": "/deɪt/" },
-    "th": "วันที่",
+    "th": "วันที่, วันนัด",
     "topics": ["time_dates"],
     "examples": [{ "en": "What is the date today?", "th": "วันนี้วันที่เท่าไร" }, { "en": "Rose writes the date in her diary.", "th": "โรสเขียนวันที่ลงในไดอารี" }],
     "collocations": ["the date today"],
@@ -3259,7 +3271,7 @@
     "ipa": { "us": "/ˈɔːrɡənaɪz/", "uk": "/ˈɔːɡənaɪz/" },
     "th": "จัด (งาน กิจกรรม)",
     "topics": ["work_study", "people_family"],
-    "examples": [{ "en": "Rose is organising a picnic.", "th": "โรสกำลังจัดปิกนิก" }, { "en": "Nan organises a concert every year.", "th": "แนนจัดคอนเสิร์ตทุกปี" }],
+    "examples": [{ "en": "Rose is organising a picnic.", "th": "โรสกำลังจัดปิกนิก" }, { "en": "Rose organises a party every year.", "th": "โรสจัดปาร์ตี้ทุกปี" }],
     "collocations": ["organise a party"],
     "forms": { "usSpelling": "organize" }
   },
@@ -3372,7 +3384,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈsɪriəs/", "uk": "/ˈsɪəriəs/" },
-    "th": "จริงจัง, เอาจริง",
+    "th": "จริงจัง, เอาจริง, ร้ายแรง",
     "topics": ["feelings", "communication"],
     "examples": [{ "en": "Are you serious?", "th": "คุณพูดจริงเหรอ" }, { "en": "A promise is serious.", "th": "คำสัญญาเป็นเรื่องจริงจัง" }],
     "collocations": ["a serious promise"],
@@ -3384,7 +3396,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/wɜːrd/", "uk": "/wɜːd/" },
-    "th": "คำ, คำพูด",
+    "th": "คำ, คำพูด, คำมั่นสัญญา",
     "topics": ["communication"],
     "examples": [{ "en": "I give you my word.", "th": "ฉันให้คำมั่นกับคุณ" }, { "en": "Leo learns ten new words every day.", "th": "ลีโอเรียนคำใหม่วันละสิบคำ" }],
     "collocations": ["keep your word"],
