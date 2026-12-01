@@ -348,7 +348,8 @@
           },
           "th": "ฉันชอบน้ำผลไม้ แต่ฉันไม่ชอบนม",
           "accept": [
-            "I like juice, but I do not like milk"
+            "I like juice, but I do not like milk",
+            "I like fruit juice, but I do not like milk"
           ]
         },
         {
