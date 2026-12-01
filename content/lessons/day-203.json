@@ -82,7 +82,7 @@
           "choices": [
             "Leo forgot a promise.",
             "Leo broke a cup.",
-            "The cake was bad."
+            "It rained."
           ],
           "answer": 0
         },
@@ -164,7 +164,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Tomorrow is a big day. We are having a picnic in the park and everyone is coming. Rose organised it, and I helped with the list. If it rains, we will eat at home instead. Tonight I baked a cake with Rose: it is a surprise for Ray, and it is a secret. I gave Rose my word: I will not eat the cake before the picnic! If I eat it, she will be disappointed and it will be my fault. I am serious. I want to be responsible. Ann says it depends on the cake: if it is chocolate, she will not forgive me unless I share it.",
+          "text": "Tomorrow is a big day. We are having a picnic in the park and everyone is coming. Rose organised it, and I helped with the list. If it rains, we will eat at home instead. This evening I baked a cake with Rose: it is a surprise for Ray, and it is a secret. I gave Rose my word: I will not eat the cake before the picnic! If I eat it, she will be disappointed and it will be my fault. I am serious. I want to be responsible. Ann says she will not forgive me unless I give her a piece!",
           "questions": [
             {
               "question": {

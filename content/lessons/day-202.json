@@ -156,7 +156,7 @@
           "instruction": {
             "th": "ฟังพยากรณ์อากาศแล้วตอบว่าคืนนี้อาจมีอะไร"
           },
-          "audioText": "Forecast: This morning there is fog, and it is hot and humid. The sun will shine later and the temperature will rise. A storm with thunder and lightning is possible tonight. If the wind blows from the sea, it will definitely be cool. I expect a rainbow after the rain!",
+          "audioText": "Forecast: This morning there is fog, and it is hot and humid. The sun will shine later and the temperature will rise. A storm with thunder and lightning is possible tonight. If the wind blows from the sea, it will definitely be cool.",
           "question": {
             "en": "What is possible tonight?",
             "th": "คืนนี้อาจมีอะไร"
@@ -258,7 +258,7 @@
               },
               "choices": [
                 "Nan",
-                "Ann",
+                "Leo's cousin",
                 "Mali"
               ],
               "answer": 0
@@ -324,9 +324,9 @@
           "instruction": {
             "th": "เติมคำ (หลัง if ใช้ปัจจุบัน; am, is หรือ are + -ing)"
           },
-          "text": "If it ___ sunny, we will have a picnic. I ___ meeting Ann on Friday.",
+          "text": "If it ___, we will stay inside. I ___ meeting Ann on Friday.",
           "answer": [
-            "is",
+            "rains",
             "am"
           ]
         },

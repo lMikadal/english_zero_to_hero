@@ -135,7 +135,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าครั้งที่แล้วลีโอรู้สึกอย่างไร"
           },
-          "audioText": "Leo: Will you come to my match next week, Dan? Dan: It depends on my work. If I finish early, I will come. Leo: Last time you did not come, and I was disappointed. Dan: I am sorry. It was my fault. This time I will come: I give you my word. Leo: Are you serious? Dan: Yes, I am serious.",
+          "audioText": "Leo: Will you come to my match next week, Dan? Dan: It depends on my work. If I finish early, I will come. Leo: Last time you did not come, and I was disappointed. Dan: I am sorry. It was my fault. This time I will finish early, and I will come: I give you my word. Leo: Are you serious? Dan: Yes, I am serious.",
           "question": {
             "en": "How did Leo feel last time?",
             "th": "ครั้งที่แล้วลีโอรู้สึกอย่างไร"
@@ -229,7 +229,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo made a promise to Rose: \"I will tidy my room before dinner.\" He played with his cars instead, and he forgot. Rose was disappointed. Leo said: \"I am sorry. It was my fault. Please forgive me.\" Rose forgave him: \"A promise is serious, Leo. If you give your word, keep it.\" Now Leo is more responsible. Tonight he will tidy his room before he plays. He also has a secret: the cake for Ray. He will not say a word. It depends on Ann, too: she must keep the secret.",
+          "text": "Leo made a promise to Rose: \"I will tidy my room before dinner.\" He played with his cars instead, and he forgot. Rose was disappointed. Leo said: \"I am sorry. It was my fault. Please forgive me.\" Rose forgave him: \"A promise is serious, Leo. If you give your word, keep it.\" Now Leo is more responsible. Tonight he will tidy his room before he plays. He also has a secret: the cake for Ray. He will not say a word. The surprise depends on Ann, too: she must keep the secret.",
           "questions": [
             {
               "question": {

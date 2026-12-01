@@ -24,6 +24,7 @@
   ],
   "estimatedMinutes": 30,
   "vocab": [
+    "v-rain-verb",
     "v-unless",
     "v-inside",
     "v-expect",
@@ -135,7 +136,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าครอบครัวจะทำอะไรถ้าฝนตก"
           },
-          "audioText": "Rose: Look at the forecast, Dan. Tomorrow it will probably rain. Dan: If it rains, we will stay inside. If it is sunny, we will go to the park. Rose: I expect rain in the afternoon. We will have a picnic in the morning unless it rains. Leo: Is thunder possible? Rose: Yes, it is possible.",
+          "audioText": "Rose: Look at the forecast, Dan. On Saturday it will probably rain. Dan: If it rains, we will stay inside. If it is sunny, we will go to the park. Rose: I expect rain in the afternoon. We will have a picnic in the morning unless it rains. Leo: Is thunder possible? Rose: Yes, it is possible.",
           "question": {
             "en": "What will the family do if it rains?",
             "th": "ครอบครัวจะทำอะไรถ้าฝนตก"
@@ -154,6 +155,9 @@
             "th": "จับคู่คำกับความหมายภาษาไทย"
           },
           "pairs": [
+            {
+              "vocabId": "v-rain-verb"
+            },
             {
               "vocabId": "v-unless"
             },
@@ -185,7 +189,7 @@
           },
           "audioText": "Nan: There is fog this morning, and I expect a storm later. I will take my umbrella. Unless the train is late, I will definitely arrive before nine. If there is thunder, I will stay inside the station.",
           "question": {
-            "en": "When will Nan arrive unless the train is late?",
+            "en": "When will Nan arrive if the train is not late?",
             "th": "แนนจะไปถึงเมื่อไรถ้ารถไฟไม่สาย"
           },
           "choices": [
@@ -332,11 +336,11 @@
           "id": "d197-write-02",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมคำด้วย is และ will (หลัง if ใช้ปัจจุบัน; จะ)"
+            "th": "เติมคำด้วย rains และ will (หลัง if ใช้ปัจจุบัน; จะ)"
           },
-          "text": "If it ___ sunny tomorrow, we ___ go to the park.",
+          "text": "If it ___ tomorrow, I ___ stay home.",
           "answer": [
-            "is",
+            "rains",
             "will"
           ]
         },
