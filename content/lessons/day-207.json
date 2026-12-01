@@ -1,0 +1,390 @@
+{
+  "day": 207,
+  "phase": 3,
+  "week": 30,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Dreams: if I had a rocket",
+    "th": "ความฝัน: ถ้าฉันมีจรวด"
+  },
+  "objectives": [
+    {
+      "en": "Talk about dreams and imagination with if + past, would",
+      "th": "พูดเรื่องความฝันและจินตนาการด้วย if + กริยาช่อง 2, would"
+    },
+    {
+      "en": "Use the words space, planet, ocean, castle, robot, power, another and rocket",
+      "th": "ใช้คำว่า space, planet, ocean, castle, robot, power, another และ rocket ได้"
+    },
+    {
+      "en": "Say the short forms I'd, he'd and we'd",
+      "th": "ออกเสียงรูปย่อ I'd, he'd และ we'd ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-space",
+    "v-planet",
+    "v-ocean",
+    "v-castle",
+    "v-robot",
+    "v-power",
+    "v-another",
+    "v-rocket"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The short forms I'd, he'd, we'd",
+        "th": "รูปย่อ I'd, he'd, we'd"
+      },
+      "exercises": [
+        {
+          "id": "d207-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "d",
+          "ipa": "/d/",
+          "tipTh": "I'd, he'd, she'd, we'd และ they'd คือ would แบบย่อ มีเสียง /d/ ต่อท้ายคำเดียว ไม่เพิ่มพยางค์ และคำว่า world ก็ลงท้ายด้วย /d/ อย่าตัดเสียงท้ายทิ้ง",
+          "examples": [
+            "I'd",
+            "he'd",
+            "we'd",
+            "world"
+          ]
+        },
+        {
+          "id": "d207-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม I'd มีเสียง /d/ ต่อท้าย"
+          },
+          "text": "If I had a rocket, I'd visit another planet.",
+          "ipa": "/ɪf aɪ hæd ə ˈrɑːkɪt aɪd ˈvɪzɪt əˈnʌðər ˈplænɪt/",
+          "phonemes": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: imagine",
+        "th": "ฟัง: ลองจินตนาการ"
+      },
+      "exercises": [
+        {
+          "id": "d207-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแอนจะทำอะไรถ้ามีเรือ"
+          },
+          "audioText": "Leo: If I had a rocket, I would fly into space. I would visit another planet. Ann: I would not. Space is cold and dark. If I had a boat, I would sail across the ocean. Leo: If I were a king, I would live in a castle. Ann: And I would have a robot in my castle!",
+          "question": {
+            "en": "What would Ann do if she had a boat?",
+            "th": "แอนจะทำอะไรถ้ามีเรือ"
+          },
+          "choices": [
+            "She would sail across the ocean.",
+            "She would fly into space.",
+            "She would visit another planet."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d207-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-space"
+            },
+            {
+              "vocabId": "v-planet"
+            },
+            {
+              "vocabId": "v-ocean"
+            },
+            {
+              "vocabId": "v-castle"
+            },
+            {
+              "vocabId": "v-robot"
+            },
+            {
+              "vocabId": "v-power"
+            },
+            {
+              "vocabId": "v-another"
+            },
+            {
+              "vocabId": "v-rocket"
+            }
+          ]
+        },
+        {
+          "id": "d207-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสอยากมีพลังอะไร"
+          },
+          "audioText": "Rose: If you had one magic power, what would it be, Leo? Leo: I would fly! I would not need a plane. Rose: I would have another power: I would speak every language in the world. Ray: If I had a robot, it would wash the car and clean the house. I would sit in the garden.",
+          "question": {
+            "en": "What power would Rose have?",
+            "th": "โรสอยากมีพลังอะไร"
+          },
+          "choices": [
+            "She would speak every language.",
+            "She would fly.",
+            "She would clean the house."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d207-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแอนจะคิดถึงอะไร"
+          },
+          "audioText": "Teacher: Imagine you live on another planet. What would you miss? Ann: I would miss the ocean and the rain. Leo: I would miss my family, but I would love the rocket! Teacher: Space is beautiful, but the earth is our home.",
+          "question": {
+            "en": "What would Ann miss?",
+            "th": "แอนจะคิดถึงอะไร"
+          },
+          "choices": [
+            "The ocean and the rain",
+            "Her robot",
+            "The rocket"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d207-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If I had a rocket, I would visit another planet.",
+          "accept": [
+            "If I had a rocket, I'd visit another planet."
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: imagine",
+        "th": "พูด: ลองจินตนาการ"
+      },
+      "exercises": [
+        {
+          "id": "d207-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "If I had a rocket, I would fly into space.",
+            "I would visit another planet.",
+            "If I had a boat, I would sail across the ocean.",
+            "If I were a king, I would live in a castle.",
+            "I would have a robot.",
+            "If I had a magic power, I would fly.",
+            "Can I have another cup of tea?",
+            "Space is cold and dark.",
+            "The king has a lot of power."
+          ]
+        },
+        {
+          "id": "d207-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าถ้าคุณมีพลังวิเศษ คุณจะทำอะไร พูดว่า If I had a magic power, I would ..."
+          },
+          "prompt": "If you had one magic power, what would you do?",
+          "sampleAnswer": "If I had a magic power, I would fly.",
+          "keywords": [
+            "would"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's story",
+        "th": "อ่าน: เรื่องที่ลีโอแต่ง"
+      },
+      "exercises": [
+        {
+          "id": "d207-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo writes a story for school. \"If I had a rocket, I would fly into space. I would visit another planet and I would meet a friendly robot. The robot would have a magic power: it would speak every language. We would sail across a green ocean and find an old castle. A king would live in the castle, but he would be sad. I would give him a cake, and he would smile.\" Rose reads the story. \"It is a wonderful dream,\" she says, \"but please finish your homework now.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Where would Leo fly?",
+                "th": "ลีโอจะบินไปที่ไหน"
+              },
+              "choices": [
+                "Into space",
+                "To England",
+                "To school"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What power would the robot have?",
+                "th": "หุ่นยนต์จะมีพลังอะไร"
+              },
+              "choices": [
+                "It would speak every language.",
+                "It would fly.",
+                "It would cook."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who would live in the castle?",
+                "th": "ใครจะอยู่ในปราสาท"
+              },
+              "choices": [
+                "A king",
+                "A robot",
+                "Rose"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: imagine",
+        "th": "เขียน: ลองจินตนาการ"
+      },
+      "exercises": [
+        {
+          "id": "d207-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย had และ would (เรื่องสมมติ: หลัง if ใช้กริยาช่อง 2)"
+          },
+          "text": "If I ___ a rocket, I ___ visit another planet.",
+          "answer": [
+            "had",
+            "would"
+          ]
+        },
+        {
+          "id": "d207-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สมมติว่าฉันมีจรวด ฉันจะไปเที่ยวดาวเคราะห์ดวงอื่น",
+          "accept": [
+            "If I had a rocket, I would visit another planet",
+            "If I had a rocket, I would go to another planet",
+            "If I had a rocket, I would travel to another planet",
+            "If I had a rocket, I would fly to another planet",
+            "If I had a rocket, I'd visit another planet",
+            "If I had a rocket, I'd go to another planet",
+            "If I had a rocket, I'd travel to another planet",
+            "If I had a rocket, I'd fly to another planet",
+            "I would visit another planet if I had a rocket",
+            "I would go to another planet if I had a rocket",
+            "I would travel to another planet if I had a rocket",
+            "I would fly to another planet if I had a rocket",
+            "I'd visit another planet if I had a rocket",
+            "I'd go to another planet if I had a rocket",
+            "I'd travel to another planet if I had a rocket",
+            "I'd fly to another planet if I had a rocket"
+          ]
+        },
+        {
+          "id": "d207-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สมมติว่าฉันเป็นกษัตริย์ ฉันจะอยู่ในปราสาท",
+          "accept": [
+            "If I were a king, I would live in a castle",
+            "If I were a king, I'd live in a castle",
+            "If I were the king, I would live in a castle",
+            "If I were the king, I'd live in a castle",
+            "If I was a king, I would live in a castle",
+            "If I was a king, I'd live in a castle",
+            "If I was the king, I would live in a castle",
+            "If I was the king, I'd live in a castle",
+            "I would live in a castle if I were a king",
+            "I would live in a castle if I were the king",
+            "I would live in a castle if I was a king",
+            "I would live in a castle if I was the king",
+            "I'd live in a castle if I were a king",
+            "I'd live in a castle if I were the king",
+            "I'd live in a castle if I was a king",
+            "I'd live in a castle if I was the king"
+          ]
+        },
+        {
+          "id": "d207-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ขอชาอีกถ้วยได้ไหม",
+          "accept": [
+            "Can I have another cup of tea",
+            "Can I have another cup of tea, please",
+            "Could I have another cup of tea",
+            "Could I have another cup of tea, please"
+          ]
+        },
+        {
+          "id": "d207-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-robot",
+          "prompt": "เขียนหนึ่งประโยคสมมติว่าคุณมีหุ่นยนต์ มันจะทำอะไรให้คุณ ใช้ If I had a robot แล้วอีกครึ่งประโยคใช้ would + กริยา",
+          "samples": [
+            {
+              "en": "If I had a robot, it would cook dinner.",
+              "th": "ถ้าฉันมีหุ่นยนต์ มันจะทำอาหารเย็น"
+            },
+            {
+              "en": "If I had a robot, it would clean my room.",
+              "th": "ถ้าฉันมีหุ่นยนต์ มันจะทำความสะอาดห้องของฉัน"
+            }
+          ]
+        },
+        {
+          "id": "d207-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-ocean"
+        }
+      ]
+    }
+  ]
+}
