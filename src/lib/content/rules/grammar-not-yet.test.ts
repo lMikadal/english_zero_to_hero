@@ -106,11 +106,13 @@ describe("grammar-not-yet: forms that need a grammar point not yet taught", () =
   it("does not generate a form for a word that is also a noun entry (plays, works as nouns)", () => {
     expect(check(on(15, say(15, "He plays here.")))).toEqual([]);
   });
-  it("'but' is only a WARNING (its day is not in the curriculum)", () => {
+  it("'but' is an ERROR before day 206 in a lesson; the monthly checkpoints (which used it from 090 on) are not read for it", () => {
     const out = check(on(15, say(15, "I am small but happy.")));
     expect(out).toHaveLength(1);
-    expect(out[0].severity).toBe("warning");
+    expect(out[0].severity).toBeUndefined();
     expect(out[0].message).toContain('"but"');
+    const cp = cpOf([{ id: "c090-speak-01", type: "repeat_after_me", instruction, text: "I am small but happy." }], 90);
+    expect(checkGrammarNotYet(buildContext({ lessons: [], vocab: [vocabFile(BANK)], checkpoints: [cp] })).filter((p) => p.message.includes('"but"'))).toEqual([]);
   });
   it("does not check sound drills or bilingual question texts", () => {
     const pair: Exercise = { id: exId(15, "pron"), type: "minimal_pair", instruction, pairs: [{ a: "but", b: "bat", answer: "a" }] };
@@ -824,7 +826,7 @@ describe("phase 3 week 30-31: second conditional 204, if I were 205, but 206, co
   });
   it("could / couldn't outside a request and was / were able to are gated at 211; requests stay day 86", () => {
     for (const t of ["I could swim when I was six.", "She couldn't walk.", "He was able to open the door.", "We weren't able to come.", "Leo could not sit."]) { expect(has(210, t, 211), t).toBe(true); expect(has(211, t, 211), t).toBe(false); }
-    for (const t of ["Could you help me, please?", "Could I have some water?", "Could we sit here?"]) expect(has(100, t, 211), t).toBe(false);
+    for (const t of ["Could you help me, please?", "Could I have some water?", "Could we sit here?", "Use can, can't and could to say what you can do and to ask politely."]) expect(has(100, t, 211), t).toBe(false);
   });
 });
 

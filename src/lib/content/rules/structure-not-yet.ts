@@ -2,7 +2,7 @@
 // word-level grammar gates cannot see. Each detector is narrow on purpose (a missed hit is cheaper than a noisy rule); "day 271" is the
 // placeholder for phase 4 (not in the phase-3 outline). Structures that cannot be found cheaply (verb + to / bare infinitive patterns,
 // "so / such", future "will" for decisions, noun clauses after "know / think") are NOT here: leave them to the reviewer.
-// Conditionals (if / unless) and the present continuous for the future were detectors here until weeks 28-29; they are now ERROR gates of grammar-not-yet.
+// Conditionals (if / unless) and the present continuous for the future were detectors here until weeks 28-29; they are now ERROR gates of grammar-not-yet; so are would beyond would like (204) and could / was able to (211) since weeks 30-31.
 import type { Problem } from "../loader";
 import type { Exercise } from "../schema";
 import { isParticipleLike } from "@/lib/answers/equivalents";
@@ -17,8 +17,6 @@ export const PHASE_4_DAY = 271;
 export type StructureHelpers = { nouns: ReadonlySet<string>; adjectives: ReadonlySet<string>; participles: ReadonlySet<string> };
 export type StructureDetector = { id: string; day: number; what: string; test: (s: string, h: StructureHelpers) => boolean };
 
-const PRON = "(?:i|you|he|she|it|we|they)";
-const SUBJECT_BEFORE_MODAL = new RegExp(`\\b(?:${PRON}|[a-z]+)\\s+(?:could|couldn't|could not)\\s+(?!you\\b|i\\b|we\\b|he\\b|she\\b|they\\b)`);
 const ADJ_PARTICIPLES = new Set(["married", "lost", "tired", "bored", "interested", "excited", "worried", "scared", "surprised", "crowded", "closed", "open", "born", "dressed", "broken", "finished", "used", "ready", "relaxed", "shocked", "pleased", "satisfied", "confused", "disappointed", "embarrassed", "frightened", "amazed"]);
 const PHRASAL = /\b(?:look(?:s|ed|ing)?\s+(?:for|after|up|forward)|turn(?:s|ed|ing)?\s+(?:on|off|up|down)|pick(?:s|ed|ing)?\s+up|give(?:s|n)?\s+up|gave\s+up|put(?:s|ting)?\s+(?:on|off|out|away)|take(?:s|n)?\s+(?:off|out|away)|took\s+(?:off|out|away)|find(?:s|ing)?\s+out|found\s+out|set(?:s|ting)?\s+up|carry\s+on|switch(?:es|ed)?\s+(?:on|off)|fill(?:s|ed)?\s+in|throw(?:s|n)?\s+away|threw\s+away)\b/;
 const BY_NOT_AGENT = /^(?:by\s+(?:\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight|then|bus|train|car|boat|taxi|plane|bike|air|sea|hand|myself|yourself|himself|herself|itself|ourselves|themselves|the\s+(?:end|time|way|side|sea|river|lake|window|door)))/;
@@ -38,12 +36,6 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
   },
   { id: "reported-speech", day: PHASE_4_DAY, what: "reported speech (said that / told me / asked if)", test: (s) => /\b(?:said|says|say)\s+that\b|\btold\s+(?:me|him|her|us|them|you)\b|\basked\s+(?:(?:me|him|her|us|them|you)\s+)?(?:if|whether)\b/.test(s) },
   { id: "bare-quote-command", day: PHASE_4_DAY, what: "a bare reported command (The referee says stop: use a verb, The referee stops the match)", test: (s) => /\b(?:referee|teacher|coach|police|guard|doctor|boss|manager)\s+(?:says|said)\s+(?:stop|go|wait|run|sit|stand)\b/.test(s) },
-  { id: "could-past-ability", day: 211, what: "could / couldn't / was able to for past ability", test: (s) => SUBJECT_BEFORE_MODAL.test(s) || /\b(?:was|were)\s+able\s+to\b/.test(s) },
-  {
-    id: "would-other", day: 204, what: "would / 'd outside would like (conditionals, habits)",
-    test: (s) => [...s.matchAll(/\bwould(?:n't|\s+not)?\s+([a-z]+)(?:\s+([a-z]+))?/g)].some((m) => !(m[1] === "like" || m[1] === "love" || ((/^(?:you|i|he|she|we|they|it)$/.test(m[1])) && (m[2] === "like" || m[2] === "love")))) ||
-      [...s.matchAll(/\b(?:i|you|he|she|we|they)'d\s+([a-z]+)/g)].some((m) => m[1] !== "like" && m[1] !== "love"),
-  },
   { id: "might-may-shall", day: 260, what: "might / may / shall (possibility, offers)", test: (s) => /\bmight\b|\bshall\b/.test(s) || /\bmay\b/.test(s) },
   { id: "as-as", day: 220, what: "as ... as (as tall as)", test: (s) => /\bas\s+[a-z]+\s+as\b/.test(s) },
   { id: "past-perfect", day: PHASE_4_DAY, what: "the past perfect (had + past participle)", test: (s, h) => [...s.matchAll(/\bhad\s+(?:(?:never|already|just|not|also|ever)\s+)*([a-z]+)\b/g)].some((m) => m[1] !== "to" && (h.participles.has(m[1]) && !h.nouns.has(m[1])) && /^(?:been|gone|seen|eaten|done|taken|written|given|finished|visited|left|made|arrived|started|lost|forgotten|worked|played|lived)$/.test(m[1])) },
