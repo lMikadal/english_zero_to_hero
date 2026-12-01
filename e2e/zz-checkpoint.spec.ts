@@ -560,7 +560,8 @@ test("roleplay in a phase-3 lesson: a scripted conversation on one page, a sampl
   await expectNoHorizontalScroll(page, "roleplay at the start");
 
   // turn 1, aloud: the sample appears with focus on it, the partner's next line follows, and the two buttons are reachable
-  await said.click();
+  // a double tap: the second tap finds the buttons of turn 2 under it and must answer nothing
+  await said.dblclick();
   await expect(reply(1)).toBeFocused(SLOW);
   await expect(reply(1)).toContainText("(พูดตอบแล้ว)");
   await expect(reply(1)).toContainText(turns[0].sample.en);
@@ -570,10 +571,7 @@ test("roleplay in a phase-3 lesson: a scripted conversation on one page, a sampl
   await expect(page.getByText("ตาที่ 2 / 3", { exact: true })).toBeVisible();
   await reachable(said, "after turn 1 the two buttons are on screen and not covered, without scrolling by hand");
 
-  // a tap that follows the answer at once (the second half of a double tap) answers nothing
-  await said.click();
   await expect(reply(2)).toHaveCount(0);
-  await expect(page.getByText("ตาที่ 2 / 3", { exact: true })).toBeVisible();
   await page.waitForTimeout(ROLEPLAY_TAP_GAP_MS);
 
   // "พิมพ์แทน" is not a one-way door: ย้อนกลับ throws the draft away and brings the two buttons back, focus on พูดแล้ว
