@@ -1,0 +1,391 @@
+{
+  "day": 209,
+  "phase": 3,
+  "week": 30,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: if I had, If I were you, and but",
+    "th": "ทบทวน: if I had, If I were you และ but"
+  },
+  "objectives": [
+    {
+      "en": "Talk about unreal situations with if + past, would: If I won the lottery, I would travel",
+      "th": "พูดเรื่องสมมติด้วย if + กริยาช่อง 2, would: If I won the lottery, I would travel"
+    },
+    {
+      "en": "Give advice with If I were you, I would ...",
+      "th": "ให้คำแนะนำด้วย If I were you, I would ..."
+    },
+    {
+      "en": "Join two ideas that do not agree with but",
+      "th": "เชื่อมสองอย่างที่ขัดกันด้วย but"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d209-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม I'd มีเสียง d ต่อท้าย"
+          },
+          "text": "If I were you, I'd save the money.",
+          "ipa": "/ɪf aɪ wər ju aɪd seɪv ðə ˈmʌni/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d209-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: เรื่องสมมติ คำแนะนำ และ but",
+          "bodyTh": "เรื่องสมมติ: If + กริยาช่อง 2, would + กริยา If I had a million baht, I would buy a house. คำแนะนำ: If I were you, I would rest. หลัง if ไม่ใช้ would ส่วน but = แต่ เชื่อมสองอย่างที่ขัดกัน: The hotel is small, but it is clean.\nผิดบ่อย: If I would have money, I would buy a car ✗ → If I had money, I would buy a car ✓ และ If I am you, I will rest ✗ → If I were you, I would rest ✓",
+          "examples": [
+            {
+              "en": "If I had a million baht, I would buy a house.",
+              "th": "สมมติว่าฉันมีเงินล้านบาท ฉันจะซื้อบ้าน"
+            },
+            {
+              "en": "If I were you, I would rest.",
+              "th": "ถ้าฉันเป็นคุณ ฉันจะพักผ่อน"
+            },
+            {
+              "en": "What would you do if you won the lottery?",
+              "th": "คุณจะทำอะไรถ้าคุณถูกลอตเตอรี่"
+            },
+            {
+              "en": "The hotel is small, but it is clean.",
+              "th": "โรงแรมเล็ก แต่มันสะอาด"
+            }
+          ],
+          "structures": [
+            "second-conditional",
+            "if-i-were",
+            "but"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "สมมติ",
+              "if + กริยาช่อง 2, would + กริยา",
+              "If I had time, I would help"
+            ],
+            [
+              "แนะนำ",
+              "If I were you, I would + กริยา",
+              "If I were you, I would rest"
+            ],
+            [
+              "ขัดกัน",
+              "ประโยค, but + ประโยค",
+              "It is small, but it is clean"
+            ]
+          ]
+        },
+        {
+          "id": "d209-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนจะเลิกทำงานไหม"
+          },
+          "audioText": "Rose: What would you do if you won the lottery, Nan? Nan: If I had a million baht, I would quit my job and travel anywhere. Rose: Would you? Nan: No! I love my job. I would give some money to charity, and I would own a small house near the sea. I earn a good salary, but a million baht is a dream.",
+          "question": {
+            "en": "Would Nan quit her job?",
+            "th": "แนนจะเลิกทำงานไหม"
+          },
+          "choices": [
+            "No, she loves her job.",
+            "Yes, she hates her job.",
+            "Yes, she is rich."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d209-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนจะทำอย่างไร"
+          },
+          "audioText": "Dan: Leo's cousin has a difficult decision. He has two options, and it is his choice. If I were him, I would study. It is a risk, but it is a good idea. In this situation, I would not choose the easy option.",
+          "question": {
+            "en": "What would Dan do?",
+            "th": "แดนจะทำอย่างไร"
+          },
+          "choices": [
+            "He would study.",
+            "He would choose the easy option.",
+            "He would take a loan."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d209-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนฝากเงินไว้ที่ไหนทุกเดือน"
+          },
+          "audioText": "Rose: The shop has a discount, but do not waste your money, Leo. Dan: I do not want a loan: a loan is a debt. I put money in my account every month. A big hotel is a luxury. It is not worth the money.",
+          "question": {
+            "en": "Where does Dan put money every month?",
+            "th": "แดนฝากเงินไว้ที่ไหนทุกเดือน"
+          },
+          "choices": [
+            "In his account",
+            "In a hotel",
+            "In a shop"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d209-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If I were you, I would save the money.",
+          "accept": [
+            "If I were you, I'd save the money."
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d209-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "If I had a million baht, I would buy a house.",
+            "If I won the lottery, I would travel anywhere.",
+            "I would not quit my job.",
+            "If I were you, I would rest.",
+            "It is your choice.",
+            "It is a difficult decision.",
+            "The hotel is small, but it is clean.",
+            "Do not waste your money.",
+            "A loan is a debt.",
+            "It is not worth the money."
+          ]
+        },
+        {
+          "id": "d209-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เพื่อนของคุณอยากซื้อโทรศัพท์ราคาแพง ให้คำแนะนำ พูดว่า If I were you, I would ..."
+          },
+          "prompt": "I want to buy an expensive phone. What would you do?",
+          "sampleAnswer": "If I were you, I would save the money.",
+          "keywords": [
+            "were"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d209-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo has a hundred baht. The toy shop has a discount today, and Leo has two options: he can buy a toy car, or he can save the money. It is a difficult decision. He asks Ray: \"What would you do if you were me?\" Ray says: \"It is your choice. If I were you, I would save it. Do not waste your money on luxuries.\" Leo thinks. \"If I had a million baht, I would own a toy shop!\" Ray laughs. \"It is a good dream, but you are nine. You can't earn money, and a loan is a debt.\" Then Leo has an idea: he will save the money and give ten baht to charity. He takes no risk.",
+          "questions": [
+            {
+              "question": {
+                "en": "What would Ray do?",
+                "th": "เรย์จะทำอย่างไร"
+              },
+              "choices": [
+                "He would save the money.",
+                "He would buy a toy car.",
+                "He would take a loan."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What would Leo own if he had a million baht?",
+                "th": "ลีโอจะเป็นเจ้าของอะไรถ้ามีเงินล้านบาท"
+              },
+              "choices": [
+                "A toy shop",
+                "A plane",
+                "A hotel"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo decide?",
+                "th": "ลีโอตัดสินใจอย่างไร"
+              },
+              "choices": [
+                "He will save the money and give ten baht to charity.",
+                "He will buy a toy car.",
+                "He will take a loan."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d209-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "would",
+            "travel",
+            "if",
+            "I",
+            "won",
+            "the",
+            "lottery"
+          ],
+          "answer": "I would travel if I won the lottery",
+          "statementOnly": true,
+          "accept": [
+            "If I won the lottery I would travel"
+          ]
+        },
+        {
+          "id": "d209-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย were, would และ but (ถ้าฉันเป็นคุณ ฉันจะ ...; แต่)"
+          },
+          "text": "If I ___ you, I ___ save the money. It is cheap, ___ I do not need it.",
+          "answer": [
+            "were",
+            "would",
+            "but"
+          ]
+        },
+        {
+          "id": "d209-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าฉันเป็นคุณ ฉันจะเก็บเงินไว้",
+          "accept": [
+            "If I were you, I would save the money",
+            "If I were you, I would keep the money",
+            "If I were you, I'd save the money",
+            "If I were you, I'd keep the money",
+            "I would save the money if I were you",
+            "I would keep the money if I were you",
+            "I'd save the money if I were you",
+            "I'd keep the money if I were you",
+            "If I were you, I would save money",
+            "If I were you, I'd save money",
+            "I would save money if I were you",
+            "I'd save money if I were you"
+          ]
+        },
+        {
+          "id": "d209-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สมมติว่าฉันถูกลอตเตอรี่ ฉันจะไปเที่ยว",
+          "accept": [
+            "If I won the lottery, I would travel",
+            "If I won the lottery, I would go on a trip",
+            "If I won the lottery, I would take a trip",
+            "If I won the lottery, I'd travel",
+            "If I won the lottery, I'd go on a trip",
+            "If I won the lottery, I'd take a trip",
+            "I would travel if I won the lottery",
+            "I would go on a trip if I won the lottery",
+            "I would take a trip if I won the lottery",
+            "I'd travel if I won the lottery",
+            "I'd go on a trip if I won the lottery",
+            "I'd take a trip if I won the lottery"
+          ]
+        },
+        {
+          "id": "d209-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ร้านมีส่วนลด แต่ฉันไม่มีเงิน",
+          "accept": [
+            "The shop has a discount, but I have no money",
+            "The shop has a discount, but I do not have money",
+            "The shop has a discount, but I do not have any money",
+            "There is a discount at the shop, but I have no money",
+            "There is a discount at the shop, but I do not have money",
+            "There is a discount at the shop, but I do not have any money"
+          ]
+        },
+        {
+          "id": "d209-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค: คุณจะทำอะไรถ้ามีเงินล้านบาท และให้คำแนะนำเพื่อนหนึ่งข้อ ใช้ If I had ..., I would ..., If I were you ... และ but ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences: what would you do if you had a million baht? Then give a friend some advice. Use If I had ..., I would ..., If I were you ... and but.",
+          "minWords": 20
+        },
+        {
+          "id": "d209-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-luxury"
+        }
+      ]
+    }
+  ]
+}
