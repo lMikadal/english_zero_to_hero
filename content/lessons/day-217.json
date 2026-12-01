@@ -74,7 +74,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าแดนทำอะไรไม่ได้"
           },
-          "audioText": "Dan: Leo, the judges liked your performance. Leo: I was shocked! Dan: You have a lot of abilities. You could count to a hundred when you were four. Leo: But I can't repair a bike. Ray: I will teach you. Dan: And I can't dive! I do not have the strength.",
+          "audioText": "Dan: Leo, the judges liked your performance. Leo: I was amazed! Dan: You have a lot of abilities. You could count to a hundred when you were four. Leo: But I can't repair a bike. Ray: I will teach you. Dan: And I can't dive! I do not have the strength.",
           "question": {
             "en": "What can't Dan do?",
             "th": "แดนทำอะไรไม่ได้"
@@ -163,7 +163,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "My name is Ann. I am not an expert at chess, but I am not a beginner. Last Friday I performed at the school show: I sang. The stage was big and the audience was quiet. I was confident, but my legs had no strength! The judges were three teachers. When I finished, the audience clapped. I was shocked: the judges gave me a prize. My performance was not perfect, but I made an effort. Now I want to learn an instrument. Leo was at the show, too. He says he could count the people in the audience, but he couldn't count his mistakes. He can't dive and he can't repair a bike, but he is making progress at chess.",
+          "text": "My name is Ann. I am not an expert at chess, but I am not a beginner. Last Friday I performed at the school show: I sang. The stage was big and the audience was quiet. I was confident, and I was not nervous. The judges were three teachers. When I finished, the audience clapped. I was surprised: the judges gave me a prize. My performance was not perfect, but I made an effort. Now I want to learn an instrument. Leo was at the show, too. He was nervous, but he was able to find his card. He can't dive and he can't repair a bike, but he is making progress at chess.",
           "questions": [
             {
               "question": {
@@ -238,7 +238,7 @@
           "instruction": {
             "th": "เติมคำ (ปรบมือ; ตกใจมาก)"
           },
-          "text": "The audience ___ when Ann finished. The judges gave her a prize, and she was ___.",
+          "text": "The audience ___ when Ann finished. Leo couldn't find his card, and he was ___.",
           "answer": [
             "clapped",
             "shocked"
@@ -279,7 +279,9 @@
             "Last week Ann performed on the stage and the audience clapped",
             "Ann performed on the stage last week and the audience clapped",
             "Ann performed on a stage last week and the audience clapped",
-            "Last week Ann performed on a stage and the audience clapped"
+            "Ann performed on stage last week and the audience clapped",
+            "Last week Ann performed on a stage and the audience clapped",
+            "Last week Ann performed on stage and the audience clapped"
           ]
         },
         {

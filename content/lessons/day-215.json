@@ -31,6 +31,7 @@
     "v-confident",
     "v-judge",
     "v-clap",
+    "v-show-noun",
     "v-shocked"
   ],
   "sections": [
@@ -63,8 +64,8 @@
           "instruction": {
             "th": "ฟังแล้วพูดตาม clapped และ shocked ลงท้าย /t/"
           },
-          "text": "The audience clapped, and Leo was shocked.",
-          "ipa": "/ði ˈɔːdiəns klæpt ənd ˈliːoʊ wəz ʃɑːkt/",
+          "text": "Leo was shocked, but the audience clapped.",
+          "ipa": "/ˈliːoʊ wəz ʃɑːkt bʌt ði ˈɔːdiəns klæpt/",
           "phonemes": [
             "t"
           ]
@@ -117,12 +118,24 @@
             },
             {
               "vocabId": "v-confident"
-            },
+            }
+          ]
+        },
+        {
+          "id": "d215-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
             {
               "vocabId": "v-judge"
             },
             {
               "vocabId": "v-clap"
+            },
+            {
+              "vocabId": "v-show-noun"
             },
             {
               "vocabId": "v-shocked"
@@ -135,7 +148,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าไพ่อยู่ที่ไหน"
           },
-          "audioText": "Leo: I was so nervous on the stage! The audience was big. I couldn't find the card, and I was embarrassed. Then I was able to find it in my hat, and the audience clapped. Ann: Your performance was amazing. I was shocked when the card was in your hat! Leo: You were confident, Ann. The judges loved your performance.",
+          "audioText": "Leo: I was so nervous on the stage! The audience was big. I couldn't find the card. I was shocked, and then I was embarrassed. Then I was able to find it in my hat, and the audience clapped. Ann: Your performance was amazing. I was amazed when you found the card in your hat! Leo: You were confident, Ann. The judges loved your performance.",
           "question": {
             "en": "Where was the card?",
             "th": "ไพ่อยู่ที่ไหน"
@@ -153,9 +166,9 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าใครได้รางวัล"
           },
-          "audioText": "Judge: Thank you for a wonderful evening. Every performance was good. Ann, you are a confident singer, and you have a prize. Leo, your magic was surprising. The audience was shocked, and you have a prize, too! Leo: Me? I am amazed!",
+          "audioText": "Judge: Thank you for a wonderful evening. Every performance was good. Ann, you are a confident singer. This prize is for you. Leo, your magic was surprising. The audience was amazed, and this prize is for you, too! Leo: Me? I am amazed!",
           "question": {
-            "en": "Who has a prize?",
+            "en": "Who won a prize?",
             "th": "ใครได้รางวัล"
           },
           "choices": [
@@ -227,7 +240,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "On Friday evening the school had a show. Rose, Dan and Ray sat in the audience. Ann sang on the stage. She was confident, and the judges smiled. Then Leo stood on the stage. He was nervous. In his magic show he couldn't find the card, and the audience was quiet. Leo was embarrassed, but he did not quit. Then he was able to find the card in his hat! The audience clapped and Ray shouted: \"Amazing!\" The judges gave Ann a prize, and they gave Leo a prize, too. Leo was shocked. \"It was a great performance,\" said Rose.",
+          "text": "On Friday evening the school had a show. Rose, Dan and Ray sat in the audience. Ann sang on the stage. She was confident, and the judges smiled. Then Leo stood on the stage. He was nervous. In his magic show he couldn't find the card. He was shocked, and the audience was quiet. Leo was embarrassed, but he did not quit. Then he was able to find the card in his hat! The audience clapped and Ray shouted: \"Amazing!\" The judges gave Ann a prize, and they gave Leo a prize, too. Leo was amazed. \"It was a great performance,\" said Rose.",
           "questions": [
             {
               "question": {
@@ -283,15 +296,19 @@
             "th": "เรียงคำให้เป็นประโยค"
           },
           "words": [
-            "The",
-            "audience",
-            "clapped",
-            "and",
+            "On",
+            "the",
+            "stage",
             "Leo",
             "was",
-            "shocked"
+            "shocked",
+            "but",
+            "he",
+            "did",
+            "not",
+            "quit"
           ],
-          "answer": "The audience clapped and Leo was shocked",
+          "answer": "On the stage Leo was shocked but he did not quit",
           "statementOnly": true
         },
         {
@@ -312,18 +329,6 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "เมื่อคืนผู้ชมปรบมือให้ลีโอ",
-          "accept": [
-            "Last night the audience clapped for Leo",
-            "The audience clapped for Leo last night"
-          ]
-        },
-        {
-          "id": "d215-write-04",
-          "type": "translate_th_en",
-          "instruction": {
-            "th": "แปลเป็นภาษาอังกฤษ"
-          },
           "th": "เมื่อคืนลีโอประหม่า แต่เขาหาไพ่เจอจนได้",
           "accept": [
             "Last night Leo was nervous, but he was able to find the card",
@@ -333,7 +338,7 @@
           ]
         },
         {
-          "id": "d215-write-05",
+          "id": "d215-write-04",
           "type": "translate_th_en",
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
@@ -348,18 +353,26 @@
             "If I performed on the stage, I would feel nervous",
             "If I performed on the stage, I'd be nervous",
             "If I performed on the stage, I'd feel nervous",
+            "If I performed on stage, I would be nervous",
+            "If I performed on stage, I would feel nervous",
+            "If I performed on stage, I'd be nervous",
+            "If I performed on stage, I'd feel nervous",
             "I would be nervous if I performed on a stage",
             "I would be nervous if I performed on the stage",
+            "I would be nervous if I performed on stage",
             "I would feel nervous if I performed on a stage",
             "I would feel nervous if I performed on the stage",
+            "I would feel nervous if I performed on stage",
             "I'd be nervous if I performed on a stage",
             "I'd be nervous if I performed on the stage",
+            "I'd be nervous if I performed on stage",
             "I'd feel nervous if I performed on a stage",
-            "I'd feel nervous if I performed on the stage"
+            "I'd feel nervous if I performed on the stage",
+            "I'd feel nervous if I performed on stage"
           ]
         },
         {
-          "id": "d215-vocab-02",
+          "id": "d215-vocab-03",
           "type": "spell_word",
           "instruction": {
             "th": "ฟังแล้วสะกดคำ"

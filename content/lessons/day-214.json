@@ -223,7 +223,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo is a beginner at chess. A month ago he couldn't win one game with Ann. Ann is not an expert, but she practises every day. Leo makes an effort, and he is making progress: yesterday he was able to win a game! Leo has other abilities, too. He could count to a hundred when he was four, and he could swim when he was seven. He can't dive, and he can't play an instrument. \"I do not have the strength to dive,\" he says. Ray laughs: \"You do not need strength. I can repair your bike, but I can't repair your excuses!\"",
+          "text": "Leo is a beginner at chess. A month ago he played chess with Ann every day, but he couldn't win a game. Ann is not an expert, but she practises every day. Leo makes an effort, and he is making progress: yesterday he was able to win a game! Leo has other abilities, too. He could count to a hundred when he was four, and he could swim when he was seven. He can't dive, and he can't play an instrument. \"I do not have the strength to dive,\" he says. Ray laughs: \"You do not need strength. You need a teacher, but not me: I can't swim!\"",
           "questions": [
             {
               "question": {
@@ -370,8 +370,8 @@
           "prompt": "เขียนหนึ่งประโยคเล่าสิ่งที่เมื่อก่อนคุณทำไม่ได้ แต่พยายามจนทำได้ ใช้คำว่า effort (เช่น make an effort) กับ couldn't หรือ was able to",
           "samples": [
             {
-              "en": "I couldn't swim, but I made an effort.",
-              "th": "ฉันว่ายน้ำไม่เป็น แต่ฉันพยายาม"
+              "en": "I couldn't swim, but I made an effort, and now I can.",
+              "th": "ฉันเคยว่ายน้ำไม่เป็น แต่ฉันพยายาม และตอนนี้ฉันว่ายได้แล้ว"
             },
             {
               "en": "I made an effort, and I was able to pass the exam.",

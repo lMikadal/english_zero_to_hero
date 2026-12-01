@@ -227,7 +227,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Mali lives in Chiang Mai, and she sometimes feels lonely. Leo calls her twice a week. Today he says: \"I have a match tomorrow and I feel nervous.\" Mali says: \"Nervous is a good feeling. It helps you play well.\" Then Leo tells her a story: \"Last night the storm was frightening. The cat was frightened, and it sat under my bed. Dan was annoyed because the thunder was loud, but I was amazed: the sky was white!\" Mali laughs. \"Were you frightened, too?\" Leo is a little embarrassed. \"Yes,\" he says. \"It is not embarrassing,\" says Mali. \"Storms are frightening. And annoying!\"",
+          "text": "Mali lives in Chiang Mai, and she sometimes feels lonely. Leo calls her twice a week. Today he says: \"I have a match tomorrow and I feel nervous.\" Mali says: \"That is a good feeling. It helps you play well.\" Then Leo tells her a story: \"Last night the storm was frightening. The cat was frightened, and it sat under my bed. Dan was annoyed because the thunder was loud, but I was amazed: the sky was white!\" Mali laughs. \"Were you frightened, too?\" Leo is a little embarrassed. \"Yes,\" he says. \"It is not embarrassing,\" says Mali. \"Storms are frightening. And annoying!\"",
           "questions": [
             {
               "question": {
@@ -312,10 +312,12 @@
             "I feel nervous before exams",
             "I feel nervous before the exam",
             "I feel nervous before a test",
+            "I feel nervous before tests",
             "I am nervous before an exam",
             "I am nervous before exams",
             "I am nervous before the exam",
             "I am nervous before a test",
+            "I am nervous before tests",
             "Before an exam I feel nervous",
             "Before an exam I am nervous",
             "Before exams I feel nervous",
@@ -323,7 +325,9 @@
             "Before the exam I feel nervous",
             "Before the exam I am nervous",
             "Before a test I feel nervous",
-            "Before a test I am nervous"
+            "Before a test I am nervous",
+            "Before tests I feel nervous",
+            "Before tests I am nervous"
           ]
         },
         {

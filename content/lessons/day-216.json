@@ -57,7 +57,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "ทบทวน: could / was able to และ -ed / -ing",
-          "bodyTh": "ความสามารถทั่วไปในอดีต: could + กริยา I could swim when I was six. ทำสำเร็จครั้งหนึ่ง: was / were able to I was able to open the door. ทำไม่ได้: couldn't ความรู้สึกของคน: -ed I am bored. สิ่งที่ทำให้รู้สึก: -ing The film is boring.\nผิดบ่อย: I could to swim ✗ → I could swim ✓ และ I am boring ✗ → I am bored ✓",
+          "bodyTh": "ความสามารถทั่วไปในอดีต: could + กริยา I could swim when I was six. ทำสำเร็จครั้งหนึ่ง: was / were able to I was able to open the door. ทำไม่ได้: couldn't ความรู้สึกของคน: -ed I am bored. สิ่งที่ทำให้รู้สึก: -ing The film is boring.\nผิดบ่อย: I could to swim ✗ → I could swim ✓ และ ฉันเบื่อ: I am boring ✗ → I am bored ✓",
           "examples": [
             {
               "en": "I could swim when I was six.",
@@ -114,7 +114,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าตอนเด็กโรสทำอะไรไม่ได้"
           },
-          "audioText": "Rose: When I was a kid, I couldn't speak English. I failed one test, but I did not quit. Speaking is a skill. I had the ability, and I succeeded. Yesterday Leo was able to solve every problem in his maths test. This morning the cat escaped from the garden, but Leo was able to reach it.",
+          "audioText": "Rose: When I was a kid, I couldn't speak English. I failed one test, but I did not quit. Speaking is a skill. I had the ability, and I succeeded. On Monday Leo was able to solve every problem in his maths test. This morning the cat climbed a tall tree, but Leo was able to reach it.",
           "question": {
             "en": "What couldn't Rose do when she was a kid?",
             "th": "ตอนเด็กโรสทำอะไรไม่ได้"
@@ -150,7 +150,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าใครหงุดหงิด"
           },
-          "audioText": "Leo: The storm last night was frightening. I was frightened and Dan was annoyed. The noise was annoying. Ann had an embarrassing day: she was embarrassed at the market. I feel nervous before a match, and Mali sometimes feels lonely. Rose was amazed: the lightning was beautiful. Every feeling has a reason.",
+          "audioText": "Leo: The storm on Tuesday was frightening. I was frightened and Dan was annoyed. The noise was annoying. Ann had an embarrassing day: she was embarrassed at the market. I feel nervous before a match, and Mali sometimes feels lonely. Rose was amazed: the lightning was beautiful. Every feeling has a reason.",
           "question": {
             "en": "Who was annoyed?",
             "th": "ใครหงุดหงิด"
@@ -225,7 +225,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo writes in his diary. \"This week was exciting. On Monday I had a difficult maths test. I was nervous, but I was able to solve every problem. I did not fail! On Tuesday the storm was frightening and I couldn't sleep. On Wednesday I was bored: it rained, and my book was boring. Ann had an embarrassing story for me, and I laughed. On Thursday Ray repaired my bike. It is a good skill, and Ray says I have the ability to learn it. I was surprised! Now I feel relaxed. It is a good feeling.\"",
+          "text": "Leo writes in his diary. \"This week was exciting. On Monday I had a difficult maths test. I was nervous, but I was able to solve every problem. I did not fail! On Tuesday the storm was frightening and I couldn't sleep. On Wednesday I was bored: it rained, and my book was boring. Ann told me an embarrassing story, and I laughed. On Thursday Ray repaired my bike. It is a good skill, and Ray says I have the ability to learn it. I was surprised! Now I feel relaxed. It is a good feeling.\"",
           "questions": [
             {
               "question": {
@@ -324,7 +324,11 @@
             "When I was a child, I could not ride a bike",
             "When I was a child, I was not able to ride a bike",
             "When I was young, I could not ride a bike",
-            "When I was young, I was not able to ride a bike"
+            "When I was young, I was not able to ride a bike",
+            "I could not ride a bike as a child",
+            "I was not able to ride a bike as a child",
+            "As a child, I could not ride a bike",
+            "As a child, I was not able to ride a bike"
           ]
         },
         {
@@ -333,10 +337,10 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ฉันสนใจดนตรี แต่หนังสือเล่มนี้น่าเบื่อ",
+          "th": "ฉันสนใจวิทยาศาสตร์ แต่หนังสือเล่มนี้น่าเบื่อ",
           "accept": [
-            "I am interested in music, but this book is boring",
-            "I am interested in music, but the book is boring"
+            "I am interested in science, but this book is boring",
+            "I am interested in science, but the book is boring"
           ]
         },
         {
@@ -348,9 +352,17 @@
           "th": "เมื่อคืนพายุน่ากลัว และลีโอก็กลัว",
           "accept": [
             "Last night the storm was frightening, and Leo was frightened",
+            "Last night the storm was frightening, and Leo was afraid",
+            "Last night the storm was frightening, and Leo was scared",
             "The storm was frightening last night, and Leo was frightened",
+            "The storm was frightening last night, and Leo was afraid",
+            "The storm was frightening last night, and Leo was scared",
             "The storm was scary last night, and Leo was frightened",
-            "Last night the storm was scary, and Leo was frightened"
+            "The storm was scary last night, and Leo was afraid",
+            "The storm was scary last night, and Leo was scared",
+            "Last night the storm was scary, and Leo was frightened",
+            "Last night the storm was scary, and Leo was afraid",
+            "Last night the storm was scary, and Leo was scared"
           ]
         },
         {
