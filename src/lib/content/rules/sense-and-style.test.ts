@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkButComma, checkPosSense, checkReportedSpeechNotYet, checkThaiSynonymAccept } from "./sense-and-style";
+import { checkButComma, checkFirstDeterminer, checkPosSense, checkReportedSpeechNotYet, checkThaiSynonymAccept, checkUseInSentenceCopy } from "./sense-and-style";
 import { structuresIn } from "./structure-not-yet";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -75,3 +75,30 @@ describe("thai-synonym-accept (warning): กลัว accepts every taught word 
     expect(run("ลีโอเหนื่อย", ["Leo was tired"])).toEqual([]);
   });
 });
+
+describe("first-determiner (warning): the / my / his ... first while first is only an adverb entry", () => {
+  const firstAdv = vocabItem({ id: "v-first", word: "first", pos: "adverb" });
+  const run = (t: string, bank = [firstAdv]) => tags(checkFirstDeterminer(buildContext(data([lessonFile(227, [], [say(t, 227)])], [vocabFile(bank)]))));
+  it("flags first after a determiner or a possessive", () => {
+    for (const t of ["Leo cooks for the first time.", "It is my first day.", "Their first song is good."]) expect(run(t), t).toEqual(["first-determiner:warning"]);
+  });
+  it("is quiet on the adverb, and once first has a determiner (or adjective) entry", () => {
+    for (const t of ["First the leaves are picked.", "First, heat the oil.", "Leo went first."]) expect(run(t), t).toEqual([]);
+    expect(run("It is my first day.", [firstAdv, vocabItem({ id: "v-first-determiner", word: "first", pos: "determiner" })])).toEqual([]);
+  });
+});
+
+describe("use-in-sentence-copy (warning): a use_in_sentence sample that repeats another sentence of the same lesson", () => {
+  const uis = (samples: string[]): Exercise => ({ id: exId(226, "write", 5), type: "use_in_sentence", instruction, vocabId: "v-first", prompt: "เขียนหนึ่งประโยค", samples: samples.map((en) => ({ en, th: "ไทย" })) } as Exercise);
+  const arrange: Exercise = { id: exId(226, "write", 2), type: "arrange_words", instruction, words: ["First", "the", "leaves", "are", "picked", "by", "hand"], answer: "First the leaves are picked by hand" } as Exercise;
+  const listen = say("Mali: First the leaves are picked by hand. Then they are heated.", 226);
+  const run = (samples: string[]) => tags(checkUseInSentenceCopy(buildContext(data([lessonFile(226, [], [listen, arrange, uis(samples)])], [vocabFile([])]))));
+  it("flags a sample equal (case and punctuation aside) to a sentence of another exercise", () => {
+    expect(run(["First the leaves are picked by hand.", "First the rice is washed in water."])).toEqual(["use-in-sentence-copy:warning"]);
+    expect(run(["first, the leaves are picked by hand!"])).toEqual(["use-in-sentence-copy:warning"]);
+  });
+  it("is quiet when every sample is new", () => {
+    expect(run(["First the rice is washed in water.", "First the oranges are washed by a machine."])).toEqual([]);
+  });
+});
+
