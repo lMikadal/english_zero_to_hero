@@ -4845,7 +4845,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/prəˈduːs/", "uk": "/prəˈdjuːs/" },
-    "th": "ผลิต",
+    "th": "ผลิตสินค้า, ผลิตได้ (เช่น ข้าว รถยนต์)",
     "topics": ["work_study"],
     "examples": [{ "en": "The factory produces cars.", "th": "โรงงานนี้ผลิตรถยนต์" }, { "en": "Thailand produces a lot of rice.", "th": "ประเทศไทยผลิตข้าวได้มาก" }],
     "collocations": ["produce cars"]
@@ -4895,7 +4895,7 @@
     "ipa": { "us": "/ˈmetl/", "uk": "/ˈmetl/" },
     "th": "โลหะ",
     "topics": ["work_study"],
-    "examples": [{ "en": "The spoon is made of metal.", "th": "ช้อนทำจากโลหะ" }, { "en": "Gold is a metal.", "th": "ทองเป็นโลหะ" }],
+    "examples": [{ "en": "The spoon is made of metal.", "th": "ช้อนทำจากโลหะ" }, { "en": "Metal is strong.", "th": "โลหะแข็งแรง" }],
     "countability": "both",
     "collocations": ["made of metal"],
     "forms": { "plural": "metals" }
@@ -5022,7 +5022,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/fraɪ/", "uk": "/fraɪ/" },
-    "th": "ทอดในน้ำมัน, ผัด",
+    "th": "ทอดหรือผัดในน้ำมัน (กริยา)",
     "topics": ["food_drink"],
     "examples": [{ "en": "Fry the onion.", "th": "ผัดหัวหอม" }, { "en": "Rose fries an egg.", "th": "โรสทอดไข่" }],
     "collocations": ["fry an egg"]
@@ -5106,7 +5106,7 @@
     "ipa": { "us": "/ɡoʊld/", "uk": "/ɡəʊld/" },
     "th": "ทอง, ทองคำ",
     "topics": ["shopping", "numbers_money"],
-    "examples": [{ "en": "The ring is made of gold.", "th": "แหวนทำจากทองคำ" }, { "en": "Gold is expensive.", "th": "ทองคำราคาแพง" }],
+    "examples": [{ "en": "Gold is expensive.", "th": "ทองคำราคาแพง" }, { "en": "Gold is a metal.", "th": "ทองเป็นโลหะ" }],
     "countability": "uncountable",
     "collocations": ["a gold ring"]
   },
@@ -5133,6 +5133,18 @@
     "examples": [{ "en": "Nan's scarves are handmade.", "th": "ผ้าพันคอของแนนทำด้วยมือ" }, { "en": "It is a handmade bag.", "th": "เป็นกระเป๋าทำมือ" }],
     "collocations": ["a handmade bag"],
     "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-ring-noun",
+    "word": "ring",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/rɪŋ/", "uk": "/rɪŋ/" },
+    "th": "แหวน",
+    "topics": ["clothes", "shopping"],
+    "examples": [{ "en": "The ring is made of gold.", "th": "แหวนวงนี้ทำจากทองคำ" }, { "en": "Rose wears a silver ring.", "th": "โรสใส่แหวนเงิน" }],
+    "collocations": ["a gold ring"],
+    "forms": { "plural": "rings" }
   },
   {
     "id": "v-package",
@@ -5163,7 +5175,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/biːn/", "uk": "/biːn/" },
-    "th": "เมล็ดถั่ว, เมล็ด (กาแฟ)",
+    "th": "เมล็ดถั่ว, เมล็ดกาแฟ",
     "topics": ["food_drink"],
     "examples": [{ "en": "Coffee is made from beans.", "th": "กาแฟทำมาจากเมล็ดกาแฟ" }, { "en": "I like rice and beans.", "th": "ฉันชอบข้าวกับถั่ว" }],
     "collocations": ["coffee beans"],
