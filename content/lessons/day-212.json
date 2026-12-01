@@ -1,0 +1,391 @@
+{
+  "day": 212,
+  "phase": 3,
+  "week": 31,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "I am bored. The film is boring",
+    "th": "ฉันเบื่อ หนังน่าเบื่อ"
+  },
+  "objectives": [
+    {
+      "en": "Use -ed adjectives for how a person feels: I am bored, interested, excited",
+      "th": "ใช้คำคุณศัพท์ -ed บอกความรู้สึกของคน: I am bored, interested, excited"
+    },
+    {
+      "en": "Use -ing adjectives for the thing that causes the feeling: The film is boring, interesting, exciting",
+      "th": "ใช้คำคุณศัพท์ -ing บอกสิ่งที่ทำให้รู้สึก: The film is boring, interesting, exciting"
+    },
+    {
+      "en": "Say the extra syllable in interested and excited",
+      "th": "ออกเสียงพยางค์ที่เพิ่มใน interested และ excited ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-interested",
+    "v-excited",
+    "v-tiring",
+    "v-surprised",
+    "v-surprising",
+    "v-confused",
+    "v-confusing",
+    "v-relaxed",
+    "v-relaxing"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The ending of interested and excited",
+        "th": "เสียงท้ายของ interested และ excited"
+      },
+      "exercises": [
+        {
+          "id": "d212-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "id",
+          "ipa": "/ɪd/",
+          "tipTh": "-ed หลังเสียง t หรือ d เพิ่มหนึ่งพยางค์ /ɪd/: interested, excited, wanted, needed ส่วนคำอื่นไม่เพิ่มพยางค์ เช่น bored, surprised และ confused ลงท้ายด้วยเสียง d เบา ๆ เท่านั้น",
+          "examples": [
+            "interested",
+            "excited",
+            "wanted",
+            "needed"
+          ]
+        },
+        {
+          "id": "d212-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม interested และ excited ลงท้าย /ɪd/"
+          },
+          "text": "I am interested and excited.",
+          "ipa": "/aɪ æm ˈɪntrəstɪd ənd ɪkˈsaɪtɪd/",
+          "phonemes": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: bored or boring?",
+        "th": "ฟัง: bored หรือ boring"
+      },
+      "exercises": [
+        {
+          "id": "d212-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "-ed กับ -ing: รู้สึก กับ น่า...",
+          "bodyTh": "คำคุณศัพท์ -ed บอกความรู้สึกของคน: I am bored. (ฉันเบื่อ) คำคุณศัพท์ -ing บอกว่าสิ่งนั้นทำให้รู้สึกอย่างไร: The film is boring. (หนังน่าเบื่อ) ภาษาไทยใช้ น่า... กับ -ing: น่าเบื่อ = boring น่าสนใจ = interesting น่าตื่นเต้น = exciting\nผิดบ่อย: I am boring ✗ → I am bored ✓ และ The film is bored ✗ → The film is boring ✓",
+          "examples": [
+            {
+              "en": "I am bored.",
+              "th": "ฉันเบื่อ"
+            },
+            {
+              "en": "The film is boring.",
+              "th": "หนังน่าเบื่อ"
+            },
+            {
+              "en": "Leo is interested in planes.",
+              "th": "ลีโอสนใจเครื่องบิน"
+            },
+            {
+              "en": "The news was surprising, and everyone was surprised.",
+              "th": "ข่าวนั้นน่าประหลาดใจ และทุกคนก็ประหลาดใจ"
+            }
+          ],
+          "structures": [
+            "ed-ing-adjectives"
+          ],
+          "table": [
+            [
+              "ความรู้สึกของคน (-ed)",
+              "สิ่งที่ทำให้รู้สึก (-ing)"
+            ],
+            [
+              "bored เบื่อ",
+              "boring น่าเบื่อ"
+            ],
+            [
+              "interested สนใจ",
+              "interesting น่าสนใจ"
+            ],
+            [
+              "excited ตื่นเต้น",
+              "exciting น่าตื่นเต้น"
+            ],
+            [
+              "tired เหนื่อย",
+              "tiring น่าเหนื่อย"
+            ],
+            [
+              "confused สับสน",
+              "confusing น่าสับสน"
+            ]
+          ]
+        },
+        {
+          "id": "d212-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมลีโอตื่นเต้น"
+          },
+          "audioText": "Leo: I am bored, Rose. It is raining and I can't play football. Rose: Read this book. It is very interesting. Leo: I am not interested in books today. Rose: Then watch a film with Ray. Leo: His films are boring! Ray: This film is exciting. It has a rocket. Leo: A rocket? Now I am excited!",
+          "question": {
+            "en": "Why is Leo excited?",
+            "th": "ทำไมลีโอตื่นเต้น"
+          },
+          "choices": [
+            "The film has a rocket.",
+            "It is raining.",
+            "He has a new book."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d212-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-interested"
+            },
+            {
+              "vocabId": "v-excited"
+            },
+            {
+              "vocabId": "v-tiring"
+            },
+            {
+              "vocabId": "v-surprised"
+            },
+            {
+              "vocabId": "v-surprising"
+            }
+          ]
+        },
+        {
+          "id": "d212-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-confused"
+            },
+            {
+              "vocabId": "v-confusing"
+            },
+            {
+              "vocabId": "v-relaxed"
+            },
+            {
+              "vocabId": "v-relaxing"
+            }
+          ]
+        },
+        {
+          "id": "d212-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรน่าสับสน"
+          },
+          "audioText": "Nan: Yesterday was a long and tiring day. I taught five classes, and the new schedule was confusing. My students were confused, too. Then I had a surprising gift: the students gave me flowers! I was very surprised. In the evening I listened to relaxing music, and now I feel relaxed.",
+          "question": {
+            "en": "What was confusing?",
+            "th": "อะไรน่าสับสน"
+          },
+          "choices": [
+            "The new schedule",
+            "The flowers",
+            "The music"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d212-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I am bored because the film is boring."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: how do you feel?",
+        "th": "พูด: คุณรู้สึกอย่างไร"
+      },
+      "exercises": [
+        {
+          "id": "d212-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I am bored.",
+            "The film is boring.",
+            "Leo is interested in planes.",
+            "The book is interesting.",
+            "I am excited.",
+            "The match was exciting.",
+            "It was a tiring day.",
+            "The map is confusing, and I am confused.",
+            "The news was surprising. Everyone was surprised.",
+            "The music is relaxing. I feel relaxed."
+          ]
+        },
+        {
+          "id": "d212-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งที่คุณสนใจ พูดว่า I am interested in ..."
+          },
+          "prompt": "What are you interested in?",
+          "sampleAnswer": "I am interested in music.",
+          "keywords": [
+            "interested"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a day at the museum",
+        "th": "อ่าน: หนึ่งวันที่พิพิธภัณฑ์"
+      },
+      "exercises": [
+        {
+          "id": "d212-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Saturday the family visited the science museum. Leo was excited, because he is interested in rockets. The museum map was confusing, and Dan was confused: they walked around the museum twice! Then they found a surprising show: a small robot played the piano. Everyone was surprised. It was a long, tiring day. In the evening Rose listened to relaxing music and she felt relaxed, but Leo was not tired. \"The museum was so interesting!\" he said. \"I was not bored for one minute.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Why was Leo excited?",
+                "th": "ทำไมลีโอตื่นเต้น"
+              },
+              "choices": [
+                "He is interested in rockets.",
+                "He likes maps.",
+                "He was tired."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why was Dan confused?",
+                "th": "ทำไมแดนสับสน"
+              },
+              "choices": [
+                "The map was confusing.",
+                "The robot was boring.",
+                "The music was loud."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How did Rose feel in the evening?",
+                "th": "ตอนเย็นโรสรู้สึกอย่างไร"
+              },
+              "choices": [
+                "Relaxed",
+                "Bored",
+                "Confused"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: -ed or -ing?",
+        "th": "เขียน: -ed หรือ -ing"
+      },
+      "exercises": [
+        {
+          "id": "d212-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย bored หรือ boring (เบื่อ; น่าเบื่อ)"
+          },
+          "text": "I am ___ because the film is ___.",
+          "answer": [
+            "bored",
+            "boring"
+          ]
+        },
+        {
+          "id": "d212-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันเบื่อ",
+          "accept": [
+            "I am bored",
+            "I feel bored"
+          ]
+        },
+        {
+          "id": "d212-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หนังเรื่องนี้น่าเบื่อ",
+          "accept": [
+            "This film is boring",
+            "The film is boring",
+            "This is a boring film"
+          ]
+        },
+        {
+          "id": "d212-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอสนใจวิทยาศาสตร์",
+          "accept": [
+            "Leo is interested in science",
+            "Leo's interested in science"
+          ]
+        },
+        {
+          "id": "d212-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-surprised"
+        }
+      ]
+    }
+  ]
+}
