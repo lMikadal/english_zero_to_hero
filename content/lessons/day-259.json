@@ -1,0 +1,312 @@
+{
+  "day": 259,
+  "phase": 3,
+  "week": 37,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: a day when everything went wrong",
+    "th": "ภารกิจ: วันที่ทุกอย่างผิดพลาด"
+  },
+  "objectives": [
+    {
+      "en": "Tell a short story about a bad day with phrasal verbs",
+      "th": "เล่าเรื่องสั้น ๆ เกี่ยวกับวันที่แย่ด้วยกริยาวลี"
+    },
+    {
+      "en": "Use the past of phrasal verbs: woke up, got on, broke down, gave up",
+      "th": "ใช้อดีตของกริยาวลี: woke up, got on, broke down, gave up"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d259-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นที่ up และ keys"
+          },
+          "text": "I woke up late, and I could not find my keys.",
+          "ipa": "/aɪ woʊk ˈʌp leɪt ənd aɪ kʊd nɑːt faɪnd maɪ kiːz/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: bad days",
+        "th": "ฟัง: วันแย่ ๆ"
+      },
+      "exercises": [
+        {
+          "id": "d259-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแอนแล้วตอบว่าเกิดอะไรขึ้นหลังจากเธอขึ้นรถเมล์ผิดคัน"
+          },
+          "audioText": "Ann: Yesterday was a bad day. I woke up late, and I could not find my glasses. I looked for them everywhere. Then I got on the wrong bus, and I got off far from school!",
+          "question": {
+            "en": "What happened after Ann got on the wrong bus?",
+            "th": "เกิดอะไรขึ้นหลังจากแอนขึ้นรถเมล์ผิดคัน"
+          },
+          "choices": [
+            "She got off far from school.",
+            "She found her glasses.",
+            "She went back to bed."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d259-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเรย์แล้วตอบว่าวันต่อมาเขาทำอะไร"
+          },
+          "audioText": "Ray: When I was young, I had a very bad day. My old bike broke down in the rain, and someone stole my bag. I walked home, but I did not give up. The next day I fixed the bike.",
+          "question": {
+            "en": "What did Ray do the next day?",
+            "th": "วันต่อมาเรย์ทำอะไร"
+          },
+          "choices": [
+            "He fixed his bike.",
+            "He bought a car.",
+            "He gave up."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d259-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "My old bike broke down in the rain."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my bad day",
+        "th": "พูด: วันแย่ ๆ ของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d259-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I woke up late.",
+            "I looked for my glasses everywhere.",
+            "I got on the wrong bus.",
+            "I got off far from school.",
+            "My bike broke down.",
+            "Someone stole my bag.",
+            "I did not give up.",
+            "I picked up my things and went back home.",
+            "I wrote everything down in my diary.",
+            "We had to fill in a form."
+          ]
+        },
+        {
+          "id": "d259-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าเรื่องวันที่ทุกอย่างผิดพลาด ใช้กริยาวลีในอดีตอย่างน้อยสามคำ"
+          },
+          "prompt": "Tell me about a day when everything went wrong.",
+          "sampleAnswer": "Last month I woke up late, and my car broke down on the way to work. I took a taxi, but I was in a traffic jam for an hour.",
+          "keywords": [
+            "broke down"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's story for class",
+        "th": "อ่าน: เรื่องเล่าของลีโอสำหรับชั้นเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d259-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo wrote a story for his class. \"Last Monday everything went wrong. First, I could not find my toothbrush. I looked for it everywhere, and then I found it in a drawer. My mother said, 'Hurry up!' I put on my shoes, but they were wet, so I took them off and put on my boots. At school my teacher asked us to write down a new word. I did not know it, so I looked it up in my dictionary. After school it rained, and my friend lent me a torch because the street was dark. When I got home, I tidied up my room and went to bed early. Tomorrow will be better!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Where did Leo find his toothbrush?",
+                "th": "ลีโอเจอแปรงสีฟันที่ไหน"
+              },
+              "choices": [
+                "In a drawer",
+                "In his bag",
+                "Under the bed"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why did Leo take off his shoes?",
+                "th": "ทำไมลีโอถอดรองเท้า"
+              },
+              "choices": [
+                "They were wet.",
+                "They were new.",
+                "They were too big."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo do with the new word?",
+                "th": "ลีโอทำอะไรกับคำใหม่"
+              },
+              "choices": [
+                "He looked it up in his dictionary.",
+                "He threw it away.",
+                "He gave up."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my bad day",
+        "th": "เขียน: วันแย่ ๆ ของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d259-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "looked",
+            "for",
+            "my",
+            "keys",
+            "everywhere"
+          ],
+          "answer": "I looked for my keys everywhere",
+          "statementOnly": true
+        },
+        {
+          "id": "d259-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาอดีตของกริยาวลี (ตื่น; เสีย)"
+          },
+          "text": "Yesterday I ___ up late. Then my bike ___ down in the rain.",
+          "answer": [
+            "woke",
+            "broke"
+          ]
+        },
+        {
+          "id": "d259-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานฉันขึ้นรถเมล์ผิดคัน แล้วก็ลงไกลจากโรงเรียน",
+          "accept": [
+            "Yesterday, I got on the wrong bus, and then I got off far from the school",
+            "Yesterday, I got on the wrong bus, and then I got off far from school",
+            "Yesterday, I got on the wrong bus, and I got off far from the school",
+            "Yesterday, I got on the wrong bus, and I got off far from school",
+            "Yesterday, I got on the wrong bus and then I got off far from the school",
+            "Yesterday, I got on the wrong bus and then I got off far from school",
+            "Yesterday, I got on the wrong bus and I got off far from the school",
+            "Yesterday, I got on the wrong bus and I got off far from school",
+            "Yesterday I got on the wrong bus, and then I got off far from the school",
+            "Yesterday I got on the wrong bus, and then I got off far from school",
+            "Yesterday I got on the wrong bus, and I got off far from the school",
+            "Yesterday I got on the wrong bus, and I got off far from school",
+            "Yesterday I got on the wrong bus and then I got off far from the school",
+            "Yesterday I got on the wrong bus and then I got off far from school",
+            "Yesterday I got on the wrong bus and I got off far from the school",
+            "Yesterday I got on the wrong bus and I got off far from school",
+            "Yesterday, I got on the wrong bus, then I got off far from the school",
+            "Yesterday, I got on the wrong bus, then I got off far from school",
+            "Yesterday, I got on the wrong bus, so I got off far from the school",
+            "Yesterday, I got on the wrong bus, so I got off far from school",
+            "Yesterday, I got on the wrong bus then I got off far from the school",
+            "Yesterday, I got on the wrong bus then I got off far from school",
+            "Yesterday, I got on the wrong bus so I got off far from the school",
+            "Yesterday, I got on the wrong bus so I got off far from school",
+            "Yesterday I got on the wrong bus, then I got off far from the school",
+            "Yesterday I got on the wrong bus, then I got off far from school",
+            "Yesterday I got on the wrong bus, so I got off far from the school",
+            "Yesterday I got on the wrong bus, so I got off far from school",
+            "Yesterday I got on the wrong bus then I got off far from the school",
+            "Yesterday I got on the wrong bus then I got off far from school",
+            "Yesterday I got on the wrong bus so I got off far from the school",
+            "Yesterday I got on the wrong bus so I got off far from school",
+            "I got on the wrong bus yesterday, and then I got off far from the school",
+            "I got on the wrong bus yesterday, and then I got off far from school",
+            "I got on the wrong bus yesterday, and I got off far from the school",
+            "I got on the wrong bus yesterday, and I got off far from school",
+            "I got on the wrong bus yesterday and then I got off far from the school",
+            "I got on the wrong bus yesterday and then I got off far from school",
+            "I got on the wrong bus yesterday and I got off far from the school",
+            "I got on the wrong bus yesterday and I got off far from school"
+          ]
+        },
+        {
+          "id": "d259-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ปีที่แล้วงานของฉันหนักมาก แต่ฉันไม่ยอมแพ้",
+          "accept": [
+            "Last year, my work was very hard, but I did not give up",
+            "Last year my work was very hard, but I did not give up",
+            "My work was very hard last year, but I did not give up",
+            "Last year, my work was very hard, but I never gave up",
+            "Last year my work was very hard, but I never gave up",
+            "My work was very hard last year, but I never gave up"
+          ]
+        },
+        {
+          "id": "d259-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write a short story about a day when everything went wrong. Use at least five phrasal verbs in the past (woke up, looked for, got on, broke down, gave up ...). Write six sentences.",
+          "minWords": 30
+        },
+        {
+          "id": "d259-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-engine"
+        }
+      ]
+    }
+  ]
+}

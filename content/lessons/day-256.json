@@ -248,8 +248,8 @@
             },
             {
               "partner": {
-                "en": "The morning train leaves at eight from platform three.",
-                "th": "รถไฟเที่ยวเช้าออกแปดโมงจากชานชาลาที่สาม"
+                "en": "The train to Chiang Mai leaves at eight in the morning and at six in the evening, from platform three.",
+                "th": "รถไฟไปเชียงใหม่ออกแปดโมงเช้าและหกโมงเย็น จากชานชาลาที่สาม"
               },
               "sample": {
                 "en": "Thank you. How much is the fare?",
@@ -261,8 +261,8 @@
             },
             {
               "partner": {
-                "en": "It is nine hundred baht. You can wait in the waiting room.",
-                "th": "เก้าร้อยบาทค่ะ รอได้ที่ห้องพักผู้โดยสารนะคะ"
+                "en": "The fare is nine hundred baht. You can wait in the waiting room.",
+                "th": "ค่าโดยสารเก้าร้อยบาทค่ะ รอได้ที่ห้องพักผู้โดยสารนะคะ"
               },
               "sample": {
                 "en": "Thank you. Can I see the timetable, too?",
