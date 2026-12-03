@@ -85,3 +85,15 @@ describe("the turns are learner-visible text: the text rules read the partner's 
     expect(has([T1, T2, T3])).toBe(false);
   });
 });
+
+describe("roleplay-presumes (warning): a partner line from turn 2 on that opens by judging the learner's answer", () => {
+  const p = (en: string): Turn => ({ partner: { en }, sample: { en: "My friend is old.", th: "เพื่อนของฉันแก่" } });
+  const tags = (ps: { rule?: string; severity?: string }[]) => ps.map((x) => `${x.rule}:${x.severity ?? "error"}`);
+  it("warns for Great / Good / That is fun / Wonderful / I love it / Wow at the start of turn 2 or later", () => {
+    for (const en of ["Great! Is my friend old?", "Good. Is my friend old?", "That is fun. Is my friend old?", "Wonderful! Is my friend old?", "I love it! Is my friend old?", "Wow, is my friend old?", "That's great. Is my friend old?"]) expect(tags(run(173, [item(173, withTurn(1, p(en)))])), en).toEqual(["roleplay-presumes:warning"]);
+  });
+  it("is quiet for Nice, I see, Thank you, a question, and the first turn", () => {
+    for (const en of ["Nice! Is my friend old?", "I see. Is my friend old?", "Thank you. Is my friend old?", "Is my friend old?"]) expect(run(173, [item(173, withTurn(1, p(en)))]), en).toEqual([]);
+    expect(run(173, [item(173, withTurn(0, p("Great! We visit my friend.")))])).toEqual([]);
+  });
+});

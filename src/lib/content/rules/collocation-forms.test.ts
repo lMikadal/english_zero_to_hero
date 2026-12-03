@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkAsAsForm, checkBothEitherForm, checkMakeDoForm, checkPassiveForm, MAKE_DO } from "./collocation-forms";
+import { checkAsAsForm, checkBothEitherForm, checkMakeDoForm, checkPassiveForm, checkPassiveVagueAgent, MAKE_DO } from "./collocation-forms";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
@@ -58,5 +58,15 @@ describe("passive-form (error) and passive-missing-be (warning)", () => {
   });
   it("is quiet on correct passives, on be + adjective and on the active", () => {
     for (const t of ["Rice is grown in Thailand.", "The letters are written by Rose.", "The shop is open.", "They grow rice in Thailand.", "Rose wrote the letters.", "It has grown a lot.", "I have eaten.", "Is Leo making a cake?", "The door is made of wood.", "Cars are sold here.", "I am Rose.", "___ Leo ever flown?"]) expect(run(t), t).toEqual([]);
+  });
+});
+
+describe("passive-vague-agent (warning): by someone / by somebody / by people / by a man / by a woman after a passive", () => {
+  const run = (t: string) => tags(checkPassiveVagueAgent(ctxOf(t)));
+  it("warns for an agent that tells the reader nothing", () => {
+    for (const t of ["The dog was found by someone at the market.", "The tower was built by a man.", "Rice is grown by people in Thailand.", "The bag was made by a woman.", "My bike was found by somebody."]) expect(run(t), t).toEqual(["passive-vague-agent:warning"]);
+  });
+  it("is quiet for a real agent, by + place / means, and the active", () => {
+    for (const t of ["The bridge was built by a ruler.", "The cakes are made by Rose.", "The dog was found at the market.", "Someone found the dog.", "We went by bus.", "The bag was made by hand.", "A man built the tower.", "He sat by a man."]) expect(run(t), t).toEqual([]);
   });
 });

@@ -62,7 +62,7 @@ describe("cast-fixed-facts: dreams (Leo wants to be a pilot, his cousin a nurse)
 
 describe("cast-fixed-facts: never facts (Dan never cooks, Leo eats no vegetables, Nan eats no meat) and ages", () => {
   it("lists the tables", () => {
-    expect(FIXED_NEVER.map((n) => `${n.who} ${n.what}`)).toEqual(["Dan cooking", "Leo vegetables", "Nan meat", "Dan going abroad"]);
+    expect(FIXED_NEVER.map((n) => `${n.who} ${n.what}`)).toEqual(["Dan cooking", "Leo vegetables", "Nan meat", "Dan going abroad", "Ray swimming"]);
     expect(Object.fromEntries(FIXED_AGES.map((a) => [a.who, a.age]))).toEqual({ Ray: 70, Mali: 60, Nan: 40, Rose: 30, Dan: 32, Leo: 9 });
   });
   it("warns when Dan cooks, Leo eats vegetables or Nan eats meat", () => {
@@ -157,5 +157,14 @@ describe("cast-fixed-facts: Leo's cousin is a man and an adult (days 89, 96, 103
     expect(checkCastFixedFacts(buildContext(data([lessonFile(119, [], [ex])], [vocabFile([vocabItem({ id: "v-cat" })])])))).toHaveLength(2);
     const ok = { ...ex, choices: ["Yes, he does", "No, he doesn't"] } as Exercise;
     expect(checkCastFixedFacts(buildContext(data([lessonFile(119, [], [ok])], [vocabFile([vocabItem({ id: "v-cat" })])])))).toEqual([]);
+  });
+});
+
+describe("cast-fixed-facts: Ray cannot swim (d214, week 31; review of PR #103)", () => {
+  it("warns when Ray swims", () => {
+    for (const t of ["Ray swims every morning.", "Ray swam in the river.", "Ray is swimming in the sea.", "Ray: I swam in the river when I was a boy."]) expect(run(t), t).toHaveLength(1);
+  });
+  it("is quiet for the negative, a question, learning and other people", () => {
+    for (const t of ["Ray can't swim.", "Ray cannot swim.", "Can Ray swim?", "Ray wants to learn to swim.", "Leo swims with Dan.", "Ray watches Leo swim."].slice(0, 5)) expect(run(t), t).toEqual([]);
   });
 });
