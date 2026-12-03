@@ -1,0 +1,365 @@
+{
+  "day": 236,
+  "phase": 3,
+  "week": 34,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Then and now: how places change",
+    "th": "อดีตกับปัจจุบัน: สถานที่เปลี่ยนไปอย่างไร"
+  },
+  "objectives": [
+    {
+      "en": "Compare a place in the past and today with was / were + past participle and used to",
+      "th": "เปรียบเทียบสถานที่ในอดีตกับทุกวันนี้ด้วย was / were + กริยาช่อง 3 และ used to"
+    },
+    {
+      "en": "Say until when: The village had no electricity until Ray was ten",
+      "th": "บอกว่าจนถึงเมื่อไรด้วย until: The village had no electricity until Ray was ten"
+    },
+    {
+      "en": "Say the -ed of painted and visited as /ɪd/",
+      "th": "ออกเสียง -ed ของ painted และ visited เป็น /ɪd/"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-area",
+    "v-until",
+    "v-dirty",
+    "v-anything",
+    "v-electricity",
+    "v-normal",
+    "v-common"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The -ed of painted",
+        "th": "เสียง -ed ของ painted"
+      },
+      "exercises": [
+        {
+          "id": "d236-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "id",
+          "ipa": "/ɪd/",
+          "tipTh": "กริยาที่ลงท้ายด้วยเสียง /t/ หรือ /d/ เช่น paint, visit, need เมื่อเติม -ed ออกเสียงเป็นพยางค์ใหม่ /ɪd/: painted /ˈpeɪntɪd/ ได้ยินบ่อยในประโยคแบบ The houses were painted white คนไทยมักตัดเสียงท้ายทิ้ง ให้พูด /ɪd/ ให้ชัด",
+          "examples": [
+            "painted",
+            "visited",
+            "needed",
+            "wanted"
+          ]
+        },
+        {
+          "id": "d236-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง painted ให้มีพยางค์ /ɪd/"
+          },
+          "text": "The old houses were painted white.",
+          "ipa": "/ði oʊld ˈhaʊzɪz wər ˈpeɪntɪd waɪt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: in the past",
+        "th": "ฟัง: สมัยก่อน"
+      },
+      "exercises": [
+        {
+          "id": "d236-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเรย์แล้วตอบว่าหมู่บ้านของเขามีไฟฟ้าเมื่อไร"
+          },
+          "audioText": "Ray: When I was a boy, my village had no electricity. Electricity was brought to the village when I was ten. Until then, we used candles at night. It was normal for us.",
+          "question": {
+            "en": "When did Ray's village get electricity?",
+            "th": "หมู่บ้านของเรย์มีไฟฟ้าเมื่อไร"
+          },
+          "choices": [
+            "When Ray was ten",
+            "When Ray was twenty",
+            "Last year"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d236-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-area"
+            },
+            {
+              "vocabId": "v-until"
+            },
+            {
+              "vocabId": "v-dirty"
+            },
+            {
+              "vocabId": "v-anything"
+            },
+            {
+              "vocabId": "v-electricity"
+            },
+            {
+              "vocabId": "v-normal"
+            },
+            {
+              "vocabId": "v-common"
+            }
+          ]
+        },
+        {
+          "id": "d236-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังไกด์แล้วตอบว่าอาคารตลาดเก่าเป็นอะไรในทุกวันนี้"
+          },
+          "audioText": "Guide: This area was the old market. A century ago, it was dirty and noisy, and rice and fish were sold in the street. Today the area is clean and quiet, and the old market building is a cafe.",
+          "question": {
+            "en": "What is the old market building today?",
+            "th": "ทุกวันนี้อาคารตลาดเก่าเป็นอะไร"
+          },
+          "choices": [
+            "A cafe",
+            "A school",
+            "A bank"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d236-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรที่พบบ่อยในหมู่บ้านของเรย์"
+          },
+          "audioText": "Leo: Ray, did you have anything to play with when you were a boy? Ray: Not much. Bikes were common, but we had no TV. We swam in the river until it was dark.",
+          "question": {
+            "en": "What was common in Ray's village?",
+            "th": "อะไรที่พบบ่อยในหมู่บ้านของเรย์"
+          },
+          "choices": [
+            "Bikes",
+            "TVs",
+            "Phones"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d236-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Electricity was brought to the village when Ray was ten."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: then and now",
+        "th": "พูด: อดีตกับปัจจุบัน"
+      },
+      "exercises": [
+        {
+          "id": "d236-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "My village had no electricity.",
+            "Electricity was brought to the village.",
+            "Until then, we used candles.",
+            "It was normal for us.",
+            "Bikes were common.",
+            "The river used to be dirty.",
+            "This area was the old market.",
+            "Do you need anything?",
+            "The area is quiet now."
+          ]
+        },
+        {
+          "id": "d236-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าว่าเมืองของคุณในอดีตต่างจากตอนนี้อย่างไร ใช้ was / were"
+          },
+          "prompt": "Tell me about your town in the past.",
+          "sampleAnswer": "In the past, the river in my town was dirty. Now it is clean, and a new park was built near it.",
+          "keywords": [
+            "was"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ray's village",
+        "th": "อ่าน: หมู่บ้านของเรย์"
+      },
+      "exercises": [
+        {
+          "id": "d236-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Ray was born in a small village. When he was a boy, the village had no electricity. Electricity was brought to the village when he was ten, and until then, candles were used at night. That was normal for everyone. The roads were dirty, and bikes were more common than cars. The children did not have anything special to play with, so they swam in the river until it was dark. Last year Ray visited the village with Leo. A new school was built in the area, and the roads were fixed. \"Everything is new now,\" Ray said.",
+          "questions": [
+            {
+              "question": {
+                "en": "What was used at night before the village had electricity?",
+                "th": "ก่อนหมู่บ้านมีไฟฟ้า ตอนกลางคืนใช้อะไร"
+              },
+              "choices": [
+                "Candles",
+                "Lamps",
+                "Phones"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What was more common than cars?",
+                "th": "อะไรพบบ่อยกว่ารถยนต์"
+              },
+              "choices": [
+                "Bikes",
+                "Buses",
+                "Trains"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What was built in the area?",
+                "th": "อะไรถูกสร้างขึ้นในบริเวณนั้น"
+              },
+              "choices": [
+                "A new school",
+                "A new bridge",
+                "A hospital"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: then and now",
+        "th": "เขียน: อดีตกับปัจจุบัน"
+      },
+      "exercises": [
+        {
+          "id": "d236-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม was หรือ were"
+          },
+          "text": "Electricity ___ brought to the village. Before that, candles ___ used at night.",
+          "answer": [
+            "was",
+            "were"
+          ]
+        },
+        {
+          "id": "d236-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Electricity",
+            "was",
+            "brought",
+            "to",
+            "the",
+            "village"
+          ],
+          "answer": "Electricity was brought to the village",
+          "statementOnly": true
+        },
+        {
+          "id": "d236-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อก่อนแม่น้ำสายนี้สกปรก",
+          "accept": [
+            "This river used to be dirty",
+            "The river used to be dirty",
+            "This river was dirty in the past",
+            "The river was dirty in the past",
+            "In the past this river was dirty",
+            "In the past the river was dirty",
+            "This river was dirty before",
+            "The river was dirty before"
+          ]
+        },
+        {
+          "id": "d236-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หมู่บ้านไม่มีไฟฟ้าจนกระทั่งปีที่แล้ว",
+          "accept": [
+            "The village had no electricity until last year",
+            "The village did not have electricity until last year",
+            "Until last year the village had no electricity",
+            "Until last year the village did not have electricity",
+            "There was no electricity in the village until last year",
+            "Until last year there was no electricity in the village"
+          ]
+        },
+        {
+          "id": "d236-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-common",
+          "prompt": "เขียนหนึ่งประโยคบอกว่าอะไรเป็นสิ่งที่พบบ่อยในเมืองหรือประเทศของคุณ ใช้ common",
+          "samples": [
+            {
+              "en": "Street food is very common in Bangkok.",
+              "th": "อาหารริมทางพบได้ทั่วไปในกรุงเทพฯ"
+            },
+            {
+              "en": "Bikes are common in my village.",
+              "th": "จักรยานพบได้บ่อยในหมู่บ้านของฉัน"
+            }
+          ]
+        },
+        {
+          "id": "d236-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-electricity"
+        }
+      ]
+    }
+  ]
+}
