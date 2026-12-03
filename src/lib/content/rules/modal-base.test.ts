@@ -106,3 +106,13 @@ describe("modal-base: might / may / must take the base form, never be-forms (wee
     for (const t of ["It might rain.", "He may be at home.", "My birthday is in May.", "May is hot.", "In May we go to the beach.", "May I come in?", "It might not be the cat.", "He must be tired.", "The can is empty."]) expect(run38(t), t).toEqual([]);
   });
 });
+
+describe("modal-base: a list of modals is not two modals in a row (seen twice in week 38: scenario, hint and free_write prompts)", () => {
+  const run38 = (text: string) => checkModalBase(buildContext(data([lessonFile(260, [], [say(text)])], [vocabFile(verbs)])));
+  it("is quiet for modals separated by a comma, a slash or Thai text", () => {
+    for (const t of ["Guess with must, might and can't.", "Make guesses with must, might / may and can't.", "What did you guess with must, might / may and can't?", "ใช้ might แล้วใช้ can't บอก", "Use will / would here."]) expect(run38(t), t).toEqual([]);
+  });
+  it("still flags two modals in a row", () => {
+    for (const t of ["You will can go.", "He must should go.", "It might can be the cat."]) expect(run38(t), t).toHaveLength(1);
+  });
+});
