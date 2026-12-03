@@ -1,0 +1,400 @@
+{
+  "day": 265,
+  "phase": 3,
+  "week": 38,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: guesses, clues and if",
+    "th": "ทบทวน: การเดา เบาะแส และ if"
+  },
+  "objectives": [
+    {
+      "en": "Guess with must, might / may and can't, and choose by how certain you are",
+      "th": "เดาด้วย must, might / may และ can't เลือกตามระดับความแน่ใจ"
+    },
+    {
+      "en": "Choose zero, first or second conditional by meaning",
+      "th": "เลือก if แบบความจริงทั่วไป อนาคตที่เกิดได้ หรือเรื่องสมมติ ตามความหมาย"
+    },
+    {
+      "en": "Sound unsure with a fall-rise and sure with a fall",
+      "th": "พูดเสียงตกแล้วขึ้นเมื่อไม่แน่ใจ และเสียงตกเมื่อแน่ใจ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d265-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ไม่แน่ใจ (might) เสียงตกแล้วขึ้น แน่ใจ (can't) เสียงตก"
+          },
+          "text": "It might be a star. No, it can't be a star.",
+          "ipa": "/ɪt maɪt bi ə stɑːr noʊ ɪt kænt bi ə stɑːr/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d265-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: แน่ใจแค่ไหน และคำที่มักใช้ผิด",
+          "bodyTh": "แน่ใจมาก → must be, ไม่แน่ใจ → might be / may be, แน่ใจว่าไม่ใช่ → can't be maybe (บางที) เป็นคำเดียว ขึ้นต้นประโยค: Maybe he is tired. ส่วน may be เป็นกริยา: He may be tired.\nผิดบ่อย: Ray mustn't be at home ✗ → Ray can't be at home ✓ และ He maybe tired ✗ → He may be tired ✓ และ It might is the cat ✗ → It might be the cat ✓",
+          "examples": [
+            {
+              "en": "The kitchen smells of chocolate. Someone must be in there.",
+              "th": "ห้องครัวมีกลิ่นช็อกโกแลต ต้องมีคนอยู่ในนั้นแน่ ๆ"
+            },
+            {
+              "en": "Maybe he is asleep. He may be asleep.",
+              "th": "บางทีเขาอาจจะหลับอยู่"
+            },
+            {
+              "en": "It can't be a star. Stars do not move like that.",
+              "th": "ไม่น่าจะใช่ดาว ดาวไม่เคลื่อนที่แบบนั้น"
+            }
+          ],
+          "structures": [
+            "modals-deduction"
+          ],
+          "table": [
+            [
+              "แน่ใจแค่ไหน",
+              "รูป"
+            ],
+            [
+              "แน่ใจมาก (คงจะ, น่าจะ)",
+              "must be"
+            ],
+            [
+              "ไม่แน่ใจ (อาจจะ)",
+              "might be / may be"
+            ],
+            [
+              "แน่ใจว่าไม่ใช่ (ไม่น่าจะ)",
+              "can't be"
+            ]
+          ]
+        },
+        {
+          "id": "d265-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอจะได้กระต่ายถ้าทำอะไร"
+          },
+          "audioText": "Rose: Leo, we talked about the pet rabbit. If you feed it every day, we will get one on Saturday. Leo: Thank you! I will check the garden fence too. If a rabbit finds a hole, it gets out. Ann: Good luck, Leo! And if you see a spider in its house, call me.",
+          "question": {
+            "en": "What does Leo have to do?",
+            "th": "ลีโอต้องทำอะไร"
+          },
+          "choices": [
+            "Feed the rabbit every day",
+            "Find a spider",
+            "Make a hole in the fence"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d265-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแอนคิดว่าดินสอของเธออยู่ที่ไหน"
+          },
+          "audioText": "Ann: My pencil disappeared again! Leo: I can be the detective. There is a small mark on your desk... and your bag is open. Ann: It might be in my bag. Leo: Use your brain, Ann. It can't be in your bag. It is behind your ear!",
+          "question": {
+            "en": "Where was Ann's pencil?",
+            "th": "ดินสอของแอนอยู่ที่ไหน"
+          },
+          "choices": [
+            "Behind her ear",
+            "In her bag",
+            "On the floor"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d265-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าวแล้วตอบว่าเจ้าหน้าที่ขอให้คนทำอะไร"
+          },
+          "audioText": "Radio: The young whale is still near the public beach. People can see its tail every morning. A police officer says: \"Please stay on the beach. The whale might be frightened.\" And the hotel by the river will not have fireworks again, because the flashes in the sky worried a lot of people.",
+          "question": {
+            "en": "What does the officer ask people to do?",
+            "th": "เจ้าหน้าที่ขอให้คนทำอะไร"
+          },
+          "choices": [
+            "Stay on the beach",
+            "Swim near the whale",
+            "Watch the fireworks"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d265-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "This handbag must belong to our neighbour.",
+          "accept": [
+            "This handbag must be our neighbour's"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d265-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Guess who is at the door!",
+            "Perhaps it is the neighbour.",
+            "He might be asleep.",
+            "I am certain it is Leo's bag.",
+            "That is impossible!",
+            "Look at every detail.",
+            "The steps were slow and heavy.",
+            "The label is inside the bag.",
+            "The handbag has a flower pattern.",
+            "There is a stamp on the envelope.",
+            "Rose left a note on the fridge.",
+            "Puzzles are good for your brain."
+          ]
+        },
+        {
+          "id": "d265-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ดูรอบตัวคุณตอนนี้ แล้วเดาสองอย่างเกี่ยวกับคนหรือสิ่งของที่เห็น ใช้ must be และ might be"
+          },
+          "prompt": "Look around you. Make two guesses about people or things you can see.",
+          "sampleAnswer": "The man at the next table must be tired. He is closing his eyes. The phone on the desk might belong to him.",
+          "keywords": [
+            "must"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d265-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "It was a week of puzzles for Leo's family. On Wednesday a piece of chocolate cake disappeared, and Leo was the detective: the kitchen smelled of chocolate, the steps in the night were slow and heavy, and Dan's shirt had a chocolate mark. It must be Dan, and it was! On Friday night people saw red and green flashes in the sky. They were not stars: they were fireworks for a wedding. On Tuesday Rose found a brown handbag on the bus. A song book and a note were inside, so it must belong to the neighbour, and it did. And the best news? If Leo feeds it every day, he will get a pet rabbit.",
+          "questions": [
+            {
+              "question": {
+                "en": "What was the answer to the cake mystery?",
+                "th": "ปริศนาเค้กหายมีคำตอบว่าอะไร"
+              },
+              "choices": [
+                "Dan ate it.",
+                "The cat ate it.",
+                "Rose ate it."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What were the flashes in the sky?",
+                "th": "แสงวาบบนท้องฟ้าคืออะไร"
+              },
+              "choices": [
+                "Fireworks",
+                "Stars",
+                "A plane"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When will Leo get a pet rabbit?",
+                "th": "ลีโอจะได้กระต่ายเมื่อไหร่"
+              },
+              "choices": [
+                "If he feeds it every day",
+                "If he finds a whale",
+                "If he wins a quiz"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d265-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "If",
+            "I",
+            "had",
+            "a",
+            "horse",
+            "I",
+            "would",
+            "ride",
+            "it",
+            "to",
+            "school"
+          ],
+          "answer": "If I had a horse I would ride it to school",
+          "statementOnly": true,
+          "accept": [
+            "I would ride it to school if I had a horse"
+          ]
+        },
+        {
+          "id": "d265-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม must, can't หรือ will (ข้อแรกแน่ใจว่าไม่ใช่; ข้อสองเป็นอนาคตที่เกิดได้จริง)"
+          },
+          "text": "That ___ be Nan's bag. Nan's bag is black. If it rains tomorrow, we ___ stay at home.",
+          "answer": [
+            "can't",
+            "will"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d265-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เขาอาจจะหลับอยู่ก็ได้",
+          "accept": [
+            "He might be asleep",
+            "He may be asleep",
+            "Maybe he is asleep",
+            "Maybe he's asleep",
+            "Perhaps he is asleep",
+            "Perhaps he's asleep"
+          ]
+        },
+        {
+          "id": "d265-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ไม่น่าจะใช่แดน เขาอยู่ที่โรงพยาบาล",
+          "accept": [
+            "It can't be Dan. He is at the hospital",
+            "It can't be Dan, He is at the hospital",
+            "It can't be Dan. He's at the hospital",
+            "It can't be Dan, He's at the hospital",
+            "It can't be Dan, because he is at the hospital",
+            "It can't be Dan, because he's at the hospital",
+            "It probably isn't Dan. He is at the hospital",
+            "It probably isn't Dan. He's at the hospital",
+            "It probably isn't Dan, He is at the hospital",
+            "It probably isn't Dan, He's at the hospital",
+            "It is probably not Dan. He is at the hospital",
+            "It is probably not Dan. He's at the hospital",
+            "It is probably not Dan, He is at the hospital",
+            "It is probably not Dan, He's at the hospital",
+            "It's probably not Dan. He is at the hospital",
+            "It's probably not Dan. He's at the hospital",
+            "It's probably not Dan, He is at the hospital",
+            "It's probably not Dan, He's at the hospital"
+          ]
+        },
+        {
+          "id": "d265-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าคุณไม่ให้อาหารสัตว์เลี้ยง มันก็จะหิว",
+          "accept": [
+            "If you do not feed a pet, it gets hungry",
+            "If you don't feed a pet, it gets hungry",
+            "If you do not feed your pet, it gets hungry",
+            "If you don't feed your pet, it gets hungry",
+            "A pet gets hungry if you do not feed it",
+            "A pet gets hungry if you don't feed it",
+            "Your pet gets hungry if you do not feed it",
+            "Your pet gets hungry if you don't feed it",
+            "When you do not feed a pet, it gets hungry",
+            "When you don't feed a pet, it gets hungry",
+            "A pet gets hungry when you do not feed it",
+            "A pet gets hungry when you don't feed it",
+            "If you do not feed a pet, it will get hungry",
+            "If you don't feed a pet, it will get hungry",
+            "A pet will get hungry if you do not feed it",
+            "A pet will get hungry if you don't feed it",
+            "If you do not feed your pet, it will get hungry",
+            "If you don't feed your pet, it will get hungry",
+            "Your pet will get hungry if you do not feed it",
+            "Your pet will get hungry if you don't feed it"
+          ]
+        },
+        {
+          "id": "d265-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5 ประโยค เล่าปริศนาเล็ก ๆ (ของหาย เสียงแปลก ๆ หรือแสงบนท้องฟ้า) แล้วเดาคำตอบด้วย must, might / may และ can't แต่งเรื่องได้"
+          },
+          "prompt": "Write about a small mystery: a lost thing, a strange noise or a light in the sky. Make guesses with must, might / may and can't. Write five sentences.",
+          "minWords": 25
+        },
+        {
+          "id": "d265-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-certain"
+        }
+      ]
+    }
+  ]
+}
