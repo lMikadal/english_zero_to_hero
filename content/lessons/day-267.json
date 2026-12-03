@@ -1,0 +1,373 @@
+{
+  "day": 267,
+  "phase": 3,
+  "week": 39,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Phase 3 review: then, now and next",
+    "th": "ทบทวนเฟส 3: อดีต ปัจจุบัน และอนาคต"
+  },
+  "objectives": [
+    {
+      "en": "Choose the tense by meaning: past simple, present perfect, past continuous, used to and the future forms",
+      "th": "เลือกกาลตามความหมาย: past simple, present perfect, past continuous, used to และรูปอนาคต"
+    },
+    {
+      "en": "Tell a life story: where you grew up, what you used to do and what you have done",
+      "th": "เล่าเรื่องชีวิต: เติบโตที่ไหน เมื่อก่อนเคยทำอะไร และทำอะไรมาแล้วบ้าง"
+    },
+    {
+      "en": "Say have and was weakly: /həv/, /wəz/",
+      "th": "พูด have และ was เบา ๆ: /həv/, /wəz/"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-grow-up",
+    "v-pupil"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d267-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม have พูดเบา /həv/ ส่วน lived และ child เน้น"
+          },
+          "text": "I have lived in Bangkok since I was a child.",
+          "ipa": "/aɪ həv lɪvd ɪn ˈbæŋkɑːk sɪns aɪ wəz ə tʃaɪld/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: life stories",
+        "th": "ฟัง: เรื่องเล่าชีวิต"
+      },
+      "exercises": [
+        {
+          "id": "d267-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: เลือกกาลตามความหมาย",
+          "bodyTh": "จบแล้ว มีเวลาในอดีต → อดีต: I visited Mali last year. ประสบการณ์ หรือยังไม่จบ → have / has + ช่อง 3: I have been to Chiang Mai. กำลังทำอยู่ตอนนั้น → was / were + -ing: I was cooking when he called. เมื่อก่อนทำ ตอนนี้ไม่ทำ → used to: I used to swim. อนาคต: แผน → going to, นัดไว้แล้ว → am / is / are + -ing, สัญญา → will\nผิดบ่อย: I have visited Mali last year ✗ → I visited Mali last year ✓",
+          "examples": [
+            {
+              "en": "Ray grew up in a small village.",
+              "th": "เรย์เติบโตในหมู่บ้านเล็ก ๆ"
+            },
+            {
+              "en": "Rose has taught English for six years.",
+              "th": "โรสสอนภาษาอังกฤษมาหกปีแล้ว"
+            },
+            {
+              "en": "Leo was playing chess when Ann called.",
+              "th": "ลีโอกำลังเล่นหมากรุกตอนที่แอนโทรมา"
+            },
+            {
+              "en": "I am meeting Ann on Friday.",
+              "th": "ฉันนัดเจอแอนวันศุกร์"
+            }
+          ],
+          "structures": [
+            "present-perfect",
+            "past-continuous",
+            "used-to"
+          ],
+          "table": [
+            [
+              "ความหมาย",
+              "รูป"
+            ],
+            [
+              "จบแล้ว มีเวลาในอดีต",
+              "visited, went"
+            ],
+            [
+              "ประสบการณ์ ยังไม่จบ",
+              "have / has + ช่อง 3"
+            ],
+            [
+              "กำลังทำอยู่ตอนนั้น",
+              "was cooking, were playing"
+            ],
+            [
+              "เมื่อก่อน (ตอนนี้ไม่แล้ว)",
+              "used to + กริยาช่อง 1"
+            ]
+          ]
+        },
+        {
+          "id": "d267-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเรย์คุยกับนักเรียนของโรส แล้วตอบว่าตอนเด็กเรย์ไปโรงเรียนอย่างไร"
+          },
+          "audioText": "Ray: Hello, everyone. I grew up in a small village. Our village did not have a school, so I used to walk to school in the next village. One day I was walking home when it started to rain. We stayed at a friend's house because of the rain, and his mother gave us a little rice. I was very wet, but I was happy.",
+          "question": {
+            "en": "How did Ray go to school when he was a child?",
+            "th": "ตอนเด็กเรย์ไปโรงเรียนอย่างไร"
+          },
+          "choices": [
+            "He walked to the next village.",
+            "He took the bus.",
+            "His father drove him."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d267-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-grow-up"
+            },
+            {
+              "vocabId": "v-pupil"
+            }
+          ]
+        },
+        {
+          "id": "d267-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอจะทำอะไรวันศุกร์"
+          },
+          "audioText": "Leo: On Friday I am meeting Ann at four. We are going to play chess at her house. And next month our class is going to visit the museum. When I grow up, I want to be a pilot.",
+          "question": {
+            "en": "What is Leo doing on Friday?",
+            "th": "วันศุกร์ลีโอจะทำอะไร"
+          },
+          "choices": [
+            "He is meeting Ann.",
+            "He is visiting the museum.",
+            "He is flying a plane."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d267-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนเป็นครูมานานเท่าไร"
+          },
+          "audioText": "Rose: How long have you been a teacher, Nan? Nan: I have been a teacher for twelve years. I have had a lot of pupils! Rose: Have you ever taught in Chiang Mai? Nan: No, I haven't. I have always taught in Bangkok.",
+          "question": {
+            "en": "How long has Nan been a teacher?",
+            "th": "แนนเป็นครูมานานเท่าไร"
+          },
+          "choices": [
+            "Twelve years",
+            "Six years",
+            "Two years"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d267-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I used to walk to school when I was a child.",
+          "accept": [
+            "When I was a child, I used to walk to school",
+            "When I was a child I used to walk to school"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my life story",
+        "th": "พูด: เรื่องชีวิตของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d267-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I grew up in a small village.",
+            "I used to walk to school.",
+            "I was walking home when it started to rain.",
+            "Have you ever been to Chiang Mai?",
+            "I have just finished my homework.",
+            "Dan has gone to the hospital.",
+            "Rose has thirty pupils.",
+            "I am meeting Ann on Friday.",
+            "I will call you after I finish my homework.",
+            "When I was young, I could run fast."
+          ]
+        },
+        {
+          "id": "d267-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าเรื่องชีวิตสั้น ๆ: คุณเติบโตที่ไหน เมื่อก่อนเคยทำอะไร และทำอะไรมาแล้วบ้าง ใช้ grew up, used to และ have + กริยาช่อง 3"
+          },
+          "prompt": "Tell me about your life. Where did you grow up? What did you use to do? What have you done since then?",
+          "sampleAnswer": "I grew up in a small town. I used to play football every evening. I have worked in Bangkok for five years.",
+          "keywords": [
+            "grew up",
+            "used to"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ray visits Rose's class",
+        "th": "อ่าน: เรย์ไปเยี่ยมชั้นเรียนของโรส"
+      },
+      "exercises": [
+        {
+          "id": "d267-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last Monday Ray visited Rose's class. Her pupils are ten years old, and they wanted to know about life in the past. \"I grew up in a small village,\" Ray said. \"We did not have a school, so I used to walk to the next village every morning. Our home had no electricity, so I used to read by a small light. In winter it was too cold in the morning, but I enjoyed walking with my friends. We walked slowly and talked. My village was not as big as Bangkok, but it was beautiful.\" One pupil asked, \"Have you ever been on a plane?\" \"No, I haven't,\" Ray said. \"But I have been on a boat many times. I was fishing with my father when I saw a very big fish. It was beautiful!\" At the end, Ray said, \"Next week I am visiting my village again. I will take photos for you.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did Ray walk to the next village?",
+                "th": "ทำไมเรย์เดินไปหมู่บ้านถัดไป"
+              },
+              "choices": [
+                "His village did not have a school.",
+                "He liked long walks.",
+                "The bus was late."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What was Ray doing when he saw a very big fish?",
+                "th": "เรย์กำลังทำอะไรตอนที่เห็นปลาตัวใหญ่มาก"
+              },
+              "choices": [
+                "He was fishing with his father.",
+                "He was swimming in the river.",
+                "He was walking to school."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will Ray do for the pupils?",
+                "th": "เรย์จะทำอะไรให้นักเรียน"
+              },
+              "choices": [
+                "Take photos of his village",
+                "Teach them to fly",
+                "Buy them books"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: tenses",
+        "th": "เขียน: กาล"
+      },
+      "exercises": [
+        {
+          "id": "d267-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยา (สอน: present perfect; เริ่ม: อดีต)"
+          },
+          "text": "Rose has ___ English for six years. Last year she ___ a new class.",
+          "answer": [
+            "taught",
+            "started"
+          ]
+        },
+        {
+          "id": "d267-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันเคยไปเชียงใหม่สองครั้ง",
+          "accept": [
+            "I have been to Chiang Mai twice",
+            "I've been to Chiang Mai twice",
+            "I have been to Chiang Mai two times",
+            "I have visited Chiang Mai twice",
+            "I have visited Chiang Mai two times"
+          ]
+        },
+        {
+          "id": "d267-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานตอนที่โทรศัพท์ดัง ฉันกำลังทำอาหารอยู่",
+          "accept": [
+            "I was cooking when the phone rang yesterday",
+            "When the phone rang yesterday, I was cooking",
+            "Yesterday, when the phone rang, I was cooking",
+            "Yesterday when the phone rang, I was cooking",
+            "Yesterday I was cooking when the phone rang",
+            "Yesterday, I was cooking when the phone rang"
+          ]
+        },
+        {
+          "id": "d267-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อก่อนเรย์เดินไปโรงเรียนที่หมู่บ้านถัดไป",
+          "accept": [
+            "Ray used to walk to school in the next village",
+            "Ray used to walk to the school in the next village",
+            "In the past, Ray used to walk to school in the next village",
+            "Ray used to walk to school in the next village in the past"
+          ]
+        },
+        {
+          "id": "d267-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5 ประโยคเล่าเรื่องชีวิตของคุณหรือของคนในครอบครัว ใช้ grew up, used to, have + กริยาช่อง 3, was / were + -ing และอนาคตหนึ่งประโยค"
+          },
+          "prompt": "Write about your life or the life of someone in your family. Where did they grow up? What did they use to do? What have they done? What are they going to do? Write five sentences.",
+          "minWords": 25
+        },
+        {
+          "id": "d267-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-pupil"
+        }
+      ]
+    }
+  ]
+}
