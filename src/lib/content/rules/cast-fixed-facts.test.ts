@@ -160,7 +160,7 @@ describe("cast-fixed-facts: Leo's cousin is a man and an adult (days 89, 96, 103
   });
 });
 
-describe("cast-fixed-facts: Ray cannot swim (d214, week 31; review of PR #103)", () => {
+describe("cast-fixed-facts: Ray cannot swim (d214, week 31; review of PR 103)", () => {
   it("warns when Ray swims", () => {
     for (const t of ["Ray swims every morning.", "Ray swam in the river.", "Ray is swimming in the sea.", "Ray: I swam in the river when I was a boy."]) expect(run(t), t).toHaveLength(1);
   });

@@ -17,7 +17,7 @@ export const ROLEPLAY_TURNS_FROM_DAY = 151;
 const bare = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 export const ROLEPLAY_PRESUMES_RULE = "roleplay-presumes";
-/** Openers that judge the previous answer (review of PR #103: "That is fun", "Great!", "I love it!" after any reply). "Nice" is mild enough to fit any answer and stays free. */
+/** Openers that judge the previous answer (review of PR 103: "That is fun", "Great!", "I love it!" after any reply). "Nice" is mild enough to fit any answer and stays free. */
 const PRESUMING_OPENER = /^\s*(?:great|good|wonderful|wow|excellent|fantastic|perfect|amazing|cool|that\s+is\s+(?:fun|great|good|wonderful|amazing)|that's\s+(?:fun|great|good|wonderful|amazing)|i\s+love\s+it)\b/i;
 
 export function checkRoleplay(ctx: RuleContext): Problem[] {
