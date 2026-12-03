@@ -891,7 +891,7 @@ describe("phase 3 week 34-35: past passive 232, passive questions with was / wer
     for (const t of ["The cake that Rose made is delicious.", "The man who we met is a doctor.", "This is the book which Leo read.", "The film that I watched was good.", "The book that my friend wrote is good."]) { expect(has(239, t, 240), t).toBe(true); expect(has(240, t, 240), t).toBe(false); }
   });
   it("question words, that as a determiner or pronoun, so that, so ... that and noun complements are never relative clauses", () => {
-    for (const t of ["Who is that man?", "Who lives here?", "That book is mine.", "I like that.", "Which bag is yours?", "Leo was so tired that he slept.", "I study so that I can pass the exam.", "Look at that cat.", "Leo, who is that?", "Is that your bag?", "Thanks, that is kind.", "I hope that he likes the cake.", "Leo hopes that Ann likes the cake.", "I heard the news that the shop is closed.", "I gave the boy that book.", "My friend, who lives in Chiang Mai, is a nurse."]) {
+    for (const t of ["Who is that man?", "Who lives here?", "That book is mine.", "I like that.", "Which bag is yours?", "Leo was so tired that he slept.", "I study so that I can pass the exam.", "Look at that cat.", "Leo, who is that?", "Is that your bag?", "Thanks, that is kind.", "I hope that he likes the cake.", "Leo hopes that Ann likes the cake.", "I heard the news that the shop is closed.", "I gave the boy that book.", "My friend, who lives in Chiang Mai, is a nurse.", "Ask who / what as the subject: Who lives in Bangkok?", "Leo's friend: Which bag is ours? Dan: The bag near the door is ours."]) {
       expect(has(200, t, 239), t).toBe(false);
       expect(has(200, t, 240), t).toBe(false);
     }

@@ -24,7 +24,7 @@ describe("relative-form (error): the classic relative-clause mistakes of Thai le
     for (const t of ["The man which lives here is a doctor.", "I have a friend which likes chess.", "The teacher which we met is kind.", "People which are kind smile a lot.", "The bus who goes to the market is red.", "I like the book who Leo wrote.", "The cake who Rose made is good."]) expect(run(t), t).toEqual(["relative-form:error"]);
   });
   it("flags a doubled subject or object inside the clause", () => {
-    for (const t of ["The man who he lives here is a doctor.", "The bus that it goes to the market is red.", "The shop which it sells bread is closed.", "The book that I read it is good.", "The cake which Rose made it is delicious.", "The man who I met him is a doctor.", "The woman that we like her is a teacher."]) expect(run(t), t).toEqual(["relative-form:error"]);
+    for (const t of ["The man who he lives here is a doctor.", "The bus that it goes to the market is red.", "The shop which it is near the park is closed.", "The book that I read it is good.", "The cake which Rose made it is delicious.", "The man who I met him is a doctor.", "The woman that we like her is a teacher."]) expect(run(t), t).toEqual(["relative-form:error"]);
   });
   it("flags what as a relative pronoun", () => {
     for (const t of ["The thing what I like is chess.", "This is the book what Leo read.", "The dish what Rose made was good."]) expect(run(t), t).toEqual(["relative-form:error"]);
@@ -32,7 +32,7 @@ describe("relative-form (error): the classic relative-clause mistakes of Thai le
   it("is quiet on correct relatives, question words, that as a determiner and so ... that", () => {
     for (const t of ["The man who lives here is a doctor.", "The man that lives here is a doctor.", "The bus which goes to the market is red.", "The bus that goes to the market is red.", "The book that I read is good.", "The book I read is good.", "The man who I met is a doctor.", "The cake which Rose made is delicious.",
       "Who is that man?", "Which bag is yours?", "What did Leo read?", "That book is mine.", "Leo was so tired that he slept.", "I study so that I can pass.", "Tell the teacher what you saw.", "I gave the man that book.", "The cat who lives next door is old.", "The team who won is happy.",
-      "I heard the news that it is closed.", "The day that I met Ann was sunny.", "The person that I gave it to is Leo.", "The book that I gave him is old.", "The man who lives here likes it."]) expect(run(t), t).toEqual([]);
+      "I heard the news that it is closed.", "The shop which it sells is new.", "The day that I met Ann was sunny.", "The person that I gave it to is Leo.", "The book that I gave him is old.", "The man who lives here likes it.", "Leo's cousin: Which printer is ours?", "Dan's friend: Who is that?"]) expect(run(t), t).toEqual([]);
   });
   it("does not read a grammar card (it shows the mistake on purpose)", () => {
     const card = { id: exId(240, "listen"), type: "grammar_note", instruction, titleTh: "ที่", bodyTh: "The man which lives here ✗", examples: [{ en: "The man which lives here is a doctor.", th: "ผู้ชาย" }], structures: ["defining-relative"] } as Exercise;
