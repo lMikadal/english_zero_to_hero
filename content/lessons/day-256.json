@@ -261,7 +261,7 @@
             },
             {
               "partner": {
-                "en": "You can see the fare on that sign. On the day, you can wait in the waiting room.",
+                "en": "You can see the fare on that sign. On the day of your trip, you can wait in the waiting room.",
                 "th": "ดูค่าโดยสารได้ที่ป้ายนั้นค่ะ วันเดินทางรอได้ที่ห้องพักผู้โดยสารนะคะ"
               },
               "sample": {
@@ -281,7 +281,7 @@
             "th": "เล่าว่าคุณเดินทางไปทำงานหรือเรียนอย่างไร ขึ้นและลงที่ไหน ใช้ get on, get off"
           },
           "prompt": "How do you go to work or school? Where do you get on and get off?",
-          "sampleAnswer": "I take the bus. I check the timetable, and then I get on near my house, and I get off at the market. Sometimes there is a traffic jam.",
+          "sampleAnswer": "I take the bus. I check the timetable. Then I get on near my house, and I get off at the market. Sometimes there is a traffic jam.",
           "keywords": [
             "get on",
             "get off"

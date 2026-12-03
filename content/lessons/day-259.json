@@ -215,9 +215,9 @@
           "id": "d259-write-02",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมกริยาอดีตของกริยาวลี (ลงจากรถ; เสีย)"
+            "th": "เติมกริยาอดีตของกริยาวลี (ขึ้นรถ; เสีย)"
           },
-          "text": "Yesterday I ___ off the bus far from school. Then my bike ___ down in the rain.",
+          "text": "Yesterday I ___ on the train at seven. Then the train ___ down, and I was late for school.",
           "answer": [
             "got",
             "broke"
