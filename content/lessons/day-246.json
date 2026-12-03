@@ -1,0 +1,414 @@
+{
+  "day": 246,
+  "phase": 3,
+  "week": 36,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "The place where I was born: where and whose",
+    "th": "สถานที่ที่ฉันเกิด: where และ whose"
+  },
+  "objectives": [
+    {
+      "en": "Talk about places with where: the village where Ray was born",
+      "th": "พูดถึงสถานที่ด้วย where: the village where Ray was born"
+    },
+    {
+      "en": "Talk about the owner with whose: the woman whose house is next to ours",
+      "th": "พูดถึงเจ้าของด้วย whose: the woman whose house is next to ours"
+    },
+    {
+      "en": "Let your voice go up a little after the long subject and down at the end",
+      "th": "ให้เสียงขึ้นเล็กน้อยหลังประธานยาว ๆ แล้วลงตอนจบประโยค"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-place",
+    "v-know",
+    "v-relative",
+    "v-wedding",
+    "v-couple",
+    "v-university",
+    "v-capital",
+    "v-grandchild"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Intonation in a long sentence",
+        "th": "ทำนองเสียงในประโยคยาว"
+      },
+      "exercises": [
+        {
+          "id": "d246-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "intonation",
+          "ipa": "intonation",
+          "tipTh": "ประโยคที่มีส่วนขยายยาว ๆ แบ่งเป็นสองก้อน ก้อนแรก (นาม + where / whose ...) เสียงขึ้นเล็กน้อยตอนท้ายเหมือนยังพูดไม่จบ แล้วก้อนที่สองเสียงตกลงตอนจบประโยค: The village where Ray was born ↗ is very small ↘ อย่าพูดเสียงเรียบเท่ากันทุกคำ",
+          "examples": [
+            "The village where Ray was born",
+            "is very small."
+          ]
+        },
+        {
+          "id": "d246-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เสียงขึ้นเล็กน้อยที่ born แล้วเสียงตกที่ small"
+          },
+          "text": "The village where Ray was born is very small.",
+          "ipa": "/ðə ˈvɪlɪdʒ wer reɪ wəz ˈbɔːrn ɪz ˈveri smɔːl/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: places and people",
+        "th": "ฟัง: สถานที่และผู้คน"
+      },
+      "exercises": [
+        {
+          "id": "d246-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "where และ whose: ที่ (สถานที่) และ ที่ ... ของเขา",
+          "bodyTh": "ที่ (สถานที่) ใช้ where + ประธาน + กริยา: the village where Ray was born หรือใช้ that แล้วใส่ in ท้าย: the village that Ray was born in\nที่ ... ของเขา ใช้ whose + นาม (whose แทน his / her): the woman whose house is next to ours\nผิดบ่อย: the village which Ray was born ✗ → the village where Ray was born ✓ และ the man who's car ✗ → the man whose car ✓ (who's = who is)",
+          "examples": [
+            {
+              "en": "This is the village where Ray was born.",
+              "th": "นี่คือหมู่บ้านที่เรย์เกิด"
+            },
+            {
+              "en": "This is the university where Dan studied.",
+              "th": "นี่คือมหาวิทยาลัยที่แดนเคยเรียน"
+            },
+            {
+              "en": "The woman whose house is next to ours is a singer.",
+              "th": "ผู้หญิงที่บ้านของเธออยู่ติดกับบ้านเราเป็นนักร้อง"
+            },
+            {
+              "en": "Ann is the girl whose dog was lost at the market.",
+              "th": "แอนคือเด็กผู้หญิงที่หมาของเธอหลงหายที่ตลาด"
+            }
+          ],
+          "structures": [
+            "relative-where-whose"
+          ],
+          "table": [
+            [
+              "ความหมาย",
+              "คำ",
+              "ตัวอย่าง"
+            ],
+            [
+              "ที่ (สถานที่)",
+              "where + ประธาน + กริยา",
+              "the place where we met"
+            ],
+            [
+              "ที่ ... ของเขา",
+              "whose + นาม",
+              "the man whose car is red"
+            ]
+          ]
+        },
+        {
+          "id": "d246-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเรย์แล้วตอบว่าในรูปมีอะไร"
+          },
+          "audioText": "Ray: You are my grandchild, so you should know this place, Leo. This is the village where I was born. And this is the small house where I lived with my parents. Leo: Where is the school? Ray: The village did not have a school. The children walked to a school in the next village.",
+          "question": {
+            "en": "What is in the photo?",
+            "th": "ในรูปมีอะไร"
+          },
+          "choices": [
+            "The village where Ray was born",
+            "The school where Leo studies",
+            "The hospital where Dan works"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d246-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-place"
+            },
+            {
+              "vocabId": "v-know"
+            },
+            {
+              "vocabId": "v-relative"
+            },
+            {
+              "vocabId": "v-wedding"
+            },
+            {
+              "vocabId": "v-couple"
+            },
+            {
+              "vocabId": "v-university"
+            },
+            {
+              "vocabId": "v-capital"
+            },
+            {
+              "vocabId": "v-grandchild"
+            }
+          ]
+        },
+        {
+          "id": "d246-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครร้องเพลงในงานแต่งงาน"
+          },
+          "audioText": "Leo: Who is the woman in this photo? Rose: She is our neighbour, the woman whose house is next to ours. She sang at our wedding. Leo: And the couple next to her? Rose: They are relatives from Chiang Mai.",
+          "question": {
+            "en": "Who sang at the wedding?",
+            "th": "ใครร้องเพลงในงานแต่งงาน"
+          },
+          "choices": [
+            "The neighbour whose house is next to theirs",
+            "A relative from Chiang Mai",
+            "Leo's teacher"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d246-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "This is the village where Ray was born.",
+          "accept": [
+            "This is the village that Ray was born in",
+            "This is the village which Ray was born in",
+            "This is the village Ray was born in",
+            "This is the village in which Ray was born"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: places that are special",
+        "th": "พูด: สถานที่ที่สำคัญ"
+      },
+      "exercises": [
+        {
+          "id": "d246-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "This is the village where Ray was born.",
+            "Bangkok is the capital of Thailand.",
+            "Dan studied at a university in Bangkok.",
+            "This is the restaurant where Dan and Rose had their wedding.",
+            "Many relatives came to the wedding.",
+            "Dan and Rose are a happy couple.",
+            "Leo is Ray's grandchild.",
+            "Do you know a place where we can eat?"
+          ]
+        },
+        {
+          "id": "d246-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าถึงสถานที่ที่คุณเกิด ใช้ the place where ... หรือ I was born in ..."
+          },
+          "prompt": "Tell me about the place where you were born.",
+          "sampleAnswer": "I was born in Bangkok, the capital of Thailand. It is a busy place, but I love it.",
+          "keywords": [
+            "where"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's project",
+        "th": "อ่าน: โครงงานของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d246-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "This week Leo's class has a project: \"A place that is special to my family.\" Leo knows a lot of special places. Bangkok is the capital of Thailand, and it is the city where Leo's family lives. Dan studied at a university in Bangkok. Ten years ago Rose and Dan were a young couple, and they had their wedding at a restaurant near the river. A lot of relatives came, and the woman whose house is next to theirs sang a song. But Leo chose the village where his grandfather was born. Ray loves talking about it, and he is happy that his grandchild is interested.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is the project about?",
+                "th": "โครงงานเกี่ยวกับอะไร"
+              },
+              "choices": [
+                "A place that is special to your family",
+                "A famous singer",
+                "The capital of England"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where did Dan and Rose have their wedding?",
+                "th": "แดนกับโรสจัดงานแต่งงานที่ไหน"
+              },
+              "choices": [
+                "At a restaurant near the river",
+                "At the university",
+                "In Ray's village"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which place did Leo choose?",
+                "th": "ลีโอเลือกสถานที่ไหน"
+              },
+              "choices": [
+                "The village where Ray was born",
+                "The university where Dan studied",
+                "The capital of Thailand"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: where and whose",
+        "th": "เขียน: where และ whose"
+      },
+      "exercises": [
+        {
+          "id": "d246-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม be ให้ถูกกาล (เกิด อดีต; อยู่ ปัจจุบัน)"
+          },
+          "text": "This is the village where Ray ___ born. The woman whose house ___ next to ours is a singer.",
+          "answer": [
+            "was",
+            "is"
+          ]
+        },
+        {
+          "id": "d246-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "This",
+            "is",
+            "the",
+            "university",
+            "where",
+            "Dan",
+            "studied"
+          ],
+          "answer": "This is the university where Dan studied",
+          "statementOnly": true
+        },
+        {
+          "id": "d246-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "นี่คือร้านอาหารที่แดนกับโรสจัดงานแต่งงานเมื่อสิบปีที่แล้ว",
+          "accept": [
+            "This is the restaurant where Dan and Rose had their wedding ten years ago",
+            "This is the restaurant where Dan and Rose had the wedding ten years ago",
+            "This is the restaurant where Rose and Dan had their wedding ten years ago",
+            "This is the restaurant where Rose and Dan had the wedding ten years ago",
+            "This is the restaurant that Dan and Rose had their wedding at ten years ago",
+            "This is the restaurant that Dan and Rose had the wedding at ten years ago",
+            "This is the restaurant that Rose and Dan had their wedding at ten years ago",
+            "This is the restaurant that Rose and Dan had the wedding at ten years ago",
+            "This is the restaurant which Dan and Rose had their wedding at ten years ago",
+            "This is the restaurant which Dan and Rose had the wedding at ten years ago",
+            "This is the restaurant which Rose and Dan had their wedding at ten years ago",
+            "This is the restaurant which Rose and Dan had the wedding at ten years ago",
+            "This is the restaurant Dan and Rose had their wedding at ten years ago",
+            "This is the restaurant Dan and Rose had the wedding at ten years ago",
+            "This is the restaurant Rose and Dan had their wedding at ten years ago",
+            "This is the restaurant Rose and Dan had the wedding at ten years ago",
+            "This is the restaurant where Dan and Rose got married ten years ago",
+            "This is the restaurant where Rose and Dan got married ten years ago",
+            "This is the restaurant at which Dan and Rose had their wedding ten years ago",
+            "This is the restaurant at which Dan and Rose had the wedding ten years ago",
+            "This is the restaurant at which Rose and Dan had their wedding ten years ago",
+            "This is the restaurant at which Rose and Dan had the wedding ten years ago"
+          ]
+        },
+        {
+          "id": "d246-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผู้หญิงที่บ้านของเธออยู่ติดกับบ้านเราเป็นนักร้อง",
+          "accept": [
+            "The woman whose house is next to ours is a singer",
+            "The woman whose house is next to our house is a singer",
+            "The woman who lives next to us is a singer",
+            "The woman that lives next to us is a singer"
+          ]
+        },
+        {
+          "id": "d246-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-place",
+          "prompt": "เขียนหนึ่งประโยคเกี่ยวกับสถานที่ที่คุณชอบ ใช้ the place where ...",
+          "samples": [
+            {
+              "en": "The park near my house is the place where I relax.",
+              "th": "สวนสาธารณะใกล้บ้านเป็นสถานที่ที่ฉันพักผ่อน"
+            },
+            {
+              "en": "I know a place where the noodles are very good.",
+              "th": "ฉันรู้จักที่หนึ่งที่ก๋วยเตี๋ยวอร่อยมาก"
+            }
+          ]
+        },
+        {
+          "id": "d246-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-wedding"
+        }
+      ]
+    }
+  ]
+}
