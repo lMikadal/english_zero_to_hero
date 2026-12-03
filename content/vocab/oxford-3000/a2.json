@@ -5413,7 +5413,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/hoʊld/", "uk": "/həʊld/" },
-    "th": "จัด (งาน), ถือไว้",
+    "th": "จัดขึ้น (งานต่าง ๆ), ถือไว้",
     "topics": ["hobbies_sport"],
     "examples": [{ "en": "Hold my bag, please.", "th": "ช่วยถือกระเป๋าให้หน่อย" }, { "en": "The festival was held in the park.", "th": "เทศกาลจัดขึ้นที่สวนสาธารณะ" }],
     "collocations": ["hold a party", "be held"],
@@ -5438,7 +5438,7 @@
     "ipa": { "us": "/ˈmembər/", "uk": "/ˈmembə/" },
     "th": "สมาชิก",
     "topics": ["people_family"],
-    "examples": [{ "en": "Leo is a member of the chess club.", "th": "ลีโอเป็นสมาชิกชมรมหมากรุก" }, { "en": "All the members came to the meeting.", "th": "สมาชิกทุกคนมาประชุม" }],
+    "examples": [{ "en": "Ann is a member of the chess club.", "th": "แอนเป็นสมาชิกชมรมหมากรุก" }, { "en": "All the members came to the meeting.", "th": "สมาชิกทุกคนมาประชุม" }],
     "collocations": ["a member of"],
     "forms": { "plural": "members" }
   },
@@ -5450,7 +5450,7 @@
     "ipa": { "us": "/ˈkæptɪn/", "uk": "/ˈkæptɪn/" },
     "th": "กัปตัน, หัวหน้าทีม",
     "topics": ["hobbies_sport"],
-    "examples": [{ "en": "Leo is the captain of his team.", "th": "ลีโอเป็นหัวหน้าทีมของเขา" }, { "en": "The captain was given a prize.", "th": "กัปตันได้รับรางวัล" }],
+    "examples": [{ "en": "The captain of Leo's team scored a goal.", "th": "กัปตันทีมของลีโอยิงประตูได้หนึ่งลูก" }, { "en": "The captain was given a prize.", "th": "กัปตันได้รับรางวัล" }],
     "collocations": ["team captain"],
     "forms": { "plural": "captains" }
   },
