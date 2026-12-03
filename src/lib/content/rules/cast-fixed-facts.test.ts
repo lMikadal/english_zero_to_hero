@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkCastFixedFacts, FIXED_AGES, FIXED_DREAMS, FIXED_FACTS, FIXED_HOMES, FIXED_NEVER, FIXED_ROUTES } from "./cast-fixed-facts";
+import { checkCastFixedFacts, FIXED_AGES, FIXED_DREAMS, FIXED_FACTS, FIXED_HOMES, FIXED_NEVER, FIXED_PROPS, FIXED_ROUTES } from "./cast-fixed-facts";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const say = (text: string): Exercise => ({ id: exId(78, "speak"), type: "repeat_after_me", instruction, text });
@@ -185,3 +185,21 @@ describe("cast-fixed-facts: since day 247 Leo's cousin has a girlfriend (a nurse
   });
 });
 
+
+describe("cast-fixed-facts: fixed colours of things across weeks (FIXED_PROPS: Nan's bag is pink from day 26, Dan's car is blue from day 27)", () => {
+  const at = (day: number, text: string) => checkCastFixedFacts(buildContext(data([lessonFile(day, [], [{ id: exId(day, "speak"), type: "repeat_after_me", instruction, text }])], [vocabFile([vocabItem({ id: "v-bag" })])])));
+  it("registers the table", () => {
+    expect(FIXED_PROPS.map((p) => `${p.who} ${p.thing} ${p.colour} ${p.fromDay}`)).toEqual(["Nan bag pink 26", "Dan car blue 27"]);
+  });
+  it("warns on NAME's NOUN is COLOUR with another colour, from the day the fact starts", () => {
+    for (const t of ["That can't be Nan's bag. Nan's bag is black.", "Dan's car is red.", "Nan's bag is green and small."]) {
+      const out = at(265, t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "cast-fixed-facts", severity: "warning" });
+    }
+  });
+  it("is quiet for the fixed colour, another thing, another person and before the day", () => {
+    for (const t of ["Nan's bag is pink.", "Dan's car is blue.", "Nan's umbrella is green.", "Ann's bag is black.", "Is Nan's bag black?"]) expect(at(265, t), t).toEqual([]);
+    expect(at(20, "Nan's bag is black.")).toEqual([]);
+  });
+});

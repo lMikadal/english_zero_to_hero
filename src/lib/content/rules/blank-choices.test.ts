@@ -10,7 +10,7 @@ const run = (ex: Exercise) => checkBlankChoices(buildContext(data([lessonFile(11
 
 describe("blank-choices (warning): a Thai hint with several English answers must name the English choices", () => {
   it("keeps the mapping as data", () => {
-    expect(HINT_MAPPINGS.map((m) => m.thai)).toEqual(["ห้าม", "ต้อง", "จะ"]);
+    expect(HINT_MAPPINGS.map((m) => m.thai)).toEqual(["ห้าม", "ต้อง", "จะ", "เริ่ม", "กลับมาถึง"]);
   });
   it("warns for a ห้าม / ต้อง / จะ blank whose hint names no English word", () => {
     for (const [th, text, answer] of [
@@ -34,3 +34,19 @@ describe("blank-choices (warning): a Thai hint with several English answers must
     expect(run(fb("เติมคำ (ห้าม)", "The sign ___ danger.", ["says"]))).toEqual([]);
   });
 });
+
+describe("blank-choices: เริ่ม (start / begin) and กลับมาถึง (get back / come back) (review PR #106)", () => {
+  it("warns when the hint names no English verb", () => {
+    for (const [th, text, answer] of [
+      ["เติมกริยา (สอน: present perfect; เริ่ม: อดีต)", "Rose has ___ English for six years. Last year she ___ a new class.", ["taught", "started"]],
+      ["เติมกริยาอดีตของกริยาวลี (ไปเที่ยว; กลับมาถึง)", "We ___ away. We ___ back home on Sunday.", ["went", "got"]],
+    ] as const) expect(run(fb(th, text, [...answer])), th).toHaveLength(1);
+  });
+  it("is quiet when the instruction names the verb", () => {
+    for (const [th, text, answer] of [
+      ["เติมกริยา (สอน: present perfect; เริ่ม: ใช้ start ในรูปอดีต)", "Last year she ___ a new class.", ["started"]],
+      ["เติมกริยาอดีตของกริยาวลี (ไปเที่ยว: go away; กลับมาถึง: get back)", "We ___ back home on Sunday.", ["got"]],
+    ] as const) expect(run(fb(th, text, [...answer])), th).toEqual([]);
+  });
+});
+
