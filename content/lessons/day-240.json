@@ -328,6 +328,9 @@
             "excellent"
           ],
           "answer": "The cake that Rose made was excellent",
+          "accept": [
+            "Rose made the cake that was excellent"
+          ],
           "statementOnly": true
         },
         {

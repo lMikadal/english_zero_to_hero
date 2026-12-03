@@ -326,7 +326,8 @@
           ],
           "answer": "The man who has a beard is the guide",
           "accept": [
-            "The guide is the man who has a beard"
+            "The guide is the man who has a beard",
+            "The man who is the guide has a beard"
           ],
           "statementOnly": true
         },

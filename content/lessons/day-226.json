@@ -85,7 +85,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่ามาลีพูดถึงใบชาว่าอย่างไร"
           },
-          "audioText": "Mali: I am at a tea farm on a hill near Chiang Mai. Tea is grown on this hill. First the leaves are picked by hand. Then they are heated, and they are put in a machine. Then the tea is packed in bags, and the bags are sent to shops by truck.",
+          "audioText": "Mali: I am at a tea farm on a hill near Chiang Mai. Tea is grown on this hill. First the leaves are picked by hand. Then they are heated, and they are put in a machine. Then the tea is packed in small boxes, and the boxes are sent to shops by truck.",
           "question": {
             "en": "What does Mali say about the leaves?",
             "th": "มาลีพูดถึงใบชาว่าอย่างไร"
@@ -183,8 +183,8 @@
           "lines": [
             "First the leaves are picked by hand.",
             "Then they are heated.",
-            "The tea is packed in bags.",
-            "The bags are sent to shops by truck.",
+            "The tea is packed in small boxes.",
+            "The boxes are sent to shops by truck.",
             "It is a long process.",
             "The oranges are washed by a machine.",
             "A machine fills the bottles.",
@@ -200,7 +200,7 @@
             "th": "อธิบายว่าชาทำอย่างไร เริ่มด้วย First แล้วต่อด้วย Then"
           },
           "prompt": "How do people make tea?",
-          "sampleAnswer": "First the leaves are picked. Then they are heated, and the tea is packed in bags.",
+          "sampleAnswer": "First the leaves are picked. Then they are heated, and the tea is packed in small boxes.",
           "keywords": [
             "first"
           ]
