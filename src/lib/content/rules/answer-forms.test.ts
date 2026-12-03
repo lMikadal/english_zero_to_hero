@@ -202,6 +202,13 @@ describe("answer-forms: possessive heuristic, round 3", () => {
   it("two adjectives and a noun is a possessive", () => {
     expect(run(translate(["It is Ann's big red bag"]))).toEqual([]);
   });
+  it("a comparative before the noun and a chain of possessives are possessives too (PR 102, PR 105: Nan's older sister, Leo's cousin's girlfriend)", () => {
+    const more = [...bank, vocabItem({ id: "v-old", word: "old", pos: "adjective", forms: { comparative: "older", superlative: "oldest" } }),
+      vocabItem({ id: "v-sister", word: "sister", pos: "noun" }), vocabItem({ id: "v-cousin", word: "cousin", pos: "noun" }), vocabItem({ id: "v-girlfriend", word: "girlfriend", pos: "noun" })];
+    const go = (ex: Exercise) => checkAnswerForms(buildContext(data([lessonFile(1, [], [ex])], [vocabFile(more)])));
+    for (const t of ["Nan's older sister has twins", "Leo's cousin's girlfriend is a nurse", "Nan's oldest sister is a teacher"]) expect(go(translate([t])), t).toEqual([]);
+    for (const t of ["Tom's older", "Ann's older than Leo"]) expect(go(translate([t])), t).toHaveLength(1);
+  });
 });
 
 describe("answer-forms: common-noun 's before a/an/the or a preposition is a contraction", () => {

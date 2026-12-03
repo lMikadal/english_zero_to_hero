@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkPhrasalAccept, checkPhrasalOrder } from "./phrasal-form";
+import { checkPhrasalAccept, checkPhrasalBlank, checkPhrasalOrder } from "./phrasal-form";
 import { phrasalEntries } from "./phrasal";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -65,3 +65,20 @@ describe("phrasal-object-accept (error): a typed answer with a separable phrasal
     expect(run(translate(["Put the cup on the table"]))).toEqual([]);
   });
 });
+
+describe("phrasal-blank (warning): a typed blank right before a particle with no object after it, where two taught phrasal verbs fit", () => {
+  const bank = [...BANK, vb("get up", { past: "got up", pastParticiple: "got up" }), vb("take off", { past: "took off", pastParticiple: "taken off" })];
+  const blank = (day: number, text: string, answer: string[]): Exercise => ({ id: exId(day, "write", 3), type: "fill_blank", instruction, text, answer } as Exercise);
+  const go = (ex: Exercise, day: number) => checkPhrasalBlank(buildContext(data([lessonFile(day, ["v-wake-up", "v-get-up", "v-take-off", "v-get-off", "v-turn-off", "v-pick-up", "v-give-up"], [ex])], [vocabFile(bank)])));
+  it("warns for \"Yesterday I ___ up late\" (woke and got are both right)", () => {
+    const out = go(blank(259, "Yesterday I ___ up late. Then my bike broke down.", ["woke"]), 259);
+    expect(out.map((p) => `${p.rule}:${p.severity}`)).toEqual(["phrasal-blank:warning"]);
+    expect(out[0].message).toContain("got");
+  });
+  it("is quiet when an object follows the particle, when only one taught verb fits, and for a blank that is the particle itself", () => {
+    expect(go(blank(259, "Yesterday I ___ off the bus far from school.", ["got"]), 259)).toEqual([]);
+    expect(go(blank(259, "Can you turn ___ the light?", ["on"]), 259)).toEqual([]);
+    expect(go(blank(259, "Leo ___ up the phone.", ["picked"]), 259)).toEqual([]);
+  });
+});
+
