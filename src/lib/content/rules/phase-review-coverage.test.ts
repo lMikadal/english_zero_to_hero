@@ -26,4 +26,16 @@ describe("phase-review-coverage (warning): the closing review days of phase 2 us
   it("only reads the closing review days: nothing to say for a data set without days 148-149", () => {
     expect(checkPhaseReviewCoverage(buildContext(data([lessonFile(60, [], [say(60, "Hi.")])], [vocabFile([vocabItem({ id: "v-cat" })])])))).toEqual([]);
   });
+  it("phase 3: the review days 267-269 must use every phase-3 structure (151-270), not the phase-2 ones", () => {
+    const at = (texts: string[]) => checkPhaseReviewCoverage(buildContext(data([review(267, texts), review(268, ["Hello."]), review(269, ["Hello."]), lessonFile(151, [], [say(151, "Hi.")])], [vocabFile([vocabItem({ id: "v-cat" }), ...["go", "cook", "swim", "heat", "melt", "stay", "call"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb" }))])])));
+    const out = at(["Hello."]);
+    expect(out).toHaveLength(1);
+    expect(out[0].message).toContain("phase 3");
+    expect(out[0].file).toContain("day-269");
+    for (const id of ["present-perfect", "past-continuous", "used-to", "zero-conditional", "first-conditional", "second-conditional", "passive-present", "passive-past", "relative-who-which-that", "modals-deduction"]) expect(out[0].message, id).toContain(id);
+    for (const id of ["will", "should", "there-is-are"]) expect(out[0].message, id).not.toMatch(new RegExp(`[:,] ${id}(,|\\.)`));
+    const better = at(["I have been to Chiang Mai. I was cooking when he called. I used to swim. If you heat ice, it melts. If it rains, I will stay at home. It might rain."]);
+    const list = better[0].message.split("use no form of: ")[1].split(". The closing")[0].split(", ");
+    for (const id of ["present-perfect", "past-continuous", "used-to", "zero-conditional", "first-conditional", "modals-deduction"]) expect(list, id).not.toContain(id);
+  });
 });
