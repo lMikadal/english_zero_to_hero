@@ -1,0 +1,459 @@
+{
+  "day": 233,
+  "phase": 3,
+  "week": 34,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "At the palace museum: passive questions",
+    "th": "ที่พิพิธภัณฑ์พระราชวัง: คำถามแบบ passive"
+  },
+  "objectives": [
+    {
+      "en": "Ask questions with Was / Were / Is / Are + subject + past participle: Was the palace built for a king?",
+      "th": "ถามด้วย Was / Were / Is / Are + ประธาน + กริยาช่อง 3: Was the palace built for a king?"
+    },
+    {
+      "en": "Ask with a question word: When was the bridge built?",
+      "th": "ถามด้วยคำถาม: When was the bridge built?"
+    },
+    {
+      "en": "Give short answers: Yes, it was. No, it wasn't.",
+      "th": "ตอบสั้น ๆ: Yes, it was. No, it wasn't."
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-main",
+    "v-large",
+    "v-huge",
+    "v-special",
+    "v-end",
+    "v-painting",
+    "v-copy"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in a passive question",
+        "th": "การเน้นเสียงในคำถาม passive"
+      },
+      "exercises": [
+        {
+          "id": "d233-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "ในคำถาม passive เน้นคำถามและกริยาช่อง 3 เช่น When ... built ส่วน was / were กับ the พูดเบา คำถาม Yes / No เช่น Was it painted by the queen? ให้เสียงขึ้นที่ท้ายประโยค คำถามที่มี When / Where ให้เสียงลงที่ท้าย",
+          "examples": [
+            "When was the bridge built?",
+            "Was it painted by the queen?"
+          ]
+        },
+        {
+          "id": "d233-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้น When กับ built เสียงลงท้ายประโยค"
+          },
+          "text": "When was the bridge built?",
+          "ipa": "/wen wəz ðə brɪdʒ bɪlt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: questions for the guide",
+        "th": "ฟัง: คำถามถึงไกด์"
+      },
+      "exercises": [
+        {
+          "id": "d233-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "คำถาม passive: Was / Is + ประธาน + กริยาช่อง 3?",
+          "bodyTh": "ย้าย is / are / was / were ไปไว้หน้าประธาน: Was the palace built for a king? ตอบสั้น: Yes, it was. / No, it wasn't. มีคำถามขึ้นต้น: When was the bridge built? ถามว่าใครทำ ใช้ประโยคธรรมดาง่ายกว่า: Who painted it?\nผิดบ่อย: When the bridge was built? ✗ → When was the bridge built? ✓ และ Was the palace build for a king? ✗ → Was the palace built for a king? ✓",
+          "examples": [
+            {
+              "en": "Was the palace built for a king?",
+              "th": "พระราชวังสร้างให้กษัตริย์หรือ"
+            },
+            {
+              "en": "Yes, it was.",
+              "th": "ใช่ (สร้างให้กษัตริย์)"
+            },
+            {
+              "en": "When was the bridge built?",
+              "th": "สะพานสร้างขึ้นเมื่อไร"
+            },
+            {
+              "en": "Was this painting painted by the queen?",
+              "th": "ภาพเขียนสีภาพนี้พระราชินีเป็นผู้วาดหรือ"
+            }
+          ],
+          "structures": [
+            "passive-question"
+          ],
+          "table": [
+            [
+              "ประโยคบอกเล่า",
+              "คำถาม Yes / No",
+              "คำถามมีคำถาม"
+            ],
+            [
+              "The bridge was built of stone.",
+              "Was the bridge built of stone?",
+              "When was the bridge built?"
+            ],
+            [
+              "The rings are made of silver.",
+              "Are the rings made of silver?",
+              "What are the rings made of?"
+            ]
+          ]
+        },
+        {
+          "id": "d233-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครวาดภาพใหญ่ภาพนั้น"
+          },
+          "audioText": "Ann: Was this palace built for a king? Guide: Yes, it was. A queen lived in it two centuries ago. Ann: Were these paintings painted by the queen? Guide: No, they weren't. They were painted by artists. But this huge painting is special. It was painted by the queen.",
+          "question": {
+            "en": "Who painted the huge painting?",
+            "th": "ใครวาดภาพเขียนสีขนาดใหญ่มากภาพนั้น"
+          },
+          "choices": [
+            "The queen",
+            "The king",
+            "An artist from Bangkok"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d233-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-main"
+            },
+            {
+              "vocabId": "v-large"
+            },
+            {
+              "vocabId": "v-huge"
+            },
+            {
+              "vocabId": "v-special"
+            },
+            {
+              "vocabId": "v-end"
+            },
+            {
+              "vocabId": "v-painting"
+            },
+            {
+              "vocabId": "v-copy"
+            }
+          ]
+        },
+        {
+          "id": "d233-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอดูแผนที่เก่าได้ที่ไหน"
+          },
+          "audioText": "Leo: Excuse me, is this map old? Guide: No, it is a copy. The old map is very large, so it is kept in a special room. Leo: When was the old map made? Guide: It was made two centuries ago. You can see it in the main room at the end of the tour.",
+          "question": {
+            "en": "Where can Leo see the old map?",
+            "th": "ลีโอดูแผนที่เก่าได้ที่ไหน"
+          },
+          "choices": [
+            "In the main room at the end of the tour",
+            "At the bridge",
+            "In the garden"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d233-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "When was the bridge built? It was built two centuries ago."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: ask the guide",
+        "th": "พูด: ถามไกด์"
+      },
+      "exercises": [
+        {
+          "id": "d233-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Was the palace built for a king?",
+            "Yes, it was.",
+            "Were these paintings painted by the queen?",
+            "No, they weren't.",
+            "When was the bridge built?",
+            "Is this map a copy?",
+            "The old map is kept in a special room.",
+            "This huge painting is very old.",
+            "The main room is at the end of the tour.",
+            "The palace has a large garden."
+          ]
+        },
+        {
+          "id": "d233-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: ตอบคำถามและถามไกด์ในพิพิธภัณฑ์"
+          },
+          "scenario": {
+            "en": "You visit a palace museum. The guide gives you a small quiz, and then you ask questions.",
+            "th": "คุณไปเที่ยวพิพิธภัณฑ์ในพระราชวัง ไกด์ให้ตอบคำถามสั้น ๆ แล้วให้คุณเป็นคนถาม"
+          },
+          "aiRole": "a museum guide in an old palace",
+          "goals": [
+            {
+              "en": "Answer with It was built ...",
+              "th": "ตอบด้วย It was built ..."
+            },
+            {
+              "en": "Ask a question with Was it ... by ...?",
+              "th": "ถามด้วย Was it ... by ...?"
+            },
+            {
+              "en": "Ask a question with When was ... built?",
+              "th": "ถามด้วย When was ... built?"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Welcome to the palace museum! First, answer my questions. When was the palace built? Look at the sign.",
+                "th": "ยินดีต้อนรับสู่พิพิธภัณฑ์พระราชวัง ก่อนอื่นตอบคำถามของฉันหน่อย พระราชวังสร้างเมื่อไร ดูที่ป้ายนะ"
+              },
+              "sample": {
+                "en": "It was built three centuries ago.",
+                "th": "สร้างเมื่อสามศตวรรษที่แล้ว"
+              },
+              "hint": {
+                "th": "ตอบด้วย It was built ..."
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. Who was the palace built for?",
+                "th": "ขอบคุณ พระราชวังสร้างให้ใคร"
+              },
+              "sample": {
+                "en": "It was built for a king.",
+                "th": "สร้างให้กษัตริย์องค์หนึ่ง"
+              },
+              "hint": {
+                "th": "ตอบด้วย It was built for ..."
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. Now you can ask me a question about this huge painting.",
+                "th": "ขอบคุณ ทีนี้คุณถามคำถามเกี่ยวกับภาพเขียนสีขนาดใหญ่ภาพนี้ได้เลย"
+              },
+              "sample": {
+                "en": "Was it painted by the queen?",
+                "th": "พระราชินีเป็นผู้วาดหรือ"
+              },
+              "hint": {
+                "th": "ถามด้วย Was it painted by ...?"
+              }
+            },
+            {
+              "partner": {
+                "en": "Good question! Do you have one more question about the palace?",
+                "th": "เป็นคำถามที่ดี มีคำถามเกี่ยวกับพระราชวังอีกไหม"
+              },
+              "sample": {
+                "en": "Yes. When was the main gate built?",
+                "th": "มีครับ ประตูหลักสร้างเมื่อไร"
+              },
+              "hint": {
+                "th": "ถามด้วย When was ... built?"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a day at the palace museum",
+        "th": "อ่าน: หนึ่งวันที่พิพิธภัณฑ์พระราชวัง"
+      },
+      "exercises": [
+        {
+          "id": "d233-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's class visited the palace museum in the old town. The palace was built for a king, and it is huge. A guide met the class at the main gate. \"Was the palace built of stone?\" Ann asked. \"Yes, it was,\" the guide said. In one room, Leo saw a large map of the town. \"Is this map old?\" Leo asked. \"No, it is a copy,\" the guide said. \"The old map is in a special room.\" The best room was at the end of the tour. A huge painting of the queen was in that room, and it was painted by the queen. Leo bought a postcard of the painting for Rose.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did the guide say about the large map?",
+                "th": "ไกด์พูดถึงแผนที่ใหญ่ว่าอย่างไร"
+              },
+              "choices": [
+                "It is a copy.",
+                "It was painted by the queen.",
+                "It is in the main room."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where did the guide meet the class?",
+                "th": "ไกด์พบชั้นเรียนที่ไหน"
+              },
+              "choices": [
+                "At the main gate",
+                "At the end of the tour",
+                "At the bridge"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo buy for Rose?",
+                "th": "ลีโอซื้ออะไรให้โรส"
+              },
+              "choices": [
+                "A postcard of the painting",
+                "A copy of the map",
+                "A painting"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: passive questions",
+        "th": "เขียน: คำถาม passive"
+      },
+      "exercises": [
+        {
+          "id": "d233-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม was หรือ were"
+          },
+          "text": "___ the palace built for a king? Yes, it ___.",
+          "answer": [
+            "was",
+            "was"
+          ]
+        },
+        {
+          "id": "d233-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "When",
+            "was",
+            "the",
+            "bridge",
+            "built"
+          ],
+          "answer": "When was the bridge built"
+        },
+        {
+          "id": "d233-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "บ้านหลังนี้สร้างเมื่อปีที่แล้วหรือ",
+          "accept": [
+            "Was this house built last year",
+            "Was the house built last year",
+            "Was this house built a year ago",
+            "Was the house built a year ago",
+            "Did they build this house last year",
+            "Did people build this house last year",
+            "Did they build the house last year",
+            "Did people build the house last year"
+          ]
+        },
+        {
+          "id": "d233-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แหวนวงนี้ทำจากเงินไหม",
+          "accept": [
+            "Is this ring made of silver",
+            "Is this ring made from silver",
+            "Is the ring made of silver",
+            "Is the ring made from silver",
+            "Is this a silver ring",
+            "Is it a silver ring"
+          ]
+        },
+        {
+          "id": "d233-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-huge",
+          "prompt": "เขียนหนึ่งประโยคคำถามเกี่ยวกับของชิ้นใหญ่มากชิ้นหนึ่ง ใช้ Was / Is + ประธาน + กริยาช่อง 3",
+          "samples": [
+            {
+              "en": "Was this huge table made by hand?",
+              "th": "โต๊ะตัวใหญ่มากตัวนี้ทำด้วยมือหรือ"
+            },
+            {
+              "en": "Is the huge statue in the square made of stone?",
+              "th": "รูปปั้นใหญ่มากในลานกว้างทำจากหินไหม"
+            }
+          ]
+        },
+        {
+          "id": "d233-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-painting"
+        }
+      ]
+    }
+  ]
+}
