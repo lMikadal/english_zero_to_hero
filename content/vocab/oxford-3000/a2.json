@@ -6287,7 +6287,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/pʊt ˈɑːn/", "uk": "/pʊt ˈɒn/" },
-    "th": "สวม, ใส่ (ลงมือแต่งตัว)",
+    "th": "สวม (ลงมือแต่งตัว)",
     "topics": ["clothes"],
     "examples": [{ "en": "Put on your jacket. It is cold.", "th": "ใส่แจ็กเก็ตสิ อากาศหนาว" }, { "en": "Mali puts her gloves on.", "th": "มาลีสวมถุงมือ" }],
     "collocations": ["put on a coat", "put it on"],

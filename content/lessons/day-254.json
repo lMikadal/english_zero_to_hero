@@ -1,0 +1,415 @@
+{
+  "day": 254,
+  "phase": 3,
+  "week": 37,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Put it on, take it off: phrasal verbs with an object",
+    "th": "Put it on, take it off: กริยาวลีที่มีกรรม"
+  },
+  "objectives": [
+    {
+      "en": "Put a noun before or after the small word: put on your coat / put your coat on",
+      "th": "วางคำนามไว้หน้าหรือหลังคำเล็กก็ได้: put on your coat / put your coat on"
+    },
+    {
+      "en": "Put a pronoun in the middle: put it on, take them off (never put on it)",
+      "th": "สรรพนามต้องอยู่ตรงกลาง: put it on, take them off (ไม่ใช่ put on it)"
+    },
+    {
+      "en": "Use put on, take off, find out, look after, write down",
+      "th": "ใช้ put on, take off, find out, look after, write down"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-put-on",
+    "v-take-off",
+    "v-find-out",
+    "v-look-after",
+    "v-write-down",
+    "v-boot",
+    "v-glove"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress: the small word at the end",
+        "th": "การเน้นเสียง: คำเล็กท้ายวลี"
+      },
+      "exercises": [
+        {
+          "id": "d254-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "เมื่อมีกรรมอยู่ตรงกลาง ยังเน้นที่คำเล็กเหมือนเดิม: put it ˈon, take them ˈoff, write it ˈdown คำว่า it / them พูดเบาและเร็ว ต่อกับกริยาเป็นเสียงเดียว (put-it, take-them)",
+          "examples": [
+            "Put it on.",
+            "Take them off.",
+            "Write it down."
+          ]
+        },
+        {
+          "id": "d254-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นที่ off ให้ชัด"
+          },
+          "text": "Take your shoes off, please.",
+          "ipa": "/teɪk jər ʃuːz ˈɔːf pliːz/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: at the door",
+        "th": "ฟัง: ที่หน้าประตู"
+      },
+      "exercises": [
+        {
+          "id": "d254-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "กริยาวลีที่มีกรรม: วางกรรมไว้ตรงไหน",
+          "bodyTh": "กรรมเป็นคำนาม วางหน้าหรือหลังคำเล็กก็ได้: put on your coat = put your coat on กรรมเป็นสรรพนาม (it, them, him, her) ต้องอยู่ตรงกลางเสมอ: put it on บางคำแยกไม่ได้ กรรมอยู่ท้ายเสมอ: look after the cat, look after it, look for it\nผิดบ่อย: put on it ✗ → put it on ✓ และ take off them ✗ → take them off ✓",
+          "examples": [
+            {
+              "en": "Put on your jacket. = Put your jacket on.",
+              "th": "ใส่แจ็กเก็ตสิ"
+            },
+            {
+              "en": "Take your shoes off. Take them off, please.",
+              "th": "ถอดรองเท้า ถอดออกด้วยนะ"
+            },
+            {
+              "en": "Ann looks after her dog. She looks after it every day.",
+              "th": "แอนดูแลหมาของเธอ เธอดูแลมันทุกวัน"
+            },
+            {
+              "en": "Write the date down. Write it down.",
+              "th": "จดวันที่ไว้ จดไว้นะ"
+            }
+          ],
+          "structures": [
+            "phrasal-verbs-2"
+          ],
+          "table": [
+            [
+              "กรรม",
+              "แยกได้ (put on, take off)",
+              "แยกไม่ได้ (look after, look for)"
+            ],
+            [
+              "คำนาม",
+              "put on your coat / put your coat on",
+              "look after the cat"
+            ],
+            [
+              "สรรพนาม",
+              "put it on",
+              "look after it"
+            ]
+          ]
+        },
+        {
+          "id": "d254-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสขอให้ลีโอทำอะไรก่อน"
+          },
+          "audioText": "Rose: Leo, take off your boots before you come into the house, please. Leo: Sorry. Rose: And take your socks off, too. They are dirty after football! Leo: Yes, I will take them off now.",
+          "question": {
+            "en": "What does Rose ask Leo to do first?",
+            "th": "โรสขอให้ลีโอทำอะไรก่อน"
+          },
+          "choices": [
+            "Take off his boots",
+            "Put on his boots",
+            "Wash his socks"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d254-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-put-on"
+            },
+            {
+              "vocabId": "v-take-off"
+            },
+            {
+              "vocabId": "v-find-out"
+            },
+            {
+              "vocabId": "v-look-after"
+            },
+            {
+              "vocabId": "v-write-down"
+            },
+            {
+              "vocabId": "v-boot"
+            },
+            {
+              "vocabId": "v-glove"
+            }
+          ]
+        },
+        {
+          "id": "d254-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครจะดูแลแมวในเดือนธันวาคม"
+          },
+          "audioText": "Dan: We are going to Chiang Mai in December. Who will look after the cat? Rose: I asked our neighbour, and she will look after it. Dan: Good. Write the dates down, so she remembers. Rose: I wrote them down this morning. Dan: Can you also find out the time of our flight?",
+          "question": {
+            "en": "Who will look after the cat in December?",
+            "th": "ใครจะดูแลแมวในเดือนธันวาคม"
+          },
+          "choices": [
+            "The neighbour",
+            "Ann",
+            "Ray"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d254-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Mali puts on her gloves before she works in the garden.",
+          "accept": [
+            "Mali puts her gloves on before she works in the garden",
+            "Before she works in the garden, Mali puts on her gloves",
+            "Before she works in the garden, Mali puts her gloves on"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: getting ready",
+        "th": "พูด: เตรียมตัว"
+      },
+      "exercises": [
+        {
+          "id": "d254-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Put on your jacket.",
+            "Put your jacket on.",
+            "Put it on, please.",
+            "Take your boots off.",
+            "Take them off before you come in.",
+            "Mali puts on her gloves.",
+            "Ann looks after her dog.",
+            "Write the date down.",
+            "Leo wants to find out how planes fly."
+          ]
+        },
+        {
+          "id": "d254-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าว่าคุณใส่อะไรก่อนออกจากบ้านตอนเช้า ใช้ put on (กรรมวางหน้าหรือหลัง on ก็ได้)"
+          },
+          "prompt": "What do you put on before you leave home in the morning?",
+          "sampleAnswer": "I put on my shoes and my hat. When it rains, I put my jacket on, too.",
+          "keywords": [
+            "put on"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo wants to find out",
+        "th": "อ่าน: ลีโออยากรู้"
+      },
+      "exercises": [
+        {
+          "id": "d254-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo wants to be a pilot, so he wants to find out how planes fly. Every evening he writes his questions down in a small book. Yesterday he asked Dan, \"How does a big plane stay in the air?\" Dan did not know, so they looked for it in a book together. Leo always takes his shoes off at the door, because in Thailand people take off their shoes before they come into a house. After football he takes his boots off, too. In December the family will fly to Chiang Mai. Leo will put on his warm jacket there, because Chiang Mai is cold in December. Their neighbour will look after the cat.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why does Leo write questions down?",
+                "th": "ทำไมลีโอจดคำถามไว้"
+              },
+              "choices": [
+                "He wants to find out how planes fly.",
+                "His teacher asked him.",
+                "He wants to be a doctor."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What do people do in Thai homes?",
+                "th": "คนไทยทำอะไรในบ้าน"
+              },
+              "choices": [
+                "They take off their shoes before they come in.",
+                "They put on gloves.",
+                "They write the date down."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who will look after the cat in December?",
+                "th": "ใครจะดูแลแมวในเดือนธันวาคม"
+              },
+              "choices": [
+                "The neighbour",
+                "Leo",
+                "Mali"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: where does it go?",
+        "th": "เขียน: วางกรรมตรงไหน"
+      },
+      "exercises": [
+        {
+          "id": "d254-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำเล็ก (ถอด; สวม)"
+          },
+          "text": "Please take ___ your shoes. Mali puts ___ her gloves before she works in the garden.",
+          "answer": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "id": "d254-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Leo",
+            "took",
+            "his",
+            "boots",
+            "off",
+            "at",
+            "the",
+            "door"
+          ],
+          "answer": "Leo took his boots off at the door",
+          "accept": [
+            "Leo took off his boots at the door",
+            "At the door Leo took his boots off",
+            "At the door Leo took off his boots"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d254-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ใส่แจ็กเก็ตสิ อากาศหนาว",
+          "accept": [
+            "Put on your jacket. It is cold",
+            "Put on your jacket, It is cold",
+            "Put your jacket on. It is cold",
+            "Put your jacket on, It is cold",
+            "Put on a jacket. It is cold",
+            "Put on a jacket, It is cold",
+            "Put on the jacket. It is cold",
+            "Put on the jacket, It is cold",
+            "Put a jacket on. It is cold",
+            "Put a jacket on, It is cold",
+            "Put the jacket on. It is cold",
+            "Put the jacket on, It is cold",
+            "Wear your jacket. It is cold",
+            "Wear your jacket, It is cold",
+            "It is cold. Put on your jacket",
+            "It is cold, Put on your jacket",
+            "It is cold. Put your jacket on",
+            "It is cold, Put your jacket on",
+            "It is cold, so put on your jacket",
+            "It is cold, so put your jacket on"
+          ]
+        },
+        {
+          "id": "d254-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ใครจะดูแลแมวตอนที่เราไปเชียงใหม่",
+          "accept": [
+            "Who will look after the cat when we go to Chiang Mai",
+            "Who is going to look after the cat when we go to Chiang Mai",
+            "When we go to Chiang Mai, who will look after the cat",
+            "When we go to Chiang Mai, who is going to look after the cat"
+          ]
+        },
+        {
+          "id": "d254-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-look-after",
+          "prompt": "เขียนหนึ่งประโยคเกี่ยวกับคนหรือสัตว์ที่คุณดูแล ใช้ look after",
+          "samples": [
+            {
+              "en": "I look after my little brother on Saturdays.",
+              "th": "ฉันดูแลน้องชายทุกวันเสาร์"
+            },
+            {
+              "en": "My neighbour looks after my plants when I am away.",
+              "th": "เพื่อนบ้านดูแลต้นไม้ของฉันเวลาที่ฉันไม่อยู่"
+            }
+          ]
+        },
+        {
+          "id": "d254-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-glove"
+        }
+      ]
+    }
+  ]
+}
