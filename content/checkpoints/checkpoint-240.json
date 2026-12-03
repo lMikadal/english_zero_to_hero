@@ -1,0 +1,952 @@
+{
+  "afterDay": 240,
+  "cefr": "A2",
+  "title": {
+    "en": "Checkpoint 8: days 211–240",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 8: วันที่ 211–240"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        216,
+        223,
+        230,
+        237
+      ],
+      "exercises": [
+        {
+          "id": "c240-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "ship",
+              "b": "chip",
+              "answer": "b"
+            },
+            {
+              "a": "cheap",
+              "b": "sheep",
+              "answer": "a"
+            },
+            {
+              "a": "which",
+              "b": "wish",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "ch",
+            "sh"
+          ]
+        },
+        {
+          "id": "c240-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "sea",
+              "b": "she",
+              "answer": "b"
+            },
+            {
+              "a": "sell",
+              "b": "shell",
+              "answer": "a"
+            },
+            {
+              "a": "sort",
+              "b": "short",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "sh",
+            "s"
+          ]
+        },
+        {
+          "id": "c240-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "cheap",
+              "b": "jeep",
+              "answer": "a"
+            },
+            {
+              "a": "Jess",
+              "b": "chess",
+              "answer": "b"
+            },
+            {
+              "a": "rich",
+              "b": "ridge",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "ch",
+            "jh"
+          ]
+        },
+        {
+          "id": "c240-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีเสียง -ed ท้ายคำหรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "pick",
+              "b": "picked",
+              "answer": "b"
+            },
+            {
+              "a": "fixed",
+              "b": "fix",
+              "answer": "b"
+            },
+            {
+              "a": "reached",
+              "b": "reach",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "-ed",
+            "t"
+          ]
+        },
+        {
+          "id": "c240-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีพยางค์ -ed ท้ายคำหรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "paint",
+              "b": "painted",
+              "answer": "b"
+            },
+            {
+              "a": "needed",
+              "b": "need",
+              "answer": "a"
+            },
+            {
+              "a": "visit",
+              "b": "visited",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "id"
+          ]
+        },
+        {
+          "id": "c240-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "made",
+              "b": "mate",
+              "answer": "a"
+            },
+            {
+              "a": "height",
+              "b": "hide",
+              "answer": "a"
+            },
+            {
+              "a": "send",
+              "b": "sent",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "d",
+            "t"
+          ]
+        },
+        {
+          "id": "c240-pron-07",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "still",
+              "b": "steal",
+              "answer": "a"
+            },
+            {
+              "a": "feet",
+              "b": "fit",
+              "answer": "a"
+            },
+            {
+              "a": "hit",
+              "b": "heat",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "ih",
+            "ee"
+          ]
+        },
+        {
+          "id": "c240-pron-08",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "three",
+              "b": "tree",
+              "answer": "b"
+            },
+            {
+              "a": "thin",
+              "b": "tin",
+              "answer": "a"
+            },
+            {
+              "a": "both",
+              "b": "boat",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "th",
+            "t"
+          ]
+        },
+        {
+          "id": "c240-pron-09",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "vest",
+              "b": "west",
+              "answer": "b"
+            },
+            {
+              "a": "wet",
+              "b": "vet",
+              "answer": "a"
+            },
+            {
+              "a": "verse",
+              "b": "worse",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "v",
+            "w"
+          ]
+        },
+        {
+          "id": "c240-pron-10",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "rock",
+              "b": "lock",
+              "answer": "a"
+            },
+            {
+              "a": "fly",
+              "b": "fry",
+              "answer": "b"
+            },
+            {
+              "a": "glass",
+              "b": "grass",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "r",
+            "l"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        216,
+        223,
+        230,
+        237
+      ],
+      "exercises": [
+        {
+          "id": "c240-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังลีโอคุยโทรศัพท์กับมาลี แล้วตอบคำถาม"
+          },
+          "audioText": "Leo: Mali, I have some exciting news! When I started chess, I played with Ann a lot, but I couldn't win a game. I practised every day, and last month I was able to win one game. Ann was surprised, but she was not annoyed. Mali: Good job, Leo! I am not surprised. You always make an effort.",
+          "question": {
+            "en": "What was Leo able to do last month?",
+            "th": "เดือนที่แล้วลีโอทำอะไรได้สำเร็จ"
+          },
+          "choices": [
+            "He was able to win every game",
+            "He was able to win one game",
+            "He was able to teach Ann chess"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c240-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาในร้านแล้วตอบคำถาม"
+          },
+          "audioText": "Tom: Kate, can you do me a favour? I need a new phone, but I can't make a decision. Kate: Yes. Both phones are from a good brand. Tom: Is the black phone as fast as the white phone? Kate: Yes, it is, and the price is the same. But the black phone is not as simple as the white phone. Tom: Then I will take the white phone.",
+          "question": {
+            "en": "Why does Tom choose the white phone?",
+            "th": "ทำไมทอมเลือกโทรศัพท์สีขาว"
+          },
+          "choices": [
+            "The black phone is more expensive",
+            "The black phone is slower",
+            "The black phone is not as simple"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c240-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังลีโอถามเรย์เรื่องหมู่บ้านของเขา แล้วตอบคำถาม"
+          },
+          "audioText": "Leo: Ray, when was electricity brought to your village? Ray: It was brought when I was ten. Until then, candles were used at night. Leo: Were the roads fixed then, too? Ray: No, they weren't. The roads were dirty for a long time. They were fixed many years later.",
+          "question": {
+            "en": "When was electricity brought to Ray's village?",
+            "th": "ไฟฟ้ามาถึงหมู่บ้านของเรย์เมื่อไร"
+          },
+          "choices": [
+            "Last year",
+            "When Ray was ten",
+            "When Leo was born"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c240-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาเรื่องรูปถ่าย แล้วตอบคำถาม"
+          },
+          "audioText": "Kate: Who is the man who is standing next to your sister in this photo? Tom: He is the photographer who took the photos at the festival. Kate: And the camera that he has? Tom: It is the camera that he uses for the newspaper. It is very old.",
+          "question": {
+            "en": "Who is the man who is standing next to Tom's sister?",
+            "th": "ผู้ชายที่ยืนข้างน้องสาวของทอมคือใคร"
+          },
+          "choices": [
+            "An actor",
+            "Tom's teacher",
+            "A photographer"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c240-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "I was nervous before the test, but I was able to answer every question."
+        },
+        {
+          "id": "c240-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "These bags are made of leather, and they are made by hand."
+        },
+        {
+          "id": "c240-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "The old clock in the tower was fixed, and it still works."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        217,
+        224,
+        231,
+        238
+      ],
+      "exercises": [
+        {
+          "id": "c240-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด พูดนามกับส่วนขยาย (who / that ...) ต่อกันเป็นก้อนเดียว that กับ who พูดเบา แล้วเว้นจังหวะสั้น ๆ ก่อนกริยาหลัก ไม่ต้องหยุดหลังนาม (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "The book that I am reading is interesting.",
+            "The friend who helped me is very kind.",
+            "The bus that goes to my school is often late.",
+            "The cake that my mother made was excellent."
+          ],
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "c240-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม was พูดเบาและเร็ว เน้นคำที่มีความหมาย box, found, bridge, given, museum (ไม่นับคะแนน)"
+          },
+          "text": "The box was found under the bridge, and it was given to the museum.",
+          "ipa": "/ðə bɑːks wəz faʊnd ˈʌndər ðə brɪdʒ ənd ɪt wəz ˈɡɪvn tə ðə mjuˈziːəm/",
+          "phonemes": [
+            "was",
+            "stress"
+          ]
+        },
+        {
+          "id": "c240-speak-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ท้าย surprised เป็นเสียง d เบา ๆ ท้าย excited เพิ่มพยางค์ และท้าย clapped เป็นเสียง t สั้น ๆ ไม่เติมสระ (ไม่นับคะแนน)"
+          },
+          "text": "I was surprised and excited when the audience clapped.",
+          "ipa": "/aɪ wəz sərˈpraɪzd ənd ɪkˈsaɪtɪd wen ði ˈɔːdiəns klæpt/",
+          "phonemes": [
+            "d",
+            "id",
+            "t"
+          ]
+        },
+        {
+          "id": "c240-speak-04",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม chose, cheap และ children กักลมแล้วปล่อยแรง ส่วน she, shoes และ shop ลมไหลยาวไม่กัก (ไม่นับคะแนน)"
+          },
+          "text": "She chose cheap shoes for her children at the shop.",
+          "ipa": "/ʃi tʃoʊz tʃiːp ʃuːz fər hər ˈtʃɪldrən ət ðə ʃɑːp/",
+          "phonemes": [
+            "ch",
+            "sh"
+          ]
+        },
+        {
+          "id": "c240-speak-05",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "What could you do when you were a child? What couldn't you do?",
+          "sampleAnswer": "When I was a child, I could ride a bike, but I couldn't swim. Last year I took lessons, and I was able to swim across the pool.",
+          "keywords": [
+            "could",
+            "couldn't"
+          ]
+        },
+        {
+          "id": "c240-speak-06",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "Tell me about something that you bought last month. What is it made of, and where was it made?",
+          "sampleAnswer": "I bought a bag that I use every day. It is made of leather, and it was made by hand in Chiang Mai.",
+          "keywords": [
+            "that",
+            "made"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        216,
+        223,
+        230,
+        237
+      ],
+      "exercises": [
+        {
+          "id": "c240-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องของทอมแล้วตอบคำถาม"
+          },
+          "text": "When Tom was a child, he couldn't play an instrument, and his music lessons were boring. When he was twenty, he went to a piano concert, and he was amazed. He started piano lessons again, and he made a lot of progress. Last month he performed in a concert. Before the concert he was very nervous. In the middle of his song, he forgot the music, and he was embarrassed. But he did not stop, and he was able to finish the song. The audience clapped, and Tom felt relaxed. \"It was a frightening evening,\" he said, \"but it was exciting, too.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What couldn't Tom do when he was a child?",
+                "th": "ตอนเด็กทอมทำอะไรไม่ได้"
+              },
+              "choices": [
+                "Play an instrument",
+                "Listen to music",
+                "Go to school"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How did Tom feel before the concert?",
+                "th": "ก่อนคอนเสิร์ตทอมรู้สึกอย่างไร"
+              },
+              "choices": [
+                "Bored",
+                "Nervous",
+                "Relaxed"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What was Tom able to do in the concert?",
+                "th": "ในคอนเสิร์ตทอมทำอะไรได้สำเร็จ"
+              },
+              "choices": [
+                "Remember all the music",
+                "Play the guitar",
+                "Finish the song"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c240-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องร้านของเคทแล้วตอบคำถาม"
+          },
+          "text": "Kate has a small shop at the market. All her products are handmade. Her bags are made of leather, and her rings are made of silver. The leather is imported, but the silver is bought in Thailand. The bags are made by Kate, and the rings are made by her sister. Both the bags and the rings are popular. A ring is not as expensive as a bag, but neither is cheap. Every Monday Kate makes a list of her products, and her sister does the shopping for the shop.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who makes the rings?",
+                "th": "ใครทำแหวน"
+              },
+              "choices": [
+                "Kate's sister",
+                "Kate",
+                "A factory"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is imported?",
+                "th": "อะไรเป็นของนำเข้า"
+              },
+              "choices": [
+                "The silver",
+                "The leather",
+                "The rings"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Which is more expensive?",
+                "th": "อะไรแพงกว่า"
+              },
+              "choices": [
+                "A ring",
+                "They are the same price",
+                "A bag"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c240-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านโครงงานประวัติศาสตร์ของลีโอ แล้วตอบคำถาม"
+          },
+          "text": "THE OLD TOWN, by Leo. The palace was built for a king three centuries ago. It was built of stone, and it has a large garden. Today it is a museum. The huge painting in the room at the end of the tour was painted by the queen, but the other paintings that you can see in the museum were painted by artists. The stone bridge was built two centuries ago by a ruler, and it is still used every day. Was the queen's gold hidden under the bridge? Nobody can say. A small box was found under the bridge, but nothing was in it. The workers who found the box gave it to the museum.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Leo say about the huge painting?",
+                "th": "ลีโอเขียนถึงภาพเขียนสีขนาดใหญ่มากว่าอย่างไร"
+              },
+              "choices": [
+                "It was painted by the queen.",
+                "It was painted by artists.",
+                "It is a copy."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When was the bridge built?",
+                "th": "สะพานสร้างเมื่อไร"
+              },
+              "choices": [
+                "Three centuries ago",
+                "Two centuries ago",
+                "A century ago"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who gave the box to the museum?",
+                "th": "ใครมอบกล่องให้พิพิธภัณฑ์"
+              },
+              "choices": [
+                "A journalist",
+                "The queen",
+                "The workers who found it"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        216,
+        223,
+        230,
+        237
+      ],
+      "exercises": [
+        {
+          "id": "c240-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยคคำถาม"
+          },
+          "words": [
+            "was",
+            "Who",
+            "the",
+            "palace",
+            "for",
+            "built"
+          ],
+          "answer": "Who was the palace built for"
+        },
+        {
+          "id": "c240-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "the",
+            "Both",
+            "laptop",
+            "and",
+            "the",
+            "tablet",
+            "are",
+            "useful"
+          ],
+          "answer": "Both the laptop and the tablet are useful",
+          "accept": [
+            "Both the tablet and the laptop are useful",
+            "The laptop and the tablet are both useful",
+            "The tablet and the laptop are both useful",
+            "Are both the laptop and the tablet useful",
+            "Are both the tablet and the laptop useful",
+            "Are the laptop and the tablet both useful",
+            "Are the tablet and the laptop both useful"
+          ]
+        },
+        {
+          "id": "c240-write-03",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "film",
+            "The",
+            "that",
+            "we",
+            "watched",
+            "was",
+            "boring"
+          ],
+          "answer": "The film that we watched was boring",
+          "accept": [
+            "Was the film that we watched boring",
+            "We watched the film that was boring"
+          ]
+        },
+        {
+          "id": "c240-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม could, couldn't, able, bored หรือ boring ในช่องว่าง (ใช้ทุกคำ คำละครั้ง แต่ละช่องดูจากประโยคของมันเอง)"
+          },
+          "text": "Ray was strong and fast when he was young, so he ___ climb every tree in the village. Ray's village had no pool, so he ___ swim. The test was difficult, but Leo was ___ to solve every problem. It is raining and I can't play football, so I am ___. This book is ___. I do not want to read it.",
+          "answer": [
+            "could",
+            "couldn't",
+            "able",
+            "bored",
+            "boring"
+          ],
+          "strict": false
+        },
+        {
+          "id": "c240-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม make หรือ do ให้ถูกรูป หรือเติม both, either, neither หรือ as (ช่องละหนึ่งคำ แต่ละช่องดูจากประโยคของมันเอง)"
+          },
+          "text": "I ___ my bed every morning. Dan ___ the laundry every Sunday. ___ Dan nor Rose drinks coffee at night. You can have ___ tea or juice. The black tablet is ___ fast as the white tablet.",
+          "answer": [
+            "make",
+            "does",
+            "neither",
+            "either",
+            "as"
+          ]
+        },
+        {
+          "id": "c240-write-06",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในวงเล็บให้ถูกรูป: is / are / was / were + กริยาช่อง 3 (ช่องละสองคำ ดูเวลาจากประโยคของมันเอง)"
+          },
+          "text": "First the tea leaves ___ (pick) by hand, and then they are heated. A lot of cars ___ (make) in Thailand, and they are sold in other countries. The stone bridge ___ (build) two centuries ago. Nobody ___ (hurt) when the rock fell on Monday.",
+          "answer": [
+            "are picked",
+            "are made",
+            "was built",
+            "was hurt"
+          ]
+        },
+        {
+          "id": "c240-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ทำสำเร็จครั้งหนึ่ง: was able to หรือ managed to)"
+          },
+          "th": "เมื่อคืนประตูล็อก แต่ฉันเปิดมันได้จนได้",
+          "accept": [
+            "Last night the door was locked, but I was able to open it",
+            "The door was locked last night, but I was able to open it",
+            "Last night the door was locked, but I was able to open it in the end",
+            "The door was locked last night, but I was able to open it in the end",
+            "Last night the door was locked, but I managed to open it",
+            "The door was locked last night, but I managed to open it",
+            "Last night the door was locked, but I managed to open it in the end",
+            "The door was locked last night, but I managed to open it in the end",
+            "Last night the door was locked, but I was able to open the door",
+            "The door was locked last night, but I was able to open the door",
+            "Last night the door was locked, but I was able to open the door in the end",
+            "The door was locked last night, but I was able to open the door in the end",
+            "Last night the door was locked, but I managed to open the door",
+            "The door was locked last night, but I managed to open the door",
+            "Last night the door was locked, but I managed to open the door in the end",
+            "The door was locked last night, but I managed to open the door in the end"
+          ]
+        },
+        {
+          "id": "c240-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โทรศัพท์ของแอนไม่เก่าเท่าโทรศัพท์ของลีโอ",
+          "accept": [
+            "Ann's phone is not as old as Leo's phone",
+            "Ann's phone is not as old as Leo's",
+            "Ann's phone isn't as old as Leo's phone",
+            "Ann's phone isn't as old as Leo's",
+            "Leo's phone is older than Ann's phone",
+            "Leo's phone is older than Ann's",
+            "Ann's phone is newer than Leo's phone",
+            "Ann's phone is newer than Leo's"
+          ],
+          "strict": true
+        },
+        {
+          "id": "c240-write-09",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ช็อกโกแลตทำจากเมล็ดที่ขึ้นบนต้นไม้",
+          "accept": [
+            "Chocolate is made from beans that grow on trees",
+            "Chocolate is made from beans which grow on trees",
+            "Chocolate is made from beans that are grown on trees",
+            "Chocolate is made from beans which are grown on trees",
+            "Chocolate is made from beans growing on trees",
+            "Chocolate's made from beans that grow on trees",
+            "Chocolate's made from beans which grow on trees",
+            "Chocolate's made from beans that are grown on trees",
+            "Chocolate's made from beans which are grown on trees",
+            "Chocolate's made from beans growing on trees",
+            "They make chocolate from beans that grow on trees",
+            "They make chocolate from beans which grow on trees",
+            "They make chocolate from beans that are grown on trees",
+            "They make chocolate from beans which are grown on trees",
+            "They make chocolate from beans growing on trees",
+            "People make chocolate from beans that grow on trees",
+            "People make chocolate from beans which grow on trees",
+            "People make chocolate from beans that are grown on trees",
+            "People make chocolate from beans which are grown on trees",
+            "People make chocolate from beans growing on trees"
+          ]
+        },
+        {
+          "id": "c240-write-10",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พระราชวังนี้สร้างให้กษัตริย์เมื่อสามศตวรรษที่แล้วหรือ",
+          "accept": [
+            "Was this palace built for a king three centuries ago",
+            "Was this palace built three centuries ago for a king",
+            "Was this palace built for the king three centuries ago",
+            "Was this palace built three centuries ago for the king",
+            "Was the palace built for a king three centuries ago",
+            "Was the palace built three centuries ago for a king",
+            "Was the palace built for the king three centuries ago",
+            "Was the palace built three centuries ago for the king",
+            "Did they build this palace for a king three centuries ago",
+            "Did they build this palace three centuries ago for a king",
+            "Did they build this palace for the king three centuries ago",
+            "Did they build this palace three centuries ago for the king",
+            "Did they build the palace for a king three centuries ago",
+            "Did they build the palace three centuries ago for a king",
+            "Did they build the palace for the king three centuries ago",
+            "Did they build the palace three centuries ago for the king",
+            "Did people build this palace for a king three centuries ago",
+            "Did people build this palace three centuries ago for a king",
+            "Did people build this palace for the king three centuries ago",
+            "Did people build this palace three centuries ago for the king",
+            "Did people build the palace for a king three centuries ago",
+            "Did people build the palace three centuries ago for a king",
+            "Did people build the palace for the king three centuries ago",
+            "Did people build the palace three centuries ago for the king"
+          ]
+        },
+        {
+          "id": "c240-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-beginner"
+            },
+            {
+              "vocabId": "v-audience"
+            },
+            {
+              "vocabId": "v-complaint"
+            },
+            {
+              "vocabId": "v-refund"
+            },
+            {
+              "vocabId": "v-chore"
+            }
+          ]
+        },
+        {
+          "id": "c240-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-factory"
+            },
+            {
+              "vocabId": "v-ingredient"
+            },
+            {
+              "vocabId": "v-leather"
+            },
+            {
+              "vocabId": "v-journalist"
+            },
+            {
+              "vocabId": "v-tool"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
