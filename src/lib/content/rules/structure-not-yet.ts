@@ -3,7 +3,7 @@
 // placeholder for phase 4 (not in the phase-3 outline). Structures that cannot be found cheaply (verb + to / bare infinitive patterns,
 // "so / such", future "will" for decisions, noun clauses after "know / think") are NOT here: leave them to the reviewer.
 // Conditionals (if / unless) and the present continuous for the future were detectors here until weeks 28-29; they are now ERROR gates of grammar-not-yet; so are would beyond would like (204) and could / was able to (211) since weeks 30-31,
-// and where / whose relatives (246) and the phrasal verbs of the bank (253 / 254, one gate per entry) since weeks 36-37.
+// and where / whose relatives (246) and the phrasal verbs of the bank (253 / 254, one gate per entry) since weeks 36-37, and might / may (260) since week 38.
 import type { Problem } from "../loader";
 import type { Exercise } from "../schema";
 import { isParticipleLike } from "@/lib/answers/equivalents";
@@ -38,7 +38,12 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
   },
   { id: "reported-speech", day: PHASE_4_DAY, what: "reported speech (said that / told me / asked if)", test: (s) => /\b(?:said|says|say)\s+that\b|\btold\s+(?:me|him|her|us|them|you)\s+(?:that|to|i|you|he|she|it|we|they)\b|\basked\s+(?:(?:me|him|her|us|them|you)\s+)?(?:if|whether)\b/.test(s) },
   { id: "bare-quote-command", day: PHASE_4_DAY, what: "a bare reported command (The referee says stop: use a verb, The referee stops the match)", test: (s) => /\b(?:referee|teacher|coach|police|guard|doctor|boss|manager)\s+(?:says|said)\s+(?:stop|go|wait|run|sit|stand)\b/.test(s) },
-  { id: "might-may-shall", day: 260, what: "might / may / shall (possibility, offers)", test: (s) => /\bmight\b|\bshall\b/.test(s) || /\bmay\b/.test(s) },
+  // might / may (260) are an ERROR gate of grammar-not-yet since week 38 (modals-deduction); shall (offers, suggestions) stays phase 4
+  { id: "shall", day: PHASE_4_DAY, what: "shall for offers and suggestions (Shall we go? Shall I help you?)", test: (s) => /\bshall\b/.test(s) },
+  {
+    id: "perfect-modal", day: PHASE_4_DAY, what: "a perfect modal for the past (must have been, might have gone, can't have seen, should have visited); week 38 teaches deduction about now only (He must be tired)",
+    test: (s, h) => [...s.matchAll(/\b(?:must|mustn't|might|mightn't|may|can't|cannot|could|couldn't|should|shouldn't|would|wouldn't)\s+(?:not\s+)?have\s+([a-z]+)\b/g)].some((m) => h.participles.has(m[1]) || (isParticipleLike(m[1]) && !h.nouns.has(m[1]))),
+  },
   { id: "past-perfect", day: PHASE_4_DAY, what: "the past perfect (had + past participle)", test: (s, h) => [...s.matchAll(/\bhad\s+(?:(?:never|already|just|not|also|ever)\s+)*([a-z]+)\b/g)].some((m) => m[1] !== "to" && (h.participles.has(m[1]) && !h.nouns.has(m[1])) && /^(?:been|gone|seen|eaten|done|taken|written|given|finished|visited|left|made|arrived|started|lost|forgotten|worked|played|lived)$/.test(m[1])) },
   { id: "contracted-perfect", day: 151, what: "'s / 've before a past participle (He's been, I've seen)", test: (s) => /\b(?:he|she|it|there|that|who|what|where|i|you|we|they)'(?:s|ve)\s+(?:never\s+|already\s+|just\s+|not\s+|also\s+)?(?:been|gone|seen|eaten|written|taken|given|driven|ridden|spoken|swum|sung|drawn|forgotten|flown|done)\b/.test(s) },
   { id: "have-got", day: PHASE_4_DAY, what: "have got / has got", test: (s) => /\b(?:have|has|haven't|hasn't)\s+(?:not\s+)?got\b|\b(?:i|you|we|they|he|she|it)'(?:ve|s)\s+(?:not\s+)?got\b/.test(s) },

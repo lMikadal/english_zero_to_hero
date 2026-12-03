@@ -52,6 +52,7 @@ import { checkDomesticFlight } from "./domestic-flight";
 import { checkHavePolicyAccepts } from "./have-policy-accepts";
 import { checkProhibitionAccepts } from "./prohibition-accepts";
 import { checkHaveToForm, checkModalBase, checkModalDoSupport, checkWouldLikeForm } from "./modal-base";
+import { checkDeductionForm, checkMaybeForm } from "./deduction-form";
 import { checkWrongComparative } from "./wrong-comparative";
 import { checkMissingTheSuperlative, checkSuperlativeGroup, checkWrongSuperlative } from "./wrong-superlative";
 import { checkInfinitiveForm, checkWantBareVerb } from "./infinitive-form";
@@ -115,6 +116,8 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkLiteralEscape(ctx),
     ...checkModalBase(ctx),
     ...checkModalDoSupport(ctx),
+    ...checkDeductionForm(ctx),
+    ...checkMaybeForm(ctx),
     ...checkHaveToForm(ctx),
     ...checkWouldLikeForm(ctx),
     ...checkWrongComparative(ctx),
