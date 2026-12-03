@@ -21,6 +21,8 @@ const BEFORE = ["ของ", "กับ", "และ", "คือ", "ว่า",
 const AFTER = ["อายุ", "อยู่", "เป็น", "มา", "ไป", "สะกด", "ทำ", "พูด", "ถาม", "ตอบ", "ใส่", "ชอบ", "มี", "กับ", "และ", "คือ", "ซื้อ", "อาศัย", "สี", "ราคา", "เท่า", "ที่", "ใช่", "ก็", "หรือ", "ได้", "ต้อง", "ควร", "ห้าม", "บอก", "พบ", "เจอ", "รัก", "จะ", "กำลัง", "ไม่", "ใน", "ด้วย", "ดื่ม", "กิน", "สั่ง", "อยาก", "ไม่ชอบ", "เขียน", "ว่าย", "ขับ", "ปีน", "นอน", "ร้อง", "พัก", "อ่าน", "เดินทาง", "ปิด", "เล่น", "ตั้ง", "เคย", "เพิ่ง", "ยัง", "บิน", "แพ้", "หาย", "ถ่าย", "ล่อง", "แล่น", "ชนะ", "ช่วย", "เกิด", "วาด", "สอน", "เอา", "แต่ง", "เรียน", "ลาออก", "เกษียณ", "สมัคร", "ย้าย", "ตกแต่ง", "กำลัง", "เสนอ", "วิ่ง", "หวัง", "แล้ว", "ตั้งใจ", "รู้สึก", "เมื่อ", "ซ่อม", "นับ", "แก้", "ประหม่า", "สนใจ", "ตื่นเต้น", "อาย", "สับสน", "หา", "เลือก", "เก็บ", "ฝาก", "คิดถึง"];
 
 const THAI = /[฀-๿]/;
+/** Vowels written before their consonant (เ แ โ ใ ไ): they start a syllable, so a name cannot end with one. */
+const LEADING_VOWEL = /[\u0E40-\u0E44]/;
 const cp = (s: string) => [...s];
 
 /** Vowel signs and tone marks that sit on a consonant (ั ิ ี ึ ื ุ ู ็ ่ ้ ๊ ๋ ์): a dropped or added one is the commonest slip, so it counts as no edit. */
@@ -75,6 +77,7 @@ export function thaiNameMismatches(text: string, forms: Readonly<Record<string, 
       for (let len = f.length + 1; len >= f.length - 1; len--) {
         const w = chars.slice(i, i + len);
         if (w.length !== len || !w.every((c) => THAI.test(c)) || !boundaryAfter(i + len)) continue;
+        if (LEADING_VOWEL.test(w[w.length - 1])) continue; // a Thai syllable never ends on เ แ โ ใ ไ: that vowel opens the next word (ลีโอเก็บ, แดนเสีย)
         const s = w.join("");
         if (knownSet.has(s) || isWord(s)) continue;
         const wl = letters(w), fl = letters(f);
