@@ -173,7 +173,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าลีโอดูแผนที่เก่าได้ที่ไหน"
           },
-          "audioText": "Leo: Excuse me, is this map old? Guide: No, it is a copy. The old map is very old, so it is kept in a special room. Leo: When was the old map made? Guide: It was made two centuries ago. You can see it in the special room at the end of the tour.",
+          "audioText": "Leo: Excuse me, is this map old? Guide: No, it is a copy. The old map is very important, so it is kept in a special room. Leo: When was the old map made? Guide: It was made two centuries ago. You can see it in the special room at the end of the tour.",
           "question": {
             "en": "Where can Leo see the old map?",
             "th": "ลีโอดูแผนที่เก่าได้ที่ไหน"
@@ -290,8 +290,8 @@
             },
             {
               "partner": {
-                "en": "Thank you. Do you have one more question about the palace?",
-                "th": "ขอบคุณ มีคำถามเกี่ยวกับพระราชวังอีกไหม"
+                "en": "Thank you for your question. Do you have one more question about the palace?",
+                "th": "ขอบคุณสำหรับคำถาม มีคำถามเกี่ยวกับพระราชวังอีกไหม"
               },
               "sample": {
                 "en": "Yes. When was the main gate built?",
