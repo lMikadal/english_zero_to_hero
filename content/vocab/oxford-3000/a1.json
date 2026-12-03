@@ -12374,7 +12374,7 @@
     "ipa": { "us": "/ˈevriθɪŋ/", "uk": "/ˈevriθɪŋ/" },
     "th": "ทุกอย่าง",
     "topics": ["function_words"],
-    "examples": [{ "en": "Everything was ready for the festival.", "th": "ทุกอย่างพร้อมสำหรับเทศกาล" }, { "en": "Rose cleaned everything in the kitchen.", "th": "โรสทำความสะอาดทุกอย่างในครัว" }],
+    "examples": [{ "en": "Everything was ready for the festival.", "th": "ทุกอย่างพร้อมสำหรับเทศกาล" }, { "en": "Everything in the kitchen is clean now.", "th": "ตอนนี้ทุกอย่างในครัวสะอาดแล้ว" }],
     "collocations": ["everything is fine"]
   },
   {

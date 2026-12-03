@@ -5392,7 +5392,7 @@
     "ipa": { "us": "/stɪl/", "uk": "/stɪl/" },
     "th": "ยังคง",
     "topics": ["time_dates"],
-    "examples": [{ "en": "Leo is still asleep.", "th": "ลีโอยังคงหลับอยู่" }, { "en": "The old bridge is still used today.", "th": "สะพานเก่ายังคงถูกใช้อยู่ทุกวันนี้" }],
+    "examples": [{ "en": "Leo is still at school.", "th": "ลีโอยังอยู่ที่โรงเรียน" }, { "en": "The old bridge is still used today.", "th": "สะพานเก่ายังคงถูกใช้อยู่ทุกวันนี้" }],
     "collocations": ["still open"]
   },
   {
