@@ -35,4 +35,13 @@ describe("wrong-past-form (error): a regular -ed form of a verb that has an irre
     expect(out).toHaveLength(1);
     expect(out[0].message).toContain("went");
   });
+  it("knows the heads of the phrasal verbs of week 37 (put, get, throw, break, know): putted on, getted up, throwed away, breaked down, knowed", () => {
+    const more = [...verbs, vocabItem({ id: "v-put", word: "put", pos: "verb", forms: { past: "put" } }), vocabItem({ id: "v-break", word: "break", pos: "verb", forms: { past: "broke" } }), vocabItem({ id: "v-know", word: "know", pos: "verb", forms: { past: "knew" } })];
+    for (const [t, w] of [["Leo putted on his coat.", "putted"], ["I getted up at six.", "getted"], ["Rose throwed it away.", "throwed"], ["The car breaked down.", "breaked"], ["I knowed it.", "knowed"]] as const) {
+      const out = run(say(t), more);
+      expect(out, t).toHaveLength(1);
+      expect(out[0].message).toContain(w);
+    }
+    expect(run(say("Leo put on his coat. I got up at six. The car broke down. Leo picked it up."), more)).toEqual([]);
+  });
 });

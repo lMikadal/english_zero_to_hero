@@ -68,3 +68,21 @@ describe("relative-accept (error): a translation with a relative clause accepts 
     expect(run(["The cat that lives next door is old"])).toEqual([]);
   });
 });
+
+describe("relative-form (error), weeks 36-37: where / whose mistakes", () => {
+  const bank = [...BANK, noun("place"), noun("town"), noun("house"), noun("village"), noun("car"), noun("cafe"), noun("mother"), vb("buy", { past: "bought", pastParticiple: "bought" }), vb("grow", { past: "grew", pastParticiple: "grown" })];
+  const run = (t: string) => tags(checkRelativeForm(buildContext(data([lessonFile(246, [], [{ id: exId(246, "speak"), type: "repeat_after_me", instruction, text: t } as Exercise])], [vocabFile(bank)]))));
+  it("flags which / that for a place where the clause has no object and no preposition (use where or in which)", () => {
+    for (const t of ["This is the place which I was born.", "The town that Ray was born is small.", "The house which we lived was old.", "This is the cafe that we met.", "The village which my mother grew up is near Chiang Mai.", "The town that I live is quiet."]) expect(run(t), t).toEqual(["relative-form:error"]);
+  });
+  it("is quiet on where, on a preposition at the end, and on a clause with an object", () => {
+    for (const t of ["This is the place where I was born.", "The house that we lived in was old.", "The town that I live in is quiet.", "The house which I bought is old.", "The cafe that Rose likes is near the bank.", "The village where my mother grew up is near Chiang Mai.", "The house in which I was born is old.", "The house that is near the bank is old.", "The place that I like is quiet."]) expect(run(t), t).toEqual([]);
+  });
+  it("flags who's for whose (who's is who is) and a possessive after whose", () => {
+    for (const t of ["The man who's car is red is a doctor.", "Who's bag is this?", "The woman whose her bag is red is Ann.", "The man whose the car is red is a doctor."]) expect(run(t), t).toEqual(["relative-form:error"]);
+  });
+  it("is quiet on whose + noun and on who's + an adjective, a determiner or -ing", () => {
+    for (const t of ["The man whose car is red is a doctor.", "Whose bag is this?", "The man who's a doctor lives here.", "The girl who's late is Ann.", "The man who's reading is my friend.", "Who's that man?"]) expect(run(t), t).toEqual([]);
+  });
+});
+
