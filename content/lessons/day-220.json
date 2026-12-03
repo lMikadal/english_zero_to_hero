@@ -1,0 +1,399 @@
+{
+  "day": 220,
+  "phase": 3,
+  "week": 32,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "As fast as a laptop: comparing devices",
+    "th": "เร็วเท่าแล็ปท็อป: เปรียบเทียบอุปกรณ์"
+  },
+  "objectives": [
+    {
+      "en": "Say two things are equal with as + adjective + as: The tablet is as fast as the laptop",
+      "th": "บอกว่าสองอย่างเท่ากันด้วย as + คำคุณศัพท์ + as: The tablet is as fast as the laptop"
+    },
+    {
+      "en": "Say they are not equal with not as ... as, and say the same as",
+      "th": "บอกว่าไม่เท่ากันด้วย not as ... as และใช้ the same as ได้"
+    },
+    {
+      "en": "Say the sound at the end of much and which",
+      "th": "ออกเสียงท้ายคำ much และ which ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-as",
+    "v-same",
+    "v-understand",
+    "v-laptop",
+    "v-tablet",
+    "v-device",
+    "v-useful",
+    "v-simple",
+    "v-powerful"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound in cheap and watch",
+        "th": "เสียงใน cheap และ watch"
+      },
+      "exercises": [
+        {
+          "id": "d220-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ch",
+          "ipa": "/tʃ/",
+          "tipTh": "cheap, much, which และ watch มีเสียง /tʃ/ กักลมแล้วปล่อยแรง เมื่ออยู่ท้ายคำต้องออกให้ได้ยิน ไม่ตัดทิ้ง ต่างจากเสียงลมยาวใน she และ shop",
+          "examples": [
+            "cheap",
+            "much",
+            "which",
+            "watch"
+          ]
+        },
+        {
+          "id": "d220-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม watch และ cheap มีเสียง /tʃ/"
+          },
+          "text": "This watch is as cheap as that watch.",
+          "ipa": "/ðɪs wɑːtʃ ɪz əz tʃiːp əz ðæt wɑːtʃ/",
+          "phonemes": [
+            "ch"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: laptop or tablet?",
+        "th": "ฟัง: แล็ปท็อปหรือแท็บเล็ต"
+      },
+      "exercises": [
+        {
+          "id": "d220-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "as ... as: เท่ากัน",
+          "bodyTh": "as + คำคุณศัพท์ + as = ... เท่ากับ: Leo is as tall as Ann. (สูงเท่ากัน) not as ... as = ไม่ ... เท่า: The tablet is not as heavy as the laptop. (เบากว่า) คำคุณศัพท์ไม่เติม -er และไม่ใช้ more ส่วน the same as = เหมือนกับ: My phone is the same as your phone.\nผิดบ่อย: Leo is as tall than Ann ✗ → Leo is as tall as Ann ✓ และ Leo is as taller as Ann ✗ → Leo is as tall as Ann ✓",
+          "examples": [
+            {
+              "en": "Leo is as tall as Ann.",
+              "th": "ลีโอสูงเท่ากับแอน"
+            },
+            {
+              "en": "The tablet is not as heavy as the laptop.",
+              "th": "แท็บเล็ตไม่หนักเท่าแล็ปท็อป"
+            },
+            {
+              "en": "The tablet is as fast as the laptop.",
+              "th": "แท็บเล็ตเร็วเท่ากับแล็ปท็อป"
+            },
+            {
+              "en": "My phone is the same as your phone.",
+              "th": "โทรศัพท์ของฉันเหมือนกับโทรศัพท์ของคุณ"
+            }
+          ],
+          "structures": [
+            "as-as"
+          ],
+          "table": [
+            [
+              "ความหมาย",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "เท่ากัน",
+              "as + คำคุณศัพท์ + as",
+              "as tall as Ann"
+            ],
+            [
+              "ไม่เท่า",
+              "not as + คำคุณศัพท์ + as",
+              "not as heavy as the laptop"
+            ],
+            [
+              "เหมือนกัน",
+              "the same as",
+              "the same as your phone"
+            ]
+          ]
+        },
+        {
+          "id": "d220-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแท็บเล็ตหนักเท่าแล็ปท็อปไหม"
+          },
+          "audioText": "Dan: I need a new device for work. I do not understand the difference between a laptop and a tablet. Nan: It is simple. The tablet is not as heavy as the laptop, and it is as fast as the laptop. Dan: Is it as powerful? Nan: No, it is not as powerful as the laptop, but it is very useful. The price is the same.",
+          "question": {
+            "en": "Is the tablet as heavy as the laptop?",
+            "th": "แท็บเล็ตหนักเท่าแล็ปท็อปไหม"
+          },
+          "choices": [
+            "No, it is not as heavy.",
+            "Yes, it is the same.",
+            "Yes, it is heavier."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d220-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-as"
+            },
+            {
+              "vocabId": "v-same"
+            },
+            {
+              "vocabId": "v-understand"
+            },
+            {
+              "vocabId": "v-laptop"
+            },
+            {
+              "vocabId": "v-tablet"
+            }
+          ]
+        },
+        {
+          "id": "d220-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-device"
+            },
+            {
+              "vocabId": "v-useful"
+            },
+            {
+              "vocabId": "v-simple"
+            },
+            {
+              "vocabId": "v-powerful"
+            }
+          ]
+        },
+        {
+          "id": "d220-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโทรศัพท์ของลีโอดีเท่าของแอนไหม"
+          },
+          "audioText": "Leo: My phone is the same as your phone, Ann, but your phone is not as old as my phone. Ann: Your phone is as good as my phone, Leo. It is simple and useful. Leo: I do not understand this app. Ann: It is as easy as a game. Look!",
+          "question": {
+            "en": "Is Leo's phone as good as Ann's phone?",
+            "th": "โทรศัพท์ของลีโอดีเท่าของแอนไหม"
+          },
+          "choices": [
+            "Yes, it is.",
+            "No, it is not.",
+            "No, it is very slow."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d220-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The tablet is as fast as the laptop. It is not as heavy.",
+          "accept": [
+            "The tablet is as fast as the laptop. It's not as heavy.",
+            "The tablet is as fast as the laptop. It isn't as heavy."
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: as ... as",
+        "th": "พูด: as ... as"
+      },
+      "exercises": [
+        {
+          "id": "d220-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Leo is as tall as Ann.",
+            "The tablet is as fast as the laptop.",
+            "The tablet is not as heavy as the laptop.",
+            "It is not as powerful as the laptop.",
+            "My phone is the same as your phone.",
+            "The price is the same.",
+            "I do not understand the difference.",
+            "It is a simple and useful device.",
+            "It is as easy as a game."
+          ]
+        },
+        {
+          "id": "d220-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เปรียบเทียบโทรศัพท์กับแล็ปท็อป พูดว่า A phone is not as ... as a laptop."
+          },
+          "prompt": "Is a phone as powerful as a laptop?",
+          "sampleAnswer": "No, a phone is not as powerful as a laptop.",
+          "keywords": [
+            "as"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Dan chooses a device",
+        "th": "อ่าน: แดนเลือกอุปกรณ์"
+      },
+      "exercises": [
+        {
+          "id": "d220-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Dan compares a laptop and a tablet in a shop. Both devices are from a famous brand. The tablet is as fast as the laptop, and it is not as heavy. The laptop is more powerful, but it is not as simple as the tablet. Dan does not understand the two prices: they are the same! The man in the shop says: \"The tablet is as useful as the laptop for email and films, but the laptop is better for work.\" Dan needs the device for work, so he chooses the laptop. Leo is sad: he wanted the tablet for games.",
+          "questions": [
+            {
+              "question": {
+                "en": "Is the tablet as heavy as the laptop?",
+                "th": "แท็บเล็ตหนักเท่าแล็ปท็อปไหม"
+              },
+              "choices": [
+                "No, it is not as heavy.",
+                "Yes, it is as heavy.",
+                "Yes, it is heavier."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does Dan choose the laptop?",
+                "th": "ทำไมแดนเลือกแล็ปท็อป"
+              },
+              "choices": [
+                "It is better for work.",
+                "It is cheaper.",
+                "It is not as heavy."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is the same?",
+                "th": "อะไรเท่ากัน"
+              },
+              "choices": [
+                "The price",
+                "The size",
+                "The colour"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: as ... as",
+        "th": "เขียน: as ... as"
+      },
+      "exercises": [
+        {
+          "id": "d220-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (เท่ากับ; ไม่ ... เท่า)"
+          },
+          "text": "Leo is as tall ___ Ann. The tablet is not ___ heavy as the laptop.",
+          "answer": [
+            "as",
+            "as"
+          ]
+        },
+        {
+          "id": "d220-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอสูงเท่ากับแอน",
+          "accept": [
+            "Leo is as tall as Ann",
+            "Leo's as tall as Ann",
+            "Ann is as tall as Leo",
+            "Ann's as tall as Leo"
+          ]
+        },
+        {
+          "id": "d220-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แท็บเล็ตไม่หนักเท่าแล็ปท็อป",
+          "accept": [
+            "The tablet is not as heavy as the laptop",
+            "A tablet is not as heavy as a laptop",
+            "Tablets are not as heavy as laptops",
+            "The laptop is heavier than the tablet",
+            "The laptop is heavier than a tablet",
+            "A laptop is heavier than the tablet",
+            "A laptop is heavier than a tablet"
+          ]
+        },
+        {
+          "id": "d220-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โทรศัพท์ของฉันเหมือนกับโทรศัพท์ของคุณ",
+          "accept": [
+            "My phone is the same as your phone",
+            "My phone is the same as yours",
+            "My phone and your phone are the same",
+            "Your phone is the same as my phone",
+            "Yours is the same as my phone"
+          ]
+        },
+        {
+          "id": "d220-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-device"
+        }
+      ]
+    }
+  ]
+}

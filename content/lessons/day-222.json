@@ -1,0 +1,360 @@
+{
+  "day": 222,
+  "phase": 3,
+  "week": 32,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Technology: click, search, download",
+    "th": "เทคโนโลยี: คลิก ค้นหา ดาวน์โหลด"
+  },
+  "objectives": [
+    {
+      "en": "Explain how to use a phone or an app: Click on the link. Install the app. Delete the file",
+      "th": "อธิบายวิธีใช้โทรศัพท์หรือแอป: Click on the link. Install the app. Delete the file"
+    },
+    {
+      "en": "Use the words song, update, click, link, file, delete, search, install and upload",
+      "th": "ใช้คำว่า song, update, click, link, file, delete, search, install และ upload ได้"
+    },
+    {
+      "en": "Tell the sound in share from the sound in search",
+      "th": "แยกเสียงใน share ออกจากเสียงท้ายคำ search ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-song",
+    "v-update",
+    "v-click",
+    "v-link",
+    "v-file",
+    "v-delete",
+    "v-search",
+    "v-install",
+    "v-upload"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound in share and the end of search",
+        "th": "เสียงใน share และท้ายคำ search"
+      },
+      "exercises": [
+        {
+          "id": "d222-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "sh",
+          "ipa": "/ʃ/",
+          "tipTh": "share, shop, show และ finish มีเสียง /ʃ/ ลมไหลยาวไม่กัก ส่วน search และ watch ลงท้ายด้วยเสียงกักลม ต้องออกเสียงท้ายให้ได้ยิน",
+          "examples": [
+            "share",
+            "shop",
+            "show",
+            "finish"
+          ]
+        },
+        {
+          "id": "d222-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม share มีเสียง /ʃ/ ส่วน search ลงท้ายด้วย /tʃ/"
+          },
+          "text": "Search for the song and share the link.",
+          "ipa": "/sɜːrtʃ fər ðə sɔːŋ ənd ʃer ðə lɪŋk/",
+          "phonemes": [
+            "sh",
+            "ch"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: how do I do it?",
+        "th": "ฟัง: ทำอย่างไร"
+      },
+      "exercises": [
+        {
+          "id": "d222-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอต้องทำอะไรกับแอป"
+          },
+          "audioText": "Ann: I like this song. Leo: Send me the link, please. Ann: Click on the link and download the song. Leo: My phone is slow. Ann: You must update the app, and delete the old files.",
+          "question": {
+            "en": "What must Leo do with the app?",
+            "th": "ลีโอต้องทำอะไรกับแอป"
+          },
+          "choices": [
+            "Update it",
+            "Delete it",
+            "Upload it"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d222-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-song"
+            },
+            {
+              "vocabId": "v-update"
+            },
+            {
+              "vocabId": "v-click"
+            },
+            {
+              "vocabId": "v-link"
+            },
+            {
+              "vocabId": "v-file"
+            }
+          ]
+        },
+        {
+          "id": "d222-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-delete"
+            },
+            {
+              "vocabId": "v-search"
+            },
+            {
+              "vocabId": "v-install"
+            },
+            {
+              "vocabId": "v-upload"
+            }
+          ]
+        },
+        {
+          "id": "d222-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเรย์ลบอะไรไป"
+          },
+          "audioText": "Ray: Leo, I do not understand my phone. How can I search for a song? Leo: It is simple. Click on this picture and write the name of the song. Ray: And how can I upload my photos? Leo: Install this app, and then click on a photo. Ray: I deleted a file by mistake! Leo: Do not worry. We can search for it.",
+          "question": {
+            "en": "What did Ray delete?",
+            "th": "เรย์ลบอะไรไป"
+          },
+          "choices": [
+            "A file",
+            "A song",
+            "An app"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d222-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Click on the link and download the song."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: how to do it",
+        "th": "พูด: วิธีทำ"
+      },
+      "exercises": [
+        {
+          "id": "d222-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I like this song.",
+            "Send me the link, please.",
+            "Click on the link.",
+            "Download the song.",
+            "You must update the app.",
+            "Delete the old files.",
+            "Search for the song.",
+            "Install this app.",
+            "I will upload the video tonight."
+          ]
+        },
+        {
+          "id": "d222-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกเพลงที่คุณชอบ พูดว่า My favourite song is ..."
+          },
+          "prompt": "What is your favourite song?",
+          "sampleAnswer": "My favourite song is an old song. I listen to it every day.",
+          "keywords": [
+            "song"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ray's new phone",
+        "th": "อ่าน: โทรศัพท์เครื่องใหม่ของเรย์"
+      },
+      "exercises": [
+        {
+          "id": "d222-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Ray has a new phone, and Leo is his teacher. \"Install this app,\" says Leo. \"Then you can search for a song.\" Ray searches for an old song and clicks on the link. He is happy: it is a song from his village! He wants to save the file, but he deletes it by mistake. \"Do not worry,\" says Leo. \"Click on the link again.\" Then Ray uploads a photo of his bike and sends it to Mali. \"You must update your phone every month,\" says Leo. Ray laughs: \"I am as old as this song. I do not want to update!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Ray search for?",
+                "th": "เรย์ค้นหาอะไร"
+              },
+              "choices": [
+                "An old song",
+                "A photo",
+                "An app"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Ray delete by mistake?",
+                "th": "เรย์เผลอลบอะไร"
+              },
+              "choices": [
+                "The file",
+                "The app",
+                "The photo"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who does Ray send a photo to?",
+                "th": "เรย์ส่งรูปให้ใคร"
+              },
+              "choices": [
+                "Mali",
+                "Leo",
+                "Ann"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: how to do it",
+        "th": "เขียน: วิธีทำ"
+      },
+      "exercises": [
+        {
+          "id": "d222-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (คลิก; ลบ)"
+          },
+          "text": "Please ___ on the link and download the song. Do not ___ the file.",
+          "answer": [
+            "click",
+            "delete"
+          ]
+        },
+        {
+          "id": "d222-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คลิกที่ลิงก์แล้วดาวน์โหลดเพลง",
+          "accept": [
+            "Click on the link and download the song",
+            "Click the link and download the song",
+            "Click on the link and then download the song",
+            "Click on the link, then download the song",
+            "Click the link and then download the song",
+            "Click the link, then download the song"
+          ]
+        },
+        {
+          "id": "d222-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานฉันเผลอลบไฟล์",
+          "accept": [
+            "Yesterday I deleted the file by mistake",
+            "Yesterday I deleted a file by mistake",
+            "I deleted the file by mistake yesterday",
+            "I deleted a file by mistake yesterday"
+          ]
+        },
+        {
+          "id": "d222-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณต้องอัปเดตแอป",
+          "accept": [
+            "You must update the app",
+            "You have to update the app",
+            "You need to update the app"
+          ]
+        },
+        {
+          "id": "d222-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-song",
+          "prompt": "เขียนหนึ่งประโยคเทียบเพลงสองเพลง ใช้ song กับ as ... as หรือ not as ... as",
+          "samples": [
+            {
+              "en": "This song is as good as the old song.",
+              "th": "เพลงนี้ดีเท่ากับเพลงเก่า"
+            },
+            {
+              "en": "The new song is not as long as the old song.",
+              "th": "เพลงใหม่ไม่ยาวเท่าเพลงเก่า"
+            }
+          ]
+        },
+        {
+          "id": "d222-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-search"
+        }
+      ]
+    }
+  ]
+}

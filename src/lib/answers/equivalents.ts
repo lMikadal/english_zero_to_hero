@@ -63,6 +63,7 @@ export const ADJECTIVES: ReadonlySet<string> = new Set((
   "special important interesting funny friendly careful lovely red blue green yellow black white brown pink orange purple grey gray hungry fun " +
   "daily regular awake fair possible humid extra serious responsible " +
   "worth able tiring surprising confusing relaxing embarrassing frightening annoying nervous lonely confident " +
+  "useful simple powerful handmade " +
   "favourite favorite next last wonderful terrible windy dark spicy fresh lazy strange better boring dangerous comfortable modern noisy deep wide popular rainy cloudy sunny wet dry nervous healthy fit sore vegetarian single double available proud lucky shy polite honest clever smart cute proud brave calm crazy rude silly all foreign local ancient amazing scary exciting unusual allergic tiny spacious born brave gentle clear perfect proper fluent rude quick hard traditional careless unforgettable honest"
 ).split(" "));
 const NUMBER_WORD_SET = new Set<string>([...NUMBER_WORDS.flatMap(([, w]) => w.split(" ")), "zero", "hundred", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]);

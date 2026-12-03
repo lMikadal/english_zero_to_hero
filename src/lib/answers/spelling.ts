@@ -23,7 +23,7 @@ const ll = (uk: string, us: string): Pair[] => [[`${uk}ed`, `${us}ed`], [`${uk}i
 
 export const SPELLING_PAIRS: readonly Pair[] = [
   ...n("colour", "color"), ["coloured", "colored"], ["colouring", "coloring"], ["colourful", "colorful"],
-  ...n("favourite", "favorite"), ...n("honour", "honor"), ...n("humour", "humor"), ...n("behaviour", "behavior"), ...n("flavour", "flavor"),
+  ...n("favourite", "favorite"), ...n("honour", "honor"), ...n("humour", "humor"), ...n("behaviour", "behavior"), ...n("flavour", "flavor"), ...n("favour", "favor"),
   ...n("labour", "labor"), ...n("harbour", "harbor"), ...n("neighbour", "neighbor"), ...n("neighbourhood", "neighborhood"),
   ...n("centre", "center"), ...n("metre", "meter"), ...n("kilometre", "kilometer"), ...n("centimetre", "centimeter"), ...n("litre", "liter"),
   ...n("theatre", "theater"), ...n("fibre", "fiber"), ...n("programme", "program"), ...n("mum", "mom"), ...n("aeroplane", "airplane"),

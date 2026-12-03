@@ -1,0 +1,378 @@
+{
+  "day": 223,
+  "phase": 3,
+  "week": 32,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: make or do, both, neither, as ... as",
+    "th": "ทบทวน: make หรือ do, both, neither, as ... as"
+  },
+  "objectives": [
+    {
+      "en": "Choose make or do with the right noun",
+      "th": "เลือก make หรือ do ให้ถูกกับคำนาม"
+    },
+    {
+      "en": "Talk about two things with both, either and neither",
+      "th": "พูดถึงของสองอย่างด้วย both, either และ neither"
+    },
+    {
+      "en": "Compare with as ... as and not as ... as",
+      "th": "เปรียบเทียบด้วย as ... as และ not as ... as"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d223-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม แยก /tʃ/ ใน which และ cheap ออกจาก /ʃ/ ใน shop และ shirt"
+          },
+          "text": "Which shop has a cheap shirt?",
+          "ipa": "/wɪtʃ ʃɑːp hæz ə tʃiːp ʃɜːrt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d223-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: make / do, both / either / neither, as ... as",
+          "bodyTh": "make = สร้าง ทำให้เกิด: make a mistake, make the bed do = งาน กิจกรรม: do homework, do the dishes both A and B = ทั้งสอง either A or B = อย่างใดอย่างหนึ่ง neither A nor B = ไม่ทั้งสอง as + คำคุณศัพท์ + as = เท่ากัน not as ... as = ไม่เท่า\nผิดบ่อย: I did a mistake ✗ → I made a mistake ✓ และ Leo is as tall than Ann ✗ → Leo is as tall as Ann ✓",
+          "examples": [
+            {
+              "en": "I made a mistake.",
+              "th": "ฉันทำผิดพลาด"
+            },
+            {
+              "en": "Both Leo and Ann like chess.",
+              "th": "ทั้งลีโอและแอนชอบหมากรุก"
+            },
+            {
+              "en": "Neither Dan nor Rose is tired.",
+              "th": "ทั้งแดนและโรสไม่เหนื่อย"
+            },
+            {
+              "en": "Leo is as tall as Ann.",
+              "th": "ลีโอสูงเท่ากับแอน"
+            }
+          ],
+          "structures": [
+            "make-do",
+            "both-either-neither",
+            "as-as"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "สร้าง / งาน",
+              "make / do + คำนาม",
+              "make a mistake, do homework"
+            ],
+            [
+              "สองอย่าง",
+              "both / either / neither",
+              "both bags, neither bag"
+            ],
+            [
+              "เท่ากัน",
+              "as + คำคุณศัพท์ + as",
+              "as fast as the laptop"
+            ]
+          ]
+        },
+        {
+          "id": "d223-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครทำห้องครัวรก"
+          },
+          "audioText": "Rose: On Sunday we do the chores. Dan vacuums the floor and does the laundry. Leo makes his bed, and then he makes a mess in the kitchen! Nan is doing research about food. I did her a favour: I made a list of shops. A lot of small shops do business at the market.",
+          "question": {
+            "en": "Who makes a mess?",
+            "th": "ใครทำห้องครัวรก"
+          },
+          "choices": [
+            "Leo",
+            "Dan",
+            "Nan"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d223-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่ามีรองเท้าคู่ไหนดีครบทุกอย่างไหม"
+          },
+          "audioText": "Dan: The red pair is good quality, but it is expensive. The blue pair is cheap, but the quality is not good. Neither pair is perfect. Leo can have either the red pair or the blue pair. The white pair is the last item in his size, and the quality is good.",
+          "question": {
+            "en": "Is either the red pair or the blue pair perfect?",
+            "th": "รองเท้าคู่สีแดงหรือสีน้ำเงินมีคู่ไหนดีครบทุกอย่างไหม"
+          },
+          "choices": [
+            "No, neither pair is perfect.",
+            "Yes, both pairs are perfect.",
+            "Yes, the red pair is perfect."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d223-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเครื่องไหนแรงกว่า"
+          },
+          "audioText": "Nan: A tablet is a useful device. It is not as heavy as a laptop, and it is as fast. A laptop is more powerful. Dan does not understand the prices: they are the same. A tablet is simple, so Ray can use it.",
+          "question": {
+            "en": "Which is more powerful?",
+            "th": "เครื่องไหนแรงกว่า"
+          },
+          "choices": [
+            "The laptop",
+            "The tablet",
+            "The phone"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d223-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Both bags are nice, but neither bag is as cheap as this bag."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d223-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I made a mistake.",
+            "Leo does his homework after dinner.",
+            "Do not make a mess.",
+            "Can you do me a favour?",
+            "Both Leo and Ann like chess.",
+            "You can have either tea or coffee.",
+            "Neither Dan nor Rose is tired.",
+            "Leo is as tall as Ann.",
+            "The tablet is not as heavy as the laptop.",
+            "The price is the same."
+          ]
+        },
+        {
+          "id": "d223-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกงานบ้านที่คุณทำ และงานบ้านที่คุณไม่ชอบ ใช้ do หรือ make"
+          },
+          "prompt": "Which chores do you do at home?",
+          "sampleAnswer": "I do the dishes and make my bed, but I do not like doing the laundry.",
+          "keywords": [
+            "do"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d223-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan wants a new device. She does research about two tablets on the internet. Both tablets are from a good brand, and both are good quality. The black tablet is as fast as the white tablet, but it is not as simple. Neither tablet is cheap. Nan can buy either the black tablet or the white tablet. The prices are the same, so the decision is difficult. She asks Rose: \"Do me a favour. Tell me about your tablet.\" Rose says: \"My tablet is the same as the white tablet. It is as powerful as a small laptop, and it is very useful.\" Nan makes a decision: she will buy the white tablet.",
+          "questions": [
+            {
+              "question": {
+                "en": "Which tablet is not as simple?",
+                "th": "แท็บเล็ตเครื่องไหนใช้ยากกว่า"
+              },
+              "choices": [
+                "The black tablet",
+                "The white tablet",
+                "Rose's tablet"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Is either tablet cheap?",
+                "th": "มีแท็บเล็ตเครื่องไหนถูกไหม"
+              },
+              "choices": [
+                "No, neither tablet is cheap.",
+                "Yes, both are cheap.",
+                "Yes, the white tablet is cheap."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which tablet will Nan buy?",
+                "th": "แนนจะซื้อแท็บเล็ตเครื่องไหน"
+              },
+              "choices": [
+                "The white tablet",
+                "The black tablet",
+                "Both tablets"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d223-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "tablet",
+            "is",
+            "as",
+            "fast",
+            "as",
+            "the",
+            "laptop"
+          ],
+          "answer": "The tablet is as fast as the laptop",
+          "statementOnly": true,
+          "accept": [
+            "The laptop is as fast as the tablet"
+          ]
+        },
+        {
+          "id": "d223-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วยรูปของ make หรือ do และ neither"
+          },
+          "text": "I ___ a mistake. Leo ___ his homework. ___ Dan nor Rose is tired.",
+          "answer": [
+            "made",
+            "does",
+            "neither"
+          ]
+        },
+        {
+          "id": "d223-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กระเป๋าทั้งสองใบสวย แต่ไม่มีใบไหนถูก",
+          "accept": [
+            "Both bags are nice, but neither bag is cheap",
+            "Both bags are nice, but neither is cheap",
+            "Both bags are beautiful, but neither bag is cheap",
+            "Both bags are beautiful, but neither is cheap",
+            "Both bags are nice, but neither of them is cheap",
+            "Both bags are beautiful, but neither of them is cheap"
+          ]
+        },
+        {
+          "id": "d223-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แล็ปท็อปไม่ง่ายเท่าแท็บเล็ต",
+          "accept": [
+            "The laptop is not as simple as the tablet",
+            "The laptop is not as easy as the tablet",
+            "A laptop is not as simple as a tablet",
+            "A laptop is not as easy as a tablet",
+            "Laptops are not as simple as tablets",
+            "Laptops are not as easy as tablets",
+            "The tablet is simpler than the laptop",
+            "The tablet is easier than the laptop"
+          ]
+        },
+        {
+          "id": "d223-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอทำการบ้านหลังอาหารเย็น",
+          "accept": [
+            "Leo does his homework after dinner",
+            "Leo does the homework after dinner",
+            "Leo does homework after dinner",
+            "After dinner Leo does his homework",
+            "After dinner Leo does the homework",
+            "After dinner Leo does homework"
+          ]
+        },
+        {
+          "id": "d223-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค เกี่ยวกับงานบ้านของคุณ และของสองอย่างที่คุณอยากซื้อ ใช้ make, do, both, neither และ as ... as ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about your chores and two things you want to buy. Use make, do, both, neither and as ... as.",
+          "minWords": 20
+        },
+        {
+          "id": "d223-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-either"
+        }
+      ]
+    }
+  ]
+}

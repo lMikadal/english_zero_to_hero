@@ -1,0 +1,383 @@
+{
+  "day": 231,
+  "phase": 3,
+  "week": 33,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: a famous product",
+    "th": "ภารกิจ: สินค้าที่มีชื่อเสียง"
+  },
+  "objectives": [
+    {
+      "en": "Tell a visitor about a famous product: what it is made of and how it is made",
+      "th": "เล่าให้นักท่องเที่ยวฟังเรื่องสินค้าที่มีชื่อเสียง: ทำจากอะไร และทำอย่างไร"
+    },
+    {
+      "en": "Explain a recipe step by step with imperatives",
+      "th": "อธิบายสูตรอาหารทีละขั้นด้วยประโยคคำสั่ง"
+    },
+    {
+      "en": "Write four sentences about a famous product or food from your country",
+      "th": "เขียน 4 ประโยค เรื่องสินค้าหรืออาหารที่มีชื่อเสียงจากประเทศของคุณ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d231-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม product ลงท้ายด้วย /t/ ส่วน made และ wood ลงท้ายด้วย /d/"
+          },
+          "text": "This product is made of wood and metal.",
+          "ipa": "/ðɪs ˈprɑːdʌkt ɪz meɪd əv wʊd ənd ˈmetl/",
+          "phonemes": [
+            "t",
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: products and orders",
+        "th": "ฟัง: สินค้าและการสั่งซื้อ"
+      },
+      "exercises": [
+        {
+          "id": "d231-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอพูดถึงช็อกโกแลตว่าอย่างไร"
+          },
+          "audioText": "Leo: Ann, chocolate is made from beans! The beans are grown on trees in hot countries. They are heated, and then sugar is added. Milk is added to milk chocolate. Ann: And it is delicious!",
+          "question": {
+            "en": "What does Leo say about chocolate?",
+            "th": "ลีโอพูดถึงช็อกโกแลตว่าอย่างไร"
+          },
+          "choices": [
+            "It is made from beans.",
+            "It is made from nuts.",
+            "It is made in a pan."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d231-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแหวนมีปัญหาอะไร"
+          },
+          "audioText": "Rose: I ordered a silver ring online. The package was damaged, and the ring was the wrong size. I made a complaint, and the shop replaced the ring. The service was very good.",
+          "question": {
+            "en": "What was wrong with the ring?",
+            "th": "แหวนมีปัญหาอะไร"
+          },
+          "choices": [
+            "It was the wrong size.",
+            "It was the wrong colour.",
+            "It was too expensive."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d231-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Coffee is made from beans, and cream is made from milk."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: a famous product",
+        "th": "พูด: สินค้าที่มีชื่อเสียง"
+      },
+      "exercises": [
+        {
+          "id": "d231-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Silk is made by hand in small villages.",
+            "The tea leaves are picked by hand.",
+            "A machine fills the bottles.",
+            "The cream is imported.",
+            "Fry the mushrooms in a pan.",
+            "Pour in the cream and stir.",
+            "Taste it, and serve it hot.",
+            "Gold is more expensive than silver.",
+            "The scarf is in a beautiful package.",
+            "Thailand exports rice and produces a lot of cars.",
+            "I drink tea with lemon."
+          ]
+        },
+        {
+          "id": "d231-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกวิธีทำไข่ดาวด้วยประโยคคำสั่ง"
+          },
+          "prompt": "How do you make a fried egg?",
+          "sampleAnswer": "Heat some oil in a pan. Add the egg and fry it. Serve it hot.",
+          "keywords": [
+            "fry"
+          ]
+        },
+        {
+          "id": "d231-speak-03",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: แนะนำสินค้าของประเทศคุณ"
+          },
+          "scenario": {
+            "en": "A visitor wants to buy a gift from your country. You help.",
+            "th": "นักท่องเที่ยวอยากซื้อของฝากจากประเทศของคุณ คุณช่วยแนะนำ"
+          },
+          "aiRole": "a visitor from another country",
+          "goals": [
+            {
+              "en": "Name a famous product",
+              "th": "บอกชื่อสินค้าที่มีชื่อเสียง"
+            },
+            {
+              "en": "Say how it is made",
+              "th": "บอกว่าทำอย่างไร"
+            },
+            {
+              "en": "Say where to buy it",
+              "th": "บอกว่าซื้อได้ที่ไหน"
+            },
+            {
+              "en": "Say if it is expensive",
+              "th": "บอกว่าแพงไหม"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hello! What is a famous product from your country?",
+                "th": "สวัสดี สินค้าที่มีชื่อเสียงของประเทศคุณคืออะไร"
+              },
+              "sample": {
+                "en": "Silk is a famous product from Thailand.",
+                "th": "ผ้าไหมเป็นสินค้าที่มีชื่อเสียงของประเทศไทย"
+              },
+              "hint": {
+                "th": "บอกชื่อสินค้าที่มีชื่อเสียงหนึ่งอย่าง"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. How do people make it?",
+                "th": "อย่างนี้นี่เอง เขาทำกันอย่างไร"
+              },
+              "sample": {
+                "en": "It is made by hand in small villages.",
+                "th": "ทำด้วยมือในหมู่บ้านเล็ก ๆ"
+              },
+              "hint": {
+                "th": "บอกว่าทำอย่างไร ใช้ is / are + กริยาช่อง 3"
+              }
+            },
+            {
+              "partner": {
+                "en": "Where can I buy it?",
+                "th": "ฉันซื้อได้ที่ไหน"
+              },
+              "sample": {
+                "en": "You can buy it at a market in Chiang Mai.",
+                "th": "คุณซื้อได้ที่ตลาดในเชียงใหม่"
+              },
+              "hint": {
+                "th": "บอกว่าซื้อได้ที่ไหน"
+              }
+            },
+            {
+              "partner": {
+                "en": "Is it expensive?",
+                "th": "แพงไหม"
+              },
+              "sample": {
+                "en": "It is not cheap, but the quality is very good.",
+                "th": "ไม่ถูก แต่คุณภาพดีมาก"
+              },
+              "hint": {
+                "th": "บอกว่าแพงหรือไม่แพง"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's week of products",
+        "th": "อ่าน: สัปดาห์แห่งสินค้าของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d231-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "This week I learned a lot about products. Ann and I visited a small factory near my house. The tables there are made of wood, and they are made by hand. My class visited a juice factory, too. There a machine fills the bottles. Mali called from a tea farm near Chiang Mai. Then Rose taught me her fried rice recipe. I fried the garlic and stirred the eggs. It was delicious! On Saturday Rose and I bought a silk scarf for Mali at a market. It is handmade, and I like its colour. The woman put it in a beautiful package.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Leo say about the tables?",
+                "th": "ลีโอพูดถึงโต๊ะว่าอย่างไร"
+              },
+              "choices": [
+                "They are made by hand.",
+                "They are made of metal.",
+                "They are made by a machine."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo do with the garlic?",
+                "th": "ลีโอทำอะไรกับกระเทียม"
+              },
+              "choices": [
+                "He fried it.",
+                "He stirred it.",
+                "He poured it."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Rose and Leo buy for Mali?",
+                "th": "โรสกับลีโอซื้ออะไรให้มาลี"
+              },
+              "choices": [
+                "A silk scarf",
+                "A leather bag",
+                "A box of tea"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: a famous product",
+        "th": "เขียน: สินค้าที่มีชื่อเสียง"
+      },
+      "exercises": [
+        {
+          "id": "d231-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "bottles",
+            "are",
+            "filled",
+            "by",
+            "a",
+            "machine"
+          ],
+          "answer": "The bottles are filled by a machine",
+          "statementOnly": true
+        },
+        {
+          "id": "d231-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (จาก; ด้วย)"
+          },
+          "text": "Chocolate is made ___ beans. The scarves are made ___ hand.",
+          "answer": [
+            "from",
+            "by"
+          ]
+        },
+        {
+          "id": "d231-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กาแฟทำจากเมล็ดกาแฟ",
+          "accept": [
+            "Coffee is made from coffee beans",
+            "Coffee is made from beans",
+            "Coffee's made from coffee beans",
+            "Coffee's made from beans"
+          ]
+        },
+        {
+          "id": "d231-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เทนมลงในชาม",
+          "accept": [
+            "Pour the milk into the bowl",
+            "Pour the milk into a bowl",
+            "Pour some milk into the bowl",
+            "Pour some milk into a bowl",
+            "Pour milk into the bowl",
+            "Pour milk into a bowl"
+          ]
+        },
+        {
+          "id": "d231-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สินค้าเหล่านี้ส่งออกไปญี่ปุ่น",
+          "accept": [
+            "These products are exported to Japan",
+            "They export these products to Japan",
+            "People export these products to Japan"
+          ]
+        },
+        {
+          "id": "d231-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค แนะนำสินค้าหรืออาหารที่มีชื่อเสียงจากประเทศของคุณ บอกว่าทำจากอะไร ทำที่ไหน และขายที่ไหน ใช้ is / are + กริยาช่อง 3 ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences about a famous product or food from your country. Say what it is made of, where it is made and where it is sold.",
+          "minWords": 20
+        },
+        {
+          "id": "d231-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-export"
+        }
+      ]
+    }
+  ]
+}

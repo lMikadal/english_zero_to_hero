@@ -11,6 +11,11 @@
 //                                      and so is says + a present clause ("Ray says a calm life is a good life").
 //  "thai-synonym-accept"     (WARNING) a translate_th_en whose Thai has a word of THAI_SYNONYMS (กลัว: afraid / scared / frightened) and whose accept
 //                                      list has one of the family must accept every member that is TAUGHT by that day. One family for now; add a row.
+// Rules from the review of PR 102 (weeks 32-33):
+//  "first-determiner"        (WARNING) the / my / your / his / her / its / our / their + first while every bank entry of "first" is an adverb
+//                                      ("First, heat the oil"): "the first time" is the ordinal, which the learner has not met. Add a determiner entry.
+//  "use-in-sentence-copy"    (WARNING) a use_in_sentence sample equal (case, punctuation and a "Name:" label aside) to a sentence of another
+//                                      exercise of the same lesson: the sample should show a new sentence, not the one the learner just built.
 import type { Problem } from "../loader";
 import { PROPER_NAMES } from "./allowlists";
 import type { RuleContext } from "./context";
@@ -22,6 +27,47 @@ export const POS_SENSE_RULE = "pos-sense";
 export const BUT_COMMA_RULE = "but-comma";
 export const REPORTED_SPEECH_NOT_YET_RULE = "reported-speech-not-yet";
 export const THAI_SYNONYM_ACCEPT_RULE = "thai-synonym-accept";
+export const FIRST_DETERMINER_RULE = "first-determiner";
+export const USE_IN_SENTENCE_COPY_RULE = "use-in-sentence-copy";
+
+export function checkFirstDeterminer(ctx: RuleContext): Problem[] {
+  const entries = [...ctx.bank.values()].filter(({ item }) => item.word.toLowerCase() === "first");
+  if (entries.length === 0 || entries.some(({ item }) => item.pos !== "adverb")) return [];
+  const problems: Problem[] = [];
+  const ORDINAL = /\b(?:the|my|your|his|her|its|our|their)\s+first\b/i;
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        for (const f of checkedEnglish(ex)) {
+          if (f.drill || f.bilingual || isExtraAccept(ex, f.field)) continue;
+          const m = ORDINAL.exec(f.text.replace(/[’]/g, "'"));
+          if (m) problems.push({ rule: FIRST_DETERMINER_RULE, file, id: ex.id, severity: "warning", message: `${f.field}: "${m[0]}" uses first as an ordinal (the first time, my first day), but the bank has first only as an adverb ("First, heat the oil"). Reword it, or add and teach a determiner entry for first.` });
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+const normSentence = (s: string) => s.replace(/[’]/g, "'").replace(/^\s*[A-Z][a-z]+:\s*/, "").toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim();
+export function checkUseInSentenceCopy(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, sections } of ctx.units) {
+    const exercises = sections.flatMap((s) => s.exercises);
+    for (const ex of exercises) {
+      if (ex.type !== "use_in_sentence") continue;
+      const others = new Set<string>();
+      for (const o of exercises) {
+        if (o === ex) continue;
+        for (const f of checkedEnglish(o)) for (const part of f.text.split(/(?<=[.!?])\s+|\n+/)) { const n = normSentence(part); if (n) others.add(n); }
+      }
+      (ex.samples ?? []).forEach((sample, i) => {
+        if (others.has(normSentence(sample.en))) problems.push({ rule: USE_IN_SENTENCE_COPY_RULE, file, id: ex.id, severity: "warning", message: `samples[${i}] "${sample.en}" repeats a sentence of another exercise in this lesson; give the learner a new example sentence.` });
+      });
+    }
+  }
+  return problems;
+}
 
 const DETERMINERS = new Set(["a", "an", "the", "my", "your", "his", "our", "their"]);
 const PREPOSITIONS = new Set(["at", "in", "on", "for", "with", "of", "and", "too"]);
@@ -32,7 +78,7 @@ export const NOUN_USE_OK: ReadonlySet<string> = new Set(["walk", "promise", "wor
 
 export function checkPosSense(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
-  const nouns = new Set<string>(), verbs = new Set<string>(), adjectives = new Set<string>(), others = new Set<string>();
+  const nouns = new Set<string>(), verbs = new Set<string>(), adjectives = new Set<string>(), others = new Set<string>(), nounPlurals = new Set<string>(); // "leaves" (leaf) is not the verb leave
   for (const { item } of ctx.bank.values()) {
     const word = item.word.toLowerCase();
     if (word.includes(" ")) continue;
@@ -40,8 +86,9 @@ export function checkPosSense(ctx: RuleContext): Problem[] {
     else others.add(word);
     if (item.pos === "noun") nouns.add(word);
     if (item.pos === "adjective") adjectives.add(word);
+    if (item.pos === "noun" && item.forms?.plural) nounPlurals.add(item.forms.plural.toLowerCase());
   }
-  const verbOnly = (t: string): string | undefined => [t, t.replace(/s$/, ""), t.replace(/es$/, "")].find((x) => verbs.has(x) && !others.has(x) && !NOUN_USE_OK.has(x));
+  const verbOnly = (t: string): string | undefined => nounPlurals.has(t) ? undefined : [t, t.replace(/s$/, ""), t.replace(/es$/, "")].find((x) => verbs.has(x) && !others.has(x) && !NOUN_USE_OK.has(x));
   for (const { file, sections } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) {

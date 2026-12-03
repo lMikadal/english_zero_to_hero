@@ -1,0 +1,410 @@
+{
+  "day": 219,
+  "phase": 3,
+  "week": 32,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Both, either, neither: shopping for two",
+    "th": "both, either, neither: เลือกของสองอย่าง"
+  },
+  "objectives": [
+    {
+      "en": "Talk about two things with both ... and, either ... or and neither ... nor",
+      "th": "พูดถึงของสองอย่างด้วย both ... and, either ... or และ neither ... nor"
+    },
+    {
+      "en": "Compare two items in a shop: quality, brand, price",
+      "th": "เปรียบเทียบสินค้าสองชิ้นในร้าน: quality, brand, price"
+    },
+    {
+      "en": "Tell the sound in shop from the sound in cheap",
+      "th": "แยกเสียงใน shop ออกจากเสียงใน cheap ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-both",
+    "v-either",
+    "v-neither",
+    "v-nor",
+    "v-quality",
+    "v-brand",
+    "v-item"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound in shop and shoes",
+        "th": "เสียงใน shop และ shoes"
+      },
+      "exercises": [
+        {
+          "id": "d219-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "sh",
+          "ipa": "/ʃ/",
+          "tipTh": "shop, shoes, shirt และ cash มีเสียง /ʃ/ ห่อปากแล้วปล่อยลมยาว ไม่กักลม ต่างจากเสียงใน cheap และ choose ที่กักลมก่อนแล้วปล่อย",
+          "examples": [
+            "shop",
+            "shoes",
+            "shirt",
+            "cash"
+          ]
+        },
+        {
+          "id": "d219-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม shops และ shoes มีเสียง /ʃ/ ส่วน cheap มีเสียง /tʃ/"
+          },
+          "text": "Both shops sell cheap shoes.",
+          "ipa": "/boʊθ ʃɑːps sel tʃiːp ʃuːz/",
+          "phonemes": [
+            "sh",
+            "ch"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: which one?",
+        "th": "ฟัง: เลือกอันไหน"
+      },
+      "exercises": [
+        {
+          "id": "d219-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "both, either, neither: ของสองอย่าง",
+          "bodyTh": "both A and B = ทั้ง A และ B (กริยาพหูพจน์): Both Leo and Ann like chess. either A or B = A หรือ B อย่างใดอย่างหนึ่ง: You can have either tea or coffee. neither A nor B = ไม่ทั้ง A และ B (กริยาเป็นบอกเล่า ไม่ใส่ not): Neither Dan nor Rose is tired.\nผิดบ่อย: Both Leo or Ann like chess ✗ → Both Leo and Ann like chess ✓ และ Neither Dan or Rose is tired ✗ → Neither Dan nor Rose is tired ✓",
+          "examples": [
+            {
+              "en": "Both Leo and Ann like chess.",
+              "th": "ทั้งลีโอและแอนชอบหมากรุก"
+            },
+            {
+              "en": "You can have either tea or coffee.",
+              "th": "คุณเลือกชาหรือกาแฟก็ได้อย่างใดอย่างหนึ่ง"
+            },
+            {
+              "en": "Neither Dan nor Rose is tired.",
+              "th": "ทั้งแดนและโรสไม่เหนื่อย"
+            },
+            {
+              "en": "Both bags are nice, but neither bag is cheap.",
+              "th": "กระเป๋าสองใบสวยทั้งคู่ แต่ไม่มีใบไหนถูกเลย"
+            }
+          ],
+          "structures": [
+            "both-either-neither"
+          ],
+          "table": [
+            [
+              "คำ",
+              "ความหมาย",
+              "ตัวอย่าง"
+            ],
+            [
+              "both ... and",
+              "ทั้ง ... และ",
+              "both Leo and Ann"
+            ],
+            [
+              "either ... or",
+              "... หรือ ... อย่างใดอย่างหนึ่ง",
+              "either tea or coffee"
+            ],
+            [
+              "neither ... nor",
+              "ไม่ทั้ง ... และ ...",
+              "neither Dan nor Rose"
+            ]
+          ]
+        },
+        {
+          "id": "d219-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแนนจะซื้อกระเป๋าใบไหน"
+          },
+          "audioText": "Nan: Look at these two bags, Rose. Both bags are nice. Rose: Yes, and both are good quality. Which brand do you like? Nan: I like both brands, but neither bag is cheap. Rose: You can buy either the black bag or the brown bag. You can't buy both! Nan: I will take the black bag.",
+          "question": {
+            "en": "Which bag will Nan buy?",
+            "th": "แนนจะซื้อกระเป๋าใบไหน"
+          },
+          "choices": [
+            "The black bag",
+            "The brown bag",
+            "Both bags"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d219-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-both"
+            },
+            {
+              "vocabId": "v-either"
+            },
+            {
+              "vocabId": "v-neither"
+            },
+            {
+              "vocabId": "v-nor"
+            },
+            {
+              "vocabId": "v-quality"
+            },
+            {
+              "vocabId": "v-brand"
+            },
+            {
+              "vocabId": "v-item"
+            }
+          ]
+        },
+        {
+          "id": "d219-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่ามีรองเท้าคู่ไหนถูกไหม"
+          },
+          "audioText": "Man: Can I help you? Dan: Yes, please. I need school shoes for my son. Man: We have two items in his size. Both are from a good brand. Dan: Is either pair cheap? Man: I am sorry. Neither the black pair nor the white pair is cheap, but the quality is very good. Dan: I will take the white pair.",
+          "question": {
+            "en": "Is either pair cheap?",
+            "th": "มีรองเท้าคู่ไหนถูกไหม"
+          },
+          "choices": [
+            "No, neither pair is cheap.",
+            "Yes, both pairs are cheap.",
+            "Yes, the black pair is cheap."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d219-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Both bags are nice, but neither bag is cheap."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: both, either, neither",
+        "th": "พูด: both, either, neither"
+      },
+      "exercises": [
+        {
+          "id": "d219-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Both Leo and Ann like chess.",
+            "You can have either tea or coffee.",
+            "Neither Dan nor Rose is tired.",
+            "Both bags are nice.",
+            "Neither bag is cheap.",
+            "Which brand do you like?",
+            "The quality is very good.",
+            "It is the last item in your size.",
+            "I will take either the black pair or the white pair."
+          ]
+        },
+        {
+          "id": "d219-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกว่าคุณชอบทั้งชาและกาแฟ ใช้ both ... and ..."
+          },
+          "prompt": "Do you like tea or coffee?",
+          "sampleAnswer": "I like both tea and coffee.",
+          "keywords": [
+            "both"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: new football shoes",
+        "th": "อ่าน: รองเท้าฟุตบอลคู่ใหม่"
+      },
+      "exercises": [
+        {
+          "id": "d219-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo needs new football shoes. At the shop he tries two pairs. Both pairs are his size, and both are from a famous brand. The red pair is good quality, but it is expensive. The blue pair is cheap, but the quality is not good. Leo wants both! Dan says: \"You can have either the red pair or the blue pair. You can't have both.\" Leo thinks. Neither pair is perfect. Then he sees a white pair. It is neither expensive nor bad quality. It is the last item in his size. \"This pair!\" says Leo.",
+          "questions": [
+            {
+              "question": {
+                "en": "Which pair is expensive?",
+                "th": "รองเท้าคู่ไหนแพง"
+              },
+              "choices": [
+                "The red pair",
+                "The blue pair",
+                "The white pair"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Is the blue pair good quality?",
+                "th": "รองเท้าคู่สีน้ำเงินคุณภาพดีไหม"
+              },
+              "choices": [
+                "No, it is not.",
+                "Yes, it is.",
+                "Yes, it is the best."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which pair does Leo choose?",
+                "th": "ลีโอเลือกรองเท้าคู่ไหน"
+              },
+              "choices": [
+                "The white pair",
+                "The red pair",
+                "The blue pair"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: both, either, neither",
+        "th": "เขียน: both, either, neither"
+      },
+      "exercises": [
+        {
+          "id": "d219-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Both",
+            "Leo",
+            "and",
+            "Ann",
+            "like",
+            "chess"
+          ],
+          "answer": "Both Leo and Ann like chess",
+          "statementOnly": true,
+          "accept": [
+            "Both Ann and Leo like chess"
+          ]
+        },
+        {
+          "id": "d219-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำด้วย both, either หรือ neither"
+          },
+          "text": "I like ___ tea and coffee. You can have ___ tea or coffee. I like ___ tea nor coffee.",
+          "answer": [
+            "both",
+            "either",
+            "neither"
+          ]
+        },
+        {
+          "id": "d219-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ทั้งลีโอและแอนชอบหมากรุก",
+          "accept": [
+            "Both Leo and Ann like chess",
+            "Both Ann and Leo like chess",
+            "Leo and Ann both like chess",
+            "Ann and Leo both like chess"
+          ]
+        },
+        {
+          "id": "d219-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณเลือกชาหรือกาแฟก็ได้อย่างใดอย่างหนึ่ง",
+          "accept": [
+            "You can have either tea or coffee",
+            "You can have either coffee or tea",
+            "You can choose either tea or coffee",
+            "You can choose either coffee or tea",
+            "You can take either tea or coffee",
+            "You can take either coffee or tea",
+            "You can drink either tea or coffee",
+            "You can drink either coffee or tea",
+            "You can have tea or coffee",
+            "You can have coffee or tea",
+            "You can choose tea or coffee",
+            "You can choose coffee or tea",
+            "You can take tea or coffee",
+            "You can take coffee or tea",
+            "You can drink tea or coffee",
+            "You can drink coffee or tea"
+          ]
+        },
+        {
+          "id": "d219-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ทั้งแดนและโรสไม่เหนื่อย",
+          "accept": [
+            "Neither Dan nor Rose is tired",
+            "Neither Dan nor Rose's tired",
+            "Neither Rose nor Dan is tired",
+            "Neither Rose nor Dan's tired",
+            "Dan and Rose are not tired",
+            "Rose and Dan are not tired"
+          ]
+        },
+        {
+          "id": "d219-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-neither"
+        }
+      ]
+    }
+  ]
+}

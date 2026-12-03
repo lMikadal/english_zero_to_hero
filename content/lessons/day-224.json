@@ -1,0 +1,314 @@
+{
+  "day": 224,
+  "phase": 3,
+  "week": 32,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: a complaint and a new app",
+    "th": "ภารกิจ: ร้องเรียนและสอนใช้แอป"
+  },
+  "objectives": [
+    {
+      "en": "Make a complaint and say what you would like",
+      "th": "ร้องเรียนและบอกสิ่งที่คุณต้องการ"
+    },
+    {
+      "en": "Explain how to use an app with click, search, install and delete",
+      "th": "อธิบายวิธีใช้แอปด้วย click, search, install และ delete"
+    },
+    {
+      "en": "Write four sentences: a complaint about an online order",
+      "th": "เขียน 4 ประโยค: ร้องเรียนเรื่องสินค้าที่สั่งออนไลน์"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d224-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม exchange มีเสียง /tʃ/ ส่วน shirt มีเสียง /ʃ/"
+          },
+          "text": "I would like to exchange this shirt.",
+          "ipa": "/aɪ wʊd laɪk tu ɪksˈtʃeɪndʒ ðɪs ʃɜːrt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a complaint and a phone",
+        "th": "ฟัง: การร้องเรียนและโทรศัพท์"
+      },
+      "exercises": [
+        {
+          "id": "d224-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าร้านทำอะไร"
+          },
+          "audioText": "Nan: I bought a tablet online. The delivery was late, and they delivered the wrong tablet. The screen was damaged, too. I made a complaint. The service was good: they did not give me a refund, but they replaced the tablet.",
+          "question": {
+            "en": "What did the shop do?",
+            "th": "ร้านทำอะไร"
+          },
+          "choices": [
+            "It replaced the tablet.",
+            "It gave her a refund.",
+            "It delivered a laptop."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d224-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเรย์ติดตั้งอะไร"
+          },
+          "audioText": "Leo: Ray, click on this link. You can download the song. Ray: I searched for it, but I installed the wrong app. Leo: Delete that app and update your phone. Then you can upload your photos and save the files.",
+          "question": {
+            "en": "What did Ray install?",
+            "th": "เรย์ติดตั้งอะไร"
+          },
+          "choices": [
+            "The wrong app",
+            "A song",
+            "A photo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d224-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "They delivered the wrong tablet, so I made a complaint."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: a complaint and a new app",
+        "th": "พูด: ร้องเรียนและสอนใช้แอป"
+      },
+      "exercises": [
+        {
+          "id": "d224-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have a complaint.",
+            "You delivered the wrong size.",
+            "The box was damaged.",
+            "I would like a refund.",
+            "Can I exchange it?",
+            "Can you replace it?",
+            "The delivery was late.",
+            "The service was good.",
+            "Click on the link.",
+            "Search for the song.",
+            "Install the app and update your phone.",
+            "Delete the old files."
+          ]
+        },
+        {
+          "id": "d224-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ร้องเรียนกับร้าน: ของที่ส่งมาผิดสี พูดว่า I have a complaint. ..."
+          },
+          "prompt": "Hello. How can I help you?",
+          "sampleAnswer": "I have a complaint. You delivered the wrong colour. I would like a refund.",
+          "keywords": [
+            "complaint"
+          ]
+        },
+        {
+          "id": "d224-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "สอนเพื่อนดาวน์โหลดเพลง ใช้ search และ click"
+          },
+          "prompt": "How can I download a song?",
+          "sampleAnswer": "Search for the song, and click on the link.",
+          "keywords": [
+            "click"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's busy week",
+        "th": "อ่าน: สัปดาห์ที่ยุ่งของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d224-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "This week was busy. On Monday I did my chores: I made my bed and dusted my shelves. On Tuesday a box arrived for Dan, but the shop delivered the wrong laptop, and the box was damaged. Dan made a complaint. The service was good: the shop replaced the laptop, so Dan did not need a refund. The next delivery was fast. On Wednesday Ray and I searched for an old song. He clicked on the wrong link and deleted a file, so I installed the app again and updated his phone. Then we uploaded a photo for Mali. Both Ray and I were tired, but neither of us was bored.",
+          "questions": [
+            {
+              "question": {
+                "en": "What was wrong with the laptop?",
+                "th": "แล็ปท็อปมีปัญหาอะไร"
+              },
+              "choices": [
+                "It was the wrong laptop, and the box was damaged.",
+                "The delivery was late.",
+                "It was slow."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the shop do?",
+                "th": "ร้านทำอะไร"
+              },
+              "choices": [
+                "It replaced the laptop.",
+                "It gave Dan a refund.",
+                "It deleted a file."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Ray delete?",
+                "th": "เรย์ลบอะไร"
+              },
+              "choices": [
+                "A file",
+                "A song",
+                "A photo"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: a complaint",
+        "th": "เขียน: การร้องเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d224-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "shop",
+            "delivered",
+            "the",
+            "wrong",
+            "laptop"
+          ],
+          "answer": "The shop delivered the wrong laptop",
+          "statementOnly": true
+        },
+        {
+          "id": "d224-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (เปลี่ยนสินค้า; อัปเดต)"
+          },
+          "text": "I would like to ___ this shirt for a new shirt. You must ___ the app.",
+          "answer": [
+            "exchange",
+            "update"
+          ]
+        },
+        {
+          "id": "d224-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานร้านส่งแล็ปท็อปมาผิดเครื่อง",
+          "accept": [
+            "Yesterday the shop delivered the wrong laptop",
+            "Yesterday the shop sent the wrong laptop",
+            "The shop delivered the wrong laptop yesterday",
+            "The shop sent the wrong laptop yesterday"
+          ]
+        },
+        {
+          "id": "d224-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันอยากขอเปลี่ยนเสื้อตัวนี้",
+          "accept": [
+            "I would like to exchange this shirt",
+            "I want to exchange this shirt",
+            "Can I exchange this shirt",
+            "Can I exchange this shirt, please",
+            "Could I exchange this shirt",
+            "Could I exchange this shirt, please"
+          ]
+        },
+        {
+          "id": "d224-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลบแอปนั้นแล้วอัปเดตโทรศัพท์ของคุณ",
+          "accept": [
+            "Delete that app and update your phone",
+            "Delete the app and update your phone"
+          ]
+        },
+        {
+          "id": "d224-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 4 ประโยค: ร้องเรียนเรื่องสินค้าที่สั่งออนไลน์ บอกว่ามีอะไรผิด และคุณต้องการอะไร ใช้ wrong, damaged, refund หรือ exchange ตอบตามจริงหรือแต่งเรื่องก็ได้"
+          },
+          "prompt": "Write four sentences: make a complaint about an online order. Say what is wrong and what you would like. Use wrong, damaged, refund or exchange.",
+          "minWords": 20
+        },
+        {
+          "id": "d224-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-damaged"
+        },
+        {
+          "id": "d224-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-delivery"
+        }
+      ]
+    }
+  ]
+}

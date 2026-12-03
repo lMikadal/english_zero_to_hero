@@ -1,0 +1,369 @@
+{
+  "day": 226,
+  "phase": 3,
+  "week": 33,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "How things are made: tea and juice",
+    "th": "ของทำอย่างไร: ชาและน้ำผลไม้"
+  },
+  "objectives": [
+    {
+      "en": "Describe a process in order with first, then and is / are + past participle: First the leaves are picked",
+      "th": "เล่าขั้นตอนการผลิตตามลำดับด้วย first, then และ is / are + กริยาช่อง 3: First the leaves are picked"
+    },
+    {
+      "en": "Talk about how tea and juice are made",
+      "th": "พูดเรื่องการทำชาและน้ำผลไม้ได้"
+    },
+    {
+      "en": "Say the /d/ at the end of made and hand",
+      "th": "ออกเสียง /d/ ท้ายคำ made และ hand ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-first",
+    "v-machine",
+    "v-process",
+    "v-pick",
+    "v-leaf",
+    "v-fill",
+    "v-export",
+    "v-truck"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The /d/ at the end of made",
+        "th": "เสียง /d/ ท้ายคำ made"
+      },
+      "exercises": [
+        {
+          "id": "d226-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "d",
+          "ipa": "/d/",
+          "tipTh": "made, hand, food และ filled ลงท้ายด้วย /d/ คนไทยมักออกเป็น /t/ จน made ฟังเหมือน mate ให้ลากสระก่อน /d/ ยาวขึ้นนิดหนึ่ง แล้วแตะปลายลิ้นที่ปุ่มเหงือกพร้อมเปล่งเสียงในลำคอ",
+          "examples": [
+            "made",
+            "hand",
+            "food",
+            "filled"
+          ]
+        },
+        {
+          "id": "d226-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม picked ลงท้ายด้วย /t/ ส่วน hand ลงท้ายด้วย /d/"
+          },
+          "text": "The leaves are picked by hand.",
+          "ipa": "/ðə liːvz ɑːr pɪkt baɪ hænd/",
+          "phonemes": [
+            "t",
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: how things are made",
+        "th": "ฟัง: ของทำอย่างไร"
+      },
+      "exercises": [
+        {
+          "id": "d226-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่ามาลีพูดถึงใบชาว่าอย่างไร"
+          },
+          "audioText": "Mali: I am at a tea farm on a hill near Chiang Mai. Tea is grown on this hill. First the leaves are picked by hand. Then they are heated, and they are put in a machine. Then the tea is packed in bags, and the bags are sent to shops by truck.",
+          "question": {
+            "en": "What does Mali say about the leaves?",
+            "th": "มาลีพูดถึงใบชาว่าอย่างไร"
+          },
+          "choices": [
+            "They are picked by hand.",
+            "They are picked by a machine.",
+            "They are sent to shops first."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d226-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-first"
+            },
+            {
+              "vocabId": "v-machine"
+            },
+            {
+              "vocabId": "v-process"
+            },
+            {
+              "vocabId": "v-pick"
+            }
+          ]
+        },
+        {
+          "id": "d226-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-leaf"
+            },
+            {
+              "vocabId": "v-fill"
+            },
+            {
+              "vocabId": "v-export"
+            },
+            {
+              "vocabId": "v-truck"
+            }
+          ]
+        },
+        {
+          "id": "d226-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าอะไรบรรจุขวด"
+          },
+          "audioText": "Leo: My class visited a juice factory today. It is a long process. First the oranges are washed by a machine. Then the juice is made. Dan: Do people fill the bottles by hand? Leo: No. A machine fills the bottles. Then they are sent to shops by truck, and some juice is exported.",
+          "question": {
+            "en": "What fills the bottles?",
+            "th": "อะไรบรรจุขวด"
+          },
+          "choices": [
+            "A machine",
+            "The workers",
+            "Leo's class"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d226-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The leaves are picked by hand. Then they are heated."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: a process",
+        "th": "พูด: ขั้นตอนการผลิต"
+      },
+      "exercises": [
+        {
+          "id": "d226-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "First the leaves are picked by hand.",
+            "Then they are heated.",
+            "The tea is packed in bags.",
+            "The bags are sent to shops by truck.",
+            "It is a long process.",
+            "The oranges are washed by a machine.",
+            "A machine fills the bottles.",
+            "Some juice is exported.",
+            "Thailand exports rice.",
+            "Tea is made from leaves."
+          ]
+        },
+        {
+          "id": "d226-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "อธิบายว่าชาทำอย่างไร เริ่มด้วย First แล้วต่อด้วย Then"
+          },
+          "prompt": "How do people make tea?",
+          "sampleAnswer": "First the leaves are picked. Then they are heated, and the tea is packed in bags.",
+          "keywords": [
+            "first"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Mali's visit to a tea farm",
+        "th": "อ่าน: มาลีไปไร่ชา"
+      },
+      "exercises": [
+        {
+          "id": "d226-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Mali has a friend with a small tea farm on a hill near Chiang Mai. Last Sunday Mali visited the farm. Tea is grown on the hill. First the leaves are picked by hand early in the morning, and the farmers fill big bags with leaves. Then the leaves are heated, and they are put in a machine. It is a long process. Then the tea is packed in small boxes, and the boxes are sent to shops by truck. Some tea is sold in Chiang Mai, and some is exported. Mali bought a box for Rose because Rose drinks tea every day.",
+          "questions": [
+            {
+              "question": {
+                "en": "When do the farmers pick the leaves?",
+                "th": "ชาวไร่เก็บใบชาเมื่อไร"
+              },
+              "choices": [
+                "Early in the morning",
+                "In the evening",
+                "At night"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What do the farmers fill with leaves?",
+                "th": "ชาวไร่ใส่ใบชาลงในอะไรจนเต็ม"
+              },
+              "choices": [
+                "Big bags",
+                "Small boxes",
+                "A truck"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who did Mali buy a box of tea for?",
+                "th": "มาลีซื้อชาหนึ่งกล่องให้ใคร"
+              },
+              "choices": [
+                "Rose",
+                "Dan",
+                "Leo"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: a process",
+        "th": "เขียน: ขั้นตอนการผลิต"
+      },
+      "exercises": [
+        {
+          "id": "d226-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาช่อง 3 (เก็บ; บรรจุ)"
+          },
+          "text": "The leaves are ___ by hand. The bottles are ___ by a machine.",
+          "answer": [
+            "picked",
+            "filled"
+          ]
+        },
+        {
+          "id": "d226-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "First",
+            "the",
+            "leaves",
+            "are",
+            "picked",
+            "by",
+            "hand"
+          ],
+          "answer": "First the leaves are picked by hand",
+          "statementOnly": true
+        },
+        {
+          "id": "d226-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ใบชาถูกเก็บด้วยมือ",
+          "accept": [
+            "The tea leaves are picked by hand",
+            "Tea leaves are picked by hand",
+            "The leaves are picked by hand",
+            "They pick the tea leaves by hand",
+            "They pick tea leaves by hand",
+            "They pick the leaves by hand",
+            "People pick the tea leaves by hand",
+            "People pick tea leaves by hand",
+            "People pick the leaves by hand",
+            "Farmers pick the tea leaves by hand",
+            "Farmers pick tea leaves by hand",
+            "Farmers pick the leaves by hand",
+            "The farmers pick the tea leaves by hand",
+            "The farmers pick tea leaves by hand",
+            "The farmers pick the leaves by hand"
+          ]
+        },
+        {
+          "id": "d226-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ประเทศไทยส่งออกข้าว",
+          "accept": [
+            "Thailand exports rice",
+            "Rice is exported from Thailand"
+          ]
+        },
+        {
+          "id": "d226-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-first",
+          "prompt": "เขียนหนึ่งประโยคบอกขั้นตอนแรกของการทำสินค้าหรืออาหารอย่างหนึ่ง ขึ้นต้นด้วย First และใช้ is / are + กริยาช่อง 3",
+          "samples": [
+            {
+              "en": "First the rice is washed in water.",
+              "th": "อันดับแรก ข้าวถูกล้างด้วยน้ำ"
+            },
+            {
+              "en": "First the bottles are washed by a machine.",
+              "th": "อันดับแรก ขวดถูกล้างด้วยเครื่องจักร"
+            }
+          ]
+        },
+        {
+          "id": "d226-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-machine"
+        }
+      ]
+    }
+  ]
+}

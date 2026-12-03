@@ -24,11 +24,11 @@ const BY_NOT_AGENT = /^(?:by\s+(?:\d|one|two|three|four|five|six|seven|eight|nin
 export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
   { id: "there-was-will-be", day: PHASE_4_DAY, what: "there was / there were / there will be", test: (s) => /\bthere\s+(?:was|were|wasn't|weren't|will\s+be|won't\s+be)\b|\bthere'll\s+be\b/.test(s) },
   {
-    id: "passive", day: 225, what: "the passive (be + past participle: made by, has been rescued, is grown)",
+    id: "passive", day: 232, what: "the past or perfect passive (was / were / has been + past participle: was built, has been rescued); the present passive is an error gate of grammar-not-yet (225)",
     test: (s, h) =>
-      [...s.matchAll(/\b(?:is|are|was|were|been|being|be)\s+(?:not\s+)?([a-z]+)\s+(by\b[^.?!]*)/g)].some((m) => (h.participles.has(m[1]) || isParticipleLike(m[1])) && !BY_NOT_AGENT.test(m[2])) ||
+      [...s.matchAll(/\b(?:was|were|been|being|be)\s+(?:not\s+)?([a-z]+)\s+(by\b[^.?!]*)/g)].some((m) => (h.participles.has(m[1]) || isParticipleLike(m[1])) && !BY_NOT_AGENT.test(m[2])) ||
       [...s.matchAll(/\b(?:has|have|had)\s+(?:not\s+|never\s+|just\s+|already\s+)*been\s+(?:(?:not|never|just|already|also)\s+)*([a-z]+)\b/g)].some((m) => (h.participles.has(m[1]) || isParticipleLike(m[1])) && !h.adjectives.has(m[1]) && !ADJ_PARTICIPLES.has(m[1]) && m[1] !== "been") ||
-      [...s.matchAll(/\b(?:is|are|was|were)\s+(?:not\s+)?(made|built|written|sold|grown|invented|discovered)\b/g)].length > 0,
+      [...s.matchAll(/\b(?:was|were)\s+(?:not\s+)?(made|built|written|sold|grown|invented|discovered)\b/g)].length > 0,
   },
   {
     id: "relative-clause", day: 239, what: "a relative clause (noun + who / which / that / where / whose + verb)",
@@ -37,7 +37,6 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
   { id: "reported-speech", day: PHASE_4_DAY, what: "reported speech (said that / told me / asked if)", test: (s) => /\b(?:said|says|say)\s+that\b|\btold\s+(?:me|him|her|us|them|you)\s+(?:that|to|i|you|he|she|it|we|they)\b|\basked\s+(?:(?:me|him|her|us|them|you)\s+)?(?:if|whether)\b/.test(s) },
   { id: "bare-quote-command", day: PHASE_4_DAY, what: "a bare reported command (The referee says stop: use a verb, The referee stops the match)", test: (s) => /\b(?:referee|teacher|coach|police|guard|doctor|boss|manager)\s+(?:says|said)\s+(?:stop|go|wait|run|sit|stand)\b/.test(s) },
   { id: "might-may-shall", day: 260, what: "might / may / shall (possibility, offers)", test: (s) => /\bmight\b|\bshall\b/.test(s) || /\bmay\b/.test(s) },
-  { id: "as-as", day: 220, what: "as ... as (as tall as)", test: (s) => /\bas\s+[a-z]+\s+as\b/.test(s) },
   { id: "past-perfect", day: PHASE_4_DAY, what: "the past perfect (had + past participle)", test: (s, h) => [...s.matchAll(/\bhad\s+(?:(?:never|already|just|not|also|ever)\s+)*([a-z]+)\b/g)].some((m) => m[1] !== "to" && (h.participles.has(m[1]) && !h.nouns.has(m[1])) && /^(?:been|gone|seen|eaten|done|taken|written|given|finished|visited|left|made|arrived|started|lost|forgotten|worked|played|lived)$/.test(m[1])) },
   { id: "contracted-perfect", day: 151, what: "'s / 've before a past participle (He's been, I've seen)", test: (s) => /\b(?:he|she|it|there|that|who|what|where|i|you|we|they)'(?:s|ve)\s+(?:never\s+|already\s+|just\s+|not\s+|also\s+)?(?:been|gone|seen|eaten|written|taken|given|driven|ridden|spoken|swum|sung|drawn|forgotten|flown|done)\b/.test(s) },
   { id: "have-got", day: PHASE_4_DAY, what: "have got / has got", test: (s) => /\b(?:have|has|haven't|hasn't)\s+(?:not\s+)?got\b|\b(?:i|you|we|they|he|she|it)'(?:ve|s)\s+(?:not\s+)?got\b/.test(s) },

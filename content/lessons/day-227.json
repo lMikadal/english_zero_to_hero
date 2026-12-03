@@ -1,0 +1,478 @@
+{
+  "day": 227,
+  "phase": 3,
+  "week": 33,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Recipes: fry, stir and serve",
+    "th": "สูตรอาหาร: ผัด คน และเสิร์ฟ"
+  },
+  "objectives": [
+    {
+      "en": "Give a recipe with imperatives: Heat the oil. Add the eggs. Stir them",
+      "th": "บอกสูตรอาหารด้วยประโยคคำสั่ง: Heat the oil. Add the eggs. Stir them"
+    },
+    {
+      "en": "Tell a recipe (Fry the garlic) from a description of a dish (The noodles are cooked in a pan)",
+      "th": "แยกสูตรอาหาร (Fry the garlic) ออกจากคำบรรยายอาหาร (The noodles are cooked in a pan)"
+    },
+    {
+      "en": "Hear the difference between /t/ and /d/ at the end of a word",
+      "th": "ฟังแยก /t/ กับ /d/ ท้ายคำได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-add",
+    "v-ingredient",
+    "v-stir",
+    "v-pour",
+    "v-fry",
+    "v-serve",
+    "v-taste",
+    "v-pan"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "/t/ or /d/ at the end",
+        "th": "/t/ หรือ /d/ ท้ายคำ"
+      },
+      "exercises": [
+        {
+          "id": "d227-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "white",
+              "b": "wide",
+              "answer": "b"
+            },
+            {
+              "a": "seat",
+              "b": "seed",
+              "answer": "a"
+            },
+            {
+              "a": "bet",
+              "b": "bed",
+              "answer": "b"
+            },
+            {
+              "a": "cart",
+              "b": "card",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "t",
+            "d"
+          ]
+        },
+        {
+          "id": "d227-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม heat ลงท้ายด้วย /t/ ส่วน add ลงท้ายด้วย /d/"
+          },
+          "text": "Heat the pan and add the oil.",
+          "ipa": "/hiːt ðə pæn ənd æd ði ɔɪl/",
+          "phonemes": [
+            "t",
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Rose's recipe",
+        "th": "ฟัง: สูตรของโรส"
+      },
+      "exercises": [
+        {
+          "id": "d227-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสผัดอะไรก่อน"
+          },
+          "audioText": "Rose: Leo, today I will teach you my fried rice recipe. These are the ingredients: rice, eggs, garlic, oil and fish sauce. First heat some oil in a pan. Add the garlic and fry it for one minute. Then add the eggs and stir them. Add the rice and a little fish sauce. Taste it, and serve it hot.",
+          "question": {
+            "en": "What does Rose fry first?",
+            "th": "โรสผัดอะไรก่อน"
+          },
+          "choices": [
+            "The garlic",
+            "The rice",
+            "The eggs"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d227-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-add"
+            },
+            {
+              "vocabId": "v-ingredient"
+            },
+            {
+              "vocabId": "v-stir"
+            },
+            {
+              "vocabId": "v-pour"
+            }
+          ]
+        },
+        {
+          "id": "d227-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-fry"
+            },
+            {
+              "vocabId": "v-serve"
+            },
+            {
+              "vocabId": "v-taste"
+            },
+            {
+              "vocabId": "v-pan"
+            }
+          ]
+        },
+        {
+          "id": "d227-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนพูดถึงก๋วยเตี๋ยวว่าอย่างไร"
+          },
+          "audioText": "Dan: Leo, this dish is famous in Thailand. The noodles are cooked in a hot pan with eggs and sauce, and the dish is served hot. Leo: Can I taste it? Dan: Yes. Add some sugar first. Leo: It is delicious!",
+          "question": {
+            "en": "What does Dan say about the noodles?",
+            "th": "แดนพูดถึงก๋วยเตี๋ยวว่าอย่างไร"
+          },
+          "choices": [
+            "The noodles are cooked in a hot pan.",
+            "The noodles are cooked in an oven.",
+            "The noodles are served cold."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d227-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Heat the oil in a pan. Add the garlic and stir it."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: give a recipe",
+        "th": "พูด: บอกสูตรอาหาร"
+      },
+      "exercises": [
+        {
+          "id": "d227-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Heat some oil in a pan.",
+            "Add the garlic.",
+            "Fry it for one minute.",
+            "Add the eggs and stir them.",
+            "Pour the milk into the bowl.",
+            "Taste the soup.",
+            "Serve it hot.",
+            "We need five ingredients.",
+            "The noodles are cooked in a hot pan.",
+            "The dish is served hot."
+          ]
+        },
+        {
+          "id": "d227-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: สอนเพื่อนทำอาหาร"
+          },
+          "scenario": {
+            "en": "A friend wants to cook. You teach your friend a simple recipe.",
+            "th": "เพื่อนอยากทำอาหาร คุณสอนสูตรอาหารง่าย ๆ ให้เพื่อน"
+          },
+          "aiRole": "a friend who wants to cook",
+          "goals": [
+            {
+              "en": "Name a dish you can cook",
+              "th": "บอกชื่ออาหารที่คุณทำได้"
+            },
+            {
+              "en": "Say the ingredients",
+              "th": "บอกส่วนผสม"
+            },
+            {
+              "en": "Say what to do first",
+              "th": "บอกว่าต้องทำอะไรก่อน"
+            },
+            {
+              "en": "Say how to serve it",
+              "th": "บอกวิธีเสิร์ฟ"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hi! Can you teach me a simple recipe?",
+                "th": "สวัสดี สอนสูตรอาหารง่าย ๆ ให้ฉันหน่อยได้ไหม"
+              },
+              "sample": {
+                "en": "Yes. I can teach you my fried egg recipe.",
+                "th": "ได้ ฉันสอนสูตรไข่ดาวของฉันให้ได้"
+              },
+              "hint": {
+                "th": "บอกชื่ออาหารที่คุณจะสอน"
+              }
+            },
+            {
+              "partner": {
+                "en": "Great. What ingredients do I need?",
+                "th": "ดีเลย ฉันต้องใช้ส่วนผสมอะไรบ้าง"
+              },
+              "sample": {
+                "en": "You need two eggs, some oil and a little salt.",
+                "th": "คุณต้องใช้ไข่สองฟอง น้ำมันนิดหน่อย และเกลือเล็กน้อย"
+              },
+              "hint": {
+                "th": "บอกส่วนผสม"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. What do I do first?",
+                "th": "อย่างนี้นี่เอง แล้วต้องทำอะไรก่อน"
+              },
+              "sample": {
+                "en": "First heat the oil in a pan. Then add the eggs.",
+                "th": "อันดับแรก ตั้งน้ำมันในกระทะให้ร้อน แล้วใส่ไข่"
+              },
+              "hint": {
+                "th": "บอกขั้นตอนแรกด้วยประโยคคำสั่ง"
+              }
+            },
+            {
+              "partner": {
+                "en": "And how do I serve it?",
+                "th": "แล้วเสิร์ฟอย่างไร"
+              },
+              "sample": {
+                "en": "Serve it hot with rice.",
+                "th": "เสิร์ฟร้อน ๆ กับข้าว"
+              },
+              "hint": {
+                "th": "บอกวิธีเสิร์ฟ"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Rose's fried rice",
+        "th": "อ่าน: ข้าวผัดของโรส"
+      },
+      "exercises": [
+        {
+          "id": "d227-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Fried rice is a popular dish in Thailand. It is cooked in one pan, so it is quick. This is Rose's recipe. Ingredients: two cups of rice, two eggs, some garlic, oil and fish sauce. Heat some oil in a pan. Add the garlic and fry it for one minute. Add the eggs and stir them. Then add the rice and a little fish sauce. Stir it for three minutes. Taste it, and serve it hot. Today Leo cooks with Rose. He stirs the rice, and Rose pours the fish sauce.",
+          "questions": [
+            {
+              "question": {
+                "en": "How many eggs do you need?",
+                "th": "ต้องใช้ไข่กี่ฟอง"
+              },
+              "choices": [
+                "Two",
+                "One",
+                "Three"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What do you fry first?",
+                "th": "ต้องผัดอะไรก่อน"
+              },
+              "choices": [
+                "The garlic",
+                "The rice",
+                "The eggs"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How long do you stir the rice?",
+                "th": "ต้องคนข้าวนานเท่าไร"
+              },
+              "choices": [
+                "For three minutes",
+                "For one minute",
+                "For ten minutes"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: a recipe",
+        "th": "เขียน: สูตรอาหาร"
+      },
+      "exercises": [
+        {
+          "id": "d227-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (กระทะ; ใส่)"
+          },
+          "text": "Heat the oil in a ___. Then ___ the garlic and fry it.",
+          "answer": [
+            "pan",
+            "add"
+          ]
+        },
+        {
+          "id": "d227-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Pour",
+            "the",
+            "milk",
+            "into",
+            "the",
+            "bowl"
+          ],
+          "answer": "Pour the milk into the bowl",
+          "statementOnly": true
+        },
+        {
+          "id": "d227-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ใส่ไข่แล้วคนให้เข้ากัน",
+          "accept": [
+            "Add the eggs and stir them",
+            "Add the eggs and stir",
+            "Add the eggs and then stir them",
+            "Add the eggs and then stir",
+            "Add eggs and stir them",
+            "Add eggs and stir",
+            "Add eggs and then stir them",
+            "Add eggs and then stir",
+            "Add two eggs and stir them",
+            "Add two eggs and stir",
+            "Add two eggs and then stir them",
+            "Add two eggs and then stir",
+            "Add the egg and stir it",
+            "Add the egg and stir",
+            "Add the egg and then stir it",
+            "Add the egg and then stir",
+            "Add an egg and stir it",
+            "Add an egg and stir",
+            "Add an egg and then stir it",
+            "Add an egg and then stir",
+            "Add the eggs then stir them",
+            "Add the eggs then stir"
+          ]
+        },
+        {
+          "id": "d227-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ก๋วยเตี๋ยวจานนี้ผัดในกระทะร้อน",
+          "accept": [
+            "The noodles are cooked in a hot pan",
+            "The noodles are fried in a hot pan",
+            "Noodles are cooked in a hot pan",
+            "Noodles are fried in a hot pan",
+            "These noodles are cooked in a hot pan",
+            "These noodles are fried in a hot pan",
+            "They cook the noodles in a hot pan",
+            "They cook noodles in a hot pan",
+            "They fry the noodles in a hot pan",
+            "They fry noodles in a hot pan",
+            "People cook the noodles in a hot pan",
+            "People cook noodles in a hot pan",
+            "People fry the noodles in a hot pan",
+            "People fry noodles in a hot pan",
+            "They cook these noodles in a hot pan",
+            "They fry these noodles in a hot pan"
+          ]
+        },
+        {
+          "id": "d227-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-pour",
+          "prompt": "เขียนหนึ่งประโยคคำสั่งในสูตรอาหาร ใช้ pour",
+          "samples": [
+            {
+              "en": "Pour some water into the pan.",
+              "th": "เทน้ำลงในกระทะนิดหน่อย"
+            },
+            {
+              "en": "Pour the milk into a glass.",
+              "th": "เทนมลงในแก้ว"
+            }
+          ]
+        },
+        {
+          "id": "d227-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-ingredient"
+        }
+      ]
+    }
+  ]
+}

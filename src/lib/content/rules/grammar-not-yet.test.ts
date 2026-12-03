@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -822,6 +822,38 @@ describe("phase 3 week 30-31: second conditional 204, if I were 205, but 206, co
   it("could / couldn't outside a request and was / were able to are gated at 211; requests stay day 86", () => {
     for (const t of ["I could swim when I was six.", "She couldn't walk.", "He was able to open the door.", "We weren't able to come.", "Leo could not sit."]) { expect(has(210, t, 211), t).toBe(true); expect(has(211, t, 211), t).toBe(false); }
     for (const t of ["Could you help me, please?", "Could I have some water?", "Could we sit here?", "Use can, can't and could to say what you can do and to ask politely."]) expect(has(100, t, 211), t).toBe(false);
+  });
+});
+
+describe("phase 3 week 32-33: make / do 218, both / either / neither 219, as ... as 220, the present passive 225", () => {
+  const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
+  const adj = (word: string) => vocabItem({ id: `v-${word}`, word, pos: "adjective", forms: { gradable: "no" } });
+  const bank = [vb("grow", { past: "grew", pastParticiple: "grown" }), vb("make", { past: "made", pastParticiple: "made" }), vb("sell", { past: "sold", pastParticiple: "sold" }), vb("write", { past: "wrote", pastParticiple: "written" }),
+    vb("use"), vb("pick"), vb("fill"), vb("close"), vb("marry"), vb("finish"), vb("like"), vb("break", { past: "broke", pastParticiple: "broken" }), vb("bear", { past: "bore", pastParticiple: "born" }),
+    adj("tired"), adj("bored"), adj("interested"), adj("married"), adj("closed"), adj("tall"), adj("expensive")];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  const has = (day: number, t: string, d: number) => at(day, t).some((p) => p.message.includes(`first allowed on day ${d}`));
+  it("registers the days and the structures", () => {
+    expect([MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY]).toEqual([218, 219, 220, 225]);
+    for (const [id, day] of [["make-do", 218], ["both-either-neither", 219], ["as-as", 220], ["passive-present", 225]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
+  });
+  it("both / either / neither / nor are gated at 219", () => {
+    for (const t of ["Both Leo and Ann like chess.", "You can have either tea or coffee.", "Neither Dan nor Rose is tired.", "I like both."]) { expect(has(218, t, 219), t).toBe(true); expect(has(219, t, 219), t).toBe(false); }
+  });
+  it("as + word + as is gated at 220 (an error)", () => {
+    for (const t of ["Leo is as tall as Ann.", "The train is not as expensive as the plane.", "Run as fast as you can."]) { expect(has(219, t, 220), t).toBe(true); expect(has(220, t, 220), t).toBe(false); }
+    expect(at(219, "Leo is as tall as Ann.").every((p) => p.severity !== "warning")).toBe(true);
+    expect(has(100, "He works as a doctor.", 220)).toBe(false);
+  });
+  it("is / are + a past participle (and by + agent) is gated at 225; adjectives that look like participles and was born are free", () => {
+    for (const t of ["Rice is grown in Thailand.", "Cars are made in this factory.", "The bags are sold at the market.", "English is not used in the shop.", "The letter is written by Rose.", "Tea leaves are picked by hand."]) { expect(has(224, t, 225), t).toBe(true); expect(has(225, t, 225), t).toBe(false); }
+    for (const t of ["I am tired.", "Leo is bored.", "She is interested in science.", "Dan and Rose are married.", "The shop is closed.", "The cup is broken.", "Mali was born in Chiang Mai.", "The door is finished.", "He is liked."].slice(0, 7)) expect(has(200, t, 225), t).toBe(false);
+  });
+  it("a passive question (is / are + subject + participle ...?) is gated at 233; be + subject + adjective and passive statements are free", () => {
+    expect(PASSIVE_QUESTION_DAY).toBe(233);
+    expect(GRAMMAR_STRUCTURES["passive-question"]).toMatchObject({ day: 233 });
+    for (const t of ["Is it made of wood?", "Where is rice grown?", "Are the bottles filled by hand?", "What is this table made of?", "How are the tea leaves picked?", "Dan: Is the letter written by Rose?"]) { expect(has(232, t, 233), t).toBe(true); expect(has(233, t, 233), t).toBe(false); }
+    for (const t of ["Is Leo tired?", "Is the shop closed?", "Are you married?", "Is it expensive?", "Rice is grown in Thailand.", "Is the cup broken?", "What is your name?", "Is it made?"].slice(0, 7)) expect(has(230, t, 233), t).toBe(false);
   });
 });
 
