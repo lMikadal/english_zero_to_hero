@@ -143,7 +143,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าคุณยายของโรสอาศัยอยู่ที่ไหน"
           },
-          "audioText": "Rose: My grandmother lived in a village on the coast. Every summer we went to the seaside and stayed in her old house. Dan: Was it near a church? Rose: No, it was near a temple. The church that I want to see is in England! Rose: And when I studied at college in Bangkok, I missed the sea.",
+          "audioText": "Rose: My grandmother lived in a village on the coast. Every summer we went to the seaside and stayed in her old house. When I studied at college in Bangkok, I missed the sea. Dan: I love old buildings more than the sea. The church that I want to see is in England!",
           "question": {
             "en": "Where did Rose's grandmother live?",
             "th": "คุณยายของโรสอาศัยอยู่ที่ไหน"
@@ -186,7 +186,8 @@
             "Rose studied English at a college in Bangkok.",
             "My grandmother lived in a village on the coast.",
             "We went to the seaside every summer.",
-            "You can rent a bike near the beach."
+            "You can rent a bike near the beach.",
+            "Dan wants to see an old church in England."
           ]
         },
         {
@@ -371,7 +372,7 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "หมู่บ้านที่เรย์เคยอยู่ใกล้ชิดธรรมชาติ",
+          "th": "หมู่บ้านที่เรย์เคยอยู่นั้นใกล้ชิดธรรมชาติ",
           "accept": [
             "The village where Ray used to live is close to nature",
             "The village that Ray used to live in is close to nature",

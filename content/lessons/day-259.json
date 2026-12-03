@@ -215,11 +215,11 @@
           "id": "d259-write-02",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมกริยาอดีตของกริยาวลี (ตื่น; เสีย)"
+            "th": "เติมกริยาอดีตของกริยาวลี (ลงจากรถ; เสีย)"
           },
-          "text": "Yesterday I ___ up late. Then my bike ___ down in the rain.",
+          "text": "Yesterday I ___ off the bus far from school. Then my bike ___ down in the rain.",
           "answer": [
-            "woke",
+            "got",
             "broke"
           ]
         },
@@ -263,6 +263,22 @@
             "Yesterday I got on the wrong bus then I got off far from school",
             "Yesterday I got on the wrong bus so I got off far from the school",
             "Yesterday I got on the wrong bus so I got off far from school",
+            "Yesterday, I took the wrong bus, and then I got off far from the school",
+            "Yesterday, I took the wrong bus, and then I got off far from school",
+            "Yesterday, I took the wrong bus, and I got off far from the school",
+            "Yesterday, I took the wrong bus, and I got off far from school",
+            "Yesterday, I took the wrong bus and then I got off far from the school",
+            "Yesterday, I took the wrong bus and then I got off far from school",
+            "Yesterday, I took the wrong bus and I got off far from the school",
+            "Yesterday, I took the wrong bus and I got off far from school",
+            "Yesterday I took the wrong bus, and then I got off far from the school",
+            "Yesterday I took the wrong bus, and then I got off far from school",
+            "Yesterday I took the wrong bus, and I got off far from the school",
+            "Yesterday I took the wrong bus, and I got off far from school",
+            "Yesterday I took the wrong bus and then I got off far from the school",
+            "Yesterday I took the wrong bus and then I got off far from school",
+            "Yesterday I took the wrong bus and I got off far from the school",
+            "Yesterday I took the wrong bus and I got off far from school",
             "I got on the wrong bus yesterday, and then I got off far from the school",
             "I got on the wrong bus yesterday, and then I got off far from school",
             "I got on the wrong bus yesterday, and I got off far from the school",
@@ -282,8 +298,17 @@
           "th": "ปีที่แล้วงานของฉันหนักมาก แต่ฉันไม่ยอมแพ้",
           "accept": [
             "Last year, my work was very hard, but I did not give up",
+            "Last year, my work was very difficult, but I did not give up",
+            "Last year, my job was very hard, but I did not give up",
+            "Last year, my job was very difficult, but I did not give up",
             "Last year my work was very hard, but I did not give up",
+            "Last year my work was very difficult, but I did not give up",
+            "Last year my job was very hard, but I did not give up",
+            "Last year my job was very difficult, but I did not give up",
             "My work was very hard last year, but I did not give up",
+            "My work was very difficult last year, but I did not give up",
+            "My job was very hard last year, but I did not give up",
+            "My job was very difficult last year, but I did not give up",
             "Last year, my work was very hard, but I never gave up",
             "Last year my work was very hard, but I never gave up",
             "My work was very hard last year, but I never gave up"

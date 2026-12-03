@@ -189,7 +189,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าพยาบาลในรูปเป็นใคร"
           },
-          "audioText": "Leo: Who is the woman in this photo? Dan: The nurse in the photo works at the hospital where your cousin works. Leo: Is the nurse his girlfriend? Dan: Yes. Your cousin is a very happy boyfriend.",
+          "audioText": "Leo: Who is the woman in this photo? Dan: That is a nurse from the hospital where your cousin and I work. The nurse is his girlfriend now. Leo: My cousin has a girlfriend? Great! Dan: Yes. He is a good boyfriend, and he is very happy.",
           "question": {
             "en": "Who is the nurse in the photo?",
             "th": "พยาบาลในรูปเป็นใคร"
@@ -263,7 +263,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "For his project, Leo wrote about the people in his life. \"My partner in this project is Ann. She is the friend whose dog was lost at the market last month. I am very close to my grandfather Ray. He supports my football team, and he comes to the matches that I play on Saturday. My grandmother Mali lives alone in Chiang Mai, so I call her twice a week. My cousin works at a hospital in Bangkok, and he has a girlfriend who is a nurse. I think he is a good boyfriend. My mother says, 'Be kind to everyone, but do not talk to strangers.' I think a good relationship needs a lot of trust.\"",
+          "text": "For his project, Leo wrote about the people in his life. \"My partner in this project is Ann. She is the friend whose dog was lost at the market. I am very close to my grandfather Ray. He supports my football team, and he comes to the matches that I play on Saturday. My grandmother Mali lives alone in Chiang Mai, so I call her twice a week. My cousin works at a hospital in Bangkok, and he has a girlfriend who is a nurse. I think he is a good boyfriend. My mother says, 'Be kind to everyone, but do not talk to strangers.' I think a good relationship needs a lot of trust.\"",
           "questions": [
             {
               "question": {
