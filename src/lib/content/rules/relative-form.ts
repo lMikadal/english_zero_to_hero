@@ -30,6 +30,7 @@ export const PERSON_NOUNS: ReadonlySet<string> = new Set([
   "king", "queen", "ruler", "scientist", "engineer", "mechanic", "dentist", "lawyer", "judge", "police", "assistant", "employee", "employer", "landlord", "tenant", "winner", "athlete", "hero",
   "beginner", "expert", "champion", "receptionist", "cleaner", "designer", "agent", "client", "clients", "coach", "inventor", "genius", "stranger", "classmate", "classmates",
 ]);
+const PEOPLE_FORMS = [...PERSON_NOUNS].flatMap((w) => [w, `${w}s`]);
 /** Neither clearly people nor clearly things: who and which both occur (pets, groups), or the word has both senses. */
 const EITHER = new Set(["cat", "cats", "dog", "dogs", "horse", "bird", "team", "teams", "family", "class", "club", "company", "crew", "audience", "crowd", "band", "fan", "fans", "guide", "star", "character", "group", "staff"]);
 const ANIMAL_TOPIC_WORDS = new Set(["animal", "animals", "monkey", "elephant", "tiger", "snake", "frog", "turtle", "cow", "duck", "buffalo", "butterfly", "insect", "mouse", "fish"]);
@@ -45,15 +46,19 @@ const COMPLEMENT = new Set(["news", "idea", "fact", "hope", "reason", "feeling",
 // A transitive verb after "which it" is not read: "the shop which it sells bread" (wrong) and "the bread which it sells" (right) look alike.
 type Finder = (tokens: string[]) => string | undefined;
 
+/** A people noun, singular or plural (assistants, nurses, waitresses). */
+export function isPerson(w: string): boolean {
+  return PERSON_NOUNS.has(w) || PERSON_NOUNS.has(w.replace(/s$/, "")) || PERSON_NOUNS.has(w.replace(/es$/, ""));
+}
 function isThing(w: string, nouns: ReadonlySet<string>): boolean {
-  return nouns.has(w) && !PERSON_NOUNS.has(w) && !EITHER.has(w) && !ANIMAL_TOPIC_WORDS.has(w) && !/(?:er|or|ist|ian)s?$/.test(w);
+  return nouns.has(w) && !isPerson(w) && !EITHER.has(w) && !ANIMAL_TOPIC_WORDS.has(w) && !/(?:er|or|ist|ian)s?$/.test(w);
 }
 
 function findMistake(t: string[], nouns: ReadonlySet<string>): string | undefined {
   const soThat = t.some((x) => x === "so" || x === "such");
   for (let i = 1; i < t.length; i++) {
     const w = t[i], prev = t[i - 1], next = t[i + 1] ?? "";
-    if (w === "which" && PERSON_NOUNS.has(prev) && t[i - 2] !== "of") return `"${prev} which": use who or that for people ("the ${prev} who ...").`;
+    if (w === "which" && isPerson(prev) && t[i - 2] !== "of") return `"${prev} which": use who or that for people ("the ${prev} who ...").`;
     if (w === "who" && isThing(prev, nouns) && t[i - 2] !== ",")
       return `"${prev} who": use which or that for things ("the ${prev} that ...").`;
     if (w === "what" && (nouns.has(prev) || /^(?:everything|something|anything|nothing|all)$/.test(prev)) && (SUBJECTS.has(next) || NAMES.has(next) || DETS.has(next)) && !t.slice(Math.max(0, i - 4), i).some((x) => QUESTION_VERB.test(x)))
@@ -63,7 +68,7 @@ function findMistake(t: string[], nouns: ReadonlySet<string>): string | undefine
       if ((SUBJECTS.has(next) || NAMES.has(next)) && next !== "it") {
         const obj = t[i + 3] ?? "";
         const thing = isThing(prev, nouns) && w !== "who" && obj === "it";
-        const person = PERSON_NOUNS.has(prev) && w !== "which" && ["him", "her", "them"].includes(obj);
+        const person = isPerson(prev) && w !== "which" && ["him", "her", "them"].includes(obj);
         if ((thing || person) && t[i + 4] !== "to" && t[i + 4] !== "for") return `"${prev} ${w} ${next} ${t[i + 2]} ${obj}": ${w} is already the object of the clause, so "${obj}" is one object too many ("the ${prev} ${w} ${next} ${t[i + 2]} ...").`;
       }
     }
@@ -76,7 +81,7 @@ function nounForms(ctx: RuleContext): ReadonlySet<string> {
 }
 
 export function checkRelativeForm(ctx: RuleContext): Problem[] {
-  const nouns = new Set([...nounForms(ctx), ...PERSON_NOUNS]);
+  const nouns = new Set([...nounForms(ctx), ...PEOPLE_FORMS]);
   const problems: Problem[] = [];
   const find: Finder = (t) => findMistake(t, nouns);
   for (const { file, sections } of ctx.units) {
@@ -112,7 +117,7 @@ function relativeVariants(answer: string, nouns: ReadonlySet<string>, verbs: Rea
     const prev = low[i - 1];
     const object = kinds[kinds.length - 1] === "object";
     const swap = (to: string) => [...words.slice(0, i), to, ...words.slice(i + 1)].join(" ");
-    const others = w === "that" ? (PERSON_NOUNS.has(prev) ? ["who"] : isThing(prev, nouns) ? ["which"] : []) : ["that"];
+    const others = w === "that" ? (isPerson(prev) ? ["who"] : isThing(prev, nouns) ? ["which"] : []) : ["that"];
     for (const o of others) out.push(swap(o));
     if (object) out.push([...words.slice(0, i), ...words.slice(i + 1)].join(" "));
   }
@@ -121,7 +126,7 @@ function relativeVariants(answer: string, nouns: ReadonlySet<string>, verbs: Rea
 
 export function checkRelativeAccept(ctx: RuleContext): Problem[] {
   const gate = grammarGates(ctx).get("who / which / that + verb (relative clause)");
-  const nouns = new Set([...(gate?.nouns ?? []), ...PERSON_NOUNS]), verbs = gate?.verbs ?? new Set<string>();
+  const nouns = new Set([...(gate?.nouns ?? []), ...PEOPLE_FORMS]), verbs = gate?.verbs ?? new Set<string>();
   const problems: Problem[] = [];
   for (const { file, sections } of ctx.units) {
     for (const section of sections) {

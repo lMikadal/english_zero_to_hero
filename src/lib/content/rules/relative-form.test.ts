@@ -8,7 +8,7 @@ import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./tes
 const noun = (word: string) => vocabItem({ id: `v-${word}`, word, pos: "noun" });
 const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}-verb`, word, pos: "verb", forms });
 const BANK = [noun("man"), noun("woman"), noun("friend"), noun("teacher"), noun("bus"), noun("book"), noun("cake"), noun("film"), noun("shop"), noun("bag"), noun("phone"), noun("cat"), noun("team"), noun("day"), noun("news"), noun("thing"), noun("person"), noun("dish"),
-  vb("live"), vb("read", { past: "read", pastParticiple: "read" }), vb("meet", { past: "met", pastParticiple: "met" }), vb("make", { past: "made", pastParticiple: "made" }), vb("like"), vb("sell", { past: "sold", pastParticiple: "sold" }), vb("go", { past: "went", pastParticiple: "gone" }), vb("tell", { past: "told", pastParticiple: "told" })];
+  vb("live"), vb("read", { past: "read", pastParticiple: "read" }), vb("meet", { past: "met", pastParticiple: "met" }), vb("make", { past: "made", pastParticiple: "made" }), vb("like"), vb("sell", { past: "sold", pastParticiple: "sold" }), vb("go", { past: "went", pastParticiple: "gone" }), vb("tell", { past: "told", pastParticiple: "told" }), vb("work")];
 const tags = (ps: { rule?: string; severity?: string }[]) => ps.map((p) => `${p.rule}:${p.severity ?? "error"}`);
 const ctxOf = (ex: Exercise) => buildContext(data([lessonFile(240, [], [ex])], [vocabFile(BANK)]));
 const say = (text: string): Exercise => ({ id: exId(240, "speak"), type: "repeat_after_me", instruction, text });
