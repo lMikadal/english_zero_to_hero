@@ -1,0 +1,434 @@
+{
+  "day": 253,
+  "phase": 3,
+  "week": 37,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Phrasal verbs: look for, turn on, pick up, give up",
+    "th": "กริยาวลี: look for, turn on, pick up, give up"
+  },
+  "objectives": [
+    {
+      "en": "Use phrasal verbs for daily life: look for, turn on / off, pick up, give up",
+      "th": "ใช้กริยาวลีในชีวิตประจำวัน: look for, turn on / off, pick up, give up"
+    },
+    {
+      "en": "Know the two meanings of pick up: take in your hand, and collect a person",
+      "th": "รู้สองความหมายของ pick up: หยิบขึ้นมา และไปรับคน"
+    },
+    {
+      "en": "Stress the small word: turn on, pick up, give up",
+      "th": "เน้นคำเล็กข้างหลัง: turn on, pick up, give up"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-look-for",
+    "v-turn-on",
+    "v-turn-off",
+    "v-pick-up",
+    "v-give-up",
+    "v-everywhere",
+    "v-torch",
+    "v-cigarette"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in phrasal verbs",
+        "th": "การเน้นเสียงในกริยาวลี"
+      },
+      "exercises": [
+        {
+          "id": "d253-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "กริยาวลีอย่าง turn on, pick up, give up เน้นเสียงที่คำเล็กข้างหลัง (on, up) ให้ดังและยาวกว่ากริยา: turn ˈon, pick ˈup, give ˈup ส่วน look for เน้นที่ look และ for พูดเบา /fər/ เพราะ for เป็นบุพบท",
+          "examples": [
+            "Turn on the light.",
+            "Pick up your toys.",
+            "Do not give up!"
+          ]
+        },
+        {
+          "id": "d253-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นที่ on ให้ชัด ไม่เน้น turn"
+          },
+          "text": "Can you turn on the light, please?",
+          "ipa": "/kən jə tɜːrn ˈɑːn ðə laɪt pliːz/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: at home in the evening",
+        "th": "ฟัง: ที่บ้านตอนเย็น"
+      },
+      "exercises": [
+        {
+          "id": "d253-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "phrasal verb: กริยา + คำเล็ก = ความหมายใหม่",
+          "bodyTh": "look for = มองหา turn on / turn off = เปิด / ปิด (ไฟ ทีวี เครื่องใช้ไฟฟ้า) pick up = หยิบขึ้นมา หรือ ไปรับ (คน) give up = เลิก, ยอมแพ้ อดีตผันที่กริยา: looked for, turned on, picked up, gave up\nผิดบ่อย: I look my keys ✗ → I look for my keys ✓ และ open the light ✗ → turn on the light ✓",
+          "examples": [
+            {
+              "en": "Ray is looking for his glasses.",
+              "th": "เรย์กำลังหาแว่นตาของเขา"
+            },
+            {
+              "en": "Can you turn on the light, please?",
+              "th": "ช่วยเปิดไฟหน่อยได้ไหม"
+            },
+            {
+              "en": "Rose picks Leo up after football.",
+              "th": "โรสไปรับลีโอหลังเล่นฟุตบอล"
+            },
+            {
+              "en": "Ray gave up cigarettes ten years ago.",
+              "th": "เรย์เลิกบุหรี่เมื่อสิบปีที่แล้ว"
+            }
+          ],
+          "structures": [
+            "phrasal-verbs-1"
+          ],
+          "table": [
+            [
+              "คำ",
+              "ความหมาย",
+              "อดีต"
+            ],
+            [
+              "look for",
+              "มองหา",
+              "looked for"
+            ],
+            [
+              "turn on / off",
+              "เปิด / ปิด (ไฟ เครื่อง)",
+              "turned on / off"
+            ],
+            [
+              "pick up",
+              "หยิบขึ้นมา, ไปรับ",
+              "picked up"
+            ],
+            [
+              "give up",
+              "เลิก, ยอมแพ้",
+              "gave up"
+            ]
+          ]
+        },
+        {
+          "id": "d253-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแว่นตาของเรย์อยู่ที่ไหน"
+          },
+          "audioText": "Ray: Leo, I am looking for my glasses. I looked everywhere: in the kitchen, in the garden, under the sofa. Leo: Grandfather, they are on your head! Ray: Thank you, Leo!",
+          "question": {
+            "en": "Where were Ray's glasses?",
+            "th": "แว่นตาของเรย์อยู่ที่ไหน"
+          },
+          "choices": [
+            "On his head",
+            "Under the sofa",
+            "In the garden"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d253-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-look-for"
+            },
+            {
+              "vocabId": "v-turn-on"
+            },
+            {
+              "vocabId": "v-turn-off"
+            },
+            {
+              "vocabId": "v-pick-up"
+            },
+            {
+              "vocabId": "v-give-up"
+            },
+            {
+              "vocabId": "v-everywhere"
+            },
+            {
+              "vocabId": "v-torch"
+            },
+            {
+              "vocabId": "v-cigarette"
+            }
+          ]
+        },
+        {
+          "id": "d253-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสขอให้แดนทำอะไร"
+          },
+          "audioText": "Rose: There is no electricity, and it is very dark. Dan, can you look for the torch? Dan: I found it in the kitchen. Rose: Good. Turn it on, please. Leo, turn off the TV. We can turn it on again later.",
+          "question": {
+            "en": "What does Rose ask Dan to do?",
+            "th": "โรสขอให้แดนทำอะไร"
+          },
+          "choices": [
+            "Look for the torch",
+            "Turn on the TV",
+            "Pick up Leo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d253-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Can you turn off the TV, please?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: phrasal verbs at home",
+        "th": "พูด: กริยาวลีในบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d253-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I am looking for my glasses.",
+            "I looked everywhere.",
+            "Turn on the light, please.",
+            "Turn it off.",
+            "Ray turned on his torch.",
+            "Pick up your toys, Leo.",
+            "Rose picks Leo up after football.",
+            "Ray gave up cigarettes ten years ago.",
+            "Do not give up!"
+          ]
+        },
+        {
+          "id": "d253-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าว่าคุณมักหาอะไรไม่เจอที่บ้าน ใช้ look for และ everywhere"
+          },
+          "prompt": "What do you often look for at home?",
+          "sampleAnswer": "I often look for my keys. I look everywhere, and then I find them in my bag.",
+          "keywords": [
+            "look for"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ray's evening",
+        "th": "อ่าน: ตอนเย็นของเรย์"
+      },
+      "exercises": [
+        {
+          "id": "d253-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Saturday Rose picked Leo up after football, and they visited Ray. Ray was looking for his glasses. \"I looked everywhere!\" he said. Leo laughed, picked them up from the sofa and gave them to his grandfather. In the evening the electricity stopped for an hour. Ray turned on his torch, and they talked. \"Did you smoke when you were young?\" Leo asked. \"Yes,\" said Ray. \"Cigarettes are bad for you, so I gave them up ten years ago. It was hard, but I did not give up.\" Later the lights were on again, and Leo turned the torch off.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who picked Leo up after football?",
+                "th": "ใครไปรับลีโอหลังเล่นฟุตบอล"
+              },
+              "choices": [
+                "Rose",
+                "Ray",
+                "Dan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where were Ray's glasses?",
+                "th": "แว่นตาของเรย์อยู่ที่ไหน"
+              },
+              "choices": [
+                "On the sofa",
+                "In the garden",
+                "In his bag"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Ray give up?",
+                "th": "เรย์เลิกอะไร"
+              },
+              "choices": [
+                "Cigarettes",
+                "Football",
+                "Coffee"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: phrasal verbs",
+        "th": "เขียน: กริยาวลี"
+      },
+      "exercises": [
+        {
+          "id": "d253-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำเล็กของกริยาวลี (มองหา; เปิด)"
+          },
+          "text": "Ray is looking ___ his glasses. It is dark. Can you turn ___ the light?",
+          "answer": [
+            "for",
+            "on"
+          ]
+        },
+        {
+          "id": "d253-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "After",
+            "football",
+            "Rose",
+            "picks",
+            "Leo",
+            "up"
+          ],
+          "answer": "After football Rose picks Leo up",
+          "accept": [
+            "After football Rose picks up Leo",
+            "Rose picks Leo up after football",
+            "Rose picks up Leo after football"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d253-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ช่วยเปิดไฟหน่อยได้ไหม",
+          "accept": [
+            "Can you turn on the light, please",
+            "Can you turn on the lights, please",
+            "Could you turn on the light, please",
+            "Could you turn on the lights, please",
+            "Can you turn the light on, please",
+            "Can you turn the lights on, please",
+            "Could you turn the light on, please",
+            "Could you turn the lights on, please",
+            "Can you turn on the light",
+            "Can you turn on the lights",
+            "Could you turn on the light",
+            "Could you turn on the lights",
+            "Can you turn the light on",
+            "Can you turn the lights on",
+            "Could you turn the light on",
+            "Could you turn the lights on",
+            "Please turn on the light",
+            "Please turn on the lights",
+            "Please turn the light on",
+            "Please turn the lights on",
+            "Turn on the light, please",
+            "Turn on the lights, please",
+            "Turn the light on, please",
+            "Turn the lights on, please"
+          ]
+        },
+        {
+          "id": "d253-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เรย์เลิกบุหรี่เมื่อสิบปีที่แล้ว",
+          "accept": [
+            "Ray gave up cigarettes ten years ago",
+            "Ray gave up smoking ten years ago",
+            "Ten years ago, Ray gave up cigarettes",
+            "Ten years ago, Ray gave up smoking",
+            "Ten years ago Ray gave up cigarettes",
+            "Ten years ago Ray gave up smoking",
+            "Ray stopped smoking ten years ago",
+            "Ray quit smoking ten years ago",
+            "Ten years ago, Ray stopped smoking",
+            "Ten years ago, Ray quit smoking",
+            "Ten years ago Ray stopped smoking",
+            "Ten years ago Ray quit smoking"
+          ]
+        },
+        {
+          "id": "d253-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-give-up",
+          "prompt": "เขียนหนึ่งประโยคเกี่ยวกับสิ่งที่คุณหรือคนที่คุณรู้จักเลิกทำ หรือเรื่องที่ไม่ยอมแพ้ ใช้ give up",
+          "samples": [
+            {
+              "en": "My father gave up coffee last year.",
+              "th": "พ่อของฉันเลิกดื่มกาแฟเมื่อปีที่แล้ว"
+            },
+            {
+              "en": "The test was hard, but I did not give up.",
+              "th": "ข้อสอบยาก แต่ฉันไม่ยอมแพ้"
+            }
+          ]
+        },
+        {
+          "id": "d253-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-everywhere"
+        }
+      ]
+    }
+  ]
+}

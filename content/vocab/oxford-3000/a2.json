@@ -6207,7 +6207,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/tɜːrn ˈɑːn/", "uk": "/tɜːn ˈɒn/" },
-    "th": "เปิด (ไฟ เครื่องใช้ไฟฟ้า)",
+    "th": "เปิดสวิตช์ (ไฟ เครื่องใช้ไฟฟ้า)",
     "topics": ["home"],
     "examples": [{ "en": "It is dark. Can you turn on the light, please?", "th": "มืดแล้ว ช่วยเปิดไฟหน่อยได้ไหม" }, { "en": "Leo turned the TV on.", "th": "ลีโอเปิดทีวี" }],
     "collocations": ["turn on the light", "turn it on"]
@@ -6218,7 +6218,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/tɜːrn ˈɔːf/", "uk": "/tɜːn ˈɒf/" },
-    "th": "ปิด (ไฟ เครื่องใช้ไฟฟ้า)",
+    "th": "ปิดสวิตช์ (ไฟ เครื่องใช้ไฟฟ้า)",
     "topics": ["home"],
     "examples": [{ "en": "Turn off the TV, please.", "th": "ปิดทีวีด้วยนะ" }, { "en": "Rose turned it off at nine.", "th": "โรสปิดมันตอนสามทุ่ม" }],
     "collocations": ["turn off the light", "turn it off"]
@@ -6240,7 +6240,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ɡɪv ˈʌp/", "uk": "/ɡɪv ˈʌp/" },
-    "th": "เลิก (ทำ), ยอมแพ้",
+    "th": "ยอมแพ้, เลิกนิสัย (เช่น เลิกบุหรี่)",
     "topics": ["daily_routine"],
     "examples": [{ "en": "Ray gave up cigarettes ten years ago.", "th": "เรย์เลิกบุหรี่เมื่อสิบปีที่แล้ว" }, { "en": "The game is hard, but do not give up!", "th": "เกมนี้ยาก แต่อย่ายอมแพ้นะ" }],
     "collocations": ["give up smoking", "never give up"],

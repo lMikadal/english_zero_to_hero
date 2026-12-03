@@ -12607,7 +12607,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A1" },
     "ipa": { "us": "/lʊk fɔːr/", "uk": "/lʊk fɔː/" },
-    "th": "มองหา, ค้นหา",
+    "th": "มองหา, หา (ของที่หาไม่เจอ)",
     "topics": ["daily_routine"],
     "examples": [{ "en": "Ray is looking for his glasses.", "th": "เรย์กำลังมองหาแว่นตาของเขา" }, { "en": "I looked for my keys everywhere.", "th": "ฉันหากุญแจทุกที่เลย" }],
     "collocations": ["look for a job", "look for your keys"]
