@@ -1,0 +1,436 @@
+{
+  "day": 250,
+  "phase": 3,
+  "week": 36,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "A family celebration",
+    "th": "งานฉลองของครอบครัว"
+  },
+  "objectives": [
+    {
+      "en": "Describe a family celebration: where it was, who came, how people felt",
+      "th": "บรรยายงานฉลองของครอบครัว: จัดที่ไหน ใครมา ทุกคนรู้สึกอย่างไร"
+    },
+    {
+      "en": "Use where and whose in a story: the restaurant where they had their wedding",
+      "th": "ใช้ where และ whose ในเรื่องเล่า: the restaurant where they had their wedding"
+    },
+    {
+      "en": "Tell a friend about a celebration",
+      "th": "เล่าเรื่องงานฉลองให้เพื่อนฟัง"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-describe",
+    "v-cry",
+    "v-hug",
+    "v-celebration",
+    "v-somewhere",
+    "v-anyone"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Intonation in a story",
+        "th": "ทำนองเสียงในเรื่องเล่า"
+      },
+      "exercises": [
+        {
+          "id": "d250-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "intonation",
+          "ipa": "intonation",
+          "tipTh": "เวลาเล่าเรื่อง ประโยคที่ยังไม่จบเสียงขึ้นเล็กน้อย ประโยคที่จบแล้วเสียงตก: We went to the restaurant where they had their wedding ↗ and Rose cried ↘ คำถามที่ขึ้นต้นด้วย Did anyone ... เสียงขึ้นตอนจบ: Did anyone cry? ↗",
+          "examples": [
+            "We went to the restaurant where they had their wedding,",
+            "and Rose cried.",
+            "Did anyone cry?"
+          ]
+        },
+        {
+          "id": "d250-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เสียงขึ้นเล็กน้อยที่ wedding แล้วเสียงตกที่ cried"
+          },
+          "text": "We went to the restaurant where they had their wedding, and Rose cried.",
+          "ipa": "/wi went tə ðə ˈrestrɑːnt wer ðeɪ hæd ðer ˈwedɪŋ ən roʊz kraɪd/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the celebration",
+        "th": "ฟัง: งานฉลอง"
+      },
+      "exercises": [
+        {
+          "id": "d250-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าครอบครัวของลีโอไปที่ไหน"
+          },
+          "audioText": "Ann: Did anyone in your family do something special last weekend? Leo: Yes! My parents had a celebration for their anniversary. My father wanted to go somewhere special, so we went to the restaurant where they had their wedding.",
+          "question": {
+            "en": "Where did Leo's family go?",
+            "th": "ครอบครัวของลีโอไปที่ไหน"
+          },
+          "choices": [
+            "The restaurant where his parents had their wedding",
+            "Somewhere near the sea",
+            "The cafe near his school"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d250-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-describe"
+            },
+            {
+              "vocabId": "v-cry"
+            },
+            {
+              "vocabId": "v-hug"
+            },
+            {
+              "vocabId": "v-celebration"
+            },
+            {
+              "vocabId": "v-somewhere"
+            },
+            {
+              "vocabId": "v-anyone"
+            }
+          ]
+        },
+        {
+          "id": "d250-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมโรสร้องไห้"
+          },
+          "audioText": "Nan: How was the celebration? Rose: It was wonderful. Leo gave us a drawing of our wedding, and I cried because I was so happy. Then Leo hugged us both. Mali called from Chiang Mai, and Ray described our wedding day to everyone.",
+          "question": {
+            "en": "Why did Rose cry?",
+            "th": "ทำไมโรสร้องไห้"
+          },
+          "choices": [
+            "Because she was very happy",
+            "Because the food was awful",
+            "Because Mali was ill"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d250-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Rose cried because she was very happy."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: tell me about it",
+        "th": "พูด: เล่าให้ฟังหน่อย"
+      },
+      "exercises": [
+        {
+          "id": "d250-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Dan wanted to go somewhere special.",
+            "Does anyone know a good place?",
+            "We went to the restaurant where they had their wedding.",
+            "Rose cried because she was so happy.",
+            "Leo hugged his parents.",
+            "Ray described the wedding day.",
+            "It was a wonderful celebration."
+          ]
+        },
+        {
+          "id": "d250-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: เล่าเรื่องงานฉลองของครอบครัวให้เพื่อนฟัง"
+          },
+          "scenario": {
+            "en": "A friend asks about your weekend. Tell them about a family celebration: where it was and how people felt.",
+            "th": "เพื่อนถามเรื่องสุดสัปดาห์ของคุณ เล่าเรื่องงานฉลองของครอบครัว ว่าจัดที่ไหนและทุกคนรู้สึกอย่างไร"
+          },
+          "aiRole": "a friend who asks about your weekend",
+          "goals": [
+            {
+              "en": "Say what the celebration was for",
+              "th": "บอกว่าฉลองอะไร"
+            },
+            {
+              "en": "Say where it was with where",
+              "th": "บอกว่าจัดที่ไหน ใช้ where"
+            },
+            {
+              "en": "Describe how people felt",
+              "th": "บอกว่าทุกคนรู้สึกอย่างไร"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hi! What did you do last weekend?",
+                "th": "สวัสดี สุดสัปดาห์ที่แล้วทำอะไรมา"
+              },
+              "sample": {
+                "en": "My family had a small celebration for my parents' anniversary.",
+                "th": "ครอบครัวของฉันจัดงานฉลองเล็ก ๆ ให้วันครบรอบแต่งงานของพ่อแม่"
+              },
+              "hint": {
+                "th": "บอกว่าฉลองอะไร"
+              }
+            },
+            {
+              "partner": {
+                "en": "Nice! Where was it?",
+                "th": "ดีจัง จัดที่ไหน"
+              },
+              "sample": {
+                "en": "It was at the restaurant where they had their wedding.",
+                "th": "จัดที่ร้านอาหารที่พวกเขาจัดงานแต่งงาน"
+              },
+              "hint": {
+                "th": "บอกสถานที่ ใช้ the restaurant where ..."
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. Can you describe the place?",
+                "th": "อ๋อ เล่าให้ฟังหน่อยว่าที่นั่นเป็นอย่างไร"
+              },
+              "sample": {
+                "en": "It is a small restaurant near the river. It is quiet, and the food is delicious.",
+                "th": "เป็นร้านอาหารเล็ก ๆ ใกล้แม่น้ำ เงียบ และอาหารอร่อย"
+              },
+              "hint": {
+                "th": "บรรยายสถานที่"
+              }
+            },
+            {
+              "partner": {
+                "en": "Did anyone cry?",
+                "th": "มีใครร้องไห้ไหม"
+              },
+              "sample": {
+                "en": "Yes, my mother cried, but she was very happy. Then we all hugged.",
+                "th": "มี แม่ร้องไห้ แต่เธอมีความสุขมาก แล้วเราก็กอดกัน"
+              },
+              "hint": {
+                "th": "บอกว่าทุกคนรู้สึกอย่างไร"
+              }
+            }
+          ]
+        },
+        {
+          "id": "d250-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บรรยายงานฉลองที่คุณจำได้ ใช้ where หรือ who / that"
+          },
+          "prompt": "Describe a celebration that you remember.",
+          "sampleAnswer": "I remember my grandmother's birthday. We had a party in the garden where she grows flowers, and everyone sang.",
+          "keywords": [
+            "where"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a special evening",
+        "th": "อ่าน: ค่ำคืนพิเศษ"
+      },
+      "exercises": [
+        {
+          "id": "d250-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last Saturday Dan and Rose had a small celebration for their anniversary. Dan wanted to go somewhere special, so they went to the restaurant where they had their wedding ten years ago. Ray and Nan came, too. Leo gave his parents a drawing of the wedding, and Rose cried because she was so happy. Leo hugged them both. Mali called from Chiang Mai, and Ray described the wedding day: \"It rained, and the woman whose house is next to yours sang a song!\" Nobody wanted to go home. \"Does anyone want dessert?\" Dan asked. Everyone did!",
+          "questions": [
+            {
+              "question": {
+                "en": "Where did the family go?",
+                "th": "ครอบครัวไปที่ไหน"
+              },
+              "choices": [
+                "The restaurant where Dan and Rose had their wedding",
+                "Mali's house in Chiang Mai",
+                "A new cafe near the school"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo give his parents?",
+                "th": "ลีโอให้อะไรพ่อแม่"
+              },
+              "choices": [
+                "A drawing of the wedding",
+                "A cake",
+                "A book"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who sang at the wedding ten years ago?",
+                "th": "ใครร้องเพลงในงานแต่งงานเมื่อสิบปีที่แล้ว"
+              },
+              "choices": [
+                "The neighbour",
+                "Ray",
+                "Nan"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: the celebration",
+        "th": "เขียน: งานฉลอง"
+      },
+      "exercises": [
+        {
+          "id": "d250-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาอดีต (ร้องไห้; กอด)"
+          },
+          "text": "Rose ___ because she was so happy. Then Leo ___ his parents.",
+          "answer": [
+            "cried",
+            "hugged"
+          ]
+        },
+        {
+          "id": "d250-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Can",
+            "you",
+            "describe",
+            "the",
+            "place",
+            "where",
+            "you",
+            "were",
+            "born"
+          ],
+          "answer": "Can you describe the place where you were born"
+        },
+        {
+          "id": "d250-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ร้านอาหารที่พวกเขาจัดงานฉลองเมื่อวันเสาร์ที่แล้วอยู่ใกล้แม่น้ำ",
+          "accept": [
+            "The restaurant where they had the celebration last Saturday is near the river",
+            "The restaurant where they had the celebration last Saturday is close to the river",
+            "The restaurant where they had their celebration last Saturday is near the river",
+            "The restaurant where they had their celebration last Saturday is close to the river",
+            "The restaurant that they had the celebration at last Saturday is near the river",
+            "The restaurant that they had the celebration at last Saturday is close to the river",
+            "The restaurant that they had their celebration at last Saturday is near the river",
+            "The restaurant that they had their celebration at last Saturday is close to the river",
+            "The restaurant which they had the celebration at last Saturday is near the river",
+            "The restaurant which they had the celebration at last Saturday is close to the river",
+            "The restaurant which they had their celebration at last Saturday is near the river",
+            "The restaurant which they had their celebration at last Saturday is close to the river",
+            "The restaurant they had the celebration at last Saturday is near the river",
+            "The restaurant they had the celebration at last Saturday is close to the river",
+            "The restaurant they had their celebration at last Saturday is near the river",
+            "The restaurant they had their celebration at last Saturday is close to the river",
+            "The restaurant at which they had the celebration last Saturday is near the river",
+            "The restaurant at which they had the celebration last Saturday is close to the river",
+            "The restaurant at which they had their celebration last Saturday is near the river",
+            "The restaurant at which they had their celebration last Saturday is close to the river",
+            "The restaurant where they celebrated last Saturday is near the river",
+            "The restaurant where they celebrated last Saturday is close to the river"
+          ]
+        },
+        {
+          "id": "d250-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานแม่ของฉันร้องไห้เพราะเธอมีความสุขมาก",
+          "accept": [
+            "Yesterday my mother cried because she was very happy",
+            "Yesterday my mother cried because she was so happy",
+            "Yesterday, my mother cried because she was very happy",
+            "Yesterday, my mother cried because she was so happy",
+            "My mother cried yesterday because she was very happy",
+            "My mother cried yesterday because she was so happy"
+          ]
+        },
+        {
+          "id": "d250-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-describe",
+          "prompt": "เขียนหนึ่งประโยค ใช้ describe บรรยายคนหรือสถานที่",
+          "samples": [
+            {
+              "en": "I can describe my town in three words: busy, hot and friendly.",
+              "th": "ฉันบรรยายเมืองของฉันได้ในสามคำ: วุ่นวาย ร้อน และเป็นมิตร"
+            },
+            {
+              "en": "Leo described the celebration to Mali.",
+              "th": "ลีโอเล่าเรื่องงานฉลองให้มาลีฟัง"
+            }
+          ]
+        },
+        {
+          "id": "d250-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-celebration"
+        }
+      ]
+    }
+  ]
+}
