@@ -1,0 +1,362 @@
+{
+  "day": 242,
+  "phase": 3,
+  "week": 35,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Recommending things",
+    "th": "แนะนำของที่ชอบ"
+  },
+  "objectives": [
+    {
+      "en": "Recommend a thing with a relative clause: It is a bag that has six pockets",
+      "th": "แนะนำของด้วยส่วนขยาย: It is a bag that has six pockets"
+    },
+    {
+      "en": "Give a reason: You should try this app. It is fantastic",
+      "th": "ให้เหตุผล: You should try this app. It is fantastic"
+    },
+    {
+      "en": "Stress the words that carry your opinion",
+      "th": "เน้นคำที่บอกความเห็นของคุณ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-fantastic",
+    "v-drawing",
+    "v-shape",
+    "v-button",
+    "v-pocket",
+    "v-ordinary"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress your opinion",
+        "th": "เน้นความเห็น"
+      },
+      "exercises": [
+        {
+          "id": "d242-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "เวลาแนะนำของ เน้นคำบอกความเห็นและคำที่บอกว่าของพิเศษตรงไหน: It is a fantastic bag. It has six pockets. คำว่า a, that, has พูดเบา และเว้นสั้น ๆ ก่อนเหตุผล",
+          "examples": [
+            "It is a fantastic bag.",
+            "It is a bag that has six pockets."
+          ]
+        },
+        {
+          "id": "d242-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้น try, app และ fantastic"
+          },
+          "text": "You should try this app. It is fantastic.",
+          "ipa": "/ju ʃəd traɪ ðɪs æp ɪt ɪz fænˈtæstɪk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: what should I buy?",
+        "th": "ฟัง: ควรซื้ออะไรดี"
+      },
+      "exercises": [
+        {
+          "id": "d242-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าพนักงานพูดถึงกระเป๋าว่าอย่างไร"
+          },
+          "audioText": "Assistant: This is a bag that has six pockets. Leo: Is it expensive? Assistant: No, it is cheap, and it is a fantastic bag for school. Leo: I like it. My bag is very ordinary.",
+          "question": {
+            "en": "What does the assistant say about the bag?",
+            "th": "พนักงานพูดถึงกระเป๋าว่าอย่างไร"
+          },
+          "choices": [
+            "It has six pockets.",
+            "It has big buttons.",
+            "It is expensive."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d242-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-fantastic"
+            },
+            {
+              "vocabId": "v-drawing"
+            },
+            {
+              "vocabId": "v-shape"
+            },
+            {
+              "vocabId": "v-button"
+            },
+            {
+              "vocabId": "v-pocket"
+            },
+            {
+              "vocabId": "v-ordinary"
+            }
+          ]
+        },
+        {
+          "id": "d242-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแอปช่วยให้ทำอะไร"
+          },
+          "audioText": "Ann: You should try this app. It is an app that helps you make drawings. You choose a shape, and you click a button. Leo: It looks fantastic! The app that I use is very ordinary.",
+          "question": {
+            "en": "What does the app help you do?",
+            "th": "แอปช่วยให้ทำอะไร"
+          },
+          "choices": [
+            "Make drawings",
+            "Take photos",
+            "Learn English"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d242-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมโทรศัพท์ใช้ง่ายสำหรับเรย์"
+          },
+          "audioText": "Ray: My new phone is fantastic. It is a phone that has big buttons, so it is easy for me. Leo: I suggest using the camera, too. Ray: The photos that I take are not very good!",
+          "question": {
+            "en": "Why is the phone easy for Ray?",
+            "th": "ทำไมโทรศัพท์ใช้ง่ายสำหรับเรย์"
+          },
+          "choices": [
+            "It has big buttons.",
+            "It is very small.",
+            "It is ordinary."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d242-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "This is a bag that has a lot of pockets."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: recommend a thing",
+        "th": "พูด: แนะนำของ"
+      },
+      "exercises": [
+        {
+          "id": "d242-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "This is a bag that has six pockets.",
+            "It is a fantastic bag for school.",
+            "You should try this app.",
+            "It helps you make drawings.",
+            "Choose a shape, and click the button.",
+            "My phone is very ordinary.",
+            "It is a phone that has big buttons.",
+            "I suggest buying this one because it is cheap."
+          ]
+        },
+        {
+          "id": "d242-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "แนะนำของที่คุณชอบหนึ่งอย่าง และบอกว่าดีอย่างไร ใช้ It is a ... that ..."
+          },
+          "prompt": "Tell me about a thing that you like. Why should I buy it?",
+          "sampleAnswer": "You should try this pen. It is a pen that has three colours, and it is cheap.",
+          "keywords": [
+            "that"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a gift for Mali",
+        "th": "อ่าน: ของขวัญสำหรับมาลี"
+      },
+      "exercises": [
+        {
+          "id": "d242-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Mali is an artist who paints every day. Rose wants to buy her a gift. \"You should buy her a box of colour pencils that are good for drawing,\" Leo says. In the shop they see a box which has pencils of every colour, and a bag that has a lot of pockets. \"The bag is fantastic,\" Rose says. \"It is not an ordinary bag. It has buttons in the shape of flowers.\" They buy the bag and the pencils, and Leo makes a drawing of Mali's garden for her, too.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Leo suggest?",
+                "th": "ลีโอแนะนำอะไร"
+              },
+              "choices": [
+                "Colour pencils that are good for drawing",
+                "A new phone",
+                "A painting"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is special about the bag?",
+                "th": "กระเป๋าพิเศษตรงไหน"
+              },
+              "choices": [
+                "It has buttons in the shape of flowers.",
+                "It is very cheap.",
+                "It is very small."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo make for Mali?",
+                "th": "ลีโอทำอะไรให้มาลี"
+              },
+              "choices": [
+                "A drawing of her garden",
+                "A bag",
+                "A cake"
+              ],
+              "answer": 0
+            }
+          ],
+          "glossary": {
+            "pencils": "ดินสอ"
+          }
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: recommend things",
+        "th": "เขียน: แนะนำของ"
+      },
+      "exercises": [
+        {
+          "id": "d242-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำนาม (ช่องกระเป๋า; ปุ่ม)"
+          },
+          "text": "This bag has a lot of ___. Click the red ___.",
+          "answer": [
+            "pockets",
+            "button"
+          ]
+        },
+        {
+          "id": "d242-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "It",
+            "is",
+            "a",
+            "phone",
+            "that",
+            "has",
+            "big",
+            "buttons"
+          ],
+          "answer": "It is a phone that has big buttons",
+          "statementOnly": true
+        },
+        {
+          "id": "d242-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "นี่เป็นแอปที่ช่วยให้คุณวาดรูป",
+          "accept": [
+            "This is an app that helps you draw",
+            "This is an app that helps you make drawings",
+            "This is an app that helps you to draw",
+            "This is an app which helps you draw",
+            "This is an app which helps you make drawings",
+            "This is an app which helps you to draw",
+            "This app helps you draw",
+            "This app helps you make drawings",
+            "This app helps you to draw"
+          ]
+        },
+        {
+          "id": "d242-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันแนะนำให้คุณซื้อกระเป๋าใบนี้",
+          "accept": [
+            "I suggest buying this bag",
+            "You should buy this bag",
+            "I think you should buy this bag",
+            "I suggest that you buy this bag"
+          ]
+        },
+        {
+          "id": "d242-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-shape",
+          "prompt": "เขียนหนึ่งประโยคบอกรูปทรงของของชิ้นหนึ่งที่คุณมีหรือชอบ ใช้ shape",
+          "samples": [
+            {
+              "en": "My lamp is in the shape of a moon.",
+              "th": "โคมไฟของฉันเป็นรูปทรงพระจันทร์"
+            },
+            {
+              "en": "I like cakes that are in the shape of animals.",
+              "th": "ฉันชอบเค้กที่เป็นรูปทรงสัตว์"
+            }
+          ]
+        },
+        {
+          "id": "d242-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-pocket"
+        }
+      ]
+    }
+  ]
+}

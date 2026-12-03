@@ -5666,7 +5666,7 @@
     "ipa": { "us": "/ˈbʌtn/", "uk": "/ˈbʌtn/" },
     "th": "ปุ่ม, กระดุม",
     "topics": ["technology"],
-    "examples": [{ "en": "Press the red button.", "th": "กดปุ่มสีแดง" }, { "en": "My shirt has white buttons.", "th": "เสื้อของฉันมีกระดุมสีขาว" }],
+    "examples": [{ "en": "Click the red button.", "th": "คลิกปุ่มสีแดง" }, { "en": "My shirt has white buttons.", "th": "เสื้อของฉันมีกระดุมสีขาว" }],
     "collocations": ["press a button"],
     "forms": { "plural": "buttons" }
   },
