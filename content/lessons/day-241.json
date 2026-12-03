@@ -1,0 +1,440 @@
+{
+  "day": 241,
+  "phase": 3,
+  "week": 35,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Describing people",
+    "th": "บรรยายลักษณะคน"
+  },
+  "objectives": [
+    {
+      "en": "Describe people with who / that: the man who is standing near the door",
+      "th": "บรรยายคนด้วย who / that: the man who is standing near the door"
+    },
+    {
+      "en": "Talk about looks and style: handsome, pretty, fashion, style",
+      "th": "พูดเรื่องหน้าตาและการแต่งตัว: handsome, pretty, fashion, style"
+    },
+    {
+      "en": "Help a friend find a person at a party",
+      "th": "ช่วยเพื่อนหาคนในงานเลี้ยง"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-handsome",
+    "v-pretty",
+    "v-assistant",
+    "v-leader",
+    "v-fashion",
+    "v-style"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Rhythm: one idea, one group",
+        "th": "จังหวะ: หนึ่งความคิด หนึ่งก้อนคำ"
+      },
+      "exercises": [
+        {
+          "id": "d241-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "เวลาบรรยายคน ให้พูดคำที่อยู่ด้วยกันเป็นก้อน: the tall man / who wears glasses / is my cousin เว้นสั้น ๆ ระหว่างก้อน ไม่เว้นระหว่างทุกคำ เน้นคำที่บอกลักษณะ เช่น tall, glasses, cousin",
+          "examples": [
+            "The tall man who wears glasses is my cousin.",
+            "The woman who loves fashion is Nan."
+          ]
+        },
+        {
+          "id": "d241-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม พูดเป็นสามก้อน และเน้น tall, glasses, cousin"
+          },
+          "text": "The tall man who wears glasses is my cousin.",
+          "ipa": "/ðə tɔːl mæn hu werz ˈɡlæsɪz ɪz maɪ ˈkʌzn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: who is that?",
+        "th": "ฟัง: นั่นใคร"
+      },
+      "exercises": [
+        {
+          "id": "d241-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าผู้ชายที่ใส่แว่นเป็นใคร"
+          },
+          "audioText": "Rose: Can you see the man who is standing near the door? Dan: The tall man who has a beard? Rose: No, the handsome young man who wears glasses. He is the leader of the new music group at my school.",
+          "question": {
+            "en": "Who is the man who wears glasses?",
+            "th": "ผู้ชายที่ใส่แว่นเป็นใคร"
+          },
+          "choices": [
+            "The leader of a music group",
+            "Rose's brother",
+            "A doctor"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d241-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-handsome"
+            },
+            {
+              "vocabId": "v-pretty"
+            },
+            {
+              "vocabId": "v-assistant"
+            },
+            {
+              "vocabId": "v-leader"
+            },
+            {
+              "vocabId": "v-fashion"
+            },
+            {
+              "vocabId": "v-style"
+            }
+          ]
+        },
+        {
+          "id": "d241-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมแนนไม่ซื้อชุด"
+          },
+          "audioText": "Nan: The shop assistant who helped us today was very kind. She showed me a dress that is in fashion this year. Dan: Did you buy it? Nan: No. It was pretty, but it was not my style.",
+          "question": {
+            "en": "Why did Nan not buy the dress?",
+            "th": "ทำไมแนนไม่ซื้อชุด"
+          },
+          "choices": [
+            "It was not her style.",
+            "It was too expensive.",
+            "It was too small."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d241-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The assistant who helped me was very kind."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: describe a person",
+        "th": "พูด: บรรยายคน"
+      },
+      "exercises": [
+        {
+          "id": "d241-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The man who is standing near the door is my cousin.",
+            "He is handsome, and he wears glasses.",
+            "She is the leader of the music group.",
+            "The shop assistant who helped me was kind.",
+            "Nan is a teacher who loves fashion.",
+            "The dress was pretty, but it was not my style.",
+            "I like people who are polite."
+          ]
+        },
+        {
+          "id": "d241-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: ช่วยเพื่อนหาคนในงานเลี้ยง"
+          },
+          "scenario": {
+            "en": "You are at a party. Your friend wants to meet your cousin. Describe your cousin so your friend can find him.",
+            "th": "คุณอยู่ในงานเลี้ยง เพื่อนอยากรู้จักลูกพี่ลูกน้องของคุณ บรรยายลักษณะของเขาเพื่อให้เพื่อนหาเจอ"
+          },
+          "aiRole": "a friend at a party",
+          "goals": [
+            {
+              "en": "Say where your cousin is with who is ...",
+              "th": "บอกว่าลูกพี่ลูกน้องอยู่ตรงไหน ใช้ who is ..."
+            },
+            {
+              "en": "Describe his looks and his clothes",
+              "th": "บรรยายหน้าตาและเสื้อผ้า"
+            },
+            {
+              "en": "Say what he does",
+              "th": "บอกว่าเขาทำงานอะไร"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hi! Which person is your cousin? I can't find him.",
+                "th": "สวัสดี ลูกพี่ลูกน้องของเธอคนไหน ฉันหาไม่เจอ"
+              },
+              "sample": {
+                "en": "He is the tall man who is standing near the window.",
+                "th": "เขาคือผู้ชายตัวสูงที่ยืนอยู่ใกล้หน้าต่าง"
+              },
+              "hint": {
+                "th": "บอกว่าเขาอยู่ตรงไหน ใช้ the man who is ..."
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. What does he look like?",
+                "th": "อ๋อ เขาหน้าตาเป็นอย่างไร"
+              },
+              "sample": {
+                "en": "He is handsome, and he wears glasses and a blue shirt.",
+                "th": "เขาหน้าตาดี ใส่แว่นและเสื้อเชิ้ตสีน้ำเงิน"
+              },
+              "hint": {
+                "th": "บรรยายหน้าตาและเสื้อผ้า"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thanks, I can see him now. What does he do?",
+                "th": "ขอบคุณ ตอนนี้เห็นแล้ว เขาทำงานอะไร"
+              },
+              "sample": {
+                "en": "He works at a hospital.",
+                "th": "เขาทำงานที่โรงพยาบาล"
+              },
+              "hint": {
+                "th": "บอกว่าเขาทำงานอะไรหรือที่ไหน"
+              }
+            },
+            {
+              "partner": {
+                "en": "Nice! Can you introduce me to him?",
+                "th": "ดีจัง แนะนำให้ฉันรู้จักเขาหน่อยได้ไหม"
+              },
+              "sample": {
+                "en": "Yes, come with me.",
+                "th": "ได้สิ มากับฉัน"
+              },
+              "hint": {
+                "th": "ตอบรับและชวนเพื่อนไปด้วย"
+              }
+            }
+          ]
+        },
+        {
+          "id": "d241-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าถึงคนที่เป็นผู้นำที่ดีหนึ่งคน ใช้ a person who ..."
+          },
+          "prompt": "Tell me about a person who is a good leader.",
+          "sampleAnswer": "My teacher is a good leader. She is a person who listens to everyone.",
+          "keywords": [
+            "who"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's style",
+        "th": "อ่าน: สไตล์ของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d241-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan is a teacher who loves fashion. She does not buy expensive clothes, but she has her own style. She often wears scarves that she knits, and she is the leader of a photo club at her school. Last Saturday Nan and Rose went shopping. A shop assistant who was very helpful showed them a lot of clothes. Nan liked a pretty green dress, but it was not her style. Rose bought a blue shirt for Dan. At home Dan put it on. \"You look handsome in it,\" Rose said.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Nan often wear?",
+                "th": "แนนใส่อะไรบ่อย ๆ"
+              },
+              "choices": [
+                "Scarves that she knits",
+                "Expensive dresses",
+                "Hats that she buys"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who helped Nan and Rose in the shop?",
+                "th": "ใครช่วยแนนกับโรสในร้าน"
+              },
+              "choices": [
+                "A helpful shop assistant",
+                "Dan",
+                "A photographer"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Rose buy?",
+                "th": "โรสซื้ออะไร"
+              },
+              "choices": [
+                "A blue shirt for Dan",
+                "A pretty green dress",
+                "A scarf"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: describe people",
+        "th": "เขียน: บรรยายคน"
+      },
+      "exercises": [
+        {
+          "id": "d241-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (หล่อ; สวยน่ารัก)"
+          },
+          "text": "Dan looks ___ in his new shirt. Ann has a ___ dress.",
+          "answer": [
+            "handsome",
+            "pretty"
+          ]
+        },
+        {
+          "id": "d241-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "My",
+            "friend",
+            "Nan",
+            "is",
+            "a",
+            "teacher",
+            "who",
+            "loves",
+            "fashion"
+          ],
+          "answer": "My friend Nan is a teacher who loves fashion",
+          "statementOnly": true
+        },
+        {
+          "id": "d241-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผู้ชายที่ใส่เสื้อสีน้ำเงินคือลูกพี่ลูกน้องของฉัน",
+          "accept": [
+            "The man who wears a blue shirt is my cousin",
+            "The man who wears the blue shirt is my cousin",
+            "The man who is wearing a blue shirt is my cousin",
+            "The man who is wearing the blue shirt is my cousin",
+            "The man that wears a blue shirt is my cousin",
+            "The man that wears the blue shirt is my cousin",
+            "The man that is wearing a blue shirt is my cousin",
+            "The man that is wearing the blue shirt is my cousin",
+            "The man in a blue shirt is my cousin",
+            "The man in the blue shirt is my cousin",
+            "My cousin is the man who wears a blue shirt",
+            "My cousin is the man who wears the blue shirt",
+            "My cousin is the man who is wearing a blue shirt",
+            "My cousin is the man who is wearing the blue shirt",
+            "My cousin is the man that wears a blue shirt",
+            "My cousin is the man that wears the blue shirt",
+            "My cousin is the man that is wearing a blue shirt",
+            "My cousin is the man that is wearing the blue shirt",
+            "My cousin is the man in a blue shirt",
+            "My cousin is the man in the blue shirt"
+          ]
+        },
+        {
+          "id": "d241-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พนักงานขายที่ทำงานในร้านนี้ใจดีมาก",
+          "accept": [
+            "The shop assistant who works in this shop is very kind",
+            "The shop assistant who works at this shop is very kind",
+            "The shop assistant that works in this shop is very kind",
+            "The shop assistant that works at this shop is very kind",
+            "The assistant who works in this shop is very kind",
+            "The assistant who works at this shop is very kind",
+            "The assistant that works in this shop is very kind",
+            "The assistant that works at this shop is very kind",
+            "The shop assistants who work in this shop are very kind",
+            "The shop assistants that work in this shop are very kind",
+            "The assistants who work in this shop are very kind",
+            "The assistants that work in this shop are very kind"
+          ]
+        },
+        {
+          "id": "d241-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-style",
+          "prompt": "เขียนหนึ่งประโยคบอกสไตล์การแต่งตัวที่คุณชอบ ใช้ style",
+          "samples": [
+            {
+              "en": "My style is simple: I wear jeans and a white shirt.",
+              "th": "สไตล์ของฉันเรียบง่าย ฉันใส่กางเกงยีนส์กับเสื้อเชิ้ตสีขาว"
+            },
+            {
+              "en": "Nan has a style that I like.",
+              "th": "แนนมีสไตล์ที่ฉันชอบ"
+            }
+          ]
+        },
+        {
+          "id": "d241-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-fashion"
+        }
+      ]
+    }
+  ]
+}

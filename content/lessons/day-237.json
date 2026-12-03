@@ -1,0 +1,394 @@
+{
+  "day": 237,
+  "phase": 3,
+  "week": 34,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: history and news",
+    "th": "ทบทวน: ประวัติศาสตร์และข่าว"
+  },
+  "objectives": [
+    {
+      "en": "Talk about history and news with was / were + past participle",
+      "th": "เล่าประวัติศาสตร์และข่าวด้วย was / were + กริยาช่อง 3"
+    },
+    {
+      "en": "Ask passive questions: When was the bridge built? Where are these scarves made?",
+      "th": "ถามคำถาม passive: When was the bridge built? Where are these scarves made?"
+    },
+    {
+      "en": "Use the words of the week: building, visitor, journalist, nobody, held, until",
+      "th": "ใช้คำศัพท์ของสัปดาห์: building, visitor, journalist, nobody, held, until"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d237-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม พูด was เบา ๆ เน้น built, stone, fixed"
+          },
+          "text": "The bridge was built of stone, and the road was fixed.",
+          "ipa": "/ðə brɪdʒ wəz bɪlt əv stoʊn ənd ðə roʊd wəz fɪkst/",
+          "phonemes": [
+            "stress"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d237-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: was / were + กริยาช่อง 3 และคำถาม",
+          "bodyTh": "เล่าอดีตเมื่อสิ่งของสำคัญกว่าคนทำ: was / were + กริยาช่อง 3: The bridge was built two centuries ago. บอกคนทำด้วย by: The bridge was built by a ruler. คำถาม: ย้าย was / were ไปหน้าประธาน: Was the palace built for a king? When was the bridge built?\nผิดบ่อย: Nobody hurt ✗ → Nobody was hurt ✓ และ When the palace was built? ✗ → When was the palace built? ✓",
+          "examples": [
+            {
+              "en": "The bridge was built two centuries ago.",
+              "th": "สะพานนี้สร้างขึ้นเมื่อสองศตวรรษก่อน"
+            },
+            {
+              "en": "Nobody was hurt.",
+              "th": "ไม่มีใครบาดเจ็บ"
+            },
+            {
+              "en": "Was the palace built for a king?",
+              "th": "พระราชวังสร้างให้กษัตริย์หรือ"
+            },
+            {
+              "en": "When was the bridge built?",
+              "th": "สะพานสร้างขึ้นเมื่อไร"
+            }
+          ],
+          "structures": [
+            "passive-past",
+            "passive-question"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "เล่าอดีต",
+              "was / were + กริยาช่อง 3",
+              "The road was fixed on Tuesday."
+            ],
+            [
+              "คำถาม",
+              "Was / Were + ประธาน + กริยาช่อง 3?",
+              "Was the palace built for a king?"
+            ],
+            [
+              "คำถามมีคำถาม",
+              "When / Where + was / were + ประธาน + กริยาช่อง 3?",
+              "When was the bridge built?"
+            ]
+          ]
+        },
+        {
+          "id": "d237-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังไกด์แล้วตอบว่าอาคารหลักสร้างด้วยอะไร"
+          },
+          "audioText": "Guide: The main building of the palace was built of stone. A century ago, big ships came to the town. During the festival, a thousand visitors walk on the bridge every day.",
+          "question": {
+            "en": "What was the main building built of?",
+            "th": "อาคารหลักสร้างด้วยอะไร"
+          },
+          "choices": [
+            "Stone",
+            "Wood",
+            "Metal"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d237-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าวแล้วตอบว่าเกิดอะไรขึ้นหลังหินตก"
+          },
+          "audioText": "Radio: A big rock fell on the road near the hill on Monday. Nobody was hurt, and the road was fixed on Tuesday. A journalist talked to a group of students, and the park near their school was covered with leaves after the windy night.",
+          "question": {
+            "en": "What happened after the rock fell?",
+            "th": "เกิดอะไรขึ้นหลังหินตก"
+          },
+          "choices": [
+            "The road was fixed.",
+            "The road was covered with water.",
+            "A bridge was built."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d237-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าการแข่งหมากรุกจัดที่ไหน"
+          },
+          "audioText": "Ann: The chess competition was held in the library, and I won two games. I am a member of the chess club now. Leo: I scored a goal on sports day, and our captain was given a prize. Ann: Everything was great this week. Leo: And nothing was boring!",
+          "question": {
+            "en": "Where was the chess competition held?",
+            "th": "การแข่งหมากรุกจัดที่ไหน"
+          },
+          "choices": [
+            "In the library",
+            "At the zoo",
+            "In the field"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d237-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The palace was built for a king. When was the bridge built?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d237-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "This huge painting is special.",
+            "The large map is a copy.",
+            "The special room is at the end of the tour.",
+            "The gold was hidden under the bridge.",
+            "The old clock still works.",
+            "Our class went to the zoo.",
+            "This area used to be dirty.",
+            "The village had no electricity until Ray was ten.",
+            "Candles were normal then.",
+            "Bikes were common.",
+            "Do you need anything?",
+            "Someone found the dog."
+          ]
+        },
+        {
+          "id": "d237-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าว่าในอดีตมีอะไรสร้างขึ้นในเมืองของคุณ ใช้ was built"
+          },
+          "prompt": "What was built in your town in the past?",
+          "sampleAnswer": "A big temple was built in my town a century ago. A lot of visitors come to it every year.",
+          "keywords": [
+            "built"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d237-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "This week was full of history and news for Leo. On Sunday morning he read the newspaper with Dan. A big rock fell on a road, but nobody was hurt, and the road was fixed. Then Leo and Rose visited the old town. The stone bridge was built two centuries ago, and big ships came to the town a century ago. On Tuesday Leo's class visited the palace museum. The huge painting of the queen is special, and the large map in one room is a copy. On Thursday the class went to the zoo, and on Friday the sports day was held. Leo's team scored three goals. In the evening Ray told Leo about his village. It had no electricity until he was ten!",
+          "questions": [
+            {
+              "question": {
+                "en": "When did Leo's class visit the palace museum?",
+                "th": "ชั้นเรียนของลีโอไปพิพิธภัณฑ์พระราชวังวันไหน"
+              },
+              "choices": [
+                "On Tuesday",
+                "On Sunday",
+                "On Friday"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does the text say about the large map?",
+                "th": "บทความพูดถึงแผนที่ใหญ่ว่าอย่างไร"
+              },
+              "choices": [
+                "It is a copy.",
+                "It was painted by the queen.",
+                "It was found in the river."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Ray tell Leo?",
+                "th": "เรย์เล่าอะไรให้ลีโอฟัง"
+              },
+              "choices": [
+                "His village had no electricity until he was ten.",
+                "He scored three goals.",
+                "He was a journalist."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d237-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นคำถาม"
+          },
+          "words": [
+            "Was",
+            "the",
+            "palace",
+            "built",
+            "for",
+            "a",
+            "king"
+          ],
+          "answer": "Was the palace built for a king"
+        },
+        {
+          "id": "d237-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม was หรือ were"
+          },
+          "text": "Nobody ___ hurt. The bags ___ found in the park.",
+          "answer": [
+            "was",
+            "were"
+          ]
+        },
+        {
+          "id": "d237-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ภาพเขียนสีภาพนี้วาดเมื่อหนึ่งศตวรรษที่แล้ว",
+          "accept": [
+            "This painting was painted a century ago",
+            "This painting was painted one century ago",
+            "This picture was painted a century ago",
+            "This picture was painted one century ago",
+            "The painting was painted a century ago",
+            "The painting was painted one century ago",
+            "The picture was painted a century ago",
+            "The picture was painted one century ago",
+            "A century ago this painting was painted",
+            "A century ago this picture was painted",
+            "A century ago the painting was painted",
+            "A century ago the picture was painted",
+            "One century ago this painting was painted",
+            "One century ago this picture was painted",
+            "One century ago the painting was painted",
+            "One century ago the picture was painted",
+            "Someone painted this painting a century ago",
+            "Someone painted this painting one century ago",
+            "Someone painted the painting a century ago",
+            "Someone painted the painting one century ago",
+            "A century ago someone painted this painting",
+            "A century ago someone painted the painting",
+            "One century ago someone painted this painting",
+            "One century ago someone painted the painting"
+          ]
+        },
+        {
+          "id": "d237-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "งานเทศกาลจัดขึ้นที่สวนสาธารณะเมื่อปีที่แล้ว",
+          "accept": [
+            "The festival was held in the park last year",
+            "The festival was held at the park last year",
+            "Last year the festival was held in the park",
+            "Last year the festival was held at the park",
+            "They held the festival in the park last year",
+            "They held the festival at the park last year",
+            "Last year they held the festival in the park",
+            "Last year they held the festival at the park"
+          ]
+        },
+        {
+          "id": "d237-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผ้าพันคอเหล่านี้ทำที่ไหน",
+          "accept": [
+            "Where are these scarves made",
+            "Where are the scarves made",
+            "Where do they make these scarves",
+            "Where do they make the scarves",
+            "Where do people make these scarves",
+            "Where do people make the scarves"
+          ]
+        },
+        {
+          "id": "d237-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write four sentences about the history of a place in your town. Say when it was built, who it was built for, and what it is today.",
+          "minWords": 20
+        },
+        {
+          "id": "d237-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-dirty"
+        }
+      ]
+    }
+  ]
+}

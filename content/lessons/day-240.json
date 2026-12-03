@@ -1,0 +1,403 @@
+{
+  "day": 240,
+  "phase": 3,
+  "week": 35,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Things I like: the thing that I use",
+    "th": "ของที่ฉันชอบ: the thing that I use"
+  },
+  "objectives": [
+    {
+      "en": "Describe things and people with who / which / that + subject + verb: The cake that Rose made was excellent",
+      "th": "บรรยายของและคนด้วย who / which / that + ประธาน + กริยา: The cake that Rose made was excellent"
+    },
+    {
+      "en": "Understand the short form without that: the cake Rose made",
+      "th": "เข้าใจรูปที่ละ that: the cake Rose made"
+    },
+    {
+      "en": "Say what you think of a programme: excellent, awful",
+      "th": "บอกความเห็นเรื่องรายการ: excellent, awful"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-thing",
+    "v-tool",
+    "v-type",
+    "v-excellent",
+    "v-awful",
+    "v-programme",
+    "v-cartoon"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Rhythm: pause before the main verb",
+        "th": "จังหวะ: เว้นก่อนกริยาหลัก"
+      },
+      "exercises": [
+        {
+          "id": "d240-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "ประธานยาวอย่าง The cake that Rose made ให้พูดต่อกันเป็นก้อนเดียว that พูดเบา /ðət/ แล้วเว้นจังหวะสั้น ๆ ก่อนกริยาหลัก was เน้น cake, Rose, made และคำบอกความเห็น excellent",
+          "examples": [
+            "The cake that Rose made was excellent.",
+            "The programme that I watch is about animals."
+          ]
+        },
+        {
+          "id": "d240-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม พูด that เบา ๆ และเว้นนิดหนึ่งก่อน was"
+          },
+          "text": "The cake that Rose made was excellent.",
+          "ipa": "/ðə keɪk ðət roʊz meɪd wəz ˈeksələnt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: favourite things",
+        "th": "ฟัง: ของที่ชอบ"
+      },
+      "exercises": [
+        {
+          "id": "d240-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "who / which / that + ประธาน + กริยา: the cake that Rose made",
+          "bodyTh": "ส่วนขยายมีประธานของตัวเองได้: The cake that Rose made was excellent. (Rose ทำเค้ก) คน: who / that สิ่งของ: which / that เหมือนเดิม ท้ายส่วนขยายไม่ต้องใส่ it / him ซ้ำ ในภาษาพูดมักละ that เมื่อมีประธานตามมา: The cake Rose made was excellent.\nผิดบ่อย: The book that I read it ✗ → The book that I read ✓ และ The thing what I like ✗ → The thing that I like ✓",
+          "examples": [
+            {
+              "en": "The cake that Rose made was excellent.",
+              "th": "เค้กที่โรสทำอร่อยเยี่ยม"
+            },
+            {
+              "en": "The programme that Leo watches is about animals.",
+              "th": "รายการที่ลีโอดูเป็นเรื่องเกี่ยวกับสัตว์"
+            },
+            {
+              "en": "The man who we met is a doctor.",
+              "th": "ผู้ชายที่เราพบเป็นหมอ"
+            },
+            {
+              "en": "The cake Rose made was excellent.",
+              "th": "เค้กที่โรสทำอร่อยเยี่ยม (ละ that)"
+            }
+          ],
+          "structures": [
+            "defining-relative"
+          ],
+          "table": [
+            [
+              "แบบ",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ที่ + กริยา",
+              "who / which / that + กริยา",
+              "the bus that goes to the market"
+            ],
+            [
+              "ที่ + ประธาน + กริยา",
+              "who / which / that + ประธาน + กริยา",
+              "the cake that Rose made"
+            ],
+            [
+              "ละ that ได้",
+              "นาม + ประธาน + กริยา",
+              "the cake Rose made"
+            ]
+          ]
+        },
+        {
+          "id": "d240-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอพูดถึงรายการวันอาทิตย์ว่าอย่างไร"
+          },
+          "audioText": "Leo: The programme that I watch on Sunday is about animals. It is excellent. Ann: I like it, too. But the cartoon that we watched at school was awful. Leo: What type of cartoon was it? Ann: It was a cartoon about robots, and it was very noisy.",
+          "question": {
+            "en": "What does Leo say about his Sunday programme?",
+            "th": "ลีโอพูดถึงรายการวันอาทิตย์ของเขาว่าอย่างไร"
+          },
+          "choices": [
+            "It is about animals.",
+            "It is about robots.",
+            "It is awful."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d240-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-thing"
+            },
+            {
+              "vocabId": "v-tool"
+            },
+            {
+              "vocabId": "v-type"
+            },
+            {
+              "vocabId": "v-excellent"
+            },
+            {
+              "vocabId": "v-awful"
+            },
+            {
+              "vocabId": "v-programme"
+            },
+            {
+              "vocabId": "v-cartoon"
+            }
+          ]
+        },
+        {
+          "id": "d240-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนต้องใช้เครื่องมือกับอะไร"
+          },
+          "audioText": "Dan: Leo, can you bring me the tool that I left on the table? Leo: This one? Dan: No, the thing that looks like a small knife. Leo: Is it this one? Dan: Yes, thanks. I need it for the lamp that Rose bought.",
+          "question": {
+            "en": "What does Dan need the tool for?",
+            "th": "แดนต้องใช้เครื่องมือทำอะไร"
+          },
+          "choices": [
+            "The lamp that Rose bought",
+            "The car",
+            "Leo's bike"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d240-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The cake that Rose made was excellent."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: things you use",
+        "th": "พูด: ของที่คุณใช้"
+      },
+      "exercises": [
+        {
+          "id": "d240-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The cake that Rose made was excellent.",
+            "The programme that I watch on Sunday is about animals.",
+            "The cartoon that we watched was awful.",
+            "What type of films do you like?",
+            "A pen is a thing that I use at school.",
+            "The tool that Dan uses is old.",
+            "The man who we met is a doctor.",
+            "The cake Rose made was excellent."
+          ]
+        },
+        {
+          "id": "d240-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกของที่คุณใช้ทุกวันหนึ่งอย่าง พูดว่า ... is a thing that I ..."
+          },
+          "prompt": "What is a thing that you use every day?",
+          "sampleAnswer": "My phone is a thing that I use every day. I use it for music and messages.",
+          "keywords": [
+            "that"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's favourite things",
+        "th": "อ่าน: ของที่ลีโอชอบ"
+      },
+      "exercises": [
+        {
+          "id": "d240-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "My favourite things, by Leo. The thing that I like most is my box of small cars. Ray gave me a red car last year, and it is the car that I like most. I also like a programme that I watch on Sunday. It is about animals, and it is excellent. I do not like every type of cartoon. The cartoon that we watched at school last week was awful because it was very noisy. My father has a box of tools. The tool that he uses most is small, but it can fix a lot of things. Today he fixed the lamp that Rose bought.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is the thing that Leo likes most?",
+                "th": "สิ่งที่ลีโอชอบที่สุดคืออะไร"
+              },
+              "choices": [
+                "His box of small cars",
+                "His bike",
+                "A cartoon"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo say about the cartoon that they watched at school?",
+                "th": "ลีโอพูดถึงการ์ตูนที่ดูที่โรงเรียนว่าอย่างไร"
+              },
+              "choices": [
+                "It was awful.",
+                "It was excellent.",
+                "It was about animals."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo's father fix today?",
+                "th": "วันนี้พ่อของลีโอซ่อมอะไร"
+              },
+              "choices": [
+                "The lamp that Rose bought",
+                "A red car",
+                "The TV"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: the thing that I like",
+        "th": "เขียน: the thing that I like"
+      },
+      "exercises": [
+        {
+          "id": "d240-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาปัจจุบัน (ดู; ใช้)"
+          },
+          "text": "The programme that I ___ every Sunday is about animals. The tool that Dan ___ every day is old.",
+          "answer": [
+            "watch",
+            "uses"
+          ]
+        },
+        {
+          "id": "d240-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "cake",
+            "that",
+            "Rose",
+            "made",
+            "was",
+            "excellent"
+          ],
+          "answer": "The cake that Rose made was excellent",
+          "accept": [
+            "Rose made the cake that was excellent"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d240-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "รายการที่ฉันดูทุกวันอาทิตย์เป็นเรื่องเกี่ยวกับสัตว์",
+          "accept": [
+            "The programme that I watch every Sunday is about animals",
+            "The programme that I watch on Sundays is about animals",
+            "The programme that I watch on Sunday is about animals",
+            "The programme which I watch every Sunday is about animals",
+            "The programme which I watch on Sundays is about animals",
+            "The programme which I watch on Sunday is about animals",
+            "The programme I watch every Sunday is about animals",
+            "The programme I watch on Sundays is about animals",
+            "The programme I watch on Sunday is about animals"
+          ]
+        },
+        {
+          "id": "d240-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผู้ชายที่เราพบเมื่อวานเป็นหมอ",
+          "accept": [
+            "The man who we met yesterday is a doctor",
+            "The man who we saw yesterday is a doctor",
+            "The man that we met yesterday is a doctor",
+            "The man that we saw yesterday is a doctor",
+            "The man we met yesterday is a doctor",
+            "The man we saw yesterday is a doctor",
+            "The man whom we met yesterday is a doctor",
+            "The man whom we saw yesterday is a doctor"
+          ]
+        },
+        {
+          "id": "d240-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-thing",
+          "prompt": "เขียนหนึ่งประโยคบอกสิ่งที่คุณใช้หรือกินทุกวัน ใช้ a thing that I ...",
+          "samples": [
+            {
+              "en": "My bike is a thing that I use every day.",
+              "th": "จักรยานเป็นของที่ฉันใช้ทุกวัน"
+            },
+            {
+              "en": "Tea is a thing that I drink every morning.",
+              "th": "ชาเป็นสิ่งที่ฉันดื่มทุกเช้า"
+            }
+          ]
+        },
+        {
+          "id": "d240-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-cartoon"
+        }
+      ]
+    }
+  ]
+}

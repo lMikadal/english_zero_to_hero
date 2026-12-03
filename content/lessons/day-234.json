@@ -1,0 +1,375 @@
+{
+  "day": 234,
+  "phase": 3,
+  "week": 34,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Local news",
+    "th": "ข่าวท้องถิ่น"
+  },
+  "objectives": [
+    {
+      "en": "Understand short local news with was / were + past participle: The road was closed",
+      "th": "ฟังและอ่านข่าวท้องถิ่นสั้น ๆ ที่ใช้ was / were + กริยาช่อง 3: The road was closed"
+    },
+    {
+      "en": "Tell a piece of news: Nobody was hurt. The road was fixed on Tuesday",
+      "th": "เล่าข่าวสั้น ๆ: Nobody was hurt. The road was fixed on Tuesday"
+    },
+    {
+      "en": "Say was and were weakly in the news",
+      "th": "ออกเสียง was และ were เบา ๆ ในข่าว"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-journalist",
+    "v-someone",
+    "v-nobody",
+    "v-fix",
+    "v-cover",
+    "v-still",
+    "v-group",
+    "v-rock"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak was and were in the news",
+        "th": "was และ were เสียงเบาในข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d234-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "was",
+          "ipa": "/wəz/",
+          "tipTh": "ในข่าว was ออกเสียงเบา /wəz/ และ were ออกเสียงเบา /wər/ แล้วเน้นกริยาช่อง 3 ที่ตามมา เช่น was closed /wəz kloʊzd/, were found /wər faʊnd/ ท้าย closed และ fixed เป็นเสียง /d/ และ /t/ สั้น ๆ อย่าเติมสระ",
+          "examples": [
+            "was",
+            "were",
+            "closed",
+            "fixed"
+          ]
+        },
+        {
+          "id": "d234-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม พูด was เบา ๆ เน้น road และ closed"
+          },
+          "text": "The road was closed for a day.",
+          "ipa": "/ðə roʊd wəz kloʊzd fər ə deɪ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: news on the radio",
+        "th": "ฟัง: ข่าวทางวิทยุ"
+      },
+      "exercises": [
+        {
+          "id": "d234-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าวแล้วตอบว่าเกิดอะไรขึ้นกับถนน"
+          },
+          "audioText": "Radio: And now the local news. On Monday a big rock fell on the road near the old town. Nobody was hurt, but the road was closed. The rock was moved, and the road was fixed on Tuesday. It is open again today.",
+          "question": {
+            "en": "What happened to the road?",
+            "th": "เกิดอะไรขึ้นกับถนน"
+          },
+          "choices": [
+            "It was closed, and then it was fixed.",
+            "It was covered with water.",
+            "It was built on Monday."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d234-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-journalist"
+            },
+            {
+              "vocabId": "v-someone"
+            },
+            {
+              "vocabId": "v-nobody"
+            },
+            {
+              "vocabId": "v-fix"
+            },
+            {
+              "vocabId": "v-cover"
+            },
+            {
+              "vocabId": "v-still"
+            },
+            {
+              "vocabId": "v-group"
+            },
+            {
+              "vocabId": "v-rock"
+            }
+          ]
+        },
+        {
+          "id": "d234-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าหมาถูกพบที่ไหน"
+          },
+          "audioText": "Dan: Leo, look at the newspaper. A small brown dog was lost last week, and it was found at the market. Leo: That is Ann's dog! Dan: A journalist wrote about it. Leo: Is the dog still at the market? Dan: No. It is at home with Ann now.",
+          "question": {
+            "en": "Where was the dog found?",
+            "th": "หมาถูกพบที่ไหน"
+          },
+          "choices": [
+            "At the market",
+            "At school",
+            "In the park"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d234-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครกวาดใบไม้ในสวนสาธารณะ"
+          },
+          "audioText": "Rose: The park near your school was covered with leaves after the windy night. Leo: Yes. A group of students from my class swept the leaves on Saturday. Rose: Were you in the group? Leo: Yes, I was. Someone took a photo of us. It was hard work, but it was fun.",
+          "question": {
+            "en": "Who swept the leaves in the park?",
+            "th": "ใครกวาดใบไม้ในสวนสาธารณะ"
+          },
+          "choices": [
+            "A group of students",
+            "A journalist",
+            "Dan and Rose"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d234-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Nobody was hurt, but the road was closed."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: tell the news",
+        "th": "พูด: เล่าข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d234-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "A big rock fell on the road.",
+            "Nobody was hurt.",
+            "The road was closed for a day.",
+            "It was fixed on Tuesday.",
+            "Someone found the dog at the market.",
+            "A journalist wrote about it.",
+            "The park was covered with leaves.",
+            "A group of students swept the leaves.",
+            "The old clock in the tower still works."
+          ]
+        },
+        {
+          "id": "d234-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าข่าวในเมืองของคุณหนึ่งเรื่อง ใช้ was / were + กริยาช่อง 3"
+          },
+          "prompt": "Tell me some news from your town.",
+          "sampleAnswer": "The road near my school was fixed last week, and it is open again.",
+          "keywords": [
+            "was"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the local newspaper",
+        "th": "อ่าน: หนังสือพิมพ์ท้องถิ่น"
+      },
+      "exercises": [
+        {
+          "id": "d234-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Sunday morning Leo reads the local newspaper with Dan. The news is written by journalists, and today there is a story about the old town. A big rock fell on the road near the hill on Monday. Nobody was hurt, and the road was fixed on Tuesday. A small brown dog was lost at the market last week. Someone at the market found it, and now it is at home with its owner. The owner is Ann, Leo's friend! After a windy night, the park near Leo's school was covered with leaves. A group of students swept the leaves on Saturday, and Leo is in the photo. The old clock in the tower still works, and it was fixed last month.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who found the dog?",
+                "th": "ใครพบหมา"
+              },
+              "choices": [
+                "Someone at the market",
+                "Leo",
+                "A journalist"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What happened to the park?",
+                "th": "เกิดอะไรขึ้นกับสวนสาธารณะ"
+              },
+              "choices": [
+                "It was covered with leaves.",
+                "It was closed for a week.",
+                "It was fixed on Tuesday."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who is in the photo in the newspaper?",
+                "th": "ใครอยู่ในรูปในหนังสือพิมพ์"
+              },
+              "choices": [
+                "Leo",
+                "Ann's dog",
+                "Dan"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: short news",
+        "th": "เขียน: ข่าวสั้น"
+      },
+      "exercises": [
+        {
+          "id": "d234-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาช่อง 3 (ได้รับบาดเจ็บ; ซ่อม)"
+          },
+          "text": "Nobody was ___. The road was ___ on Tuesday.",
+          "answer": [
+            "hurt",
+            "fixed"
+          ]
+        },
+        {
+          "id": "d234-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "park",
+            "was",
+            "covered",
+            "with",
+            "leaves"
+          ],
+          "answer": "The park was covered with leaves",
+          "statementOnly": true
+        },
+        {
+          "id": "d234-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานถนนถูกปิด",
+          "accept": [
+            "The road was closed yesterday",
+            "Yesterday the road was closed",
+            "They closed the road yesterday",
+            "Yesterday they closed the road"
+          ]
+        },
+        {
+          "id": "d234-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หมาตัวนี้มีคนพบที่ตลาดเมื่อสัปดาห์ที่แล้ว",
+          "accept": [
+            "This dog was found at the market last week",
+            "This dog was found in the market last week",
+            "The dog was found at the market last week",
+            "The dog was found in the market last week",
+            "Last week this dog was found at the market",
+            "Last week this dog was found in the market",
+            "Last week the dog was found at the market",
+            "Last week the dog was found in the market",
+            "Someone found this dog at the market last week",
+            "Someone found this dog in the market last week",
+            "Someone found the dog at the market last week",
+            "Someone found the dog in the market last week",
+            "Last week someone found this dog at the market",
+            "Last week someone found this dog in the market",
+            "Last week someone found the dog at the market",
+            "Last week someone found the dog in the market"
+          ]
+        },
+        {
+          "id": "d234-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-fix",
+          "prompt": "เขียนหนึ่งประโยคบอกว่าของชิ้นหนึ่งถูกซ่อมเมื่อไรหรือโดยใคร ใช้ was / were fixed",
+          "samples": [
+            {
+              "en": "My bike was fixed last week.",
+              "th": "จักรยานของฉันถูกซ่อมเมื่อสัปดาห์ที่แล้ว"
+            },
+            {
+              "en": "The lamp in my room was fixed by my father.",
+              "th": "โคมไฟในห้องของฉันพ่อเป็นคนซ่อม"
+            }
+          ]
+        },
+        {
+          "id": "d234-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-journalist"
+        }
+      ]
+    }
+  ]
+}

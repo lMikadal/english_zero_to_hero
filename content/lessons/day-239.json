@@ -1,0 +1,395 @@
+{
+  "day": 239,
+  "phase": 3,
+  "week": 35,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Who is who? who, which and that",
+    "th": "ใครเป็นใคร: who, which และ that"
+  },
+  "objectives": [
+    {
+      "en": "Say which person or thing you mean with who / which / that + verb: The man who has a beard is the guide",
+      "th": "บอกว่าหมายถึงคนไหน ของชิ้นไหน ด้วย who / which / that + กริยา: The man who has a beard is the guide"
+    },
+    {
+      "en": "Use who or that for people, which or that for things",
+      "th": "ใช้ who หรือ that กับคน ใช้ which หรือ that กับสิ่งของ"
+    },
+    {
+      "en": "Keep the person and the clause together, then pause a little before the main verb",
+      "th": "พูดคนกับส่วนขยายติดกัน แล้วเว้นจังหวะเล็กน้อยก่อนกริยาหลัก"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-person",
+    "v-actor",
+    "v-photographer",
+    "v-helpful",
+    "v-glasses",
+    "v-beard",
+    "v-band"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Rhythm in a long subject",
+        "th": "จังหวะในประธานยาว ๆ"
+      },
+      "exercises": [
+        {
+          "id": "d239-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "ประโยคที่มีส่วนขยาย ให้พูดนามกับส่วนขยายเป็นก้อนเดียว แล้วเว้นจังหวะสั้น ๆ ก่อนกริยาหลัก: The man who has a beard (เว้นนิดหนึ่ง) is the guide ไม่ต้องใส่จุลภาค who พูดเบา /hu/ เน้น man, beard, guide",
+          "examples": [
+            "The man who has a beard is the guide.",
+            "The bus that goes to the market is red."
+          ]
+        },
+        {
+          "id": "d239-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม พูด The woman who wears glasses เป็นก้อนเดียว แล้วเว้นนิดหนึ่งก่อน is"
+          },
+          "text": "The woman who wears glasses is my teacher.",
+          "ipa": "/ðə ˈwʊmən hu werz ˈɡlæsɪz ɪz maɪ ˈtiːtʃər/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: who is who?",
+        "th": "ฟัง: ใครเป็นใคร"
+      },
+      "exercises": [
+        {
+          "id": "d239-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "who / which / that: บอกว่าเป็นคนไหน ของชิ้นไหน",
+          "bodyTh": "ที่ / ซึ่ง ในภาษาไทยมีหลายคำในภาษาอังกฤษ คน ใช้ who หรือ that: The man who has a beard is the guide. สิ่งของ ใช้ which หรือ that: The bus that goes to the market is red. วางส่วนขยายต่อจากนามทันที และ who / which / that เป็นประธานแล้ว ไม่ต้องใส่ he / it ซ้ำ\nผิดบ่อย: The man which has a beard ✗ → The man who has a beard ✓ และ The man who he has a beard ✗ → The man who has a beard ✓",
+          "examples": [
+            {
+              "en": "The man who has a beard is the guide.",
+              "th": "ผู้ชายที่มีเคราคือไกด์"
+            },
+            {
+              "en": "The woman who wears glasses is my teacher.",
+              "th": "ผู้หญิงที่ใส่แว่นเป็นครูของฉัน"
+            },
+            {
+              "en": "The bus that goes to the market is red.",
+              "th": "รถเมล์ที่ไปตลาดเป็นสีแดง"
+            },
+            {
+              "en": "I like the band that plays at the festival.",
+              "th": "ฉันชอบวงดนตรีที่เล่นในงานเทศกาล"
+            }
+          ],
+          "structures": [
+            "relative-who-which-that"
+          ],
+          "table": [
+            [
+              "ใช้กับ",
+              "คำ",
+              "ตัวอย่าง"
+            ],
+            [
+              "คน",
+              "who / that",
+              "the man who has a beard"
+            ],
+            [
+              "สิ่งของ สัตว์",
+              "which / that",
+              "the bus that goes to the market"
+            ]
+          ]
+        },
+        {
+          "id": "d239-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังลีโอแล้วตอบว่าใครมีเครา"
+          },
+          "audioText": "Leo: This is a photo of our school concert. The girl who is singing is Ann. The man who has a beard is our music teacher. And the person who took the photo is a photographer from the newspaper.",
+          "question": {
+            "en": "Who has a beard?",
+            "th": "ใครมีเครา"
+          },
+          "choices": [
+            "The music teacher",
+            "Leo",
+            "The photographer"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d239-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-person"
+            },
+            {
+              "vocabId": "v-actor"
+            },
+            {
+              "vocabId": "v-photographer"
+            },
+            {
+              "vocabId": "v-helpful"
+            },
+            {
+              "vocabId": "v-glasses"
+            },
+            {
+              "vocabId": "v-beard"
+            },
+            {
+              "vocabId": "v-band"
+            }
+          ]
+        },
+        {
+          "id": "d239-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าวงดนตรีมาจากที่ไหน"
+          },
+          "audioText": "Nan: Who is that actor? Rose: He is the actor who plays the king in the new film. Nan: And the band that plays at the end of the film? Rose: It is a band which comes from Chiang Mai.",
+          "question": {
+            "en": "Where does the band come from?",
+            "th": "วงดนตรีมาจากที่ไหน"
+          },
+          "choices": [
+            "From Chiang Mai",
+            "From Bangkok",
+            "From the old town"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d239-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The man who has a beard is a helpful guide."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: describe people",
+        "th": "พูด: บรรยายคน"
+      },
+      "exercises": [
+        {
+          "id": "d239-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The boy who wears glasses is my friend.",
+            "The man who has a beard is the guide.",
+            "The person who took this photo is a photographer.",
+            "He is the actor who plays the king.",
+            "I like the band that plays at the festival.",
+            "The bus that goes to the market is red.",
+            "The guide was very helpful.",
+            "An actor is a person who works in films."
+          ]
+        },
+        {
+          "id": "d239-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บรรยายคนในครอบครัวหนึ่งคน ใช้ ... is a person who ..."
+          },
+          "prompt": "Tell me about a person in your family.",
+          "sampleAnswer": "My father is a man who works very hard. He wears glasses, and he is very helpful.",
+          "keywords": [
+            "who"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's festival photos",
+        "th": "อ่าน: รูปงานเทศกาลของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d239-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan likes taking photos. Last month she went to a festival in Chiang Mai, and today she shows her photos to Rose. In one photo there is a band that plays traditional music. The man who plays the guitar has a long beard. In another photo, an old woman who sells flowers is smiling. \"I did not take this photo,\" Nan says. \"It was taken by a photographer who works for a newspaper. He was very helpful, and he showed me how to use my camera.\" The last photo is special. The actor who plays the king in Leo's favourite film was at the festival, too!",
+          "questions": [
+            {
+              "question": {
+                "en": "What does the man who plays the guitar have?",
+                "th": "ผู้ชายที่เล่นกีตาร์มีอะไร"
+              },
+              "choices": [
+                "A long beard",
+                "Glasses",
+                "A camera"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who took the photo of the old woman?",
+                "th": "ใครถ่ายรูปหญิงชรา"
+              },
+              "choices": [
+                "A photographer who works for a newspaper",
+                "Nan",
+                "Rose"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who was at the festival, too?",
+                "th": "ใครอยู่ที่งานเทศกาลด้วย"
+              },
+              "choices": [
+                "An actor who plays a king",
+                "Leo's teacher",
+                "Mali"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: who / which / that",
+        "th": "เขียน: who / which / that"
+      },
+      "exercises": [
+        {
+          "id": "d239-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาให้ตรงกับประธาน (มี; ใส่)"
+          },
+          "text": "The man who ___ a beard is the guide. The woman who ___ glasses is my teacher.",
+          "answer": [
+            "has",
+            "wears"
+          ]
+        },
+        {
+          "id": "d239-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "man",
+            "who",
+            "has",
+            "a",
+            "beard",
+            "is",
+            "the",
+            "guide"
+          ],
+          "answer": "The man who has a beard is the guide",
+          "accept": [
+            "The guide is the man who has a beard",
+            "The man who is the guide has a beard"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d239-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผู้หญิงที่ใส่แว่นเป็นครูของฉัน",
+          "accept": [
+            "The woman who wears glasses is my teacher",
+            "The woman that wears glasses is my teacher",
+            "My teacher is the woman who wears glasses",
+            "My teacher is the woman that wears glasses",
+            "The woman who is wearing glasses is my teacher",
+            "The woman that is wearing glasses is my teacher",
+            "The woman with glasses is my teacher",
+            "My teacher is the woman with glasses"
+          ]
+        },
+        {
+          "id": "d239-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "รถเมล์ที่ไปตลาดเป็นสีแดง",
+          "accept": [
+            "The bus that goes to the market is red",
+            "The bus which goes to the market is red",
+            "The bus to the market is red"
+          ]
+        },
+        {
+          "id": "d239-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-helpful",
+          "prompt": "เขียนหนึ่งประโยคบรรยายคนที่ช่วยเหลือดีคนหนึ่ง ใช้ who",
+          "samples": [
+            {
+              "en": "My neighbour is a person who is very helpful.",
+              "th": "เพื่อนบ้านของฉันเป็นคนที่ชอบช่วยเหลือมาก"
+            },
+            {
+              "en": "The nurse who helped my father was very helpful.",
+              "th": "พยาบาลที่ช่วยพ่อของฉันช่วยได้มาก"
+            }
+          ]
+        },
+        {
+          "id": "d239-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-photographer"
+        }
+      ]
+    }
+  ]
+}

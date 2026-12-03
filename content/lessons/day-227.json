@@ -255,8 +255,8 @@
             },
             {
               "partner": {
-                "en": "Great. What ingredients do I need?",
-                "th": "ดีเลย ฉันต้องใช้ส่วนผสมอะไรบ้าง"
+                "en": "I see. What ingredients do I need?",
+                "th": "อ๋อ ฉันต้องใช้ส่วนผสมอะไรบ้าง"
               },
               "sample": {
                 "en": "You need two eggs, some oil and a little salt.",
@@ -268,8 +268,8 @@
             },
             {
               "partner": {
-                "en": "I see. What do I do first?",
-                "th": "อย่างนี้นี่เอง แล้วต้องทำอะไรก่อน"
+                "en": "Thanks. What do I do first?",
+                "th": "ขอบคุณ แล้วต้องทำอะไรก่อน"
               },
               "sample": {
                 "en": "First heat the oil in a pan. Then add the eggs.",

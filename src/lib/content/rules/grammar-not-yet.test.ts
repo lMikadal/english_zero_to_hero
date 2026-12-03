@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -857,3 +857,47 @@ describe("phase 3 week 32-33: make / do 218, both / either / neither 219, as ...
   });
 });
 
+
+describe("phase 3 week 34-35: past passive 232, passive questions with was / were 233, relative clauses 239 (subject) and 240 (object)", () => {
+  const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
+  const adj = (word: string) => vocabItem({ id: `v-${word}`, word, pos: "adjective", forms: { gradable: "no" } });
+  const noun = (word: string) => vocabItem({ id: `v-${word}-noun`, word, pos: "noun" });
+  const bank = [vb("build", { past: "built", pastParticiple: "built" }), vb("make", { past: "made", pastParticiple: "made" }), vb("write", { past: "wrote", pastParticiple: "written" }), vb("invent"), vb("plant"),
+    vb("break", { past: "broke", pastParticiple: "broken" }), vb("bear", { past: "bore", pastParticiple: "born" }), vb("close"), vb("marry"), vb("read", { past: "read", pastParticiple: "read" }), vb("live"), vb("sell", { past: "sold", pastParticiple: "sold" }),
+    vb("like"), vb("hope"), vb("go", { past: "went", pastParticiple: "gone" }), vb("watch"), vb("meet", { past: "met", pastParticiple: "met" }),
+    adj("tired"), adj("bored"), adj("interested"), adj("married"), adj("closed"), adj("excited"), adj("surprised"), adj("crowded"), adj("kind"),
+    noun("man"), noun("woman"), noun("friend"), noun("bus"), noun("shop"), noun("book"), noun("cake"), noun("film"), noun("people"), noun("news"), noun("hope"), noun("boy"), noun("cat"), noun("exam")];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  const has = (day: number, t: string, d: number) => at(day, t).some((p) => p.message.includes(`first allowed on day ${d}`));
+  it("registers the days and the structures", () => {
+    expect([PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY]).toEqual([232, 239, 240]);
+    for (const [id, day] of [["passive-past", 232], ["relative-who-which-that", 239], ["defining-relative", 240]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
+  });
+  it("was / were + a past participle (and by + agent) is gated at 232 (an error)", () => {
+    for (const t of ["The bridge was built two centuries ago.", "The houses were made of wood.", "The clock was invented by a man.", "The letters were written by Ray.", "The trees were planted in March.", "The window was broken by Leo.", "The book was not sold."]) { expect(has(231, t, 232), t).toBe(true); expect(has(232, t, 232), t).toBe(false); }
+    expect(at(231, "The bridge was built two centuries ago.").every((p) => p.severity !== "warning")).toBe(true);
+  });
+  it("adjectives that look like participles, was born and the past continuous are free before 232", () => {
+    for (const t of ["I was tired.", "Leo was bored.", "We were interested in the museum.", "Dan and Rose were married ten years ago.", "The shop was closed.", "The cup was broken.", "Mali was born in Chiang Mai.", "Leo was excited.", "Ann was surprised.", "The bus was crowded.", "Leo was reading.", "It was cold."]) expect(has(200, t, 232), t).toBe(false);
+  });
+  it("a passive question with was / were is gated at 233 (past passive statements are free from 232)", () => {
+    for (const t of ["Was the bridge built by a king?", "When was the palace built?", "Were the houses made of wood?", "Who was the book written by?"]) { expect(has(232, t, 233), t).toBe(true); expect(has(233, t, 233), t).toBe(false); }
+    for (const t of ["Were you tired?", "Was the shop closed?", "Was Leo born in Bangkok?", "Were they married?", "Was Leo reading?", "Was it cold?"]) expect(has(231, t, 233), t).toBe(false);
+  });
+  it("a subject relative clause (noun + who / which / that + verb) is gated at 239", () => {
+    for (const t of ["The man who lives here is a doctor.", "I have a friend who likes chess.", "This is the bus that goes to the market.", "The shop which sells bread is closed.", "Is this the man who lives here?", "Leo likes people who are kind.", "I have two friends who live in Chiang Mai."]) { expect(has(238, t, 239), t).toBe(true); expect(has(239, t, 239), t).toBe(false); }
+  });
+  it("a blank right after the relative pronoun is the verb of a subject relative (fill_blank), not an object relative", () => {
+    expect(has(239, "The man who ___ a beard is the guide.", 240)).toBe(false);
+    expect(has(238, "The man who ___ a beard is the guide.", 239)).toBe(true);
+  });
+  it("an object relative clause (noun + who / which / that + subject + verb) is gated at 240", () => {
+    for (const t of ["The cake that Rose made is delicious.", "The man who we met is a doctor.", "This is the book which Leo read.", "The film that I watched was good.", "The book that my friend wrote is good."]) { expect(has(239, t, 240), t).toBe(true); expect(has(240, t, 240), t).toBe(false); }
+  });
+  it("question words, that as a determiner or pronoun, so that, so ... that and noun complements are never relative clauses", () => {
+    for (const t of ["Who is that man?", "Who lives here?", "That book is mine.", "I like that.", "Which bag is yours?", "Leo was so tired that he slept.", "I study so that I can pass the exam.", "Look at that cat.", "Leo, who is that?", "Is that your bag?", "Thanks, that is kind.", "I hope that he likes the cake.", "Leo hopes that Ann likes the cake.", "I heard the news that the shop is closed.", "I gave the boy that book.", "My friend, who lives in Chiang Mai, is a nurse.", "Ask who / what as the subject: Who lives in Bangkok?", "Leo's friend: Which bag is ours? Dan: The bag near the door is ours."]) {
+      expect(has(200, t, 239), t).toBe(false);
+      expect(has(200, t, 240), t).toBe(false);
+    }
+  });
+});

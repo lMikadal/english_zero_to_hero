@@ -1,0 +1,443 @@
+{
+  "day": 235,
+  "phase": 3,
+  "week": 34,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "School news: events and results",
+    "th": "ข่าวโรงเรียน: งานและผลการแข่งขัน"
+  },
+  "objectives": [
+    {
+      "en": "Report events with was / were held, was given: The sports day was held on Friday",
+      "th": "เล่าเรื่องงานต่าง ๆ ด้วย was / were held, was given: The sports day was held on Friday"
+    },
+    {
+      "en": "Tell a friend your news and answer questions about it",
+      "th": "เล่าข่าวของคุณให้เพื่อนฟังและตอบคำถาม"
+    },
+    {
+      "en": "Stress the numbers and the key words in the news",
+      "th": "เน้นตัวเลขและคำสำคัญในข่าว"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-hold",
+    "v-score",
+    "v-member",
+    "v-captain",
+    "v-zoo",
+    "v-something",
+    "v-everything",
+    "v-nothing"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress the key words",
+        "th": "เน้นคำสำคัญ"
+      },
+      "exercises": [
+        {
+          "id": "d235-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "เวลาเล่าข่าว เน้นคำที่เป็นข้อมูลใหม่ เช่น ตัวเลข วัน และกริยาช่อง 3: Our team scored three goals. The sports day was held on Friday. คำเล็ก ๆ อย่าง was, the, on พูดเบาและต่อกับคำข้างหน้า",
+          "examples": [
+            "Our team scored three goals.",
+            "The sports day was held on Friday."
+          ]
+        },
+        {
+          "id": "d235-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้น captain, given และ prize"
+          },
+          "text": "The captain was given a prize.",
+          "ipa": "/ðə ˈkæptɪn wəz ˈɡɪvn ə praɪz/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: news at school",
+        "th": "ฟัง: ข่าวที่โรงเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d235-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังครูแล้วตอบว่าทีมยิงได้กี่ประตู"
+          },
+          "audioText": "Teacher: Good morning, class. I have some news. Our sports day was held on Friday, and everything was ready early. The football match was great. Our team scored three goals, and the captain was given a prize. Nothing was broken, so thank you, everyone!",
+          "question": {
+            "en": "How many goals did the team score?",
+            "th": "ทีมยิงได้กี่ประตู"
+          },
+          "choices": [
+            "Three",
+            "Two",
+            "Five"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d235-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-hold"
+            },
+            {
+              "vocabId": "v-score"
+            },
+            {
+              "vocabId": "v-member"
+            },
+            {
+              "vocabId": "v-captain"
+            },
+            {
+              "vocabId": "v-zoo"
+            },
+            {
+              "vocabId": "v-something"
+            },
+            {
+              "vocabId": "v-everything"
+            },
+            {
+              "vocabId": "v-nothing"
+            }
+          ]
+        },
+        {
+          "id": "d235-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าการแข่งหมากรุกจัดที่ไหน"
+          },
+          "audioText": "Ann: Leo, I am a member of the chess club now. A chess competition was held in the library yesterday. Leo: Did you win? Ann: I won two games. Leo: Something good happened to me, too. I scored a goal yesterday!",
+          "question": {
+            "en": "Where was the chess competition held?",
+            "th": "การแข่งหมากรุกจัดที่ไหน"
+          },
+          "choices": [
+            "In the library",
+            "In the park",
+            "At the zoo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d235-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอซื้ออะไรที่สวนสัตว์"
+          },
+          "audioText": "Leo: Our class went to the zoo on Thursday. Rose: What did you see? Leo: Everything! The elephants were washed by the workers, and the tigers were given meat. Rose: Did you buy something? Leo: Yes, I bought a small toy elephant for Ann.",
+          "question": {
+            "en": "What did Leo buy at the zoo?",
+            "th": "ลีโอซื้ออะไรที่สวนสัตว์"
+          },
+          "choices": [
+            "A toy elephant",
+            "A tiger",
+            "Nothing"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d235-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Our sports day was held on Friday, and everything was ready."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: tell your news",
+        "th": "พูด: เล่าข่าวของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d235-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The sports day was held on Friday.",
+            "Everything was ready early.",
+            "Our team scored three goals.",
+            "The captain was given a prize.",
+            "Nothing was broken.",
+            "Ann is a member of the chess club.",
+            "The competition was held in the library.",
+            "Our class went to the zoo.",
+            "I have something to tell you."
+          ]
+        },
+        {
+          "id": "d235-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: เล่าข่าวให้เพื่อนฟัง"
+          },
+          "scenario": {
+            "en": "You meet a friend. Tell your friend about an event at your school or your work.",
+            "th": "คุณเจอเพื่อน เล่าเรื่องงานหรือกิจกรรมที่โรงเรียนหรือที่ทำงานให้เพื่อนฟัง"
+          },
+          "aiRole": "a friend who wants to hear your news",
+          "goals": [
+            {
+              "en": "Say what event was held and when",
+              "th": "บอกว่ามีงานอะไรจัดขึ้นและเมื่อไร"
+            },
+            {
+              "en": "Say what happened there",
+              "th": "บอกว่าเกิดอะไรขึ้นที่งาน"
+            },
+            {
+              "en": "Use was / were + past participle",
+              "th": "ใช้ was / were + กริยาช่อง 3"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hi! You look happy. Do you have any news?",
+                "th": "สวัสดี ดูมีความสุขนะ มีข่าวอะไรไหม"
+              },
+              "sample": {
+                "en": "Yes! A sports day was held at my school on Friday.",
+                "th": "มีสิ ที่โรงเรียนของฉันจัดงานกีฬาสีเมื่อวันศุกร์"
+              },
+              "hint": {
+                "th": "บอกว่ามีงานอะไรจัดขึ้นเมื่อไร ใช้ was held"
+              }
+            },
+            {
+              "partner": {
+                "en": "Nice! What happened there?",
+                "th": "ดีจัง เกิดอะไรขึ้นบ้าง"
+              },
+              "sample": {
+                "en": "Our team won the football match. We scored three goals.",
+                "th": "ทีมของเราชนะการแข่งฟุตบอล เรายิงได้สามประตู"
+              },
+              "hint": {
+                "th": "เล่าว่าเกิดอะไรขึ้น"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. Tell me more about the day.",
+                "th": "อ๋อ เล่าเรื่องวันนั้นเพิ่มอีกหน่อย"
+              },
+              "sample": {
+                "en": "The winners were given medals by our teacher.",
+                "th": "ผู้ชนะได้รับเหรียญจากครูของเรา"
+              },
+              "hint": {
+                "th": "ใช้ were given หรือ were taken"
+              }
+            },
+            {
+              "partner": {
+                "en": "Nice! Were any photos taken?",
+                "th": "ดีจัง มีใครถ่ายรูปไว้ไหม"
+              },
+              "sample": {
+                "en": "Yes, a lot of photos were taken. They are on the school website.",
+                "th": "มี ถ่ายรูปไว้เยอะมาก รูปอยู่บนเว็บไซต์ของโรงเรียน"
+              },
+              "hint": {
+                "th": "ตอบด้วย Yes / No ถ้ามีรูป บอกว่าดูได้ที่ไหน"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: school news",
+        "th": "อ่าน: ข่าวโรงเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d235-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "This week was busy at Leo's school. On Thursday, Leo's class went to the zoo. The animals were given food by the workers, and the children took a lot of photos. On Friday, the sports day was held in the school field. Everything was ready early. Leo's team played football with another class, and Leo's team scored three goals. The captain of Leo's team was given a prize. In the evening, a chess competition was held in the library. Ann is a member of the chess club, and she won two games. Nothing was broken during the day, but someone's hat was found in the field.",
+          "questions": [
+            {
+              "question": {
+                "en": "When was the sports day held?",
+                "th": "งานกีฬาสีจัดขึ้นเมื่อไร"
+              },
+              "choices": [
+                "On Friday",
+                "On Thursday",
+                "On Sunday"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who was given a prize?",
+                "th": "ใครได้รับรางวัล"
+              },
+              "choices": [
+                "The captain of Leo's team",
+                "Ann",
+                "The workers at the zoo"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What was found in the field?",
+                "th": "อะไรถูกพบในสนาม"
+              },
+              "choices": [
+                "Someone's hat",
+                "A ball",
+                "A prize"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: events and results",
+        "th": "เขียน: งานและผลการแข่งขัน"
+      },
+      "exercises": [
+        {
+          "id": "d235-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยา (จัด; ทำประตู)"
+          },
+          "text": "The festival was ___ in the park. Our team ___ three goals.",
+          "answer": [
+            "held",
+            "scored"
+          ]
+        },
+        {
+          "id": "d235-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "sports",
+            "day",
+            "was",
+            "held",
+            "on",
+            "Friday"
+          ],
+          "answer": "The sports day was held on Friday",
+          "accept": [
+            "On Friday the sports day was held"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d235-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "การแข่งขันจัดขึ้นที่ห้องสมุดเมื่อวาน",
+          "accept": [
+            "The competition was held in the library yesterday",
+            "The competition was held at the library yesterday",
+            "A competition was held in the library yesterday",
+            "A competition was held at the library yesterday",
+            "Yesterday the competition was held in the library",
+            "Yesterday the competition was held at the library",
+            "Yesterday a competition was held in the library",
+            "Yesterday a competition was held at the library",
+            "They held the competition in the library yesterday",
+            "They held the competition at the library yesterday",
+            "They held a competition in the library yesterday",
+            "They held a competition at the library yesterday",
+            "Yesterday they held the competition in the library",
+            "Yesterday they held the competition at the library",
+            "Yesterday they held a competition in the library",
+            "Yesterday they held a competition at the library"
+          ]
+        },
+        {
+          "id": "d235-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานไม่มีอะไรหาย",
+          "accept": [
+            "Nothing was lost yesterday",
+            "Yesterday nothing was lost"
+          ]
+        },
+        {
+          "id": "d235-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-hold",
+          "prompt": "เขียนหนึ่งประโยคบอกว่างานหนึ่งจัดขึ้นที่ไหนหรือเมื่อไร ใช้ was / were held",
+          "samples": [
+            {
+              "en": "The party was held at my house last year.",
+              "th": "งานเลี้ยงจัดที่บ้านของฉันเมื่อปีที่แล้ว"
+            },
+            {
+              "en": "Our school festival was held in the park in May.",
+              "th": "เทศกาลของโรงเรียนเราจัดที่สวนสาธารณะในเดือนพฤษภาคม"
+            }
+          ]
+        },
+        {
+          "id": "d235-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-captain"
+        }
+      ]
+    }
+  ]
+}

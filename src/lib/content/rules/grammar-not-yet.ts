@@ -125,32 +125,47 @@ export const ED_ING_DAY = 212;
 /**
  * Week 32 (phase 3): make / do collocations 218 (a card id only: make soup, make a mistake, do homework, do the laundry are older), both / either /
  * neither / nor 219 (new words: taught-words is their word gate, the entries below make the card required), as ... as 220.
- * Week 33: the present passive (is / are + past participle, by + agent) 225. The past and perfect passive stay in structure-not-yet (232).
+ * Week 33: the present passive (is / are + past participle, by + agent) 225. The perfect passive stays in structure-not-yet (phase 4).
  */
 export const MAKE_DO_DAY = 218;
 export const BOTH_EITHER_DAY = 219;
 export const AS_AS_DAY = 220;
 export const PASSIVE_PRESENT_DAY = 225;
-/** Week 34: passive questions (Is it made of wood? Where is rice grown?) 233. */
+/** Week 34: the past passive (was / were + past participle, by + agent) 232; passive questions (Is it made of wood? When was the bridge built?) 233. */
+export const PASSIVE_PAST_DAY = 232;
 export const PASSIVE_QUESTION_DAY = 233;
+/**
+ * Week 35: relative clauses with who / which / that. 239 = the subject relative (the man who lives here, the bus that goes to the market);
+ * 240 = the object relative (the cake that Rose made, the man who we met). The zero relative ("the cake Rose made") cannot be found cheaply
+ * and is not gated; where / whose (246) and non-defining relatives (phase 4) are warnings of structure-not-yet.
+ */
+export const RELATIVE_DAY = 239;
+export const OBJECT_RELATIVE_DAY = 240;
 /** as + one word + as ("as tall as", "as fast as you can"); "works as a doctor" has no second as. */
 export const hasAsAs = (s: string): boolean => /\bas\s+[a-z]+\s+as\b/.test(s);
 /** Participle-shaped words that are adjectives after be ("The shop is closed", "Dan is married", "Mali was born"): never a passive by themselves. */
 export const ADJECTIVE_PARTICIPLES: ReadonlySet<string> = new Set(["married", "lost", "tired", "bored", "interested", "excited", "worried", "scared", "surprised", "crowded", "closed", "open", "born", "dressed", "broken", "finished", "ready", "relaxed", "shocked", "pleased", "satisfied", "confused", "disappointed", "embarrassed", "frightened", "amazed", "annoyed", "damaged", "furnished", "fried", "injured", "skilled", "allowed", "called", "done", "gone", "locked", "hurt"]);
 /** am / is / are (+ not / adverb) + a past participle of a bank verb that is not an adjective; with by + agent any participle counts. */
 export function hasPresentPassive(s: string, participles: ReadonlySet<string>, adjectives: ReadonlySet<string>): boolean {
-  for (const m of s.matchAll(/\b(?:am|is|are|isn't|aren't|'s|'re)\s+(?:not\s+)?(?:(?:always|usually|often|sometimes|never|also|still)\s+)?([a-z]+)\b(\s+by\s+(?!bus\b|train\b|car\b|boat\b|taxi\b|plane\b|bike\b|hand\b|the\s+(?:sea|river|lake|window|door)\b)[a-z]+)?/g)) {
+  return hasPassiveAfter(s, "am|is|are|isn't|aren't|'s|'re", participles, adjectives);
+}
+/** was / were (+ not / adverb) + a past participle, the same reading as the present passive: "The bridge was built", not "I was tired" or "Mali was born". */
+export function hasPastPassive(s: string, participles: ReadonlySet<string>, adjectives: ReadonlySet<string>): boolean {
+  return hasPassiveAfter(s, "was|were|wasn't|weren't", participles, adjectives);
+}
+function hasPassiveAfter(s: string, be: string, participles: ReadonlySet<string>, adjectives: ReadonlySet<string>): boolean {
+  for (const m of s.matchAll(new RegExp(String.raw`\b(?:${be})\s+(?:not\s+)?(?:(?:always|usually|often|sometimes|never|also|still|just|first|then)\s+)?([a-z]+)\b(\s+by\s+(?!bus\b|train\b|car\b|boat\b|taxi\b|plane\b|bike\b|hand\b|the\s+(?:sea|river|lake|window|door)\b)[a-z]+)?`, "g"))) {
     if (!participles.has(m[1])) continue;
     if (m[2] !== undefined && m[1] !== "born") return true;
     if (!adjectives.has(m[1]) && !ADJECTIVE_PARTICIPLES.has(m[1])) return true;
   }
   return false;
 }
-/** A question with be + subject (one to three words) + a past participle of a bank verb that is not an adjective: "Is it made of wood?", "Where is rice grown?". */
+/** A question with be (is / are / was / were) + subject (one to three words) + a past participle of a bank verb that is not an adjective: "Is it made of wood?", "When was the bridge built?". */
 export function hasPassiveQuestion(s: string, participles: ReadonlySet<string>, adjectives: ReadonlySet<string>): boolean {
   if (!/\?["”']?\s*$/.test(s)) return false;
   const t = s.match(/[a-z']+/g) ?? [];
-  const BE = new Set(["is", "are", "isn't", "aren't"]);
+  const BE = new Set(["is", "are", "isn't", "aren't", "was", "were", "wasn't", "weren't"]);
   for (let i = 0; i < t.length; i++) {
     if (!BE.has(t[i])) continue;
     for (let k = 2; k <= 4 && i + k < t.length; k++) {
@@ -161,6 +176,42 @@ export function hasPassiveQuestion(s: string, participles: ReadonlySet<string>, 
     }
   }
   return false;
+}
+const NAME_WORDS: ReadonlySet<string> = new Set(PROPER_NAMES.map((n) => n.toLowerCase()));
+const REL_SUBJECT = new Set(["i", "you", "he", "she", "it", "we", "they"]);
+const REL_DET = new Set(["the", "a", "an", "my", "your", "his", "her", "our", "their", "this", "these", "those", "some", "many"]);
+/** Nouns that take a "that" clause of their own (the news that ..., the idea that ...): that is not a relative pronoun after them. */
+const COMPLEMENT_NOUNS = new Set(["news", "idea", "fact", "hope", "hopes", "reason", "feeling", "chance", "sign", "truth", "promise", "message", "story", "word"]);
+/** A word before the "noun" that shows it is a verb (I hope that, to promise that, will plan that). */
+const VERB_LEAD = new Set([...REL_SUBJECT, "to", "will", "would", "can", "could", "should", "must", "do", "does", "did", "not", "don't", "doesn't", "didn't", "also", "really"]);
+const SPEECH = /^(?:tell|tells|told|ask|asks|asked|show|shows|showed|teach|teaches|taught|remind|reminds|reminded|promise|promised|warn|warned|give|gives|gave)$/;
+const REL_AUX = new Set(["is", "are", "was", "were", "has", "have", "had", "can", "can't", "cannot", "could", "couldn't", "will", "won't", "would", "should", "must", "does", "did", "do", "doesn't", "didn't", "don't", "isn't", "aren't", "wasn't", "weren't", "always", "usually", "often", "sometimes", "never", "also", "still", "just", "really"]);
+/**
+ * The relative clauses with who / which / that in one lower-case sentence: "subject" (the man who lives here) or "object" (the cake that Rose made).
+ * Not read: question words (Who is that?), that as a determiner or pronoun (that book, I like that), so / such ... that, so that,
+ * a noun complement (the news that ...), a comma before the pronoun (non-defining, a warning of structure-not-yet).
+ */
+export function relativeClauses(s: string, nouns: ReadonlySet<string>, verbs: ReadonlySet<string>, names: ReadonlySet<string> = NAME_WORDS): ("subject" | "object")[] {
+  const t = s.replace(/[’]/g, "'").toLowerCase().match(/[a-z]+(?:'[a-z]+)?|_{3}|[,:;"“”()/]/g) ?? []; // punctuation and a fill_blank gap stay tokens: "Leo's cousin: Which ...", "subject: Who ..."
+  const out: ("subject" | "object")[] = [];
+  for (let i = 1; i < t.length; i++) {
+    const w = t[i];
+    if (w !== "who" && w !== "which" && w !== "that") continue;
+    const prev = t[i - 1];
+    if (!nouns.has(prev) || prev === ",") continue;
+    if (w === "that" && (COMPLEMENT_NOUNS.has(prev) || t.slice(0, i).some((x) => x === "so" || x === "such"))) continue;
+    if (VERB_LEAD.has(t[i - 2] ?? "") || names.has(t[i - 2] ?? "")) continue;
+    if (w === "that" && t.slice(Math.max(0, i - 4), i - 1).some((x) => SPEECH.test(x)) && !verbs.has(t[i + 1] ?? "") && !REL_AUX.has(t[i + 1] ?? "")) {
+      // "I gave the boy that book", "tell the man that he ..." unless the next word is a verb (the man that lives ...)
+      continue;
+    }
+    const next = t[i + 1] ?? "";
+    if (next === "___") { out.push("subject"); continue; } // "The man who ___ a beard": the gap is the verb
+    if (w === "that" && nouns.has(next) && !REL_DET.has(next) && !verbs.has(t[i + 2] ?? "") && !REL_AUX.has(t[i + 2] ?? "")) continue; // that book (a determiner)
+    if (REL_SUBJECT.has(next) || names.has(next) || REL_DET.has(next) || (nouns.has(next) && (verbs.has(t[i + 2] ?? "") || REL_AUX.has(t[i + 2] ?? "")))) out.push("object");
+    else if (verbs.has(next) || REL_AUX.has(next)) out.push("subject");
+  }
+  return out;
 }
 /** would / wouldn't / 'd + a verb that is not like / love ("I would buy", "What would you buy?", "I'd go"); "would like", "What would Nan like?" are older. */
 export const hasWouldBeyondLike = (s: string): boolean =>
@@ -236,7 +287,10 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "make-do": { day: MAKE_DO_DAY, what: "make and do with their nouns (make a mistake, make the bed, do homework, do the dishes)" },
   "both-either-neither": { day: BOTH_EITHER_DAY, what: "both ... and, either ... or, neither ... nor (Both Leo and Ann like chess. Neither Dan nor Rose is tired)" },
   "as-as": { day: AS_AS_DAY, what: "as + adjective / adverb + as and not as ... as (Leo is as tall as Ann. The train is not as fast as the plane)" },
-  "passive-question": { day: PASSIVE_QUESTION_DAY, what: "passive questions: is / are + subject + past participle (Is it made of wood? Where is rice grown?)" },
+  "passive-past": { day: PASSIVE_PAST_DAY, what: "the past passive: was / were + past participle, by + the doer (The bridge was built two centuries ago. The clock was invented by a man)" },
+  "relative-who-which-that": { day: RELATIVE_DAY, what: "relative clauses with who (people), which (things) and that (both) as the subject of the clause (the man who lives here, the bus that goes to the market)" },
+  "defining-relative": { day: OBJECT_RELATIVE_DAY, what: "defining relative clauses: the person who ..., the thing that / which ..., and the object relative (the cake that Rose made, the man who we met)" },
+  "passive-question": { day: PASSIVE_QUESTION_DAY, what: "passive questions: is / are / was / were + subject + past participle (Is it made of wood? When was the bridge built?)" },
   "passive-present": { day: PASSIVE_PRESENT_DAY, what: "the present passive: is / are + past participle, by + the doer (Rice is grown in Thailand. The bags are made by hand)" },
   "second-conditional": { day: SECOND_CONDITIONAL_DAY, what: "the second conditional: if + past, would + verb for an unreal or unlikely present or future (If I had a million baht, I would buy a house)" },
   "if-i-were": { day: IF_I_WERE_DAY, what: 'were with I / he / she / it in an unreal condition, and the advice phrase "If I were you, I would ..."' },
@@ -311,6 +365,8 @@ export type GrammarGate = {
   adjectives?: ReadonlySet<string>;
   /** For the synthetic keys of going to / want to: the base verbs that follow "to" (not a place). */
   verbs?: ReadonlySet<string>;
+  /** For the relative-clause keys: the noun forms of the bank (singular and plural). */
+  nouns?: ReadonlySet<string>;
 };
 
 const QW_BEFORE_HAVE = new Set(["what", "where", "when", "why", "how", "who", "which", "and", "but"]);
@@ -456,6 +512,16 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
     nounWords.add(w);
     for (const pl of [item.forms?.plural, `${w}s`, `${w}es`, /[^aeiou]y$/.test(w) ? `${w.slice(0, -1)}ies` : undefined]) if (pl) nounWords.add(pl.toLowerCase());
   }
+  // relative clauses (239 subject, 240 object): noun forms of the bank, and every verb form (base, -s, past, -ing) to tell "that book" from "that goes"
+  const verbForms = new Set<string>();
+  for (const { item } of ctx.bank.values()) {
+    if (item.pos !== "verb" && item.pos !== "auxiliary verb") continue;
+    for (const f of surfaceForms(item)) verbForms.add(f);
+    for (const v of Object.values(item.forms ?? {})) for (const x of v.toLowerCase().split("/")) verbForms.add(x.trim().split(/\s+/)[0]);
+    verbForms.add(thirdPersonS(item.word.toLowerCase().split(/\s+/)[0]));
+  }
+  out.set("who / which / that + verb (relative clause)", { structure: "relative-who-which-that", day: RELATIVE_DAY, nouns: nounWords, verbs: verbForms, what: 'a relative clause (a noun + who / which / that + verb: the man who lives here)', fix: `Use two sentences ("The man lives here. He is a doctor"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("who / which / that + subject + verb (object relative)", { structure: "defining-relative", day: OBJECT_RELATIVE_DAY, nouns: nounWords, verbs: verbForms, what: 'an object relative clause (a noun + who / which / that + subject + verb: the cake that Rose made)', fix: `Use two sentences ("Rose made a cake. It is delicious") or a subject relative, or explain the form in the \`glossary\` of a read_passage.` });
   out.set("much + noun", { structure: "much-many", day: MUCH_MANY_DAY, verbs: nounWords, what: '"much" before a noun and "How much" + a noun (many, How many + a noun and "How much is it?" are older: "many" has been vocabulary since day 19)', fix: `Rewrite the sentence with a number ("two eggs") or "some", or explain "much" in the \`glossary\` of a read_passage.` });
   // too / enough (164): "too" before an adjective, adverb, much or many (not "me too"), and an adjective before "enough"
   const adjWords = new Set<string>(["late", "early", "soon", "fast", "well"]); // "too much / too many" are older (day 113, health advice) and stay free
@@ -506,7 +572,8 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
     else for (const f of surfaceForms(item)) if (/ed$/.test(f) && f !== item.word.toLowerCase()) participles.add(f);
   }
   out.set("is / are + participle (passive)", { structure: "passive-present", day: PASSIVE_PRESENT_DAY, verbs: participles, adjectives: allAdjectives, what: 'the present passive (is / are + past participle: Rice is grown in Thailand)', fix: `Use the active with they / people ("They grow rice in Thailand"), or explain the form in the \`glossary\` of a read_passage.` });
-  out.set("is / are + subject + participle (passive question)", { structure: "passive-question", day: PASSIVE_QUESTION_DAY, verbs: participles, adjectives: allAdjectives, what: 'a passive question (Is it made of wood? Where is rice grown?)', fix: `Ask with an active verb ("What does Leo say about the table?", "Do people grow rice here?"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("was / were + participle (passive)", { structure: "passive-past", day: PASSIVE_PAST_DAY, verbs: participles, adjectives: allAdjectives, what: 'the past passive (was / were + past participle: The bridge was built two centuries ago)', fix: `Use the active with a subject or they / people ("A king built the bridge", "They built the bridge"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("is / are + subject + participle (passive question)", { structure: "passive-question", day: PASSIVE_QUESTION_DAY, verbs: participles, adjectives: allAdjectives, what: 'a passive question (Is it made of wood? When was the bridge built?)', fix: `Ask with an active verb ("What does Leo say about the table?", "Do people grow rice here?"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("have + participle", { structure: "present-perfect", day: PRESENT_PERFECT_DAY, verbs: participles, what: '"have / has" + a past participle (I have visited, she has never eaten)', fix: `Rewrite the sentence in the past simple ("I visited Mali") or the present, or explain the present perfect in the \`glossary\` of a read_passage.` });
   out.set("have question", { structure: "present-perfect-question", day: PP_QUESTION_DAY, verbs: participles, what: 'a present perfect question or short answer (Have you ...? Yes, I have. No, I haven\'t)', fix: `Use a statement ("I have visited Mali"), or explain the question in the \`glossary\` of a read_passage.` });
   out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
@@ -609,6 +676,12 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
     add("as ... as", hasAsAs(s));
     const pv = gate.get("is / are + participle (passive)");
     add("is / are + participle (passive)", !!pv && hasPresentPassive(s, pv.verbs ?? new Set(), pv.adjectives ?? new Set()));
+    const pp = gate.get("was / were + participle (passive)");
+    add("was / were + participle (passive)", !!pp && hasPastPassive(s, pp.verbs ?? new Set(), pp.adjectives ?? new Set()));
+    const rs = gate.get("who / which / that + verb (relative clause)");
+    const rel = rs ? relativeClauses(s, rs.nouns ?? new Set(), rs.verbs ?? new Set()) : [];
+    add("who / which / that + verb (relative clause)", rel.includes("subject"));
+    add("who / which / that + subject + verb (object relative)", rel.includes("object"));
     const pq = gate.get("is / are + subject + participle (passive question)");
     add("is / are + subject + participle (passive question)", !!pq && hasPassiveQuestion(s, pq.verbs ?? new Set(), pq.adjectives ?? new Set()));
     add("would + verb (second conditional)", hasWouldBeyondLike(s));

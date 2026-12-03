@@ -1,0 +1,406 @@
+{
+  "day": 232,
+  "phase": 3,
+  "week": 34,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "History of the old town: was / were + past participle",
+    "th": "ประวัติเมืองเก่า: was / were + กริยาช่อง 3"
+  },
+  "objectives": [
+    {
+      "en": "Talk about the past with was / were + past participle: The bridge was built two centuries ago",
+      "th": "เล่าเรื่องในอดีตด้วย was / were + กริยาช่อง 3: The bridge was built two centuries ago"
+    },
+    {
+      "en": "Say who did it with by: The bridge was built by a ruler",
+      "th": "บอกคนทำด้วย by: The bridge was built by a ruler"
+    },
+    {
+      "en": "Stress the important words and say was / were weakly",
+      "th": "เน้นคำสำคัญ และออกเสียง was / were เบา ๆ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-building",
+    "v-stone",
+    "v-ship",
+    "v-visitor",
+    "v-thousand",
+    "v-hide",
+    "v-during"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in a passive sentence",
+        "th": "การเน้นเสียงในประโยค passive"
+      },
+      "exercises": [
+        {
+          "id": "d232-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "ในประโยค passive เน้นคำที่มีความหมาย คือ นาม กริยาช่อง 3 และคำบอกเวลา เช่น bridge, built, centuries ส่วน was / were พูดเบาและเร็ว /wəz/ /wər/ คนไทยมักเน้น was เต็มเสียงจนประโยคฟังแข็ง",
+          "examples": [
+            "The bridge was built of stone.",
+            "The ships were built here."
+          ]
+        },
+        {
+          "id": "d232-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้น bridge, built, centuries และพูด was เบา ๆ"
+          },
+          "text": "The bridge was built two centuries ago.",
+          "ipa": "/ðə brɪdʒ wəz bɪlt tuː ˈsentʃəriz əˈɡoʊ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the old town",
+        "th": "ฟัง: เมืองเก่า"
+      },
+      "exercises": [
+        {
+          "id": "d232-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "was / were + กริยาช่อง 3: เล่าอดีตเมื่อสิ่งของสำคัญกว่าคนทำ",
+          "bodyTh": "ทบทวน: is / are + กริยาช่อง 3 (วัน 225) เล่าเรื่องในอดีตให้เปลี่ยนเป็น was / were: The bridge was built two centuries ago. The ships were built here. บอกคนทำด้วย by: The bridge was built by a ruler. was born ที่ใช้มานานก็เป็นรูปนี้\nผิดบ่อย: The bridge built two centuries ago ✗ → The bridge was built two centuries ago ✓ และ The ships were build here ✗ → The ships were built here ✓",
+          "examples": [
+            {
+              "en": "The bridge was built two centuries ago.",
+              "th": "สะพานนี้สร้างขึ้นเมื่อสองศตวรรษก่อน"
+            },
+            {
+              "en": "The bridge was built by a ruler.",
+              "th": "สะพานนี้สร้างโดยผู้ปกครองคนหนึ่ง"
+            },
+            {
+              "en": "The ships were built near the river.",
+              "th": "เรือเหล่านั้นต่อขึ้นใกล้แม่น้ำ"
+            },
+            {
+              "en": "The gold was hidden under the bridge.",
+              "th": "ทองถูกซ่อนไว้ใต้สะพาน"
+            }
+          ],
+          "structures": [
+            "passive-past"
+          ],
+          "table": [
+            [
+              "เวลา",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ปัจจุบัน",
+              "is / are + กริยาช่อง 3",
+              "The bridge is used every day."
+            ],
+            [
+              "อดีต",
+              "was / were + กริยาช่อง 3",
+              "The bridge was built two centuries ago."
+            ],
+            [
+              "บอกคนทำ",
+              "... by + คนทำ",
+              "The bridge was built by a ruler."
+            ]
+          ]
+        },
+        {
+          "id": "d232-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังไกด์แล้วตอบว่าไกด์พูดถึงสะพานว่าอย่างไร"
+          },
+          "audioText": "Guide: Welcome to the old town. This stone bridge was built two centuries ago by a ruler. A century ago, rice and tea were sent to other cities by ship from this town. During the festival, a thousand visitors walk on the bridge every day.",
+          "question": {
+            "en": "What does the guide say about the bridge?",
+            "th": "ไกด์พูดถึงสะพานว่าอย่างไร"
+          },
+          "choices": [
+            "It was built two centuries ago.",
+            "It was built last year.",
+            "It was built by a queen."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d232-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-building"
+            },
+            {
+              "vocabId": "v-stone"
+            },
+            {
+              "vocabId": "v-ship"
+            },
+            {
+              "vocabId": "v-visitor"
+            },
+            {
+              "vocabId": "v-thousand"
+            },
+            {
+              "vocabId": "v-hide"
+            },
+            {
+              "vocabId": "v-during"
+            }
+          ]
+        },
+        {
+          "id": "d232-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าหินมาจากที่ไหน"
+          },
+          "audioText": "Leo: Look at this clock! Rose: It was invented two centuries ago, and this tower was built for it. The stones were brought from the hills by ship. Leo: And what is that building? Rose: That is the palace. There is a legend: a queen hid her gold under the bridge.",
+          "question": {
+            "en": "Where did the stones come from?",
+            "th": "หินมาจากที่ไหน"
+          },
+          "choices": [
+            "From the hills",
+            "From the sea",
+            "From Bangkok"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d232-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The bridge was built of stone. The ships were built near the river."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: old buildings",
+        "th": "พูด: อาคารเก่า"
+      },
+      "exercises": [
+        {
+          "id": "d232-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The bridge was built two centuries ago.",
+            "It was built of stone.",
+            "The bridge was built by a ruler.",
+            "The ships were built near the river.",
+            "Rice was sent to other cities by ship.",
+            "The gold was hidden under the bridge.",
+            "A thousand visitors walk on the bridge.",
+            "During the festival the town is busy.",
+            "The palace is a beautiful building."
+          ]
+        },
+        {
+          "id": "d232-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าเรื่องอาคารเก่าในเมืองของคุณ พูดว่า ... was built ..."
+          },
+          "prompt": "Tell me about an old building in your town.",
+          "sampleAnswer": "The old market in my town was built a century ago. It is made of wood.",
+          "keywords": [
+            "built"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's history project",
+        "th": "อ่าน: โครงงานประวัติศาสตร์ของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d232-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Sunday Leo and Rose visit the old town by the river for Leo's history project. The town is small, but it has a long history. The palace was built for a king, and a queen lived in it two centuries ago. The stone bridge was built two centuries ago by a ruler. During the festival, a thousand visitors walk on it every day. A century ago, big ships came to the town, and rice and tea were sent to other cities by ship. The clock tower was built for a famous clock, and today it is a museum. There is a legend about the bridge: a queen hid her gold under it. \"Where is the gold now?\" Leo asks. \"Maybe it is under the bridge today,\" Rose says.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does the legend say?",
+                "th": "ตำนานเล่าว่าอย่างไร"
+              },
+              "choices": [
+                "A queen hid her gold under the bridge.",
+                "A king hid his gold in the palace.",
+                "A man hid a clock in the tower."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How did the rice go to other cities a century ago?",
+                "th": "เมื่อหนึ่งศตวรรษที่แล้วข้าวไปถึงเมืองอื่นอย่างไร"
+              },
+              "choices": [
+                "By ship",
+                "By train",
+                "By truck"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is the clock tower today?",
+                "th": "ทุกวันนี้หอนาฬิกาเป็นอะไร"
+              },
+              "choices": [
+                "A museum",
+                "A palace",
+                "A bank"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: was / were + past participle",
+        "th": "เขียน: was / were + กริยาช่อง 3"
+      },
+      "exercises": [
+        {
+          "id": "d232-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม was หรือ were"
+          },
+          "text": "The bridge ___ built of stone. The ships ___ built near the river.",
+          "answer": [
+            "was",
+            "were"
+          ]
+        },
+        {
+          "id": "d232-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "bridge",
+            "was",
+            "built",
+            "two",
+            "centuries",
+            "ago"
+          ],
+          "answer": "The bridge was built two centuries ago",
+          "accept": [
+            "Two centuries ago the bridge was built"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d232-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สะพานนี้สร้างเมื่อสองศตวรรษที่แล้ว",
+          "accept": [
+            "This bridge was built two centuries ago",
+            "The bridge was built two centuries ago",
+            "Two centuries ago this bridge was built",
+            "Two centuries ago the bridge was built",
+            "They built this bridge two centuries ago",
+            "People built this bridge two centuries ago",
+            "Two centuries ago they built this bridge",
+            "Two centuries ago people built this bridge",
+            "They built the bridge two centuries ago",
+            "People built the bridge two centuries ago"
+          ]
+        },
+        {
+          "id": "d232-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตึกหลังนี้สร้างเมื่อปีที่แล้ว",
+          "accept": [
+            "This building was built last year",
+            "The building was built last year",
+            "Last year this building was built",
+            "Last year the building was built",
+            "This building was built a year ago",
+            "They built this building last year",
+            "People built this building last year",
+            "Last year they built this building",
+            "Last year people built this building"
+          ]
+        },
+        {
+          "id": "d232-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-building",
+          "prompt": "เขียนหนึ่งประโยคบอกว่าอาคารหนึ่งในเมืองของคุณสร้างเมื่อไร ใช้ was built",
+          "samples": [
+            {
+              "en": "The library building in my town was built twenty years ago.",
+              "th": "อาคารห้องสมุดในเมืองของฉันสร้างเมื่อยี่สิบปีที่แล้ว"
+            },
+            {
+              "en": "The hospital building in my town was built ten years ago.",
+              "th": "อาคารโรงพยาบาลในเมืองของฉันสร้างเมื่อสิบปีที่แล้ว"
+            }
+          ]
+        },
+        {
+          "id": "d232-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-visitor"
+        }
+      ]
+    }
+  ]
+}

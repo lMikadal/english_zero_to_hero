@@ -1,0 +1,391 @@
+{
+  "day": 244,
+  "phase": 3,
+  "week": 35,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: people, things and places",
+    "th": "ทบทวน: คน ของ และสถานที่"
+  },
+  "objectives": [
+    {
+      "en": "Describe people, things and places with who / which / that",
+      "th": "บรรยายคน ของ และสถานที่ด้วย who / which / that"
+    },
+    {
+      "en": "Recommend something and say why",
+      "th": "แนะนำบางอย่างและบอกเหตุผล"
+    },
+    {
+      "en": "Use the words of the week: person, thing, helpful, excellent, staff, lovely",
+      "th": "ใช้คำศัพท์ของสัปดาห์: person, thing, helpful, excellent, staff, lovely"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d244-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม พูด The person who took this photo เป็นก้อนเดียว แล้วเว้นนิดหนึ่งก่อน is"
+          },
+          "text": "The person who took this photo is a photographer.",
+          "ipa": "/ðə ˈpɜːrsn hu tʊk ðɪs ˈfoʊtoʊ ɪz ə fəˈtɑːɡrəfər/",
+          "phonemes": [
+            "stress"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d244-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: who / which / that",
+          "bodyTh": "คน: who / that สิ่งของ: which / that ตามด้วยกริยา: the man who has a beard หรือตามด้วยประธาน + กริยา: the cake that Rose made (ละ that ได้: the cake Rose made) ไม่ใส่ he / it ซ้ำในส่วนขยาย\nผิดบ่อย: the thing what I like ✗ → the thing that I like ✓ และ the bus who goes to the market ✗ → the bus that goes to the market ✓",
+          "examples": [
+            {
+              "en": "The man who plays the guitar has a beard.",
+              "th": "ผู้ชายที่เล่นกีตาร์มีเครา"
+            },
+            {
+              "en": "The cake that Rose made was excellent.",
+              "th": "เค้กที่โรสทำอร่อยเยี่ยม"
+            },
+            {
+              "en": "I like people who are helpful.",
+              "th": "ฉันชอบคนที่ชอบช่วยเหลือ"
+            }
+          ],
+          "structures": [
+            "relative-who-which-that",
+            "defining-relative"
+          ],
+          "table": [
+            [
+              "ใช้กับ",
+              "คำ",
+              "ตัวอย่าง"
+            ],
+            [
+              "คน",
+              "who / that",
+              "the man who has a beard"
+            ],
+            [
+              "สิ่งของ",
+              "which / that",
+              "the cake that Rose made"
+            ]
+          ]
+        },
+        {
+          "id": "d244-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครมีเครายาว"
+          },
+          "audioText": "Nan: Look at this photo from the festival. The man who plays the guitar in the band has a long beard. The person who took the photo is a photographer, and he was very helpful. And the handsome actor who wears glasses was there, too!",
+          "question": {
+            "en": "Who has a long beard?",
+            "th": "ใครมีเครายาว"
+          },
+          "choices": [
+            "The man who plays the guitar",
+            "The photographer",
+            "The actor"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d244-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแอนชอบรายการประเภทไหน"
+          },
+          "audioText": "Leo: What type of programme do you like? Ann: I like programmes that are about science. The cartoon that my class watched last week was awful. Leo: The programme that I watch on Sunday is excellent. It is about animals.",
+          "question": {
+            "en": "What type of programme does Ann like?",
+            "th": "แอนชอบรายการประเภทไหน"
+          },
+          "choices": [
+            "Programmes about science",
+            "Cartoons",
+            "Programmes about cooking"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d244-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอชอบอะไร"
+          },
+          "audioText": "Rose: The cafe that we visited was lovely. It was bright and colourful, and the staff were friendly. Dan: The juice was fresh, and the beef noodles were excellent. Leo: I liked the rice with pork!",
+          "question": {
+            "en": "What did Leo like?",
+            "th": "ลีโอชอบอะไร"
+          },
+          "choices": [
+            "The rice with pork",
+            "The seafood",
+            "The beef noodles"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d244-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The man who plays the guitar has a long beard."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d244-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The shop assistant who helped Nan was kind.",
+            "Nan loves fashion, and she has her own style.",
+            "The dress was pretty.",
+            "This app is fantastic.",
+            "It helps you make drawings.",
+            "Choose a shape, and click the button.",
+            "This bag has six pockets.",
+            "My bag is very ordinary.",
+            "A knife is a tool that we use in the kitchen.",
+            "A phone is a thing that I use every day.",
+            "Ann is the leader of our group."
+          ]
+        },
+        {
+          "id": "d244-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าถึงคนที่คุณชอบหนึ่งคน ใช้ a person who ..."
+          },
+          "prompt": "Tell me about a person who you like.",
+          "sampleAnswer": "My aunt is a person who I like very much. She is kind, and she makes excellent cakes.",
+          "keywords": [
+            "who"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d244-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "This week Leo talked a lot about people and things. On Monday he showed Ray a photo of the school concert. The man who has a beard is the music teacher. On Tuesday Leo wrote about his favourite things: the box of small cars that Ray gave him, and a programme that he watches on Sunday. Ann suggested an app that helps you make drawings, and Leo thinks it is fantastic. On Saturday the family went to a cafe that has a lovely garden. The staff in the cafe were friendly, and the food was excellent.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who is the man who has a beard?",
+                "th": "ผู้ชายที่มีเคราเป็นใคร"
+              },
+              "choices": [
+                "The music teacher",
+                "Ray",
+                "A photographer from the newspaper"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Ann suggest?",
+                "th": "แอนแนะนำอะไร"
+              },
+              "choices": [
+                "An app that helps you make drawings",
+                "A cafe with a garden",
+                "A programme about animals"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does the cafe have?",
+                "th": "ร้านกาแฟมีอะไร"
+              },
+              "choices": [
+                "A lovely garden",
+                "A big pool",
+                "A cinema"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d244-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "like",
+            "people",
+            "who",
+            "are",
+            "helpful"
+          ],
+          "answer": "I like people who are helpful",
+          "statementOnly": true
+        },
+        {
+          "id": "d244-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยา (ถ่าย อดีต; มี ปัจจุบัน)"
+          },
+          "text": "The person who ___ this photo is a photographer. The bag that I bought ___ six pockets.",
+          "answer": [
+            "took",
+            "has"
+          ]
+        },
+        {
+          "id": "d244-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "นักแสดงที่เล่นเป็นกษัตริย์หล่อมาก",
+          "accept": [
+            "The actor who plays the king is very handsome",
+            "The actor who played the king is very handsome",
+            "The actor that plays the king is very handsome",
+            "The actor that played the king is very handsome"
+          ]
+        },
+        {
+          "id": "d244-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เค้กที่แม่ของฉันทำอร่อยเยี่ยม",
+          "accept": [
+            "The cake that my mother makes is excellent",
+            "The cake that my mother makes is very delicious",
+            "The cake that my mother makes is delicious",
+            "The cake which my mother makes is excellent",
+            "The cake which my mother makes is very delicious",
+            "The cake which my mother makes is delicious",
+            "The cake my mother makes is excellent",
+            "The cake my mother makes is very delicious",
+            "The cake my mother makes is delicious",
+            "The cakes that my mother makes are excellent",
+            "The cakes that my mother makes are very delicious",
+            "The cakes that my mother makes are delicious",
+            "The cakes which my mother makes are excellent",
+            "The cakes which my mother makes are very delicious",
+            "The cakes which my mother makes are delicious",
+            "The cakes my mother makes are excellent",
+            "The cakes my mother makes are very delicious",
+            "The cakes my mother makes are delicious",
+            "My mother makes excellent cakes",
+            "My mother makes very delicious cakes",
+            "My mother makes delicious cakes",
+            "My mother's cakes are excellent",
+            "My mother's cakes are very delicious",
+            "My mother's cakes are delicious",
+            "The cake that my mother made was excellent",
+            "The cake that my mother made is excellent",
+            "The cake which my mother made was excellent",
+            "The cake which my mother made is excellent",
+            "The cake my mother made was excellent",
+            "The cake my mother made is excellent",
+            "The cake that my mother made was delicious",
+            "The cake that my mother made was very delicious",
+            "The cake which my mother made was delicious",
+            "The cake which my mother made was very delicious",
+            "The cake my mother made was delicious",
+            "The cake my mother made was very delicious"
+          ]
+        },
+        {
+          "id": "d244-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันชอบคนที่ใจดี",
+          "accept": [
+            "I like people who are kind",
+            "I like people that are kind",
+            "I like kind people",
+            "I like a person who is kind",
+            "I like a person that is kind"
+          ]
+        },
+        {
+          "id": "d244-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write four sentences about a place, a thing or a person that you recommend. Use who, which or that, and say why it is good.",
+          "minWords": 20
+        },
+        {
+          "id": "d244-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-glasses"
+        }
+      ]
+    }
+  ]
+}

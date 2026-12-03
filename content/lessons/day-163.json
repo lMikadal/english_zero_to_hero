@@ -10,7 +10,7 @@
   },
   "objectives": [
     {
-      "en": "Choose the present perfect for a time that is not finished (today, this week) and the past simple for a finished time (yesterday, three centuries ago)",
+      "en": "Choose the present perfect for an unfinished time (today, this week) and the past simple for a finished time (yesterday, three centuries ago)",
       "th": "เลือก present perfect เมื่อเวลายังไม่จบ (today, this week) และอดีตเมื่อเวลาจบแล้ว (yesterday, three centuries ago) ได้"
     },
     {
@@ -347,10 +347,12 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ผู้ปกครองสร้างสะพานเมื่อสามศตวรรษที่แล้ว",
+          "th": "ผู้ปกครองสร้างสะพานเมื่อสองศตวรรษที่แล้ว",
           "accept": [
-            "The ruler built a bridge three centuries ago",
-            "A ruler built a bridge three centuries ago"
+            "A ruler built a bridge two centuries ago",
+            "The ruler built a bridge two centuries ago",
+            "Two centuries ago a ruler built a bridge",
+            "Two centuries ago the ruler built a bridge"
           ]
         },
         {
