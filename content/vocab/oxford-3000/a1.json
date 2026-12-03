@@ -12442,7 +12442,7 @@
     "ipa": { "us": "/ˈpɜːrsn/", "uk": "/ˈpɜːsn/" },
     "th": "คน (หนึ่งคน), บุคคล",
     "topics": ["people_family"],
-    "examples": [{ "en": "Ann is a person who works hard.", "th": "แอนเป็นคนที่ขยัน" }, { "en": "Only one person can sit here.", "th": "นั่งตรงนี้ได้แค่คนเดียว" }],
+    "examples": [{ "en": "Ann is a person who works hard.", "th": "แอนเป็นคนที่ขยัน" }, { "en": "Only one person can sit on this chair.", "th": "เก้าอี้ตัวนี้นั่งได้แค่คนเดียว" }],
     "collocations": ["a kind person"],
     "forms": { "plural": "people" }
   },

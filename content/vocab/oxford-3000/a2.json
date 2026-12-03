@@ -5498,7 +5498,7 @@
     "ipa": { "us": "/fəˈtɑːɡrəfər/", "uk": "/fəˈtɒɡrəfə/" },
     "th": "ช่างภาพ",
     "topics": ["work_study"],
-    "examples": [{ "en": "Nan wants to be a photographer.", "th": "แนนอยากเป็นช่างภาพ" }, { "en": "The photographer who took this photo is from Chiang Mai.", "th": "ช่างภาพที่ถ่ายรูปนี้มาจากเชียงใหม่" }],
+    "examples": [{ "en": "Nan likes taking photos, but she is not a photographer.", "th": "แนนชอบถ่ายรูป แต่เธอไม่ใช่ช่างภาพ" }, { "en": "The photographer who took this photo is from Chiang Mai.", "th": "ช่างภาพที่ถ่ายรูปนี้มาจากเชียงใหม่" }],
     "collocations": ["a good photographer"],
     "forms": { "plural": "photographers" }
   },
