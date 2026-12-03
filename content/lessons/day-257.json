@@ -1,0 +1,440 @@
+{
+  "day": 257,
+  "phase": 3,
+  "week": 37,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "When things go wrong",
+    "th": "เมื่อมีเรื่องไม่คาดคิด"
+  },
+  "objectives": [
+    {
+      "en": "Talk about problems: a car that breaks down, a bag that is missing",
+      "th": "พูดถึงปัญหา: รถเสีย กระเป๋าหาย"
+    },
+    {
+      "en": "Use break down, look up and fill in (fill in the form / fill the form in / fill it in)",
+      "th": "ใช้ break down, look up และ fill in (fill in the form / fill the form in / fill it in)"
+    },
+    {
+      "en": "Report a missing bag at a station",
+      "th": "แจ้งกระเป๋าหายที่สถานี"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-break-down",
+    "v-look-up",
+    "v-fill-in",
+    "v-form",
+    "v-dictionary",
+    "v-engine",
+    "v-petrol",
+    "v-steal",
+    "v-missing"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress: break down, fill it in",
+        "th": "การเน้นเสียง: break down, fill it in"
+      },
+      "exercises": [
+        {
+          "id": "d257-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "เน้นที่คำเล็กเหมือนเดิม: break ˈdown, look it ˈup, fill it ˈin ระวัง: The car broke down (รถเสีย) เน้น down ถ้าเน้น broke อย่างเดียวจะฟังเหมือนพูดว่าทำแตก",
+          "examples": [
+            "The car broke down.",
+            "Look it up.",
+            "Please fill in this form."
+          ]
+        },
+        {
+          "id": "d257-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นที่ in และ form"
+          },
+          "text": "Please fill in this form.",
+          "ipa": "/pliːz fɪl ˈɪn ðɪs fɔːrm/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a bad week",
+        "th": "ฟัง: สัปดาห์ที่แย่"
+      },
+      "exercises": [
+        {
+          "id": "d257-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแดนแล้วตอบว่ารถของเขาเป็นอะไร"
+          },
+          "audioText": "Dan: Last Tuesday my car broke down on the way to the hospital. The car had petrol, but the engine was too hot. A mechanic came and fixed it, but I was late for work.",
+          "question": {
+            "en": "What was wrong with Dan's car?",
+            "th": "รถของแดนเป็นอะไร"
+          },
+          "choices": [
+            "The engine was too hot.",
+            "It had no petrol.",
+            "Someone stole it."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d257-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-break-down"
+            },
+            {
+              "vocabId": "v-look-up"
+            },
+            {
+              "vocabId": "v-fill-in"
+            },
+            {
+              "vocabId": "v-form"
+            },
+            {
+              "vocabId": "v-dictionary"
+            }
+          ]
+        },
+        {
+          "id": "d257-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-engine"
+            },
+            {
+              "vocabId": "v-petrol"
+            },
+            {
+              "vocabId": "v-steal"
+            },
+            {
+              "vocabId": "v-missing"
+            }
+          ]
+        },
+        {
+          "id": "d257-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแนนแล้วตอบว่าใครพบกระเป๋าของเธอ"
+          },
+          "audioText": "Nan: On Thursday my bag was missing after I got off the train. I thought someone stole it! I went to the station office and filled in a form. On Friday they called me. A passenger found the bag on the train, and nothing was missing.",
+          "question": {
+            "en": "Who found Nan's bag?",
+            "th": "ใครพบกระเป๋าของแนน"
+          },
+          "choices": [
+            "A passenger",
+            "The mechanic",
+            "Dan"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d257-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Leo looked up the word in his dictionary.",
+          "accept": [
+            "Leo looked the word up in his dictionary"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at the station office",
+        "th": "พูด: ที่ห้องทำงานของสถานี"
+      },
+      "exercises": [
+        {
+          "id": "d257-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "My car broke down.",
+            "The engine was too hot.",
+            "The car needs petrol.",
+            "My bag is missing.",
+            "Someone stole my bike.",
+            "Please fill in this form.",
+            "Fill it in, please.",
+            "Look up the word in your dictionary.",
+            "Look it up."
+          ]
+        },
+        {
+          "id": "d257-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: แจ้งกระเป๋าหายที่สถานี"
+          },
+          "scenario": {
+            "en": "Your bag is missing after a train journey. Go to the station office, describe your bag and fill in a form.",
+            "th": "กระเป๋าของคุณหายหลังจากนั่งรถไฟ ไปที่ห้องทำงานของสถานี บรรยายกระเป๋า และกรอกแบบฟอร์ม"
+          },
+          "aiRole": "a helpful worker in a station office",
+          "goals": [
+            {
+              "en": "Say that your bag is missing",
+              "th": "บอกว่ากระเป๋าหาย"
+            },
+            {
+              "en": "Describe the bag",
+              "th": "บรรยายกระเป๋า"
+            },
+            {
+              "en": "Fill in the form and give your details",
+              "th": "กรอกแบบฟอร์มและให้ข้อมูลของคุณ"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Good afternoon. Can I help you?",
+                "th": "สวัสดีครับ มีอะไรให้ช่วยไหมครับ"
+              },
+              "sample": {
+                "en": "Yes, please. My bag is missing. I think I left it on the train.",
+                "th": "ค่ะ กระเป๋าของฉันหาย คิดว่าลืมไว้บนรถไฟ"
+              },
+              "hint": {
+                "th": "บอกปัญหา ใช้ missing"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. Can you describe the bag?",
+                "th": "อ๋อ ช่วยบรรยายกระเป๋าหน่อยได้ไหมครับ"
+              },
+              "sample": {
+                "en": "It is a small black bag. It has a red button and two pockets.",
+                "th": "เป็นกระเป๋าใบเล็กสีดำ มีกระดุมสีแดงและมีสองช่อง"
+              },
+              "hint": {
+                "th": "บอกขนาด สี และลักษณะ"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. Please fill in this form with your name and your phone number.",
+                "th": "ขอบคุณครับ กรุณากรอกแบบฟอร์มนี้ ใส่ชื่อและเบอร์โทรศัพท์ของคุณ"
+              },
+              "sample": {
+                "en": "Yes. I will fill it in now.",
+                "th": "ได้ค่ะ จะกรอกเดี๋ยวนี้เลย"
+              },
+              "hint": {
+                "th": "ตอบรับ ใช้ fill it in"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. We will call you when someone finds it.",
+                "th": "ขอบคุณครับ เราจะโทรหาคุณเมื่อมีคนพบกระเป๋า"
+              },
+              "sample": {
+                "en": "Thank you very much. I hope someone finds it soon.",
+                "th": "ขอบคุณมากค่ะ หวังว่าจะมีคนพบเร็ว ๆ นี้"
+              },
+              "hint": {
+                "th": "ขอบคุณ"
+              }
+            }
+          ]
+        },
+        {
+          "id": "d257-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าเรื่องครั้งหนึ่งที่มีปัญหาระหว่างเดินทาง ใช้กริยาอดีต และกริยาวลีอย่าง broke down, looked for"
+          },
+          "prompt": "Tell me about a time when something went wrong on a journey.",
+          "sampleAnswer": "Last year our car broke down on the way to the beach. We waited two hours for a mechanic.",
+          "keywords": [
+            "broke down"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a week of problems",
+        "th": "อ่าน: สัปดาห์แห่งปัญหา"
+      },
+      "exercises": [
+        {
+          "id": "d257-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "It was a bad week for the family. On Tuesday Dan's car broke down on the way to the hospital. The engine was too hot, so he called a mechanic. On Thursday Nan's bag was missing after she got off the train. She thought someone stole it, so she went to the station office and filled in a form. On Friday a worker called her: a passenger found the bag, and nothing was missing. In the evening Leo looked up some new words in his dictionary: \"engine\", \"petrol\" and \"steal\". \"Now I can tell my class about this week!\" he said.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did Dan call a mechanic?",
+                "th": "ทำไมแดนโทรหาช่างซ่อมรถ"
+              },
+              "choices": [
+                "The engine was too hot.",
+                "His bag was missing.",
+                "The car needed petrol."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Nan do at the station office?",
+                "th": "แนนทำอะไรที่ห้องทำงานของสถานี"
+              },
+              "choices": [
+                "She filled in a form.",
+                "She bought a dictionary.",
+                "She called a mechanic."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo do in the evening?",
+                "th": "ลีโอทำอะไรตอนเย็น"
+              },
+              "choices": [
+                "He looked up new words.",
+                "He fixed the car.",
+                "He found Nan's bag."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: problems",
+        "th": "เขียน: ปัญหา"
+      },
+      "exercises": [
+        {
+          "id": "d257-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Please",
+            "fill",
+            "in",
+            "this",
+            "form"
+          ],
+          "answer": "Please fill in this form",
+          "accept": [
+            "Please fill this form in"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d257-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "วันอังคารที่แล้วรถของแดนพังระหว่างทางไปทำงาน",
+          "accept": [
+            "Last Tuesday, Dan's car broke down on the way to work",
+            "Last Tuesday, Dan's car broke down on his way to work",
+            "Last Tuesday Dan's car broke down on the way to work",
+            "Last Tuesday Dan's car broke down on his way to work",
+            "Dan's car broke down on the way to work last Tuesday",
+            "Dan's car broke down on his way to work last Tuesday"
+          ]
+        },
+        {
+          "id": "d257-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เปิดหาคำนี้ในพจนานุกรมสิ",
+          "accept": [
+            "Look up this word in the dictionary",
+            "Look up this word in a dictionary",
+            "Look up this word in your dictionary",
+            "Please look up this word in the dictionary",
+            "Please look up this word in a dictionary",
+            "Please look up this word in your dictionary",
+            "Look this word up in the dictionary",
+            "Look this word up in a dictionary",
+            "Look this word up in your dictionary",
+            "Please look this word up in the dictionary",
+            "Please look this word up in a dictionary",
+            "Please look this word up in your dictionary"
+          ]
+        },
+        {
+          "id": "d257-write-04",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-missing",
+          "prompt": "เขียนหนึ่งประโยคเกี่ยวกับของที่หายไป ใช้ missing",
+          "samples": [
+            {
+              "en": "My phone was missing, but I found it in my car.",
+              "th": "โทรศัพท์ของฉันหายไป แต่ฉันเจอมันในรถ"
+            },
+            {
+              "en": "One of my socks is missing again.",
+              "th": "ถุงเท้าของฉันหายไปข้างหนึ่งอีกแล้ว"
+            }
+          ]
+        },
+        {
+          "id": "d257-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-dictionary"
+        }
+      ]
+    }
+  ]
+}
