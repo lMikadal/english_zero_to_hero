@@ -12552,5 +12552,100 @@
     "examples": [{ "en": "Nan does not eat beef.", "th": "แนนไม่กินเนื้อวัว" }, { "en": "This soup is made with beef.", "th": "ซุปนี้ทำด้วยเนื้อวัว" }],
     "countability": "uncountable",
     "collocations": ["beef noodles"]
+  },
+  {
+    "id": "v-place",
+    "word": "place",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/pleɪs/", "uk": "/pleɪs/" },
+    "th": "สถานที่, ที่",
+    "topics": ["places_city"],
+    "examples": [{ "en": "This is the place where Ray was born.", "th": "นี่คือสถานที่ที่เรย์เกิด" }, { "en": "Bangkok is a busy place.", "th": "กรุงเทพฯ เป็นที่ที่วุ่นวาย" }],
+    "collocations": ["a quiet place", "the place where"],
+    "forms": { "plural": "places" }
+  },
+  {
+    "id": "v-know",
+    "word": "know",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/noʊ/", "uk": "/nəʊ/" },
+    "th": "รู้, รู้จัก",
+    "topics": ["communication"],
+    "examples": [{ "en": "I know a cafe where the coffee is cheap.", "th": "ฉันรู้จักร้านกาแฟที่กาแฟราคาถูก" }, { "en": "Do you know Leo's cousin?", "th": "คุณรู้จักลูกพี่ลูกน้องของลีโอไหม" }],
+    "collocations": ["know a place", "I don't know"],
+    "forms": { "past": "knew", "pastParticiple": "known" }
+  },
+  {
+    "id": "v-university",
+    "word": "university",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˌjuːnɪˈvɜːrsəti/", "uk": "/ˌjuːnɪˈvɜːsəti/" },
+    "th": "มหาวิทยาลัย",
+    "topics": ["work_study"],
+    "examples": [{ "en": "Dan studied at a university in Bangkok.", "th": "แดนเรียนที่มหาวิทยาลัยแห่งหนึ่งในกรุงเทพฯ" }, { "en": "This is the university where Dan studied.", "th": "นี่คือมหาวิทยาลัยที่แดนเคยเรียน" }],
+    "collocations": ["go to university"],
+    "forms": { "plural": "universities" }
+  },
+  {
+    "id": "v-college",
+    "word": "college",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈkɑːlɪdʒ/", "uk": "/ˈkɒlɪdʒ/" },
+    "th": "วิทยาลัย",
+    "topics": ["work_study"],
+    "examples": [{ "en": "Rose studied English at a college in Bangkok.", "th": "โรสเรียนภาษาอังกฤษที่วิทยาลัยแห่งหนึ่งในกรุงเทพฯ" }, { "en": "The college is near the station.", "th": "วิทยาลัยอยู่ใกล้สถานี" }],
+    "collocations": ["at college"],
+    "forms": { "plural": "colleges" }
+  },
+  {
+    "id": "v-look-for",
+    "word": "look for",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/lʊk fɔːr/", "uk": "/lʊk fɔː/" },
+    "th": "มองหา, ค้นหา",
+    "topics": ["daily_routine"],
+    "examples": [{ "en": "Ray is looking for his glasses.", "th": "เรย์กำลังมองหาแว่นตาของเขา" }, { "en": "I looked for my keys everywhere.", "th": "ฉันหากุญแจทุกที่เลย" }],
+    "collocations": ["look for a job", "look for your keys"]
+  },
+  {
+    "id": "v-boot",
+    "word": "boot",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/buːt/", "uk": "/buːt/" },
+    "th": "รองเท้าบูท, รองเท้าหุ้มข้อ",
+    "topics": ["clothes"],
+    "examples": [{ "en": "Leo's football boots are white.", "th": "รองเท้าฟุตบอลของลีโอเป็นสีขาว" }, { "en": "Take your boots off before you come into the house.", "th": "ถอดรองเท้าบูทก่อนเข้าบ้านนะ" }],
+    "collocations": ["football boots", "a pair of boots"],
+    "forms": { "plural": "boots" }
+  },
+  {
+    "id": "v-glove",
+    "word": "glove",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ɡlʌv/", "uk": "/ɡlʌv/" },
+    "th": "ถุงมือ",
+    "topics": ["clothes"],
+    "examples": [{ "en": "Mali puts on her gloves before she works in the garden.", "th": "มาลีใส่ถุงมือก่อนทำงานในสวน" }, { "en": "I need a new pair of gloves.", "th": "ฉันต้องการถุงมือคู่ใหม่" }],
+    "collocations": ["a pair of gloves"],
+    "forms": { "plural": "gloves" }
+  },
+  {
+    "id": "v-dictionary",
+    "word": "dictionary",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈdɪkʃəneri/", "uk": "/ˈdɪkʃənri/" },
+    "th": "พจนานุกรม",
+    "topics": ["work_study"],
+    "examples": [{ "en": "Leo looks up new words in his dictionary.", "th": "ลีโอเปิดหาคำใหม่ในพจนานุกรมของเขา" }, { "en": "Can I use your dictionary, please?", "th": "ขอใช้พจนานุกรมของคุณหน่อยได้ไหม" }],
+    "collocations": ["look it up in a dictionary"],
+    "forms": { "plural": "dictionaries" }
   }
 ]
