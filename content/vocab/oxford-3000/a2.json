@@ -6786,7 +6786,7 @@
     "ipa": { "us": "/dɪˈtektɪv/", "uk": "/dɪˈtektɪv/" },
     "th": "นักสืบ",
     "topics": ["work_study"],
-    "examples": [{ "en": "Leo wants to be a detective today.", "th": "วันนี้ลีโออยากเป็นนักสืบ" }, { "en": "The detective looks at every detail.", "th": "นักสืบดูทุกรายละเอียด" }],
+    "examples": [{ "en": "Ann reads books about a detective.", "th": "แอนอ่านหนังสือเกี่ยวกับนักสืบคนหนึ่ง" }, { "en": "The detective looks at every detail.", "th": "นักสืบดูทุกรายละเอียด" }],
     "collocations": ["a detective story"],
     "forms": { "plural": "detectives" }
   },
@@ -6850,6 +6850,18 @@
     "forms": { "past": "smelled", "pastParticiple": "smelled" }
   },
   {
+    "id": "v-detail",
+    "word": "detail",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈdiːteɪl/", "uk": "/ˈdiːteɪl/" },
+    "th": "รายละเอียด",
+    "topics": ["communication"],
+    "examples": [{ "en": "Look at every detail.", "th": "ดูทุกรายละเอียด" }, { "en": "Can you tell me the details?", "th": "บอกรายละเอียดให้ฉันหน่อยได้ไหม" }],
+    "collocations": ["a small detail"],
+    "forms": { "plural": "details" }
+  },
+  {
     "id": "v-step",
     "word": "step",
     "pos": "noun",
@@ -6857,7 +6869,7 @@
     "ipa": { "us": "/step/", "uk": "/step/" },
     "th": "ก้าว, ขั้นบันได",
     "topics": ["home"],
-    "examples": [{ "en": "Leo heard steps in the kitchen.", "th": "ลีโอได้ยินเสียงก้าวเดินในห้องครัว" }, { "en": "Sit on the top step.", "th": "นั่งบนขั้นบันไดขั้นบนสุด" }],
+    "examples": [{ "en": "Leo listened to the steps in the kitchen.", "th": "ลีโอฟังเสียงก้าวเดินในห้องครัว" }, { "en": "Be careful on the steps.", "th": "ระวังตอนเดินขึ้นลงบันไดนะ" }],
     "collocations": ["a small step"],
     "forms": { "plural": "steps" }
   },
@@ -6956,18 +6968,6 @@
     "examples": [{ "en": "Read the label on the bottle.", "th": "อ่านฉลากบนขวด" }, { "en": "There is a name on the label.", "th": "มีชื่ออยู่บนป้ายชื่อ" }],
     "collocations": ["read the label"],
     "forms": { "plural": "labels" }
-  },
-  {
-    "id": "v-detail",
-    "word": "detail",
-    "pos": "noun",
-    "oxford": { "list": "3000", "level": "A2" },
-    "ipa": { "us": "/ˈdiːteɪl/", "uk": "/ˈdiːteɪl/" },
-    "th": "รายละเอียด",
-    "topics": ["communication"],
-    "examples": [{ "en": "Look at every detail.", "th": "ดูทุกรายละเอียด" }, { "en": "Can you tell me the details?", "th": "บอกรายละเอียดให้ฉันหน่อยได้ไหม" }],
-    "collocations": ["a small detail"],
-    "forms": { "plural": "details" }
   },
   {
     "id": "v-belong",

@@ -1,0 +1,449 @@
+{
+  "day": 262,
+  "phase": 3,
+  "week": 38,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "The cake mystery: puzzles and clues",
+    "th": "ปริศนาเค้กหาย: ปริศนาและเบาะแส"
+  },
+  "objectives": [
+    {
+      "en": "Solve a small mystery with must, might and can't: It can't be the cat. It must be Dan",
+      "th": "ไขปริศนาเล็ก ๆ ด้วย must, might และ can't: It can't be the cat. It must be Dan"
+    },
+    {
+      "en": "Talk about puzzles, quizzes and clues",
+      "th": "พูดเรื่องปริศนา เกมตอบคำถาม และเบาะแส"
+    },
+    {
+      "en": "Answer a guess with an unsure fall-rise or a sure fall",
+      "th": "ตอบด้วยน้ำเสียงไม่แน่ใจ (ตกแล้วขึ้น) หรือแน่ใจ (ตก)"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-detective",
+    "v-disappear",
+    "v-quiz",
+    "v-brain",
+    "v-mark",
+    "v-smell",
+    "v-pencil",
+    "v-detail",
+    "v-step"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sure or not sure?",
+        "th": "แน่ใจหรือไม่แน่ใจ"
+      },
+      "exercises": [
+        {
+          "id": "d262-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "intonation",
+          "ipa": "intonation",
+          "tipTh": "เสียงบอกว่าเราแน่ใจแค่ไหน ไม่แน่ใจ: เสียงตกแล้วขึ้นตอนจบ (↘↗) It might be the cat ↘↗ แน่ใจ: เสียงตกลงชัด ๆ (↘) It must be Dan ↘ เน้นคำ must และ can't ให้ดังและยาวกว่าคำอื่น",
+          "examples": [
+            "It might be the cat.",
+            "It must be Dan!"
+          ]
+        },
+        {
+          "id": "d262-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ไม่แน่ใจ เสียงตกแล้วขึ้นตอนจบ"
+          },
+          "text": "It might be in your bag.",
+          "ipa": "/ɪt maɪt bi ɪn jər bæɡ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: who ate the cake?",
+        "th": "ฟัง: ใครกินเค้ก"
+      },
+      "exercises": [
+        {
+          "id": "d262-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครกินเค้ก"
+          },
+          "audioText": "Rose: A piece of my chocolate cake disappeared last night! Leo: I am a detective today. It can't be the cat. It was asleep on the sofa all night. Look, there is a chocolate mark on your shirt, Father. It must be you! Dan: Yes, it was me. I came home late, and I was very hungry.",
+          "question": {
+            "en": "Who ate the cake?",
+            "th": "ใครกินเค้ก"
+          },
+          "choices": [
+            "Dan",
+            "The cat",
+            "Leo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d262-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-detective"
+            },
+            {
+              "vocabId": "v-disappear"
+            },
+            {
+              "vocabId": "v-quiz"
+            },
+            {
+              "vocabId": "v-brain"
+            },
+            {
+              "vocabId": "v-mark"
+            }
+          ]
+        },
+        {
+          "id": "d262-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-smell"
+            },
+            {
+              "vocabId": "v-pencil"
+            },
+            {
+              "vocabId": "v-detail"
+            },
+            {
+              "vocabId": "v-step"
+            }
+          ]
+        },
+        {
+          "id": "d262-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเกมตอบคำถามแล้วตอบว่าคำตอบคืออะไร"
+          },
+          "audioText": "Ann: This is a puzzle for our class quiz. It has a face and two hands, but it has no arms or legs. What is it? Leo: It can't be a person. Use your brain... It must be a clock!",
+          "question": {
+            "en": "What is the answer to the puzzle?",
+            "th": "คำตอบของปริศนาคืออะไร"
+          },
+          "choices": [
+            "A clock",
+            "A person",
+            "A pencil"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d262-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The kitchen smells of chocolate.",
+          "accept": [
+            "The kitchen smells like chocolate"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: be a detective",
+        "th": "พูด: เป็นนักสืบ"
+      },
+      "exercises": [
+        {
+          "id": "d262-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Leo is a detective today.",
+            "A piece of cake disappeared.",
+            "The kitchen smells of chocolate.",
+            "There is a mark on the table.",
+            "It can't be the cat.",
+            "It must be Dan!",
+            "Puzzles are good for your brain.",
+            "We have a quiz on Friday.",
+            "My pencil disappeared.",
+            "The steps were slow and heavy."
+          ]
+        },
+        {
+          "id": "d262-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าว่าคุณชอบปริศนาหรือเกมตอบคำถามแบบไหน และทำไม ใช้ puzzle หรือ quiz และ brain"
+          },
+          "prompt": "Do you like puzzles or quizzes? Why?",
+          "sampleAnswer": "Yes, I do. Puzzles are good for my brain, and I do a quiz with my friends every Friday.",
+          "keywords": [
+            "puzzle"
+          ]
+        },
+        {
+          "id": "d262-speak-03",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: เกมทายของกับเพื่อน"
+          },
+          "scenario": {
+            "en": "You and a friend play a guessing game. Guess with must or might, say what it can't be, and then describe a thing.",
+            "th": "คุณกับเพื่อนเล่นเกมทายของ เดาด้วย must หรือ might บอกสิ่งที่ไม่น่าจะใช่ด้วย can't แล้วให้คำใบ้บ้าง"
+          },
+          "aiRole": "a friend playing a guessing game",
+          "goals": [
+            {
+              "en": "Guess with must or might",
+              "th": "เดาด้วย must หรือ might"
+            },
+            {
+              "en": "Say what it can't be",
+              "th": "บอกสิ่งที่ไม่น่าจะใช่ด้วย can't"
+            },
+            {
+              "en": "Describe a thing with two details",
+              "th": "ให้รายละเอียดสองข้อเกี่ยวกับของสิ่งหนึ่ง"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "I am thinking of a thing in the kitchen. It is very cold inside. What is it?",
+                "th": "ฉันนึกถึงของในห้องครัวอย่างหนึ่ง ข้างในเย็นมาก มันคืออะไร"
+              },
+              "sample": {
+                "en": "It must be the fridge.",
+                "th": "มันต้องเป็นตู้เย็นแน่ ๆ"
+              },
+              "hint": {
+                "th": "เดาด้วย must be หรือ might be"
+              }
+            },
+            {
+              "partner": {
+                "en": "Next one. It is an animal, and it eats carrots. What might it be?",
+                "th": "ข้อต่อไป เป็นสัตว์ และมันกินแครอท อาจจะเป็นอะไร"
+              },
+              "sample": {
+                "en": "It might be a rabbit. It can't be a cat.",
+                "th": "อาจจะเป็นกระต่าย ไม่น่าจะใช่แมว"
+              },
+              "hint": {
+                "th": "ใช้ might be เดา แล้วใช้ can't be บอกสิ่งที่ไม่น่าจะใช่"
+              }
+            },
+            {
+              "partner": {
+                "en": "Now you think of a thing. Tell me one detail about it.",
+                "th": "ตาคุณแล้ว นึกถึงของสักอย่างแล้วบอกรายละเอียดหนึ่งข้อ"
+              },
+              "sample": {
+                "en": "It is small and thin, and I write with it.",
+                "th": "มันเล็กและบาง ฉันใช้มันเขียนหนังสือ"
+              },
+              "hint": {
+                "th": "ให้คำใบ้หนึ่งข้อเกี่ยวกับของที่คุณนึกถึง"
+              }
+            },
+            {
+              "partner": {
+                "en": "Can you tell me one more detail?",
+                "th": "บอกรายละเอียดอีกข้อได้ไหม"
+              },
+              "sample": {
+                "en": "You can find it in a school bag.",
+                "th": "คุณหามันเจอได้ในกระเป๋านักเรียน"
+              },
+              "hint": {
+                "th": "ให้คำใบ้อีกหนึ่งข้อ"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo the detective",
+        "th": "อ่าน: ลีโอนักสืบ"
+      },
+      "exercises": [
+        {
+          "id": "d262-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Wednesday Rose made a chocolate cake for Ann's birthday party. In the morning one big piece disappeared! \"I am a detective today,\" said Leo. He looked at every detail and wrote it down with a pencil. First, the kitchen smelled of chocolate, so someone opened the box at night. Then he found small brown marks on the table. \"They might be from the cat,\" said Rose. \"No, the cat can't open the box,\" said Leo. \"And it was asleep on the sofa.\" Last night Leo was awake for a short time, and he listened: someone was walking in the kitchen. The steps were slow and heavy. \"They can't be your steps,\" he said to Rose. \"You walk fast.\" Then Leo saw a chocolate mark on Dan's shirt. \"It must be you!\" Dan laughed. \"Good detective work! I came home late from the hospital, and I was hungry.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Why can't the marks be from the cat?",
+                "th": "ทำไมรอยไม่น่าจะมาจากแมว"
+              },
+              "choices": [
+                "The cat can't open the box.",
+                "The cat was in the garden.",
+                "The cat does not like chocolate."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo hear at night?",
+                "th": "ตอนกลางคืนลีโอได้ยินอะไร"
+              },
+              "choices": [
+                "Slow and heavy steps in the kitchen",
+                "The cat in the garden",
+                "Rose's phone"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why was Dan hungry?",
+                "th": "ทำไมแดนหิว"
+              },
+              "choices": [
+                "He came home late from the hospital.",
+                "He did not like the soup.",
+                "He played football."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: clues and guesses",
+        "th": "เขียน: เบาะแสและการเดา"
+      },
+      "exercises": [
+        {
+          "id": "d262-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "marks",
+            "on",
+            "the",
+            "table",
+            "must",
+            "be",
+            "chocolate"
+          ],
+          "answer": "The marks on the table must be chocolate",
+          "statementOnly": true
+        },
+        {
+          "id": "d262-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ห้องครัวมีกลิ่นช็อกโกแลต",
+          "accept": [
+            "The kitchen smells of chocolate",
+            "The kitchen smells like chocolate"
+          ]
+        },
+        {
+          "id": "d262-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ไม่น่าจะใช่แมว แมวหลับอยู่บนโซฟา",
+          "accept": [
+            "It can't be the cat. The cat is asleep on the sofa",
+            "It can't be the cat. It is asleep on the sofa",
+            "It can't be the cat. It's asleep on the sofa",
+            "It can't be the cat, The cat is asleep on the sofa",
+            "It can't be the cat, It is asleep on the sofa",
+            "It can't be the cat, It's asleep on the sofa",
+            "It probably isn't the cat. The cat is asleep on the sofa",
+            "It probably isn't the cat. It is asleep on the sofa",
+            "It probably isn't the cat. It's asleep on the sofa",
+            "It probably isn't the cat, The cat is asleep on the sofa",
+            "It probably isn't the cat, It is asleep on the sofa",
+            "It probably isn't the cat, It's asleep on the sofa",
+            "It is probably not the cat. The cat is asleep on the sofa",
+            "It is probably not the cat. It is asleep on the sofa",
+            "It is probably not the cat. It's asleep on the sofa",
+            "It is probably not the cat, The cat is asleep on the sofa",
+            "It is probably not the cat, It is asleep on the sofa",
+            "It is probably not the cat, It's asleep on the sofa",
+            "It's probably not the cat. The cat is asleep on the sofa",
+            "It's probably not the cat. It is asleep on the sofa",
+            "It's probably not the cat. It's asleep on the sofa",
+            "It's probably not the cat, The cat is asleep on the sofa",
+            "It's probably not the cat, It is asleep on the sofa",
+            "It's probably not the cat, It's asleep on the sofa",
+            "The cat is asleep on the sofa, so it can't be the cat"
+          ]
+        },
+        {
+          "id": "d262-write-04",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-disappear",
+          "prompt": "เขียนหนึ่งประโยคเล่าว่าของบางอย่างหายวับไปเมื่อไรหรือจากที่ไหน ใช้ disappeared (อดีต) และคำบอกเวลาในอดีต",
+          "samples": [
+            {
+              "en": "My pencil disappeared yesterday.",
+              "th": "ดินสอของฉันหายไปเมื่อวานนี้"
+            },
+            {
+              "en": "Last night a piece of cake disappeared from the kitchen.",
+              "th": "เมื่อคืนเค้กชิ้นหนึ่งหายไปจากห้องครัว"
+            }
+          ]
+        },
+        {
+          "id": "d262-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-detective"
+        }
+      ]
+    }
+  ]
+}
