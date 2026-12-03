@@ -7,6 +7,8 @@
 //  "passive-form"       (ERROR)   be + the past form or the base form of a verb whose participle is different ("are wrote", "is grow"), and "is been".
 //  "passive-missing-be" (WARNING) a participle that only the passive / perfect uses, with no be or have before it ("Rice grown in Thailand."):
 //                                 a full sentence needs is / are. A warning: a headline or a label may drop it on purpose.
+//  "passive-vague-agent" (WARNING) by someone / somebody / people / a man / a woman after be + participle: the passive is used BECAUSE
+//                                 the doer is unknown or unimportant, so leave the by-phrase out ("The dog was found at the market").
 import type { Problem } from "../loader";
 import { PROPER_NAMES } from "./allowlists";
 import type { RuleContext } from "./context";
@@ -18,6 +20,7 @@ export const BOTH_EITHER_FORM_RULE = "both-either-form";
 export const AS_AS_FORM_RULE = "as-as-form";
 export const PASSIVE_FORM_RULE = "passive-form";
 export const PASSIVE_MISSING_BE_RULE = "passive-missing-be";
+export const PASSIVE_VAGUE_AGENT_RULE = "passive-vague-agent";
 
 /** The nouns that go with make and with do (singular; a plural -s / -es is read too). One table for the card, the lessons and the rule. */
 export const MAKE_DO: { readonly make: readonly string[]; readonly do: readonly string[] } = {
@@ -131,3 +134,8 @@ export function checkPassiveForm(ctx: RuleContext): Problem[] {
     return [];
   });
 }
+
+export const checkPassiveVagueAgent = (ctx: RuleContext): Problem[] => run(ctx, (s) =>
+  /\b(?:am|is|are|was|were|be|been|being|isn't|aren't|wasn't|weren't)\s+(?:not\s+)?[a-z]+\s+by\s+(?:someone|somebody|people|a\s+man|a\s+woman)\b/.test(s)
+    ? [{ rule: PASSIVE_VAGUE_AGENT_RULE, severity: "warning", message: `"by someone / by people / by a man" tells the reader nothing: the passive is used because the doer is unknown or unimportant, so leave it out ("The dog was found at the market") or name the doer ("by a ruler", "by Rose").` }]
+    : []);

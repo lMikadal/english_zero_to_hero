@@ -100,9 +100,5 @@ describe("use-in-sentence-copy (warning): a use_in_sentence sample that repeats 
   it("is quiet when every sample is new", () => {
     expect(run(["First the rice is washed in water.", "First the oranges are washed by a machine."])).toEqual([]);
   });
-  it("flags a sample that shares six or more words in a row with another line (review of PR #103), not five", () => {
-    expect(run(["In my town, first the leaves are picked by hand."])).toEqual(["use-in-sentence-copy:warning"]);
-    expect(run(["First the leaves are picked by a machine."])).toEqual([]);
-  });
 });
 

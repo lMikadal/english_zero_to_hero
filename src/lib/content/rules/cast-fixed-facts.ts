@@ -61,6 +61,8 @@ export const FIXED_NEVER: readonly { who: string; what: string; pattern: RegExp 
   { who: "Nan", what: "meat", pattern: new RegExp(String.raw`\bNan\b(?!'s)[^.?!]*\b${EAT}[^.?!]*\b(?:meat|chicken|pork|beef)\b`) },
   // Dan has not been abroad: England is a plan (d102), the visa is a plan (week 19). LIFT this entry (delete it and its test) in the lesson where Dan actually goes.
   { who: "Dan", what: "going abroad", pattern: /\bDan\b(?!'s)\s+has\s+(?:already\s+|just\s+|also\s+|often\s+)?(?:visited|been\s+to|flown\s+to|been|gone)\b[^.?!]*?\b(?:countries|abroad|overseas|foreign|England|Japan)\b/ },
+  // Ray cannot swim (d214 "I can't swim!", week 31); learning to swim is a plan and stays free
+  { who: "Ray", what: "swimming", pattern: /\bRay\b(?!'s)(?![^.?!]*\blearn)[^.?!]*\b(?:swims?|swam|swimming|swum)\b/ },
 ];
 export function wrongNeverClaims(text: string): { who: string; what: string; sentence: string }[] {
   const out: { who: string; what: string; sentence: string }[] = [];
@@ -72,7 +74,7 @@ export function wrongNeverClaims(text: string): { who: string; what: string; sen
     const body = label ? segment.slice(label[0].length) : segment;
     for (const raw of body.split(/(?<=[.!?])\s+/)) {
       let sentence = raw.trim();
-      if (!sentence || /\?\s*$/.test(sentence) || /\bnot\b|n't\b|\bnever\b/i.test(sentence)) continue;
+      if (!sentence || /\?\s*$/.test(sentence) || /\bnot\b|n't\b|\bnever\b|\bcannot\b/i.test(sentence)) continue;
       const hasName = [...sentence.matchAll(NAME_RE)].some((m) => !sentence.startsWith("'s", m.index! + m[0].length));
       if (!hasName && speaker && /\bI\b/.test(sentence)) sentence = sentence.replace(/\bI\b/, speaker);
       const names = new Set([...sentence.matchAll(NAME_RE)].filter((m) => !sentence.startsWith("'s", m.index! + m[0].length)).map((m) => m[1]).filter((n) => !(PLACE_NAMES as readonly string[]).includes(n)));
