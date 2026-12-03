@@ -5074,6 +5074,18 @@
     "collocations": ["a silk scarf"]
   },
   {
+    "id": "v-leather",
+    "word": "leather",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈleðər/", "uk": "/ˈleðə/" },
+    "th": "หนังสัตว์ (วัสดุ)",
+    "topics": ["clothes"],
+    "examples": [{ "en": "The belt is made of leather.", "th": "เข็มขัดทำจากหนัง" }, { "en": "It is a leather bag.", "th": "เป็นกระเป๋าหนัง" }],
+    "countability": "uncountable",
+    "collocations": ["a leather bag"]
+  },
+  {
     "id": "v-jewellery",
     "word": "jewellery",
     "pos": "noun",
@@ -6986,23 +6998,23 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈpætərn/", "uk": "/ˈpætn/" },
-    "th": "ลวดลาย",
+    "th": "ลาย (บนผ้า กระเป๋า)",
     "topics": ["clothes"],
     "examples": [{ "en": "I like the pattern on your shirt.", "th": "ฉันชอบลวดลายบนเสื้อของคุณ" }, { "en": "The bag has a flower pattern.", "th": "กระเป๋ามีลายดอกไม้" }],
     "collocations": ["a flower pattern"],
     "forms": { "plural": "patterns" }
   },
   {
-    "id": "v-leather",
-    "word": "leather",
+    "id": "v-note",
+    "word": "note",
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
-    "ipa": { "us": "/ˈleðər/", "uk": "/ˈleðə/" },
-    "th": "หนังสัตว์ (ที่ใช้ทำกระเป๋า รองเท้า)",
-    "topics": ["clothes"],
-    "examples": [{ "en": "My shoes are made of leather.", "th": "รองเท้าของฉันทำจากหนัง" }, { "en": "Leather is expensive.", "th": "หนังสัตว์ราคาแพง" }],
-    "countability": "uncountable",
-    "collocations": ["made of leather"]
+    "ipa": { "us": "/noʊt/", "uk": "/nəʊt/" },
+    "th": "โน้ต (ข้อความสั้น ๆ ที่เขียนทิ้งไว้)",
+    "topics": ["communication"],
+    "examples": [{ "en": "Rose left a note on the fridge.", "th": "โรสทิ้งโน้ตไว้ที่ตู้เย็น" }, { "en": "Leo wrote a short note to Ann.", "th": "ลีโอเขียนโน้ตสั้น ๆ ถึงแอน" }],
+    "collocations": ["leave a note"],
+    "forms": { "plural": "notes" }
   },
   {
     "id": "v-stamp",
