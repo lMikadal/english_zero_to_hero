@@ -94,8 +94,8 @@
               "th": "สะพานสร้างขึ้นเมื่อไร"
             },
             {
-              "en": "Was this painting painted by the queen?",
-              "th": "ภาพเขียนสีภาพนี้พระราชินีเป็นผู้วาดหรือ"
+              "en": "Was this picture painted by the queen?",
+              "th": "ภาพนี้พระราชินีเป็นผู้วาดหรือ"
             }
           ],
           "structures": [
@@ -173,13 +173,13 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าลีโอดูแผนที่เก่าได้ที่ไหน"
           },
-          "audioText": "Leo: Excuse me, is this map old? Guide: No, it is a copy. The old map is very large, so it is kept in a special room. Leo: When was the old map made? Guide: It was made two centuries ago. You can see it in the main room at the end of the tour.",
+          "audioText": "Leo: Excuse me, is this map old? Guide: No, it is a copy. The old map is very old, so it is kept in a special room. Leo: When was the old map made? Guide: It was made two centuries ago. You can see it in the special room at the end of the tour.",
           "question": {
             "en": "Where can Leo see the old map?",
             "th": "ลีโอดูแผนที่เก่าได้ที่ไหน"
           },
           "choices": [
-            "In the main room at the end of the tour",
+            "In the special room at the end of the tour",
             "At the bridge",
             "In the garden"
           ],
@@ -217,8 +217,10 @@
             "Is this map a copy?",
             "The old map is kept in a special room.",
             "This huge painting is very old.",
-            "The main room is at the end of the tour.",
-            "The palace has a large garden."
+            "The special room is at the end of the tour.",
+            "The palace has a large garden.",
+            "The main gate is near the river.",
+            "This large map is a copy."
           ]
         },
         {

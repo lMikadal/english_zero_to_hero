@@ -150,7 +150,7 @@
           "questions": [
             {
               "question": {
-                "en": "What is the book that Ann liked about?",
+                "en": "What is Ann's favourite book about?",
                 "th": "หนังสือที่แอนชอบเกี่ยวกับอะไร"
               },
               "choices": [

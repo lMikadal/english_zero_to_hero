@@ -3054,7 +3054,7 @@
     "topics": ["shopping", "clothes"],
     "examples": [{ "en": "What colour is your cat?", "th": "แมวของคุณสีอะไร" }, { "en": "Red is a nice colour.", "th": "สีแดงเป็นสีที่สวย" }],
     "collocations": ["what colour"],
-    "forms": { "plural": "colours", "usSpelling": "color" }
+    "forms": { "plural": "colours", "usSpelling": "color", "adjective": "coloured" }
   },
   {
     "id": "v-red",
@@ -12328,7 +12328,7 @@
     "ipa": { "us": "/ˈsʌmwʌn/", "uk": "/ˈsʌmwʌn/" },
     "th": "ใครบางคน",
     "topics": ["function_words"],
-    "examples": [{ "en": "Someone is at the door.", "th": "มีใครบางคนอยู่ที่ประตู" }, { "en": "My bike was found by someone in the park.", "th": "จักรยานของฉันมีคนพบในสวนสาธารณะ" }],
+    "examples": [{ "en": "Someone is at the door.", "th": "มีใครบางคนอยู่ที่ประตู" }, { "en": "Someone found my bike in the park.", "th": "มีคนพบจักรยานของฉันในสวนสาธารณะ" }],
     "collocations": ["someone else"]
   },
   {
@@ -12513,7 +12513,7 @@
     "ipa": { "us": "/ˈproʊɡræm/", "uk": "/ˈprəʊɡræm/" },
     "th": "รายการทีวี, รายการวิทยุ",
     "topics": ["technology"],
-    "examples": [{ "en": "Leo watches a science programme on Sunday.", "th": "ลีโอดูรายการวิทยาศาสตร์วันอาทิตย์" }, { "en": "The programme that I like is about animals.", "th": "รายการที่ฉันชอบเป็นเรื่องเกี่ยวกับสัตว์" }],
+    "examples": [{ "en": "Ann likes science programmes.", "th": "แอนชอบรายการวิทยาศาสตร์" }, { "en": "The programme that I like is about animals.", "th": "รายการที่ฉันชอบเป็นเรื่องเกี่ยวกับสัตว์" }],
     "collocations": ["a TV programme"],
     "forms": { "plural": "programmes", "usSpelling": "program" }
   },

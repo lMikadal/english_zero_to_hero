@@ -14,8 +14,8 @@
       "th": "เล่าเรื่องในอดีตด้วย was / were + กริยาช่อง 3: The bridge was built two centuries ago"
     },
     {
-      "en": "Say who did it with by: The tower was built by a man",
-      "th": "บอกคนทำด้วย by: The tower was built by a man"
+      "en": "Say who did it with by: The bridge was built by a ruler",
+      "th": "บอกคนทำด้วย by: The bridge was built by a ruler"
     },
     {
       "en": "Stress the important words and say was / were weakly",
@@ -79,15 +79,15 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "was / were + กริยาช่อง 3: เล่าอดีตเมื่อสิ่งของสำคัญกว่าคนทำ",
-          "bodyTh": "ทบทวน: is / are + กริยาช่อง 3 (วัน 225) เล่าเรื่องในอดีตให้เปลี่ยนเป็น was / were: The bridge was built two centuries ago. The ships were built here. บอกคนทำด้วย by: The tower was built by a man. was born ที่ใช้มานานก็เป็นรูปนี้\nผิดบ่อย: The bridge built two centuries ago ✗ → The bridge was built two centuries ago ✓ และ The ships were build here ✗ → The ships were built here ✓",
+          "bodyTh": "ทบทวน: is / are + กริยาช่อง 3 (วัน 225) เล่าเรื่องในอดีตให้เปลี่ยนเป็น was / were: The bridge was built two centuries ago. The ships were built here. บอกคนทำด้วย by: The bridge was built by a ruler. was born ที่ใช้มานานก็เป็นรูปนี้\nผิดบ่อย: The bridge built two centuries ago ✗ → The bridge was built two centuries ago ✓ และ The ships were build here ✗ → The ships were built here ✓",
           "examples": [
             {
               "en": "The bridge was built two centuries ago.",
               "th": "สะพานนี้สร้างขึ้นเมื่อสองศตวรรษก่อน"
             },
             {
-              "en": "The tower was built by a man.",
-              "th": "หอคอยสร้างโดยชายคนหนึ่ง"
+              "en": "The bridge was built by a ruler.",
+              "th": "สะพานนี้สร้างโดยผู้ปกครองคนหนึ่ง"
             },
             {
               "en": "The ships were built near the river.",
@@ -120,7 +120,7 @@
             [
               "บอกคนทำ",
               "... by + คนทำ",
-              "The tower was built by a man."
+              "The bridge was built by a ruler."
             ]
           ]
         },
@@ -216,7 +216,7 @@
           "lines": [
             "The bridge was built two centuries ago.",
             "It was built of stone.",
-            "The tower was built by a man.",
+            "The bridge was built by a ruler.",
             "The ships were built near the river.",
             "Rice was sent to other cities by ship.",
             "The gold was hidden under the bridge.",
@@ -383,8 +383,8 @@
           "prompt": "เขียนหนึ่งประโยคบอกว่าอาคารหนึ่งในเมืองของคุณสร้างเมื่อไร ใช้ was built",
           "samples": [
             {
-              "en": "The old market building was built a century ago.",
-              "th": "อาคารตลาดเก่าสร้างเมื่อหนึ่งศตวรรษที่แล้ว"
+              "en": "The library building in my town was built twenty years ago.",
+              "th": "อาคารห้องสมุดในเมืองของฉันสร้างเมื่อยี่สิบปีที่แล้ว"
             },
             {
               "en": "The hospital building in my town was built ten years ago.",

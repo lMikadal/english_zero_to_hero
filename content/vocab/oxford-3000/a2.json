@@ -5323,7 +5323,7 @@
     "ipa": { "us": "/hjuːdʒ/", "uk": "/hjuːdʒ/" },
     "th": "ใหญ่มาก, มหึมา",
     "topics": ["places_city"],
-    "examples": [{ "en": "The palace is huge.", "th": "พระราชวังใหญ่มาก" }, { "en": "There is a huge painting in the main room.", "th": "มีภาพเขียนสีขนาดใหญ่มากในห้องหลัก" }],
+    "examples": [{ "en": "The palace is huge.", "th": "พระราชวังใหญ่มาก" }, { "en": "There is a huge painting in the last room.", "th": "มีภาพเขียนสีขนาดใหญ่มากในห้องสุดท้าย" }],
     "collocations": ["a huge room"],
     "forms": { "gradable": "no" }
   },
@@ -5472,9 +5472,9 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈnɔːrml/", "uk": "/ˈnɔːml/" },
-    "th": "ปกติ, ธรรมดา",
+    "th": "ปกติ (เป็นอย่างที่ควรเป็น ไม่แปลก)",
     "topics": ["communication"],
-    "examples": [{ "en": "Rain is normal in July.", "th": "ฝนตกในเดือนกรกฎาคมเป็นเรื่องปกติ" }, { "en": "Today was a normal day.", "th": "วันนี้เป็นวันธรรมดา" }],
+    "examples": [{ "en": "Rain is normal in July.", "th": "ฝนตกในเดือนกรกฎาคมเป็นเรื่องปกติ" }, { "en": "My temperature is normal now.", "th": "ตอนนี้อุณหภูมิของฉันปกติแล้ว" }],
     "collocations": ["a normal day"],
     "forms": { "comparative": "more normal", "superlative": "most normal" }
   },
@@ -5676,11 +5676,23 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈpɑːkɪt/", "uk": "/ˈpɒkɪt/" },
-    "th": "กระเป๋าเสื้อ, กระเป๋ากางเกง",
+    "th": "กระเป๋าเสื้อ กระเป๋ากางเกง, ช่องใส่ของของกระเป๋า",
     "topics": ["clothes"],
     "examples": [{ "en": "My phone is in my pocket.", "th": "โทรศัพท์ของฉันอยู่ในกระเป๋ากางเกง" }, { "en": "This jacket has a lot of pockets.", "th": "แจ็กเก็ตตัวนี้มีกระเป๋าเยอะ" }],
     "collocations": ["in my pocket"],
     "forms": { "plural": "pockets" }
+  },
+  {
+    "id": "v-recommend",
+    "word": "recommend",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˌrekəˈmend/", "uk": "/ˌrekəˈmend/" },
+    "th": "แนะนำว่าดี, แนะนำให้ลอง",
+    "topics": ["communication"],
+    "examples": [{ "en": "I recommend this cafe.", "th": "ฉันแนะนำร้านกาแฟนี้" }, { "en": "Ann recommended an app that helps you draw.", "th": "แอนแนะนำแอปที่ช่วยให้วาดรูป" }],
+    "collocations": ["recommend a book"],
+    "forms": { "pattern": "ing" }
   },
   {
     "id": "v-ordinary",

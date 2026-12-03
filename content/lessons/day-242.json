@@ -29,7 +29,8 @@
     "v-shape",
     "v-button",
     "v-pocket",
-    "v-ordinary"
+    "v-ordinary",
+    "v-recommend"
   ],
   "sections": [
     {
@@ -113,6 +114,9 @@
             },
             {
               "vocabId": "v-ordinary"
+            },
+            {
+              "vocabId": "v-recommend"
             }
           ]
         },
@@ -183,7 +187,8 @@
             "Choose a shape, and click the button.",
             "My phone is very ordinary.",
             "It is a phone that has big buttons.",
-            "I suggest buying this one because it is cheap."
+            "I suggest buying this one because it is cheap.",
+            "I recommend this app."
           ]
         },
         {
@@ -213,15 +218,15 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Mali is an artist who paints every day. Rose wants to buy her a gift. \"You should buy her a box of colour pencils that are good for drawing,\" Leo says. In the shop they see a box which has pencils of every colour, and a bag that has a lot of pockets. \"The bag is fantastic,\" Rose says. \"It is not an ordinary bag. It has buttons in the shape of flowers.\" They buy the bag and the pencils, and Leo makes a drawing of Mali's garden for her, too.",
+          "text": "Mali is an artist who paints every day. Rose wants to buy her a gift. \"I recommend a box of coloured pencils that are good for drawing,\" Leo says. In the shop they see a box which has pencils of every colour, and a bag that has a lot of pockets. \"The bag is fantastic,\" Rose says. \"It is not an ordinary bag. It has buttons in the shape of flowers.\" They buy the bag and the pencils, and Leo makes a drawing of Mali's garden for her, too.",
           "questions": [
             {
               "question": {
-                "en": "What does Leo suggest?",
+                "en": "What does Leo recommend?",
                 "th": "ลีโอแนะนำอะไร"
               },
               "choices": [
-                "Colour pencils that are good for drawing",
+                "Coloured pencils that are good for drawing",
                 "A new phone",
                 "A painting"
               ],
@@ -307,12 +312,15 @@
             "This is an app that helps you draw",
             "This is an app that helps you make drawings",
             "This is an app that helps you to draw",
+            "This is an app that helps you draw pictures",
             "This is an app which helps you draw",
             "This is an app which helps you make drawings",
             "This is an app which helps you to draw",
+            "This is an app which helps you draw pictures",
             "This app helps you draw",
             "This app helps you make drawings",
-            "This app helps you to draw"
+            "This app helps you to draw",
+            "This app helps you draw pictures"
           ]
         },
         {
@@ -323,10 +331,14 @@
           },
           "th": "ฉันแนะนำให้คุณซื้อกระเป๋าใบนี้",
           "accept": [
+            "I recommend buying this bag",
+            "I recommend this bag",
+            "I recommend that you buy this bag",
             "I suggest buying this bag",
+            "I suggest that you buy this bag",
+            "I suggest you buy this bag",
             "You should buy this bag",
-            "I think you should buy this bag",
-            "I suggest that you buy this bag"
+            "I think you should buy this bag"
           ]
         },
         {

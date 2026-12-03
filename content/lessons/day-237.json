@@ -60,7 +60,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "ทบทวน: was / were + กริยาช่อง 3 และคำถาม",
-          "bodyTh": "เล่าอดีตเมื่อสิ่งของสำคัญกว่าคนทำ: was / were + กริยาช่อง 3: The bridge was built two centuries ago. บอกคนทำด้วย by: The tower was built by a man. คำถาม: ย้าย was / were ไปหน้าประธาน: Was the palace built for a king? When was the bridge built?\nผิดบ่อย: Nobody hurt ✗ → Nobody was hurt ✓ และ When the palace was built? ✗ → When was the palace built? ✓",
+          "bodyTh": "เล่าอดีตเมื่อสิ่งของสำคัญกว่าคนทำ: was / were + กริยาช่อง 3: The bridge was built two centuries ago. บอกคนทำด้วย by: The bridge was built by a ruler. คำถาม: ย้าย was / were ไปหน้าประธาน: Was the palace built for a king? When was the bridge built?\nผิดบ่อย: Nobody hurt ✗ → Nobody was hurt ✓ และ When the palace was built? ✗ → When was the palace built? ✓",
           "examples": [
             {
               "en": "The bridge was built two centuries ago.",
@@ -186,7 +186,7 @@
           "lines": [
             "This huge painting is special.",
             "The large map is a copy.",
-            "The main room is at the end of the tour.",
+            "The special room is at the end of the tour.",
             "The gold was hidden under the bridge.",
             "The old clock still works.",
             "Our class went to the zoo.",
@@ -297,7 +297,7 @@
           "instruction": {
             "th": "เติม was หรือ were"
           },
-          "text": "Nobody ___ hurt. The bags ___ found by someone.",
+          "text": "Nobody ___ hurt. The bags ___ found in the park.",
           "answer": [
             "was",
             "were"
@@ -313,12 +313,20 @@
           "accept": [
             "This painting was painted a century ago",
             "This painting was painted one century ago",
+            "This picture was painted a century ago",
+            "This picture was painted one century ago",
             "The painting was painted a century ago",
             "The painting was painted one century ago",
+            "The picture was painted a century ago",
+            "The picture was painted one century ago",
             "A century ago this painting was painted",
+            "A century ago this picture was painted",
             "A century ago the painting was painted",
+            "A century ago the picture was painted",
             "One century ago this painting was painted",
+            "One century ago this picture was painted",
             "One century ago the painting was painted",
+            "One century ago the picture was painted",
             "Someone painted this painting a century ago",
             "Someone painted this painting one century ago",
             "Someone painted the painting a century ago",
@@ -338,9 +346,13 @@
           "th": "งานเทศกาลจัดขึ้นที่สวนสาธารณะเมื่อปีที่แล้ว",
           "accept": [
             "The festival was held in the park last year",
+            "The festival was held at the park last year",
             "Last year the festival was held in the park",
+            "Last year the festival was held at the park",
             "They held the festival in the park last year",
-            "Last year they held the festival in the park"
+            "They held the festival at the park last year",
+            "Last year they held the festival in the park",
+            "Last year they held the festival at the park"
           ]
         },
         {

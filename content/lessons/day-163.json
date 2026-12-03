@@ -347,10 +347,12 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "ผู้ปกครองสร้างสะพานเมื่อสามศตวรรษที่แล้ว",
+          "th": "ผู้ปกครองสร้างสะพานเมื่อสองศตวรรษที่แล้ว",
           "accept": [
-            "The ruler built a bridge three centuries ago",
-            "A ruler built a bridge three centuries ago"
+            "A ruler built a bridge two centuries ago",
+            "The ruler built a bridge two centuries ago",
+            "Two centuries ago a ruler built a bridge",
+            "Two centuries ago the ruler built a bridge"
           ]
         },
         {

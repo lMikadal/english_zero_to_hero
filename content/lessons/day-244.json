@@ -139,7 +139,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าลีโอชอบอะไร"
           },
-          "audioText": "Rose: The cafe that we visited was lovely. It was bright and colourful, and the staff were friendly. Dan: The seafood was fresh, and the beef noodles were excellent. Leo: I liked the rice with pork!",
+          "audioText": "Rose: The cafe that we visited was lovely. It was bright and colourful, and the staff were friendly. Dan: The juice was fresh, and the beef noodles were excellent. Leo: I liked the rice with pork!",
           "question": {
             "en": "What did Leo like?",
             "th": "ลีโอชอบอะไร"
@@ -215,7 +215,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "This week Leo talked a lot about people and things. On Monday he showed Ann a photo of the school concert. The man who has a beard is the music teacher. On Tuesday Leo wrote about his favourite things: the box of small cars that Ray gave him, and a programme that he watches on Sunday. Ann suggested an app that helps you make drawings, and Leo thinks it is fantastic. On Saturday the family went to a cafe that has a lovely garden. The staff in the cafe were friendly, and the food was excellent.",
+          "text": "This week Leo talked a lot about people and things. On Monday he showed Ray a photo of the school concert. The man who has a beard is the music teacher. On Tuesday Leo wrote about his favourite things: the box of small cars that Ray gave him, and a programme that he watches on Sunday. Ann suggested an app that helps you make drawings, and Leo thinks it is fantastic. On Saturday the family went to a cafe that has a lovely garden. The staff in the cafe were friendly, and the food was excellent.",
           "questions": [
             {
               "question": {
@@ -302,7 +302,9 @@
           "th": "นักแสดงที่เล่นเป็นกษัตริย์หล่อมาก",
           "accept": [
             "The actor who plays the king is very handsome",
-            "The actor that plays the king is very handsome"
+            "The actor who played the king is very handsome",
+            "The actor that plays the king is very handsome",
+            "The actor that played the king is very handsome"
           ]
         },
         {
@@ -336,7 +338,19 @@
             "My mother makes delicious cakes",
             "My mother's cakes are excellent",
             "My mother's cakes are very delicious",
-            "My mother's cakes are delicious"
+            "My mother's cakes are delicious",
+            "The cake that my mother made was excellent",
+            "The cake that my mother made is excellent",
+            "The cake which my mother made was excellent",
+            "The cake which my mother made is excellent",
+            "The cake my mother made was excellent",
+            "The cake my mother made is excellent",
+            "The cake that my mother made was delicious",
+            "The cake that my mother made was very delicious",
+            "The cake which my mother made was delicious",
+            "The cake which my mother made was very delicious",
+            "The cake my mother made was delicious",
+            "The cake my mother made was very delicious"
           ]
         },
         {

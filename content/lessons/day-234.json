@@ -132,7 +132,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าหมาถูกพบที่ไหน"
           },
-          "audioText": "Dan: Leo, look at the newspaper. A small brown dog was lost last week, and it was found by someone at the market. Leo: That is Ann's dog! Dan: A journalist wrote about it. Leo: Is the dog still at the market? Dan: No. It is at home with Ann now.",
+          "audioText": "Dan: Leo, look at the newspaper. A small brown dog was lost last week, and it was found at the market. Leo: That is Ann's dog! Dan: A journalist wrote about it. Leo: Is the dog still at the market? Dan: No. It is at home with Ann now.",
           "question": {
             "en": "Where was the dog found?",
             "th": "หมาถูกพบที่ไหน"
@@ -150,7 +150,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าใครกวาดใบไม้ในสวนสาธารณะ"
           },
-          "audioText": "Rose: The park near your school was covered with leaves after the windy night. Leo: Yes. A group of students from my class swept the leaves on Saturday. Rose: Were you in the group? Leo: Yes, I was. It was hard work, but it was fun.",
+          "audioText": "Rose: The park near your school was covered with leaves after the windy night. Leo: Yes. A group of students from my class swept the leaves on Saturday. Rose: Were you in the group? Leo: Yes, I was. Someone took a photo of us. It was hard work, but it was fun.",
           "question": {
             "en": "Who swept the leaves in the park?",
             "th": "ใครกวาดใบไม้ในสวนสาธารณะ"
@@ -190,7 +190,7 @@
             "Nobody was hurt.",
             "The road was closed for a day.",
             "It was fixed on Tuesday.",
-            "The dog was found by someone at the market.",
+            "Someone found the dog at the market.",
             "A journalist wrote about it.",
             "The park was covered with leaves.",
             "A group of students swept the leaves.",
@@ -204,7 +204,7 @@
             "th": "เล่าข่าวในเมืองของคุณหนึ่งเรื่อง ใช้ was / were + กริยาช่อง 3"
           },
           "prompt": "Tell me some news from your town.",
-          "sampleAnswer": "The old market in my town was fixed last month. Nobody was hurt in the work, and it is open again.",
+          "sampleAnswer": "The road near my school was fixed last week, and it is open again.",
           "keywords": [
             "was"
           ]
@@ -224,7 +224,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "On Sunday morning Leo reads the local newspaper with Dan. The news is written by journalists, and today there is a story about the old town. A big rock fell on the road near the hill on Monday. Nobody was hurt, and the road was fixed on Tuesday. A small brown dog was lost at the market last week. It was found by someone, and now it is at home with its owner. The owner is Ann, Leo's friend! After a windy night, the park near Leo's school was covered with leaves. A group of students swept the leaves on Saturday, and Leo is in the photo. The old clock in the tower still works, and it was fixed last month.",
+          "text": "On Sunday morning Leo reads the local newspaper with Dan. The news is written by journalists, and today there is a story about the old town. A big rock fell on the road near the hill on Monday. Nobody was hurt, and the road was fixed on Tuesday. A small brown dog was lost at the market last week. Someone at the market found it, and now it is at home with its owner. The owner is Ann, Leo's friend! After a windy night, the park near Leo's school was covered with leaves. A group of students swept the leaves on Saturday, and Leo is in the photo. The old clock in the tower still works, and it was fixed last month.",
           "questions": [
             {
               "question": {

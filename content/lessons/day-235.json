@@ -79,7 +79,7 @@
           "instruction": {
             "th": "ฟังครูแล้วตอบว่าทีมยิงได้กี่ประตู"
           },
-          "audioText": "Teacher: Good morning, class. I have some news. Our sports day was held on Friday, and everything was ready early. The football match was great. Our team scored three goals, and the captain was given a prize. Nothing was lost, so thank you, everyone!",
+          "audioText": "Teacher: Good morning, class. I have some news. Our sports day was held on Friday, and everything was ready early. The football match was great. Our team scored three goals, and the captain was given a prize. Nothing was broken, so thank you, everyone!",
           "question": {
             "en": "How many goals did the team score?",
             "th": "ทีมยิงได้กี่ประตู"
@@ -188,7 +188,7 @@
             "Everything was ready early.",
             "Our team scored three goals.",
             "The captain was given a prize.",
-            "Nothing was lost.",
+            "Nothing was broken.",
             "Ann is a member of the chess club.",
             "The competition was held in the library.",
             "Our class went to the zoo.",
@@ -236,8 +236,8 @@
             },
             {
               "partner": {
-                "en": "That is fun. What happened there?",
-                "th": "สนุกจัง เกิดอะไรขึ้นบ้าง"
+                "en": "Nice! What happened there?",
+                "th": "ดีจัง เกิดอะไรขึ้นบ้าง"
               },
               "sample": {
                 "en": "Our team won the football match. We scored three goals.",
@@ -249,12 +249,12 @@
             },
             {
               "partner": {
-                "en": "Great! Tell me more about the day.",
-                "th": "เยี่ยมเลย เล่าเรื่องวันนั้นเพิ่มอีกหน่อย"
+                "en": "I see. Tell me more about the day.",
+                "th": "อ๋อ เล่าเรื่องวันนั้นเพิ่มอีกหน่อย"
               },
               "sample": {
-                "en": "The winners were given medals, and a lot of photos were taken.",
-                "th": "ผู้ชนะได้รับเหรียญ และมีการถ่ายรูปเยอะมาก"
+                "en": "The winners were given medals by our teacher.",
+                "th": "ผู้ชนะได้รับเหรียญจากครูของเรา"
               },
               "hint": {
                 "th": "ใช้ were given หรือ were taken"
@@ -262,15 +262,15 @@
             },
             {
               "partner": {
-                "en": "I love it! Can I see the photos?",
-                "th": "ชอบจัง ขอดูรูปได้ไหม"
+                "en": "Nice! Were any photos taken?",
+                "th": "ดีจัง มีใครถ่ายรูปไว้ไหม"
               },
               "sample": {
-                "en": "Yes. They are on the school website.",
-                "th": "ได้ รูปอยู่บนเว็บไซต์ของโรงเรียน"
+                "en": "Yes, a lot of photos were taken. They are on the school website.",
+                "th": "มี ถ่ายรูปไว้เยอะมาก รูปอยู่บนเว็บไซต์ของโรงเรียน"
               },
               "hint": {
-                "th": "บอกว่าดูรูปได้ที่ไหน"
+                "th": "ตอบด้วย Yes / No และบอกว่าดูรูปได้ที่ไหน"
               }
             }
           ]
@@ -290,7 +290,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "This week was busy at Leo's school. On Thursday, Leo's class went to the zoo. The animals were given food by the workers, and the children took a lot of photos. On Friday, the sports day was held in the school field. Everything was ready early. Leo's team played football with another class, and Leo's team scored three goals. The captain of Leo's team was given a prize. In the evening, a chess competition was held in the library. Ann is a member of the chess club, and she won two games. Nothing was lost during the day, but someone's hat was found in the field.",
+          "text": "This week was busy at Leo's school. On Thursday, Leo's class went to the zoo. The animals were given food by the workers, and the children took a lot of photos. On Friday, the sports day was held in the school field. Everything was ready early. Leo's team played football with another class, and Leo's team scored three goals. The captain of Leo's team was given a prize. In the evening, a chess competition was held in the library. Ann is a member of the chess club, and she won two games. Nothing was broken during the day, but someone's hat was found in the field.",
           "questions": [
             {
               "question": {
@@ -381,13 +381,21 @@
           "th": "การแข่งขันจัดขึ้นที่ห้องสมุดเมื่อวาน",
           "accept": [
             "The competition was held in the library yesterday",
+            "The competition was held at the library yesterday",
             "A competition was held in the library yesterday",
+            "A competition was held at the library yesterday",
             "Yesterday the competition was held in the library",
+            "Yesterday the competition was held at the library",
             "Yesterday a competition was held in the library",
+            "Yesterday a competition was held at the library",
             "They held the competition in the library yesterday",
+            "They held the competition at the library yesterday",
             "They held a competition in the library yesterday",
+            "They held a competition at the library yesterday",
             "Yesterday they held the competition in the library",
-            "Yesterday they held a competition in the library"
+            "Yesterday they held the competition at the library",
+            "Yesterday they held a competition in the library",
+            "Yesterday they held a competition at the library"
           ]
         },
         {

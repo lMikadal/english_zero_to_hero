@@ -122,7 +122,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าทำไมแนนไม่ซื้อชุด"
           },
-          "audioText": "Nan: The shop assistant who helped me today was very kind. She showed me a dress that was in the new fashion. Rose: Did you buy it? Nan: No. It was pretty, but it was not my style.",
+          "audioText": "Nan: The shop assistant who helped us today was very kind. She showed me a dress that is in fashion this year. Dan: Did you buy it? Nan: No. It was pretty, but it was not my style.",
           "question": {
             "en": "Why did Nan not buy the dress?",
             "th": "ทำไมแนนไม่ซื้อชุด"
@@ -234,7 +234,7 @@
             },
             {
               "partner": {
-                "en": "Great! Can you introduce me to him?",
+                "en": "Nice! Can you introduce me to him?",
                 "th": "เยี่ยมเลย แนะนำให้ฉันรู้จักเขาหน่อยได้ไหม"
               },
               "sample": {
@@ -394,9 +394,13 @@
           "th": "พนักงานขายที่ทำงานในร้านนี้ใจดีมาก",
           "accept": [
             "The shop assistant who works in this shop is very kind",
+            "The shop assistant who works at this shop is very kind",
             "The shop assistant that works in this shop is very kind",
+            "The shop assistant that works at this shop is very kind",
             "The assistant who works in this shop is very kind",
+            "The assistant who works at this shop is very kind",
             "The assistant that works in this shop is very kind",
+            "The assistant that works at this shop is very kind",
             "The shop assistants who work in this shop are very kind",
             "The shop assistants that work in this shop are very kind",
             "The assistants who work in this shop are very kind",

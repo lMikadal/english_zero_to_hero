@@ -242,8 +242,8 @@
             },
             {
               "partner": {
-                "en": "Great. How can I go there?",
-                "th": "เยี่ยม ไปอย่างไร"
+                "en": "I see. How can I get there?",
+                "th": "อ๋อ แล้วไปอย่างไร"
               },
               "sample": {
                 "en": "Take the bus that goes to the station. The shop is next to the bank.",
@@ -270,7 +270,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "The cafe that I like most is near my school. It is a bright and colourful cafe with a lovely garden. The staff who work there are always friendly. They sell cakes, juice and rice dishes. My favourite dish is rice with pork, but Dan always has the beef noodles. Nan does not eat meat, so she has the vegetable soup that they make every morning. On Fridays they have fresh seafood. I think everyone should try it!",
+          "text": "The cafe that I like most is near my school. It is a bright and colourful cafe with a lovely garden. The staff who work there are always friendly. They sell cakes, juice and rice dishes. My favourite dish is rice with pork, but my father always has the beef noodles. Nan does not eat meat, so she has the vegetable soup that they make every morning. On Fridays they have fresh seafood. I think everyone should try it!",
           "questions": [
             {
               "question": {
@@ -371,8 +371,17 @@
           "th": "อาหารที่โรสทำอร่อยมาก",
           "accept": [
             "The food that Rose makes is very delicious",
+            "The food that Rose makes is delicious",
+            "The food that Rose cooks is very delicious",
+            "The food that Rose cooks is delicious",
             "The food which Rose makes is very delicious",
+            "The food which Rose makes is delicious",
+            "The food which Rose cooks is very delicious",
+            "The food which Rose cooks is delicious",
             "The food Rose makes is very delicious",
+            "The food Rose makes is delicious",
+            "The food Rose cooks is very delicious",
+            "The food Rose cooks is delicious",
             "Rose's food is very delicious",
             "Rose makes very delicious food"
           ]
