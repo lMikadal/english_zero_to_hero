@@ -6738,7 +6738,7 @@
     "ipa": { "us": "/ˈspaɪdər/", "uk": "/ˈspaɪdə/" },
     "th": "แมงมุม",
     "topics": ["weather_nature"],
-    "examples": [{ "en": "There is a spider in the bathroom.", "th": "มีแมงมุมอยู่ในห้องน้ำ" }, { "en": "Ann is not afraid of spiders.", "th": "แอนไม่กลัวแมงมุม" }],
+    "examples": [{ "en": "There is a spider in the bathroom.", "th": "มีแมงมุมอยู่ในห้องน้ำ" }, { "en": "Ann likes spiders, but Leo does not.", "th": "แอนชอบแมงมุม แต่ลีโอไม่ชอบ" }],
     "collocations": ["a big spider"],
     "forms": { "plural": "spiders" }
   },
@@ -6774,8 +6774,8 @@
     "ipa": { "us": "/hoʊl/", "uk": "/həʊl/" },
     "th": "รู, หลุม",
     "topics": ["home"],
-    "examples": [{ "en": "There is a hole in my sock.", "th": "ถุงเท้าของฉันมีรู" }, { "en": "The dog made a hole in the garden.", "th": "หมาขุดหลุมในสวน" }],
-    "collocations": ["a hole in the fence"],
+    "examples": [{ "en": "There is a hole in the fence.", "th": "รั้วมีรูอยู่รูหนึ่ง" }, { "en": "The dog made a hole in the garden.", "th": "หมาขุดหลุมในสวน" }],
+    "collocations": ["make a hole"],
     "forms": { "plural": "holes" }
   },
   {
