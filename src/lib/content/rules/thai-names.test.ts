@@ -18,6 +18,12 @@ describe("thaiNameMismatches: a near-miss of a listed Thai spelling, found betwe
     expect(names("ตอบว่าเคธอยู่ที่ไหน", ["Leo", "Nan", "Ann", "Dan", "Pim", "Rose"], { ...forms, Kate: "เคท" })).toEqual([]);
     expect(thaiNameMismatches("ตอบว่าเคธอยู่ที่ไหน", { Kate: "เคท" })).toEqual([{ found: "เคธ", name: "Kate" }]);
   });
+  it("never reads a leading vowel (เ แ โ ใ ไ) of the next word as the end of a name (weeks 36-37: ลีโอเก็บ, แดนเสีย)", () => {
+    expect(names("เมื่อวานลีโอเก็บห้องของเขา")).toEqual([]);
+    expect(names("วันอังคารรถของแดนเสีย")).toEqual([]);
+    expect(names("ลีโอเปิดหาคำอะไร")).toEqual([]);
+    expect(names("ลูกบอลของลีโอวอยู่ที่ไหน")).toEqual([["ลีโอว", "Leo"]]);
+  });
   it("finds a spoiled name before the advice and rule words ควร and ห้าม (week 17)", () => {
     expect(names("แนนควรพักผ่อน")).toEqual([]);
     expect(names("ลีโอห้ามวิ่ง")).toEqual([]);
