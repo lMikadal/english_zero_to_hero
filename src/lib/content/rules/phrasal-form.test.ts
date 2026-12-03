@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkPhrasalAccept, checkPhrasalOrder } from "./phrasal-form";
+import { checkPhrasalAccept, checkPhrasalBlank, checkPhrasalOrder } from "./phrasal-form";
 import { phrasalEntries } from "./phrasal";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -65,3 +65,27 @@ describe("phrasal-object-accept (error): a typed answer with a separable phrasal
     expect(run(translate(["Put the cup on the table"]))).toEqual([]);
   });
 });
+
+describe("phrasal-blank (warning): a typed blank right before a particle with no object after it, where two taught phrasal verbs fit", () => {
+  const bank = [...BANK, vb("get up", { past: "got up", pastParticiple: "got up" }), vb("take off", { past: "took off", pastParticiple: "taken off" })];
+  const blank = (day: number, text: string, answer: string[]): Exercise => ({ id: exId(day, "write", 3), type: "fill_blank", instruction, text, answer } as Exercise);
+  const go = (ex: Exercise, day: number) => checkPhrasalBlank(buildContext(data([lessonFile(day, ["v-wake-up", "v-get-up", "v-take-off", "v-get-off", "v-turn-off", "v-pick-up", "v-give-up"], [ex])], [vocabFile(bank)])));
+  it("warns for \"Yesterday I ___ up late\" (woke and got are both right)", () => {
+    const out = go(blank(259, "Yesterday I ___ up late. Then my bike broke down.", ["woke"]), 259);
+    expect(out.map((p) => `${p.rule}:${p.severity}`)).toEqual(["phrasal-blank:warning"]);
+    expect(out[0].message).toContain("got");
+  });
+  it("is quiet when the Thai instruction names the meaning (d048: ลุกจากเตียง) and for a verb whose examples always have an object (write down)", () => {
+    const hinted = { ...blank(48, "She ___ up early every day.", ["gets"]), instruction: { th: "เติมกริยา 'ลุกจากเตียง' ให้ถูกรูป" } } as Exercise;
+    const withGloss = [...bank.filter((i) => i.id !== "v-get-up"), { ...vb("get up", { past: "got up", pastParticiple: "got up" }), th: "ลุกจากเตียง", examples: [{ en: "I get up early.", th: "ฉันตื่นเช้า" }] }];
+    expect(checkPhrasalBlank(buildContext(data([lessonFile(48, ["v-wake-up", "v-get-up"], [hinted])], [vocabFile(withGloss)])))).toEqual([]);
+    const wd = [...bank, { ...vb("write down", { past: "wrote down" }), examples: [{ en: "Write the date down.", th: "จด" }, { en: "Nan writes down every date.", th: "จด" }] }, { ...vb("break down", { past: "broke down" }), examples: [{ en: "The car broke down.", th: "เสีย" }] }];
+    expect(checkPhrasalBlank(buildContext(data([lessonFile(259, ["v-write-down", "v-break-down"], [blank(259, "My bike ___ down in the rain.", ["broke"])])], [vocabFile(wd)])))).toEqual([]);
+  });
+  it("is quiet when an object follows the particle, when only one taught verb fits, and for a blank that is the particle itself", () => {
+    expect(go(blank(259, "Yesterday I ___ off the bus far from school.", ["got"]), 259)).toEqual([]);
+    expect(go(blank(259, "Can you turn ___ the light?", ["on"]), 259)).toEqual([]);
+    expect(go(blank(259, "Leo ___ up the phone.", ["picked"]), 259)).toEqual([]);
+  });
+});
+

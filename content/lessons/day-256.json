@@ -248,8 +248,8 @@
             },
             {
               "partner": {
-                "en": "The train to Chiang Mai leaves at eight in the morning and at six in the evening, from platform three.",
-                "th": "รถไฟไปเชียงใหม่ออกแปดโมงเช้าและหกโมงเย็น จากชานชาลาที่สาม"
+                "en": "There is a train at eight in the morning and one at six in the evening. They leave from platform three.",
+                "th": "มีรถไฟแปดโมงเช้าและหกโมงเย็นค่ะ ออกจากชานชาลาที่สามค่ะ"
               },
               "sample": {
                 "en": "Thank you. How much is the fare?",
@@ -261,15 +261,15 @@
             },
             {
               "partner": {
-                "en": "The fare is nine hundred baht. You can wait in the waiting room.",
-                "th": "ค่าโดยสารเก้าร้อยบาทค่ะ รอได้ที่ห้องพักผู้โดยสารนะคะ"
+                "en": "You can see the fare on that sign. On the day of your trip, you can wait in the waiting room.",
+                "th": "ดูค่าโดยสารได้ที่ป้ายนั้นค่ะ วันเดินทางรอได้ที่ห้องพักผู้โดยสารนะคะ"
               },
               "sample": {
-                "en": "Thank you. Can I see the timetable, too?",
-                "th": "ขอบคุณครับ ขอดูตารางเวลารถด้วยได้ไหมครับ"
+                "en": "Thank you. One ticket for the morning train, please. I will pay now.",
+                "th": "ขอบคุณครับ ขอตั๋วรถไฟรอบเช้าหนึ่งใบ จ่ายเงินตอนนี้เลยครับ"
               },
               "hint": {
-                "th": "ขอบคุณและถามเพิ่ม"
+                "th": "เลือกรอบรถไฟและจ่ายเงิน"
               }
             }
           ]
@@ -281,7 +281,7 @@
             "th": "เล่าว่าคุณเดินทางไปทำงานหรือเรียนอย่างไร ขึ้นและลงที่ไหน ใช้ get on, get off"
           },
           "prompt": "How do you go to work or school? Where do you get on and get off?",
-          "sampleAnswer": "I take the bus. I get on near my house, and I get off at the market. Sometimes there is a traffic jam.",
+          "sampleAnswer": "I take the bus. I check the timetable. Then I get on near my house, and I get off at the market. Sometimes there is a traffic jam.",
           "keywords": [
             "get on",
             "get off"

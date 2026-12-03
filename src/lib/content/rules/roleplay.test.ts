@@ -97,3 +97,21 @@ describe("roleplay-presumes (warning): a partner line from turn 2 on that opens 
     expect(run(173, [item(173, withTurn(0, p("Great! We visit my friend.")))])).toEqual([]);
   });
 });
+
+describe("roleplay-presumes (warning): a partner line from turn 2 on that repeats a name or place only the learner's sample brought in", () => {
+  const t = (partner: string, sample: string): Turn => ({ partner: { en: partner }, sample: { en: sample, th: "ตัวอย่าง" } });
+  const tags = (ps: { rule?: string; severity?: string; message: string }[]) => ps.map((x) => `${x.rule}:${x.severity ?? "error"}`);
+  it("warns when the partner names a place that first came from an earlier sample (d256: Chiang Mai)", () => {
+    const turns = [t("Where would you like to go?", "I would like a ticket to Chiang Mai, please."), t("When do you want to travel?", "Tomorrow morning, please."), t("The train to Chiang Mai leaves at eight.", "Thank you.")];
+    const out = run(256, [item(256, turns)]);
+    expect(tags(out)).toEqual(["roleplay-presumes:warning"]);
+    expect(out[0].message).toContain("Chiang Mai");
+  });
+  it("is quiet when the name is in the scenario or an earlier partner line, for I and sentence-initial words, and in the first turn", () => {
+    expect(run(256, [item(256, [t("Do you know Ann?", "Yes, Ann is my friend."), t("Ann is nice. Is she old?", "No, she is young."), t("Thank you.", "You are welcome.")])])).toEqual([]);
+    expect(run(256, [item(256, [t("Where do you live?", "I live in Bangkok."), t("I see. Do you like it?", "Yes. I love it."), t("Thank you.", "You are welcome.")])])).toEqual([]);
+    const scen = { ...item(256, [t("Hello.", "Hello, I want to go to Chiang Mai."), t("The train to Chiang Mai is full.", "Oh."), t("Sorry.", "Thank you.")]), scenario: { en: "Buy a ticket to Chiang Mai.", th: "ซื้อตั๋วไปเชียงใหม่" } } as Exercise;
+    expect(run(256, [scen])).toEqual([]);
+  });
+});
+

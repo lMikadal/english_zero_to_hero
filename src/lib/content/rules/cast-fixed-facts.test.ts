@@ -168,3 +168,20 @@ describe("cast-fixed-facts: Ray cannot swim (d214, week 31; review of PR 103)", 
     for (const t of ["Ray can't swim.", "Ray cannot swim.", "Can Ray swim?", "Ray wants to learn to swim.", "Leo swims with Dan.", "Ray watches Leo swim."].slice(0, 5)) expect(run(t), t).toEqual([]);
   });
 });
+
+describe("cast-fixed-facts: since day 247 Leo's cousin has a girlfriend (a nurse), so he is never single again", () => {
+  const at = (day: number, text: string) => checkCastFixedFacts(buildContext(data([lessonFile(day, [], [{ id: exId(day, "speak"), type: "repeat_after_me", instruction, text } as Exercise])], [vocabFile([vocabItem({ id: "v-cat" })])])));
+  it("warns for a single cousin or a cousin with no girlfriend from day 247", () => {
+    for (const t of ["Leo's cousin is single.", "Leo's cousin is 25 and single.", "Leo's cousin does not have a girlfriend.", "Leo's cousin has no girlfriend."]) {
+      const out = at(247, t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "cast-fixed-facts", severity: "warning" });
+      expect(out[0].message).toContain("247");
+    }
+  });
+  it("is quiet before day 247 (d134: 25 and single), and for the girlfriend or other single people", () => {
+    expect(at(134, "Leo's cousin is 25 and single.")).toEqual([]);
+    for (const t of ["Leo's cousin has a girlfriend who is a nurse.", "Nan's friend is single.", "I want a single room.", "Leo's cousin rents a single room."]) expect(at(250, t), t).toEqual([]);
+  });
+});
+

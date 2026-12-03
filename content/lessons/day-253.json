@@ -188,7 +188,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าโรสขอให้แดนทำอะไร"
           },
-          "audioText": "Rose: There is no electricity, and it is very dark. Dan, can you look for the torch? Dan: I found it in the kitchen. Rose: Good. Turn it on, please. Leo, turn off the TV. We can turn it on again later.",
+          "audioText": "Rose: The light in the kitchen does not work, and it is very dark in there. Dan, can you look for the torch? Dan: I found it on the shelf. Rose: Good. Turn it on, please. Leo, turn off the TV. It is time for bed.",
           "question": {
             "en": "What does Rose ask Dan to do?",
             "th": "โรสขอให้แดนทำอะไร"
@@ -357,6 +357,14 @@
             "Can you turn on the lights, please",
             "Could you turn on the light, please",
             "Could you turn on the lights, please",
+            "Can you please turn on the light",
+            "Can you please turn on the lights",
+            "Could you please turn on the light",
+            "Could you please turn on the lights",
+            "Can you please turn the light on",
+            "Can you please turn the lights on",
+            "Could you please turn the light on",
+            "Could you please turn the lights on",
             "Can you turn the light on, please",
             "Can you turn the lights on, please",
             "Could you turn the light on, please",

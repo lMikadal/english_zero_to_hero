@@ -5857,7 +5857,7 @@
     "ipa": { "us": "/ˈpɑːrtnər/", "uk": "/ˈpɑːtnə/" },
     "th": "คู่หู, คู่ทำงาน (ในงาน เกม หรือชีวิต)",
     "topics": ["people_family"],
-    "examples": [{ "en": "Ann is Leo's partner in the science project.", "th": "แอนเป็นคู่ของลีโอในโครงงานวิทยาศาสตร์" }, { "en": "Choose a partner and talk about your family.", "th": "เลือกคู่หนึ่งคนแล้วคุยกันเรื่องครอบครัวของคุณ" }],
+    "examples": [{ "en": "Ann is Leo's partner in the class project.", "th": "แอนเป็นคู่ของลีโอในโครงงานของชั้นเรียน" }, { "en": "Choose a partner and talk about your family.", "th": "เลือกคู่หนึ่งคนแล้วคุยกันเรื่องครอบครัวของคุณ" }],
     "collocations": ["a dance partner", "work with a partner"],
     "forms": { "plural": "partners" }
   },
@@ -5902,7 +5902,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/səˈpɔːrt/", "uk": "/səˈpɔːt/" },
-    "th": "สนับสนุน, ให้กำลังใจ",
+    "th": "สนับสนุน, ให้กำลังใจ, เชียร์ทีม",
     "topics": ["feelings"],
     "examples": [{ "en": "Ray supports Leo's football team.", "th": "เรย์เชียร์ทีมฟุตบอลของลีโอ" }, { "en": "Rose supports Leo when he has a problem.", "th": "โรสให้กำลังใจลีโอเวลาเขามีปัญหา" }],
     "collocations": ["support a team", "support your family"]
@@ -6274,7 +6274,7 @@
     "word": "cigarette",
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
-    "ipa": { "us": "/ˌsɪɡəˈret/", "uk": "/ˌsɪɡəˈret/" },
+    "ipa": { "us": "/ˈsɪɡəret/", "uk": "/ˌsɪɡəˈret/" },
     "th": "บุหรี่",
     "topics": ["body_health"],
     "examples": [{ "en": "Ray gave up cigarettes.", "th": "เรย์เลิกบุหรี่แล้ว" }, { "en": "Cigarettes are bad for your heart.", "th": "บุหรี่ไม่ดีต่อหัวใจ" }],
@@ -6348,7 +6348,7 @@
     "ipa": { "us": "/ˈhɜːri ˈʌp/", "uk": "/ˈhʌri ˈʌp/" },
     "th": "รีบ ๆ, เร็วเข้า",
     "topics": ["daily_routine"],
-    "examples": [{ "en": "Hurry up, or we will be late.", "th": "รีบหน่อย ไม่อย่างนั้นเราจะสาย" }, { "en": "Leo hurried up, and he was not late.", "th": "ลีโอรีบ เขาจึงไม่สาย" }],
+    "examples": [{ "en": "Hurry up, or we will be late.", "th": "รีบหน่อย ไม่อย่างนั้นเราจะสาย" }, { "en": "Hurry up! The bus is coming.", "th": "เร็วเข้า รถเมล์มาแล้ว" }],
     "collocations": ["hurry up, please"],
     "forms": { "past": "hurried up", "pastParticiple": "hurried up" }
   },
@@ -6527,7 +6527,7 @@
     "ipa": { "us": "/fer/", "uk": "/feə/" },
     "th": "ค่าโดยสาร",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "The bus fare is fifteen baht.", "th": "ค่าโดยสารรถเมล์สิบห้าบาท" }, { "en": "How much is the train fare to Chiang Mai?", "th": "ค่าโดยสารรถไฟไปเชียงใหม่เท่าไร" }],
+    "examples": [{ "en": "Children pay half the fare.", "th": "เด็กจ่ายค่าโดยสารครึ่งราคา" }, { "en": "How much is the train fare to Chiang Mai?", "th": "ค่าโดยสารรถไฟไปเชียงใหม่เท่าไร" }],
     "collocations": ["the bus fare", "pay the fare"],
     "forms": { "plural": "fares" }
   },

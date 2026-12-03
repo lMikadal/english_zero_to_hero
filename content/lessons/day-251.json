@@ -222,7 +222,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "This week Leo finished his project, \"A place that is special to my family.\" He chose the village where Ray was born, and Ann, his partner, helped him. Leo knows a lot about the village now. Ray's parents rented a small house there. Leo took photos of Ray's old pictures for the project. On Saturday the family had a celebration for Dan and Rose's anniversary, and Ray described the village to everyone. \"Does anyone want to visit it with me?\" he asked. \"I want to go somewhere quiet this year.\" Rose cried a little, because she remembered her grandmother's village. Leo thinks a good relationship is about time together.",
+          "text": "This week Leo finished his project, \"A place that is special to my family.\" He chose the village where Ray was born, and Ann, his partner, helped him. Leo knows a lot about the village now. Ray's parents rented a small house there. Leo took photos of Ray's old pictures for the project. On Saturday the family had a celebration for Dan and Rose's anniversary, and Ray described the village to everyone. \"Does anyone want to visit it with me?\" he asked. \"I want to go somewhere quiet this year.\" Rose talked about her grandmother's village on the coast. Leo thinks a good relationship is about time together.",
           "questions": [
             {
               "question": {
@@ -250,13 +250,13 @@
             },
             {
               "question": {
-                "en": "Why did Rose cry a little?",
-                "th": "ทำไมโรสร้องไห้นิดหน่อย"
+                "en": "What did Rose talk about?",
+                "th": "โรสพูดถึงอะไร"
               },
               "choices": [
-                "She remembered her grandmother's village.",
-                "She was angry with Ray.",
-                "She lost her camera."
+                "Her grandmother's village",
+                "Her university",
+                "Her camera"
               ],
               "answer": 0
             }
@@ -325,7 +325,8 @@
           "th": "ลูกพี่ลูกน้องของลีโอมีแฟนที่เป็นพยาบาล",
           "accept": [
             "Leo's cousin has a girlfriend who is a nurse",
-            "Leo's cousin has a girlfriend that is a nurse"
+            "Leo's cousin has a girlfriend that is a nurse",
+            "Leo's cousin's girlfriend is a nurse"
           ]
         },
         {
@@ -339,7 +340,11 @@
             "This is the church that Dan wants to visit",
             "This is the church which Dan wants to visit",
             "This is the church Dan wants to visit",
-            "Dan wants to visit this church"
+            "Dan wants to visit this church",
+            "This is the church that Dan wants to go to",
+            "This is the church which Dan wants to go to",
+            "This is the church Dan wants to go to",
+            "This is the church where Dan wants to go"
           ]
         },
         {

@@ -202,7 +202,7 @@
           },
           "scenario": {
             "en": "Your bag is missing after a train journey. Go to the station office, describe your bag and fill in a form.",
-            "th": "กระเป๋าของคุณหายหลังจากนั่งรถไฟ ไปที่ห้องทำงานของสถานี บรรยายกระเป๋า และกรอกแบบฟอร์ม"
+            "th": "กระเป๋าของคุณหายหลังจากนั่งรถไฟ ไปแจ้งที่สำนักงานของสถานี บรรยายกระเป๋า และกรอกแบบฟอร์ม"
           },
           "aiRole": "a helpful worker in a station office",
           "goals": [
@@ -215,8 +215,8 @@
               "th": "บรรยายกระเป๋า"
             },
             {
-              "en": "Fill in the form and give your details",
-              "th": "กรอกแบบฟอร์มและให้ข้อมูลของคุณ"
+              "en": "Say that you will fill in the form",
+              "th": "ตอบรับว่าจะกรอกแบบฟอร์ม"
             }
           ],
           "turns": [
@@ -318,7 +318,7 @@
             {
               "question": {
                 "en": "What did Nan do at the station office?",
-                "th": "แนนทำอะไรที่ห้องทำงานของสถานี"
+                "th": "แนนทำอะไรที่สำนักงานของสถานี"
               },
               "choices": [
                 "She filled in a form.",
@@ -375,7 +375,7 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "วันอังคารที่แล้วรถของแดนพังระหว่างทางไปทำงาน",
+          "th": "วันอังคารที่แล้วรถของแดนเสียระหว่างทางไปทำงาน",
           "accept": [
             "Last Tuesday, Dan's car broke down on the way to work",
             "Last Tuesday, Dan's car broke down on his way to work",
