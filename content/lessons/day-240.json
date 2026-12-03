@@ -251,7 +251,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "My favourite things, by Leo. The thing that I like most is my box of small cars. Ray gave me a red car last year, and it is the car that I like most. I also like a programme that I watch on Sunday. It is about animals, and it is excellent. I do not like every type of cartoon. The cartoon that we watched at school last week was awful because it was very noisy. My father has a box of tools. The tool that he uses most is small, but it can fix a lot of things. Last week he fixed the lamp that Rose bought.",
+          "text": "My favourite things, by Leo. The thing that I like most is my box of small cars. Ray gave me a red car last year, and it is the car that I like most. I also like a programme that I watch on Sunday. It is about animals, and it is excellent. I do not like every type of cartoon. The cartoon that we watched at school last week was awful because it was very noisy. My father has a box of tools. The tool that he uses most is small, but it can fix a lot of things. Today he fixed the lamp that Rose bought.",
           "questions": [
             {
               "question": {
@@ -279,8 +279,8 @@
             },
             {
               "question": {
-                "en": "What did Leo's father fix last week?",
-                "th": "สัปดาห์ที่แล้วพ่อของลีโอซ่อมอะไร"
+                "en": "What did Leo's father fix today?",
+                "th": "วันนี้พ่อของลีโอซ่อมอะไร"
               },
               "choices": [
                 "The lamp that Rose bought",

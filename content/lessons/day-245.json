@@ -73,7 +73,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าของที่แดนต้องใช้อยู่ที่ไหน"
           },
-          "audioText": "Dan: I need a tool that can fix the lamp. Leo: Ray has a box of tools. The thing that you need is in the box with the red button. Dan: Thanks. You are very helpful!",
+          "audioText": "Dan: I need a tool that can fix the door. Leo: Ray has a box of tools. The thing that you need is in the box with the red button. Dan: Thanks. You are very helpful!",
           "question": {
             "en": "Where is the thing that Dan needs?",
             "th": "ของที่แดนต้องใช้อยู่ที่ไหน"
