@@ -1,0 +1,312 @@
+{
+  "day": 238,
+  "phase": 3,
+  "week": 34,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: a news story",
+    "th": "ภารกิจ: เขียนข่าวสั้น"
+  },
+  "objectives": [
+    {
+      "en": "Write a short news story with was / were + past participle",
+      "th": "เขียนข่าวสั้นด้วย was / were + กริยาช่อง 3"
+    },
+    {
+      "en": "Tell the history of a place: when it was built and what it is today",
+      "th": "เล่าประวัติสถานที่หนึ่งแห่ง: สร้างเมื่อไร และทุกวันนี้เป็นอะไร"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d238-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้น special, found, bridge และพูด was เบา ๆ"
+          },
+          "text": "Something special was found under the old bridge.",
+          "ipa": "/ˈsʌmθɪŋ ˈspeʃl wəz faʊnd ˈʌndər ði oʊld brɪdʒ/",
+          "phonemes": [
+            "stress"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a story from the old town",
+        "th": "ฟัง: เรื่องจากเมืองเก่า"
+      },
+      "exercises": [
+        {
+          "id": "d238-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าวแล้วตอบว่าผู้เข้าชมดูกล่องได้ที่ไหน"
+          },
+          "audioText": "Radio: Something special was found in the old town on Wednesday. Workers were fixing the old bridge, and a small box was found under a stone. Nothing was in the box, but it was very old. It was given to the palace museum, and visitors can see it until the end of the month.",
+          "question": {
+            "en": "Where can visitors see the box?",
+            "th": "ผู้เข้าชมดูกล่องได้ที่ไหน"
+          },
+          "choices": [
+            "At the palace museum",
+            "Under the bridge",
+            "At the zoo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d238-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าในกล่องมีอะไร"
+          },
+          "audioText": "Leo: Ray, a box was found under the bridge! Is it the queen's gold? Ray: No, nothing was in it. But in the legend, the gold was hidden there. Leo: Maybe someone took the gold a long time ago. Ray: Maybe. Nobody can say.",
+          "question": {
+            "en": "What was in the box?",
+            "th": "ในกล่องมีอะไร"
+          },
+          "choices": [
+            "Nothing",
+            "Gold",
+            "A map"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d238-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "A small box was found under the bridge, but nothing was in it."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: tell the story",
+        "th": "พูด: เล่าเรื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d238-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Something special was found in the old town.",
+            "A small box was found under a stone.",
+            "Nothing was in the box.",
+            "It was given to the palace museum.",
+            "The bridge was built two centuries ago.",
+            "Big ships came to the town.",
+            "A journalist wrote about the box.",
+            "Everything in the museum is old.",
+            "A group of visitors saw the box.",
+            "The road near the area was closed for a day.",
+            "The captain of the team was given a prize."
+          ]
+        },
+        {
+          "id": "d238-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าข่าวสั้นหนึ่งเรื่อง บอกว่าเกิดอะไรขึ้นและเมื่อไร ใช้ was / were + กริยาช่อง 3"
+          },
+          "prompt": "Tell me a short news story. What happened, and when?",
+          "sampleAnswer": "On Saturday a festival was held in my town. A lot of food was sold, and nobody went home early.",
+          "keywords": [
+            "was"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the box under the bridge",
+        "th": "อ่าน: กล่องใต้สะพาน"
+      },
+      "exercises": [
+        {
+          "id": "d238-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "THE BOX UNDER THE BRIDGE. On Wednesday something special was found in the old town. The stone bridge was built two centuries ago, and it is still used every day. This week a group of workers fixed the bridge, and a small box was found under a large stone. The box was very old, but nothing was in it. A journalist from the local newspaper wrote about it. There is a legend about the bridge: a queen hid her gold under it. \"Was the box made for the gold?\" Leo asked Ray. \"Maybe,\" Ray said. The box was given to the palace museum, and visitors can see it in the main room until the end of the month.",
+          "questions": [
+            {
+              "question": {
+                "en": "When was the box found?",
+                "th": "กล่องถูกพบเมื่อไร"
+              },
+              "choices": [
+                "On Wednesday",
+                "On Sunday",
+                "Two centuries ago"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who found the box?",
+                "th": "ใครพบกล่อง"
+              },
+              "choices": [
+                "A group of workers",
+                "Leo",
+                "A journalist"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where is the box now?",
+                "th": "ตอนนี้กล่องอยู่ที่ไหน"
+              },
+              "choices": [
+                "In the palace museum",
+                "Under the bridge",
+                "At Leo's house"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: a news story",
+        "th": "เขียน: ข่าวสั้น"
+      },
+      "exercises": [
+        {
+          "id": "d238-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "A",
+            "small",
+            "box",
+            "was",
+            "found",
+            "under",
+            "the",
+            "bridge"
+          ],
+          "answer": "A small box was found under the bridge",
+          "accept": [
+            "Under the bridge a small box was found"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d238-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม was หรือ were"
+          },
+          "text": "The box ___ given to the museum. The visitors ___ happy.",
+          "answer": [
+            "was",
+            "were"
+          ]
+        },
+        {
+          "id": "d238-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานมีบางอย่างถูกพบใต้สะพาน",
+          "accept": [
+            "Something was found under the bridge yesterday",
+            "Yesterday something was found under the bridge",
+            "Someone found something under the bridge yesterday",
+            "They found something under the bridge yesterday",
+            "People found something under the bridge yesterday",
+            "Yesterday someone found something under the bridge",
+            "Yesterday they found something under the bridge",
+            "Yesterday people found something under the bridge"
+          ]
+        },
+        {
+          "id": "d238-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานถนนถูกซ่อม",
+          "accept": [
+            "The road was fixed yesterday",
+            "Yesterday the road was fixed",
+            "The road was repaired yesterday",
+            "Yesterday the road was repaired",
+            "They fixed the road yesterday",
+            "Yesterday they fixed the road",
+            "They repaired the road yesterday",
+            "Yesterday they repaired the road"
+          ]
+        },
+        {
+          "id": "d238-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สะพานนี้ยังคงใช้อยู่ทุกวัน",
+          "accept": [
+            "This bridge is still used every day",
+            "The bridge is still used every day",
+            "People still use this bridge every day",
+            "People still use the bridge every day",
+            "They still use this bridge every day",
+            "Every day this bridge is still used",
+            "Every day the bridge is still used",
+            "Every day people still use this bridge",
+            "Every day people still use the bridge",
+            "Every day they still use this bridge",
+            "Every day they still use the bridge"
+          ]
+        },
+        {
+          "id": "d238-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write a short news story of four or five sentences about your town or your school. Say what happened, when it happened and who did it. Use was / were + past participle.",
+          "minWords": 25
+        },
+        {
+          "id": "d238-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-stone"
+        }
+      ]
+    }
+  ]
+}
