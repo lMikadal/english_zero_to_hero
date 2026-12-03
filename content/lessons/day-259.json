@@ -52,14 +52,14 @@
           "instruction": {
             "th": "ฟังแอนแล้วตอบว่าเกิดอะไรขึ้นหลังจากเธอขึ้นรถเมล์ผิดคัน"
           },
-          "audioText": "Ann: Yesterday was a bad day. I woke up late, and I could not find my glasses. I looked for them everywhere. Then I got on the wrong bus, and I got off far from school!",
+          "audioText": "Ann: Yesterday was a bad day. I woke up late, and I could not find my school bag. I looked for it everywhere. Then I got on the wrong bus, and I got off far from school!",
           "question": {
             "en": "What happened after Ann got on the wrong bus?",
             "th": "เกิดอะไรขึ้นหลังจากแอนขึ้นรถเมล์ผิดคัน"
           },
           "choices": [
             "She got off far from school.",
-            "She found her glasses.",
+            "She found her school bag.",
             "She went back to bed."
           ],
           "answer": 0

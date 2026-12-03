@@ -262,7 +262,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "On Saturday Rose picked Leo up after football, and they visited Ray. Ray was looking for his glasses. \"I looked everywhere!\" he said. Leo laughed, picked them up from the sofa and gave them to his grandfather. In the evening the electricity stopped for an hour. Ray turned on his torch, and they talked. \"Did you smoke when you were young?\" Leo asked. \"Yes,\" said Ray. \"Cigarettes are bad for you, so I gave them up ten years ago. It was hard, but I did not give up.\" Later the lights were on again, and Leo turned the torch off.",
+          "text": "On Saturday Rose picked Leo up after football, and they visited Ray. Ray was looking for his glasses. \"I looked everywhere!\" he said. Leo laughed. The glasses were on Ray's head! In the evening the electricity stopped for an hour. Ray turned on his torch, and they talked. \"Did you smoke when you were young?\" Leo asked. \"Yes,\" said Ray. \"Cigarettes are bad for you, so I gave them up ten years ago. It was hard, but I did not give up.\" Later the lights were on again, and Leo turned the torch off.",
           "questions": [
             {
               "question": {
@@ -282,8 +282,8 @@
                 "th": "แว่นตาของเรย์อยู่ที่ไหน"
               },
               "choices": [
+                "On his head",
                 "On the sofa",
-                "In the garden",
                 "In his bag"
               ],
               "answer": 0
