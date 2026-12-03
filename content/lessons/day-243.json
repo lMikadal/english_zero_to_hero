@@ -1,0 +1,410 @@
+{
+  "day": 243,
+  "phase": 3,
+  "week": 35,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "A good place to eat",
+    "th": "ร้านอาหารที่น่าไป"
+  },
+  "objectives": [
+    {
+      "en": "Recommend a place with a relative clause: the cafe that has a lovely garden",
+      "th": "แนะนำสถานที่ด้วยส่วนขยาย: the cafe that has a lovely garden"
+    },
+    {
+      "en": "Describe food and places: seafood, beef, pork, bright, colourful",
+      "th": "บรรยายอาหารและสถานที่: seafood, beef, pork, bright, colourful"
+    },
+    {
+      "en": "Tell a friend where to eat and how to go there",
+      "th": "บอกเพื่อนว่าควรไปกินที่ไหนและไปอย่างไร"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-staff",
+    "v-seafood",
+    "v-beef",
+    "v-pork",
+    "v-bright",
+    "v-colourful",
+    "v-lovely"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Rhythm: groups and pauses",
+        "th": "จังหวะ: ก้อนคำและการเว้น"
+      },
+      "exercises": [
+        {
+          "id": "d243-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "ประโยคแนะนำมักยาว ให้แบ่งเป็นก้อน: You should try / the cafe that has a lovely garden เว้นสั้น ๆ หลังก้อนแรก แล้วพูดก้อนที่สองต่อเนื่องจนจบ เน้น try, cafe, lovely, garden",
+          "examples": [
+            "You should try the cafe that has a lovely garden.",
+            "The staff who work there are friendly."
+          ]
+        },
+        {
+          "id": "d243-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เว้นนิดหนึ่งหลัง try"
+          },
+          "text": "You should try the cafe that has a lovely garden.",
+          "ipa": "/ju ʃəd traɪ ðə kæˈfeɪ ðət hæz ə ˈlʌvli ˈɡɑːrdn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: where should we eat?",
+        "th": "ฟัง: ไปกินที่ไหนดี"
+      },
+      "exercises": [
+        {
+          "id": "d243-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมร้านนี้เหมาะกับแนน"
+          },
+          "audioText": "Rose: You should try the new restaurant that is near the market. Nan: Do they have food that I can eat? Rose: Yes. They have a lot of vegetable dishes, and the staff are very friendly.",
+          "question": {
+            "en": "Why is the restaurant good for Nan?",
+            "th": "ทำไมร้านนี้เหมาะกับแนน"
+          },
+          "choices": [
+            "It has a lot of vegetable dishes.",
+            "It sells cheap beef.",
+            "It is near her house."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d243-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-staff"
+            },
+            {
+              "vocabId": "v-seafood"
+            },
+            {
+              "vocabId": "v-beef"
+            },
+            {
+              "vocabId": "v-pork"
+            },
+            {
+              "vocabId": "v-bright"
+            },
+            {
+              "vocabId": "v-colourful"
+            },
+            {
+              "vocabId": "v-lovely"
+            }
+          ]
+        },
+        {
+          "id": "d243-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโออยากกินอะไร"
+          },
+          "audioText": "Dan: This is the restaurant that I told you about. The seafood is fresh, and the room is bright and colourful. Leo: Can I have rice with pork? Dan: Yes. And I will have the beef noodles.",
+          "question": {
+            "en": "What does Leo want?",
+            "th": "ลีโออยากกินอะไร"
+          },
+          "choices": [
+            "Rice with pork",
+            "Seafood",
+            "Beef noodles"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d243-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The staff who work there are very friendly."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: recommend a place",
+        "th": "พูด: แนะนำสถานที่"
+      },
+      "exercises": [
+        {
+          "id": "d243-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "You should try the cafe that has a lovely garden.",
+            "The staff who work there are friendly.",
+            "The seafood is very fresh.",
+            "I would like rice with pork.",
+            "Dan always has the beef noodles.",
+            "The room is bright and colourful.",
+            "It is a lovely cafe for lunch."
+          ]
+        },
+        {
+          "id": "d243-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: แนะนำร้านอาหารให้เพื่อน"
+          },
+          "scenario": {
+            "en": "A friend is visiting your town and is hungry. Recommend a place to eat.",
+            "th": "เพื่อนมาเที่ยวเมืองของคุณและหิว แนะนำร้านอาหารให้เพื่อน"
+          },
+          "aiRole": "a hungry friend who is visiting your town",
+          "goals": [
+            {
+              "en": "Recommend a place with that / which",
+              "th": "แนะนำร้านด้วย that / which"
+            },
+            {
+              "en": "Say what food they have",
+              "th": "บอกว่ามีอาหารอะไร"
+            },
+            {
+              "en": "Say why it is good",
+              "th": "บอกว่าดีอย่างไร"
+            },
+            {
+              "en": "Say how to go there",
+              "th": "บอกวิธีไป"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hi! I am hungry. Can you suggest a good restaurant?",
+                "th": "สวัสดี ฉันหิวแล้ว แนะนำร้านอร่อย ๆ ให้หน่อยได้ไหม"
+              },
+              "sample": {
+                "en": "Yes. You should try the noodle shop that is near the station.",
+                "th": "ได้ ลองร้านก๋วยเตี๋ยวที่อยู่ใกล้สถานีสิ"
+              },
+              "hint": {
+                "th": "แนะนำร้าน ใช้ the ... that is ..."
+              }
+            },
+            {
+              "partner": {
+                "en": "What type of food do they have?",
+                "th": "ร้านนั้นมีอาหารประเภทไหน"
+              },
+              "sample": {
+                "en": "They have noodles with beef or pork, and the seafood is very fresh.",
+                "th": "มีก๋วยเตี๋ยวเนื้อหรือหมู และอาหารทะเลสดมาก"
+              },
+              "hint": {
+                "th": "บอกว่ามีอาหารอะไร"
+              }
+            },
+            {
+              "partner": {
+                "en": "Is it expensive?",
+                "th": "แพงไหม"
+              },
+              "sample": {
+                "en": "No, it is cheap, and the staff are very friendly.",
+                "th": "ไม่แพง ราคาถูก และพนักงานเป็นมิตรมาก"
+              },
+              "hint": {
+                "th": "บอกราคาและเหตุผลที่ดี"
+              }
+            },
+            {
+              "partner": {
+                "en": "Great. How can I go there?",
+                "th": "เยี่ยม ไปอย่างไร"
+              },
+              "sample": {
+                "en": "Take the bus that goes to the station. The shop is next to the bank.",
+                "th": "นั่งรถเมล์ที่ไปสถานี ร้านอยู่ติดกับธนาคาร"
+              },
+              "hint": {
+                "th": "บอกวิธีไป"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's favourite cafe",
+        "th": "อ่าน: ร้านกาแฟที่ลีโอชอบ"
+      },
+      "exercises": [
+        {
+          "id": "d243-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "The cafe that I like most is near my school. It is a bright and colourful cafe with a lovely garden. The staff who work there are always friendly. They sell cakes, juice and rice dishes. My favourite dish is rice with pork, but Dan always has the beef noodles. Nan does not eat meat, so she has the vegetable soup that they make every morning. On Fridays they have fresh seafood. I think everyone should try it!",
+          "questions": [
+            {
+              "question": {
+                "en": "What does the text say about the garden?",
+                "th": "บทความพูดถึงสวนว่าอย่างไร"
+              },
+              "choices": [
+                "It is lovely.",
+                "It is dark.",
+                "It is small."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Nan have?",
+                "th": "แนนกินอะไร"
+              },
+              "choices": [
+                "The vegetable soup",
+                "Rice with pork",
+                "The beef noodles"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When do they have fresh seafood?",
+                "th": "ร้านมีอาหารทะเลสดวันไหน"
+              },
+              "choices": [
+                "On Fridays",
+                "Every morning",
+                "On Sundays"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: recommend a place",
+        "th": "เขียน: แนะนำสถานที่"
+      },
+      "exercises": [
+        {
+          "id": "d243-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (สว่าง; ดีมาก น่าชื่นใจ)"
+          },
+          "text": "The room is ___ and colourful. The garden is ___.",
+          "answer": [
+            "bright",
+            "lovely"
+          ]
+        },
+        {
+          "id": "d243-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "staff",
+            "who",
+            "work",
+            "there",
+            "are",
+            "friendly"
+          ],
+          "answer": "The staff who work there are friendly",
+          "statementOnly": true
+        },
+        {
+          "id": "d243-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ร้านอาหารที่ขายอาหารทะเลอยู่ใกล้ชายหาด",
+          "accept": [
+            "The restaurant that sells seafood is near the beach",
+            "The restaurant which sells seafood is near the beach",
+            "The seafood restaurant is near the beach"
+          ]
+        },
+        {
+          "id": "d243-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "อาหารที่โรสทำอร่อยมาก",
+          "accept": [
+            "The food that Rose makes is very delicious",
+            "The food which Rose makes is very delicious",
+            "The food Rose makes is very delicious",
+            "Rose's food is very delicious",
+            "Rose makes very delicious food"
+          ]
+        },
+        {
+          "id": "d243-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-lovely",
+          "prompt": "เขียนหนึ่งประโยคแนะนำสถานที่ที่คุณชอบ ใช้ lovely",
+          "samples": [
+            {
+              "en": "The park near my house is lovely in the morning.",
+              "th": "สวนสาธารณะใกล้บ้านฉันน่าไปมากตอนเช้า"
+            },
+            {
+              "en": "You should visit the market that sells lovely flowers.",
+              "th": "คุณควรไปตลาดที่ขายดอกไม้สวย ๆ"
+            }
+          ]
+        },
+        {
+          "id": "d243-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-seafood"
+        }
+      ]
+    }
+  ]
+}

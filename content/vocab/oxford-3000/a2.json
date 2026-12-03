@@ -5762,7 +5762,7 @@
     "th": "ดีมาก, น่าชื่นใจ",
     "topics": ["feelings"],
     "examples": [{ "en": "What a lovely day!", "th": "วันนี้ดีจังเลย" }, { "en": "The cafe that I like has a lovely garden.", "th": "ร้านกาแฟที่ฉันชอบมีสวนน่ารักมาก" }],
-    "collocations": ["a lovely place"],
+    "collocations": ["a lovely garden"],
     "forms": { "comparative": "lovelier", "superlative": "loveliest" }
   }
 ]
