@@ -290,8 +290,8 @@
             },
             {
               "partner": {
-                "en": "Good question! Do you have one more question about the palace?",
-                "th": "เป็นคำถามที่ดี มีคำถามเกี่ยวกับพระราชวังอีกไหม"
+                "en": "Thank you. Do you have one more question about the palace?",
+                "th": "ขอบคุณ มีคำถามเกี่ยวกับพระราชวังอีกไหม"
               },
               "sample": {
                 "en": "Yes. When was the main gate built?",
