@@ -1,0 +1,434 @@
+{
+  "day": 248,
+  "phase": 3,
+  "week": 36,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "City, village or seaside?",
+    "th": "เมือง หมู่บ้าน หรือชายทะเล"
+  },
+  "objectives": [
+    {
+      "en": "Describe places: the population, the community, nature nearby",
+      "th": "บรรยายสถานที่: ประชากร ชุมชน ธรรมชาติใกล้ ๆ"
+    },
+    {
+      "en": "Ask for a place with where: Do you know a place where I can rent a bike?",
+      "th": "ถามหาสถานที่ด้วย where: Do you know a place where I can rent a bike?"
+    },
+    {
+      "en": "Help a visitor find places in your town",
+      "th": "ช่วยนักท่องเที่ยวหาสถานที่ในเมืองของคุณ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-college",
+    "v-church",
+    "v-coast",
+    "v-community",
+    "v-population",
+    "v-rent-verb",
+    "v-seaside",
+    "v-nature",
+    "v-nearby"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Intonation: asking about places",
+        "th": "ทำนองเสียง: ถามหาสถานที่"
+      },
+      "exercises": [
+        {
+          "id": "d248-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "intonation",
+          "ipa": "intonation",
+          "tipTh": "คำถาม yes / no ที่ยาว ๆ เสียงขึ้นตอนจบ: Do you know a place where I can rent a bike? ↗ ส่วนคำถามที่ขึ้นต้นด้วย where / what เสียงตกตอนจบ: Where can I rent a bike? ↘",
+          "examples": [
+            "Do you know a place where I can rent a bike?",
+            "Where can I rent a bike?"
+          ]
+        },
+        {
+          "id": "d248-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เป็นคำถาม yes / no เสียงขึ้นตอนจบที่ bike"
+          },
+          "text": "Do you know a place where I can rent a bike?",
+          "ipa": "/də jə noʊ ə pleɪs wer aɪ kən rent ə baɪk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: where people live",
+        "th": "ฟัง: ที่ที่ผู้คนอาศัยอยู่"
+      },
+      "exercises": [
+        {
+          "id": "d248-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเรย์แล้วตอบว่าเขาพูดถึงหมู่บ้านว่าอย่างไร"
+          },
+          "audioText": "Ray: My village is a small community. The population is only about two hundred people. There is a forest nearby, and everyone is close to nature. Bangkok is not like my village. It has a big population, and it is always busy.",
+          "question": {
+            "en": "What does Ray say about his village?",
+            "th": "เรย์พูดถึงหมู่บ้านของเขาว่าอย่างไร"
+          },
+          "choices": [
+            "It is a small community close to nature.",
+            "It has a big population.",
+            "It is always busy."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d248-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-college"
+            },
+            {
+              "vocabId": "v-church"
+            },
+            {
+              "vocabId": "v-coast"
+            },
+            {
+              "vocabId": "v-community"
+            },
+            {
+              "vocabId": "v-population"
+            }
+          ]
+        },
+        {
+          "id": "d248-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-rent-verb"
+            },
+            {
+              "vocabId": "v-seaside"
+            },
+            {
+              "vocabId": "v-nature"
+            },
+            {
+              "vocabId": "v-nearby"
+            }
+          ]
+        },
+        {
+          "id": "d248-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าคุณยายของโรสอาศัยอยู่ที่ไหน"
+          },
+          "audioText": "Rose: My grandmother lived in a village on the coast. Every summer we went to the seaside and stayed in her old house. Dan: Was it near a church? Rose: No, it was near a temple. The church that I want to see is in England! Rose: And when I studied at college in Bangkok, I missed the sea.",
+          "question": {
+            "en": "Where did Rose's grandmother live?",
+            "th": "คุณยายของโรสอาศัยอยู่ที่ไหน"
+          },
+          "choices": [
+            "In a village on the coast",
+            "In Bangkok",
+            "In England"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d248-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Leo's cousin rents a flat near the hospital."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: a place to visit",
+        "th": "พูด: สถานที่ที่น่าไป"
+      },
+      "exercises": [
+        {
+          "id": "d248-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Ray's village is a small community.",
+            "Bangkok has a big population.",
+            "Mali loves nature.",
+            "Is there a pharmacy nearby?",
+            "Rose studied English at a college in Bangkok.",
+            "My grandmother lived in a village on the coast.",
+            "We went to the seaside every summer.",
+            "You can rent a bike near the beach."
+          ]
+        },
+        {
+          "id": "d248-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: ช่วยนักท่องเที่ยวหาสถานที่ในเมืองของคุณ"
+          },
+          "scenario": {
+            "en": "A visitor asks you about places in your town. Tell them where they can eat, rent a bike and enjoy nature.",
+            "th": "นักท่องเที่ยวถามคุณเรื่องสถานที่ในเมืองของคุณ บอกเขาว่าที่ไหนกินอาหารได้ เช่าจักรยานได้ และเที่ยวชมธรรมชาติได้"
+          },
+          "aiRole": "a friendly visitor who is new in the town",
+          "goals": [
+            {
+              "en": "Tell the visitor a place where they can eat",
+              "th": "บอกที่กินอาหาร"
+            },
+            {
+              "en": "Say where they can rent a bike",
+              "th": "บอกที่เช่าจักรยาน"
+            },
+            {
+              "en": "Suggest a place close to nature",
+              "th": "แนะนำที่ที่ใกล้ชิดธรรมชาติ"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hi! I am new in this town. Do you know a place where I can eat good local food?",
+                "th": "สวัสดี ฉันเพิ่งมาเมืองนี้ คุณรู้จักที่ที่กินอาหารท้องถิ่นอร่อย ๆ ไหม"
+              },
+              "sample": {
+                "en": "Yes. There is a market near the river where the food is cheap and very good.",
+                "th": "รู้จัก มีตลาดใกล้แม่น้ำที่อาหารถูกและอร่อยมาก"
+              },
+              "hint": {
+                "th": "บอกสถานที่ ใช้ a place / market where ..."
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. Is there a place where I can rent a bike?",
+                "th": "ขอบคุณ มีที่ที่ฉันเช่าจักรยานได้ไหม"
+              },
+              "sample": {
+                "en": "Yes, you can rent a bike at the shop nearby. It is next to the station.",
+                "th": "ได้ คุณเช่าจักรยานได้ที่ร้านแถวนี้ อยู่ติดกับสถานี"
+              },
+              "hint": {
+                "th": "บอกที่เช่าจักรยาน ใช้ rent และ nearby"
+              }
+            },
+            {
+              "partner": {
+                "en": "I also love nature. Where can I go?",
+                "th": "ฉันชอบธรรมชาติด้วย ไปที่ไหนได้บ้าง"
+              },
+              "sample": {
+                "en": "You should go to the big park in the north. It has a lake, and it is very quiet.",
+                "th": "คุณควรไปสวนสาธารณะใหญ่ทางเหนือ มีทะเลสาบและเงียบมาก"
+              },
+              "hint": {
+                "th": "แนะนำที่ที่ใกล้ชิดธรรมชาติ"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you very much.",
+                "th": "ขอบคุณมากนะ"
+              },
+              "sample": {
+                "en": "You are welcome. Have a nice day!",
+                "th": "ไม่เป็นไร ขอให้เป็นวันที่ดีนะ"
+              },
+              "hint": {
+                "th": "ตอบรับคำขอบคุณ"
+              }
+            }
+          ]
+        },
+        {
+          "id": "d248-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าว่าคุณอยู่ในเมืองใหญ่ เมืองเล็ก หรือหมู่บ้าน และบรรยายสั้น ๆ ใช้ population, nearby หรือ community"
+          },
+          "prompt": "Do you live in a city, a town or a village? Tell me about it.",
+          "sampleAnswer": "I live in a big city. The population is very big, but there is a quiet park nearby where I walk every evening.",
+          "keywords": [
+            "population"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: city, village or seaside?",
+        "th": "อ่าน: เมือง หมู่บ้าน หรือชายทะเล"
+      },
+      "exercises": [
+        {
+          "id": "d248-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's family lives in Bangkok, the capital of Thailand. It has a big population, and there are shops, schools and temples in every street. Rose studied English at a college in the city, and Leo's cousin rents a flat near the hospital where he works. Ray was born in a village that is not like Bangkok. It is a small community, and there is a forest nearby, so the people are close to nature. Rose's grandmother lived in a village on the coast. When Rose was a child, she went to the seaside every summer. And Dan? He loves old buildings, and he wants to visit an old church in England next spring.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who rents a flat near the hospital?",
+                "th": "ใครเช่าแฟลตใกล้โรงพยาบาล"
+              },
+              "choices": [
+                "Leo's cousin",
+                "Rose",
+                "Ray"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is near Ray's village?",
+                "th": "อะไรอยู่ใกล้หมู่บ้านของเรย์"
+              },
+              "choices": [
+                "A forest",
+                "A college",
+                "A church"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Dan want to visit?",
+                "th": "แดนอยากไปเที่ยวที่ไหน"
+              },
+              "choices": [
+                "An old church in England",
+                "The seaside",
+                "A college in Bangkok"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: places",
+        "th": "เขียน: สถานที่"
+      },
+      "exercises": [
+        {
+          "id": "d248-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "My",
+            "grandmother",
+            "lived",
+            "in",
+            "a",
+            "village",
+            "on",
+            "the",
+            "coast"
+          ],
+          "answer": "My grandmother lived in a village on the coast",
+          "statementOnly": true
+        },
+        {
+          "id": "d248-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หมู่บ้านที่เรย์เคยอยู่ใกล้ชิดธรรมชาติ",
+          "accept": [
+            "The village where Ray used to live is close to nature",
+            "The village that Ray used to live in is close to nature",
+            "The village which Ray used to live in is close to nature",
+            "The village Ray used to live in is close to nature",
+            "The village in which Ray used to live is close to nature",
+            "The village where Ray lived is close to nature",
+            "The village that Ray lived in is close to nature",
+            "The village which Ray lived in is close to nature",
+            "The village Ray lived in is close to nature",
+            "The village in which Ray lived is close to nature"
+          ]
+        },
+        {
+          "id": "d248-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลูกพี่ลูกน้องของลีโอเช่าแฟลตใกล้โรงพยาบาล",
+          "accept": [
+            "Leo's cousin rents a flat near the hospital",
+            "Leo's cousin rents a flat close to the hospital",
+            "Leo's cousin rents an apartment near the hospital",
+            "Leo's cousin rents an apartment close to the hospital",
+            "Leo's cousin is renting a flat near the hospital",
+            "Leo's cousin is renting a flat close to the hospital"
+          ]
+        },
+        {
+          "id": "d248-write-04",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-nearby",
+          "prompt": "เขียนหนึ่งประโยคบอกว่ามีอะไรอยู่ใกล้บ้านคุณ ใช้ nearby",
+          "samples": [
+            {
+              "en": "There is a big market nearby.",
+              "th": "แถวนี้มีตลาดใหญ่"
+            },
+            {
+              "en": "I live in a quiet street, and there is a lake nearby.",
+              "th": "ฉันอยู่ถนนที่เงียบ ๆ และมีทะเลสาบอยู่ใกล้ ๆ"
+            }
+          ]
+        },
+        {
+          "id": "d248-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-population"
+        }
+      ]
+    }
+  ]
+}

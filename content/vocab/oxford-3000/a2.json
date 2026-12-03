@@ -5963,7 +5963,7 @@
     "ipa": { "us": "/kəˈmjuːnəti/", "uk": "/kəˈmjuːnəti/" },
     "th": "ชุมชน",
     "topics": ["places_city"],
-    "examples": [{ "en": "Ray's village is a small community.", "th": "หมู่บ้านของเรย์เป็นชุมชนเล็ก ๆ" }, { "en": "People in this community help each family.", "th": "คนในชุมชนนี้ช่วยเหลือทุกครอบครัว" }],
+    "examples": [{ "en": "Ray's village is a small community.", "th": "หมู่บ้านของเรย์เป็นชุมชนเล็ก ๆ" }, { "en": "Everyone in this community helps the old people.", "th": "ทุกคนในชุมชนนี้ช่วยเหลือคนแก่" }],
     "collocations": ["a small community", "the local community"],
     "forms": { "plural": "communities" }
   },
