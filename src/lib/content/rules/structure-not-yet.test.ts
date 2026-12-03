@@ -11,10 +11,10 @@ const ids = (s: string) => structuresIn(s, H).map((x) => x.id);
 
 const POSITIVE: [string, string][] = [
   ["there-was-will-be", "There was a crash on the road."], ["there-was-will-be", "There were two cats."], ["there-was-will-be", "There will be a party."],
-  ["passive", "The book was written by Ray."], 
   ["passive", "No one has been hurt."], ["passive", "Three people have been rescued."], ["passive", "The house has been built."], 
   ["bare-quote-command", "The referee says stop."], ["bare-quote-command", "The teacher said wait."],
-  ["relative-clause", "The man who lives here is a doctor."], ["relative-clause", "This is the place where we met."], ["relative-clause", "The book that is on the table is mine."], ["relative-clause", "The woman whose bag is red is Ann."],
+  ["relative-where-whose", "This is the place where we met."], ["relative-where-whose", "The woman whose bag is red is Ann."],
+  ["non-defining-relative", "My friend, who lives in Chiang Mai, is a nurse."], ["non-defining-relative", "Leo, who is nine, likes chess."], ["non-defining-relative", "The house, which is old, is big."],
   ["reported-speech", "He said that he was tired."], ["reported-speech", "She told me that she was late."], ["reported-speech", "Leo asked if I was ready."],
   ["might-may-shall", "It might rain."], ["might-may-shall", "May I sit here?"], ["might-may-shall", "We may go."], ["might-may-shall", "Shall we go?"],
   ["past-perfect", "I had finished my homework."], ["past-perfect", "She had never seen it."],
@@ -43,11 +43,17 @@ describe("structure-not-yet detectors: every structure the validator should hold
   it("has a day and a description for each detector, one detector per id", () => {
     expect(new Set(STRUCTURE_DETECTORS.map((d) => d.id)).size).toBe(STRUCTURE_DETECTORS.length);
     for (const d of STRUCTURE_DETECTORS) { expect(d.day, d.id).toBeGreaterThanOrEqual(151); expect(d.what.length, d.id).toBeGreaterThan(10); }
-        // the present passive (225) and as ... as (220) are ERROR gates of grammar-not-yet since weeks 32-33; this detector keeps the past and perfect passive (232)
-    expect(STRUCTURE_DETECTORS.find((d) => d.id === "passive")?.day).toBe(232);
-    expect(STRUCTURE_DETECTORS.filter((d) => d.id === "as-as")).toEqual([]);
+    // the present passive (225), as ... as (220), the past passive (232) and who / which / that relatives (239, 240) are ERROR gates of grammar-not-yet;
+    // this detector keeps the perfect passive (phase 4), and where / whose (246) and non-defining relatives (phase 4) stay warnings here
+    expect(STRUCTURE_DETECTORS.find((d) => d.id === "passive")?.day).toBe(271);
+    expect(STRUCTURE_DETECTORS.filter((d) => d.id === "as-as" || d.id === "relative-clause")).toEqual([]);
+    expect(STRUCTURE_DETECTORS.find((d) => d.id === "relative-where-whose")?.day).toBe(246);
+    expect(STRUCTURE_DETECTORS.find((d) => d.id === "non-defining-relative")?.day).toBe(271);
     expect(ids("Rice is grown in Thailand.")).toEqual([]);
-    expect(ids("The bridge was built in 1900.")).toContain("passive");
+    expect(ids("The bridge was built in 1900.")).toEqual([]);
+    expect(ids("The book was written by Ray.")).toEqual([]);
+    expect(ids("The man who lives here is a doctor.")).toEqual([]);
+    expect(ids("The house has been built.")).toContain("passive");
     expect(STRUCTURE_DETECTORS.find((d) => d.id === "reported-speech")?.day).toBe(271);
     // conditionals (190, 197) and the present continuous for the future (198) are ERROR gates of grammar-not-yet since weeks 28-29, not warnings here
     expect(STRUCTURE_DETECTORS.filter((d) => d.id === "conditional-if" || d.id === "present-continuous-future")).toEqual([]);
