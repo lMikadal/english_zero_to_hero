@@ -887,6 +887,10 @@ describe("phase 3 week 34-35: past passive 232, passive questions with was / wer
   it("a subject relative clause (noun + who / which / that + verb) is gated at 239", () => {
     for (const t of ["The man who lives here is a doctor.", "I have a friend who likes chess.", "This is the bus that goes to the market.", "The shop which sells bread is closed.", "Is this the man who lives here?", "Leo likes people who are kind.", "I have two friends who live in Chiang Mai."]) { expect(has(238, t, 239), t).toBe(true); expect(has(239, t, 239), t).toBe(false); }
   });
+  it("a blank right after the relative pronoun is the verb of a subject relative (fill_blank), not an object relative", () => {
+    expect(has(239, "The man who ___ a beard is the guide.", 240)).toBe(false);
+    expect(has(238, "The man who ___ a beard is the guide.", 239)).toBe(true);
+  });
   it("an object relative clause (noun + who / which / that + subject + verb) is gated at 240", () => {
     for (const t of ["The cake that Rose made is delicious.", "The man who we met is a doctor.", "This is the book which Leo read.", "The film that I watched was good.", "The book that my friend wrote is good."]) { expect(has(239, t, 240), t).toBe(true); expect(has(240, t, 240), t).toBe(false); }
   });
