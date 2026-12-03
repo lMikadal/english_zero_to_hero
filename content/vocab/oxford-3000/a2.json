@@ -6917,7 +6917,7 @@
     "ipa": { "us": "/weɪl/", "uk": "/weɪl/" },
     "th": "ปลาวาฬ",
     "topics": ["weather_nature"],
-    "examples": [{ "en": "A whale is a very big animal.", "th": "ปลาวาฬเป็นสัตว์ตัวใหญ่มาก" }, { "en": "We saw a whale from the boat.", "th": "เราเห็นปลาวาฬจากเรือ" }],
+    "examples": [{ "en": "A whale is a very big animal.", "th": "ปลาวาฬเป็นสัตว์ตัวใหญ่มาก" }, { "en": "We saw a whale near the coast.", "th": "เราเห็นปลาวาฬใกล้ชายฝั่ง" }],
     "collocations": ["a huge whale"],
     "forms": { "plural": "whales" }
   },
@@ -6929,7 +6929,7 @@
     "ipa": { "us": "/flæʃ/", "uk": "/flæʃ/" },
     "th": "แสงวาบ",
     "topics": ["weather_nature"],
-    "examples": [{ "en": "I saw a flash in the sky.", "th": "ฉันเห็นแสงวาบบนท้องฟ้า" }, { "en": "There were red flashes over the river.", "th": "มีแสงวาบสีแดงเหนือแม่น้ำ" }],
+    "examples": [{ "en": "I saw a flash in the sky.", "th": "ฉันเห็นแสงวาบบนท้องฟ้า" }, { "en": "The red flashes over the river were fireworks.", "th": "แสงวาบสีแดงเหนือแม่น้ำคือดอกไม้ไฟ" }],
     "collocations": ["a bright flash"],
     "forms": { "plural": "flashes" }
   },
@@ -6941,7 +6941,7 @@
     "ipa": { "us": "/teɪl/", "uk": "/teɪl/" },
     "th": "หาง",
     "topics": ["weather_nature"],
-    "examples": [{ "en": "The cat has a long tail.", "th": "แมวมีหางยาว" }, { "en": "The whale lifted its tail.", "th": "ปลาวาฬยกหางขึ้น" }],
+    "examples": [{ "en": "The cat has a long tail.", "th": "แมวมีหางยาว" }, { "en": "We saw the whale's tail from the boat.", "th": "เราเห็นหางของปลาวาฬจากเรือ" }],
     "collocations": ["a long tail"],
     "forms": { "plural": "tails" }
   },
