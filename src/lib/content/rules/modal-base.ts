@@ -38,6 +38,16 @@ export function wrongAfterModal(tokens: string[], badForm: (w: string) => boolea
   return undefined;
 }
 
+const MODAL_WORD = "(?:can|can't|cannot|could|will|won't|would|should|must|might|may)";
+/**
+ * A list of modals that names them ("Guess with must, might / may and can't", a Thai hint "ใช้ might แล้วใช้ can't") is not two modals in a row:
+ * a modal followed by a comma, a slash or Thai text and then another modal is replaced by a neutral word before the check (week 38, seen twice).
+ */
+export function unlistModals(text: string): string {
+  const list = new RegExp(`\\b${MODAL_WORD}(?=\\s*(?:[,/]|[\\u0E00-\\u0E7F][\\u0E00-\\u0E7F\\s]*)\\s*${MODAL_WORD}\\b)`, "gi");
+  return text.replace(/[’]/g, "'").replace(list, "modalword");
+}
+
 export function checkModalBase(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
   const gate = grammarGates(ctx);
@@ -51,7 +61,7 @@ export function checkModalBase(ctx: RuleContext): Problem[] {
         if (ex.type === "grammar_note") continue;
         for (const f of checkedEnglish(ex)) {
           for (const sentence of f.text.split(/(?<=[.!?])\s+/)) {
-            const bad = wrongAfterModal(tokenize(markMonthMay(sentence)), badForm);
+            const bad = wrongAfterModal(tokenize(markMonthMay(unlistModals(sentence))), badForm);
             if (bad) problems.push({ rule: MODAL_BASE_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": after can / can't / could / will / should / must the verb stays in the base form ("${bad}" is not: I can swim, She can't cook, Can he go?).` });
           }
         }
