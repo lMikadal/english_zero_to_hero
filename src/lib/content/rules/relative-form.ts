@@ -32,10 +32,12 @@ export const PERSON_NOUNS: ReadonlySet<string> = new Set([
   "actor", "actors", "photographer", "journalist", "journalists", "reporter", "guest", "guests", "tourist", "tourists", "visitor", "visitors", "passenger", "passengers", "patient", "patients",
   "king", "queen", "ruler", "scientist", "engineer", "mechanic", "dentist", "lawyer", "judge", "police", "assistant", "employee", "employer", "landlord", "tenant", "winner", "athlete", "hero",
   "beginner", "expert", "champion", "receptionist", "cleaner", "designer", "agent", "client", "clients", "coach", "inventor", "genius", "stranger", "classmate", "classmates",
+  // week 36: family and relationships
+  "girlfriend", "boyfriend", "partner", "partners", "relative", "relatives", "grandchild", "grandchildren", "nephew", "niece", "twin", "twins", "grandparent", "grandparents",
 ]);
 const PEOPLE_FORMS = [...PERSON_NOUNS].flatMap((w) => [w, `${w}s`]);
 /** Neither clearly people nor clearly things: who and which both occur (pets, groups), or the word has both senses. */
-const EITHER = new Set(["cat", "cats", "dog", "dogs", "horse", "bird", "team", "teams", "family", "class", "club", "company", "crew", "audience", "crowd", "band", "fan", "fans", "guide", "star", "character", "group", "staff"]);
+const EITHER = new Set(["cat", "cats", "dog", "dogs", "horse", "bird", "team", "teams", "family", "class", "club", "company", "crew", "audience", "crowd", "band", "fan", "fans", "guide", "star", "character", "group", "staff", "couple", "couples", "community"]);
 const ANIMAL_TOPIC_WORDS = new Set(["animal", "animals", "monkey", "elephant", "tiger", "snake", "frog", "turtle", "cow", "duck", "buffalo", "butterfly", "insect", "mouse", "fish"]);
 const SUBJECTS = new Set(["i", "you", "he", "she", "it", "we", "they"]);
 const NAMES = new Set(PROPER_NAMES.map((n) => n.toLowerCase()));

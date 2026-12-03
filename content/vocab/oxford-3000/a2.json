@@ -5845,7 +5845,7 @@
     "ipa": { "us": "/rɪˈleɪʃnʃɪp/", "uk": "/rɪˈleɪʃnʃɪp/" },
     "th": "ความสัมพันธ์",
     "topics": ["people_family"],
-    "examples": [{ "en": "Ray and Leo have a close relationship.", "th": "เรย์กับลีโอมีความสัมพันธ์ที่ใกล้ชิดกัน" }, { "en": "A good relationship needs trust.", "th": "ความสัมพันธ์ที่ดีต้องมีความไว้ใจ" }],
+    "examples": [{ "en": "Ray and Leo have a close relationship.", "th": "เรย์กับลีโอมีความสัมพันธ์ที่ใกล้ชิดกัน" }, { "en": "A good relationship needs a lot of trust.", "th": "ความสัมพันธ์ที่ดีต้องมีความไว้ใจกันมาก" }],
     "collocations": ["a good relationship", "a close relationship"],
     "forms": { "plural": "relationships" }
   },
@@ -5855,7 +5855,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈpɑːrtnər/", "uk": "/ˈpɑːtnə/" },
-    "th": "คู่ (ในการทำงาน เกม หรือชีวิต)",
+    "th": "คู่หู, คู่ทำงาน (ในงาน เกม หรือชีวิต)",
     "topics": ["people_family"],
     "examples": [{ "en": "Ann is Leo's partner in the science project.", "th": "แอนเป็นคู่ของลีโอในโครงงานวิทยาศาสตร์" }, { "en": "Choose a partner and talk about your family.", "th": "เลือกคู่หนึ่งคนแล้วคุยกันเรื่องครอบครัวของคุณ" }],
     "collocations": ["a dance partner", "work with a partner"],
@@ -6068,7 +6068,7 @@
     "ipa": { "us": "/ˈmærɪdʒ/", "uk": "/ˈmærɪdʒ/" },
     "th": "ชีวิตคู่, การแต่งงาน",
     "topics": ["people_family"],
-    "examples": [{ "en": "Dan and Rose have a happy marriage.", "th": "แดนกับโรสมีชีวิตคู่ที่มีความสุข" }, { "en": "A good marriage needs trust.", "th": "ชีวิตคู่ที่ดีต้องมีความไว้ใจ" }],
+    "examples": [{ "en": "Dan and Rose have a happy marriage.", "th": "แดนกับโรสมีชีวิตคู่ที่มีความสุข" }, { "en": "A good marriage needs a lot of trust.", "th": "ชีวิตคู่ที่ดีต้องมีความไว้ใจกันมาก" }],
     "collocations": ["a happy marriage"],
     "forms": { "plural": "marriages" }
   },
