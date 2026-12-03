@@ -1,0 +1,414 @@
+{
+  "day": 247,
+  "phase": 3,
+  "week": 36,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "People in my life: who, which, that, where, whose",
+    "th": "คนในชีวิตของฉัน: who, which, that, where, whose"
+  },
+  "objectives": [
+    {
+      "en": "Choose the right word: who, which, that, where or whose",
+      "th": "เลือกคำให้ถูก: who, which, that, where หรือ whose"
+    },
+    {
+      "en": "Leave out that when it is the object: the friend I trust",
+      "th": "ละ that ได้เมื่อเป็นกรรม: the friend I trust"
+    },
+    {
+      "en": "Talk about relationships: a close friend, a partner, a girlfriend",
+      "th": "พูดเรื่องความสัมพันธ์: เพื่อนสนิท คู่ แฟน"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-relationship",
+    "v-partner",
+    "v-close-adjective",
+    "v-stranger",
+    "v-alone",
+    "v-support",
+    "v-boyfriend",
+    "v-girlfriend"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Intonation: two parts of a sentence",
+        "th": "ทำนองเสียง: ประโยคสองก้อน"
+      },
+      "exercises": [
+        {
+          "id": "d247-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "intonation",
+          "ipa": "intonation",
+          "tipTh": "ประธานที่มีส่วนขยาย (who / that / where / whose ...) เป็นก้อนแรก เสียงขึ้นเล็กน้อยตอนท้ายก้อน แล้วเว้นนิดหนึ่ง ก้อนที่สองเสียงตกตอนจบ: The friend who I trust most ↗ is Nan ↘",
+          "examples": [
+            "The friend who I trust most",
+            "is Nan."
+          ]
+        },
+        {
+          "id": "d247-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เสียงขึ้นเล็กน้อยที่ most แล้วเสียงตกที่ Nan"
+          },
+          "text": "The friend who I trust most is Nan.",
+          "ipa": "/ðə frend hu aɪ ˈtrʌst moʊst ɪz næn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: friends and family",
+        "th": "ฟัง: เพื่อนและครอบครัว"
+      },
+      "exercises": [
+        {
+          "id": "d247-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: who, which, that, where, whose",
+          "bodyTh": "คน: who / that สิ่งของ: which / that สถานที่: where เจ้าของ: whose + นาม\nถ้าคำนี้เป็นกรรม (มีประธานตามหลัง) ละ that / who / which ได้: the friend (that) I trust ส่วน where และ whose ละไม่ได้\nผิดบ่อย: the friend which I trust ✗ → the friend who I trust ✓ และ the town which I live ✗ → the town where I live ✓",
+          "examples": [
+            {
+              "en": "Nan is the friend who I trust most.",
+              "th": "แนนคือเพื่อนที่ฉันไว้ใจที่สุด"
+            },
+            {
+              "en": "Nan is the friend I trust most.",
+              "th": "แนนคือเพื่อนที่ฉันไว้ใจที่สุด (ละ who)"
+            },
+            {
+              "en": "This is the hospital where Leo's cousin works.",
+              "th": "นี่คือโรงพยาบาลที่ลูกพี่ลูกน้องของลีโอทำงาน"
+            },
+            {
+              "en": "Ann is the friend whose mother is a lawyer.",
+              "th": "แอนคือเพื่อนที่แม่ของเธอเป็นทนายความ"
+            }
+          ],
+          "structures": [
+            "relative-who-which-that",
+            "defining-relative",
+            "relative-where-whose"
+          ],
+          "table": [
+            [
+              "ใช้กับ",
+              "คำ",
+              "ละได้ไหม (เมื่อเป็นกรรม)"
+            ],
+            [
+              "คน",
+              "who / that",
+              "ได้"
+            ],
+            [
+              "สิ่งของ",
+              "which / that",
+              "ได้"
+            ],
+            [
+              "สถานที่",
+              "where",
+              "ไม่ได้"
+            ],
+            [
+              "เจ้าของ",
+              "whose + นาม",
+              "ไม่ได้"
+            ]
+          ]
+        },
+        {
+          "id": "d247-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังโรสแล้วตอบว่าเพื่อนที่เธอไว้ใจที่สุดคือใคร"
+          },
+          "audioText": "Rose: Nan and I are close friends. She is the friend I trust most. When I have a problem, she always supports me, and I never feel alone. We talk on the phone every week, and we have a very good relationship.",
+          "question": {
+            "en": "Who is the friend that Rose trusts most?",
+            "th": "เพื่อนที่โรสไว้ใจที่สุดคือใคร"
+          },
+          "choices": [
+            "Nan",
+            "Ann",
+            "Mali"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d247-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-relationship"
+            },
+            {
+              "vocabId": "v-partner"
+            },
+            {
+              "vocabId": "v-close-adjective"
+            },
+            {
+              "vocabId": "v-stranger"
+            },
+            {
+              "vocabId": "v-alone"
+            },
+            {
+              "vocabId": "v-support"
+            },
+            {
+              "vocabId": "v-boyfriend"
+            },
+            {
+              "vocabId": "v-girlfriend"
+            }
+          ]
+        },
+        {
+          "id": "d247-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าพยาบาลในรูปเป็นใคร"
+          },
+          "audioText": "Leo: Who is the woman in this photo? Dan: That is a nurse from the hospital where your cousin and I work. Now she is his girlfriend. Leo: My cousin has a girlfriend? Great! Dan: Yes. He is a good boyfriend, and he is very happy.",
+          "question": {
+            "en": "Who is the nurse in the photo?",
+            "th": "พยาบาลในรูปเป็นใคร"
+          },
+          "choices": [
+            "The cousin's girlfriend",
+            "Dan's sister",
+            "Ann's mother"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d247-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Leo does not talk to strangers."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: the people in my life",
+        "th": "พูด: คนในชีวิตของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d247-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Nan is the friend I trust most.",
+            "Rose and Nan are close friends.",
+            "Ann is Leo's partner in the project.",
+            "This is the hospital where my cousin works.",
+            "His girlfriend is a nurse.",
+            "The nurse whose boyfriend is Leo's cousin is kind.",
+            "Leo does not talk to strangers.",
+            "Mali lives alone in Chiang Mai.",
+            "Ray supports Leo's football team."
+          ]
+        },
+        {
+          "id": "d247-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าถึงคนที่ให้กำลังใจคุณ ใช้ the person who ... และ close"
+          },
+          "prompt": "Tell me about a person who supports you.",
+          "sampleAnswer": "My sister is the person who supports me most. We are very close, and I can tell her anything.",
+          "keywords": [
+            "who"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the people in Leo's life",
+        "th": "อ่าน: คนในชีวิตของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d247-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "For his project, Leo wrote about the people in his life. \"My partner in this project is Ann. She is the friend whose dog was lost at the market. I am very close to my grandfather Ray. He supports my football team, and he comes to the matches that I play on Saturday. My grandmother Mali lives alone in Chiang Mai, so I call her twice a week. My cousin works at a hospital in Bangkok, and he has a girlfriend who is a nurse. I think he is a good boyfriend. My mother says, 'Be kind to everyone, but do not talk to strangers.' I think a good relationship needs a lot of trust.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who is Leo's partner in the project?",
+                "th": "คู่ทำโครงงานของลีโอคือใคร"
+              },
+              "choices": [
+                "Ann",
+                "Ray",
+                "His cousin"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who lives alone?",
+                "th": "ใครอยู่คนเดียว"
+              },
+              "choices": [
+                "Mali",
+                "Ray",
+                "Leo's cousin"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo's mother say?",
+                "th": "แม่ของลีโอพูดว่าอะไร"
+              },
+              "choices": [
+                "Do not talk to strangers.",
+                "Call Mali every day.",
+                "Play football on Sunday."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: the right word",
+        "th": "เขียน: เลือกคำให้ถูก"
+      },
+      "exercises": [
+        {
+          "id": "d247-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม whose หรือ where (ที่ ... ของเธอ; ที่ (สถานที่))"
+          },
+          "text": "Ann is the friend ___ mother is a lawyer. This is the hospital ___ my cousin works.",
+          "answer": [
+            "whose",
+            "where"
+          ]
+        },
+        {
+          "id": "d247-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "partner",
+            "that",
+            "Leo",
+            "chose",
+            "is",
+            "Ann"
+          ],
+          "answer": "The partner that Leo chose is Ann",
+          "accept": [
+            "Ann is the partner that Leo chose"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d247-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คนที่ฉันไว้ใจที่สุดคือแม่ของฉัน",
+          "accept": [
+            "The person who I trust most is my mother",
+            "The person who I trust the most is my mother",
+            "The person that I trust most is my mother",
+            "The person that I trust the most is my mother",
+            "The person I trust most is my mother",
+            "The person I trust the most is my mother",
+            "My mother is the person who I trust most",
+            "My mother is the person who I trust the most",
+            "My mother is the person that I trust most",
+            "My mother is the person that I trust the most",
+            "My mother is the person I trust most",
+            "My mother is the person I trust the most"
+          ]
+        },
+        {
+          "id": "d247-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แอนคือเพื่อนที่แม่ของเธอเป็นทนายความ",
+          "accept": [
+            "Ann is the friend whose mother is a lawyer",
+            "Ann is a friend whose mother is a lawyer",
+            "Ann's the friend whose mother is a lawyer",
+            "Ann's a friend whose mother is a lawyer"
+          ]
+        },
+        {
+          "id": "d247-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-relationship",
+          "prompt": "เขียนหนึ่งประโยคเกี่ยวกับความสัมพันธ์กับคนในครอบครัวหรือเพื่อน",
+          "samples": [
+            {
+              "en": "I have a close relationship with my brother.",
+              "th": "ฉันสนิทกับพี่ชายมาก"
+            },
+            {
+              "en": "A good relationship needs time and trust.",
+              "th": "ความสัมพันธ์ที่ดีต้องใช้เวลาและความไว้ใจ"
+            }
+          ]
+        },
+        {
+          "id": "d247-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-stranger"
+        }
+      ]
+    }
+  ]
+}

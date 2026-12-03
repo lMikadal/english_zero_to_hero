@@ -14,6 +14,8 @@ export const IRREGULAR_BASES: Readonly<Record<string, string>> = {
   go: "went", have: "had", see: "saw", come: "came", eat: "ate", drink: "drank", take: "took", buy: "bought", make: "made", give: "gave",
   write: "wrote", meet: "met", run: "ran", swim: "swam", say: "said", pay: "paid", drive: "drove", ride: "rode", sleep: "slept", sit: "sat",
   stand: "stood", find: "found", wear: "wore", sing: "sang", draw: "drew", sell: "sold", teach: "taught", speak: "spoke",
+  // the heads of the phrasal verbs of week 37 (putted on, getted up, throwed away, breaked down) and know (week 36)
+  put: "put", get: "got", throw: "threw", break: "broke", know: "knew",
 };
 /** Real words that look like a wrong form: seed (noun), singed. */
 const REAL_WORDS = new Set(["seed", "singed"]);

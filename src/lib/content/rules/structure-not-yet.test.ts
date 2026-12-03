@@ -13,14 +13,12 @@ const POSITIVE: [string, string][] = [
   ["there-was-will-be", "There was a crash on the road."], ["there-was-will-be", "There were two cats."], ["there-was-will-be", "There will be a party."],
   ["passive", "No one has been hurt."], ["passive", "Three people have been rescued."], ["passive", "The house has been built."], 
   ["bare-quote-command", "The referee says stop."], ["bare-quote-command", "The teacher said wait."],
-  ["relative-where-whose", "This is the place where we met."], ["relative-where-whose", "The woman whose bag is red is Ann."],
   ["non-defining-relative", "My friend, who lives in Chiang Mai, is a nurse."], ["non-defining-relative", "Leo, who is nine, likes chess."], ["non-defining-relative", "The house, which is old, is big."],
   ["reported-speech", "He said that he was tired."], ["reported-speech", "She told me that she was late."], ["reported-speech", "Leo asked if I was ready."],
   ["might-may-shall", "It might rain."], ["might-may-shall", "May I sit here?"], ["might-may-shall", "We may go."], ["might-may-shall", "Shall we go?"],
   ["past-perfect", "I had finished my homework."], ["past-perfect", "She had never seen it."],
   ["contracted-perfect", "He's been to Japan."], ["contracted-perfect", "I've seen it."], ["contracted-perfect", "She's gone home."],
   ["have-got", "I have got a cat."], ["have-got", "She's got a bag."], ["have-got", "I've got a pen."],
-  ["phrasal-verb", "Look for your keys."], ["phrasal-verb", "Turn on the light."], ["phrasal-verb", "Pick up the phone."], ["phrasal-verb", "Don't give up."],
   ["question-tag", "It is cold, isn't it?"], ["question-tag", "You like tea, don't you?"],
   ["it-adj-to", "It is easy to learn English."], ["it-adj-to", "It's important to rest."],
 ];
@@ -44,10 +42,10 @@ describe("structure-not-yet detectors: every structure the validator should hold
     expect(new Set(STRUCTURE_DETECTORS.map((d) => d.id)).size).toBe(STRUCTURE_DETECTORS.length);
     for (const d of STRUCTURE_DETECTORS) { expect(d.day, d.id).toBeGreaterThanOrEqual(151); expect(d.what.length, d.id).toBeGreaterThan(10); }
     // the present passive (225), as ... as (220), the past passive (232) and who / which / that relatives (239, 240) are ERROR gates of grammar-not-yet;
-    // this detector keeps the perfect passive (phase 4), and where / whose (246) and non-defining relatives (phase 4) stay warnings here
+    // this detector keeps the perfect passive (phase 4) and non-defining relatives (phase 4); where / whose relatives (246) and the phrasal verbs of the bank (253, 254) are ERROR gates of grammar-not-yet since weeks 36-37
     expect(STRUCTURE_DETECTORS.find((d) => d.id === "passive")?.day).toBe(271);
     expect(STRUCTURE_DETECTORS.filter((d) => d.id === "as-as" || d.id === "relative-clause")).toEqual([]);
-    expect(STRUCTURE_DETECTORS.find((d) => d.id === "relative-where-whose")?.day).toBe(246);
+    expect(STRUCTURE_DETECTORS.filter((d) => d.id === "relative-where-whose" || d.id === "phrasal-verb")).toEqual([]);
     expect(STRUCTURE_DETECTORS.find((d) => d.id === "non-defining-relative")?.day).toBe(271);
     expect(ids("Rice is grown in Thailand.")).toEqual([]);
     expect(ids("The bridge was built in 1900.")).toEqual([]);

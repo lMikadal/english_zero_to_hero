@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, RELATIVE_WHERE_WHOSE_DAY, PHRASAL_VERBS_1_DAY, PHRASAL_VERBS_2_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -901,3 +901,51 @@ describe("phase 3 week 34-35: past passive 232, passive questions with was / wer
     }
   });
 });
+
+describe("phase 3 weeks 36-37: where / whose relatives 246 (an error gate, was a warning of structure-not-yet), phrasal verbs of the bank 253 / 254", () => {
+  const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word.replace(/ /g, "-")}`, word, pos: "verb", forms });
+  const noun = (word: string) => vocabItem({ id: `v-${word}-noun`, word, pos: "noun" });
+  const bank = [vb("live"), vb("meet", { past: "met", pastParticiple: "met" }), vb("look"), vb("turn"), vb("put", { past: "put", pastParticiple: "put" }), vb("take", { past: "took", pastParticiple: "taken" }),
+    vb("look for"), vb("turn on"), vb("turn off"), vb("put on", { past: "put on", pastParticiple: "put on" }), vb("take off", { past: "took off", pastParticiple: "taken off" }), vb("wake up", { past: "woke up", pastParticiple: "woken up" }),
+    noun("place"), noun("town"), noun("house"), noun("woman"), noun("man"), noun("bag"), noun("cafe"), noun("coffee"), noun("driver"), noun("guide"), noun("light"), noun("coat"), noun("cup"), noun("table"), noun("hand"), noun("head"), noun("truck"), noun("box"), noun("map"), noun("keys"), noun("tv")];
+  // the phrasal entries are taught on their days (45: wake up, 253: look for / turn on / turn off, 254: put on / take off); the text under test is said on `day`
+  const teach: [number, string[]][] = [[45, ["v-wake-up"]], [253, ["v-look-for", "v-turn-on", "v-turn-off"]], [254, ["v-put-on", "v-take-off"]]];
+  const at = (day: number, t: string) => {
+    const lessons = teach.map(([d, v]) => lessonFile(d, v, [say(d, "Hello.", 9), ...(d === day ? [say(d, t)] : [])]));
+    if (!teach.some(([d]) => d === day)) lessons.push(lessonFile(day, [], [say(day, t)]));
+    return check(lessons, bank);
+  };
+  const has = (day: number, t: string, d: number) => at(day, t).some((p) => p.message.includes(`first allowed on day ${d}`));
+  it("registers the days and the structures", () => {
+    expect([RELATIVE_WHERE_WHOSE_DAY, PHRASAL_VERBS_1_DAY, PHRASAL_VERBS_2_DAY]).toEqual([246, 253, 254]);
+    for (const [id, day] of [["relative-where-whose", 246], ["phrasal-verbs-1", 253], ["phrasal-verbs-2", 254]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
+  });
+  it("a relative clause with where / whose after a noun is gated at 246 (an error)", () => {
+    for (const t of ["This is the place where we met.", "The town where Ray was born is small.", "The woman whose bag is red is Ann.", "Is this the house where you were born?", "I like a cafe where the coffee is cheap.", "The man whose house is near the bank is a doctor."]) {
+      expect(has(245, t, 246), t).toBe(true);
+      expect(has(246, t, 246), t).toBe(false);
+    }
+    expect(at(245, "This is the place where we met.").every((p) => p.severity !== "warning")).toBe(true);
+  });
+  it("where / whose questions, indirect questions and non-defining clauses are not where / whose relatives", () => {
+    for (const t of ["Where is the bank?", "Whose bag is this?", "Excuse me, where is the cafe?", "Leo: Where do you live?", "Ann, whose bag is this?", "Do you know whose bag this is?", "Ask the driver where the bus stops.", "Tell the guide where you live.", "My town, where I was born, is small.", "The bag is red. Where is it?"]) expect(has(200, t, 246), t).toBe(false);
+  });
+  it("a phrasal verb of the bank is gated at the day its entry is taught: 253 for the first set, 254 for the second", () => {
+    for (const t of ["Look for your keys.", "Leo is looking for his map.", "Turn on the light.", "Turn the light on.", "Turn it on, please.", "Rose turned the TV off before dinner.", "Leo looked for it everywhere."]) {
+      expect(has(252, t, 253), t).toBe(true);
+      expect(has(253, t, 253), t).toBe(false);
+    }
+    for (const t of ["Put on your coat.", "Put your coat on.", "Leo took off his coat.", "Take it off.", "Put it on, please."]) {
+      expect(has(253, t, 254), t).toBe(true);
+      expect(has(254, t, 254), t).toBe(false);
+    }
+    expect(at(252, "Turn on the light.").every((p) => p.severity !== "warning")).toBe(true);
+  });
+  it("a verb + preposition of place, a passive with a place, a fronted object and the older phrasal entries are free", () => {
+    for (const t of ["The boxes are put on a truck.", "Put the cup on the table.", "Put it on the table.", "What do you put on your head?", "Put your hand on your head.", "Take the bus to the town.", "Look at the map.", "Turn left at the bank.", "I wake up at seven.", "Leo woke up early.", "Take your coat to school."]) {
+      expect(has(200, t, 253), t).toBe(false);
+      expect(has(200, t, 254), t).toBe(false);
+    }
+  });
+});
+

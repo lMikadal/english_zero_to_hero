@@ -1,0 +1,444 @@
+{
+  "day": 256,
+  "phase": 3,
+  "week": 37,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "On the move: trains, buses and planes",
+    "th": "เดินทาง: รถไฟ รถเมล์ และเครื่องบิน"
+  },
+  "objectives": [
+    {
+      "en": "Talk about journeys with get on, get off, go back and check in",
+      "th": "พูดเรื่องการเดินทางด้วย get on, get off, go back และ check in"
+    },
+    {
+      "en": "Ask about the platform, the timetable and the fare",
+      "th": "ถามเรื่องชานชาลา ตารางเวลารถ และค่าโดยสาร"
+    },
+    {
+      "en": "Buy a train ticket at the station",
+      "th": "ซื้อตั๋วรถไฟที่สถานี"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-check-in",
+    "v-get-on",
+    "v-get-off",
+    "v-go-back",
+    "v-platform",
+    "v-timetable",
+    "v-traffic-jam",
+    "v-fare",
+    "v-waiting-room"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress: get on, get off, go back",
+        "th": "การเน้นเสียง: get on, get off, go back"
+      },
+      "exercises": [
+        {
+          "id": "d256-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "กริยาวลีของการเดินทางเน้นที่คำเล็ก: get ˈon, get ˈoff, go ˈback, check ˈin ถ้าเน้นผิดที่ (เน้น get) จะฟังเหมือนพูดแค่ get คนฟังอาจไม่รู้ว่าขึ้นหรือลง",
+          "examples": [
+            "Get on the bus.",
+            "Get off at the next station.",
+            "We will go back in December."
+          ]
+        },
+        {
+          "id": "d256-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นที่ off ให้ชัด"
+          },
+          "text": "Get off at the next station.",
+          "ipa": "/ɡet ˈɔːf ət ðə nekst ˈsteɪʃn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: journeys",
+        "th": "ฟัง: การเดินทาง"
+      },
+      "exercises": [
+        {
+          "id": "d256-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแนนแล้วตอบว่าเธอลงรถไฟที่ไหน"
+          },
+          "audioText": "Nan: I take the train to work every day. I get on the train at seven, and I get off at the station near my school. The fare is cheap, and I can read on the train.",
+          "question": {
+            "en": "Where does Nan get off the train?",
+            "th": "แนนลงรถไฟที่ไหน"
+          },
+          "choices": [
+            "At the station near her school",
+            "At the airport",
+            "Near the hospital"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d256-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-check-in"
+            },
+            {
+              "vocabId": "v-get-on"
+            },
+            {
+              "vocabId": "v-get-off"
+            },
+            {
+              "vocabId": "v-go-back"
+            },
+            {
+              "vocabId": "v-platform"
+            }
+          ]
+        },
+        {
+          "id": "d256-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-timetable"
+            },
+            {
+              "vocabId": "v-traffic-jam"
+            },
+            {
+              "vocabId": "v-fare"
+            },
+            {
+              "vocabId": "v-waiting-room"
+            }
+          ]
+        },
+        {
+          "id": "d256-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมเมื่อวานแดนมาสาย"
+          },
+          "audioText": "Dan: Sorry, I was late yesterday. I was in a traffic jam on the bridge for an hour. Rose: I see. Dan: Next time I will check the traffic on my phone before I leave.",
+          "question": {
+            "en": "Why was Dan late yesterday?",
+            "th": "ทำไมเมื่อวานแดนมาสาย"
+          },
+          "choices": [
+            "He was in a traffic jam.",
+            "He missed the train.",
+            "He got off at the wrong station."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d256-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "We will check in at the airport two hours before the flight.",
+          "accept": [
+            "Two hours before the flight, we will check in at the airport"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at the station",
+        "th": "พูด: ที่สถานี"
+      },
+      "exercises": [
+        {
+          "id": "d256-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I get on the train at seven.",
+            "I get off near my school.",
+            "Which platform is it?",
+            "Check the timetable.",
+            "How much is the fare?",
+            "We waited in the waiting room.",
+            "Dan was in a traffic jam.",
+            "We will go back to Chiang Mai in December.",
+            "We will check in two hours before the flight."
+          ]
+        },
+        {
+          "id": "d256-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: ซื้อตั๋วรถไฟที่สถานี"
+          },
+          "scenario": {
+            "en": "You are at a train station. Buy a ticket and ask about the time, the platform and the fare.",
+            "th": "คุณอยู่ที่สถานีรถไฟ ซื้อตั๋วและถามเรื่องเวลา ชานชาลา และค่าโดยสาร"
+          },
+          "aiRole": "a ticket seller at a train station",
+          "goals": [
+            {
+              "en": "Ask for a ticket",
+              "th": "ขอซื้อตั๋ว"
+            },
+            {
+              "en": "Ask about the time and the platform",
+              "th": "ถามเวลาและชานชาลา"
+            },
+            {
+              "en": "Ask about the fare",
+              "th": "ถามค่าโดยสาร"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hello. Where would you like to go?",
+                "th": "สวัสดีค่ะ จะไปที่ไหนคะ"
+              },
+              "sample": {
+                "en": "I would like a ticket to Chiang Mai, please.",
+                "th": "ขอตั๋วไปเชียงใหม่หนึ่งใบครับ"
+              },
+              "hint": {
+                "th": "บอกปลายทาง ใช้ I would like a ticket to ..."
+              }
+            },
+            {
+              "partner": {
+                "en": "When do you want to travel?",
+                "th": "จะเดินทางเมื่อไรคะ"
+              },
+              "sample": {
+                "en": "Tomorrow morning, please. What time does the train leave, and which platform is it?",
+                "th": "พรุ่งนี้เช้าครับ รถไฟออกกี่โมง และที่ชานชาลาไหนครับ"
+              },
+              "hint": {
+                "th": "บอกวันและถามเวลากับชานชาลา"
+              }
+            },
+            {
+              "partner": {
+                "en": "There is a train at eight in the morning and one at six in the evening. They leave from platform three.",
+                "th": "มีรถไฟแปดโมงเช้าและหกโมงเย็นค่ะ ออกจากชานชาลาที่สามค่ะ"
+              },
+              "sample": {
+                "en": "Thank you. How much is the fare?",
+                "th": "ขอบคุณครับ ค่าโดยสารเท่าไรครับ"
+              },
+              "hint": {
+                "th": "ถามค่าโดยสาร"
+              }
+            },
+            {
+              "partner": {
+                "en": "You can see the fare on that sign. On the day of your trip, you can wait in the waiting room.",
+                "th": "ดูค่าโดยสารได้ที่ป้ายนั้นค่ะ วันเดินทางรอได้ที่ห้องพักผู้โดยสารนะคะ"
+              },
+              "sample": {
+                "en": "Thank you. One ticket for the morning train, please. I will pay now.",
+                "th": "ขอบคุณครับ ขอตั๋วรถไฟรอบเช้าหนึ่งใบ จ่ายเงินตอนนี้เลยครับ"
+              },
+              "hint": {
+                "th": "เลือกรอบรถไฟและจ่ายเงิน"
+              }
+            }
+          ]
+        },
+        {
+          "id": "d256-speak-03",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าว่าคุณเดินทางไปทำงานหรือเรียนอย่างไร ขึ้นและลงที่ไหน ใช้ get on, get off"
+          },
+          "prompt": "How do you go to work or school? Where do you get on and get off?",
+          "sampleAnswer": "I take the bus. I check the timetable. Then I get on near my house, and I get off at the market. Sometimes there is a traffic jam.",
+          "keywords": [
+            "get on",
+            "get off"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ray and Leo's train trip",
+        "th": "อ่าน: ทริปรถไฟของเรย์กับลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d256-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last year Ray and Leo went to Ray's village by train. They arrived at the station early and checked the timetable on the wall. Their train left from platform two, so they sat in the waiting room for half an hour. The fare was cheap, and Ray paid for both tickets. They got on the train at nine and got off at a small station near the village. \"I want to go back next year,\" Leo said. In December the family will go back to Chiang Mai, but this time they will fly. Dan says they must check in two hours before the flight.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where did Ray and Leo wait for the train?",
+                "th": "เรย์กับลีโอรอรถไฟที่ไหน"
+              },
+              "choices": [
+                "In the waiting room",
+                "On the bridge",
+                "At the airport"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which platform did their train leave from?",
+                "th": "รถไฟของพวกเขาออกจากชานชาลาไหน"
+              },
+              "choices": [
+                "Platform two",
+                "Platform three",
+                "Platform nine"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How will the family go to Chiang Mai in December?",
+                "th": "ครอบครัวจะไปเชียงใหม่อย่างไรในเดือนธันวาคม"
+              },
+              "choices": [
+                "By plane",
+                "By train",
+                "By bus"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: journeys",
+        "th": "เขียน: การเดินทาง"
+      },
+      "exercises": [
+        {
+          "id": "d256-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Every",
+            "day",
+            "Nan",
+            "gets",
+            "on",
+            "the",
+            "train",
+            "at",
+            "seven"
+          ],
+          "answer": "Every day Nan gets on the train at seven",
+          "accept": [
+            "Nan gets on the train at seven every day"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d256-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เราจะกลับไปเชียงใหม่ในเดือนธันวาคม",
+          "accept": [
+            "We will go back to Chiang Mai in December",
+            "We are going to go back to Chiang Mai in December",
+            "We are going back to Chiang Mai in December",
+            "In December, we will go back to Chiang Mai",
+            "In December we will go back to Chiang Mai",
+            "In December, we are going to go back to Chiang Mai",
+            "In December we are going to go back to Chiang Mai",
+            "In December, we are going back to Chiang Mai",
+            "In December we are going back to Chiang Mai",
+            "We will return to Chiang Mai in December",
+            "We are going to return to Chiang Mai in December"
+          ]
+        },
+        {
+          "id": "d256-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานแดนติดอยู่ในรถติดหนึ่งชั่วโมง",
+          "accept": [
+            "Yesterday, Dan was in a traffic jam for an hour",
+            "Yesterday, Dan was in a traffic jam for one hour",
+            "Yesterday Dan was in a traffic jam for an hour",
+            "Yesterday Dan was in a traffic jam for one hour",
+            "Dan was in a traffic jam for an hour yesterday",
+            "Dan was in a traffic jam for one hour yesterday"
+          ]
+        },
+        {
+          "id": "d256-write-04",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-get-off",
+          "prompt": "เขียนหนึ่งประโยคบอกว่าคุณลงรถเมล์หรือรถไฟที่ไหน ใช้ get off",
+          "samples": [
+            {
+              "en": "I get off the bus near my office.",
+              "th": "ฉันลงรถเมล์ใกล้ที่ทำงาน"
+            },
+            {
+              "en": "Yesterday I got off the train at the wrong station.",
+              "th": "เมื่อวานฉันลงรถไฟผิดสถานี"
+            }
+          ]
+        },
+        {
+          "id": "d256-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-platform"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "day": 251,
+  "phase": 3,
+  "week": 36,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: places, family and friends",
+    "th": "ทบทวน: สถานที่ ครอบครัว และเพื่อน"
+  },
+  "objectives": [
+    {
+      "en": "Use who, which, that, where and whose to describe people and places",
+      "th": "ใช้ who, which, that, where และ whose บรรยายคนและสถานที่"
+    },
+    {
+      "en": "Talk about relatives, relationships and special places",
+      "th": "พูดเรื่องญาติ ความสัมพันธ์ และสถานที่สำคัญ"
+    },
+    {
+      "en": "Use the words of the week: place, relative, close, nearby, similar, celebration",
+      "th": "ใช้คำศัพท์ของสัปดาห์: place, relative, close, nearby, similar, celebration"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d251-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เสียงขึ้นเล็กน้อยที่ ours แล้วเสียงตกที่ wedding"
+          },
+          "text": "The woman whose house is next to ours sang at the wedding.",
+          "ipa": "/ðə ˈwʊmən huːz haʊs ɪz nekst tu aʊərz sæŋ ət ðə ˈwedɪŋ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d251-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: who / which / that / where / whose",
+          "bodyTh": "คน: who / that สิ่งของ: which / that สถานที่: where เจ้าของ: whose + นาม\nละ that ได้เมื่อเป็นกรรม: the friend (that) I trust ส่วน where / whose ละไม่ได้\nผิดบ่อย: the town which I was born ✗ → the town where I was born ✓ และ the girl who's dog ✗ → the girl whose dog ✓",
+          "examples": [
+            {
+              "en": "This is the town where I was born.",
+              "th": "นี่คือเมืองที่ฉันเกิด"
+            },
+            {
+              "en": "Ann is the girl whose dog was lost.",
+              "th": "แอนคือเด็กผู้หญิงที่หมาของเธอหลงหาย"
+            },
+            {
+              "en": "Nan is the friend I trust most.",
+              "th": "แนนคือเพื่อนที่ฉันไว้ใจที่สุด"
+            }
+          ],
+          "structures": [
+            "relative-where-whose",
+            "defining-relative"
+          ],
+          "table": [
+            [
+              "ใช้กับ",
+              "คำ",
+              "ตัวอย่าง"
+            ],
+            [
+              "คน",
+              "who / that",
+              "the friend who I trust"
+            ],
+            [
+              "สิ่งของ",
+              "which / that",
+              "the bag that I bought"
+            ],
+            [
+              "สถานที่",
+              "where",
+              "the town where I was born"
+            ],
+            [
+              "เจ้าของ",
+              "whose + นาม",
+              "the girl whose dog was lost"
+            ]
+          ]
+        },
+        {
+          "id": "d251-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังลีโอแล้วตอบว่าอะไรอยู่ใกล้หมู่บ้านของเรย์"
+          },
+          "audioText": "Leo: This is the village where Ray was born. It is a small community, and the population is only about two hundred. There is a forest nearby, so everyone is close to nature.",
+          "question": {
+            "en": "What is near Ray's village?",
+            "th": "อะไรอยู่ใกล้หมู่บ้านของเรย์"
+          },
+          "choices": [
+            "A forest",
+            "A university",
+            "The seaside"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d251-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังโรสแล้วตอบว่าเธอเรียนภาษาอังกฤษที่ไหน"
+          },
+          "audioText": "Rose: My grandmother lived in a village on the coast, so I went to the seaside every summer. Later I studied English at a college in Bangkok, and Dan studied at a university in the same city.",
+          "question": {
+            "en": "Where did Rose study English?",
+            "th": "โรสเรียนภาษาอังกฤษที่ไหน"
+          },
+          "choices": [
+            "At a college in Bangkok",
+            "At a university in England",
+            "In a village on the coast"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d251-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแนนแล้วตอบว่าฝาแฝดทำอะไรหลังทะเลาะกัน"
+          },
+          "audioText": "Nan: My nephew and niece are twins. They look similar, and they are very close. But they argue a lot! After an argument they hug, and then they play again.",
+          "question": {
+            "en": "What do the twins do after an argument?",
+            "th": "ฝาแฝดทำอะไรหลังทะเลาะกัน"
+          },
+          "choices": [
+            "They hug and play again.",
+            "They cry all day.",
+            "They call Nan."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d251-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The woman whose house is next to ours sang at the wedding."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d251-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Bangkok is the capital of Thailand.",
+            "Dan and Rose are a happy couple.",
+            "They have a strong marriage.",
+            "Leo is Ray's grandchild, and he loves his grandparents.",
+            "Ann is Leo's partner in the project.",
+            "Their friendship is strong.",
+            "Leo's cousin has a girlfriend, and he is a kind boyfriend.",
+            "Ray supports Leo's football team.",
+            "Do not talk to strangers.",
+            "Mali lives alone in Chiang Mai.",
+            "Dan wants to visit an old church in England."
+          ]
+        },
+        {
+          "id": "d251-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าถึงญาติที่คุณสนิทด้วย ใช้ the relative (who) I am close to ..."
+          },
+          "prompt": "Tell me about a relative who you are close to.",
+          "sampleAnswer": "My aunt is the relative I am close to. She lives nearby, and she always supports me.",
+          "keywords": [
+            "relative"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d251-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "This week Leo finished his project, \"A place that is special to my family.\" He chose the village where Ray was born, and Ann, his partner, helped him. Leo knows a lot about the village now. Ray's parents rented a small house there. Leo took photos of Ray's old pictures for the project. On Saturday the family had a celebration for Dan and Rose's anniversary, and Ray described the village to everyone. \"Does anyone want to visit it with me?\" he asked. \"I want to go somewhere quiet this year.\" Rose talked about her grandmother's village on the coast. Leo thinks a good relationship is about time together.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who helped Leo with his project?",
+                "th": "ใครช่วยลีโอทำโครงงาน"
+              },
+              "choices": [
+                "Ann, his partner",
+                "His cousin",
+                "A stranger"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Ray describe at the celebration?",
+                "th": "เรย์บรรยายอะไรในงานฉลอง"
+              },
+              "choices": [
+                "The village where he was born",
+                "His university",
+                "A church in England"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Rose talk about?",
+                "th": "โรสพูดถึงอะไร"
+              },
+              "choices": [
+                "Her grandmother's village",
+                "Her university",
+                "Her camera"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d251-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Do",
+            "you",
+            "know",
+            "a",
+            "place",
+            "where",
+            "I",
+            "can",
+            "rent",
+            "a",
+            "bike"
+          ],
+          "answer": "Do you know a place where I can rent a bike"
+        },
+        {
+          "id": "d251-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม whose (ที่ ... ของเธอ) หรือ where (ที่ (สถานที่))"
+          },
+          "text": "Ann is the girl ___ dog was lost at the market. This is the town ___ I was born.",
+          "answer": [
+            "whose",
+            "where"
+          ]
+        },
+        {
+          "id": "d251-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มาลีอยู่คนเดียวที่เชียงใหม่",
+          "accept": [
+            "Mali lives alone in Chiang Mai",
+            "In Chiang Mai, Mali lives alone"
+          ]
+        },
+        {
+          "id": "d251-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลูกพี่ลูกน้องของลีโอมีแฟนที่เป็นพยาบาล",
+          "accept": [
+            "Leo's cousin has a girlfriend who is a nurse",
+            "Leo's cousin has a girlfriend that is a nurse",
+            "Leo's cousin's girlfriend is a nurse"
+          ]
+        },
+        {
+          "id": "d251-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "นี่คือโบสถ์ที่แดนอยากไปเที่ยว",
+          "accept": [
+            "This is the church that Dan wants to visit",
+            "This is the church which Dan wants to visit",
+            "This is the church Dan wants to visit",
+            "Dan wants to visit this church",
+            "This is the church that Dan wants to go to",
+            "This is the church which Dan wants to go to",
+            "This is the church Dan wants to go to",
+            "This is the church where Dan wants to go"
+          ]
+        },
+        {
+          "id": "d251-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Describe a place that is special to you or a relative who you are close to. Write five sentences and use where, whose, who or that.",
+          "minWords": 20
+        },
+        {
+          "id": "d251-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-university"
+        }
+      ]
+    }
+  ]
+}

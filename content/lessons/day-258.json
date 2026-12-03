@@ -1,0 +1,396 @@
+{
+  "day": 258,
+  "phase": 3,
+  "week": 37,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Review: phrasal verbs at home and on the road",
+    "th": "ทบทวน: กริยาวลีในบ้านและบนท้องถนน"
+  },
+  "objectives": [
+    {
+      "en": "Use the phrasal verbs of the week at home, on journeys and with problems",
+      "th": "ใช้กริยาวลีของสัปดาห์ในบ้าน ระหว่างเดินทาง และเวลามีปัญหา"
+    },
+    {
+      "en": "Put a pronoun in the middle (turn it off) and a noun before or after the small word",
+      "th": "วางสรรพนามไว้ตรงกลาง (turn it off) และวางคำนามไว้หน้าหรือหลังคำเล็กก็ได้"
+    },
+    {
+      "en": "Stress the small word: get off, look it up",
+      "th": "เน้นคำเล็ก: get off, look it up"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d258-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นที่ off และ drawer"
+          },
+          "text": "Take your boots off and put them in the drawer.",
+          "ipa": "/teɪk jər buːts ˈɔːf ən pʊt ðəm ɪn ðə drɔːr/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d258-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: กริยาวลีและตำแหน่งของกรรม",
+          "bodyTh": "กรรมเป็นคำนาม วางได้สองที่: turn off the TV = turn the TV off กรรมเป็นสรรพนาม อยู่ตรงกลางเท่านั้น: turn it off บางคำกรรมอยู่ท้ายเสมอ: look for it, look after it, get off the bus บางคำไม่มีกรรม: hurry up, break down\nผิดบ่อย: turn off it ✗ → turn it off ✓ และ The car broken down ✗ → The car broke down ✓",
+          "examples": [
+            {
+              "en": "Turn off the TV. Turn it off.",
+              "th": "ปิดทีวี ปิดมันเสีย"
+            },
+            {
+              "en": "We got off the bus at the market.",
+              "th": "เราลงรถเมล์ที่ตลาด"
+            },
+            {
+              "en": "The car broke down again.",
+              "th": "รถเสียอีกแล้ว"
+            }
+          ],
+          "structures": [
+            "phrasal-verbs-1",
+            "phrasal-verbs-2"
+          ],
+          "table": [
+            [
+              "กรรม",
+              "แยกได้ (turn off, pick up)",
+              "แยกไม่ได้ (look for, get off)"
+            ],
+            [
+              "คำนาม",
+              "turn off the TV / turn the TV off",
+              "get off the bus"
+            ],
+            [
+              "สรรพนาม",
+              "turn it off",
+              "look for it"
+            ]
+          ]
+        },
+        {
+          "id": "d258-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอกำลังหาอะไร"
+          },
+          "audioText": "Rose: Leo, hurry up! Turn off the TV and put on your shoes. Leo: I am looking for my football boots. I looked everywhere! Rose: Look near the door. You always take them off there!",
+          "question": {
+            "en": "What is Leo looking for?",
+            "th": "ลีโอกำลังหาอะไร"
+          },
+          "choices": [
+            "His football boots",
+            "The TV",
+            "His toothbrush"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d258-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแนนแล้วตอบว่าเธอรออยู่ที่ไหน"
+          },
+          "audioText": "Nan: On Monday I checked the timetable, and my train left from platform two. I waited in the waiting room for ten minutes. Then I got on the train, and I got off near my school. The fare is cheap.",
+          "question": {
+            "en": "Where did Nan wait?",
+            "th": "แนนรออยู่ที่ไหน"
+          },
+          "choices": [
+            "In the waiting room",
+            "On the bus",
+            "In a traffic jam"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d258-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนจะทำอะไรหลังเลิกงาน"
+          },
+          "audioText": "Dan: My car broke down again this morning. The engine was too hot again, so a mechanic took it to the garage. Rose: Did it have petrol? Dan: Yes. I will go to the garage after work and pick the car up.",
+          "question": {
+            "en": "What will Dan do after work?",
+            "th": "แดนจะทำอะไรหลังเลิกงาน"
+          },
+          "choices": [
+            "Go to the garage and pick up the car",
+            "Buy petrol",
+            "Take a train"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d258-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Please fill in this form and write your phone number down.",
+          "accept": [
+            "Please fill this form in and write your phone number down",
+            "Please fill in this form and write down your phone number",
+            "Please fill this form in and write down your phone number"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d258-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Ray turned on his torch.",
+            "Ray gave up cigarettes.",
+            "Take off your shoes, please.",
+            "Mali puts on her gloves.",
+            "Ann looks after her dog.",
+            "Leo wants to find out how planes fly.",
+            "Tidy up your room.",
+            "Throw away the old papers.",
+            "Where is my toothbrush?",
+            "Check the plug.",
+            "Turn on the kettle.",
+            "The washing machine is noisy."
+          ]
+        },
+        {
+          "id": "d258-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าว่าคุณทำอย่างไรเมื่อของในบ้านเสีย ใช้ break down, look up, turn off"
+          },
+          "prompt": "What do you do when something breaks down at home?",
+          "sampleAnswer": "When the kettle breaks down, I check the plug first. Then I look up the problem on my phone.",
+          "keywords": [
+            "break",
+            "look up"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read and review",
+        "th": "อ่านและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d258-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "It was a busy week. On Monday morning the kettle did not work, but the problem was only the plug. On Saturday Leo tidied up his room and threw away his old papers. Ray gave up cigarettes ten years ago, and he told Leo, \"Never give up!\" On Thursday Nan's bag was missing on the train. She thought someone stole it, so she filled in a form at the station office. A passenger found it the next day. In December the family will check in early at the airport, and Leo wants to find out how a big airport works. Leo looked up the word \"timetable\" in his dictionary.",
+          "questions": [
+            {
+              "question": {
+                "en": "What was wrong with the kettle?",
+                "th": "กาต้มน้ำมีปัญหาอะไร"
+              },
+              "choices": [
+                "The plug",
+                "The engine",
+                "The drawer"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Nan do at the station office?",
+                "th": "แนนทำอะไรที่สำนักงานของสถานี"
+              },
+              "choices": [
+                "She filled in a form.",
+                "She bought a ticket.",
+                "She looked up a word."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo look up in his dictionary?",
+                "th": "ลีโอค้นคำอะไรในพจนานุกรม"
+              },
+              "choices": [
+                "Timetable",
+                "Petrol",
+                "Engine"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d258-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Mali",
+            "put",
+            "her",
+            "gloves",
+            "on",
+            "before",
+            "lunch"
+          ],
+          "answer": "Mali put her gloves on before lunch",
+          "accept": [
+            "Mali put on her gloves before lunch",
+            "Before lunch Mali put her gloves on",
+            "Before lunch Mali put on her gloves"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d258-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำเล็ก (ปิด; ขึ้น)"
+          },
+          "text": "It is late. Turn ___ the light and go to bed. We waited on the platform, and then we got ___ the train.",
+          "answer": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "id": "d258-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หยิบของเล่นของลูกขึ้นมาเก็บด้วยนะ ลีโอ",
+          "accept": [
+            "Please pick up your toys, Leo",
+            "pick up your toys, Leo",
+            "Please pick your toys up, Leo",
+            "pick your toys up, Leo",
+            "Leo, please pick up your toys",
+            "Leo, pick up your toys",
+            "Leo, please pick your toys up",
+            "Leo, pick your toys up"
+          ]
+        },
+        {
+          "id": "d258-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ช่วยไปรับเรย์ที่สถานีได้ไหม",
+          "accept": [
+            "Can you pick up Ray at the station",
+            "Can you pick up Ray from the station",
+            "Could you pick up Ray at the station",
+            "Could you pick up Ray from the station",
+            "Can you pick Ray up at the station",
+            "Can you pick Ray up from the station",
+            "Could you pick Ray up at the station",
+            "Could you pick Ray up from the station",
+            "Can you pick up Ray at the station, please",
+            "Can you pick up Ray from the station, please",
+            "Could you pick up Ray at the station, please",
+            "Could you pick up Ray from the station, please",
+            "Can you pick Ray up at the station, please",
+            "Can you pick Ray up from the station, please",
+            "Could you pick Ray up at the station, please",
+            "Could you pick Ray up from the station, please"
+          ]
+        },
+        {
+          "id": "d258-write-05",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถอดรองเท้าก่อนเข้าบ้านนะ",
+          "accept": [
+            "Take off your shoes before you come into the house",
+            "Take off your shoes before you go into the house",
+            "Take your shoes off before you come into the house",
+            "Take your shoes off before you go into the house",
+            "Before you come into the house, take off your shoes",
+            "Before you go into the house, take off your shoes",
+            "Before you come into the house, take your shoes off",
+            "Before you go into the house, take your shoes off",
+            "Take off your shoes before you come in",
+            "Take off your shoes before you go in",
+            "Take your shoes off before you come in",
+            "Take your shoes off before you go in",
+            "Before you come in, take off your shoes",
+            "Before you go in, take off your shoes",
+            "Before you come in, take your shoes off",
+            "Before you go in, take your shoes off"
+          ]
+        },
+        {
+          "id": "d258-write-06",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write about a day when things went wrong. Use five phrasal verbs (for example: look for, break down, get off, pick up, fill in).",
+          "minWords": 20
+        },
+        {
+          "id": "d258-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-timetable"
+        }
+      ]
+    }
+  ]
+}

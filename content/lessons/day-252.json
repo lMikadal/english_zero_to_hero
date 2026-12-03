@@ -1,0 +1,285 @@
+{
+  "day": 252,
+  "phase": 3,
+  "week": 36,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: a place that is special to me",
+    "th": "ภารกิจ: สถานที่ที่สำคัญสำหรับฉัน"
+  },
+  "objectives": [
+    {
+      "en": "Describe a special place with where, whose, who and that",
+      "th": "บรรยายสถานที่สำคัญด้วย where, whose, who และ that"
+    },
+    {
+      "en": "Talk about the people who are part of that place",
+      "th": "พูดถึงคนที่เกี่ยวข้องกับสถานที่นั้น"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d252-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เสียงขึ้นเล็กน้อยที่ live แล้วเสียงตกที่ nature"
+          },
+          "text": "The town where my grandparents live is close to nature.",
+          "ipa": "/ðə taʊn wer maɪ ˈɡrænperənts lɪv ɪz kloʊs tə ˈneɪtʃər/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: special places",
+        "th": "ฟัง: สถานที่สำคัญ"
+      },
+      "exercises": [
+        {
+          "id": "d252-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแอนแล้วตอบว่าเพื่อนบ้านพิเศษอย่างไร"
+          },
+          "audioText": "Ann: The place that is special to me is my aunt's farm. It is a small community, and there are a lot of animals. My aunt's neighbour is a farmer whose horses are very friendly. Every summer my cousins and I go there.",
+          "question": {
+            "en": "What is special about the neighbour?",
+            "th": "เพื่อนบ้านพิเศษอย่างไร"
+          },
+          "choices": [
+            "His horses are friendly.",
+            "He lives alone.",
+            "He has a big car."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d252-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าสถานที่ไหนสำคัญกับโรส"
+          },
+          "audioText": "Dan: The place that is special to me is the university where I studied. I met a lot of close friends there. Rose: And the place that is special to me is the seaside near my grandmother's village. I can still describe her house.",
+          "question": {
+            "en": "Which place is special to Rose?",
+            "th": "สถานที่ไหนสำคัญกับโรส"
+          },
+          "choices": [
+            "The seaside near her grandmother's village",
+            "The university where Dan studied",
+            "A farm"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d252-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The university where Dan studied is in the capital."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my special place",
+        "th": "พูด: สถานที่พิเศษของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d252-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The place that is special to me is my aunt's farm.",
+            "Her neighbour is a farmer whose horses are friendly.",
+            "I met close friends at the university where I studied.",
+            "I can still describe my grandmother's house.",
+            "Many relatives came to the celebration.",
+            "My niece and nephew look similar.",
+            "We had a small argument, but we said sorry.",
+            "I want to rent a small house on the coast.",
+            "Is there a church nearby?"
+          ]
+        },
+        {
+          "id": "d252-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บรรยายสถานที่ที่สำคัญสำหรับคุณ และบอกว่าไปกับใคร ใช้ where / that / who"
+          },
+          "prompt": "Describe a place that is special to you. Who do you go there with?",
+          "sampleAnswer": "The place that is special to me is a beach on the coast. I go there with my sister, and we walk where the water is warm.",
+          "keywords": [
+            "where",
+            "that"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ann's special place",
+        "th": "อ่าน: สถานที่พิเศษของแอน"
+      },
+      "exercises": [
+        {
+          "id": "d252-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Ann wrote about the place that is special to her. \"My aunt lives on a farm in a small community near Chiang Mai. The population is small, and everyone knows everyone. My aunt's neighbour is a farmer whose horses are very friendly. I want a farm like that one day! When I arrive, my aunt hugs me, and we have a small celebration with cake. When I leave, I sometimes cry. Do you know anyone who has a special place like this? Write to me and describe it!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Where does Ann's aunt live?",
+                "th": "ป้าของแอนอยู่ที่ไหน"
+              },
+              "choices": [
+                "On a farm near Chiang Mai",
+                "In the capital",
+                "On the coast"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Ann's aunt do when Ann arrives?",
+                "th": "ป้าของแอนทำอะไรเมื่อแอนมาถึง"
+              },
+              "choices": [
+                "She hugs Ann.",
+                "She cries.",
+                "She sells a horse."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Ann want one day?",
+                "th": "วันหนึ่งแอนอยากได้อะไร"
+              },
+              "choices": [
+                "A farm",
+                "A church",
+                "A university"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my special place",
+        "th": "เขียน: สถานที่พิเศษของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d252-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "This",
+            "is",
+            "the",
+            "town",
+            "where",
+            "my",
+            "grandparents",
+            "live"
+          ],
+          "answer": "This is the town where my grandparents live",
+          "statementOnly": true
+        },
+        {
+          "id": "d252-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม whose หรือ where"
+          },
+          "text": "My aunt's neighbour is a farmer ___ horses are friendly. The farm ___ my aunt lives is near Chiang Mai.",
+          "answer": [
+            "whose",
+            "where"
+          ]
+        },
+        {
+          "id": "d252-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "นี่คือมหาวิทยาลัยที่แดนเรียนเมื่อหลายปีที่แล้ว",
+          "accept": [
+            "This is the university where Dan studied many years ago",
+            "This is the university that Dan studied at many years ago",
+            "This is the university which Dan studied at many years ago",
+            "This is the university Dan studied at many years ago",
+            "This is the university at which Dan studied many years ago"
+          ]
+        },
+        {
+          "id": "d252-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผู้ชายที่ม้าของเขาเป็นมิตรคือเพื่อนบ้านของป้าฉัน",
+          "accept": [
+            "The man whose horses are friendly is my aunt's neighbour",
+            "The man whose horse is friendly is my aunt's neighbour",
+            "My aunt's neighbour is the man whose horses are friendly",
+            "My aunt's neighbour is the man whose horse is friendly",
+            "The man who has friendly horses is my aunt's neighbour",
+            "The man who has a friendly horse is my aunt's neighbour",
+            "The man that has friendly horses is my aunt's neighbour",
+            "The man that has a friendly horse is my aunt's neighbour",
+            "My aunt's neighbour is the man who has friendly horses",
+            "My aunt's neighbour is the man who has a friendly horse",
+            "My aunt's neighbour is the man that has friendly horses",
+            "My aunt's neighbour is the man that has a friendly horse"
+          ]
+        },
+        {
+          "id": "d252-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write about a place that is special to you. Say where it is, who you go there with and why it is special. Use where, whose, who or that. Write six sentences.",
+          "minWords": 30
+        },
+        {
+          "id": "d252-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-relationship"
+        }
+      ]
+    }
+  ]
+}

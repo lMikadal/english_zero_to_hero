@@ -1,0 +1,367 @@
+{
+  "day": 249,
+  "phase": 3,
+  "week": 36,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Families and friends",
+    "th": "ครอบครัวและเพื่อน"
+  },
+  "objectives": [
+    {
+      "en": "Talk about family members: nephew, niece, twins, grandparents",
+      "th": "พูดถึงคนในครอบครัว: หลานชาย หลานสาว ฝาแฝด ปู่ย่าตายาย"
+    },
+    {
+      "en": "Describe people with whose: Nan has a sister whose children are twins",
+      "th": "บรรยายคนด้วย whose: Nan has a sister whose children are twins"
+    },
+    {
+      "en": "Talk about friendship and arguments",
+      "th": "พูดเรื่องมิตรภาพและการทะเลาะกัน"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-nephew",
+    "v-niece",
+    "v-twin",
+    "v-marriage",
+    "v-argue",
+    "v-argument",
+    "v-similar",
+    "v-grandparent",
+    "v-friendship"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Intonation: long subjects with whose",
+        "th": "ทำนองเสียง: ประธานยาวที่มี whose"
+      },
+      "exercises": [
+        {
+          "id": "d249-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "intonation",
+          "ipa": "intonation",
+          "tipTh": "ประธานยาวที่มี whose + นาม เป็นก้อนแรก เสียงขึ้นเล็กน้อยท้ายก้อน แล้วเสียงตกตอนจบประโยค: The boy whose toys are on the floor ↗ is Nan's nephew ↘ พูด whose ติดกับนามที่ตามมา (whose toys) ไม่หยุดตรงกลาง",
+          "examples": [
+            "The boy whose toys are on the floor",
+            "is Nan's nephew."
+          ]
+        },
+        {
+          "id": "d249-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เสียงขึ้นเล็กน้อยที่ floor แล้วเสียงตกที่ nephew"
+          },
+          "text": "The boy whose toys are on the floor is Nan's nephew.",
+          "ipa": "/ðə bɔɪ huːz tɔɪz ər ɑːn ðə flɔːr ɪz nænz ˈnefjuː/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: families",
+        "th": "ฟัง: ครอบครัว"
+      },
+      "exercises": [
+        {
+          "id": "d249-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแนนแล้วตอบว่าหลานสาวของเธอชอบอะไร"
+          },
+          "audioText": "Nan: My sister has twins, a boy and a girl. They are five. My nephew loves cars, and my niece loves drawing. They look very similar, but they are not the same. Sometimes they argue about toys! On Mondays they stay with their grandparents.",
+          "question": {
+            "en": "What does Nan's niece love?",
+            "th": "หลานสาวของแนนชอบอะไร"
+          },
+          "choices": [
+            "Drawing",
+            "Cars",
+            "Football"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d249-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-nephew"
+            },
+            {
+              "vocabId": "v-niece"
+            },
+            {
+              "vocabId": "v-twin"
+            },
+            {
+              "vocabId": "v-marriage"
+            },
+            {
+              "vocabId": "v-argue"
+            }
+          ]
+        },
+        {
+          "id": "d249-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-argument"
+            },
+            {
+              "vocabId": "v-similar"
+            },
+            {
+              "vocabId": "v-grandparent"
+            },
+            {
+              "vocabId": "v-friendship"
+            }
+          ]
+        },
+        {
+          "id": "d249-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมลีโอเศร้า"
+          },
+          "audioText": "Rose: Leo, why are you sad? Leo: Ann and I had an argument about our project. Rose: You have a strong friendship. Talk to her and say sorry. Leo: You are right. Rose: And remember, I argue with your father sometimes, but we have a happy marriage!",
+          "question": {
+            "en": "Why is Leo sad?",
+            "th": "ทำไมลีโอเศร้า"
+          },
+          "choices": [
+            "He had an argument with Ann.",
+            "He lost his project.",
+            "His grandparents are ill."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d249-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Nan's niece and nephew are twins.",
+          "accept": [
+            "Nan's nephew and niece are twins"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my family",
+        "th": "พูด: ครอบครัวของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d249-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Nan has a sister whose children are twins.",
+            "My nephew loves cars.",
+            "My niece loves drawing.",
+            "The twins look very similar.",
+            "They sometimes argue about toys.",
+            "Leo and Ann had a small argument.",
+            "They have a strong friendship.",
+            "Dan and Rose have a happy marriage.",
+            "Leo is close to his grandparents."
+          ]
+        },
+        {
+          "id": "d249-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าว่าใครในครอบครัวคล้ายกับคุณ ใช้ similar to และ argue ได้"
+          },
+          "prompt": "Who in your family is similar to you?",
+          "sampleAnswer": "My brother is very similar to me. We both like music, but we sometimes argue about the TV.",
+          "keywords": [
+            "similar"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's sister's twins",
+        "th": "อ่าน: ฝาแฝดของพี่สาวแนน"
+      },
+      "exercises": [
+        {
+          "id": "d249-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan has a sister whose children are twins. Nan's sister and her husband have a happy marriage. Nan's nephew and niece are five, and they look very similar. But they are not the same. The boy is quiet and loves cars. The girl is loud and loves drawing. They often argue about toys, but after an argument they say sorry and play again. They stay with their grandparents on Mondays, and Nan visits them once a month. \"Their friendship is special,\" Nan says. \"They argue a lot, but they are good friends.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "How old are the twins?",
+                "th": "ฝาแฝดอายุเท่าไร"
+              },
+              "choices": [
+                "Five",
+                "Nine",
+                "Two"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What do the twins often argue about?",
+                "th": "ฝาแฝดมักทะเลาะกันเรื่องอะไร"
+              },
+              "choices": [
+                "Toys",
+                "Food",
+                "Cars on the road"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who do the twins stay with on Mondays?",
+                "th": "ฝาแฝดอยู่กับใครในวันจันทร์"
+              },
+              "choices": [
+                "Their grandparents",
+                "Nan",
+                "Their teacher"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: family and friends",
+        "th": "เขียน: ครอบครัวและเพื่อน"
+      },
+      "exercises": [
+        {
+          "id": "d249-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม argue (เถียงกัน) หรือ argument (การทะเลาะ)"
+          },
+          "text": "Leo and Ann sometimes ___ about chess. Last week they had a small ___ about their project.",
+          "answer": [
+            "argue",
+            "argument"
+          ]
+        },
+        {
+          "id": "d249-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Leo",
+            "and",
+            "his",
+            "father",
+            "are",
+            "very",
+            "similar"
+          ],
+          "answer": "Leo and his father are very similar",
+          "accept": [
+            "His father and Leo are very similar"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d249-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หลานสาวและหลานชายของแนนเป็นฝาแฝด",
+          "accept": [
+            "Nan's niece and nephew are twins",
+            "Nan's nephew and niece are twins"
+          ]
+        },
+        {
+          "id": "d249-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แนนมีพี่สาวที่ลูก ๆ ของเธอเป็นฝาแฝด",
+          "accept": [
+            "Nan has a sister whose children are twins",
+            "Nan has a sister whose kids are twins",
+            "Nan has an older sister whose children are twins",
+            "Nan has an older sister whose kids are twins",
+            "Nan has a sister who has twins",
+            "Nan has a sister that has twins",
+            "Nan has an older sister who has twins",
+            "Nan has an older sister that has twins",
+            "Nan's older sister has twins",
+            "Nan's sister has twins"
+          ]
+        },
+        {
+          "id": "d249-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-similar",
+          "prompt": "เขียนหนึ่งประโยคเปรียบเทียบคนหรือของสองอย่างที่คล้ายกัน ใช้ similar",
+          "samples": [
+            {
+              "en": "My sister and I are very similar.",
+              "th": "ฉันกับพี่สาวคล้ายกันมาก"
+            },
+            {
+              "en": "This bag is similar to the bag that I lost.",
+              "th": "กระเป๋าใบนี้คล้ายกับใบที่ฉันทำหาย"
+            }
+          ]
+        },
+        {
+          "id": "d249-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-nephew"
+        }
+      ]
+    }
+  ]
+}

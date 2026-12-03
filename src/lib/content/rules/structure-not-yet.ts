@@ -2,7 +2,8 @@
 // word-level grammar gates cannot see. Each detector is narrow on purpose (a missed hit is cheaper than a noisy rule); "day 271" is the
 // placeholder for phase 4 (not in the phase-3 outline). Structures that cannot be found cheaply (verb + to / bare infinitive patterns,
 // "so / such", future "will" for decisions, noun clauses after "know / think") are NOT here: leave them to the reviewer.
-// Conditionals (if / unless) and the present continuous for the future were detectors here until weeks 28-29; they are now ERROR gates of grammar-not-yet; so are would beyond would like (204) and could / was able to (211) since weeks 30-31.
+// Conditionals (if / unless) and the present continuous for the future were detectors here until weeks 28-29; they are now ERROR gates of grammar-not-yet; so are would beyond would like (204) and could / was able to (211) since weeks 30-31,
+// and where / whose relatives (246) and the phrasal verbs of the bank (253 / 254, one gate per entry) since weeks 36-37.
 import type { Problem } from "../loader";
 import type { Exercise } from "../schema";
 import { isParticipleLike } from "@/lib/answers/equivalents";
@@ -21,7 +22,6 @@ export type StructureHelpers = { nouns: ReadonlySet<string>; adjectives: Readonl
 export type StructureDetector = { id: string; day: number; what: string; test: (s: string, h: StructureHelpers) => boolean };
 
 const ADJ_PARTICIPLES = new Set(["married", "lost", "tired", "bored", "interested", "excited", "worried", "scared", "surprised", "crowded", "closed", "open", "born", "dressed", "broken", "finished", "used", "ready", "relaxed", "shocked", "pleased", "satisfied", "confused", "disappointed", "embarrassed", "frightened", "amazed"]);
-const PHRASAL = /\b(?:look(?:s|ed|ing)?\s+(?:for|after|up|forward)|turn(?:s|ed|ing)?\s+(?:on|off|up|down)|pick(?:s|ed|ing)?\s+up|give(?:s|n)?\s+up|gave\s+up|put(?:s|ting)?\s+(?:on|off|out|away)|take(?:s|n)?\s+(?:off|out|away)|took\s+(?:off|out|away)|find(?:s|ing)?\s+out|found\s+out|set(?:s|ting)?\s+up|carry\s+on|switch(?:es|ed)?\s+(?:on|off)|fill(?:s|ed)?\s+in|throw(?:s|n)?\s+away|threw\s+away)\b/;
 const BY_NOT_AGENT = /^(?:by\s+(?:\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight|then|bus|train|car|boat|taxi|plane|bike|air|sea|hand|myself|yourself|himself|herself|itself|ourselves|themselves|the\s+(?:end|time|way|side|sea|river|lake|window|door)))/;
 
 export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
@@ -33,10 +33,6 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
       [...s.matchAll(/\b(?:has|have|had)\s+(?:not\s+|never\s+|just\s+|already\s+)*been\s+(?:(?:not|never|just|already|also)\s+)*([a-z]+)\b/g)].some((m) => (h.participles.has(m[1]) || isParticipleLike(m[1])) && !h.adjectives.has(m[1]) && !ADJ_PARTICIPLES.has(m[1]) && m[1] !== "been"),
   },
   {
-    id: "relative-where-whose", day: 246, what: "a relative clause with where / whose (the place where we met, the woman whose bag is red); who / which / that are error gates of grammar-not-yet (239, 240)",
-    test: (s, h) => !s.trim().endsWith("?") && [...s.matchAll(/\b([a-z]+)\s+(where|whose)\s+([a-z]+)/g)].some((m) => h.nouns.has(m[1])),
-  },
-  {
     id: "non-defining-relative", day: PHASE_4_DAY, what: "a non-defining relative clause (a comma + who / which: My friend, who lives in Chiang Mai, ...)",
     test: (s, h) => !s.trim().endsWith("?") && [...s.matchAll(/\b([a-z]+)\s*,\s*(?:who|which)\s+[a-z]/g)].some((m) => h.nouns.has(m[1]) || NAMES.has(m[1])),
   },
@@ -46,7 +42,6 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
   { id: "past-perfect", day: PHASE_4_DAY, what: "the past perfect (had + past participle)", test: (s, h) => [...s.matchAll(/\bhad\s+(?:(?:never|already|just|not|also|ever)\s+)*([a-z]+)\b/g)].some((m) => m[1] !== "to" && (h.participles.has(m[1]) && !h.nouns.has(m[1])) && /^(?:been|gone|seen|eaten|done|taken|written|given|finished|visited|left|made|arrived|started|lost|forgotten|worked|played|lived)$/.test(m[1])) },
   { id: "contracted-perfect", day: 151, what: "'s / 've before a past participle (He's been, I've seen)", test: (s) => /\b(?:he|she|it|there|that|who|what|where|i|you|we|they)'(?:s|ve)\s+(?:never\s+|already\s+|just\s+|not\s+|also\s+)?(?:been|gone|seen|eaten|written|taken|given|driven|ridden|spoken|swum|sung|drawn|forgotten|flown|done)\b/.test(s) },
   { id: "have-got", day: PHASE_4_DAY, what: "have got / has got", test: (s) => /\b(?:have|has|haven't|hasn't)\s+(?:not\s+)?got\b|\b(?:i|you|we|they|he|she|it)'(?:ve|s)\s+(?:not\s+)?got\b/.test(s) },
-  { id: "phrasal-verb", day: 253, what: "a phrasal verb (look for, turn on, pick up, give up ...)", test: (s) => PHRASAL.test(s) },
   { id: "question-tag", day: PHASE_4_DAY, what: "a question tag (..., isn't it? ..., don't you?)", test: (s) => /,\s*(?:isn't|aren't|wasn't|weren't|don't|doesn't|didn't|haven't|hasn't|won't|can't|couldn't|shouldn't|wouldn't|is|are|do|does|did|has|have)\s+(?:it|he|she|you|we|they|i|there)\s*\?\s*$/.test(s.trim()) },
   { id: "it-adj-to", day: PHASE_4_DAY, what: "It is + adjective + to + verb (It is easy to learn)", test: (s, h) => [...s.matchAll(/\bit(?:'s|\s+is|\s+was)\s+(?:not\s+|very\s+|so\s+)?([a-z]+)\s+to\s+(?!(?:the|a|an|my|your|his|her|our|their|this|that|these|those|me|him|us|them|it|you|school|home|bed|work)\b)[a-z]+/g)].some((m) => h.adjectives.has(m[1])) },
 ];
