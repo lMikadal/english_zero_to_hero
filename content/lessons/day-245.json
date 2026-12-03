@@ -1,0 +1,284 @@
+{
+  "day": 245,
+  "phase": 3,
+  "week": 35,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: my recommendations",
+    "th": "ภารกิจ: สิ่งที่ฉันแนะนำ"
+  },
+  "objectives": [
+    {
+      "en": "Write a short recommendation with who / which / that",
+      "th": "เขียนคำแนะนำสั้น ๆ ด้วย who / which / that"
+    },
+    {
+      "en": "Describe a person, a thing and a place that you like",
+      "th": "บรรยายคน ของ และสถานที่ที่คุณชอบ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d245-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม พูด The cafe that I like เป็นก้อนเดียว แล้วเว้นนิดหนึ่งก่อน has"
+          },
+          "text": "The cafe that I like has a lovely garden.",
+          "ipa": "/ðə kæˈfeɪ ðət aɪ laɪk hæz ə ˈlʌvli ˈɡɑːrdn/",
+          "phonemes": [
+            "stress"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: recommendations",
+        "th": "ฟัง: คำแนะนำ"
+      },
+      "exercises": [
+        {
+          "id": "d245-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสพูดถึงการ์ตูนว่าอย่างไร"
+          },
+          "audioText": "Rose: Nan, you should try the new cartoon that Leo watches. It is excellent, and the actor who plays the cat is very funny. Nan: Is it a cartoon for children? Rose: Yes, but I like it, too!",
+          "question": {
+            "en": "What does Rose say about the cartoon?",
+            "th": "โรสพูดถึงการ์ตูนว่าอย่างไร"
+          },
+          "choices": [
+            "It is excellent.",
+            "It is awful.",
+            "It is ordinary."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d245-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าของที่แดนต้องใช้อยู่ที่ไหน"
+          },
+          "audioText": "Dan: I need a tool that can fix the lamp. Leo: Ray has a box of tools. The thing that you need is in the box with the red button. Dan: Thanks. You are very helpful!",
+          "question": {
+            "en": "Where is the thing that Dan needs?",
+            "th": "ของที่แดนต้องใช้อยู่ที่ไหน"
+          },
+          "choices": [
+            "In Ray's box of tools",
+            "In Dan's pocket",
+            "In the kitchen"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d245-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The cafe that I like has a lovely garden."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: recommend",
+        "th": "พูด: แนะนำ"
+      },
+      "exercises": [
+        {
+          "id": "d245-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "You should try the cartoon that Leo watches.",
+            "The actor who plays the cat is funny.",
+            "The thing that you need is in the box.",
+            "Ray has a box of tools.",
+            "The cafe that I like is bright and colourful.",
+            "The staff are friendly, and the seafood is fresh.",
+            "Nan has a style that I like.",
+            "The person who helped me was very kind."
+          ]
+        },
+        {
+          "id": "d245-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "แนะนำตลาดหรือร้านกาแฟที่คุณชอบและบอกเหตุผล ใช้ that / which"
+          },
+          "prompt": "Tell me about a market or a cafe that you like. Why should I go there?",
+          "sampleAnswer": "You should visit the market that is near my house. It is colourful, and the food that they sell is cheap.",
+          "keywords": [
+            "that"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ann's recommendations",
+        "th": "อ่าน: คำแนะนำของแอน"
+      },
+      "exercises": [
+        {
+          "id": "d245-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Ann writes for the school newspaper. This week she wrote about things that she likes. \"The book that I liked most this month is about a girl who travels in space. It is excellent. The best cartoon is the one that has a funny cat. The cafe near the school is lovely. The staff who work in it are helpful, and they make pork noodles that are very cheap. Do not buy the pens that are sold at the station. They are awful!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What is the book that Ann liked about?",
+                "th": "หนังสือที่แอนชอบเกี่ยวกับอะไร"
+              },
+              "choices": [
+                "A girl who travels in space",
+                "A funny cat",
+                "A cafe"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Ann say about the staff at the cafe?",
+                "th": "แอนพูดถึงพนักงานที่ร้านกาแฟว่าอย่างไร"
+              },
+              "choices": [
+                "They are helpful.",
+                "They are awful.",
+                "They are expensive."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What should you not buy?",
+                "th": "ไม่ควรซื้ออะไร"
+              },
+              "choices": [
+                "The pens that are sold at the station",
+                "The pork noodles",
+                "The book about space"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my recommendations",
+        "th": "เขียน: สิ่งที่ฉันแนะนำ"
+      },
+      "exercises": [
+        {
+          "id": "d245-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "thing",
+            "that",
+            "you",
+            "need",
+            "is",
+            "in",
+            "the",
+            "box"
+          ],
+          "answer": "The thing that you need is in the box",
+          "statementOnly": true
+        },
+        {
+          "id": "d245-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาปัจจุบัน (เล่นเป็น; ใช้)"
+          },
+          "text": "The actor who ___ the king is handsome. The tool that Dan ___ every day is old.",
+          "answer": [
+            "plays",
+            "uses"
+          ]
+        },
+        {
+          "id": "d245-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ร้านกาแฟที่ฉันชอบมีสวนสวยมาก",
+          "accept": [
+            "The cafe that I like has a lovely garden",
+            "The cafe that I like has a very beautiful garden",
+            "The cafe that I like has a beautiful garden",
+            "The cafe which I like has a lovely garden",
+            "The cafe which I like has a very beautiful garden",
+            "The cafe which I like has a beautiful garden",
+            "The cafe I like has a lovely garden",
+            "The cafe I like has a very beautiful garden",
+            "The cafe I like has a beautiful garden",
+            "The cafe that I like has a very lovely garden",
+            "The cafe which I like has a very lovely garden",
+            "The cafe I like has a very lovely garden"
+          ]
+        },
+        {
+          "id": "d245-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ผู้หญิงที่ช่วยฉันเมื่อวานเป็นพยาบาล",
+          "accept": [
+            "The woman who helped me yesterday is a nurse",
+            "The woman that helped me yesterday is a nurse"
+          ]
+        },
+        {
+          "id": "d245-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write a short recommendation of five sentences: a person who you like, a thing that you use and a place that you love. Use who, which or that, and say why.",
+          "minWords": 25
+        },
+        {
+          "id": "d245-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-person"
+        }
+      ]
+    }
+  ]
+}
