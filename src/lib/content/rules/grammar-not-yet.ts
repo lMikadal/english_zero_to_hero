@@ -192,7 +192,7 @@ const REL_AUX = new Set(["is", "are", "was", "were", "has", "have", "had", "can"
  * a noun complement (the news that ...), a comma before the pronoun (non-defining, a warning of structure-not-yet).
  */
 export function relativeClauses(s: string, nouns: ReadonlySet<string>, verbs: ReadonlySet<string>, names: ReadonlySet<string> = NAME_WORDS): ("subject" | "object")[] {
-  const t = s.replace(/[’]/g, "'").toLowerCase().match(/[a-z]+(?:'[a-z]+)?|[,:;"“”()/]/g) ?? []; // punctuation stays a token: "Leo's cousin: Which ...", "subject: Who ..."
+  const t = s.replace(/[’]/g, "'").toLowerCase().match(/[a-z]+(?:'[a-z]+)?|_{3}|[,:;"“”()/]/g) ?? []; // punctuation and a fill_blank gap stay tokens: "Leo's cousin: Which ...", "subject: Who ..."
   const out: ("subject" | "object")[] = [];
   for (let i = 1; i < t.length; i++) {
     const w = t[i];
@@ -206,6 +206,7 @@ export function relativeClauses(s: string, nouns: ReadonlySet<string>, verbs: Re
       continue;
     }
     const next = t[i + 1] ?? "";
+    if (next === "___") { out.push("subject"); continue; } // "The man who ___ a beard": the gap is the verb
     if (w === "that" && nouns.has(next) && !REL_DET.has(next) && !verbs.has(t[i + 2] ?? "") && !REL_AUX.has(t[i + 2] ?? "")) continue; // that book (a determiner)
     if (REL_SUBJECT.has(next) || names.has(next) || REL_DET.has(next) || (nouns.has(next) && (verbs.has(t[i + 2] ?? "") || REL_AUX.has(t[i + 2] ?? "")))) out.push("object");
     else if (verbs.has(next) || REL_AUX.has(next)) out.push("subject");
