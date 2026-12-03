@@ -332,23 +332,15 @@
           "th": "ไม่น่าจะใช่แดน เขาอยู่ที่โรงพยาบาล",
           "accept": [
             "It can't be Dan. He is at the hospital",
-            "It can't be Dan, He is at the hospital",
             "It can't be Dan. He's at the hospital",
-            "It can't be Dan, He's at the hospital",
             "It can't be Dan, because he is at the hospital",
             "It can't be Dan, because he's at the hospital",
             "It probably isn't Dan. He is at the hospital",
             "It probably isn't Dan. He's at the hospital",
-            "It probably isn't Dan, He is at the hospital",
-            "It probably isn't Dan, He's at the hospital",
             "It is probably not Dan. He is at the hospital",
             "It is probably not Dan. He's at the hospital",
-            "It is probably not Dan, He is at the hospital",
-            "It is probably not Dan, He's at the hospital",
             "It's probably not Dan. He is at the hospital",
-            "It's probably not Dan. He's at the hospital",
-            "It's probably not Dan, He is at the hospital",
-            "It's probably not Dan, He's at the hospital"
+            "It's probably not Dan. He's at the hospital"
           ]
         },
         {
