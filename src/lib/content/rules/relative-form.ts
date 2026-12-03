@@ -6,6 +6,9 @@
 //                            "the man who I met him"), and what as a relative pronoun ("the thing what I like").
 //                            Nouns that are neither clearly people nor things (animals, groups: cat, team, family) are not read for
 //                            who / which; a noun complement ("the news that it is closed"), so ... that and that as a determiner are skipped.
+//                            Weeks 36-37 add three where / whose mistakes: which / that for a place whose clause has no object and no preposition
+//                            ("the place which I was born", "the town that I live": use where, or a preposition at the end), who's for whose
+//                            ("the man who's car is red", "Who's bag is this?": who's is who is) and a possessive after whose ("whose his car").
 //  "relative-accept" (ERROR) a translation (translate_th_en accept) with a relative clause accepts the other correct pronouns:
 //                            who <-> that for people, which <-> that for things, and the form with no pronoun when the pronoun is the
 //                            object ("The cake that Rose made" -> "The cake Rose made"; never for a subject: "The man lives here" is
@@ -54,10 +57,40 @@ function isThing(w: string, nouns: ReadonlySet<string>): boolean {
   return nouns.has(w) && !isPerson(w) && !EITHER.has(w) && !ANIMAL_TOPIC_WORDS.has(w) && !/(?:er|or|ist|ian)s?$/.test(w);
 }
 
+/** Places: "the place where ..." (where = in / at that place). */
+const PLACE_NOUNS = new Set(["place", "town", "city", "village", "country", "house", "home", "flat", "apartment", "room", "cafe", "restaurant", "hotel", "shop", "market", "school", "university", "college", "hospital", "office", "street", "park", "beach", "island", "area", "building", "church", "temple", "station", "airport", "farm", "garden", "neighbourhood", "coast", "seaside"]);
+/** Verbs that take no object (and "was / were born"): after "the town that I ..." they need where or a preposition at the end of the clause. */
+const PLACE_VERB = /^(?:live|lives|lived|work|works|worked|stay|stays|stayed|sleep|sleeps|slept|study|studies|studied|grow|grew|grows|met|meet)$/;
+const WHOSE_POSSESSIVE = new Set(["his", "her", "their", "my", "your", "our", "its", "the", "a", "an"]);
+const PREPOSITION_END = new Set(["in", "at", "on", "to", "from", "near", "with", "for"]);
+
+function whereWhoseMistake(t: string[], i: number, nouns: ReadonlySet<string>): string | undefined {
+  const w = t[i], prev = t[i - 1], next = t[i + 1] ?? "";
+  if (w === "who's" && nouns.has(next) && !DETS.has(next) && (i === 0 || nouns.has(prev) || prev === "," || prev === ":"))
+    return `"who's ${next}": who's is "who is"; for the owner use whose ("whose ${next}").`;
+  if (w === "whose" && WHOSE_POSSESSIVE.has(next)) return `"whose ${next}": whose already means "his / her / their", so leave out "${next}" ("whose ${t[i + 2] ?? "..."}").`;
+  if ((w === "which" || w === "that") && PLACE_NOUNS.has(prev)) {
+    let j = i + 1;
+    if (SUBJECTS.has(t[j]) || NAMES.has(t[j])) j += 1;
+    else if (DETS.has(t[j]) && nouns.has(t[j + 1] ?? "")) j += 2;
+    else return undefined;
+    let verb = t[j] ?? "";
+    if ((verb === "was" || verb === "were") && t[j + 1] === "born") { verb = "was born"; j += 2; }
+    else if (PLACE_VERB.test(verb)) j += (/^gr[eo]w/.test(verb) && t[j + 1] === "up") ? 2 : 1;
+    else return undefined;
+    if (PREPOSITION_END.has(t[j] ?? "")) return undefined;
+    return `"${prev} ${w} ... ${verb}": the clause has no object, so ${w} needs a preposition; use where ("the ${prev} where ... ${verb}") or put the preposition at the end ("the ${prev} that ... ${verb} in").`;
+  }
+  return undefined;
+}
+
 function findMistake(t: string[], nouns: ReadonlySet<string>): string | undefined {
   const soThat = t.some((x) => x === "so" || x === "such");
+  if (t[0] === "who's") { const m = whereWhoseMistake(t, 0, nouns); if (m) return m; }
   for (let i = 1; i < t.length; i++) {
     const w = t[i], prev = t[i - 1], next = t[i + 1] ?? "";
+    const ww = whereWhoseMistake(t, i, nouns);
+    if (ww) return ww;
     if (w === "which" && isPerson(prev) && t[i - 2] !== "of") return `"${prev} which": use who or that for people ("the ${prev} who ...").`;
     if (w === "who" && isThing(prev, nouns) && t[i - 2] !== ",")
       return `"${prev} who": use which or that for things ("the ${prev} that ...").`;

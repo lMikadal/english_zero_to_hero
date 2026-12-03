@@ -17,6 +17,7 @@ import { ALWAYS_ALLOWED, PROPER_NAMES } from "./allowlists";
 import { glossedWords, learnerEnglish, type LearnerField } from "./learner-text";
 import type { Exercise } from "../schema";
 import { surfaceForms, tokenize } from "./lexicon";
+import { phrasalEntries, phrasalTokens, phrasalUses, type PhrasalEntry } from "./phrasal";
 
 export const GRAMMAR_NOT_YET_RULE = "grammar-not-yet";
 
@@ -137,10 +138,38 @@ export const PASSIVE_QUESTION_DAY = 233;
 /**
  * Week 35: relative clauses with who / which / that. 239 = the subject relative (the man who lives here, the bus that goes to the market);
  * 240 = the object relative (the cake that Rose made, the man who we met). The zero relative ("the cake Rose made") cannot be found cheaply
- * and is not gated; where / whose (246) and non-defining relatives (phase 4) are warnings of structure-not-yet.
+ * and is not gated; non-defining relatives (phase 4) are a warning of structure-not-yet.
  */
 export const RELATIVE_DAY = 239;
 export const OBJECT_RELATIVE_DAY = 240;
+/**
+ * Week 36: relative clauses with where (the place where we met) and whose (the woman whose bag is red) 246 (a warning of structure-not-yet until
+ * then, an error gate since). Week 37: the phrasal verbs of the bank, each gated until the day its entry is taught; the entries of day 253 belong
+ * to the card "phrasal-verbs-1" (look for, turn on / off, pick up, give up), the later ones to "phrasal-verbs-2" (put on, take off: an object between
+ * verb and particle). The older two-word verbs (wake up, get up: days 43-45) stay vocabulary chunks and are not gated.
+ */
+export const RELATIVE_WHERE_WHOSE_DAY = 246;
+export const PHRASAL_VERBS_1_DAY = 253;
+export const PHRASAL_VERBS_2_DAY = 254;
+const SPEECH_BEFORE_WHERE = /^(?:ask|asks|asked|tell|tells|told)$/;
+/**
+ * A relative clause with where / whose after a noun of the bank: "the place where we met", "the town where Ray was born", "the woman whose bag is red".
+ * Not read: where / whose questions (no noun before them: "Where is the bank?", "Whose bag is this?"), a comma or a colon before them ("Excuse me,
+ * where ...", "Ann, whose bag ...", "My town, where I was born, ...": non-defining), an indirect question after ask / tell + a noun
+ * ("Ask the driver where the bus stops"), and where / whose with no clause after them.
+ */
+export function hasWhereWhoseRelative(s: string, nouns: ReadonlySet<string>, verbs: ReadonlySet<string>, names: ReadonlySet<string> = NAME_WORDS): boolean {
+  const t = s.replace(/[’]/g, "'").toLowerCase().match(/[a-z]+(?:'[a-z]+)?|[,:;"“”()/]/g) ?? [];
+  for (let i = 1; i < t.length; i++) {
+    const w = t[i];
+    if (w !== "where" && w !== "whose") continue;
+    if (!nouns.has(t[i - 1])) continue;
+    if (t.slice(Math.max(0, i - 4), i - 1).some((x) => SPEECH_BEFORE_WHERE.test(x))) continue;
+    const next = t[i + 1] ?? "";
+    if (w === "whose" ? nouns.has(next) || REL_DET.has(next) : REL_SUBJECT.has(next) || names.has(next) || REL_DET.has(next) || (nouns.has(next) && (verbs.has(t[i + 2] ?? "") || REL_AUX.has(t[i + 2] ?? "")))) return true;
+  }
+  return false;
+}
 /** as + one word + as ("as tall as", "as fast as you can"); "works as a doctor" has no second as. */
 export const hasAsAs = (s: string): boolean => /\bas\s+[a-z]+\s+as\b/.test(s);
 /** Participle-shaped words that are adjectives after be ("The shop is closed", "Dan is married", "Mali was born"): never a passive by themselves. */
@@ -289,6 +318,9 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "as-as": { day: AS_AS_DAY, what: "as + adjective / adverb + as and not as ... as (Leo is as tall as Ann. The train is not as fast as the plane)" },
   "passive-past": { day: PASSIVE_PAST_DAY, what: "the past passive: was / were + past participle, by + the doer (The bridge was built two centuries ago. The clock was invented by a man)" },
   "relative-who-which-that": { day: RELATIVE_DAY, what: "relative clauses with who (people), which (things) and that (both) as the subject of the clause (the man who lives here, the bus that goes to the market)" },
+  "relative-where-whose": { day: RELATIVE_WHERE_WHOSE_DAY, what: "relative clauses with where for a place (the town where Ray was born) and whose for the owner (the woman whose bag is red)" },
+  "phrasal-verbs-1": { day: PHRASAL_VERBS_1_DAY, what: "phrasal verbs: a verb + a small word that together have one meaning (look for, turn on / off, pick up, give up)" },
+  "phrasal-verbs-2": { day: PHRASAL_VERBS_2_DAY, what: "phrasal verbs with an object: a noun before or after the small word (put on your coat / put your coat on), a pronoun always before it (put it on)" },
   "defining-relative": { day: OBJECT_RELATIVE_DAY, what: "defining relative clauses: the person who ..., the thing that / which ..., and the object relative (the cake that Rose made, the man who we met)" },
   "passive-question": { day: PASSIVE_QUESTION_DAY, what: "passive questions: is / are / was / were + subject + past participle (Is it made of wood? When was the bridge built?)" },
   "passive-present": { day: PASSIVE_PRESENT_DAY, what: "the present passive: is / are + past participle, by + the doer (Rice is grown in Thailand. The bags are made by hand)" },
@@ -367,6 +399,8 @@ export type GrammarGate = {
   verbs?: ReadonlySet<string>;
   /** For the relative-clause keys: the noun forms of the bank (singular and plural). */
   nouns?: ReadonlySet<string>;
+  /** For a phrasal-verb key: the bank entry (head forms and particle). */
+  phrasal?: PhrasalEntry;
 };
 
 const QW_BEFORE_HAVE = new Set(["what", "where", "when", "why", "how", "who", "which", "and", "but"]);
@@ -522,6 +556,17 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   }
   out.set("who / which / that + verb (relative clause)", { structure: "relative-who-which-that", day: RELATIVE_DAY, nouns: nounWords, verbs: verbForms, what: 'a relative clause (a noun + who / which / that + verb: the man who lives here)', fix: `Use two sentences ("The man lives here. He is a doctor"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("who / which / that + subject + verb (object relative)", { structure: "defining-relative", day: OBJECT_RELATIVE_DAY, nouns: nounWords, verbs: verbForms, what: 'an object relative clause (a noun + who / which / that + subject + verb: the cake that Rose made)', fix: `Use two sentences ("Rose made a cake. It is delicious") or a subject relative, or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("where / whose (relative clause)", { structure: "relative-where-whose", day: RELATIVE_WHERE_WHOSE_DAY, nouns: nounWords, verbs: verbForms, what: 'a relative clause with where / whose (the place where we met, the woman whose bag is red)', fix: `Use two sentences ("We met at a cafe. It is near the bank"; "The woman has a red bag. She is Ann") or who / which / that, or explain the form in the \`glossary\` of a read_passage.` });
+  // phrasal verbs (253, 254): every two-word verb entry with a particle, gated until the day the entry is taught; the older chunks (wake up, get up) are free
+  for (const entry of phrasalEntries([...ctx.bank.values()].map(({ item }) => item))) {
+    const day = ctx.taughtIn.get(entry.id)?.day;
+    if (day !== undefined && day < PHRASAL_VERBS_1_DAY) continue;
+    out.set(`phrasal verb "${entry.word}"`, {
+      structure: day === undefined || day > PHRASAL_VERBS_1_DAY ? "phrasal-verbs-2" : "phrasal-verbs-1", day: day ?? 366, phrasal: entry, // an entry no lesson teaches yet: never allowed
+      what: `the phrasal verb "${entry.word}"${day === undefined ? " (its entry is not taught in any lesson yet)" : ` (its entry is taught on day ${day})`}`,
+      fix: `Use a one-word verb (find, open, close, take, stop, wear ...) or teach the phrasal verb first, or explain it in the \`glossary\` of a read_passage.`,
+    });
+  }
   out.set("much + noun", { structure: "much-many", day: MUCH_MANY_DAY, verbs: nounWords, what: '"much" before a noun and "How much" + a noun (many, How many + a noun and "How much is it?" are older: "many" has been vocabulary since day 19)', fix: `Rewrite the sentence with a number ("two eggs") or "some", or explain "much" in the \`glossary\` of a read_passage.` });
   // too / enough (164): "too" before an adjective, adverb, much or many (not "me too"), and an adjective before "enough"
   const adjWords = new Set<string>(["late", "early", "soon", "fast", "well"]); // "too much / too many" are older (day 113, health advice) and stay free
@@ -662,6 +707,8 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
       if (wt && WANT_VERBS.has(w) && t[i + 1] === "to" && wt.verbs?.has(t[i + 2] ?? "") && !allowedStructures.has(wt.structure) && !found.includes("want to + verb")) found.push("want to + verb");
     });
   }
+  // weeks 36-37: the phrasal verbs of the bank (one key per entry, see gates)
+  const phrasalKeys = [...gate.entries()].flatMap(([key, g]): [string, PhrasalEntry][] => (g.phrasal ? [[key, g.phrasal]] : []));
   // weeks 28-29: if + clause (190), time clauses (191), if / unless + will (197), the present continuous for the future (198)
   for (const raw of text.split(/(?<=[.!?])\s+|\n+/)) {
     const s = raw.replace(/[’]/g, "'").toLowerCase();
@@ -669,6 +716,7 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
       const g = gate.get(key);
       if (g && hit && !allowedStructures.has(g.structure) && !found.includes(key)) found.push(key);
     };
+    if (phrasalKeys.length > 0) for (const use of phrasalUses(phrasalTokens(raw), phrasalKeys.map(([, e]) => e), NAME_WORDS)) add(phrasalKeys.find(([, e]) => e === use.entry)![0], true);
     const condition = hasConditionIf(s);
     add("if + clause", condition);
     add("when / before / after + clause (time clause)", hasFutureWhenClause(s) || hasBeforeAfterClause(s, gate.get("when / before / after + clause (time clause)")?.verbs ?? new Set()));
@@ -682,6 +730,8 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
     const rel = rs ? relativeClauses(s, rs.nouns ?? new Set(), rs.verbs ?? new Set()) : [];
     add("who / which / that + verb (relative clause)", rel.includes("subject"));
     add("who / which / that + subject + verb (object relative)", rel.includes("object"));
+    const ww = gate.get("where / whose (relative clause)");
+    add("where / whose (relative clause)", !!ww && hasWhereWhoseRelative(s, ww.nouns ?? new Set(), ww.verbs ?? new Set()));
     const pq = gate.get("is / are + subject + participle (passive question)");
     add("is / are + subject + participle (passive question)", !!pq && hasPassiveQuestion(s, pq.verbs ?? new Set(), pq.adjectives ?? new Set()));
     add("would + verb (second conditional)", hasWouldBeyondLike(s));
