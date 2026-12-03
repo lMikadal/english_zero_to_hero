@@ -1,0 +1,376 @@
+{
+  "day": 270,
+  "phase": 3,
+  "week": 39,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Phase 3 challenge: tell a story in 60 seconds",
+    "th": "ภารกิจปิดเฟส 3: เล่าเรื่องใน 60 วินาที"
+  },
+  "objectives": [
+    {
+      "en": "Tell a story of about one minute: when and where, what happened, the problem, what you did and the end",
+      "th": "เล่าเรื่องยาวราวหนึ่งนาที: เมื่อไรและที่ไหน เกิดอะไรขึ้น ปัญหา ทำอะไร และตอนจบ"
+    },
+    {
+      "en": "Join the story with First, Then, After that and In the end",
+      "th": "เชื่อมเรื่องด้วย First, Then, After that และ In the end"
+    },
+    {
+      "en": "Check your own story with a checklist",
+      "th": "ตรวจเรื่องของตัวเองด้วยรายการตรวจ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d270-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม หยุดสั้น ๆ หลัง First และ Then แล้วเล่าต่อ"
+          },
+          "text": "First, we looked for a cafe. Then my brother lost his hat.",
+          "ipa": "/fɜːrst wi lʊkt fər ə kæˈfeɪ ðen maɪ ˈbrʌðər lɔːst hɪz hæt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a model story",
+        "th": "ฟัง: เรื่องตัวอย่าง"
+      },
+      "exercises": [
+        {
+          "id": "d270-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเรื่องตัวอย่าง (ราว 60 วินาที) แล้วตอบว่าปัญหาแรกคืออะไร"
+          },
+          "audioText": "Last summer my family went away to a small village by the sea. On Saturday morning we were walking on the beach when it started to rain. First, we looked for a cafe, but everything was closed. Then my little brother lost his hat. We looked for it everywhere! After that, a kind old man found it and gave it to us. We were very wet, so we went to the hotel. I took off my shoes, put my bag down and lay down on the bed. We got back home on Sunday evening. In the end, it was a strange weekend, but now it is my favourite story. If it rains next time, I will take an umbrella!",
+          "question": {
+            "en": "What happened while they were walking on the beach?",
+            "th": "เกิดอะไรขึ้นตอนที่พวกเขากำลังเดินบนชายหาด"
+          },
+          "choices": [
+            "It started to rain.",
+            "The hotel was closed.",
+            "An old man lost his hat."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d270-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเรื่องตัวอย่างอีกครั้งแล้วตอบว่าผู้เล่าทำอะไรที่โรงแรม"
+          },
+          "audioText": "Last summer my family went away to a small village by the sea. On Saturday morning we were walking on the beach when it started to rain. First, we looked for a cafe, but everything was closed. Then my little brother lost his hat. We looked for it everywhere! After that, a kind old man found it and gave it to us. We were very wet, so we went to the hotel. I took off my shoes, put my bag down and lay down on the bed. We got back home on Sunday evening. In the end, it was a strange weekend, but now it is my favourite story. If it rains next time, I will take an umbrella!",
+          "question": {
+            "en": "What did the speaker do at the hotel?",
+            "th": "ผู้เล่าทำอะไรที่โรงแรม"
+          },
+          "choices": [
+            "Took off the shoes, put the bag down and lay down",
+            "Looked for a cafe",
+            "Went away to the sea"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d270-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "We got back home on Sunday evening.",
+          "accept": [
+            "We got home on Sunday evening"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my 60-second story",
+        "th": "พูด: เรื่องของฉันใน 60 วินาที"
+      },
+      "exercises": [
+        {
+          "id": "d270-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Last summer my family went away to a small village by the sea.",
+            "On Saturday morning we were walking on the beach when it started to rain.",
+            "First, we looked for a cafe, but everything was closed.",
+            "Then my little brother lost his hat.",
+            "After that, a kind old man found it and gave it to us.",
+            "I took off my shoes, put my bag down and lay down on the bed.",
+            "We got back home on Sunday evening.",
+            "In the end, it was a strange weekend.",
+            "If it rains next time, I will take an umbrella!"
+          ]
+        },
+        {
+          "id": "d270-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าเรื่องของคุณเองราว 60 วินาที (100–120 คำ) จริงหรือแต่งก็ได้ ตรวจตัวเองก่อนกดเสร็จว่ามีครบ: 1) เมื่อไร ที่ไหน กับใคร 2) เกิดอะไรขึ้น (อดีต และ was / were + -ing อย่างน้อยหนึ่งประโยค) 3) ปัญหาหนึ่งอย่าง 4) คุณทำอะไร (กริยาวลีอย่างน้อยสองคำ เช่น look for, get back) 5) ตอนจบและความรู้สึก 6) คำเชื่อม First, Then, After that, In the end 7) ประโยค If หรือ must / might หนึ่งประโยค ถ้าครบ 6–7 ข้อให้คะแนนตัวเองว่าทำได้"
+          },
+          "prompt": "Tell me a story about a day that you remember. Speak for about one minute.",
+          "sampleAnswer": "Last summer my family went away to a small village by the sea. On Saturday morning we were walking on the beach when it started to rain. First, we looked for a cafe, but everything was closed. Then my little brother lost his hat. We looked for it everywhere! After that, a kind old man found it and gave it to us. We were very wet, so we went to the hotel. I took off my shoes, put my bag down and lay down on the bed. We got back home on Sunday evening. In the end, it was a strange weekend, but now it is my favourite story. If it rains next time, I will take an umbrella!",
+          "keywords": [
+            "first",
+            "then",
+            "in the end"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ann's story",
+        "th": "อ่าน: เรื่องของแอน"
+      },
+      "exercises": [
+        {
+          "id": "d270-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last year I went to my aunt's farm near Chiang Mai. One morning I was feeding the rabbits when I saw that a small rabbit was missing. First, I looked for it in the garden. Then I found a hole under the fence. I thought, \"It must be outside!\" I picked up a carrot and walked slowly to the trees. After that, I saw the rabbit. It was asleep under a tree! I picked it up and took it to the farm. In the end, we fixed the hole, and my aunt said, \"Good detective work!\" If a rabbit finds a hole, it gets out, so now I check the fence every day.",
+          "questions": [
+            {
+              "question": {
+                "en": "When and where does Ann's story happen?",
+                "th": "เรื่องของแอนเกิดขึ้นเมื่อไรและที่ไหน"
+              },
+              "choices": [
+                "Last year, at her aunt's farm",
+                "Last week, at school",
+                "Last summer, by the sea"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What was the problem?",
+                "th": "ปัญหาคืออะไร"
+              },
+              "choices": [
+                "A small rabbit was missing.",
+                "The farm was closed.",
+                "Ann lost her carrot."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How did the story end?",
+                "th": "เรื่องจบอย่างไร"
+              },
+              "choices": [
+                "They fixed the hole.",
+                "The rabbit went away.",
+                "Ann went back to Bangkok."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my story",
+        "th": "เขียน: เรื่องของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d270-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "We",
+            "were",
+            "walking",
+            "on",
+            "the",
+            "beach",
+            "when",
+            "it",
+            "started",
+            "to",
+            "rain"
+          ],
+          "answer": "We were walking on the beach when it started to rain",
+          "statementOnly": true,
+          "accept": [
+            "When it started to rain we were walking on the beach"
+          ]
+        },
+        {
+          "id": "d270-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำเชื่อมเรื่อง (แล้วก็: ขึ้นต้นด้วยตัวใหญ่; ในที่สุด: In the ...)"
+          },
+          "text": "We went away to the sea. ___ it started to rain. In the ___, we got back home on Sunday.",
+          "answer": [
+            "Then",
+            "end"
+          ]
+        },
+        {
+          "id": "d270-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ในที่สุดเราก็กลับมาถึงบ้านเมื่อวานตอนเย็น",
+          "accept": [
+            "In the end, we got back home yesterday evening",
+            "In the end, we got home yesterday evening",
+            "In the end, we came back home yesterday evening",
+            "In the end we got back home yesterday evening",
+            "In the end we got home yesterday evening",
+            "In the end we came back home yesterday evening",
+            "Finally, we got back home yesterday evening",
+            "Finally, we got home yesterday evening",
+            "Finally, we came back home yesterday evening",
+            "Finally we got back home yesterday evening",
+            "Finally we got home yesterday evening",
+            "Finally we came back home yesterday evening",
+            "We finally got back home yesterday evening",
+            "We finally got home yesterday evening",
+            "We finally came back home yesterday evening",
+            "We got back home yesterday evening in the end",
+            "We got home yesterday evening in the end",
+            "We came back home yesterday evening in the end",
+            "Yesterday evening, we finally got back home",
+            "Yesterday evening, we finally got home",
+            "Yesterday evening, we finally came back home",
+            "Yesterday evening we finally got back home",
+            "Yesterday evening we finally got home",
+            "Yesterday evening we finally came back home",
+            "Yesterday evening, we got back home in the end",
+            "Yesterday evening, we got home in the end",
+            "Yesterday evening, we came back home in the end",
+            "Yesterday evening we got back home in the end",
+            "Yesterday evening we got home in the end",
+            "Yesterday evening we came back home in the end"
+          ]
+        },
+        {
+          "id": "d270-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อคืนฉันถอดรองเท้า วางกระเป๋าลง แล้วนอนลงบนเตียง",
+          "accept": [
+            "Last night I took off my shoes, put my bag down and lay down on the bed",
+            "Last night, I took off my shoes, put my bag down, and then lay down on the bed",
+            "Last night, I took off my shoes, put my bag down, and lay down on the bed",
+            "Last night, I took off my shoes, put my bag down and then lay down on the bed",
+            "Last night, I took off my shoes, put my bag down and lay down on the bed",
+            "Last night, I took off my shoes, put down my bag, and then lay down on the bed",
+            "Last night, I took off my shoes, put down my bag, and lay down on the bed",
+            "Last night, I took off my shoes, put down my bag and then lay down on the bed",
+            "Last night, I took off my shoes, put down my bag and lay down on the bed",
+            "Last night, I took my shoes off, put my bag down, and then lay down on the bed",
+            "Last night, I took my shoes off, put my bag down, and lay down on the bed",
+            "Last night, I took my shoes off, put my bag down and then lay down on the bed",
+            "Last night, I took my shoes off, put my bag down and lay down on the bed",
+            "Last night, I took my shoes off, put down my bag, and then lay down on the bed",
+            "Last night, I took my shoes off, put down my bag, and lay down on the bed",
+            "Last night, I took my shoes off, put down my bag and then lay down on the bed",
+            "Last night, I took my shoes off, put down my bag and lay down on the bed",
+            "Last night I took off my shoes, put my bag down, and then lay down on the bed",
+            "Last night I took off my shoes, put my bag down, and lay down on the bed",
+            "Last night I took off my shoes, put my bag down and then lay down on the bed",
+            "Last night I took off my shoes, put down my bag, and then lay down on the bed",
+            "Last night I took off my shoes, put down my bag, and lay down on the bed",
+            "Last night I took off my shoes, put down my bag and then lay down on the bed",
+            "Last night I took off my shoes, put down my bag and lay down on the bed",
+            "Last night I took my shoes off, put my bag down, and then lay down on the bed",
+            "Last night I took my shoes off, put my bag down, and lay down on the bed",
+            "Last night I took my shoes off, put my bag down and then lay down on the bed",
+            "Last night I took my shoes off, put my bag down and lay down on the bed",
+            "Last night I took my shoes off, put down my bag, and then lay down on the bed",
+            "Last night I took my shoes off, put down my bag, and lay down on the bed",
+            "Last night I took my shoes off, put down my bag and then lay down on the bed",
+            "Last night I took my shoes off, put down my bag and lay down on the bed",
+            "I took off my shoes, put my bag down, and then lay down on the bed",
+            "I took off my shoes, put my bag down, and lay down on the bed",
+            "I took off my shoes, put my bag down and then lay down on the bed",
+            "I took off my shoes, put my bag down and lay down on the bed",
+            "I took off my shoes, put down my bag, and then lay down on the bed",
+            "I took off my shoes, put down my bag, and lay down on the bed",
+            "I took off my shoes, put down my bag and then lay down on the bed",
+            "I took off my shoes, put down my bag and lay down on the bed",
+            "I took my shoes off, put my bag down, and then lay down on the bed",
+            "I took my shoes off, put my bag down, and lay down on the bed",
+            "I took my shoes off, put my bag down and then lay down on the bed",
+            "I took my shoes off, put my bag down and lay down on the bed",
+            "I took my shoes off, put down my bag, and then lay down on the bed",
+            "I took my shoes off, put down my bag, and lay down on the bed",
+            "I took my shoes off, put down my bag and then lay down on the bed",
+            "I took my shoes off, put down my bag and lay down on the bed",
+            "I took off my shoes last night, put my bag down, and then lay down on the bed",
+            "I took off my shoes last night, put my bag down, and lay down on the bed",
+            "I took off my shoes last night, put my bag down and then lay down on the bed",
+            "I took off my shoes last night, put my bag down and lay down on the bed",
+            "I took off my shoes last night, put down my bag, and then lay down on the bed",
+            "I took off my shoes last night, put down my bag, and lay down on the bed",
+            "I took off my shoes last night, put down my bag and then lay down on the bed",
+            "I took off my shoes last night, put down my bag and lay down on the bed",
+            "I took my shoes off last night, put my bag down, and then lay down on the bed",
+            "I took my shoes off last night, put my bag down, and lay down on the bed",
+            "I took my shoes off last night, put my bag down and then lay down on the bed",
+            "I took my shoes off last night, put my bag down and lay down on the bed",
+            "I took my shoes off last night, put down my bag, and then lay down on the bed",
+            "I took my shoes off last night, put down my bag, and lay down on the bed",
+            "I took my shoes off last night, put down my bag and then lay down on the bed",
+            "I took my shoes off last night, put down my bag and lay down on the bed"
+          ]
+        },
+        {
+          "id": "d270-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนเรื่องของคุณก่อนพูด (6–8 ประโยค) ให้ครบรายการตรวจ: เมื่อไร ที่ไหน ใคร, เกิดอะไรขึ้น, ปัญหา, คุณทำอะไร (กริยาวลีสองคำ), ตอนจบ, First / Then / After that / In the end และประโยค If หรือ must / might หนึ่งประโยค"
+          },
+          "prompt": "Write the story that you told: when and where it happened, what happened, the problem, what you did and the end. Use First, Then, After that and In the end, two phrasal verbs, and one sentence with if or must / might. Write six to eight sentences.",
+          "minWords": 60
+        },
+        {
+          "id": "d270-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-go-away"
+        }
+      ]
+    }
+  ]
+}
