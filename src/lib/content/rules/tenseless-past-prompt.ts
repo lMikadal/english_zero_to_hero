@@ -31,7 +31,9 @@ export function checkTenselessPastPrompt(ctx: RuleContext): Problem[] {
         // second conditional (if + past, would): the past form is unreal, not past time; the Thai carries สมมติว่า / ถ้าฉันเป็นคุณ instead
         if (/\bif\b/i.test(ex.accept[0]) && /\bwould(?:n't)?\b|'d\b/i.test(ex.accept[0])) continue;
         // present passive (is / are + participle): the participle after am / is / are is never a past form ("This table is made of wood")
-        const answer = ex.accept[0].replace(/\b(am|is|are|isn't|aren't)\s+(?:not\s+)?(?:(?:always|usually|often|sometimes|never|also|still)\s+)?[a-z]+(?:ed|en)?\b/gi, "$1");
+        // a present passive question (Is this ring made of silver? Are the leaves picked by hand?): is / are + one to three words + participle
+        const asked = ex.accept[0].replace(/^(\s*(?:(?:what|where|when|how|why|who)\s+)?(?:is|are|isn't|aren't))((?:\s+[a-z']+){1,3}?)\s+[a-z]+(?:ed|en|ht|lt|ld|ne|de|wn)\b/i, "$1$2");
+        const answer = asked.replace(/\b(am|is|are|isn't|aren't)\s+(?:not\s+)?(?:(?:always|usually|often|sometimes|never|also|still)\s+)?[a-z]+(?:ed|en)?\b/gi, "$1");
         const past = usedForms(answer, gate).filter((f) => PAST_STRUCTURES.has(gate.get(f)!.structure));
         if (past.length === 0 || PAST_MARKERS.some((m) => ex.th.includes(m))) continue;
         problems.push({
