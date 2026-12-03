@@ -1,0 +1,380 @@
+{
+  "day": 255,
+  "phase": 3,
+  "week": 37,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Problems at home",
+    "th": "ปัญหาในบ้าน"
+  },
+  "objectives": [
+    {
+      "en": "Talk about small problems at home: a kettle that does not work, a lost toothbrush",
+      "th": "พูดถึงปัญหาเล็ก ๆ ในบ้าน: กาต้มน้ำที่ไม่ทำงาน แปรงสีฟันที่หาไม่เจอ"
+    },
+    {
+      "en": "Use phrasal verbs: hurry up, throw away, tidy up, turn on, look for",
+      "th": "ใช้กริยาวลี: hurry up, throw away, tidy up, turn on, look for"
+    },
+    {
+      "en": "Put it, them in the middle: throw them away, tidy it up",
+      "th": "วาง it, them ไว้ตรงกลาง: throw them away, tidy it up"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-hurry-up",
+    "v-throw-away",
+    "v-tidy-up",
+    "v-drawer",
+    "v-toothbrush",
+    "v-plug",
+    "v-kettle",
+    "v-washing-machine"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress: hurry up, throw away",
+        "th": "การเน้นเสียง: hurry up, throw away"
+      },
+      "exercises": [
+        {
+          "id": "d255-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "กริยาวลีเน้นที่คำเล็ก: hurry ˈup, tidy ˈup, throw aˈway (away มีสองพยางค์ เน้นพยางค์หลัง way) เวลามี it / them อยู่ตรงกลาง พูดเบาแล้วเน้นคำเล็กเหมือนเดิม: throw them aˈway",
+          "examples": [
+            "Hurry up!",
+            "Tidy up your room.",
+            "Throw them away."
+          ]
+        },
+        {
+          "id": "d255-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นที่ up และ late"
+          },
+          "text": "Hurry up, or we will be late!",
+          "ipa": "/ˈhɜːri ˈʌp ɔːr wi wəl bi leɪt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a busy morning",
+        "th": "ฟัง: เช้าที่วุ่นวาย"
+      },
+      "exercises": [
+        {
+          "id": "d255-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแปรงสีฟันอันใหม่อยู่ที่ไหน"
+          },
+          "audioText": "Leo: I am looking for my toothbrush. It is not in the bathroom. Rose: Look in the drawer under the window. I put a new toothbrush there. And hurry up, or you will be late for school!",
+          "question": {
+            "en": "Where is the new toothbrush?",
+            "th": "แปรงสีฟันอันใหม่อยู่ที่ไหน"
+          },
+          "choices": [
+            "In the drawer under the window",
+            "In the kitchen",
+            "In Leo's bag"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d255-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-hurry-up"
+            },
+            {
+              "vocabId": "v-throw-away"
+            },
+            {
+              "vocabId": "v-tidy-up"
+            },
+            {
+              "vocabId": "v-drawer"
+            },
+            {
+              "vocabId": "v-toothbrush"
+            },
+            {
+              "vocabId": "v-plug"
+            },
+            {
+              "vocabId": "v-kettle"
+            },
+            {
+              "vocabId": "v-washing-machine"
+            }
+          ]
+        },
+        {
+          "id": "d255-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมกาต้มน้ำไม่ทำงาน"
+          },
+          "audioText": "Dan: The kettle does not work. I want a cup of coffee! Rose: Did you check the plug? Dan: You are right. It is not in. Thank you! Now I can turn the kettle on.",
+          "question": {
+            "en": "Why did the kettle not work?",
+            "th": "ทำไมกาต้มน้ำไม่ทำงาน"
+          },
+          "choices": [
+            "The plug was not in.",
+            "It was broken.",
+            "The kettle had no water."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d255-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเครื่องซักผ้ามีปัญหาอะไร"
+          },
+          "audioText": "Rose: The washing machine is making a strange noise again. Dan: It is very old. Maybe we should buy a new one. Rose: First, I will tidy up the kitchen, and then we can look at the prices online.",
+          "question": {
+            "en": "What is wrong with the washing machine?",
+            "th": "เครื่องซักผ้ามีปัญหาอะไร"
+          },
+          "choices": [
+            "It is making a strange noise.",
+            "It is new.",
+            "The plug is in the drawer."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d255-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Hurry up, or you will be late for school!"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: problems at home",
+        "th": "พูด: ปัญหาในบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d255-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I am looking for my toothbrush.",
+            "Look in the drawer.",
+            "Hurry up!",
+            "The kettle does not work.",
+            "Check the plug.",
+            "The washing machine is very old.",
+            "Tidy up your room, please.",
+            "Throw away the old papers.",
+            "Throw them away."
+          ]
+        },
+        {
+          "id": "d255-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าปัญหาเล็ก ๆ ที่บ้านตอนเช้า ใช้คำของวันนี้ เช่น kettle, drawer, hurry up"
+          },
+          "prompt": "What small problems do you have at home in the morning?",
+          "sampleAnswer": "Sometimes I cannot find my keys, so I look everywhere. And my old kettle often does not work.",
+          "keywords": [
+            "kettle"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo tidies up",
+        "th": "อ่าน: ลีโอเก็บห้อง"
+      },
+      "exercises": [
+        {
+          "id": "d255-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last Saturday Rose said, \"Leo, please tidy up your room before lunch.\" Leo remembered his promise. He picked up his toy cars and put them in a drawer. He found some old school papers under his bed, and he threw them away. He found a broken toy car, too. \"Should I throw it away?\" he asked. \"Ray can fix it,\" said Rose. In the kitchen Dan was looking at new washing machines online, because the old one is very noisy. \"Hurry up, Leo!\" Rose called. \"Lunch is ready.\" Leo's room was clean, and Rose was very happy.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Rose ask Leo to do?",
+                "th": "โรสขอให้ลีโอทำอะไร"
+              },
+              "choices": [
+                "Tidy up his room",
+                "Throw away his toys",
+                "Buy a washing machine"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo throw away?",
+                "th": "ลีโอทิ้งอะไร"
+              },
+              "choices": [
+                "Some old school papers",
+                "His toy cars",
+                "The broken toy car"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does the family need a new washing machine?",
+                "th": "ทำไมครอบครัวต้องการเครื่องซักผ้าใหม่"
+              },
+              "choices": [
+                "The old one is very noisy.",
+                "Leo broke it.",
+                "It is too small."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: problems at home",
+        "th": "เขียน: ปัญหาในบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d255-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำนาม (ลิ้นชัก; ปลั๊ก)"
+          },
+          "text": "Leo's new toothbrush is in the ___. The kettle does not work, so Dan checks the ___.",
+          "answer": [
+            "drawer",
+            "plug"
+          ]
+        },
+        {
+          "id": "d255-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Last",
+            "Saturday",
+            "Leo",
+            "threw",
+            "the",
+            "old",
+            "papers",
+            "away"
+          ],
+          "answer": "Last Saturday Leo threw the old papers away",
+          "accept": [
+            "Last Saturday Leo threw away the old papers",
+            "Leo threw the old papers away last Saturday",
+            "Leo threw away the old papers last Saturday"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d255-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "รีบหน่อย ไม่อย่างนั้นเราจะสาย",
+          "accept": [
+            "Hurry up, or we will be late",
+            "Hurry up or we will be late",
+            "Hurry up. We will be late",
+            "Hurry up, We will be late",
+            "We will be late if we do not hurry up",
+            "If we do not hurry up, we will be late",
+            "We will be late unless we hurry up",
+            "Unless we hurry up, we will be late",
+            "Hurry, or we will be late",
+            "Hurry or we will be late"
+          ]
+        },
+        {
+          "id": "d255-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "วันเสาร์ที่แล้วลีโอจัดห้องของเขาให้เรียบร้อย",
+          "accept": [
+            "Last Saturday, Leo tidied up his room",
+            "Last Saturday, Leo tidied his room up",
+            "Last Saturday Leo tidied up his room",
+            "Last Saturday Leo tidied his room up",
+            "Leo tidied up his room last Saturday",
+            "Leo tidied his room up last Saturday",
+            "Last Saturday, Leo tidied his room",
+            "Last Saturday Leo tidied his room",
+            "Leo tidied his room last Saturday"
+          ]
+        },
+        {
+          "id": "d255-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-throw-away",
+          "prompt": "เขียนหนึ่งประโยคเกี่ยวกับของที่คุณทิ้ง ใช้ throw away (หรือ throw it / them away)",
+          "samples": [
+            {
+              "en": "I threw away my old shoes last week.",
+              "th": "ฉันทิ้งรองเท้าคู่เก่าเมื่อสัปดาห์ที่แล้ว"
+            },
+            {
+              "en": "These pens do not work, so I will throw them away.",
+              "th": "ปากกาพวกนี้ใช้ไม่ได้แล้ว ฉันจะทิ้งมัน"
+            }
+          ]
+        },
+        {
+          "id": "d255-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-kettle"
+        }
+      ]
+    }
+  ]
+}

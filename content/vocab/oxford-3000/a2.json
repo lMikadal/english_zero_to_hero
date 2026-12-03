@@ -6384,7 +6384,7 @@
     "ipa": { "us": "/drɔːr/", "uk": "/drɔː/" },
     "th": "ลิ้นชัก",
     "topics": ["home"],
-    "examples": [{ "en": "The forks are in the top drawer.", "th": "ส้อมอยู่ในลิ้นชักบนสุด" }, { "en": "Leo keeps his toy cars in a drawer.", "th": "ลีโอเก็บรถของเล่นไว้ในลิ้นชัก" }],
+    "examples": [{ "en": "The forks are in the drawer.", "th": "ส้อมอยู่ในลิ้นชัก" }, { "en": "Leo keeps his toy cars in a drawer.", "th": "ลีโอเก็บรถของเล่นไว้ในลิ้นชัก" }],
     "collocations": ["in the drawer"],
     "forms": { "plural": "drawers" }
   },
