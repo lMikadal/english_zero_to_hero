@@ -57,11 +57,11 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "ทบทวน: แน่ใจแค่ไหน และคำที่มักใช้ผิด",
-          "bodyTh": "แน่ใจมาก → must be, ไม่แน่ใจ → might be / may be, แน่ใจว่าไม่ใช่ → can't be maybe (บางที) เป็นคำเดียว ขึ้นต้นประโยค: Maybe he is tired. ส่วน may be เป็นกริยา: He may be tired.\nผิดบ่อย: Ray mustn't be at home ✗ → Ray can't be at home ✓ และ He maybe tired ✗ → He may be tired ✓ และ It might is the cat ✗ → It might be the cat ✓",
+          "bodyTh": "แน่ใจมาก → must be, ไม่แน่ใจ → might be / may be, แน่ใจว่าไม่ใช่ → can't be\nmaybe (บางที) เป็นคำเดียว ขึ้นต้นประโยค: Maybe he is tired. ส่วน may be เป็นกริยา: He may be tired.\nผิดบ่อย: Ray mustn't be at home ✗ → Ray can't be at home ✓ และ He maybe tired ✗ → He may be tired ✓ และ It might is the cat ✗ → It might be the cat ✓",
           "examples": [
             {
-              "en": "The kitchen smells of chocolate. Someone must be in there.",
-              "th": "ห้องครัวมีกลิ่นช็อกโกแลต ต้องมีคนอยู่ในนั้นแน่ ๆ"
+              "en": "The kitchen light is on. Someone must be in there.",
+              "th": "ไฟในห้องครัวเปิดอยู่ ต้องมีคนอยู่ในนั้นแน่ ๆ"
             },
             {
               "en": "Maybe he is asleep. He may be asleep.",
@@ -116,7 +116,7 @@
           "id": "d265-listen-03",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังแล้วตอบว่าแอนคิดว่าดินสอของเธออยู่ที่ไหน"
+            "th": "ฟังแล้วตอบว่าดินสอของแอนอยู่ที่ไหน"
           },
           "audioText": "Ann: My pencil disappeared again! Leo: I can be the detective. There is a small mark on your desk... and your bag is open. Ann: It might be in my bag. Leo: Use your brain, Ann. It can't be in your bag. It is behind your ear!",
           "question": {
@@ -216,7 +216,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "It was a week of puzzles for Leo's family. On Wednesday a piece of chocolate cake disappeared, and Leo was the detective: the kitchen smelled of chocolate, the steps in the night were slow and heavy, and Dan's shirt had a chocolate mark. It must be Dan, and it was! On Friday night people saw red and green flashes in the sky. They were not stars: they were fireworks for a wedding. On Tuesday Rose found a brown handbag on the bus. A song book and a note were inside, so it must belong to the neighbour, and it did. And the best news? If Leo feeds it every day, he will get a pet rabbit.",
+          "text": "It was a week of puzzles for Leo's family. On Wednesday a piece of chocolate cake disappeared, and Leo was the detective: the kitchen smelled of chocolate, the steps in the night were slow and heavy, and Dan's shirt had a chocolate mark. \"It must be you!\" Leo said to Dan, and he was right! On Friday night people saw red and green flashes in the sky. They were not stars: they were fireworks for a wedding. And on Tuesday Rose found a brown handbag on the bus. A song book and a note were inside, so it must belong to the neighbour, and it did. And the best news? If Leo feeds it every day, he will get a pet rabbit.",
           "questions": [
             {
               "question": {
@@ -244,13 +244,13 @@
             },
             {
               "question": {
-                "en": "When will Leo get a pet rabbit?",
-                "th": "ลีโอจะได้กระต่ายเมื่อไหร่"
+                "en": "What does Leo have to do to get a pet rabbit?",
+                "th": "ลีโอต้องทำอะไรถึงจะได้กระต่าย"
               },
               "choices": [
-                "If he feeds it every day",
-                "If he finds a whale",
-                "If he wins a quiz"
+                "Feed it every day",
+                "Find a whale",
+                "Win a quiz"
               ],
               "answer": 0
             }
@@ -296,7 +296,7 @@
           "instruction": {
             "th": "เติม must, can't หรือ will (ข้อแรกแน่ใจว่าไม่ใช่; ข้อสองเป็นอนาคตที่เกิดได้จริง)"
           },
-          "text": "That ___ be Nan's bag. Nan's bag is black. If it rains tomorrow, we ___ stay at home.",
+          "text": "That ___ be Nan's bag. Nan's bag is pink. If it rains tomorrow, we ___ stay at home.",
           "answer": [
             "can't",
             "will"
@@ -316,7 +316,11 @@
             "Maybe he is asleep",
             "Maybe he's asleep",
             "Perhaps he is asleep",
-            "Perhaps he's asleep"
+            "Perhaps he's asleep",
+            "He might be sleeping",
+            "He may be sleeping",
+            "Maybe he is sleeping",
+            "Perhaps he is sleeping"
           ]
         },
         {

@@ -144,7 +144,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าแดนคิดว่าแสงนั้นคืออะไรก่อนอ่านข่าว"
           },
-          "audioText": "Dan: On Friday I saw a bright light in the sky. I thought it was a star. Rose: It can't be a star. Stars do not move. Look at this photo in the newspaper: the lights were red and green. Dan: You are right. They must be the fireworks from the hotel.",
+          "audioText": "Dan: On Friday I saw a bright light in the sky. I thought it was a star. Rose: Look at this photo in the newspaper. The lights are red and green, and they are moving fast. They can't be stars. Stars do not move like that. Dan: You are right. They must be the fireworks from the hotel.",
           "question": {
             "en": "What did Dan think at first?",
             "th": "ตอนแรกแดนคิดว่าเป็นอะไร"
@@ -225,8 +225,8 @@
           "questions": [
             {
               "question": {
-                "en": "Why did the son think it can't be a star?",
-                "th": "ทำไมลูกชายคิดว่าไม่น่าจะใช่ดาว"
+                "en": "Why does the son say it can't be a star?",
+                "th": "ทำไมลูกชายบอกว่าไม่น่าจะใช่ดาว"
               },
               "choices": [
                 "Stars do not move like that.",

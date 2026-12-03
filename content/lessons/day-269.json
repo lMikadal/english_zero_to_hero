@@ -140,7 +140,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าโรสขอให้ลีโอหาอะไร"
           },
-          "audioText": "Rose: We are going away for the weekend, Leo! Turn off the TV and pick up your toys, please. Then look for your swimming things. Leo: I can't find my hat. Rose: Look in the drawer. And put that box down. We do not need it.",
+          "audioText": "Rose: We are going away for the weekend, Leo! Our neighbour will feed the cat and your rabbit. Turn off the TV and pick up your toys, please. Then look for your swimming things. Leo: I can't find my hat. Rose: Look in the drawer. And put that box down. We do not need it.",
           "question": {
             "en": "What does Rose ask Leo to look for?",
             "th": "โรสขอให้ลีโอหาอะไร"
@@ -176,7 +176,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าลีโออยากทำอะไร"
           },
-          "audioText": "Leo: I am so tired. I want to lie down. Rose: Take off your shoes first and lie down on the sofa. You can finish your puzzle tomorrow. Do not give up! Leo: I will not give up. It is my invention: a car with five wheels!",
+          "audioText": "Leo: I am so tired. I want to lie down. Rose: Take off your shoes first and lie down on the sofa. You can finish your drawing tomorrow. Do not give up! Leo: I will not give up. It is my invention: a car with five wheels!",
           "question": {
             "en": "What does Leo want to do?",
             "th": "ลีโออยากทำอะไร"
@@ -256,7 +256,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Last month Leo's family went away to the sea for a weekend. On Saturday morning Rose looked for the swimming things, and Leo picked up his toys. Dan turned off the lights and checked the windows. At the beach Leo put his bag down and took off his shoes. In the afternoon it was very hot, so Leo lay down under a tree. On Sunday they started home at five, but the traffic was bad, so they got back at nine. The next day Leo printed his photos. His best photo shows a happy boy, a sand castle and a broken bike wheel. Ray looked at it and said, \"When I was a boy, I grew up far from the sea. I never gave up my dream to see it!\"",
+          "text": "Last month Leo's family went away to the sea for a weekend. On Saturday morning Rose looked for the swimming things, and Leo picked up his toys. Dan turned off the lights and checked the windows. At the beach Leo put his bag down and took off his shoes. In the afternoon it was very hot, so Leo lay down under a tree. On Sunday they started home at five, but the traffic was bad, so they got back at nine. The next day Leo printed his photos. His best photo shows a happy boy, a sand castle and a broken bike wheel. Ray looked at it and said, \"I grew up far from the sea, so I love this photo!\"",
           "glossary": {
             "sand castle": "ปราสาททราย"
           },
@@ -312,7 +312,7 @@
           "id": "d269-write-01",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมกริยาอดีตของกริยาวลี (ไปเที่ยว; กลับมาถึง)"
+            "th": "เติมกริยาอดีตของกริยาวลี (ไปเที่ยว: go away; กลับมาถึง: get back)"
           },
           "text": "Last weekend we ___ away to the sea. We ___ back home on Sunday evening.",
           "answer": [

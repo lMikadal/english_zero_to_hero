@@ -80,7 +80,7 @@
             "th": "ผู้เล่าทำอะไรที่โรงแรม"
           },
           "choices": [
-            "Took off the shoes, put the bag down and lay down",
+            "Took off their shoes, put their bag down and lay down",
             "Looked for a cafe",
             "Went away to the sea"
           ],
@@ -128,7 +128,7 @@
           "id": "d270-speak-02",
           "type": "speak_answer",
           "instruction": {
-            "th": "เล่าเรื่องของคุณเองราว 60 วินาที (100–120 คำ) จริงหรือแต่งก็ได้ ตรวจตัวเองก่อนกดเสร็จว่ามีครบ: 1) เมื่อไร ที่ไหน กับใคร 2) เกิดอะไรขึ้น (อดีต และ was / were + -ing อย่างน้อยหนึ่งประโยค) 3) ปัญหาหนึ่งอย่าง 4) คุณทำอะไร (กริยาวลีอย่างน้อยสองคำ เช่น look for, get back) 5) ตอนจบและความรู้สึก 6) คำเชื่อม First, Then, After that, In the end 7) ประโยค If หรือ must / might หนึ่งประโยค ถ้าครบ 6–7 ข้อให้คะแนนตัวเองว่าทำได้"
+            "th": "เล่าเรื่องของคุณเองราว 60 วินาที (100–120 คำ) จริงหรือแต่งก็ได้ ตรวจตัวเองก่อนกดเสร็จว่ามีครบ: 1) เมื่อไร ที่ไหน กับใคร 2) เกิดอะไรขึ้น (อดีต และ was / were + -ing อย่างน้อยหนึ่งประโยค) 3) ปัญหาหนึ่งอย่าง 4) คุณทำอะไร (กริยาวลีอย่างน้อยสองคำ เช่น look for, get back) 5) ตอนจบและความรู้สึก 6) คำเชื่อม First, Then, After that, In the end 7) ประโยค If หรือ must / might หนึ่งประโยค ถ้าครบ 6–7 ข้อให้คะแนนตัวเองว่าทำได้ ถ้ายังไม่พร้อม จดหัวข้อสั้น ๆ ก่อนพูดได้"
           },
           "prompt": "Tell me a story about a day that you remember. Speak for about one minute.",
           "sampleAnswer": "Last summer my family went away to a small village by the sea. On Saturday morning we were walking on the beach when it started to rain. First, we looked for a cafe, but everything was closed. Then my little brother lost his hat. We looked for it everywhere! After that, a kind old man found it and gave it to us. We were very wet, so we went to the hotel. I took off my shoes, put my bag down and lay down on the bed. We got back home on Sunday evening. In the end, it was a strange weekend, but now it is my favourite story. If it rains next time, I will take an umbrella!",
@@ -357,7 +357,7 @@
           "id": "d270-write-05",
           "type": "free_write",
           "instruction": {
-            "th": "เขียนเรื่องของคุณก่อนพูด (6–8 ประโยค) ให้ครบรายการตรวจ: เมื่อไร ที่ไหน ใคร, เกิดอะไรขึ้น, ปัญหา, คุณทำอะไร (กริยาวลีสองคำ), ตอนจบ, First / Then / After that / In the end และประโยค If หรือ must / might หนึ่งประโยค"
+            "th": "เขียนเรื่องที่คุณเพิ่งเล่า (6–8 ประโยค) ให้ครบรายการตรวจ: เมื่อไร ที่ไหน ใคร, เกิดอะไรขึ้น, ปัญหา, คุณทำอะไร (กริยาวลีสองคำ), ตอนจบ, First / Then / After that / In the end และประโยค If หรือ must / might หนึ่งประโยค"
           },
           "prompt": "Write the story that you told: when and where it happened, what happened, the problem, what you did and the end. Use First, Then, After that and In the end, two phrasal verbs, and one sentence with if or must / might. Write six to eight sentences.",
           "minWords": 60

@@ -6965,7 +6965,7 @@
     "ipa": { "us": "/ˈhændbæɡ/", "uk": "/ˈhændbæɡ/" },
     "th": "กระเป๋าถือ (ของผู้หญิง)",
     "topics": ["clothes"],
-    "examples": [{ "en": "Rose found a handbag at the bus stop.", "th": "โรสพบกระเป๋าถือที่ป้ายรถเมล์" }, { "en": "My handbag is brown.", "th": "กระเป๋าถือของฉันสีน้ำตาล" }],
+    "examples": [{ "en": "Rose found a handbag on the bus.", "th": "โรสพบกระเป๋าถือบนรถเมล์" }, { "en": "My handbag is brown.", "th": "กระเป๋าถือของฉันสีน้ำตาล" }],
     "collocations": ["a leather handbag"],
     "forms": { "plural": "handbags" }
   },
@@ -7107,7 +7107,7 @@
     "ipa": { "us": "/ˌɡoʊ əˈweɪ/", "uk": "/ˌɡəʊ əˈweɪ/" },
     "th": "ไปเที่ยวที่อื่น, ออกไปจากที่นี่",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "We are going away for the weekend.", "th": "สุดสัปดาห์นี้เราจะไปเที่ยวต่างจังหวัด" }, { "en": "The noise went away.", "th": "เสียงดังหายไปแล้ว" }],
+    "examples": [{ "en": "We are going away for the weekend.", "th": "สุดสัปดาห์นี้เราจะไปเที่ยวต่างจังหวัด" }, { "en": "We went away to the sea last month.", "th": "เดือนที่แล้วเราไปเที่ยวทะเล" }],
     "collocations": ["go away for the weekend"],
     "forms": { "past": "went away", "pastParticiple": "gone away" }
   },

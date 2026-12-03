@@ -168,7 +168,7 @@
           "instruction": {
             "th": "ฟังลีโอกับแดนแล้วตอบว่าแดนแนะนำอะไร"
           },
-          "audioText": "Leo: If we did not have wheels, we would walk everywhere! Dan: And if you heat water, it boils, so old engines used hot water. Leo: Both Ann and I love inventions. Dan: If I were you, I would read the book that the museum sells. If it rains tomorrow, you will have time to read it.",
+          "audioText": "Leo: If we did not have wheels, we would walk everywhere! Dan: And if you heat water, it boils. Old trains used this idea. Leo: Both Ann and I love inventions. Dan: If I were you, I would read the book that the museum sells. If it rains tomorrow, you will have time to read it.",
           "question": {
             "en": "What does Dan tell Leo to do?",
             "th": "แดนแนะนำให้ลีโอทำอะไร"
@@ -245,7 +245,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "On Thursday Leo and Ann visited the museum of inventions in the old town. First, they saw a very old wheel which was found near the river. \"It must be two thousand years old,\" said Leo. \"It can't be so old,\" said Ann. \"Look at the label: it was made two centuries ago.\" Then they went to the room where the old printing machine is kept. A guide showed them how a newspaper is printed. He grew up in the old town, and he knows every machine. The man whose family owned the machine was a teacher, and the newspaper that he printed is in the museum too. At the end Ann said, \"If I were an inventor, I would invent a machine that does my homework!\" Leo laughed. \"If you invent it, I will buy one.\"",
+          "text": "On Thursday Leo and Ann visited the museum of inventions in the old town. First, they saw a very old wheel which was found near the river. \"It must be two thousand years old,\" said Leo. \"It can't be that old,\" said Ann. \"Look at the label: it was made two centuries ago.\" Then they went to the room where the old printing machine is kept. A guide showed them how a newspaper is printed. He grew up in the old town, and he knows every machine. The man whose family owned the machine was a teacher, and the newspaper that he printed is in the museum too. At the end Ann said, \"If I were an inventor, I would invent a machine that does my homework!\" Leo laughed. \"If you invent it, I will buy one.\"",
           "glossary": {
             "inventor": "นักประดิษฐ์",
             "printing machine": "เครื่องพิมพ์"
@@ -357,7 +357,13 @@
             "This is a machine which prints the newspapers",
             "This is a machine which prints newspapers",
             "This is a machine that prints the newspaper",
-            "This is a machine which prints the newspaper"
+            "This is a machine which prints the newspaper",
+            "This is the machine that printed the newspapers",
+            "This is the machine that printed newspapers",
+            "This is the machine which printed the newspapers",
+            "This is the machine which printed newspapers",
+            "This is the machine that printed the newspaper",
+            "This is the machine which printed the newspaper"
           ]
         },
         {

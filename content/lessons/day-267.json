@@ -113,7 +113,7 @@
           "instruction": {
             "th": "ฟังเรย์คุยกับนักเรียนของโรส แล้วตอบว่าตอนเด็กเรย์ไปโรงเรียนอย่างไร"
           },
-          "audioText": "Ray: Hello, everyone. I grew up in a small village. Our village did not have a school, so I used to walk to school in the next village. One day I was walking home when it started to rain. We stayed at a friend's house because of the rain, and his mother gave us a little rice. I was very wet, but I was happy.",
+          "audioText": "Ray: Hello, everyone. I grew up in a small village. Our village did not have a school, so I used to walk to school in the next village. One day I was walking home with a friend when it started to rain. We stayed at his house because of the rain, and his mother gave us a little rice. I was very wet, but I was happy.",
           "question": {
             "en": "How did Ray go to school when he was a child?",
             "th": "ตอนเด็กเรย์ไปโรงเรียนอย่างไร"
@@ -244,7 +244,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Last Monday Ray visited Rose's class. Her pupils are ten years old, and they wanted to know about life in the past. \"I grew up in a small village,\" Ray said. \"We did not have a school, so I used to walk to the next village every morning. Our home had no electricity, so I used to read by a small light. In winter it was too cold in the morning, but I enjoyed walking with my friends. We walked slowly and talked. My village was not as big as Bangkok, but it was beautiful.\" One pupil asked, \"Have you ever been on a plane?\" \"No, I haven't,\" Ray said. \"But I have been on a boat many times. I was fishing with my father when I saw a very big fish. It was beautiful!\" At the end, Ray said, \"Next week I am visiting my village again. I will take photos for you.\"",
+          "text": "On Monday Ray visited Rose's class. Her pupils are ten years old, and they wanted to know about life in the past. \"I grew up in a small village,\" Ray said. \"We did not have a school, so I used to walk to the next village every morning. Our home had no electricity, so I used to read by a small light. In winter the mornings were cold, and the walk was too long for the small children, but I enjoyed walking with my friends. We walked slowly and talked. My village was not as big as Bangkok, but it was beautiful.\" One pupil asked, \"Have you ever been on a plane?\" \"No, I haven't,\" Ray said. \"But I have been on a boat many times. I was fishing with my father when I saw a very big fish. It was beautiful!\" At the end, Ray said, \"Next week I am visiting my village again. I will take photos for you.\"",
           "questions": [
             {
               "question": {
@@ -297,7 +297,7 @@
           "id": "d267-write-01",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมกริยา (สอน: present perfect; เริ่ม: อดีต)"
+            "th": "เติมกริยา (สอน: present perfect; เริ่ม: ใช้ start ในรูปอดีต)"
           },
           "text": "Rose has ___ English for six years. Last year she ___ a new class.",
           "answer": [

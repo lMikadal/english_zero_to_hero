@@ -413,7 +413,16 @@
             "It's probably not the cat, The cat is asleep on the sofa",
             "It's probably not the cat, It is asleep on the sofa",
             "It's probably not the cat, It's asleep on the sofa",
-            "The cat is asleep on the sofa, so it can't be the cat"
+            "The cat is asleep on the sofa, so it can't be the cat",
+            "It can't be the cat. The cat is sleeping on the sofa",
+            "It can't be the cat. It is sleeping on the sofa",
+            "It probably isn't the cat. The cat is sleeping on the sofa",
+            "It probably isn't the cat. It is sleeping on the sofa",
+            "It is probably not the cat. The cat is sleeping on the sofa",
+            "It is probably not the cat. It is sleeping on the sofa",
+            "It's probably not the cat. The cat is sleeping on the sofa",
+            "It's probably not the cat. It is sleeping on the sofa",
+            "The cat is sleeping on the sofa, so it can't be the cat"
           ]
         },
         {
@@ -426,8 +435,8 @@
           "prompt": "เขียนหนึ่งประโยคเล่าว่าของบางอย่างหายวับไปเมื่อไรหรือจากที่ไหน ใช้ disappeared (อดีต) และคำบอกเวลาในอดีต",
           "samples": [
             {
-              "en": "My pencil disappeared yesterday.",
-              "th": "ดินสอของฉันหายไปเมื่อวานนี้"
+              "en": "My pencil disappeared from my bag yesterday.",
+              "th": "ดินสอของฉันหายไปจากกระเป๋าเมื่อวานนี้"
             },
             {
               "en": "Last night a piece of cake disappeared from the kitchen.",

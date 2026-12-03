@@ -196,19 +196,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "He is not answering. He might be asleep.",
-          "accept": [
-            "He is not answering. He may be asleep",
-            "He is not answering, He may be asleep",
-            "He is not answering. Maybe he is asleep",
-            "He is not answering. Maybe he's asleep",
-            "He is not answering. Perhaps he is asleep",
-            "He is not answering. Perhaps he's asleep",
-            "He is not answering, Maybe he is asleep",
-            "He is not answering, Maybe he's asleep",
-            "He is not answering, Perhaps he is asleep",
-            "He is not answering, Perhaps he's asleep"
-          ]
+          "audioText": "He is not answering. He might be asleep."
         }
       ]
     },

@@ -144,11 +144,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "This handbag must belong to our neighbour.",
-          "accept": [
-            "This handbag must be our neighbour's",
-            "This handbag probably belongs to our neighbour"
-          ]
+          "audioText": "This handbag must belong to our neighbour."
         }
       ]
     },
@@ -284,7 +280,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "On Tuesday morning Rose found a handbag on a seat on the bus. It was made of brown leather, and it had a flower pattern. Rose looked for the owner, but nobody knew about the bag. At home she opened it and looked at every detail. Inside she found a song book and a white envelope. The envelope had a stamp from Chiang Mai and the name of Rose's street. The note in it was from a sister, and it had a short song. A label inside the bag had a name, but it was too small to read. \"A song book... Our neighbour is a singer,\" Rose thought. \"This bag must belong to her!\" In the evening she knocked on the neighbour's door. \"My handbag!\" said the neighbour. \"Thank you! My sister sent me that letter from Chiang Mai.\"",
+          "text": "On Tuesday morning Rose found a handbag on a seat on the bus. It was made of brown leather, and it had a flower pattern. Rose looked for the owner, but nobody knew about the bag. At home she opened it and looked at every detail. Inside she found a song book and a white envelope. The envelope had a stamp from Chiang Mai and the name of Rose's street. The note in it started \"Hello, sister!\", and it had a short song. A label inside the bag had a name, but it was too small to read. \"A song book... Our neighbour is a singer,\" Rose thought. \"This bag must belong to her!\" In the evening she knocked on the neighbour's door. \"My handbag!\" said the neighbour. \"Thank you! My sister sent me that letter from Chiang Mai.\"",
           "questions": [
             {
               "question": {
