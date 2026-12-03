@@ -63,8 +63,8 @@
           "bodyTh": "คน: who / that สิ่งของ: which / that ตามด้วยกริยา: the man who has a beard หรือตามด้วยประธาน + กริยา: the cake that Rose made (ละ that ได้: the cake Rose made) ไม่ใส่ he / it ซ้ำในส่วนขยาย\nผิดบ่อย: the thing what I like ✗ → the thing that I like ✓ และ the bus who goes to the market ✗ → the bus that goes to the market ✓",
           "examples": [
             {
-              "en": "The man who has a beard is a photographer.",
-              "th": "ผู้ชายที่มีเคราเป็นช่างภาพ"
+              "en": "The man who plays the guitar has a beard.",
+              "th": "ผู้ชายที่เล่นกีตาร์มีเครา"
             },
             {
               "en": "The cake that Rose made was excellent.",
@@ -101,17 +101,17 @@
           "id": "d244-listen-02",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังแล้วตอบว่าใครมีเครา"
+            "th": "ฟังแล้วตอบว่าใครมีเครายาว"
           },
-          "audioText": "Nan: Look at this photo. The man who has a beard is a photographer. The handsome actor who wears glasses plays in a band, too. And the woman who is smiling is the leader of the group. Everyone was very helpful.",
+          "audioText": "Nan: Look at this photo from the festival. The man who plays the guitar in the band has a long beard. The person who took the photo is a photographer, and he was very helpful. And the handsome actor who wears glasses was there, too!",
           "question": {
-            "en": "Who has a beard?",
-            "th": "ใครมีเครา"
+            "en": "Who has a long beard?",
+            "th": "ใครมีเครายาว"
           },
           "choices": [
-            "A photographer",
-            "An actor",
-            "The leader"
+            "The man who plays the guitar",
+            "The photographer",
+            "The actor"
           ],
           "answer": 0
         },
@@ -157,7 +157,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "The man who has a beard is a photographer."
+          "audioText": "The man who plays the guitar has a long beard."
         }
       ]
     },
@@ -184,7 +184,8 @@
             "This bag has six pockets.",
             "My bag is very ordinary.",
             "A knife is a tool that we use in the kitchen.",
-            "A phone is a thing that I use every day."
+            "A phone is a thing that I use every day.",
+            "Ann is the leader of our group."
           ]
         },
         {
