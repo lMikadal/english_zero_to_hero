@@ -48,6 +48,10 @@ describe("tenseless-past-prompt (warning): a past model answer needs a past mark
     expect(runP(tr("ใบชาถูกเก็บด้วยมือ", ["The tea leaves are picked by hand"]))).toEqual([]);
     expect(runP(tr("ใบชาพวกนี้ไม่ได้เก็บด้วยมือ", ["These leaves aren't picked by hand"]))).toEqual([]);
     expect(runP(tr("เราไปเที่ยวโรงงาน โต๊ะทำด้วยมือ", ["We visited the factory, and the tables are made by hand"]))).toHaveLength(1);
+    // week 34: a present passive QUESTION (is / are + subject + participle) is not past either; a was / were question still needs a marker
+    expect(runP(tr("แหวนวงนี้ทำจากเงินไหม", ["Is this ring made of silver"]))).toEqual([]);
+    expect(runP(tr("ใบชาเก็บด้วยมือไหม", ["Are the tea leaves picked by hand"]))).toEqual([]);
+    expect(runP(tr("โต๊ะตัวนี้ทำด้วยมือไหม", ["Was this table made by hand"]))).toHaveLength(1);
   });
   it("lists its markers in one place", () => {
     expect(PAST_MARKERS).toContain("เมื่อวาน");
