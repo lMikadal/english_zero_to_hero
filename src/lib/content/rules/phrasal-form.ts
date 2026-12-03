@@ -6,6 +6,10 @@
 //  "phrasal-object-accept" (ERROR) a typed answer (translate_th_en accept, arrange_words answer + accept) with a separable phrasal verb and a NOUN
 //                                  object accepts both places of the object: "Turn on the light" and "Turn the light on". The grader does not
 //                                  move words. A pronoun object has one place only (turn it on) and needs nothing.
+//  "phrasal-blank"         (WARNING) a fill_blank whose blank stands right before a particle with NO object after it ("Yesterday I ___ up late."),
+//                                  where two phrasal verbs taught by that day fit in the same form (woke / got up): one blank takes one answer
+//                                  (PR 105, d259). An object after the particle ("I ___ off the bus") is not read: only meaning tells
+//                                  took / got off apart, and the rule cannot read meaning.
 // The past of an irregular phrasal verb ("gived up", "putted on") is rule "wrong-past-form" (IRREGULAR_BASES), not a rule here.
 import { canonicalAnswer } from "@/lib/answers/equivalents";
 import { normalizeAnswer } from "@/lib/answers/normalize";
@@ -15,9 +19,12 @@ import { PROPER_NAMES } from "./allowlists";
 import type { RuleContext } from "./context";
 import { checkedEnglish } from "./grammar-not-yet";
 import { isBoundary, OBJECT_PRONOUNS, phrasalEntries, phrasalTokens, phrasalUses, type PhrasalEntry } from "./phrasal";
+import { regularForms } from "./lexicon";
+import { thirdPersonS } from "./grammar-not-yet";
 
 export const PHRASAL_ORDER_RULE = "phrasal-object-order";
 export const PHRASAL_ACCEPT_RULE = "phrasal-object-accept";
+export const PHRASAL_BLANK_RULE = "phrasal-blank";
 
 const NAMES: ReadonlySet<string> = new Set(PROPER_NAMES.map((n) => n.toLowerCase()));
 const FRONTED = new Set(["what", "where", "which"]);
@@ -137,3 +144,61 @@ export function checkPhrasalAccept(ctx: RuleContext): Problem[] {
   }
   return problems;
 }
+
+type FormClass = "base" | "s" | "ing" | "past";
+/** The head form of each class (base, -s, -ing, past) of one phrasal entry: give up -> give, gives, giving, gave. */
+function headForms(entry: PhrasalEntry, item: { word: string; pos: string; forms?: Record<string, string> }): Map<FormClass, string> {
+  const head = entry.word.split(" ")[0];
+  const out = new Map<FormClass, string>([["base", head], ["s", thirdPersonS(head)]]);
+  const regular = regularForms(head, item);
+  const ing = regular.find((f) => f.endsWith("ing"));
+  if (ing) out.set("ing", ing);
+  const listedPast = item.forms?.past?.toLowerCase().split("/")[0]?.trim().split(/\s+/)[0];
+  const past = listedPast ?? regular.find((f) => f.endsWith("ed"));
+  if (past) out.set("past", past);
+  return out;
+}
+
+const OBJECT_START = /^(?:the|a|an|my|your|his|her|its|our|their|this|that|these|those|some|every)$/;
+const objectFollows = (w: string | undefined) => w !== undefined && (OBJECT_START.test(w) || OBJECT_PRONOUNS.has(w) || NAMES.has(w));
+/** True when every use of the entry in its own examples has an object (write down: "write it down", "writes down every date"): it cannot end a clause. */
+function needsObject(e: PhrasalEntry, examples: readonly { en: string }[]): boolean {
+  const uses = examples.flatMap((x) => { const t = phrasalTokens(x.en); return phrasalUses(t, [e], NAMES).map((u) => ({ u, t })); });
+  return uses.length > 0 && uses.every(({ u, t }) => u.split || objectFollows(t[u.at + 2]));
+}
+/** The Thai gloss items of an entry ("ลุกจากเตียง"), parentheses removed. */
+const glossItems = (th: string) => th.replace(/\([^)]*\)/g, "").split(/[,;]/).map((x) => x.trim()).filter((x) => x.length >= 3);
+
+export function checkPhrasalBlank(ctx: RuleContext): Problem[] {
+  const items = new Map([...ctx.bank.values()].map(({ item }) => [item.id, item]));
+  const entries = entriesOf(ctx).map((e) => ({ e, forms: headForms(e, items.get(e.id)!), objectOnly: needsObject(e, items.get(e.id)!.examples), gloss: glossItems(items.get(e.id)!.th) }));
+  if (entries.length === 0) return [];
+  const problems: Problem[] = [];
+  for (const { file, day, sections } of ctx.units) {
+    const taught = entries.filter(({ e }) => (ctx.taughtIn.get(e.id)?.day ?? Infinity) <= day);
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type !== "fill_blank") continue;
+        const parts = ex.text.split("___");
+        parts.slice(1).forEach((after, k) => {
+          const answer = (ex.answer[k] ?? "").toLowerCase().trim();
+          const t = phrasalTokens(after);
+          const particle = t[0];
+          if (!particle) return;
+          const next = t[1];
+          if (objectFollows(next)) return; // an object follows: only meaning tells the verbs apart
+          const fitting = taught.filter(({ e }) => e.particle === particle);
+          const own = fitting.find(({ forms }) => [...forms.values()].includes(answer));
+          if (!own) return;
+          if (own.gloss.some((g) => ex.instruction.th.includes(g))) return; // the Thai instruction names the meaning (d048: ลุกจากเตียง)
+          const cls = [...own.forms.entries()].find(([, f]) => f === answer)![0];
+          const others = fitting.filter((x) => x !== own && !x.objectOnly).map(({ forms }) => forms.get(cls)).filter((f): f is string => f !== undefined && f !== answer);
+          if (others.length === 0) return;
+          problems.push({ rule: PHRASAL_BLANK_RULE, severity: "warning", file, id: ex.id, message: `blank ${k + 1} "___ ${particle}" takes "${answer}", but ${others.map((o) => `"${o} ${particle}"`).join(", ")} is also a taught phrasal verb that fits, and a blank takes one answer. Add an object or context that leaves one verb (e.g. "___ off the bus"), or blank another word.` });
+        });
+      }
+    }
+  }
+  return problems;
+}
+

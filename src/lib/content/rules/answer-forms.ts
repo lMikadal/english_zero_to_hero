@@ -75,11 +75,16 @@ export function checkAnswerForms(ctx: RuleContext): Problem[] {
     const w = item.word.toLowerCase();
     if (item.pos === "noun") nouns.add(w).add(`${w}s`).add(`${w}es`);
     if (item.pos === "adjective") adjectives.add(w);
+    // comparative / superlative forms before a noun keep a possessive ("Nan's older sister", PR 105)
+    if (item.pos === "adjective") for (const f of [item.forms?.comparative, item.forms?.superlative]) if (f && !/\s/.test(f)) adjectives.add(f.toLowerCase());
   }
-  /** Name's + up to two adjectives + a noun of the bank (that is not also an adjective/adverb) is a possessive. */
+  /** Name's + (noun's) + up to two adjectives (comparatives too) + a noun of the bank (that is not also an adjective/adverb) is a possessive. */
   const isPossessive = (rest: readonly string[]) => {
     let k = 0;
-    while (k < 2 && rest[k] !== undefined && adjectives.has(rest[k])) k++;
+    // a chain of possessives ("Leo's cousin's girlfriend", PR 105): the noun's 's after Name's is a possessive too
+    while (k < 2 && /^[a-z]+'s$/.test(rest[k] ?? "") && nouns.has((rest[k] ?? "").slice(0, -2))) k++;
+    const start = k;
+    while (k < start + 2 && rest[k] !== undefined && adjectives.has(rest[k])) k++;
     const w = rest[k];
     return w !== undefined && nouns.has(w) && !adjectives.has(w) && !AMBIGUOUS_AFTER_NAME.has(w);
   };

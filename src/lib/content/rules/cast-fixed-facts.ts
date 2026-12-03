@@ -154,6 +154,13 @@ export function wrongCousinClaims(text: string): { sentence: string; why: string
   return out;
 }
 
+/** Day 247: Leo's cousin has a girlfriend (a nurse at his hospital). From then on he is never "single" again (d134 said "25 and single"). */
+export const COUSIN_GIRLFRIEND_DAY = 247;
+export function cousinSingleClaims(text: string): string[] {
+  return text.replace(/[’‘ʼ´`]/g, "'").split(/(?<=[.!?])\s+|\n+/).map((x) => x.trim()).filter((sentence) =>
+    /\bcousin\b/i.test(sentence) && (/\bcousin(?:'s)?\b[^.?!]*?\b(?:is|was|'s)\s+(?:still\s+|\w+\s+and\s+)?single\b/i.test(sentence) || /\b(?:has\s+no|(?:does\s+not|doesn't|did\s+not|didn't)\s+have\s+a|(?:has\s+not|hasn't)\s+got\s+a)\s+girlfriend\b/i.test(sentence)));
+}
+
 const NAME_RE = new RegExp(`\\b(${PROPER_NAMES.join("|")})\\b`, "g");
 const VERB = String.raw`(?:drink|drinks|drank|has|have|had)`;
 
@@ -194,11 +201,12 @@ export function checkCastFixedFacts(ctx: RuleContext): Problem[] {
     const entry = ctx.bank.get(id);
     entry?.item.examples.forEach((ex, i) => { for (const c of wrongDrinkClaims(ex.en)) report(entry.file, id, `examples[${i}]`, c); for (const c of wrongHomeClaims(ex.en)) reportHome(entry.file, id, `examples[${i}]`, c); for (const c of wrongDreamClaims(ex.en)) reportDream(entry.file, id, `examples[${i}]`, c); for (const c of wrongNeverClaims(ex.en)) reportNever(entry.file, id, `examples[${i}]`, c); for (const c of wrongAgeClaims(ex.en)) reportAge(entry.file, id, `examples[${i}]`, c); for (const c of wrongRouteClaims(ex.en)) reportRoute(entry.file, id, `examples[${i}]`, c); for (const c of wrongCousinClaims(ex.en)) reportCousin(entry.file, id, `examples[${i}]`, c); });
   }
-  for (const { file, sections } of ctx.units) {
+  for (const { file, day, sections } of ctx.units) {
     for (const section of sections) {
       for (const ex of section.exercises) {
         if (ex.type === "grammar_note") continue;
         for (const f of checkedEnglish(ex)) { for (const c of wrongDrinkClaims(f.text)) report(file, ex.id, f.field, c); for (const c of wrongHomeClaims(f.text)) reportHome(file, ex.id, f.field, c); for (const c of wrongDreamClaims(f.text)) reportDream(file, ex.id, f.field, c); for (const c of wrongNeverClaims(f.text)) reportNever(file, ex.id, f.field, c); for (const c of wrongAgeClaims(f.text)) reportAge(file, ex.id, f.field, c); for (const c of wrongRouteClaims(f.text)) reportRoute(file, ex.id, f.field, c); for (const c of wrongCousinClaims(f.text)) reportCousin(file, ex.id, f.field, c); }
+        if (day >= COUSIN_GIRLFRIEND_DAY) for (const f of checkedEnglish(ex)) for (const sentence of cousinSingleClaims(f.text)) problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id: ex.id, severity: "warning", message: `${f.field} "${sentence}": since day ${COUSIN_GIRLFRIEND_DAY} Leo's cousin has a girlfriend (a nurse at his hospital), so he is not single. Change the sentence or the person.` });
         if (ex.type === "listen_choose" && /\bcousin\b/i.test(ex.question.en)) ex.choices.forEach((ch, i) => { for (const c of wrongCousinClaims(`cousin ${ch}`)) reportCousin(file, ex.id, `choices[${i}]`, { ...c, sentence: ch }); });
       }
     }

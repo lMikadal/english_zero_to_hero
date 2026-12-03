@@ -75,6 +75,13 @@ describe("phrasal-blank (warning): a typed blank right before a particle with no
     expect(out.map((p) => `${p.rule}:${p.severity}`)).toEqual(["phrasal-blank:warning"]);
     expect(out[0].message).toContain("got");
   });
+  it("is quiet when the Thai instruction names the meaning (d048: ลุกจากเตียง) and for a verb whose examples always have an object (write down)", () => {
+    const hinted = { ...blank(48, "She ___ up early every day.", ["gets"]), instruction: { th: "เติมกริยา 'ลุกจากเตียง' ให้ถูกรูป" } } as Exercise;
+    const withGloss = [...bank.filter((i) => i.id !== "v-get-up"), { ...vb("get up", { past: "got up", pastParticiple: "got up" }), th: "ลุกจากเตียง", examples: [{ en: "I get up early.", th: "ฉันตื่นเช้า" }] }];
+    expect(checkPhrasalBlank(buildContext(data([lessonFile(48, ["v-wake-up", "v-get-up"], [hinted])], [vocabFile(withGloss)])))).toEqual([]);
+    const wd = [...bank, { ...vb("write down", { past: "wrote down" }), examples: [{ en: "Write the date down.", th: "จด" }, { en: "Nan writes down every date.", th: "จด" }] }, { ...vb("break down", { past: "broke down" }), examples: [{ en: "The car broke down.", th: "เสีย" }] }];
+    expect(checkPhrasalBlank(buildContext(data([lessonFile(259, ["v-write-down", "v-break-down"], [blank(259, "My bike ___ down in the rain.", ["broke"])])], [vocabFile(wd)])))).toEqual([]);
+  });
   it("is quiet when an object follows the particle, when only one taught verb fits, and for a blank that is the particle itself", () => {
     expect(go(blank(259, "Yesterday I ___ off the bus far from school.", ["got"]), 259)).toEqual([]);
     expect(go(blank(259, "Can you turn ___ the light?", ["on"]), 259)).toEqual([]);
