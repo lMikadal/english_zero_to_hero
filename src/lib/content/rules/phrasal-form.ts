@@ -108,11 +108,12 @@ export function phrasalVariants(answer: string, entries: readonly PhrasalEntry[]
         let n = base;
         if (!punct(words[at + base - 1]) && bare[at + base] === "and") {
           const det = /^(?:the|a|an|my|your|his|her|its|our|their|this|that|these|those|some)$/.test(bare[at + base + 1] ?? "") ? 1 : 0;
-          for (const m of [1, 2]) {
+          // without a determiner after "and" the second object is one word that ends the answer, a clause or comes before please
+          // ("take off your belt and jacket please"); "put down my bag and lay down" is two verbs
+          for (const m of det === 1 ? [1, 2] : [1]) {
             const end = at + base + 1 + det + m;
             if (end > words.length) break;
-            // without a determiner after "and" only a phrase that ends the answer or a clause is an object ("put down my bag and lay down" is two verbs)
-            if (punct(words[end - 1]) || end === words.length || (det === 1 && isBoundary(bare[end]))) { n = end - at; break; }
+            if (punct(words[end - 1]) || end === words.length || (det === 1 ? isBoundary(bare[end]) : bare[end] === "please")) { n = end - at; break; }
           }
         }
         const last = words[at + n - 1];
