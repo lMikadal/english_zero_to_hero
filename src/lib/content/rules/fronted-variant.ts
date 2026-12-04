@@ -5,7 +5,8 @@
 // "Sometimes we watch a film" and "Every day I walk to school", which the grammar card itself teaches.
 // Never demanded: always, never, often (fronting them is unnatural); questions and imperatives; an adverb in a sentence with a comma or
 // and/but/or (the adverb may belong to one clause); "look/take/ask after"; an after/before phrase that contains is/are/am (a noun phrase
-// before the verb: "The class before lunch is big"). Meaning guards: no suggestion for an adverb after not/n't;
+// before the verb: "The class before lunch is big"); before / after + only a pronoun ("before this one", "after that": "Before this one the boat
+// had survived many storms" is unnatural, the pronoun points back to an earlier sentence). Meaning guards: no suggestion for an adverb after not/n't;
 // no after/before suggestion when the sentence has a verb whose object the phrase may modify (like, love, have, want, need, see, know, is ...,
 // STATIVE_OBJECT_VERBS: "I like the class after lunch"). After an activity verb with an object ("plays football after school") the phrase is
 // adverbial and is still demanded: that is the week-7 incident. A capitalised first word that is not a function word or a bank word is a
@@ -27,6 +28,8 @@ const EVERY_UNIT = new Set(["day", "week", "month", "year", "morning", "afternoo
 const DAYS = new Set(["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "mondays", "tuesdays", "wednesdays", "thursdays", "fridays", "saturdays", "sundays", "weekdays"]);
 const PARTS_OF_DAY = new Set(["morning", "afternoon", "evening"]);
 const BE = new Set(["is", "are", "am", "was", "were"]);
+/** A phrase of only these words after before / after ("this one", "that", "it") is never fronted. */
+const PRONOUN_PHRASE = new Set(["this", "that", "these", "those", "one", "ones", "it", "them", "him", "her", "me", "us", "you"]);
 const NAMES = new Set(PROPER_NAMES);
 const TITLES = new Set(["Mr", "Mrs", "Ms", "Miss", "Dr"]);
 
@@ -68,7 +71,10 @@ export function frontedVariants(sentence: string, bankVerbs: ReadonlySet<string>
   if (start < 0 && n >= 4 && lower[n - 2] === "on" && DAYS.has(lower[n - 1])) start = n - 2;
   if (start < 0) {
     for (let k = n - 2; k >= Math.max(2, n - 4); k--) {
-      if ((lower[k] === "after" || lower[k] === "before") && !/^(look|looks|looked|looking|take|takes|ask|asks)$/.test(lower[k - 1]) && !lower.slice(k + 1).some((t) => BE.has(t))) { start = k; break; }
+      if ((lower[k] === "after" || lower[k] === "before") && !/^(look|looks|looked|looking|take|takes|ask|asks)$/.test(lower[k - 1]) && !lower.slice(k + 1).some((t) => BE.has(t))) {
+        if (lower.slice(k + 1).every((t) => PRONOUN_PHRASE.has(t))) break; // "before this one", "after that": the pronoun points back to the sentence before, so it stays at the end
+        start = k; break;
+      }
     }
   }
   // after/before: with a verb like "like" or "have" the phrase may belong to the object ("I like the class after lunch"): no suggestion

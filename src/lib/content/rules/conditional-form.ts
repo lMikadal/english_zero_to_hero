@@ -10,6 +10,9 @@
 //                                 while clause, or before / after + a clause, must be accepted in both clause orders ("I will stay home
 //                                 if it rains" and "If it rains, I will stay home"): the grader does not reorder clauses. The reversed
 //                                 answer may swap a name and its pronoun ("Leo was riding when he fell" / "When Leo fell, he was riding").
+//                                 Never demanded: a fronted one / this / that pointing forward to a noun of the main clause ("If I had one,
+//                                 I would ride a horse ..."): the noun goes first and "it" after ("If I had a horse, I would ride it ...");
+//                                 a leading time / place phrase ("Last night", "Tomorrow", "At night") stays first, never moved to the end.
 //                                 Not checked: sentences with so / because / but, indirect questions, a fronted clause written
 //                                 without its comma (the split point is unknown; its partner in the other order is checked instead).
 //  "zero-when-accept"     (ERROR) a translation whose Thai is ถ้า ... ก็ ... (a general truth, a habit, a rule) and whose model answer is
@@ -83,13 +86,86 @@ const OBJECT_OF: Readonly<Record<string, string>> = { he: "him", she: "her", it:
 const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
 const low = (w: string) => (w === "I" || NAMES.has(w.toLowerCase()) ? w : w[0].toLowerCase() + w.slice(1));
 
+/** Determiners that open a noun phrase a pronoun of the other clause can stand for ("a horse", "my bike", "the old boat"). */
+const NP_DETS = new Set(["a", "an", "the", "my", "your", "his", "her", "our", "their", "this", "that"]);
+/** Words that never end such a noun phrase (prepositions, adverbs, determiners): "a horse to", "my bike every" are not noun phrases. */
+const NP_STOP = new Set([...NP_DETS, "to", "at", "in", "on", "for", "with", "from", "of", "by", "into", "about", "and", "or", "home", "today", "tonight", "there", "here", "now", "again", "too",
+  "very", "every", "last", "next", "yesterday", "tomorrow", "back", "up", "down", "out", "away", "not", "is", "are", "am", "was", "were", "will", "would", "can", "could", "had", "has", "have"]);
+/** it + these is the weather or the time ("if it rains", "when it is late"), not a pronoun for a noun of the other clause. */
+const WEATHER_VERB = "(?:rain|rains|rained|raining|snow|snows|snowed|snowing)";
+const DUMMY_IT = new RegExp(`^it\\s+(?:(?:does|did|will|would)\\s+not\\s+|(?:doesn't|didn't|won't|wouldn't)\\s+|(?:starts|started|begins|began|stops|stopped)\\s+(?:to\\s+)?)?${WEATHER_VERB}\\b|^it\\s+(?:is|was|gets|got|'s)\\s+(?:not\\s+)?(?:raining|snowing|cold|hot|warm|cool|sunny|rainy|windy|cloudy|dark|light|late|early|time|nice|fine|wet|dry)\\b`);
+/** After these verbs an indefinite noun comes back as "one" ("if I had a horse" / "if I had one"), elsewhere as "it" ("if you feed a pet" / "if you feed it"). */
+const ONE_AFTER = new Set(["have", "has", "had", "need", "needs", "want", "wants", "buy", "buys", "bought", "get", "gets", "got", "find", "finds", "found"]);
+const AUX_AFTER_DEMONSTRATIVE = new Set(["is", "was", "are", "were", "will", "would", "can", "could", "does", "did", "has", "had", "breaks", "works", "fits"]);
+
 /**
- * The other clause order(s) of `raw`, or [] when `raw` is not one main clause + one reversible clause. The first is the plain reversal;
- * the others move the noun phrase to the first clause and the pronoun to the second, as a speaker does ("Ice melts if you heat it" /
- * "If you heat ice, it melts"; "Leo was riding when he fell" / "When Leo fell, he was riding"). The noun phrase is tried as 1 and 2 words.
+ * In `sub` (the clause that will move to the front), a pronoun that may stand for a thing named in the main clause: one, it, this / that
+ * (alone or + one). `drop` is true for one / this / that: "If I had one, I would ride a horse to school" says something else, so the
+ * plain reversal is never offered. A subject "it" of the weather or the time ("if it rains") is not one.
+ */
+function thingPronoun(sub: readonly string[]): { at: number; len: number; drop: boolean } | null {
+  const w = sub.map((t) => t.toLowerCase().replace(/[’]/g, "'"));
+  for (let k = 0; k < w.length; k++) {
+    if (w[k] === "one" && k > 0 && (w[k - 1] === "this" || w[k - 1] === "that")) continue;
+    if (w[k] === "one" && !(k > 0 && /^(?:a|the|every|no|any|each|which|no)$/.test(w[k - 1]))) return { at: k, len: 1, drop: true };
+    if ((w[k] === "this" || w[k] === "that") && (w[k + 1] === "one")) return { at: k, len: 2, drop: true };
+    if ((w[k] === "this" || w[k] === "that") && (k === w.length - 1 || AUX_AFTER_DEMONSTRATIVE.has(w[k + 1])) && k > 0 && !SUBJECT_PRONOUNS.has(w[k + 1] ?? "")) return { at: k, len: 1, drop: true };
+    if (w[k] === "it" && !DUMMY_IT.test(w.slice(k).join(" "))) return { at: k, len: 1, drop: false };
+  }
+  return null;
+}
+
+/** The noun phrases of `main` a thing pronoun can stand for (determiner + 1 or 2 words), longest first: [start, length]. */
+function thingPhrases(main: readonly string[], finite: ReadonlySet<string>): [number, number][] {
+  const w = main.map((t) => t.toLowerCase());
+  const out: [number, number][] = [];
+  for (let j = 0; j < w.length; j++) {
+    if (!NP_DETS.has(w[j])) continue;
+    for (const m of [2, 1]) {
+      const words = w.slice(j + 1, j + 1 + m);
+      if (words.length === m && words.every((x) => !NP_STOP.has(x) && !finite.has(x) && !SUBJECT_PRONOUNS.has(x))) out.push([j, m + 1]);
+    }
+  }
+  return out;
+}
+
+/** "Last night", "On Monday", "At the weekend", "In the morning", "Every day", "Then" ...: a time or place phrase before the whole sentence. */
+const LEADING_ADVERBIAL = new RegExp(`^(?:${[
+  "(?:last|this|next)\\s+(?:night|week|month|year|weekend|summer|winter|spring|autumn|morning|afternoon|evening|monday|tuesday|wednesday|thursday|friday|saturday|sunday)",
+  "(?:yesterday|tomorrow)(?:\\s+(?:morning|afternoon|evening))?", "today", "tonight",
+  "on\\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?(?:\\s+(?:morning|afternoon|evening|night))?", "on\\s+the\\s+weekend",
+  "at\\s+(?:the\\s+weekend|weekends|night|home|school|work|lunchtime)", "in\\s+the\\s+(?:morning|afternoon|evening|end|summer|winter)", "in\\s+(?:summer|winter|spring|autumn|\\d{4})",
+  "every\\s+(?:day|week|month|year|morning|afternoon|evening|night|weekend|summer|winter|monday|tuesday|wednesday|thursday|friday|saturday|sunday)",
+  "one\\s+day", "(?:a\\s+(?:few|week|year|month)|two|three|four|five|ten|\\d+)\\s+(?:days?|weeks?|months?|years?)\\s+ago", "first", "then", "later", "after\\s+that", "soon",
+].join("|")})(?=,?\\s)`);
+
+/**
+ * The other clause order(s) of `raw`, or [] when `raw` is not one main clause + one reversible clause. The first is the one the
+ * message suggests. A noun phrase may move to the fronted clause and its pronoun to the main clause, as a speaker does ("Ice melts
+ * if you heat it" / "If you heat ice, it melts"; "Leo was riding when he fell" / "When Leo fell, he was riding"; "I'd ride a horse
+ * to school if I had one" / "If I had a horse, I would ride it to school": never "If I had one, I would ride a horse ...").
+ * A leading time or place phrase stays first ("Last night the boat had sunk before they arrived" / "Last night, before they
+ * arrived, the boat had sunk"), never moved to the end of the sentence; it may also close the clause that comes first in the
+ * reversed order ("Before they arrived last night, the boat had sunk"), which is accepted but not suggested.
  */
 export function reversedClauseOrders(raw: string, finite: ReadonlySet<string>): string[] {
   const s = raw.trim().replace(/[.!?]+$/, "");
+  const lead = LEADING_ADVERBIAL.exec(s.toLowerCase());
+  if (!lead) return reverseClauses(s, finite);
+  const adverbial = s.slice(0, lead[0].length);
+  const rest = s.slice(lead[0].length).replace(/^,?\s+/, "");
+  const fronted = CONJ.has(rest.split(/\s+/)[0].toLowerCase());
+  const lowFirst = (v: string) => { const [w, ...more] = v.split(" "); return [CONJ.has(w.toLowerCase()) ? w.toLowerCase() : low(w), ...more].join(" "); };
+  const reversed = reverseClauses(rest, finite);
+  // also accepted, never suggested first: the phrase at the end of the clause that is now last, which a speaker also says
+  // ("If it is sunny tomorrow, we will go" for "Tomorrow we will go if it is sunny"; "We will stay home if it rains tomorrow")
+  const tail = adverbial[0].toLowerCase() + adverbial.slice(1);
+  const kept = reversed.map((v) => (fronted ? `${adverbial} ${lowFirst(v)}` : `${adverbial}, ${lowFirst(v)}`));
+  const moved = reversed.map((v) => (fronted ? `${v} ${tail}` : v.replace(",", ` ${tail},`)));
+  return [...kept, ...moved];
+}
+
+function reverseClauses(s: string, finite: ReadonlySet<string>): string[] {
   const lower = s.replace(/[’]/g, "'").toLowerCase();
   if (INDIRECT.test(lower) || OTHER_CONNECTOR.test(lower)) return [];
   // "he'd fly" / "I'll call": read as "he would fly" / "I will call", so a noun and its pronoun can still change places ("Leo would fly anywhere if he had a plane")
@@ -106,14 +182,32 @@ export function reversedClauseOrders(raw: string, finite: ReadonlySet<string>): 
   if (i >= 2) {
     const main = clean(tokens.slice(0, i)), sub = clean(tokens.slice(i + 1)), conj = cap(words[i]);
     if (sub.length < 2) return [];
-    const out = [`${conj} ${sub.join(" ")}, ${[low(main[0]), ...main.slice(1)].join(" ")}`];
+    const plain = `${conj} ${sub.join(" ")}, ${[low(main[0]), ...main.slice(1)].join(" ")}`;
+    // a pronoun for a THING of the main clause (one, it, this, that): the noun goes to the fronted clause, "it" stays in the main clause
+    const thing = thingPronoun(sub);
+    const things: string[] = [];
+    if (thing) {
+      for (const [j, len] of thingPhrases(main, finite)) {
+        const np = main.slice(j, j + len).map((t, x) => (x === 0 ? low(t) : t));
+        const indefinite = /^(?:a|an)$/i.test(np[0]);
+        for (const pro of indefinite && thing.drop ? ["it", "one"] : ["it"]) {
+          const newMain = [...main.slice(0, j), pro, ...main.slice(j + len)];
+          things.push(`${conj} ${[...sub.slice(0, thing.at), ...np, ...sub.slice(thing.at + thing.len)].join(" ")}, ${[low(newMain[0]), ...newMain.slice(1)].join(" ")}`);
+        }
+      }
+    }
+    const out = things.length > 0 ? [...things, ...(thing?.drop ? [] : [plain])] : [plain];
     const p = sub.findIndex((w) => SUBJECT_OF[w.toLowerCase()] !== undefined);
     if (p >= 0) {
       const pro = SUBJECT_OF[sub[p].toLowerCase()];
       for (const n of [1, 2, 3]) {
         if (main.length <= n) continue;
         const np = [low(main[0]), ...main.slice(1, n)];
-        out.push(`${conj} ${[...sub.slice(0, p), ...np, ...sub.slice(p + 1)].join(" ")}, ${pro} ${main.slice(n).join(" ")}`);
+        const swapped = `${conj} ${[...sub.slice(0, p), ...np, ...sub.slice(p + 1)].join(" ")}, ${pro} ${main.slice(n).join(" ")}`;
+        // "Ice melts if you heat it": a bare noun subject and "it" for it, so "If you heat ice, it melts" is the one to suggest
+        const bareThing = n === 1 && thing && !thing.drop && things.length === 0 && pro === "it" && !SUBJECT_PRONOUNS.has(main[0].toLowerCase()) && !NAMES.has(main[0].toLowerCase());
+        if (bareThing) out.unshift(swapped);
+        else out.push(swapped);
       }
       // "Leo's tired if he …": the name and its verb are one token ("If Leo goes …, he's tired" / "he is tired")
       const named = /^(.+)'s$/.exec(main[0].replace(/[’]/g, "'"));
@@ -122,7 +216,7 @@ export function reversedClauseOrders(raw: string, finite: ReadonlySet<string>): 
         out.push(`${front} ${pro}'s ${main.slice(1).join(" ")}`, `${front} ${pro} is ${main.slice(1).join(" ")}`);
       }
     }
-    return out;
+    return [...new Set(out)];
   }
   if (i === 0) {
     const comma = tokens.findIndex((t) => t.endsWith(","));
@@ -154,7 +248,19 @@ export function reversedClauseOrders(raw: string, finite: ReadonlySet<string>): 
       }
     }
     // the first variant is the one the message suggests: a name-first sentence beats the plain reversal ("He's tired if Leo …" is wrong English)
-    return [...preferred, plain, ...other];
+    // "If I had a horse, I'd ride it to school": the noun comes back to the main clause and the fronted clause keeps "one" (or "it" after
+    // the / my ...): "I would ride a horse to school if I had one", "I will fix my bike if it breaks"
+    const things: string[] = [];
+    const it = main.findIndex((w) => w.toLowerCase() === "it");
+    if (it >= 0 && !DUMMY_IT.test(main.slice(it).join(" ").toLowerCase())) {
+      for (const [j, len] of thingPhrases(sub, finite)) {
+        const np = sub.slice(j, j + len);
+        const newMain = [...main.slice(0, it), ...np, ...main.slice(it + 1)];
+        const newSub = [...sub.slice(0, j), /^(?:a|an)$/i.test(np[0]) && ONE_AFTER.has((sub[j - 1] ?? "").toLowerCase()) ? "one" : "it", ...sub.slice(j + len)];
+        things.push(`${cap(newMain[0])} ${newMain.slice(1).join(" ")} ${conj} ${newSub.join(" ")}`);
+      }
+    }
+    return [...new Set([...things, ...preferred, plain, ...other])];
   }
   return [];
 }

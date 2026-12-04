@@ -72,7 +72,7 @@ describe("clause-order-accept never demands unnatural English: a pronoun pointin
     expect(first(horse)).toEqual(["If I had a horse, I would ride it to school"]);
     expect(run(horse)[0].message).not.toContain("If I had one");
     for (const ex of [tr(["I'd ride a horse to school if I had one", "If I had a horse, I'd ride it to school"]), tr(["I would ride a horse to school if I had one", "If I had a horse, I would ride it to school"]),
-      tr(["I will fix my bike if it breaks", "If my bike breaks, I will fix it"]), tr(["I will take an umbrella if it rains", "If it rains, I will take an umbrella"]), tr(["We will buy the cake if this one is cheap", "If the cake is cheap, we will buy it"])]) expect(run(ex), JSON.stringify(ex)).toEqual([]);
+      tr(["I will fix my bike if it breaks", "If my bike breaks, I will fix it"]), tr(["I will take an umbrella if it rains", "If it rains, I will take an umbrella"]), tr(["We will buy the cake if it is cheap", "If the cake is cheap, we will buy it"])]) expect(run(ex), JSON.stringify(ex)).toEqual([]);
     // "If I had one, I would ride a horse" is not the same sentence: accepting it does not silence the rule
     expect(first(tr(["I would ride a horse to school if I had one", "If I had one, I would ride a horse to school"]))).toEqual(["If I had a horse, I would ride it to school"]);
     expect(first(tr(["I will fix my bike if it breaks"]))).toEqual(["If my bike breaks, I will fix it"]);
