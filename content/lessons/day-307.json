@@ -198,7 +198,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo's technology week. On Monday I showed Ray how to charge his phone at night. Although he says that he is behind the times, he uses his smart phone every day. On Tuesday Ray got a fake message from an unknown number. It asked for his code. Ray was sensible: he called the bank, and they told him that it was fake. On Wednesday I downloaded the new version of my chess app. It has a great feature: lessons for beginners. However, it has a lot of advertisements. On Saturday we bought an automatic washing machine. We can operate it with an app, and there are no wires on the floor. My mother says that digital things are useful, but family time is more important.",
+          "text": "Leo's technology week. On Monday I showed Ray how to charge his phone at night. Although he says that he is behind the times, he uses his smart phone every day. On Tuesday Ray got a fake message from an unknown number. It asked for his code. Ray was sensible: he called the bank, and they told him that it was fake. On Wednesday I downloaded the new version of my chess app, but it was very slow, so I wrote a review. However, its best feature is still great: lessons for beginners. On Saturday we bought an automatic washing machine. We can operate it with an app, and there are no wires on the floor. My mother says that digital things are useful, but family time is more important.",
           "questions": [
             {
               "question": {
@@ -214,13 +214,13 @@
             },
             {
               "question": {
-                "en": "What is the problem with Leo's new chess app?",
+                "en": "What was the problem with the new version of Leo's chess app?",
                 "th": "แอปหมากรุกเวอร์ชันใหม่ของลีโอมีปัญหาอะไร"
               },
               "choices": [
-                "It has a lot of advertisements.",
-                "It has no lessons.",
-                "It is very slow."
+                "It was very slow.",
+                "It had no lessons.",
+                "It was not free."
               ],
               "answer": 0
             },
