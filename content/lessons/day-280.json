@@ -123,7 +123,7 @@
             "th": "ภารกิจ: เล่าข่าวเล็ก ๆ ในเมืองของคุณ 60 วินาที (แต่งได้ ไม่มีคนบาดเจ็บหนัก) จดหัวข้อสั้น ๆ ก่อนพูด แล้วพูดให้ครบตามรายการ: (1) เมื่อไรและที่ไหน (2) เกิดอะไรขึ้น (อดีตธรรมดา) (3) อะไรเกิดขึ้นไปแล้วก่อนหน้านั้น (had + กริยาช่อง 3 อย่างน้อยสองครั้ง) (4) by the time หรือ when + had หนึ่งประโยค (5) ใครรู้สึกอย่างไร (relieved, exhausted) (6) ตอนจบหรือสิ่งที่จะมี (there will be) พูดจบแล้วฟังข่าวตัวอย่างอีกครั้งและตรวจตัวเองทีละข้อ"
           },
           "prompt": "Tell a small piece of news from your town for about 60 seconds. When and where was it? What happened? What had happened before? How did people feel? What will there be next?",
-          "sampleAnswer": "And now, the news. Last Saturday there was a small fire in a shop near the station. The owner had left an old lamp on near some paper when he went to lunch. A boy saw smoke, and he called the firefighters. By the time they arrived, the owner had already run back and opened the windows. Fortunately, nobody was hurt, but there was some damage to the shop. The owner was very relieved, and the firefighters were exhausted. There will be a party for them next week.",
+          "sampleAnswer": "And now, the news. Last Saturday there was a small fire in a shop near the station. The owner had left an old lamp on near some paper when he went to lunch. A boy saw smoke, and he called the firefighters. By the time they arrived, the owner had already come back from lunch. Fortunately, nobody was hurt, but there was some damage to the shop. The owner was very relieved, and the firefighters were exhausted. There will be a party for them next week.",
           "keywords": [
             "had",
             "by the time"
