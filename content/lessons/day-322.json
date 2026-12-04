@@ -1,0 +1,234 @@
+{
+  "day": 322,
+  "phase": 4,
+  "week": 46,
+  "type": "challenge",
+  "cefr": "B1",
+  "title": {
+    "en": "Challenge: my silliest mistake",
+    "th": "ภารกิจ: ความผิดพลาดที่เปิ่นที่สุดของฉัน"
+  },
+  "objectives": [
+    {
+      "en": "Tell a story about a mistake for 90 seconds, with what would have happened",
+      "th": "เล่าเรื่องความผิดพลาด 90 วินาที พร้อมบอกว่าถ้าตอนนั้นต่างไปจะเกิดอะไรขึ้น"
+    },
+    {
+      "en": "Listen to a model first, then check your talk with a list",
+      "th": "ฟังตัวอย่างก่อน แล้วตรวจการพูดของตัวเองด้วยรายการ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d322-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง /nt/ ท้าย wouldn't ให้ได้ยิน"
+          },
+          "text": "I wouldn't have missed the flight.",
+          "ipa": "/aɪ ˈwʊdnt əv mɪst ðə flaɪt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a model story",
+        "th": "ฟัง: เรื่องตัวอย่าง"
+      },
+      "exercises": [
+        {
+          "id": "d322-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเรื่องของแนนทั้งหมดก่อน แล้วตอบว่าแนนพบปัญหาอะไรที่เคาน์เตอร์"
+          },
+          "audioText": "Hi, I'm Nan, and this is the story of my silliest mistake. Once I wanted to visit Mali in Chiang Mai. On Friday I set off for the airport, and I felt very happy. At the airline counter I looked in my bag, but my phone was nowhere. My boarding pass was on it! I had left it at home. I rushed home, but I was too late: the plane departed, and I was not on it. I felt silly and upset, and I was angry with myself. Luckily, there was a seat on a flight on Monday. If I'd checked my bag before I set off, I wouldn't have missed the flight. Now I always check my bag twice. Better safe than sorry!",
+          "question": {
+            "en": "What was the problem at the airline counter?",
+            "th": "แนนพบปัญหาอะไรที่เคาน์เตอร์สายการบิน"
+          },
+          "choices": [
+            "Her phone was not in her bag.",
+            "Her flight was full.",
+            "She had no money."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d322-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังอีกครั้งแล้วตอบว่าแนนทำอะไรเสมอในตอนนี้"
+          },
+          "audioText": "Hi, I'm Nan, and this is the story of my silliest mistake. Once I wanted to visit Mali in Chiang Mai. On Friday I set off for the airport, and I felt very happy. At the airline counter I looked in my bag, but my phone was nowhere. My boarding pass was on it! I had left it at home. I rushed home, but I was too late: the plane departed, and I was not on it. I felt silly and upset, and I was angry with myself. Luckily, there was a seat on a flight on Monday. If I'd checked my bag before I set off, I wouldn't have missed the flight. Now I always check my bag twice. Better safe than sorry!",
+          "question": {
+            "en": "What does Nan always do now?",
+            "th": "ตอนนี้แนนทำอะไรเสมอ"
+          },
+          "choices": [
+            "She checks her bag twice.",
+            "She takes a taxi.",
+            "She flies on Mondays."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d322-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If I'd checked my bag, I wouldn't have missed the flight.",
+          "accept": [
+            "If I had checked my bag, I wouldn't have missed the flight"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Challenge: my silliest mistake",
+        "th": "ภารกิจ: ความผิดพลาดที่เปิ่นที่สุดของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d322-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "This is the story of my silliest mistake.",
+            "I set off for the airport.",
+            "My phone was nowhere.",
+            "I rushed home, but I was too late.",
+            "I felt silly and upset.",
+            "If I'd checked my bag, I wouldn't have missed the flight.",
+            "Now I always check my bag twice."
+          ]
+        },
+        {
+          "id": "d322-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ภารกิจ: เล่าเรื่องความผิดพลาดของคุณ 90 วินาที (แต่งได้ เรื่องเดินทางหรือเรื่องอื่น) จดหัวข้อสั้น ๆ ก่อนพูด แล้วพูดให้ครบตามรายการ: (1) เกิดเมื่อไรและที่ไหน (2) เกิดอะไรขึ้น ใช้อดีตธรรมดา และ had + ช่อง 3 หนึ่งครั้ง (3) รู้สึกอย่างไร (upset, silly, guilty) (4) If I'd ..., I wouldn't have ... หรือ I would've ... อย่างน้อยหนึ่งครั้ง (5) ตอนนี้ทำอะไรต่างไป (6) พูดให้ได้ประมาณ 90 วินาที พูดจบแล้วฟังเรื่องของแนนอีกครั้งเพื่อเทียบ"
+          },
+          "prompt": "Tell the story of a mistake that you made. When and where did it happen? What went wrong? How did you feel? What would have happened if you had made a better choice? What do you do now?",
+          "sampleAnswer": "Last year I went to a friend's wedding in another city. I took the train, but I fell asleep, and when I woke up, the train had passed my station. I had to take a taxi back, and I arrived late. I felt silly and a little guilty. If I'd set an alarm on my phone, I wouldn't have missed my station. Now I always set an alarm on long trips.",
+          "keywords": [
+            "if i'd",
+            "wouldn't have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's mistake",
+        "th": "อ่าน: ความผิดพลาดของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d322-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's mistake. On our trip to the hills, it was very cold at the top, so I took off my jacket to take a photo. Then I forgot it! When we were back at the car, I remembered it. My father walked all the way back to the top for it, and I felt guilty. If I'd put my jacket in my bag, he wouldn't have walked back. Now I always check that I have everything before I leave a place.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did Leo take off his jacket?",
+                "th": "ทำไมลีโอถอดเสื้อแจ็กเก็ต"
+              },
+              "choices": [
+                "To take a photo.",
+                "Because it was hot.",
+                "To give it to his father."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How did Leo feel?",
+                "th": "ลีโอรู้สึกอย่างไร"
+              },
+              "choices": [
+                "Guilty.",
+                "Happy.",
+                "Lucky."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write your story",
+        "th": "เขียนเรื่องของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d322-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Now",
+            "I",
+            "always",
+            "check",
+            "my",
+            "bag",
+            "twice"
+          ],
+          "answer": "Now I always check my bag twice",
+          "statementOnly": true
+        },
+        {
+          "id": "d322-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ If I'd ..., I wouldn't have ...)"
+          },
+          "th": "ถ้าฉันตั้งนาฬิกาปลุก ฉันก็คงไม่พลาดสถานีแล้ว",
+          "accept": [
+            "If I had set an alarm, I wouldn't have missed my station",
+            "If I had set an alarm, I wouldn't have missed the station",
+            "If I'd set an alarm, I wouldn't have missed my station",
+            "If I'd set an alarm, I wouldn't have missed the station",
+            "I wouldn't have missed my station if I had set an alarm",
+            "I wouldn't have missed my station if I'd set an alarm",
+            "I wouldn't have missed the station if I had set an alarm",
+            "I wouldn't have missed the station if I'd set an alarm"
+          ]
+        },
+        {
+          "id": "d322-write-03",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนเรื่องที่คุณเพิ่งเล่า 6-8 ประโยค แล้วตรวจตามรายการเดิม: มีเวลาและสถานที่ไหม มีอดีตธรรมดาและ had + ช่อง 3 ไหม มีคำบอกความรู้สึกไหม มี If I'd / If I had ..., I would've / I wouldn't have ... ไหม และบอกไหมว่าตอนนี้ทำอะไรต่างไป"
+          },
+          "prompt": "Write the story that you told: when and where it happened, what went wrong, how you felt, what would have happened if you had made a better choice, and what you do now. Write six to eight sentences.",
+          "minWords": 50
+        }
+      ]
+    }
+  ]
+}
