@@ -7,7 +7,7 @@
 //  "but-comma"               (WARNING) but + subject + verb with no comma before it, in a grammar card (examples and the ✓ side of a ผิดบ่อย pair)
 //                                      and in the model answer of a translate_th_en. Extra accepted answers are not read: the grader ignores commas.
 //  "reported-speech-not-yet" (ERROR)   says / said (that) + subject + could / would / was / were / had before phase 4 (docs/CURRICULUM.md: reported
-//                                      speech is deferred to phase 4, day 271). A direct quote (colon, comma or quotation mark after said) is fine,
+//                                      speech is deferred to phase 4, day 288). A direct quote (colon, comma or quotation mark after said) is fine,
 //                                      and so is says + a present clause ("Ray says a calm life is a good life").
 //  "thai-synonym-accept"     (WARNING) a translate_th_en whose Thai has a word of THAI_SYNONYMS (กลัว: afraid / scared / frightened) and whose accept
 //                                      list has one of the family must accept every member that is TAUGHT by that day. One family for now; add a row.
@@ -21,7 +21,7 @@ import { PROPER_NAMES } from "./allowlists";
 import type { RuleContext } from "./context";
 import { checkedEnglish, isExtraAccept } from "./grammar-not-yet";
 import { tokenize } from "./lexicon";
-import { PHASE_4_DAY } from "./structure-not-yet";
+import { REPORTED_STATEMENTS_DAY } from "./structure-not-yet";
 
 export const POS_SENSE_RULE = "pos-sense";
 export const BUT_COMMA_RULE = "but-comma";
@@ -146,7 +146,7 @@ const REPORTED = new RegExp(`\\b(?:says|say|said)\\s+(?:that\\s+)?(?:${SUBJECTS}
 export function checkReportedSpeechNotYet(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
   for (const { file, day, sections } of ctx.units) {
-    if (day >= PHASE_4_DAY) continue;
+    if (day >= REPORTED_STATEMENTS_DAY) continue;
     for (const section of sections) {
       for (const ex of section.exercises) {
         if (ex.type === "grammar_note") continue;
@@ -154,7 +154,7 @@ export function checkReportedSpeechNotYet(ctx: RuleContext): Problem[] {
           if (f.drill || f.bilingual) continue;
           for (const sentence of f.text.split(/(?<=[.!?])\s+|\n+/)) {
             if (!REPORTED.test(sentence.replace(/[’]/g, "'").toLowerCase())) continue;
-            problems.push({ rule: REPORTED_SPEECH_NOT_YET_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": reported speech (says / said + a clause in the past or with could / would) is taught in phase 4 (day ${PHASE_4_DAY}). Use a direct quote (He said: "I was nervous.") or tell it as a fact ("He was nervous").` });
+            problems.push({ rule: REPORTED_SPEECH_NOT_YET_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": reported speech (says / said + a clause in the past or with could / would) is taught on day ${REPORTED_STATEMENTS_DAY} (phase 4, week 42). Use a direct quote (He said: "I was nervous.") or tell it as a fact ("He was nervous").` });
           }
         }
       }

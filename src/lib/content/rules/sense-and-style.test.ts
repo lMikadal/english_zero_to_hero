@@ -60,7 +60,7 @@ describe("reported-speech-not-yet (error): says / said (that) + subject + could 
     const ids = (s: string) => structuresIn(s, h).map((d) => d.id);
     expect(ids("Ann told me an embarrassing story.")).toEqual([]);
     expect(ids("She told me that she was tired.")).toContain("reported-speech");
-    expect(ids("Dan told him to rest.")).toContain("reported-speech");
+    expect(ids("Dan told him to rest.")).toContain("reported-command"); // its own detector since week 39b (day 296)
   });
 });
 
