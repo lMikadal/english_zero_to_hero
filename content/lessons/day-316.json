@@ -1,0 +1,484 @@
+{
+  "day": 316,
+  "phase": 4,
+  "week": 46,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "If Nan had taken her phone: the third conditional",
+    "th": "ถ้าแนนเอาโทรศัพท์ไปด้วย: if แบบที่ 3"
+  },
+  "objectives": [
+    {
+      "en": "Talk about a past that did not happen: If + had + past participle, would have + past participle",
+      "th": "พูดถึงอดีตที่ไม่ได้เกิดขึ้น: If + had + กริยาช่อง 3, would have + กริยาช่อง 3"
+    },
+    {
+      "en": "Tell what really happened and what would have happened",
+      "th": "เล่าว่าเกิดอะไรขึ้นจริง และอะไรจะเกิดขึ้นถ้าตอนนั้นต่างไป"
+    },
+    {
+      "en": "Say would have as one short sound, /ˈwʊdəv/",
+      "th": "ออกเสียง would have ต่อกันสั้น ๆ เป็น /ˈwʊdəv/"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-hurry",
+    "v-rush",
+    "v-unlucky",
+    "v-luckily",
+    "v-set-off",
+    "v-counter",
+    "v-ferry"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak have in would have",
+        "th": "have เสียงเบาใน would have"
+      },
+      "exercises": [
+        {
+          "id": "d316-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/əv/",
+          "tipTh": "would have ในประโยคจริงออกเสียงต่อกันเป็น /ˈwʊdəv/ คำว่า have เบามากเหลือแค่ /əv/ ไม่ใช่ วู้ด แฮฟ ชัด ๆ ทีละคำ ส่วน wouldn't have ออกเสียง /ˈwʊdntəv/",
+          "examples": [
+            "would have",
+            "wouldn't have"
+          ]
+        },
+        {
+          "id": "d316-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม have ออกเสียงเบา /əv/ ต่อกับ would"
+          },
+          "text": "She would have been on time.",
+          "ipa": "/ʃi ˈwʊd əv bɪn ɑːn taɪm/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Nan's flight",
+        "th": "ฟัง: เที่ยวบินของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d316-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "if แบบที่ 3: อดีตที่ไม่ได้เกิด",
+          "bodyTh": "ถ้า ... (ตอนนั้น) ... ก็คง ... ไปแล้ว ใช้กับอดีตที่เปลี่ยนไม่ได้: If + had + กริยาช่อง 3, ... would have + กริยาช่อง 3\nความจริงตรงข้ามเสมอ: If Nan had taken her phone = แต่เธอไม่ได้เอาไป\nสลับก้อนได้ ถ้า if อยู่หน้าใส่จุลภาค\nผิดบ่อย: If I would have known ✗ → If I had known ✓ และ would have went ✗ → would have gone ✓",
+          "examples": [
+            {
+              "en": "If Nan had taken her phone, she would have been on time for her flight.",
+              "th": "ถ้าแนนเอาโทรศัพท์ไปด้วย เธอก็คงขึ้นเครื่องทันไปแล้ว"
+            },
+            {
+              "en": "If Leo had remembered his jacket, Dan would not have walked back to the top.",
+              "th": "ถ้าลีโอจำเสื้อแจ็กเก็ตได้ แดนก็คงไม่ต้องเดินกลับขึ้นไปบนยอดเขา"
+            },
+            {
+              "en": "The bread would not have burned if the bakery owner had turned off the oven.",
+              "th": "ขนมปังคงไม่ไหม้ ถ้าเจ้าของร้านขนมปังปิดเตาอบ"
+            }
+          ],
+          "structures": [
+            "third-conditional"
+          ],
+          "table": [
+            [
+              "ก้อน if (อดีตที่ไม่ได้เกิด)",
+              "อีกก้อน (ผลที่ไม่ได้เกิด)"
+            ],
+            [
+              "If + ประธาน + had + ช่อง 3",
+              "ประธาน + would have + ช่อง 3"
+            ],
+            [
+              "If she had taken her phone,",
+              "she would have been on time."
+            ],
+            [
+              "If she had not forgotten it,",
+              "she would not have missed it."
+            ]
+          ]
+        },
+        {
+          "id": "d316-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Do you remember Nan's trip to Chiang Mai? She set off for the airport on Friday. At the airline counter she realised that she had left her phone at home, and her boarding pass was on it. She hurried home, but she missed the flight. If she had taken her phone, she would have been on time.",
+          "question": {
+            "en": "Why did Nan miss her flight?",
+            "th": "ทำไมแนนตกเครื่อง"
+          },
+          "choices": [
+            "She had left her phone at home.",
+            "She set off too early.",
+            "The airport was closed."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d316-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-hurry"
+            },
+            {
+              "vocabId": "v-rush"
+            },
+            {
+              "vocabId": "v-unlucky"
+            },
+            {
+              "vocabId": "v-luckily"
+            },
+            {
+              "vocabId": "v-set-off"
+            },
+            {
+              "vocabId": "v-counter"
+            },
+            {
+              "vocabId": "v-ferry"
+            }
+          ]
+        },
+        {
+          "id": "d316-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: Last March we almost missed the ferry to the island. We set off late, and we were unlucky with the traffic. Luckily, the ferry was late too! If it had left on time, we would have missed it.",
+          "question": {
+            "en": "Why didn't they miss the ferry?",
+            "th": "ทำไมพวกเขาไม่ตกเรือข้ามฟาก"
+          },
+          "choices": [
+            "The ferry was late too.",
+            "They set off early.",
+            "They took a taxi."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d316-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If she had taken her phone, she wouldn't have missed the flight.",
+          "accept": [
+            "If she'd taken her phone, she wouldn't have missed the flight"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: if things had been different",
+        "th": "พูด: ถ้าตอนนั้นต่างไป"
+      },
+      "exercises": [
+        {
+          "id": "d316-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "If Nan had taken her phone, she wouldn't have missed her flight.",
+            "She hurried home, but she was too late.",
+            "Everyone rushes in the morning.",
+            "We were unlucky with the weather.",
+            "Luckily, the ferry was late too.",
+            "We set off early in the morning.",
+            "Nan ran to the airline counter.",
+            "We took a ferry to the island."
+          ]
+        },
+        {
+          "id": "d316-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่าเรื่องในอดีตที่ไม่เป็นไปตามแผน (แต่งได้) แล้วบอกว่าถ้าตอนนั้นต่างไป อะไรจะเกิดขึ้น ใช้ If + had ..., would have ... สองครั้ง"
+          },
+          "prompt": "Tell about a time when something went wrong (you can invent it). What would have happened if you had made a better choice? Use If + had ..., would have ... twice.",
+          "sampleAnswer": "Last year I went to a concert, but I set off late, and the traffic was terrible. I rushed to the ticket counter, but I missed two songs. If I had set off earlier, I would have arrived on time. And if I had taken the train, I would not have sat in the traffic for an hour.",
+          "keywords": [
+            "if",
+            "would have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the weekend in the hills",
+        "th": "อ่าน: สุดสัปดาห์บนเนินเขา"
+      },
+      "exercises": [
+        {
+          "id": "d316-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "The weekend in the hills. Do you remember the family's weekend in the hills? They set off late, and they arrived at the hotel at almost eight. The restaurant had closed, so the owner made fried rice for them. If they had set off earlier, they would have eaten in the restaurant. On Sunday they walked to the top of a hill. It was very cold, and Leo was unlucky: he left his jacket at the top. If Leo had remembered his jacket, Dan would not have walked back to the top. In the evening they rushed home. Luckily, their neighbour fed the cat and the rabbit. If she had not fed them, they would have been very hungry.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did the owner make fried rice for them?",
+                "th": "ทำไมเจ้าของโรงแรมทำข้าวผัดให้"
+              },
+              "choices": [
+                "The restaurant had closed.",
+                "Leo did not like the restaurant.",
+                "Dan asked for it."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why did Dan walk back to the top?",
+                "th": "ทำไมแดนเดินกลับขึ้นไปบนยอด"
+              },
+              "choices": [
+                "Leo had left his jacket there.",
+                "He wanted to take photos.",
+                "He had lost his phone."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who fed the cat and the rabbit?",
+                "th": "ใครให้อาหารแมวและกระต่าย"
+              },
+              "choices": [
+                "Their neighbour.",
+                "Ray.",
+                "Nan."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: the third conditional",
+        "th": "เขียน: if แบบที่ 3"
+      },
+      "exercises": [
+        {
+          "id": "d316-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม had หรือ have ในช่องว่าง"
+          },
+          "text": "If she ___ taken her phone, she would ___ been on time.",
+          "answer": [
+            "had",
+            "have"
+          ]
+        },
+        {
+          "id": "d316-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "If",
+            "Nan",
+            "had",
+            "taken",
+            "her",
+            "phone",
+            "she",
+            "would",
+            "have",
+            "been",
+            "on",
+            "time"
+          ],
+          "answer": "If Nan had taken her phone she would have been on time",
+          "statementOnly": true,
+          "accept": [
+            "Nan would have been on time if she had taken her phone",
+            "If she had taken her phone Nan would have been on time"
+          ]
+        },
+        {
+          "id": "d316-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ If + had ..., wouldn't have ...)"
+          },
+          "th": "ถ้าแนนเอาโทรศัพท์ไปด้วย เธอก็คงไม่ตกเครื่องแล้ว",
+          "accept": [
+            "If Nan had taken her phone with her, she wouldn't have missed the flight",
+            "If Nan had taken her phone with her, she wouldn't have missed the plane",
+            "If Nan had taken her phone with her, she wouldn't have missed her flight",
+            "If Nan had taken her phone with her, she wouldn't have missed her plane",
+            "If Nan had taken her phone, she wouldn't have missed the flight",
+            "If Nan had taken her phone, she wouldn't have missed the plane",
+            "If Nan had taken her phone, she wouldn't have missed her flight",
+            "If Nan had taken her phone, she wouldn't have missed her plane",
+            "If Nan had taken the phone with her, she wouldn't have missed the flight",
+            "If Nan had taken the phone with her, she wouldn't have missed the plane",
+            "If Nan had taken the phone with her, she wouldn't have missed her flight",
+            "If Nan had taken the phone with her, she wouldn't have missed her plane",
+            "If Nan had taken the phone, she wouldn't have missed the flight",
+            "If Nan had taken the phone, she wouldn't have missed the plane",
+            "If Nan had taken the phone, she wouldn't have missed her flight",
+            "If Nan had taken the phone, she wouldn't have missed her plane",
+            "Nan wouldn't have missed the flight if she had taken her phone with her",
+            "Nan wouldn't have missed the flight if she had taken her phone",
+            "Nan wouldn't have missed the flight if she had taken the phone with her",
+            "Nan wouldn't have missed the flight if she had taken the phone",
+            "Nan wouldn't have missed the flight if she'd taken her phone with her",
+            "Nan wouldn't have missed the flight if she'd taken her phone",
+            "Nan wouldn't have missed the flight if she'd taken the phone with her",
+            "Nan wouldn't have missed the flight if she'd taken the phone",
+            "Nan wouldn't have missed the plane if she had taken her phone with her",
+            "Nan wouldn't have missed the plane if she had taken her phone",
+            "Nan wouldn't have missed the plane if she had taken the phone with her",
+            "Nan wouldn't have missed the plane if she had taken the phone",
+            "Nan wouldn't have missed the plane if she'd taken her phone with her",
+            "Nan wouldn't have missed the plane if she'd taken her phone",
+            "Nan wouldn't have missed the plane if she'd taken the phone with her",
+            "Nan wouldn't have missed the plane if she'd taken the phone",
+            "Nan wouldn't have missed her flight if she had taken her phone with her",
+            "Nan wouldn't have missed her flight if she had taken her phone",
+            "Nan wouldn't have missed her flight if she had taken the phone with her",
+            "Nan wouldn't have missed her flight if she had taken the phone",
+            "Nan wouldn't have missed her flight if she'd taken her phone with her",
+            "Nan wouldn't have missed her flight if she'd taken her phone",
+            "Nan wouldn't have missed her flight if she'd taken the phone with her",
+            "Nan wouldn't have missed her flight if she'd taken the phone",
+            "Nan wouldn't have missed her plane if she had taken her phone with her",
+            "Nan wouldn't have missed her plane if she had taken her phone",
+            "Nan wouldn't have missed her plane if she had taken the phone with her",
+            "Nan wouldn't have missed her plane if she had taken the phone",
+            "Nan wouldn't have missed her plane if she'd taken her phone with her",
+            "Nan wouldn't have missed her plane if she'd taken her phone",
+            "Nan wouldn't have missed her plane if she'd taken the phone with her",
+            "Nan wouldn't have missed her plane if she'd taken the phone",
+            "If she had taken her phone with her, Nan wouldn't have missed the flight",
+            "If she had taken her phone with her, Nan wouldn't have missed the plane",
+            "If she had taken her phone with her, Nan wouldn't have missed her flight",
+            "If she had taken her phone with her, Nan wouldn't have missed her plane",
+            "If she had taken her phone, Nan wouldn't have missed the flight",
+            "If she had taken her phone, Nan wouldn't have missed the plane",
+            "If she had taken her phone, Nan wouldn't have missed her flight",
+            "If she had taken her phone, Nan wouldn't have missed her plane",
+            "If she'd taken her phone with her, Nan wouldn't have missed the flight",
+            "If she'd taken her phone with her, Nan wouldn't have missed the plane",
+            "If she'd taken her phone with her, Nan wouldn't have missed her flight",
+            "If she'd taken her phone with her, Nan wouldn't have missed her plane",
+            "If she'd taken her phone, Nan wouldn't have missed the flight",
+            "If she'd taken her phone, Nan wouldn't have missed the plane",
+            "If she'd taken her phone, Nan wouldn't have missed her flight",
+            "If she'd taken her phone, Nan wouldn't have missed her plane"
+          ]
+        },
+        {
+          "id": "d316-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ If + had ..., would not have ...)"
+          },
+          "th": "ถ้าลีโอจำเสื้อแจ็กเก็ตได้ แดนก็คงไม่ต้องเดินกลับไปบนยอดเขาแล้ว",
+          "accept": [
+            "If Leo had remembered his jacket, Dan would not have walked back to the top of the hill",
+            "If Leo had remembered his jacket, Dan would not have walked back to the top",
+            "If Leo had remembered his jacket, Dan would not have had to walk back to the top of the hill",
+            "If Leo had remembered his jacket, Dan would not have had to walk back to the top",
+            "If Leo had remembered his jacket, Dan wouldn't have walked back to the top of the hill",
+            "If Leo had remembered his jacket, Dan wouldn't have walked back to the top",
+            "If Leo had remembered his jacket, Dan wouldn't have had to walk back to the top of the hill",
+            "If Leo had remembered his jacket, Dan wouldn't have had to walk back to the top",
+            "If Leo had remembered the jacket, Dan would not have walked back to the top of the hill",
+            "If Leo had remembered the jacket, Dan would not have walked back to the top",
+            "If Leo had remembered the jacket, Dan would not have had to walk back to the top of the hill",
+            "If Leo had remembered the jacket, Dan would not have had to walk back to the top",
+            "If Leo had remembered the jacket, Dan wouldn't have walked back to the top of the hill",
+            "If Leo had remembered the jacket, Dan wouldn't have walked back to the top",
+            "If Leo had remembered the jacket, Dan wouldn't have had to walk back to the top of the hill",
+            "If Leo had remembered the jacket, Dan wouldn't have had to walk back to the top",
+            "Dan would not have walked back to the top of the hill if Leo had remembered his jacket",
+            "Dan would not have walked back to the top of the hill if Leo had remembered the jacket",
+            "Dan would not have walked back to the top if Leo had remembered his jacket",
+            "Dan would not have walked back to the top if Leo had remembered the jacket",
+            "Dan would not have had to walk back to the top of the hill if Leo had remembered his jacket",
+            "Dan would not have had to walk back to the top of the hill if Leo had remembered the jacket",
+            "Dan would not have had to walk back to the top if Leo had remembered his jacket",
+            "Dan would not have had to walk back to the top if Leo had remembered the jacket",
+            "Dan wouldn't have walked back to the top of the hill if Leo had remembered his jacket",
+            "Dan wouldn't have walked back to the top of the hill if Leo had remembered the jacket",
+            "Dan wouldn't have walked back to the top if Leo had remembered his jacket",
+            "Dan wouldn't have walked back to the top if Leo had remembered the jacket",
+            "Dan wouldn't have had to walk back to the top of the hill if Leo had remembered his jacket",
+            "Dan wouldn't have had to walk back to the top of the hill if Leo had remembered the jacket",
+            "Dan wouldn't have had to walk back to the top if Leo had remembered his jacket",
+            "Dan wouldn't have had to walk back to the top if Leo had remembered the jacket"
+          ]
+        },
+        {
+          "id": "d316-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-hurry",
+          "prompt": "เขียนหนึ่งประโยคเรื่องในอดีตที่คุณต้องรีบ ใช้ hurry (แต่งได้) จะใช้ If + had ..., would have ... ด้วยก็ได้",
+          "samples": [
+            {
+              "en": "I hurried to the bus stop, but the bus had left.",
+              "th": "ฉันรีบไปป้ายรถเมล์ แต่รถเมล์ออกไปแล้ว"
+            },
+            {
+              "en": "If I had set off earlier, I would not have hurried.",
+              "th": "ถ้าฉันออกจากบ้านเร็วกว่านี้ ฉันก็คงไม่ต้องรีบ"
+            }
+          ]
+        },
+        {
+          "id": "d316-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-luckily"
+        }
+      ]
+    }
+  ]
+}

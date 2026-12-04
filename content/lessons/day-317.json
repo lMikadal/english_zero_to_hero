@@ -1,0 +1,407 @@
+{
+  "day": 317,
+  "phase": 4,
+  "week": 46,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "If I'd known: my own mistakes",
+    "th": "ถ้าฉันรู้ก่อน: ความผิดพลาดของตัวเอง"
+  },
+  "objectives": [
+    {
+      "en": "Talk about your own mistakes with If I'd ..., I would've / I wouldn't have ...",
+      "th": "พูดถึงความผิดพลาดของตัวเองด้วย If I'd ..., I would've / I wouldn't have ..."
+    },
+    {
+      "en": "Tell had from would in I'd: If I'd known, I'd have come",
+      "th": "แยก I'd ที่เป็น had กับ would: If I'd known, I'd have come"
+    },
+    {
+      "en": "Say hadn't and wouldn't with a light /nt/ at the end",
+      "th": "ออกเสียง hadn't และ wouldn't ลงท้าย /nt/ เบา ๆ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-regret",
+    "v-blame",
+    "v-upset",
+    "v-silly",
+    "v-otherwise",
+    "v-guilty",
+    "v-shame"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The end of hadn't",
+        "th": "เสียงท้ายของ hadn't"
+      },
+      "exercises": [
+        {
+          "id": "d317-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "nt",
+          "ipa": "/nt/",
+          "tipTh": "hadn't, wouldn't และ didn't ลงท้ายด้วย /nt/ ปลายลิ้นแตะหลังฟันบนค้างไว้ ตัว t เบามาก ˈhædnt, ˈwʊdnt ไม่ใช่ แฮดเดิ้น และอย่าตัดทิ้งจนเหลือ had เพราะความหมายจะกลับกัน",
+          "examples": [
+            "hadn't",
+            "wouldn't",
+            "didn't"
+          ]
+        },
+        {
+          "id": "d317-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง /nt/ ท้าย hadn't ให้ได้ยิน"
+          },
+          "text": "If I hadn't forgotten my phone, I wouldn't have missed the flight.",
+          "ipa": "/ɪf aɪ ˈhædnt fərˈɡɑːtn maɪ foʊn aɪ ˈwʊdnt əv mɪst ðə flaɪt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: my mistake",
+        "th": "ฟัง: ความผิดพลาดของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d317-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "พูดถึงความผิดพลาดของตัวเอง: I'd, would've",
+          "bodyTh": "เวลาพูดถึงเรื่องที่ตัวเองพลาด คนมักย่อ: I had → I'd, would have → would've หรือ I'd have, would not have → wouldn't have\nระวัง: I'd ในก้อน if คือ I had ส่วน I'd ก่อน have คือ I would: If I'd known, I'd have come\nบอกความรู้สึกต่อได้: I regret it. It was a silly mistake.\nผิดบ่อย: If I'd have known ✗ → If I'd known ✓",
+          "examples": [
+            {
+              "en": "If I'd checked my bag, I wouldn't have missed the flight.",
+              "th": "ถ้าฉันตรวจกระเป๋า ฉันก็คงไม่ตกเครื่อง"
+            },
+            {
+              "en": "If I'd remembered my jacket, my father wouldn't have walked back.",
+              "th": "ถ้าผมจำเสื้อแจ็กเก็ตได้ พ่อก็คงไม่ต้องเดินกลับไป"
+            },
+            {
+              "en": "I would've helped you if you'd asked me.",
+              "th": "ฉันคงช่วยคุณไปแล้วถ้าคุณขอ"
+            },
+            {
+              "en": "I regret it. It was a silly mistake.",
+              "th": "ฉันเสียใจ เป็นความผิดพลาดที่ไม่น่าเกิดเลย"
+            }
+          ],
+          "structures": [
+            "third-conditional-regret"
+          ],
+          "table": [
+            [
+              "เต็ม",
+              "ย่อ (ภาษาพูด)"
+            ],
+            [
+              "If I had known,",
+              "If I'd known,"
+            ],
+            [
+              "I would have come.",
+              "I'd have come. / I would've come."
+            ],
+            [
+              "I would not have come.",
+              "I wouldn't have come."
+            ]
+          ]
+        },
+        {
+          "id": "d317-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: I still regret that day. I was rushing, and I didn't check my bag. If I'd checked it, I would've seen that my phone wasn't there. It was a silly mistake, but I don't blame anyone.",
+          "question": {
+            "en": "What does Nan say about her mistake?",
+            "th": "แนนพูดถึงความผิดพลาดของเธอว่าอย่างไร"
+          },
+          "choices": [
+            "It was a silly mistake.",
+            "It was Dan's mistake.",
+            "The airline made it."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d317-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-regret"
+            },
+            {
+              "vocabId": "v-blame"
+            },
+            {
+              "vocabId": "v-upset"
+            },
+            {
+              "vocabId": "v-silly"
+            },
+            {
+              "vocabId": "v-otherwise"
+            },
+            {
+              "vocabId": "v-guilty"
+            },
+            {
+              "vocabId": "v-shame"
+            }
+          ]
+        },
+        {
+          "id": "d317-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ann: Last year I painted my bedroom myself. What a shame! I didn't cover the floor, and I got paint on the floor, on my bed and on the cat! If I'd covered everything, I wouldn't have made a mess. My mother was upset, and I felt guilty.",
+          "question": {
+            "en": "Why did Ann feel guilty?",
+            "th": "ทำไมแอนรู้สึกผิด"
+          },
+          "choices": [
+            "She got paint on the floor, the bed and the cat.",
+            "She lost the cat.",
+            "She broke her bed."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d317-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If I'd checked my bag, I wouldn't have missed the flight.",
+          "accept": [
+            "If I had checked my bag, I wouldn't have missed the flight"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: a silly mistake",
+        "th": "พูด: ความผิดพลาดเล็ก ๆ"
+      },
+      "exercises": [
+        {
+          "id": "d317-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "If I'd checked my bag, I wouldn't have missed the flight.",
+            "I would've come if I'd known.",
+            "I regret it now.",
+            "Don't blame Leo; it was my mistake.",
+            "Leo was upset when he lost his jacket.",
+            "It was a silly mistake.",
+            "Set off early; otherwise you will miss the train.",
+            "I felt guilty.",
+            "What a shame!"
+          ]
+        },
+        {
+          "id": "d317-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่าความผิดพลาดเล็ก ๆ ของตัวเอง (แต่งได้) ว่าเกิดอะไรขึ้น ถ้าตอนนั้นทำอีกอย่าง ผลจะเป็นอย่างไร และตอนนี้รู้สึกอย่างไร ใช้ If I'd ..., I would've / I wouldn't have ..."
+          },
+          "prompt": "Tell about a small mistake that you made (you can invent it). What happened? What would have happened if you had made a better choice? How do you feel now?",
+          "sampleAnswer": "Last month I forgot my friend's birthday. I was very busy, and I didn't look at my diary. If I'd looked at it, I would've bought her a gift. I felt guilty, so I took her to a nice restaurant the next week. Now I check my diary every morning; otherwise I forget things.",
+          "keywords": [
+            "if i'd",
+            "would've"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: my silliest mistake",
+        "th": "อ่าน: ความผิดพลาดที่เปิ่นที่สุดของผม"
+      },
+      "exercises": [
+        {
+          "id": "d317-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "My silliest mistake, by Leo. Once I dropped my phone on the bus. I was talking to my friend, and I didn't put my phone in my bag. If I'd put it in my bag, I wouldn't have dropped it. Luckily, the driver found it and called my mother. If he hadn't found it, I would've lost all my photos. My mother was a little upset, but she didn't blame me. It was a shame, and I felt guilty. Now I always check my pockets; otherwise I worry all day.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where did Leo drop his phone?",
+                "th": "ลีโอทำโทรศัพท์ตกที่ไหน"
+              },
+              "choices": [
+                "On the bus.",
+                "At school.",
+                "In the park."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who found Leo's phone?",
+                "th": "ใครเจอโทรศัพท์ของลีโอ"
+              },
+              "choices": [
+                "The driver.",
+                "His friend.",
+                "His mother."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo always do now?",
+                "th": "ตอนนี้ลีโอทำอะไรเสมอ"
+              },
+              "choices": [
+                "He checks his pockets.",
+                "He leaves his phone at home.",
+                "He takes a taxi."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my mistakes",
+        "th": "เขียน: ความผิดพลาดของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d317-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม hadn't หรือ would've ในช่องว่าง"
+          },
+          "text": "If I ___ forgotten my phone, I ___ been on time.",
+          "answer": [
+            "hadn't",
+            "would've"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d317-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "If",
+            "I",
+            "had",
+            "checked",
+            "my",
+            "bag",
+            "I",
+            "would",
+            "not",
+            "have",
+            "missed",
+            "the",
+            "flight"
+          ],
+          "answer": "If I had checked my bag I would not have missed the flight",
+          "statementOnly": true,
+          "accept": [
+            "I would not have missed the flight if I had checked my bag"
+          ]
+        },
+        {
+          "id": "d317-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ If I'd ..., I'd have ... หรือรูปเต็ม)"
+          },
+          "th": "ถ้าฉันรู้ ฉันก็คงมาแล้ว",
+          "accept": [
+            "If I had known, I would have come",
+            "If I had known, I'd have come",
+            "If I'd known, I would have come",
+            "If I'd known, I'd have come",
+            "I would have come if I had known",
+            "I would have come if I'd known",
+            "I'd have come if I had known",
+            "I'd have come if I'd known"
+          ]
+        },
+        {
+          "id": "d317-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ hadn't และ wouldn't have)"
+          },
+          "th": "ถ้าฉันไม่ได้ลืมโทรศัพท์ ฉันก็คงไม่พลาดเที่ยวบินแล้ว",
+          "accept": [
+            "If I hadn't forgotten my phone, I wouldn't have missed the flight",
+            "If I hadn't forgotten my phone, I wouldn't have missed my flight",
+            "I wouldn't have missed the flight if I hadn't forgotten my phone",
+            "I wouldn't have missed my flight if I hadn't forgotten my phone"
+          ]
+        },
+        {
+          "id": "d317-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-regret",
+          "prompt": "เขียนหนึ่งประโยคเรื่องสิ่งที่คุณหรือคนอื่นเสียใจภายหลัง ใช้ regret (แต่งได้)",
+          "samples": [
+            {
+              "en": "I regret that I didn't learn English when I was young.",
+              "th": "ฉันเสียใจที่ไม่ได้เรียนภาษาอังกฤษตอนเด็ก"
+            },
+            {
+              "en": "Nan regrets her silly mistake at the airport.",
+              "th": "แนนเสียใจกับความผิดพลาดเล็ก ๆ ที่สนามบิน"
+            }
+          ]
+        },
+        {
+          "id": "d317-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-guilty"
+        }
+      ]
+    }
+  ]
+}
