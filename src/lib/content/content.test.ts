@@ -13,8 +13,10 @@ describe("real content/ directory", () => {
     expect(r.problems.filter((p) => p.severity !== "warning").map(formatProblem)).toEqual([]);
     expect(r.summary.lessons).toBeGreaterThanOrEqual(1);
     expect(r.summary.words).toBeGreaterThanOrEqual(1);
-    // Reads every lesson, checkpoint and vocab file: about 3.5 s alone and over the 5 s default when the machine is busy.
-  }, 30_000);
+    // Reads every lesson, checkpoint and vocab file and runs every rule. It grows with the course: about 13 s alone at
+    // day 294, and it passed 30 s twice on 2026-12-04 while another worktree was running its checks. 120 s leaves room
+    // up to day 365 on a busy machine; a real hang still fails.
+  }, 120_000);
 });
 
 describe("TOPICS", () => {
