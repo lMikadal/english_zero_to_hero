@@ -64,6 +64,31 @@ describe("clause-order-accept (error): a typed answer with an if / unless / when
   });
 });
 
+describe("clause-order-accept never demands unnatural English: a pronoun pointing forward, a leading time phrase pushed to the end", () => {
+  const run = (ex: Exercise) => checkClauseOrderAccept(ctxOf(ex));
+  const first = (ex: Exercise) => run(ex).map((p) => /a learner who types "([^"]+)"/.exec(p.message)?.[1]);
+  it("never demands a fronted clause whose pronoun (one, it, this, that) points forward to a noun of the main clause; demands the noun first, the pronoun after", () => {
+    const horse = tr(["I'd ride a horse to school if I had one"]);
+    expect(first(horse)).toEqual(["If I had a horse, I would ride it to school"]);
+    expect(run(horse)[0].message).not.toContain("If I had one");
+    for (const ex of [tr(["I'd ride a horse to school if I had one", "If I had a horse, I'd ride it to school"]), tr(["I would ride a horse to school if I had one", "If I had a horse, I would ride it to school"]),
+      tr(["I will fix my bike if it breaks", "If my bike breaks, I will fix it"]), tr(["I will take an umbrella if it rains", "If it rains, I will take an umbrella"]), tr(["We will buy the cake if this one is cheap", "If the cake is cheap, we will buy it"])]) expect(run(ex), JSON.stringify(ex)).toEqual([]);
+    // "If I had one, I would ride a horse" is not the same sentence: accepting it does not silence the rule
+    expect(first(tr(["I would ride a horse to school if I had one", "If I had one, I would ride a horse to school"]))).toEqual(["If I had a horse, I would ride it to school"]);
+    expect(first(tr(["I will fix my bike if it breaks"]))).toEqual(["If my bike breaks, I will fix it"]);
+    expect(first(tr(["I will take an umbrella if it rains"]))).toEqual(["If it rains, I will take an umbrella"]);
+  });
+  it("keeps a leading time or place phrase at the front of the reversed sentence, never at the end", () => {
+    expect(first(tr(["Last night the old boat had sunk before the officers arrived"]))).toEqual(["Last night, before the officers arrived, the old boat had sunk"]);
+    expect(first(tr(["Last night, before the officers arrived, the old boat had sunk"]))).toEqual(["Last night the old boat had sunk before the officers arrived"]);
+    expect(first(tr(["Yesterday I was cooking when the phone rang"]))).toEqual(["Yesterday, when the phone rang, I was cooking"]);
+    expect(first(tr(["In the morning, when I wake up, I drink water"]))).toEqual(["In the morning I drink water when I wake up"]);
+    for (const ex of [tr(["Last night the old boat had sunk before the officers arrived", "Last night before the officers arrived the old boat had sunk", "Last night, before the officers arrived, the old boat had sunk"]),
+      tr(["At night I read if I am not tired", "At night, if I am not tired, I read"]), tr(["Then he called me when he arrived", "Then, when he arrived, he called me"])]) expect(run(ex), JSON.stringify(ex)).toEqual([]);
+    for (const m of run(tr(["Last night before the officers arrived the old boat had sunk", "On Monday I will call you if it rains"])).map((p) => p.message)) expect(m).not.toMatch(/, (?:last night|on monday)"/i);
+  });
+});
+
 describe("unless-if-not-accept (error): a translation that accepts unless also accepts if ... not", () => {
   const run = (accept: string[]) => checkUnlessIfNotAccept(ctxOf(tr(accept))).map((p) => p.rule);
   it("asks for the if ... not answer", () => {
