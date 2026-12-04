@@ -68,3 +68,11 @@ describe("subject-question (error): who / what / which + a verb, no do / does / 
     for (const t of ["Who lives here?", "What happened?", "Who does Leo like?", "What does it mean?", "What do you want?", "Who do they like?", "Which bag does she like?"]) expect(checkSubjectQuestion(ctx(t)), t).toEqual([]);
   });
 });
+
+describe("question-word-order: a when-clause with a place or time phrase before the main clause is a statement (week 40, no comma in accepts)", () => {
+  it("is quiet for 'When we arrived at the hotel the restaurant had closed' and 'When the firefighters arrived yesterday everyone had left'", () => {
+    const acc = (t: string) => checkQuestionOrder(buildContext(data([lessonFile(275, [], [{ id: exId(275, "write"), type: "translate_th_en", instruction, th: "ก", accept: ["Ok it", t] } as Exercise])], [vocabFile(bank)])));
+    for (const t of ["When we arrived at the hotel the restaurant had closed", "When we got home the neighbour had fed the rabbit", "When the firefighters arrived yesterday everyone had left the shop", "When Nan arrived at the gate the plane had already gone"]) expect(acc(t), t).toEqual([]);
+    for (const t of ["When you arrived at the hotel?", "Where you live?"]) expect(checkQuestionOrder(ctx(t)), t).toHaveLength(1);
+  });
+});
