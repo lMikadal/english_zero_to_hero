@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { estimateCefr } from "./cefr";
+import { CEFR_REQUIREMENTS } from "./config";
 import type { CheckpointResultLike, ProgressLike } from "./types";
 
 const done = (day: number, score: number | null = null): ProgressLike => ({
@@ -55,9 +56,9 @@ describe("estimateCefr: the level comes from checkpoint RESULTS, not from the le
     expect(estimateCefr(1200, p, results).level).toBe("A2");
     expect(estimateCefr(1199, p, results).level).toBe("A1");
     const all = [cp(60, 0.9), cp(150, 0.9), cp(270, 0.9), cp(360, 0.7)];
-    expect(estimateCefr(2400, days(1, 360), all)).toMatchObject({ level: "B2", next: null, percentToNext: null });
-    expect(estimateCefr(1839, days(1, 270), all.slice(0, 3)).level).toBe("A2");
-    expect(estimateCefr(1840, days(1, 270), all.slice(0, 3)).level).toBe("B1");
+    expect(estimateCefr(1630, days(1, 360), all)).toMatchObject({ level: "B1", next: null, percentToNext: null });
+    expect(estimateCefr(1239, days(1, 270), all.slice(0, 3)).level).toBe("A2");
+    expect(estimateCefr(1240, days(1, 270), all.slice(0, 3)).level).toBe("A2+");
   });
 
   it("uses the pass mark with a small epsilon and ignores non-finite scores", () => {
@@ -95,5 +96,53 @@ describe("estimateCefr: progress towards the next level", () => {
   it("the lesson score of a checkpoint day has no say any more", () => {
     const withScore = days(1, 60).map((p) => (p.day === 60 ? done(60, 1) : p));
     expect(estimateCefr(400, withScore, [cp(60, 0.7)])).toEqual(estimateCefr(400, days(1, 60), [cp(60, 0.7)]));
+  });
+});
+
+// Owner decision 2026-12-03 (docs/CURRICULUM.md 7.5 item 5): the course teaches ~2,040 words, so B2 is out of reach;
+// after day 270 the estimate is "A2+" and the top level is "B1" (checkpoint after day 360 + 1,630 known words).
+describe("estimateCefr: ladder capped at B1 (A2+ after day 270, never B2)", () => {
+  const upTo270 = [cp(60, 0.9), cp(150, 0.9), cp(270, 0.9)];
+
+  it("the ladder is A1, A2, A2+, B1 and every step needs a later checkpoint and more words", () => {
+    expect(CEFR_REQUIREMENTS.map((r) => [r.level, r.checkpointDay, r.minKnownWords])).toEqual([
+      ["A1", 60, 400],
+      ["A2", 150, 1200],
+      ["A2+", 270, 1240],
+      ["B1", 360, 1630],
+    ]);
+    for (let i = 1; i < CEFR_REQUIREMENTS.length; i++) {
+      expect(CEFR_REQUIREMENTS[i].checkpointDay).toBeGreaterThan(CEFR_REQUIREMENTS[i - 1].checkpointDay);
+      expect(CEFR_REQUIREMENTS[i].minKnownWords).toBeGreaterThan(CEFR_REQUIREMENTS[i - 1].minKnownWords);
+    }
+  });
+
+  it("passing the checkpoint after day 270 with 1,240 known words gives A2+, heading for B1", () => {
+    expect(estimateCefr(1240, days(1, 270), upTo270)).toMatchObject({ level: "A2+", next: "B1" });
+    expect(estimateCefr(1240, days(1, 270), [cp(60, 0.9), cp(150, 0.9), cp(270, 0.69)]).level).toBe("A2");
+  });
+
+  it("progress from A2+ to B1 counts days up to 360 and words up to 1,630, capped at 99 until the day-360 checkpoint", () => {
+    // min(1240/1630 = 76.07%, 270/360 = 75%) = 75
+    expect(estimateCefr(1240, days(1, 270), upTo270).percentToNext).toBe(75);
+    expect(estimateCefr(9999, days(1, 360), upTo270).percentToNext).toBe(99);
+    // the not-yet-written checkpoints after days 300 and 330 have no say
+    expect(estimateCefr(9999, days(1, 360), [...upTo270, cp(300, 1), cp(330, 1)])).toMatchObject({ level: "A2+", percentToNext: 99 });
+  });
+
+  it("B1 is the top: no next level and no percentage, however many words are known", () => {
+    const all = [...upTo270, cp(360, 0.7)];
+    expect(estimateCefr(1629, days(1, 360), all).level).toBe("A2+");
+    expect(estimateCefr(3000, days(1, 365), all)).toEqual({ level: "B1", next: null, percentToNext: null });
+  });
+
+  it("never gives B2: 2,400+ words with every checkpoint passed is still B1", () => {
+    const every = [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360].map((d) => cp(d, 1));
+    expect(estimateCefr(2400, days(1, 365), every).level).toBe("B1");
+    expect(CEFR_REQUIREMENTS.map((r) => r.level as string)).not.toContain("B2");
+  });
+
+  it("a checkpoint that does not exist yet (no result rows) simply means its gate is not passed", () => {
+    expect(estimateCefr(2000, days(1, 365), [cp(60, 0.9), cp(150, 0.9)])).toMatchObject({ level: "A2", next: "A2+", percentToNext: 99 });
   });
 });
