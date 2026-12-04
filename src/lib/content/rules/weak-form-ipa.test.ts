@@ -102,3 +102,11 @@ describe("weak-form-ipa: been /bɪn/ (week 41) and that /ðət/ (week 42)", () =
     expect(run(rep("ฟังแล้วพูดตาม that ออกเสียงเบา", "He said that he was tired.", "/hi sed ðət hi wəz ˈtaɪərd/"))).toEqual([]);
   });
 });
+
+describe("weak-form-ipa: have /əv/ in would have (week 46)", () => {
+  it("is in the table: a weak have needs /əv/ (or /həv/)", () => {
+    expect(WEAK_FORMS.have).toEqual(["əv", "həv"]);
+    expect(run(rep("ฟังแล้วพูดตาม have ออกเสียงเบา", "I would have come.", "/aɪ wʊd hæv kʌm/"))).toHaveLength(1);
+    expect(run(rep("ฟังแล้วพูดตาม have ออกเสียงเบา", "I would have come.", "/aɪ ˈwʊdəv kʌm/"))).toEqual([]);
+  });
+});
