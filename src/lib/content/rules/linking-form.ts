@@ -5,7 +5,8 @@
 //  "however-punctuation" (WARNING) however that links two sentences with no full stop / semicolon before it ("It was raining however we went out",
 //                                  "The app is free, however it has adverts") or that opens a sentence with no comma after it ("However we went out").
 //                                  However between two commas ("The app, however, is free"), at the end ("..., however.") and however + much / hard ...
-//                                  (no matter how) are right and not read. A warning: punctuation is style the grader ignores.
+//                                  (no matter how) are right and not read, and so is a mention of the word (a capital However in mid-sentence, the word
+//                                  alone as a fill-in answer). A warning: punctuation is style the grader ignores.
 //  "so-that-to"          (ERROR)   so that + to / a bare verb ("so that to buy", "so that protect your account"): so that needs a clause (so that I can buy).
 //  "for-to"              (ERROR)   for to + verb ("I went there for to buy milk"): the Thai เพื่อ is to / in order to, not for to.
 //  "purpose-accept"      (ERROR)   a translate_th_en whose Thai has เพื่อ: an accept with in order to + verb must also accept plain to + verb, and an accept
@@ -61,6 +62,8 @@ export function checkHoweverPunctuation(ctx: RuleContext): Problem[] {
       const after = sentence.slice(m.index! + m[0].length);
       const next = (/^\s*([A-Za-z']+)/.exec(after)?.[1] ?? "").toLowerCase();
       if (HOWEVER_DEGREE.has(next)) continue;
+      // a mention of the word, not the linking word: a capital However in mid-sentence ("Use although once and However once") or the word alone (a fill-in answer)
+      if ((m[0] === "However" && before !== "" && !/[.!?:"“;]$/.test(before)) || sentence.trim().replace(/[.!?]$/, "").toLowerCase() === "however") continue;
       const commaAfter = /^\s*,/.test(after);
       const endAfter = /^\s*[.!?]?\s*$/.test(after);
       let ok: boolean;

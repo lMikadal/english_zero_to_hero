@@ -1,0 +1,342 @@
+{
+  "day": 307,
+  "phase": 4,
+  "week": 44,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: technology, although and purpose",
+    "th": "ทบทวน: เทคโนโลยี although และ to / so that"
+  },
+  "objectives": [
+    {
+      "en": "Join ideas with although and However, and give reasons with to, in order to and so that",
+      "th": "เชื่อมความคิดด้วย although และ However และบอกจุดประสงค์ด้วย to, in order to และ so that"
+    },
+    {
+      "en": "Review the words about apps, online safety and a smart home",
+      "th": "ทบทวนคำศัพท์เรื่องแอป ความปลอดภัยออนไลน์ และบ้านอัจฉริยะ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d307-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง /ð/ ใน although และหยุดที่จุลภาค"
+          },
+          "text": "Although the app is free, it is very useful.",
+          "ipa": "/ɔːlˈðoʊ ðə æp ɪz friː ɪt ɪz ˈveri ˈjuːsfl/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d307-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: although, However และ เพื่อ",
+          "bodyTh": "แม้ว่า = although + ประโยค (ไม่มี but ในประโยคเดียวกัน) อย่างไรก็ตาม = จุด แล้ว However, + ประโยคใหม่\nเพื่อ = to / in order to + กริยาช่อง 1 หรือ so that + ประธาน + can / could\nผิดบ่อย: Although it is free, but it is good ✗ → Although it is free, it is good ✓ และ I use it for to learn ✗ → I use it to learn ✓",
+          "examples": [
+            {
+              "en": "Although the app is free, it is very good.",
+              "th": "แม้ว่าแอปจะฟรี แต่ก็ดีมาก"
+            },
+            {
+              "en": "The app is free. However, it has advertisements.",
+              "th": "แอปฟรี อย่างไรก็ตาม มันมีโฆษณา"
+            },
+            {
+              "en": "I lock my phone so that nobody can open it.",
+              "th": "ฉันล็อกโทรศัพท์เพื่อไม่ให้ใครเปิดได้"
+            }
+          ],
+          "structures": [
+            "although-however",
+            "purpose"
+          ]
+        },
+        {
+          "id": "d307-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Although my camera is old, I still use it. However, I keep my photos on my tablet in order to share them with my students.",
+          "question": {
+            "en": "Why does Nan keep her photos on her tablet?",
+            "th": "ทำไมแนนเก็บรูปไว้ในแท็บเล็ต"
+          },
+          "choices": [
+            "In order to share them with her students.",
+            "Because her camera is broken.",
+            "So that Leo can see them."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d307-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: The new washing machine is great. It is automatic, and I can operate it with an app. Dan: However, we must connect it to the network first!",
+          "question": {
+            "en": "How can Rose operate the washing machine?",
+            "th": "โรสใช้งานเครื่องซักผ้าได้อย่างไร"
+          },
+          "choices": [
+            "With an app.",
+            "With a voice command.",
+            "With a switch on the wall."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d307-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Radio: And now, some advice about online safety. Fake messages try to trick people into giving their codes. Never click links from unknown numbers, and use a combination of letters, numbers and symbols in your passwords. Update your software to protect your data from virus attacks.",
+          "question": {
+            "en": "What should you use in your passwords?",
+            "th": "ควรใช้อะไรในรหัสผ่าน"
+          },
+          "choices": [
+            "A combination of letters, numbers and symbols.",
+            "Your date of birth.",
+            "Your name."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d307-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I lock my phone so that nobody can open it."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d307-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Technology changes very fast.",
+            "Paying with a phone is convenient.",
+            "Don't forget to charge your tablet.",
+            "Phones are electronic devices.",
+            "What is the purpose of this app?",
+            "Your password is private.",
+            "Don't share personal data online.",
+            "This app wants access to my camera.",
+            "Don't give permission to every app.",
+            "Select the right network.",
+            "The new version has a useful feature.",
+            "Read the reviews first.",
+            "Be sensible online.",
+            "The system controls the lights.",
+            "The light switch is next to the door.",
+            "Say a command, and the light turns on.",
+            "Dan wants an electric car."
+          ]
+        },
+        {
+          "id": "d307-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เทคโนโลยีอะไรที่คุณใช้มากที่สุด มันดีอย่างไรและมีปัญหาอะไร ใช้ although หรือ However และใช้ to หรือ so that"
+          },
+          "prompt": "Which technology do you use most? What is good about it, and what is the problem? Use although or However, and to or so that.",
+          "sampleAnswer": "I use my phone most. I use it to pay in shops and to read the news. Although it is very convenient, I spend too much time on it. However, I turn it off at dinner so that I can talk to my family.",
+          "keywords": [
+            "although",
+            "so that"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's technology week",
+        "th": "อ่าน: สัปดาห์เทคโนโลยีของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d307-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's technology week. On Monday I showed Ray how to charge his phone at night. Although he says that he is behind the times, he uses his smart phone every day. On Tuesday Ray got a fake message from an unknown number. It asked for his code. Ray was sensible: he called the bank, and they told him that it was fake. On Wednesday I downloaded the new version of my chess app. It has a great feature: lessons for beginners. However, it has a lot of advertisements. On Saturday we bought an automatic washing machine. We can operate it with an app, and there are no wires on the floor. My mother says that digital things are useful, but family time is more important.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Ray do when he got the fake message?",
+                "th": "เรย์ทำอย่างไรเมื่อได้ข้อความปลอม"
+              },
+              "choices": [
+                "He called the bank.",
+                "He clicked the link.",
+                "He gave his code."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is the problem with Leo's new chess app?",
+                "th": "แอปหมากรุกเวอร์ชันใหม่ของลีโอมีปัญหาอะไร"
+              },
+              "choices": [
+                "It has a lot of advertisements.",
+                "It has no lessons.",
+                "It is very slow."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the family buy on Saturday?",
+                "th": "วันเสาร์ครอบครัวซื้ออะไร"
+              },
+              "choices": [
+                "An automatic washing machine.",
+                "A smart phone for Ray.",
+                "An electric car."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d307-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม Although หรือ so that ในช่องว่าง"
+          },
+          "text": "___ the app is free, it is very good. I lock my phone ___ nobody can open it.",
+          "answer": [
+            "Although",
+            "so that"
+          ]
+        },
+        {
+          "id": "d307-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "We",
+            "bought",
+            "a",
+            "new",
+            "washing",
+            "machine",
+            "although",
+            "our",
+            "old",
+            "machine",
+            "still",
+            "worked"
+          ],
+          "answer": "We bought a new washing machine although our old machine still worked",
+          "statementOnly": true,
+          "accept": [
+            "Although our old machine still worked we bought a new washing machine"
+          ]
+        },
+        {
+          "id": "d307-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ although โดยไม่มี but)"
+          },
+          "th": "แม้ว่าโทรศัพท์ของฉันจะเก่า แต่มันก็ยังใช้ได้ดี",
+          "accept": [
+            "Although my phone is old, it still works well",
+            "Although my phone is old, it still works",
+            "My phone still works well although it is old",
+            "My phone still works although it is old",
+            "Although it is old, my phone still works well",
+            "Although it is old, my phone still works",
+            "My phone is old, but it still works well",
+            "My phone is old, but it still works"
+          ]
+        },
+        {
+          "id": "d307-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ so that)"
+          },
+          "th": "ฉันชาร์จแท็บเล็ตทุกคืนเพื่อให้มันพร้อมใช้ตอนเช้า",
+          "accept": [
+            "I charge my tablet every night so that it is ready in the morning",
+            "I charge my tablet every night so that it is ready for the morning",
+            "Every night I charge my tablet so that it is ready in the morning",
+            "Every night I charge my tablet so that it is ready for the morning",
+            "I charge my tablet every night so it is ready in the morning",
+            "I charge my tablet every night so it is ready for the morning"
+          ]
+        },
+        {
+          "id": "d307-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5 ประโยคเกี่ยวกับเทคโนโลยีในบ้านของคุณ ใช้ although หนึ่งครั้ง However, หนึ่งครั้ง และ to หรือ so that สองครั้ง"
+          },
+          "prompt": "Write about the technology in your home. What do you use, and why? What is good and what is bad? Write five sentences.",
+          "minWords": 35
+        },
+        {
+          "id": "d307-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-technology"
+        }
+      ]
+    }
+  ]
+}

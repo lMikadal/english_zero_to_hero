@@ -1,0 +1,455 @@
+{
+  "day": 306,
+  "phase": 4,
+  "week": 44,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "A smart home",
+    "th": "บ้านอัจฉริยะ"
+  },
+  "objectives": [
+    {
+      "en": "Talk about a smart home: control the lights with an app or a voice command",
+      "th": "พูดถึงบ้านอัจฉริยะ: ควบคุมไฟด้วยแอปหรือคำสั่งเสียง"
+    },
+    {
+      "en": "Use two idioms about technology: behind the times, get the hang of something",
+      "th": "ใช้สำนวนเรื่องเทคโนโลยี behind the times และ get the hang of something"
+    },
+    {
+      "en": "Stress the right part of automatic, electric and control",
+      "th": "เน้นพยางค์ให้ถูกใน automatic, electric และ control"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-control",
+    "v-automatic",
+    "v-switch",
+    "v-system",
+    "v-operate",
+    "v-wire",
+    "v-command",
+    "v-electric"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in smart home words",
+        "th": "การเน้นพยางค์ในคำเรื่องบ้านอัจฉริยะ"
+      },
+      "exercises": [
+        {
+          "id": "d306-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "automatic เน้นพยางค์ที่สาม ˌɔːtəˈmætɪk, electric และ control เน้นพยางค์ที่สอง ɪˈlektrɪk, kənˈtroʊl ส่วน system และ operate เน้นพยางค์แรก ˈsɪstəm คนไทยมักเน้นพยางค์สุดท้ายของทุกคำ",
+          "examples": [
+            "automatic",
+            "electric",
+            "control"
+          ]
+        },
+        {
+          "id": "d306-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์ที่สามของ automatic"
+          },
+          "text": "The new washing machine is automatic.",
+          "ipa": "/ðə nuː ˈwɑːʃɪŋ məˈʃiːn ɪz ˌɔːtəˈmætɪk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: at the shop",
+        "th": "ฟัง: ที่ร้าน"
+      },
+      "exercises": [
+        {
+          "id": "d306-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Shop assistant: This washing machine is automatic. Put in the clothes and turn it on. You can also operate it with an app on your phone, so you can start it when you are at work.",
+          "question": {
+            "en": "How can you operate the machine?",
+            "th": "ใช้งานเครื่องนี้ได้อย่างไร"
+          },
+          "choices": [
+            "With an app on your phone.",
+            "With a key.",
+            "With your voice."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d306-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-control"
+            },
+            {
+              "vocabId": "v-automatic"
+            },
+            {
+              "vocabId": "v-switch"
+            },
+            {
+              "vocabId": "v-system"
+            },
+            {
+              "vocabId": "v-operate"
+            },
+            {
+              "vocabId": "v-wire"
+            },
+            {
+              "vocabId": "v-command"
+            },
+            {
+              "vocabId": "v-electric"
+            }
+          ]
+        },
+        {
+          "id": "d306-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo: Look, Ray! In this smart home, a system controls everything. You say a command, and the lights turn on. And there are no wires! Ray: I don't need that. I can use the switch on the wall. Leo: You are behind the times, Ray!",
+          "question": {
+            "en": "How does Ray want to turn on his lights?",
+            "th": "เรย์อยากเปิดไฟด้วยวิธีไหน"
+          },
+          "choices": [
+            "With the switch on the wall.",
+            "With a voice command.",
+            "With an app."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d306-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "You can control the lights with your phone."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at the shop",
+        "th": "พูด: ที่ร้าน"
+      },
+      "exercises": [
+        {
+          "id": "d306-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The washing machine is automatic.",
+            "You can operate it with an app.",
+            "Say a command, and the lights turn on.",
+            "The light switch is next to the door.",
+            "A system controls everything.",
+            "There are no wires.",
+            "Dan wants an electric car.",
+            "I can control the lights with my phone."
+          ]
+        },
+        {
+          "id": "d306-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: ซื้อเครื่องใช้ไฟฟ้าที่ร้าน (เลือกเองว่าจะซื้ออะไร) ตอบทีละตาด้วยเสียงหรือพิมพ์"
+          },
+          "scenario": {
+            "en": "You are in a shop that sells electronic devices. Talk to the shop assistant.",
+            "th": "คุณอยู่ในร้านขายอุปกรณ์อิเล็กทรอนิกส์ คุยกับพนักงานขาย"
+          },
+          "aiRole": "a shop assistant who sells smart home devices",
+          "goals": [
+            {
+              "en": "Say what you are looking for",
+              "th": "บอกว่ามองหาอะไร"
+            },
+            {
+              "en": "Say what is important for you",
+              "th": "บอกว่าอะไรสำคัญสำหรับคุณ"
+            },
+            {
+              "en": "Ask to see some",
+              "th": "ขอดูสินค้า"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hello! Can I help you?",
+                "th": "สวัสดีครับ ให้ช่วยอะไรไหมครับ"
+              },
+              "sample": {
+                "en": "Yes, please. I am looking for a new washing machine.",
+                "th": "ค่ะ ฉันกำลังหาเครื่องซักผ้าเครื่องใหม่"
+              },
+              "hint": {
+                "th": "บอกว่าคุณมองหาอะไร"
+              }
+            },
+            {
+              "partner": {
+                "en": "What is important for you?",
+                "th": "อะไรสำคัญสำหรับคุณครับ"
+              },
+              "sample": {
+                "en": "It must be automatic and easy to operate.",
+                "th": "ต้องเป็นแบบอัตโนมัติและใช้งานง่ายค่ะ"
+              },
+              "hint": {
+                "th": "บอกสิ่งที่สำคัญ"
+              }
+            },
+            {
+              "partner": {
+                "en": "Some of our devices can connect to your phone, so you can control them with an app. Is that useful for you?",
+                "th": "อุปกรณ์บางรุ่นเชื่อมต่อกับโทรศัพท์ได้ คุณควบคุมด้วยแอปได้ แบบนี้มีประโยชน์สำหรับคุณไหมครับ"
+              },
+              "sample": {
+                "en": "Yes, that is convenient. However, I want a button on the machine too.",
+                "th": "มีประโยชน์ค่ะ สะดวกดี แต่ฉันอยากให้มีปุ่มที่ตัวเครื่องด้วย"
+              },
+              "hint": {
+                "th": "บอกว่ามีประโยชน์ไหม ใช้ However ได้"
+              }
+            },
+            {
+              "partner": {
+                "en": "No problem. Would you like to see some?",
+                "th": "ได้ครับ อยากดูสักสองสามรุ่นไหมครับ"
+              },
+              "sample": {
+                "en": "Yes, please. Can you show me two or three?",
+                "th": "ค่ะ ช่วยให้ดูสักสองสามรุ่นได้ไหมคะ"
+              },
+              "hint": {
+                "th": "ขอดูสินค้า"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a smart home for Ray?",
+        "th": "อ่าน: บ้านอัจฉริยะสำหรับเรย์"
+      },
+      "exercises": [
+        {
+          "id": "d306-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "A smart home for Ray? On Saturday Leo's family went to a shop that sells electronic devices. They bought a new washing machine, because the old one was very noisy. It is automatic, and you can operate it with an app. In the shop there was a smart home: a system controlled the lights, the music and the TV. You could give a voice command, and there were no wires on the floor. Leo loved it. Ray said that he was behind the times and did not need it. However, he asked if the smart lights were electric or used batteries! Leo told him that they were electric. \"Maybe one day,\" Ray said.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did the family buy a new washing machine?",
+                "th": "ทำไมครอบครัวซื้อเครื่องซักผ้าเครื่องใหม่"
+              },
+              "choices": [
+                "The old one was very noisy.",
+                "The old one was electric.",
+                "Leo broke it."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What controlled the lights in the smart home?",
+                "th": "อะไรควบคุมไฟในบ้านอัจฉริยะ"
+              },
+              "choices": [
+                "A system.",
+                "A light switch.",
+                "Ray."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Ray ask?",
+                "th": "เรย์ถามว่าอะไร"
+              },
+              "choices": [
+                "If the smart lights were electric or used batteries.",
+                "Where the shop was.",
+                "How old the system was."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "d306-read-02",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านสำนวนแล้วฟังตัวอย่าง",
+            "en": "Read the idioms and listen to the examples"
+          },
+          "titleTh": "สำนวนประจำสัปดาห์",
+          "bodyTh": "สำนวนที่ใช้บ่อยเวลาพูดเรื่องเทคโนโลยีใหม่ ๆ เป็นภาษาพูดแบบเป็นกันเอง",
+          "examples": [
+            {
+              "en": "Ray says that he is behind the times, but he uses his smart phone every day.",
+              "th": "เรย์บอกว่าตัวเองล้าสมัย แต่เขาก็ใช้สมาร์ตโฟนทุกวัน"
+            },
+            {
+              "en": "The new washing machine was difficult at first, but Rose soon got the hang of it.",
+              "th": "ตอนแรกเครื่องซักผ้าเครื่องใหม่ใช้ยาก แต่ไม่นานโรสก็ใช้เป็น"
+            }
+          ],
+          "structures": [
+            "idiom"
+          ],
+          "table": [
+            [
+              "สำนวน",
+              "ความหมาย"
+            ],
+            [
+              "behind the times",
+              "ล้าสมัย ตามของใหม่ไม่ทัน"
+            ],
+            [
+              "get the hang of something",
+              "เริ่มทำเป็น จับทางได้"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: a smart home",
+        "th": "เขียน: บ้านอัจฉริยะ"
+      },
+      "exercises": [
+        {
+          "id": "d306-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม command หรือ switch ในช่องว่าง"
+          },
+          "text": "Say a ___, and the light turns on. Or use the ___ on the wall.",
+          "answer": [
+            "command",
+            "switch"
+          ]
+        },
+        {
+          "id": "d306-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "You",
+            "can",
+            "operate",
+            "the",
+            "washing",
+            "machine",
+            "with",
+            "an",
+            "app"
+          ],
+          "answer": "You can operate the washing machine with an app",
+          "statementOnly": true
+        },
+        {
+          "id": "d306-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณควบคุมไฟด้วยโทรศัพท์ได้",
+          "accept": [
+            "You can control the lights with your phone",
+            "You can control the lights with a phone",
+            "You can control the light with your phone",
+            "You can control the light with a phone"
+          ]
+        },
+        {
+          "id": "d306-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ although โดยไม่มี but)"
+          },
+          "th": "แม้ว่าเรย์จะไม่ชอบเทคโนโลยี แต่เขาก็ใช้สมาร์ตโฟนทุกวัน",
+          "accept": [
+            "Although Ray does not like technology, he uses a smart phone every day",
+            "Although Ray does not like technology, he uses his smart phone every day",
+            "Ray uses a smart phone every day although he does not like technology",
+            "Ray uses his smart phone every day although he does not like technology",
+            "Although he does not like technology, Ray uses a smart phone every day",
+            "Although he does not like technology, Ray uses his smart phone every day",
+            "Ray does not like technology, but he uses a smart phone every day",
+            "Ray does not like technology, but he uses his smart phone every day"
+          ]
+        },
+        {
+          "id": "d306-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-control",
+          "prompt": "เขียนว่าคุณหรือคนในบ้านควบคุมอะไรด้วยโทรศัพท์หรือเสียง (แต่งได้) ใช้ control",
+          "samples": [
+            {
+              "en": "I control the lights with an app on my phone.",
+              "th": "ฉันควบคุมไฟด้วยแอปในโทรศัพท์"
+            },
+            {
+              "en": "My sister controls the music with her voice.",
+              "th": "พี่สาวของฉันควบคุมเพลงด้วยเสียง"
+            }
+          ]
+        },
+        {
+          "id": "d306-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-automatic"
+        }
+      ]
+    }
+  ]
+}

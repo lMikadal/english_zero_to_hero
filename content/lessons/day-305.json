@@ -1,0 +1,416 @@
+{
+  "day": 305,
+  "phase": 4,
+  "week": 44,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Online safety: fake messages and strong passwords",
+    "th": "ความปลอดภัยออนไลน์: ข้อความปลอมและรหัสผ่านที่ดี"
+  },
+  "objectives": [
+    {
+      "en": "Recognise a fake message and say what to do",
+      "th": "รู้ว่าข้อความไหนปลอม และบอกว่าควรทำอย่างไร"
+    },
+    {
+      "en": "Give advice about strong passwords",
+      "th": "ให้คำแนะนำเรื่องรหัสผ่านที่ดี"
+    },
+    {
+      "en": "Say /v/ in virus, never and give",
+      "th": "ออกเสียง /v/ ใน virus, never และ give"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-virus",
+    "v-fake",
+    "v-unknown",
+    "v-sensible",
+    "v-trick",
+    "v-symbol",
+    "v-combination",
+    "v-attack"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /v/",
+        "th": "เสียง /v/"
+      },
+      "exercises": [
+        {
+          "id": "d305-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "v",
+          "ipa": "/v/",
+          "tipTh": "เสียง /v/ ฟันบนแตะริมฝีปากล่างเบา ๆ แล้วปล่อยเสียงให้สั่น ไม่ใช่ /w/ ที่ห่อปากกลม คนไทยมักออก virus เป็นเสียง ว ทำให้ฟังเหมือนคำอื่น",
+          "examples": [
+            "virus",
+            "never",
+            "give"
+          ]
+        },
+        {
+          "id": "d305-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ฟันบนแตะริมฝีปากล่างเมื่อออกเสียง /v/ ใน never และ give"
+          },
+          "text": "Never give your code to anyone.",
+          "ipa": "/ˈnevər ɡɪv jər koʊd tu ˈeniwʌn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a fake message",
+        "th": "ฟัง: ข้อความปลอม"
+      },
+      "exercises": [
+        {
+          "id": "d305-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ray: Leo, I got a message from my bank. It says that there is a problem, and it asks for my code. Leo: Don't answer it, Ray! It is a fake message. Banks never ask for your code. And don't click the link.",
+          "question": {
+            "en": "What does the message ask Ray for?",
+            "th": "ข้อความนั้นขออะไรจากเรย์"
+          },
+          "choices": [
+            "His code.",
+            "His photo.",
+            "His address."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d305-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-virus"
+            },
+            {
+              "vocabId": "v-fake"
+            },
+            {
+              "vocabId": "v-unknown"
+            },
+            {
+              "vocabId": "v-sensible"
+            },
+            {
+              "vocabId": "v-trick"
+            },
+            {
+              "vocabId": "v-symbol"
+            },
+            {
+              "vocabId": "v-combination"
+            },
+            {
+              "vocabId": "v-attack"
+            }
+          ]
+        },
+        {
+          "id": "d305-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo: Ray called the bank with the number on his card. They told him that the message was fake, and they asked him not to click any links. Rose: That was sensible. Some people are tricked by messages like that.",
+          "question": {
+            "en": "Who did Ray call?",
+            "th": "เรย์โทรหาใคร"
+          },
+          "choices": [
+            "His bank.",
+            "The police.",
+            "Nan."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d305-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Teacher: A strong password is a combination of letters, numbers and symbols. Don't use your name or your date of birth. Don't use one password for every account, and update your software to stop virus attacks.",
+          "question": {
+            "en": "What should a strong password have?",
+            "th": "รหัสผ่านที่ดีควรมีอะไร"
+          },
+          "choices": [
+            "Letters, numbers and symbols.",
+            "Your name and your date of birth.",
+            "Only numbers."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d305-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Don't open messages from unknown numbers."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: online safety advice",
+        "th": "พูด: คำแนะนำเรื่องความปลอดภัยออนไลน์"
+      },
+      "exercises": [
+        {
+          "id": "d305-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "It is a fake message.",
+            "Don't click links from unknown numbers.",
+            "Banks never ask for your code.",
+            "Fake messages try to trick you.",
+            "Use a combination of letters and symbols.",
+            "Update your software to stop virus attacks.",
+            "A virus can damage your computer.",
+            "That is sensible advice."
+          ]
+        },
+        {
+          "id": "d305-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: ให้คำแนะนำเพื่อนเรื่องความปลอดภัยออนไลน์อย่างน้อยสามข้อ ใช้ to / so that อย่างน้อยหนึ่งครั้ง"
+          },
+          "prompt": "Give a friend some advice about online safety. What should he or she do, and why?",
+          "sampleAnswer": "Never click links in messages from unknown numbers, because they can be fake. Use a combination of letters, numbers and symbols so that your password is strong. Also, update your software to stop virus attacks.",
+          "keywords": [
+            "never",
+            "so that"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ray's story",
+        "th": "อ่าน: เรื่องของเรย์"
+      },
+      "exercises": [
+        {
+          "id": "d305-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Ray's story. On Tuesday Ray got a message from an unknown number. It said that it was from his bank. It told him to click a link and to give his code. Although the message looked very good, Ray was careful. He called Leo, and Leo told him not to click anything. Then Ray called his bank with the number on his card. The bank told him that the message was fake. \"These messages try to trick people,\" the woman said. \"We never ask for your code.\" Ray was proud of himself. Now he tells all his friends: \"A message from an unknown number? Be sensible: stop and check.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What did the message tell Ray to do?",
+                "th": "ข้อความนั้นบอกให้เรย์ทำอะไร"
+              },
+              "choices": [
+                "Click a link and give his code.",
+                "Call Leo.",
+                "Buy a new phone."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How did Ray check the message?",
+                "th": "เรย์ตรวจสอบข้อความอย่างไร"
+              },
+              "choices": [
+                "He called his bank with the number on his card.",
+                "He clicked the link.",
+                "He answered the message."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the woman at the bank say?",
+                "th": "ผู้หญิงที่ธนาคารพูดว่าอะไร"
+              },
+              "choices": [
+                "They never ask for your code.",
+                "The message was from the bank.",
+                "Ray must click the link."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: stay safe",
+        "th": "เขียน: ปลอดภัยไว้ก่อน"
+      },
+      "exercises": [
+        {
+          "id": "d305-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม unknown หรือ fake ในช่องว่าง"
+          },
+          "text": "Don't open messages from ___ numbers. This website is ___: it is not the bank's website.",
+          "answer": [
+            "unknown",
+            "fake"
+          ]
+        },
+        {
+          "id": "d305-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Banks",
+            "never",
+            "ask",
+            "for",
+            "your",
+            "code",
+            "by",
+            "message"
+          ],
+          "answer": "Banks never ask for your code by message",
+          "statementOnly": true
+        },
+        {
+          "id": "d305-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "อย่าคลิกลิงก์จากเบอร์ที่ไม่รู้จัก",
+          "accept": [
+            "Don't click on links from unknown numbers",
+            "Don't click on links from an unknown number",
+            "Don't click on a link from unknown numbers",
+            "Don't click on a link from an unknown number",
+            "Don't click on the link from unknown numbers",
+            "Don't click on the link from an unknown number",
+            "Don't click on any links from unknown numbers",
+            "Don't click on any links from an unknown number",
+            "Don't click links from unknown numbers",
+            "Don't click links from an unknown number",
+            "Don't click a link from unknown numbers",
+            "Don't click a link from an unknown number",
+            "Don't click the link from unknown numbers",
+            "Don't click the link from an unknown number",
+            "Don't click any links from unknown numbers",
+            "Don't click any links from an unknown number",
+            "Do not click on links from unknown numbers",
+            "Do not click on links from an unknown number",
+            "Do not click on a link from unknown numbers",
+            "Do not click on a link from an unknown number",
+            "Do not click on the link from unknown numbers",
+            "Do not click on the link from an unknown number",
+            "Do not click on any links from unknown numbers",
+            "Do not click on any links from an unknown number",
+            "Do not click links from unknown numbers",
+            "Do not click links from an unknown number",
+            "Do not click a link from unknown numbers",
+            "Do not click a link from an unknown number",
+            "Do not click the link from unknown numbers",
+            "Do not click the link from an unknown number",
+            "Do not click any links from unknown numbers",
+            "Do not click any links from an unknown number",
+            "Never click on links from unknown numbers",
+            "Never click on links from an unknown number",
+            "Never click on a link from unknown numbers",
+            "Never click on a link from an unknown number",
+            "Never click on the link from unknown numbers",
+            "Never click on the link from an unknown number",
+            "Never click on any links from unknown numbers",
+            "Never click on any links from an unknown number",
+            "Never click links from unknown numbers",
+            "Never click links from an unknown number",
+            "Never click a link from unknown numbers",
+            "Never click a link from an unknown number",
+            "Never click the link from unknown numbers",
+            "Never click the link from an unknown number",
+            "Never click any links from unknown numbers",
+            "Never click any links from an unknown number"
+          ]
+        },
+        {
+          "id": "d305-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ told + คน + not to)"
+          },
+          "th": "เมื่อวานลีโอบอกเรย์ไม่ให้คลิกลิงก์",
+          "accept": [
+            "Yesterday Leo told Ray not to click on the link",
+            "Yesterday Leo told Ray not to click the link",
+            "Leo told Ray yesterday not to click on the link",
+            "Leo told Ray yesterday not to click the link",
+            "Yesterday Leo told Ray not to click on a links",
+            "Yesterday Leo told Ray not to click on a link",
+            "Yesterday Leo told Ray not to click on any links",
+            "Yesterday Leo told Ray not to click on any link",
+            "Yesterday Leo told Ray not to click a links",
+            "Yesterday Leo told Ray not to click a link",
+            "Yesterday Leo told Ray not to click any links",
+            "Yesterday Leo told Ray not to click any link"
+          ]
+        },
+        {
+          "id": "d305-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-sensible",
+          "prompt": "เขียนคำแนะนำหรือเรื่องหนึ่งประโยคเกี่ยวกับการใช้โทรศัพท์อย่างรอบคอบ ใช้ sensible",
+          "samples": [
+            {
+              "en": "Be sensible and never share your code.",
+              "th": "จงคิดให้รอบคอบ และอย่าบอกรหัสกับใคร"
+            },
+            {
+              "en": "My sister gave me some sensible advice about passwords.",
+              "th": "พี่สาวให้คำแนะนำที่มีเหตุผลเรื่องรหัสผ่านกับฉัน"
+            }
+          ]
+        },
+        {
+          "id": "d305-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-symbol"
+        }
+      ]
+    }
+  ]
+}

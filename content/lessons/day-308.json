@@ -1,0 +1,244 @@
+{
+  "day": 308,
+  "phase": 4,
+  "week": 44,
+  "type": "challenge",
+  "cefr": "B1",
+  "title": {
+    "en": "Challenge: my opinion about technology",
+    "th": "ภารกิจ: ความเห็นของฉันเรื่องเทคโนโลยี"
+  },
+  "objectives": [
+    {
+      "en": "Write your opinion in three sentences: I think ... because ... However, ...",
+      "th": "เขียนความเห็นสามประโยค: I think ... because ... However, ..."
+    },
+    {
+      "en": "Read a model first, then check your writing with a list",
+      "th": "อ่านตัวอย่างก่อน แล้วตรวจงานเขียนของตัวเองด้วยรายการ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d308-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม หยุดสั้น ๆ ที่จุลภาคหลัง However"
+          },
+          "text": "However, we can turn them off at dinner.",
+          "ipa": "/haʊˈevər wi kən tɜːrn ðem ɔːf ət ˈdɪnər/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a model opinion",
+        "th": "ฟัง: ความเห็นตัวอย่าง"
+      },
+      "exercises": [
+        {
+          "id": "d308-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังความเห็นตัวอย่างทั้งหมดก่อน แล้วตอบว่าทำไมผู้เขียนคิดว่าสมาร์ตโฟนมีประโยชน์"
+          },
+          "audioText": "I think smart phones are very useful, because we can use them to pay, to learn and to talk to our families. Although they are convenient, some people use them too much. However, if we turn them off at dinner, we can enjoy our time together.",
+          "question": {
+            "en": "Why does the writer think that smart phones are useful?",
+            "th": "ทำไมผู้เขียนคิดว่าสมาร์ตโฟนมีประโยชน์"
+          },
+          "choices": [
+            "We can use them to pay, to learn and to talk to our families.",
+            "They are cheap.",
+            "Children love them."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d308-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังอีกครั้งแล้วตอบว่าสมาร์ตโฟนมีปัญหาอะไร"
+          },
+          "audioText": "I think smart phones are very useful, because we can use them to pay, to learn and to talk to our families. Although they are convenient, some people use them too much. However, if we turn them off at dinner, we can enjoy our time together.",
+          "question": {
+            "en": "What is the problem with smart phones?",
+            "th": "สมาร์ตโฟนมีปัญหาอะไร"
+          },
+          "choices": [
+            "Some people use them too much.",
+            "They are not convenient.",
+            "They have no apps."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d308-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Although they are convenient, some people use them too much."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: your opinion",
+        "th": "พูด: ความเห็นของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d308-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I think smart phones are very useful.",
+            "We can use them to pay and to learn.",
+            "Although they are convenient, some people use them too much.",
+            "However, we can turn them off at dinner."
+          ]
+        },
+        {
+          "id": "d308-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "พูดความเห็นของคุณเรื่องเทคโนโลยีอย่างหนึ่ง (แต่งได้) สามประโยค: I think ... because ... / Although ... / However, ..."
+          },
+          "prompt": "Give your opinion about one kind of technology. Say three things: I think ... because ..., Although ..., However, ...",
+          "sampleAnswer": "I think online shopping is a good idea, because it saves time. Although it is convenient, sometimes the shop sends the wrong size. However, most shops change it quickly.",
+          "keywords": [
+            "I think",
+            "although",
+            "however"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's opinion",
+        "th": "อ่าน: ความเห็นของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d308-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's opinion. I think a smart home is a good idea, because the system can turn off the lights in order to save electricity. Although it is expensive, it can help old people like Ray. However, I would like to keep a normal light switch too!",
+          "questions": [
+            {
+              "question": {
+                "en": "Why does Leo think that a smart home is a good idea?",
+                "th": "ทำไมลีโอคิดว่าบ้านอัจฉริยะเป็นความคิดที่ดี"
+              },
+              "choices": [
+                "It can turn off the lights to save electricity.",
+                "It is cheap.",
+                "Ray asked for one."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo want to keep?",
+                "th": "ลีโออยากเก็บอะไรไว้"
+              },
+              "choices": [
+                "A normal light switch.",
+                "His old tablet.",
+                "The old washing machine."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write your opinion",
+        "th": "เขียนความเห็นของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d308-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "think",
+            "apps",
+            "are",
+            "useful",
+            "because",
+            "they",
+            "save",
+            "time"
+          ],
+          "answer": "I think apps are useful because they save time",
+          "statementOnly": true
+        },
+        {
+          "id": "d308-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันคิดว่าเทคโนโลยีมีประโยชน์ เพราะมันทำให้ชีวิตง่ายขึ้น",
+          "accept": [
+            "I think that technology is useful because it makes life easier",
+            "I think that technology is useful because it makes our life easier",
+            "I think that technology is useful because it makes our lives easier",
+            "I think that technology is useful because it makes my life easier",
+            "I think technology is useful because it makes life easier",
+            "I think technology is useful because it makes our life easier",
+            "I think technology is useful because it makes our lives easier",
+            "I think technology is useful because it makes my life easier"
+          ]
+        },
+        {
+          "id": "d308-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ However,)"
+          },
+          "th": "อย่างไรก็ตาม บางคนใช้โทรศัพท์มากเกินไป",
+          "accept": [
+            "However, some people use phones too much",
+            "However, some people use their phones too much",
+            "However, some people use their phone too much"
+          ]
+        },
+        {
+          "id": "d308-write-04",
+          "type": "free_write",
+          "instruction": {
+            "th": "ภารกิจเขียน: เขียนความเห็นสามประโยคเรื่องเทคโนโลยีหนึ่งอย่าง (โทรศัพท์ แอป บ้านอัจฉริยะ การซื้อของออนไลน์ หรือเรื่องอื่น) แล้วตรวจตามรายการ: (1) ประโยคแรกมี I think ... because ... (2) มี although หนึ่งครั้ง และไม่มี but ในประโยคเดียวกัน (3) ประโยคที่สามขึ้นต้นด้วย However, หลังจุด และมีจุลภาคตามหลัง (4) มี to, in order to หรือ so that อย่างน้อยหนึ่งครั้ง (5) อ่านเทียบกับตัวอย่างอีกครั้ง"
+          },
+          "prompt": "Write your opinion about one kind of technology in three sentences. Sentence 1: I think ... because ... Sentence 2: Although ... Sentence 3: However, ...",
+          "minWords": 30
+        }
+      ]
+    }
+  ]
+}
