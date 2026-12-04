@@ -1,0 +1,986 @@
+{
+  "afterDay": 270,
+  "cefr": "A2",
+  "title": {
+    "en": "Checkpoint 9: days 241–270",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 9: วันที่ 241–270"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        244,
+        251,
+        258,
+        265
+      ],
+      "exercises": [
+        {
+          "id": "c270-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "think",
+              "b": "sink",
+              "answer": "a"
+            },
+            {
+              "a": "mouse",
+              "b": "mouth",
+              "answer": "b"
+            },
+            {
+              "a": "thick",
+              "b": "sick",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "th",
+            "s"
+          ]
+        },
+        {
+          "id": "c270-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "west",
+              "b": "vest",
+              "answer": "a"
+            },
+            {
+              "a": "veal",
+              "b": "wheel",
+              "answer": "b"
+            },
+            {
+              "a": "vent",
+              "b": "went",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "v",
+            "w"
+          ]
+        },
+        {
+          "id": "c270-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "light",
+              "b": "right",
+              "answer": "b"
+            },
+            {
+              "a": "collect",
+              "b": "correct",
+              "answer": "a"
+            },
+            {
+              "a": "play",
+              "b": "pray",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "r",
+            "l"
+          ]
+        },
+        {
+          "id": "c270-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "watch",
+              "b": "wash",
+              "answer": "b"
+            },
+            {
+              "a": "chair",
+              "b": "share",
+              "answer": "a"
+            },
+            {
+              "a": "catch",
+              "b": "cash",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "ch",
+            "sh"
+          ]
+        },
+        {
+          "id": "c270-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีเสียง -ed ท้ายคำหรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "hug",
+              "b": "hugged",
+              "answer": "b"
+            },
+            {
+              "a": "cried",
+              "b": "cry",
+              "answer": "a"
+            },
+            {
+              "a": "picked",
+              "b": "pick",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "-ed",
+            "d",
+            "t"
+          ]
+        },
+        {
+          "id": "c270-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังว่ามีพยางค์ -ed ท้ายคำหรือไม่"
+          },
+          "pairs": [
+            {
+              "a": "print",
+              "b": "printed",
+              "answer": "b"
+            },
+            {
+              "a": "invented",
+              "b": "invent",
+              "answer": "a"
+            },
+            {
+              "a": "land",
+              "b": "landed",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "id"
+          ]
+        },
+        {
+          "id": "c270-pron-07",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "ship",
+              "b": "sheep",
+              "answer": "b"
+            },
+            {
+              "a": "fill",
+              "b": "feel",
+              "answer": "a"
+            },
+            {
+              "a": "sit",
+              "b": "seat",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "ih",
+            "ee"
+          ]
+        },
+        {
+          "id": "c270-pron-08",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "bet",
+              "b": "bed",
+              "answer": "b"
+            },
+            {
+              "a": "white",
+              "b": "wide",
+              "answer": "a"
+            },
+            {
+              "a": "feet",
+              "b": "feed",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "d",
+            "t"
+          ]
+        },
+        {
+          "id": "c270-pron-09",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "bus",
+              "b": "buzz",
+              "answer": "a"
+            },
+            {
+              "a": "place",
+              "b": "plays",
+              "answer": "b"
+            },
+            {
+              "a": "rice",
+              "b": "rise",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "z",
+            "s"
+          ]
+        },
+        {
+          "id": "c270-pron-10",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "pork",
+              "b": "fork",
+              "answer": "a"
+            },
+            {
+              "a": "pull",
+              "b": "full",
+              "answer": "b"
+            },
+            {
+              "a": "past",
+              "b": "fast",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "p",
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        244,
+        251,
+        258,
+        265
+      ],
+      "exercises": [
+        {
+          "id": "c270-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาแล้วตอบคำถาม"
+          },
+          "audioText": "Kate: There is a black umbrella by the door. Is it yours, Tom? Tom: It can't be mine. My umbrella is blue. Kate: It might be Ann's. She visited us this morning. Tom: No, Ann's umbrella is red. It must be our teacher's. He always has a black umbrella, and he visited us at lunch.",
+          "question": {
+            "en": "Whose umbrella does Tom think it is?",
+            "th": "ทอมคิดว่าร่มคันนี้เป็นของใคร"
+          },
+          "choices": [
+            "Ann's",
+            "The teacher's",
+            "Tom's"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c270-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาเรื่องรูปถ่าย แล้วตอบคำถาม"
+          },
+          "audioText": "Tom: This is the hotel where we stayed in Chiang Mai. The man whose dog is in the photo is the owner. He cooked breakfast for us every morning. Kate: And the woman who is standing next to him? Tom: She is his wife. She teaches at the school that is near the hotel.",
+          "question": {
+            "en": "Who cooked breakfast every morning?",
+            "th": "ใครทำอาหารเช้าทุกเช้า"
+          },
+          "choices": [
+            "The woman who teaches at the school",
+            "Tom",
+            "The man whose dog is in the photo"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c270-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังทอมเล่าเรื่องเมื่อวาน แล้วตอบคำถาม"
+          },
+          "audioText": "Tom: Yesterday was a bad day. I got on the train at eight, but I got off at the wrong station. Then I looked for a taxi, but the roads were full of cars. I did not give up. I walked to the office, but I was an hour late.",
+          "question": {
+            "en": "What was Tom's first problem?",
+            "th": "ปัญหาแรกของทอมคืออะไร"
+          },
+          "choices": [
+            "He got off at the wrong station.",
+            "His car broke down.",
+            "He lost his ticket."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c270-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเคทคุยกับคุณยาย แล้วตอบคำถาม"
+          },
+          "audioText": "Kate: Grandmother, what did you use to do when you were young? Grandmother: I used to work in a small shop in the town. One day I was working when a famous singer came in. She bought a red hat! I have never forgotten that day.",
+          "question": {
+            "en": "What was Kate's grandmother doing when the singer came in?",
+            "th": "คุณยายของเคทกำลังทำอะไรอยู่ตอนที่นักร้องเข้ามา"
+          },
+          "choices": [
+            "She was buying a hat.",
+            "She was working in the shop.",
+            "She was singing in the town."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c270-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "It can't be Tom. He is at work until six."
+        },
+        {
+          "id": "c270-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "Please pick up your toys and put them in the drawer."
+        },
+        {
+          "id": "c270-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "The wheel that was found near the river is two centuries old."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        245,
+        252,
+        259,
+        266
+      ],
+      "exercises": [
+        {
+          "id": "c270-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด ประโยคที่เดาแบบไม่แน่ใจ (might) เสียงตกแล้วขึ้นเล็กน้อยตอนท้ายเหมือนยังคิดอยู่ ประโยคที่แน่ใจ (must, can't) เสียงตกชัดตอนจบ และเน้นคำ must กับ can't (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "Someone is at the door.",
+            "It might be the neighbour.",
+            "It can't be Tom. He is at work.",
+            "It must be Ann!"
+          ],
+          "phonemes": [
+            "intonation"
+          ]
+        },
+        {
+          "id": "c270-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม กริยาวลีเน้นที่คำเล็ก off, down, on ให้ดังและยาวกว่ากริยา ส่วน your กับ the พูดเบา (ไม่นับคะแนน)"
+          },
+          "text": "Take your shoes off, put your bag down and turn on the light.",
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "c270-speak-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม พูด The woman whose car broke down เป็นก้อนเดียว เสียงขึ้นเล็กน้อยท้ายก้อน เว้นนิดหนึ่ง แล้วพูด is my aunt เสียงตกตอนจบ (ไม่นับคะแนน)"
+          },
+          "text": "The woman whose car broke down is my aunt.",
+          "phonemes": [
+            "intonation"
+          ]
+        },
+        {
+          "id": "c270-speak-04",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง แต่งเรื่องได้เต็มที่ เดาด้วย must, might และ can't (ไม่นับคะแนน)"
+          },
+          "prompt": "Your friend is late for lunch, and she is not answering her phone. Make three guesses.",
+          "sampleAnswer": "She might be in a traffic jam. She can't be at work, because it is Sunday. Her phone must be in her bag. She always puts it there.",
+          "keywords": [
+            "might",
+            "can't"
+          ]
+        },
+        {
+          "id": "c270-speak-05",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
+          },
+          "prompt": "Tell me about the place where you grew up. What did you use to do there?",
+          "sampleAnswer": "I grew up in a small town where my family had a shop. I used to help my mother at the shop on Saturdays.",
+          "keywords": [
+            "where",
+            "used to"
+          ]
+        },
+        {
+          "id": "c270-speak-06",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ข้อแรกเป็นเรื่องสมมติ ข้อสองเป็นเรื่องที่เกิดได้จริง (ไม่นับคะแนน)"
+          },
+          "prompt": "What would you do if you had a free week? What will you do this weekend if it rains?",
+          "sampleAnswer": "If I had a free week, I would go to the sea. If it rains this weekend, I will stay at home and read.",
+          "keywords": [
+            "would",
+            "will"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        244,
+        251,
+        258,
+        265
+      ],
+      "exercises": [
+        {
+          "id": "c270-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องกุญแจที่หายของทอม แล้วตอบคำถาม"
+          },
+          "text": "On Monday evening Tom could not find his keys. \"They might be in my coat,\" he thought, but the pockets were empty. \"They can't be in the car,\" he said. \"I locked the car with them.\" Then he remembered the bakery. After work he bought some bread there, and he put his keys down on a table near the door. He called the bakery. \"There are some keys on our table,\" said the woman. \"They must be yours!\" Tom went back and picked them up. Now he always puts his keys in the same drawer.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why can't the keys be in the car?",
+                "th": "ทำไมกุญแจไม่น่าจะอยู่ในรถ"
+              },
+              "choices": [
+                "He does not have a car.",
+                "He locked the car with them.",
+                "The car was at the bakery."
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Where were the keys?",
+                "th": "กุญแจอยู่ที่ไหน"
+              },
+              "choices": [
+                "In his coat pocket",
+                "In the car",
+                "On a table at the bakery"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "What does Tom do now?",
+                "th": "ตอนนี้ทอมทำอย่างไร"
+              },
+              "choices": [
+                "He puts his keys in the same drawer.",
+                "He leaves his keys at the bakery.",
+                "He locks his keys in the car."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "c270-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องเมืองที่เคทเติบโต แล้วตอบคำถาม"
+          },
+          "text": "Kate grew up in a small town on the coast. The house where she was born is next to an old church. The church was built two centuries ago, and it is still used every Sunday. Kate's best friend was a girl whose father had a fishing boat. On Saturdays the two girls used to go out on the boat with him. Now Kate lives in the capital, but she goes back every summer. \"The town that I love most is still small,\" she says, \"but the population is bigger now, and there is a new college.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What is next to the house where Kate was born?",
+                "th": "อะไรอยู่ติดกับบ้านที่เคทเกิด"
+              },
+              "choices": [
+                "A new college",
+                "An old church",
+                "A fishing boat"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who had a fishing boat?",
+                "th": "ใครมีเรือประมง"
+              },
+              "choices": [
+                "Kate's father",
+                "Kate",
+                "The father of Kate's best friend"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "What did the two girls use to do on Saturdays?",
+                "th": "เมื่อก่อนเด็กผู้หญิงสองคนนี้ทำอะไรในวันเสาร์"
+              },
+              "choices": [
+                "They went out on the boat.",
+                "They went to church.",
+                "They studied at the college."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "c270-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องหมาของเคท แล้วตอบคำถาม"
+          },
+          "text": "Kate got a young dog last month. She read a book about dogs, and she learned two rules. \"If a young dog plays all day, it gets tired. If you give a dog chocolate, it can get ill.\" Kate takes her dog to the park every morning. \"If it rains tomorrow, I will play with it inside,\" she says. Her flat is small, and it does not have a garden. \"If I had a garden, my dog would be very happy,\" she says. \"But the park is near, so we are happy too.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What can happen if you give a dog chocolate?",
+                "th": "ถ้าให้หมากินช็อกโกแลต อาจเกิดอะไรขึ้น"
+              },
+              "choices": [
+                "It gets tired.",
+                "It can get ill.",
+                "It plays all day."
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What will Kate do if it rains tomorrow?",
+                "th": "ถ้าพรุ่งนี้ฝนตก เคทจะทำอะไร"
+              },
+              "choices": [
+                "Play with her dog inside",
+                "Take her dog to the park",
+                "Read a book about dogs"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which sentence is about something that is not real now?",
+                "th": "ประโยคไหนพูดถึงเรื่องที่ไม่จริงในตอนนี้"
+              },
+              "choices": [
+                "If it rains tomorrow, I will play with it inside.",
+                "If a young dog plays all day, it gets tired.",
+                "If I had a garden, my dog would be very happy."
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        244,
+        251,
+        258,
+        265
+      ],
+      "exercises": [
+        {
+          "id": "c270-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "This",
+            "is",
+            "the",
+            "cafe",
+            "where",
+            "we",
+            "met"
+          ],
+          "answer": "This is the cafe where we met",
+          "accept": [
+            "Is this the cafe where we met"
+          ]
+        },
+        {
+          "id": "c270-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Leo",
+            "turned",
+            "the",
+            "light",
+            "off",
+            "at",
+            "nine"
+          ],
+          "answer": "Leo turned the light off at nine",
+          "accept": [
+            "Leo turned off the light at nine",
+            "At nine Leo turned the light off",
+            "At nine Leo turned off the light"
+          ]
+        },
+        {
+          "id": "c270-write-03",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค (เรื่องสมมติ ฉันไม่มีเรือ)"
+          },
+          "words": [
+            "If",
+            "I",
+            "had",
+            "a",
+            "boat",
+            "I",
+            "would",
+            "go",
+            "fishing"
+          ],
+          "answer": "If I had a boat I would go fishing",
+          "accept": [
+            "I would go fishing if I had a boat"
+          ]
+        },
+        {
+          "id": "c270-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม where หรือ whose (แต่ละช่องดูจากประโยคของมันเอง)"
+          },
+          "text": "This is the park ___ I learned to ride a bike. The boy ___ bike is red is my nephew. Do you know a shop ___ I can buy stamps? The woman ___ handbag was found on the bus is a singer.",
+          "answer": [
+            "where",
+            "whose",
+            "where",
+            "whose"
+          ]
+        },
+        {
+          "id": "c270-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำเล็กของกริยาวลี (ถอด; เปิด; เสีย; เลิก)"
+          },
+          "text": "Take ___ your shoes before you come in. It is dark in the room. Can you turn ___ the light? My car broke ___ on the bridge, so I took a taxi. My grandfather gave ___ smoking ten years ago.",
+          "answer": [
+            "off",
+            "on",
+            "down",
+            "up"
+          ]
+        },
+        {
+          "id": "c270-write-06",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม must, might หรือ can't (ช่องแรกแน่ใจมากว่าใช่; ช่องสองแน่ใจว่าไม่ใช่; ช่องสามไม่แน่ใจ ใช้ might)"
+          },
+          "text": "Tom ran ten kilometres this morning. He ___ be tired. That ___ be Kate. She is in England this week. I am not sure where Ann is. She ___ be at the library.",
+          "answer": [
+            "must",
+            "can't",
+            "might"
+          ],
+          "strict": false
+        },
+        {
+          "id": "c270-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หนังสือที่แอนให้ฉันเมื่อสัปดาห์ที่แล้วน่าสนใจมาก",
+          "accept": [
+            "The book that Ann gave me last week is very interesting",
+            "The book that Ann gave me last week is interesting",
+            "The book that Ann gave to me last week is very interesting",
+            "The book that Ann gave to me last week is interesting",
+            "The book which Ann gave me last week is very interesting",
+            "The book which Ann gave me last week is interesting",
+            "The book which Ann gave to me last week is very interesting",
+            "The book which Ann gave to me last week is interesting",
+            "The book Ann gave me last week is very interesting",
+            "The book Ann gave me last week is interesting",
+            "The book Ann gave to me last week is very interesting",
+            "The book Ann gave to me last week is interesting",
+            "The book that Ann gave me last week was very interesting",
+            "The book that Ann gave me last week was interesting",
+            "The book that Ann gave to me last week was very interesting",
+            "The book that Ann gave to me last week was interesting",
+            "The book which Ann gave me last week was very interesting",
+            "The book which Ann gave me last week was interesting",
+            "The book which Ann gave to me last week was very interesting",
+            "The book which Ann gave to me last week was interesting",
+            "The book Ann gave me last week was very interesting",
+            "The book Ann gave me last week was interesting",
+            "The book Ann gave to me last week was very interesting",
+            "The book Ann gave to me last week was interesting"
+          ]
+        },
+        {
+          "id": "c270-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้กริยาวลี)"
+          },
+          "th": "ช่วยจดเบอร์โทรศัพท์ของฉันไว้หน่อย",
+          "accept": [
+            "Please write down my phone number",
+            "Write down my phone number",
+            "Write down my phone number, please",
+            "Can you write down my phone number",
+            "Can you write down my phone number, please",
+            "Could you write down my phone number",
+            "Could you write down my phone number, please",
+            "Can you please write down my phone number",
+            "Could you please write down my phone number",
+            "Please write my phone number down",
+            "Write my phone number down",
+            "Write my phone number down, please",
+            "Can you write my phone number down",
+            "Can you write my phone number down, please",
+            "Could you write my phone number down",
+            "Could you write my phone number down, please",
+            "Can you please write my phone number down",
+            "Could you please write my phone number down",
+            "Please write down my number",
+            "Write down my number",
+            "Write down my number, please",
+            "Can you write down my number",
+            "Can you write down my number, please",
+            "Could you write down my number",
+            "Could you write down my number, please",
+            "Can you please write down my number",
+            "Could you please write down my number",
+            "Please write my number down",
+            "Write my number down",
+            "Write my number down, please",
+            "Can you write my number down",
+            "Can you write my number down, please",
+            "Could you write my number down",
+            "Could you write my number down, please",
+            "Can you please write my number down",
+            "Could you please write my number down"
+          ]
+        },
+        {
+          "id": "c270-write-09",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เธอน่าจะเป็นน้องสาวของทอม หน้าตาคล้ายกันมาก",
+          "accept": [
+            "She must be Tom's sister. They look very similar",
+            "She must be Tom's sister. They are very similar",
+            "She must be Tom's younger sister. They look very similar",
+            "She must be Tom's younger sister. They are very similar",
+            "She must be Tom's little sister. They look very similar",
+            "She must be Tom's little sister. They are very similar",
+            "She is probably Tom's sister. They look very similar",
+            "She is probably Tom's sister. They are very similar",
+            "She is probably Tom's younger sister. They look very similar",
+            "She is probably Tom's younger sister. They are very similar",
+            "She is probably Tom's little sister. They look very similar",
+            "She is probably Tom's little sister. They are very similar",
+            "She's probably Tom's sister. They look very similar",
+            "She's probably Tom's sister. They are very similar",
+            "She's probably Tom's younger sister. They look very similar",
+            "She's probably Tom's younger sister. They are very similar",
+            "She's probably Tom's little sister. They look very similar",
+            "She's probably Tom's little sister. They are very similar"
+          ]
+        },
+        {
+          "id": "c270-write-10",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ความจริงทั่วไป)"
+          },
+          "th": "ถ้าคุณผสมสีแดงกับสีเหลือง คุณก็จะได้สีส้ม",
+          "accept": [
+            "If you mix red and yellow, you get orange",
+            "You get orange if you mix red and yellow",
+            "If you mix red and yellow, you will get orange",
+            "You will get orange if you mix red and yellow",
+            "If you mix red with yellow, you get orange",
+            "You get orange if you mix red with yellow",
+            "If you mix red with yellow, you will get orange",
+            "You will get orange if you mix red with yellow",
+            "When you mix red and yellow, you get orange",
+            "You get orange when you mix red and yellow",
+            "When you mix red and yellow, you will get orange",
+            "You will get orange when you mix red and yellow",
+            "When you mix red with yellow, you get orange",
+            "You get orange when you mix red with yellow",
+            "When you mix red with yellow, you will get orange",
+            "You will get orange when you mix red with yellow",
+            "If you mix red and yellow, you make orange",
+            "You make orange if you mix red and yellow",
+            "If you mix red and yellow, you will make orange",
+            "You will make orange if you mix red and yellow",
+            "If you mix red with yellow, you make orange",
+            "You make orange if you mix red with yellow",
+            "If you mix red with yellow, you will make orange",
+            "You will make orange if you mix red with yellow",
+            "When you mix red and yellow, you make orange",
+            "You make orange when you mix red and yellow",
+            "When you mix red and yellow, you will make orange",
+            "You will make orange when you mix red and yellow",
+            "When you mix red with yellow, you make orange",
+            "You make orange when you mix red with yellow",
+            "When you mix red with yellow, you will make orange",
+            "You will make orange when you mix red with yellow"
+          ]
+        },
+        {
+          "id": "c270-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-relative"
+            },
+            {
+              "vocabId": "v-stranger"
+            },
+            {
+              "vocabId": "v-detective"
+            },
+            {
+              "vocabId": "v-envelope"
+            },
+            {
+              "vocabId": "v-firework"
+            }
+          ]
+        },
+        {
+          "id": "c270-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-look-after"
+            },
+            {
+              "vocabId": "v-throw-away"
+            },
+            {
+              "vocabId": "v-fill-in"
+            },
+            {
+              "vocabId": "v-break-down"
+            },
+            {
+              "vocabId": "v-find-out"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
