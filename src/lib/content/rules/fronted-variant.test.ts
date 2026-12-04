@@ -96,3 +96,9 @@ describe("frontedVariants (week 44): a time phrase after although / so that / be
     expect(variants("I charge my tablet every night")).toEqual(["Every night I charge my tablet"]);
   });
 });
+
+describe("frontedVariants (week 44): a time phrase after a clause with but or so (= so that) is not fronted", () => {
+  it("does not front it after , but ... or so + subject", () => {
+    for (const s of ["Ray does not like technology, but he uses a smart phone every day", "I charge my tablet every night so it is ready in the morning"]) expect(variants(s), s).toEqual([]);
+  });
+});

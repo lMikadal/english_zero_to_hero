@@ -70,3 +70,10 @@ describe("zero-when-accept is not for the second conditional", () => {
     expect(checkZeroWhenAccept(ctxOf(tr, 204))).toEqual([]);
   });
 });
+
+describe("could-single-achievement (week 44): could in a so that clause is a purpose, not an achievement", () => {
+  const run = (t: string) => tags(checkCouldAbleForm(ctxOf(say(t))));
+  it("is quiet on so that + subject + could", () => {
+    for (const t of ["Yesterday Rose chose a new password so that she could protect her account.", "Last night I left early so that I could get a seat."]) expect(run(t), t).toEqual([]);
+  });
+});
