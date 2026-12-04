@@ -1081,7 +1081,7 @@
     "ipa": { "us": "/ˈsʌməri/", "uk": "/ˈsʌməri/" },
     "th": "บทสรุป, ข้อสรุปย่อ",
     "topics": ["work_study"],
-    "examples": [{ "en": "Can you write a short summary of the meeting?", "th": "เขียนสรุปการประชุมสั้น ๆ ได้ไหม" }, { "en": "Here is a summary of the news.", "th": "นี่คือสรุปข่าว" }],
+    "examples": [{ "en": "Can you write a short summary of the meeting?", "th": "เขียนสรุปการประชุมสั้น ๆ ได้ไหม" }, { "en": "The radio gave a summary of the news.", "th": "วิทยุสรุปข่าวให้ฟัง" }],
     "collocations": ["a short summary"],
     "forms": { "plural": "summaries" }
   },
