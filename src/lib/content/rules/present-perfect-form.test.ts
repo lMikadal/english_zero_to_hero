@@ -64,3 +64,10 @@ describe("present-perfect-form: the classic mistakes of Thai learners", () => {
     expect(go("I have rode a buffalo.")).toContain("present-perfect-form");
   });
 });
+
+describe("present-perfect-time (week 46): would / should / could have + participle is not the present perfect", () => {
+  it("is quiet on a third conditional with a finished time", () => {
+    for (const t of ["If I had listened to them, I wouldn't have seen it two years ago.", "I would have seen it yesterday.", "I wouldn't have seen it yesterday.", "You shouldn't have taken it last week.", "I would've seen it yesterday."]) expect(rules(t), t).toEqual([]);
+    expect(rules("I have seen him yesterday.")).toEqual(["present-perfect-time:error"]);
+  });
+});

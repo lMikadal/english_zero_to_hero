@@ -72,3 +72,11 @@ describe("lone-past-perfect (warning): had + participle with nothing earlier to 
     for (const t of ["The bus had left before we arrived.", "By the time we arrived, the bus had left.", "When we arrived, the bus had gone.", "The bus had already gone.", "I realised that I had left my bag.", "The driver called me. He had found it on a seat.", "The previous week the owner had almost burned some cakes."]) expect(runL(dict(t)), t).toEqual([]);
   });
 });
+
+describe("lone-past-perfect (week 46): had + participle in the if clause of a third conditional is not a narrative past perfect", () => {
+  const vbs = [...bank, vb("take", "took", "taken"), vb("miss", "missed", "missed"), vb("set", "set", "set")];
+  const runL = (ex: Exercise) => checkLonePastPerfect(buildContext(data([lessonFile(316, [], [ex])], [vocabFile(vbs)])));
+  it("is quiet on If she had taken her phone, she wouldn't have missed the flight", () => {
+    for (const t of ["If she had taken her phone, she wouldn't have missed the flight.", "If I'd taken it, I would've been fine.", "She would not have missed it if she had taken her phone."]) expect(runL({ id: exId(316, "listen"), type: "dictation", instruction, audioText: t }), t).toEqual([]);
+  });
+});

@@ -169,3 +169,12 @@ describe("clause-order-accept (week 45): a before / after clause inside a verb-i
     expect(run(tr(["It is essential to turn off the gas after you cook"]))[0].message).toContain("After you cook, it is essential to turn off the gas");
   });
 });
+
+describe("clause-order-accept (week 46): the noun phrase that moves to the main clause is never a lone determiner", () => {
+  const run = (ex: Exercise) => checkClauseOrderAccept(ctxOf(ex));
+  it("does not suggest The would have ... if she officer ...", () => {
+    const m = run(tr(["If the officer hadn't found the wallet, she would have had no money"])).map((p) => p.message).join(" ");
+    expect(m).not.toContain("The would have");
+    expect(m).toContain("She would have had no money if the officer hadn't found the wallet");
+  });
+});
