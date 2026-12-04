@@ -1,0 +1,457 @@
+{
+  "day": 312,
+  "phase": 4,
+  "week": 45,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Saving water and electricity",
+    "th": "ประหยัดน้ำและไฟฟ้า"
+  },
+  "objectives": [
+    {
+      "en": "Talk about saving water and electricity at home",
+      "th": "พูดเรื่องการประหยัดน้ำและไฟฟ้าที่บ้าน"
+    },
+    {
+      "en": "Tell a neighbour what your family does",
+      "th": "เล่าให้เพื่อนบ้านฟังว่าครอบครัวของคุณทำอะไรบ้าง"
+    },
+    {
+      "en": "Say /θ/ at the end of bath",
+      "th": "ออกเสียง /θ/ ท้ายคำ bath"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-bath",
+    "v-gas",
+    "v-fuel",
+    "v-coal",
+    "v-supply",
+    "v-bucket",
+    "v-load",
+    "v-heater"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /θ/ in bath",
+        "th": "เสียง /θ/ ใน bath"
+      },
+      "exercises": [
+        {
+          "id": "d312-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "th",
+          "ipa": "/θ/",
+          "tipTh": "bath ลงท้ายด้วย /θ/: วางปลายลิ้นระหว่างฟันบนกับฟันล่างแล้วเป่าลมออก ไม่มีเสียงสั่น ไม่ใช่ /t/ (แบ็ท) หรือ /f/ (แบ็ฟ) ภาษาอังกฤษแบบอังกฤษออก bath เป็น /bɑːθ/ คำอื่นที่มีเสียงนี้ เช่น teeth และ health",
+          "examples": [
+            "bath",
+            "teeth",
+            "health"
+          ]
+        },
+        {
+          "id": "d312-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง /θ/ ท้าย bath ให้ชัด"
+          },
+          "text": "A bath uses more water than a short shower.",
+          "ipa": "/ə bæθ ˈjuːzɪz mɔːr ˈwɔːtər ðən ə ʃɔːrt ˈʃaʊər/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the electricity bill",
+        "th": "ฟัง: ค่าไฟฟ้า"
+      },
+      "exercises": [
+        {
+          "id": "d312-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: Look, our electricity bill has increased again. Rose: It is the hot season, and the fans are on all day. Dan: Then we must turn off the water heater after our showers. And Leo, please turn off the lights when you leave a room.",
+          "question": {
+            "en": "Why is the bill higher?",
+            "th": "ทำไมค่าไฟสูงขึ้น"
+          },
+          "choices": [
+            "It is the hot season, and the fans are on all day.",
+            "The water heater is broken.",
+            "Leo has a bath every day."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d312-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-bath"
+            },
+            {
+              "vocabId": "v-gas"
+            },
+            {
+              "vocabId": "v-fuel"
+            },
+            {
+              "vocabId": "v-coal"
+            },
+            {
+              "vocabId": "v-supply"
+            },
+            {
+              "vocabId": "v-bucket"
+            },
+            {
+              "vocabId": "v-load"
+            },
+            {
+              "vocabId": "v-heater"
+            }
+          ]
+        },
+        {
+          "id": "d312-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Mali: In Chiang Mai the rain is good for my garden. I collect it in a bucket, and I use it for my plants. It is free, and it saves water from the town supply.",
+          "question": {
+            "en": "What does Mali use the rain for?",
+            "th": "มาลีใช้น้ำฝนทำอะไร"
+          },
+          "choices": [
+            "For her plants.",
+            "For her bath.",
+            "For cooking."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d312-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Radio: Some power stations burn coal or gas to make electricity, and this makes smoke and air pollution. So when you save electricity, you also help the air. And cars need fuel, so walk or ride a bike when you can.",
+          "question": {
+            "en": "What do some power stations burn?",
+            "th": "โรงไฟฟ้าบางแห่งเผาอะไร"
+          },
+          "choices": [
+            "Coal or gas.",
+            "Plastic bags.",
+            "Old paper."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d312-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Turn off the gas after cooking."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: saving water and electricity",
+        "th": "พูด: ประหยัดน้ำและไฟ"
+      },
+      "exercises": [
+        {
+          "id": "d312-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "A bath uses more water than a short shower.",
+            "We cook with gas.",
+            "Cars need fuel.",
+            "Some power stations burn coal.",
+            "The water supply stopped for two hours.",
+            "Mali collects rain in a bucket.",
+            "Wait for a full load.",
+            "Turn off the water heater."
+          ]
+        },
+        {
+          "id": "d312-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: เพื่อนบ้านถามว่าครอบครัวคุณประหยัดไฟและน้ำอย่างไร ตอบทีละตาด้วยเสียงหรือพิมพ์"
+          },
+          "scenario": {
+            "en": "Your neighbour wants to save water and electricity. Tell her what your family does.",
+            "th": "เพื่อนบ้านอยากประหยัดน้ำและไฟ เล่าให้เธอฟังว่าครอบครัวของคุณทำอะไรบ้าง"
+          },
+          "aiRole": "a friendly neighbour whose electricity bill is high",
+          "goals": [
+            {
+              "en": "Say how your bill has changed",
+              "th": "บอกว่าค่าไฟของคุณเปลี่ยนไปอย่างไร"
+            },
+            {
+              "en": "Say how you save electricity",
+              "th": "บอกว่าคุณประหยัดไฟอย่างไร"
+            },
+            {
+              "en": "Say how you save water",
+              "th": "บอกว่าคุณประหยัดน้ำอย่างไร"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hi! Our electricity bill is very high this month. Is your bill high too?",
+                "th": "สวัสดีค่ะ เดือนนี้ค่าไฟบ้านฉันสูงมาก ของคุณสูงด้วยไหมคะ"
+              },
+              "sample": {
+                "en": "Yes, it has increased because of the hot weather.",
+                "th": "สูงค่ะ ค่าไฟเพิ่มขึ้นเพราะอากาศร้อน"
+              },
+              "hint": {
+                "th": "บอกว่าค่าไฟของคุณเป็นอย่างไร"
+              }
+            },
+            {
+              "partner": {
+                "en": "What do you do to save electricity?",
+                "th": "คุณทำอะไรบ้างเพื่อประหยัดไฟคะ"
+              },
+              "sample": {
+                "en": "We turn off the lights and the fans when we go out.",
+                "th": "เราปิดไฟและพัดลมเวลาออกไปข้างนอกค่ะ"
+              },
+              "hint": {
+                "th": "บอกสิ่งที่คุณทำเพื่อประหยัดไฟ"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. And what about water?",
+                "th": "เข้าใจแล้วค่ะ แล้วเรื่องน้ำล่ะคะ"
+              },
+              "sample": {
+                "en": "We have short showers, not baths, and we wait for a full load before we use the washing machine.",
+                "th": "เราอาบน้ำฝักบัวสั้น ๆ ไม่แช่อ่าง และรอให้ผ้าเต็มเครื่องก่อนใช้เครื่องซักผ้า"
+              },
+              "hint": {
+                "th": "บอกว่าคุณประหยัดน้ำอย่างไร"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you for telling me.",
+                "th": "ขอบคุณที่เล่าให้ฟังนะคะ"
+              },
+              "sample": {
+                "en": "You're welcome. It is easy to start.",
+                "th": "ยินดีค่ะ เริ่มได้ง่าย ๆ เลย"
+              },
+              "hint": {
+                "th": "ตอบรับคำขอบคุณ"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: saving at Leo's house",
+        "th": "อ่าน: การประหยัดที่บ้านของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d312-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Saving at Leo's house. This month the family's electricity bill increased, so they made some new rules. Nobody has a bath now: everyone has a short shower, and Dan turns off the water heater after his shower. On Sunday Dan waits for a full load before he uses the washing machine. Rose cooks with gas, and she turns it off as soon as the food is ready. Some power stations burn coal, so Dan says that saving electricity also helps the air. Last week the water supply stopped for two hours, and Leo learned that we must not waste water. Now he keeps a bucket of water in the garden for the plants.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Dan do after his shower?",
+                "th": "แดนทำอะไรหลังอาบน้ำ"
+              },
+              "choices": [
+                "He turns off the water heater.",
+                "He has a bath.",
+                "He washes the car."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When does Dan use the washing machine?",
+                "th": "แดนใช้เครื่องซักผ้าเมื่อไร"
+              },
+              "choices": [
+                "When there is a full load.",
+                "Every evening.",
+                "When the water stops."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo keep in the garden?",
+                "th": "ลีโอเก็บอะไรไว้ในสวน"
+              },
+              "choices": [
+                "A bucket of water.",
+                "A water heater.",
+                "A gas bottle."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: saving water and electricity",
+        "th": "เขียน: ประหยัดน้ำและไฟ"
+      },
+      "exercises": [
+        {
+          "id": "d312-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม load หรือ bucket ในช่องว่าง"
+          },
+          "text": "Wait for a full ___ before you use the washing machine. Mali collects rain in a ___.",
+          "answer": [
+            "load",
+            "bucket"
+          ]
+        },
+        {
+          "id": "d312-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "We",
+            "turn",
+            "off",
+            "the",
+            "water",
+            "heater",
+            "after",
+            "our",
+            "showers"
+          ],
+          "answer": "We turn off the water heater after our showers",
+          "statementOnly": true,
+          "accept": [
+            "After our showers we turn off the water heater",
+            "We turn the water heater off after our showers",
+            "After our showers we turn the water heater off"
+          ]
+        },
+        {
+          "id": "d312-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "การอาบน้ำในอ่างใช้น้ำมากกว่าการอาบน้ำฝักบัว",
+          "accept": [
+            "A bath uses more water than a shower",
+            "Having a bath uses more water than having a shower",
+            "Baths use more water than showers",
+            "Taking a bath uses more water than taking a shower"
+          ]
+        },
+        {
+          "id": "d312-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ It is + คำคุณศัพท์ + to)"
+          },
+          "th": "สำคัญมากที่ต้องปิดแก๊สหลังทำอาหาร",
+          "accept": [
+            "It is essential to turn off the gas after cooking",
+            "It is essential to turn off the gas after you cook",
+            "It is essential to turn the gas off after cooking",
+            "It is essential to turn the gas off after you cook",
+            "It is very important to turn off the gas after cooking",
+            "It is very important to turn off the gas after you cook",
+            "It is very important to turn the gas off after cooking",
+            "It is very important to turn the gas off after you cook",
+            "After cooking, it is essential to turn off the gas",
+            "After cooking, it is essential to turn the gas off",
+            "After cooking, it is very important to turn off the gas",
+            "After cooking, it is very important to turn the gas off",
+            "After you cook, it is essential to turn off the gas",
+            "After you cook, it is essential to turn the gas off",
+            "After you cook, it is very important to turn off the gas",
+            "After you cook, it is very important to turn the gas off",
+            "Turning off the gas after cooking is essential",
+            "Turning off the gas after cooking is very important",
+            "Turning off the gas after you cook is essential",
+            "Turning off the gas after you cook is very important",
+            "Turning the gas off after cooking is essential",
+            "Turning the gas off after cooking is very important",
+            "Turning the gas off after you cook is essential",
+            "Turning the gas off after you cook is very important"
+          ]
+        },
+        {
+          "id": "d312-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-fuel",
+          "prompt": "เขียนหนึ่งประโยคว่าคุณหรือคนอื่นประหยัดเชื้อเพลิงอย่างไร ใช้ fuel (แต่งได้)",
+          "samples": [
+            {
+              "en": "I walk to the market to save fuel.",
+              "th": "ฉันเดินไปตลาดเพื่อประหยัดเชื้อเพลิง"
+            },
+            {
+              "en": "We share one car to save fuel.",
+              "th": "เราใช้รถคันเดียวกันเพื่อประหยัดเชื้อเพลิง"
+            }
+          ]
+        },
+        {
+          "id": "d312-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-bucket"
+        }
+      ]
+    }
+  ]
+}

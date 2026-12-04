@@ -1,0 +1,370 @@
+{
+  "day": 311,
+  "phase": 4,
+  "week": 45,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Sorting rubbish at home",
+    "th": "แยกขยะที่บ้าน"
+  },
+  "objectives": [
+    {
+      "en": "Talk about sorting rubbish: paper, plastic, metal, glass and organic rubbish",
+      "th": "พูดเรื่องการแยกขยะ: กระดาษ พลาสติก โลหะ แก้ว และขยะอินทรีย์"
+    },
+    {
+      "en": "Give advice with It is important to ...",
+      "th": "ให้คำแนะนำด้วย It is important to ..."
+    },
+    {
+      "en": "Say the weak /ə/ in container and contain",
+      "th": "ออกเสียง /ə/ เบา ๆ ใน container และ contain"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-sort",
+    "v-separate",
+    "v-container",
+    "v-contain",
+    "v-wrap",
+    "v-organic",
+    "v-lid"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The weak sound /ə/",
+        "th": "เสียง /ə/ ที่ออกเบา"
+      },
+      "exercises": [
+        {
+          "id": "d311-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/ə/",
+          "tipTh": "พยางค์ con ใน container และ contain ไม่เน้น ออกเสียงเบาเป็น /ə/ kənˈteɪnər, kənˈteɪn ไม่ใช่ คอน ชัด ๆ ส่วน separate (กริยา) มี /ə/ ตรงกลาง ˈsepəreɪt คนไทยมักออกทุกพยางค์หนักเท่ากัน",
+          "examples": [
+            "container",
+            "contain",
+            "separate"
+          ]
+        },
+        {
+          "id": "d311-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม con ใน container ออกเสียงเบา /kən/"
+          },
+          "text": "Put the lid on the container.",
+          "ipa": "/pʊt ðə lɪd ɑːn ðə kənˈteɪnər/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: three bins",
+        "th": "ฟัง: ถังขยะสามใบ"
+      },
+      "exercises": [
+        {
+          "id": "d311-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: From today we have three bins in the kitchen. Paper goes in the blue one, plastic and metal go in the yellow one, and glass goes in the green one. Old food goes in this container with a lid, and later we put it in the garden.",
+          "question": {
+            "en": "Where does glass go?",
+            "th": "แก้วใส่ที่ไหน"
+          },
+          "choices": [
+            "In the green bin.",
+            "In the blue bin.",
+            "In the container."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d311-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-sort"
+            },
+            {
+              "vocabId": "v-separate"
+            },
+            {
+              "vocabId": "v-container"
+            },
+            {
+              "vocabId": "v-contain"
+            },
+            {
+              "vocabId": "v-wrap"
+            },
+            {
+              "vocabId": "v-organic"
+            },
+            {
+              "vocabId": "v-lid"
+            }
+          ]
+        },
+        {
+          "id": "d311-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo: Ray, please don't throw everything in one bin! Ray: Why not? Leo: Because we can recycle bottles and paper, but only when we sort them. Ray: All right. Show me how to separate them.",
+          "question": {
+            "en": "What does Ray ask Leo to do?",
+            "th": "เรย์ขอให้ลีโอทำอะไร"
+          },
+          "choices": [
+            "Show him how to separate the rubbish.",
+            "Take the bin outside.",
+            "Buy a new bin."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d311-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Radio: Some shops wrap every piece of fruit in plastic. Next time, choose fruit with no plastic, and bring a bag from home. And remember: organic rubbish, like old fruit and vegetables, can be food for the plants in your garden.",
+          "question": {
+            "en": "What does the radio say about organic rubbish?",
+            "th": "วิทยุพูดถึงขยะอินทรีย์ว่าอย่างไร"
+          },
+          "choices": [
+            "It can be food for plants.",
+            "It must go in the blue bin.",
+            "It is dangerous."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d311-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "This bin contains only glass."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: sorting rubbish",
+        "th": "พูด: การแยกขยะ"
+      },
+      "exercises": [
+        {
+          "id": "d311-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "We sort our rubbish into three bins.",
+            "Separate the glass from the paper.",
+            "Put the old food in this container.",
+            "Put the lid on the container.",
+            "This bin contains only glass.",
+            "Some shops wrap fruit in plastic.",
+            "Old fruit is organic rubbish."
+          ]
+        },
+        {
+          "id": "d311-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: บ้านของคุณแยกขยะอย่างไร (แต่งได้) บอกว่าใส่อะไรลงถังไหน และใช้ It is ... to หนึ่งครั้ง"
+          },
+          "prompt": "How does your family sort the rubbish? Say what goes in which bin, and use It is ... to once.",
+          "sampleAnswer": "At home we sort our rubbish into two bins: one for plastic and one for paper. We put glass bottles in a box, and we keep old food in a container with a lid. It is not difficult to sort rubbish, but it is important to wash the plastic first.",
+          "keywords": [
+            "sort",
+            "bin"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: how to sort your rubbish",
+        "th": "อ่าน: วิธีแยกขยะ"
+      },
+      "exercises": [
+        {
+          "id": "d311-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "How to sort your rubbish. Our town wants to recycle more, so it is important to sort your rubbish at home. Separate it into four groups: paper, plastic and metal, glass, and organic rubbish. Wash plastic containers and take the lids off bottles. A container that contains food cannot go to the recycling factory, and it is better not to wrap your rubbish in plastic bags. Organic rubbish, like fruit and vegetables, does not go in the plastic bin: keep it in a box or a container with a lid. It is not difficult, and it is good for the environment.",
+          "questions": [
+            {
+              "question": {
+                "en": "How many groups of rubbish are there?",
+                "th": "ขยะแบ่งเป็นกี่กลุ่ม"
+              },
+              "choices": [
+                "Four.",
+                "Two.",
+                "Six."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What must you do with plastic containers?",
+                "th": "ต้องทำอะไรกับกล่องพลาสติก"
+              },
+              "choices": [
+                "Wash them.",
+                "Throw them away.",
+                "Put food in them."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where does organic rubbish go?",
+                "th": "ขยะอินทรีย์ใส่ที่ไหน"
+              },
+              "choices": [
+                "In a box or a container with a lid.",
+                "In the plastic bin.",
+                "In the glass bin."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: sorting rubbish",
+        "th": "เขียน: การแยกขยะ"
+      },
+      "exercises": [
+        {
+          "id": "d311-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม container หรือ lid ในช่องว่าง"
+          },
+          "text": "Put the old food in the ___ and close the ___.",
+          "answer": [
+            "container",
+            "lid"
+          ]
+        },
+        {
+          "id": "d311-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "We",
+            "sort",
+            "our",
+            "rubbish",
+            "into",
+            "three",
+            "bins"
+          ],
+          "answer": "We sort our rubbish into three bins",
+          "statementOnly": true
+        },
+        {
+          "id": "d311-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันแยกแก้วออกจากกระดาษ",
+          "accept": [
+            "I separate the glass from the paper",
+            "I separate the glass from paper",
+            "I separate glass from the paper",
+            "I separate glass from paper"
+          ]
+        },
+        {
+          "id": "d311-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ It is important to)"
+          },
+          "th": "การล้างขวดก่อนเอาไปรีไซเคิลเป็นเรื่องสำคัญ",
+          "accept": [
+            "It is important to wash the bottles before you recycle them",
+            "It is important to wash bottles before you recycle them",
+            "Before you recycle them, it is important to wash the bottles",
+            "Before you recycle them, it is important to wash bottles",
+            "Before we recycle them, it is important to wash the bottles",
+            "Before we recycle them, it is important to wash bottles",
+            "It is important to wash the bottles before recycling them",
+            "It is important to wash bottles before recycling them",
+            "It is important to wash the bottles before we recycle them",
+            "It is important to wash bottles before we recycle them",
+            "Washing the bottles before you recycle them is important",
+            "Washing bottles before you recycle them is important",
+            "Washing the bottles before recycling them is important",
+            "Washing bottles before recycling them is important",
+            "Washing the bottles before we recycle them is important",
+            "Washing bottles before we recycle them is important"
+          ]
+        },
+        {
+          "id": "d311-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-sort",
+          "prompt": "เขียนหนึ่งประโยคว่าคุณหรือคนในบ้านแยกขยะอย่างไร ใช้ sort (แต่งได้)",
+          "samples": [
+            {
+              "en": "My family sorts the rubbish every evening.",
+              "th": "ครอบครัวของฉันแยกขยะทุกเย็น"
+            },
+            {
+              "en": "I sort paper and plastic into two bins.",
+              "th": "ฉันแยกกระดาษกับพลาสติกลงถังสองใบ"
+            }
+          ]
+        },
+        {
+          "id": "d311-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-separate"
+        }
+      ]
+    }
+  ]
+}

@@ -7486,5 +7486,53 @@
     "examples": [{ "en": "The free app has a lot of advertisements.", "th": "แอปฟรีมีโฆษณาเยอะ" }, { "en": "I saw an advertisement for a new phone.", "th": "ฉันเห็นโฆษณาโทรศัพท์รุ่นใหม่" }],
     "collocations": ["an advertisement for"],
     "forms": { "plural": "advertisements" }
+  },
+  {
+    "id": "v-wild",
+    "word": "wild",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/waɪld/", "uk": "/waɪld/" },
+    "th": "(สัตว์ ดอกไม้) ป่า ที่ไม่มีคนเลี้ยงหรือปลูก",
+    "topics": ["weather_nature"],
+    "examples": [{ "en": "There are wild birds near the river.", "th": "มีนกป่าอยู่ใกล้แม่น้ำ" }, { "en": "Wild animals need a safe home.", "th": "สัตว์ป่าต้องการบ้านที่ปลอดภัย" }],
+    "collocations": ["wild animals", "wild flowers"],
+    "forms": { "comparative": "wilder", "superlative": "wildest" }
+  },
+  {
+    "id": "v-gas",
+    "word": "gas",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ɡæs/", "uk": "/ɡæs/" },
+    "th": "แก๊ส",
+    "topics": ["home"],
+    "examples": [{ "en": "We cook with gas.", "th": "เราทำอาหารด้วยแก๊ส" }, { "en": "Turn off the gas after cooking.", "th": "ปิดแก๊สหลังทำอาหาร" }],
+    "countability": "uncountable",
+    "collocations": ["cook with gas", "turn off the gas"]
+  },
+  {
+    "id": "v-heater",
+    "word": "heater",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈhiːtər/", "uk": "/ˈhiːtə/" },
+    "th": "เครื่องทำความร้อน (water heater = เครื่องทำน้ำอุ่น)",
+    "topics": ["home"],
+    "examples": [{ "en": "Turn off the water heater after your shower.", "th": "ปิดเครื่องทำน้ำอุ่นหลังอาบน้ำ" }, { "en": "The hotel room had a small heater.", "th": "ห้องในโรงแรมมีเครื่องทำความร้อนเครื่องเล็ก" }],
+    "collocations": ["a water heater"],
+    "forms": { "plural": "heaters" }
+  },
+  {
+    "id": "v-cotton",
+    "word": "cotton",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈkɑːtn/", "uk": "/ˈkɒtn/" },
+    "th": "ผ้าฝ้าย",
+    "topics": ["clothes"],
+    "examples": [{ "en": "Ray takes a cotton bag to the market.", "th": "เรย์ถือถุงผ้าฝ้ายไปตลาด" }, { "en": "This shirt is made of cotton.", "th": "เสื้อตัวนี้ทำจากผ้าฝ้าย" }],
+    "countability": "uncountable",
+    "collocations": ["a cotton bag", "made of cotton"]
   }
 ]
