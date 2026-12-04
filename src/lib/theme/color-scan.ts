@@ -48,7 +48,7 @@ const NON_COLOR: Record<string, RegExp> = {
 for (const side of ["t", "r", "b", "l", "x", "y", "s", "e"]) NON_COLOR[`border-${side}`] = /^(?:\d+|solid|dashed|dotted|double|hidden|none)$/;
 
 const RAW_PATTERNS: RegExp[] = [
-  /(?<![\w&])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})(?![\w-])/g, // hex literal (not &#169; or #section)
+  /(?<![\w&])(?<!\b(?:PR|pr|issue|Issue)\s?)#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})(?![\w-])/g, // hex literal (not &#169;, #section, PR #114 or issue #123)
   /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color-mix)\(/g, // colour functions
   // style={{ color: "red" }} and CSS-in-TS declarations with a literal value
   /\b(?:color|backgroundColor|borderColor|outlineColor|fill|stroke|caretColor|accentColor|background|border(?:Top|Right|Bottom|Left)?Color)\s*:\s*(["'`])([^"'`$]*)\1/g,
