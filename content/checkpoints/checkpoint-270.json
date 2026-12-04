@@ -487,7 +487,7 @@
             "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ (ไม่นับคะแนน)"
           },
           "prompt": "Tell me about the place where you grew up. What did you use to do there?",
-          "sampleAnswer": "I grew up in a small town where my family had a small shop. I used to help my mother at the shop on Saturdays.",
+          "sampleAnswer": "I grew up in a small town where my family had a shop. I used to help my mother at the shop on Saturdays.",
           "keywords": [
             "where",
             "used to"
@@ -536,7 +536,7 @@
                 "th": "ทำไมกุญแจไม่น่าจะอยู่ในรถ"
               },
               "choices": [
-                "He did not drive to work.",
+                "He does not have a car.",
                 "He locked the car with them.",
                 "The car was at the bakery."
               ],
@@ -746,7 +746,7 @@
           "instruction": {
             "th": "เติม where หรือ whose (แต่ละช่องดูจากประโยคของมันเอง)"
           },
-          "text": "This is the park ___ I learned to ride a bike. The boy ___ bike is red is my nephew. Do you know a shop ___ I can buy stamps? The woman ___ handbag was on the bus is a singer.",
+          "text": "This is the park ___ I learned to ride a bike. The boy ___ bike is red is my nephew. Do you know a shop ___ I can buy stamps? The woman ___ handbag was found on the bus is a singer.",
           "answer": [
             "where",
             "whose",
@@ -760,7 +760,7 @@
           "instruction": {
             "th": "เติมคำเล็กของกริยาวลี (ถอด; เปิด; เสีย; เลิก)"
           },
-          "text": "Take ___ your shoes before you come in. It is dark in the room. Can you turn ___ the light? My car broke ___ on the bridge, so I took a taxi. My grandfather gave ___ cigarettes ten years ago.",
+          "text": "Take ___ your shoes before you come in. It is dark in the room. Can you turn ___ the light? My car broke ___ on the bridge, so I took a taxi. My grandfather gave ___ smoking ten years ago.",
           "answer": [
             "off",
             "on",
@@ -801,7 +801,19 @@
             "The book Ann gave me last week is very interesting",
             "The book Ann gave me last week is interesting",
             "The book Ann gave to me last week is very interesting",
-            "The book Ann gave to me last week is interesting"
+            "The book Ann gave to me last week is interesting",
+            "The book that Ann gave me last week was very interesting",
+            "The book that Ann gave me last week was interesting",
+            "The book that Ann gave to me last week was very interesting",
+            "The book that Ann gave to me last week was interesting",
+            "The book which Ann gave me last week was very interesting",
+            "The book which Ann gave me last week was interesting",
+            "The book which Ann gave to me last week was very interesting",
+            "The book which Ann gave to me last week was interesting",
+            "The book Ann gave me last week was very interesting",
+            "The book Ann gave me last week was interesting",
+            "The book Ann gave to me last week was very interesting",
+            "The book Ann gave to me last week was interesting"
           ]
         },
         {
@@ -901,7 +913,23 @@
             "When you mix red with yellow, you get orange",
             "You get orange when you mix red with yellow",
             "When you mix red with yellow, you will get orange",
-            "You will get orange when you mix red with yellow"
+            "You will get orange when you mix red with yellow",
+            "If you mix red and yellow, you make orange",
+            "You make orange if you mix red and yellow",
+            "If you mix red and yellow, you will make orange",
+            "You will make orange if you mix red and yellow",
+            "If you mix red with yellow, you make orange",
+            "You make orange if you mix red with yellow",
+            "If you mix red with yellow, you will make orange",
+            "You will make orange if you mix red with yellow",
+            "When you mix red and yellow, you make orange",
+            "You make orange when you mix red and yellow",
+            "When you mix red and yellow, you will make orange",
+            "You will make orange when you mix red and yellow",
+            "When you mix red with yellow, you make orange",
+            "You make orange when you mix red with yellow",
+            "When you mix red with yellow, you will make orange",
+            "You will make orange when you mix red with yellow"
           ]
         },
         {
