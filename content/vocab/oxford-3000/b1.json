@@ -564,7 +564,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/əˈnaʊns/", "uk": "/əˈnaʊns/" },
-    "th": "ประกาศ",
+    "th": "แจ้งให้ทราบทั่วกัน, ประกาศให้รู้",
     "topics": ["communication"],
     "examples": [{ "en": "The council announced the news on the radio.", "th": "เทศบาลประกาศข่าวทางวิทยุ" }, { "en": "The winner has been announced.", "th": "มีการประกาศชื่อผู้ชนะแล้ว" }],
     "collocations": ["announce the news"],
@@ -578,7 +578,7 @@
     "ipa": { "us": "/ˈviːəkl/", "uk": "/ˈviːəkl/" },
     "th": "ยานพาหนะ",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "Vehicles cannot enter the market street.", "th": "ยานพาหนะเข้าถนนตลาดไม่ได้" }, { "en": "A big vehicle is parked at the entrance.", "th": "มีรถคันใหญ่จอดอยู่ที่ทางเข้า" }],
+    "examples": [{ "en": "Vehicles cannot enter the market street.", "th": "ยานพาหนะเข้าถนนตลาดไม่ได้" }, { "en": "A big vehicle is waiting at the entrance.", "th": "มีรถคันใหญ่รออยู่ที่ทางเข้า" }],
     "collocations": ["a big vehicle"],
     "forms": { "plural": "vehicles" }
   },
@@ -590,7 +590,7 @@
     "ipa": { "us": "/ˈsaɪkl/", "uk": "/ˈsaɪkl/" },
     "th": "ขี่จักรยาน (ไปที่ไหน)",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "Ray cycles to the market every morning.", "th": "เรย์ขี่จักรยานไปตลาดทุกเช้า" }, { "en": "It is safe to cycle in the new park.", "th": "ขี่จักรยานในสวนสาธารณะแห่งใหม่ได้อย่างปลอดภัย" }],
+    "examples": [{ "en": "Ray cycles to the market every morning.", "th": "เรย์ขี่จักรยานไปตลาดทุกเช้า" }, { "en": "Many people cycle in the new park.", "th": "มีคนมากมายมาขี่จักรยานในสวนสาธารณะแห่งใหม่" }],
     "collocations": ["cycle to work"],
     "forms": { "past": "cycled", "pastParticiple": "cycled" }
   },

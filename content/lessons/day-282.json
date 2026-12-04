@@ -1,0 +1,408 @@
+{
+  "day": 282,
+  "phase": 4,
+  "week": 41,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Town news: it has been repaired",
+    "th": "ข่าวในเมือง: ซ่อมเสร็จแล้ว (has been + ช่อง 3)"
+  },
+  "objectives": [
+    {
+      "en": "Give news with has / have been + past participle",
+      "th": "เล่าข่าวด้วย has / have been + กริยาช่อง 3"
+    },
+    {
+      "en": "Tell what has been built, opened or repaired in a town",
+      "th": "บอกว่าในเมืองมีอะไรสร้าง เปิด หรือซ่อมเสร็จแล้วบ้าง"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-council",
+    "v-complete",
+    "v-official",
+    "v-entrance",
+    "v-announce",
+    "v-vehicle",
+    "v-cycle",
+    "v-wooden"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak been in the news",
+        "th": "been เสียงเบาในข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d282-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "been",
+          "ipa": "/bɪn/",
+          "tipTh": "ในข่าวแบบ has been + กริยาช่อง 3 คำว่า has และ been ออกเสียงเบา /həz bɪn/ แล้วเน้นที่กริยาช่อง 3 และออกเสียงท้าย -ed ให้ชัด: has been reˈpaired /rɪˈperd/, has been ˈopened /ˈoʊpənd/, has been comˈpleted /kəmˈpliːtɪd/ คนไทยมักไม่ออกเสียงท้าย -ed ผู้ฟังจึงไม่รู้ว่าเป็นข่าวที่ทำเสร็จแล้ว",
+          "examples": [
+            "It has been repaired.",
+            "It has been opened."
+          ]
+        },
+        {
+          "id": "d282-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม has และ been ออกเสียงเบา ออกเสียงท้าย repaired ให้ชัด"
+          },
+          "text": "The old bridge has been repaired.",
+          "ipa": "/ði oʊld brɪdʒ həz bɪn rɪˈperd/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: what has been done?",
+        "th": "ฟัง: มีอะไรทำเสร็จแล้วบ้าง"
+      },
+      "exercises": [
+        {
+          "id": "d282-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "has / have been + ช่อง 3: ข่าวว่ามีอะไรถูกทำแล้ว",
+          "bodyTh": "ใช้ในข่าวเมื่อสนใจสิ่งที่ถูกทำมากกว่าคนทำ และผลยังเห็นอยู่ตอนนี้: The bridge has been repaired. พหูพจน์ใช้ have: Two new houses have been built. ถ้าบอกเวลาที่จบแล้ว (yesterday, last week) ใช้ was / were + ช่อง 3: The bridge was repaired last week.\nผิดบ่อย: The bridge has repaired ✗ → The bridge has been repaired ✓ และ The roads has been repaired ✗ → The roads have been repaired ✓",
+          "examples": [
+            {
+              "en": "The library roof has been repaired.",
+              "th": "หลังคาห้องสมุดซ่อมเสร็จแล้ว"
+            },
+            {
+              "en": "The old playground has been painted.",
+              "th": "สนามเด็กเล่นเก่าทาสีใหม่แล้ว"
+            },
+            {
+              "en": "The new bus times have been announced.",
+              "th": "มีการประกาศเวลารถเมล์ใหม่แล้ว"
+            },
+            {
+              "en": "The road hasn't been completed yet.",
+              "th": "ถนนยังสร้างไม่เสร็จ"
+            }
+          ],
+          "structures": [
+            "perfect-passive"
+          ],
+          "table": [
+            [
+              "ประธาน",
+              "รูป"
+            ],
+            [
+              "เอกพจน์ (the bridge)",
+              "has been + กริยาช่อง 3"
+            ],
+            [
+              "พหูพจน์ (the roads)",
+              "have been + กริยาช่อง 3"
+            ],
+            [
+              "ปฏิเสธ",
+              "hasn't / haven't been + กริยาช่อง 3"
+            ]
+          ]
+        },
+        {
+          "id": "d282-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Radio: Good news for people who cycle. A new bike path has been opened in the park, and vehicles cannot use it. The old wooden bridge near the market has also been repaired. A council official says that it is safe now.",
+          "question": {
+            "en": "What has been opened in the park?",
+            "th": "ในสวนสาธารณะมีอะไรเปิดใหม่"
+          },
+          "choices": [
+            "A new bike path.",
+            "A new wooden bridge.",
+            "A new market."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d282-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-council"
+            },
+            {
+              "vocabId": "v-complete"
+            },
+            {
+              "vocabId": "v-official"
+            },
+            {
+              "vocabId": "v-entrance"
+            },
+            {
+              "vocabId": "v-announce"
+            },
+            {
+              "vocabId": "v-vehicle"
+            },
+            {
+              "vocabId": "v-cycle"
+            },
+            {
+              "vocabId": "v-wooden"
+            }
+          ]
+        },
+        {
+          "id": "d282-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: The entrance to the station isn't the same. Rose: Yes, a new entrance has been built, and the old one has been closed. Dan: When did they complete it? Rose: Last week. The council announced it on the radio.",
+          "question": {
+            "en": "What has happened to the old entrance?",
+            "th": "ทางเข้าเก่าเป็นอย่างไรแล้ว"
+          },
+          "choices": [
+            "It has been closed.",
+            "It has been painted.",
+            "It has been made bigger."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d282-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The old wooden bridge has been repaired."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: town news",
+        "th": "พูด: ข่าวในเมือง"
+      },
+      "exercises": [
+        {
+          "id": "d282-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The library roof has been repaired.",
+            "A new entrance has been built.",
+            "The new times have been announced.",
+            "The road hasn't been completed yet.",
+            "Vehicles cannot use the bike path.",
+            "I cycle to work every day.",
+            "A council official opened it.",
+            "The wooden bridge is safe now."
+          ]
+        },
+        {
+          "id": "d282-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: ช่วงนี้ในเมืองหรือถนนของคุณมีอะไรสร้าง เปิด หรือซ่อมเสร็จแล้วบ้าง"
+          },
+          "prompt": "What has been built, opened or repaired in your town or street lately? Use has / have been.",
+          "sampleAnswer": "A new bus stop has been built near my house, and our street has been repaired. The new swimming pool hasn't been completed yet, but it will open soon.",
+          "keywords": [
+            "has been",
+            "have been"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: town news",
+        "th": "อ่าน: ข่าวในเมือง"
+      },
+      "exercises": [
+        {
+          "id": "d282-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Town news. After the big storm, a lot of work has been done in our town. The library roof has been repaired, and the library has opened again. The old playground in the park has been painted, and the old wooden bridge near the market has been painted. A new entrance has been built at the station, because the old one was too small. The council has also announced a new bike path from the station to the park. Vehicles cannot use it, so people can cycle safely. The path hasn't been completed yet. A council official says it will be ready in May.",
+          "questions": [
+            {
+              "question": {
+                "en": "What has happened to the library?",
+                "th": "ห้องสมุดเป็นอย่างไรแล้ว"
+              },
+              "choices": [
+                "Its roof has been repaired, and it has opened again.",
+                "It has been closed for the summer.",
+                "It has been moved to the station."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why has a new entrance been built at the station?",
+                "th": "ทำไมจึงสร้างทางเข้าใหม่ที่สถานี"
+              },
+              "choices": [
+                "The old one was too small.",
+                "The storm damaged the old one.",
+                "The council wanted a bike path."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Is the bike path ready?",
+                "th": "ทางจักรยานพร้อมใช้หรือยัง"
+              },
+              "choices": [
+                "No, it hasn't been completed yet.",
+                "Yes, it was opened last week.",
+                "Yes, but vehicles use it."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: has / have been + past participle",
+        "th": "เขียน: has / have been + กริยาช่อง 3"
+      },
+      "exercises": [
+        {
+          "id": "d282-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม been หรือ have / has ลงในช่องว่าง"
+          },
+          "text": "The library roof has ___ repaired. The station walls ___ been painted.",
+          "answer": [
+            "been",
+            "have"
+          ]
+        },
+        {
+          "id": "d282-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำเป็นประโยค: มีการสร้างทางเข้าใหม่ที่สถานี"
+          },
+          "words": [
+            "A",
+            "new",
+            "entrance",
+            "has",
+            "been",
+            "built",
+            "at",
+            "the",
+            "station"
+          ],
+          "answer": "A new entrance has been built at the station",
+          "statementOnly": true
+        },
+        {
+          "id": "d282-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ has been + กริยาช่อง 3)"
+          },
+          "th": "สะพานไม้เก่าซ่อมเสร็จแล้ว",
+          "accept": [
+            "The old wooden bridge has been repaired",
+            "The old wooden bridge has been fixed",
+            "The old wooden bridge has been repaired already",
+            "The old wooden bridge has been fixed already",
+            "The old wooden bridge has already been repaired",
+            "The old wooden bridge has already been fixed"
+          ]
+        },
+        {
+          "id": "d282-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ has not been + กริยาช่อง 3)"
+          },
+          "th": "สระว่ายน้ำใหม่ยังสร้างไม่เสร็จ",
+          "accept": [
+            "The new swimming pool has not been completed yet",
+            "The new swimming pool has not been finished yet",
+            "The new pool has not been completed yet",
+            "The new pool has not been finished yet",
+            "The new swimming pool hasn't been completed yet",
+            "The new swimming pool hasn't been finished yet",
+            "The new pool hasn't been completed yet",
+            "The new pool hasn't been finished yet",
+            "The new swimming pool is not finished yet",
+            "The new swimming pool is not complete yet",
+            "The new swimming pool is not completed yet",
+            "The new swimming pool isn't finished yet",
+            "The new swimming pool isn't complete yet",
+            "The new swimming pool isn't completed yet",
+            "The new pool is not finished yet",
+            "The new pool is not complete yet",
+            "The new pool is not completed yet",
+            "The new pool isn't finished yet",
+            "The new pool isn't complete yet",
+            "The new pool isn't completed yet"
+          ]
+        },
+        {
+          "id": "d282-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-announce",
+          "prompt": "เขียนข่าวสั้นหนึ่งประโยคว่ามีการประกาศอะไรแล้ว ใช้ has / have been announced",
+          "samples": [
+            {
+              "en": "The winner of the photo competition has been announced.",
+              "th": "มีการประกาศชื่อผู้ชนะการประกวดภาพถ่ายแล้ว"
+            },
+            {
+              "en": "The date of the school concert has been announced.",
+              "th": "มีการประกาศวันจัดคอนเสิร์ตของโรงเรียนแล้ว"
+            }
+          ]
+        },
+        {
+          "id": "d282-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-vehicle"
+        }
+      ]
+    }
+  ]
+}
