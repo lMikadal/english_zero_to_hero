@@ -191,6 +191,8 @@ function reverseClauses(s: string, finite: ReadonlySet<string>): string[] {
   if (i >= 2) {
     const main = clean(tokens.slice(0, i)), sub = clean(tokens.slice(i + 1)), conj = cap(words[i]);
     if (sub.length < 2) return [];
+    // "Turning off the gas after you cook is essential": the clause sits inside a verb-ing subject (week 45, It is + adjective + to)
+    if (/ing$/i.test(main[0]) && sub.slice(1).some((w) => /^(?:is|are|was|were)$/i.test(w))) return [];
     const plain = `${conj} ${sub.join(" ")}, ${[low(main[0]), ...main.slice(1)].join(" ")}`;
     // a pronoun for a THING of the main clause (one, it, this, that): the noun goes to the fronted clause, "it" stays in the main clause
     const thing = thingPronoun(sub);
