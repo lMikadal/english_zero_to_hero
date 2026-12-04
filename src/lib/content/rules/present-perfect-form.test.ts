@@ -39,6 +39,10 @@ describe("present-perfect-form: the classic mistakes of Thai learners", () => {
     for (const t of ["Leo's cousin visited Mali two years ago and he has worked there since November.", "I saw him yesterday, and I have visited Mali since."]) expect(rules(t).filter((r) => r.startsWith("present-perfect-time")), t).toEqual([]);
     expect(rules("I have seen him two days ago and she visited Mali."), "same clause").toContain("present-perfect-time:error");
   });
+  it("since + a finished time is the start of the period, not a finished time (week 41: since last year, since two days ago is still an error)", () => {
+    for (const t of ["Ann has been playing the drums since last year.", "The council has been working on the path since last month.", "I have lived here since last summer.", "Since last week Leo has been going climbing."]) expect(rules(t).filter((r) => r.startsWith("present-perfect-time")), t).toEqual([]);
+    for (const t of ["She has visited Mali last week.", "I have seen him last year, and I have known him since."]) expect(rules(t), t).toContain("present-perfect-time:error");
+  });
   it("in this decade / week / month / year + a present perfect is a warning: say 'This decade the town has ...' (no in)", () => {
     for (const t of ["The town has visited Mali in this decade.", "In this decade the town has visited Mali.", "She has eaten rice in this week."]) expect(rules(t), t).toContain("in-this-period:warning");
     for (const t of ["This decade the town has visited Mali.", "She has eaten rice this week.", "In this decade the town was small.", "I have seen it today."]) expect(rules(t).filter((r) => r.startsWith("in-this-period")), t).toEqual([]);
