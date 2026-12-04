@@ -1,0 +1,399 @@
+{
+  "day": 302,
+  "phase": 4,
+  "week": 44,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Although it is old, it works: although and however",
+    "th": "แม้ว่าจะเก่า แต่ก็ยังใช้ได้: although และ however"
+  },
+  "objectives": [
+    {
+      "en": "Join two ideas that do not agree with although, with no but in the same sentence",
+      "th": "เชื่อมสองความคิดที่ขัดกันด้วย although โดยไม่มี but ในประโยคเดียวกัน"
+    },
+    {
+      "en": "Start a new sentence with However, ...",
+      "th": "ขึ้นต้นประโยคใหม่ด้วย However, ..."
+    },
+    {
+      "en": "Say /ð/ in although and pause at the comma",
+      "th": "ออกเสียง /ð/ ใน although และหยุดที่จุลภาค"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-although",
+    "v-however",
+    "v-technology",
+    "v-convenient",
+    "v-smart",
+    "v-digital",
+    "v-charge",
+    "v-electronic"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /ð/ in although",
+        "th": "เสียง /ð/ ใน although"
+      },
+      "exercises": [
+        {
+          "id": "d302-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "dh",
+          "ipa": "/ð/",
+          "tipTh": "although มีเสียง /ð/ ตรงกลางคำ: ปลายลิ้นแตะฟันบนเบา ๆ แล้วปล่อยเสียงให้สั่น ไม่ใช่ /d/ และเน้นพยางค์ที่สอง ɔːlˈðoʊ คนไทยมักออกเป็นเสียง ด หรือ ซ คำอื่นที่มีเสียงนี้ เช่น weather และ together",
+          "examples": [
+            "although",
+            "weather",
+            "together"
+          ]
+        },
+        {
+          "id": "d302-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง /ð/ ใน although และหยุดสั้น ๆ ที่จุลภาค"
+          },
+          "text": "Although it was late, we went out.",
+          "ipa": "/ɔːlˈðoʊ ɪt wəz leɪt wi went aʊt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: old and new technology",
+        "th": "ฟัง: เทคโนโลยีเก่าและใหม่"
+      },
+      "exercises": [
+        {
+          "id": "d302-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "although และ However: ขัดกัน",
+          "bodyTh": "แม้ว่า = although + ประโยค วางหน้าหรือหลังประโยคหลักก็ได้ ถ้าวางหน้าใส่จุลภาค และห้ามมี but ในประโยคเดียวกัน แม้ภาษาไทยจะพูดว่า แม้ว่า ... แต่ ...\nอย่างไรก็ตาม = However, ขึ้นต้นประโยคใหม่หลังจุด แล้วตามด้วยจุลภาค\nผิดบ่อย: Although it was late, but we went out ✗ → Although it was late, we went out ✓",
+          "examples": [
+            {
+              "en": "Although Ray is seventy, he uses a smart phone every day.",
+              "th": "แม้ว่าเรย์จะอายุเจ็ดสิบแล้ว เขาก็ใช้สมาร์ตโฟนทุกวัน"
+            },
+            {
+              "en": "We went out, although it was raining.",
+              "th": "เราออกไปข้างนอก แม้ว่าฝนกำลังตก"
+            },
+            {
+              "en": "The new phone is convenient. However, it is expensive.",
+              "th": "โทรศัพท์เครื่องใหม่สะดวก อย่างไรก็ตาม มันแพง"
+            }
+          ],
+          "structures": [
+            "although-however"
+          ],
+          "table": [
+            [
+              "แบบ",
+              "ตัวอย่าง"
+            ],
+            [
+              "Although + ประโยค, ประโยค",
+              "Although it was late, we went out."
+            ],
+            [
+              "ประโยค + although + ประโยค",
+              "We went out although it was late."
+            ],
+            [
+              "ประโยค. However, ประโยค",
+              "It was late. However, we went out."
+            ]
+          ]
+        },
+        {
+          "id": "d302-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Ray, is your new phone difficult? Ray: Not now! Although I am seventy, I use my smart phone every day. Leo showed me everything. However, I still forget to charge it at night!",
+          "question": {
+            "en": "What does Ray forget to do?",
+            "th": "เรย์ลืมทำอะไร"
+          },
+          "choices": [
+            "Charge his phone.",
+            "Call Leo.",
+            "Turn on his phone."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d302-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-although"
+            },
+            {
+              "vocabId": "v-however"
+            },
+            {
+              "vocabId": "v-technology"
+            },
+            {
+              "vocabId": "v-convenient"
+            },
+            {
+              "vocabId": "v-smart"
+            },
+            {
+              "vocabId": "v-digital"
+            },
+            {
+              "vocabId": "v-charge"
+            },
+            {
+              "vocabId": "v-electronic"
+            }
+          ]
+        },
+        {
+          "id": "d302-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: My camera is very old. Although it is not digital, I still love it. However, my students take all their photos with their phones. Technology changes so fast!",
+          "question": {
+            "en": "What does Nan say about her camera?",
+            "th": "แนนพูดถึงกล้องของเธอว่าอย่างไร"
+          },
+          "choices": [
+            "She still loves it.",
+            "It is new and digital.",
+            "It does not work."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d302-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Although the phone is old, it still works."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: good and bad",
+        "th": "พูด: ข้อดีและข้อเสีย"
+      },
+      "exercises": [
+        {
+          "id": "d302-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Although it was late, we went out.",
+            "It was late. However, we went out.",
+            "Technology changes very fast.",
+            "Paying with a phone is convenient.",
+            "Ray has a smart phone.",
+            "Nan keeps her photos in a digital album.",
+            "I charge my phone every night.",
+            "Phones are electronic devices.",
+            "Although Ray is seventy, he uses technology every day."
+          ]
+        },
+        {
+          "id": "d302-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: พูดถึงอุปกรณ์อิเล็กทรอนิกส์ที่คุณใช้ทุกวัน มีข้อดีและข้อเสียอะไร ใช้ although หนึ่งครั้งและ However, หนึ่งครั้ง"
+          },
+          "prompt": "Talk about an electronic device that you use every day. What is good and bad about it? Use although once and However once.",
+          "sampleAnswer": "My laptop is my favourite electronic device. I use it every day for work. Although it is a little slow, it is very convenient, because I can take it to a cafe. However, the battery is old, so I charge it twice a day.",
+          "keywords": [
+            "although",
+            "however"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: technology in Leo's family",
+        "th": "อ่าน: เทคโนโลยีในครอบครัวของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d302-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Technology in Leo's family. Everyone in Leo's family uses technology. Ray is seventy. Although his phone has big buttons, it is a smart phone, and he sends photos to Mali every week. Nan loves her old camera. However, she keeps all her photos in a digital album on her tablet. Dan uses his laptop for work. Although it is convenient, he never uses it at the dinner table: that is Rose's rule. And Leo? He often forgets to charge his tablet. Rose says that electronic devices are useful, but people are more important.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Ray do every week?",
+                "th": "เรย์ทำอะไรทุกสัปดาห์"
+              },
+              "choices": [
+                "He sends photos to Mali.",
+                "He buys a new phone.",
+                "He calls Nan."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where does Nan keep her photos?",
+                "th": "แนนเก็บรูปไว้ที่ไหน"
+              },
+              "choices": [
+                "In a digital album on her tablet.",
+                "In a box under her bed.",
+                "On Dan's laptop."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Rose's rule?",
+                "th": "กฎของโรสคืออะไร"
+              },
+              "choices": [
+                "No laptop at the dinner table.",
+                "No phones in the bedroom.",
+                "No games at school."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: although and However",
+        "th": "เขียน: although และ However"
+      },
+      "exercises": [
+        {
+          "id": "d302-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม Although หรือ However ในช่องว่าง"
+          },
+          "text": "___ it was late, we went out. It was late. ___, we went out.",
+          "answer": [
+            "Although",
+            "However"
+          ]
+        },
+        {
+          "id": "d302-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Although",
+            "Ray",
+            "is",
+            "seventy",
+            "he",
+            "uses",
+            "a",
+            "smart",
+            "phone"
+          ],
+          "answer": "Although Ray is seventy he uses a smart phone",
+          "statementOnly": true,
+          "accept": [
+            "Ray uses a smart phone although he is seventy",
+            "Although he is seventy Ray uses a smart phone"
+          ]
+        },
+        {
+          "id": "d302-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ although โดยไม่มี but)"
+          },
+          "th": "แม้ว่าแอปนี้จะฟรี แต่ก็มีประโยชน์มาก",
+          "accept": [
+            "Although this app is free, it is very useful",
+            "Although the app is free, it is very useful",
+            "This app is very useful although it is free",
+            "The app is very useful although it is free",
+            "Although it is free, this app is very useful",
+            "Although it is free, the app is very useful",
+            "This app is free, but it is very useful",
+            "The app is free, but it is very useful",
+            "This app is free. However, it is very useful",
+            "The app is free. However, it is very useful"
+          ]
+        },
+        {
+          "id": "d302-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ However,)"
+          },
+          "th": "อย่างไรก็ตาม มันแพงมาก",
+          "accept": [
+            "However, it is very expensive"
+          ]
+        },
+        {
+          "id": "d302-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-although",
+          "prompt": "เขียนหนึ่งประโยคเรื่องอุปกรณ์หรือแอปที่คุณใช้ ใช้ although + ประโยค (ไม่มี but ในประโยคเดียวกัน)",
+          "samples": [
+            {
+              "en": "Although my phone is old, it takes good photos.",
+              "th": "แม้ว่าโทรศัพท์ของฉันจะเก่า แต่ก็ถ่ายรูปได้สวย"
+            },
+            {
+              "en": "I like this game although it is difficult.",
+              "th": "ฉันชอบเกมนี้ แม้ว่ามันจะยาก"
+            }
+          ]
+        },
+        {
+          "id": "d302-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-although"
+        }
+      ]
+    }
+  ]
+}

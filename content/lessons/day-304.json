@@ -1,0 +1,445 @@
+{
+  "day": 304,
+  "phase": 4,
+  "week": 44,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Apps: download, connect and choose",
+    "th": "แอป: ดาวน์โหลด เชื่อมต่อ และเลือก"
+  },
+  "objectives": [
+    {
+      "en": "Talk about apps: features, versions, advertisements and reviews",
+      "th": "พูดถึงแอป: ฟังก์ชัน เวอร์ชัน โฆษณา และรีวิว"
+    },
+    {
+      "en": "Give reasons and contrasts with to, although and however",
+      "th": "ให้เหตุผลและข้อขัดแย้งด้วย to, although และ however"
+    },
+    {
+      "en": "Stress the right part of software, network, connect and select",
+      "th": "เน้นพยางค์ให้ถูกใน software, network, connect และ select"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-software",
+    "v-connect",
+    "v-network",
+    "v-feature",
+    "v-select",
+    "v-version",
+    "v-advertisement",
+    "v-review"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in app words",
+        "th": "การเน้นพยางค์ในคำเรื่องแอป"
+      },
+      "exercises": [
+        {
+          "id": "d304-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "software, network และ version เน้นพยางค์แรก ส่วน connect และ select เน้นพยางค์ที่สอง kəˈnekt, sɪˈlekt พยางค์แรกของ connect และ select เบาและสั้นมาก คนไทยมักเน้นทุกพยางค์เท่ากัน",
+          "examples": [
+            "software",
+            "connect",
+            "select"
+          ]
+        },
+        {
+          "id": "d304-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์ที่สองของ connect"
+          },
+          "text": "Connect your tablet to the network.",
+          "ipa": "/kəˈnekt jər ˈtæblət tə ðə ˈnetwɜːrk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: apps at home",
+        "th": "ฟัง: แอปที่บ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d304-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: I use a guitar app to practise every evening. The free version had a lot of advertisements, so I paid for the full version. Now there are no advertisements, and it has more songs.",
+          "question": {
+            "en": "Why did Rose pay for the full version?",
+            "th": "ทำไมโรสจ่ายเงินซื้อเวอร์ชันเต็ม"
+          },
+          "choices": [
+            "To stop the advertisements.",
+            "To learn chess.",
+            "To connect to the TV."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d304-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-software"
+            },
+            {
+              "vocabId": "v-connect"
+            },
+            {
+              "vocabId": "v-network"
+            },
+            {
+              "vocabId": "v-feature"
+            },
+            {
+              "vocabId": "v-select"
+            },
+            {
+              "vocabId": "v-version"
+            },
+            {
+              "vocabId": "v-advertisement"
+            },
+            {
+              "vocabId": "v-review"
+            }
+          ]
+        },
+        {
+          "id": "d304-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo: My tablet won't connect to the network. Dan: Did you select the right network? Ours is called Home 5. Leo: Sorry! I selected the neighbour's network.",
+          "question": {
+            "en": "What was Leo's problem?",
+            "th": "ปัญหาของลีโอคืออะไร"
+          },
+          "choices": [
+            "He selected the wrong network.",
+            "The tablet had no battery.",
+            "He forgot the password."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d304-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ann: Which chess app do you use, Leo? Leo: This one. Read the reviews: they are very good. Its best feature is the lessons for beginners, and the software is updated every month.",
+          "question": {
+            "en": "What is the best feature of Leo's chess app?",
+            "th": "ฟังก์ชันที่ดีที่สุดของแอปหมากรุกของลีโอคืออะไร"
+          },
+          "choices": [
+            "The lessons for beginners.",
+            "The games with music.",
+            "The free photos."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d304-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Read the reviews before you download an app."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: your favourite app",
+        "th": "พูด: แอปที่คุณชอบ"
+      },
+      "exercises": [
+        {
+          "id": "d304-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Connect your phone to the network.",
+            "Select a song from the list.",
+            "Download the new version.",
+            "The free version has advertisements.",
+            "Its best feature is the lessons.",
+            "Read the reviews first.",
+            "Update the software every month.",
+            "Which network do you use?"
+          ]
+        },
+        {
+          "id": "d304-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: เพื่อนถามเรื่องแอปที่คุณใช้บ่อย (แต่งได้) ตอบทีละตาด้วยเสียงหรือพิมพ์"
+          },
+          "scenario": {
+            "en": "A friend asks you about an app that you use a lot.",
+            "th": "เพื่อนถามเรื่องแอปที่คุณใช้บ่อย"
+          },
+          "aiRole": "a friend who wants to try a new app",
+          "goals": [
+            {
+              "en": "Say which app you use and what you use it for",
+              "th": "บอกว่าใช้แอปอะไรและใช้ทำอะไร"
+            },
+            {
+              "en": "Say if it is free and talk about advertisements",
+              "th": "บอกว่าฟรีไหม และพูดเรื่องโฆษณา"
+            },
+            {
+              "en": "Describe its best feature",
+              "th": "บอกฟังก์ชันที่ดีที่สุดของแอป"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hi! You are always on your phone. Which app do you use most?",
+                "th": "หวัดดี เธอเล่นโทรศัพท์ตลอดเลย ใช้แอปไหนบ่อยที่สุด"
+              },
+              "sample": {
+                "en": "I use a music app most. I use it to listen to songs on the bus.",
+                "th": "ฉันใช้แอปฟังเพลงบ่อยที่สุด ใช้ฟังเพลงบนรถเมล์"
+              },
+              "hint": {
+                "th": "บอกชื่อชนิดแอปและใช้ทำอะไร (to + กริยา)"
+              }
+            },
+            {
+              "partner": {
+                "en": "Is it free?",
+                "th": "ฟรีไหม"
+              },
+              "sample": {
+                "en": "The free version has advertisements, so I pay for the full version.",
+                "th": "เวอร์ชันฟรีมีโฆษณา ฉันเลยจ่ายเงินใช้เวอร์ชันเต็ม"
+              },
+              "hint": {
+                "th": "บอกว่าฟรีไหม และมีโฆษณาไหม"
+              }
+            },
+            {
+              "partner": {
+                "en": "What is its best feature?",
+                "th": "ฟังก์ชันที่ดีที่สุดของมันคืออะไร"
+              },
+              "sample": {
+                "en": "Its best feature is a list of new songs every week.",
+                "th": "ฟังก์ชันที่ดีที่สุดคือมีรายการเพลงใหม่ทุกสัปดาห์"
+              },
+              "hint": {
+                "th": "บอกฟังก์ชันที่ดีที่สุด Its best feature is ..."
+              }
+            },
+            {
+              "partner": {
+                "en": "Thanks. I will read the reviews and maybe download it.",
+                "th": "ขอบใจนะ เดี๋ยวจะอ่านรีวิวแล้วอาจจะดาวน์โหลดมาลอง"
+              },
+              "sample": {
+                "en": "Good idea. Connect to the wifi first, because the app is big.",
+                "th": "ดีเลย ต่อไวไฟก่อนนะ เพราะแอปใหญ่"
+              },
+              "hint": {
+                "th": "แนะนำเพื่อนหนึ่งอย่าง"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: app reviews",
+        "th": "อ่าน: รีวิวแอป"
+      },
+      "exercises": [
+        {
+          "id": "d304-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "App reviews. Learn Guitar. Five stars. I have used this app for three months to practise every evening. The lessons are short, and you can select the speed. Although the free version has advertisements, it is still very good. Rose. Chess Star. Two stars. The new version of the software is slow, and it often loses the connection. However, the old version was great. Please fix it! Leo.",
+          "questions": [
+            {
+              "question": {
+                "en": "How long has Rose used the guitar app?",
+                "th": "โรสใช้แอปกีตาร์มานานเท่าไร"
+              },
+              "choices": [
+                "For three months.",
+                "For three years.",
+                "Since yesterday."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Leo's problem with the new version?",
+                "th": "ลีโอมีปัญหาอะไรกับเวอร์ชันใหม่"
+              },
+              "choices": [
+                "It is slow and often loses the connection.",
+                "It has no lessons.",
+                "It is not free."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Rose say about the free version?",
+                "th": "โรสพูดถึงเวอร์ชันฟรีว่าอย่างไร"
+              },
+              "choices": [
+                "It has advertisements, but it is still very good.",
+                "It has no advertisements.",
+                "It is too slow."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: apps",
+        "th": "เขียน: แอป"
+      },
+      "exercises": [
+        {
+          "id": "d304-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม Connect หรือ Select ในช่องว่าง"
+          },
+          "text": "___ your tablet to the wifi network. Then ___ a song from the list.",
+          "answer": [
+            "Connect",
+            "Select"
+          ]
+        },
+        {
+          "id": "d304-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "free",
+            "version",
+            "has",
+            "a",
+            "lot",
+            "of",
+            "advertisements"
+          ],
+          "answer": "The free version has a lot of advertisements",
+          "statementOnly": true
+        },
+        {
+          "id": "d304-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ to หรือ in order to)"
+          },
+          "th": "ฉันใช้แอปนี้เพื่อฝึกกีตาร์",
+          "accept": [
+            "I use this app to practise the guitar",
+            "I use this app to practise guitar",
+            "I use this app in order to practise the guitar",
+            "I use this app in order to practise guitar",
+            "I use the app to practise the guitar",
+            "I use the app to practise guitar",
+            "I use the app in order to practise the guitar",
+            "I use the app in order to practise guitar",
+            "I use this app so that I can practise the guitar",
+            "I use this app so that I can practise guitar",
+            "I use the app so that I can practise the guitar",
+            "I use the app so that I can practise guitar"
+          ]
+        },
+        {
+          "id": "d304-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "อ่านรีวิวก่อนดาวน์โหลดแอป",
+          "accept": [
+            "Read the reviews before you download an app",
+            "Read the reviews before you download the app",
+            "Read reviews before you download an app",
+            "Read reviews before you download the app",
+            "Read the reviews before downloading an app",
+            "Read the reviews before downloading the app",
+            "Before you download an app, read the reviews",
+            "Before you download the app, read the reviews",
+            "Before you download an app, read reviews",
+            "Before you download the app, read reviews"
+          ]
+        },
+        {
+          "id": "d304-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-feature",
+          "prompt": "เขียนถึงฟังก์ชันที่ดีที่สุดของแอปหรือโทรศัพท์ที่คุณใช้ ใช้ feature",
+          "samples": [
+            {
+              "en": "The best feature of my phone is the camera.",
+              "th": "ฟังก์ชันที่ดีที่สุดของโทรศัพท์ฉันคือกล้อง"
+            },
+            {
+              "en": "My map app has a useful feature for buses.",
+              "th": "แอปแผนที่ของฉันมีฟังก์ชันที่มีประโยชน์สำหรับรถเมล์"
+            }
+          ]
+        },
+        {
+          "id": "d304-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-software"
+        }
+      ]
+    }
+  ]
+}

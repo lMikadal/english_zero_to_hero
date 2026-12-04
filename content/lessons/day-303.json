@@ -1,0 +1,405 @@
+{
+  "day": 303,
+  "phase": 4,
+  "week": 44,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "To protect your account: to, in order to, so that",
+    "th": "เพื่อปกป้องบัญชีของคุณ: to, in order to, so that"
+  },
+  "objectives": [
+    {
+      "en": "Say why you do something with to, in order to and so that",
+      "th": "บอกว่าทำอะไรเพื่ออะไรด้วย to, in order to และ so that"
+    },
+    {
+      "en": "Keep your accounts and personal data safe",
+      "th": "ดูแลบัญชีและข้อมูลส่วนตัวให้ปลอดภัย"
+    },
+    {
+      "en": "Pause at the comma after the first part of a sentence",
+      "th": "หยุดที่จุลภาคหลังส่วนแรกของประโยค"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-purpose",
+    "v-protect",
+    "v-private",
+    "v-personal",
+    "v-code",
+    "v-data",
+    "v-access",
+    "v-permission"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Pausing at the comma",
+        "th": "การหยุดที่จุลภาค"
+      },
+      "exercises": [
+        {
+          "id": "d303-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตเสียงขึ้นลงของประโยค"
+          },
+          "phoneme": "intonation",
+          "ipa": "intonation",
+          "tipTh": "ประโยคที่ขึ้นต้นด้วยส่วนนำ เช่น In order to ..., Although ... หรือ However, ให้หยุดสั้น ๆ ที่จุลภาค เสียงท้ายส่วนแรกขึ้นเล็กน้อยเหมือนยังพูดไม่จบ แล้วเสียงตกตอนจบประโยค: In order to protect your account ↗ | use a strong password ↘ คนไทยมักพูดต่อกันเป็นก้อนเดียว ผู้ฟังจึงไม่รู้ว่าส่วนไหนสำคัญ",
+          "examples": [
+            "In order to protect your account, use a strong password.",
+            "However, you must be careful."
+          ]
+        },
+        {
+          "id": "d303-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม หยุดสั้น ๆ ที่จุลภาค เสียงตกตอนจบ"
+          },
+          "text": "In order to protect your data, use a strong password.",
+          "ipa": "/ɪn ˈɔːrdər tə prəˈtekt jər ˈdeɪtə juːz ə strɔːŋ ˈpæswɜːrd/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: keep it safe",
+        "th": "ฟัง: เก็บให้ปลอดภัย"
+      },
+      "exercises": [
+        {
+          "id": "d303-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "เพื่อ ...: to, in order to, so that",
+          "bodyTh": "บอกจุดประสงค์ (เพื่อ ...) ด้วย to + กริยาช่อง 1 หรือ in order to + กริยาช่อง 1 (ทางการกว่า) ถ้าส่วนหลังมีประธานของตัวเอง ใช้ so that + ประธาน + can / could + กริยา\nI use an app to learn English.\nRose chose a new password so that nobody could open her email.\nผิดบ่อย: I use it for to learn ✗ → I use it to learn ✓ และ so that to protect ✗ → to protect ✓",
+          "examples": [
+            {
+              "en": "I use an app to learn English.",
+              "th": "ฉันใช้แอปเพื่อเรียนภาษาอังกฤษ"
+            },
+            {
+              "en": "Use a strong password in order to protect your account.",
+              "th": "ใช้รหัสผ่านที่เดายากเพื่อปกป้องบัญชีของคุณ"
+            },
+            {
+              "en": "Rose chose a new password so that nobody could open her email.",
+              "th": "โรสตั้งรหัสผ่านใหม่เพื่อไม่ให้ใครเปิดอีเมลของเธอได้"
+            }
+          ],
+          "structures": [
+            "purpose"
+          ],
+          "table": [
+            [
+              "เพื่อ ...",
+              "ตัวอย่าง"
+            ],
+            [
+              "to + กริยา",
+              "I left early to get a seat."
+            ],
+            [
+              "in order to + กริยา",
+              "I left early in order to get a seat."
+            ],
+            [
+              "so that + ประธาน + could",
+              "I left early so that I could get a seat."
+            ]
+          ]
+        },
+        {
+          "id": "d303-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo: This chess app wants access to my photos. Rose: Why? What is the purpose of the app? Leo: To play chess. Rose: Then it doesn't need your photos. Don't give permission. Your photos are private.",
+          "question": {
+            "en": "What does the chess app want?",
+            "th": "แอปหมากรุกต้องการอะไร"
+          },
+          "choices": [
+            "Access to Leo's photos.",
+            "A new password.",
+            "Leo's phone number."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d303-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-purpose"
+            },
+            {
+              "vocabId": "v-protect"
+            },
+            {
+              "vocabId": "v-private"
+            },
+            {
+              "vocabId": "v-personal"
+            },
+            {
+              "vocabId": "v-code"
+            },
+            {
+              "vocabId": "v-data"
+            },
+            {
+              "vocabId": "v-access"
+            },
+            {
+              "vocabId": "v-permission"
+            }
+          ]
+        },
+        {
+          "id": "d303-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: At the hospital, the patients' data is private. I use a code in order to open my computer, and I make a new password every month so that nobody can use my computer.",
+          "question": {
+            "en": "Why does Dan make a new password every month?",
+            "th": "ทำไมแดนตั้งรหัสผ่านใหม่ทุกเดือน"
+          },
+          "choices": [
+            "So that nobody can use his computer.",
+            "Because he forgets it.",
+            "In order to play games."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d303-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I use a strong password to protect my account."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: why do you do it?",
+        "th": "พูด: ทำไปเพื่ออะไร"
+      },
+      "exercises": [
+        {
+          "id": "d303-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I use an app to learn English.",
+            "Use a strong password in order to protect your account.",
+            "I left early so that I could get a seat.",
+            "Your password is private.",
+            "Don't share your personal data.",
+            "The bank sent me a code.",
+            "The app wants access to my photos.",
+            "Don't give permission to every app.",
+            "What is the purpose of this app?"
+          ]
+        },
+        {
+          "id": "d303-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: คุณทำอะไรบ้างเพื่อดูแลโทรศัพท์และบัญชีออนไลน์ให้ปลอดภัย ใช้ to, in order to และ so that อย่างน้อยอย่างละหนึ่งครั้ง"
+          },
+          "prompt": "What do you do to keep your phone and your accounts safe? Use to, in order to and so that.",
+          "sampleAnswer": "I lock my phone with a code so that nobody can open it. I use a new password for every account in order to protect my personal data. I also check what an app wants before I download it.",
+          "keywords": [
+            "so that",
+            "in order to"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: five rules for your accounts",
+        "th": "อ่าน: กฎห้าข้อสำหรับบัญชีของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d303-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Five rules for your accounts. 1. Use a strong password in order to protect every account. 2. Never give your bank code to anyone. 3. Lock your phone with a code so that other people cannot read your personal messages. 4. Before you give an app permission, ask: what is its purpose? A music app does not need access to your camera. 5. Keep private data, like your date of birth, away from strangers online.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why should you lock your phone with a code?",
+                "th": "ทำไมควรล็อกโทรศัพท์ด้วยรหัส"
+              },
+              "choices": [
+                "So that other people cannot read your personal messages.",
+                "In order to charge it.",
+                "So that it works faster."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What should you ask before you give an app permission?",
+                "th": "ก่อนอนุญาตแอปควรถามอะไร"
+              },
+              "choices": [
+                "What its purpose is.",
+                "How old it is.",
+                "Who made the phone."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What should you keep away from strangers online?",
+                "th": "ควรเก็บอะไรไว้ไม่ให้คนแปลกหน้าออนไลน์เห็น"
+              },
+              "choices": [
+                "Private data, like your date of birth.",
+                "Your music.",
+                "Your favourite games."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: to, in order to, so that",
+        "th": "เขียน: to, in order to, so that"
+      },
+      "exercises": [
+        {
+          "id": "d303-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม to หรือ so that ในช่องว่าง"
+          },
+          "text": "I use an app ___ learn English. Rose chose a new password ___ nobody could open her email.",
+          "answer": [
+            "to",
+            "so that"
+          ]
+        },
+        {
+          "id": "d303-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Lock",
+            "your",
+            "phone",
+            "so",
+            "that",
+            "nobody",
+            "can",
+            "open",
+            "it"
+          ],
+          "answer": "Lock your phone so that nobody can open it",
+          "statementOnly": true
+        },
+        {
+          "id": "d303-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ to หรือ in order to)"
+          },
+          "th": "ฉันใช้แอปเพื่อเรียนภาษาอังกฤษ",
+          "accept": [
+            "I use an app to learn English",
+            "I use an app in order to learn English",
+            "I use the app to learn English",
+            "I use the app in order to learn English",
+            "I use this app to learn English",
+            "I use this app in order to learn English",
+            "I use an app so that I can learn English",
+            "I use the app so that I can learn English",
+            "I use this app so that I can learn English",
+            "I use apps to learn English",
+            "I use apps in order to learn English",
+            "I use apps so that I can learn English"
+          ]
+        },
+        {
+          "id": "d303-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานโรสตั้งรหัสผ่านใหม่เพื่อปกป้องบัญชีของเธอ",
+          "accept": [
+            "Yesterday Rose chose a new password to protect her account",
+            "Yesterday Rose chose a new password in order to protect her account",
+            "Yesterday Rose made a new password to protect her account",
+            "Yesterday Rose made a new password in order to protect her account",
+            "Rose chose a new password yesterday to protect her account",
+            "Rose chose a new password yesterday in order to protect her account",
+            "Rose made a new password yesterday to protect her account",
+            "Rose made a new password yesterday in order to protect her account",
+            "Yesterday Rose chose a new password so that she could protect her account",
+            "Yesterday Rose made a new password so that she could protect her account"
+          ]
+        },
+        {
+          "id": "d303-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-protect",
+          "prompt": "เขียนว่าคุณหรือคนที่คุณรู้จักทำอะไรเพื่อปกป้องบางสิ่ง ใช้ to หรือ in order to + protect",
+          "samples": [
+            {
+              "en": "I wear a hat to protect my head from the sun.",
+              "th": "ฉันใส่หมวกเพื่อปกป้องศีรษะจากแดด"
+            },
+            {
+              "en": "We use a code in order to protect our data.",
+              "th": "เราใช้รหัสเพื่อปกป้องข้อมูลของเรา"
+            }
+          ]
+        },
+        {
+          "id": "d303-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-purpose"
+        }
+      ]
+    }
+  ]
+}

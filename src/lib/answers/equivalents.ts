@@ -7,7 +7,7 @@
 //   'd except before like/love, Name+'s, ordinals, 101+, "zero", 3:30.
 // Rule is documented in docs/CONTENT_SCHEMA.md ("การเทียบคำตอบ"). Input must already be normalised
 // (lower case, straight apostrophe, punctuation removed).
-import { foldSpelling } from "./spelling";
+import { foldCompounds, foldSpelling } from "./spelling";
 
 /**
  * [contracted, full]. Keys are whole tokens. The 's forms are ambiguous (is / has) and are handled in canonicalAnswer:
@@ -68,6 +68,7 @@ export const ADJECTIVES: ReadonlySet<string> = new Set((
   "close similar missing certain impossible asleep public " +
   "whole previous freezing rough " + // week 40
   "spare keen creative wooden temporary permanent outdoor rare valuable indoor urgent unable following " + // weeks 41-42
+  "curious painful physical suitable reliable successful grateful convenient digital electronic private personal fake unknown sensible automatic electric " + // weeks 43-44
   "favourite favorite next last wonderful terrible windy dark spicy fresh lazy strange better boring dangerous comfortable modern noisy deep wide popular rainy cloudy sunny wet dry nervous healthy fit sore vegetarian single double available proud lucky shy polite honest clever smart cute proud brave calm crazy rude silly all foreign local ancient amazing scary exciting unusual allergic tiny spacious born brave gentle clear perfect proper fluent rude quick hard traditional careless unforgettable honest"
 ).split(" "));
 const NUMBER_WORD_SET = new Set<string>([...NUMBER_WORDS.flatMap(([, w]) => w.split(" ")), "zero", "hundred", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]);
@@ -157,7 +158,7 @@ function numberTokens(t: string): string[] | undefined {
 }
 
 export function canonicalAnswer(normalised: string): string {
-  const tokens = normalised.split(" ").filter(Boolean);
+  const tokens = foldCompounds(normalised.split(" ").filter(Boolean)); // smart phone = smartphone (closed table in spelling.ts)
   const out: string[] = [];
   tokens.forEach((t, i) => {
     const next = tokens[i + 1];

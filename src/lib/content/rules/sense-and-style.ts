@@ -96,6 +96,8 @@ const AUXILIARIES = new Set(["do", "does", "did", "will", "can", "could", "shoul
 // counted on 217 lessons + 6 checkpoints (2026-12-01): promise 13 uses since day 107, work 3, hurt 3 ("his stomach hurt"), pass 1 (boarding pass), drink 1
 export const NOUN_USE_OK: ReadonlySet<string> = new Set(["walk", "promise", "work", "hurt", "pass", "drink"]);
 
+// he / she / it, or a name that is not a possessive ("Leo's class" is a noun phrase), then a word ending in -s; "teach Ann chess" is an object, so a name only opens a sentence
+const THIRD_PERSON_VERB = new RegExp(`(?:\\b(?:he|she|it)|^(?:${PROPER_NAMES.map((n) => n.toLowerCase()).join("|")}))\\s+([a-z]+s)\\b`, "g");
 export function checkPosSense(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
   const nouns = new Set<string>(), verbs = new Set<string>(), adjectives = new Set<string>(), others = new Set<string>(), nounPlurals = new Set<string>(); // "leaves" (leaf) is not the verb leave
@@ -129,6 +131,11 @@ export function checkPosSense(ctx: RuleContext): Problem[] {
               return after && !nouns.has(t[i + 3] ?? "") ? [`${d} ${t[i + 1]} ${t[i + 2]}`] : [];
             })[0];
             if (hit) problems.push({ rule: POS_SENSE_RULE, file, id: ex.id, severity: "warning", message: `${f.field} "${sentence.trim()}": "${hit}" uses a word as a noun, but the vocab bank only has it as a verb, so the learner has not met this sense. Reword it, or give the word a noun entry (like v-rain-verb / v-show-noun) and teach it.` });
+            // the other way (review PR 118): a noun-only entry used as a third-person verb right after he / she / it / a name ("It changes fast")
+            const raw = sentence.replace(/[’]/g, "'").toLowerCase();
+            const bases = (v: string) => [v.replace(/s$/, ""), ...(/(?:s|x|z|ch|sh|o)es$/.test(v) ? [v.replace(/es$/, "")] : [])].filter((b) => b !== v);
+            const verbHit = [...raw.matchAll(THIRD_PERSON_VERB)].map((m) => m[1]).find((v) => !nounPlurals.has(v) && bases(v).some((b) => nouns.has(b) && !verbs.has(b)));
+            if (verbHit) problems.push({ rule: POS_SENSE_RULE, file, id: ex.id, severity: "warning", message: `${f.field} "${sentence.trim()}": "${verbHit}" uses a word as a verb, but the vocab bank only has it as a noun, so the learner has not met this sense. Reword it, or give the word a verb entry (like v-rain-verb) and teach it.` });
           }
         }
       }

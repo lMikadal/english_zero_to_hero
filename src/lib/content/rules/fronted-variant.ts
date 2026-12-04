@@ -5,7 +5,7 @@
 // "Sometimes we watch a film" and "Every day I walk to school", which the grammar card itself teaches.
 // Never demanded: always, never, often (fronting them is unnatural); questions and imperatives; an adverb in a sentence with a comma or
 // and/but/or (the adverb may belong to one clause); "look/take/ask after"; an after/before phrase that contains is/are/am (a noun phrase
-// before the verb: "The class before lunch is big"); before / after + only a pronoun ("before this one", "after that": "Before this one the boat
+// before the verb: "The class before lunch is big"); a trailing time phrase in a sentence with although / because / but / so (that) / in order to; before / after + only a pronoun ("before this one", "after that": "Before this one the boat
 // had survived many storms" is unnatural, the pronoun points back to an earlier sentence). Meaning guards: no suggestion for an adverb after not/n't;
 // no after/before suggestion when the sentence has a verb whose object the phrase may modify (like, love, have, want, need, see, know, is ...,
 // STATIVE_OBJECT_VERBS: "I like the class after lunch"). After an activity verb with an object ("plays football after school") the phrase is
@@ -63,6 +63,8 @@ export function frontedVariants(sentence: string, bankVerbs: ReadonlySet<string>
   }
 
   const n = tokens.length;
+  // a trailing time phrase after although / so (that) / because / but / in order to may belong to that clause ("... so that it is ready in the morning", week 44)
+  if (/\b(?:although|however|because|but|so\s+that|in\s+order\s+to|so\s+(?:i|you|he|she|it|we|they))\b/.test(lower.join(" "))) return out;
   let start = -1;
   if (n >= 4 && lower[n - 2] === "every" && EVERY_UNIT.has(lower[n - 1])) start = n - 2;
   if (start < 0 && n >= 4 && lower[n - 3] === "at" && lower[n - 2] === "the" && lower[n - 1] === "weekend") start = n - 3;

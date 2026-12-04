@@ -45,11 +45,12 @@ describe("but-comma (warning): but + subject + verb without a comma, in a card a
 });
 
 describe("reported speech is a grammar-not-yet gate since weeks 41-42 (reported-statements 288), not a rule of this file", () => {
-  it("told me a story is not a reported command for structure-not-yet; told me to is", () => {
+  it("told me a story and told me to are not structure-not-yet warnings (told + person + to is a grammar-not-yet gate since week 43)", () => {
     const h = { nouns: new Set<string>(), adjectives: new Set<string>(), participles: new Set<string>() };
     const ids = (s: string) => structuresIn(s, h).map((d) => d.id);
     expect(ids("Ann told me an embarrassing story.")).toEqual([]);
-    expect(ids("Dan told him to rest.")).toContain("reported-command"); // its own detector since week 39b (day 296)
+    // told + person + to was a structure-not-yet detector from week 39b; since week 43 it is the ERROR gate "reported-commands" (296) of grammar-not-yet
+    expect(ids("Dan told him to rest.")).toEqual([]);
   });
 });
 
@@ -106,5 +107,16 @@ describe("sample-copies-model (error): a speaking sample answer or a use_in_sent
   it("is quiet for a different story, and before day 271 (days 9, 97, 209, 270 repeat the model on purpose)", () => {
     expect(run(speak("And now, the news. There was a small fire in a shop. Nobody was hurt."))).toEqual([]);
     expect(checkSampleCopiesModel(buildContext(data([lessonFile(280, [], [listen, speak(MODEL)])], [vocabFile(BANK)])), 281)).toEqual([]);
+  });
+});
+
+describe("pos-sense (review PR 118): a noun-only word used as a third-person verb after he / she / it / a name", () => {
+  const nounOnly = (w: string) => vocabItem({ id: `v-${w}`, word: w, pos: "noun", examples: ["x"] });
+  const run = (t: string) => checkPosSense(buildContext(data([lessonFile(302, [], [{ id: exId(302, "speak"), type: "repeat_after_me", instruction, text: t }])], [vocabFile([nounOnly("change"), nounOnly("rain"), vocabItem({ id: "v-work", word: "work", pos: "verb", examples: ["x"] })])]))).map((p) => p.rule);
+  it("warns on it / he / a name + noun-only word + -s", () => {
+    for (const t of ["It changes very fast.", "Leo changes his shoes."]) expect(run(t), t).toEqual(["pos-sense"]);
+  });
+  it("is quiet on a verb entry and on the plural noun", () => {
+    for (const t of ["He works here.", "He has two changes of clothes."]) expect(run(t), t).toEqual([]);
   });
 });

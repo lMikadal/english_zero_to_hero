@@ -1,0 +1,233 @@
+{
+  "day": 301,
+  "phase": 4,
+  "week": 43,
+  "type": "challenge",
+  "cefr": "B1",
+  "title": {
+    "en": "Challenge: what did the doctor say?",
+    "th": "ภารกิจ: หมอพูดว่าอะไร"
+  },
+  "objectives": [
+    {
+      "en": "Tell someone in 60 seconds what a doctor asked you and told you to do",
+      "th": "เล่าให้คนอื่นฟังใน 60 วินาทีว่าหมอถามอะไรและบอกให้ทำอะไร"
+    },
+    {
+      "en": "Listen to a model first, then check your talk with a list",
+      "th": "ฟังตัวอย่างก่อน แล้วตรวจการพูดของตัวเองด้วยรายการ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d301-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เป็นประโยคบอกเล่า เสียงตกตอนจบที่ salt"
+          },
+          "text": "The doctor asked if I ate a lot of salt.",
+          "ipa": "/ðə ˈdɑːktər æskt ɪf aɪ eɪt ə lɑːt əv sɔːlt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a model message",
+        "th": "ฟัง: ข้อความตัวอย่าง"
+      },
+      "exercises": [
+        {
+          "id": "d301-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข้อความเสียงของเรย์ทั้งหมดก่อน แล้วตอบว่าหมอบอกเรย์ไม่ให้ทำอะไร"
+          },
+          "audioText": "Hi, Rose, it's Ray. I went to the new clinic today, and I want to tell you about it. First the nurse weighed me and checked my blood pressure. It was a little high. The doctor asked if I ate a lot of salt, and she asked how often I walked. Then she examined my knee. She told me to walk for thirty minutes every day, and she told me not to carry heavy bags. She advised me to use only a little salt. She said that my condition was good for my age, so I don't need any treatment. I am very grateful to her!",
+          "question": {
+            "en": "What did the doctor tell Ray not to do?",
+            "th": "หมอบอกเรย์ไม่ให้ทำอะไร"
+          },
+          "choices": [
+            "Carry heavy bags.",
+            "Walk every day.",
+            "Eat fruit."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d301-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังอีกครั้งแล้วตอบว่าหมอถามเรย์ว่าอะไร"
+          },
+          "audioText": "Hi, Rose, it's Ray. I went to the new clinic today, and I want to tell you about it. First the nurse weighed me and checked my blood pressure. It was a little high. The doctor asked if I ate a lot of salt, and she asked how often I walked. Then she examined my knee. She told me to walk for thirty minutes every day, and she told me not to carry heavy bags. She advised me to use only a little salt. She said that my condition was good for my age, so I don't need any treatment. I am very grateful to her!",
+          "question": {
+            "en": "What did the doctor ask Ray?",
+            "th": "หมอถามเรย์ว่าอะไร"
+          },
+          "choices": [
+            "If he ate a lot of salt.",
+            "Where he lived.",
+            "Whether he had insurance."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d301-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "She advised me to use only a little salt."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Challenge: what did the doctor say?",
+        "th": "ภารกิจ: หมอพูดว่าอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d301-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I went to the new clinic today.",
+            "The nurse weighed me.",
+            "The doctor asked if I ate a lot of salt.",
+            "She asked how often I walked.",
+            "She told me to walk every day.",
+            "She told me not to carry heavy bags.",
+            "She advised me to use only a little salt.",
+            "I am very grateful to her."
+          ]
+        },
+        {
+          "id": "d301-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ภารกิจ: เล่าให้เพื่อนฟัง 60 วินาทีว่าคุณไปหาหมอแล้วหมอพูดอะไร (แต่งได้ คำแนะนำต้องปลอดภัย เช่น พัก ดื่มน้ำ เดิน) จดหัวข้อสั้น ๆ ก่อนพูด แล้วพูดให้ครบตามรายการ: (1) ไปที่ไหนและเพราะอะไร (2) พยาบาลหรือหมอทำอะไร (weighed, examined) (3) หมอถามอะไร สองคำถาม (asked if / whether และ asked where / what / how) (4) หมอบอกให้ทำอะไร (told me to) และไม่ให้ทำอะไร (told me not to) (5) หมอแนะนำอะไร (advised me to) (6) ตอนนี้คุณรู้สึกอย่างไร พูดจบแล้วฟังข้อความของเรย์อีกครั้งเพื่อเทียบ"
+          },
+          "prompt": "Tell a friend about a time when you saw a doctor. Where did you go and why? What did the doctor ask you? What did the doctor tell you to do and not to do?",
+          "sampleAnswer": "Last week I went to a clinic, because my ankle was painful. A nurse weighed me, and then the doctor examined my ankle. She asked how it happened, and she asked whether I played sport. She told me to rest for a week, and she told me not to run. She advised me to put ice on it. Now it is much better, and I am grateful.",
+          "keywords": [
+            "asked",
+            "told me to",
+            "told me not to"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's message",
+        "th": "อ่าน: ข้อความของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d301-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Hello, students. I am sorry, but I cannot go on the school walk on Saturday. I hurt my ankle at the gym, so I went to the clinic. The doctor examined it and told me to rest it for two weeks. She asked me not to walk far, and she advised me to keep my foot up in the evening. Another teacher will go with you. Have a lovely day! Nan",
+          "questions": [
+            {
+              "question": {
+                "en": "Why can't Nan go on the walk?",
+                "th": "ทำไมแนนไปเดินกับนักเรียนไม่ได้"
+              },
+              "choices": [
+                "She hurt her ankle.",
+                "She has a conference.",
+                "She has a cold."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the doctor advise Nan to do?",
+                "th": "หมอแนะนำให้แนนทำอะไร"
+              },
+              "choices": [
+                "Keep her foot up in the evening.",
+                "Walk far every day.",
+                "Go back to the gym."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write your story",
+        "th": "เขียนเรื่องของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d301-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "doctor",
+            "told",
+            "me",
+            "to",
+            "rest",
+            "my",
+            "ankle",
+            "for",
+            "two",
+            "weeks"
+          ],
+          "answer": "The doctor told me to rest my ankle for two weeks",
+          "statementOnly": true
+        },
+        {
+          "id": "d301-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ asked how often + ประโยคบอกเล่า)"
+          },
+          "th": "เมื่อวานหมอถามฉันว่าฉันเดินบ่อยแค่ไหน",
+          "accept": [
+            "Yesterday the doctor asked me how often I walked",
+            "Yesterday the doctor asked how often I walked",
+            "The doctor asked me yesterday how often I walked",
+            "The doctor asked yesterday how often I walked"
+          ]
+        },
+        {
+          "id": "d301-write-03",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนเรื่องที่คุณเพิ่งเล่า 6 ประโยค แล้วตรวจตามรายการเดิม: มี asked if / whether ไหม มี asked where / what / how ไหม มี told me to และ told me not to ไหม มี advised me to ไหม และเรียงคำแบบประโยคบอกเล่าหลัง asked ทุกครั้งไหม"
+          },
+          "prompt": "Write the story you told: where you went, what the doctor asked you, what the doctor told you to do and not to do, and how you feel now. Write six sentences.",
+          "minWords": 40
+        }
+      ]
+    }
+  ]
+}

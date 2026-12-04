@@ -7438,5 +7438,53 @@
     "examples": [{ "en": "The cooker is new.", "th": "เตาเป็นของใหม่" }, { "en": "Turn off the cooker before you go out.", "th": "ปิดเตาก่อนออกไปข้างนอก" }],
     "collocations": ["turn off the cooker"],
     "forms": { "plural": "cookers" }
+  },
+  {
+    "id": "v-allow",
+    "word": "allow",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/əˈlaʊ/", "uk": "/əˈlaʊ/" },
+    "th": "อนุญาต, ยอมให้",
+    "topics": ["communication"],
+    "examples": [{ "en": "The doctor allowed me to go home.", "th": "หมออนุญาตให้ฉันกลับบ้าน" }, { "en": "Phones are not allowed in this room.", "th": "ห้ามใช้โทรศัพท์ในห้องนี้" }],
+    "collocations": ["allow someone to", "not allowed"],
+    "forms": { "past": "allowed", "pastParticiple": "allowed" }
+  },
+  {
+    "id": "v-knee",
+    "word": "knee",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/niː/", "uk": "/niː/" },
+    "th": "เข่า",
+    "topics": ["body_health"],
+    "examples": [{ "en": "Ray's knee hurts when he climbs the stairs.", "th": "เข่าของเรย์เจ็บเวลาขึ้นบันได" }, { "en": "He fell and hurt his knee.", "th": "เขาล้มแล้วเข่าเจ็บ" }],
+    "collocations": ["a sore knee"],
+    "forms": { "plural": "knees" }
+  },
+  {
+    "id": "v-code",
+    "word": "code",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/koʊd/", "uk": "/kəʊd/" },
+    "th": "รหัส (ตัวเลขหรือตัวอักษร)",
+    "topics": ["technology"],
+    "examples": [{ "en": "The bank sent me a code by text.", "th": "ธนาคารส่งรหัสมาทางข้อความ" }, { "en": "Never give your code to anyone.", "th": "อย่าให้รหัสกับใครเด็ดขาด" }],
+    "collocations": ["a secret code"],
+    "forms": { "plural": "codes" }
+  },
+  {
+    "id": "v-advertisement",
+    "word": "advertisement",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˌædvərˈtaɪzmənt/", "uk": "/ədˈvɜːtɪsmənt/" },
+    "th": "โฆษณา",
+    "topics": ["technology"],
+    "examples": [{ "en": "The free app has a lot of advertisements.", "th": "แอปฟรีมีโฆษณาเยอะ" }, { "en": "I saw an advertisement for a new phone.", "th": "ฉันเห็นโฆษณาโทรศัพท์รุ่นใหม่" }],
+    "collocations": ["an advertisement for"],
+    "forms": { "plural": "advertisements" }
   }
 ]

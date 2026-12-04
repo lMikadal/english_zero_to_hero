@@ -6,7 +6,7 @@
 //                                   "Ask Leo if he will play") and the question "When will you arrive?" are correct and not reported;
 //                                   a negative inside the unless clause ("unless it does not rain": unless already means "if ... not").
 //                                 NOT an error: "If you heat ice, it will melt" (will in the MAIN clause of a general fact).
-//  "clause-order-accept"  (ERROR) a typed answer (translate_th_en accept, arrange_words answer / accept) with ONE if / unless / when /
+//  "clause-order-accept"  (ERROR) a typed answer (translate_th_en accept, arrange_words answer / accept) with ONE if / unless / when / although /
 //                                 while clause, or before / after + a clause, must be accepted in both clause orders ("I will stay home
 //                                 if it rains" and "If it rains, I will stay home"): the grader does not reorder clauses. The reversed
 //                                 answer may swap a name and its pronoun ("Leo was riding when he fell" / "When Leo fell, he was riding").
@@ -77,9 +77,12 @@ export function checkConditionalForm(ctx: RuleContext): Problem[] {
 
 const expandModals = (s: string) => s.replace(/\b([A-Za-z]+)['’]d\b(?!\s+(?:been|better)\b)/g, "$1 would").replace(/\b([A-Za-z]+)['’]ll\b/g, "$1 will");
 const norm = (s: string) => canonicalAnswer(normalizeAnswer(expandModals(s)));
-const CONJ = new Set(["if", "unless", "when", "while", "before", "after"]);
+const CONJ = new Set(["if", "unless", "when", "while", "before", "after", "although"]); // although since week 44
 const CLAUSE_OPENERS = new Set([...SUBJECT_PRONOUNS, ...NAMES, "the", "my", "your", "his", "her", "our", "their", "a", "an", "this", "that", "there"]);
-const INDIRECT = /\b(?:know|knows|knew|tell|tells|told|ask|asks|asked|wonder|wonders|sure|remember|remembers|say|says|said|see|idea|about)\s+(?:(?:me|him|her|us|them|you)\s+)?(?:when|if)\b/;
+// a past time word may come between the verb (+ pronoun) and if / when ("asked me yesterday if ..."), and after ask a name or the / my + noun too
+// ("asked the nurse today if ..."; week 43); "tell my teacher if it happens" stays a condition
+const INDIRECT_TIME = String.raw`(?:(?:yesterday|today|last\s+(?:week|month|night|year)|this\s+(?:morning|afternoon|week))\s+)?`;
+const INDIRECT = new RegExp(String.raw`\b(?:know|knows|knew|tell|tells|told|ask|asks|asked|wonder|wonders|sure|remember|remembers|say|says|said|see|idea|about)\s+(?:(?:me|him|her|us|them|you)\s+)?${INDIRECT_TIME}(?:when|if)\b|\b(?:ask|asks|asked)\s+(?:(?:${PROPER_NAMES.map((n) => n.toLowerCase()).join("|")}|(?:the|my|your|his|her|our|their)\s+[a-z]+)\s+)?${INDIRECT_TIME}(?:when|if)\b`);
 const OTHER_CONNECTOR = /\b(?:so|because|but)\b/;
 const SUBJECT_OF: Readonly<Record<string, string>> = { he: "he", she: "she", it: "it", they: "they", him: "he", her: "she", them: "they" };
 const OBJECT_OF: Readonly<Record<string, string>> = { he: "him", she: "her", it: "it", they: "them" };

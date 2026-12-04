@@ -56,7 +56,8 @@ export const checkCouldAbleForm = (ctx: RuleContext): Problem[] => run(ctx, (s) 
   const out: Found[] = [];
   if (/\bcould(?:n't|\s+not)?\s+to\s+[a-z]+/.test(s)) out.push({ rule: COULD_ABLE_FORM_RULE, message: `after could the verb is the base form with no "to": "I could swim", never "I could to swim".` });
   else if (/\b(?:am|is|are|was|were|be|been|isn't|aren't|wasn't|weren't)\s+(?:not\s+)?able\s+(?!to\b)[a-z]+/.test(s)) out.push({ rule: COULD_ABLE_FORM_RULE, message: `"able" needs "to": "He was able to open the door", never "was able open".` });
-  const achievement = [...s.matchAll(/\b([a-z]+)\s+could\s+([a-z]+)/g)].some((m) => m[1] !== "if" && m[2] !== "not" && !PERCEPTION.has(m[2]));
+  // so that + subject + could is a purpose ("so that she could protect her account", week 44), not an achievement
+  const achievement = [...s.matchAll(/\b([a-z]+)\s+could\s+([a-z]+)/g)].some((m) => m[1] !== "if" && m[2] !== "not" && !PERCEPTION.has(m[2]) && !new RegExp(`\\bso\\s+that\\s+(?:[a-z]+\\s+)?${m[1]}\\s+could\\b`).test(s));
   if (achievement && SINGLE_OCCASION.test(s) && !/^\s*could\b/.test(s)) out.push({ rule: COULD_SINGLE_ACHIEVEMENT_RULE, severity: "warning", message: `one finished achievement takes "was able to" / "managed to" ("Yesterday I was able to finish it"); "could" is for a general ability ("I could swim when I was six"). "couldn't" is right for both.` });
   return out;
 });

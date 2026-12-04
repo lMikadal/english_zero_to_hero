@@ -260,6 +260,36 @@ export function hasReportedStatement(s: string, finite: ReadonlySet<string>, nam
 }
 /** The time and place expressions that shift in a report told later (today -> that day, tomorrow -> the next day, yesterday -> the day before). */
 export const SHIFTED_TIME = /\b(?:the\s+(?:next|following|previous)\s+(?:day|week|month|year|morning|afternoon|evening|night)|the\s+(?:day|week|month|year|night)\s+(?:before|after)|that\s+(?:day|night|morning|afternoon|evening|week))\b/;
+/**
+ * Phase 4 weeks 43-44 (docs/CURRICULUM.md 7.3): reported questions 295 (asked (+ person) if / whether / a question word + a clause, and the indirect
+ * questions Do you know where ...? / Can you tell me ...? / I wonder if ... / I don't know where ...; was a warning of structure-not-yet), reported
+ * commands 296 (told + person + (not) to, asked + person + not to; was a warning of structure-not-yet; ask + person + to, "asked us to write", is the
+ * phase-3 verb pattern and stays free), although / however 302 (the words) and purpose 303 (in order to + verb, so that + a clause; the plain to of
+ * purpose, "I went to the shop to buy milk", is old and free). Not read: a direct quote after asked, an embedded question of phase 3 that is not in
+ * the list (find out how planes fly, tell them where they can eat, I am not sure where Ann is), a question word + to (Do you know how to swim?).
+ */
+export const REPORTED_QUESTIONS_DAY = 295;
+export const REPORTED_COMMANDS_DAY = 296;
+export const ALTHOUGH_HOWEVER_DAY = 302;
+export const PURPOSE_DAY = 303;
+const W43_NAMES = PROPER_NAMES.map((n) => n.toLowerCase()).join("|");
+/** The person after asked / told: a pronoun, a name, or a determiner + one word (the nurse, my boss). */
+export const SPEECH_OBJECT = `(?:me|him|her|us|them|you|${W43_NAMES}|(?:the|my|your|his|her|our|their)\\s+[a-z]+)`;
+/** The verbs that open an indirect question (Do you know ..., Can you tell me ..., I wonder ..., I don't know ...). */
+export const INDIRECT_INTRO = `(?:(?:do|does|did)\\s+(?:you|he|she|we|they|${W43_NAMES})\\s+know|(?:can|could)\\s+you\\s+tell\\s+(?:me|us)|\\bi\\s+wonder|(?:don't|do\\s+not|doesn't|does\\s+not|didn't|did\\s+not)\\s+know)`;
+const REPORTED_QUESTION = new RegExp(`\\basked\\s+(?:${SPEECH_OBJECT}\\s+)?(?:if|whether|where|what|when|why|how|who|which)\\s+[a-z]`);
+const INDIRECT_QUESTION = new RegExp(`${INDIRECT_INTRO}\\s+(?:where|what|when|why|how|who|which|if|whether)\\s+(?!to\\b)[a-z]`);
+/** asked (+ person) if / where ... + a clause (a reported question), lower case. */
+export const hasReportedQuestion = (s: string): boolean => REPORTED_QUESTION.test(s);
+/** Do you know where ... / Can you tell me ... / I wonder if ... / I don't know where ... + a clause (an indirect question), lower case. */
+export const hasIndirectQuestion = (s: string): boolean => INDIRECT_QUESTION.test(s);
+const NOT_A_COMMAND_VERB = "(?:the|a|an|my|your|his|her|our|their|this|that|these|those|me|him|us|them|it|school|work|bed|town|church|hospital|class)";
+const REPORTED_COMMAND = new RegExp(`\\btold\\s+${SPEECH_OBJECT}\\s+(?:not\\s+)?to\\b(?!\\s+${NOT_A_COMMAND_VERB}\\b)|\\basked\\s+${SPEECH_OBJECT}\\s+not\\s+to\\b(?!\\s+${NOT_A_COMMAND_VERB}\\b)`);
+/** told + person + (not) to (also with the verb left out: "told him not to."), asked + person + not to; lower case. */
+export const hasReportedCommand = (s: string): boolean => REPORTED_COMMAND.test(s);
+const PURPOSE_SUBJECT = `(?:i|you|he|she|it|we|they|everyone|everybody|nobody|people|${W43_NAMES}|(?:the|my|your|his|her|our|their)\\s+[a-z]+)`;
+/** in order to + verb, or so that + a subject (so that he can ...): the purpose card of day 303; "so that day" and "so ... that" are not read. */
+export const hasPurposeLink = (s: string): boolean => /\bin\s+order\s+to\s+[a-z]/.test(s) || new RegExp(`\\bso\\s+that\\s+${PURPOSE_SUBJECT}\\b`).test(s);
 const SPEECH_BEFORE_WHERE = /^(?:ask|asks|asked|tell|tells|told)$/;
 /**
  * A relative clause with where / whose after a noun of the bank: "the place where we met", "the town where Ray was born", "the woman whose bag is red".
@@ -441,6 +471,10 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "perfect-passive": { day: PERFECT_PASSIVE_DAY, what: "the perfect passive: has / have been + past participle for news that is new now (A new library has been opened. The roads have been repaired)" },
   "reported-statements": { day: REPORTED_STATEMENTS_DAY, what: "reported statements: said (that) / told + person (that) + a clause, the tense moves back (He said that he was tired. She told me she would call)" },
   "reported-time-place": { day: REPORTED_TIME_PLACE_DAY, what: "the time and place words of a report told later (today -> that day, tomorrow -> the next day, yesterday -> the day before, here -> there)" },
+  "reported-questions": { day: REPORTED_QUESTIONS_DAY, what: "reported and indirect questions: asked if / whether, asked where / what + the statement word order (She asked where the station was. Do you know where the bank is?)" },
+  "reported-commands": { day: REPORTED_COMMANDS_DAY, what: "reported commands and requests: told / asked + person + to / not to + verb (The doctor told me to rest. She asked me not to run)" },
+  "although-however": { day: ALTHOUGH_HOWEVER_DAY, what: "although + a clause (never with but in the same sentence) and However, at the start of a new sentence (Although it was late, we went out. It was late. However, we went out)" },
+  "purpose": { day: PURPOSE_DAY, what: "purpose: to / in order to + verb and so that + a clause (I use an app to learn English. I saved money so that I could buy a bike)" },
   "past-perfect-story": { day: PAST_PERFECT_STORY_DAY, what: "the past perfect against the past simple in a story with when (When we arrived, the bus had left = it left before we arrived; When we arrived, the bus left = after)" },
   "modals-deduction": { day: MODALS_DEDUCTION_DAY, what: "might / may for possibility and must be / can't be for a deduction about now (It might rain. He must be tired. It can't be the cat)" },
   "phrasal-verbs-2": { day: PHRASAL_VERBS_2_DAY, what: "phrasal verbs with an object: a noun before or after the small word (put on your coat / put your coat on), a pronoun always before it (put it on)" },
@@ -572,6 +606,10 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
   ...Object.fromEntries(["both", "either", "neither", "nor"].map((w) => [w, {
     structure: "both-either-neither", day: BOTH_EITHER_DAY, what: `the word "${w}" (both ... and, either ... or, neither ... nor)`,
     fix: `Use "and" / "or" / two sentences ("Leo likes chess. Ann likes chess, too"), or explain "${w}" in the \`glossary\` of a read_passage.`,
+  } satisfies GrammarGate])),
+  ...Object.fromEntries(["although", "however"].map((w) => [w, {
+    structure: "although-however", day: ALTHOUGH_HOWEVER_DAY, what: `the linking word "${w}" (a contrast)`,
+    fix: `Use ", but" (taught: "It was late, but we went out"), or explain "${w}" in the \`glossary\` of a read_passage.`,
   } satisfies GrammarGate])),
   could: { structure: "can-request", day: CAN_REQUEST_DAY, what: 'the polite request "Could you ...?" / "Could I ...?"', fix: `Rewrite the sentence without "could" (use "please": "Help me, please"), or explain "could" in the \`glossary\` of a read_passage.` },
   "can (request)": { structure: "can-request", day: CAN_REQUEST_DAY, what: 'a request or permission with can ("Can I have ...?", "Can we ...?", "Can you ..., please?")', fix: `Rewrite the sentence as a statement ("I want the menu, please") or explain the request in the \`glossary\` of a read_passage.` },
@@ -756,6 +794,10 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   out.set("have been + -ing (present perfect continuous)", { structure: "present-perfect-continuous", day: PP_CONTINUOUS_DAY, verbs: ingForms, what: "the present perfect continuous (have / has been + verb-ing: I have been learning English)", fix: `Use the present perfect simple with for / since ("I have learned English for a year") or the present ("I am learning English"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("has been + participle (perfect passive)", { structure: "perfect-passive", day: PERFECT_PASSIVE_DAY, verbs: participles, adjectives: allAdjectives, what: "the perfect passive (has / have been + past participle: The library has been repaired)", fix: `Use the past passive with a time ("The library was repaired last week") or the active present perfect ("Workers have repaired the library"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("said / told + clause (reported statement)", { structure: "reported-statements", day: REPORTED_STATEMENTS_DAY, verbs: finite, what: "a reported statement (said (that) / told + person (that) + a clause: He said that he was tired)", fix: `Use a direct quote (He said: "I am tired.") or tell it as a fact ("He was tired"); says + a present clause is free ("Rose says the film is good").` });
+  out.set("asked if / where + clause (reported question)", { structure: "reported-questions", day: REPORTED_QUESTIONS_DAY, what: "a reported question (asked (me) if / whether / where + a clause: She asked if I was ready)", fix: `Use a direct quote (She asked: "Are you ready?") or a fact ("She wanted to know the time" is not taught: ask it directly).` });
+  out.set("Do you know where + clause (indirect question)", { structure: "reported-questions", day: REPORTED_QUESTIONS_DAY, what: "an indirect question (Do you know where the bank is? Can you tell me what time it is? I wonder if ...)", fix: `Ask the direct question ("Where is the bank?"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("told + person + to (reported command)", { structure: "reported-commands", day: REPORTED_COMMANDS_DAY, what: "a reported command (told + person + (not) to, asked + person + not to: The doctor told me to rest)", fix: `Use a direct quote (The doctor said: "Rest.") or ask + person + to (phase 3: "She asked me to help").` });
+  out.set("in order to / so that (purpose)", { structure: "purpose", day: PURPOSE_DAY, what: "a purpose link (in order to + verb, so that + a clause: I left early so that I could get a seat)", fix: `Use to + verb (old and free: "I left early to get a seat"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("reported time / place words", { structure: "reported-time-place", day: REPORTED_TIME_PLACE_DAY, verbs: finite, what: "a time word of a report told later (that day, the next day, the day before, the previous week) in a reported statement", fix: `Keep the words of the speaker in a direct quote (He said: "I will come tomorrow."), or tell it as a fact with a day ("He came on Friday").` });
   out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
   out.set("most + adjective", { structure: "superlative", day: SUPERLATIVE_DAY, adjectives: mostAdj, what: `the superlative with "most" + a long adjective (the most expensive; superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "most" in the \`glossary\` of a read_passage.` });
@@ -890,6 +932,10 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
     const reported = !!rg && hasReportedStatement(raw, rg.verbs ?? new Set());
     add("said / told + clause (reported statement)", reported);
     add("reported time / place words", reported && SHIFTED_TIME.test(s));
+    add("asked if / where + clause (reported question)", hasReportedQuestion(s));
+    add("Do you know where + clause (indirect question)", hasIndirectQuestion(s));
+    add("told + person + to (reported command)", hasReportedCommand(s));
+    add("in order to / so that (purpose)", hasPurposeLink(s));
   }
   // more / most + a bank adjective, and "better than": sentence-level keys
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, RELATIVE_WHERE_WHOSE_DAY, PHRASAL_VERBS_1_DAY, PHRASAL_VERBS_2_DAY, MODALS_DEDUCTION_DAY, THERE_WAS_DAY, REFLEXIVES_DAY, PAST_PERFECT_DAY, PAST_PERFECT_STORY_DAY, PP_CONTINUOUS_DAY, PERFECT_PASSIVE_DAY, REPORTED_STATEMENTS_DAY, REPORTED_TIME_PLACE_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, RELATIVE_WHERE_WHOSE_DAY, PHRASAL_VERBS_1_DAY, PHRASAL_VERBS_2_DAY, MODALS_DEDUCTION_DAY, THERE_WAS_DAY, REFLEXIVES_DAY, PAST_PERFECT_DAY, PAST_PERFECT_STORY_DAY, PP_CONTINUOUS_DAY, PERFECT_PASSIVE_DAY, REPORTED_STATEMENTS_DAY, REPORTED_TIME_PLACE_DAY, REPORTED_QUESTIONS_DAY, REPORTED_COMMANDS_DAY, ALTHOUGH_HOWEVER_DAY, PURPOSE_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -1063,5 +1063,51 @@ describe("phase 4 weeks 41-42: present perfect continuous 281, perfect passive 2
       expect(has(289, t, 289), t).toBe(false);
     }
     for (const t of ["The next day we went home.", "That day it rained.", "He said he would come tomorrow.", "We met the day before the party."]) expect(has(288, t, 289), t).toBe(false);
+  });
+});
+
+describe("phase 4 weeks 43-44: reported questions 295, reported commands 296, although / however 302, purpose (in order to / so that) 303", () => {
+  const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
+  const bank = [vb("ask"), vb("live"), vb("rest"), vb("run", { past: "ran", pastParticiple: "run" }), vb("wait"), vb("eat", { past: "ate", pastParticiple: "eaten" }), vb("get", { past: "got", pastParticiple: "got" }),
+    vb("buy", { past: "bought", pastParticiple: "bought" }), vb("tell", { past: "told", pastParticiple: "told" }), vb("say", { past: "said", pastParticiple: "said" }), vb("help"), vb("write", { past: "wrote", pastParticiple: "written" })];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  const has = (day: number, t: string, d: number) => at(day, t).some((p) => p.message.includes(`first allowed on day ${d}`));
+  it("registers the days and the structures", () => {
+    expect([REPORTED_QUESTIONS_DAY, REPORTED_COMMANDS_DAY, ALTHOUGH_HOWEVER_DAY, PURPOSE_DAY]).toEqual([295, 296, 302, 303]);
+    for (const [id, day] of [["reported-questions", 295], ["reported-commands", 296], ["although-however", 302], ["purpose", 303]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
+  });
+  it("asked (+ person) if / whether / a question word + a clause, and Do you know where ...? / Can you tell me ...? / I wonder if ... are gated at 295 (an error, was a warning of structure-not-yet)", () => {
+    for (const t of ["Leo asked if I was ready.", "She asked me whether it was far.", "The nurse asked where I lived.", "Dan asked Rose what time it was.", "He asked me how much it cost.", "Ann asked when the bus left.", "The doctor asked the boy why he was tired.",
+      "Do you know where the station is?", "Can you tell me where the lift is?", "Could you tell me what time it is?", "I wonder if the shop is open.", "Do you know if Leo is at home?", "I don't know where my keys are.", "Do you know where is the bank?"]) {
+      expect(has(294, t, 295), t).toBe(true);
+      expect(has(295, t, 295), t).toBe(false);
+    }
+    expect(at(294, "Leo asked if I was ready.").every((p) => p.severity !== "warning")).toBe(true);
+  });
+  it("a direct quote with asked, asked + a noun, embedded questions of phase 3 (find out how, tell them where, not sure where) and a relative after a noun stay free", () => {
+    for (const t of ["When a tourist asked her a question, she wanted to escape.", "\"Is this map old?\" Leo asked.", "Yesterday he asked Dan, \"How does a big plane stay in the air?\"", "His teacher asked him.", "Leo wants to find out how planes fly.",
+      "Tell them where they can eat.", "I am not sure where Ann is.", "Do you know a place where we can eat?", "Do you know how to swim?", "Where is the station?", "Rose: I asked our neighbour, and she will look after it.",
+      "Say when you are free, so the other person knows when to call you back.", "My teacher asked us to write down a new word."]) expect(has(200, t, 295), t).toBe(false);
+  });
+  it("told + person + (not) to and asked + person + not to are gated at 296; ask + person + to (phase 3: asked us to write) stays free", () => {
+    for (const t of ["The doctor told me to rest.", "Rose told him not to run.", "The secretary told him not to.", "Dan told Leo to wait.", "She told the children to sit down.", "The nurse asked me not to eat.", "He told us to."]) {
+      expect(has(295, t, 296), t).toBe(true);
+      expect(has(296, t, 296), t).toBe(false);
+    }
+    for (const t of ["My teacher asked us to write down a new word.", "Rose asked Leo to help.", "He asked you to call him back.", "Ann told me an embarrassing story.", "In the evening Ray told Leo about his village.", "He told me that he was late.",
+      "I went to the shop to buy milk.", "What does Dan tell Leo to do?", "She told the story to her son.", "Ray told Leo, \"Never give up!\""]) expect(has(250, t, 296), t).toBe(false);
+  });
+  it("although and however are gated at 302", () => {
+    for (const t of ["Although it was late, we went out.", "It was late. However, we went out.", "We went out, although it was late."]) {
+      expect(has(301, t, 302), t).toBe(true);
+      expect(has(302, t, 302), t).toBe(false);
+    }
+  });
+  it("in order to + verb and so that + a clause are gated at 303; plain to of purpose, so + that day and so ... that stay free", () => {
+    for (const t of ["I went early in order to get a seat.", "Leo saves money so that he can buy a bike.", "Speak slowly so that she understands.", "Close the window so that the room stays warm."]) {
+      expect(has(302, t, 303), t).toBe(true);
+      expect(has(303, t, 303), t).toBe(false);
+    }
+    for (const t of ["I went to the shop to buy milk.", "It rained, so that day we stayed home.", "I was tired, so that is why I slept.", "He was so tired that he slept.", "So that's why!", "In order of size, put them on the table."]) expect(has(250, t, 303), t).toBe(false);
   });
 });

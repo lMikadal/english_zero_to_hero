@@ -62,3 +62,26 @@ export const isUkSpelling = (word: string): boolean => TO_US.has(word);
  */
 const SENSE_DEPENDENT: ReadonlySet<string> = new Set(["practice", "practices", "tire", "tires", "license", "licenses", "program", "programs", "meter", "meters"]);
 export const isSenseDependent = (word: string): boolean => SENSE_DEPENDENT.has(word);
+
+/**
+ * Closed table of compounds written as one word or two (review PR 118: "smartphone" was marked wrong against "smart phone").
+ * Grading writes the one-word form. Only pairs where both spellings are standard and mean the same thing; no rule for other compounds.
+ */
+export const COMPOUND_PAIRS: readonly (readonly [two: string, one: string])[] = [
+  ["smart phone", "smartphone"], ["smart phones", "smartphones"], ["web site", "website"], ["web sites", "websites"],
+];
+const COMPOUND_FIRST = new Map<string, Map<string, string>>();
+for (const [two, one] of COMPOUND_PAIRS) {
+  const [a, b] = two.split(" ");
+  if (!COMPOUND_FIRST.has(a)) COMPOUND_FIRST.set(a, new Map());
+  COMPOUND_FIRST.get(a)!.set(b, one);
+}
+/** Joins the two-word spellings of COMPOUND_PAIRS into their one-word form ("a smart phone" -> "a smartphone"). */
+export function foldCompounds(tokens: readonly string[]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const one = COMPOUND_FIRST.get(tokens[i])?.get(tokens[i + 1] ?? "");
+    if (one) { out.push(one); i++; } else out.push(tokens[i]);
+  }
+  return out;
+}

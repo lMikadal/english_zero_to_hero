@@ -1,0 +1,392 @@
+{
+  "day": 295,
+  "phase": 4,
+  "week": 43,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "She asked if I was ready: reported questions",
+    "th": "เธอถามว่าฉันพร้อมไหม: เล่าต่อคำถาม"
+  },
+  "objectives": [
+    {
+      "en": "Pass on a question with asked if / whether and asked where / what + the statement word order",
+      "th": "ส่งต่อคำถามด้วย asked if / whether และ asked where / what + ลำดับคำแบบประโยคบอกเล่า"
+    },
+    {
+      "en": "Ask politely with Do you know where ... is?",
+      "th": "ถามอย่างสุภาพด้วย Do you know where ... is?"
+    },
+    {
+      "en": "Let your voice fall at the end of a reported question",
+      "th": "ลดเสียงลงท้ายประโยคเมื่อเล่าต่อคำถาม"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-wonder",
+    "v-whether",
+    "v-curious",
+    "v-clinic",
+    "v-insurance",
+    "v-birth",
+    "v-survey"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Intonation: a reported question falls",
+        "th": "ทำนองเสียง: คำถามที่เล่าต่อเสียงตก"
+      },
+      "exercises": [
+        {
+          "id": "d295-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตเสียงขึ้นลงของประโยค"
+          },
+          "phoneme": "intonation",
+          "ipa": "intonation",
+          "tipTh": "คำถามตรง Are you ready? ↗ เสียงขึ้นตอนจบ แต่พอเล่าต่อ ประโยคกลายเป็นประโยคบอกเล่า เสียงตกตอนจบ: She asked if I was ready ↘ และ The nurse asked where I lived ↘ คนไทยมักขึ้นเสียงท้ายประโยคเพราะมีคำว่า if หรือ where ทั้งที่ไม่ได้ถามแล้ว แต่ Do you know where ...? ยังเป็นคำถาม yes / no เสียงขึ้นตอนจบ",
+          "examples": [
+            "Are you ready?",
+            "She asked if I was ready."
+          ]
+        },
+        {
+          "id": "d295-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เป็นประโยคบอกเล่า เสียงตกตอนจบที่ lived"
+          },
+          "text": "The nurse asked where I lived.",
+          "ipa": "/ðə nɜːrs æskt wer aɪ lɪvd/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: questions at the clinic",
+        "th": "ฟัง: คำถามที่คลินิก"
+      },
+      "exercises": [
+        {
+          "id": "d295-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "asked if / where: เล่าต่อคำถาม",
+          "bodyTh": "เล่าต่อคำถามด้วย asked (+ คน) แล้วเรียงคำแบบประโยคบอกเล่า: ประธานก่อนกริยา ไม่มี do / did และถอยกาลแบบเดียวกับ said\nคำถาม yes / no ใช้ if หรือ whether: \"Are you ready?\" → She asked if I was ready.\nคำถาม where / what ใช้คำถามเดิม: \"Where do you live?\" → She asked where I lived.\nถามสุภาพ: Do you know where the lift is?\nผิดบ่อย: She asked where was the lift ✗ → She asked where the lift was ✓",
+          "examples": [
+            {
+              "en": "The receptionist asked if Ray had an appointment.",
+              "th": "พนักงานต้อนรับถามว่าเรย์มีนัดไหม"
+            },
+            {
+              "en": "She asked whether he had insurance.",
+              "th": "เธอถามว่าเขามีประกันหรือไม่"
+            },
+            {
+              "en": "She asked Ray where he lived.",
+              "th": "เธอถามเรย์ว่าเขาอยู่ที่ไหน"
+            },
+            {
+              "en": "Do you know where the lift is?",
+              "th": "คุณรู้ไหมว่าลิฟต์อยู่ที่ไหน"
+            }
+          ],
+          "structures": [
+            "reported-questions"
+          ],
+          "table": [
+            [
+              "คำถามจริง",
+              "เล่าต่อ / ถามสุภาพ"
+            ],
+            [
+              "\"Are you ready?\"",
+              "She asked if I was ready."
+            ],
+            [
+              "\"Do you have insurance?\"",
+              "She asked whether I had insurance."
+            ],
+            [
+              "\"Where do you live?\"",
+              "She asked where I lived."
+            ],
+            [
+              "\"Where is the lift?\"",
+              "Do you know where the lift is?"
+            ]
+          ]
+        },
+        {
+          "id": "d295-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: How was the new clinic, Ray? Ray: Busy! The receptionist asked me a lot of questions. First she asked if I had an appointment. Then she asked whether I had insurance, and she asked what my date of birth was.",
+          "question": {
+            "en": "What did the receptionist ask first?",
+            "th": "พนักงานต้อนรับถามอะไรเป็นอย่างแรก"
+          },
+          "choices": [
+            "If he had an appointment.",
+            "Where he lived.",
+            "How old he was."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d295-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-wonder"
+            },
+            {
+              "vocabId": "v-whether"
+            },
+            {
+              "vocabId": "v-curious"
+            },
+            {
+              "vocabId": "v-clinic"
+            },
+            {
+              "vocabId": "v-insurance"
+            },
+            {
+              "vocabId": "v-birth"
+            },
+            {
+              "vocabId": "v-survey"
+            }
+          ]
+        },
+        {
+          "id": "d295-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ray: My leg hurt, so I wondered whether there was a lift. I asked a nurse, \"Do you know where the lift is?\" She showed me, and then she asked where I was going. Rose: You are always curious, Ray! Did you ask her where she lived too?",
+          "question": {
+            "en": "Why did Ray want a lift?",
+            "th": "ทำไมเรย์อยากใช้ลิฟต์"
+          },
+          "choices": [
+            "His leg hurt.",
+            "He was late.",
+            "The stairs were closed."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d295-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "She asked if I had an appointment."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what did they ask?",
+        "th": "พูด: เขาถามอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d295-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "She asked if I was ready.",
+            "The nurse asked where I lived.",
+            "He asked whether I had insurance.",
+            "Do you know where the lift is?",
+            "I wonder if the clinic is open.",
+            "Write your date of birth on the form.",
+            "Leo is curious about everything.",
+            "Please fill in a short survey.",
+            "The new clinic is near the station."
+          ]
+        },
+        {
+          "id": "d295-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: นึกถึงครั้งที่พนักงานต้อนรับหรือเจ้าหน้าที่ถามคำถามคุณ (แต่งได้) เขาถามอะไรบ้าง ใช้ asked if และ asked where / what อย่างน้อยอย่างละหนึ่งครั้ง"
+          },
+          "prompt": "Think of a time when a receptionist asked you questions. What did she or he ask? Use asked if and asked where / what.",
+          "sampleAnswer": "Last month I went to a new dentist. The receptionist asked if I had an appointment. Then she asked what my date of birth was, and she asked whether I had insurance. I was curious, so I asked her when the clinic had opened. At the end she gave me a short survey.",
+          "keywords": [
+            "asked"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ray's first visit",
+        "th": "อ่าน: เรย์ไปคลินิกครั้งแรก"
+      },
+      "exercises": [
+        {
+          "id": "d295-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Ray's first visit to the new clinic. On Monday morning Ray went to the new clinic near his house. At the desk the receptionist asked if he had an appointment. Then she asked him where he lived and what his date of birth was. She also asked whether he had health insurance. Ray was curious, so he asked her when the clinic had opened. \"Last month,\" she said. After he saw the doctor, a nurse gave him a short survey. One question asked how long he had waited. Ray wrote: \"Ten minutes. Very good!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Ray want to know?",
+                "th": "เรย์อยากรู้อะไร"
+              },
+              "choices": [
+                "When the clinic had opened.",
+                "Where the receptionist lived.",
+                "Whether he needed a new card."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did one question on the survey ask?",
+                "th": "คำถามข้อหนึ่งในแบบสำรวจถามว่าอะไร"
+              },
+              "choices": [
+                "How long he had waited.",
+                "Where he lived.",
+                "If he had a cat."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Ray think about the wait?",
+                "th": "เรย์คิดอย่างไรกับการรอ"
+              },
+              "choices": [
+                "It was short and fine.",
+                "It was too long.",
+                "He did not wait."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: reported questions",
+        "th": "เขียน: เล่าต่อคำถาม"
+      },
+      "exercises": [
+        {
+          "id": "d295-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในช่องว่างเมื่อเล่าต่อคำถาม (ถอยกาล และเรียงแบบประโยคบอกเล่า)"
+          },
+          "text": "\"Are you tired?\" → She asked if I ___ tired. \"Where do you live?\" → He asked where I ___.",
+          "answer": [
+            "was",
+            "lived"
+          ]
+        },
+        {
+          "id": "d295-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "She",
+            "asked",
+            "me",
+            "where",
+            "I",
+            "lived"
+          ],
+          "answer": "She asked me where I lived",
+          "statementOnly": true
+        },
+        {
+          "id": "d295-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ asked if หรือ asked whether)"
+          },
+          "th": "เมื่อวานพนักงานต้อนรับถามว่าฉันมีนัดไหม",
+          "accept": [
+            "Yesterday the receptionist asked me if I had an appointment",
+            "Yesterday the receptionist asked me whether I had an appointment",
+            "Yesterday the receptionist asked if I had an appointment",
+            "Yesterday the receptionist asked whether I had an appointment",
+            "The receptionist asked me yesterday if I had an appointment",
+            "The receptionist asked me yesterday whether I had an appointment",
+            "The receptionist asked yesterday if I had an appointment",
+            "The receptionist asked yesterday whether I had an appointment"
+          ]
+        },
+        {
+          "id": "d295-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ Do you know where ...?)"
+          },
+          "th": "คุณรู้ไหมว่าลิฟต์อยู่ที่ไหน",
+          "accept": [
+            "Do you know where the lift is"
+          ]
+        },
+        {
+          "id": "d295-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-wonder",
+          "prompt": "เขียนสิ่งที่คุณสงสัยหนึ่งเรื่อง ใช้ I wonder if หรือ I wonder where / what แล้วเรียงคำแบบประโยคบอกเล่า",
+          "samples": [
+            {
+              "en": "I wonder if the bank is open on Saturday.",
+              "th": "ฉันสงสัยว่าธนาคารเปิดวันเสาร์ไหม"
+            },
+            {
+              "en": "I wonder where Ann bought her new bag.",
+              "th": "ฉันสงสัยว่าแอนซื้อกระเป๋าใบใหม่ที่ไหน"
+            }
+          ]
+        },
+        {
+          "id": "d295-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-curious"
+        }
+      ]
+    }
+  ]
+}

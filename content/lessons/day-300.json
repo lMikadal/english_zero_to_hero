@@ -1,0 +1,341 @@
+{
+  "day": 300,
+  "phase": 4,
+  "week": 43,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: questions, instructions and a new job",
+    "th": "ทบทวน: คำถาม คำสั่ง และงานใหม่"
+  },
+  "objectives": [
+    {
+      "en": "Pass on questions and instructions with asked if / where and told / asked + person + to",
+      "th": "ส่งต่อคำถามและคำสั่งด้วย asked if / where และ told / asked + คน + to"
+    },
+    {
+      "en": "Review the words for the doctor's and a job interview",
+      "th": "ทบทวนคำศัพท์เรื่องหาหมอและสัมภาษณ์งาน"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d300-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เสียงตกตอนจบประโยค และ to ออกเสียงเบา /tə/"
+          },
+          "text": "The nurse asked where I lived, and the doctor told me to rest.",
+          "ipa": "/ðə nɜːrs æskt wer aɪ lɪvd ənd ðə ˈdɑːktər toʊld mi tə rest/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d300-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: เล่าต่อคำถามและคำสั่ง",
+          "bodyTh": "คำถาม: asked if / whether หรือ asked where / what แล้วตามด้วยประธาน + กริยา (ไม่มี do / did ไม่สลับ be) และถอยกาล\nคำสั่ง: told / asked + คน + to / not to + กริยาช่อง 1\nผิดบ่อย: He asked where did I live ✗ → He asked where I lived ✓ และ She told me don't run ✗ → She told me not to run ✓",
+          "examples": [
+            {
+              "en": "\"Where do you work?\" → He asked where I worked.",
+              "th": "\"คุณทำงานที่ไหน\" → เขาถามว่าฉันทำงานที่ไหน"
+            },
+            {
+              "en": "\"Can you work at night?\" → She asked whether I could work at night.",
+              "th": "\"คุณทำงานกลางคืนได้ไหม\" → เธอถามว่าฉันทำงานกลางคืนได้หรือไม่"
+            },
+            {
+              "en": "\"Don't carry heavy bags.\" → The doctor told me not to carry heavy bags.",
+              "th": "\"อย่าถือกระเป๋าหนัก\" → หมอบอกไม่ให้ฉันถือกระเป๋าหนัก"
+            }
+          ],
+          "structures": [
+            "reported-questions",
+            "reported-commands"
+          ]
+        },
+        {
+          "id": "d300-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: How is your ankle, Nan? Nan: Better, thanks. The doctor told me not to go to the gym for two weeks, so now I walk slowly in the park. She also asked me to come back on Friday.",
+          "question": {
+            "en": "Where does Nan walk now?",
+            "th": "ตอนนี้แนนเดินที่ไหน"
+          },
+          "choices": [
+            "In the park.",
+            "At the gym.",
+            "At the clinic."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d300-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo: I asked my cousin if I could visit him at the hospital one evening. Rose: What did he say? Leo: He said yes, but he told me to be very quiet there!",
+          "question": {
+            "en": "What did the cousin tell Leo to do?",
+            "th": "ลูกพี่ลูกน้องบอกให้ลีโอทำอะไร"
+          },
+          "choices": [
+            "To be very quiet there.",
+            "To come on Saturday.",
+            "Not to visit him."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d300-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Announcement: Good morning, and welcome to the clinic. Please write your name and your date of birth on the form, and bring your insurance card to the desk. If you have a painful chest, or if you cannot breathe well, please tell a nurse immediately.",
+          "question": {
+            "en": "What must patients bring to the desk?",
+            "th": "ผู้ป่วยต้องนำอะไรมาที่โต๊ะ"
+          },
+          "choices": [
+            "Their insurance card.",
+            "Their contract.",
+            "A short survey."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d300-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The doctor asked me to bend my knee slowly."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d300-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I wonder if the shop is open.",
+            "Leo is a curious boy.",
+            "Please fill in our short survey.",
+            "Walking can help to prevent problems with your knees.",
+            "The doctor allowed me to go home.",
+            "Physical exercise is good for you.",
+            "Your condition is good, so you need no treatment.",
+            "My blood pressure has changed a little.",
+            "The nurse weighed me.",
+            "Bring your certificates to the interview.",
+            "I sent my application for the position.",
+            "What qualifications do you have?",
+            "This job is suitable for an experienced nurse.",
+            "The hospital employs a lot of reliable people.",
+            "It is a big responsibility.",
+            "Helping patients is one of his duties."
+          ]
+        },
+        {
+          "id": "d300-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: นึกถึงการไปหาหมอหรือการสัมภาษณ์งาน (แต่งได้) เล่าว่าเขาถามอะไร และบอกให้คุณทำอะไร"
+          },
+          "prompt": "Think of a time when you saw a doctor or had a job interview. What did they ask you, and what did they tell you to do?",
+          "sampleAnswer": "Two years ago I had a job interview at a hotel. The manager asked me why I wanted the job, and she asked whether I could work on Sundays. At the end she told me to wait for her email. I was grateful, because the interview was successful.",
+          "keywords": [
+            "asked",
+            "told"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's notebook",
+        "th": "อ่าน: สมุดของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d300-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's notebook. This was a busy week for my family. On Monday Ray went to the new clinic. The receptionist asked what his date of birth was and whether he had insurance. The doctor listened to his chest and told him to walk every day. On Wednesday Nan went to the clinic with a painful ankle, and the doctor told her to rest. On Thursday my cousin had a job interview at the hospital. The manager asked him what qualifications he had. On Friday he got the good news: the interview was successful! He will start next month, and he will work day shifts. It is a big responsibility. I am curious about his job, so I asked if I could visit him.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did the doctor tell Ray to do?",
+                "th": "หมอบอกให้เรย์ทำอะไร"
+              },
+              "choices": [
+                "Walk every day.",
+                "Rest his ankle.",
+                "Stop riding his bike."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When did the cousin hear the good news?",
+                "th": "ลูกพี่ลูกน้องได้ข่าวดีเมื่อไร"
+              },
+              "choices": [
+                "On Friday.",
+                "On Monday.",
+                "On Thursday."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo ask his cousin?",
+                "th": "ลีโอถามลูกพี่ลูกน้องว่าอะไร"
+              },
+              "choices": [
+                "If he could visit him.",
+                "If he had a uniform.",
+                "Where the clinic was."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d300-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำในช่องว่างเมื่อเล่าต่อ"
+          },
+          "text": "\"Is your ankle painful?\" → The doctor asked if my ankle ___ painful. \"Don't run.\" → She told me ___ to run.",
+          "answer": [
+            "was",
+            "not"
+          ]
+        },
+        {
+          "id": "d300-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "manager",
+            "asked",
+            "whether",
+            "he",
+            "could",
+            "start",
+            "next",
+            "month"
+          ],
+          "answer": "The manager asked whether he could start next month",
+          "statementOnly": true
+        },
+        {
+          "id": "d300-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ asked if หรือ whether)"
+          },
+          "th": "เมื่อวานหมอถามฉันว่าเข่าของฉันเจ็บไหม",
+          "accept": [
+            "Yesterday the doctor asked me if my knee was painful",
+            "Yesterday the doctor asked me if my knee hurt",
+            "Yesterday the doctor asked me whether my knee was painful",
+            "Yesterday the doctor asked me whether my knee hurt",
+            "Yesterday the doctor asked if my knee was painful",
+            "Yesterday the doctor asked if my knee hurt",
+            "Yesterday the doctor asked whether my knee was painful",
+            "Yesterday the doctor asked whether my knee hurt",
+            "The doctor asked me yesterday if my knee was painful",
+            "The doctor asked me yesterday if my knee hurt",
+            "The doctor asked me yesterday whether my knee was painful",
+            "The doctor asked me yesterday whether my knee hurt",
+            "The doctor asked yesterday if my knee was painful",
+            "The doctor asked yesterday if my knee hurt",
+            "The doctor asked yesterday whether my knee was painful",
+            "The doctor asked yesterday whether my knee hurt"
+          ]
+        },
+        {
+          "id": "d300-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ told me not to)"
+          },
+          "th": "เมื่อวานพยาบาลบอกฉันไม่ให้ถือกระเป๋าหนัก",
+          "accept": [
+            "Yesterday the nurse told me not to carry heavy bags",
+            "Yesterday the nurse told me not to carry a heavy bag",
+            "The nurse told me yesterday not to carry heavy bags",
+            "The nurse told me yesterday not to carry a heavy bag"
+          ]
+        },
+        {
+          "id": "d300-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5 ประโยค เล่าการไปหาหมอหรือการสัมภาษณ์งาน (แต่งได้) ใช้ asked if / whether, asked where / what และ told me to / not to อย่างน้อยอย่างละหนึ่งครั้ง"
+          },
+          "prompt": "Write about a visit to a doctor or a job interview. What did they ask you, and what did they tell you to do? Write five sentences.",
+          "minWords": 35
+        },
+        {
+          "id": "d300-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-certificate"
+        }
+      ]
+    }
+  ]
+}
