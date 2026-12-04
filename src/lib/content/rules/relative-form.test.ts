@@ -89,7 +89,7 @@ describe("relative-form (error), weeks 36-37: where / whose mistakes", () => {
 });
 
 
-describe("a reporting verb + a time word + that is a reported statement, not a relative clause (PR #114 review: said on Monday that ...)", () => {
+describe("a reporting verb + a time word + that is a reported statement, not a relative clause (PR 114 review: said on Monday that ...)", () => {
   const bank = [...BANK, noun("monday"), noun("week"), noun("secretary")];
   const ctx = (ex: Exercise) => buildContext(data([lessonFile(289, [], [ex])], [vocabFile(bank)]));
   it("relative-form is quiet on said / told (me) + on Monday / last week / that day + that", () => {

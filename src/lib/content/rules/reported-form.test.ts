@@ -50,7 +50,7 @@ describe("reported-that-accept (error): a typed reported statement must be accep
   });
 });
 
-describe("reported-that-accept (PR #114 review): told + person also needs said to + person; a Thai time after บอก needs the X said yesterday order", () => {
+describe("reported-that-accept (PR 114 review): told + person also needs said to + person; a Thai time after บอก needs the X said yesterday order", () => {
   const trTh = (th: string, accept: string[]): Exercise => ({ id: exId(288, "write"), type: "translate_th_en", instruction, th, accept });
   const msgs = (th: string, accept: string[]) => checkReportedThatAccept(ctxOf(trTh(th, accept))).map((p) => p.message).join(" ");
   it("asks for said to me when told me is accepted", () => {
