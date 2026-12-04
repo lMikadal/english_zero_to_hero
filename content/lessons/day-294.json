@@ -146,7 +146,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Mum, Nan called at three about the concert. She said she couldn't come early, because she had an urgent meeting at four. She told me she would bring the chairs at six. She asked you to call her back if there was a problem. She will send her new number by text. Leo",
+          "text": "Mum, Nan called about the concert. She said she couldn't come early, because she had an urgent meeting at four. She told me she would bring the chairs at six. Please call her back if there is a problem. She said she would send her new number by text. Leo",
           "questions": [
             {
               "question": {
@@ -224,7 +224,21 @@
             "Yesterday Nan told me she couldn't come early because she had an urgent meeting",
             "Yesterday Nan told me she could not come early because she had an urgent meeting",
             "Nan said yesterday that she couldn't come early because she had an urgent meeting",
-            "Nan said yesterday that she could not come early because she had an urgent meeting"
+            "Nan said yesterday that she could not come early because she had an urgent meeting",
+            "Nan said yesterday she couldn't come early because she had an urgent meeting",
+            "Nan said yesterday she could not come early because she had an urgent meeting",
+            "Nan told me yesterday that she couldn't come early because she had an urgent meeting",
+            "Nan told me yesterday that she could not come early because she had an urgent meeting",
+            "Nan told me yesterday she couldn't come early because she had an urgent meeting",
+            "Nan told me yesterday she could not come early because she had an urgent meeting",
+            "Yesterday Nan said to me that she couldn't come early because she had an urgent meeting",
+            "Yesterday Nan said to me that she could not come early because she had an urgent meeting",
+            "Yesterday Nan said to me she couldn't come early because she had an urgent meeting",
+            "Yesterday Nan said to me she could not come early because she had an urgent meeting",
+            "Yesterday Nan said that she was unable to come early because she had an urgent meeting",
+            "Yesterday Nan said she was unable to come early because she had an urgent meeting",
+            "Yesterday Nan told me that she was unable to come early because she had an urgent meeting",
+            "Yesterday Nan told me she was unable to come early because she had an urgent meeting"
           ]
         },
         {

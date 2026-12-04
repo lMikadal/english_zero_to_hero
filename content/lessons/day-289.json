@@ -232,7 +232,7 @@
             "th": "ตอบด้วยเสียง: นึกถึงสิ่งที่เพื่อนหรือเพื่อนร่วมงานบอกคุณเมื่อสัปดาห์ที่แล้ว เขาพูดว่าอะไร (เปลี่ยน today, tomorrow, here ให้ถูก)"
           },
           "prompt": "Think of something a friend or a colleague told you last week. What did they say? Change today and tomorrow when you pass it on.",
-          "sampleAnswer": "Last Monday my colleague told me that she was very busy that day. She said she would finish the report the following day, and she told me the meeting was there, in the big office. But she didn't come the next day, because she was ill.",
+          "sampleAnswer": "Last Monday my colleague told me that she was very busy that day. She said she would finish the report the following day and send it to me. But she didn't come to work the next day, because she was ill.",
           "keywords": [
             "said",
             "the next day"
@@ -356,7 +356,15 @@
             "On Monday the secretary told me that Dan would call the next day",
             "On Monday the secretary told me that Dan would call the following day",
             "On Monday the secretary told me Dan would call the next day",
-            "On Monday the secretary told me Dan would call the following day"
+            "On Monday the secretary told me Dan would call the following day",
+            "Last Monday the secretary said to me that Dan would call the next day",
+            "Last Monday the secretary said to me that Dan would call the following day",
+            "Last Monday the secretary said to me Dan would call the next day",
+            "Last Monday the secretary said to me Dan would call the following day",
+            "On Monday the secretary said to me that Dan would call the next day",
+            "On Monday the secretary said to me that Dan would call the following day",
+            "On Monday the secretary said to me Dan would call the next day",
+            "On Monday the secretary said to me Dan would call the following day"
           ]
         },
         {
@@ -382,7 +390,15 @@
             "Last Monday she told me that she was very busy that day",
             "Last Monday she told me she was very busy that day",
             "On Monday she told me that she was very busy that day",
-            "On Monday she told me she was very busy that day"
+            "On Monday she told me she was very busy that day",
+            "Last Monday he said to me that he was very busy that day",
+            "Last Monday he said to me he was very busy that day",
+            "On Monday he said to me that he was very busy that day",
+            "On Monday he said to me he was very busy that day",
+            "Last Monday she said to me that she was very busy that day",
+            "Last Monday she said to me she was very busy that day",
+            "On Monday she said to me that she was very busy that day",
+            "On Monday she said to me she was very busy that day"
           ]
         },
         {

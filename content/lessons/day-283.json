@@ -201,7 +201,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Town news, week two. The railway tunnel: workers have been repairing the tunnel since Monday, so trains are not using it. A temporary bus has been taking passengers to the next station. The tunnel will open again on Saturday. The library: there is a new photo exhibition. It is temporary, and it finishes on Sunday. More than forty photos have been displayed, and two of them are Nan's. Market Street: the road has a new surface, and it has been painted with a bike path. The park: a new outdoor gym has been built near the playground. It is permanent, and it is free for everyone.",
+          "text": "Town news, week two. The railway tunnel: workers have been repairing the tunnel since Monday, so trains are not using it. A temporary bus has been taking passengers to the next station. The tunnel will open again on Saturday. The library: there is a new photo exhibition. It is temporary, and it finishes on Sunday. More than forty photos have been displayed, and two of them are Nan's. Market Street: the road has a new surface, and a bike path has been painted on it. The park: a new outdoor gym has been built near the playground. It is permanent, and it is free for everyone.",
           "questions": [
             {
               "question": {
@@ -269,8 +269,8 @@
               "th": "พายุมาแบบไม่ทันตั้งตัว แต่ไม่มีใครบาดเจ็บ"
             },
             {
-              "en": "The tunnel is closed, but every cloud has a silver lining: the bus goes along the beach.",
-              "th": "อุโมงค์ปิด แต่เรื่องร้ายก็มีข้อดี รถเมล์วิ่งเลียบชายหาด"
+              "en": "The tunnel is closed, but every cloud has a silver lining: the bus goes along the river.",
+              "th": "อุโมงค์ปิด แต่เรื่องร้ายก็มีข้อดี รถเมล์วิ่งเลียบแม่น้ำ"
             }
           ],
           "structures": [

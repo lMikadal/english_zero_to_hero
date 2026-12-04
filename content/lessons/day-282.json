@@ -123,10 +123,10 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Radio: Good news for people who cycle. A new bike path has been opened in the park, and vehicles cannot use it. The old wooden bridge near the market has also been repaired. A council official says that it is safe now.",
+          "audioText": "Radio: Good news for people who cycle. The council has announced a new bike path from the station to the park, and vehicles cannot use it. The old wooden bridge near the market has also been repaired. A council official says that it is safe now.",
           "question": {
-            "en": "What has been opened in the park?",
-            "th": "ในสวนสาธารณะมีอะไรเปิดใหม่"
+            "en": "What has the council announced?",
+            "th": "เทศบาลประกาศอะไร"
           },
           "choices": [
             "A new bike path.",
@@ -248,7 +248,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Town news. After the big storm, a lot of work has been done in our town. The library roof has been repaired, and the library has opened again. The old playground in the park has been painted, and the old wooden bridge near the market has been painted. A new entrance has been built at the station, because the old one was too small. The council has also announced a new bike path from the station to the park. Vehicles cannot use it, so people can cycle safely. The path hasn't been completed yet. A council official says it will be ready in May.",
+          "text": "Town news. After the big storm, a lot of work has been done in our town. The library roof has been repaired, and the library has opened again. The old playground in the park has been painted, and the old wooden bridge near the market has been repaired and painted. A new entrance has been built at the station, because the old one was too small. The council has also announced a new bike path from the station to the park. Vehicles cannot use it, so people can cycle safely. The path hasn't been completed yet. A council official says it will be ready in May.",
           "questions": [
             {
               "question": {

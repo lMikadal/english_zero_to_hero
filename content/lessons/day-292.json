@@ -75,7 +75,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Rose: Leo, I'm at work. Has the post come yet? Leo: Yes, there was a parcel for Dan. Rose: Good. And the man from the water company? Leo: He came at ten. He said that the pipe under the sink was old, and he would come back the next day.",
+          "audioText": "Rose: Leo, I'm at work. Has the post come yet? Leo: Yes, there was a parcel for Dan. Rose: Good. And the man from the water company? Leo: He came at ten. He said that the pipe under the sink was old, and he would come back tomorrow.",
           "question": {
             "en": "What did the man say about the pipe?",
             "th": "ผู้ชายคนนั้นพูดถึงท่อว่าอย่างไร"
@@ -193,7 +193,7 @@
             "th": "ตอบด้วยเสียง: วันนี้คนในบ้านไม่อยู่ มีช่างมาซ่อมของแล้วคุยกับคุณ ส่งต่อข้อความว่าช่างพูดว่าอะไร"
           },
           "prompt": "Your family was out today. A man came to fix something in the house, and he spoke to you. Pass on his message: what did he say?",
-          "sampleAnswer": "Dan, a man came to the door at four. He said that he was from the water company. He told me that the pipe under the sink was very old, and he said he would come back the next day to fix it.",
+          "sampleAnswer": "Dan, a man came to the door at four. He said that he was from the water company. He told me that the pipe under the sink was very old, and he said he would come back tomorrow to fix it.",
           "keywords": [
             "said",
             "told"
@@ -214,7 +214,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "A note on the fridge. Leo, I am at the market. Some things to know: 1. The kitchen tap is broken, so please use the tap in the bathroom. 2. The man from the water company called this morning. He said that the pipe under the sink was old, and he told me he would come at four. Please open the door for him. The bell doesn't work, so listen at the door. 3. Don't use the cooker. Ray said he would bring some fried rice for lunch. 4. If the post comes, put the letters on my desk. 5. Dad said the hotel in England had heating in every room, so he won't need his big jacket! Mum",
+          "text": "A note on the fridge. Leo, I am at the market. Some things to know: 1. The kitchen tap is broken, so please use the tap in the bathroom. 2. The man from the water company called this morning. He said that the pipe under the sink was old, and he told me he would come at four. Please open the door for him. The bell doesn't work, so he will knock on the door. 3. Don't use the cooker. Ray said he would bring some fried rice for lunch. 4. If the post comes, put the letters on my desk. 5. Dad said the hotel in England had heating in every room, so he won't need his big jacket! Mum",
           "questions": [
             {
               "question": {
@@ -318,7 +318,55 @@
             "Yesterday our neighbour said that her kitchen tap was broken",
             "Yesterday our neighbour said her kitchen tap was broken",
             "Yesterday our neighbour told me that her kitchen tap was broken",
-            "Yesterday our neighbour told me her kitchen tap was broken"
+            "Yesterday our neighbour told me her kitchen tap was broken",
+            "Yesterday the neighbour said to me that her kitchen tap was broken",
+            "Yesterday the neighbour said to me that the tap in her kitchen was broken",
+            "Yesterday the neighbour said to me her kitchen tap was broken",
+            "Yesterday the neighbour said to me the tap in her kitchen was broken",
+            "Yesterday my neighbour said that her kitchen tap was broken",
+            "Yesterday my neighbour said that the tap in her kitchen was broken",
+            "Yesterday my neighbour said her kitchen tap was broken",
+            "Yesterday my neighbour said the tap in her kitchen was broken",
+            "Yesterday my neighbour told me that her kitchen tap was broken",
+            "Yesterday my neighbour told me that the tap in her kitchen was broken",
+            "Yesterday my neighbour told me her kitchen tap was broken",
+            "Yesterday my neighbour told me the tap in her kitchen was broken",
+            "Yesterday my neighbour said to me that her kitchen tap was broken",
+            "Yesterday my neighbour said to me that the tap in her kitchen was broken",
+            "Yesterday my neighbour said to me her kitchen tap was broken",
+            "Yesterday my neighbour said to me the tap in her kitchen was broken",
+            "Yesterday our neighbour said that the tap in her kitchen was broken",
+            "Yesterday our neighbour said the tap in her kitchen was broken",
+            "Yesterday our neighbour told me that the tap in her kitchen was broken",
+            "Yesterday our neighbour told me the tap in her kitchen was broken",
+            "Yesterday our neighbour said to me that her kitchen tap was broken",
+            "Yesterday our neighbour said to me that the tap in her kitchen was broken",
+            "Yesterday our neighbour said to me her kitchen tap was broken",
+            "Yesterday our neighbour said to me the tap in her kitchen was broken",
+            "The neighbour said yesterday that her kitchen tap was broken",
+            "The neighbour said yesterday that the tap in her kitchen was broken",
+            "The neighbour said yesterday her kitchen tap was broken",
+            "The neighbour said yesterday the tap in her kitchen was broken",
+            "The neighbour told me yesterday that her kitchen tap was broken",
+            "The neighbour told me yesterday that the tap in her kitchen was broken",
+            "The neighbour told me yesterday her kitchen tap was broken",
+            "The neighbour told me yesterday the tap in her kitchen was broken",
+            "My neighbour said yesterday that her kitchen tap was broken",
+            "My neighbour said yesterday that the tap in her kitchen was broken",
+            "My neighbour said yesterday her kitchen tap was broken",
+            "My neighbour said yesterday the tap in her kitchen was broken",
+            "My neighbour told me yesterday that her kitchen tap was broken",
+            "My neighbour told me yesterday that the tap in her kitchen was broken",
+            "My neighbour told me yesterday her kitchen tap was broken",
+            "My neighbour told me yesterday the tap in her kitchen was broken",
+            "Our neighbour said yesterday that her kitchen tap was broken",
+            "Our neighbour said yesterday that the tap in her kitchen was broken",
+            "Our neighbour said yesterday her kitchen tap was broken",
+            "Our neighbour said yesterday the tap in her kitchen was broken",
+            "Our neighbour told me yesterday that her kitchen tap was broken",
+            "Our neighbour told me yesterday that the tap in her kitchen was broken",
+            "Our neighbour told me yesterday her kitchen tap was broken",
+            "Our neighbour told me yesterday the tap in her kitchen was broken"
           ]
         },
         {

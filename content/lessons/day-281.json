@@ -355,7 +355,13 @@
             "For a year Ann has played the drums",
             "For a year Ann has played drums",
             "For a year Ann's played the drums",
-            "For a year Ann's played drums"
+            "For a year Ann's played drums",
+            "Ann has been playing the drums for one year",
+            "Ann has been playing drums for one year",
+            "Ann has played the drums for one year",
+            "Ann has played drums for one year",
+            "Ann's played the drums for one year",
+            "Ann's played drums for one year"
           ]
         },
         {
@@ -383,8 +389,8 @@
           "prompt": "เขียนว่าคุณ (หรือคนที่คุณรู้จัก) ทำอะไรเป็นประจำมานานแล้ว ใช้ regularly กับ have / has been + -ing",
           "samples": [
             {
-              "en": "I have been swimming regularly since January.",
-              "th": "ฉันว่ายน้ำเป็นประจำมาตั้งแต่เดือนมกราคม"
+              "en": "I have been walking to work regularly since March.",
+              "th": "ฉันเดินไปทำงานเป็นประจำมาตั้งแต่เดือนมีนาคม"
             },
             {
               "en": "Leo has been practising chess regularly with Ann.",

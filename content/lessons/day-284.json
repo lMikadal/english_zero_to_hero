@@ -223,15 +223,15 @@
             },
             {
               "partner": {
-                "en": "Do you have anything special?",
-                "th": "คุณมีของพิเศษบ้างไหม"
+                "en": "That's interesting. What is special about your hobby?",
+                "th": "น่าสนใจ งานอดิเรกของคุณมีอะไรพิเศษ"
               },
               "sample": {
-                "en": "Yes, I have a few rare stamps, but they are not very valuable.",
-                "th": "มี ฉันมีแสตมป์หายากอยู่สองสามดวง แต่ไม่ได้มีค่ามาก"
+                "en": "I have a few rare stamps, but they are not very valuable.",
+                "th": "ฉันมีแสตมป์หายากอยู่สองสามดวง แต่ไม่ได้มีค่ามาก"
               },
               "hint": {
-                "th": "ใช้ rare หรือ valuable"
+                "th": "เล่าสิ่งที่พิเศษ (ใช้ rare, valuable หรือ I have been ...)"
               }
             },
             {
@@ -336,7 +336,7 @@
               "th": "โรสเล่นกีตาร์ทุกเย็น ฝึกบ่อย ๆ แล้วจะเก่งเอง"
             },
             {
-              "en": "For Nan, a wool scarf is a piece of cake.",
+              "en": "For Nan, knitting a wool scarf is a piece of cake.",
               "th": "สำหรับแนน การถักผ้าพันคอไหมพรมเป็นเรื่องง่ายมาก"
             }
           ],

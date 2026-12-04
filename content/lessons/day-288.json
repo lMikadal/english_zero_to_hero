@@ -233,7 +233,7 @@
             "th": "ตอบด้วยเสียง: นึกถึงข้อความที่คุณได้รับสัปดาห์นี้ ใครส่งมาและเขาพูดว่าอะไร ใช้ said (that) หรือ told me (that)"
           },
           "prompt": "Think of a message you received this week. Who sent it, and what did they say? Use said (that) or told me (that).",
-          "sampleAnswer": "On Monday my sister called me. Her voice was tired. She said that she was very busy at work, and she admitted that she was unable to sleep. She told me she would visit me on Saturday. She also warned me that her new cat was noisy.",
+          "sampleAnswer": "On Monday my sister called me. She was tired, and her voice was quiet. She said that she was very busy at work, and she admitted that she was unable to sleep. She told me she would visit me on Saturday. She also warned me that her new cat was noisy.",
           "keywords": [
             "said",
             "told"
@@ -375,7 +375,21 @@
             "Nan told me yesterday that she couldn't come",
             "Nan told me yesterday that she could not come",
             "Nan told me yesterday that she can't come",
-            "Nan told me yesterday that she cannot come"
+            "Nan told me yesterday that she cannot come",
+            "Nan said yesterday she couldn't come",
+            "Nan said yesterday she can't come",
+            "Nan told me yesterday she couldn't come",
+            "Nan told me yesterday she can't come",
+            "Yesterday Nan said that she was unable to come",
+            "Yesterday Nan said she was unable to come",
+            "Yesterday Nan told me that she was unable to come",
+            "Yesterday Nan told me she was unable to come",
+            "Yesterday Nan said to me that she was unable to come",
+            "Yesterday Nan said to me she was unable to come",
+            "Nan said yesterday that she was unable to come",
+            "Nan said yesterday she was unable to come",
+            "Nan told me yesterday that she was unable to come",
+            "Nan told me yesterday she was unable to come"
           ]
         },
         {
@@ -433,7 +447,31 @@
             "Dan told me he will be home late",
             "Dan told me he'll come home late",
             "Dan told me he'll get home late",
-            "Dan told me he'll be home late"
+            "Dan told me he'll be home late",
+            "Dan said that he will come home late",
+            "Dan said that he will get home late",
+            "Dan said that he will be home late",
+            "Dan said that he'll come home late",
+            "Dan said that he'll get home late",
+            "Dan said that he'll be home late",
+            "Dan said he will come home late",
+            "Dan said he will get home late",
+            "Dan said he will be home late",
+            "Dan said he'll come home late",
+            "Dan said he'll get home late",
+            "Dan said he'll be home late",
+            "Dan said to me that he will come home late",
+            "Dan said to me that he will get home late",
+            "Dan said to me that he will be home late",
+            "Dan said to me that he'll come home late",
+            "Dan said to me that he'll get home late",
+            "Dan said to me that he'll be home late",
+            "Dan said to me he will come home late",
+            "Dan said to me he will get home late",
+            "Dan said to me he will be home late",
+            "Dan said to me he'll come home late",
+            "Dan said to me he'll get home late",
+            "Dan said to me he'll be home late"
           ]
         },
         {
@@ -447,7 +485,7 @@
           "samples": [
             {
               "en": "My boss mentioned that the meeting was on Friday.",
-              "th": "หัวหน้าของฉันพูดถึงว่าการประชุมเป็นวันศุกร์"
+              "th": "หัวหน้าของฉันพูดขึ้นมาว่าการประชุมเป็นวันศุกร์"
             },
             {
               "en": "Ann mentioned that she had a new chess book.",

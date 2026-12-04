@@ -196,12 +196,12 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Office messages. 1. Reminder: the conference room is closed on Monday. The manager said that it would open again on Tuesday. 2. Dan's presentation: Dan told the team that his chart was ready. He said that the summary was on page two of the document. 3. Ann's mother called. She said she was sorry because the documents were late, but she would bring them in the afternoon. 4. Topic for next week: the new safety rules. The secretary said everyone should read them before the meeting.",
+          "text": "Office messages. 1. Reminder: the conference room is closed on Monday. The manager said that it would open again on Tuesday. 2. Dan's presentation: Dan told the team that his chart was ready. He said that the summary was on page two of the document. 3. A nurse from Chiang Mai called. She said she was sorry because the documents were late, but she would bring them in the afternoon. 4. Topic for next week: the new safety rules. The secretary said everyone should read them before the meeting.",
           "questions": [
             {
               "question": {
                 "en": "When will the conference room open again?",
-                "th": "ห้องประชุมใหญ่จะเปิดอีกครั้งเมื่อไร"
+                "th": "ห้องประชุมจะเปิดอีกครั้งเมื่อไร"
               },
               "choices": [
                 "On Tuesday.",
@@ -224,8 +224,8 @@
             },
             {
               "question": {
-                "en": "What did Ann's mother say?",
-                "th": "แม่ของแอนพูดว่าอะไร"
+                "en": "What did the nurse say?",
+                "th": "พยาบาลพูดว่าอะไร"
               },
               "choices": [
                 "She would bring the documents in the afternoon.",
@@ -246,7 +246,7 @@
             "th": "อ่านสำนวนแล้วฟังตัวอย่าง"
           },
           "titleTh": "สำนวน: ออกเดินทาง และช้ายังดีกว่าไม่ทำ",
-          "bodyTh": "สองสำนวนนี้ค้างจากสัปดาห์ 40 ใช้บ่อยเวลาพูดเรื่องการเดินทางและงานที่ส่งช้า เป็นภาษาพูดแบบเป็นกันเอง",
+          "bodyTh": "สองสำนวนนี้ใช้บ่อยเวลาพูดเรื่องการเดินทางและงานที่ส่งช้า เป็นภาษาพูดแบบเป็นกันเอง",
           "table": [
             [
               "สำนวน",
@@ -263,8 +263,8 @@
           ],
           "examples": [
             {
-              "en": "The conference starts at nine, so we will hit the road at six.",
-              "th": "การประชุมเริ่มเก้าโมง เราจะออกเดินทางตอนหกโมง"
+              "en": "The drive to Chiang Mai is long, so we will hit the road at five in the morning.",
+              "th": "ขับรถไปเชียงใหม่ไกล เราจะออกเดินทางตอนตีห้า"
             },
             {
               "en": "Dan's summary was two days late, but better late than never.",
@@ -342,7 +342,27 @@
             "My boss told me yesterday that the conference was cancelled",
             "My boss told me yesterday that the conference had been cancelled",
             "My manager told me yesterday that the conference was cancelled",
-            "My manager told me yesterday that the conference had been cancelled"
+            "My manager told me yesterday that the conference had been cancelled",
+            "Yesterday my boss said to me that the conference was cancelled",
+            "Yesterday my boss said to me that the conference had been cancelled",
+            "Yesterday my boss said to me the conference was cancelled",
+            "Yesterday my boss said to me the conference had been cancelled",
+            "Yesterday my manager said to me that the conference was cancelled",
+            "Yesterday my manager said to me that the conference had been cancelled",
+            "Yesterday my manager said to me the conference was cancelled",
+            "Yesterday my manager said to me the conference had been cancelled",
+            "My boss said yesterday that the conference was cancelled",
+            "My boss said yesterday that the conference had been cancelled",
+            "My boss said yesterday the conference was cancelled",
+            "My boss said yesterday the conference had been cancelled",
+            "My boss told me yesterday the conference was cancelled",
+            "My boss told me yesterday the conference had been cancelled",
+            "My manager said yesterday that the conference was cancelled",
+            "My manager said yesterday that the conference had been cancelled",
+            "My manager said yesterday the conference was cancelled",
+            "My manager said yesterday the conference had been cancelled",
+            "My manager told me yesterday the conference was cancelled",
+            "My manager told me yesterday the conference had been cancelled"
           ]
         },
         {
@@ -355,12 +375,12 @@
           "accept": [
             "Can you write a short summary of the meeting",
             "Could you write a short summary of the meeting",
-            "Can you please write a short summary of the meeting please",
-            "Can you please write a short summary of the meeting",
             "Can you write a short summary of the meeting please",
-            "Could you please write a short summary of the meeting please",
-            "Could you please write a short summary of the meeting",
             "Could you write a short summary of the meeting please",
+            "Can you please write a short summary of the meeting",
+            "Could you please write a short summary of the meeting",
+            "Can you write me a short summary of the meeting",
+            "Could you write me a short summary of the meeting",
             "Please write a short summary of the meeting"
           ]
         },

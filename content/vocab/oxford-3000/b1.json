@@ -686,7 +686,7 @@
     "ipa": { "us": "/ˈreɪlweɪ/", "uk": "/ˈreɪlweɪ/" },
     "th": "ทางรถไฟ",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "The railway goes along the river.", "th": "ทางรถไฟวิ่งเลียบแม่น้ำ" }, { "en": "The old railway station has been painted.", "th": "สถานีรถไฟเก่าได้รับการทาสีใหม่แล้ว" }],
+    "examples": [{ "en": "The railway goes along the river.", "th": "ทางรถไฟอยู่เลียบแม่น้ำ" }, { "en": "The old railway station has been painted.", "th": "สถานีรถไฟเก่าได้รับการทาสีใหม่แล้ว" }],
     "collocations": ["the railway station"],
     "forms": { "plural": "railways" }
   },
@@ -792,7 +792,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ɪnˈkɜːrɪdʒ/", "uk": "/ɪnˈkʌrɪdʒ/" },
-    "th": "กระตุ้นให้ (ทำอะไร), ส่งเสริมให้ลองทำ",
+    "th": "ส่งเสริมให้ (ทำอะไร), ทำให้กล้าลองทำ",
     "topics": ["communication"],
     "examples": [{ "en": "Ray encourages Leo to try new sports.", "th": "เรย์สนับสนุนให้ลีโอลองกีฬาใหม่ ๆ" }, { "en": "My teacher has always encouraged me.", "th": "ครูของฉันให้กำลังใจฉันเสมอ" }],
     "collocations": ["encourage someone to"],
@@ -842,7 +842,7 @@
     "ipa": { "us": "/ˈklaɪmɪŋ/", "uk": "/ˈklaɪmɪŋ/" },
     "th": "การปีนหน้าผา, กีฬาปีนผนัง",
     "topics": ["hobbies_sport"],
-    "examples": [{ "en": "Climbing is good exercise.", "th": "การปีนผนังเป็นการออกกำลังกายที่ดี" }, { "en": "Leo has been doing climbing at the sports centre.", "th": "ลีโอไปปีนผนังที่ศูนย์กีฬามาระยะหนึ่งแล้ว" }],
+    "examples": [{ "en": "Climbing is good exercise.", "th": "การปีนผนังเป็นการออกกำลังกายที่ดี" }, { "en": "Leo has been going climbing at the sports centre.", "th": "ลีโอไปปีนผนังที่ศูนย์กีฬามาระยะหนึ่งแล้ว" }],
     "countability": "uncountable",
     "collocations": ["go climbing", "a climbing wall"]
   },
@@ -878,7 +878,7 @@
     "ipa": { "us": "/ˈmenʃn/", "uk": "/ˈmenʃn/" },
     "th": "พูดถึง, เอ่ยถึง",
     "topics": ["communication"],
-    "examples": [{ "en": "Rose mentioned that the shop was closed.", "th": "โรสพูดถึงว่าร้านปิด" }, { "en": "Don't mention the party to Leo.", "th": "อย่าพูดเรื่องงานเลี้ยงให้ลีโอรู้" }],
+    "examples": [{ "en": "Rose mentioned that the shop was closed.", "th": "โรสพูดขึ้นมาว่าร้านปิด" }, { "en": "Don't mention the party to Leo.", "th": "อย่าพูดเรื่องงานเลี้ยงให้ลีโอรู้" }],
     "collocations": ["mention something to someone"],
     "forms": { "past": "mentioned", "pastParticiple": "mentioned" }
   },

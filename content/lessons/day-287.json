@@ -144,7 +144,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Our town this month. A lot of work has been done in our town. The library roof has been repaired after the storm, and the old wooden bridge near the market has been painted. The railway tunnel has been repaired too, so the temporary buses have stopped. A new outdoor gym has been built in the park, and a new sports centre with an indoor pool has been opened. The council has been working on a new bike path since last month. It hasn't been completed yet, but many people already cycle to work. Vehicles cannot use it, so it is good for safety.",
+          "text": "Our town this month. A lot of work has been done in our town. The library roof has been repaired after the storm, and the old wooden bridge near the market has been painted. The railway tunnel has been repaired too, so the temporary buses have stopped. A new outdoor gym has been built in the park, and a new sports centre with an indoor pool has been opened. The council has been working on a new bike path since last month. It hasn't been completed yet, but it will be ready in May. Vehicles cannot use it, so it is good for safety.",
           "questions": [
             {
               "question": {
@@ -209,7 +209,12 @@
             "I have been taking photos for three years",
             "I've been taking photos for three years",
             "I have taken photos for three years",
-            "For three years I have been taking photos"
+            "For three years I have been taking photos",
+            "I have been taking pictures for three years",
+            "I have taken pictures for three years",
+            "For three years I have been taking pictures",
+            "For three years I have taken photos",
+            "For three years I have taken pictures"
           ]
         },
         {

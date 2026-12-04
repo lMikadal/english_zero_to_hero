@@ -7423,7 +7423,7 @@
     "ipa": { "us": "/poʊst/", "uk": "/pəʊst/" },
     "th": "ไปรษณีย์ (จดหมายและพัสดุที่มาส่ง)",
     "topics": ["home"],
-    "examples": [{ "en": "Has the post come yet?", "th": "ไปรษณีย์มาส่งแล้วหรือยัง" }, { "en": "There is a letter for you in the post.", "th": "มีจดหมายถึงคุณในไปรษณีย์ที่มาส่ง" }],
+    "examples": [{ "en": "Has the post come yet?", "th": "ไปรษณีย์มาส่งแล้วหรือยัง" }, { "en": "There is a letter for you in the post.", "th": "ในไปรษณีย์ที่มาส่งมีจดหมายถึงคุณฉบับหนึ่ง" }],
     "countability": "uncountable",
     "collocations": ["the post"]
   },

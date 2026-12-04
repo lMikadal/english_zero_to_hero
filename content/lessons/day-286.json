@@ -79,7 +79,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Radio: Good news for people who cycle. The railway tunnel has been repaired, and the trains are running again. The temporary buses have stopped. The council has also announced a new outdoor exhibition in the park. It is not permanent: it finishes at the end of the month.",
+          "audioText": "Radio: Good news for people who take the train. The railway tunnel has been repaired, and the trains are running again. The temporary buses have stopped. The council has also announced a new outdoor exhibition in the park. It is not permanent: it finishes at the end of the month.",
           "question": {
             "en": "What has happened to the temporary buses?",
             "th": "รถเมล์ชั่วคราวเป็นอย่างไรแล้ว"
@@ -196,7 +196,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo's notebook: a busy month. A lot has happened in our town. The library roof has been repaired, and a new entrance has been built at the station. Workers have been repairing the railway tunnel, and the temporary buses have stopped now. A new sports centre has been opened, too. It has an indoor pool and a climbing wall, and the equipment is new. I have been going climbing there for two weeks. Grandpa Ray encourages me, and Dad says climbing is good for a healthy lifestyle. At home Mum has been playing the guitar every evening. She is very keen, but sometimes I can't concentrate on my homework!",
+          "text": "Leo's notebook: a busy month. A lot has happened in our town. The library roof has been repaired, and a new entrance has been built at the station. The railway tunnel has been repaired, and the temporary buses have stopped now. A new sports centre has been opened, too. It has an indoor pool and a climbing wall, and the equipment is new. I have been going climbing there for two weeks. Grandpa Ray encourages me, and Dad says climbing is good for a healthy lifestyle. At home Mum has been playing the guitar every evening. She is very keen, but sometimes I can't concentrate on my homework!",
           "questions": [
             {
               "question": {
@@ -288,7 +288,12 @@
           "accept": [
             "The library has displayed forty photos",
             "Forty photos have been displayed at the library",
-            "Forty photos have been displayed in the library"
+            "Forty photos have been displayed in the library",
+            "The library has displayed forty pictures",
+            "Forty pictures have been displayed at the library",
+            "Forty pictures have been displayed in the library",
+            "The library has shown forty photos",
+            "The library has shown forty pictures"
           ]
         },
         {

@@ -75,7 +75,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Recording: Hello, this is Dan. I am unable to answer the phone now. Please leave a message, and I will call you back. Ray: Hi Dan, it's Ray. I have been trying to call you all morning, but your line was busy. My bike is broken again. Please call me back after five. Thanks.",
+          "audioText": "Recording: Hello, this is Dan. I am unable to answer the phone now. Please leave a message, and I will call you back. Ray: Hi Dan, it's Ray. I have been trying to call you all morning, but your line has been busy. My bike is broken again. Please call me back after five. Thanks.",
           "question": {
             "en": "What does Ray want Dan to do?",
             "th": "เรย์อยากให้แดนทำอะไร"
@@ -123,7 +123,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Rose: Dan, did you listen to Ray's message? Dan: Not yet. What did he say? Rose: He said that he had been trying to call you all morning. He said that his bike was broken again, and he asked you to call him back. Dan: Fine, I will respond after work.",
+          "audioText": "Rose: Dan, did you listen to Ray's message? Dan: Not yet. What did he say? Rose: He said that he had been trying to call you all morning. He said that his bike was broken again, and he asked you to call him back. Dan: Fine, I will call him back after work.",
           "question": {
             "en": "What did Ray say about his bike?",
             "th": "เรย์พูดถึงจักรยานของเขาว่าอย่างไร"
@@ -414,7 +414,25 @@
             "Yesterday Ray told me the line was busy all morning",
             "Yesterday Ray told me the line had been busy all morning",
             "Ray said yesterday that the line was busy all morning",
-            "Ray said yesterday that the line had been busy all morning"
+            "Ray said yesterday that the line had been busy all morning",
+            "Ray said yesterday the line was busy all morning",
+            "Ray said yesterday the line had been busy all morning",
+            "Ray told me yesterday that the line was busy all morning",
+            "Ray told me yesterday that the line had been busy all morning",
+            "Ray told me yesterday the line was busy all morning",
+            "Ray told me yesterday the line had been busy all morning",
+            "Yesterday Ray said to me that the line was busy all morning",
+            "Yesterday Ray said to me that the line had been busy all morning",
+            "Yesterday Ray said to me the line was busy all morning",
+            "Yesterday Ray said to me the line had been busy all morning",
+            "Yesterday Ray said that the line was busy the whole morning",
+            "Yesterday Ray said that the line had been busy the whole morning",
+            "Yesterday Ray said the line was busy the whole morning",
+            "Yesterday Ray said the line had been busy the whole morning",
+            "Yesterday Ray told me that the line was busy the whole morning",
+            "Yesterday Ray told me that the line had been busy the whole morning",
+            "Yesterday Ray told me the line was busy the whole morning",
+            "Yesterday Ray told me the line had been busy the whole morning"
           ]
         },
         {
