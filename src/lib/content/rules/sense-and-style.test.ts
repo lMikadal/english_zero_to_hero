@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkButComma, checkFirstDeterminer, checkPosSense, checkReportedSpeechNotYet, checkSampleCopiesModel, checkThaiSynonymAccept, checkUseInSentenceCopy } from "./sense-and-style";
+import { checkButComma, checkFirstDeterminer, checkPosSense, checkSampleCopiesModel, checkThaiSynonymAccept, checkUseInSentenceCopy } from "./sense-and-style";
 import { structuresIn } from "./structure-not-yet";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -44,22 +44,11 @@ describe("but-comma (warning): but + subject + verb without a comma, in a card a
   });
 });
 
-describe("reported-speech-not-yet (error): says / said (that) + subject + could / would / was / were / had", () => {
-  const run = (t: string, day = 217) => tags(checkReportedSpeechNotYet(ctxOf(say(t, day), day)));
-  it("flags reported speech before phase 4 and not after", () => {
-    for (const t of ["He says he could count the people.", "Rose said that she was tired.", "Dan said he would come.", "They say they were late.", "Ann said she had a cat."]) expect(run(t), t).toEqual(["reported-speech-not-yet:error"]);
-    // the real day of reported statements in the approved phase-4 outline (docs/CURRICULUM.md 7.3), not the phase-4 placeholder 271
-    expect(run("Rose said that she was tired.", 287)).toEqual(["reported-speech-not-yet:error"]);
-    expect(run("Rose said that she was tired.", 288)).toEqual([]);
-  });
-  it("is quiet on a direct quote and on says + a present clause", () => {
-    for (const t of ["He said: I was nervous.", "Rose says: \"I was tired.\"", "Ray says a calm life is a good life.", "Leo said sorry.", "She said, \"I would go.\""]) expect(run(t), t).toEqual([]);
-  });
-  it("told me a story is not reported speech for the old warning detector; told me that / told me to is", () => {
+describe("reported speech is a grammar-not-yet gate since weeks 41-42 (reported-statements 288), not a rule of this file", () => {
+  it("told me a story is not a reported command for structure-not-yet; told me to is", () => {
     const h = { nouns: new Set<string>(), adjectives: new Set<string>(), participles: new Set<string>() };
     const ids = (s: string) => structuresIn(s, h).map((d) => d.id);
     expect(ids("Ann told me an embarrassing story.")).toEqual([]);
-    expect(ids("She told me that she was tired.")).toContain("reported-speech");
     expect(ids("Dan told him to rest.")).toContain("reported-command"); // its own detector since week 39b (day 296)
   });
 });

@@ -10,10 +10,10 @@ const H: StructureHelpers = {
 const ids = (s: string) => structuresIn(s, H).map((x) => x.id);
 
 const POSITIVE: [string, string][] = [
-  ["passive", "No one has been hurt."], ["passive", "Three people have been rescued."], ["passive", "The house has been built."], 
+  ["modal-passive", "The park will be opened by the mayor."], ["modal-passive", "The road is being repaired by the town."], ["modal-passive", "The work will be finished by the team."], 
   ["bare-quote-command", "The referee says stop."], ["bare-quote-command", "The teacher said wait."],
   ["non-defining-relative", "My friend, who lives in Chiang Mai, is a nurse."], ["non-defining-relative", "Leo, who is nine, likes chess."], ["non-defining-relative", "The house, which is old, is big."],
-  ["reported-speech", "He said that he was tired."], ["reported-speech", "She told me that she was late."], ["reported-question", "Leo asked if I was ready."], ["reported-question", "She asked me whether it was far."],
+  ["reported-question", "Leo asked if I was ready."], ["reported-question", "She asked me whether it was far."],
   ["reported-command", "The doctor told me to rest."], ["reported-command", "Rose told him not to run."],
   ["shall", "Shall we go?"], ["shall", "Shall I help you?"],
   ["perfect-modal", "He must have been tired."], ["perfect-modal", "She might have gone home."], ["perfect-modal", "It can't have been the cat."], ["should-have", "You should have visited Mali."], ["should-have", "We shouldn't have eaten it."], ["perfect-modal", "They may not have seen it."],
@@ -52,23 +52,29 @@ describe("structure-not-yet detectors: every structure the validator should hold
     expect(ids("The bridge was built in 1900.")).toEqual([]);
     expect(ids("The book was written by Ray.")).toEqual([]);
     expect(ids("The man who lives here is a doctor.")).toEqual([]);
-    expect(ids("The house has been built.")).toContain("passive");
+    // the perfect passive (282) and reported statements (288) are ERROR gates of grammar-not-yet since weeks 41-42 (perfect-passive, reported-statements)
+    expect(ids("The house has been built.")).toEqual([]);
+    expect(ids("He said that he was tired.")).toEqual([]);
+    expect(STRUCTURE_DETECTORS.filter((d) => d.id === "passive" || d.id === "reported-speech")).toEqual([]);
     // conditionals (190, 197), the present continuous for the future (198), would outside would like (204), could / was able to (211) and might / may (260)
     // are ERROR gates of grammar-not-yet, not warnings here
     expect(STRUCTURE_DETECTORS.filter((d) => ["conditional-if", "present-continuous-future", "would-other", "could-past-ability", "might-may-shall"].includes(d.id))).toEqual([]);
   });
   it("puts every phase-4 structure on its real day from the approved outline (docs/CURRICULUM.md 7.3), so day 271 does not unlock them all at once", () => {
     const dayOf = (id: string) => STRUCTURE_DETECTORS.find((d) => d.id === id)?.day;
-    expect(Object.fromEntries(["passive", "reported-speech", "reported-question", "reported-command", "it-adj-to", "third-conditional", "should-have", "perfect-modal", "non-defining-relative", "shall", "question-tag"].map((id) => [id, dayOf(id)]))).toEqual({
-      passive: 282, "reported-speech": 288, "reported-question": 295, "reported-command": 296, "it-adj-to": 310, "third-conditional": 316, "should-have": 323,
+    expect(Object.fromEntries(["reported-question", "reported-command", "it-adj-to", "third-conditional", "should-have", "perfect-modal", "non-defining-relative", "shall", "question-tag"].map((id) => [id, dayOf(id)]))).toEqual({
+      "reported-question": 295, "reported-command": 296, "it-adj-to": 310, "third-conditional": 316, "should-have": 323,
       "perfect-modal": 330, "non-defining-relative": 331, shall: 344, "question-tag": 345,
     });
     // not taught as a model at all (CURRICULUM 7.6: have got is only named on a card; a bare quoted command is a style error): never allowed
     expect(dayOf("have-got")).toBe(NEVER_DAY);
     expect(dayOf("bare-quote-command")).toBe(NEVER_DAY);
+    // a passive with a modal / being + by (will be opened by, is being repaired by) is not taught in phase 4 (CURRICULUM 7.6)
+    expect(dayOf("modal-passive")).toBe(NEVER_DAY);
     expect(NEVER_DAY).toBeGreaterThan(365);
-    // there was / will be (271) and the past perfect (274) are ERROR gates of grammar-not-yet since weeks 39b-40: no warning detector left before day 282
-    expect(STRUCTURE_DETECTORS.filter((d) => d.day >= PHASE_4_DAY && d.day < 282).map((d) => [d.id, d.day])).toEqual([]);
+    // there was / will be (271), the past perfect (274), the present perfect continuous (281), the perfect passive (282) and reported statements (288, 289)
+    // are ERROR gates of grammar-not-yet: no warning detector left before day 295
+    expect(STRUCTURE_DETECTORS.filter((d) => d.day >= PHASE_4_DAY && d.day < 295).map((d) => [d.id, d.day])).toEqual([]);
   });
   it.each(POSITIVE)("%s fires on: %s", (id, sentence) => expect(ids(sentence), sentence).toContain(id));
   it.each(NEGATIVE)("is quiet on: %s", (sentence) => expect(ids(sentence), sentence).toEqual([]));

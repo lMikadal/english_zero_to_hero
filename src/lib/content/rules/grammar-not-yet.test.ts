@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, RELATIVE_WHERE_WHOSE_DAY, PHRASAL_VERBS_1_DAY, PHRASAL_VERBS_2_DAY, MODALS_DEDUCTION_DAY, THERE_WAS_DAY, REFLEXIVES_DAY, PAST_PERFECT_DAY, PAST_PERFECT_STORY_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, RELATIVE_WHERE_WHOSE_DAY, PHRASAL_VERBS_1_DAY, PHRASAL_VERBS_2_DAY, MODALS_DEDUCTION_DAY, THERE_WAS_DAY, REFLEXIVES_DAY, PAST_PERFECT_DAY, PAST_PERFECT_STORY_DAY, PP_CONTINUOUS_DAY, PERFECT_PASSIVE_DAY, REPORTED_STATEMENTS_DAY, REPORTED_TIME_PLACE_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -1012,5 +1012,56 @@ describe("phase 4 weeks 39b-40: there was / were / will be 271, reflexives 272, 
       expect(has(275, t, 275), t).toBe(false);
     }
     for (const t of ["By the time we arrived, the bus had left.", "The bus had left before we arrived.", "When we arrived, the bus left.", "After Leo had eaten, he went out."]) expect(has(274, t, 275), t).toBe(false);
+  });
+});
+
+describe("phase 4 weeks 41-42: present perfect continuous 281, perfect passive 282, reported statements 288, reported time and place words 289", () => {
+  const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
+  const bank = [vb("learn"), vb("play"), vb("wait"), vb("paint"), vb("work"), vb("rain"), vb("ski"), vb("swim", { past: "swam", pastParticiple: "swum" }), vb("open"), vb("repair"), vb("build", { past: "built", pastParticiple: "built" }),
+    vb("close"), vb("come", { past: "came", pastParticiple: "come" }), vb("be", { past: "was", pastParticiple: "been" }), vb("like"), vb("tell", { past: "told", pastParticiple: "told" }), vb("say", { past: "said", pastParticiple: "said" }),
+    vb("call"), vb("leave", { past: "left", pastParticiple: "left" }), vb("interest"), vb("hurt", { past: "hurt", pastParticiple: "hurt" }), vb("plant"), vb("finish"), vb("lose", { past: "lost", pastParticiple: "lost" })];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  const has = (day: number, t: string, d: number) => at(day, t).some((p) => p.message.includes(`first allowed on day ${d}`));
+  it("registers the days and the structures", () => {
+    expect([PP_CONTINUOUS_DAY, PERFECT_PASSIVE_DAY, REPORTED_STATEMENTS_DAY, REPORTED_TIME_PLACE_DAY]).toEqual([281, 282, 288, 289]);
+    for (const [id, day] of [["present-perfect-continuous", 281], ["perfect-passive", 282], ["reported-statements", 288], ["reported-time-place", 289]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
+  });
+  it("have / has been + a verb-ing, its questions and How long ...? are gated at 281 (an error)", () => {
+    for (const t of ["I have been learning English for a year.", "Leo has been playing football since he was six.", "How long have you been waiting?", "Has Mali been painting all day?", "She's been working since eight.", "We've been waiting for an hour.", "It has been raining all morning.", "They haven't been sleeping well.", "I have not been working today."]) {
+      expect(has(280, t, 281), t).toBe(true);
+      expect(has(281, t, 281), t).toBe(false);
+    }
+    expect(at(280, "I have been learning English for a year.").every((p) => p.severity !== "warning")).toBe(true);
+  });
+  it("been to / been + adjective, have ever / never been skiing (go skiing) and the past continuous are older and free", () => {
+    for (const t of ["I have been to Japan.", "It has been interesting.", "Have you ever been skiing?", "Leo has never been skiing.", "I was working.", "He has been busy.", "I have been here for a year.", "It has been a long day."]) expect(has(200, t, 281), t).toBe(false);
+  });
+  it("has / have / had been + a past participle (the perfect passive) is gated at 282 (an error, was a warning of structure-not-yet)", () => {
+    for (const t of ["The library has been repaired.", "A new park has been opened.", "Three houses have been built.", "The roof's been repaired.", "It hasn't been finished yet.", "No one has been hurt.", "The trees have just been planted."]) {
+      expect(has(281, t, 282), t).toBe(true);
+      expect(has(282, t, 282), t).toBe(false);
+    }
+    expect(at(281, "The library has been repaired.").every((p) => p.severity !== "warning")).toBe(true);
+  });
+  it("has been + an adjective-like participle, has been to and the present / past passive are older and free", () => {
+    for (const t of ["He has been tired.", "She has been married for ten years.", "The shop has been closed since Monday.", "He has been lost.", "The bridge was built in 1900.", "The shop is closed.", "I have been to the new park."]) expect(has(250, t, 282), t).toBe(false);
+  });
+  it("said (that) / told + person (that) + a clause is gated at 288 (an error, was the error rule reported-speech-not-yet and a warning of structure-not-yet)", () => {
+    for (const t of ["Rose said that she was tired.", "Dan said he would come.", "Ann said she had a cat.", "He told me that he was late.", "She told Leo she'd call later.", "Ray said there was a problem.", "Nan said to me that the bus was late.", "Leo told his mum he had lost his key.", "Mali said it's cold.", "He said the bus wasn't late.", "Dan said the new library is open."]) {
+      expect(has(287, t, 288), t).toBe(true);
+      expect(has(288, t, 288), t).toBe(false);
+    }
+    expect(at(287, "Rose said that she was tired.").every((p) => p.severity !== "warning")).toBe(true);
+  });
+  it("says / say + a clause (present, since phase 2), a direct quote, said + a noun and told + person + to are free of the 288 gate", () => {
+    for (const t of ["Ray says a calm life is a good life.", "Leo says that the film is good.", "They say they were late.", "He says he could count the people.", "He said: I was nervous.", "She said, \"I would go.\"", "\"I am tired,\" Leo said.", "Leo said sorry.", "Ann said hello to Ray.",
+      "Ann told me an embarrassing story.", "Dan told him to rest.", "She said it again.", "I told you so.", "Tell him that I am late.", "He said the word slowly.", "What he said was true."]) expect(has(250, t, 288), t).toBe(false);
+  });
+  it("a reported statement with a shifted time or place expression (that day, the next day, the day before, the previous week) is gated at 289", () => {
+    for (const t of ["He said he would come the next day.", "She told me that she had been ill the day before.", "Dan said he was busy that day.", "Rose said the shop had opened the previous week.", "Nan said she would call the following morning."]) {
+      expect(has(288, t, 289), t).toBe(true);
+      expect(has(289, t, 289), t).toBe(false);
+    }
+    for (const t of ["The next day we went home.", "That day it rained.", "He said he would come tomorrow.", "We met the day before the party."]) expect(has(288, t, 289), t).toBe(false);
   });
 });
