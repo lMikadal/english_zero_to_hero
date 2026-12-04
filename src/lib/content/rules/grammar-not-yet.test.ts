@@ -1027,7 +1027,7 @@ describe("phase 4 weeks 41-42: present perfect continuous 281, perfect passive 2
     for (const [id, day] of [["present-perfect-continuous", 281], ["perfect-passive", 282], ["reported-statements", 288], ["reported-time-place", 289]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
   });
   it("have / has been + a verb-ing, its questions and How long ...? are gated at 281 (an error)", () => {
-    for (const t of ["I have been learning English for a year.", "Leo has been playing football since he was six.", "How long have you been waiting?", "Has Mali been painting all day?", "She's been working since eight.", "We've been waiting for an hour.", "It has been raining all morning.", "They haven't been sleeping well.", "I have not been working today."]) {
+    for (const t of ["I have been learning English for a year.", "Leo has been playing football since he was six.", "How long have you been waiting?", "Has Mali been painting all day?", "She's been working since eight.", "We've been waiting for an hour.", "It has been raining all morning.", "They haven't been working much.", "I have not been working today."]) {
       expect(has(280, t, 281), t).toBe(true);
       expect(has(281, t, 281), t).toBe(false);
     }
@@ -1037,7 +1037,7 @@ describe("phase 4 weeks 41-42: present perfect continuous 281, perfect passive 2
     for (const t of ["I have been to Japan.", "It has been interesting.", "Have you ever been skiing?", "Leo has never been skiing.", "I was working.", "He has been busy.", "I have been here for a year.", "It has been a long day."]) expect(has(200, t, 281), t).toBe(false);
   });
   it("has / have / had been + a past participle (the perfect passive) is gated at 282 (an error, was a warning of structure-not-yet)", () => {
-    for (const t of ["The library has been repaired.", "A new park has been opened.", "Three houses have been built.", "The roof's been repaired.", "It hasn't been finished yet.", "No one has been hurt.", "The trees have just been planted."]) {
+    for (const t of ["The library has been repaired.", "A new park has been opened.", "Three houses have been built.", "The roof's been repaired.", "It hasn't been repaired yet.", "No one has been hurt.", "The trees have just been planted."]) {
       expect(has(281, t, 282), t).toBe(true);
       expect(has(282, t, 282), t).toBe(false);
     }

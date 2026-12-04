@@ -3,7 +3,8 @@
 // phase-4 structure sits on its real day from the approved phase-4 outline (docs/CURRICULUM.md 7.3; the constants below). Structures that cannot be found cheaply (verb + to / bare infinitive patterns,
 // "so / such", future "will" for decisions, noun clauses after "know / think") are NOT here: leave them to the reviewer.
 // Conditionals (if / unless) and the present continuous for the future were detectors here until weeks 28-29; they are now ERROR gates of grammar-not-yet; so are would beyond would like (204) and could / was able to (211) since weeks 30-31,
-// and where / whose relatives (246) and the phrasal verbs of the bank (253 / 254, one gate per entry) since weeks 36-37, and might / may (260) since week 38.
+// and where / whose relatives (246) and the phrasal verbs of the bank (253 / 254, one gate per entry) since weeks 36-37, and might / may (260) since week 38,
+// and the present perfect continuous (281), the perfect passive (282) and reported statements (288, 289) since weeks 41-42.
 import type { Problem } from "../loader";
 import type { Exercise } from "../schema";
 import { isParticipleLike } from "@/lib/answers/equivalents";
@@ -19,8 +20,6 @@ export const STRUCTURE_NOT_YET_RULE = "structure-not-yet";
 export const PHASE_4_DAY = 271;
 /** The real days of the phase-4 structures (approved outline, docs/CURRICULUM.md 7.3). Each detector waits for its own week. */
 export const PAST_PERFECT_DAY = 274;
-export const PERFECT_PASSIVE_DAY = 282;
-export const REPORTED_STATEMENTS_DAY = 288;
 export const REPORTED_QUESTIONS_DAY = 295;
 export const REPORTED_COMMANDS_DAY = 296;
 export const IT_ADJ_TO_DAY = 310;
@@ -36,23 +35,22 @@ export const NEVER_DAY = 366;
 export type StructureHelpers = { nouns: ReadonlySet<string>; adjectives: ReadonlySet<string>; participles: ReadonlySet<string> };
 export type StructureDetector = { id: string; day: number; what: string; test: (s: string, h: StructureHelpers) => boolean };
 
-const ADJ_PARTICIPLES = new Set(["married", "lost", "tired", "bored", "interested", "excited", "worried", "scared", "surprised", "crowded", "closed", "open", "born", "dressed", "broken", "finished", "used", "ready", "relaxed", "shocked", "pleased", "satisfied", "confused", "disappointed", "embarrassed", "frightened", "amazed"]);
 const BY_NOT_AGENT = /^(?:by\s+(?:\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight|then|bus|train|car|boat|taxi|plane|bike|air|sea|hand|myself|yourself|himself|herself|itself|ourselves|themselves|the\s+(?:end|time|way|side|sea|river|lake|window|door)))/;
 
 const perfectParticiple = (w: string, h: StructureHelpers) => h.participles.has(w) || (isParticipleLike(w) && !h.nouns.has(w));
 
 export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
+  // the perfect passive (has / have been + past participle, 282) is an ERROR gate of grammar-not-yet since week 41 (perfect-passive); what is left here is a
+  // passive with a modal or with being + a by-agent (will be opened by, is being repaired by), which phase 4 does not teach (docs/CURRICULUM.md 7.6)
   {
-    id: "passive", day: PERFECT_PASSIVE_DAY, what: "the perfect passive (has / have been + past participle: has been rescued); the present (225) and past (232) passive are error gates of grammar-not-yet",
-    test: (s, h) =>
-      [...s.matchAll(/\b(?:been|being|be)\s+(?:not\s+)?([a-z]+)\s+(by\b[^.?!]*)/g)].some((m) => (h.participles.has(m[1]) || isParticipleLike(m[1])) && !BY_NOT_AGENT.test(m[2])) ||
-      [...s.matchAll(/\b(?:has|have|had)\s+(?:not\s+|never\s+|just\s+|already\s+)*been\s+(?:(?:not|never|just|already|also)\s+)*([a-z]+)\b/g)].some((m) => (h.participles.has(m[1]) || isParticipleLike(m[1])) && !h.adjectives.has(m[1]) && !ADJ_PARTICIPLES.has(m[1]) && m[1] !== "been"),
+    id: "modal-passive", day: NEVER_DAY, what: "a passive with a modal or being + by (will be opened by the mayor, is being repaired by the town); not taught in this course",
+    test: (s, h) => [...s.matchAll(/\b(?:be|being)\s+(?:not\s+)?([a-z]+)\s+(by\b[^.?!]*)/g)].some((m) => (h.participles.has(m[1]) || isParticipleLike(m[1])) && !BY_NOT_AGENT.test(m[2])),
   },
   {
     id: "non-defining-relative", day: NON_DEFINING_DAY, what: "a non-defining relative clause (a comma + who / which: My friend, who lives in Chiang Mai, ...)",
     test: (s, h) => !s.trim().endsWith("?") && [...s.matchAll(/\b([a-z]+)\s*,\s*(?:who|which)\s+[a-z]/g)].some((m) => h.nouns.has(m[1]) || NAMES.has(m[1])),
   },
-  { id: "reported-speech", day: REPORTED_STATEMENTS_DAY, what: "reported speech (said that / told me (that) + a clause)", test: (s) => /\b(?:said|says|say)\s+that\b|\btold\s+(?:me|him|her|us|them|you)\s+(?:that|i|you|he|she|it|we|they)\b/.test(s) },
+  // reported statements (said (that) / told + person (that) + a clause, 288) and their time words (289) are ERROR gates of grammar-not-yet since week 42
   { id: "reported-question", day: REPORTED_QUESTIONS_DAY, what: "a reported question (asked (me) if / whether)", test: (s) => /\basked\s+(?:(?:me|him|her|us|them|you)\s+)?(?:if|whether)\b/.test(s) },
   // only "told + person + (not) to": "asked us to write" is the ordinary verb pattern ask + person + to (phase 3), not the reported-command card
   { id: "reported-command", day: REPORTED_COMMANDS_DAY, what: "a reported command (told me to / told him not to)", test: (s) => /\btold\s+(?:me|him|her|us|them|you)\s+(?:not\s+)?to\s+[a-z]/.test(s) },
