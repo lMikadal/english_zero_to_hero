@@ -62,3 +62,10 @@ describe("purpose-accept (error): a Thai เพื่อ answer with to + verb m
     expect(run("เขาโทรมาเพื่อบอกว่าเขาจะมาสาย", ["He called to say that he would be late", "He called in order to say that he would be late"])).toEqual([]);
   });
 });
+
+describe("however-punctuation (week 44 first use): a mention of the word is not a linking however", () => {
+  const run = (t: string) => tags(checkHoweverPunctuation(ctxOf(say(t))));
+  it("is quiet on a capital However in the middle of a sentence (the word named in an instruction) and on the word alone", () => {
+    for (const t of ["Use although once and However once.", "Use although or However, and to or so that.", "However", "Write However at the start."]) expect(run(t), t).toEqual([]);
+  });
+});

@@ -86,3 +86,13 @@ describe("fronted-variant (warning): the fronted sentence must be accepted", () 
     expect(run(arrange("She always drinks tea"))).toEqual([]);
   });
 });
+
+describe("frontedVariants (week 44): a time phrase after although / so that / because / in order to may belong to that clause", () => {
+  it("does not front a trailing time phrase in a sentence with although, so that, because or in order to", () => {
+    for (const s of ["I charge my tablet every night so that it is ready in the morning", "Although Ray does not like technology, he uses a smart phone every day", "Ray uses a smart phone although he does not like it every day",
+      "I go to bed early because I work in the morning", "I leave early in order to get a seat every day"]) expect(variants(s), s).toEqual([]);
+  });
+  it("still fronts it in a plain sentence", () => {
+    expect(variants("I charge my tablet every night")).toEqual(["Every night I charge my tablet"]);
+  });
+});
