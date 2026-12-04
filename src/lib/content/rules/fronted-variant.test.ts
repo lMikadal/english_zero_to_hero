@@ -49,6 +49,10 @@ describe("frontedVariants never suggests a sentence with another meaning", () =>
     expect(variants("I play a game after dinner")).toEqual(["After dinner I play a game"]);
     expect(variants("She eats dinner before bed")).toEqual(["Before bed she eats dinner"]);
   });
+  it("never fronts before / after + a pronoun alone (before this one, after that, before it): the pronoun needs the sentence before it", () => {
+    for (const s of ["The old boat had survived many storms before this one", "I went home after that", "We ate lunch before it", "She called me after them"]) expect(variants(s), s).toEqual([]);
+    expect(variants("The old boat had survived many storms before the war")).toEqual(["Before the war the old boat had survived many storms"]);
+  });
   it("keeps the capital of a name that is not in PROPER_NAMES; lowers only function words and known words", () => {
     expect(variants("London sometimes feels cold")).toEqual(["Sometimes London feels cold"]);
     expect(variants("Somchai walks to school every day")).toEqual(["Every day Somchai walks to school"]);
