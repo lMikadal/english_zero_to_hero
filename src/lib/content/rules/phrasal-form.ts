@@ -102,8 +102,19 @@ export function phrasalVariants(answer: string, entries: readonly PhrasalEntry[]
       // together: an object of a determiner + one or two words right after the particle, ending the clause (the light, the TV, his blue bag)
       const at = head + 2;
       if (!/^(?:the|a|an|my|your|his|her|its|our|their|this|that|these|those|some)$/.test(bare[at] ?? "")) continue;
-      for (const n of [2, 3]) {
-        if (at + n > words.length) break;
+      for (const base of [2, 3]) {
+        if (at + base > words.length) break;
+        // two objects joined by and are one object ("take off your belt and your jacket" -> "take your belt and your jacket off")
+        let n = base;
+        if (!punct(words[at + base - 1]) && bare[at + base] === "and") {
+          const det = /^(?:the|a|an|my|your|his|her|its|our|their|this|that|these|those|some)$/.test(bare[at + base + 1] ?? "") ? 1 : 0;
+          for (const m of [1, 2]) {
+            const end = at + base + 1 + det + m;
+            if (end > words.length) break;
+            // without a determiner after "and" only a phrase that ends the answer or a clause is an object ("put down my bag and lay down" is two verbs)
+            if (punct(words[end - 1]) || end === words.length || (det === 1 && isBoundary(bare[end]))) { n = end - at; break; }
+          }
+        }
         const last = words[at + n - 1];
         if (!(punct(last) || at + n === words.length || isBoundary(bare[at + n]))) continue;
         const object = words.slice(at, at + n);

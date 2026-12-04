@@ -99,5 +99,7 @@ describe("phrasal-object-accept: two objects joined by and are one object (revie
     expect(out[0].message).not.toContain("put your coat on and");
     expect(run(translate(["Please put on your coat and your glasses", "Please put your coat and your glasses on"]))).toEqual([]);
     expect(run(translate(["Put on your coat and glasses", "Put your coat and glasses on"]))).toEqual([]);
+    // and + a verb is a second clause, not a second object (d270-write-04)
+    expect(run(translate(["I picked up my bag and put on my coat", "I picked my bag up and put on my coat", "I picked up my bag and put my coat on", "I picked my bag up and put my coat on"]))).toEqual([]);
   });
 });
