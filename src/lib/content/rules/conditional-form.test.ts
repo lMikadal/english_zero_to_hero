@@ -137,3 +137,13 @@ describe("zero-when-accept (error): Thai ถ้า ... ก็ ... with an If + p
   });
 });
 
+
+describe("clause-order-accept (week 43): a reported question with a person and a time word before if / when is not a condition", () => {
+  const run = (ex: Exercise) => checkClauseOrderAccept(ctxOf(ex));
+  it("is quiet on asked (+ person / the nurse) + yesterday / last week + if / when", () => {
+    for (const a of ["The receptionist asked me yesterday if I had an appointment", "The receptionist asked yesterday if I had an appointment", "The doctor asked me last week when the pain started", "The nurse asked Ray yesterday if he was tired", "The manager asked the nurse today if she could work"]) expect(run(tr([a])), a).toEqual([]);
+  });
+  it("still asks for the other order of a real condition after a time word", () => {
+    expect(run(tr(["I will stay home tomorrow if it rains"]))).toHaveLength(1);
+  });
+});
