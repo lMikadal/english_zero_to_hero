@@ -35,7 +35,7 @@ describe("blank-choices (warning): a Thai hint with several English answers must
   });
 });
 
-describe("blank-choices: เริ่ม (start / begin) and กลับมาถึง (get back / come back) (review PR #106)", () => {
+describe("blank-choices: เริ่ม (start / begin) and กลับมาถึง (get back / come back) (review PR 106)", () => {
   it("warns when the hint names no English verb", () => {
     for (const [th, text, answer] of [
       ["เติมกริยา (สอน: present perfect; เริ่ม: อดีต)", "Rose has ___ English for six years. Last year she ___ a new class.", ["taught", "started"]],

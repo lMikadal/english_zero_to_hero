@@ -1,4 +1,4 @@
-// Two rules from the review of PR #106 (days 260-270):
+// Two rules from the review of PR 106 (days 260-270):
 //  before-speaking-order (WARNING): an instruction that says "ก่อนพูด" (before you speak) in a section that comes AFTER the speaking section of the same
 //    lesson (sections always run pronunciation, listening, speaking, reading, writing): the learner has already spoken. Say "ที่คุณเพิ่งเล่า" instead,
 //    or move the item. (A hint that the learner may plan notes before speaking, inside the speaking section, is fine.)
