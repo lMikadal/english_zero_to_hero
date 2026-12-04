@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkReportedForm, checkReportedThatAccept } from "./reported-form";
+import { checkReportedForm, checkReportedSameDayShift, checkReportedThatAccept } from "./reported-form";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
@@ -63,5 +63,15 @@ describe("reported-that-accept (PR #114 review): told + person also needs said t
     const acc = ["Yesterday Nan said that she was tired", "Yesterday Nan said she was tired"];
     expect(msgs("แนนบอกเมื่อวานว่าเธอเหนื่อย", acc)).toContain('"Nan said yesterday that she was tired"');
     expect(msgs("เมื่อวานแนนบอกว่าเธอเหนื่อย", acc)).toBe("");
+  });
+});
+
+describe("reported-same-day-shift (warning): the next day / that day in a report with no other day in the item", () => {
+  const run = (t: string) => tags(checkReportedSameDayShift(ctxOf(say(t, 292), 292)));
+  it("warns when nothing in the item says the report is told on another day", () => {
+    for (const t of ["Leo: He came at ten. He said that the pipe was old, and he would come back the next day.", "She said she was busy that day.", "He told me he would call the following day."]) expect(run(t), t).toEqual(["reported-same-day-shift:warning"]);
+  });
+  it("is quiet when another day is named, and on a sentence that is not a report", () => {
+    for (const t of ["On Monday he said he would come back the next day.", "Mali called on Monday. She said she would call again the following day.", "Yesterday Nan told me she was busy that day.", "Last week Ann said she would come the next day.", "We went home, and the next day it rained.", "He said he would come back tomorrow."]) expect(run(t), t).toEqual([]);
   });
 });
