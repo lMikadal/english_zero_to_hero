@@ -948,7 +948,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈfɑːloʊɪŋ/", "uk": "/ˈfɒləʊɪŋ/" },
-    "th": "ถัดไป, ต่อมา (the following day = วันรุ่งขึ้น)",
+    "th": "ที่ตามมา, ถัดมา (the following day = วันรุ่งขึ้น)",
     "topics": ["time_dates"],
     "examples": [{ "en": "He said he would come the following day.", "th": "เขาบอกว่าจะมาวันรุ่งขึ้น" }, { "en": "We went to the beach, and the following week we went to the hills.", "th": "เราไปทะเล แล้วสัปดาห์ถัดมาเราไปภูเขา" }],
     "collocations": ["the following day"],
@@ -998,7 +998,7 @@
     "ipa": { "us": "/ˈprɑːpərli/", "uk": "/ˈprɒpəli/" },
     "th": "อย่างถูกต้อง, อย่างเรียบร้อย",
     "topics": ["communication"],
-    "examples": [{ "en": "Please write the message properly.", "th": "กรุณาเขียนข้อความให้เรียบร้อย" }, { "en": "I couldn't hear you properly.", "th": "ฉันได้ยินคุณไม่ชัด" }],
+    "examples": [{ "en": "Please write the message properly.", "th": "กรุณาเขียนข้อความให้เรียบร้อย" }, { "en": "I couldn't read your note properly.", "th": "ฉันอ่านโน้ตของคุณได้ไม่ชัด" }],
     "collocations": ["do something properly"]
   },
   {
