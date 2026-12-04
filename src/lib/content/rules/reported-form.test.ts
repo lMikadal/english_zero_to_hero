@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkReportedForm, checkReportedSameDayShift, checkReportedThatAccept } from "./reported-form";
+import { checkIfWhetherAccept, checkReportedCommandForm, checkReportedForm, checkReportedQuestionOrder, checkReportedSameDayShift, checkReportedThatAccept } from "./reported-form";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
@@ -73,5 +73,51 @@ describe("reported-same-day-shift (warning): the next day / that day in a report
   });
   it("is quiet when another day is named, and on a sentence that is not a report", () => {
     for (const t of ["On Monday he said he would come back the next day.", "Mali called on Monday. She said she would call again the following day.", "Yesterday Nan told me she was busy that day.", "Last week Ann said she would come the next day.", "We went home, and the next day it rained.", "He said he would come back tomorrow.", "He said he would call the next day."]) expect(run(t), t).toEqual([]);
+  });
+});
+
+describe("reported-question-order (error): a reported or indirect question keeps the statement word order", () => {
+  const run = (t: string, day = 295) => tags(checkReportedQuestionOrder(ctxOf(say(t, day), day)));
+  it("asked + a question word + auxiliary / be + subject is an error (asked where was the station, asked me where did I live)", () => {
+    for (const t of ["She asked where was the station.", "The nurse asked me where did I live.", "He asked what time was it.", "Dan asked Leo why was he late.", "Ann asked how much did it cost.", "The doctor asked when could I come.", "He asked what did I want.", "She asked who was he."]) expect(run(t), t).toEqual(["reported-question-order:error"]);
+  });
+  it("asked if / whether + question order is an error (asked if was he ready, asked me if did I like it)", () => {
+    for (const t of ["Leo asked if was I ready.", "She asked me if did I like it.", "He asked whether could he help.", "The nurse asked me if had I eaten."]) expect(run(t), t).toEqual(["reported-question-order:error"]);
+  });
+  it("Do you know / Can you tell me / I wonder + a question word + question order is an error (Do you know where is the bank?)", () => {
+    for (const t of ["Do you know where is the bank?", "Can you tell me what time is it?", "Could you tell me where does the bus stop?", "I wonder where is Leo.", "Do you know when does the shop open?", "I don't know where are my keys."]) expect(run(t), t).toEqual(["reported-question-order:error"]);
+  });
+  it("is quiet on statement order, on a question word that is the subject, on direct quotes and on ordinary questions", () => {
+    for (const t of ["She asked where the station was.", "The nurse asked me where I lived.", "He asked what time it was.", "Leo asked if I was ready.", "She asked me whether I liked it.", "Do you know where the bank is?", "Can you tell me what time it is?",
+      "She asked who was at the door.", "He asked what was wrong.", "Ann asked which bus was the right one.", "She asked what had happened.", "Where is the station?", "\"Where is the station?\" she asked.", "Leo asked Ray, \"How does a plane fly?\"",
+      "Do you know a place where we can eat?", "Do you know how to swim?", "What did the nurse ask?", "When did he ask you?"]) expect(run(t), t).toEqual([]);
+  });
+  it("does not read a grammar card (it shows the wrong order on purpose)", () => {
+    const card: Exercise = { id: exId(295, "listen"), type: "grammar_note", instruction, titleTh: "ก", bodyTh: "ผิดบ่อย: She asked where was the station ✗ → She asked where the station was ✓", examples: [{ en: "She asked where the station was.", th: "ข" }], structures: ["reported-questions"] };
+    expect(tags(checkReportedQuestionOrder(ctxOf(card, 295)))).toEqual([]);
+  });
+});
+
+describe("reported-command-form (error): the classic mistakes of reported commands", () => {
+  const run = (t: string, day = 296) => tags(checkReportedCommandForm(ctxOf(say(t, day), day)));
+  it("told / asked + person + don't, said + person + to, said to + person + to, asked / told to + person, told + person + not + verb are errors", () => {
+    for (const t of ["The doctor told me don't run.", "She told him do not eat it.", "The nurse asked us don't talk.", "He said me to rest.", "The doctor said him to stay at home.", "She said to me to wait.", "He asked to me to help.", "She told to him to sit down.", "The doctor told me not eat sugar.", "She told me to don't worry."]) expect(run(t), t).toEqual(["reported-command-form:error"]);
+  });
+  it("is quiet on the correct forms and on look-alikes", () => {
+    for (const t of ["The doctor told me not to run.", "She told him to rest.", "The nurse asked us not to talk.", "He asked me to help.", "She said to me that she was tired.", "He talked to me.", "Say it to me again.", "I asked Rose to help.", "Don't run, the doctor told me.", "He told me not to.", "She told me the way to the station.", "He said to wait."]) expect(run(t), t).toEqual([]);
+  });
+});
+
+describe("if-whether-accept (error): a typed reported or indirect yes / no question must be accepted with both if and whether", () => {
+  const run = (accept: string[]) => tags(checkIfWhetherAccept(ctxOf(tr(accept, 295), 295)));
+  it("asks for whether when only if is accepted, and the other way round", () => {
+    expect(run(["She asked if I was ready"])).toEqual(["if-whether-accept:error"]);
+    expect(run(["She asked me whether I was ready"])).toEqual(["if-whether-accept:error"]);
+    expect(run(["Do you know if the shop is open"])).toEqual(["if-whether-accept:error"]);
+    expect(checkIfWhetherAccept(ctxOf(tr(["She asked if I was ready"], 295), 295))[0].message).toContain('"She asked whether I was ready"');
+  });
+  it("is quiet when both are accepted, and on a condition with if", () => {
+    expect(run(["She asked if I was ready", "She asked whether I was ready"])).toEqual([]);
+    expect(run(["If it rains, I will stay home", "I will stay home if it rains"])).toEqual([]);
   });
 });
