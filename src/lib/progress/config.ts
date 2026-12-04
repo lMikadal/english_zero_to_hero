@@ -37,11 +37,15 @@ export const MIN_RETEST_GRADED_ATTEMPTS = 5;
 export const CHECKPOINT_PASS_SCORE = 0.7;
 /** A sitting that was left open can be resumed this long after its first answer (docs/plans/checkpoint-plan.md D8). */
 export const CHECKPOINT_RESUME_HOURS = 24;
+/**
+ * Lowest to highest. B1 is the top: the course teaches ~2,040 words, so B2 is never shown (owner, 2026-12-03).
+ * A2+ = 80% of ~1,553 words taught by day 270; B1 = 80% of ~2,040 taught by day 365 (docs/PROGRESS.md section 4).
+ */
 export const CEFR_REQUIREMENTS = [
   { level: "A1", checkpointDay: 60, minKnownWords: 400 },
   { level: "A2", checkpointDay: 150, minKnownWords: 1200 },
-  { level: "B1", checkpointDay: 270, minKnownWords: 1840 },
-  { level: "B2", checkpointDay: 360, minKnownWords: 2400 },
+  { level: "A2+", checkpointDay: 270, minKnownWords: 1240 },
+  { level: "B1", checkpointDay: 360, minKnownWords: 1630 },
 ] as const;
 
 // 5. Pace
