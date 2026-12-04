@@ -1031,7 +1031,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/rɪˈspɑːnd/", "uk": "/rɪˈspɒnd/" },
-    "th": "ตอบกลับ (ข้อความ, คำขอ)",
+    "th": "ตอบสนอง, ส่งคำตอบกลับไป",
     "topics": ["communication"],
     "examples": [{ "en": "Please respond to my message today.", "th": "กรุณาตอบกลับข้อความของฉันวันนี้" }, { "en": "Nan has not responded yet.", "th": "แนนยังไม่ได้ตอบกลับ" }],
     "collocations": ["respond to a message"],

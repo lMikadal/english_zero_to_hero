@@ -1,0 +1,450 @@
+{
+  "day": 290,
+  "phase": 4,
+  "week": 42,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Voicemail: please call me back",
+    "th": "ข้อความเสียง: กรุณาโทรกลับ"
+  },
+  "objectives": [
+    {
+      "en": "Leave a clear voicemail and pass on a phone message",
+      "th": "ฝากข้อความเสียงให้ชัดเจนและส่งต่อข้อความทางโทรศัพท์"
+    },
+    {
+      "en": "Use two idioms about messages: drop someone a line, on the same page",
+      "th": "ใช้สำนวน drop someone a line และ on the same page"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-call-back",
+    "v-recording",
+    "v-pause",
+    "v-respond",
+    "v-hang-up",
+    "v-clearly",
+    "v-line"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in phone phrases",
+        "th": "การเน้นในวลีโทรศัพท์"
+      },
+      "exercises": [
+        {
+          "id": "d290-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "ในวลีกริยาอย่าง call back และ hang up คำเล็กท้ายวลีมักออกเสียงหนัก: call me ˈback, hang ˈup ส่วนสรรพนามตรงกลาง (me, him) เบา คนไทยมักเน้นที่ call แล้วปล่อย back เบา ผู้ฟังจึงได้ยินแค่ call me ซึ่งแปลว่า โทรหา ไม่ใช่ โทรกลับ",
+          "examples": [
+            "call back",
+            "hang up",
+            "recording"
+          ]
+        },
+        {
+          "id": "d290-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นที่ back และ five ส่วน me เบา"
+          },
+          "text": "Please call me back after five.",
+          "ipa": "/pliːz kɔːl mi bæk ˈæftər faɪv/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a voicemail",
+        "th": "ฟัง: ข้อความเสียง"
+      },
+      "exercises": [
+        {
+          "id": "d290-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Recording: Hello, this is Dan. I am unable to answer the phone now. Please leave a message, and I will call you back. Ray: Hi Dan, it's Ray. I have been trying to call you all morning, but your line was busy. My bike is broken again. Please call me back after five. Thanks.",
+          "question": {
+            "en": "What does Ray want Dan to do?",
+            "th": "เรย์อยากให้แดนทำอะไร"
+          },
+          "choices": [
+            "Call him back after five.",
+            "Repair the phone line.",
+            "Come to his house at five."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d290-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-call-back"
+            },
+            {
+              "vocabId": "v-recording"
+            },
+            {
+              "vocabId": "v-pause"
+            },
+            {
+              "vocabId": "v-respond"
+            },
+            {
+              "vocabId": "v-hang-up"
+            },
+            {
+              "vocabId": "v-clearly"
+            },
+            {
+              "vocabId": "v-line"
+            }
+          ]
+        },
+        {
+          "id": "d290-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Dan, did you listen to Ray's message? Dan: Not yet. What did he say? Rose: He said that he had been trying to call you all morning. He said that his bike was broken again, and he asked you to call him back. Dan: Fine, I will respond after work.",
+          "question": {
+            "en": "What did Ray say about his bike?",
+            "th": "เรย์พูดถึงจักรยานของเขาว่าอย่างไร"
+          },
+          "choices": [
+            "It was broken again.",
+            "It was at Dan's house.",
+            "He had sold it."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d290-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Say your number clearly, pause and repeat it."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: on the phone",
+        "th": "พูด: ทางโทรศัพท์"
+      },
+      "exercises": [
+        {
+          "id": "d290-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Please call me back after five.",
+            "Don't hang up.",
+            "The line is busy.",
+            "Please speak clearly.",
+            "Pause the recording and write the number.",
+            "I will respond after work.",
+            "Can you repeat that, please?",
+            "He said that his line was busy."
+          ]
+        },
+        {
+          "id": "d290-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "โทรหาแดนที่แผนกในโรงพยาบาล แล้วฝากข้อความไว้กับเลขาฯ ตอบทีละตาด้วยเสียงหรือพิมพ์"
+          },
+          "scenario": {
+            "en": "You call Dan at the hospital. His secretary answers. Leave a message for him.",
+            "th": "คุณโทรหาแดนที่โรงพยาบาล เลขาฯ ของเขารับสาย ฝากข้อความถึงเขา"
+          },
+          "aiRole": "the secretary of the children's department at a hospital",
+          "goals": [
+            {
+              "en": "Ask to speak to Dan",
+              "th": "ขอสายแดน"
+            },
+            {
+              "en": "Leave a clear message with your name",
+              "th": "ฝากข้อความที่ชัดเจนพร้อมบอกชื่อ"
+            },
+            {
+              "en": "Ask him to call you back and say when",
+              "th": "ขอให้เขาโทรกลับและบอกเวลา"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Good morning, children's department. How can I help you?",
+                "th": "สวัสดีค่ะ แผนกเด็กค่ะ มีอะไรให้ช่วยไหมคะ"
+              },
+              "sample": {
+                "en": "Good morning. Can I speak to Dan, please?",
+                "th": "สวัสดีค่ะ ขอสายแดนหน่อยค่ะ"
+              },
+              "hint": {
+                "th": "ขอสายด้วย Can I speak to ..., please?"
+              }
+            },
+            {
+              "partner": {
+                "en": "I'm sorry, he is unable to come to the phone. Can I take a message?",
+                "th": "ขอโทษค่ะ ตอนนี้เขามารับสายไม่ได้ จะฝากข้อความไหมคะ"
+              },
+              "sample": {
+                "en": "Yes, please. This is Rose. Can you tell him that the school meeting is at six?",
+                "th": "ได้ค่ะ ฉันโรสนะคะ ช่วยบอกเขาว่าประชุมที่โรงเรียนหกโมงเย็น"
+              },
+              "hint": {
+                "th": "บอกชื่อและข้อความ This is ... Can you tell him that ...?"
+              }
+            },
+            {
+              "partner": {
+                "en": "Does he have your number?",
+                "th": "เขามีเบอร์ของคุณไหมคะ"
+              },
+              "sample": {
+                "en": "Yes, he does. Please ask him to call me back after lunch.",
+                "th": "มีค่ะ ช่วยบอกให้เขาโทรกลับหาฉันหลังมื้อกลางวัน"
+              },
+              "hint": {
+                "th": "ขอให้โทรกลับ ask him to call me back"
+              }
+            },
+            {
+              "partner": {
+                "en": "I will give him your message.",
+                "th": "ฉันจะส่งข้อความให้เขาค่ะ"
+              },
+              "sample": {
+                "en": "Thank you very much. Goodbye.",
+                "th": "ขอบคุณมากค่ะ สวัสดีค่ะ"
+              },
+              "hint": {
+                "th": "ขอบคุณแล้วบอกลา"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: how to leave a good voicemail",
+        "th": "อ่าน: ฝากข้อความเสียงอย่างไรให้ดี"
+      },
+      "exercises": [
+        {
+          "id": "d290-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "How to leave a good phone message. When you hear the recording, wait a little. Then say your name clearly, and say why you are calling. Say your number slowly, pause, and then repeat it. Many people say their number too fast, and the other person cannot write it. Say when you are free, so the other person knows when to call you back. Keep the message short: one or two lines are enough. And don't hang up too fast! If the line is bad, send a text too, so the other person can respond in writing.",
+          "questions": [
+            {
+              "question": {
+                "en": "What should you do after you say your number?",
+                "th": "หลังจากพูดหมายเลขแล้วควรทำอะไร"
+              },
+              "choices": [
+                "Pause and repeat it.",
+                "Hang up quickly.",
+                "Send a text."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why should you say when you are free?",
+                "th": "ทำไมควรบอกว่าคุณว่างเมื่อไร"
+              },
+              "choices": [
+                "So the other person knows when to call you back.",
+                "So the message is longer.",
+                "So the line is not busy."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What can you do if the line is bad?",
+                "th": "ถ้าสายไม่ดีควรทำอย่างไร"
+              },
+              "choices": [
+                "Send a text too.",
+                "Speak more quickly.",
+                "Call ten times."
+              ],
+              "answer": 0
+            }
+          ],
+          "glossary": {
+            "hear": "ได้ยิน",
+            "in writing": "เป็นตัวหนังสือ"
+          }
+        },
+        {
+          "id": "d290-read-02",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านสำนวนแล้วฟังตัวอย่าง"
+          },
+          "titleTh": "สำนวนประจำสัปดาห์",
+          "bodyTh": "สำนวนประจำสัปดาห์นี้ ใช้เรื่องข้อความและการทำงานร่วมกัน เป็นภาษาพูดแบบเป็นกันเอง",
+          "table": [
+            [
+              "สำนวน",
+              "ความหมาย"
+            ],
+            [
+              "drop someone a line",
+              "ส่งข้อความหรือจดหมายสั้น ๆ ถึงใคร"
+            ],
+            [
+              "on the same page",
+              "เข้าใจตรงกัน"
+            ]
+          ],
+          "examples": [
+            {
+              "en": "Drop me a line when you arrive in England.",
+              "th": "ถึงอังกฤษแล้วส่งข้อความสั้น ๆ มาบอกด้วยนะ"
+            },
+            {
+              "en": "Before the meeting, we must check that we are on the same page.",
+              "th": "ก่อนประชุม มาเช็กกันก่อนว่าเราเข้าใจตรงกัน"
+            }
+          ],
+          "structures": [
+            "idiom"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: phone messages",
+        "th": "เขียน: ข้อความทางโทรศัพท์"
+      },
+      "exercises": [
+        {
+          "id": "d290-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาในช่องว่าง (โทรกลับ = call back, วางสาย = hang up)"
+          },
+          "text": "Please ___ me back after five. Don't ___ up before you say your number!",
+          "answer": [
+            "call",
+            "hang"
+          ]
+        },
+        {
+          "id": "d290-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำเป็นประโยค: กรุณาโทรกลับหาฉันหลังมื้อกลางวัน"
+          },
+          "words": [
+            "Please",
+            "call",
+            "me",
+            "back",
+            "after",
+            "lunch"
+          ],
+          "answer": "Please call me back after lunch",
+          "statementOnly": true
+        },
+        {
+          "id": "d290-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กรุณาโทรกลับหาฉันพรุ่งนี้",
+          "accept": [
+            "Please call me back tomorrow",
+            "Call me back tomorrow please",
+            "Please call me tomorrow",
+            "Call me tomorrow please",
+            "Please call back tomorrow"
+          ]
+        },
+        {
+          "id": "d290-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ถอยกาล is → was)"
+          },
+          "th": "เมื่อวานเรย์บอกว่าสายไม่ว่างทั้งเช้า",
+          "accept": [
+            "Yesterday Ray said that the line was busy all morning",
+            "Yesterday Ray said that the line had been busy all morning",
+            "Yesterday Ray said the line was busy all morning",
+            "Yesterday Ray said the line had been busy all morning",
+            "Yesterday Ray told me that the line was busy all morning",
+            "Yesterday Ray told me that the line had been busy all morning",
+            "Yesterday Ray told me the line was busy all morning",
+            "Yesterday Ray told me the line had been busy all morning",
+            "Ray said yesterday that the line was busy all morning",
+            "Ray said yesterday that the line had been busy all morning"
+          ]
+        },
+        {
+          "id": "d290-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-respond",
+          "prompt": "เขียนว่าคุณตอบกลับข้อความเมื่อไรหรืออย่างไร หรือขอให้ใครตอบกลับ ใช้ respond to",
+          "samples": [
+            {
+              "en": "I always respond to messages in the evening.",
+              "th": "ฉันตอบข้อความตอนเย็นเสมอ"
+            },
+            {
+              "en": "Please respond to my email before Friday.",
+              "th": "กรุณาตอบอีเมลของฉันก่อนวันศุกร์"
+            }
+          ]
+        },
+        {
+          "id": "d290-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-pause"
+        }
+      ]
+    }
+  ]
+}
