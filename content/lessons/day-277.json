@@ -143,9 +143,9 @@
           "id": "d277-listen-03",
           "type": "listen_choose",
           "instruction": {
-            "th": "ฟังแล้วตอบว่าทำไมกัปตันทีมไม่ได้ลงเล่น"
+            "th": "ฟังแล้วตอบว่าทำไมกัปตันทีมของเมืองไม่ได้ลงเล่น"
           },
-          "audioText": "Leo: The match starts at exactly four o'clock. Ann: Is the captain playing? Leo: No. He has a small injury to his leg. He had fallen in the previous match.",
+          "audioText": "Leo: The town team's match is on TV. It starts at exactly four o'clock. Ann: Is their captain playing? Leo: No. He has a small injury to his leg. He had fallen in the previous match.",
           "question": {
             "en": "Why isn't the captain playing?",
             "th": "ทำไมกัปตันทีมไม่ได้ลงเล่น"
@@ -217,7 +217,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Coast news. Rough sea: last night the sea was very rough, and an old boat sank near the beach. Nothing was lost, because the owner had taken everything out of the boat in the afternoon. A surprise in the sand: on Sunday a boy found a small metal box in the sand. Inside there was a letter. A girl had put it there thirty years before! Our oldest tree: the big tree near the beach has survived another storm. It was there before the town, and it had survived many storms before this one. Sport: our team won the match on Saturday, but the captain has a small injury.",
+          "text": "Coast news. Rough sea: last night the sea was very rough, and an old boat sank near the beach. Nothing was lost, because the owner had taken everything out of the boat in the afternoon. A surprise in the sand: on Sunday a boy found a small metal box in the sand. Inside there was a letter. A girl had put it there thirty years before! Our oldest tree: the big tree near the beach has survived another storm. It was there before the town, and it had survived many storms before this one. Sport: our town team won on Saturday, but the captain has a small injury.",
           "questions": [
             {
               "question": {

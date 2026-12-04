@@ -1,0 +1,240 @@
+{
+  "day": 280,
+  "phase": 4,
+  "week": 40,
+  "type": "challenge",
+  "cefr": "B1",
+  "title": {
+    "en": "Challenge: tell the news in 60 seconds",
+    "th": "ภารกิจ: เล่าข่าวใน 60 วินาที"
+  },
+  "objectives": [
+    {
+      "en": "Tell a small news story for 60 seconds with the past simple and had + past participle",
+      "th": "เล่าข่าวเล็ก ๆ 60 วินาทีด้วยอดีตธรรมดาและ had + กริยาช่อง 3"
+    },
+    {
+      "en": "Listen to a model story first, then check your own story with a list",
+      "th": "ฟังเรื่องตัวอย่างก่อน แล้วตรวจเรื่องของตัวเองด้วยรายการ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d280-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม had ออกเสียงเบา /həd/ และหยุดสั้น ๆ ที่จุลภาค"
+          },
+          "text": "By the time the firefighters arrived, everyone had left.",
+          "ipa": "/baɪ ðə taɪm ðə ˈfaɪərfaɪtərz əˈraɪvd ˈevriwʌn həd left/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a model news story",
+        "th": "ฟัง: ข่าวตัวอย่าง"
+      },
+      "exercises": [
+        {
+          "id": "d280-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าวตัวอย่างทั้งเรื่องก่อน แล้วตอบว่าเพื่อนบ้านทำอะไรไปแล้วตอนนักดับเพลิงมาถึง"
+          },
+          "audioText": "And now, the news. On Tuesday evening there was a small fire in a cafe near the market. The owner had left the oven on when she went home. A neighbour saw smoke, and she called the firefighters immediately. By the time they arrived, the neighbour had already taken the cafe's cat outside. Fortunately, nobody was hurt, and there was only a little damage to the kitchen. The owner was very relieved. \"I had almost forgotten the cat!\" she said. The cafe will open again next week, and there will be free coffee for the firefighters.",
+          "question": {
+            "en": "What had the neighbour done by the time the firefighters arrived?",
+            "th": "ตอนนักดับเพลิงมาถึง เพื่อนบ้านทำอะไรไปแล้ว"
+          },
+          "choices": [
+            "She had taken the cat outside.",
+            "She had turned off the oven.",
+            "She had opened the cafe."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d280-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าวตัวอย่างอีกครั้งแล้วตอบว่าทำไมเกิดไฟไหม้"
+          },
+          "audioText": "And now, the news. On Tuesday evening there was a small fire in a cafe near the market. The owner had left the oven on when she went home. A neighbour saw smoke, and she called the firefighters immediately. By the time they arrived, the neighbour had already taken the cafe's cat outside. Fortunately, nobody was hurt, and there was only a little damage to the kitchen. The owner was very relieved. \"I had almost forgotten the cat!\" she said. The cafe will open again next week, and there will be free coffee for the firefighters.",
+          "question": {
+            "en": "Why was there a fire?",
+            "th": "ทำไมจึงเกิดไฟไหม้"
+          },
+          "choices": [
+            "The owner had left the oven on.",
+            "The cat had dropped a lamp.",
+            "The neighbour had burned some bread."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d280-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The owner had left the oven on when she went home."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Challenge: tell the news",
+        "th": "ภารกิจ: เล่าข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d280-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "And now, the news.",
+            "There was a small fire in a cafe.",
+            "The owner had left the oven on.",
+            "A neighbour saw smoke.",
+            "By the time they arrived, she had taken the cat outside.",
+            "Fortunately, nobody was hurt.",
+            "The owner was very relieved.",
+            "There will be free coffee for the firefighters."
+          ]
+        },
+        {
+          "id": "d280-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ภารกิจ: เล่าข่าวเล็ก ๆ ในเมืองของคุณ 60 วินาที (แต่งได้ ไม่มีคนบาดเจ็บหนัก) จดหัวข้อสั้น ๆ ก่อนพูด แล้วพูดให้ครบตามรายการ: (1) เมื่อไรและที่ไหน (2) เกิดอะไรขึ้น (อดีตธรรมดา) (3) อะไรเกิดขึ้นไปแล้วก่อนหน้านั้น (had + กริยาช่อง 3 อย่างน้อยสองครั้ง) (4) by the time หรือ when + had หนึ่งประโยค (5) ใครรู้สึกอย่างไร (relieved, exhausted) (6) ตอนจบหรือสิ่งที่จะมี (there will be) พูดจบแล้วฟังข่าวตัวอย่างอีกครั้งและตรวจตัวเองทีละข้อ"
+          },
+          "prompt": "Tell a small piece of news from your town for about 60 seconds. When and where was it? What happened? What had happened before? How did people feel? What will there be next?",
+          "sampleAnswer": "And now, the news. On Tuesday evening there was a small fire in a cafe near the market. The owner had left the oven on when she went home. A neighbour saw smoke, and she called the firefighters immediately. By the time they arrived, the neighbour had already taken the cafe's cat outside. Fortunately, nobody was hurt, and there was only a little damage to the kitchen. The owner was very relieved. \"I had almost forgotten the cat!\" she said. The cafe will open again next week, and there will be free coffee for the firefighters.",
+          "keywords": [
+            "had",
+            "by the time"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: lost and found",
+        "th": "อ่าน: ของหายได้คืน"
+      },
+      "exercises": [
+        {
+          "id": "d280-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Lost and found. Last Friday a traveller left her purse on a seat at the airport. When she got to the gate, she realised that she had lost it. Her flight was almost ready, and she had no time to go back. She told the airline, and a woman at the desk confirmed her phone number. By the time the plane landed in Chiang Mai, a cleaner had found the purse under the seat. The airline sent it to her hotel with an apology. Eventually everything was fine, and the traveller was very relieved.",
+          "questions": [
+            {
+              "question": {
+                "en": "When did the traveller realise that she had lost her purse?",
+                "th": "นักเดินทางนึกขึ้นได้ว่าทำกระเป๋าหายตอนไหน"
+              },
+              "choices": [
+                "When she got to the gate.",
+                "When the plane landed.",
+                "When she got to the hotel."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What had happened by the time the plane landed?",
+                "th": "ตอนเครื่องบินลงจอด เกิดอะไรขึ้นไปแล้ว"
+              },
+              "choices": [
+                "A cleaner had found the purse.",
+                "The traveller had gone back.",
+                "The airline had cancelled the flight."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write your news",
+        "th": "เขียนข่าวของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d280-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "By",
+            "the",
+            "time",
+            "they",
+            "arrived",
+            "the",
+            "neighbour",
+            "had",
+            "taken",
+            "the",
+            "cat",
+            "outside"
+          ],
+          "answer": "By the time they arrived the neighbour had taken the cat outside",
+          "statementOnly": true,
+          "accept": [
+            "The neighbour had taken the cat outside by the time they arrived"
+          ]
+        },
+        {
+          "id": "d280-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตอนที่นักดับเพลิงมาถึง เพื่อนบ้านพาแมวออกไปข้างนอกแล้ว",
+          "accept": [
+            "By the time the firefighters arrived the neighbour had already taken the cat outside",
+            "By the time the firefighters arrived the neighbour had taken the cat outside",
+            "The neighbour had already taken the cat outside by the time the firefighters arrived",
+            "The neighbour had taken the cat outside by the time the firefighters arrived",
+            "When the firefighters arrived the neighbour had already taken the cat outside",
+            "When the firefighters arrived the neighbour had taken the cat outside",
+            "The neighbour had already taken the cat outside when the firefighters arrived",
+            "The neighbour had taken the cat outside when the firefighters arrived"
+          ]
+        },
+        {
+          "id": "d280-write-03",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนข่าวที่คุณเพิ่งเล่า 6 ประโยค แล้วตรวจตามรายการเดิม: มี had + กริยาช่อง 3 สองครั้งไหม มี by the time หรือ when ไหม มีคนรู้สึกอย่างไรไหม และมีสิ่งที่จะเกิดต่อไป (there will be) ไหม"
+          },
+          "prompt": "Write the news story you told. Write six sentences: when and where, what happened, what had happened before, how people felt and what will happen next.",
+          "minWords": 40
+        }
+      ]
+    }
+  ]
+}
