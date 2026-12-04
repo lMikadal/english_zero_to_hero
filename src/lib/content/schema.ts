@@ -110,6 +110,9 @@ export const useInSentenceSchema = z.strictObject({
  * A grammar explanation card: displayed, no question, no attempt, no score (like phoneme_intro). `structures` are ids of
  * the gate table in rules/grammar-not-yet.ts (GRAMMAR_STRUCTURES); `table` rows are cells (the first row may be a header);
  * `examples` are voiced like every other English example.
+ * An IDIOM BOX (phase 4) is a grammar_note with `structures: ["idiom"]` (IDIOM_STRUCTURE, not a grammar structure: no gate,
+ * no grammar day, not in the word bank or SRS): `table` = header + 1-2 rows [idiom, Thai meaning], `examples` = one per idiom
+ * in table order. The shape is checked by rules/idiom-note.ts; the card shows the label "สำนวน".
  */
 export const grammarNoteSchema = z.strictObject({
   ...base, type: z.literal("grammar_note"),
@@ -170,6 +173,9 @@ export const vocabFileSchema = z.array(vocabItemSchema);
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type ExerciseType = Exercise["type"];
 export type ExerciseOf<T extends ExerciseType> = Extract<Exercise, { type: T }>;
+/** The `structures` id of an idiom box (a grammar_note that teaches 1-2 idioms, see grammarNoteSchema). */
+export const IDIOM_STRUCTURE = "idiom";
+export const isIdiomNote = (ex: Exercise): ex is ExerciseOf<"grammar_note"> => ex.type === "grammar_note" && ex.structures.includes(IDIOM_STRUCTURE);
 export type Section = z.infer<typeof sectionSchema>;
 export type Lesson = z.infer<typeof lessonSchema>;
 export type VocabItem = z.infer<typeof vocabItemSchema>;

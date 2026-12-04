@@ -1,5 +1,6 @@
 // The English a learner sees or hears in an exercise, field by field. Thai text and instructions are not listed.
 import type { Exercise } from "../schema";
+import { idiomWordForms } from "./idiom-note";
 
 export type LearnerField = {
   /** Path inside the exercise, e.g. "questions[0].choices[1]". */
@@ -56,7 +57,11 @@ export function learnerEnglish(ex: Exercise): LearnerField[] {
   }
 }
 
-/** Words a read_passage explains in Thai (glossary keys): allowed inside that exercise even if not taught. */
+/**
+ * Words an exercise explains in Thai, allowed inside that exercise even if not taught: the glossary keys of a read_passage,
+ * and the idioms of an idiom box (with their -s / -ed / -ing forms, idiom-note.ts).
+ */
 export function glossedWords(ex: Exercise): string[] {
-  return ex.type === "read_passage" ? Object.keys(ex.glossary ?? {}) : [];
+  if (ex.type === "read_passage") return Object.keys(ex.glossary ?? {});
+  return idiomWordForms(ex);
 }

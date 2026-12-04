@@ -28,7 +28,7 @@ const grammar = (day: number, n = 1): Exercise => ({
   examples: [{ en: "She likes tea.", th: "เธอชอบชา" }], structures: ["third-person-s"],
 }) as Exercise;
 const say = (day: number, text: string, n = 1): Exercise => ({ id: exId(day, "speak", n), type: "repeat_after_me", instruction, text });
-const lessonWith = (day: number, sections: Exercise[][], skills: string[] = [], vocab: string[] = ["v-test"]): LoadedLesson => {
+const lessonWith = (day: number, sections: Exercise[][], skills: string[] = [], vocab: string[] = bank.map((v) => v.id)): LoadedLesson => {
   const f = lessonFile(day, vocab, sections[0]);
   f.lesson.week = Math.ceil(day / 7);
   f.lesson.sections = sections.map((exs, i) => ({ skill: (skills[i] ?? "reading") as never, title: { en: "x", th: "ก" }, exercises: exs }));
@@ -116,9 +116,11 @@ describe("idiom-note (ERROR): the shape of an idiom box", () => {
     expect(one(idiom(DAY, { examples: [{ en: "The test was a piece of cake.", th: "ก" }] }))).toContain("one example per idiom");
   });
   it("flags an example that does not use its idiom (examples follow the table order)", () => {
-    const msg = one(idiom(DAY, { examples: [{ en: "We told jokes to break the ice.", th: "ก" }, { en: "The test was a piece of cake.", th: "ข" }] }));
-    expect(msg).toContain("examples[0]");
-    expect(msg).toContain('"piece of cake"');
+    const out = run(idiom(DAY, { examples: [{ en: "We told jokes to break the ice.", th: "ก" }, { en: "The test was a piece of cake.", th: "ข" }] }));
+    expect(out.map((p) => p.rule)).toEqual([IDIOM_NOTE_RULE, IDIOM_NOTE_RULE]);
+    expect(out[0].message).toContain("examples[0]");
+    expect(out[0].message).toContain('"piece of cake"');
+    expect(out[1].message).toContain('"break the ice"');
   });
   it("lets the first word of the idiom change form and a possessive follow the speaker", () => {
     const table = [["สำนวน", "ความหมาย"], ["break the ice", "ทำลายความอึดอัด"], ["make up your mind", "ตัดสินใจ"]];

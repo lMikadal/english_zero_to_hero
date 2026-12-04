@@ -12,6 +12,7 @@ import { checkCheckpoints } from "./checkpoint";
 import { checkGlossUniqueness } from "./gloss";
 import { checkGrammarNote, checkGrammarNoteRequired } from "./grammar-note";
 import { checkGrammarNoteLength } from "./grammar-note-length";
+import { checkIdiomNote, checkIdiomNoteCount } from "./idiom-note";
 import { checkFrontedVariant } from "./fronted-variant";
 import { checkMinimalPairAccents } from "./minimal-pair-accents";
 import { checkStressClaims } from "./stress-claims";
@@ -94,6 +95,8 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkGrammarNote(ctx),
     ...checkGrammarNoteRequired(ctx),
     ...checkGrammarNoteLength(ctx),
+    ...checkIdiomNote(ctx),
+    ...checkIdiomNoteCount(ctx),
     ...checkNoteExampleAccept(ctx),
     ...checkWordBlocklist(ctx),
     ...checkFrontedVariant(ctx),

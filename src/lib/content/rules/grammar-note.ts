@@ -7,10 +7,12 @@
 //  "grammar-note-required" (WARNING) the first lesson that USES a gated structure (learner-facing English, the card's own text
 //                                    excluded) must contain a grammar_note naming it. Weeks 1-5 have no cards, so it is a
 //                                    warning; make it an error later by changing GRAMMAR_NOTE_REQUIRED_SEVERITY to "error".
+// An IDIOM BOX (structures ["idiom"], schema.ts isIdiomNote) is not a grammar card: "idiom" is accepted without a day, the box
+// need not be first in its section, and its shape is checked by idiom-note.ts. It still stays out of pronunciation sections.
 // Placement: why first in a section? The card is read before the practice it explains (like phoneme_intro, which also leads
 // its section); why not pronunciation? that section is about sounds and phoneme-tags counts its items.
 import type { Problem } from "../loader";
-import type { Exercise } from "../schema";
+import { IDIOM_STRUCTURE, isIdiomNote, type Exercise } from "../schema";
 import type { RuleContext } from "./context";
 import { GRAMMAR_STRUCTURES, checkedEnglish, grammarGates, isExtraAccept, usedForms } from "./grammar-not-yet";
 
@@ -31,15 +33,17 @@ export function checkGrammarNote(ctx: RuleContext): Problem[] {
       section.exercises.forEach((ex, i) => {
         if (ex.type !== "grammar_note") return;
         const add = (message: string) => problems.push({ rule: GRAMMAR_NOTE_RULE, file, id: ex.id, message });
+        const idiomBox = isIdiomNote(ex);
         for (const s of ex.structures) {
+          if (s === IDIOM_STRUCTURE) continue; // an idiom box: idiom-note.ts
           const known = GRAMMAR_STRUCTURES[s];
-          if (!known) add(`structures: "${s}" is not a grammar structure id. Use one of: ${ids} (the table GRAMMAR_STRUCTURES in src/lib/content/rules/grammar-not-yet.ts; add the structure there first if it is new).`);
+          if (!known) add(`structures: "${s}" is not a grammar structure id. Use one of: ${ids}, or "${IDIOM_STRUCTURE}" for an idiom box (the table GRAMMAR_STRUCTURES in src/lib/content/rules/grammar-not-yet.ts; add the structure there first if it is new).`);
           else if (known.day > lesson.day) add(`structure "${s}" is not taught before day ${known.day} (this is day ${lesson.day}): a grammar_note cannot bring a form in early. Move the card to day ${known.day} or later, or take "${s}" out of this card.`);
           const first = cardOf.get(s);
           if (first !== undefined && first !== ex.id) add(`structure "${s}" is already explained by ${first}; list a structure in only one grammar_note per lesson (put each card in the section whose practice it explains).`);
           else cardOf.set(s, ex.id);
         }
-        if (i !== 0) add("a grammar_note must be the first exercise of its section, so the learner reads the explanation before the practice. Move it to the start of the section.");
+        if (i !== 0 && !idiomBox) add("a grammar_note must be the first exercise of its section, so the learner reads the explanation before the practice. Move it to the start of the section.");
         if (section.skill === "pronunciation") add("a grammar_note must not be in a pronunciation section (that section is about sounds). Put it first in the listening, speaking, reading or writing section.");
         const header = ex.table?.[0] ?? [];
         // a cell cannot be empty, so an empty corner cell is written as a bare dash: that is allowed in the header
