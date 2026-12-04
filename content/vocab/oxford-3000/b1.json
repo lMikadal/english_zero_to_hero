@@ -315,7 +315,7 @@
     "ipa": { "us": "/sərˈvaɪv/", "uk": "/səˈvaɪv/" },
     "th": "รอด, อยู่รอด",
     "topics": ["weather_nature"],
-    "examples": [{ "en": "The old tree survived the storm.", "th": "ต้นไม้เก่ารอดจากพายุ" }, { "en": "Plants cannot survive without water.", "th": "ต้นไม้อยู่รอดไม่ได้ถ้าไม่มีน้ำ" }],
+    "examples": [{ "en": "The old tree survived the storm.", "th": "ต้นไม้เก่ารอดจากพายุ" }, { "en": "Plants cannot survive with no water.", "th": "ต้นไม้อยู่รอดไม่ได้ถ้าไม่มีน้ำ" }],
     "collocations": ["survive the storm"],
     "forms": { "past": "survived", "pastParticiple": "survived" }
   },
@@ -351,7 +351,7 @@
     "ipa": { "us": "/trænsˈleɪt/", "uk": "/trænsˈleɪt/" },
     "th": "แปล (ภาษา)",
     "topics": ["communication"],
-    "examples": [{ "en": "Can you translate this word for me?", "th": "ช่วยแปลคำนี้ให้หน่อยได้ไหม" }, { "en": "Rose translated the letter into Thai.", "th": "โรสแปลจดหมายเป็นภาษาไทย" }],
+    "examples": [{ "en": "Can you translate this word for me?", "th": "ช่วยแปลคำนี้ให้หน่อยได้ไหม" }, { "en": "Rose translated the letter into English.", "th": "โรสแปลจดหมายเป็นภาษาอังกฤษ" }],
     "collocations": ["translate into English"],
     "forms": { "past": "translated", "pastParticiple": "translated" }
   },
@@ -375,7 +375,7 @@
     "ipa": { "us": "/əˌkɑːməˈdeɪʃn/", "uk": "/əˌkɒməˈdeɪʃn/" },
     "th": "ที่พัก",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "We booked our accommodation online.", "th": "เราจองที่พักทางออนไลน์" }, { "en": "The accommodation was clean and quiet.", "th": "ที่พักสะอาดและเงียบ" }],
+    "examples": [{ "en": "We found our accommodation online.", "th": "เราหาที่พักทางออนไลน์" }, { "en": "The accommodation was clean and quiet.", "th": "ที่พักสะอาดและเงียบ" }],
     "countability": "uncountable",
     "collocations": ["cheap accommodation"]
   },

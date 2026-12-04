@@ -7234,7 +7234,7 @@
     "ipa": { "us": "/bɜːrn/", "uk": "/bɜːn/" },
     "th": "ไหม้, เผา",
     "topics": ["home"],
-    "examples": [{ "en": "The toast is burning!", "th": "ขนมปังกำลังไหม้" }, { "en": "Rose burned her finger on the pan.", "th": "โรสโดนกระทะลวกนิ้ว" }],
+    "examples": [{ "en": "The bread is burning!", "th": "ขนมปังกำลังไหม้" }, { "en": "Rose burned her hand on the pan.", "th": "โรสโดนกระทะลวกมือ" }],
     "collocations": ["burn your hand"],
     "forms": { "past": "burned / burnt", "pastParticiple": "burned / burnt" }
   },

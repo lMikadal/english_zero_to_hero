@@ -1,0 +1,365 @@
+{
+  "day": 277,
+  "phase": 4,
+  "week": 40,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "News from the coast: what had happened?",
+    "th": "ข่าวจากชายฝั่ง: เกิดอะไรขึ้นมาก่อน"
+  },
+  "objectives": [
+    {
+      "en": "Understand short news stories and say what had happened before",
+      "th": "เข้าใจข่าวสั้นและบอกว่าเกิดอะไรขึ้นก่อนหน้านั้น"
+    },
+    {
+      "en": "Talk about the sea, the weather and small accidents",
+      "th": "พูดเรื่องทะเล อากาศ และอุบัติเหตุเล็ก ๆ"
+    },
+    {
+      "en": "Stress unexpected, injury and exactly on the right part",
+      "th": "เน้นเสียงให้ถูกพยางค์ใน unexpected, injury และ exactly"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-rough",
+    "v-sink",
+    "v-survive",
+    "v-unexpected",
+    "v-sand",
+    "v-injury",
+    "v-exactly"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in news words",
+        "th": "เน้นเสียงในคำข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d277-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "unexpected เน้นพยางค์ที่สาม ˌʌnɪkˈspektɪd ส่วน injury เน้นพยางค์แรก ˈɪndʒəri และ exactly เน้นพยางค์ที่สอง ɪɡˈzæktli คนไทยมักพูดทุกพยางค์หนักเท่ากัน ให้พูดพยางค์ที่ไม่เน้นสั้นและเบา",
+          "examples": [
+            "unexpected",
+            "injury",
+            "exactly"
+          ]
+        },
+        {
+          "id": "d277-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นที่ rough และ sank"
+          },
+          "text": "The sea was rough, and the old boat sank.",
+          "ipa": "/ðə siː wəz rʌf ənd ðə oʊld boʊt sæŋk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: coast news",
+        "th": "ฟัง: ข่าวชายฝั่ง"
+      },
+      "exercises": [
+        {
+          "id": "d277-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าวแล้วตอบว่าทำไมไม่มีใครอยู่บนเรือ"
+          },
+          "audioText": "Radio: Last night the sea was very rough, and an old boat sank near the beach. Fortunately, nobody was on it. The owner had taken it to the beach in the afternoon, and he had gone home before the storm.",
+          "question": {
+            "en": "Why was nobody on the boat?",
+            "th": "ทำไมไม่มีใครอยู่บนเรือ"
+          },
+          "choices": [
+            "The owner had gone home before the storm.",
+            "The boat had sunk the previous week.",
+            "The owner was on the beach."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d277-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-rough"
+            },
+            {
+              "vocabId": "v-sink"
+            },
+            {
+              "vocabId": "v-survive"
+            },
+            {
+              "vocabId": "v-unexpected"
+            },
+            {
+              "vocabId": "v-sand"
+            },
+            {
+              "vocabId": "v-injury"
+            },
+            {
+              "vocabId": "v-exactly"
+            }
+          ]
+        },
+        {
+          "id": "d277-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าวแล้วตอบว่าผู้หญิงคนนั้นทำกระเป๋าตกไว้เมื่อไร"
+          },
+          "audioText": "Radio: And now an unexpected story. A tourist found an old purse in the sand. Inside there were some old photos and a name. The owner, a woman of eighty, had dropped it on the beach forty years before! \"I am so happy. I had almost forgotten it,\" she said.",
+          "question": {
+            "en": "When had the woman dropped her purse?",
+            "th": "ผู้หญิงคนนั้นทำกระเป๋าตกไว้เมื่อไร"
+          },
+          "choices": [
+            "Forty years before.",
+            "Last week.",
+            "Yesterday morning."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d277-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมกัปตันทีมไม่ได้ลงเล่น"
+          },
+          "audioText": "Leo: The match starts at exactly four o'clock. Ann: Is the captain playing? Leo: No. He has a small injury to his leg. He had fallen in the previous match.",
+          "question": {
+            "en": "Why isn't the captain playing?",
+            "th": "ทำไมกัปตันทีมไม่ได้ลงเล่น"
+          },
+          "choices": [
+            "He has a small injury.",
+            "He is on holiday.",
+            "The match was cancelled."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d277-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The old tree had survived the storm."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: tell the news",
+        "th": "พูด: เล่าข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d277-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The sea was rough last night.",
+            "An old boat sank near the beach.",
+            "The old tree survived the storm.",
+            "We had an unexpected visitor.",
+            "There was sand everywhere.",
+            "He has a small injury.",
+            "The match starts at exactly four."
+          ]
+        },
+        {
+          "id": "d277-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าข่าวที่ไม่คาดคิดที่คุณเคยได้ยินหรืออ่าน (แต่งได้) บอกว่าเกิดอะไรขึ้น และเกิดอะไรขึ้นก่อนหน้านั้น (had + กริยาช่อง 3)"
+          },
+          "prompt": "Tell me about some unexpected news. What happened, and what had happened before?",
+          "sampleAnswer": "I read some unexpected news. A dog walked home after three days. It had got lost in the hills.",
+          "keywords": [
+            "had"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: coast news",
+        "th": "อ่าน: ข่าวชายฝั่ง"
+      },
+      "exercises": [
+        {
+          "id": "d277-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Coast news. Rough sea: last night the sea was very rough, and an old boat sank near the beach. Nothing was lost, because the owner had taken everything out of the boat in the afternoon. A surprise in the sand: on Sunday a boy found a small metal box in the sand. Inside there was a letter. A girl had put it there thirty years before! Our oldest tree: the big tree near the beach has survived another storm. It was there before the town, and it had survived many storms before this one. Sport: our team won the match on Saturday, but the captain has a small injury.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why was nothing lost when the boat sank?",
+                "th": "ทำไมไม่มีของหายตอนเรือจม"
+              },
+              "choices": [
+                "The owner had taken everything out.",
+                "The boat was new.",
+                "Nobody had used the boat for years."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who had put the letter in the sand?",
+                "th": "ใครเอาจดหมายไปไว้ในทราย"
+              },
+              "choices": [
+                "A girl, thirty years before.",
+                "The boy, on Sunday.",
+                "The owner of the boat."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is true about the old tree?",
+                "th": "ข้อใดจริงเกี่ยวกับต้นไม้เก่า"
+              },
+              "choices": [
+                "It had survived many storms before.",
+                "It fell into the sea.",
+                "It is younger than the town."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: news sentences",
+        "th": "เขียน: ประโยคข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d277-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม was หรือ had (ข้อแรกบอกสภาพทะเล ข้อสองเกิดก่อนพายุ)"
+          },
+          "text": "The boat sank because the sea ___ very rough. Fortunately, the owner ___ gone home before the storm.",
+          "answer": [
+            "was",
+            "had"
+          ]
+        },
+        {
+          "id": "d277-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "old",
+            "tree",
+            "had",
+            "survived",
+            "the",
+            "storm"
+          ],
+          "answer": "The old tree had survived the storm",
+          "statementOnly": true
+        },
+        {
+          "id": "d277-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ had + กริยาช่อง 3 หรืออดีตธรรมดาก็ได้ เพราะ before บอกลำดับแล้ว)"
+          },
+          "th": "ก่อนที่เจ้าหน้าที่จะมาถึงเมื่อคืน เรือลำเก่าก็จมไปแล้ว",
+          "accept": [
+            "The old boat had already sunk before the officers arrived last night",
+            "The old boat had sunk before the officers arrived last night",
+            "Before the officers arrived last night the old boat had already sunk",
+            "Before the officers arrived last night the old boat had sunk",
+            "The old boat sank before the officers arrived last night",
+            "Before the officers arrived last night the old boat sank",
+            "By the time the officers arrived last night the old boat had already sunk",
+            "By the time the officers arrived last night the old boat had sunk",
+            "The old boat had already sunk by the time the officers arrived last night",
+            "The old boat had sunk by the time the officers arrived last night"
+          ]
+        },
+        {
+          "id": "d277-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานเขามาถึงตอนเจ็ดโมงตรง",
+          "accept": [
+            "Yesterday he arrived at exactly seven o'clock",
+            "He arrived at exactly seven o'clock yesterday",
+            "Yesterday he arrived at seven o'clock exactly",
+            "He arrived at seven o'clock exactly yesterday",
+            "Yesterday he came at exactly seven o'clock",
+            "He came at exactly seven o'clock yesterday"
+          ]
+        },
+        {
+          "id": "d277-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-unexpected",
+          "prompt": "เล่าเรื่องที่ไม่คาดคิดที่เคยเกิดกับคุณ (แต่งได้) ใช้ unexpected กับคำนาม เช่น visitor, news, gift",
+          "samples": [
+            {
+              "en": "We had an unexpected visitor last night.",
+              "th": "เมื่อคืนเรามีแขกที่ไม่ได้คาดไว้"
+            },
+            {
+              "en": "My sister got an unexpected gift from a friend.",
+              "th": "น้องสาวของฉันได้ของขวัญที่ไม่คาดฝันจากเพื่อน"
+            }
+          ]
+        },
+        {
+          "id": "d277-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-injury"
+        }
+      ]
+    }
+  ]
+}
