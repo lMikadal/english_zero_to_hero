@@ -329,12 +329,17 @@ const REL_AUX = new Set(["is", "are", "was", "were", "has", "have", "had", "can"
  * Not read: question words (Who is that?), that as a determiner or pronoun (that book, I like that), so / such ... that, so that,
  * a noun complement (the news that ...), a comma before the pronoun (non-defining, a warning of structure-not-yet).
  */
+const REPORT_TIME_WORDS = new Set(["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "day", "week", "month", "year", "morning", "afternoon", "evening", "night", "yesterday", "today", "tonight"]);
+/** said / told (me) + a time word + that: "He said on Monday that he was busy" is a reported statement, not a relative clause after "Monday". */
+export const isReportingThat = (t: readonly string[], i: number): boolean =>
+  t[i] === "that" && REPORT_TIME_WORDS.has(t[i - 1] ?? "") && t.slice(Math.max(0, i - 5), i - 1).some((x) => /^(?:said|says|say|told|tells|tell)$/.test(x));
 export function relativeClauses(s: string, nouns: ReadonlySet<string>, verbs: ReadonlySet<string>, names: ReadonlySet<string> = NAME_WORDS): ("subject" | "object")[] {
   const t = s.replace(/[’]/g, "'").toLowerCase().match(/[a-z]+(?:'[a-z]+)?|_{3}|[,:;"“”()/]/g) ?? []; // punctuation and a fill_blank gap stay tokens: "Leo's cousin: Which ...", "subject: Who ..."
   const out: ("subject" | "object")[] = [];
   for (let i = 1; i < t.length; i++) {
     const w = t[i];
     if (w !== "who" && w !== "which" && w !== "that") continue;
+    if (isReportingThat(t, i)) continue;
     const prev = t[i - 1];
     if (!nouns.has(prev) || prev === ",") continue;
     if (w === "that" && (COMPLEMENT_NOUNS.has(prev) || t.slice(0, i).some((x) => x === "so" || x === "such"))) continue;
