@@ -24,3 +24,15 @@ describe("would've and the other modal + 've contractions fold with their full f
     for (const t of ["If I had known, I would've come", "If I'd known, I would've come", "I would've come if I had known"].slice(0, 2)) expect(gradeExercise(ex, { kind: "text", text: t }), t).toEqual({ correct: true, score: 1 });
   });
 });
+
+describe("the real item d317-write-03 grades would've as correct (one grader for device and server)", () => {
+  it("accepts every 'd / would've spelling of If I had known, I would have come", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const { lessonSchema } = await import("@/lib/content/schema");
+    const lesson = lessonSchema.parse(JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "../../../content/lessons/day-317.json"), "utf8")));
+    const ex = lesson.sections.flatMap((s) => s.exercises).find((e) => e.id === "d317-write-03")!;
+    for (const t of ["If I had known, I would have come", "If I'd known, I'd have come", "If I'd known, I would've come", "If I had known, I would've come", "I would've come if I'd known"]) expect(gradeExercise(ex, { kind: "text", text: t }), t).toEqual({ correct: true, score: 1 });
+    expect(gradeExercise(ex, { kind: "text", text: "If I would have known, I would have come" })).toEqual({ correct: false, score: 0 });
+  });
+});
