@@ -17,6 +17,8 @@ const AUX = new Set(["do", "does", "did", "is", "are", "am", "was", "were", "can
 const PREPOSITIONS = new Set(["of", "in", "on", "at", "to", "for", "with", "from", "by", "near"]); // "Which part of the word is stronger?": the noun phrase after a preposition is not the subject
 const DETERMINERS = new Set(["the", "my", "your", "his", "her", "our", "their", "this", "that", "these", "those"]);
 const MAIN_CLAUSE_DETERMINERS = new Set([...DETERMINERS, "a", "an"]); // only for the when-clause exception: "What a nice day!" must not read "a" as a subject
+/** Words that can start a main clause after a when-clause (week 40). */
+const MAIN_START = new Set(["the", "my", "your", "his", "her", "our", "their", "everyone", "everybody", "nobody", "someone", "i", "you", "he", "she", "we", "they", "it", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 const SUBJECTS = new Set(["i", "you", "he", "she", "we", "they", "it", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 
 const stripLabel = (s: string) => s.replace(/^\s*[A-Z][A-Za-z']*(?:\s[A-Za-z]+)?:\s*/, "");
@@ -67,6 +69,12 @@ export function checkQuestionOrder(ctx: RuleContext): Problem[] {
         // "When Leo was sleeping the alarm rang": the main clause may also start with a determiner right after a verb form, as long as a verb or a helper
         // follows it ("When you saw the man" has none) and the sentence is not written as a question ("When you saw the man?")
         if (t[0] === "when" && !sentence.includes("?") && t.slice(k + 1).some((w, j, arr) => j > 0 && MAIN_CLAUSE_DETERMINERS.has(w) && forms.has(arr[j - 1]) && arr.slice(j + 1).some((x) => forms.has(x) || AUX.has(x)))) break;
+        // "When we arrived at the hotel the restaurant had closed", "When the firefighters arrived yesterday everyone had left" (week 40): a place or time phrase
+        // ends the when-clause, then a subject (not right after a preposition or a determiner) with a helper or a verb within three words
+        if (t[0] === "when" && !sentence.includes("?")) {
+          const verbAt = t.findIndex((w, i) => i > k && (forms.has(w) || AUX.has(w)));
+          if (verbAt > 0 && t.some((w, j) => j > verbAt + 1 && MAIN_START.has(w) && !PREPOSITIONS.has(t[j - 1]) && !MAIN_CLAUSE_DETERMINERS.has(t[j - 1]) && t.slice(j + 1, j + 4).some((x) => AUX.has(x) || forms.has(x)))) break;
+        }
         if (t[k + 1] !== undefined) problems.push({ rule: QUESTION_WORD_ORDER_RULE, file, id, message: `${field} "${sentence}": after a question word the helper (do / does / did / is / are) comes BEFORE the subject: "Where do you live?", "What are you doing?", not "Where you live?".` });
         break;
       }

@@ -8,6 +8,7 @@ import type { Problem } from "../loader";
 import type { Exercise } from "../schema";
 import { PROPER_NAMES } from "./allowlists";
 import type { RuleContext } from "./context";
+import { BASE_LIKE_PARTICIPLES } from "./lexicon"; // participles spelled like their base: after 'd they may be "would" ("I'd not quit my job")
 
 export const ANSWER_FORMS_RULE = "answer-forms";
 
@@ -53,8 +54,6 @@ function acceptedOf(ex: Exercise): string[] {
 
 /** Pronoun + 'd or would: grading folds only "'d like/love". */
 const WOULD_SUBJECT = new Set(["i", "you", "he", "she", "we", "they"]);
-/** Participles spelled like their base verb: after 'd they may be "would" ("I'd not quit my job", "I'd come"), so 'd is not provably "had". */
-const BASE_LIKE_PARTICIPLES = new Set("quit put hit cut read let set hurt cost come run become shut spread burst bet split upset".split(" "));
 /** Words that are a noun AND an adjective/adverb/place: after Name's they make it a contraction ("Tom's home"), never a possessive. */
 const AMBIGUOUS_AFTER_NAME = new Set(["home", "back", "out", "in", "off", "up", "down", "here", "there", "right", "left", "long", "near", "fast", "late", "early", "free", "hard", "well"]);
 /** After a common noun's 's these can only follow a contraction ("my mother's a teacher"), never a possessive. */
