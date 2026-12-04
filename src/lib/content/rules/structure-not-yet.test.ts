@@ -10,7 +10,6 @@ const H: StructureHelpers = {
 const ids = (s: string) => structuresIn(s, H).map((x) => x.id);
 
 const POSITIVE: [string, string][] = [
-  ["there-was-will-be", "There was a crash on the road."], ["there-was-will-be", "There were two cats."], ["there-was-will-be", "There will be a party."],
   ["passive", "No one has been hurt."], ["passive", "Three people have been rescued."], ["passive", "The house has been built."], 
   ["bare-quote-command", "The referee says stop."], ["bare-quote-command", "The teacher said wait."],
   ["non-defining-relative", "My friend, who lives in Chiang Mai, is a nurse."], ["non-defining-relative", "Leo, who is nine, likes chess."], ["non-defining-relative", "The house, which is old, is big."],
@@ -19,7 +18,6 @@ const POSITIVE: [string, string][] = [
   ["shall", "Shall we go?"], ["shall", "Shall I help you?"],
   ["perfect-modal", "He must have been tired."], ["perfect-modal", "She might have gone home."], ["perfect-modal", "It can't have been the cat."], ["should-have", "You should have visited Mali."], ["should-have", "We shouldn't have eaten it."], ["perfect-modal", "They may not have seen it."],
   ["third-conditional", "I would have gone."], ["third-conditional", "We wouldn't have seen it."], ["third-conditional", "I'd have visited Mali."],
-  ["past-perfect", "I had finished my homework."], ["past-perfect", "She had never seen it."],
   ["contracted-perfect", "He's been to Japan."], ["contracted-perfect", "I've seen it."], ["contracted-perfect", "She's gone home."],
   ["have-got", "I have got a cat."], ["have-got", "She's got a bag."], ["have-got", "I've got a pen."],
   ["question-tag", "It is cold, isn't it?"], ["question-tag", "You like tea, don't you?"],
@@ -69,8 +67,8 @@ describe("structure-not-yet detectors: every structure the validator should hold
     expect(dayOf("have-got")).toBe(NEVER_DAY);
     expect(dayOf("bare-quote-command")).toBe(NEVER_DAY);
     expect(NEVER_DAY).toBeGreaterThan(365);
-    // only the structures of weeks 39b-40 are left at their phase-4 opening days
-    expect(STRUCTURE_DETECTORS.filter((d) => d.day >= PHASE_4_DAY && d.day < 282).map((d) => [d.id, d.day])).toEqual([["there-was-will-be", 271], ["past-perfect", 274]]);
+    // there was / will be (271) and the past perfect (274) are ERROR gates of grammar-not-yet since weeks 39b-40: no warning detector left before day 282
+    expect(STRUCTURE_DETECTORS.filter((d) => d.day >= PHASE_4_DAY && d.day < 282).map((d) => [d.id, d.day])).toEqual([]);
   });
   it.each(POSITIVE)("%s fires on: %s", (id, sentence) => expect(ids(sentence), sentence).toContain(id));
   it.each(NEGATIVE)("is quiet on: %s", (sentence) => expect(ids(sentence), sentence).toEqual([]));
