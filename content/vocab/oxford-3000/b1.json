@@ -746,7 +746,7 @@
     "ipa": { "us": "/ˈrɪðəm/", "uk": "/ˈrɪðəm/" },
     "th": "จังหวะ",
     "topics": ["hobbies_sport"],
-    "examples": [{ "en": "The drums give the song its rhythm.", "th": "กลองทำให้เพลงมีจังหวะ" }, { "en": "Ann has a good sense of rhythm.", "th": "แอนจับจังหวะได้ดี" }],
+    "examples": [{ "en": "The drums give the song its rhythm.", "th": "กลองทำให้เพลงมีจังหวะ" }, { "en": "Clap to the rhythm of the music.", "th": "ปรบมือตามจังหวะเพลง" }],
     "collocations": ["the rhythm of the music"],
     "forms": { "plural": "rhythms" }
   },
@@ -758,7 +758,7 @@
     "ipa": { "us": "/wʊl/", "uk": "/wʊl/" },
     "th": "ไหมพรม, ขนแกะ",
     "topics": ["clothes"],
-    "examples": [{ "en": "Nan knits scarves with soft wool.", "th": "แนนถักผ้าพันคอด้วยไหมพรมนุ่ม ๆ" }, { "en": "This jumper is made of wool.", "th": "เสื้อกันหนาวตัวนี้ทำจากขนแกะ" }],
+    "examples": [{ "en": "Nan knits scarves with wool.", "th": "แนนถักผ้าพันคอด้วยไหมพรม" }, { "en": "This scarf is made of wool.", "th": "ผ้าพันคอผืนนี้ทำจากขนแกะ" }],
     "countability": "uncountable",
     "collocations": ["a wool scarf"]
   },
@@ -770,7 +770,7 @@
     "ipa": { "us": "/əˈtʃiːvmənt/", "uk": "/əˈtʃiːvmənt/" },
     "th": "ผลงานที่ภาคภูมิใจ",
     "topics": ["work_study"],
-    "examples": [{ "en": "Winning the medal was a great achievement.", "th": "การได้เหรียญเป็นผลงานที่น่าภูมิใจมาก" }, { "en": "Mali's prize is her biggest achievement.", "th": "รางวัลของมาลีเป็นผลงานที่เธอภูมิใจที่สุด" }],
+    "examples": [{ "en": "The medal was a great achievement for Leo.", "th": "เหรียญนั้นเป็นผลงานที่น่าภูมิใจมากของลีโอ" }, { "en": "Mali's prize is her biggest achievement.", "th": "รางวัลของมาลีเป็นผลงานที่เธอภูมิใจที่สุด" }],
     "collocations": ["a great achievement"],
     "forms": { "plural": "achievements" }
   },

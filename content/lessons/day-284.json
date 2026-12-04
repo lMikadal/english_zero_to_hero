@@ -1,0 +1,455 @@
+{
+  "day": 284,
+  "phase": 4,
+  "week": 41,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Hobbies that last for years",
+    "th": "งานอดิเรกที่ทำมานานหลายปี"
+  },
+  "objectives": [
+    {
+      "en": "Talk about a long-term hobby: how long you have been doing it and what you have done",
+      "th": "เล่างานอดิเรกที่ทำมานาน: ทำมานานแค่ไหนและทำอะไรได้แล้วบ้าง"
+    },
+    {
+      "en": "Use two common idioms: practice makes perfect, a piece of cake",
+      "th": "ใช้สำนวน practice makes perfect และ a piece of cake"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-collection",
+    "v-rare",
+    "v-valuable",
+    "v-rhythm",
+    "v-wool",
+    "v-achievement",
+    "v-pleasure"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /ð/ in rhythm",
+        "th": "เสียง /ð/ ใน rhythm"
+      },
+      "exercises": [
+        {
+          "id": "d284-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "dh",
+          "ipa": "/ð/",
+          "tipTh": "rhythm สะกดแปลก: th ออกเสียง /ð/ (วางปลายลิ้นที่ฟันบนแล้วเปล่งเสียงให้สั่น) และตัว h ตัวแรกไม่ออกเสียง: ˈrɪðəm คนไทยมักออก th เป็น /d/ หรือ /t/ เสียง /ð/ แบบเดียวกันอยู่ใน weather, mother และ with",
+          "examples": [
+            "rhythm",
+            "weather",
+            "mother"
+          ]
+        },
+        {
+          "id": "d284-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ระวังเสียง /ð/ ของคำว่า with และให้ been เบา"
+          },
+          "text": "Nan has been knitting with wool since she was young.",
+          "ipa": "/næn həz bɪn ˈnɪtɪŋ wɪð wʊl sɪns ʃi wəz jʌŋ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: hobbies that last",
+        "th": "ฟัง: งานอดิเรกที่ทำมานาน"
+      },
+      "exercises": [
+        {
+          "id": "d284-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ray: Leo, come and see my stamp collection. I have been collecting stamps since I was ten. Leo: Are they valuable? Ray: A few are. This one is very rare. But I collect them for pleasure, not for money.",
+          "question": {
+            "en": "Why does Ray collect stamps?",
+            "th": "เรย์สะสมแสตมป์ทำไม"
+          },
+          "choices": [
+            "For pleasure.",
+            "To sell them.",
+            "For a school project."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d284-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-collection"
+            },
+            {
+              "vocabId": "v-rare"
+            },
+            {
+              "vocabId": "v-valuable"
+            },
+            {
+              "vocabId": "v-rhythm"
+            },
+            {
+              "vocabId": "v-wool"
+            },
+            {
+              "vocabId": "v-achievement"
+            },
+            {
+              "vocabId": "v-pleasure"
+            }
+          ]
+        },
+        {
+          "id": "d284-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: I have been knitting scarves every winter for years. This year I have made five, and I have given three of them to friends. Rose: Five! That is a great achievement. Nan: Thanks. Good wool helps a lot.",
+          "question": {
+            "en": "How many scarves has Nan made this year?",
+            "th": "ปีนี้แนนถักผ้าพันคอไปแล้วกี่ผืน"
+          },
+          "choices": [
+            "Five.",
+            "Three.",
+            "Ten."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d284-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Ray has been collecting stamps since he was ten."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my hobby",
+        "th": "พูด: งานอดิเรกของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d284-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have been collecting stamps for years.",
+            "This stamp is very rare.",
+            "Some old coins are valuable.",
+            "Ann keeps a good rhythm on the drums.",
+            "Nan knits with wool.",
+            "Clap to the rhythm of the song.",
+            "The medal was a great achievement.",
+            "I read for pleasure."
+          ]
+        },
+        {
+          "id": "d284-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "พูดคุยกับสมาชิกใหม่ของชมรมงานอดิเรก ตอบทีละตาด้วยเสียงหรือพิมพ์"
+          },
+          "scenario": {
+            "en": "You are at a hobby club evening. A new member asks about your hobby.",
+            "th": "คุณอยู่ที่งานพบปะของชมรมงานอดิเรก สมาชิกใหม่ถามเรื่องงานอดิเรกของคุณ"
+          },
+          "aiRole": "a friendly new member of a hobby club",
+          "goals": [
+            {
+              "en": "Say what your hobby is",
+              "th": "บอกว่างานอดิเรกของคุณคืออะไร"
+            },
+            {
+              "en": "Say how long you have been doing it",
+              "th": "บอกว่าทำมานานแค่ไหนแล้ว (have been + -ing)"
+            },
+            {
+              "en": "Talk about something special or an achievement",
+              "th": "เล่าของพิเศษหรือผลงานที่ภูมิใจ"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hi, I'm new in the club. What is your hobby?",
+                "th": "สวัสดี ฉันเพิ่งมาใหม่ งานอดิเรกของคุณคืออะไร"
+              },
+              "sample": {
+                "en": "I collect old stamps. I do it for pleasure.",
+                "th": "ฉันสะสมแสตมป์เก่า ทำเพื่อความเพลิดเพลิน"
+              },
+              "hint": {
+                "th": "บอกงานอดิเรก (I collect / I play / I paint ...)"
+              }
+            },
+            {
+              "partner": {
+                "en": "How long have you been doing it?",
+                "th": "คุณทำมานานแค่ไหนแล้ว"
+              },
+              "sample": {
+                "en": "I have been collecting stamps since I was ten.",
+                "th": "ฉันสะสมแสตมป์มาตั้งแต่อายุสิบขวบ"
+              },
+              "hint": {
+                "th": "ใช้ have been กับ for หรือ since"
+              }
+            },
+            {
+              "partner": {
+                "en": "Do you have anything special?",
+                "th": "คุณมีของพิเศษบ้างไหม"
+              },
+              "sample": {
+                "en": "Yes, I have a few rare stamps, but they are not very valuable.",
+                "th": "มี ฉันมีแสตมป์หายากอยู่สองสามดวง แต่ไม่ได้มีค่ามาก"
+              },
+              "hint": {
+                "th": "ใช้ rare หรือ valuable"
+              }
+            },
+            {
+              "partner": {
+                "en": "What is your biggest achievement?",
+                "th": "ผลงานที่คุณภูมิใจที่สุดคืออะไร"
+              },
+              "sample": {
+                "en": "Last year some of my stamps were displayed at an exhibition.",
+                "th": "ปีที่แล้วแสตมป์ของฉันบางดวงได้ไปจัดแสดงในนิทรรศการ"
+              },
+              "hint": {
+                "th": "เล่าเรื่องที่ทำได้ (Last year I won ... / I have made ...)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: hobbies that last",
+        "th": "อ่าน: งานอดิเรกที่ทำมานาน"
+      },
+      "exercises": [
+        {
+          "id": "d284-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Hobbies that last. Some hobbies stay with us for our whole lives. Mali has been painting for thirty years, and she has won a prize for her paintings. Ray has been collecting stamps since he was ten. He has more than two hundred now, and a few of them are rare. \"They are not very valuable,\" he says. \"I collect them for pleasure.\" Nan has been knitting scarves every winter for years. This year she has made five. Ann has been playing the drums for a year, and her teacher says her rhythm has improved a lot. And Leo? He has been playing football since he was six, and he has a collection of small cars. \"The cars were a piece of cake,\" he says. \"Football needs practice!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "How long has Mali been painting?",
+                "th": "มาลีวาดภาพมานานแค่ไหนแล้ว"
+              },
+              "choices": [
+                "For thirty years.",
+                "Since she was ten.",
+                "For two years."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Ray say about his stamps?",
+                "th": "เรย์พูดถึงแสตมป์ของเขาว่าอย่างไร"
+              },
+              "choices": [
+                "They are not very valuable.",
+                "They are all rare.",
+                "He wants to sell them."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which hobby has Leo been doing since he was six?",
+                "th": "ลีโอทำงานอดิเรกอะไรมาตั้งแต่อายุหกขวบ"
+              },
+              "choices": [
+                "Playing football.",
+                "Collecting stamps.",
+                "Knitting."
+              ],
+              "answer": 0
+            }
+          ],
+          "glossary": {
+            "practice": "การฝึก",
+            "piece of cake": "ง่ายมาก (สำนวน)"
+          }
+        },
+        {
+          "id": "d284-read-02",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านสำนวนแล้วฟังตัวอย่าง"
+          },
+          "titleTh": "สำนวนประจำสัปดาห์",
+          "bodyTh": "สำนวนประจำสัปดาห์นี้ ใช้คุยเรื่องงานอดิเรกและการฝึกฝน เป็นภาษาพูดแบบเป็นกันเอง",
+          "table": [
+            [
+              "สำนวน",
+              "ความหมาย"
+            ],
+            [
+              "practice makes perfect",
+              "ฝึกบ่อย ๆ แล้วจะเก่งเอง"
+            ],
+            [
+              "a piece of cake",
+              "ง่ายมาก"
+            ]
+          ],
+          "examples": [
+            {
+              "en": "Rose plays the guitar every evening. Practice makes perfect!",
+              "th": "โรสเล่นกีตาร์ทุกเย็น ฝึกบ่อย ๆ แล้วจะเก่งเอง"
+            },
+            {
+              "en": "For Nan, a wool scarf is a piece of cake.",
+              "th": "สำหรับแนน การถักผ้าพันคอไหมพรมเป็นเรื่องง่ายมาก"
+            }
+          ],
+          "structures": [
+            "idiom"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my hobby",
+        "th": "เขียน: งานอดิเรกของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d284-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมรูปของ collect ในช่องว่าง"
+          },
+          "text": "Ray has been ___ stamps since he was ten. He has ___ more than two hundred so far.",
+          "answer": [
+            "collecting",
+            "collected"
+          ]
+        },
+        {
+          "id": "d284-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำเป็นประโยค: แนนถักผ้าพันคอมาหลายปีแล้ว"
+          },
+          "words": [
+            "Nan",
+            "has",
+            "been",
+            "knitting",
+            "scarves",
+            "for",
+            "years"
+          ],
+          "answer": "Nan has been knitting scarves for years",
+          "accept": [
+            "For years Nan has been knitting scarves"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d284-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ have / has been + -ing)"
+          },
+          "th": "เรย์สะสมแสตมป์มาตั้งแต่อายุสิบขวบ",
+          "accept": [
+            "Ray has been collecting stamps since he was ten",
+            "Ray has been collecting stamps since he was ten years old",
+            "Ray's been collecting stamps since he was ten",
+            "Ray's been collecting stamps since he was ten years old",
+            "Ray has collected stamps since he was ten",
+            "Ray has collected stamps since he was ten years old",
+            "Ray's collected stamps since he was ten",
+            "Ray's collected stamps since he was ten years old"
+          ]
+        },
+        {
+          "id": "d284-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (บอกจำนวน ใช้ has + ช่อง 3)"
+          },
+          "th": "ปีนี้แนนถักผ้าพันคอไปแล้วห้าผืน",
+          "accept": [
+            "Nan has knitted five scarves this year",
+            "Nan has made five scarves this year",
+            "Nan's knitted five scarves this year",
+            "Nan's made five scarves this year",
+            "This year Nan has knitted five scarves",
+            "This year Nan has made five scarves",
+            "This year Nan's knitted five scarves",
+            "This year Nan's made five scarves"
+          ]
+        },
+        {
+          "id": "d284-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-collection",
+          "prompt": "เขียนว่าคุณหรือคนที่คุณรู้จักสะสมอะไร และสะสมมานานแค่ไหน ใช้ collection",
+          "samples": [
+            {
+              "en": "My father has a big collection of old coins.",
+              "th": "พ่อของฉันมีเหรียญเก่าที่สะสมไว้มากมาย"
+            },
+            {
+              "en": "I have been building a collection of postcards since I was a student.",
+              "th": "ฉันสะสมโปสการ์ดมาตั้งแต่เป็นนักเรียน"
+            }
+          ]
+        },
+        {
+          "id": "d284-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-rhythm"
+        }
+      ]
+    }
+  ]
+}
