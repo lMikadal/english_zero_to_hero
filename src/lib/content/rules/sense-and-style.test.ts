@@ -114,7 +114,8 @@ describe("sample-copies-model (error): a speaking sample answer or a use_in_sent
     expect(run(speak(MODEL))).toEqual(["sample-copies-model:error"]);
     expect(run(speak("and now the news there was a small fire in a cafe nobody was hurt"))).toEqual(["sample-copies-model:error"]);
   });
-  it("is quiet for a different story", () => {
+  it("is quiet for a different story, and before day 271 (days 9, 97, 209, 270 repeat the model on purpose)", () => {
     expect(run(speak("And now, the news. There was a small fire in a shop. Nobody was hurt."))).toEqual([]);
+    expect(checkSampleCopiesModel(buildContext(data([lessonFile(280, [], [listen, speak(MODEL)])], [vocabFile(BANK)])), 281)).toEqual([]);
   });
 });

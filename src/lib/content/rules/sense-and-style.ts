@@ -69,6 +69,30 @@ export function checkUseInSentenceCopy(ctx: RuleContext): Problem[] {
   return problems;
 }
 
+export const SAMPLE_COPIES_MODEL_RULE = "sample-copies-model";
+/**
+ * "sample-copies-model" (ERROR, review PR 110): a speak_answer sampleAnswer or a use_in_sentence sample whose whole text equals (normalised) an audioText or a
+ * read_passage text of the same lesson. The learner compares their own answer with the sample after hearing the model, so a copy shows nothing new
+ * (d280-speak-02 repeated the model news of d280-listen-01). Sentence-level repeats of use_in_sentence samples stay with use-in-sentence-copy (warning).
+ */
+export const SAMPLE_COPIES_MODEL_FROM_DAY = 271; // days 9, 97, 209 and 270 repeat the model on purpose (270: CURRICULUM 6, the model story is the sample)
+export function checkSampleCopiesModel(ctx: RuleContext, fromDay = SAMPLE_COPIES_MODEL_FROM_DAY): Problem[] {
+  const problems: Problem[] = [];
+  const whole = (s: string) => s.replace(/[’]/g, "'").toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim();
+  for (const { file, day, sections } of ctx.units) {
+    if (day < fromDay) continue;
+    const exercises = sections.flatMap((s) => s.exercises);
+    const models = new Set(exercises.flatMap((o) => (o.type === "listen_choose" || o.type === "dictation" ? [o.audioText] : o.type === "read_passage" ? [o.text] : [])).map(whole));
+    for (const ex of exercises) {
+      const samples = ex.type === "speak_answer" ? [ex.sampleAnswer] : ex.type === "use_in_sentence" ? (ex.samples ?? []).map((x) => x.en) : [];
+      for (const sample of samples) {
+        if (models.has(whole(sample))) problems.push({ rule: SAMPLE_COPIES_MODEL_RULE, file, id: ex.id, message: `the sample "${sample.slice(0, 60)}..." is the same text as a listening or reading model of this lesson. Write a different sample (another story with the same structure), so the learner sees a second correct answer.` });
+      }
+    }
+  }
+  return problems;
+}
+
 const DETERMINERS = new Set(["a", "an", "the", "my", "your", "his", "our", "their"]);
 const PREPOSITIONS = new Set(["at", "in", "on", "for", "with", "of", "and", "too"]);
 const AUXILIARIES = new Set(["do", "does", "did", "will", "can", "could", "should", "must", "would", "to"]);

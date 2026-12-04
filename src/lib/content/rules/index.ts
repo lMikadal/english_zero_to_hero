@@ -73,7 +73,7 @@ import { checkSoundWords } from "./sound-words";
 import { checkSpellWord } from "./spell-word";
 import { checkCouldAbleForm, checkEdIngFeeling, checkSecondConditionalForm } from "./unreal-form";
 import { checkAsAsForm, checkBothEitherForm, checkMakeDoForm, checkPassiveForm, checkPassiveVagueAgent } from "./collocation-forms";
-import { checkButComma, checkFirstDeterminer, checkPosSense, checkReportedSpeechNotYet, checkThaiSynonymAccept, checkUseInSentenceCopy } from "./sense-and-style";
+import { checkButComma, checkFirstDeterminer, checkPosSense, checkReportedSpeechNotYet, checkSampleCopiesModel, checkThaiSynonymAccept, checkUseInSentenceCopy } from "./sense-and-style";
 import { checkRelativeAccept, checkRelativeForm } from "./relative-form";
 import { checkPhrasalAccept, checkPhrasalBlank, checkPhrasalOrder } from "./phrasal-form";
 import { checkUseInSentence } from "./use-in-sentence";
@@ -89,6 +89,7 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkRoleplay(ctx),
     ...checkUseInSentence(ctx),
     ...checkUseInSentenceCopy(ctx),
+    ...checkSampleCopiesModel(ctx),
     ...checkReviewDictation(ctx),
     ...checkTaughtWords(ctx),
     ...checkGrammarNotYet(ctx),
