@@ -45,11 +45,12 @@ describe("but-comma (warning): but + subject + verb without a comma, in a card a
 });
 
 describe("reported speech is a grammar-not-yet gate since weeks 41-42 (reported-statements 288), not a rule of this file", () => {
-  it("told me a story is not a reported command for structure-not-yet; told me to is", () => {
+  it("told me a story and told me to are not structure-not-yet warnings (told + person + to is a grammar-not-yet gate since week 43)", () => {
     const h = { nouns: new Set<string>(), adjectives: new Set<string>(), participles: new Set<string>() };
     const ids = (s: string) => structuresIn(s, h).map((d) => d.id);
     expect(ids("Ann told me an embarrassing story.")).toEqual([]);
-    expect(ids("Dan told him to rest.")).toContain("reported-command"); // its own detector since week 39b (day 296)
+    // told + person + to was a structure-not-yet detector from week 39b; since week 43 it is the ERROR gate "reported-commands" (296) of grammar-not-yet
+    expect(ids("Dan told him to rest.")).toEqual([]);
   });
 });
 
