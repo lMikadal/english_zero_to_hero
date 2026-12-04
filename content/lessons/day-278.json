@@ -223,8 +223,8 @@
                 "th": "ก่อนเดินทางเตรียมตัวอะไรบ้างไหม"
               },
               "sample": {
-                "en": "Yes. I had learned some useful phrases, and I had read a guidebook.",
-                "th": "เตรียม ฉันเรียนวลีที่มีประโยชน์ไว้ และอ่านหนังสือนำเที่ยวไว้แล้ว"
+                "en": "Yes. Before we left, I'd learned some useful phrases and read a guidebook.",
+                "th": "เตรียม ก่อนออกเดินทาง ฉันเรียนวลีที่มีประโยชน์และอ่านหนังสือนำเที่ยวไว้แล้ว"
               },
               "hint": {
                 "th": "บอกสิ่งที่ทำไว้ก่อนเดินทาง ใช้ had + กริยาช่อง 3"
@@ -273,7 +273,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Last winter Ann went to Japan with her parents. Before the trip, her mother had found their accommodation: a room in a family home in a small town. Ann had learned twenty useful phrases from a book. When they arrived, it was very cold, and their host was waiting at the station. She was a kind old woman, and she did not speak English. They communicated with their hands and with pictures, and in the evenings her son translated for them. Ann used her phrases every day, and by the end of the week she had learned twenty more. \"You are a good traveller,\" the host told her. They went skiing three times. \"Now I want to learn the whole language,\" Ann says.",
+          "text": "Last winter Ann went to Japan with her parents. Before the trip, her mother had found their accommodation: a room in a family home in a small town. Ann had learned twenty useful phrases from a book. When they arrived, it was very cold, and their host was waiting at the station. She was a kind old woman, and she did not speak English. They communicated with their hands and with pictures, and in the evenings her son translated for them. Ann used her phrases every day, and by the end of the week she had learned twenty more. \"You are a good traveller,\" the host's son told her. They went skiing three times. \"Now I want to learn the whole language,\" Ann says.",
           "questions": [
             {
               "question": {
@@ -362,10 +362,16 @@
           "accept": [
             "Before the trip last year I had learned a few useful phrases",
             "Before the trip last year I'd learned a few useful phrases",
+            "Before my trip last year I had learned a few useful phrases",
+            "Before my trip last year I'd learned a few useful phrases",
             "Before the trip last year I learned a few useful phrases",
+            "Before my trip last year I learned a few useful phrases",
             "I had learned a few useful phrases before the trip last year",
+            "I had learned a few useful phrases before my trip last year",
             "I'd learned a few useful phrases before the trip last year",
-            "I learned a few useful phrases before the trip last year"
+            "I'd learned a few useful phrases before my trip last year",
+            "I learned a few useful phrases before the trip last year",
+            "I learned a few useful phrases before my trip last year"
           ]
         },
         {

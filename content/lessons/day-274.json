@@ -174,7 +174,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าลีโอทำโทรศัพท์ตกที่ไหน"
           },
-          "audioText": "Leo: I can't find my phone! I almost cried at dinner. Then I realised that I had dropped it on the bus. Rose: Don't worry. The driver called me. He had found it on a seat. And the previous time you lost it, a driver found it too!",
+          "audioText": "Leo: I couldn't find my phone at dinner, and I almost cried. Then I realised that I had dropped it on the bus. Rose: Yes, and fortunately the driver called me. He had found it on a seat. And the previous time you lost it, a driver found it too!",
           "question": {
             "en": "Where had Leo dropped his phone?",
             "th": "ลีโอทำโทรศัพท์ตกไว้ที่ไหน"
@@ -345,6 +345,8 @@
             "Everyone had left the shop by the time the firefighters arrived yesterday",
             "Yesterday everyone had already left the shop by the time the firefighters arrived",
             "Yesterday everyone had left the shop by the time the firefighters arrived",
+            "Yesterday everyone had already left the shop when the firefighters arrived",
+            "Yesterday everyone had left the shop when the firefighters arrived",
             "Yesterday when the firefighters arrived everyone had already left the shop",
             "Yesterday when the firefighters arrived everyone had left the shop",
             "When the firefighters arrived yesterday everyone had already left the shop",

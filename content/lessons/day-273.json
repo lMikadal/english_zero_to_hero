@@ -155,10 +155,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "There will be a clean-up day next week.",
-          "accept": [
-            "There'll be a clean-up day next week"
-          ]
+          "audioText": "There will be workers at the library next week."
         }
       ]
     },
@@ -312,8 +309,12 @@
           "accept": [
             "After the storm yesterday, there were branches on every road",
             "After the storm yesterday, there were branches on all the roads",
+            "After yesterday's storm, there were branches on every road",
+            "After yesterday's storm, there were branches on all the roads",
             "There were branches on every road after the storm yesterday",
-            "There were branches on all the roads after the storm yesterday"
+            "There were branches on every road after yesterday's storm",
+            "There were branches on all the roads after the storm yesterday",
+            "There were branches on all the roads after yesterday's storm"
           ]
         },
         {

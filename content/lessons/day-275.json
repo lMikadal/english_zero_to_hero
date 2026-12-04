@@ -87,7 +87,7 @@
             },
             {
               "en": "When we arrived, the bus left.",
-              "th": "เราไปถึง แล้วรถเมล์ก็ออก (เราทันพอดี)"
+              "th": "เราไปถึง แล้วรถเมล์ก็ออก (รถออกหลังเราไปถึง)"
             },
             {
               "en": "When we got home, the neighbour had fed the rabbit.",
@@ -118,7 +118,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าทำไมครอบครัวไม่ได้กินข้าวที่ร้านอาหารของโรงแรม"
           },
-          "audioText": "Leo: On Saturday we drove to a small town in the hills. Dan chose the route through the valley. When we arrived at the hotel, the restaurant had closed! Rose: Fortunately, the hotel owner made some fried rice for us.",
+          "audioText": "Leo: On Saturday we drove to a small town in a green valley. Dan chose the route through the hills. When we arrived at the hotel, the restaurant had closed! Rose: Fortunately, the hotel owner made some fried rice for us.",
           "question": {
             "en": "Why didn't they eat in the hotel restaurant?",
             "th": "ทำไมพวกเขาไม่ได้กินข้าวที่ร้านอาหารของโรงแรม"
@@ -166,14 +166,14 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าพวกเขาทำอะไรตอนไปถึงยอดเขา"
           },
-          "audioText": "Dan: When we got to the top of the hill, we watched the sunset. It was beautiful. Leo: And when we got back to the car, it was freezing! I was exhausted, and I slept in the car.",
+          "audioText": "Dan: When we got to the top of the hill, we took photos of the valley. It was beautiful, but it was freezing. Leo: And when we got back to the car, I was exhausted, and I slept in the car.",
           "question": {
             "en": "What did they do when they got to the top of the hill?",
             "th": "พวกเขาทำอะไรตอนไปถึงยอดเขา"
           },
           "choices": [
-            "They watched the sunset.",
-            "They had missed the sunset.",
+            "They took photos of the valley.",
+            "They had missed the bus.",
             "They slept in the car."
           ],
           "answer": 0
@@ -361,20 +361,28 @@
           "accept": [
             "Yesterday when we got to the top of the hill we took some photos",
             "Yesterday when we got to the top of the hill we took photos",
+            "Yesterday when we got to the top of the hill we took a photo",
             "Yesterday when we got to the top of the mountain we took some photos",
             "Yesterday when we got to the top of the mountain we took photos",
+            "Yesterday when we got to the top of the mountain we took a photo",
             "Yesterday when we reached the top of the hill we took some photos",
             "Yesterday when we reached the top of the hill we took photos",
+            "Yesterday when we reached the top of the hill we took a photo",
             "Yesterday when we reached the top of the mountain we took some photos",
             "Yesterday when we reached the top of the mountain we took photos",
+            "Yesterday when we reached the top of the mountain we took a photo",
             "When we got to the top of the hill yesterday we took some photos",
             "When we got to the top of the hill yesterday we took photos",
+            "When we got to the top of the hill yesterday we took a photo",
             "When we got to the top of the mountain yesterday we took some photos",
             "When we got to the top of the mountain yesterday we took photos",
+            "When we got to the top of the mountain yesterday we took a photo",
             "When we reached the top of the hill yesterday we took some photos",
             "When we reached the top of the hill yesterday we took photos",
+            "When we reached the top of the hill yesterday we took a photo",
             "When we reached the top of the mountain yesterday we took some photos",
             "When we reached the top of the mountain yesterday we took photos",
+            "When we reached the top of the mountain yesterday we took a photo",
             "We took some photos when we got to the top of the hill yesterday",
             "We took some photos when we got to the top of the mountain yesterday",
             "We took some photos when we reached the top of the hill yesterday",
@@ -383,6 +391,10 @@
             "We took photos when we got to the top of the mountain yesterday",
             "We took photos when we reached the top of the hill yesterday",
             "We took photos when we reached the top of the mountain yesterday",
+            "We took a photo when we got to the top of the hill yesterday",
+            "We took a photo when we got to the top of the mountain yesterday",
+            "We took a photo when we reached the top of the hill yesterday",
+            "We took a photo when we reached the top of the mountain yesterday",
             "Yesterday we took some photos when we got to the top of the hill",
             "Yesterday we took some photos when we got to the top of the mountain",
             "Yesterday we took some photos when we reached the top of the hill",
@@ -390,7 +402,11 @@
             "Yesterday we took photos when we got to the top of the hill",
             "Yesterday we took photos when we got to the top of the mountain",
             "Yesterday we took photos when we reached the top of the hill",
-            "Yesterday we took photos when we reached the top of the mountain"
+            "Yesterday we took photos when we reached the top of the mountain",
+            "Yesterday we took a photo when we got to the top of the hill",
+            "Yesterday we took a photo when we got to the top of the mountain",
+            "Yesterday we took a photo when we reached the top of the hill",
+            "Yesterday we took a photo when we reached the top of the mountain"
           ]
         },
         {

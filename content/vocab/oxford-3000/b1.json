@@ -86,7 +86,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈriːəlaɪz/", "uk": "/ˈrɪəlaɪz/" },
-    "th": "รู้ตัว, นึกขึ้นได้ว่า",
+    "th": "รู้ตัว, นึกขึ้นได้ว่า (เพิ่งรู้ในตอนนั้น ต่างจาก know = รู้อยู่แล้ว)",
     "topics": ["communication"],
     "examples": [{ "en": "At the station I realised that I had left my bag at home.", "th": "ที่สถานีฉันนึกขึ้นได้ว่าลืมกระเป๋าไว้ที่บ้าน" }, { "en": "Leo realised his mistake.", "th": "ลีโอรู้ตัวว่าทำผิด" }],
     "collocations": ["realise that"],
@@ -174,7 +174,7 @@
     "topics": ["feelings"],
     "examples": [{ "en": "After the long walk we were exhausted.", "th": "หลังเดินไกลเราหมดแรงเลย" }, { "en": "Dan was exhausted after work.", "th": "แดนเหนื่อยมากหลังเลิกงาน" }],
     "collocations": ["feel exhausted"],
-    "forms": { "comparative": "more exhausted", "superlative": "most exhausted" }
+    "forms": { "gradable": "no" }
   },
   {
     "id": "v-relieved",
@@ -242,7 +242,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/kəˈnekʃn/", "uk": "/kəˈnekʃn/" },
-    "th": "เที่ยวบินต่อ, การต่อเครื่อง",
+    "th": "การเชื่อมต่อ; (เดินทาง) เที่ยวบินต่อ",
     "topics": ["travel_transport"],
     "examples": [{ "en": "My flight has a connection in the afternoon.", "th": "เที่ยวบินของฉันต้องต่อเครื่องตอนบ่าย" }, { "en": "We missed our connection.", "th": "เราพลาดเที่ยวบินต่อ" }],
     "collocations": ["miss a connection"],
@@ -254,7 +254,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/pɜːrs/", "uk": "/pɜːs/" },
-    "th": "กระเป๋าใส่เหรียญ (ใบเล็ก ของผู้หญิง)",
+    "th": "กระเป๋าใส่เงิน / ใส่เหรียญ ใบเล็กของผู้หญิง (ของผู้ชายใช้ wallet; อังกฤษแบบอเมริกัน purse = กระเป๋าถือผู้หญิง)",
     "topics": ["shopping"],
     "examples": [{ "en": "Rose keeps her coins in a small purse.", "th": "โรสเก็บเหรียญไว้ในกระเป๋าใบเล็ก" }, { "en": "Nan found her purse under the seat.", "th": "แนนเจอกระเป๋าใส่เงินใต้ที่นั่ง" }],
     "collocations": ["a red purse"],
@@ -278,7 +278,7 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ɪˈventʃuəli/", "uk": "/ɪˈventʃuəli/" },
-    "th": "สุดท้ายก็ ... (หลังรอนานหรือยุ่งยาก)",
+    "th": "สุดท้ายก็ ... (หลังรอนานหรือยุ่งยาก ต่างจาก finally ที่ใช้ปิดลำดับขั้นได้ด้วย)",
     "topics": ["function_words"],
     "examples": [{ "en": "The plane eventually left at ten.", "th": "สุดท้ายเครื่องบินก็ออกตอนสิบโมง" }, { "en": "We eventually found the hotel.", "th": "สุดท้ายเราก็หาโรงแรมเจอ" }],
     "collocations": ["eventually arrive"]
@@ -337,7 +337,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈɪndʒəri/", "uk": "/ˈɪndʒəri/" },
-    "th": "อาการบาดเจ็บ",
+    "th": "อาการบาดเจ็บ (นาม; กริยาใช้ hurt)",
     "topics": ["body_health"],
     "examples": [{ "en": "He has a small injury to his leg.", "th": "เขามีแผลบาดเจ็บเล็กน้อยที่ขา" }, { "en": "The captain cannot play because of an injury.", "th": "กัปตันลงเล่นไม่ได้เพราะบาดเจ็บ" }],
     "collocations": ["a small injury"],

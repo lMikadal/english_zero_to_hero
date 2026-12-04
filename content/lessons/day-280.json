@@ -123,7 +123,7 @@
             "th": "ภารกิจ: เล่าข่าวเล็ก ๆ ในเมืองของคุณ 60 วินาที (แต่งได้ ไม่มีคนบาดเจ็บหนัก) จดหัวข้อสั้น ๆ ก่อนพูด แล้วพูดให้ครบตามรายการ: (1) เมื่อไรและที่ไหน (2) เกิดอะไรขึ้น (อดีตธรรมดา) (3) อะไรเกิดขึ้นไปแล้วก่อนหน้านั้น (had + กริยาช่อง 3 อย่างน้อยสองครั้ง) (4) by the time หรือ when + had หนึ่งประโยค (5) ใครรู้สึกอย่างไร (relieved, exhausted) (6) ตอนจบหรือสิ่งที่จะมี (there will be) พูดจบแล้วฟังข่าวตัวอย่างอีกครั้งและตรวจตัวเองทีละข้อ"
           },
           "prompt": "Tell a small piece of news from your town for about 60 seconds. When and where was it? What happened? What had happened before? How did people feel? What will there be next?",
-          "sampleAnswer": "And now, the news. On Tuesday evening there was a small fire in a cafe near the market. The owner had left the oven on when she went home. A neighbour saw smoke, and she called the firefighters immediately. By the time they arrived, the neighbour had already taken the cafe's cat outside. Fortunately, nobody was hurt, and there was only a little damage to the kitchen. The owner was very relieved. \"I had almost forgotten the cat!\" she said. The cafe will open again next week, and there will be free coffee for the firefighters.",
+          "sampleAnswer": "And now, the news. Last Saturday there was a small fire in a shop near the station. The owner had left an old lamp on near some paper when he went to lunch. A boy saw smoke, and he called the firefighters. By the time they arrived, the owner had already run back and opened the windows. Fortunately, nobody was hurt, but there was some damage to the shop. The owner was very relieved, and the firefighters were exhausted. There will be a party for them next week.",
           "keywords": [
             "had",
             "by the time"
@@ -144,7 +144,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Lost and found. Last Friday a traveller left her purse on a seat at the airport. When she got to the gate, she realised that she had lost it. Her flight was almost ready, and she had no time to go back. She told the airline, and a woman at the desk confirmed her phone number. By the time the plane landed in Chiang Mai, a cleaner had found the purse under the seat. The airline sent it to her hotel with an apology. Eventually everything was fine, and the traveller was very relieved.",
+          "text": "Lost and found. Last Friday a traveller left her purse on a seat at the airport. When she got to the gate, she realised that she had lost it. Her flight was leaving soon, and she had no time to go back. She told the airline, and a woman at the desk confirmed her phone number. By the time the plane landed in Chiang Mai, a cleaner had found the purse under the seat. The airline sent it to her hotel with an apology. Eventually everything was fine, and the traveller was very relieved.",
           "questions": [
             {
               "question": {
@@ -222,7 +222,11 @@
             "When the firefighters arrived the neighbour had already taken the cat outside",
             "When the firefighters arrived the neighbour had taken the cat outside",
             "The neighbour had already taken the cat outside when the firefighters arrived",
-            "The neighbour had taken the cat outside when the firefighters arrived"
+            "The neighbour had taken the cat outside when the firefighters arrived",
+            "By the time the firefighters arrived the neighbour had already taken the cat out",
+            "By the time the firefighters arrived the neighbour had taken the cat out",
+            "The neighbour had already taken the cat out by the time the firefighters arrived",
+            "The neighbour had taken the cat out by the time the firefighters arrived"
           ]
         },
         {

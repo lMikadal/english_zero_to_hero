@@ -79,7 +79,7 @@
           "instruction": {
             "th": "ฟังข่าวแล้วตอบว่าทำไมไม่มีใครอยู่บนเรือ"
           },
-          "audioText": "Radio: Last night the sea was very rough, and an old boat sank near the beach. Fortunately, nobody was on it. The owner had taken it to the beach in the afternoon, and he had gone home before the storm.",
+          "audioText": "Radio: Last night the sea was very rough, and an old boat sank near the beach. Fortunately, nobody was on it. The owner had taken everything out of it in the afternoon, and he had gone home before the storm.",
           "question": {
             "en": "Why was nobody on the boat?",
             "th": "ทำไมไม่มีใครอยู่บนเรือ"
@@ -145,7 +145,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบว่าทำไมกัปตันทีมของเมืองไม่ได้ลงเล่น"
           },
-          "audioText": "Leo: The town team's match is on TV. It starts at exactly four o'clock. Ann: Is their captain playing? Leo: No. He has a small injury to his leg. He had fallen in the previous match.",
+          "audioText": "Leo: The town team's match is on TV. It starts at exactly four o'clock. Ann: Is their captain playing? Leo: No. He has a small injury to his leg. He fell in the previous match.",
           "question": {
             "en": "Why isn't the captain playing?",
             "th": "ทำไมกัปตันทีมไม่ได้ลงเล่น"
@@ -163,7 +163,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "The old tree had survived the storm."
+          "audioText": "The old boat sank near the beach."
         }
       ]
     },
@@ -288,12 +288,11 @@
             "The",
             "old",
             "tree",
-            "had",
             "survived",
-            "the",
+            "another",
             "storm"
           ],
-          "answer": "The old tree had survived the storm",
+          "answer": "The old tree survived another storm",
           "statementOnly": true
         },
         {
@@ -313,7 +312,12 @@
             "By the time the officers arrived last night the old boat had already sunk",
             "By the time the officers arrived last night the old boat had sunk",
             "The old boat had already sunk by the time the officers arrived last night",
-            "The old boat had sunk by the time the officers arrived last night"
+            "The old boat had sunk by the time the officers arrived last night",
+            "Last night the old boat had already sunk before the officers arrived",
+            "Last night the old boat had sunk before the officers arrived",
+            "Last night the old boat sank before the officers arrived",
+            "Last night by the time the officers arrived the old boat had already sunk",
+            "Last night by the time the officers arrived the old boat had sunk"
           ]
         },
         {
@@ -325,11 +329,37 @@
           "th": "เมื่อวานเขามาถึงตอนเจ็ดโมงตรง",
           "accept": [
             "Yesterday he arrived at exactly seven o'clock",
-            "He arrived at exactly seven o'clock yesterday",
-            "Yesterday he arrived at seven o'clock exactly",
-            "He arrived at seven o'clock exactly yesterday",
+            "Yesterday he arrived at exactly seven",
             "Yesterday he came at exactly seven o'clock",
-            "He came at exactly seven o'clock yesterday"
+            "Yesterday he came at exactly seven",
+            "He arrived at exactly seven o'clock yesterday",
+            "He arrived at exactly seven yesterday",
+            "He came at exactly seven o'clock yesterday",
+            "He came at exactly seven yesterday",
+            "Yesterday he arrived at seven o'clock exactly",
+            "Yesterday he arrived at seven exactly",
+            "Yesterday he came at seven o'clock exactly",
+            "Yesterday he came at seven exactly",
+            "He arrived at seven o'clock exactly yesterday",
+            "He arrived at seven exactly yesterday",
+            "He came at seven o'clock exactly yesterday",
+            "He came at seven exactly yesterday",
+            "Yesterday she arrived at exactly seven o'clock",
+            "Yesterday she arrived at exactly seven",
+            "Yesterday she came at exactly seven o'clock",
+            "Yesterday she came at exactly seven",
+            "She arrived at exactly seven o'clock yesterday",
+            "She arrived at exactly seven yesterday",
+            "She came at exactly seven o'clock yesterday",
+            "She came at exactly seven yesterday",
+            "Yesterday she arrived at seven o'clock exactly",
+            "Yesterday she arrived at seven exactly",
+            "Yesterday she came at seven o'clock exactly",
+            "Yesterday she came at seven exactly",
+            "She arrived at seven o'clock exactly yesterday",
+            "She arrived at seven exactly yesterday",
+            "She came at seven o'clock exactly yesterday",
+            "She came at seven exactly yesterday"
           ]
         },
         {

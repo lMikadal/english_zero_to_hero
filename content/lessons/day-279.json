@@ -97,7 +97,7 @@
           "instruction": {
             "th": "ฟังข่าวแล้วตอบว่าร้านขนมปังจะเปิดอีกเมื่อไร"
           },
-          "audioText": "Radio: Good news from the bakery on the corner. It will open again on Monday. The owner says, \"I was relieved, because nobody was hurt. The smoke had damaged the kitchen, but the firefighters were wonderful.\"",
+          "audioText": "Radio: Good news from the bakery on the corner. It will open again on Monday. The owner says, \"I was relieved, because nobody was hurt. The smoke damaged the kitchen, but the firefighters were wonderful.\"",
           "question": {
             "en": "When will the bakery open again?",
             "th": "ร้านขนมปังจะเปิดอีกเมื่อไร"
@@ -214,7 +214,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo's notebook. What a week! On Monday there was a fire at the bakery on the corner. By the time the firefighters arrived, everyone had left the shop. On Tuesday I dropped my phone on the bus, but a driver found it. On Wednesday night the sea was rough, and an old boat sank near the beach. I also read some unexpected news: a boy had found a letter in the sand. The captain of the town team has a small injury, so he did not play on Thursday. The match started at exactly four, and our town lost. On Friday Ann told me about her trip to Japan. Her family had stayed with a host, and the accommodation was a small house. They communicated with their hands! Ann is a good traveller. And next spring my father will fly to England. He has a connection on the way, so now he is reading about airline rules. The previous weekend we had walked to the top of a hill, and it took the whole morning. Next time I want to go to England too!",
+          "text": "Leo's notebook. What a week! On Monday there was a fire at the bakery on the corner. By the time the firefighters arrived, everyone had left the shop. On Tuesday I dropped my phone on the bus, but a driver found it. On Wednesday night the sea was rough, and an old boat sank near the beach. I also read some unexpected news: a boy had found a letter in the sand. The captain of the town team has a small injury, so he did not play on Thursday. The match started at exactly four, and our town lost. On Friday Ann told me about her trip to Japan. Her family had stayed with a host, and the accommodation was a small house. They communicated with their hands! Ann is a good traveller. And next spring my father will fly to England. He has a connection on the way, so now he is reading about airline rules. Last weekend we walked to the top of a hill, and it took the whole morning. Next time I want to go to England too!",
           "questions": [
             {
               "question": {
@@ -282,15 +282,21 @@
             "th": "เรียงคำให้เป็นประโยค"
           },
           "words": [
-            "The",
+            "When",
+            "we",
+            "landed",
+            "the",
             "airline",
             "had",
             "cancelled",
             "our",
             "connection"
           ],
-          "answer": "The airline had cancelled our connection",
-          "statementOnly": true
+          "answer": "When we landed the airline had cancelled our connection",
+          "statementOnly": true,
+          "accept": [
+            "The airline had cancelled our connection when we landed"
+          ]
         },
         {
           "id": "d279-write-03",
@@ -323,11 +329,17 @@
           "th": "เมื่อวานฉันนึกขึ้นได้ว่าทำกระเป๋าใส่เงินตกไว้บนรถเมล์",
           "accept": [
             "Yesterday I realised that I had dropped my purse on the bus",
+            "Yesterday I realised that I had dropped my wallet on the bus",
             "Yesterday I realised that I'd dropped my purse on the bus",
+            "Yesterday I realised that I'd dropped my wallet on the bus",
             "Yesterday I realised I had dropped my purse on the bus",
+            "Yesterday I realised I had dropped my wallet on the bus",
             "Yesterday I realised I'd dropped my purse on the bus",
+            "Yesterday I realised I'd dropped my wallet on the bus",
             "I realised yesterday that I had dropped my purse on the bus",
-            "I realised yesterday that I'd dropped my purse on the bus"
+            "I realised yesterday that I had dropped my wallet on the bus",
+            "I realised yesterday that I'd dropped my purse on the bus",
+            "I realised yesterday that I'd dropped my wallet on the bus"
           ]
         },
         {
