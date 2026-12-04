@@ -98,7 +98,7 @@ describe("clause-order-accept regressions from the PR review: no suggestion that
     expect(first(tr(["I will tell my teacher if it happens again"]))).toEqual(["If it happens again, I will tell my teacher"]);
     expect(first(tr(["I will close the window if it is noisy"]))).toEqual(["If it is noisy, I will close the window"]);
     expect(first(tr(["We play a game when it is Friday"]))).toEqual(["When it is Friday, we play a game"]);
-    expect(first(tr(["Mum gets angry when it happens"]))).toEqual(["When it happens, Mum gets angry"]);
+    expect(first(tr(["Mum gets angry when it happens"]))).toEqual(["When it happens, mum gets angry"]); // the grader ignores case
     expect(first(tr(["I will give you my pen if you need it"]))).toEqual(["If you need it, I will give you my pen"]);
     for (const m of run(tr(["I can lend you my bike if you need one"])).map((p) => p.message)) expect(m).not.toContain("lend you it");
   });

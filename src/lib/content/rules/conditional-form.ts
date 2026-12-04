@@ -92,24 +92,26 @@ const NP_DETS = new Set(["a", "an", "the", "my", "your", "his", "her", "our", "t
 const NP_STOP = new Set([...NP_DETS, "to", "at", "in", "on", "for", "with", "from", "of", "by", "into", "about", "and", "or", "home", "today", "tonight", "there", "here", "now", "again", "too",
   "very", "every", "last", "next", "yesterday", "tomorrow", "back", "up", "down", "out", "away", "not", "is", "are", "am", "was", "were", "will", "would", "can", "could", "had", "has", "have"]);
 /** it + these is the weather or the time ("if it rains", "when it is late"), not a pronoun for a noun of the other clause. */
+const DAY_WORD = "(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|morning|afternoon|evening|night|the\\s+weekend)";
 const WEATHER_VERB = "(?:rain|rains|rained|raining|snow|snows|snowed|snowing)";
-const DUMMY_IT = new RegExp(`^it\\s+(?:(?:does|did|will|would)\\s+not\\s+|(?:doesn't|didn't|won't|wouldn't)\\s+|(?:starts|started|begins|began|stops|stopped)\\s+(?:to\\s+)?)?${WEATHER_VERB}\\b|^it\\s+(?:is|was|gets|got|'s)\\s+(?:not\\s+)?(?:raining|snowing|cold|hot|warm|cool|sunny|rainy|windy|cloudy|dark|light|late|early|time|nice|fine|wet|dry)\\b`);
+const DUMMY_IT = new RegExp(`^it\\s+(?:(?:does|did|will|would)\\s+not\\s+|(?:doesn't|didn't|won't|wouldn't)\\s+|(?:starts|started|begins|began|stops|stopped)\\s+(?:to\\s+)?)?${WEATHER_VERB}\\b|^it(?:\\s+(?:is|was|gets|got)|'s)\\s+(?:not\\s+)?(?:raining|snowing|cold|hot|warm|cool|sunny|rainy|windy|cloudy|dark|light|late|early|time|nice|fine|wet|dry|noisy|quiet|midnight|noon|${DAY_WORD}|better|easier|hard|difficult|easy|important)\\b`);
 /** After these verbs an indefinite noun comes back as "one" ("if I had a horse" / "if I had one"), elsewhere as "it" ("if you feed a pet" / "if you feed it"). */
-const ONE_AFTER = new Set(["have", "has", "had", "need", "needs", "want", "wants", "buy", "buys", "bought", "get", "gets", "got", "find", "finds", "found"]);
-const AUX_AFTER_DEMONSTRATIVE = new Set(["is", "was", "are", "were", "will", "would", "can", "could", "does", "did", "has", "had", "breaks", "works", "fits"]);
+const ONE_AFTER = new Set(["have", "has", "had", "need", "needs", "want", "wants", "buy", "buys", "bought", "get", "gets", "got", "find", "finds", "found", "see", "sees", "saw"]);
+const OBJECT_PRONOUNS = new Set(["me", "you", "him", "her", "us", "them"]);
 
 /**
  * In `sub` (the clause that will move to the front), a pronoun that may stand for a thing named in the main clause: one, it, this / that
- * (alone or + one). `drop` is true for one / this / that: "If I had one, I would ride a horse to school" says something else, so the
+ * (alone or + one). `drop` is true for one, this / that one and a final this / that: "If I had one, I would ride a horse to school" says something else, so the
  * plain reversal is never offered. A subject "it" of the weather or the time ("if it rains") is not one.
  */
 function thingPronoun(sub: readonly string[]): { at: number; len: number; drop: boolean } | null {
   const w = sub.map((t) => t.toLowerCase().replace(/[’]/g, "'"));
   for (let k = 0; k < w.length; k++) {
     if (w[k] === "one" && k > 0 && (w[k - 1] === "this" || w[k - 1] === "that")) continue;
-    if (w[k] === "one" && !(k > 0 && /^(?:a|the|every|no|any|each|which|no)$/.test(w[k - 1]))) return { at: k, len: 1, drop: true };
-    if ((w[k] === "this" || w[k] === "that") && (w[k + 1] === "one")) return { at: k, len: 2, drop: true };
-    if ((w[k] === "this" || w[k] === "that") && (k === w.length - 1 || AUX_AFTER_DEMONSTRATIVE.has(w[k + 1])) && k > 0 && !SUBJECT_PRONOUNS.has(w[k + 1] ?? "")) return { at: k, len: 1, drop: true };
+    if (w[k] === "one" && !(k > 0 && /^(?:a|the|every|no|any|each|which)$/.test(w[k - 1]))) return { at: k, len: 1, drop: true };
+    if ((w[k] === "this" || w[k] === "that") && w[k + 1] === "one") return { at: k, len: 2, drop: true };
+    // only a sentence-final this / that: "if Leo says that is OK" is a reported clause, not a pronoun for the main clause's noun
+    if ((w[k] === "this" || w[k] === "that") && k === w.length - 1 && k > 0) return { at: k, len: 1, drop: true };
     if (w[k] === "it" && !DUMMY_IT.test(w.slice(k).join(" "))) return { at: k, len: 1, drop: false };
   }
   return null;
@@ -117,7 +119,7 @@ function thingPronoun(sub: readonly string[]): { at: number; len: number; drop: 
 
 /** The noun phrases of `main` a thing pronoun can stand for (determiner + 1 or 2 words), longest first: [start, length]. */
 function thingPhrases(main: readonly string[], finite: ReadonlySet<string>): [number, number][] {
-  const w = main.map((t) => t.toLowerCase());
+  const w = main.map((t) => t.toLowerCase().replace(/[’]/g, "'"));
   const out: [number, number][] = [];
   for (let j = 0; j < w.length; j++) {
     if (!NP_DETS.has(w[j])) continue;
@@ -129,6 +131,8 @@ function thingPhrases(main: readonly string[], finite: ReadonlySet<string>): [nu
   return out;
 }
 
+/** Subjects (besides CLAUSE_OPENERS and capitalised names) that start the clause after a leading time phrase ("Yesterday everyone had left ..."). */
+const LEAD_SUBJECTS = new Set(["everyone", "everybody", "someone", "somebody", "nobody", "people", "these", "those", "some", "all", "many", "both"]);
 /** "Last night", "On Monday", "At the weekend", "In the morning", "Every day", "Then" ...: a time or place phrase before the whole sentence. */
 const LEADING_ADVERBIAL = new RegExp(`^(?:${[
   "(?:last|this|next)\\s+(?:night|week|month|year|weekend|summer|winter|spring|autumn|morning|afternoon|evening|monday|tuesday|wednesday|thursday|friday|saturday|sunday)",
@@ -151,9 +155,11 @@ const LEADING_ADVERBIAL = new RegExp(`^(?:${[
 export function reversedClauseOrders(raw: string, finite: ReadonlySet<string>): string[] {
   const s = raw.trim().replace(/[.!?]+$/, "");
   const lead = LEADING_ADVERBIAL.exec(s.toLowerCase());
-  if (!lead) return reverseClauses(s, finite);
+  const rest = lead ? s.slice(lead[0].length).replace(/^,?\s+/, "") : "";
+  // a leading phrase only when a clause starts after it: in "This morning was cold when ..." the time phrase is the subject
+  const next = rest.split(/\s+/)[0] ?? "";
+  if (!lead || !(CONJ.has(next.toLowerCase()) || CLAUSE_OPENERS.has(next.toLowerCase()) || LEAD_SUBJECTS.has(next.toLowerCase()) || /^[A-Z]/.test(next))) return reverseClauses(s, finite);
   const adverbial = s.slice(0, lead[0].length);
-  const rest = s.slice(lead[0].length).replace(/^,?\s+/, "");
   const fronted = CONJ.has(rest.split(/\s+/)[0].toLowerCase());
   const lowFirst = (v: string) => { const [w, ...more] = v.split(" "); return [CONJ.has(w.toLowerCase()) ? w.toLowerCase() : low(w), ...more].join(" "); };
   const reversed = reverseClauses(rest, finite);
@@ -190,24 +196,23 @@ function reverseClauses(s: string, finite: ReadonlySet<string>): string[] {
       for (const [j, len] of thingPhrases(main, finite)) {
         const np = main.slice(j, j + len).map((t, x) => (x === 0 ? low(t) : t));
         const indefinite = /^(?:a|an)$/i.test(np[0]);
+        if (OBJECT_PRONOUNS.has((main[j - 1] ?? "").toLowerCase())) continue; // "I can lend you it": not English
         for (const pro of indefinite && thing.drop ? ["it", "one"] : ["it"]) {
           const newMain = [...main.slice(0, j), pro, ...main.slice(j + len)];
           things.push(`${conj} ${[...sub.slice(0, thing.at), ...np, ...sub.slice(thing.at + thing.len)].join(" ")}, ${[low(newMain[0]), ...newMain.slice(1)].join(" ")}`);
         }
       }
     }
-    const out = things.length > 0 ? [...things, ...(thing?.drop ? [] : [plain])] : [plain];
+    // one / this one / that one: the plain reversal says something else, so only the noun-first forms count. "it" may mean
+    // something else than the main clause's noun ("I will call a doctor if it hurts"), so the plain reversal stays first.
+    const out = thing?.drop && things.length > 0 ? things : [plain, ...things];
     const p = sub.findIndex((w) => SUBJECT_OF[w.toLowerCase()] !== undefined);
     if (p >= 0) {
       const pro = SUBJECT_OF[sub[p].toLowerCase()];
       for (const n of [1, 2, 3]) {
         if (main.length <= n) continue;
         const np = [low(main[0]), ...main.slice(1, n)];
-        const swapped = `${conj} ${[...sub.slice(0, p), ...np, ...sub.slice(p + 1)].join(" ")}, ${pro} ${main.slice(n).join(" ")}`;
-        // "Ice melts if you heat it": a bare noun subject and "it" for it, so "If you heat ice, it melts" is the one to suggest
-        const bareThing = n === 1 && thing && !thing.drop && things.length === 0 && pro === "it" && !SUBJECT_PRONOUNS.has(main[0].toLowerCase()) && !NAMES.has(main[0].toLowerCase());
-        if (bareThing) out.unshift(swapped);
-        else out.push(swapped);
+        out.push(`${conj} ${[...sub.slice(0, p), ...np, ...sub.slice(p + 1)].join(" ")}, ${pro} ${main.slice(n).join(" ")}`);
       }
       // "Leo's tired if he …": the name and its verb are one token ("If Leo goes …, he's tired" / "he is tired")
       const named = /^(.+)'s$/.exec(main[0].replace(/[’]/g, "'"));
