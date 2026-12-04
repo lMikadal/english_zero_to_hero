@@ -1,8 +1,9 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import type { Exercise } from "../schema";
+import type { Exercise, Lesson } from "../schema";
 import { buildContext } from "./context";
 import { checkCardPlanningNote, checkModelLength, wordCount } from "./model-length";
+import { cpOf, ctxOf as cpCtxOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const tags = (ps: { rule?: string; severity?: string }[]) => ps.map((p) => `${p.rule}:${p.severity ?? "error"}`);
@@ -32,5 +33,32 @@ describe("card-planning-note (warning): writer's bookkeeping in the Thai body of
   it("is quiet on an ordinary body", () => {
     expect(tags(checkCardPlanningNote(ctxOf([card("สองสำนวนนี้ใช้บ่อยเวลาเดินทาง เป็นภาษาพูดแบบเป็นกันเอง")])))).toEqual([]);
     expect(tags(checkCardPlanningNote(ctxOf([card("ใช้ทุกสัปดาห์ได้")])))).toEqual([]);
+  });
+});
+
+describe("card-planning-note (warning): a week number in learner-facing titles, objectives, section titles, instructions and cards", () => {
+  const withLesson = (edit: (l: Lesson) => Lesson) => {
+    const f = lessonFile(294, [], [passage("Hello.")]);
+    return buildContext(data([{ ...f, lesson: edit(f.lesson) }], [vocabFile([vocabItem({ id: "v-cat" })])]));
+  };
+  const bi = (en: string, th: string) => ({ en, th });
+  it("warns on a week number in the lesson title (en or th), an objective and a section title", () => {
+    expect(tags(checkCardPlanningNote(withLesson((l) => ({ ...l, title: bi("Week 3 review: family", "ทบทวน: ครอบครัว") }))))).toEqual(["card-planning-note:warning"]);
+    expect(tags(checkCardPlanningNote(withLesson((l) => ({ ...l, title: bi("Review: family", "ทบทวนสัปดาห์ที่ 3: ครอบครัว") }))))).toEqual(["card-planning-note:warning"]);
+    expect(tags(checkCardPlanningNote(withLesson((l) => ({ ...l, objectives: [bi("Use the words of week 41", "ใช้คำของสัปดาห์ 41")] }))))).toEqual(["card-planning-note:warning"]);
+    expect(tags(checkCardPlanningNote(withLesson((l) => ({ ...l, sections: l.sections.map((s) => ({ ...s, title: bi("Listen", "ฟังเรื่องสัปดาห์ 2") })) }))))).toEqual(["card-planning-note:warning"]);
+  });
+  it("warns on a week number in an instruction and in a card title", () => {
+    expect(tags(checkCardPlanningNote(ctxOf([{ ...passage("Hello."), instruction: { th: "อ่านเรื่องของสัปดาห์ที่ 12" } }])))).toEqual(["card-planning-note:warning"]);
+    const card: Exercise = { id: exId(294, "read", 2), type: "grammar_note", instruction, titleTh: "สรุปสัปดาห์ 5", bodyTh: "ใช้ will พูดถึงอนาคต", examples: [{ en: "I will go.", th: "ก" }], structures: ["will"] };
+    expect(tags(checkCardPlanningNote(ctxOf([card])))).toEqual(["card-planning-note:warning"]);
+  });
+  it("reads checkpoints: the title", () => {
+    const cp = cpOf([]);
+    const flagged = { ...cp, checkpoint: { ...cp.checkpoint, title: bi("Week 4 test", "แบบทดสอบ"), sections: [] } };
+    expect(tags(checkCardPlanningNote(cpCtxOf({ checkpoints: [flagged] })))).toEqual(["card-planning-note:warning"]);
+  });
+  it("leaves time phrases alone: next week, two weeks, สัปดาห์หน้า, สัปดาห์นี้", () => {
+    expect(tags(checkCardPlanningNote(withLesson((l) => ({ ...l, title: bi("Review: plans for next week", "ทบทวน: แผนสัปดาห์หน้า"), objectives: [bi("Talk about two weeks in May", "เล่าเรื่องสองสัปดาห์ในเดือนพฤษภาคม"), bi("Review this week's words", "ทบทวนคำของสัปดาห์นี้")] }))))).toEqual([]);
   });
 });
