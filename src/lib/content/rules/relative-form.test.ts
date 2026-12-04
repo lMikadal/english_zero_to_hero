@@ -88,3 +88,18 @@ describe("relative-form (error), weeks 36-37: where / whose mistakes", () => {
   });
 });
 
+
+describe("a reporting verb + a time word + that is a reported statement, not a relative clause (PR #114 review: said on Monday that ...)", () => {
+  const bank = [...BANK, noun("monday"), noun("week"), noun("secretary")];
+  const ctx = (ex: Exercise) => buildContext(data([lessonFile(289, [], [ex])], [vocabFile(bank)]));
+  it("relative-form is quiet on said / told (me) + on Monday / last week / that day + that", () => {
+    for (const t of ["He said on Monday that he was very busy that day.", "She told me last week that she would call.", "The secretary said on Monday that Dan would call the next day.", "He told me on Monday that it was ready."]) expect(tags(checkRelativeForm(ctx(say(t)))), t).toEqual([]);
+  });
+  it("relative-accept does not ask for which / no-that forms of it", () => {
+    const tr = (accept: string[]): Exercise => ({ id: exId(289, "write"), type: "translate_th_en", instruction, th: "เขาบอกว่า", accept } as Exercise);
+    expect(tags(checkRelativeAccept(ctx(tr(["He said on Monday that he was very busy that day"]))))).toEqual([]);
+  });
+  it("a real relative clause after a time word is still read", () => {
+    expect(tags(checkRelativeForm(ctx(say("The day that it is hot is a good day."))))).toEqual(["relative-form:error"]);
+  });
+});
