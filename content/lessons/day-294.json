@@ -1,0 +1,258 @@
+{
+  "day": 294,
+  "phase": 4,
+  "week": 42,
+  "type": "challenge",
+  "cefr": "B1",
+  "title": {
+    "en": "Challenge: pass on a message",
+    "th": "ภารกิจ: ส่งต่อข้อความ"
+  },
+  "objectives": [
+    {
+      "en": "Listen to a voicemail and pass it on in a written note of 40-50 words",
+      "th": "ฟังข้อความเสียงแล้วส่งต่อเป็นโน้ต 40–50 คำ"
+    },
+    {
+      "en": "Use said / told, move the tense back and check the time words",
+      "th": "ใช้ said / told ถอยกาล และตรวจคำบอกเวลา"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d294-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม that ออกเสียงเบา ออกเสียง d ท้าย told ให้ชัด"
+          },
+          "text": "She told me that she couldn't come early.",
+          "ipa": "/ʃi toʊld mi ðət ʃi ˈkʊdnt kʌm ˈɜːrli/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a voicemail for Rose",
+        "th": "ฟัง: ข้อความเสียงถึงโรส"
+      },
+      "exercises": [
+        {
+          "id": "d294-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข้อความเสียงที่แนนฝากไว้ให้โรสแล้วตอบคำถาม (ฟังได้สองรอบ)"
+          },
+          "audioText": "Recording: Hello, this is Rose. Please leave a message. Nan: Hi Rose, it's Nan. I'm calling about the school concert tomorrow. I can't come early, because I have an urgent meeting at four. But I will bring the chairs at six. Please call me back today if there is a problem. My phone is new, so I will send you my new number by text. Thanks!",
+          "question": {
+            "en": "Why can't Nan come early?",
+            "th": "ทำไมแนนมาก่อนเวลาไม่ได้"
+          },
+          "choices": [
+            "She has an urgent meeting at four.",
+            "She has to bring the chairs.",
+            "Her phone is new."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d294-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังอีกครั้งแล้วตอบคำถาม"
+          },
+          "audioText": "Recording: Hello, this is Rose. Please leave a message. Nan: Hi Rose, it's Nan. I'm calling about the school concert tomorrow. I can't come early, because I have an urgent meeting at four. But I will bring the chairs at six. Please call me back today if there is a problem. My phone is new, so I will send you my new number by text. Thanks!",
+          "question": {
+            "en": "What does Nan ask Rose to do?",
+            "th": "แนนขอให้โรสทำอะไร"
+          },
+          "choices": [
+            "Call her back today if there is a problem.",
+            "Bring the chairs at six.",
+            "Send her new number."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d294-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "She said she would bring the chairs at six.",
+          "accept": [
+            "She said she'd bring the chairs at six"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: pass it on",
+        "th": "พูด: ส่งต่อข้อความ"
+      },
+      "exercises": [
+        {
+          "id": "d294-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Nan called about the school concert.",
+            "She said she couldn't come early.",
+            "She had an urgent meeting at four.",
+            "She told me she would bring the chairs at six.",
+            "She asked you to call her back.",
+            "She will send her new number by text."
+          ]
+        },
+        {
+          "id": "d294-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ภารกิจพูด: พูดแทนลีโอ ส่งต่อข้อความของแนนให้โรส ใช้ said, told me และ would"
+          },
+          "prompt": "Leo listened to Nan's message. Now Rose is home. Speak as Leo: pass on Nan's message to Rose. Use said, told me and would.",
+          "sampleAnswer": "Nan left a message about the school concert. She said that she couldn't come early, because she had an urgent meeting at four. She told me she would bring the chairs at six. She asked you to call her back if there was a problem, and she said she would send her new number by text.",
+          "keywords": [
+            "said",
+            "told",
+            "would"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a model note",
+        "th": "อ่าน: โน้ตตัวอย่าง"
+      },
+      "exercises": [
+        {
+          "id": "d294-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Mum, Nan called about the concert. She said she couldn't come early, because she had an urgent meeting at four. She told me she would bring the chairs at six. Please call her back if there is a problem. She said she would send her new number by text. Leo",
+          "questions": [
+            {
+              "question": {
+                "en": "What will Nan send by text?",
+                "th": "แนนจะส่งอะไรมาทางข้อความ"
+              },
+              "choices": [
+                "Her new number.",
+                "The chairs.",
+                "A photo of the concert."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which verb does Leo use for \"I will bring\"?",
+                "th": "ลีโอใช้คำกริยาอะไรแทน I will bring"
+              },
+              "choices": [
+                "would bring",
+                "will bring",
+                "brings"
+              ],
+              "answer": 0
+            }
+          ],
+          "glossary": {
+            "Mum": "แม่"
+          }
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write the note",
+        "th": "เขียนโน้ต"
+      },
+      "exercises": [
+        {
+          "id": "d294-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำเป็นประโยค: เธอบอกฉันว่าเธอจะเอาเก้าอี้มาตอนหกโมง"
+          },
+          "words": [
+            "She",
+            "told",
+            "me",
+            "she",
+            "would",
+            "bring",
+            "the",
+            "chairs",
+            "at",
+            "six"
+          ],
+          "answer": "She told me she would bring the chairs at six",
+          "statementOnly": true
+        },
+        {
+          "id": "d294-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ถอยกาล can't → couldn't, have → had)"
+          },
+          "th": "เมื่อวานแนนบอกว่าเธอมาเร็วไม่ได้เพราะมีประชุมด่วน",
+          "accept": [
+            "Yesterday Nan said that she couldn't come early because she had an urgent meeting",
+            "Yesterday Nan said that she could not come early because she had an urgent meeting",
+            "Yesterday Nan said she couldn't come early because she had an urgent meeting",
+            "Yesterday Nan said she could not come early because she had an urgent meeting",
+            "Yesterday Nan told me that she couldn't come early because she had an urgent meeting",
+            "Yesterday Nan told me that she could not come early because she had an urgent meeting",
+            "Yesterday Nan told me she couldn't come early because she had an urgent meeting",
+            "Yesterday Nan told me she could not come early because she had an urgent meeting",
+            "Nan said yesterday that she couldn't come early because she had an urgent meeting",
+            "Nan said yesterday that she could not come early because she had an urgent meeting",
+            "Nan said yesterday she couldn't come early because she had an urgent meeting",
+            "Nan said yesterday she could not come early because she had an urgent meeting",
+            "Nan told me yesterday that she couldn't come early because she had an urgent meeting",
+            "Nan told me yesterday that she could not come early because she had an urgent meeting",
+            "Nan told me yesterday she couldn't come early because she had an urgent meeting",
+            "Nan told me yesterday she could not come early because she had an urgent meeting",
+            "Yesterday Nan said to me that she couldn't come early because she had an urgent meeting",
+            "Yesterday Nan said to me that she could not come early because she had an urgent meeting",
+            "Yesterday Nan said to me she couldn't come early because she had an urgent meeting",
+            "Yesterday Nan said to me she could not come early because she had an urgent meeting",
+            "Yesterday Nan said that she was unable to come early because she had an urgent meeting",
+            "Yesterday Nan said she was unable to come early because she had an urgent meeting",
+            "Yesterday Nan told me that she was unable to come early because she had an urgent meeting",
+            "Yesterday Nan told me she was unable to come early because she had an urgent meeting",
+            "Yesterday Nan said to me that she was unable to come early because she had an urgent meeting",
+            "Yesterday Nan said to me she was unable to come early because she had an urgent meeting"
+          ]
+        },
+        {
+          "id": "d294-write-03",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write a note (40-50 words) to pass on Nan's message to Rose. Check: 1. who called and why, 2. said or told me, 3. move the tense back: couldn't for can't, would for will, 4. what Rose must do, 5. your name at the end.",
+          "minWords": 40
+        }
+      ]
+    }
+  ]
+}

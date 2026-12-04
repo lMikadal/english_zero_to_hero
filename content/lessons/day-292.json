@@ -1,0 +1,416 @@
+{
+  "day": 292,
+  "phase": 4,
+  "week": 42,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Messages at home",
+    "th": "ข้อความที่บ้าน"
+  },
+  "objectives": [
+    {
+      "en": "Pass on messages at home: who came, who called and what they said",
+      "th": "ส่งต่อข้อความที่บ้าน: ใครมา ใครโทรมา และพูดว่าอะไร"
+    },
+    {
+      "en": "Talk about things in the house that are broken",
+      "th": "พูดถึงของในบ้านที่เสีย"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-pipe",
+    "v-heating",
+    "v-tap",
+    "v-bell",
+    "v-post",
+    "v-cooker",
+    "v-sink-noun"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The ending -st",
+        "th": "เสียงท้าย -st"
+      },
+      "exercises": [
+        {
+          "id": "d292-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "st",
+          "ipa": "/st/",
+          "tipTh": "post ลงท้ายด้วยเสียง /st/ สองเสียงติดกัน: /poʊst/ ต้องได้ยินทั้ง s และ t คนไทยมักตัดเสียงท้ายเหลือ /poʊ/ หรือ /poʊt/ ผู้ฟังจึงไม่รู้ว่าเป็นคำไหน คำอื่นที่ลงท้ายแบบนี้: first, last, most",
+          "examples": [
+            "post",
+            "first",
+            "last"
+          ]
+        },
+        {
+          "id": "d292-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียง /st/ ท้าย post ให้ชัด"
+          },
+          "text": "Has the post come yet?",
+          "ipa": "/həz ðə poʊst kʌm jet/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: messages at home",
+        "th": "ฟัง: ข้อความที่บ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d292-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Leo, I'm at work. Has the post come yet? Leo: Yes, there was a parcel for Dan. Rose: Good. And the man from the water company? Leo: He came at ten. He said that the pipe under the sink was old, and he would come back tomorrow.",
+          "question": {
+            "en": "What did the man say about the pipe?",
+            "th": "ผู้ชายคนนั้นพูดถึงท่อว่าอย่างไร"
+          },
+          "choices": [
+            "It was old.",
+            "It was new.",
+            "It was under the cooker."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d292-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-pipe"
+            },
+            {
+              "vocabId": "v-heating"
+            },
+            {
+              "vocabId": "v-tap"
+            },
+            {
+              "vocabId": "v-bell"
+            },
+            {
+              "vocabId": "v-post"
+            },
+            {
+              "vocabId": "v-cooker"
+            },
+            {
+              "vocabId": "v-sink-noun"
+            }
+          ]
+        },
+        {
+          "id": "d292-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Rose, I rang your bell three times, but nobody answered! Rose: Sorry, Nan. The bell has been broken since Monday. Next time, please knock on the door or call me.",
+          "question": {
+            "en": "Why didn't anyone answer the door?",
+            "th": "ทำไมไม่มีใครเปิดประตู"
+          },
+          "choices": [
+            "The bell was broken.",
+            "Nobody was at home.",
+            "Nan came to the wrong house."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d292-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: The hotel in England sent me an email. They said that every room had heating, and they told me there was a cooker in the kitchen for guests. Rose: Good. It can be cold there in the spring.",
+          "question": {
+            "en": "What did the hotel tell Dan?",
+            "th": "โรงแรมบอกแดนว่าอะไร"
+          },
+          "choices": [
+            "Every room had heating.",
+            "The cooker was broken.",
+            "The rooms were cold."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d292-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Turn off the tap and the cooker before you go out."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: pass on a message at home",
+        "th": "พูด: ส่งต่อข้อความที่บ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d292-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Has the post come yet?",
+            "The bell is broken, so please knock.",
+            "Turn off the tap.",
+            "The pipe under the sink is old.",
+            "The cooker is new.",
+            "Every room has heating.",
+            "He said he would come back tomorrow."
+          ]
+        },
+        {
+          "id": "d292-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: วันนี้คนในบ้านไม่อยู่ มีช่างมาซ่อมของแล้วคุยกับคุณ ส่งต่อข้อความว่าช่างพูดว่าอะไร"
+          },
+          "prompt": "Your family was out today. A man came to fix something in the house, and he spoke to you. Pass on his message: what did he say?",
+          "sampleAnswer": "Dan, a man came to the door at four. He said that he was from the water company. He told me that the pipe under the sink was very old, and he said he would come back tomorrow to fix it.",
+          "keywords": [
+            "said",
+            "told"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a note on the fridge",
+        "th": "อ่าน: โน้ตบนตู้เย็น"
+      },
+      "exercises": [
+        {
+          "id": "d292-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "A note on the fridge. Leo, I am at the market. Some things to know: 1. The kitchen tap is broken, so please use the tap in the bathroom. 2. The man from the water company called this morning. He said that the pipe under the sink was old, and he told me he would come at four. Please open the door for him. The bell doesn't work, so he will knock on the door. 3. Don't use the cooker. Ray said he would bring some fried rice for lunch. 4. If the post comes, put the letters on my desk. 5. Dad said the hotel in England had heating in every room, so he won't need his big jacket! Mum",
+          "questions": [
+            {
+              "question": {
+                "en": "Why must Leo use the tap in the bathroom?",
+                "th": "ทำไมลีโอต้องใช้ก๊อกน้ำในห้องน้ำ"
+              },
+              "choices": [
+                "The kitchen tap is broken.",
+                "The pipe in the bathroom is new.",
+                "The man said so."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When did the man say he would come?",
+                "th": "ผู้ชายบอกว่าจะมาเมื่อไร"
+              },
+              "choices": [
+                "At four.",
+                "In the morning.",
+                "The next day."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will Leo eat for lunch?",
+                "th": "ลีโอจะกินอะไรเป็นมื้อกลางวัน"
+              },
+              "choices": [
+                "Fried rice from Ray.",
+                "Something from the cooker.",
+                "Food from the market."
+              ],
+              "answer": 0
+            }
+          ],
+          "glossary": {
+            "Mum": "แม่",
+            "Dad": "พ่อ"
+          }
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: home messages",
+        "th": "เขียน: ข้อความที่บ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d292-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำในช่องว่างเมื่อเล่าต่อในวันอื่น"
+          },
+          "text": "\"The tap is broken.\" → He said the tap ___ broken. \"I fixed the pipe yesterday.\" → He said he had fixed the pipe the day ___.",
+          "answer": [
+            "was",
+            "before"
+          ]
+        },
+        {
+          "id": "d292-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำเป็นประโยค: เขาบอกว่าท่อใต้อ่างล้างจานเก่าแล้ว"
+          },
+          "words": [
+            "He",
+            "said",
+            "the",
+            "pipe",
+            "under",
+            "the",
+            "sink",
+            "was",
+            "old"
+          ],
+          "answer": "He said the pipe under the sink was old",
+          "statementOnly": true
+        },
+        {
+          "id": "d292-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ถอยกาล is → was)"
+          },
+          "th": "เมื่อวานเพื่อนบ้านบอกว่าก๊อกน้ำในครัวของเธอเสีย",
+          "accept": [
+            "Yesterday the neighbour said that her kitchen tap was broken",
+            "Yesterday the neighbour said her kitchen tap was broken",
+            "Yesterday the neighbour said that the tap in her kitchen was broken",
+            "Yesterday the neighbour said the tap in her kitchen was broken",
+            "Yesterday the neighbour told me that her kitchen tap was broken",
+            "Yesterday the neighbour told me her kitchen tap was broken",
+            "Yesterday the neighbour told me that the tap in her kitchen was broken",
+            "Yesterday the neighbour told me the tap in her kitchen was broken",
+            "Yesterday our neighbour said that her kitchen tap was broken",
+            "Yesterday our neighbour said her kitchen tap was broken",
+            "Yesterday our neighbour told me that her kitchen tap was broken",
+            "Yesterday our neighbour told me her kitchen tap was broken",
+            "Yesterday the neighbour said to me that her kitchen tap was broken",
+            "Yesterday the neighbour said to me that the tap in her kitchen was broken",
+            "Yesterday the neighbour said to me her kitchen tap was broken",
+            "Yesterday the neighbour said to me the tap in her kitchen was broken",
+            "Yesterday my neighbour said that her kitchen tap was broken",
+            "Yesterday my neighbour said that the tap in her kitchen was broken",
+            "Yesterday my neighbour said her kitchen tap was broken",
+            "Yesterday my neighbour said the tap in her kitchen was broken",
+            "Yesterday my neighbour told me that her kitchen tap was broken",
+            "Yesterday my neighbour told me that the tap in her kitchen was broken",
+            "Yesterday my neighbour told me her kitchen tap was broken",
+            "Yesterday my neighbour told me the tap in her kitchen was broken",
+            "Yesterday my neighbour said to me that her kitchen tap was broken",
+            "Yesterday my neighbour said to me that the tap in her kitchen was broken",
+            "Yesterday my neighbour said to me her kitchen tap was broken",
+            "Yesterday my neighbour said to me the tap in her kitchen was broken",
+            "Yesterday our neighbour said that the tap in her kitchen was broken",
+            "Yesterday our neighbour said the tap in her kitchen was broken",
+            "Yesterday our neighbour told me that the tap in her kitchen was broken",
+            "Yesterday our neighbour told me the tap in her kitchen was broken",
+            "Yesterday our neighbour said to me that her kitchen tap was broken",
+            "Yesterday our neighbour said to me that the tap in her kitchen was broken",
+            "Yesterday our neighbour said to me her kitchen tap was broken",
+            "Yesterday our neighbour said to me the tap in her kitchen was broken",
+            "The neighbour said yesterday that her kitchen tap was broken",
+            "The neighbour said yesterday that the tap in her kitchen was broken",
+            "The neighbour said yesterday her kitchen tap was broken",
+            "The neighbour said yesterday the tap in her kitchen was broken",
+            "The neighbour told me yesterday that her kitchen tap was broken",
+            "The neighbour told me yesterday that the tap in her kitchen was broken",
+            "The neighbour told me yesterday her kitchen tap was broken",
+            "The neighbour told me yesterday the tap in her kitchen was broken",
+            "My neighbour said yesterday that her kitchen tap was broken",
+            "My neighbour said yesterday that the tap in her kitchen was broken",
+            "My neighbour said yesterday her kitchen tap was broken",
+            "My neighbour said yesterday the tap in her kitchen was broken",
+            "My neighbour told me yesterday that her kitchen tap was broken",
+            "My neighbour told me yesterday that the tap in her kitchen was broken",
+            "My neighbour told me yesterday her kitchen tap was broken",
+            "My neighbour told me yesterday the tap in her kitchen was broken",
+            "Our neighbour said yesterday that her kitchen tap was broken",
+            "Our neighbour said yesterday that the tap in her kitchen was broken",
+            "Our neighbour said yesterday her kitchen tap was broken",
+            "Our neighbour said yesterday the tap in her kitchen was broken",
+            "Our neighbour told me yesterday that her kitchen tap was broken",
+            "Our neighbour told me yesterday that the tap in her kitchen was broken",
+            "Our neighbour told me yesterday her kitchen tap was broken",
+            "Our neighbour told me yesterday the tap in her kitchen was broken"
+          ]
+        },
+        {
+          "id": "d292-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ไปรษณีย์มาส่งแล้วหรือยัง",
+          "accept": [
+            "Has the post come yet",
+            "Has the post arrived yet",
+            "Has the post come",
+            "Has the post arrived"
+          ]
+        },
+        {
+          "id": "d292-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-pipe",
+          "prompt": "เล่าว่าในบ้านมีอะไรเสีย แล้วส่งต่อว่าช่างหรือคนในบ้านพูดว่าอะไร ใช้ pipe กับ said / told",
+          "samples": [
+            {
+              "en": "The man said that the pipe in the bathroom was old.",
+              "th": "ผู้ชายคนนั้นบอกว่าท่อในห้องน้ำเก่าแล้ว"
+            },
+            {
+              "en": "My father told me a pipe under the sink was broken.",
+              "th": "พ่อบอกฉันว่าท่อใต้อ่างล้างจานแตก"
+            }
+          ]
+        },
+        {
+          "id": "d292-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-heating"
+        }
+      ]
+    }
+  ]
+}

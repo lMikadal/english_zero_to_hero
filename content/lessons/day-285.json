@@ -1,0 +1,358 @@
+{
+  "day": 285,
+  "phase": 4,
+  "week": 41,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "The new sports centre",
+    "th": "ศูนย์กีฬาแห่งใหม่"
+  },
+  "objectives": [
+    {
+      "en": "Talk about a healthy lifestyle with have been + -ing and have + past participle",
+      "th": "พูดเรื่องการใช้ชีวิตที่ดีต่อสุขภาพด้วย have been + -ing และ have + ช่อง 3"
+    },
+    {
+      "en": "Understand news about a new place in town",
+      "th": "เข้าใจข่าวเรื่องสถานที่ใหม่ในเมือง"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-encourage",
+    "v-admire",
+    "v-lifestyle",
+    "v-indoor",
+    "v-climbing",
+    "v-equipment",
+    "v-safety"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress on the second syllable",
+        "th": "เน้นพยางค์ที่สอง"
+      },
+      "exercises": [
+        {
+          "id": "d285-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "equipment, encourage และ admire เน้นพยางค์ที่สอง: ɪˈkwɪpmənt, ɪnˈkɜːrɪdʒ, ədˈmaɪər พยางค์แรกสั้นและเบามาก ส่วน lifestyle, indoor, climbing และ safety เน้นพยางค์แรก คนไทยมักเน้นพยางค์แรกทุกคำ ผู้ฟังจึงจับคำว่า equipment ไม่ได้",
+          "examples": [
+            "equipment",
+            "encourage",
+            "admire"
+          ]
+        },
+        {
+          "id": "d285-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม has been เบา เน้นที่ going และ climbing"
+          },
+          "text": "Leo has been going climbing at the new sports centre.",
+          "ipa": "/ˈliːoʊ həz bɪn ˈɡoʊɪŋ ˈklaɪmɪŋ ət ðə nuː spɔːrts ˈsentər/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the sports centre",
+        "th": "ฟัง: ศูนย์กีฬา"
+      },
+      "exercises": [
+        {
+          "id": "d285-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Radio: The new sports centre has been opened next to the park. It has an indoor pool, a climbing wall and new equipment for everyone. A council official says safety is very important, so beginners must listen to the safety rules first.",
+          "question": {
+            "en": "What must beginners do first?",
+            "th": "มือใหม่ต้องทำอะไรก่อน"
+          },
+          "choices": [
+            "Listen to the safety rules.",
+            "Buy new equipment.",
+            "Swim in the indoor pool."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d285-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-encourage"
+            },
+            {
+              "vocabId": "v-admire"
+            },
+            {
+              "vocabId": "v-lifestyle"
+            },
+            {
+              "vocabId": "v-indoor"
+            },
+            {
+              "vocabId": "v-climbing"
+            },
+            {
+              "vocabId": "v-equipment"
+            },
+            {
+              "vocabId": "v-safety"
+            }
+          ]
+        },
+        {
+          "id": "d285-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Leo has been going climbing at the sports centre for two weeks. Dan: Is it safe? Rose: Yes. They give him all the equipment, and Ray has been encouraging him. Leo admires the coach a lot.",
+          "question": {
+            "en": "Who has been encouraging Leo?",
+            "th": "ใครให้กำลังใจลีโอมาตลอด"
+          },
+          "choices": [
+            "Ray.",
+            "Dan.",
+            "Ann."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d285-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Dan, you look very fit. Dan: Thanks. I have been swimming every Sunday for five years. I love my healthy lifestyle. Nan: I admire that. I go to the gym twice a week, but I am always tired on Sundays!",
+          "question": {
+            "en": "How long has Dan been swimming every Sunday?",
+            "th": "แดนว่ายน้ำทุกวันอาทิตย์มานานแค่ไหนแล้ว"
+          },
+          "choices": [
+            "For five years.",
+            "For two weeks.",
+            "Since he was six."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d285-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Safety is the most important thing."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: a healthy lifestyle",
+        "th": "พูด: การใช้ชีวิตที่ดีต่อสุขภาพ"
+      },
+      "exercises": [
+        {
+          "id": "d285-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The sports centre has been opened.",
+            "It has an indoor pool.",
+            "Leo has been going climbing.",
+            "Climbing is good exercise.",
+            "Listen to the safety rules.",
+            "The equipment is new.",
+            "Ray encourages Leo.",
+            "I admire Dan's healthy lifestyle."
+          ]
+        },
+        {
+          "id": "d285-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: คุณใช้ชีวิตดีต่อสุขภาพไหม ช่วงนี้ทำอะไรอยู่ และทำมานานแค่ไหนแล้ว"
+          },
+          "prompt": "Do you have a healthy lifestyle? What have you been doing to stay healthy, and how long have you been doing it?",
+          "sampleAnswer": "I think my lifestyle is very healthy. I have been walking to work every day since March, and I have been swimming at an indoor pool on Saturdays. My friends encourage me.",
+          "keywords": [
+            "have been"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the new sports centre",
+        "th": "อ่าน: ศูนย์กีฬาแห่งใหม่"
+      },
+      "exercises": [
+        {
+          "id": "d285-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "The new sports centre. A new sports centre has been opened next to the park. It has an indoor pool, a gym and a climbing wall, and all the equipment is new. Safety is important, so every beginner listens to the safety rules first. Leo has been going climbing there for two weeks. He has climbed to the top of the wall three times. \"I admire my coach,\" he says. \"She climbs like a cat.\" Ray has been encouraging him: he often comes to watch. Dan says climbing is good for a healthy lifestyle, but he still prefers swimming.",
+          "questions": [
+            {
+              "question": {
+                "en": "How long has Leo been going climbing?",
+                "th": "ลีโอไปปีนผนังมานานแค่ไหนแล้ว"
+              },
+              "choices": [
+                "For two weeks.",
+                "For three years.",
+                "Since Saturday."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How many times has Leo climbed to the top?",
+                "th": "ลีโอปีนถึงยอดไปแล้วกี่ครั้ง"
+              },
+              "choices": [
+                "Three times.",
+                "Two times.",
+                "Every Saturday."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does every beginner do first?",
+                "th": "มือใหม่ทุกคนทำอะไรก่อน"
+              },
+              "choices": [
+                "Listens to the safety rules.",
+                "Swims in the indoor pool.",
+                "Buys climbing equipment."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: activities and results",
+        "th": "เขียน: กิจกรรมที่ทำต่อเนื่องและผลที่ได้"
+      },
+      "exercises": [
+        {
+          "id": "d285-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมรูปของ go และ climb ในช่องว่าง"
+          },
+          "text": "Leo has been ___ climbing for two weeks. He has ___ to the top three times.",
+          "answer": [
+            "going",
+            "climbed"
+          ]
+        },
+        {
+          "id": "d285-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำเป็นประโยค: มีการเปิดศูนย์กีฬาแห่งใหม่ข้างสวนสาธารณะ"
+          },
+          "words": [
+            "A",
+            "new",
+            "sports",
+            "centre",
+            "has",
+            "been",
+            "opened",
+            "next",
+            "to",
+            "the",
+            "park"
+          ],
+          "answer": "A new sports centre has been opened next to the park",
+          "statementOnly": true
+        },
+        {
+          "id": "d285-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ has been + -ing)"
+          },
+          "th": "ลีโอไปปีนผนังที่ศูนย์กีฬามาสองสัปดาห์แล้ว",
+          "accept": [
+            "Leo has been going climbing at the sports centre for two weeks",
+            "Leo has been climbing at the sports centre for two weeks",
+            "For two weeks Leo has been going climbing at the sports centre",
+            "For two weeks Leo has been climbing at the sports centre"
+          ]
+        },
+        {
+          "id": "d285-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ has been + -ing)"
+          },
+          "th": "แดนว่ายน้ำทุกวันอาทิตย์มาห้าปีแล้ว",
+          "accept": [
+            "Dan has been swimming every Sunday for five years",
+            "Dan has swum every Sunday for five years",
+            "For five years Dan has been swimming every Sunday",
+            "For five years Dan has swum every Sunday"
+          ]
+        },
+        {
+          "id": "d285-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-encourage",
+          "prompt": "เขียนว่าใครให้กำลังใจคุณ (หรือคนที่คุณรู้จัก) ให้ทำอะไร ใช้ encourage someone to",
+          "samples": [
+            {
+              "en": "My teacher encouraged me to speak English every day.",
+              "th": "ครูของฉันให้กำลังใจให้ฉันพูดภาษาอังกฤษทุกวัน"
+            },
+            {
+              "en": "Ray has been encouraging Leo to try climbing.",
+              "th": "เรย์คอยสนับสนุนให้ลีโอลองปีนผนัง"
+            }
+          ]
+        },
+        {
+          "id": "d285-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-equipment"
+        }
+      ]
+    }
+  ]
+}

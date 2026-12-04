@@ -18,7 +18,7 @@ import { normalizeAnswer } from "@/lib/answers/normalize";
 import type { Problem } from "../loader";
 import { PROPER_NAMES } from "./allowlists";
 import type { RuleContext } from "./context";
-import { checkedEnglish, grammarGates, relativeClauses } from "./grammar-not-yet";
+import { checkedEnglish, grammarGates, isReportingThat, relativeClauses } from "./grammar-not-yet";
 
 export const RELATIVE_FORM_RULE = "relative-form";
 export const RELATIVE_ACCEPT_RULE = "relative-accept";
@@ -98,7 +98,7 @@ function findMistake(t: string[], nouns: ReadonlySet<string>): string | undefine
       return `"${prev} who": use which or that for things ("the ${prev} that ...").`;
     if (w === "what" && (nouns.has(prev) || /^(?:everything|something|anything|nothing|all)$/.test(prev)) && (SUBJECTS.has(next) || NAMES.has(next) || DETS.has(next)) && !t.slice(Math.max(0, i - 4), i).some((x) => QUESTION_VERB.test(x)))
       return `"${prev} what": what is not a relative pronoun; use that / which for things and who / that for people ("the ${prev} that I like").`;
-    if ((w === "who" || w === "which" || w === "that") && nouns.has(prev) && !(w === "that" && (soThat || COMPLEMENT.has(prev)))) {
+    if ((w === "who" || w === "which" || w === "that") && nouns.has(prev) && !(w === "that" && (soThat || COMPLEMENT.has(prev) || isReportingThat(t, i)))) {
       if (["he", "she", "it", "they"].includes(next) && NO_OBJECT.test(t[i + 2] ?? "")) return `"${prev} ${w} ${next} ${t[i + 2]}": ${w} is already the subject of the clause, so ${next} is one subject too many ("the ${prev} ${w} ${t[i + 2]} ...").`;
       if ((SUBJECTS.has(next) || NAMES.has(next)) && next !== "it") {
         const obj = t[i + 3] ?? "";

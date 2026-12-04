@@ -74,8 +74,10 @@ import { checkSoundWords } from "./sound-words";
 import { checkSpellWord } from "./spell-word";
 import { checkCouldAbleForm, checkEdIngFeeling, checkSecondConditionalForm } from "./unreal-form";
 import { checkAsAsForm, checkBothEitherForm, checkMakeDoForm, checkPassiveForm, checkPassiveVagueAgent } from "./collocation-forms";
-import { checkButComma, checkFirstDeterminer, checkPosSense, checkReportedSpeechNotYet, checkSampleCopiesModel, checkThaiSynonymAccept, checkUseInSentenceCopy } from "./sense-and-style";
+import { checkButComma, checkFirstDeterminer, checkPosSense, checkSampleCopiesModel, checkThaiSynonymAccept, checkUseInSentenceCopy } from "./sense-and-style";
 import { checkRelativeAccept, checkRelativeForm } from "./relative-form";
+import { checkCardPlanningNote, checkModelLength } from "./model-length";
+import { checkReportedForm, checkReportedSameDayShift, checkReportedThatAccept } from "./reported-form";
 import { checkPhrasalAccept, checkPhrasalBlank, checkPhrasalOrder } from "./phrasal-form";
 import { checkUseInSentence } from "./use-in-sentence";
 import { checkRoleplay } from "./roleplay";
@@ -114,6 +116,11 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkPhraseLint(ctx),
     ...checkTryOn(ctx),
     ...checkStativeContinuous(ctx),
+    ...checkReportedForm(ctx),
+    ...checkReportedThatAccept(ctx),
+    ...checkReportedSameDayShift(ctx),
+    ...checkModelLength(ctx),
+    ...checkCardPlanningNote(ctx),
     ...checkStrictContraction(ctx),
     ...checkTenselessPastPrompt(ctx),
     ...checkBathVowel(ctx),
@@ -179,7 +186,6 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkPosSense(ctx),
     ...checkFirstDeterminer(ctx),
     ...checkButComma(ctx),
-    ...checkReportedSpeechNotYet(ctx),
     ...checkThaiSynonymAccept(ctx),
     ...checkFutureFormsAccept(ctx),
     ...checkPcFutureTime(ctx),

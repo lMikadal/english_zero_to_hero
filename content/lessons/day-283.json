@@ -1,0 +1,397 @@
+{
+  "day": 283,
+  "phase": 4,
+  "week": 41,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Town news 2: what has been happening?",
+    "th": "ข่าวในเมือง 2: ช่วงนี้มีอะไรเกิดขึ้นบ้าง"
+  },
+  "objectives": [
+    {
+      "en": "Tell an activity that is still going on (have been + -ing) from a result or a number (have + past participle)",
+      "th": "แยกกิจกรรมที่ยังทำอยู่ (have been + -ing) กับผลหรือจำนวนที่ทำเสร็จแล้ว (have + ช่อง 3)"
+    },
+    {
+      "en": "Read and tell short town news with the perfect passive",
+      "th": "อ่านและเล่าข่าวสั้นในเมืองด้วย has / have been + ช่อง 3"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-exhibition",
+    "v-display",
+    "v-temporary",
+    "v-permanent",
+    "v-surface",
+    "v-tunnel",
+    "v-railway",
+    "v-outdoor"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in news words",
+        "th": "การเน้นพยางค์ในคำข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d283-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "exhibition เน้นพยางค์ที่สาม ˌeksɪˈbɪʃn (ตัว h ไม่ออกเสียง) ส่วน temporary และ permanent เน้นพยางค์แรก ˈtempəreri, ˈpɜːrmənənt และ display เน้นพยางค์ที่สอง dɪˈspleɪ คนไทยมักเน้นพยางค์สุดท้ายทุกคำ ให้พยางค์ที่ไม่เน้นสั้นและเบา",
+          "examples": [
+            "exhibition",
+            "temporary",
+            "permanent"
+          ]
+        },
+        {
+          "id": "d283-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม have been เบา เน้นที่ repairing และ tunnel"
+          },
+          "text": "Workers have been repairing the tunnel since Monday.",
+          "ipa": "/ˈwɜːrkərz həv bɪn rɪˈperɪŋ ðə ˈtʌnl sɪns ˈmʌndeɪ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: town radio",
+        "th": "ฟัง: วิทยุของเมือง"
+      },
+      "exercises": [
+        {
+          "id": "d283-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Radio: Trains are not going through the railway tunnel this week. Workers have been repairing it since Monday, and a temporary bus is taking passengers to the next station. The council says the tunnel will open again on Saturday.",
+          "question": {
+            "en": "Why aren't trains going through the tunnel?",
+            "th": "ทำไมรถไฟไม่วิ่งผ่านอุโมงค์"
+          },
+          "choices": [
+            "Workers have been repairing it.",
+            "A train has broken down in it.",
+            "The buses are using it."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d283-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-exhibition"
+            },
+            {
+              "vocabId": "v-display"
+            },
+            {
+              "vocabId": "v-temporary"
+            },
+            {
+              "vocabId": "v-permanent"
+            },
+            {
+              "vocabId": "v-surface"
+            },
+            {
+              "vocabId": "v-tunnel"
+            },
+            {
+              "vocabId": "v-railway"
+            },
+            {
+              "vocabId": "v-outdoor"
+            }
+          ]
+        },
+        {
+          "id": "d283-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Have you seen the photo exhibition at the library? Rose: Not yet. Is it permanent? Nan: No, it is temporary. It finishes on Sunday. And two of my photos have been displayed next to the entrance! Rose: Wonderful! I will go tomorrow.",
+          "question": {
+            "en": "Where have Nan's photos been displayed?",
+            "th": "รูปของแนนถูกจัดแสดงไว้ที่ไหน"
+          },
+          "choices": [
+            "Next to the entrance of the library.",
+            "At the railway station.",
+            "In the outdoor gym."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d283-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The exhibition is temporary, not permanent."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what has been happening?",
+        "th": "พูด: ช่วงนี้มีอะไรเกิดขึ้นบ้าง"
+      },
+      "exercises": [
+        {
+          "id": "d283-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Workers have been repairing the tunnel.",
+            "They have repaired two bridges this month.",
+            "There is a temporary bus stop near the station.",
+            "The exhibition is not permanent.",
+            "Nan's photos have been displayed at the library.",
+            "The road has a new surface.",
+            "The railway goes along the river.",
+            "The park has a new outdoor gym."
+          ]
+        },
+        {
+          "id": "d283-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่าข่าวในเมืองหรือที่ทำงาน ช่วงนี้มีอะไรกำลังทำอยู่ และอะไรเสร็จแล้ว"
+          },
+          "prompt": "Tell some news from your town or your work. What has been happening there lately, and what has been finished?",
+          "sampleAnswer": "Workers have been building a new road near my office since January. They have finished half of it, and the new surface looks very good. A new outdoor pool has been built near the market.",
+          "keywords": [
+            "have been",
+            "has been"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: town news, week two",
+        "th": "อ่าน: ข่าวในเมือง สัปดาห์ที่สอง"
+      },
+      "exercises": [
+        {
+          "id": "d283-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Town news, week two. The railway tunnel: workers have been repairing the tunnel since Monday, so trains are not using it. A temporary bus has been taking passengers to the next station. The tunnel will open again on Saturday. The library: there is a new photo exhibition. It is temporary, and it finishes on Sunday. More than forty photos have been displayed, and two of them are Nan's. Market Street: the road has a new surface, and a bike path has been painted on it. The park: a new outdoor gym has been built near the playground. It is permanent, and it is free for everyone.",
+          "questions": [
+            {
+              "question": {
+                "en": "How long have workers been repairing the tunnel?",
+                "th": "คนงานซ่อมอุโมงค์มานานแค่ไหนแล้ว"
+              },
+              "choices": [
+                "Since Monday.",
+                "Since Saturday.",
+                "For a year."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which news is about something temporary?",
+                "th": "ข่าวไหนเป็นเรื่องชั่วคราว"
+              },
+              "choices": [
+                "The photo exhibition.",
+                "The outdoor gym.",
+                "The new road surface."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What has been built in the park?",
+                "th": "มีการสร้างอะไรในสวนสาธารณะ"
+              },
+              "choices": [
+                "An outdoor gym.",
+                "A new playground.",
+                "A railway station."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "d283-read-02",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านสำนวนแล้วฟังตัวอย่าง"
+          },
+          "titleTh": "สำนวน: เรื่องไม่คาดคิดและข้อดีของเรื่องร้าย",
+          "bodyTh": "สองสำนวนนี้ใช้บ่อยเวลาเล่าข่าวหรือเรื่องที่เกิดขึ้นกับตัวเอง เป็นภาษาพูดแบบเป็นกันเอง",
+          "table": [
+            [
+              "สำนวน",
+              "ความหมาย"
+            ],
+            [
+              "out of the blue",
+              "อยู่ ๆ ก็เกิดขึ้น ไม่ทันตั้งตัว"
+            ],
+            [
+              "every cloud has a silver lining",
+              "เรื่องร้ายก็มีข้อดีซ่อนอยู่"
+            ]
+          ],
+          "examples": [
+            {
+              "en": "The storm came out of the blue, but nobody was hurt.",
+              "th": "พายุมาแบบไม่ทันตั้งตัว แต่ไม่มีใครบาดเจ็บ"
+            },
+            {
+              "en": "The tunnel is closed, but every cloud has a silver lining: the bus goes along the river.",
+              "th": "อุโมงค์ปิด แต่เรื่องร้ายก็มีข้อดี รถเมล์วิ่งเลียบแม่น้ำ"
+            }
+          ],
+          "structures": [
+            "idiom"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: has been doing or has done?",
+        "th": "เขียน: ยังทำอยู่หรือทำเสร็จแล้ว"
+      },
+      "exercises": [
+        {
+          "id": "d283-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมรูปกริยาในช่องว่าง (repair, have)"
+          },
+          "text": "Workers have been ___ the tunnel since Monday. They ___ repaired two bridges this month.",
+          "answer": [
+            "repairing",
+            "have"
+          ]
+        },
+        {
+          "id": "d283-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำเป็นประโยค: คนงานกำลังซ่อมอุโมงค์รถไฟอยู่ (ทำมาสักพักแล้ว)"
+          },
+          "words": [
+            "Workers",
+            "have",
+            "been",
+            "repairing",
+            "the",
+            "railway",
+            "tunnel"
+          ],
+          "answer": "Workers have been repairing the railway tunnel",
+          "statementOnly": true
+        },
+        {
+          "id": "d283-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (งานยังไม่เสร็จ ใช้ have been + -ing)"
+          },
+          "th": "คนงานซ่อมอุโมงค์รถไฟมาตั้งแต่วันจันทร์แล้ว",
+          "accept": [
+            "The workers have been repairing the railway tunnel since Monday",
+            "The workers have been repairing the tunnel since Monday",
+            "The workers have been fixing the railway tunnel since Monday",
+            "The workers have been fixing the tunnel since Monday",
+            "workers have been repairing the railway tunnel since Monday",
+            "workers have been repairing the tunnel since Monday",
+            "workers have been fixing the railway tunnel since Monday",
+            "workers have been fixing the tunnel since Monday",
+            "Since Monday the workers have been repairing the railway tunnel",
+            "Since Monday the workers have been repairing the tunnel",
+            "Since Monday the workers have been fixing the railway tunnel",
+            "Since Monday the workers have been fixing the tunnel",
+            "Since Monday workers have been repairing the railway tunnel",
+            "Since Monday workers have been repairing the tunnel",
+            "Since Monday workers have been fixing the railway tunnel",
+            "Since Monday workers have been fixing the tunnel"
+          ]
+        },
+        {
+          "id": "d283-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (บอกจำนวนที่ทำเสร็จ ใช้ has + ช่อง 3)"
+          },
+          "th": "เดือนนี้เทศบาลซ่อมสะพานไปแล้วสองแห่ง",
+          "accept": [
+            "The town council has repaired two bridges this month",
+            "The town council has fixed two bridges this month",
+            "The council has repaired two bridges this month",
+            "The council has fixed two bridges this month",
+            "This month the town council has repaired two bridges",
+            "This month the town council has fixed two bridges",
+            "This month the council has repaired two bridges",
+            "This month the council has fixed two bridges",
+            "The town council has repaired two bridges so far this month",
+            "The town council has fixed two bridges so far this month",
+            "The council has repaired two bridges so far this month",
+            "The council has fixed two bridges so far this month"
+          ]
+        },
+        {
+          "id": "d283-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-temporary",
+          "prompt": "เขียนหนึ่งประโยคเกี่ยวกับของชั่วคราวในเมืองหรือที่ทำงานของคุณ ใช้ temporary",
+          "samples": [
+            {
+              "en": "There is a temporary bus stop near the market.",
+              "th": "มีป้ายรถเมล์ชั่วคราวใกล้ตลาด"
+            },
+            {
+              "en": "My sister has a temporary job at the library.",
+              "th": "พี่สาวของฉันมีงานชั่วคราวที่ห้องสมุด"
+            }
+          ]
+        },
+        {
+          "id": "d283-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-permanent"
+        }
+      ]
+    }
+  ]
+}

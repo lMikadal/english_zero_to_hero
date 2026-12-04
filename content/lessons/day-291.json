@@ -1,0 +1,417 @@
+{
+  "day": 291,
+  "phase": 4,
+  "week": 42,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Messages at work",
+    "th": "ข้อความที่ทำงาน"
+  },
+  "objectives": [
+    {
+      "en": "Pass on messages from a boss or a colleague with said / told + a clause",
+      "th": "ส่งต่อข้อความจากหัวหน้าหรือเพื่อนร่วมงานด้วย said / told + ประโยค"
+    },
+    {
+      "en": "Write short work messages: reminders and summaries",
+      "th": "เขียนข้อความสั้นที่ทำงาน: ข้อความเตือนความจำและบทสรุป"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-presentation",
+    "v-conference",
+    "v-document",
+    "v-summary",
+    "v-reminder",
+    "v-topic",
+    "v-chart"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in work words",
+        "th": "การเน้นพยางค์ในคำเรื่องงาน"
+      },
+      "exercises": [
+        {
+          "id": "d291-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "presentation เน้นพยางค์ที่สาม ˌpriːznˈteɪʃn ส่วน conference, document และ summary เน้นพยางค์แรก ˈkɑːnfərəns, ˈdɑːkjumənt, ˈsʌməri reminder เน้นพยางค์ที่สอง rɪˈmaɪndər คนไทยมักเน้นพยางค์สุดท้าย ให้พยางค์ท้ายเบาและสั้น",
+          "examples": [
+            "presentation",
+            "conference",
+            "document"
+          ]
+        },
+        {
+          "id": "d291-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม that และ was ออกเสียงเบา"
+          },
+          "text": "My boss said that the presentation was on Friday.",
+          "ipa": "/maɪ bɔːs sed ðət ðə ˌpriːznˈteɪʃn wəz ɑːn ˈfraɪdeɪ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a message for Dan",
+        "th": "ฟัง: ข้อความถึงแดน"
+      },
+      "exercises": [
+        {
+          "id": "d291-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Secretary: Dan, your boss called when you were with a patient. She said that the conference in Chiang Mai was next month, and she asked you to give a presentation. She said the topic was safety for children. She has also sent you some documents.",
+          "question": {
+            "en": "What is the topic of Dan's presentation?",
+            "th": "หัวข้อการนำเสนอของแดนคืออะไร"
+          },
+          "choices": [
+            "Safety for children.",
+            "New hospital equipment.",
+            "Healthy food."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d291-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-presentation"
+            },
+            {
+              "vocabId": "v-conference"
+            },
+            {
+              "vocabId": "v-document"
+            },
+            {
+              "vocabId": "v-summary"
+            },
+            {
+              "vocabId": "v-reminder"
+            },
+            {
+              "vocabId": "v-topic"
+            },
+            {
+              "vocabId": "v-chart"
+            }
+          ]
+        },
+        {
+          "id": "d291-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: Rose, can you look at my chart? My boss told me that it was too long. Rose: She is right. There are too many numbers. Write a short summary under the chart. Dan: Good idea. I will also send everyone a reminder about the time.",
+          "question": {
+            "en": "What did Dan's boss say about the chart?",
+            "th": "หัวหน้าของแดนพูดถึงแผนภูมิว่าอย่างไร"
+          },
+          "choices": [
+            "It was too long.",
+            "It was too short.",
+            "It had no numbers."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d291-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "She sent me a reminder about the conference."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: pass on a work message",
+        "th": "พูด: ส่งต่อข้อความที่ทำงาน"
+      },
+      "exercises": [
+        {
+          "id": "d291-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "My boss said the presentation was on Friday.",
+            "She told me the topic was safety.",
+            "The conference is in Chiang Mai.",
+            "Please sign this document.",
+            "Write a short summary.",
+            "The chart is too long.",
+            "I will send everyone a reminder."
+          ]
+        },
+        {
+          "id": "d291-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: ส่งต่อข้อความจากที่ทำงานหรือโรงเรียน ใครเป็นคนบอกและเขาพูดว่าอะไร"
+          },
+          "prompt": "Pass on a message from your work or your school. Who gave the message, and what did they say? Use said or told me.",
+          "sampleAnswer": "This morning my manager called. She said that the meeting was at two, not at ten. She told me that the topic was the new schedule, and she said she would send a short summary later.",
+          "keywords": [
+            "said",
+            "told"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: office messages",
+        "th": "อ่าน: ข้อความในสำนักงาน"
+      },
+      "exercises": [
+        {
+          "id": "d291-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Office messages. 1. Reminder: the conference room is closed on Monday. The manager said that it would open again on Tuesday. 2. Dan's presentation: Dan told the team that his chart was ready. He said that the summary was on page two of the document. 3. A nurse from Chiang Mai called. She said she was sorry because the documents were late, but she would bring them in the afternoon. 4. Topic for next week: the new safety rules. The secretary said everyone should read them before the meeting.",
+          "questions": [
+            {
+              "question": {
+                "en": "When will the conference room open again?",
+                "th": "ห้องประชุมจะเปิดอีกครั้งเมื่อไร"
+              },
+              "choices": [
+                "On Tuesday.",
+                "On Monday.",
+                "Next week."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where is the summary of Dan's presentation?",
+                "th": "บทสรุปการนำเสนอของแดนอยู่ที่ไหน"
+              },
+              "choices": [
+                "On page two of the document.",
+                "Under the chart.",
+                "In the conference room."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the nurse say?",
+                "th": "พยาบาลพูดว่าอะไร"
+              },
+              "choices": [
+                "She would bring the documents in the afternoon.",
+                "She couldn't find the documents.",
+                "She would come to the meeting."
+              ],
+              "answer": 0
+            }
+          ],
+          "glossary": {
+            "page": "หน้า (ของหนังสือหรือเอกสาร)"
+          }
+        },
+        {
+          "id": "d291-read-02",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านสำนวนแล้วฟังตัวอย่าง"
+          },
+          "titleTh": "สำนวน: ออกเดินทาง และช้ายังดีกว่าไม่ทำ",
+          "bodyTh": "สองสำนวนนี้ใช้บ่อยเวลาพูดเรื่องการเดินทางและงานที่ส่งช้า เป็นภาษาพูดแบบเป็นกันเอง",
+          "table": [
+            [
+              "สำนวน",
+              "ความหมาย"
+            ],
+            [
+              "hit the road",
+              "ออกเดินทาง"
+            ],
+            [
+              "better late than never",
+              "ช้ายังดีกว่าไม่ทำเลย"
+            ]
+          ],
+          "examples": [
+            {
+              "en": "The drive to Chiang Mai is long, so we will hit the road at five in the morning.",
+              "th": "ขับรถไปเชียงใหม่ไกล เราจะออกเดินทางตอนตีห้า"
+            },
+            {
+              "en": "Dan's summary was two days late, but better late than never.",
+              "th": "สรุปของแดนช้าไปสองวัน แต่ช้ายังดีกว่าไม่ส่งเลย"
+            }
+          ],
+          "structures": [
+            "idiom"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: work messages",
+        "th": "เขียน: ข้อความที่ทำงาน"
+      },
+      "exercises": [
+        {
+          "id": "d291-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำในช่องว่างเมื่อเล่าต่อ (ถอยกาล)"
+          },
+          "text": "\"The presentation is on Friday.\" → The manager said the presentation ___ on Friday. \"I will send the documents.\" → She told me she ___ send the documents.",
+          "answer": [
+            "was",
+            "would"
+          ]
+        },
+        {
+          "id": "d291-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำเป็นประโยค: เธอบอกฉันว่าหัวข้อคือความปลอดภัย"
+          },
+          "words": [
+            "She",
+            "told",
+            "me",
+            "that",
+            "the",
+            "topic",
+            "was",
+            "safety"
+          ],
+          "answer": "She told me that the topic was safety",
+          "statementOnly": true
+        },
+        {
+          "id": "d291-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ถอยกาลเมื่อเล่าต่อ)"
+          },
+          "th": "เมื่อวานหัวหน้าบอกฉันว่าการประชุมใหญ่ถูกยกเลิก",
+          "accept": [
+            "Yesterday my boss told me that the conference was cancelled",
+            "Yesterday my boss told me that the conference had been cancelled",
+            "Yesterday my boss told me the conference was cancelled",
+            "Yesterday my boss told me the conference had been cancelled",
+            "Yesterday my manager told me that the conference was cancelled",
+            "Yesterday my manager told me that the conference had been cancelled",
+            "Yesterday my manager told me the conference was cancelled",
+            "Yesterday my manager told me the conference had been cancelled",
+            "Yesterday my boss said that the conference was cancelled",
+            "Yesterday my boss said that the conference had been cancelled",
+            "Yesterday my boss said the conference was cancelled",
+            "Yesterday my boss said the conference had been cancelled",
+            "Yesterday my manager said that the conference was cancelled",
+            "Yesterday my manager said that the conference had been cancelled",
+            "Yesterday my manager said the conference was cancelled",
+            "Yesterday my manager said the conference had been cancelled",
+            "My boss told me yesterday that the conference was cancelled",
+            "My boss told me yesterday that the conference had been cancelled",
+            "My manager told me yesterday that the conference was cancelled",
+            "My manager told me yesterday that the conference had been cancelled",
+            "Yesterday my boss said to me that the conference was cancelled",
+            "Yesterday my boss said to me that the conference had been cancelled",
+            "Yesterday my boss said to me the conference was cancelled",
+            "Yesterday my boss said to me the conference had been cancelled",
+            "Yesterday my manager said to me that the conference was cancelled",
+            "Yesterday my manager said to me that the conference had been cancelled",
+            "Yesterday my manager said to me the conference was cancelled",
+            "Yesterday my manager said to me the conference had been cancelled",
+            "My boss said yesterday that the conference was cancelled",
+            "My boss said yesterday that the conference had been cancelled",
+            "My boss said yesterday the conference was cancelled",
+            "My boss said yesterday the conference had been cancelled",
+            "My boss told me yesterday the conference was cancelled",
+            "My boss told me yesterday the conference had been cancelled",
+            "My manager said yesterday that the conference was cancelled",
+            "My manager said yesterday that the conference had been cancelled",
+            "My manager said yesterday the conference was cancelled",
+            "My manager said yesterday the conference had been cancelled",
+            "My manager told me yesterday the conference was cancelled",
+            "My manager told me yesterday the conference had been cancelled"
+          ]
+        },
+        {
+          "id": "d291-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ช่วยเขียนสรุปการประชุมสั้น ๆ ให้หน่อยได้ไหม",
+          "accept": [
+            "Can you write a short summary of the meeting",
+            "Could you write a short summary of the meeting",
+            "Can you write a short summary of the meeting please",
+            "Could you write a short summary of the meeting please",
+            "Can you please write a short summary of the meeting",
+            "Could you please write a short summary of the meeting",
+            "Can you write me a short summary of the meeting",
+            "Could you write me a short summary of the meeting",
+            "Please write a short summary of the meeting"
+          ]
+        },
+        {
+          "id": "d291-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-reminder",
+          "prompt": "เขียนข้อความเตือนความจำสั้น ๆ ถึงเพื่อนร่วมงานหรือเพื่อน ใช้ reminder",
+          "samples": [
+            {
+              "en": "This is a reminder: the conference starts at nine tomorrow.",
+              "th": "ขอเตือนความจำ: การประชุมใหญ่เริ่มเก้าโมงพรุ่งนี้"
+            },
+            {
+              "en": "I put a reminder on my phone for the meeting.",
+              "th": "ฉันตั้งข้อความเตือนในโทรศัพท์สำหรับการประชุม"
+            }
+          ]
+        },
+        {
+          "id": "d291-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-document"
+        }
+      ]
+    }
+  ]
+}

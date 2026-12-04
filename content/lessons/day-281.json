@@ -1,0 +1,412 @@
+{
+  "day": 281,
+  "phase": 4,
+  "week": 41,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "I have been learning: the present perfect continuous",
+    "th": "ทำมาตั้งแต่ ... และยังทำอยู่: have been + -ing"
+  },
+  "objectives": [
+    {
+      "en": "Say how long you have been doing an activity with have / has been + -ing",
+      "th": "บอกว่าทำกิจกรรมหนึ่งมานานแค่ไหนแล้วด้วย have / has been + -ing"
+    },
+    {
+      "en": "Ask How long have you been ...? and tell an activity from a result",
+      "th": "ถาม How long have you been ...? และแยกกิจกรรมที่ทำต่อเนื่องกับผลที่ได้"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-regularly",
+    "v-spare",
+    "v-keen",
+    "v-patience",
+    "v-drum",
+    "v-creative",
+    "v-improvement",
+    "v-concentrate"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak been",
+        "th": "been เสียงเบา"
+      },
+      "exercises": [
+        {
+          "id": "d281-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "been",
+          "ipa": "/bɪn/",
+          "tipTh": "ใน have been + กริยา -ing คำว่า been ออกเสียงสั้นและเบา /bɪn/ ไม่ลากยาวเป็น /biːn/ (bean ถั่ว) have ก็เบาเป็น /həv/ หรือเหลือ 've ต่อกับประธาน แล้วเน้นที่กริยา -ing: I've been ˈlearning คนไทยมักพูด been ยาวและเน้นทุกคำ ประโยคจึงฟังแข็ง",
+          "examples": [
+            "I've been learning.",
+            "She's been working."
+          ]
+        },
+        {
+          "id": "d281-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม have และ been ออกเสียงเบา เน้นที่ learning"
+          },
+          "text": "I have been learning English for a year.",
+          "ipa": "/aɪ həv bɪn ˈlɜːrnɪŋ ˈɪŋɡlɪʃ fər ə jɪr/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: how long have they been doing it?",
+        "th": "ฟัง: ทำมานานแค่ไหนแล้ว"
+      },
+      "exercises": [
+        {
+          "id": "d281-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "have / has been + กริยา -ing: ทำมาตั้งแต่ ... ยังทำอยู่",
+          "bodyTh": "กิจกรรมที่เริ่มในอดีตและยังทำอยู่ เน้นว่าทำต่อเนื่อง ใช้กับ for / since: I have been learning English for a year. ถาม How long have you been ...? ถ้าบอกผลหรือจำนวน ใช้ have + ช่อง 3: I have read three books. know, like, own ใช้ have + ช่อง 3 เท่านั้น\nผิดบ่อย: I am learning English for a year ✗ → I have been learning English for a year ✓ และ I have been knowing Ann ✗ → I have known Ann ✓",
+          "examples": [
+            {
+              "en": "Mali has been painting for thirty years.",
+              "th": "มาลีวาดภาพมาสามสิบปีแล้ว"
+            },
+            {
+              "en": "Leo has been playing football since he was six.",
+              "th": "ลีโอเล่นฟุตบอลมาตั้งแต่อายุหกขวบ"
+            },
+            {
+              "en": "How long have you been waiting?",
+              "th": "คุณรอมานานแค่ไหนแล้ว"
+            },
+            {
+              "en": "I have been reading all morning, and I have read three stories.",
+              "th": "ฉันอ่านหนังสือมาทั้งเช้า และอ่านไปแล้วสามเรื่อง"
+            }
+          ],
+          "structures": [
+            "present-perfect-continuous"
+          ],
+          "table": [
+            [
+              "ประธาน",
+              "รูป"
+            ],
+            [
+              "I / you / we / they",
+              "have been + กริยา -ing ('ve been)"
+            ],
+            [
+              "he / she / it",
+              "has been + กริยา -ing ('s been)"
+            ],
+            [
+              "คำถาม",
+              "How long have you been ...?"
+            ]
+          ]
+        },
+        {
+          "id": "d281-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Rose, is that music from your house? Rose: Yes! I have been learning the guitar for three months. I practise regularly in my spare time, usually after dinner. Nan: You are very keen! Rose: I am, but the guitar needs a lot of patience.",
+          "question": {
+            "en": "How long has Rose been learning the guitar?",
+            "th": "โรสเรียนกีตาร์มานานแค่ไหนแล้ว"
+          },
+          "choices": [
+            "For three months.",
+            "For three years.",
+            "Since last week."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d281-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-regularly"
+            },
+            {
+              "vocabId": "v-spare"
+            },
+            {
+              "vocabId": "v-keen"
+            },
+            {
+              "vocabId": "v-patience"
+            },
+            {
+              "vocabId": "v-drum"
+            },
+            {
+              "vocabId": "v-creative"
+            },
+            {
+              "vocabId": "v-improvement"
+            },
+            {
+              "vocabId": "v-concentrate"
+            }
+          ]
+        },
+        {
+          "id": "d281-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo: Ann has been playing the drums in the school band for a year. She is very creative, and she writes her own songs. Rose: Has she been practising a lot? Leo: Yes, every day. Her teacher says there has been a big improvement.",
+          "question": {
+            "en": "What has Ann been doing for a year?",
+            "th": "แอนทำอะไรมาหนึ่งปีแล้ว"
+          },
+          "choices": [
+            "Playing the drums in the school band.",
+            "Teaching music at school.",
+            "Learning the piano with Nan."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d281-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "How long have you been learning English?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what have you been doing?",
+        "th": "พูด: ช่วงนี้ทำอะไรมาบ้าง"
+      },
+      "exercises": [
+        {
+          "id": "d281-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have been learning the guitar.",
+            "She has been practising regularly.",
+            "How long have you been waiting?",
+            "Ann plays the drums in her spare time.",
+            "You need a lot of patience.",
+            "I can't concentrate in a noisy room.",
+            "Rose is very keen.",
+            "Ann is very creative.",
+            "There has been a big improvement."
+          ]
+        },
+        {
+          "id": "d281-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: ช่วงนี้คุณเรียนหรือทำอะไรในเวลาว่าง ทำมานานแค่ไหนแล้ว (ใช้ have been + -ing)"
+          },
+          "prompt": "What have you been learning or doing in your spare time lately? How long have you been doing it?",
+          "sampleAnswer": "I have been learning English for a year. I practise regularly in the evening, and I have learned a lot of new words. My speaking has improved too.",
+          "keywords": [
+            "been",
+            "for"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Rose's new hobby",
+        "th": "อ่าน: งานอดิเรกใหม่ของโรส"
+      },
+      "exercises": [
+        {
+          "id": "d281-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Rose's new hobby. Rose has been learning the guitar for three months. She bought an old guitar from a friend, and she has been practising regularly since then. She is a keen learner: she plays for thirty minutes every evening in her spare time. \"It needs a lot of patience,\" she says. \"At first I couldn't concentrate, because Leo was watching TV. Now I practise in the bedroom.\" She has learned six songs so far. Ann has been helping her. Ann has been playing the drums for a year, and she is very creative. Rose's teacher says there has been a big improvement.",
+          "questions": [
+            {
+              "question": {
+                "en": "How long has Rose been learning the guitar?",
+                "th": "โรสเรียนกีตาร์มานานแค่ไหนแล้ว"
+              },
+              "choices": [
+                "For three months.",
+                "Since she was a child.",
+                "For a year."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How many songs has she learned so far?",
+                "th": "จนถึงตอนนี้เธอเรียนไปกี่เพลงแล้ว"
+              },
+              "choices": [
+                "Six.",
+                "Three.",
+                "Thirty."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does Rose practise in the bedroom now?",
+                "th": "ทำไมตอนนี้โรสฝึกในห้องนอน"
+              },
+              "choices": [
+                "She couldn't concentrate with the TV on.",
+                "The guitar is too loud for Ann.",
+                "Leo sleeps in the living room."
+              ],
+              "answer": 0
+            }
+          ],
+          "glossary": {
+            "learner": "ผู้เรียน"
+          }
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: have been + -ing",
+        "th": "เขียน: have been + -ing"
+      },
+      "exercises": [
+        {
+          "id": "d281-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำที่ถูกต้องลงในช่องว่าง"
+          },
+          "text": "Rose has ___ learning the guitar for three months. She can't ___ when the TV is on.",
+          "answer": [
+            "been",
+            "concentrate"
+          ]
+        },
+        {
+          "id": "d281-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำเป็นประโยค: มาลีวาดภาพมาสามสิบปีแล้ว"
+          },
+          "words": [
+            "Mali",
+            "has",
+            "been",
+            "painting",
+            "for",
+            "thirty",
+            "years"
+          ],
+          "answer": "Mali has been painting for thirty years",
+          "accept": [
+            "For thirty years Mali has been painting"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d281-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ have / has been + -ing หรือ have / has + ช่อง 3)"
+          },
+          "th": "แอนตีกลองมาหนึ่งปีแล้ว",
+          "accept": [
+            "Ann has been playing the drums for a year",
+            "Ann has been playing drums for a year",
+            "Ann's been playing the drums for a year",
+            "Ann's been playing drums for a year",
+            "Ann has played the drums for a year",
+            "Ann has played drums for a year",
+            "Ann's played the drums for a year",
+            "Ann's played drums for a year",
+            "For a year Ann has been playing the drums",
+            "For a year Ann has been playing drums",
+            "For a year Ann has played the drums",
+            "For a year Ann has played drums",
+            "For a year Ann's played the drums",
+            "For a year Ann's played drums",
+            "Ann has been playing the drums for one year",
+            "Ann has been playing drums for one year",
+            "Ann has played the drums for one year",
+            "Ann has played drums for one year",
+            "Ann's played the drums for one year",
+            "Ann's played drums for one year"
+          ]
+        },
+        {
+          "id": "d281-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณเรียนภาษาอังกฤษมานานแค่ไหนแล้ว",
+          "accept": [
+            "How long have you been learning English",
+            "How long have you been studying English",
+            "How long have you studied English",
+            "How long have you been learning English for",
+            "How long have you been studying English for"
+          ]
+        },
+        {
+          "id": "d281-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-regularly",
+          "prompt": "เขียนว่าคุณ (หรือคนที่คุณรู้จัก) ทำอะไรเป็นประจำมานานแล้ว ใช้ regularly กับ have / has been + -ing",
+          "samples": [
+            {
+              "en": "I have been walking to work regularly since March.",
+              "th": "ฉันเดินไปทำงานเป็นประจำมาตั้งแต่เดือนมีนาคม"
+            },
+            {
+              "en": "Leo has been practising chess regularly with Ann.",
+              "th": "ลีโอฝึกหมากรุกกับแอนเป็นประจำมาระยะหนึ่งแล้ว"
+            }
+          ]
+        },
+        {
+          "id": "d281-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-concentrate"
+        }
+      ]
+    }
+  ]
+}

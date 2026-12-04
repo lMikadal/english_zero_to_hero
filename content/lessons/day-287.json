@@ -1,0 +1,232 @@
+{
+  "day": 287,
+  "phase": 4,
+  "week": 41,
+  "type": "challenge",
+  "cefr": "B1",
+  "title": {
+    "en": "Challenge: my hobby in 60 seconds",
+    "th": "ภารกิจ: เล่างานอดิเรกของฉันใน 60 วินาที"
+  },
+  "objectives": [
+    {
+      "en": "Talk for about 60 seconds about a hobby: how long, what you have done and what is next",
+      "th": "พูดราว 60 วินาทีเรื่องงานอดิเรก: ทำมานานแค่ไหน ทำอะไรได้แล้ว และจะทำอะไรต่อ"
+    },
+    {
+      "en": "Write the talk as a short paragraph",
+      "th": "เขียนเรื่องที่พูดเป็นย่อหน้าสั้น ๆ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d287-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม have และ been ออกเสียงเบา"
+          },
+          "text": "I have been playing the drums for a year.",
+          "ipa": "/aɪ həv bɪn ˈpleɪɪŋ ðə drʌmz fər ə jɪr/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a model talk",
+        "th": "ฟัง: ตัวอย่างการพูด"
+      },
+      "exercises": [
+        {
+          "id": "d287-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังตัวอย่างการพูดของแอนแล้วตอบคำถาม (ฟังได้สองรอบ)"
+          },
+          "audioText": "Ann: I want to tell you about my hobby. I have been playing the drums for a year. I started in the school band, and now I practise regularly in my spare time, usually after school. It needs a lot of patience, because you must concentrate on the rhythm. So far I have learned twelve songs, and last month two of my songs were played at a school concert. That was my biggest achievement. My teacher has been encouraging me, and my parents have bought me new equipment. Next year I want to start a band with my friends.",
+          "question": {
+            "en": "How long has Ann been playing the drums?",
+            "th": "แอนตีกลองมานานแค่ไหนแล้ว"
+          },
+          "choices": [
+            "For a year.",
+            "Since last month.",
+            "For twelve years."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d287-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังอีกครั้งแล้วตอบคำถาม"
+          },
+          "audioText": "Ann: I want to tell you about my hobby. I have been playing the drums for a year. I started in the school band, and now I practise regularly in my spare time, usually after school. It needs a lot of patience, because you must concentrate on the rhythm. So far I have learned twelve songs, and last month two of my songs were played at a school concert. That was my biggest achievement. My teacher has been encouraging me, and my parents have bought me new equipment. Next year I want to start a band with my friends.",
+          "question": {
+            "en": "What was Ann's biggest achievement?",
+            "th": "ผลงานที่แอนภูมิใจที่สุดคืออะไร"
+          },
+          "choices": [
+            "Two of her songs were played at a concert.",
+            "She bought new equipment.",
+            "She started a band."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d287-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "So far I have learned twelve songs."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Challenge: tell your hobby",
+        "th": "ภารกิจ: เล่างานอดิเรกของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d287-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I want to tell you about my hobby.",
+            "I have been playing the drums for a year.",
+            "I practise regularly in my spare time.",
+            "It needs a lot of patience.",
+            "So far I have learned twelve songs.",
+            "That was my biggest achievement.",
+            "My teacher has been encouraging me.",
+            "Next year I want to start a band."
+          ]
+        },
+        {
+          "id": "d287-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ภารกิจพูด: เล่างานอดิเรกของคุณราว 60 วินาที ตอบให้ครบ 6 ข้อในคำถาม ใช้ have been + -ing อย่างน้อยหนึ่งครั้ง (จดหัวข้อสั้น ๆ ก่อนพูดได้)"
+          },
+          "prompt": "Talk about a hobby for about 60 seconds. What is it? How long have you been doing it? How often do you do it? What have you done so far? What was your biggest achievement? What is next? (Make notes first.)",
+          "sampleAnswer": "I want to tell you about my hobby. I have been taking photos for three years. I go out with my camera every weekend, usually in the park or at the market. So far I have taken more than two thousand photos, and I have learned a lot from a photographer at work. My biggest achievement was last year: three of my photos were displayed at the library. My family has been encouraging me. Next year I want to buy a better camera.",
+          "keywords": [
+            "have been",
+            "so far"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a town that is changing",
+        "th": "อ่าน: เมืองที่กำลังเปลี่ยนไป"
+      },
+      "exercises": [
+        {
+          "id": "d287-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Our town this month. A lot of work has been done in our town. The library roof has been repaired after the storm, and the old wooden bridge near the market has been painted. The railway tunnel has been repaired too, so the temporary buses have stopped. A new outdoor gym has been built in the park, and a new sports centre with an indoor pool has been opened. The council has been working on a new bike path since last month. It hasn't been completed yet, but it will be ready in May. Vehicles cannot use it, so it is good for safety.",
+          "questions": [
+            {
+              "question": {
+                "en": "What has the council been working on since last month?",
+                "th": "เทศบาลทำอะไรมาตั้งแต่เดือนที่แล้ว"
+              },
+              "choices": [
+                "A new bike path.",
+                "The library roof.",
+                "A new outdoor gym."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why have the temporary buses stopped?",
+                "th": "ทำไมรถเมล์ชั่วคราวหยุดวิ่ง"
+              },
+              "choices": [
+                "The railway tunnel has been repaired.",
+                "The bike path has been completed.",
+                "The bridge has been painted."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write your talk",
+        "th": "เขียนเรื่องของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d287-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำเป็นประโยค: ครูคอยให้กำลังใจฉันมาตลอด"
+          },
+          "words": [
+            "My",
+            "teacher",
+            "has",
+            "been",
+            "encouraging",
+            "me"
+          ],
+          "answer": "My teacher has been encouraging me",
+          "statementOnly": true
+        },
+        {
+          "id": "d287-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ have been + -ing)"
+          },
+          "th": "ฉันถ่ายรูปมาสามปีแล้ว",
+          "accept": [
+            "I have been taking photos for three years",
+            "I've been taking photos for three years",
+            "I have taken photos for three years",
+            "For three years I have been taking photos",
+            "I have been taking pictures for three years",
+            "I have taken pictures for three years",
+            "For three years I have been taking pictures",
+            "For three years I have taken photos",
+            "For three years I have taken pictures"
+          ]
+        },
+        {
+          "id": "d287-write-03",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write the talk you gave about your hobby. Write six sentences: what it is, how long you have been doing it, how often, what you have done so far, your biggest achievement and what is next.",
+          "minWords": 45
+        }
+      ]
+    }
+  ]
+}

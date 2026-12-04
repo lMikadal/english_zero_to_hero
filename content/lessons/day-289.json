@@ -1,0 +1,482 @@
+{
+  "day": 289,
+  "phase": 4,
+  "week": 42,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "He said he would call the next day",
+    "th": "เล่าต่อวันอื่น: today → that day, tomorrow → the next day"
+  },
+  "objectives": [
+    {
+      "en": "Change time and place words when you pass on a message later or somewhere else",
+      "th": "เปลี่ยนคำบอกเวลาและสถานที่เมื่อเล่าต่อในวันอื่นหรือที่อื่น"
+    },
+    {
+      "en": "Pass on messages at work",
+      "th": "ส่งต่อข้อความที่ทำงาน"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-following",
+    "v-secretary",
+    "v-request",
+    "v-response",
+    "v-properly",
+    "v-department",
+    "v-repeat"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak that",
+        "th": "that เสียงเบา"
+      },
+      "exercises": [
+        {
+          "id": "d289-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "that",
+          "ipa": "/ðət/",
+          "tipTh": "ใน said that / told me that คำว่า that เป็นคำเชื่อม ออกเสียงเบาและสั้น /ðət/ แล้วพูดต่อกับประโยคถัดไป ส่วน that ใน that day (วันนั้น) เป็นคำชี้ ออกเสียงเต็ม /ðæt/ คนไทยมักออก that เต็มทุกครั้ง ประโยคจึงมีจังหวะแข็ง",
+          "examples": [
+            "He said that he was busy.",
+            "She told me that it was urgent."
+          ]
+        },
+        {
+          "id": "d289-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม that ออกเสียงเบา เน้นที่ call และ next day"
+          },
+          "text": "He said that he would call the next day.",
+          "ipa": "/hi sed ðət hi wʊd kɔːl ðə nekst deɪ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: messages from last week",
+        "th": "ฟัง: ข้อความจากสัปดาห์ที่แล้ว"
+      },
+      "exercises": [
+        {
+          "id": "d289-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "เล่าต่อวันอื่น: คำบอกเวลาและสถานที่เปลี่ยน",
+          "bodyTh": "ถ้าเล่าต่อในวันอื่นหรือที่อื่น คำบอกเวลาและสถานที่เปลี่ยนตามไปด้วย: today → that day, tomorrow → the next day / the following day, yesterday → the day before, here → there ถ้าเล่าในวันเดียวกันและที่เดียวกัน ไม่ต้องเปลี่ยน\nผิดบ่อย (วันศุกร์เล่าคำพูดของวันจันทร์): He said he would come tomorrow ✗ → He said he would come the next day ✓",
+          "examples": [
+            {
+              "en": "On Monday Dan said he was busy that day.",
+              "th": "วันจันทร์แดนบอกว่าวันนั้นเขายุ่ง"
+            },
+            {
+              "en": "Rose said she would call the following day.",
+              "th": "โรสบอกว่าเธอจะโทรมาวันรุ่งขึ้น"
+            },
+            {
+              "en": "The secretary told me Dan had been ill the day before.",
+              "th": "เลขาฯ บอกฉันว่าเมื่อวันก่อนหน้านั้นแดนป่วย"
+            },
+            {
+              "en": "Ann said she would meet us there.",
+              "th": "แอนบอกว่าจะไปเจอเราที่นั่น"
+            }
+          ],
+          "structures": [
+            "reported-time-place"
+          ],
+          "table": [
+            [
+              "คำพูดจริง",
+              "เล่าต่อวันอื่น"
+            ],
+            [
+              "today",
+              "that day"
+            ],
+            [
+              "tomorrow",
+              "the next day / the following day"
+            ],
+            [
+              "yesterday",
+              "the day before"
+            ],
+            [
+              "here (ที่นี่)",
+              "there (ที่นั่น)"
+            ]
+          ]
+        },
+        {
+          "id": "d289-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: On Monday the secretary from Dan's department called. She said that Dan was in a meeting that day, and that he would call me the next day. But he didn't call!",
+          "question": {
+            "en": "When did the secretary say Dan would call?",
+            "th": "เลขาฯ บอกว่าแดนจะโทรมาเมื่อไร"
+          },
+          "choices": [
+            "The next day.",
+            "That day.",
+            "The day before."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d289-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-following"
+            },
+            {
+              "vocabId": "v-secretary"
+            },
+            {
+              "vocabId": "v-request"
+            },
+            {
+              "vocabId": "v-response"
+            },
+            {
+              "vocabId": "v-properly"
+            },
+            {
+              "vocabId": "v-department"
+            },
+            {
+              "vocabId": "v-repeat"
+            }
+          ]
+        },
+        {
+          "id": "d289-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Last week the school secretary sent me a message. She said there was a problem with my request for a day off. I sent a response the following morning, but she said she couldn't read it properly. So I called her and repeated everything.",
+          "question": {
+            "en": "What did Nan do the following morning?",
+            "th": "เช้าวันรุ่งขึ้นแนนทำอะไร"
+          },
+          "choices": [
+            "She sent a response.",
+            "She took a day off.",
+            "She went to the office."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d289-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "She said she would call the following day.",
+          "accept": [
+            "She said she'd call the following day"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what did they say last week?",
+        "th": "พูด: สัปดาห์ที่แล้วเขาพูดว่าอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d289-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "He said he would call the next day.",
+            "She said she was busy that day.",
+            "They told me they had met the day before.",
+            "Ann said she would meet us there.",
+            "The secretary answered the phone.",
+            "Which department do you work in?",
+            "I sent a request for a day off.",
+            "There was no response.",
+            "Please write the message properly.",
+            "Can you repeat that, please?"
+          ]
+        },
+        {
+          "id": "d289-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: นึกถึงสิ่งที่เพื่อนหรือเพื่อนร่วมงานบอกคุณเมื่อสัปดาห์ที่แล้ว เขาพูดว่าอะไร (เปลี่ยน today, tomorrow, here ให้ถูก)"
+          },
+          "prompt": "Think of something a friend or a colleague told you last week. What did they say? Change today and tomorrow when you pass it on.",
+          "sampleAnswer": "Last Monday my colleague told me that she was very busy that day. She said she would finish the report the following day and send it to me. But she didn't come to work the next day, because she was ill.",
+          "keywords": [
+            "said",
+            "the next day"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a note for Dan",
+        "th": "อ่าน: โน้ตถึงแดน"
+      },
+      "exercises": [
+        {
+          "id": "d289-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "A note for Dan (Friday). Dan, a man from the hospital called on Wednesday, but I forgot to tell you. Sorry! He works in the children's department. He said that your new computer was ready that day. He told me that he needed a response the following day, but nobody answered his email. He said he was going to be at the office all week and you could meet him there. He repeated his number twice, but I couldn't write it properly. The secretary has it. Leo",
+          "questions": [
+            {
+              "question": {
+                "en": "When did the man call?",
+                "th": "ผู้ชายคนนั้นโทรมาเมื่อไร"
+              },
+              "choices": [
+                "On Wednesday.",
+                "On Friday.",
+                "The day before Friday."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When did he need a response?",
+                "th": "เขาต้องการคำตอบเมื่อไร"
+              },
+              "choices": [
+                "The following day.",
+                "That evening.",
+                "The day before."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why doesn't Leo give the number?",
+                "th": "ทำไมลีโอไม่ให้หมายเลขโทรศัพท์"
+              },
+              "choices": [
+                "He couldn't write it properly.",
+                "The man didn't say it.",
+                "The secretary told him not to."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: that day, the next day, there",
+        "th": "เขียน: that day, the next day, there"
+      },
+      "exercises": [
+        {
+          "id": "d289-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำในช่องว่าง (เล่าต่อในวันศุกร์)"
+          },
+          "text": "On Monday Ann said, \"I am busy today. I will come tomorrow.\" On Friday you tell Leo: Ann said she was busy ___ day, and she said she ___ come the next day.",
+          "answer": [
+            "that",
+            "would"
+          ]
+        },
+        {
+          "id": "d289-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำเป็นประโยค: เขาบอกว่าจะโทรมาในวันรุ่งขึ้น"
+          },
+          "words": [
+            "He",
+            "said",
+            "he",
+            "would",
+            "call",
+            "the",
+            "next",
+            "day"
+          ],
+          "answer": "He said he would call the next day",
+          "statementOnly": true
+        },
+        {
+          "id": "d289-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (เล่าต่อวันอื่น ใช้ the next day หรือ the following day)"
+          },
+          "th": "(เล่าในวันศุกร์) เมื่อวันจันทร์ที่แล้วเลขาฯ บอกว่าแดนจะโทรมาวันรุ่งขึ้น",
+          "accept": [
+            "Last Monday the secretary said that Dan would call the next day",
+            "Last Monday the secretary said that Dan would call the following day",
+            "Last Monday the secretary said Dan would call the next day",
+            "Last Monday the secretary said Dan would call the following day",
+            "On Monday the secretary said that Dan would call the next day",
+            "On Monday the secretary said that Dan would call the following day",
+            "On Monday the secretary said Dan would call the next day",
+            "On Monday the secretary said Dan would call the following day",
+            "Last Monday the secretary told me that Dan would call the next day",
+            "Last Monday the secretary told me that Dan would call the following day",
+            "Last Monday the secretary told me Dan would call the next day",
+            "Last Monday the secretary told me Dan would call the following day",
+            "On Monday the secretary told me that Dan would call the next day",
+            "On Monday the secretary told me that Dan would call the following day",
+            "On Monday the secretary told me Dan would call the next day",
+            "On Monday the secretary told me Dan would call the following day",
+            "Last Monday the secretary said to me that Dan would call the next day",
+            "Last Monday the secretary said to me that Dan would call the following day",
+            "Last Monday the secretary said to me Dan would call the next day",
+            "Last Monday the secretary said to me Dan would call the following day",
+            "On Monday the secretary said to me that Dan would call the next day",
+            "On Monday the secretary said to me that Dan would call the following day",
+            "On Monday the secretary said to me Dan would call the next day",
+            "On Monday the secretary said to me Dan would call the following day",
+            "The secretary said on Monday that Dan would call the next day",
+            "The secretary said on Monday that Dan would call the following day",
+            "The secretary said on Monday Dan would call the next day",
+            "The secretary said on Monday Dan would call the following day",
+            "The secretary said last Monday that Dan would call the next day",
+            "The secretary said last Monday that Dan would call the following day",
+            "The secretary said last Monday Dan would call the next day",
+            "The secretary said last Monday Dan would call the following day",
+            "The secretary told me on Monday that Dan would call the next day",
+            "The secretary told me on Monday that Dan would call the following day",
+            "The secretary told me on Monday Dan would call the next day",
+            "The secretary told me on Monday Dan would call the following day",
+            "The secretary told me last Monday that Dan would call the next day",
+            "The secretary told me last Monday that Dan would call the following day",
+            "The secretary told me last Monday Dan would call the next day",
+            "The secretary told me last Monday Dan would call the following day",
+            "The secretary said to me on Monday that Dan would call the next day",
+            "The secretary said to me on Monday that Dan would call the following day",
+            "The secretary said to me on Monday Dan would call the next day",
+            "The secretary said to me on Monday Dan would call the following day",
+            "The secretary said to me last Monday that Dan would call the next day",
+            "The secretary said to me last Monday that Dan would call the following day",
+            "The secretary said to me last Monday Dan would call the next day",
+            "The secretary said to me last Monday Dan would call the following day"
+          ]
+        },
+        {
+          "id": "d289-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (today → that day)"
+          },
+          "th": "เมื่อวันจันทร์ที่แล้วเขาบอกว่าวันนั้นเขายุ่งมาก",
+          "accept": [
+            "Last Monday he said that he was very busy that day",
+            "Last Monday he said he was very busy that day",
+            "On Monday he said that he was very busy that day",
+            "On Monday he said he was very busy that day",
+            "Last Monday she said that she was very busy that day",
+            "Last Monday she said she was very busy that day",
+            "On Monday she said that she was very busy that day",
+            "On Monday she said she was very busy that day",
+            "Last Monday he told me that he was very busy that day",
+            "Last Monday he told me he was very busy that day",
+            "On Monday he told me that he was very busy that day",
+            "On Monday he told me he was very busy that day",
+            "Last Monday she told me that she was very busy that day",
+            "Last Monday she told me she was very busy that day",
+            "On Monday she told me that she was very busy that day",
+            "On Monday she told me she was very busy that day",
+            "Last Monday he said to me that he was very busy that day",
+            "Last Monday he said to me he was very busy that day",
+            "On Monday he said to me that he was very busy that day",
+            "On Monday he said to me he was very busy that day",
+            "Last Monday she said to me that she was very busy that day",
+            "Last Monday she said to me she was very busy that day",
+            "On Monday she said to me that she was very busy that day",
+            "On Monday she said to me she was very busy that day",
+            "he said on Monday that he was very busy that day",
+            "he said on Monday he was very busy that day",
+            "he said last Monday that he was very busy that day",
+            "he said last Monday he was very busy that day",
+            "he told me on Monday that he was very busy that day",
+            "he told me on Monday he was very busy that day",
+            "he told me last Monday that he was very busy that day",
+            "he told me last Monday he was very busy that day",
+            "he said to me on Monday that he was very busy that day",
+            "he said to me on Monday he was very busy that day",
+            "he said to me last Monday that he was very busy that day",
+            "he said to me last Monday he was very busy that day",
+            "she said on Monday that she was very busy that day",
+            "she said on Monday she was very busy that day",
+            "she said last Monday that she was very busy that day",
+            "she said last Monday she was very busy that day",
+            "she told me on Monday that she was very busy that day",
+            "she told me on Monday she was very busy that day",
+            "she told me last Monday that she was very busy that day",
+            "she told me last Monday she was very busy that day",
+            "she said to me on Monday that she was very busy that day",
+            "she said to me on Monday she was very busy that day",
+            "she said to me last Monday that she was very busy that day",
+            "she said to me last Monday she was very busy that day"
+          ]
+        },
+        {
+          "id": "d289-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-request",
+          "prompt": "เขียนว่าคุณหรือคนที่คุณรู้จักขออะไรจากที่ทำงานหรือโรงเรียน ใช้ request",
+          "samples": [
+            {
+              "en": "I sent a request for a new laptop.",
+              "th": "ฉันส่งคำขอโน้ตบุ๊กเครื่องใหม่"
+            },
+            {
+              "en": "Rose has made a request for a bigger room.",
+              "th": "โรสยื่นคำขอห้องที่ใหญ่ขึ้น"
+            }
+          ]
+        },
+        {
+          "id": "d289-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-secretary"
+        }
+      ]
+    }
+  ]
+}

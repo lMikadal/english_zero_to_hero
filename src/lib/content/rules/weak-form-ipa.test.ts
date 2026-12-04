@@ -91,3 +91,14 @@ describe("weak-form-ipa: had /həd/ (the past perfect, week 40)", () => {
     expect(run(rep("ฟังแล้วพูดตาม had ออกเสียงเบา", "The bus had left.", "/ðə bʌs həd left/"))).toEqual([]);
   });
 });
+
+describe("weak-form-ipa: been /bɪn/ (week 41) and that /ðət/ (week 42)", () => {
+  it("are in the table: a weak been needs /bɪn/ and a weak that needs /ðət/", () => {
+    expect(WEAK_FORMS.been).toEqual(["bɪn"]);
+    expect(WEAK_FORMS.that).toEqual(["ðət"]);
+    expect(run(rep("ฟังแล้วพูดตาม been ออกเสียงเบา", "I have been learning.", "/aɪ həv biːn ˈlɜːrnɪŋ/"))).toHaveLength(1);
+    expect(run(rep("ฟังแล้วพูดตาม been ออกเสียงเบา", "I have been learning.", "/aɪ həv bɪn ˈlɜːrnɪŋ/"))).toEqual([]);
+    expect(run(rep("ฟังแล้วพูดตาม that ออกเสียงเบา", "He said that he was tired.", "/hi sed ðæt hi wəz ˈtaɪərd/"))).toHaveLength(1);
+    expect(run(rep("ฟังแล้วพูดตาม that ออกเสียงเบา", "He said that he was tired.", "/hi sed ðət hi wəz ˈtaɪərd/"))).toEqual([]);
+  });
+});

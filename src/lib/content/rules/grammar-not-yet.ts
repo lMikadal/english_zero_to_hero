@@ -19,6 +19,7 @@ import type { Exercise } from "../schema";
 import { surfaceForms, tokenize } from "./lexicon";
 import { phrasalEntries, phrasalTokens, phrasalUses, type PhrasalEntry } from "./phrasal";
 import { hasMightMay, hasMustCantDeduction } from "./deduction";
+import { isParticipleLike } from "@/lib/answers/equivalents";
 
 export const GRAMMAR_NOT_YET_RULE = "grammar-not-yet";
 
@@ -185,6 +186,80 @@ export function hasPastPerfect(s: string, participles: ReadonlySet<string>, base
   const q = new RegExp(`^\\W*(?:had|hadn't)\\s+(?:i|you|he|she|it|we|they|the\\s+[a-z]+|[a-z]+)\\s+${PP_ADVERBS}([a-z]+)\\b`).exec(s.trim());
   return ok(q?.[1]);
 }
+/**
+ * Phase 4 weeks 41-42 (docs/CURRICULUM.md 7.3): the present perfect continuous 281 (have / has been + verb-ing, How long have you been ...?), the perfect
+ * passive 282 (has / have been + past participle, in the news; was a warning of structure-not-yet), reported statements 288 (said (that) / told + person
+ * (that) + a clause; was the error rule reported-speech-not-yet and a warning of structure-not-yet) and 289 the time and place words that shift in a
+ * report (that day, the next day, the day before, the previous week). says / say + a clause (Ray says a calm life is a good life) is present-tense
+ * reporting, used since phase 2, and stays free; so do a direct quote (He said: "...") and said + a noun (said sorry, said hello).
+ */
+export const PP_CONTINUOUS_DAY = 281;
+export const PERFECT_PASSIVE_DAY = 282;
+export const REPORTED_STATEMENTS_DAY = 288;
+export const REPORTED_TIME_PLACE_DAY = 289;
+/** ever / never between have and been is the experience "have been skiing" (= gone skiing), not the continuous. */
+const PPC_FILLER = new Set(["not", "just", "already", "also", "always", "really", "still", "you", "i", "he", "she", "it", "we", "they", "the", "my", "your", "his", "her", "our", "their", "a", "an"]);
+/** have / has (+ subject in a question, + not / just ...) + been + the -ing form of a bank verb: "I have been learning", "How long have you been waiting?". */
+export function hasPresentPerfectContinuous(s: string, ingForms: ReadonlySet<string>): boolean {
+  const t = s.replace(/[’]/g, "'").toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? [];
+  for (let i = 0; i < t.length; i++) {
+    const w = t[i];
+    if (!/^(?:have|has|haven't|hasn't)$/.test(w) && !/^[a-z]+'(?:ve|s)$/.test(w)) continue;
+    for (let j = i + 1; j <= i + 4 && j < t.length; j++) {
+      if (t[j] === "been") {
+        const ing = t[j + 1] ?? "";
+        if ((ingForms.has(ing) || ing === "raining" || ing === "snowing") && !NOT_A_VERB_ING.has(ing)) return true;
+        break;
+      }
+      // a name or a noun of one word may be the subject of a question (Has Mali been ...?); ever / never mean the experience (been skiing)
+      if (t[j] === "ever" || t[j] === "never" || t[j] === "to" || t[j] === "had") break;
+      if (!PPC_FILLER.has(t[j]) && j > i + 2) break;
+    }
+  }
+  return false;
+}
+/** Participle-shaped words that are adjectives after "has been" (He has been tired, She has been married for years): not a perfect passive. */
+export const PERFECT_PASSIVE_ADJECTIVES: ReadonlySet<string> = new Set(["married", "lost", "tired", "bored", "interested", "excited", "worried", "scared", "surprised", "crowded", "closed", "open", "born", "dressed", "broken", "finished", "used", "ready", "relaxed", "shocked", "pleased", "satisfied", "confused", "disappointed", "embarrassed", "frightened", "amazed", "been"]);
+/** has / have / had (or 's / 've) (+ not / just ...) + been + a past participle of the bank that is not an adjective: "The library has been repaired". */
+export function hasPerfectPassive(s: string, participles: ReadonlySet<string>, adjectives: ReadonlySet<string>): boolean {
+  return [...s.replace(/[’]/g, "'").toLowerCase().matchAll(/\b(?:has|have|had|hasn't|haven't|hadn't|[a-z]+'s|[a-z]+'ve)\s+(?:(?:not|never|just|already|also|recently)\s+)*been\s+(?:(?:not|never|just|already|also|recently)\s+)*([a-z]+)\b/g)]
+    .some((m) => (participles.has(m[1]) || isParticipleLike(m[1])) && !adjectives.has(m[1]) && !PERFECT_PASSIVE_ADJECTIVES.has(m[1]));
+}
+const REPORT_PRONOUNS = new Set(["i", "you", "he", "she", "it", "we", "they", "there"]);
+const REPORT_OBJECTS = new Set(["me", "him", "her", "us", "them", "you"]);
+const REPORT_DETS = new Set(["the", "my", "your", "his", "her", "our", "their", "a", "an", "this", "these", "those"]);
+const REPORT_AUX = new Set(["am", "is", "are", "was", "were", "isn't", "aren't", "wasn't", "weren't", "have", "has", "had", "haven't", "hasn't", "hadn't", "do", "does", "did", "don't", "doesn't", "didn't",
+  "will", "won't", "would", "wouldn't", "can", "can't", "cannot", "could", "couldn't", "must", "should", "might", "may", "always", "never", "often", "usually", "sometimes", "also", "just", "already", "still", "really"]);
+/**
+ * A reported statement: said (to + person) (that) + a clause, or told + a person (that) + a clause. A clause is a subject (a pronoun, there, a name, or a
+ * determiner + one or two words) and then a verb (a finite form of the bank or an auxiliary), or a pronoun with a contraction (he'd, she's, they're).
+ * A comma, a colon or a quotation mark right after said is a direct quote and is not read; says / say are never read.
+ */
+export function hasReportedStatement(s: string, finite: ReadonlySet<string>, names: ReadonlySet<string> = NAME_WORDS): boolean {
+  const low = s.replace(/[’]/g, "'").toLowerCase();
+  for (const m of low.matchAll(/\b(said|told)\b/g)) {
+    const rest = low.slice(m.index! + m[0].length);
+    if (/^\s*[,:;"“”]/.test(rest)) continue;
+    const t = (rest.split(/[,.;:!?"“”()]/)[0].match(/[a-z]+(?:'[a-z]+)?/g) ?? []);
+    let i = 0;
+    const object = () => {
+      if (REPORT_OBJECTS.has(t[i] ?? "") || names.has(t[i] ?? "")) { i += 1; return true; }
+      if (REPORT_DETS.has(t[i] ?? "") && t[i + 1] !== undefined && finite.has(t[i + 2] ?? "") === false && !REPORT_PRONOUNS.has(t[i + 1])) { i += 2; return true; }
+      return false;
+    };
+    if (m[1] === "told") { if (!object()) continue; }
+    else if (t[0] === "to") { i = 1; if (!object()) continue; }
+    if (t[i] === "that") i += 1;
+    const w = t[i] ?? "";
+    if (/^(?:i|you|he|she|it|we|they|there)'(?:d|ll|s|re|m|ve)$/.test(w)) return true;
+    const isVerb = (x: string | undefined) => x !== undefined && (finite.has(x) || REPORT_AUX.has(x));
+    if ((REPORT_PRONOUNS.has(w) || names.has(w)) && isVerb(t[i + 1])) return true;
+    if (REPORT_DETS.has(w) && (isVerb(t[i + 2]) || (t[i + 2] !== undefined && !isVerb(t[i + 2]) && isVerb(t[i + 3])))) return true;
+  }
+  return false;
+}
+/** The time and place expressions that shift in a report told later (today -> that day, tomorrow -> the next day, yesterday -> the day before). */
+export const SHIFTED_TIME = /\b(?:the\s+(?:next|following|previous)\s+(?:day|week|month|year|morning|afternoon|evening|night)|the\s+(?:day|week|month|year|night)\s+(?:before|after)|that\s+(?:day|night|morning|afternoon|evening|week))\b/;
 const SPEECH_BEFORE_WHERE = /^(?:ask|asks|asked|tell|tells|told)$/;
 /**
  * A relative clause with where / whose after a noun of the bank: "the place where we met", "the town where Ray was born", "the woman whose bag is red".
@@ -254,12 +329,17 @@ const REL_AUX = new Set(["is", "are", "was", "were", "has", "have", "had", "can"
  * Not read: question words (Who is that?), that as a determiner or pronoun (that book, I like that), so / such ... that, so that,
  * a noun complement (the news that ...), a comma before the pronoun (non-defining, a warning of structure-not-yet).
  */
+const REPORT_TIME_WORDS = new Set(["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "day", "week", "month", "year", "morning", "afternoon", "evening", "night", "yesterday", "today", "tonight"]);
+/** said / told (me) + a time word + that: "He said on Monday that he was busy" is a reported statement, not a relative clause after "Monday". */
+export const isReportingThat = (t: readonly string[], i: number): boolean =>
+  t[i] === "that" && REPORT_TIME_WORDS.has(t[i - 1] ?? "") && t.slice(Math.max(0, i - 5), i - 1).some((x) => /^(?:said|says|say|told|tells|tell)$/.test(x));
 export function relativeClauses(s: string, nouns: ReadonlySet<string>, verbs: ReadonlySet<string>, names: ReadonlySet<string> = NAME_WORDS): ("subject" | "object")[] {
   const t = s.replace(/[’]/g, "'").toLowerCase().match(/[a-z]+(?:'[a-z]+)?|_{3}|[,:;"“”()/]/g) ?? []; // punctuation and a fill_blank gap stay tokens: "Leo's cousin: Which ...", "subject: Who ..."
   const out: ("subject" | "object")[] = [];
   for (let i = 1; i < t.length; i++) {
     const w = t[i];
     if (w !== "who" && w !== "which" && w !== "that") continue;
+    if (isReportingThat(t, i)) continue;
     const prev = t[i - 1];
     if (!nouns.has(prev) || prev === ",") continue;
     if (w === "that" && (COMPLEMENT_NOUNS.has(prev) || t.slice(0, i).some((x) => x === "so" || x === "such"))) continue;
@@ -357,6 +437,10 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "there-was-will-be": { day: THERE_WAS_DAY, what: "there was / there were / there will be, their negatives and questions (There was a small fire. Were there many people? There will be a market on Sunday)" },
   reflexives: { day: REFLEXIVES_DAY, what: "reflexive pronouns myself ... themselves and by myself (= alone, without help): I made it myself. Leo cooked by himself" },
   "past-perfect": { day: PAST_PERFECT_DAY, what: "the past perfect: had + past participle for the earlier of two past events, with before / after / by the time and already (The bus had left before we arrived)" },
+  "present-perfect-continuous": { day: PP_CONTINUOUS_DAY, what: "the present perfect continuous: have / has been + verb-ing for an activity that started in the past and is still going on (I have been learning English for a year. How long have you been waiting?)" },
+  "perfect-passive": { day: PERFECT_PASSIVE_DAY, what: "the perfect passive: has / have been + past participle for news that is new now (A new library has been opened. The roads have been repaired)" },
+  "reported-statements": { day: REPORTED_STATEMENTS_DAY, what: "reported statements: said (that) / told + person (that) + a clause, the tense moves back (He said that he was tired. She told me she would call)" },
+  "reported-time-place": { day: REPORTED_TIME_PLACE_DAY, what: "the time and place words of a report told later (today -> that day, tomorrow -> the next day, yesterday -> the day before, here -> there)" },
   "past-perfect-story": { day: PAST_PERFECT_STORY_DAY, what: "the past perfect against the past simple in a story with when (When we arrived, the bus had left = it left before we arrived; When we arrived, the bus left = after)" },
   "modals-deduction": { day: MODALS_DEDUCTION_DAY, what: "might / may for possibility and must be / can't be for a deduction about now (It might rain. He must be tired. It can't be the cat)" },
   "phrasal-verbs-2": { day: PHRASAL_VERBS_2_DAY, what: "phrasal verbs with an object: a noun before or after the small word (put on your coat / put your coat on), a pronoun always before it (put it on)" },
@@ -668,6 +752,11 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   out.set("reflexive pronoun", { structure: "reflexives", day: REFLEXIVES_DAY, what: "a reflexive pronoun (myself, himself, themselves, by myself)", fix: `Use "alone" or a plain object ("Leo made it alone", "She hurt her hand"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("had + participle (past perfect)", { structure: "past-perfect", day: PAST_PERFECT_DAY, verbs: participles, adjectives: verbBases, what: "the past perfect (had / 'd + past participle: The bus had left)", fix: `Use the past simple with before / after ("The bus left before we arrived"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("when + past perfect", { structure: "past-perfect-story", day: PAST_PERFECT_STORY_DAY, verbs: participles, what: "the past perfect with a when clause (When we arrived, the bus had left)", fix: `Use by the time / before ("By the time we arrived, the bus had left"), or explain the form in the \`glossary\` of a read_passage.` });
+  // weeks 41-42 (phase 4): sentence-level keys, see usedForms
+  out.set("have been + -ing (present perfect continuous)", { structure: "present-perfect-continuous", day: PP_CONTINUOUS_DAY, verbs: ingForms, what: "the present perfect continuous (have / has been + verb-ing: I have been learning English)", fix: `Use the present perfect simple with for / since ("I have learned English for a year") or the present ("I am learning English"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("has been + participle (perfect passive)", { structure: "perfect-passive", day: PERFECT_PASSIVE_DAY, verbs: participles, adjectives: allAdjectives, what: "the perfect passive (has / have been + past participle: The library has been repaired)", fix: `Use the past passive with a time ("The library was repaired last week") or the active present perfect ("Workers have repaired the library"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("said / told + clause (reported statement)", { structure: "reported-statements", day: REPORTED_STATEMENTS_DAY, verbs: finite, what: "a reported statement (said (that) / told + person (that) + a clause: He said that he was tired)", fix: `Use a direct quote (He said: "I am tired.") or tell it as a fact ("He was tired"); says + a present clause is free ("Rose says the film is good").` });
+  out.set("reported time / place words", { structure: "reported-time-place", day: REPORTED_TIME_PLACE_DAY, verbs: finite, what: "a time word of a report told later (that day, the next day, the day before, the previous week) in a reported statement", fix: `Keep the words of the speaker in a direct quote (He said: "I will come tomorrow."), or tell it as a fact with a day ("He came on Friday").` });
   out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
   out.set("most + adjective", { structure: "superlative", day: SUPERLATIVE_DAY, adjectives: mostAdj, what: `the superlative with "most" + a long adjective (the most expensive; superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "most" in the \`glossary\` of a read_passage.` });
   return out;
@@ -793,6 +882,14 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
     const pastPerfect = !!pf && hasPastPerfect(s, pf.verbs ?? new Set(), pf.adjectives);
     add("had + participle (past perfect)", pastPerfect);
     add("when + past perfect", pastPerfect && /\bwhen\b/.test(s));
+    const pc = gate.get("have been + -ing (present perfect continuous)");
+    add("have been + -ing (present perfect continuous)", !!pc && hasPresentPerfectContinuous(raw, pc.verbs ?? new Set()));
+    const pa = gate.get("has been + participle (perfect passive)");
+    add("has been + participle (perfect passive)", !!pa && hasPerfectPassive(raw, pa.verbs ?? new Set(), pa.adjectives ?? new Set()));
+    const rg = gate.get("said / told + clause (reported statement)");
+    const reported = !!rg && hasReportedStatement(raw, rg.verbs ?? new Set());
+    add("said / told + clause (reported statement)", reported);
+    add("reported time / place words", reported && SHIFTED_TIME.test(s));
   }
   // more / most + a bank adjective, and "better than": sentence-level keys
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {

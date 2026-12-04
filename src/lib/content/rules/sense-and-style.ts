@@ -6,9 +6,7 @@
 //                                      is the verb's ("a walk", "a drink", "my work"): give a word a noun entry instead of adding it there.
 //  "but-comma"               (WARNING) but + subject + verb with no comma before it, in a grammar card (examples and the ✓ side of a ผิดบ่อย pair)
 //                                      and in the model answer of a translate_th_en. Extra accepted answers are not read: the grader ignores commas.
-//  "reported-speech-not-yet" (ERROR)   says / said (that) + subject + could / would / was / were / had before phase 4 (docs/CURRICULUM.md: reported
-//                                      speech is deferred to phase 4, day 288). A direct quote (colon, comma or quotation mark after said) is fine,
-//                                      and so is says + a present clause ("Ray says a calm life is a good life").
+//  ("reported-speech-not-yet", an ERROR rule for said + a clause before day 288, is the grammar-not-yet gate "reported-statements" since week 42.)
 //  "thai-synonym-accept"     (WARNING) a translate_th_en whose Thai has a word of THAI_SYNONYMS (กลัว: afraid / scared / frightened) and whose accept
 //                                      list has one of the family must accept every member that is TAUGHT by that day. One family for now; add a row.
 // Rules from the review of PR 102 (weeks 32-33):
@@ -21,11 +19,9 @@ import { PROPER_NAMES } from "./allowlists";
 import type { RuleContext } from "./context";
 import { checkedEnglish, isExtraAccept } from "./grammar-not-yet";
 import { tokenize } from "./lexicon";
-import { REPORTED_STATEMENTS_DAY } from "./structure-not-yet";
 
 export const POS_SENSE_RULE = "pos-sense";
 export const BUT_COMMA_RULE = "but-comma";
-export const REPORTED_SPEECH_NOT_YET_RULE = "reported-speech-not-yet";
 export const THAI_SYNONYM_ACCEPT_RULE = "thai-synonym-accept";
 export const FIRST_DETERMINER_RULE = "first-determiner";
 export const USE_IN_SENTENCE_COPY_RULE = "use-in-sentence-copy";
@@ -158,28 +154,6 @@ export function checkButComma(ctx: RuleContext): Problem[] {
         } else if (ex.type === "translate_th_en") texts.push(["accept[0]", ex.accept[0]]);
         for (const [field, text] of texts) {
           if (missingComma(text)) problems.push({ rule: BUT_COMMA_RULE, file, id: ex.id, severity: "warning", message: `${field} "${text}": but joins two clauses here, so it takes a comma before it ("The hotel is small, but it is clean"). No comma only between two words ("small but clean").` });
-        }
-      }
-    }
-  }
-  return problems;
-}
-
-const REPORTED = new RegExp(`\\b(?:says|say|said)\\s+(?:that\\s+)?(?:${SUBJECTS}|(?:the|my|his|her|our|their)\\s+[a-z]+)\\s+(?:could|couldn't|would|wouldn't|was|wasn't|were|weren't|had)\\b`);
-
-export function checkReportedSpeechNotYet(ctx: RuleContext): Problem[] {
-  const problems: Problem[] = [];
-  for (const { file, day, sections } of ctx.units) {
-    if (day >= REPORTED_STATEMENTS_DAY) continue;
-    for (const section of sections) {
-      for (const ex of section.exercises) {
-        if (ex.type === "grammar_note") continue;
-        for (const f of checkedEnglish(ex)) {
-          if (f.drill || f.bilingual) continue;
-          for (const sentence of f.text.split(/(?<=[.!?])\s+|\n+/)) {
-            if (!REPORTED.test(sentence.replace(/[’]/g, "'").toLowerCase())) continue;
-            problems.push({ rule: REPORTED_SPEECH_NOT_YET_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": reported speech (says / said + a clause in the past or with could / would) is taught on day ${REPORTED_STATEMENTS_DAY} (phase 4, week 42). Use a direct quote (He said: "I was nervous.") or tell it as a fact ("He was nervous").` });
-          }
         }
       }
     }

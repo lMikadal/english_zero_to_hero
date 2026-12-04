@@ -35,3 +35,17 @@ describe("stative-continuous also reads was / were (week 26)", () => {
   });
 });
 
+
+describe("stative-continuous also reads have / has been (the present perfect continuous, week 41)", () => {
+  const run281 = (t: string) => checkStativeContinuous(buildContext(data([lessonFile(281, [], [{ id: exId(281, "speak"), type: "repeat_after_me", instruction, text: t } as Exercise])], [vocabFile([vocabItem({ id: "v-cat" })])])));
+  it("warns for have been knowing / has been owning / have been liking / has been belonging / has been costing", () => {
+    for (const t of ["I have been knowing Ann for years.", "Dan has been owning the car for five years.", "We've been liking the new park.", "This bag has been belonging to Nan.", "It has been costing a lot.", "I have been understanding the lessons."]) {
+      const out = run281(t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "stative-continuous", severity: "warning" });
+    }
+  });
+  it("is quiet for the simple present perfect and for been + wanting / needing / finding, which are natural English", () => {
+    for (const t of ["I have known Ann for years.", "Dan has owned the car for five years.", "I've been wanting to call you.", "Leo has been finding the lessons hard.", "We have been needing a new table for months.", "I own a car.", "She has been learning English."]) expect(run281(t), t).toEqual([]);
+  });
+});
