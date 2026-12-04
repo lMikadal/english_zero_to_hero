@@ -19,7 +19,7 @@ export const CONTRACTIONS: readonly (readonly [contracted: string, full: string]
   ["what's", "what is"], ["where's", "where is"], ["who's", "who is"], ["how's", "how is"], ["name's", "name is"],
   ["let's", "let us"],
   ["i'll", "i will"], ["you'll", "you will"], ["he'll", "he will"], ["she'll", "she will"], ["it'll", "it will"],
-  ["we'll", "we will"], ["they'll", "they will"],
+  ["we'll", "we will"], ["they'll", "they will"], ["there'll", "there will"],
   ["i've", "i have"], ["you've", "you have"], ["we've", "we have"], ["they've", "they have"],
   ["isn't", "is not"], ["aren't", "are not"], ["wasn't", "was not"], ["weren't", "were not"],
   ["don't", "do not"], ["doesn't", "does not"], ["didn't", "did not"],
