@@ -102,3 +102,9 @@ describe("frontedVariants (week 44): a time phrase after a clause with but or so
     for (const s of ["Ray does not like technology, but he uses a smart phone every day", "I charge my tablet every night so it is ready in the morning"]) expect(variants(s), s).toEqual([]);
   });
 });
+
+describe("frontedVariants (review PR 118): two sentences joined by However are not fronted as one", () => {
+  it("does not front a time phrase after However", () => {
+    expect(variants("Ray does not like technology. However, he uses a smart phone every day")).toEqual([]);
+  });
+});
