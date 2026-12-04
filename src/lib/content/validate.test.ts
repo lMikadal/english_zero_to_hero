@@ -19,7 +19,7 @@ function word(id: string, level: VocabItem["oxford"]["level"] = "A1", topics: To
 function lessonOf(day: number, over: Partial<Lesson> = {}, exercises: Exercise[] = []): LoadedLesson {
   const dd = String(day).padStart(3, "0");
   const lesson: Lesson = {
-    day, phase: day <= 60 ? 1 : day <= 150 ? 2 : day <= 270 ? 3 : 4, week: Math.ceil(day / 7), type: "lesson", cefr: "A1",
+    day, phase: day <= 60 ? 1 : day <= 150 ? 2 : day <= 270 ? 3 : 4, week: Math.ceil(day / 7), type: "lesson", cefr: day > 270 ? "B1" : "A1",
     title: bi, objectives: [bi], estimatedMinutes: 20, vocab: [],
     sections: [{
       skill: "listening", title: bi,
