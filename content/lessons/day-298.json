@@ -1,0 +1,452 @@
+{
+  "day": 298,
+  "phase": 4,
+  "week": 43,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "A job interview: questions and answers",
+    "th": "สัมภาษณ์งาน: คำถามและคำตอบ"
+  },
+  "objectives": [
+    {
+      "en": "Answer common job interview questions about your experience and qualifications",
+      "th": "ตอบคำถามสัมภาษณ์งานที่พบบ่อยเรื่องประสบการณ์และคุณวุฒิ"
+    },
+    {
+      "en": "Pass on what an interviewer asked you",
+      "th": "เล่าต่อว่าผู้สัมภาษณ์ถามอะไร"
+    },
+    {
+      "en": "Use two idioms about work: learn the ropes, think on your feet",
+      "th": "ใช้สำนวนเรื่องงาน learn the ropes และ think on your feet"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-application",
+    "v-position",
+    "v-qualification",
+    "v-suitable",
+    "v-experienced",
+    "v-reliable",
+    "v-employ",
+    "v-certificate"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in interview words",
+        "th": "การเน้นพยางค์ในคำที่ใช้สัมภาษณ์งาน"
+      },
+      "exercises": [
+        {
+          "id": "d298-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "reliable, experienced, employ และ certificate เน้นพยางค์ที่สอง rɪˈlaɪəbl, ɪkˈspɪriənst, ɪmˈplɔɪ, sərˈtɪfɪkət ส่วน suitable เน้นพยางค์แรก ˈsuːtəbl พยางค์ที่ไม่เน้นออกเสียงสั้นและเบา",
+          "examples": [
+            "reliable",
+            "experienced",
+            "suitable"
+          ]
+        },
+        {
+          "id": "d298-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์ที่สองของ reliable"
+          },
+          "text": "I am reliable, and I learn quickly.",
+          "ipa": "/aɪ æm rɪˈlaɪəbl ənd aɪ lɜːrn ˈkwɪkli/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: before and during the interview",
+        "th": "ฟัง: ก่อนและระหว่างสัมภาษณ์"
+      },
+      "exercises": [
+        {
+          "id": "d298-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: I saw your application for the nurse's assistant position. The hospital employs a lot of young people, so you have a good chance. Leo's cousin: Thanks, Dan. I am nervous about the interview on Thursday. Dan: Don't worry. Bring your certificates, and be on time.",
+          "question": {
+            "en": "Which position did Leo's cousin apply for?",
+            "th": "ลูกพี่ลูกน้องของลีโอสมัครตำแหน่งอะไร"
+          },
+          "choices": [
+            "Nurse's assistant.",
+            "Doctor.",
+            "Secretary."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d298-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-application"
+            },
+            {
+              "vocabId": "v-position"
+            },
+            {
+              "vocabId": "v-qualification"
+            },
+            {
+              "vocabId": "v-suitable"
+            },
+            {
+              "vocabId": "v-experienced"
+            },
+            {
+              "vocabId": "v-reliable"
+            },
+            {
+              "vocabId": "v-employ"
+            },
+            {
+              "vocabId": "v-certificate"
+            }
+          ]
+        },
+        {
+          "id": "d298-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Manager: Thank you for your application. Why do you want this position? Leo's cousin: I have worked at this hospital since November, and I want to be a nurse. This position is suitable for me, because I can learn from experienced nurses.",
+          "question": {
+            "en": "Why is the position suitable for him?",
+            "th": "ทำไมตำแหน่งนี้จึงเหมาะกับเขา"
+          },
+          "choices": [
+            "He can learn from experienced nurses.",
+            "It has short hours.",
+            "The salary is very high."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d298-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The manager asked what qualifications I had."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: a job interview",
+        "th": "พูด: สัมภาษณ์งาน"
+      },
+      "exercises": [
+        {
+          "id": "d298-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Thank you for your application.",
+            "Why do you want this position?",
+            "What qualifications do you have?",
+            "I am reliable, and I am never late.",
+            "This job is suitable for me.",
+            "The hospital employs many nurses.",
+            "I have a certificate in English.",
+            "We need an experienced nurse."
+          ]
+        },
+        {
+          "id": "d298-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: สัมภาษณ์งานที่คุณอยากได้ (แต่งได้) ตอบทีละตาด้วยเสียงหรือพิมพ์"
+          },
+          "scenario": {
+            "en": "You have an interview for a job that you want. Answer the manager's questions.",
+            "th": "คุณมาสัมภาษณ์งานที่อยากได้ ตอบคำถามของผู้จัดการ"
+          },
+          "aiRole": "a manager who interviews people for a job",
+          "goals": [
+            {
+              "en": "Say why you applied for the job",
+              "th": "บอกว่าทำไมจึงสมัครงานนี้"
+            },
+            {
+              "en": "Talk about your experience and what you are good at",
+              "th": "พูดถึงประสบการณ์และสิ่งที่คุณทำได้ดี"
+            },
+            {
+              "en": "Ask a question at the end",
+              "th": "ถามคำถามตอนท้าย"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Good morning. Please sit down. Why did you apply for this position?",
+                "th": "สวัสดีครับ เชิญนั่งครับ ทำไมคุณจึงสมัครตำแหน่งนี้ครับ"
+              },
+              "sample": {
+                "en": "I enjoy working with people, and I want to learn new skills.",
+                "th": "ฉันชอบทำงานกับผู้คน และอยากเรียนรู้ทักษะใหม่ ๆ ค่ะ"
+              },
+              "hint": {
+                "th": "บอกเหตุผลที่สมัคร"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. What experience do you have?",
+                "th": "ขอบคุณครับ คุณมีประสบการณ์อะไรบ้างครับ"
+              },
+              "sample": {
+                "en": "I have worked in a shop for two years, so I can talk to customers.",
+                "th": "ฉันทำงานในร้านค้ามาสองปี จึงคุยกับลูกค้าได้ค่ะ"
+              },
+              "hint": {
+                "th": "เล่าประสบการณ์ด้วย I have worked ..."
+              }
+            },
+            {
+              "partner": {
+                "en": "What are you good at?",
+                "th": "คุณทำอะไรได้ดีครับ"
+              },
+              "sample": {
+                "en": "I am reliable. I am never late, and I finish my work on time.",
+                "th": "ฉันไว้ใจได้ค่ะ ไม่เคยมาสาย และทำงานเสร็จตรงเวลา"
+              },
+              "hint": {
+                "th": "บอกสิ่งที่คุณทำได้ดี เช่น reliable"
+              }
+            },
+            {
+              "partner": {
+                "en": "Do you have any questions for us?",
+                "th": "คุณมีคำถามอะไรถามเราไหมครับ"
+              },
+              "sample": {
+                "en": "Yes. When will I know the result?",
+                "th": "มีค่ะ จะรู้ผลเมื่อไรคะ"
+              },
+              "hint": {
+                "th": "ถามคำถามหนึ่งข้อ"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: after the interview",
+        "th": "อ่าน: หลังสัมภาษณ์"
+      },
+      "exercises": [
+        {
+          "id": "d298-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "A message to Dan. Hi Dan, the interview is over! First the manager thanked me for my application. Then she asked me why I wanted the position, and she asked whether I could work at night. She asked what qualifications I had, so I showed her my certificates. She also asked if I was reliable. I told her that I was never late. She said the hospital employed many young people, and she wanted someone suitable for a busy department. I think it went well. Thank you for your advice!",
+          "questions": [
+            {
+              "question": {
+                "en": "What did the manager ask about the hours?",
+                "th": "ผู้จัดการถามเรื่องเวลาทำงานว่าอย่างไร"
+              },
+              "choices": [
+                "Whether he could work at night.",
+                "Whether he could start today.",
+                "If he wanted a day off."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did he show the manager?",
+                "th": "เขาให้ผู้จัดการดูอะไร"
+              },
+              "choices": [
+                "His certificates.",
+                "A photo of his flat.",
+                "His phone."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How does he feel about the interview?",
+                "th": "เขารู้สึกอย่างไรกับการสัมภาษณ์"
+              },
+              "choices": [
+                "He thinks it went well.",
+                "He thinks it was terrible.",
+                "He was late for it."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "d298-read-02",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านสำนวนแล้วฟังตัวอย่าง",
+            "en": "Read the idioms and listen to the examples"
+          },
+          "titleTh": "สำนวนประจำสัปดาห์",
+          "bodyTh": "สำนวนเรื่องงานที่ใช้บ่อยตอนเริ่มงานใหม่และตอนสัมภาษณ์ เป็นภาษาพูดแบบเป็นกันเอง",
+          "examples": [
+            {
+              "en": "In his new job, he will learn the ropes from the experienced nurses.",
+              "th": "ในงานใหม่ เขาจะเรียนรู้งานจากพยาบาลที่มีประสบการณ์"
+            },
+            {
+              "en": "In an interview, you must think on your feet.",
+              "th": "ในการสัมภาษณ์ คุณต้องคิดและตอบได้ทันที"
+            }
+          ],
+          "structures": [
+            "idiom"
+          ],
+          "table": [
+            [
+              "สำนวน",
+              "ความหมาย"
+            ],
+            [
+              "learn the ropes",
+              "เรียนรู้วิธีทำงานใหม่"
+            ],
+            [
+              "think on your feet",
+              "คิดและตอบได้ทันที"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: interview questions",
+        "th": "เขียน: คำถามสัมภาษณ์"
+      },
+      "exercises": [
+        {
+          "id": "d298-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม application หรือ position ในช่องว่าง"
+          },
+          "text": "I sent my ___ last week. I applied for the ___ of nurse's assistant.",
+          "answer": [
+            "application",
+            "position"
+          ]
+        },
+        {
+          "id": "d298-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "She",
+            "asked",
+            "what",
+            "qualifications",
+            "I",
+            "had"
+          ],
+          "answer": "She asked what qualifications I had",
+          "statementOnly": true
+        },
+        {
+          "id": "d298-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ asked + คน + why)"
+          },
+          "th": "เมื่อวานผู้จัดการถามเขาว่าทำไมเขาอยากได้ตำแหน่งนี้",
+          "accept": [
+            "Yesterday the manager asked him why he wanted this position",
+            "Yesterday the manager asked him why he wanted the position",
+            "The manager asked him yesterday why he wanted this position",
+            "The manager asked him yesterday why he wanted the position",
+            "Yesterday the manager asked her why she wanted this position",
+            "Yesterday the manager asked her why she wanted the position",
+            "The manager asked her yesterday why she wanted this position",
+            "The manager asked her yesterday why she wanted the position"
+          ]
+        },
+        {
+          "id": "d298-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โรงพยาบาลต้องการพยาบาลที่มีประสบการณ์",
+          "accept": [
+            "The hospital needs an experienced nurse",
+            "The hospital needs experienced nurses",
+            "The hospital wants an experienced nurse",
+            "The hospital wants experienced nurses"
+          ]
+        },
+        {
+          "id": "d298-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-reliable",
+          "prompt": "เขียนหนึ่งประโยคว่าใครหรืออะไรไว้ใจได้ และเพราะอะไร ใช้ reliable",
+          "samples": [
+            {
+              "en": "My brother is reliable because he always keeps his promises.",
+              "th": "พี่ชายของฉันไว้ใจได้เพราะเขารักษาสัญญาเสมอ"
+            },
+            {
+              "en": "Our old bus is slow, but it is reliable.",
+              "th": "รถเมล์คันเก่าของเราช้า แต่ไว้ใจได้"
+            }
+          ]
+        },
+        {
+          "id": "d298-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-suitable"
+        }
+      ]
+    }
+  ]
+}

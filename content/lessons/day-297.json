@@ -1,0 +1,432 @@
+{
+  "day": 297,
+  "phase": 4,
+  "week": 43,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "At the clinic: tests and treatment",
+    "th": "ที่คลินิก: การตรวจและการรักษา"
+  },
+  "objectives": [
+    {
+      "en": "Understand what happens at the doctor's: blood pressure, weight and treatment",
+      "th": "เข้าใจสิ่งที่เกิดขึ้นที่คลินิก: ความดันโลหิต น้ำหนัก และการรักษา"
+    },
+    {
+      "en": "Pass on a doctor's questions and instructions",
+      "th": "ส่งต่อคำถามและคำสั่งของหมอ"
+    },
+    {
+      "en": "Stress the right part of examine, treatment and condition",
+      "th": "เน้นพยางค์ให้ถูกใน examine, treatment และ condition"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-pressure",
+    "v-treatment",
+    "v-condition",
+    "v-examine",
+    "v-physical",
+    "v-ankle",
+    "v-weigh"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in clinic words",
+        "th": "การเน้นพยางค์ในคำที่คลินิก"
+      },
+      "exercises": [
+        {
+          "id": "d297-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "examine และ condition เน้นพยางค์ที่สอง ɪɡˈzæmɪn, kənˈdɪʃn ส่วน treatment, pressure และ physical เน้นพยางค์แรก ˈtriːtmənt, ˈpreʃər, ˈfɪzɪkl คนไทยมักเน้นพยางค์สุดท้ายของทุกคำ ผู้ฟังจึงจับคำไม่ได้",
+          "examples": [
+            "examine",
+            "condition",
+            "treatment"
+          ]
+        },
+        {
+          "id": "d297-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์ที่สองของ examined"
+          },
+          "text": "The doctor examined my ankle.",
+          "ipa": "/ðə ˈdɑːktər ɪɡˈzæmɪnd maɪ ˈæŋkl/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: two visits to the clinic",
+        "th": "ฟัง: ไปคลินิกสองครั้ง"
+      },
+      "exercises": [
+        {
+          "id": "d297-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Nan, why are you walking so slowly? Nan: I hurt my ankle at the gym last night. This morning I went to the clinic, and the doctor examined it. She asked me how it happened, and she told me not to go to the gym for two weeks.",
+          "question": {
+            "en": "Where did Nan hurt her ankle?",
+            "th": "แนนทำข้อเท้าเจ็บที่ไหน"
+          },
+          "choices": [
+            "At the gym.",
+            "At school.",
+            "At the clinic."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d297-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-pressure"
+            },
+            {
+              "vocabId": "v-treatment"
+            },
+            {
+              "vocabId": "v-condition"
+            },
+            {
+              "vocabId": "v-examine"
+            },
+            {
+              "vocabId": "v-physical"
+            },
+            {
+              "vocabId": "v-ankle"
+            },
+            {
+              "vocabId": "v-weigh"
+            }
+          ]
+        },
+        {
+          "id": "d297-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nurse: Good morning, Ray. First I need to weigh you. Good. Now I will check your blood pressure. Your blood pressure is a little high. Do you eat a lot of salt?",
+          "question": {
+            "en": "What is the problem with Ray's blood pressure?",
+            "th": "ความดันโลหิตของเรย์มีปัญหาอะไร"
+          },
+          "choices": [
+            "It is a little high.",
+            "It is normal.",
+            "The nurse cannot check it."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d297-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Doctor: Ray, your physical condition is very good for your age. You don't need any special treatment. Just use only a little salt, and walk every day.",
+          "question": {
+            "en": "What treatment does Ray need?",
+            "th": "เรย์ต้องได้รับการรักษาอะไร"
+          },
+          "choices": [
+            "No special treatment.",
+            "A lot of medicine.",
+            "An operation."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d297-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The nurse checked my blood pressure."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at the doctor's",
+        "th": "พูด: ที่คลินิก"
+      },
+      "exercises": [
+        {
+          "id": "d297-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The nurse weighed me.",
+            "My blood pressure is a little high.",
+            "The doctor examined my ankle.",
+            "I don't need any treatment.",
+            "You are in good condition.",
+            "Physical exercise is good for you.",
+            "She told me not to go to the gym.",
+            "She asked me how it happened."
+          ]
+        },
+        {
+          "id": "d297-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: คุยกับหมอที่คลินิก ตอบทีละตาด้วยเสียงหรือพิมพ์"
+          },
+          "scenario": {
+            "en": "You are at a clinic. Tell the doctor about your problem and answer the questions.",
+            "th": "คุณอยู่ที่คลินิก บอกหมอว่าไม่สบายตรงไหนแล้วตอบคำถาม"
+          },
+          "aiRole": "a doctor at a small clinic",
+          "goals": [
+            {
+              "en": "Say what the problem is and when it started",
+              "th": "บอกอาการและบอกว่าเริ่มเมื่อไร"
+            },
+            {
+              "en": "Answer the doctor's questions",
+              "th": "ตอบคำถามของหมอ"
+            },
+            {
+              "en": "Ask what you can do or cannot do",
+              "th": "ถามว่าทำอะไรได้หรือไม่ได้บ้าง"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Good morning. What is the problem today?",
+                "th": "สวัสดีครับ วันนี้ไม่สบายตรงไหนครับ"
+              },
+              "sample": {
+                "en": "Good morning. My ankle is painful. I hurt it when I was running.",
+                "th": "สวัสดีค่ะ ข้อเท้าเจ็บค่ะ เจ็บตอนวิ่ง"
+              },
+              "hint": {
+                "th": "บอกว่าเจ็บหรือไม่สบายตรงไหน"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. When did it start?",
+                "th": "อ๋อ เริ่มเป็นตั้งแต่เมื่อไรครับ"
+              },
+              "sample": {
+                "en": "It started yesterday evening.",
+                "th": "เริ่มเมื่อวานตอนเย็นค่ะ"
+              },
+              "hint": {
+                "th": "บอกว่าเริ่มเมื่อไร"
+              }
+            },
+            {
+              "partner": {
+                "en": "I will examine you now. Does it hurt a lot?",
+                "th": "เดี๋ยวหมอตรวจนะครับ เจ็บมากไหมครับ"
+              },
+              "sample": {
+                "en": "Yes, a little.",
+                "th": "เจ็บนิดหน่อยค่ะ"
+              },
+              "hint": {
+                "th": "ตอบว่าเจ็บไหม"
+              }
+            },
+            {
+              "partner": {
+                "en": "Please rest for a few days, and come back next week if you still feel bad. Do you have any questions?",
+                "th": "พักสักสองสามวันนะครับ ถ้ายังไม่ดีขึ้นสัปดาห์หน้ามาใหม่ มีคำถามไหมครับ"
+              },
+              "sample": {
+                "en": "Yes. Can I go to work tomorrow?",
+                "th": "มีค่ะ พรุ่งนี้ไปทำงานได้ไหมคะ"
+              },
+              "hint": {
+                "th": "ถามว่าทำอะไรได้บ้าง"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: two visits",
+        "th": "อ่าน: ไปคลินิกสองครั้ง"
+      },
+      "exercises": [
+        {
+          "id": "d297-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Two visits to the new clinic. This week the new clinic near Ray's house had two visitors from Leo's family. On Monday Ray went to see the doctor. A nurse weighed him and checked his blood pressure. It was a little high, so the doctor asked whether he ate a lot of salt. She told him to use only a little salt, and she said that his condition was very good for his age. Physical exercise is good for him, so he must keep walking. On Wednesday Nan went to the clinic with a painful ankle. She had hurt it at the gym. The doctor examined it and told her to rest. The treatment is simple: rest, ice and no gym for two weeks.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did the doctor ask Ray about salt?",
+                "th": "ทำไมหมอถามเรย์เรื่องเกลือ"
+              },
+              "choices": [
+                "His blood pressure was a little high.",
+                "He was hungry.",
+                "He had hurt his ankle."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the doctor say about Ray's condition?",
+                "th": "หมอพูดถึงสภาพร่างกายของเรย์ว่าอย่างไร"
+              },
+              "choices": [
+                "It was very good for his age.",
+                "It was bad.",
+                "He needed an operation."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Nan's treatment?",
+                "th": "การรักษาของแนนคืออะไร"
+              },
+              "choices": [
+                "Rest, ice and no gym for two weeks.",
+                "Medicine every day.",
+                "An operation next week."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: at the clinic",
+        "th": "เขียน: ที่คลินิก"
+      },
+      "exercises": [
+        {
+          "id": "d297-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม weighed หรือ examined ในช่องว่าง"
+          },
+          "text": "The nurse ___ me: I am seventy kilos. Then the doctor ___ my ankle carefully.",
+          "answer": [
+            "weighed",
+            "examined"
+          ]
+        },
+        {
+          "id": "d297-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "doctor",
+            "asked",
+            "whether",
+            "I",
+            "ate",
+            "a",
+            "lot",
+            "of",
+            "salt"
+          ],
+          "answer": "The doctor asked whether I ate a lot of salt",
+          "statementOnly": true
+        },
+        {
+          "id": "d297-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ told + คน + to)"
+          },
+          "th": "เมื่อวานหมอบอกให้แนนพักข้อเท้า",
+          "accept": [
+            "Yesterday the doctor told Nan to rest her ankle",
+            "Yesterday the doctor told Nan to rest the ankle",
+            "The doctor told Nan yesterday to rest her ankle",
+            "The doctor told Nan yesterday to rest the ankle",
+            "Yesterday the doctor advised Nan to rest her ankle",
+            "Yesterday the doctor advised Nan to rest the ankle",
+            "Yesterday the doctor said that Nan should rest her ankle",
+            "Yesterday the doctor said that Nan should rest the ankle",
+            "Yesterday the doctor said Nan should rest her ankle",
+            "Yesterday the doctor said Nan should rest the ankle"
+          ]
+        },
+        {
+          "id": "d297-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ความดันโลหิตของเรย์สูงนิดหน่อย",
+          "accept": [
+            "Ray's blood pressure is a little high"
+          ]
+        },
+        {
+          "id": "d297-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-examine",
+          "prompt": "เล่าว่าหมอหรือพยาบาลตรวจอะไรของคุณหรือคนในครอบครัว แล้วบอกให้ทำอะไร ใช้ examined",
+          "samples": [
+            {
+              "en": "The doctor examined my throat and told me to rest.",
+              "th": "หมอตรวจคอของฉันแล้วบอกให้ฉันพัก"
+            },
+            {
+              "en": "A nurse examined my son's arm at school.",
+              "th": "พยาบาลตรวจแขนของลูกชายฉันที่โรงเรียน"
+            }
+          ]
+        },
+        {
+          "id": "d297-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-physical"
+        }
+      ]
+    }
+  ]
+}

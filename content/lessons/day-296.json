@@ -1,0 +1,401 @@
+{
+  "day": 296,
+  "phase": 4,
+  "week": 43,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "The doctor told me to rest: reported commands",
+    "th": "หมอบอกให้ฉันพัก: เล่าต่อคำสั่งและคำขอ"
+  },
+  "objectives": [
+    {
+      "en": "Pass on instructions and requests with told / asked + person + to / not to",
+      "th": "ส่งต่อคำสั่งและคำขอด้วย told / asked + คน + to / not to"
+    },
+    {
+      "en": "Understand a doctor's instructions about your body",
+      "th": "เข้าใจคำสั่งของหมอเรื่องร่างกาย"
+    },
+    {
+      "en": "Say to weakly in told me to",
+      "th": "พูด to เบาใน told me to"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-advise",
+    "v-allow",
+    "v-chest",
+    "v-breathe",
+    "v-painful",
+    "v-bend",
+    "v-knee",
+    "v-prevent"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak to",
+        "th": "to เสียงเบา"
+      },
+      "exercises": [
+        {
+          "id": "d296-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/tə/",
+          "tipTh": "ใน told me to rest คำว่า to ออกเสียงเบาและสั้น /tə/ แล้วต่อกับกริยาที่ตามมาทันที ส่วน not to ให้เน้นที่ not: told me ˈnot to run คนไทยมักออก to เต็มทุกครั้ง ประโยคจึงแข็งและช้า",
+          "examples": [
+            "told me to rest",
+            "asked me to wait"
+          ]
+        },
+        {
+          "id": "d296-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม to ออกเสียงเบา /tə/ เน้นที่ rest"
+          },
+          "text": "The doctor told me to rest.",
+          "ipa": "/ðə ˈdɑːktər toʊld mi tə rest/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the doctor's instructions",
+        "th": "ฟัง: คำสั่งของหมอ"
+      },
+      "exercises": [
+        {
+          "id": "d296-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "told / asked + คน + to: เล่าต่อคำสั่ง",
+          "bodyTh": "เล่าต่อคำสั่งด้วย told + คน + to + กริยาช่อง 1 และคำขอด้วย asked + คน + to ถ้าห้ามใส่ not หน้า to\n\"Rest.\" → The doctor told me to rest.\n\"Please wait.\" → The nurse asked me to wait.\n\"Don't run.\" → He told me not to run.\nผิดบ่อย: He told me don't run ✗ → He told me not to run ✓ และ She said me to rest ✗ → She told me to rest ✓",
+          "examples": [
+            {
+              "en": "The doctor told Ray to breathe in slowly.",
+              "th": "หมอบอกให้เรย์หายใจเข้าช้า ๆ"
+            },
+            {
+              "en": "She asked him to bend his knee.",
+              "th": "หมอขอให้เขางอเข่า"
+            },
+            {
+              "en": "She told him not to carry heavy bags.",
+              "th": "หมอบอกเขาไม่ให้ถือกระเป๋าหนัก"
+            },
+            {
+              "en": "She advised him to walk every day.",
+              "th": "หมอแนะนำให้เขาเดินทุกวัน"
+            }
+          ],
+          "structures": [
+            "reported-commands"
+          ],
+          "table": [
+            [
+              "คำพูดจริง",
+              "เล่าต่อ"
+            ],
+            [
+              "\"Rest.\"",
+              "He told me to rest."
+            ],
+            [
+              "\"Please wait.\"",
+              "She asked me to wait."
+            ],
+            [
+              "\"Don't run.\"",
+              "He told me not to run."
+            ]
+          ]
+        },
+        {
+          "id": "d296-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: What did the doctor say, Ray? Ray: She listened to my chest and told me to breathe in slowly. My chest is fine. Then she asked me to bend my knee. It was a little painful. She told me not to carry heavy bags.",
+          "question": {
+            "en": "What did the doctor tell Ray not to do?",
+            "th": "หมอบอกเรย์ไม่ให้ทำอะไร"
+          },
+          "choices": [
+            "Carry heavy bags.",
+            "Ride his bike.",
+            "Walk every day."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d296-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-advise"
+            },
+            {
+              "vocabId": "v-allow"
+            },
+            {
+              "vocabId": "v-chest"
+            },
+            {
+              "vocabId": "v-breathe"
+            },
+            {
+              "vocabId": "v-painful"
+            },
+            {
+              "vocabId": "v-bend"
+            },
+            {
+              "vocabId": "v-knee"
+            },
+            {
+              "vocabId": "v-prevent"
+            }
+          ]
+        },
+        {
+          "id": "d296-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ray: The doctor advised me to walk every day, because walking can prevent problems with your knees. She allowed me to ride my bike, but only slowly. Rose: That is easy for you, Ray. You always ride slowly!",
+          "question": {
+            "en": "What did the doctor allow Ray to do?",
+            "th": "หมออนุญาตให้เรย์ทำอะไร"
+          },
+          "choices": [
+            "Ride his bike slowly.",
+            "Carry heavy bags.",
+            "Stop walking."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d296-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "She told me not to carry heavy bags."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what did the doctor tell you?",
+        "th": "พูด: หมอบอกให้คุณทำอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d296-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The doctor told me to rest.",
+            "She asked me to bend my knee.",
+            "He told me not to run.",
+            "Breathe in slowly, please.",
+            "The doctor listened to my chest.",
+            "My knee is painful.",
+            "She advised me to walk every day.",
+            "Walking can prevent problems.",
+            "The doctor allowed me to go home.",
+            "Don't bend down quickly."
+          ]
+        },
+        {
+          "id": "d296-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: ครั้งล่าสุดที่คุณไปหาหมอ (แต่งได้) หมอบอกให้ทำอะไรและไม่ให้ทำอะไร ใช้ told me to, told me not to และ advised me to"
+          },
+          "prompt": "The last time you saw a doctor, what did the doctor tell you to do? What did the doctor tell you not to do?",
+          "sampleAnswer": "Last year I had a bad cough, so I went to the doctor. She listened to my chest and told me to rest for three days. She told me not to go to work, and she advised me to drink a lot of water.",
+          "keywords": [
+            "told me to"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ray's notes",
+        "th": "อ่าน: บันทึกของเรย์"
+      },
+      "exercises": [
+        {
+          "id": "d296-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Ray's notes. Monday: the new clinic. The doctor listened to my chest and told me that it was fine. She told me to breathe in slowly, and then she asked me to bend my knee. It was painful, so she told me not to climb the stairs too often. She advised me to walk for thirty minutes every day, because it prevents problems with your knees. She allowed me to ride my bike, but she told me not to ride in the rain. She asked me to come back in two weeks.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did the doctor tell Ray about his chest?",
+                "th": "หมอบอกเรย์เรื่องหน้าอกว่าอย่างไร"
+              },
+              "choices": [
+                "It was fine.",
+                "It was painful.",
+                "He must rest it."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did she advise Ray to do?",
+                "th": "หมอแนะนำให้เรย์ทำอะไร"
+              },
+              "choices": [
+                "Walk for thirty minutes every day.",
+                "Climb the stairs more often.",
+                "Ride his bike in the rain."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When must Ray go back to the clinic?",
+                "th": "เรย์ต้องกลับไปที่คลินิกเมื่อไร"
+              },
+              "choices": [
+                "In two weeks.",
+                "Tomorrow.",
+                "Next year."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: told me to, told me not to",
+        "th": "เขียน: told me to, told me not to"
+      },
+      "exercises": [
+        {
+          "id": "d296-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม to หรือ not to ในช่องว่าง"
+          },
+          "text": "\"Rest at home.\" → The doctor told me ___ rest at home. \"Don't carry heavy bags.\" → She told me ___ carry heavy bags.",
+          "answer": [
+            "to",
+            "not to"
+          ]
+        },
+        {
+          "id": "d296-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "nurse",
+            "told",
+            "him",
+            "not",
+            "to",
+            "carry",
+            "the",
+            "heavy",
+            "box"
+          ],
+          "answer": "The nurse told him not to carry the heavy box",
+          "statementOnly": true,
+          "accept": [
+            "The nurse told him to not carry the heavy box"
+          ]
+        },
+        {
+          "id": "d296-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ told me to)"
+          },
+          "th": "เมื่อวานหมอบอกให้ฉันพักสามวัน",
+          "accept": [
+            "Yesterday the doctor told me to rest for three days",
+            "The doctor told me yesterday to rest for three days",
+            "Yesterday the doctor told me to rest three days",
+            "Yesterday the doctor advised me to rest for three days",
+            "Yesterday the doctor said that I should rest for three days",
+            "Yesterday the doctor said I should rest for three days"
+          ]
+        },
+        {
+          "id": "d296-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ told + คน + not to)"
+          },
+          "th": "เมื่อวานพยาบาลบอกเขาไม่ให้วิ่ง",
+          "accept": [
+            "Yesterday the nurse told him not to run",
+            "The nurse told him yesterday not to run",
+            "Yesterday the nurse told her not to run",
+            "The nurse told her yesterday not to run"
+          ]
+        },
+        {
+          "id": "d296-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-advise",
+          "prompt": "เขียนว่าหมอ ครู หรือเพื่อนเคยแนะนำให้ใครทำอะไร ใช้ advised + คน + to + กริยาช่อง 1",
+          "samples": [
+            {
+              "en": "My teacher advised me to read every day.",
+              "th": "ครูแนะนำให้ฉันอ่านหนังสือทุกวัน"
+            },
+            {
+              "en": "The doctor advised my father to sleep more.",
+              "th": "หมอแนะนำให้พ่อของฉันนอนให้มากขึ้น"
+            }
+          ]
+        },
+        {
+          "id": "d296-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-breathe"
+        }
+      ]
+    }
+  ]
+}

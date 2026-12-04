@@ -79,7 +79,10 @@ const expandModals = (s: string) => s.replace(/\b([A-Za-z]+)['’]d\b(?!\s+(?:be
 const norm = (s: string) => canonicalAnswer(normalizeAnswer(expandModals(s)));
 const CONJ = new Set(["if", "unless", "when", "while", "before", "after"]);
 const CLAUSE_OPENERS = new Set([...SUBJECT_PRONOUNS, ...NAMES, "the", "my", "your", "his", "her", "our", "their", "a", "an", "this", "that", "there"]);
-const INDIRECT = /\b(?:know|knows|knew|tell|tells|told|ask|asks|asked|wonder|wonders|sure|remember|remembers|say|says|said|see|idea|about)\s+(?:(?:me|him|her|us|them|you)\s+)?(?:when|if)\b/;
+// a past time word may come between the verb (+ pronoun) and if / when ("asked me yesterday if ..."), and after ask a name or the / my + noun too
+// ("asked the nurse today if ..."; week 43); "tell my teacher if it happens" stays a condition
+const INDIRECT_TIME = String.raw`(?:(?:yesterday|today|last\s+(?:week|month|night|year)|this\s+(?:morning|afternoon|week))\s+)?`;
+const INDIRECT = new RegExp(String.raw`\b(?:know|knows|knew|tell|tells|told|ask|asks|asked|wonder|wonders|sure|remember|remembers|say|says|said|see|idea|about)\s+(?:(?:me|him|her|us|them|you)\s+)?${INDIRECT_TIME}(?:when|if)\b|\b(?:ask|asks|asked)\s+(?:(?:${PROPER_NAMES.map((n) => n.toLowerCase()).join("|")}|(?:the|my|your|his|her|our|their)\s+[a-z]+)\s+)?${INDIRECT_TIME}(?:when|if)\b`);
 const OTHER_CONNECTOR = /\b(?:so|because|but)\b/;
 const SUBJECT_OF: Readonly<Record<string, string>> = { he: "he", she: "she", it: "it", they: "they", him: "he", her: "she", them: "they" };
 const OBJECT_OF: Readonly<Record<string, string>> = { he: "him", she: "her", it: "it", they: "them" };

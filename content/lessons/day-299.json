@@ -1,0 +1,393 @@
+{
+  "day": 299,
+  "phase": 4,
+  "week": 43,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "The new job: contract, shifts and duties",
+    "th": "งานใหม่: สัญญาจ้าง กะ และหน้าที่"
+  },
+  "objectives": [
+    {
+      "en": "Talk about a new job: the contract, the shifts and the duties",
+      "th": "พูดถึงงานใหม่: สัญญาจ้าง กะ และหน้าที่"
+    },
+    {
+      "en": "Pass on good news and say thank you",
+      "th": "ส่งต่อข่าวดีและกล่าวขอบคุณ"
+    },
+    {
+      "en": "Say /ʃ/ clearly in shift and position",
+      "th": "ออกเสียง /ʃ/ ให้ชัดใน shift และ position"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-contract",
+    "v-successful",
+    "v-shift",
+    "v-grateful",
+    "v-responsibility",
+    "v-duty"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /ʃ/",
+        "th": "เสียง /ʃ/"
+      },
+      "exercises": [
+        {
+          "id": "d299-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "sh",
+          "ipa": "/ʃ/",
+          "tipTh": "เสียง /ʃ/ ห่อปากยื่นไปข้างหน้า ปล่อยลมยาวและนุ่ม ไม่ใช่ /s/ ที่ปากแบน และไม่ใช่ /tʃ/ ที่มีเสียงกระแทกก่อน คำที่ลงท้าย -tion ก็มีเสียงนี้ เช่น position และ application",
+          "examples": [
+            "shift",
+            "position",
+            "application"
+          ]
+        },
+        {
+          "id": "d299-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ห่อปากออกเสียง /ʃ/ ใน shift"
+          },
+          "text": "My shift starts at seven on Monday.",
+          "ipa": "/maɪ ʃɪft stɑːrts ət ˈsevn ɑːn ˈmʌndeɪ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: good news",
+        "th": "ฟัง: ข่าวดี"
+      },
+      "exercises": [
+        {
+          "id": "d299-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo's cousin: Dan, the hospital called this morning. My interview was successful! Dan: That is fantastic! When do you start? Leo's cousin: Next month. They sent me a contract for one year.",
+          "question": {
+            "en": "How long is his contract?",
+            "th": "สัญญาจ้างของเขายาวเท่าไร"
+          },
+          "choices": [
+            "One year.",
+            "One month.",
+            "Two years."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d299-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-contract"
+            },
+            {
+              "vocabId": "v-successful"
+            },
+            {
+              "vocabId": "v-shift"
+            },
+            {
+              "vocabId": "v-grateful"
+            },
+            {
+              "vocabId": "v-responsibility"
+            },
+            {
+              "vocabId": "v-duty"
+            }
+          ]
+        },
+        {
+          "id": "d299-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo's cousin: I will work day shifts from Monday to Friday. Two evenings a week I will take classes for nurses, because I still want to be a nurse. Dan: Good plan. It is a lot of work, but you can do it.",
+          "question": {
+            "en": "What will he do two evenings a week?",
+            "th": "สัปดาห์ละสองเย็นเขาจะทำอะไร"
+          },
+          "choices": [
+            "Take classes for nurses.",
+            "Work night shifts.",
+            "Help Dan at home."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d299-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Manager: Welcome to the department. Your duties are simple: help the nurses, take patients to their rooms and bring them water. It is a big responsibility, but I am sure that you are reliable.",
+          "question": {
+            "en": "What is one of his duties?",
+            "th": "หน้าที่อย่างหนึ่งของเขาคืออะไร"
+          },
+          "choices": [
+            "Help the nurses.",
+            "Examine patients.",
+            "Write the contracts."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d299-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "He is grateful to Dan for his advice.",
+          "accept": [
+            "He's grateful to Dan for his advice"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: your job",
+        "th": "พูด: งานของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d299-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The interview was successful!",
+            "I have a contract for one year.",
+            "My shift starts at seven.",
+            "He works the night shift.",
+            "One of my duties is to help the nurses.",
+            "It is a big responsibility.",
+            "I am grateful to you.",
+            "Who is on duty tonight?"
+          ]
+        },
+        {
+          "id": "d299-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่าเรื่องงานของคุณหรืองานที่อยากทำ (แต่งได้): ทำงานกะไหน มีหน้าที่อะไรบ้าง และความรับผิดชอบที่สำคัญที่สุดคืออะไร"
+          },
+          "prompt": "Describe your job or a job that you would like: your shifts, your duties and your biggest responsibility.",
+          "sampleAnswer": "I work in a bank. My shift starts at eight and finishes at four. My duties are to help customers and answer emails. My biggest responsibility is the money, so I check everything twice.",
+          "keywords": [
+            "duties",
+            "responsibility"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: good news at dinner",
+        "th": "อ่าน: ข่าวดีตอนอาหารเย็น"
+      },
+      "exercises": [
+        {
+          "id": "d299-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Good news at dinner. On Friday evening Leo's cousin came to dinner with good news: his interview was successful. He showed everyone his contract. He will start next month as a nurse's assistant. His duties are to help the nurses and look after the patients. He will work day shifts, and in the evening he will take classes, because he still wants to be a nurse. \"It is a big responsibility,\" Rose said. \"I know,\" he said, \"but I am ready.\" He told Dan that he was very grateful for his advice. Leo asked whether he would wear a uniform. \"Yes, a blue one!\" he said.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did he show everyone?",
+                "th": "เขาให้ทุกคนดูอะไร"
+              },
+              "choices": [
+                "His contract.",
+                "His certificates.",
+                "His uniform."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why will he take evening classes?",
+                "th": "ทำไมเขาจะเรียนตอนเย็น"
+              },
+              "choices": [
+                "He still wants to be a nurse.",
+                "His duties are at night.",
+                "Rose told him to."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo want to know?",
+                "th": "ลีโออยากรู้อะไร"
+              },
+              "choices": [
+                "Whether he would wear a uniform.",
+                "When the classes started.",
+                "How much he would earn."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: the new job",
+        "th": "เขียน: งานใหม่"
+      },
+      "exercises": [
+        {
+          "id": "d299-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม shift หรือ duty ในช่องว่าง"
+          },
+          "text": "The night ___ starts at ten. Who is on ___ tonight?",
+          "answer": [
+            "shift",
+            "duty"
+          ]
+        },
+        {
+          "id": "d299-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "He",
+            "told",
+            "Dan",
+            "that",
+            "he",
+            "was",
+            "very",
+            "grateful"
+          ],
+          "answer": "He told Dan that he was very grateful",
+          "statementOnly": true
+        },
+        {
+          "id": "d299-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ told me (that) และถอยกาล)"
+          },
+          "th": "เมื่อวานเขาบอกฉันว่าการสัมภาษณ์ได้ผลดี",
+          "accept": [
+            "Yesterday he told me that the interview was successful",
+            "Yesterday he told me that the interview had been successful",
+            "Yesterday he told me the interview was successful",
+            "Yesterday he told me the interview had been successful",
+            "Yesterday he said to me that the interview was successful",
+            "Yesterday he said to me that the interview had been successful",
+            "Yesterday he said to me the interview was successful",
+            "Yesterday he said to me the interview had been successful",
+            "Yesterday he said that the interview was successful",
+            "Yesterday he said that the interview had been successful",
+            "Yesterday he said the interview was successful",
+            "Yesterday he said the interview had been successful",
+            "He told me yesterday that the interview was successful",
+            "He told me yesterday that the interview had been successful",
+            "He told me yesterday the interview was successful",
+            "He told me yesterday the interview had been successful",
+            "He said yesterday that the interview was successful",
+            "He said yesterday that the interview had been successful",
+            "He said yesterday the interview was successful",
+            "He said yesterday the interview had been successful",
+            "Yesterday she told me that the interview was successful",
+            "Yesterday she told me that the interview had been successful",
+            "Yesterday she told me the interview was successful",
+            "Yesterday she told me the interview had been successful",
+            "Yesterday she said to me that the interview was successful",
+            "Yesterday she said to me that the interview had been successful",
+            "Yesterday she said to me the interview was successful",
+            "Yesterday she said to me the interview had been successful",
+            "Yesterday she said that the interview was successful",
+            "Yesterday she said that the interview had been successful",
+            "Yesterday she said the interview was successful",
+            "Yesterday she said the interview had been successful",
+            "She told me yesterday that the interview was successful",
+            "She told me yesterday that the interview had been successful",
+            "She told me yesterday the interview was successful",
+            "She told me yesterday the interview had been successful",
+            "She said yesterday that the interview was successful",
+            "She said yesterday that the interview had been successful",
+            "She said yesterday the interview was successful",
+            "She said yesterday the interview had been successful"
+          ]
+        },
+        {
+          "id": "d299-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "การดูแลผู้ป่วยเป็นความรับผิดชอบที่ใหญ่",
+          "accept": [
+            "Looking after the patients is a big responsibility",
+            "Looking after patients is a big responsibility"
+          ]
+        },
+        {
+          "id": "d299-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-grateful",
+          "prompt": "เขียนว่าคุณรู้สึกขอบคุณใครเรื่องอะไร ใช้ grateful to + คน + for + สิ่งที่เขาทำ",
+          "samples": [
+            {
+              "en": "I am grateful to my mother for her advice.",
+              "th": "ฉันขอบคุณแม่ที่ให้คำแนะนำ"
+            },
+            {
+              "en": "We are grateful to our neighbour for feeding the cat.",
+              "th": "เราขอบคุณเพื่อนบ้านที่ช่วยให้อาหารแมว"
+            }
+          ]
+        },
+        {
+          "id": "d299-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-successful"
+        }
+      ]
+    }
+  ]
+}
