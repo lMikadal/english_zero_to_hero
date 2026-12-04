@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkPastPerfectForm, checkReflexiveForm, checkThereWasPlural } from "./past-perfect-form";
+import { checkLonePastPerfect, checkPastPerfectForm, checkReflexiveForm, checkThereWasPlural } from "./past-perfect-form";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const vb = (word: string, past: string, pastParticiple: string) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms: { past, pastParticiple } });
@@ -53,5 +53,22 @@ describe("there-was-plural (warning): there was + a plural noun (there were)", (
   });
   it("is quiet for there were + a plural, there was + a singular or an uncountable noun, and there will be", () => {
     for (const t of ["There were many people.", "There was a car.", "There was no rain.", "There was a lot of rain.", "There was some news.", "There will be two cars.", "There was one person."]) expect(run(checkThereWasPlural, say(t)), t).toEqual([]);
+  });
+});
+
+describe("lone-past-perfect (warning): had + participle with nothing earlier to refer to (review PR 110)", () => {
+  const vbs = [...bank, vb("cancel", "cancelled", "cancelled"), vb("survive", "survived", "survived"), vb("fall", "fell", "fallen"), vb("call", "called", "called"), vb("find", "found", "found"), vb("arrive", "arrived", "arrived")];
+  const runL = (ex: Exercise) => checkLonePastPerfect(buildContext(data([lessonFile(277, [], [ex])], [vocabFile(vbs)])));
+  const dict = (audioText: string): Exercise => ({ id: exId(277, "listen"), type: "dictation", instruction, audioText });
+  it("warns on a dictation or a listening line with a lone past perfect, or one right after a present-tense sentence", () => {
+    for (const t of ["The old tree had survived the storm.", "Ann: Is their captain playing? Leo: No. He has a small injury to his leg. He had fallen in the previous match."]) {
+      const out = runL(dict(t));
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "lone-past-perfect", severity: "warning" });
+    }
+    expect(runL({ id: exId(277, "write"), type: "arrange_words", instruction, words: ["x"], answer: "The airline had cancelled our connection" } as Exercise)).toHaveLength(1);
+  });
+  it("is quiet with an anchor (before, after, by the time, when, already, realised, previous) or a past-simple sentence before it", () => {
+    for (const t of ["The bus had left before we arrived.", "By the time we arrived, the bus had left.", "When we arrived, the bus had gone.", "The bus had already gone.", "I realised that I had left my bag.", "The driver called me. He had found it on a seat.", "The previous week the owner had almost burned some cakes."]) expect(runL(dict(t)), t).toEqual([]);
   });
 });
