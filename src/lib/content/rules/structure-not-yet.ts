@@ -42,7 +42,6 @@ const BY_NOT_AGENT = /^(?:by\s+(?:\d|one|two|three|four|five|six|seven|eight|nin
 const perfectParticiple = (w: string, h: StructureHelpers) => h.participles.has(w) || (isParticipleLike(w) && !h.nouns.has(w));
 
 export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
-  { id: "there-was-will-be", day: PHASE_4_DAY, what: "there was / there were / there will be", test: (s) => /\bthere\s+(?:was|were|wasn't|weren't|will\s+be|won't\s+be)\b|\bthere'll\s+be\b/.test(s) },
   {
     id: "passive", day: PERFECT_PASSIVE_DAY, what: "the perfect passive (has / have been + past participle: has been rescued); the present (225) and past (232) passive are error gates of grammar-not-yet",
     test: (s, h) =>
@@ -72,7 +71,6 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
     id: "perfect-modal", day: PERFECT_MODALS_DAY, what: "a perfect modal for a guess about the past (must have been, might have gone, can't have seen); week 38 teaches deduction about now only (He must be tired)",
     test: (s, h) => [...s.matchAll(/\b(?:must|mustn't|might|mightn't|may|can't|cannot|could|couldn't)\s+(?:not\s+)?have\s+([a-z]+)\b/g)].some((m) => perfectParticiple(m[1], h)),
   },
-  { id: "past-perfect", day: PAST_PERFECT_DAY, what: "the past perfect (had + past participle)", test: (s, h) => [...s.matchAll(/\bhad\s+(?:(?:never|already|just|not|also|ever)\s+)*([a-z]+)\b/g)].some((m) => m[1] !== "to" && (h.participles.has(m[1]) && !h.nouns.has(m[1])) && /^(?:been|gone|seen|eaten|done|taken|written|given|finished|visited|left|made|arrived|started|lost|forgotten|worked|played|lived)$/.test(m[1])) },
   { id: "contracted-perfect", day: 151, what: "'s / 've before a past participle (He's been, I've seen)", test: (s) => /\b(?:he|she|it|there|that|who|what|where|i|you|we|they)'(?:s|ve)\s+(?:never\s+|already\s+|just\s+|not\s+|also\s+)?(?:been|gone|seen|eaten|written|taken|given|driven|ridden|spoken|swum|sung|drawn|forgotten|flown|done)\b/.test(s) },
   { id: "have-got", day: NEVER_DAY, what: "have got / has got", test: (s) => /\b(?:have|has|haven't|hasn't)\s+(?:not\s+)?got\b|\b(?:i|you|we|they|he|she|it)'(?:ve|s)\s+(?:not\s+)?got\b/.test(s) },
   { id: "question-tag", day: QUESTION_TAGS_DAY, what: "a question tag (..., isn't it? ..., don't you?)", test: (s) => /,\s*(?:isn't|aren't|wasn't|weren't|don't|doesn't|didn't|haven't|hasn't|won't|can't|couldn't|shouldn't|wouldn't|is|are|do|does|did|has|have)\s+(?:it|he|she|you|we|they|i|there)\s*\?\s*$/.test(s.trim()) },

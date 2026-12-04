@@ -972,7 +972,7 @@ describe("phase 3 week 38: deduction with might / may / must be / can't be (260)
 describe("phase 4 weeks 39b-40: there was / were / will be 271, reflexives 272, past perfect 274, past perfect with when in a story 275", () => {
   const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
   const bank = [vb("leave", { past: "left", pastParticiple: "left" }), vb("see", { past: "saw", pastParticiple: "seen" }), vb("eat", { past: "ate", pastParticiple: "eaten" }), vb("start"), vb("finish"), vb("arrive"),
-    vb("go", { past: "went", pastParticiple: "gone" }), vb("lose", { past: "lost", pastParticiple: "lost" }), vb("make", { past: "made", pastParticiple: "made" }), vb("hurt", { past: "hurt", pastParticiple: "hurt" }), vb("like"), vb("love")];
+    vb("go", { past: "went", pastParticiple: "gone" }), vb("lose", { past: "lost", pastParticiple: "lost" }), vb("make", { past: "made", pastParticiple: "made" }), vb("hurt", { past: "hurt", pastParticiple: "hurt" }), vb("like"), vb("love"), vb("come", { past: "came", pastParticiple: "come" })];
   const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
   const has = (day: number, t: string, d: number) => at(day, t).some((p) => p.message.includes(`first allowed on day ${d}`));
   it("registers the days and the structures", () => {
@@ -1004,7 +1004,7 @@ describe("phase 4 weeks 39b-40: there was / were / will be 271, reflexives 272, 
     expect(at(273, "The bus had left.").every((p) => p.severity !== "warning")).toBe(true);
   });
   it("had as a main verb, had to and 'd like / love are older and free", () => {
-    for (const t of ["I had a cat.", "I had to go.", "We had lunch at noon.", "He had a cold.", "I'd like tea.", "I'd love a cake.", "I had breakfast before school."]) expect(has(200, t, 274), t).toBe(false);
+    for (const t of ["I had a cat.", "I had to go.", "We had lunch at noon.", "He had a cold.", "I'd like tea.", "I'd love a cake.", "I had breakfast before school.", "I'd come with you."]) expect(has(200, t, 274), t).toBe(false);
   });
   it("when + past simple with a past perfect (When we arrived, the bus had left) is the story card of 275", () => {
     for (const t of ["When we arrived, the bus had left.", "The film had started when we got there.", "When Dan got home, Leo had eaten."]) {
