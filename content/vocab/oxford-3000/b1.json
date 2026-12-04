@@ -888,7 +888,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ədˈmɪt/", "uk": "/ədˈmɪt/" },
-    "th": "ยอมรับ (ว่าทำผิด, ว่าจริง)",
+    "th": "ยอมรับผิด, ยอมรับว่าจริง",
     "topics": ["communication"],
     "examples": [{ "en": "Dan admitted that he had eaten the cake.", "th": "แดนยอมรับว่าเขากินเค้กไปแล้ว" }, { "en": "I admit I was wrong.", "th": "ฉันยอมรับว่าฉันผิด" }],
     "collocations": ["admit a mistake"],
@@ -926,7 +926,7 @@
     "ipa": { "us": "/ˈɜːrdʒənt/", "uk": "/ˈɜːdʒənt/" },
     "th": "ด่วน",
     "topics": ["work_study"],
-    "examples": [{ "en": "I have an urgent message for Dan.", "th": "ฉันมีข้อความด่วนถึงแดน" }, { "en": "Call me back. It is urgent.", "th": "โทรกลับหาฉันด้วย เรื่องด่วน" }],
+    "examples": [{ "en": "I have an urgent message for Dan.", "th": "ฉันมีข้อความด่วนถึงแดน" }, { "en": "Please call me. It is urgent.", "th": "กรุณาโทรหาฉันด้วย เรื่องด่วน" }],
     "collocations": ["an urgent message"],
     "forms": { "comparative": "more urgent", "superlative": "most urgent" }
   },

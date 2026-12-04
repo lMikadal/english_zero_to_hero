@@ -1,0 +1,469 @@
+{
+  "day": 288,
+  "phase": 4,
+  "week": 42,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "She said she was tired: reported statements",
+    "th": "เล่าต่อว่าใครพูดอะไร: said (that) / told + คน"
+  },
+  "objectives": [
+    {
+      "en": "Pass on what someone said with said (that) and told + person (that)",
+      "th": "ส่งต่อคำพูดของคนอื่นด้วย said (that) และ told + คน (that)"
+    },
+    {
+      "en": "Move the tense back in a report: is → was, will → would, can → could",
+      "th": "ถอยกาลเมื่อเล่าต่อ: is → was, will → would, can → could"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-mention",
+    "v-admit",
+    "v-warn",
+    "v-inform",
+    "v-urgent",
+    "v-voice",
+    "v-receive",
+    "v-unable"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "said and told",
+        "th": "เสียงของ said และ told"
+      },
+      "exercises": [
+        {
+          "id": "d288-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "eh",
+          "ipa": "/e/",
+          "tipTh": "said ออกเสียง /sed/ สั้น ๆ สระเดียวกับ bed และ red ไม่ใช่ say + d ที่ลากเป็น /seɪd/ ส่วน told ต้องมีเสียง l และ d ท้ายคำ /toʊld/ คนไทยมักตัดเสียงท้าย told จึงฟังเหมือน toe ประโยคแบบ He said that ... ให้ said สั้นและ that เบา",
+          "examples": [
+            "said",
+            "bed",
+            "red"
+          ]
+        },
+        {
+          "id": "d288-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม said สั้นเหมือน bed ส่วน that และ was ออกเสียงเบา"
+          },
+          "text": "She said that she was tired.",
+          "ipa": "/ʃi sed ðət ʃi wəz ˈtaɪərd/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: who said what?",
+        "th": "ฟัง: ใครพูดว่าอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d288-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "said (that) / told + คน (that): เล่าต่อว่าใครพูดอะไร",
+          "bodyTh": "เล่าต่อคำพูดของคนอื่นด้วย said (that) + ประโยค หรือ told + คน + (that) + ประโยค ใส่ that หรือไม่ใส่ก็ได้ กาลมักถอยหนึ่งขั้น: am / is → was, will → would, can → could \"I am tired.\" → She said (that) she was tired. ถ้ายังจริงอยู่ ไม่ถอยก็ได้\nผิดบ่อย: She said me ✗ → She told me ✓ / She said to me ✓ และ He told that he was late ✗ → He said that he was late ✓",
+          "examples": [
+            {
+              "en": "Dan said that he was late.",
+              "th": "แดนบอกว่าเขามาสาย"
+            },
+            {
+              "en": "Rose told me she would call later.",
+              "th": "โรสบอกฉันว่าเธอจะโทรมาทีหลัง"
+            },
+            {
+              "en": "Leo said he couldn't find his key.",
+              "th": "ลีโอบอกว่าเขาหากุญแจไม่เจอ"
+            },
+            {
+              "en": "Nan told Rose that the bus was full.",
+              "th": "แนนบอกโรสว่ารถเมล์เต็ม"
+            }
+          ],
+          "structures": [
+            "reported-statements"
+          ],
+          "table": [
+            [
+              "คำพูดจริง",
+              "เล่าต่อ"
+            ],
+            [
+              "\"I am late.\"",
+              "He said (that) he was late."
+            ],
+            [
+              "\"I will call.\"",
+              "She said she would call."
+            ],
+            [
+              "\"I can't come.\"",
+              "He told me he couldn't come."
+            ]
+          ]
+        },
+        {
+          "id": "d288-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Leo, has anyone called? Leo: Yes, Nan called. She said that she couldn't come to dinner, because she had an urgent meeting at school. She told me she would call you later.",
+          "question": {
+            "en": "Why can't Nan come to dinner?",
+            "th": "ทำไมแนนมากินข้าวเย็นไม่ได้"
+          },
+          "choices": [
+            "She has an urgent meeting at school.",
+            "She is ill.",
+            "She has missed the train."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d288-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-mention"
+            },
+            {
+              "vocabId": "v-admit"
+            },
+            {
+              "vocabId": "v-warn"
+            },
+            {
+              "vocabId": "v-inform"
+            },
+            {
+              "vocabId": "v-urgent"
+            },
+            {
+              "vocabId": "v-voice"
+            },
+            {
+              "vocabId": "v-receive"
+            },
+            {
+              "vocabId": "v-unable"
+            }
+          ]
+        },
+        {
+          "id": "d288-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: Did you receive my message? Rose: Yes, but your voice was very quiet. You said that you were at the hospital. Dan: And I mentioned that the car was ready. I also informed my boss that I would be late. Rose: No, you didn't mention that!",
+          "question": {
+            "en": "What did Dan say in his message?",
+            "th": "แดนพูดอะไรในข้อความ"
+          },
+          "choices": [
+            "He was at the hospital.",
+            "He was at the market.",
+            "The car was broken."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d288-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "She told me that she would call later.",
+          "accept": [
+            "She told me that she'd call later"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: pass it on",
+        "th": "พูด: ส่งต่อข้อความ"
+      },
+      "exercises": [
+        {
+          "id": "d288-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "She said that she was tired.",
+            "He told me he would call later.",
+            "Nan said she couldn't come.",
+            "It is an urgent message.",
+            "Did you receive my email?",
+            "He admitted that he was wrong.",
+            "The radio warned us about the rain.",
+            "Please inform the office.",
+            "Your voice is very quiet.",
+            "Dan is unable to come to the phone."
+          ]
+        },
+        {
+          "id": "d288-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: นึกถึงข้อความที่คุณได้รับสัปดาห์นี้ ใครส่งมาและเขาพูดว่าอะไร ใช้ said (that) หรือ told me (that)"
+          },
+          "prompt": "Think of a message you received this week. Who sent it, and what did they say? Use said (that) or told me (that).",
+          "sampleAnswer": "On Monday my sister called me. Her voice was tired. She said that she was very busy at work, and she admitted that she was unable to sleep. She told me she would visit me on Saturday. She also warned me that her new cat was noisy.",
+          "keywords": [
+            "said",
+            "told"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: messages on the fridge",
+        "th": "อ่าน: ข้อความบนตู้เย็น"
+      },
+      "exercises": [
+        {
+          "id": "d288-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Messages on the fridge. Dan, three people called today. Ray called at ten. He said that he was fine, but he mentioned that his bike was broken again. Nan called after lunch. She told me she couldn't come on Friday, because she had an urgent meeting. She admitted that she was very tired. Your secretary at the hospital called at five. She said she was unable to find your schedule, and she warned me that the meeting on Monday started at eight, not at nine. Please call her, and please inform her when you are free. Did you receive my text about it? Rose",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Ray say?",
+                "th": "เรย์พูดว่าอะไร"
+              },
+              "choices": [
+                "He was fine, but his bike was broken.",
+                "He couldn't come on Friday.",
+                "He was very tired."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why can't Nan come on Friday?",
+                "th": "ทำไมแนนมาวันศุกร์ไม่ได้"
+              },
+              "choices": [
+                "She has an urgent meeting.",
+                "Her bike is broken.",
+                "She is at the hospital."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the secretary warn Rose about?",
+                "th": "เลขาฯ เตือนโรสเรื่องอะไร"
+              },
+              "choices": [
+                "The Monday meeting starts at eight.",
+                "Dan's schedule is lost for ever.",
+                "The hospital is closed on Monday."
+              ],
+              "answer": 0
+            }
+          ],
+          "glossary": {
+            "secretary": "เลขานุการ"
+          }
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: said or told?",
+        "th": "เขียน: said หรือ told"
+      },
+      "exercises": [
+        {
+          "id": "d288-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม said หรือ told ในช่องว่าง"
+          },
+          "text": "Nan ___ me that she was tired. She ___ that she would call later.",
+          "answer": [
+            "told",
+            "said"
+          ]
+        },
+        {
+          "id": "d288-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำเป็นประโยค: เขาบอกฉันว่าเขามาสาย"
+          },
+          "words": [
+            "He",
+            "told",
+            "me",
+            "that",
+            "he",
+            "was",
+            "late"
+          ],
+          "answer": "He told me that he was late",
+          "statementOnly": true
+        },
+        {
+          "id": "d288-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ said (that) หรือ told me (that))"
+          },
+          "th": "เมื่อวานแนนบอกว่าเธอมาไม่ได้",
+          "accept": [
+            "Yesterday Nan said that she couldn't come",
+            "Yesterday Nan said that she could not come",
+            "Yesterday Nan said that she can't come",
+            "Yesterday Nan said that she cannot come",
+            "Yesterday Nan said she couldn't come",
+            "Yesterday Nan said she could not come",
+            "Yesterday Nan said she can't come",
+            "Yesterday Nan said she cannot come",
+            "Yesterday Nan told me that she couldn't come",
+            "Yesterday Nan told me that she could not come",
+            "Yesterday Nan told me that she can't come",
+            "Yesterday Nan told me that she cannot come",
+            "Yesterday Nan told me she couldn't come",
+            "Yesterday Nan told me she could not come",
+            "Yesterday Nan told me she can't come",
+            "Yesterday Nan told me she cannot come",
+            "Yesterday Nan said to me that she couldn't come",
+            "Yesterday Nan said to me that she could not come",
+            "Yesterday Nan said to me that she can't come",
+            "Yesterday Nan said to me that she cannot come",
+            "Yesterday Nan said to me she couldn't come",
+            "Yesterday Nan said to me she could not come",
+            "Yesterday Nan said to me she can't come",
+            "Yesterday Nan said to me she cannot come",
+            "Nan said yesterday that she couldn't come",
+            "Nan said yesterday that she could not come",
+            "Nan said yesterday that she can't come",
+            "Nan said yesterday that she cannot come",
+            "Nan told me yesterday that she couldn't come",
+            "Nan told me yesterday that she could not come",
+            "Nan told me yesterday that she can't come",
+            "Nan told me yesterday that she cannot come"
+          ]
+        },
+        {
+          "id": "d288-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ถอยกาล will → would)"
+          },
+          "th": "แดนบอกฉันว่าเขาจะกลับบ้านดึก",
+          "accept": [
+            "Dan told me that he would come home late",
+            "Dan told me that he would get home late",
+            "Dan told me that he would be home late",
+            "Dan told me that he'd come home late",
+            "Dan told me that he'd get home late",
+            "Dan told me that he'd be home late",
+            "Dan told me he would come home late",
+            "Dan told me he would get home late",
+            "Dan told me he would be home late",
+            "Dan told me he'd come home late",
+            "Dan told me he'd get home late",
+            "Dan told me he'd be home late",
+            "Dan said to me that he would come home late",
+            "Dan said to me that he would get home late",
+            "Dan said to me that he would be home late",
+            "Dan said to me that he'd come home late",
+            "Dan said to me that he'd get home late",
+            "Dan said to me that he'd be home late",
+            "Dan said to me he would come home late",
+            "Dan said to me he would get home late",
+            "Dan said to me he would be home late",
+            "Dan said to me he'd come home late",
+            "Dan said to me he'd get home late",
+            "Dan said to me he'd be home late",
+            "Dan said that he would come home late",
+            "Dan said that he would get home late",
+            "Dan said that he would be home late",
+            "Dan said that he'd come home late",
+            "Dan said that he'd get home late",
+            "Dan said that he'd be home late",
+            "Dan said he would come home late",
+            "Dan said he would get home late",
+            "Dan said he would be home late",
+            "Dan said he'd come home late",
+            "Dan said he'd get home late",
+            "Dan said he'd be home late",
+            "Dan told me that he will come home late",
+            "Dan told me that he will get home late",
+            "Dan told me that he will be home late",
+            "Dan told me that he'll come home late",
+            "Dan told me that he'll get home late",
+            "Dan told me that he'll be home late",
+            "Dan told me he will come home late",
+            "Dan told me he will get home late",
+            "Dan told me he will be home late",
+            "Dan told me he'll come home late",
+            "Dan told me he'll get home late",
+            "Dan told me he'll be home late"
+          ]
+        },
+        {
+          "id": "d288-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-mention",
+          "prompt": "เขียนว่าใครพูดถึงเรื่องอะไรกับคุณ ใช้ mentioned that + ประโยคอดีต",
+          "samples": [
+            {
+              "en": "My boss mentioned that the meeting was on Friday.",
+              "th": "หัวหน้าของฉันพูดถึงว่าการประชุมเป็นวันศุกร์"
+            },
+            {
+              "en": "Ann mentioned that she had a new chess book.",
+              "th": "แอนพูดถึงว่าเธอมีหนังสือหมากรุกเล่มใหม่"
+            }
+          ]
+        },
+        {
+          "id": "d288-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-receive"
+        }
+      ]
+    }
+  ]
+}
