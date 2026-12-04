@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { STRUCTURE_DETECTORS, structuresIn, type StructureHelpers } from "./structure-not-yet";
+import { NEVER_DAY, PHASE_4_DAY, STRUCTURE_DETECTORS, structuresIn, type StructureHelpers } from "./structure-not-yet";
 
 const H: StructureHelpers = {
   nouns: new Set(["man", "place", "woman", "book", "friend", "bag", "house", "room", "boy", "day", "city", "cafe"]),
@@ -14,9 +14,11 @@ const POSITIVE: [string, string][] = [
   ["passive", "No one has been hurt."], ["passive", "Three people have been rescued."], ["passive", "The house has been built."], 
   ["bare-quote-command", "The referee says stop."], ["bare-quote-command", "The teacher said wait."],
   ["non-defining-relative", "My friend, who lives in Chiang Mai, is a nurse."], ["non-defining-relative", "Leo, who is nine, likes chess."], ["non-defining-relative", "The house, which is old, is big."],
-  ["reported-speech", "He said that he was tired."], ["reported-speech", "She told me that she was late."], ["reported-speech", "Leo asked if I was ready."],
+  ["reported-speech", "He said that he was tired."], ["reported-speech", "She told me that she was late."], ["reported-question", "Leo asked if I was ready."], ["reported-question", "She asked me whether it was far."],
+  ["reported-command", "The doctor told me to rest."], ["reported-command", "Rose told him not to run."],
   ["shall", "Shall we go?"], ["shall", "Shall I help you?"],
-  ["perfect-modal", "He must have been tired."], ["perfect-modal", "She might have gone home."], ["perfect-modal", "It can't have been the cat."], ["perfect-modal", "You should have visited Mali."], ["perfect-modal", "They may not have seen it."],
+  ["perfect-modal", "He must have been tired."], ["perfect-modal", "She might have gone home."], ["perfect-modal", "It can't have been the cat."], ["should-have", "You should have visited Mali."], ["should-have", "We shouldn't have eaten it."], ["perfect-modal", "They may not have seen it."],
+  ["third-conditional", "I would have gone."], ["third-conditional", "We wouldn't have seen it."], ["third-conditional", "I'd have visited Mali."],
   ["past-perfect", "I had finished my homework."], ["past-perfect", "She had never seen it."],
   ["contracted-perfect", "He's been to Japan."], ["contracted-perfect", "I've seen it."], ["contracted-perfect", "She's gone home."],
   ["have-got", "I have got a cat."], ["have-got", "She's got a bag."], ["have-got", "I've got a pen."],
@@ -37,6 +39,7 @@ const NEGATIVE: string[] = [
   "I have a cat.", "I have been to Japan.", "She has seen it.", "Do you want tea?", "It is easy.", "It is Monday.", "It is time to go.",
   "It might rain.", "May I sit here?", "We may go.", "He must be tired.", "You must have a ticket.", "I would have a big house.", "She might have a cold.",
   "I get up at six.", "Stand up.", "Wake up.", "Look at the map.", "Turn left.", "Come back soon.",
+  "My teacher asked us to write down a new word.", "Rose asked Leo to help.", "Ann told me a story.", "I would have a cat.",
 ];
 
 describe("structure-not-yet detectors: every structure the validator should hold back until its week", () => {
@@ -44,25 +47,30 @@ describe("structure-not-yet detectors: every structure the validator should hold
     expect(new Set(STRUCTURE_DETECTORS.map((d) => d.id)).size).toBe(STRUCTURE_DETECTORS.length);
     for (const d of STRUCTURE_DETECTORS) { expect(d.day, d.id).toBeGreaterThanOrEqual(151); expect(d.what.length, d.id).toBeGreaterThan(10); }
     // the present passive (225), as ... as (220), the past passive (232) and who / which / that relatives (239, 240) are ERROR gates of grammar-not-yet;
-    // this detector keeps the perfect passive (phase 4) and non-defining relatives (phase 4); where / whose relatives (246) and the phrasal verbs of the bank (253, 254) are ERROR gates of grammar-not-yet since weeks 36-37
-    expect(STRUCTURE_DETECTORS.find((d) => d.id === "passive")?.day).toBe(271);
+    // where / whose relatives (246) and the phrasal verbs of the bank (253, 254) are ERROR gates of grammar-not-yet since weeks 36-37
     expect(STRUCTURE_DETECTORS.filter((d) => d.id === "as-as" || d.id === "relative-clause")).toEqual([]);
     expect(STRUCTURE_DETECTORS.filter((d) => d.id === "relative-where-whose" || d.id === "phrasal-verb")).toEqual([]);
-    expect(STRUCTURE_DETECTORS.find((d) => d.id === "non-defining-relative")?.day).toBe(271);
     expect(ids("Rice is grown in Thailand.")).toEqual([]);
     expect(ids("The bridge was built in 1900.")).toEqual([]);
     expect(ids("The book was written by Ray.")).toEqual([]);
     expect(ids("The man who lives here is a doctor.")).toEqual([]);
     expect(ids("The house has been built.")).toContain("passive");
-    expect(STRUCTURE_DETECTORS.find((d) => d.id === "reported-speech")?.day).toBe(271);
-    // might / may (260) are ERROR gates of grammar-not-yet since week 38 (modals-deduction); shall and the perfect modals (must have been) stay phase 4
-    expect(STRUCTURE_DETECTORS.filter((d) => d.id === "might-may-shall")).toEqual([]);
-    expect(STRUCTURE_DETECTORS.find((d) => d.id === "shall")?.day).toBe(271);
-    expect(STRUCTURE_DETECTORS.find((d) => d.id === "perfect-modal")?.day).toBe(271);
-    // conditionals (190, 197) and the present continuous for the future (198) are ERROR gates of grammar-not-yet since weeks 28-29, not warnings here
-    expect(STRUCTURE_DETECTORS.filter((d) => d.id === "conditional-if" || d.id === "present-continuous-future")).toEqual([]);
-    // would outside would like (204) and could / was able to (211) are ERROR gates of grammar-not-yet since weeks 30-31
-    expect(STRUCTURE_DETECTORS.filter((d) => d.id === "would-other" || d.id === "could-past-ability")).toEqual([]);
+    // conditionals (190, 197), the present continuous for the future (198), would outside would like (204), could / was able to (211) and might / may (260)
+    // are ERROR gates of grammar-not-yet, not warnings here
+    expect(STRUCTURE_DETECTORS.filter((d) => ["conditional-if", "present-continuous-future", "would-other", "could-past-ability", "might-may-shall"].includes(d.id))).toEqual([]);
+  });
+  it("puts every phase-4 structure on its real day from the approved outline (docs/CURRICULUM.md 7.3), so day 271 does not unlock them all at once", () => {
+    const dayOf = (id: string) => STRUCTURE_DETECTORS.find((d) => d.id === id)?.day;
+    expect(Object.fromEntries(["passive", "reported-speech", "reported-question", "reported-command", "it-adj-to", "third-conditional", "should-have", "perfect-modal", "non-defining-relative", "shall", "question-tag"].map((id) => [id, dayOf(id)]))).toEqual({
+      passive: 282, "reported-speech": 288, "reported-question": 295, "reported-command": 296, "it-adj-to": 310, "third-conditional": 316, "should-have": 323,
+      "perfect-modal": 330, "non-defining-relative": 331, shall: 344, "question-tag": 345,
+    });
+    // not taught as a model at all (CURRICULUM 7.6: have got is only named on a card; a bare quoted command is a style error): never allowed
+    expect(dayOf("have-got")).toBe(NEVER_DAY);
+    expect(dayOf("bare-quote-command")).toBe(NEVER_DAY);
+    expect(NEVER_DAY).toBeGreaterThan(365);
+    // only the structures of weeks 39b-40 are left at their phase-4 opening days
+    expect(STRUCTURE_DETECTORS.filter((d) => d.day >= PHASE_4_DAY && d.day < 282).map((d) => [d.id, d.day])).toEqual([["there-was-will-be", 271], ["past-perfect", 274]]);
   });
   it.each(POSITIVE)("%s fires on: %s", (id, sentence) => expect(ids(sentence), sentence).toContain(id));
   it.each(NEGATIVE)("is quiet on: %s", (sentence) => expect(ids(sentence), sentence).toEqual([]));

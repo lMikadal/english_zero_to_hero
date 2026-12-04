@@ -48,7 +48,9 @@ describe("reported-speech-not-yet (error): says / said (that) + subject + could 
   const run = (t: string, day = 217) => tags(checkReportedSpeechNotYet(ctxOf(say(t, day), day)));
   it("flags reported speech before phase 4 and not after", () => {
     for (const t of ["He says he could count the people.", "Rose said that she was tired.", "Dan said he would come.", "They say they were late.", "Ann said she had a cat."]) expect(run(t), t).toEqual(["reported-speech-not-yet:error"]);
-    expect(run("Rose said that she was tired.", 271)).toEqual([]);
+    // the real day of reported statements in the approved phase-4 outline (docs/CURRICULUM.md 7.3), not the phase-4 placeholder 271
+    expect(run("Rose said that she was tired.", 287)).toEqual(["reported-speech-not-yet:error"]);
+    expect(run("Rose said that she was tired.", 288)).toEqual([]);
   });
   it("is quiet on a direct quote and on says + a present clause", () => {
     for (const t of ["He said: I was nervous.", "Rose says: \"I was tired.\"", "Ray says a calm life is a good life.", "Leo said sorry.", "She said, \"I would go.\""]) expect(run(t), t).toEqual([]);
