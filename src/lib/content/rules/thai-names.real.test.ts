@@ -19,12 +19,12 @@ function* thaiStrings(o: unknown, key = ""): Generator<string> {
 }
 const checked = Object.fromEntries(Object.entries(THAI_NAMES).filter(([n]) => !THAI_NAME_IS_A_WORD.includes(n)));
 
-/** Spoil every real name occurrence of the lessons accepted by `keep` three ways; count the spoiled spellings the rule finds, and remember the Thai words next to the misses. */
-function measure(keep: (day: number) => boolean) {
+/** Spoil every name occurrence of `texts` three ways; count the spoiled spellings the rule finds, and remember the Thai words next to the misses. */
+function measureTexts(texts: Iterable<string>) {
   let total = 0, found = 0;
   const missed = new Map<string, number>();
-  for (const { lesson } of lessons.filter((l) => keep(l.lesson.day))) {
-    for (const text of thaiStrings(lesson)) {
+  {
+    for (const text of texts) {
       for (const [name, form] of Object.entries(checked)) {
         if (!text.includes(form) || thaiNameMismatches(text, { [name]: form }, THAI_NAMES, isWord).length > 0) continue;
         for (const spoiled of [text.replace(form, `${form}ว`), text.replace(form, `${form}${[...form].at(-1)}`), text.replace(form, `${form}ค`)]) {
@@ -40,6 +40,19 @@ function measure(keep: (day: number) => boolean) {
   const top = [...missed.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([n, c]) => `${n} (${c})`).join("; ");
   return { total, found, top };
 }
+
+/** The same measurement on every Thai string of the lessons accepted by `keep`. */
+const measure = (keep: (day: number) => boolean) => measureTexts(lessons.filter((l) => keep(l.lesson.day)).flatMap((l) => [...thaiStrings(l.lesson)]));
+
+describe("the recall measurement counts names, not Thai words that contain a name's spelling", () => {
+  it("พิม (Pim) inside พิมพ์ 'to type' of the dictation instruction is not an occurrence of the name", () => {
+    expect(measureTexts(["ฟังแล้วพิมพ์ตาม"]).total).toBe(0);
+    expect(measureTexts(["ฟังแล้วพิมพ์ตาม แล้วตอบว่าพิมอายุเท่าไร"])).toMatchObject({ total: 3, found: 3 });
+  });
+  it("nor เจน (Jen) inside ชัดเจน 'clear', nor แอน / แนน inside the Thai respelling of 'animal'", () => {
+    expect(measureTexts(["พูดให้ชัดเจน", "animal เป็น 'แอนิเมิน'", "อ่านว่า 'อะแนนิเมิล'"]).total).toBe(0);
+  });
+});
 
 describe("thai-names on the real lessons", () => {
   it("finds a spoiled spelling on the frozen corpus of days 1-150 (calibration of the BEFORE / AFTER lists: 0.614 when frozen)", () => {
