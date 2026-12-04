@@ -12729,5 +12729,17 @@
     "examples": [{ "en": "The line is busy. Try again later.", "th": "สายไม่ว่าง ลองใหม่ทีหลัง" }, { "en": "Write your name on the first line.", "th": "เขียนชื่อของคุณที่บรรทัดแรก" }],
     "collocations": ["the line is busy"],
     "forms": { "plural": "lines" }
+  },
+  {
+    "id": "v-change-verb",
+    "word": "change",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/tʃeɪndʒ/", "uk": "/tʃeɪndʒ/" },
+    "th": "เปลี่ยน, เปลี่ยนแปลง",
+    "topics": ["daily_routine"],
+    "examples": [{ "en": "Ray's blood pressure has changed a little.", "th": "ความดันโลหิตของเรย์เปลี่ยนไปเล็กน้อย" }, { "en": "Leo changed his shoes after football.", "th": "ลีโอเปลี่ยนรองเท้าหลังเล่นฟุตบอล" }],
+    "collocations": ["change your password"],
+    "forms": { "past": "changed", "pastParticiple": "changed" }
   }
 ]

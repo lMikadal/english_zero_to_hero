@@ -80,7 +80,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "เพื่อ ...: to, in order to, so that",
-          "bodyTh": "บอกจุดประสงค์ (เพื่อ ...) ด้วย to + กริยาช่อง 1 หรือ in order to + กริยาช่อง 1 (ทางการกว่า) ถ้าตามด้วยประธานใหม่ใช้ so that + ประธาน + can / could + กริยา\nI use an app to learn English.\nRose chose a new password so that nobody could open her email.\nผิดบ่อย: I use it for to learn ✗ → I use it to learn ✓ และ so that to protect ✗ → to protect ✓",
+          "bodyTh": "บอกจุดประสงค์ (เพื่อ ...) ด้วย to + กริยาช่อง 1 หรือ in order to + กริยาช่อง 1 (ทางการกว่า) ถ้าส่วนหลังมีประธานของตัวเอง ใช้ so that + ประธาน + can / could + กริยา\nI use an app to learn English.\nRose chose a new password so that nobody could open her email.\nผิดบ่อย: I use it for to learn ✗ → I use it to learn ✓ และ so that to protect ✗ → to protect ✓",
           "examples": [
             {
               "en": "I use an app to learn English.",
@@ -346,7 +346,10 @@
             "I use this app in order to learn English",
             "I use an app so that I can learn English",
             "I use the app so that I can learn English",
-            "I use this app so that I can learn English"
+            "I use this app so that I can learn English",
+            "I use apps to learn English",
+            "I use apps in order to learn English",
+            "I use apps so that I can learn English"
           ]
         },
         {

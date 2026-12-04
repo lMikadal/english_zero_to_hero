@@ -174,6 +174,7 @@
             "A system controls everything.",
             "There are no wires.",
             "Dan wants an electric car.",
+            "An electric car is very quiet.",
             "I can control the lights with my phone."
           ]
         },
@@ -244,7 +245,7 @@
             },
             {
               "partner": {
-                "en": "No problem. Would you like to see some?",
+                "en": "I see. Would you like to see some?",
                 "th": "ได้ครับ อยากดูสักสองสามรุ่นไหมครับ"
               },
               "sample": {
@@ -272,7 +273,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "A smart home for Ray? On Saturday Leo's family went to a shop that sells electronic devices. They bought a new washing machine, because the old one was very noisy. It is automatic, and you can operate it with an app. In the shop there was a smart home: a system controlled the lights, the music and the TV. You could give a voice command, and there were no wires on the floor. Leo loved it. Ray said that he was behind the times and did not need it. However, he asked if the smart lights were electric or used batteries! Leo told him that they were electric. \"Maybe one day,\" Ray said.",
+          "text": "A smart home for Ray? On Saturday Leo's family went to a shop that sells electronic devices. They bought a new washing machine, because the old one was very noisy. It is automatic, and you can operate it with an app. In the shop there was a smart home: a system controlled the lights, the music and the TV. You could give a voice command, and there were no wires on the floor. Leo loved it. Ray said that he was behind the times and did not need it. However, he asked whether the smart lights needed batteries! Leo told him that they did not. \"Maybe one day,\" Ray said. Outside the shop, Dan looked at an electric car, because he wants one one day.",
           "questions": [
             {
               "question": {
@@ -304,7 +305,7 @@
                 "th": "เรย์ถามว่าอะไร"
               },
               "choices": [
-                "If the smart lights were electric or used batteries.",
+                "Whether the smart lights needed batteries.",
                 "Where the shop was.",
                 "How old the system was."
               ],
@@ -419,7 +420,9 @@
             "Although he does not like technology, Ray uses a smart phone every day",
             "Although he does not like technology, Ray uses his smart phone every day",
             "Ray does not like technology, but he uses a smart phone every day",
-            "Ray does not like technology, but he uses his smart phone every day"
+            "Ray does not like technology, but he uses his smart phone every day",
+            "Ray does not like technology. However, he uses a smart phone every day",
+            "Ray does not like technology. However, he uses his smart phone every day"
           ]
         },
         {

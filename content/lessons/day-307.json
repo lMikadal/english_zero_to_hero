@@ -97,7 +97,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Rose: The new washing machine is great. It is automatic, and I can operate it with an app. Dan: However, we must connect it to the network first!",
+          "audioText": "Rose: The new washing machine is great. It is automatic, and I can operate it with an app. Dan: Yes, but we must connect it to the network first!",
           "question": {
             "en": "How can Rose operate the washing machine?",
             "th": "โรสใช้งานเครื่องซักผ้าได้อย่างไร"
@@ -165,6 +165,7 @@
             "Read the reviews first.",
             "Be sensible online.",
             "The system controls the lights.",
+            "There are no wires on the floor.",
             "The light switch is next to the door.",
             "Say a command, and the light turns on.",
             "Dan wants an electric car."
@@ -198,7 +199,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo's technology week. On Monday I showed Ray how to charge his phone at night. Although he says that he is behind the times, he uses his smart phone every day. On Tuesday Ray got a fake message from an unknown number. It asked for his code. Ray was sensible: he called the bank, and they told him that it was fake. On Wednesday I downloaded the new version of my chess app, but it was very slow, so I wrote a review. However, its best feature is still great: lessons for beginners. On Saturday we bought an automatic washing machine. We can operate it with an app, and there are no wires on the floor. My mother says that digital things are useful, but family time is more important.",
+          "text": "Leo's technology week. On Monday I showed Ray how to charge his phone at night. Although he says that he is behind the times, he uses his smart phone every day. On Tuesday Ray got a fake message from an unknown number. It asked for his code. Ray was sensible: he called the bank, and they told him that it was fake. On Wednesday I downloaded the new version of my chess app, but it was very slow, so I wrote a review. However, its best feature is still great: lessons for beginners. On Saturday we bought an automatic washing machine. We can operate it with an app, and my mother got the hang of it quickly. My mother says that digital things are useful, but family time is more important.",
           "questions": [
             {
               "question": {
@@ -300,7 +301,9 @@
             "Although it is old, my phone still works well",
             "Although it is old, my phone still works",
             "My phone is old, but it still works well",
-            "My phone is old, but it still works"
+            "My phone is old, but it still works",
+            "My phone is old. However, it still works well",
+            "My phone is old. However, it still works"
           ]
         },
         {
@@ -316,7 +319,10 @@
             "Every night I charge my tablet so that it is ready in the morning",
             "Every night I charge my tablet so that it is ready for the morning",
             "I charge my tablet every night so it is ready in the morning",
-            "I charge my tablet every night so it is ready for the morning"
+            "I charge my tablet every night so it is ready for the morning",
+            "I charge my tablet every night so that it is ready to use in the morning",
+            "Every night I charge my tablet so that it is ready to use in the morning",
+            "I charge my tablet every night so it is ready to use in the morning"
           ]
         },
         {

@@ -97,7 +97,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Leo: My cousin asked if I wanted to visit the hospital one day after work. Rose: That is nice of him. Leo: Yes, but he told me to be very quiet there!",
+          "audioText": "Leo: My cousin asked if I wanted to visit the hospital one Saturday. Rose: That is nice of him. Leo: Yes, but he told me to be very quiet there!",
           "question": {
             "en": "What did Leo's cousin ask Leo?",
             "th": "ลูกพี่ลูกน้องถามลีโอว่าอะไร"
@@ -153,12 +153,12 @@
           "lines": [
             "I wonder if the shop is open.",
             "Leo is a curious boy.",
-            "Please answer our short survey.",
-            "Walking can prevent problems with your knees.",
+            "Please fill in our short survey.",
+            "Walking can help to prevent problems with your knees.",
             "The doctor allowed me to go home.",
             "Physical exercise is good for you.",
             "Your condition is good, so you need no treatment.",
-            "The nurse checked my blood pressure.",
+            "My blood pressure has changed a little.",
             "The nurse weighed me.",
             "Bring your certificates to the interview.",
             "I sent my application for the position.",
@@ -252,7 +252,7 @@
           "instruction": {
             "th": "เติมคำในช่องว่างเมื่อเล่าต่อ"
           },
-          "text": "\"Where is your ankle painful?\" → The doctor asked where my ankle ___ painful. \"Don't run.\" → She told me ___ to run.",
+          "text": "\"Is your ankle painful?\" → The doctor asked if my ankle ___ painful. \"Don't run.\" → She told me ___ to run.",
           "answer": [
             "was",
             "not"

@@ -290,7 +290,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "App reviews. Learn Guitar. Five stars. I have used this app for three months to practise every evening. The lessons are short, and you can select the speed. Although the free version has advertisements, it is still very good. Rose. Chess Star. Two stars. The new version of the software is slow, and it often loses the network. However, the old version was great. Please fix it! Leo.",
+          "text": "App reviews. Learn Guitar. Five stars. I have used this app for three months to practise every evening. The lessons are short, and you can select the speed. Although the free version has advertisements, it is still very good. Rose. Chess Star. Two stars. The new version of the software is slow, and it often loses the connection. However, the old version was great. Please fix it! Leo.",
           "questions": [
             {
               "question": {
@@ -310,7 +310,7 @@
                 "th": "ลีโอมีปัญหาอะไรกับเวอร์ชันใหม่"
               },
               "choices": [
-                "It is slow and often loses the network.",
+                "It is slow and often loses the connection.",
                 "It has no lessons.",
                 "It is not free."
               ],

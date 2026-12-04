@@ -30,6 +30,7 @@
     "v-examine",
     "v-physical",
     "v-ankle",
+    "v-change-verb",
     "v-weigh"
   ],
   "sections": [
@@ -117,6 +118,9 @@
               "vocabId": "v-ankle"
             },
             {
+              "vocabId": "v-change-verb"
+            },
+            {
               "vocabId": "v-weigh"
             }
           ]
@@ -127,7 +131,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Nurse: Good morning, Ray. First I need to weigh you. Good. Now I will check your blood pressure. Your blood pressure is a little high. Do you eat a lot of salt?",
+          "audioText": "Nurse: Good morning, Ray. First I need to weigh you. Good. Now I will check your blood pressure. Your blood pressure has changed since last year: it is a little high. Do you eat a lot of salt?",
           "question": {
             "en": "What is the problem with Ray's blood pressure?",
             "th": "ความดันโลหิตของเรย์มีปัญหาอะไร"
@@ -145,7 +149,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Doctor: Ray, your physical condition is very good for your age. You don't need any special treatment. Just use only a little salt, and walk every day.",
+          "audioText": "Doctor: Ray, your physical condition is very good for your age. You don't need any special treatment. Please use only a little salt, and walk every day.",
           "question": {
             "en": "What treatment does Ray need?",
             "th": "เรย์ต้องได้รับการรักษาอะไร"
@@ -182,6 +186,7 @@
           },
           "lines": [
             "The nurse weighed me.",
+            "My blood pressure has changed a little.",
             "My blood pressure is a little high.",
             "The doctor examined my ankle.",
             "I don't need any treatment.",
@@ -245,12 +250,12 @@
             },
             {
               "partner": {
-                "en": "I will examine you now. Does it hurt a lot?",
-                "th": "เดี๋ยวหมอตรวจนะครับ เจ็บมากไหมครับ"
+                "en": "I will examine you now. How bad is it?",
+                "th": "เดี๋ยวหมอตรวจนะครับ เป็นมากไหมครับ"
               },
               "sample": {
-                "en": "Yes, a little.",
-                "th": "เจ็บนิดหน่อยค่ะ"
+                "en": "Not very bad. It hurts a little.",
+                "th": "ไม่มากค่ะ เจ็บนิดหน่อย"
               },
               "hint": {
                 "th": "ตอบว่าเจ็บไหม"
@@ -286,7 +291,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Two visits to the new clinic. This week the new clinic near Ray's house had two visitors from Leo's family. On Monday Ray went to see the doctor. A nurse weighed him and checked his blood pressure. It was a little high, so the doctor asked whether he ate a lot of salt. She told him to use only a little salt, and she said that his condition was very good for his age. Physical exercise is good for him, so he must keep walking. On Wednesday Nan went to the clinic with a painful ankle. She had hurt it at the gym. The doctor examined it and told her to rest. The treatment is simple: rest, ice and no gym for two weeks.",
+          "text": "Two visits to the new clinic. This week the new clinic near Ray's house had two visitors from Leo's family. On Monday Ray went to see the doctor. A nurse weighed him and checked his blood pressure. The doctor said that it had changed since last year. It was a little high, so she asked whether he ate a lot of salt. She told him to use only a little salt, and she said that his condition was very good for his age. Physical exercise is good for him, so he must keep walking. On Wednesday Nan went to the clinic with a painful ankle. She had hurt it at the gym. The doctor examined it and told her to rest. The treatment is simple: rest, ice and no gym for two weeks.",
           "questions": [
             {
               "question": {

@@ -178,7 +178,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Ray: The doctor advised me to walk every day, because walking can prevent problems with your knees. She allowed me to ride my bike, but only slowly. Rose: That is easy for you, Ray. You always ride slowly!",
+          "audioText": "Ray: The doctor advised me to walk every day, because walking can help to prevent problems with your knees. She allowed me to ride my bike, but only slowly. Rose: That is easy for you, Ray. You always ride slowly!",
           "question": {
             "en": "What did the doctor allow Ray to do?",
             "th": "หมออนุญาตให้เรย์ทำอะไร"
@@ -221,7 +221,7 @@
             "The doctor listened to my chest.",
             "My knee is painful.",
             "She advised me to walk every day.",
-            "Walking can prevent problems.",
+            "Walking can help to prevent problems.",
             "The doctor allowed me to go home.",
             "Don't bend down quickly."
           ]
@@ -253,7 +253,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Ray's notes. Monday: the new clinic. The doctor listened to my chest and told me that it was fine. She told me to breathe in slowly, and then she asked me to bend my knee. It was painful, so she told me not to climb the stairs too often. She advised me to walk for thirty minutes every day, because it prevents problems with your knees. She allowed me to ride my bike, but she told me not to ride in the rain. She asked me to come back in two weeks.",
+          "text": "Ray's notes. Monday: the new clinic. The doctor listened to my chest and told me that it was fine. She told me to breathe in slowly, and then she asked me to bend my knee. It was painful, so she told me not to climb the stairs too often. She advised me to walk for thirty minutes every day, because it helps to prevent problems with your knees. She allowed me to ride my bike, but she told me not to ride in the rain. She asked me to come back in two weeks.",
           "questions": [
             {
               "question": {

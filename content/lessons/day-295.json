@@ -48,7 +48,7 @@
           },
           "phoneme": "intonation",
           "ipa": "intonation",
-          "tipTh": "คำถามตรง Are you ready? ↗ เสียงขึ้นตอนจบ แต่พอเล่าต่อ ประโยคกลายเป็นประโยคบอกเล่า เสียงตกตอนจบ: She asked if I was ready ↘ และ The nurse asked where I lived ↘ คนไทยมักขึ้นเสียงท้ายประโยคเพราะมีคำว่า if หรือ where ทั้งที่ไม่ได้ถามแล้ว",
+          "tipTh": "คำถามตรง Are you ready? ↗ เสียงขึ้นตอนจบ แต่พอเล่าต่อ ประโยคกลายเป็นประโยคบอกเล่า เสียงตกตอนจบ: She asked if I was ready ↘ และ The nurse asked where I lived ↘ คนไทยมักขึ้นเสียงท้ายประโยคเพราะมีคำว่า if หรือ where ทั้งที่ไม่ได้ถามแล้ว แต่ Do you know where ...? ยังเป็นคำถาม yes / no เสียงขึ้นตอนจบ",
           "examples": [
             "Are you ready?",
             "She asked if I was ready."
@@ -221,7 +221,7 @@
             "I wonder if the clinic is open.",
             "Write your date of birth on the form.",
             "Leo is curious about everything.",
-            "Please answer a short survey.",
+            "Please fill in a short survey.",
             "The new clinic is near the station."
           ]
         },

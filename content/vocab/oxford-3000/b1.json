@@ -1224,8 +1224,8 @@
     "ipa": { "us": "/ˈsɜːrveɪ/", "uk": "/ˈsɜːveɪ/" },
     "th": "แบบสำรวจ",
     "topics": ["communication"],
-    "examples": [{ "en": "Please answer a short survey about the clinic.", "th": "กรุณาตอบแบบสำรวจสั้น ๆ เกี่ยวกับคลินิก" }, { "en": "The survey asked how long we waited.", "th": "แบบสำรวจถามว่าเรารอนานเท่าไร" }],
-    "collocations": ["answer a survey", "a short survey"],
+    "examples": [{ "en": "Please fill in a short survey about the clinic.", "th": "กรุณากรอกแบบสำรวจสั้น ๆ เกี่ยวกับคลินิก" }, { "en": "The survey asked how long we waited.", "th": "แบบสำรวจถามว่าเรารอนานเท่าไร" }],
+    "collocations": ["fill in a survey", "a short survey"],
     "forms": { "plural": "surveys" }
   },
   {
@@ -1260,7 +1260,7 @@
     "ipa": { "us": "/briːð/", "uk": "/briːð/" },
     "th": "หายใจ",
     "topics": ["body_health"],
-    "examples": [{ "en": "Breathe in slowly, please.", "th": "หายใจเข้าช้า ๆ ครับ" }, { "en": "Ray breathes slowly when he walks up the hill.", "th": "เรย์หายใจช้า ๆ ตอนเดินขึ้นเนินเขา" }],
+    "examples": [{ "en": "Breathe in slowly, please.", "th": "หายใจเข้าช้า ๆ ครับ" }, { "en": "Fish cannot breathe out of water.", "th": "ปลาหายใจนอกน้ำไม่ได้" }],
     "collocations": ["breathe in", "breathe out"],
     "forms": { "past": "breathed", "pastParticiple": "breathed" }
   },
@@ -1296,7 +1296,7 @@
     "ipa": { "us": "/prɪˈvent/", "uk": "/prɪˈvent/" },
     "th": "ป้องกัน (ไม่ให้เกิดขึ้น)",
     "topics": ["body_health"],
-    "examples": [{ "en": "Walking every day can prevent problems with your knees.", "th": "การเดินทุกวันช่วยป้องกันปัญหาเรื่องเข่าได้" }, { "en": "Good shoes can prevent problems with your feet.", "th": "รองเท้าดี ๆ ช่วยป้องกันปัญหาที่เท้าได้" }],
+    "examples": [{ "en": "Walking every day can help to prevent problems with your knees.", "th": "การเดินทุกวันช่วยป้องกันปัญหาเรื่องเข่าได้" }, { "en": "Good shoes can prevent problems with your feet.", "th": "รองเท้าดี ๆ ช่วยป้องกันปัญหาที่เท้าได้" }],
     "collocations": ["prevent a problem"],
     "forms": { "past": "prevented", "pastParticiple": "prevented" }
   },
@@ -1784,7 +1784,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/sɪˈlekt/", "uk": "/sɪˈlekt/" },
-    "th": "คัดเลือก, เลือกจากรายการ",
+    "th": "เลือกจากรายการ (บนจอหรือในแอป)",
     "topics": ["technology"],
     "examples": [{ "en": "Select a song from the list.", "th": "เลือกเพลงจากรายการ" }, { "en": "Rose selected the easy lessons first.", "th": "โรสเลือกบทเรียนง่าย ๆ ก่อน" }],
     "collocations": ["select a song"],
@@ -1834,7 +1834,7 @@
     "ipa": { "us": "/feɪk/", "uk": "/feɪk/" },
     "th": "ปลอม",
     "topics": ["technology"],
-    "examples": [{ "en": "Ray got a fake message from a bank.", "th": "เรย์ได้ข้อความปลอมที่อ้างว่ามาจากธนาคาร" }, { "en": "This is a fake website.", "th": "นี่เป็นเว็บไซต์ปลอม" }],
+    "examples": [{ "en": "Ray got a fake message: it was not from his bank.", "th": "เรย์ได้ข้อความปลอม ไม่ได้มาจากธนาคารของเขา" }, { "en": "This is a fake website.", "th": "นี่เป็นเว็บไซต์ปลอม" }],
     "collocations": ["a fake message"],
     "forms": { "gradable": "no" }
   },
@@ -1882,8 +1882,8 @@
     "ipa": { "us": "/ˈsɪmbl/", "uk": "/ˈsɪmbl/" },
     "th": "สัญลักษณ์",
     "topics": ["technology"],
-    "examples": [{ "en": "Use a symbol like # in your password.", "th": "ใช้สัญลักษณ์อย่าง # ในรหัสผ่าน" }, { "en": "The symbol @ is in every email address.", "th": "สัญลักษณ์ @ อยู่ในที่อยู่อีเมลทุกอัน" }],
-    "collocations": ["a symbol like @"],
+    "examples": [{ "en": "Use letters, numbers and a symbol in your password.", "th": "ใช้ตัวอักษร ตัวเลข และสัญลักษณ์ในรหัสผ่าน" }, { "en": "A heart is a symbol of love.", "th": "รูปหัวใจเป็นสัญลักษณ์ของความรัก" }],
+    "collocations": ["a symbol of"],
     "forms": { "plural": "symbols" }
   },
   {
@@ -1966,7 +1966,7 @@
     "ipa": { "us": "/ˈɑːpəreɪt/", "uk": "/ˈɒpəreɪt/" },
     "th": "สั่งให้เครื่องทำงาน, ใช้งานเครื่อง",
     "topics": ["technology"],
-    "examples": [{ "en": "You can operate the machine with one button.", "th": "คุณสั่งให้เครื่องทำงานได้ด้วยปุ่มเดียว" }, { "en": "Ray can operate his new phone now.", "th": "ตอนนี้เรย์ใช้โทรศัพท์เครื่องใหม่เป็นแล้ว" }],
+    "examples": [{ "en": "You can operate the machine with one button.", "th": "คุณสั่งให้เครื่องทำงานได้ด้วยปุ่มเดียว" }, { "en": "Rose can operate the new washing machine with an app.", "th": "โรสสั่งให้เครื่องซักผ้าเครื่องใหม่ทำงานด้วยแอปได้" }],
     "collocations": ["operate a machine"],
     "forms": { "past": "operated", "pastParticiple": "operated" }
   },
