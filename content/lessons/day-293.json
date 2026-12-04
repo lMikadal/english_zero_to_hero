@@ -1,0 +1,388 @@
+{
+  "day": 293,
+  "phase": 4,
+  "week": 42,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: pass it on",
+    "th": "ทบทวน: ส่งต่อข้อความ"
+  },
+  "objectives": [
+    {
+      "en": "Pass on statements with said / told, the tense moved back and the time words changed",
+      "th": "ส่งต่อคำพูดด้วย said / told ถอยกาล และเปลี่ยนคำบอกเวลา"
+    },
+    {
+      "en": "Review the words of week 42: phone, work and home messages",
+      "th": "ทบทวนคำศัพท์สัปดาห์ 42: ข้อความทางโทรศัพท์ ที่ทำงาน และที่บ้าน"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d293-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม said สั้นเหมือน bed ส่วน that ออกเสียงเบา"
+          },
+          "text": "She said that she would call me back.",
+          "ipa": "/ʃi sed ðət ʃi wʊd kɔːl mi bæk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d293-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: เล่าต่อคำพูด",
+          "bodyTh": "said (that) + ประโยค หรือ told + คน + (that) + ประโยค กาลถอยหนึ่งขั้น: is → was, will → would, can → could, อดีต → had + ช่อง 3 (ถ้ายังจริงอยู่ ไม่ถอยก็ได้) ถ้าเล่าในวันอื่น: today → that day, tomorrow → the next day, yesterday → the day before\nผิดบ่อย: He said me ✗ → He told me ✓",
+          "examples": [
+            {
+              "en": "\"I am busy today.\" → She said she was busy that day.",
+              "th": "\"วันนี้ฉันยุ่ง\" → เธอบอกว่าวันนั้นเธอยุ่ง"
+            },
+            {
+              "en": "\"I will call you tomorrow.\" → He told me he would call me the next day.",
+              "th": "\"พรุ่งนี้ผมจะโทรหา\" → เขาบอกฉันว่าจะโทรหาในวันรุ่งขึ้น"
+            },
+            {
+              "en": "\"I lost my key yesterday.\" → Leo said he had lost his key the day before.",
+              "th": "\"เมื่อวานผมทำกุญแจหาย\" → ลีโอบอกว่าเขาทำกุญแจหายเมื่อวันก่อนหน้านั้น"
+            }
+          ],
+          "structures": [
+            "reported-statements",
+            "reported-time-place"
+          ]
+        },
+        {
+          "id": "d293-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Recording: Hello, this is the secretary from the children's department. I am calling for Dan. The conference has been moved to Thursday, and the topic of his presentation is the same. Please call me back before five. My line is busy in the morning, so please call after lunch. Thank you.",
+          "question": {
+            "en": "When should Dan call back?",
+            "th": "แดนควรโทรกลับเมื่อไร"
+          },
+          "choices": [
+            "After lunch and before five.",
+            "In the morning.",
+            "On Thursday."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d293-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Dan, Mali called. She said her kitchen tap was broken, and the pipe under the sink was old. She told me the heating in her friend's house was broken too. Dan: In Chiang Mai? Rose: Yes, her friend lives in the hills, and it's cold at night. Mali said she would call again the following day.",
+          "question": {
+            "en": "What did Mali say about her kitchen?",
+            "th": "มาลีพูดถึงครัวของเธอว่าอย่างไร"
+          },
+          "choices": [
+            "The tap was broken, and the pipe was old.",
+            "The cooker was new.",
+            "The bell was broken."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d293-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo: Ann sent me a voice message, but I couldn't understand it properly. I paused it and listened again. She said that she had received my request, and she would respond the next day. Rose: What request? Leo: A chess game!",
+          "question": {
+            "en": "What did Ann say in her message?",
+            "th": "แอนพูดอะไรในข้อความ"
+          },
+          "choices": [
+            "She had received his request, and she would respond the next day.",
+            "She couldn't play chess.",
+            "She had lost her phone."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d293-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "He told me that he would call back the next day.",
+          "accept": [
+            "He told me that he'd call back the next day"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d293-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "She mentioned that the shop was closed.",
+            "He admitted that he was wrong.",
+            "The radio warned us about the storm.",
+            "Please inform the office.",
+            "It is an urgent message.",
+            "I didn't know the voice on the phone.",
+            "Did you receive my email?",
+            "Dan is unable to come to the phone.",
+            "Please speak clearly and repeat your number.",
+            "Don't hang up.",
+            "The recording said the office was closed.",
+            "Please send me a short summary.",
+            "The chart is in the document.",
+            "Ring the bell at the door.",
+            "Has the post come yet?"
+          ]
+        },
+        {
+          "id": "d293-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: สัปดาห์นี้ใครส่งข้อความหรือโทรหาคุณ ส่งต่อว่าเขาพูดอะไร (ถ้าเป็นวันอื่นให้เปลี่ยนคำบอกเวลา)"
+          },
+          "prompt": "Who sent you a message or called you this week? Pass on what they said, and change the time words if it was on another day.",
+          "sampleAnswer": "On Tuesday my manager sent me an email. She said that the meeting was on Thursday, and she told me she would send the documents the next day. She also mentioned that the topic was the new schedule.",
+          "keywords": [
+            "said",
+            "told"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Rose's message book",
+        "th": "อ่าน: สมุดจดข้อความของโรส"
+      },
+      "exercises": [
+        {
+          "id": "d293-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Rose's message book. Monday: the school secretary called. She said that the following week's meeting was urgent, and she asked me to bring a chart. Tuesday: Dan received an email from his department. They informed him that his request for a new computer was ready, and they wanted a quick response. Wednesday: Nan left a voice message. She said her line was bad, but she would call back. She called back the next day and apologised. Thursday: a man from the water company came. He warned us that the pipe under the sink was old. He repeated it twice! Friday: the post came, and there was a reminder about the conference in Chiang Mai.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did the school secretary ask Rose to bring?",
+                "th": "เลขาฯ ของโรงเรียนขอให้โรสนำอะไรมา"
+              },
+              "choices": [
+                "A chart.",
+                "A computer.",
+                "A reminder."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When did Nan call back?",
+                "th": "แนนโทรกลับเมื่อไร"
+              },
+              "choices": [
+                "The next day, on Thursday.",
+                "On Monday.",
+                "She didn't call back."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the man from the water company warn them about?",
+                "th": "ผู้ชายจากบริษัทน้ำเตือนเรื่องอะไร"
+              },
+              "choices": [
+                "The pipe under the sink was old.",
+                "The heating was broken.",
+                "The tap was new."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d293-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำในช่องว่างเมื่อเล่าต่อในวันอื่น"
+          },
+          "text": "\"I am at the office today.\" → On Friday: Dan said he was at the office ___ day. \"I will come tomorrow.\" → He said he ___ come the next day.",
+          "answer": [
+            "that",
+            "would"
+          ]
+        },
+        {
+          "id": "d293-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำเป็นประโยค: เธอบอกฉันว่าการประชุมเป็นเรื่องด่วน"
+          },
+          "words": [
+            "She",
+            "told",
+            "me",
+            "the",
+            "meeting",
+            "was",
+            "urgent"
+          ],
+          "answer": "She told me the meeting was urgent",
+          "statementOnly": true
+        },
+        {
+          "id": "d293-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ถอยกาลและเปลี่ยนคำบอกเวลา)"
+          },
+          "th": "เมื่อวานเขาบอกฉันว่าเขาจะส่งเอกสารวันรุ่งขึ้น",
+          "accept": [
+            "Yesterday he told me that he would send the documents the next day",
+            "Yesterday he told me that he would send the documents the following day",
+            "Yesterday he told me that he would send the document the next day",
+            "Yesterday he told me that he would send the document the following day",
+            "Yesterday he told me that he'd send the documents the next day",
+            "Yesterday he told me that he'd send the documents the following day",
+            "Yesterday he told me that he'd send the document the next day",
+            "Yesterday he told me that he'd send the document the following day",
+            "Yesterday he told me he would send the documents the next day",
+            "Yesterday he told me he would send the documents the following day",
+            "Yesterday he told me he would send the document the next day",
+            "Yesterday he told me he would send the document the following day",
+            "Yesterday he told me he'd send the documents the next day",
+            "Yesterday he told me he'd send the documents the following day",
+            "Yesterday he told me he'd send the document the next day",
+            "Yesterday he told me he'd send the document the following day",
+            "Yesterday she told me that she would send the documents the next day",
+            "Yesterday she told me that she would send the documents the following day",
+            "Yesterday she told me that she would send the document the next day",
+            "Yesterday she told me that she would send the document the following day",
+            "Yesterday she told me that she'd send the documents the next day",
+            "Yesterday she told me that she'd send the documents the following day",
+            "Yesterday she told me that she'd send the document the next day",
+            "Yesterday she told me that she'd send the document the following day",
+            "Yesterday she told me she would send the documents the next day",
+            "Yesterday she told me she would send the documents the following day",
+            "Yesterday she told me she would send the document the next day",
+            "Yesterday she told me she would send the document the following day",
+            "Yesterday she told me she'd send the documents the next day",
+            "Yesterday she told me she'd send the documents the following day",
+            "Yesterday she told me she'd send the document the next day",
+            "Yesterday she told me she'd send the document the following day",
+            "Yesterday he said that he would send the documents the next day",
+            "Yesterday he said that he would send the documents the following day",
+            "Yesterday he said that he would send the document the next day",
+            "Yesterday he said that he would send the document the following day",
+            "Yesterday he said that he'd send the documents the next day",
+            "Yesterday he said that he'd send the documents the following day",
+            "Yesterday he said that he'd send the document the next day",
+            "Yesterday he said that he'd send the document the following day",
+            "Yesterday he said he would send the documents the next day",
+            "Yesterday he said he would send the documents the following day",
+            "Yesterday he said he would send the document the next day",
+            "Yesterday he said he would send the document the following day",
+            "Yesterday he said he'd send the documents the next day",
+            "Yesterday he said he'd send the documents the following day",
+            "Yesterday he said he'd send the document the next day",
+            "Yesterday he said he'd send the document the following day",
+            "Yesterday she said that she would send the documents the next day",
+            "Yesterday she said that she would send the documents the following day",
+            "Yesterday she said that she would send the document the next day",
+            "Yesterday she said that she would send the document the following day",
+            "Yesterday she said that she'd send the documents the next day",
+            "Yesterday she said that she'd send the documents the following day",
+            "Yesterday she said that she'd send the document the next day",
+            "Yesterday she said that she'd send the document the following day",
+            "Yesterday she said she would send the documents the next day",
+            "Yesterday she said she would send the documents the following day",
+            "Yesterday she said she would send the document the next day",
+            "Yesterday she said she would send the document the following day",
+            "Yesterday she said she'd send the documents the next day",
+            "Yesterday she said she'd send the documents the following day",
+            "Yesterday she said she'd send the document the next day",
+            "Yesterday she said she'd send the document the following day"
+          ]
+        },
+        {
+          "id": "d293-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กรุณาพูดชื่อของคุณให้ชัด ๆ",
+          "accept": [
+            "Please say your name clearly",
+            "Say your name clearly please",
+            "Please say your name clearly and slowly"
+          ]
+        },
+        {
+          "id": "d293-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write three messages that you received this week, or make them up. Who sent each one, and what did they say? Use said, told me and that day / the next day. Write five sentences.",
+          "minWords": 35
+        },
+        {
+          "id": "d293-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-urgent"
+        }
+      ]
+    }
+  ]
+}
