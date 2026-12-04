@@ -246,7 +246,7 @@
             {
               "partner": {
                 "en": "I see. Would you like to see some?",
-                "th": "ได้ครับ อยากดูสักสองสามรุ่นไหมครับ"
+                "th": "อ๋อ ครับ อยากดูสักสองสามรุ่นไหมครับ"
               },
               "sample": {
                 "en": "Yes, please. Can you show me two or three?",
@@ -273,7 +273,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "A smart home for Ray? On Saturday Leo's family went to a shop that sells electronic devices. They bought a new washing machine, because the old one was very noisy. It is automatic, and you can operate it with an app. In the shop there was a smart home: a system controlled the lights, the music and the TV. You could give a voice command, and there were no wires on the floor. Leo loved it. Ray said that he was behind the times and did not need it. However, he asked whether the smart lights needed batteries! Leo told him that they did not. \"Maybe one day,\" Ray said. Outside the shop, Dan looked at an electric car, because he wants one one day.",
+          "text": "A smart home for Ray? On Saturday Leo's family went to a shop that sells electronic devices. They bought a new washing machine, because the old one was very noisy. It is automatic, and you can operate it with an app. In the shop there was a smart home: a system controlled the lights, the music and the TV. You could give a voice command, and there were no wires on the floor. Leo loved it. Ray said that he was behind the times and did not need it. However, he asked whether the smart lights needed batteries! Leo told him that they did not. \"Maybe one day,\" Ray said. Outside the shop, Dan looked at an electric car. He would like to buy one some day.",
           "questions": [
             {
               "question": {

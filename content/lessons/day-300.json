@@ -97,15 +97,15 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Leo: I asked my cousin if I could visit him at the hospital one Saturday. Rose: What did he say? Leo: He said yes, but he told me to be very quiet there!",
+          "audioText": "Leo: I asked my cousin if I could visit him at the hospital one evening. Rose: What did he say? Leo: He said yes, but he told me to be very quiet there!",
           "question": {
-            "en": "What did Leo ask his cousin?",
-            "th": "ลีโอถามลูกพี่ลูกน้องว่าอะไร"
+            "en": "What did the cousin tell Leo to do?",
+            "th": "ลูกพี่ลูกน้องบอกให้ลีโอทำอะไร"
           },
           "choices": [
-            "If he could visit him at the hospital.",
-            "If he had a uniform.",
-            "Where he lived."
+            "To be very quiet there.",
+            "To come on Saturday.",
+            "Not to visit him."
           ],
           "answer": 0
         },
