@@ -77,7 +77,8 @@ import { checkAsAsForm, checkBothEitherForm, checkMakeDoForm, checkPassiveForm, 
 import { checkButComma, checkFirstDeterminer, checkPosSense, checkSampleCopiesModel, checkThaiSynonymAccept, checkUseInSentenceCopy } from "./sense-and-style";
 import { checkRelativeAccept, checkRelativeForm } from "./relative-form";
 import { checkCardPlanningNote, checkModelLength } from "./model-length";
-import { checkReportedForm, checkReportedSameDayShift, checkReportedThatAccept } from "./reported-form";
+import { checkIfWhetherAccept, checkReportedCommandForm, checkReportedForm, checkReportedQuestionOrder, checkReportedSameDayShift, checkReportedThatAccept } from "./reported-form";
+import { checkAlthoughBut, checkForTo, checkHoweverPunctuation, checkPurposeAccept, checkSoThatTo } from "./linking-form";
 import { checkPhrasalAccept, checkPhrasalBlank, checkPhrasalOrder } from "./phrasal-form";
 import { checkUseInSentence } from "./use-in-sentence";
 import { checkRoleplay } from "./roleplay";
@@ -119,6 +120,14 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkReportedForm(ctx),
     ...checkReportedThatAccept(ctx),
     ...checkReportedSameDayShift(ctx),
+    ...checkReportedQuestionOrder(ctx),
+    ...checkReportedCommandForm(ctx),
+    ...checkIfWhetherAccept(ctx),
+    ...checkAlthoughBut(ctx),
+    ...checkHoweverPunctuation(ctx),
+    ...checkSoThatTo(ctx),
+    ...checkForTo(ctx),
+    ...checkPurposeAccept(ctx),
     ...checkModelLength(ctx),
     ...checkCardPlanningNote(ctx),
     ...checkStrictContraction(ctx),

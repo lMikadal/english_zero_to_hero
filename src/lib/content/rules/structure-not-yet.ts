@@ -4,7 +4,8 @@
 // "so / such", future "will" for decisions, noun clauses after "know / think") are NOT here: leave them to the reviewer.
 // Conditionals (if / unless) and the present continuous for the future were detectors here until weeks 28-29; they are now ERROR gates of grammar-not-yet; so are would beyond would like (204) and could / was able to (211) since weeks 30-31,
 // and where / whose relatives (246) and the phrasal verbs of the bank (253 / 254, one gate per entry) since weeks 36-37, and might / may (260) since week 38,
-// and the present perfect continuous (281), the perfect passive (282) and reported statements (288, 289) since weeks 41-42.
+// and the present perfect continuous (281), the perfect passive (282) and reported statements (288, 289) since weeks 41-42,
+// and reported questions (295) and reported commands (296) since week 43.
 import type { Problem } from "../loader";
 import type { Exercise } from "../schema";
 import { isParticipleLike } from "@/lib/answers/equivalents";
@@ -20,8 +21,6 @@ export const STRUCTURE_NOT_YET_RULE = "structure-not-yet";
 export const PHASE_4_DAY = 271;
 /** The real days of the phase-4 structures (approved outline, docs/CURRICULUM.md 7.3). Each detector waits for its own week. */
 export const PAST_PERFECT_DAY = 274;
-export const REPORTED_QUESTIONS_DAY = 295;
-export const REPORTED_COMMANDS_DAY = 296;
 export const IT_ADJ_TO_DAY = 310;
 export const THIRD_CONDITIONAL_DAY = 316;
 export const SHOULD_HAVE_DAY = 323;
@@ -50,10 +49,7 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
     id: "non-defining-relative", day: NON_DEFINING_DAY, what: "a non-defining relative clause (a comma + who / which: My friend, who lives in Chiang Mai, ...)",
     test: (s, h) => !s.trim().endsWith("?") && [...s.matchAll(/\b([a-z]+)\s*,\s*(?:who|which)\s+[a-z]/g)].some((m) => h.nouns.has(m[1]) || NAMES.has(m[1])),
   },
-  // reported statements (said (that) / told + person (that) + a clause, 288) and their time words (289) are ERROR gates of grammar-not-yet since week 42
-  { id: "reported-question", day: REPORTED_QUESTIONS_DAY, what: "a reported question (asked (me) if / whether)", test: (s) => /\basked\s+(?:(?:me|him|her|us|them|you)\s+)?(?:if|whether)\b/.test(s) },
-  // only "told + person + (not) to": "asked us to write" is the ordinary verb pattern ask + person + to (phase 3), not the reported-command card
-  { id: "reported-command", day: REPORTED_COMMANDS_DAY, what: "a reported command (told me to / told him not to)", test: (s) => /\btold\s+(?:me|him|her|us|them|you)\s+(?:not\s+)?to\s+[a-z]/.test(s) },
+  // reported statements (288, 289), reported questions (295) and reported commands (296) are ERROR gates of grammar-not-yet since weeks 42-43
   { id: "bare-quote-command", day: NEVER_DAY, what: "a bare reported command (The referee says stop: use a verb, The referee stops the match)", test: (s) => /\b(?:referee|teacher|coach|police|guard|doctor|boss|manager)\s+(?:says|said)\s+(?:stop|go|wait|run|sit|stand)\b/.test(s) },
   // might / may (260) are an ERROR gate of grammar-not-yet since week 38 (modals-deduction); shall (offers, suggestions) stays phase 4
   { id: "shall", day: SHALL_DAY, what: "shall for offers and suggestions (Shall we go? Shall I help you?)", test: (s) => /\bshall\b/.test(s) },
