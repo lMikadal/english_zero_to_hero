@@ -19,7 +19,8 @@
 //                                 If + present, present (no will / going to) must also accept the When form in both clause orders
 //                                 (docs/CURRICULUM.md, writing note of weeks 28-29). will in the main clause stays a manual extra.
 //  "unless-if-not-accept" (ERROR) a translation that accepts "unless" must also accept "if ... not" (Thai ถ้าไม่ / เว้นแต่ allows both).
-import { canonicalAnswer } from "@/lib/answers/equivalents";
+import { canonicalAnswer, isParticipleLike } from "@/lib/answers/equivalents";
+import { BASE_LIKE_PARTICIPLES } from "./lexicon";
 import { normalizeAnswer } from "@/lib/answers/normalize";
 import type { Problem } from "../loader";
 import { PROPER_NAMES } from "./allowlists";
@@ -76,7 +77,10 @@ export function checkConditionalForm(ctx: RuleContext): Problem[] {
   return problems;
 }
 
-const expandModals = (s: string) => s.replace(/\b([A-Za-z]+)['’]d\b(?!\s+(?:been|better)\b)/g, "$1 would").replace(/\b([A-Za-z]+)['’]ll\b/g, "$1 will");
+// 'd before a past participle is had ("if she'd taken", the past perfect and the third conditional, weeks 40 and 46); before a base verb it is would
+const expandModals = (s: string) => s
+  .replace(/\b([A-Za-z]+)['’]d\s+(?:(?:already|never|just|not)\s+)?([A-Za-z]+)\b/g, (m: string, who: string, w: string) => (isParticipleLike(w.toLowerCase()) && !BASE_LIKE_PARTICIPLES.has(w.toLowerCase()) && w.toLowerCase() !== "been" ? m.replace(/['’]d\b/, " had") : m))
+  .replace(/\b([A-Za-z]+)['’]d\b(?!\s+(?:been|better)\b)/g, "$1 would").replace(/\b([A-Za-z]+)['’]ll\b/g, "$1 will");
 const norm = (s: string) => canonicalAnswer(normalizeAnswer(expandModals(s)));
 const CONJ = new Set(["if", "unless", "when", "while", "before", "after", "although"]); // although since week 44
 const CLAUSE_OPENERS = new Set([...SUBJECT_PRONOUNS, ...NAMES, "the", "my", "your", "his", "her", "our", "their", "a", "an", "this", "that", "there"]);
