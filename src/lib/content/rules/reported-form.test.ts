@@ -49,3 +49,19 @@ describe("reported-that-accept (error): a typed reported statement must be accep
     expect(run(["Ann told me a story", "Leo said hello", "Dan told him to rest", "Ray says a calm life is good"])).toEqual([]);
   });
 });
+
+describe("reported-that-accept (PR #114 review): told + person also needs said to + person; a Thai time after บอก needs the X said yesterday order", () => {
+  const trTh = (th: string, accept: string[]): Exercise => ({ id: exId(288, "write"), type: "translate_th_en", instruction, th, accept });
+  const msgs = (th: string, accept: string[]) => checkReportedThatAccept(ctxOf(trTh(th, accept))).map((p) => p.message).join(" ");
+  it("asks for said to me when told me is accepted", () => {
+    const m = msgs("แนนบอกฉันว่าเธอเหนื่อย", ["Nan told me that she was tired", "Nan told me she was tired"]);
+    expect(m).toContain('"Nan said to me that she was tired"');
+    expect(m).toContain('"Nan said to me she was tired"');
+    expect(msgs("แนนบอกฉันว่าเธอเหนื่อย", ["Nan told me that she was tired", "Nan told me she was tired", "Nan said to me that she was tired", "Nan said to me she was tired"])).toBe("");
+  });
+  it("asks for X said yesterday ... when the Thai puts เมื่อวาน after บอก, and not when it comes first", () => {
+    const acc = ["Yesterday Nan said that she was tired", "Yesterday Nan said she was tired"];
+    expect(msgs("แนนบอกเมื่อวานว่าเธอเหนื่อย", acc)).toContain('"Nan said yesterday that she was tired"');
+    expect(msgs("เมื่อวานแนนบอกว่าเธอเหนื่อย", acc)).toBe("");
+  });
+});
