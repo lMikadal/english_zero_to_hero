@@ -152,8 +152,8 @@
               "answer": "a"
             },
             {
-              "a": "same",
-              "b": "shame",
+              "a": "sea",
+              "b": "she",
               "answer": "b"
             }
           ],
@@ -701,8 +701,7 @@
           "answer": "A new playground has been built near the school",
           "accept": [
             "Has a new playground been built near the school",
-            "Near the school a new playground has been built",
-            "Near the school has a new playground been built"
+            "Near the school a new playground has been built"
           ]
         },
         {
@@ -753,7 +752,7 @@
           "id": "c300-write-06",
           "type": "fill_blank",
           "instruction": {
-            "th": "เติมคำในช่องว่างเมื่อเล่าต่อ (ช่องแรกเติม said หรือ told ช่องสามเล่าในวันเดียวกัน ช่องสี่เล่าในวันอื่น)"
+            "th": "เติมคำในช่องว่างเมื่อเล่าต่อ (ช่องแรกเติม said หรือ told ช่องสองถอยกาล ช่องสามเล่าในวันเดียวกัน ช่องสี่เล่าในวันอื่น)"
           },
           "text": "Kate said, \"I am very tired.\" I tell Tom: Kate ___ me that she was very tired. Tom said, \"I will help you.\" Later I say: Tom said that he ___ help me. This morning my sister said, \"I will visit you tomorrow.\" This evening I tell a friend: My sister said that she would visit me ___. On Monday Tom said, \"I am busy today.\" On Friday I tell Kate: Tom said that he was busy ___ day.",
           "answer": [
@@ -767,7 +766,7 @@
           "id": "c300-write-07",
           "type": "translate_th_en",
           "instruction": {
-            "th": "แปลเป็นภาษาอังกฤษ"
+            "th": "แปลเป็นภาษาอังกฤษ (โรงหนัง = cinema, หนัง = film)"
           },
           "th": "เมื่อวานพอเราไปถึงโรงหนัง หนังก็เริ่มไปแล้ว",
           "accept": [
@@ -866,7 +865,55 @@
             "Yesterday by the time we reached the cinema, the film had already begun",
             "By the time we reached the cinema yesterday, the film had already begun",
             "The film had already begun by the time we reached the cinema yesterday",
-            "Yesterday the film had already begun by the time we reached the cinema"
+            "Yesterday the film had already begun by the time we reached the cinema",
+            "Yesterday when we got to the cinema, the film had started already",
+            "When we got to the cinema yesterday, the film had started already",
+            "The film had started already when we got to the cinema yesterday",
+            "Yesterday the film had started already when we got to the cinema",
+            "Yesterday when we got to the cinema, the film had begun already",
+            "When we got to the cinema yesterday, the film had begun already",
+            "The film had begun already when we got to the cinema yesterday",
+            "Yesterday the film had begun already when we got to the cinema",
+            "Yesterday by the time we got to the cinema, the film had started already",
+            "By the time we got to the cinema yesterday, the film had started already",
+            "The film had started already by the time we got to the cinema yesterday",
+            "Yesterday the film had started already by the time we got to the cinema",
+            "Yesterday by the time we got to the cinema, the film had begun already",
+            "By the time we got to the cinema yesterday, the film had begun already",
+            "The film had begun already by the time we got to the cinema yesterday",
+            "Yesterday the film had begun already by the time we got to the cinema",
+            "Yesterday when we arrived at the cinema, the film had started already",
+            "When we arrived at the cinema yesterday, the film had started already",
+            "The film had started already when we arrived at the cinema yesterday",
+            "Yesterday the film had started already when we arrived at the cinema",
+            "Yesterday when we arrived at the cinema, the film had begun already",
+            "When we arrived at the cinema yesterday, the film had begun already",
+            "The film had begun already when we arrived at the cinema yesterday",
+            "Yesterday the film had begun already when we arrived at the cinema",
+            "Yesterday by the time we arrived at the cinema, the film had started already",
+            "By the time we arrived at the cinema yesterday, the film had started already",
+            "The film had started already by the time we arrived at the cinema yesterday",
+            "Yesterday the film had started already by the time we arrived at the cinema",
+            "Yesterday by the time we arrived at the cinema, the film had begun already",
+            "By the time we arrived at the cinema yesterday, the film had begun already",
+            "The film had begun already by the time we arrived at the cinema yesterday",
+            "Yesterday the film had begun already by the time we arrived at the cinema",
+            "Yesterday when we reached the cinema, the film had started already",
+            "When we reached the cinema yesterday, the film had started already",
+            "The film had started already when we reached the cinema yesterday",
+            "Yesterday the film had started already when we reached the cinema",
+            "Yesterday when we reached the cinema, the film had begun already",
+            "When we reached the cinema yesterday, the film had begun already",
+            "The film had begun already when we reached the cinema yesterday",
+            "Yesterday the film had begun already when we reached the cinema",
+            "Yesterday by the time we reached the cinema, the film had started already",
+            "By the time we reached the cinema yesterday, the film had started already",
+            "The film had started already by the time we reached the cinema yesterday",
+            "Yesterday the film had started already by the time we reached the cinema",
+            "Yesterday by the time we reached the cinema, the film had begun already",
+            "By the time we reached the cinema yesterday, the film had begun already",
+            "The film had begun already by the time we reached the cinema yesterday",
+            "Yesterday the film had begun already by the time we reached the cinema"
           ]
         },
         {
