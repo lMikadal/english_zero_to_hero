@@ -1,0 +1,477 @@
+{
+  "day": 272,
+  "phase": 4,
+  "week": 39,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "I did it myself: reflexive pronouns",
+    "th": "ทำเองกับมือ: myself, himself, themselves"
+  },
+  "objectives": [
+    {
+      "en": "Say who did a job without help: I painted it myself. Leo walked to school by himself",
+      "th": "บอกว่าใครทำงานเองโดยไม่มีคนช่วย: I painted it myself. Leo walked to school by himself"
+    },
+    {
+      "en": "Talk about small jobs at home: fixing, cutting and following instructions",
+      "th": "พูดเรื่องงานเล็ก ๆ ในบ้าน: ซ่อม ตัด และทำตามวิธีใช้"
+    },
+    {
+      "en": "Stress the end of myself and themselves",
+      "th": "เน้นเสียงท้ายคำ myself และ themselves"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-myself",
+    "v-yourself",
+    "v-himself",
+    "v-herself",
+    "v-itself",
+    "v-ourselves",
+    "v-themselves",
+    "v-cut",
+    "v-instruction"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress on -self",
+        "th": "เน้นเสียงที่ -self"
+      },
+      "exercises": [
+        {
+          "id": "d272-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈself/",
+          "tipTh": "myself, yourself, himself, herself, itself เน้นเสียงพยางค์หลัง: maɪˈself ส่วน ourselves, themselves เน้นที่ -selves: ðəmˈselvz คนไทยมักเน้นพยางค์แรก (ˈmaɪself) ฟังแล้วไม่เป็นธรรมชาติ ในประโยคคำนี้มักอยู่ท้ายและได้เสียงเน้นของประโยคด้วย: I did it myˈself",
+          "examples": [
+            "myself",
+            "himself",
+            "themselves"
+          ]
+        },
+        {
+          "id": "d272-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นเสียงที่ -self ท้ายประโยค"
+          },
+          "text": "I fixed the lamp myself.",
+          "ipa": "/aɪ fɪkst ðə læmp maɪˈself/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: jobs at home",
+        "th": "ฟัง: งานในบ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d272-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "myself, himself, themselves: ทำเอง",
+          "bodyTh": "ใช้เมื่อผู้ทำกับผู้ถูกทำเป็นคนเดียวกัน (Dan cut himself.) หรือเน้นว่าทำเอง ไม่มีใครช่วย (I painted it myself.) by myself = คนเดียว ไม่มีคนช่วย คู่: I → myself, you → yourself (หลายคน yourselves), he → himself, she → herself, it → itself, we → ourselves, they → themselves\nผิดบ่อย: He did it hisself ✗ → He did it himself ✓ และ Myself went to the market ✗ → I went to the market ✓",
+          "examples": [
+            {
+              "en": "Rose fixed the lamp herself.",
+              "th": "โรสซ่อมโคมไฟเอง"
+            },
+            {
+              "en": "We painted the fence ourselves.",
+              "th": "พวกเราทาสีรั้วกันเอง"
+            },
+            {
+              "en": "Be careful! Don't cut yourself.",
+              "th": "ระวังนะ อย่าให้มีดบาดตัวเอง"
+            },
+            {
+              "en": "Leo walked to school by himself.",
+              "th": "ลีโอเดินไปโรงเรียนคนเดียว"
+            }
+          ],
+          "structures": [
+            "reflexives"
+          ],
+          "table": [
+            [
+              "ประธาน",
+              "คำที่ใช้"
+            ],
+            [
+              "I",
+              "myself"
+            ],
+            [
+              "you",
+              "yourself"
+            ],
+            [
+              "he / she / it",
+              "himself / herself / itself"
+            ],
+            [
+              "we / they",
+              "ourselves / themselves"
+            ]
+          ]
+        },
+        {
+          "id": "d272-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครซ่อมรั้วของเพื่อนบ้าน"
+          },
+          "audioText": "Leo: The storm broke the neighbour's fence. Dan: I know. Your mother and I fixed it ourselves this morning. She read the instructions, and I cut the wood. Leo: Did Grandfather help? Dan: No, we did it by ourselves. And look, the new gate closes by itself!",
+          "question": {
+            "en": "Who fixed the neighbour's fence?",
+            "th": "ใครซ่อมรั้วของเพื่อนบ้าน"
+          },
+          "choices": [
+            "Dan and Rose.",
+            "The neighbour herself.",
+            "Ray and Leo."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d272-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-myself"
+            },
+            {
+              "vocabId": "v-yourself"
+            },
+            {
+              "vocabId": "v-himself"
+            },
+            {
+              "vocabId": "v-herself"
+            },
+            {
+              "vocabId": "v-itself"
+            }
+          ]
+        },
+        {
+          "id": "d272-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-ourselves"
+            },
+            {
+              "vocabId": "v-themselves"
+            },
+            {
+              "vocabId": "v-cut"
+            },
+            {
+              "vocabId": "v-instruction"
+            }
+          ]
+        },
+        {
+          "id": "d272-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเรย์แล้วตอบว่าตอนอายุสิบสองเรย์ทำอะไรเอง"
+          },
+          "audioText": "Ray: When I was a boy, there was no shop in our village. We made everything ourselves. My father made our chairs himself, and my mother cut our hair herself. I made a table by myself when I was twelve. There were no instructions!",
+          "question": {
+            "en": "What did Ray make by himself when he was twelve?",
+            "th": "ตอนอายุสิบสอง เรย์ทำอะไรเองคนเดียว"
+          },
+          "choices": [
+            "A table.",
+            "A chair.",
+            "A fence."
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: did you do it yourself?",
+        "th": "พูด: คุณทำเองเหรอ"
+      },
+      "exercises": [
+        {
+          "id": "d272-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I did it myself.",
+            "Did you paint it yourself?",
+            "Leo made his bed himself.",
+            "Rose fixed the lamp herself.",
+            "The gate closes by itself.",
+            "We did it ourselves.",
+            "They tidied the room themselves.",
+            "Read the instructions first.",
+            "Cut the wood slowly."
+          ]
+        },
+        {
+          "id": "d272-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: เพื่อนมาเห็นชั้นวางของใหม่ที่คุณทำเอง"
+          },
+          "scenario": {
+            "en": "You made a new shelf yourself. A friend visits and asks about it.",
+            "th": "คุณทำชั้นวางของใหม่เอง เพื่อนมาเยี่ยมและถามถึงมัน"
+          },
+          "aiRole": "a friend who visits your home",
+          "goals": [
+            {
+              "en": "Say that you made it yourself",
+              "th": "บอกว่าคุณทำเอง"
+            },
+            {
+              "en": "Say one problem you had",
+              "th": "บอกปัญหาหนึ่งอย่างที่เจอ"
+            },
+            {
+              "en": "Say the next job you will do yourself",
+              "th": "บอกงานต่อไปที่จะทำเอง"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "What a nice shelf! Where did you buy it?",
+                "th": "ชั้นวางของสวยจัง ซื้อมาจากไหน"
+              },
+              "sample": {
+                "en": "I did not buy it. I made it myself.",
+                "th": "ฉันไม่ได้ซื้อ ฉันทำเอง"
+              },
+              "hint": {
+                "th": "บอกว่าคุณทำเอง ใช้ myself"
+              }
+            },
+            {
+              "partner": {
+                "en": "Was it easy or difficult?",
+                "th": "ง่ายหรือยาก"
+              },
+              "sample": {
+                "en": "It was difficult. I cut my hand, but it is fine now.",
+                "th": "ยากนะ ฉันทำมือบาด แต่ตอนนี้ไม่เป็นไรแล้ว"
+              },
+              "hint": {
+                "th": "บอกว่ายากไหม และปัญหาหนึ่งอย่างที่เจอ"
+              }
+            },
+            {
+              "partner": {
+                "en": "Do you often fix things by yourself?",
+                "th": "คุณซ่อมของเองบ่อยไหม"
+              },
+              "sample": {
+                "en": "Yes, I do. I like to fix things myself.",
+                "th": "ใช่ ฉันชอบซ่อมของเอง"
+              },
+              "hint": {
+                "th": "บอกว่าซ่อมของเองบ่อยแค่ไหน"
+              }
+            },
+            {
+              "partner": {
+                "en": "What is your next job at home?",
+                "th": "งานต่อไปในบ้านของคุณคืออะไร"
+              },
+              "sample": {
+                "en": "I will paint my bedroom door myself.",
+                "th": "ฉันจะทาสีประตูห้องนอนเอง"
+              },
+              "hint": {
+                "th": "บอกงานต่อไปที่จะทำเอง"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a busy day at home",
+        "th": "อ่าน: วันยุ่ง ๆ ที่บ้าน"
+      },
+      "exercises": [
+        {
+          "id": "d272-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "After the storm, Leo's family had a lot of jobs at home. The wind broke the neighbour's fence, so Dan and Rose fixed it themselves. Rose read the instructions, and Dan cut the wood. Unfortunately, Dan cut himself a little, but it was not serious. Leo wanted to help too. He painted the garden gate by himself, and he was very proud. The cat helped in its own way: it walked on the gate before it was dry and then washed itself for an hour! In the evening Ray came. \"When I was young, we did everything ourselves,\" he said. The neighbour brought a cake. \"Thank you! Did you do all this yourself, Dan?\" she asked. \"No,\" said Dan. \"We did it ourselves, all three of us.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who fixed the neighbour's fence?",
+                "th": "ใครซ่อมรั้วของเพื่อนบ้าน"
+              },
+              "choices": [
+                "Dan and Rose.",
+                "The neighbour.",
+                "Ray."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo do by himself?",
+                "th": "ลีโอทำอะไรเองคนเดียว"
+              },
+              "choices": [
+                "He painted the garden gate.",
+                "He cut the wood.",
+                "He read the instructions."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the cat do?",
+                "th": "แมวทำอะไร"
+              },
+              "choices": [
+                "It walked on the gate and then washed itself.",
+                "It broke the fence.",
+                "It ate the cake."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: myself, himself, themselves",
+        "th": "เขียน: myself, himself, themselves"
+      },
+      "exercises": [
+        {
+          "id": "d272-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม myself, himself หรือ themselves"
+          },
+          "text": "I made this card ___. Leo walked to school by ___. The children tidied the room ___.",
+          "answer": [
+            "myself",
+            "himself",
+            "themselves"
+          ]
+        },
+        {
+          "id": "d272-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "My",
+            "sister",
+            "fixed",
+            "the",
+            "lamp",
+            "herself"
+          ],
+          "answer": "My sister fixed the lamp herself",
+          "statementOnly": true,
+          "accept": [
+            "My sister herself fixed the lamp"
+          ]
+        },
+        {
+          "id": "d272-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานฉันทาสีห้องนอนเอง",
+          "accept": [
+            "Yesterday I painted my bedroom myself",
+            "Yesterday I painted my bedroom by myself",
+            "Yesterday I painted the bedroom myself",
+            "Yesterday I painted the bedroom by myself",
+            "I painted my bedroom myself yesterday",
+            "I painted my bedroom by myself yesterday",
+            "I painted the bedroom myself yesterday",
+            "I painted the bedroom by myself yesterday"
+          ]
+        },
+        {
+          "id": "d272-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ระวังนะ อย่าให้มีดบาดตัวเอง",
+          "accept": [
+            "Be careful. Don't cut yourself",
+            "Be careful. Don't cut yourself with the knife",
+            "Be careful. Do not cut yourself",
+            "Be careful. Do not cut yourself with the knife"
+          ]
+        },
+        {
+          "id": "d272-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-myself",
+          "prompt": "เล่าเรื่องงานในบ้านหนึ่งอย่างที่คุณทำเองโดยไม่มีใครช่วย (แต่งได้) ใช้ myself หรือ by myself",
+          "samples": [
+            {
+              "en": "I tidied the kitchen by myself yesterday.",
+              "th": "เมื่อวานฉันเก็บห้องครัวคนเดียว"
+            },
+            {
+              "en": "Last week I fixed my bike myself.",
+              "th": "สัปดาห์ที่แล้วฉันซ่อมจักรยานเอง"
+            }
+          ]
+        },
+        {
+          "id": "d272-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-themselves"
+        }
+      ]
+    }
+  ]
+}

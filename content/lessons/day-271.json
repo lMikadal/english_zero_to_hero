@@ -1,0 +1,396 @@
+{
+  "day": 271,
+  "phase": 4,
+  "week": 39,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "There was a storm: there was, there were, there will be",
+    "th": "มีพายุ: there was, there were, there will be"
+  },
+  "objectives": [
+    {
+      "en": "Say what there was and what there will be: There was a storm. There were two trees. There will be a market",
+      "th": "บอกว่าเคยมีอะไรและจะมีอะไร: There was a storm. There were two trees. There will be a market"
+    },
+    {
+      "en": "Ask and answer about town news: Was there any damage? Will there be more rain?",
+      "th": "ถามและตอบเรื่องข่าวในเมือง: Was there any damage? Will there be more rain?"
+    },
+    {
+      "en": "Say was and were weakly after there",
+      "th": "พูด was และ were เบาหลัง there"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-hit",
+    "v-branch",
+    "v-damage",
+    "v-fortunately",
+    "v-unfortunately",
+    "v-warning",
+    "v-immediately",
+    "v-volunteer"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak was and were",
+        "th": "was และ were เสียงเบา"
+      },
+      "exercises": [
+        {
+          "id": "d271-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "was",
+          "ipa": "/wəz/",
+          "tipTh": "ใน there was และ there were คำว่า was ออกเสียงเบา /wəz/ were ออกเสียงเบา /wər/ และ there ก็เบา /ðər/ คำที่เน้นคือคำนามที่ตามมา: there was a ˈstorm คนไทยมักพูด was ชัดและหนักทุกครั้ง ประโยคจึงฟังแข็ง ให้พูดสามคำแรกเร็ว ๆ ติดกันแล้วเน้นคำนาม",
+          "examples": [
+            "There was a storm.",
+            "There were two trees."
+          ]
+        },
+        {
+          "id": "d271-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม was ออกเสียงเบา /wəz/ เน้นที่ storm"
+          },
+          "text": "There was a storm last night.",
+          "ipa": "/ðər wəz ə stɔːrm læst naɪt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: town news",
+        "th": "ฟัง: ข่าวในเมือง"
+      },
+      "exercises": [
+        {
+          "id": "d271-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "there was / there were / there will be: บอกว่ามี",
+          "bodyTh": "มี ... ในอดีต → There was + นามเอกพจน์หรือนามนับไม่ได้ (There was a storm.) และ There were + นามพหูพจน์ (There were two trees.) จะมี → There will be ใช้ได้ทั้งเอกพจน์และพหูพจน์ ถาม: Was there ...? Were there ...? Will there be ...? ปฏิเสธ: There wasn't / weren't / won't be ...\nผิดบ่อย: It had a storm ✗ → There was a storm ✓ และ There was many people ✗ → There were many people ✓",
+          "examples": [
+            {
+              "en": "There was a strong storm last night.",
+              "th": "เมื่อคืนมีพายุแรง"
+            },
+            {
+              "en": "There were two big branches on the road.",
+              "th": "มีกิ่งไม้ใหญ่สองกิ่งอยู่บนถนน"
+            },
+            {
+              "en": "Was there any damage? No, there wasn't.",
+              "th": "มีความเสียหายไหม ไม่มี"
+            },
+            {
+              "en": "There will be more rain tomorrow.",
+              "th": "พรุ่งนี้จะมีฝนตกอีก"
+            }
+          ],
+          "structures": [
+            "there-was-will-be"
+          ],
+          "table": [
+            [
+              "เวลา",
+              "เอกพจน์ / นับไม่ได้",
+              "พหูพจน์"
+            ],
+            [
+              "อดีต",
+              "There was a storm.",
+              "There were two trees."
+            ],
+            [
+              "คำถาม",
+              "Was there any damage?",
+              "Were there many people?"
+            ],
+            [
+              "อนาคต",
+              "There will be a market.",
+              "There will be two markets."
+            ]
+          ]
+        },
+        {
+          "id": "d271-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าวแล้วตอบว่ากิ่งไม้ใหญ่หล่นลงที่ไหน"
+          },
+          "audioText": "Radio: Good morning. A strong storm hit our town last night. There was a lot of rain, and there were strong winds. A big branch fell on a car near the library. Fortunately, there was nobody in the car, and nobody was hurt.",
+          "question": {
+            "en": "Where did the big branch fall?",
+            "th": "กิ่งไม้ใหญ่หล่นลงที่ไหน"
+          },
+          "choices": [
+            "On a car near the library.",
+            "On the roof of the library.",
+            "On a bus near the park."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d271-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-hit"
+            },
+            {
+              "vocabId": "v-branch"
+            },
+            {
+              "vocabId": "v-damage"
+            },
+            {
+              "vocabId": "v-fortunately"
+            },
+            {
+              "vocabId": "v-unfortunately"
+            },
+            {
+              "vocabId": "v-warning"
+            },
+            {
+              "vocabId": "v-immediately"
+            },
+            {
+              "vocabId": "v-volunteer"
+            }
+          ]
+        },
+        {
+          "id": "d271-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าพรุ่งนี้เช้าจะมีใครที่สวนสาธารณะ"
+          },
+          "audioText": "Rose: Was there any damage in the park? Neighbour: Yes, there were branches everywhere. Unfortunately, two old trees fell. Some volunteers came immediately, but there was too much work. There will be more volunteers in the park tomorrow morning. Rose: Good! Leo and I will help them.",
+          "question": {
+            "en": "Who will there be in the park tomorrow morning?",
+            "th": "พรุ่งนี้เช้าจะมีใครอยู่ที่สวนสาธารณะ"
+          },
+          "choices": [
+            "More volunteers.",
+            "The police.",
+            "Nobody."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d271-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "There was no damage to our house."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: tell the news",
+        "th": "พูด: เล่าข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d271-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "There was a storm last night.",
+            "There were branches on the road.",
+            "Was there any damage?",
+            "Fortunately, nobody was hurt.",
+            "Unfortunately, two old trees fell.",
+            "There was a warning on the radio.",
+            "The volunteers came immediately.",
+            "The storm hit the town at ten.",
+            "There will be more rain tomorrow."
+          ]
+        },
+        {
+          "id": "d271-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าเรื่องพายุหรือฝนตกหนักที่เคยเกิดในเมืองของคุณ (แต่งได้) บอกว่ามีอะไรบ้าง (there was / there were) แล้วบอกเรื่องที่โชคดีหนึ่งอย่างด้วย fortunately"
+          },
+          "prompt": "Tell me about a storm or a lot of rain in your town. What was there? What was lucky?",
+          "sampleAnswer": "Last year there was a big storm in my town. There were branches on every road. Fortunately, there was no damage to my house.",
+          "keywords": [
+            "there",
+            "fortunately"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: after the storm",
+        "th": "อ่าน: หลังพายุ"
+      },
+      "exercises": [
+        {
+          "id": "d271-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Town news: after the storm. A strong storm hit our town last night. There was heavy rain for six hours, and there were strong winds. A big branch fell on a car near the library. Fortunately, there was nobody in the car. There was some damage to the library roof, but nobody was hurt. Volunteers came immediately this morning. There were about forty volunteers, and they tidied the park and the roads. Unfortunately, there was a new storm warning on the radio this afternoon: there will be more rain tonight. Will there be a clean-up day? Yes, there will be one in the park next week. Everyone is welcome!",
+          "questions": [
+            {
+              "question": {
+                "en": "Who was in the car near the library?",
+                "th": "ใครอยู่ในรถที่จอดใกล้ห้องสมุด"
+              },
+              "choices": [
+                "Nobody.",
+                "A driver.",
+                "Two volunteers."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the volunteers do?",
+                "th": "อาสาสมัครทำอะไร"
+              },
+              "choices": [
+                "They tidied the park and the roads.",
+                "They fixed the library roof.",
+                "They wrote the storm warning."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will there be tonight?",
+                "th": "คืนนี้จะมีอะไร"
+              },
+              "choices": [
+                "More rain.",
+                "A clean-up day.",
+                "A party in the park."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: there was, there were, there will be",
+        "th": "เขียน: there was, there were, there will be"
+      },
+      "exercises": [
+        {
+          "id": "d271-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม were หรือ will (ข้อแรกเป็นนามพหูพจน์ในอดีต ข้อสองเป็นอนาคต)"
+          },
+          "text": "There ___ many volunteers in the park yesterday. There ___ be a clean-up day next week.",
+          "answer": [
+            "were",
+            "will"
+          ]
+        },
+        {
+          "id": "d271-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "There",
+            "was",
+            "no",
+            "damage",
+            "to",
+            "our",
+            "house"
+          ],
+          "answer": "There was no damage to our house",
+          "statementOnly": true
+        },
+        {
+          "id": "d271-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อคืนมีพายุแรง",
+          "accept": [
+            "There was a strong storm last night",
+            "There was a big storm last night",
+            "Last night there was a strong storm",
+            "Last night there was a big storm"
+          ]
+        },
+        {
+          "id": "d271-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พรุ่งนี้จะมีคำเตือนทางวิทยุไหม",
+          "accept": [
+            "Will there be a warning on the radio tomorrow",
+            "Will there be a storm warning on the radio tomorrow",
+            "Is there going to be a warning on the radio tomorrow"
+          ]
+        },
+        {
+          "id": "d271-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-fortunately",
+          "prompt": "เล่าเหตุการณ์ไม่ดีเล็ก ๆ หนึ่งเรื่อง (แต่งได้) แล้วบอกส่วนที่โชคดี ใช้ fortunately กับ there was หรือ there were",
+          "samples": [
+            {
+              "en": "There was a fire in my street, but fortunately nobody was hurt.",
+              "th": "มีไฟไหม้ที่ถนนบ้านฉัน แต่โชคดีที่ไม่มีใครได้รับบาดเจ็บ"
+            },
+            {
+              "en": "The bus was late. Fortunately, there were taxis at the station.",
+              "th": "รถเมล์มาช้า โชคดีที่มีแท็กซี่ที่สถานี"
+            }
+          ]
+        },
+        {
+          "id": "d271-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-damage"
+        }
+      ]
+    }
+  ]
+}
