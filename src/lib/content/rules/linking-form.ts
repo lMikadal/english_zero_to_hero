@@ -195,7 +195,7 @@ const READ_ALOUD = new Set(["repeat_after_me", "listen_choose", "dictation", "sh
 export function checkTtsSymbols(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
   const warn = (file: string, id: string, where: string, text: string) => {
-    if (TTS_SYMBOL.test(text)) problems.push({ rule: TTS_SYMBOLS_RULE, file, id, severity: "warning", message: `${where} "${text}" is read aloud and has a symbol (# @ & %): text-to-speech reads it unpredictably. Write it in words ("and", "per cent") or leave it out.` });
+    if (TTS_SYMBOL.test(text)) problems.push({ rule: TTS_SYMBOLS_RULE, file, id, severity: "warning", message: `${where} "${text}" is read aloud and has a symbol (# @ & %): the app voice (TTS) reads it unpredictably. Write it in words ("and", "per cent") or leave it out.` });
   };
   for (const [vid] of ctx.taughtIn) {
     const entry = ctx.bank.get(vid);
