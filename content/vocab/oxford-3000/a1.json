@@ -12705,5 +12705,29 @@
     "examples": [{ "en": "Cut the bread into small pieces.", "th": "หั่นขนมปังเป็นชิ้นเล็ก ๆ" }, { "en": "Rose cut the cake into eight pieces.", "th": "โรสตัดเค้กเป็นแปดชิ้น" }],
     "collocations": ["cut the grass"],
     "forms": { "past": "cut", "pastParticiple": "cut" }
+  },
+  {
+    "id": "v-repeat",
+    "word": "repeat",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/rɪˈpiːt/", "uk": "/rɪˈpiːt/" },
+    "th": "พูดซ้ำ, ทำซ้ำ",
+    "topics": ["communication"],
+    "examples": [{ "en": "Can you repeat that, please?", "th": "พูดอีกครั้งได้ไหม" }, { "en": "She said she could not repeat the number.", "th": "เธอบอกว่าเธอพูดหมายเลขซ้ำไม่ได้" }],
+    "collocations": ["repeat the number"],
+    "forms": { "past": "repeated", "pastParticiple": "repeated" }
+  },
+  {
+    "id": "v-line",
+    "word": "line",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/laɪn/", "uk": "/laɪn/" },
+    "th": "สายโทรศัพท์, แถว",
+    "topics": ["technology"],
+    "examples": [{ "en": "The line is busy. Try again later.", "th": "สายไม่ว่าง ลองใหม่ทีหลัง" }, { "en": "Write your name on the first line.", "th": "เขียนชื่อของคุณที่บรรทัดแรก" }],
+    "collocations": ["the line is busy"],
+    "forms": { "plural": "lines" }
   }
 ]
