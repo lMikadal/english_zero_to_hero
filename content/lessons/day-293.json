@@ -97,7 +97,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Rose: Dan, Mali called. She said her kitchen tap was broken, and the pipe under the sink was old. She told me the heating in her friend's house was broken too. Dan: In Chiang Mai? Rose: Yes, her friend lives in the hills, and it's cold at night. Mali said she would call again the following day.",
+          "audioText": "Rose: Dan, Mali called. She said her kitchen tap was broken, and the pipe under the sink was old. She told me the cooker in her kitchen was old too. Mali said she would call again the following day.",
           "question": {
             "en": "What did Mali say about her kitchen?",
             "th": "มาลีพูดถึงครัวของเธอว่าอย่างไร"
@@ -168,7 +168,8 @@
             "Please send me a short summary.",
             "The chart is in the document.",
             "Ring the bell at the door.",
-            "Has the post come yet?"
+            "Has the post come yet?",
+            "The hotel in England has heating."
           ]
         },
         {

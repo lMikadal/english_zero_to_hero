@@ -97,7 +97,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Ann: Rose, how long have you been learning the guitar? Rose: About four months. I practise regularly in my spare time, but it needs patience. Ann: You should play with me! My drums give a good rhythm. Rose: I would love that.",
+          "audioText": "Ann: Rose, how long have you been learning the guitar? Rose: About three months. I practise regularly in my spare time, but it needs patience. Ann: You should play with me! My drums give a good rhythm. Rose: I would love that.",
           "question": {
             "en": "What does Ann want Rose to do?",
             "th": "แอนอยากให้โรสทำอะไร"
@@ -115,14 +115,14 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Leo: Ray, I have been going climbing for three weeks now, and I have climbed to the top five times! Ray: That is a great achievement. I admire your safety rules too. Leo: The coach always checks the equipment first.",
+          "audioText": "Leo: Ray, I have been going climbing for two weeks now, and I have climbed to the top four times! Ray: That is a great achievement. I admire your patience. Leo: The coach always checks the equipment first, for safety.",
           "question": {
             "en": "How many times has Leo climbed to the top?",
             "th": "ลีโอปีนถึงยอดไปแล้วกี่ครั้ง"
           },
           "choices": [
-            "Five times.",
-            "Three times.",
+            "Four times.",
+            "Two times.",
             "Once."
           ],
           "answer": 0
@@ -196,12 +196,12 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo's notebook: a busy month. A lot has happened in our town. The library roof has been repaired, and a new entrance has been built at the station. Workers have been repairing the railway tunnel, and the temporary buses have stopped now. A new sports centre has been opened, too. It has an indoor pool and a climbing wall, and the equipment is new. I have been going climbing there for three weeks. Grandpa Ray encourages me, and Dad says climbing is good for a healthy lifestyle. At home Mum has been playing the guitar every evening. She is very keen, but sometimes I can't concentrate on my homework!",
+          "text": "Leo's notebook: a busy month. A lot has happened in our town. The library roof has been repaired, and a new entrance has been built at the station. Workers have been repairing the railway tunnel, and the temporary buses have stopped now. A new sports centre has been opened, too. It has an indoor pool and a climbing wall, and the equipment is new. I have been going climbing there for two weeks. Grandpa Ray encourages me, and Dad says climbing is good for a healthy lifestyle. At home Mum has been playing the guitar every evening. She is very keen, but sometimes I can't concentrate on my homework!",
           "questions": [
             {
               "question": {
-                "en": "What has Leo been doing for three weeks?",
-                "th": "ลีโอทำอะไรมาสามสัปดาห์แล้ว"
+                "en": "What has Leo been doing for two weeks?",
+                "th": "ลีโอทำอะไรมาสองสัปดาห์แล้ว"
               },
               "choices": [
                 "Going climbing at the sports centre.",
@@ -256,7 +256,7 @@
           "instruction": {
             "th": "เติมรูปของ learn และ repair ในช่องว่าง"
           },
-          "text": "Rose has been ___ the guitar for four months. The library roof has been ___.",
+          "text": "Rose has been ___ the guitar for three months. The library roof has been ___.",
           "answer": [
             "learning",
             "repaired"

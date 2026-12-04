@@ -131,7 +131,7 @@
           "choices": [
             "Ray.",
             "Dan.",
-            "The coach's son."
+            "Ann."
           ],
           "answer": 0
         },
@@ -214,7 +214,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "The new sports centre. A new sports centre has been opened next to the park. It has an indoor pool, a gym and a climbing wall, and all the equipment is new. Safety is important, so every beginner listens to the safety rules first. Leo has been going climbing there for two weeks. He has climbed to the top of the wall three times. \"I admire my coach,\" he says. \"She climbs like a cat.\" Ray has been encouraging him: he comes to watch every Saturday. Dan says climbing is good for a healthy lifestyle, but he still prefers swimming.",
+          "text": "The new sports centre. A new sports centre has been opened next to the park. It has an indoor pool, a gym and a climbing wall, and all the equipment is new. Safety is important, so every beginner listens to the safety rules first. Leo has been going climbing there for two weeks. He has climbed to the top of the wall three times. \"I admire my coach,\" he says. \"She climbs like a cat.\" Ray has been encouraging him: he often comes to watch. Dan says climbing is good for a healthy lifestyle, but he still prefers swimming.",
           "questions": [
             {
               "question": {
