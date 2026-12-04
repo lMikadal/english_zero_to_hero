@@ -7,7 +7,7 @@
 //   'd except before like/love, Name+'s, ordinals, 101+, "zero", 3:30.
 // Rule is documented in docs/CONTENT_SCHEMA.md ("การเทียบคำตอบ"). Input must already be normalised
 // (lower case, straight apostrophe, punctuation removed).
-import { foldSpelling } from "./spelling";
+import { foldCompounds, foldSpelling } from "./spelling";
 
 /**
  * [contracted, full]. Keys are whole tokens. The 's forms are ambiguous (is / has) and are handled in canonicalAnswer:
@@ -158,7 +158,7 @@ function numberTokens(t: string): string[] | undefined {
 }
 
 export function canonicalAnswer(normalised: string): string {
-  const tokens = normalised.split(" ").filter(Boolean);
+  const tokens = foldCompounds(normalised.split(" ").filter(Boolean)); // smart phone = smartphone (closed table in spelling.ts)
   const out: string[] = [];
   tokens.forEach((t, i) => {
     const next = tokens[i + 1];

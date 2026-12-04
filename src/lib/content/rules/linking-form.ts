@@ -11,12 +11,19 @@
 //  "for-to"              (ERROR)   for to + verb ("I went there for to buy milk"): the Thai เพื่อ is to / in order to, not for to.
 //  "purpose-accept"      (ERROR)   a translate_th_en whose Thai has เพื่อ: an accept with in order to + verb must also accept plain to + verb, and an accept
 //                                  with one to + verb of purpose (after a noun or an adverb, not after want / need / told me ...) must also accept in order to.
+//  "however-accept"      (ERROR)   a translate_th_en whose Thai has แม้ว่า / ถึงแม้: an accept with ", but" must also accept ". However," for the same clauses,
+//                                  and the other way round (review PR 118; both are right, the grader drops punctuation but does not swap but / however).
+//  "tts-symbols"         (WARNING) # @ & % in a text that is read aloud (audioText, repeat / shadowing text, a reading text, a roleplay partner line,
+//                                  card and vocab examples): TTS reads them unpredictably ("hash", "pound", or nothing).
+//  "turn-opens-however"  (WARNING) a dialogue turn ("Dan: However, ...") or a roleplay line that starts with However, right after another speaker:
+//                                  However links two sentences of one writer; in speech a reply starts with "Yes, but ...".
 // Grammar cards are not read by the form rules (they show the wrong form on purpose).
 import { canonicalAnswer } from "@/lib/answers/equivalents";
 import { normalizeAnswer } from "@/lib/answers/normalize";
 import type { Problem } from "../loader";
 import type { RuleContext } from "./context";
 import { checkedEnglish } from "./grammar-not-yet";
+import { learnerEnglish } from "./learner-text";
 import { surfaceForms } from "./lexicon";
 
 export const ALTHOUGH_BUT_RULE = "although-but";
@@ -24,6 +31,9 @@ export const HOWEVER_PUNCTUATION_RULE = "however-punctuation";
 export const SO_THAT_TO_RULE = "so-that-to";
 export const FOR_TO_RULE = "for-to";
 export const PURPOSE_ACCEPT_RULE = "purpose-accept";
+export const HOWEVER_ACCEPT_RULE = "however-accept";
+export const TTS_SYMBOLS_RULE = "tts-symbols";
+export const TURN_OPENS_HOWEVER_RULE = "turn-opens-however";
 
 /** The learner-facing English of every exercise (not grammar cards) and of vocab examples, sentence by sentence, as written (case and punctuation kept). */
 function eachSentence(ctx: RuleContext, read: (file: string, id: string, where: string, sentence: string) => void) {
@@ -149,6 +159,81 @@ export function checkPurposeAccept(ctx: RuleContext): Problem[] {
         const missing: string[] = [];
         for (const a of ex.accept) for (const v of purposeVariants(a, verbs)) if (!accepted.has(norm(v)) && !missing.some((m) => norm(m) === norm(v))) missing.push(v);
         if (missing.length) problems.push({ rule: PURPOSE_ACCEPT_RULE, file, id: ex.id, message: `the Thai has เพื่อ and accept has a purpose with to / in order to but not the other form: add ${missing.map((m) => `"${m}"`).join(", ")}. Both "to buy" and "in order to buy" are right; the grader does not add or drop words.` });
+      }
+    }
+  }
+  return problems;
+}
+
+/** ", but" <-> ". However," in one accepted answer. */
+export function howeverVariants(sentence: string): string[] {
+  if (/,\s*but\s+/i.test(sentence)) return [sentence.replace(/,\s*but\s+/i, ". However, ")];
+  const m = /\.\s*However,?\s+(.)/.exec(sentence);
+  if (m) return [`${sentence.slice(0, m.index)}, but ${m[1].toLowerCase()}${sentence.slice(m.index + m[0].length)}`];
+  return [];
+}
+
+export function checkHoweverAccept(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type !== "translate_th_en" || !/แม้ว่า|ถึงแม้/.test(ex.th)) continue;
+        const accepted = new Set(ex.accept.map(norm));
+        const missing: string[] = [];
+        for (const a of ex.accept) for (const v of howeverVariants(a)) if (!accepted.has(norm(v)) && !missing.some((m) => norm(m) === norm(v))) missing.push(v);
+        if (missing.length) problems.push({ rule: HOWEVER_ACCEPT_RULE, file, id: ex.id, message: `the Thai has แม้ว่า / ถึงแม้ and accept has one of ", but" / ". However," but not the other: add ${missing.map((m) => `"${m}"`).join(", ")}. Both are right; the grader does not swap but and however.` });
+      }
+    }
+  }
+  return problems;
+}
+
+const TTS_SYMBOL = /[#@&%]/;
+/** The texts of an exercise that the app reads aloud. */
+const READ_ALOUD = new Set(["repeat_after_me", "listen_choose", "dictation", "shadowing", "read_passage", "roleplay", "grammar_note"]);
+export function checkTtsSymbols(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  const warn = (file: string, id: string, where: string, text: string) => {
+    if (TTS_SYMBOL.test(text)) problems.push({ rule: TTS_SYMBOLS_RULE, file, id, severity: "warning", message: `${where} "${text}" is read aloud and has a symbol (# @ & %): text-to-speech reads it unpredictably. Write it in words ("and", "per cent") or leave it out.` });
+  };
+  for (const [vid] of ctx.taughtIn) {
+    const entry = ctx.bank.get(vid);
+    entry?.item.examples.forEach((ex, i) => warn(entry.file, vid, `examples[${i}]`, ex.en));
+  }
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (!READ_ALOUD.has(ex.type)) continue;
+        const f = learnerEnglish(ex).find((x) => !/^(?:choices|question|table|turns\[\d+\]\.(?:sample|hint))/.test(x.field) && TTS_SYMBOL.test(x.text)); // one warning per exercise
+        if (f) warn(file, ex.id, f.field, f.text);
+      }
+    }
+  }
+  return problems;
+}
+
+export function checkTurnOpensHowever(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  const warn = (file: string, id: string, where: string, line: string) => problems.push({ rule: TURN_OPENS_HOWEVER_RULE, file, id, severity: "warning", message: `${where} "${line}": a reply to another speaker does not start with However, (it links two sentences of one writer). Say "Yes, but ..." or "But ...".` });
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type === "roleplay") {
+          (ex.turns ?? []).forEach((t, i) => {
+            if (/^\s*however\b/i.test(t.sample.en)) warn(file, ex.id, `turns[${i}].sample.en`, t.sample.en);
+            if (i > 0 && /^\s*however\b/i.test(t.partner.en)) warn(file, ex.id, `turns[${i}].partner.en`, t.partner.en);
+          });
+          continue;
+        }
+        if (ex.type === "grammar_note") continue;
+        for (const f of learnerEnglish(ex)) {
+          let last = "";
+          for (const m of f.text.matchAll(/(?:^|[.!?"]\s+)([A-Z][a-z]+(?:'s [a-z]+)?):\s+(However\b)?/g)) {
+            if (m[2] && last && last !== m[1]) { warn(file, ex.id, f.field, f.text.slice(m.index, m.index + 60).trim()); break; }
+            last = m[1];
+          }
+        }
       }
     }
   }

@@ -3,9 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { lessonSchema } from "@/lib/content/schema";
-import { canonicalAnswer, matchesAny } from "./equivalents";
+import { canonicalAnswer } from "./equivalents";
 import { gradeExercise } from "./grade";
-import { normalizeAnswer } from "./normalize";
+import { matchesAny, normalizeAnswer } from "./normalize";
 
 describe("closed compound spellings fold in grading (smartphone = smart phone, website = web site)", () => {
   it("folds both directions, plurals too", () => {
