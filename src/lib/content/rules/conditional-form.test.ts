@@ -147,3 +147,14 @@ describe("clause-order-accept (week 43): a reported question with a person and a
     expect(run(tr(["I will stay home tomorrow if it rains"]))).toHaveLength(1);
   });
 });
+
+describe("clause-order-accept (week 44): an although clause is reversible too (Although it was late, we went out / We went out although it was late)", () => {
+  const run = (ex: Exercise) => checkClauseOrderAccept(ctxOf(ex));
+  it("asks for the other order of an although clause, and is quiet when both are accepted", () => {
+    const a = run(tr(["We went out although it was late"]));
+    expect(a).toHaveLength(1);
+    expect(a[0].message).toContain("Although it was late, we went out");
+    expect(run(tr(["Although it was raining, Leo played football"]))[0].message).toContain("Leo played football although it was raining");
+    expect(run(tr(["We went out although it was late", "Although it was late, we went out"]))).toEqual([]);
+  });
+});
