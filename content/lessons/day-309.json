@@ -25,7 +25,7 @@
   "estimatedMinutes": 30,
   "vocab": [
     "v-despite",
-    "v-in-spite-of",
+    "v-spite",
     "v-environment",
     "v-pollution",
     "v-natural",
@@ -155,7 +155,7 @@
               "vocabId": "v-despite"
             },
             {
-              "vocabId": "v-in-spite-of"
+              "vocabId": "v-spite"
             },
             {
               "vocabId": "v-environment"
