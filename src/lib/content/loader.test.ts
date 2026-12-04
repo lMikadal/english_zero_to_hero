@@ -53,6 +53,15 @@ describe("loader", () => {
     expect(loadVocabBank(root).map((v) => v.id).sort()).toEqual(["v-hello", "v-x"]);
   });
 
+  it("loads oxford-3000/b1.json like a1 / a2 (phase 4 opens it, docs/CURRICULUM.md 7.5) and validates its levels", () => {
+    write("lessons/day-001.json", lesson(1));
+    write("vocab/oxford-3000/a1.json", [word]);
+    write("vocab/oxford-3000/b1.json", [{ ...word, id: "v-myself", word: "myself", pos: "pronoun", oxford: { list: "3000", level: "B1" } }]);
+    expect(loadVocabBank(root).map((v) => v.id).sort()).toEqual(["v-hello", "v-myself"]);
+    const r = validateContentDir(root);
+    expect(r.problems.filter((p) => p.file.includes("b1.json") && p.severity !== "warning")).toEqual([]);
+  });
+
   it("names the file and the JSON path when the schema fails", () => {
     const bad = lesson(1);
     (bad.sections[0].exercises[0] as Record<string, unknown>).audioTxt = "typo";
