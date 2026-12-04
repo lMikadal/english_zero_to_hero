@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkAlthoughBut, checkForTo, checkHoweverPunctuation, checkPurposeAccept, checkSoThatTo } from "./linking-form";
+import { checkAlthoughBut, checkForTo, checkHoweverAccept, checkHoweverPunctuation, checkPurposeAccept, checkSoThatTo, checkTtsSymbols, checkTurnOpensHowever } from "./linking-form";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
@@ -67,5 +67,46 @@ describe("however-punctuation (week 44 first use): a mention of the word is not 
   const run = (t: string) => tags(checkHoweverPunctuation(ctxOf(say(t))));
   it("is quiet on a capital However in the middle of a sentence (the word named in an instruction) and on the word alone", () => {
     for (const t of ["Use although once and However once.", "Use although or However, and to or so that.", "However", "Write However at the start."]) expect(run(t), t).toEqual([]);
+  });
+});
+
+describe("however-accept (error): a แม้ว่า / ถึงแม้ item that accepts ', but' must accept '. However,' and the other way round", () => {
+  const run = (th: string, accept: string[]) => tags(checkHoweverAccept(ctxOf(tr(th, accept))));
+  it("asks for the other form", () => {
+    expect(run("แม้ว่าเรย์จะเหนื่อย แต่เขาก็ทำงาน", ["Although Ray is tired, he works", "Ray is tired, but he works"])).toEqual(["however-accept:error"]);
+    expect(run("แม้ว่าเรย์จะเหนื่อย แต่เขาก็ทำงาน", ["Although Ray is tired, he works", "Ray is tired. However, he works"])).toEqual(["however-accept:error"]);
+    expect(checkHoweverAccept(ctxOf(tr("ถึงแม้เรย์จะเหนื่อย แต่เขาก็ทำงาน", ["Ray is tired, but he works"])))[0].message).toContain('"Ray is tired. However, he works"');
+  });
+  it("is quiet when both are accepted and when the Thai has no แม้ว่า / ถึงแม้", () => {
+    expect(run("แม้ว่าเรย์จะเหนื่อย แต่เขาก็ทำงาน", ["Ray is tired, but he works", "Ray is tired. However, he works"])).toEqual([]);
+    expect(run("เรย์เหนื่อย แต่เขาก็ทำงาน", ["Ray is tired, but he works"])).toEqual([]);
+  });
+});
+
+describe("tts-symbols (warning): a symbol in a text that is read aloud", () => {
+  const run = (ex: Exercise) => tags(checkTtsSymbols(ctxOf(ex)));
+  it("warns on # @ & % in a dictation, a shadowing line or a repeat text", () => {
+    expect(run({ id: exId(303, "listen"), type: "dictation", instruction, audioText: "Use a symbol like # in it." })).toEqual(["tts-symbols:warning"]);
+    expect(run({ id: exId(303, "speak"), type: "shadowing", instruction, lines: ["Fish & chips.", "It is 50% off."] })).toEqual(["tts-symbols:warning"]);
+    expect(run(say("My email has an @ in it."))).toEqual(["tts-symbols:warning"]);
+  });
+  it("is quiet on ordinary text and on a translation (not read aloud)", () => {
+    expect(run(say("Use letters, numbers and a symbol."))).toEqual([]);
+    expect(run(tr("ก", ["Use # in it"]))).toEqual([]);
+  });
+});
+
+describe("turn-opens-however (warning): a dialogue turn that starts with However, right after another speaker", () => {
+  const run = (ex: Exercise) => tags(checkTurnOpensHowever(ctxOf(ex)));
+  it("warns on a labelled turn and on a roleplay line that open with However,", () => {
+    expect(run(say("Rose: The machine is great. Dan: However, we must connect it first!"))).toEqual(["turn-opens-however:warning"]);
+    const role: Exercise = { id: exId(306, "speak"), type: "roleplay", instruction, scenario: { en: "a", th: "ก" }, aiRole: "x", goals: [{ en: "a", th: "ก" }],
+      turns: [{ partner: { en: "Hello. Is it good?", th: "ก" }, sample: { en: "However, it is expensive.", th: "ก" } }, { partner: { en: "OK.", th: "ก" }, sample: { en: "Yes.", th: "ก" } }, { partner: { en: "Bye.", th: "ก" }, sample: { en: "Bye.", th: "ก" } }] };
+    expect(run(role)).toEqual(["turn-opens-however:warning"]);
+  });
+  it("is quiet when the same speaker goes on, and in a text with no speakers", () => {
+    expect(run(say("Nan: My camera is old. However, I love it."))).toEqual([]);
+    expect(run(say("The app is free. However, it has advertisements."))).toEqual([]);
+    expect(run(say("Leo: Look! Ray: Nice. Leo: However, it is expensive."))).toEqual(["turn-opens-however:warning"]);
   });
 });

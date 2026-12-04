@@ -109,3 +109,14 @@ describe("sample-copies-model (error): a speaking sample answer or a use_in_sent
     expect(checkSampleCopiesModel(buildContext(data([lessonFile(280, [], [listen, speak(MODEL)])], [vocabFile(BANK)])), 281)).toEqual([]);
   });
 });
+
+describe("pos-sense (review PR 118): a noun-only word used as a third-person verb after he / she / it / a name", () => {
+  const nounOnly = (w: string) => vocabItem({ id: `v-${w}`, word: w, pos: "noun", examples: ["x"] });
+  const run = (t: string) => checkPosSense(buildContext(data([lessonFile(302, [], [{ id: exId(302, "speak"), type: "repeat_after_me", instruction, text: t }])], [vocabFile([nounOnly("change"), nounOnly("rain"), vocabItem({ id: "v-work", word: "work", pos: "verb", examples: ["x"] })])]))).map((p) => p.rule);
+  it("warns on it / he / a name + noun-only word + -s", () => {
+    for (const t of ["It changes very fast.", "Leo changes his shoes."]) expect(run(t), t).toEqual(["pos-sense"]);
+  });
+  it("is quiet on a verb entry and on the plural noun", () => {
+    for (const t of ["He works here.", "He has two changes of clothes."]) expect(run(t), t).toEqual([]);
+  });
+});
