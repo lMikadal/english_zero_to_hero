@@ -20,6 +20,10 @@ describe("question-word-order (error): a question word needs do / does / did / b
   it("is quiet for the right order, subject questions and statements", () => {
     for (const t of ["Where do you live?", "What are you doing?", "Why didn't you come?", "How long do you stay?", "What time do you wake up?", "When does he come?", "Where is she?", "How old is he?", "Who lives here?", "Who is that?", "What is your name?", "How are you?", "What a nice day!", "Where is Leo?", "Who does Leo like?", "How often do you swim?", "Where you live is nice.", "What about you and Leo?", "How about Leo and Ann?", "What about the bank?", "How about you?", "Which bus goes to the airport?", "Whose bag is this?", "What colour is your bag?", "Where is the market?", "What time does the bus leave?", "What these words mean", "Which part of the word is stronger?"]) expect(checkQuestionOrder(ctx(t)), t).toEqual([]);
   });
+  it("reads might and may as helpers (week 38): What might it be? is the right order, What it might be? is not", () => {
+    for (const t of ["What might it be?", "Where may he be?", "Who might it be?", "What might Leo want?"]) expect(checkQuestionOrder(ctx(t)), t).toEqual([]);
+    for (const t of ["What it might be?", "Where he may be?"]) expect(checkQuestionOrder(ctx(t)), t).toHaveLength(1);
+  });
   it("reads an accepted answer without a question mark", () => {
     const ex = { id: exId(134, "write", 3), type: "translate_th_en", instruction, th: "ก", accept: ["Where do you live", "Where you live"] } as Exercise;
     expect(checkQuestionOrder(buildContext(data([lessonFile(134, [], [ex])], [vocabFile(bank)])))).toHaveLength(1);

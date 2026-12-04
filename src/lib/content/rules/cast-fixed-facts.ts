@@ -161,6 +161,26 @@ export function cousinSingleClaims(text: string): string[] {
     /\bcousin\b/i.test(sentence) && (/\bcousin(?:'s)?\b[^.?!]*?\b(?:is|was|'s)\s+(?:still\s+|\w+\s+and\s+)?single\b/i.test(sentence) || /\b(?:has\s+no|(?:does\s+not|doesn't|did\s+not|didn't)\s+have\s+a|(?:has\s+not|hasn't)\s+got\s+a)\s+girlfriend\b/i.test(sentence)));
 }
 
+/** Things whose colour is a fixed fact of the cast across weeks (cast-props checks only one week): NAME's THING is COLOUR. */
+export const FIXED_PROPS: readonly { who: string; thing: string; colour: string; fromDay: number }[] = [
+  { who: "Nan", thing: "bag", colour: "pink", fromDay: 26 }, // Nan buys a pink bag on day 26 (d27 "Nan's bag is pink")
+  { who: "Dan", thing: "car", colour: "blue", fromDay: 27 }, // the family's big blue car (d27, d162)
+];
+const PROP_COLOURS = "red|blue|green|yellow|black|white|brown|orange|pink|grey|gray|purple";
+export function wrongPropClaims(text: string, day: number): { who: string; thing: string; colour: string; said: string; sentence: string }[] {
+  const out: { who: string; thing: string; colour: string; said: string; sentence: string }[] = [];
+  for (const raw of text.replace(/[’‘ʼ´`]/g, "'").split(/(?<=[.!?])\s+|\n+/)) {
+    const sentence = raw.trim();
+    if (!sentence || /\?\s*$/.test(sentence)) continue;
+    for (const p of FIXED_PROPS) {
+      if (day < p.fromDay) continue;
+      const m = new RegExp(String.raw`\b${p.who}'s\s+${p.thing}\s+is\s+(${PROP_COLOURS})\b`, "i").exec(sentence);
+      if (m && m[1].toLowerCase() !== p.colour) out.push({ who: p.who, thing: p.thing, colour: p.colour, said: m[1].toLowerCase(), sentence });
+    }
+  }
+  return out;
+}
+
 const NAME_RE = new RegExp(`\\b(${PROPER_NAMES.join("|")})\\b`, "g");
 const VERB = String.raw`(?:drink|drinks|drank|has|have|had)`;
 
@@ -206,6 +226,7 @@ export function checkCastFixedFacts(ctx: RuleContext): Problem[] {
       for (const ex of section.exercises) {
         if (ex.type === "grammar_note") continue;
         for (const f of checkedEnglish(ex)) { for (const c of wrongDrinkClaims(f.text)) report(file, ex.id, f.field, c); for (const c of wrongHomeClaims(f.text)) reportHome(file, ex.id, f.field, c); for (const c of wrongDreamClaims(f.text)) reportDream(file, ex.id, f.field, c); for (const c of wrongNeverClaims(f.text)) reportNever(file, ex.id, f.field, c); for (const c of wrongAgeClaims(f.text)) reportAge(file, ex.id, f.field, c); for (const c of wrongRouteClaims(f.text)) reportRoute(file, ex.id, f.field, c); for (const c of wrongCousinClaims(f.text)) reportCousin(file, ex.id, f.field, c); }
+        for (const f of checkedEnglish(ex)) for (const c of wrongPropClaims(f.text, day)) problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id: ex.id, severity: "warning", message: `${f.field} "${c.sentence}": ${c.who}'s ${c.thing} is ${c.colour} in the lessons (since day ${FIXED_PROPS.find((p) => p.who === c.who && p.thing === c.thing)!.fromDay}), not ${c.said}. Change the colour, or use another person or thing.` });
         if (day >= COUSIN_GIRLFRIEND_DAY) for (const f of checkedEnglish(ex)) for (const sentence of cousinSingleClaims(f.text)) problems.push({ rule: CAST_FIXED_FACTS_RULE, file, id: ex.id, severity: "warning", message: `${f.field} "${sentence}": since day ${COUSIN_GIRLFRIEND_DAY} Leo's cousin has a girlfriend (a nurse at his hospital), so he is not single. Change the sentence or the person.` });
         if (ex.type === "listen_choose" && /\bcousin\b/i.test(ex.question.en)) ex.choices.forEach((ch, i) => { for (const c of wrongCousinClaims(`cousin ${ch}`)) reportCousin(file, ex.id, `choices[${i}]`, { ...c, sentence: ch }); });
       }

@@ -13,7 +13,7 @@ import { tokenize } from "./lexicon";
 export const QUESTION_WORD_ORDER_RULE = "question-word-order";
 export const SUBJECT_QUESTION_RULE = "subject-question";
 const QW = new Set(["what", "where", "when", "why", "how", "which", "whose", "who"]);
-const AUX = new Set(["do", "does", "did", "is", "are", "am", "was", "were", "can", "could", "will", "would", "should", "must", "have", "has", "had"]);
+const AUX = new Set(["do", "does", "did", "is", "are", "am", "was", "were", "can", "could", "will", "would", "should", "must", "might", "may", "have", "has", "had"]);
 const PREPOSITIONS = new Set(["of", "in", "on", "at", "to", "for", "with", "from", "by", "near"]); // "Which part of the word is stronger?": the noun phrase after a preposition is not the subject
 const DETERMINERS = new Set(["the", "my", "your", "his", "her", "our", "their", "this", "that", "these", "those"]);
 const MAIN_CLAUSE_DETERMINERS = new Set([...DETERMINERS, "a", "an"]); // only for the when-clause exception: "What a nice day!" must not read "a" as a subject

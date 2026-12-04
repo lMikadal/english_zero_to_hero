@@ -6,11 +6,15 @@ import { PROPER_NAMES } from "./allowlists";
 import type { RuleContext } from "./context";
 import { checkedEnglish, grammarGates } from "./grammar-not-yet";
 import { tokenize } from "./lexicon";
+import { markMonthMay } from "./deduction";
 
 export const MODAL_BASE_RULE = "modal-base";
-const MODALS = new Set(["can", "could", "will", "should", "must", "would"]);
+const MODALS = new Set(["can", "could", "will", "should", "must", "would", "might", "may"]);
+/** Modals that are never followed by a form of be other than "be" (He might is, It may is, He must is); not can (a can is a noun). */
+const NO_BE_FORM_AFTER = new Set(["might", "may", "must"]);
+const BE_FORMS_AFTER_MODAL = new Set(["is", "are", "am", "was", "were"]);
 /** Spellings that do not exist: a modal has no -s, -ed or -ing. */
-const INVENTED_MODALS = new Set(["musts", "shoulds", "shoulded", "musted", "shoulding", "musting", "mustnt", "shouldnt"]);
+const INVENTED_MODALS = new Set(["musts", "shoulds", "shoulded", "musted", "shoulding", "musting", "mustnt", "shouldnt", "mights", "mighted"]);
 const SUBJECTS = new Set(["i", "you", "he", "she", "it", "we", "they", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 const WH = new Set(["what", "where", "when", "why", "how", "who"]);
 const ADVERBS = new Set(["also", "really", "never", "always", "often", "just", "only", "still", "now", "too", "even", "usually", "sometimes"]);
@@ -28,9 +32,20 @@ export function wrongAfterModal(tokens: string[], badForm: (w: string) => boolea
     const w = tokens[k];
     if (w === undefined) continue;
     if (MODALS.has(w)) return w; // two modals in a row: "won't can", "will can"
+    if (NO_BE_FORM_AFTER.has(tokens[i]) && BE_FORMS_AFTER_MODAL.has(w)) return w;
     if (w === "to" || (w.length > 4 && w.endsWith("ing") && badForm(w)) || badForm(w)) return w;
   }
   return undefined;
+}
+
+const MODAL_WORD = "(?:can|can't|cannot|could|will|won't|would|should|must|might|may)";
+/**
+ * A list of modals that names them ("Guess with must, might / may and can't", a Thai hint "ใช้ might แล้วใช้ can't") is not two modals in a row:
+ * a modal followed by a comma, a slash or Thai text and then another modal is replaced by a neutral word before the check (week 38, seen twice).
+ */
+export function unlistModals(text: string): string {
+  const list = new RegExp(`\\b${MODAL_WORD}(?=\\s*(?:[,/]|[\\u0E00-\\u0E7F][\\u0E00-\\u0E7F\\s]*)\\s*${MODAL_WORD}\\b)`, "gi");
+  return text.replace(/[’]/g, "'").replace(list, "modalword");
 }
 
 export function checkModalBase(ctx: RuleContext): Problem[] {
@@ -46,7 +61,7 @@ export function checkModalBase(ctx: RuleContext): Problem[] {
         if (ex.type === "grammar_note") continue;
         for (const f of checkedEnglish(ex)) {
           for (const sentence of f.text.split(/(?<=[.!?])\s+/)) {
-            const bad = wrongAfterModal(tokenize(sentence), badForm);
+            const bad = wrongAfterModal(tokenize(markMonthMay(unlistModals(sentence))), badForm);
             if (bad) problems.push({ rule: MODAL_BASE_RULE, file, id: ex.id, message: `${f.field} "${sentence.trim()}": after can / can't / could / will / should / must the verb stays in the base form ("${bad}" is not: I can swim, She can't cook, Can he go?).` });
           }
         }

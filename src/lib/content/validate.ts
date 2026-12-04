@@ -97,8 +97,8 @@ function bankFileProblem(file: string, item: VocabItem): string | undefined {
 }
 
 export function checkContent(data: ContentData): Problem[] {
-  /** Days 148-150 close phase 2 (outline docs/CURRICULUM.md week 22); days 151-154 of the same calendar week already belong to phase 3. */
-  const CLOSING_DAYS = [148, 150] as const;
+  /** Days 148-150 close phase 2 (outline docs/CURRICULUM.md week 22; days 151-154 of the same calendar week already belong to phase 3) and days 267-270 close phase 3 (week 39). */
+  const CLOSING_DAYS: readonly (readonly [number, number])[] = [[148, 150], [267, 270]];
   const problems: Problem[] = [];
   const add = (file: string, message: string, id?: string) => problems.push({ file, id, message });
   const failed = new Set(data.failedVocabIds ?? []);
@@ -138,8 +138,8 @@ export function checkContent(data: ContentData): Problem[] {
     }
     if (lesson.week !== Math.ceil(lesson.day / 7)) add(file, `week ${lesson.week} is wrong for day ${lesson.day} (expected ${Math.ceil(lesson.day / 7)})`);
     if (lesson.phase !== expectedPhase(lesson.day)) add(file, `phase ${lesson.phase} is wrong for day ${lesson.day} (expected ${expectedPhase(lesson.day)})`);
-    // the closing days of phase 2 (148-150) have no teaching day: their review and challenge days may teach a few new words (word-exposure and week-recycle still apply)
-    const closingWeek = lesson.day >= CLOSING_DAYS[0] && lesson.day <= CLOSING_DAYS[1];
+    // the closing days of phase 2 (148-150) and phase 3 (267-270) have no teaching day: their review and challenge days may teach a few new words (word-exposure and week-recycle still apply)
+    const closingWeek = CLOSING_DAYS.some(([from, to]) => lesson.day >= from && lesson.day <= to);
     if (lesson.vocab.length > 0 && lesson.type !== "lesson" && !closingWeek) add(file, `new vocab is allowed only on "lesson" days, but type is "${lesson.type}"`);
     if (lesson.vocab.length > MAX_NEW_WORDS) add(file, `${lesson.vocab.length} new words; at most ${MAX_NEW_WORDS} per lesson`);
 

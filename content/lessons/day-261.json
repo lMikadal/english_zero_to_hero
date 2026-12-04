@@ -1,0 +1,406 @@
+{
+  "day": 261,
+  "phase": 3,
+  "week": 38,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "If I had a rabbit: three kinds of if",
+    "th": "ถ้าฉันมีกระต่าย: if สามแบบ"
+  },
+  "objectives": [
+    {
+      "en": "Choose the right if sentence by its meaning: a general fact, a real future or an unreal wish",
+      "th": "เลือกประโยค if ให้ตรงความหมาย: ความจริงทั่วไป อนาคตที่เกิดได้จริง หรือเรื่องสมมติ"
+    },
+    {
+      "en": "Talk about pets and looking after them",
+      "th": "พูดเรื่องสัตว์เลี้ยงและการดูแล"
+    },
+    {
+      "en": "Say an if sentence in two parts: up at the comma, down at the end",
+      "th": "พูดประโยค if เป็นสองก้อน: เสียงขึ้นที่จุลภาค ตกตอนจบ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-pet",
+    "v-rabbit",
+    "v-spider",
+    "v-feed",
+    "v-luck",
+    "v-hole"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Two parts of an if sentence",
+        "th": "ประโยค if สองก้อน"
+      },
+      "exercises": [
+        {
+          "id": "d261-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "intonation",
+          "ipa": "intonation",
+          "tipTh": "ประโยค if มีสองก้อน ก้อน if เสียงขึ้นเล็กน้อยตรงจุลภาค (↗) เพราะยังพูดไม่จบ แล้วก้อนหลังเสียงตกตอนจบ (↘): If it rains tomorrow ↗ we will stay at home ↘ อย่าหยุดเสียงตกที่จุลภาค ผู้ฟังจะคิดว่าพูดจบแล้ว",
+          "examples": [
+            "If it rains tomorrow,",
+            "we will stay at home."
+          ]
+        },
+        {
+          "id": "d261-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เสียงขึ้นที่ pet แล้วตกที่ hungry"
+          },
+          "text": "If you do not feed a pet, it gets hungry.",
+          "ipa": "/ɪf ju duː nɑːt fiːd ə pet ɪt ɡets ˈhʌŋɡri/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a pet for Leo",
+        "th": "ฟัง: สัตว์เลี้ยงของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d261-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: if สามแบบ เลือกตามความหมาย",
+          "bodyTh": "ความจริงทั่วไป กฎ → If + ปัจจุบัน, ปัจจุบัน: If you heat ice, it melts. อาจเกิดจริงในอนาคต → If + ปัจจุบัน, will: If it rains tomorrow, we will stay at home. สมมติ ไม่จริงตอนนี้ → If + อดีต, would: If I had a horse, I would ride it to school.\nผิดบ่อย: If it will rain ✗ → If it rains ✓ และ If I have a horse, I would ride it ✗ → If I had a horse, I would ride it ✓",
+          "examples": [
+            {
+              "en": "If you do not feed a pet, it gets hungry.",
+              "th": "ถ้าไม่ให้อาหารสัตว์เลี้ยง มันก็จะหิว"
+            },
+            {
+              "en": "If my parents say yes, I will get a rabbit.",
+              "th": "ถ้าพ่อแม่ตกลง ผมจะได้กระต่ายหนึ่งตัว"
+            },
+            {
+              "en": "If I had a horse, I would ride it to school.",
+              "th": "ถ้าผมมีม้า ผมจะขี่ม้าไปโรงเรียน (แต่ไม่มี)"
+            }
+          ],
+          "structures": [
+            "zero-conditional",
+            "first-conditional",
+            "second-conditional"
+          ],
+          "table": [
+            [
+              "ความหมาย",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "ความจริงทั่วไป",
+              "If + ปัจจุบัน, ปัจจุบัน",
+              "If you heat ice, it melts."
+            ],
+            [
+              "อาจเกิดจริง",
+              "If + ปัจจุบัน, will",
+              "If it rains, we will stay at home."
+            ],
+            [
+              "สมมติ ไม่จริง",
+              "If + อดีต, would",
+              "If I had a horse, I would ride it."
+            ]
+          ]
+        },
+        {
+          "id": "d261-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสตั้งเงื่อนไขอะไร"
+          },
+          "audioText": "Leo: Can I have a pet rabbit? Rose: If you feed it every day, we will get one. Leo: I will feed it every morning before school! Rose: And if it makes a hole in the garden, you will fix it. Good luck!",
+          "question": {
+            "en": "What does Rose say?",
+            "th": "โรสพูดว่าอะไร"
+          },
+          "choices": [
+            "They will get a rabbit if Leo feeds it every day.",
+            "They would get a rabbit if they lived on a farm.",
+            "Rabbits never make holes."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d261-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-pet"
+            },
+            {
+              "vocabId": "v-rabbit"
+            },
+            {
+              "vocabId": "v-spider"
+            },
+            {
+              "vocabId": "v-feed"
+            },
+            {
+              "vocabId": "v-luck"
+            },
+            {
+              "vocabId": "v-hole"
+            }
+          ]
+        },
+        {
+          "id": "d261-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแอนแล้วตอบว่ากระต่ายทำอะไรถ้าเจอรูที่รั้ว"
+          },
+          "audioText": "Ann: My aunt has rabbits on her farm. If a rabbit finds a hole in the fence, it gets out. So she checks the fence every day. If you give rabbits carrots, they are very happy. And spiders? If I see a spider, I pick it up. I like spiders!",
+          "question": {
+            "en": "What does a rabbit do if it finds a hole in the fence?",
+            "th": "ถ้ากระต่ายเจอรูที่รั้ว มันทำอะไร"
+          },
+          "choices": [
+            "It gets out.",
+            "It eats carrots.",
+            "It goes to sleep."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d261-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If you do not feed a pet, it gets hungry.",
+          "accept": [
+            "If you don't feed a pet, it gets hungry",
+            "A pet gets hungry if you do not feed it",
+            "A pet gets hungry if you don't feed it"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: real or not real?",
+        "th": "พูด: เรื่องจริงหรือสมมติ"
+      },
+      "exercises": [
+        {
+          "id": "d261-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "If you heat ice, it melts.",
+            "If you do not feed a pet, it gets hungry.",
+            "If my parents say yes, I will get a rabbit.",
+            "If it rains tomorrow, we will stay at home.",
+            "If I had a horse, I would ride it to school.",
+            "If I see a spider, I pick it up.",
+            "If the rabbit makes a hole, I will fix it.",
+            "Good luck!"
+          ]
+        },
+        {
+          "id": "d261-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "สมมติว่าคุณมีสวนใหญ่ (ไม่ใช่เรื่องจริง) บอกว่าจะเลี้ยงสัตว์อะไร และจะทำอะไรกับมัน ใช้ If I had ..., I would ..."
+          },
+          "prompt": "Imagine you have a big garden. What pet would you get?",
+          "sampleAnswer": "If I had a big garden, I would get a rabbit. I would feed it every morning.",
+          "keywords": [
+            "would"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's rabbit plan",
+        "th": "อ่าน: แผนเลี้ยงกระต่ายของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d261-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo wants a pet rabbit. The family already has a black and white cat, so Rose is worried. \"If a cat sees a rabbit, it usually wants to play with it,\" she says. Dan has an idea. \"If we keep the rabbit in Leo's room at night, the cat will not find it.\" Leo is very excited. \"If my parents say yes, I will feed it every morning,\" he says. \"Rabbits eat carrots, and I will give it all my carrots!\" Rose laughs, because Leo never eats carrots. Ann has a dream: \"If I lived on my aunt's farm, I would have ten rabbits and a horse.\" Leo says, \"Good luck with that! But first, help me with my one rabbit.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Dan want to do at night?",
+                "th": "แดนอยากทำอะไรตอนกลางคืน"
+              },
+              "choices": [
+                "Keep the rabbit in Leo's room",
+                "Put the cat in the garden",
+                "Give the rabbit to Ann"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does Rose laugh?",
+                "th": "ทำไมโรสหัวเราะ"
+              },
+              "choices": [
+                "Leo never eats carrots.",
+                "The cat is asleep.",
+                "Ann has ten rabbits."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which sentence is about something that is not real now?",
+                "th": "ประโยคไหนพูดถึงเรื่องที่ไม่จริงตอนนี้"
+              },
+              "choices": [
+                "If I lived on my aunt's farm, I would have ten rabbits.",
+                "If my parents say yes, I will feed it every morning.",
+                "If a cat sees a rabbit, it usually wants to play with it."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: choose the if sentence",
+        "th": "เขียน: เลือกประโยค if"
+      },
+      "exercises": [
+        {
+          "id": "d261-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาให้ถูก (ข้อแรกเป็นความจริงทั่วไป: ละลาย; ข้อสองเป็นเรื่องสมมติ: มี)"
+          },
+          "text": "If you heat ice, it ___. If I ___ a horse, I would ride it to school.",
+          "answer": [
+            "melts",
+            "had"
+          ]
+        },
+        {
+          "id": "d261-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "If",
+            "my",
+            "parents",
+            "say",
+            "yes",
+            "I",
+            "will",
+            "get",
+            "a",
+            "rabbit"
+          ],
+          "answer": "If my parents say yes I will get a rabbit",
+          "statementOnly": true,
+          "accept": [
+            "I will get a rabbit if my parents say yes"
+          ]
+        },
+        {
+          "id": "d261-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าพรุ่งนี้ฝนตก เราจะอยู่บ้าน",
+          "accept": [
+            "If it rains tomorrow, we will stay at home",
+            "If it rains tomorrow, we will stay home",
+            "If it rains tomorrow, we are going to stay at home",
+            "If it rains tomorrow, we are going to stay home",
+            "We will stay at home if it rains tomorrow",
+            "We will stay home if it rains tomorrow",
+            "We are going to stay at home if it rains tomorrow",
+            "We are going to stay home if it rains tomorrow",
+            "Tomorrow, if it rains, we will stay at home",
+            "Tomorrow, if it rains, we will stay home"
+          ]
+        },
+        {
+          "id": "d261-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สมมติว่าฉันมีม้า ฉันจะขี่ม้าไปโรงเรียน",
+          "accept": [
+            "If I had a horse, I would ride it to school",
+            "If I had a horse, I'd ride it to school",
+            "If I had a horse, I would ride to school",
+            "If I had a horse, I'd ride to school",
+            "I would ride to school if I had a horse",
+            "I'd ride to school if I had a horse",
+            "I would ride it to school if I had a horse",
+            "I'd ride it to school if I had a horse"
+          ]
+        },
+        {
+          "id": "d261-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-pet",
+          "prompt": "เขียนหนึ่งประโยคเกี่ยวกับการดูแลสัตว์เลี้ยง ใช้ If ... และ pet (ความจริงทั่วไป หรือเรื่องที่จะทำจริง)",
+          "samples": [
+            {
+              "en": "If you have a pet, you feed it every day.",
+              "th": "ถ้าคุณมีสัตว์เลี้ยง คุณก็ให้อาหารมันทุกวัน"
+            },
+            {
+              "en": "I will walk my pet dog if it does not rain.",
+              "th": "ฉันจะพาหมาของฉันไปเดินเล่นถ้าฝนไม่ตก"
+            }
+          ]
+        },
+        {
+          "id": "d261-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-rabbit"
+        }
+      ]
+    }
+  ]
+}

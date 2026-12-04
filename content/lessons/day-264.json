@@ -1,0 +1,427 @@
+{
+  "day": 264,
+  "phase": 3,
+  "week": 38,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "Whose bag is it? Clues and owners",
+    "th": "กระเป๋าของใคร: เบาะแสและเจ้าของ"
+  },
+  "objectives": [
+    {
+      "en": "Use clues to say who a thing belongs to: It must belong to our neighbour",
+      "th": "ใช้เบาะแสบอกว่าของเป็นของใคร: It must belong to our neighbour"
+    },
+    {
+      "en": "Describe a lost thing: colour, material, pattern and what is inside",
+      "th": "บรรยายของที่หาย: สี วัสดุ ลวดลาย และของข้างใน"
+    },
+    {
+      "en": "Stress the key words when you describe: a brown leather handbag",
+      "th": "เน้นคำสำคัญเวลาบรรยาย: a brown leather handbag"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-handbag",
+    "v-label",
+    "v-belong",
+    "v-pattern",
+    "v-note",
+    "v-stamp",
+    "v-envelope"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress the details",
+        "th": "เน้นรายละเอียด"
+      },
+      "exercises": [
+        {
+          "id": "d264-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "เวลาบรรยายของ ให้เน้นคำที่เป็นรายละเอียด (สี วัสดุ ลวดลาย) ให้ดังและชัด ส่วน a, the, of พูดเบา: a ˈbrown ˈleather ˈhandbag with a ˈflower ˈpattern คำว่า handbag เน้นพยางค์แรก ˈhand-bag",
+          "examples": [
+            "a brown leather handbag",
+            "with a flower pattern"
+          ]
+        },
+        {
+          "id": "d264-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้น brown, leather และ hand"
+          },
+          "text": "It is a brown leather handbag.",
+          "ipa": "/ɪt ɪz ə braʊn ˈleðər ˈhændbæɡ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: whose is it?",
+        "th": "ฟัง: ของใคร"
+      },
+      "exercises": [
+        {
+          "id": "d264-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่ากระเป๋าถือน่าจะเป็นของใคร"
+          },
+          "audioText": "Rose: I found a handbag on the bus. Look, there is a song book inside, and this envelope has our street on it. There is a note in it with a song. Leo: Our neighbour is a singer. It must belong to her! Rose: You are right. It can't belong to Nan. Nan takes the train.",
+          "question": {
+            "en": "Who must the handbag belong to?",
+            "th": "กระเป๋าถือน่าจะเป็นของใคร"
+          },
+          "choices": [
+            "The neighbour",
+            "Nan",
+            "Rose"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d264-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-handbag"
+            },
+            {
+              "vocabId": "v-label"
+            },
+            {
+              "vocabId": "v-belong"
+            },
+            {
+              "vocabId": "v-pattern"
+            },
+            {
+              "vocabId": "v-note"
+            },
+            {
+              "vocabId": "v-stamp"
+            },
+            {
+              "vocabId": "v-envelope"
+            }
+          ]
+        },
+        {
+          "id": "d264-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแอนคิดว่าผู้ชายที่ถือกล้องเป็นใคร"
+          },
+          "audioText": "Ann: Look at those people at the station. The woman in the white uniform must be a nurse. Leo: And the man with the big camera? Ann: He might be a reporter, or he may be a tourist. I am not certain.",
+          "question": {
+            "en": "What does Ann think about the man with the camera?",
+            "th": "แอนคิดว่าผู้ชายที่ถือกล้องเป็นใคร"
+          },
+          "choices": [
+            "He might be a reporter or a tourist.",
+            "He must be a nurse.",
+            "He can't be a tourist."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d264-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "This handbag must belong to our neighbour."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: describe and find",
+        "th": "พูด: บรรยายและตามหา"
+      },
+      "exercises": [
+        {
+          "id": "d264-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I found a handbag on the bus.",
+            "It is made of brown leather.",
+            "It has a flower pattern.",
+            "There is an envelope inside.",
+            "The stamp is from Chiang Mai.",
+            "There is a short note in the envelope.",
+            "There is a name on the label.",
+            "It must belong to our neighbour.",
+            "It can't belong to Nan."
+          ]
+        },
+        {
+          "id": "d264-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บรรยายกระเป๋าหรือของที่คุณใช้ทุกวัน บอกสี วัสดุ และลวดลาย"
+          },
+          "prompt": "Describe a bag that you use every day.",
+          "sampleAnswer": "My bag is black, and it is made of leather. It has a small pattern and a label with my name.",
+          "keywords": [
+            "made of"
+          ]
+        },
+        {
+          "id": "d264-speak-03",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: แจ้งกระเป๋าถือหายที่สถานีรถเมล์"
+          },
+          "scenario": {
+            "en": "You lost your handbag on the bus. Talk to an officer at the bus station.",
+            "th": "คุณทำกระเป๋าถือหายบนรถเมล์ คุยกับเจ้าหน้าที่ที่สถานีรถเมล์"
+          },
+          "aiRole": "an officer at the bus station office",
+          "goals": [
+            {
+              "en": "Say what you lost and where",
+              "th": "บอกว่าทำอะไรหายและหายที่ไหน"
+            },
+            {
+              "en": "Describe the bag with two details",
+              "th": "บรรยายกระเป๋าด้วยรายละเอียดสองข้อ"
+            },
+            {
+              "en": "Say what is inside",
+              "th": "บอกว่าข้างในมีอะไร"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hello. Can I help you?",
+                "th": "สวัสดีครับ มีอะไรให้ช่วยไหมครับ"
+              },
+              "sample": {
+                "en": "Yes, please. I lost my handbag on the bus this morning.",
+                "th": "ค่ะ ฉันทำกระเป๋าถือหายบนรถเมล์เมื่อเช้านี้"
+              },
+              "hint": {
+                "th": "บอกว่าคุณทำอะไรหาย และหายที่ไหน"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. Can you describe it, please?",
+                "th": "เข้าใจแล้วครับ ช่วยบรรยายลักษณะหน่อยได้ไหมครับ"
+              },
+              "sample": {
+                "en": "It is brown, and it is made of leather. It has a flower pattern.",
+                "th": "เป็นสีน้ำตาล ทำจากหนัง มีลายดอกไม้"
+              },
+              "hint": {
+                "th": "บอกสี วัสดุ หรือลวดลาย อย่างน้อยสองอย่าง"
+              }
+            },
+            {
+              "partner": {
+                "en": "What is inside it?",
+                "th": "ข้างในมีอะไรบ้างครับ"
+              },
+              "sample": {
+                "en": "My phone and a white envelope with a stamp.",
+                "th": "โทรศัพท์ของฉัน กับซองจดหมายสีขาวที่ติดแสตมป์"
+              },
+              "hint": {
+                "th": "บอกของข้างในหนึ่งหรือสองอย่าง"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. Please write your phone number on this form.",
+                "th": "ขอบคุณครับ ช่วยเขียนเบอร์โทรศัพท์ลงในแบบฟอร์มนี้ด้วยครับ"
+              },
+              "sample": {
+                "en": "Yes. This is my number.",
+                "th": "ได้ค่ะ นี่เบอร์ของฉัน"
+              },
+              "hint": {
+                "th": "ตอบรับและให้เบอร์โทรศัพท์"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the brown handbag",
+        "th": "อ่าน: กระเป๋าถือสีน้ำตาล"
+      },
+      "exercises": [
+        {
+          "id": "d264-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Tuesday morning Rose found a handbag on a seat on the bus. It was made of brown leather, and it had a flower pattern. Rose looked for the owner, but nobody knew about the bag. At home she opened it and looked at every detail. Inside she found a song book and a white envelope. The envelope had a stamp from Chiang Mai and the name of Rose's street. The note in it started \"Hello, sister!\", and it had a short song. A label inside the bag had a name, but it was too small to read. \"A song book... Our neighbour is a singer,\" Rose thought. \"This bag must belong to her!\" In the evening she knocked on the neighbour's door. \"My handbag!\" said the neighbour. \"Thank you! My sister sent me that letter from Chiang Mai.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What was the handbag made of?",
+                "th": "กระเป๋าถือทำจากอะไร"
+              },
+              "choices": [
+                "Leather",
+                "Plastic",
+                "Paper"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why did Rose think the bag belonged to the neighbour?",
+                "th": "ทำไมโรสคิดว่ากระเป๋าเป็นของเพื่อนบ้าน"
+              },
+              "choices": [
+                "The bag had a song book in it, and the neighbour is a singer.",
+                "The neighbour's name was big on the label.",
+                "The neighbour called Rose."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who sent the letter from Chiang Mai?",
+                "th": "ใครส่งจดหมายจากเชียงใหม่"
+              },
+              "choices": [
+                "The neighbour's sister",
+                "Mali",
+                "Rose"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: owners and details",
+        "th": "เขียน: เจ้าของและรายละเอียด"
+      },
+      "exercises": [
+        {
+          "id": "d264-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (เป็นของ ใช้ปัจจุบันกับ it; หนัง)"
+          },
+          "text": "I think this handbag ___ to Rose. It is made of brown ___.",
+          "answer": [
+            "belongs",
+            "leather"
+          ]
+        },
+        {
+          "id": "d264-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "envelope",
+            "has",
+            "a",
+            "stamp",
+            "from",
+            "Chiang",
+            "Mai"
+          ],
+          "answer": "The envelope has a stamp from Chiang Mai",
+          "statementOnly": true
+        },
+        {
+          "id": "d264-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กระเป๋าใบนี้น่าจะเป็นของเพื่อนบ้านเรา",
+          "accept": [
+            "This bag must belong to our neighbour",
+            "This bag must be our neighbour's",
+            "This handbag must belong to our neighbour",
+            "This handbag must be our neighbour's",
+            "This bag probably belongs to our neighbour",
+            "This handbag probably belongs to our neighbour",
+            "This bag is probably our neighbour's",
+            "This handbag is probably our neighbour's"
+          ]
+        },
+        {
+          "id": "d264-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กระเป๋าถือใบนั้นทำจากหนัง",
+          "accept": [
+            "That handbag is made of leather",
+            "That handbag is made from leather",
+            "That handbag's made of leather",
+            "That handbag's made from leather",
+            "That bag is made of leather",
+            "That bag is made from leather"
+          ]
+        },
+        {
+          "id": "d264-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-belong",
+          "prompt": "เขียนหนึ่งประโยคบอกหรือเดาว่าของสิ่งหนึ่งเป็นของใคร ใช้ belong to (เดาให้ใช้ must belong to หรือ might belong to)",
+          "samples": [
+            {
+              "en": "This pencil belongs to my sister.",
+              "th": "ดินสอแท่งนี้เป็นของน้องสาวฉัน"
+            },
+            {
+              "en": "That blue umbrella must belong to Leo.",
+              "th": "ร่มสีน้ำเงินคันนั้นน่าจะเป็นของลีโอ"
+            }
+          ]
+        },
+        {
+          "id": "d264-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-envelope"
+        }
+      ]
+    }
+  ]
+}

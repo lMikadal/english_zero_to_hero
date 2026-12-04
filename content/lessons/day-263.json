@@ -1,0 +1,384 @@
+{
+  "day": 263,
+  "phase": 3,
+  "week": 38,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "In the news: lights in the sky and a lost whale",
+    "th": "ข่าว: แสงบนท้องฟ้าและปลาวาฬหลงทาง"
+  },
+  "objectives": [
+    {
+      "en": "Understand short news stories and guess what happened: It might be a plane. It can't be a star",
+      "th": "เข้าใจข่าวสั้น ๆ และเดาว่าเกิดอะไรขึ้น: It might be a plane. It can't be a star"
+    },
+    {
+      "en": "Talk about news in your town with must, might and can't",
+      "th": "พูดเรื่องข่าวในเมืองของคุณด้วย must, might และ can't"
+    },
+    {
+      "en": "Read news with a clear fall at the end of each sentence",
+      "th": "อ่านข่าวโดยเสียงตกชัดท้ายประโยค"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-star",
+    "v-officer",
+    "v-public",
+    "v-firework",
+    "v-whale",
+    "v-flash",
+    "v-tail"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "News or a guess?",
+        "th": "ข่าวหรือการเดา"
+      },
+      "exercises": [
+        {
+          "id": "d263-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "intonation",
+          "ipa": "intonation",
+          "tipTh": "คนอ่านข่าวพูดเรื่องที่รู้แน่ จึงลงเสียงตกชัดท้ายทุกประโยค (↘): The lights were fireworks ↘ แต่คนที่เดาพูดเสียงตกแล้วขึ้น (↘↗): It might be a plane ↘↗ ลองฟังสองประโยคนี้แล้วสังเกตความต่าง",
+          "examples": [
+            "The lights were fireworks.",
+            "It might be a plane."
+          ]
+        },
+        {
+          "id": "d263-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เสียงตกชัดตอนจบ แบบคนอ่านข่าว"
+          },
+          "text": "A young whale is swimming near the public beach.",
+          "ipa": "/ə jʌŋ weɪl ɪz ˈswɪmɪŋ nɪr ðə ˈpʌblɪk biːtʃ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the news",
+        "th": "ฟัง: ข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d263-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าวแล้วตอบว่าแสงบนท้องฟ้าคืออะไร"
+          },
+          "audioText": "Radio: On Friday night people in the old town saw red and green flashes in the sky over the river. Some people were worried. A police officer explained: \"They were fireworks for a wedding at the hotel by the river.\"",
+          "question": {
+            "en": "What were the flashes in the sky?",
+            "th": "แสงวาบบนท้องฟ้าคืออะไร"
+          },
+          "choices": [
+            "Fireworks",
+            "Stars",
+            "A plane"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d263-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-star"
+            },
+            {
+              "vocabId": "v-officer"
+            },
+            {
+              "vocabId": "v-public"
+            },
+            {
+              "vocabId": "v-firework"
+            },
+            {
+              "vocabId": "v-whale"
+            },
+            {
+              "vocabId": "v-flash"
+            },
+            {
+              "vocabId": "v-tail"
+            }
+          ]
+        },
+        {
+          "id": "d263-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าวแล้วตอบว่าทำไมปลาวาฬอาจจะอยู่ใกล้ชายหาด"
+          },
+          "audioText": "Radio: A young whale is swimming near a public beach on the coast. You can see its grey tail from the beach. Scientists think it may be lost. \"It might be looking for its family,\" one scientist says. Officers ask people: \"Please do not swim near the whale.\"",
+          "question": {
+            "en": "Why might the whale be near the beach?",
+            "th": "ทำไมปลาวาฬอาจจะอยู่ใกล้ชายหาด"
+          },
+          "choices": [
+            "It may be lost.",
+            "It wants fireworks.",
+            "It likes people."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d263-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนคิดว่าแสงนั้นคืออะไรก่อนอ่านข่าว"
+          },
+          "audioText": "Dan: On Friday I saw a bright light in the sky. I thought it was a star. Rose: Look at this photo in the newspaper. The lights are red and green, and they are moving fast. They can't be stars. Stars do not move like that. Dan: You are right. They must be the fireworks from the hotel.",
+          "question": {
+            "en": "What did Dan think at first?",
+            "th": "ตอนแรกแดนคิดว่าเป็นอะไร"
+          },
+          "choices": [
+            "A star",
+            "A whale",
+            "A plane"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d263-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The flashes in the sky were fireworks.",
+          "accept": [
+            "The flashes in the sky were fireworks"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: news in your town",
+        "th": "พูด: ข่าวในเมืองของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d263-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "People saw flashes in the sky.",
+            "It might be a plane.",
+            "It can't be a star.",
+            "They must be fireworks.",
+            "A police officer explained it.",
+            "A young whale is near the beach.",
+            "You can see its tail.",
+            "The whale may be lost.",
+            "The beach is public."
+          ]
+        },
+        {
+          "id": "d263-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าข่าวเล็ก ๆ ในเมืองของคุณหนึ่งเรื่อง แล้วเดาว่าเกิดอะไรขึ้นด้วย might หรือ must (แต่งเรื่องได้)"
+          },
+          "prompt": "Tell me a small news story from your town. What might be the reason?",
+          "sampleAnswer": "Today the road near my school is closed. It might be because of a festival. A police officer is standing there.",
+          "keywords": [
+            "might"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the local newspaper",
+        "th": "อ่าน: หนังสือพิมพ์ท้องถิ่น"
+      },
+      "exercises": [
+        {
+          "id": "d263-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "STRANGE LIGHTS OVER THE OLD TOWN\nOn Friday night many people in the old town saw red and green flashes in the sky. \"It might be a plane,\" said one woman. \"It can't be a star,\" said her son. \"Stars do not move like that.\" A lot of people were worried, and they called the police. A police officer went to the river and found the reason: a hotel by the river had a wedding, and the family watched fireworks from the public park next to the hotel. \"The fireworks were beautiful,\" said the officer, \"but they were very loud.\" On Saturday morning a whale was in the news too: people saw its tail near the coast. Ann read both stories. \"Friday must be a busy night for the police,\" she said.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why does the son say it can't be a star?",
+                "th": "ทำไมลูกชายบอกว่าไม่น่าจะใช่ดาว"
+              },
+              "choices": [
+                "Stars do not move like that.",
+                "Stars are green.",
+                "Stars are loud."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where did the family watch the fireworks?",
+                "th": "ครอบครัวดูดอกไม้ไฟที่ไหน"
+              },
+              "choices": [
+                "In the public park next to the hotel",
+                "On a boat",
+                "At the police station"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the officer say about the fireworks?",
+                "th": "เจ้าหน้าที่พูดถึงดอกไม้ไฟว่าอย่างไร"
+              },
+              "choices": [
+                "They were beautiful but very loud.",
+                "They were boring.",
+                "They were for a birthday."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: guess the news",
+        "th": "เขียน: เดาข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d263-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม must หรือ can't (ข้อแรกแน่ใจว่าไม่ใช่ ข้อสองแน่ใจมากว่าใช่)"
+          },
+          "text": "That ___ be a star. Stars do not move like that. There is a wedding at the hotel tonight, so the lights ___ be fireworks.",
+          "answer": [
+            "can't",
+            "must"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d263-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "young",
+            "whale",
+            "may",
+            "be",
+            "hungry",
+            "and",
+            "lost"
+          ],
+          "answer": "The young whale may be hungry and lost",
+          "statementOnly": true,
+          "accept": [
+            "The young whale may be lost and hungry"
+          ]
+        },
+        {
+          "id": "d263-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "นั่นไม่น่าจะใช่ดาว ดาวไม่เคลื่อนที่แบบนั้น",
+          "accept": [
+            "That can't be a star. Stars do not move like that",
+            "That can't be a star. Stars don't move like that",
+            "It can't be a star. Stars do not move like that",
+            "It can't be a star. Stars don't move like that",
+            "That can't be a star, because stars do not move like that",
+            "That can't be a star, because stars don't move like that",
+            "That is probably not a star. Stars do not move like that",
+            "That is probably not a star. Stars don't move like that",
+            "That's probably not a star. Stars do not move like that",
+            "That's probably not a star. Stars don't move like that",
+            "It is probably not a star. Stars do not move like that",
+            "It is probably not a star. Stars don't move like that",
+            "That probably isn't a star. Stars do not move like that",
+            "That probably isn't a star. Stars don't move like that",
+            "It probably isn't a star. Stars do not move like that",
+            "It probably isn't a star. Stars don't move like that",
+            "It's probably not a star. Stars do not move like that",
+            "It's probably not a star. Stars don't move like that"
+          ]
+        },
+        {
+          "id": "d263-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ปลาวาฬตัวนั้นอาจจะหลงทาง",
+          "accept": [
+            "That whale might be lost",
+            "That whale may be lost",
+            "The whale might be lost",
+            "The whale may be lost",
+            "Maybe that whale is lost",
+            "Maybe the whale is lost",
+            "Perhaps that whale is lost",
+            "Perhaps the whale is lost"
+          ]
+        },
+        {
+          "id": "d263-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-star",
+          "prompt": "เขียนหนึ่งประโยคเดาเกี่ยวกับแสงบนท้องฟ้าตอนกลางคืน ใช้ star กับ might be หรือ can't be",
+          "samples": [
+            {
+              "en": "That bright light might be a star.",
+              "th": "แสงสว่างนั่นอาจจะเป็นดาว"
+            },
+            {
+              "en": "It can't be a star because it is moving fast.",
+              "th": "ไม่น่าจะใช่ดาว เพราะมันเคลื่อนที่เร็ว"
+            }
+          ]
+        },
+        {
+          "id": "d263-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-whale"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "day": 260,
+  "phase": 3,
+  "week": 38,
+  "type": "lesson",
+  "cefr": "A2",
+  "title": {
+    "en": "It must be Dan! might, may, must be, can't be",
+    "th": "ต้องเป็นแดนแน่ ๆ: might, may, must be, can't be"
+  },
+  "objectives": [
+    {
+      "en": "Guess about now from what you see and hear: He must be tired. She might be at home. It can't be Dan",
+      "th": "เดาเรื่องตอนนี้จากสิ่งที่เห็นและได้ยิน: He must be tired. She might be at home. It can't be Dan"
+    },
+    {
+      "en": "Choose how certain you are: must (คงจะ), might / may (อาจจะ), can't (ไม่น่าจะใช่)",
+      "th": "เลือกระดับความแน่ใจ: must (คงจะ), might / may (อาจจะ), can't (ไม่น่าจะใช่)"
+    },
+    {
+      "en": "Say might with a fall-rise when you are not sure",
+      "th": "พูดน้ำเสียงไม่แน่ใจเวลาเดา: เสียงตกแล้วขึ้นที่ might"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-might",
+    "v-may-modal-verb",
+    "v-certain",
+    "v-impossible",
+    "v-perhaps",
+    "v-guess",
+    "v-asleep"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounding unsure",
+        "th": "น้ำเสียงไม่แน่ใจ"
+      },
+      "exercises": [
+        {
+          "id": "d260-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "intonation",
+          "ipa": "intonation",
+          "tipTh": "เวลาเดาแบบไม่แน่ใจ เสียงที่ might หรือ maybe ตกแล้วขึ้นเล็กน้อย (↘↗) เหมือนยังคิดอยู่: It ↘↗might be the neighbour. ถ้าแน่ใจมาก (must, can't) เสียงตกชัดตอนจบประโยค: He must be tired ↘ คนไทยมักพูดเสียงเรียบเท่ากันทุกคำ ผู้ฟังจึงไม่รู้ว่าเราแน่ใจแค่ไหน",
+          "examples": [
+            "It might be the neighbour.",
+            "He must be tired."
+          ]
+        },
+        {
+          "id": "d260-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เสียงที่ might ตกแล้วขึ้นเล็กน้อย เพราะไม่แน่ใจ"
+          },
+          "text": "It might be the neighbour.",
+          "ipa": "/ɪt maɪt bi ðə ˈneɪbər/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: who is it?",
+        "th": "ฟัง: ใครกันนะ"
+      },
+      "exercises": [
+        {
+          "id": "d260-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "must be / might be / can't be: เดาจากหลักฐาน",
+          "bodyTh": "ใช้เดาเรื่องตอนนี้จากสิ่งที่เห็นหรือได้ยิน แน่ใจมาก (คงจะ, น่าจะ) → must be: He must be tired. ไม่แน่ใจ (อาจจะ) → might be หรือ may be: She might be at home. แน่ใจว่าไม่ใช่ (ไม่น่าจะ, เป็นไปไม่ได้) → can't be: It can't be Dan. หลัง might, may, must, can't ใช้กริยาช่อง 1 เสมอ\nผิดบ่อย: He must to be tired ✗ → He must be tired ✓ และ It mustn't be Dan ✗ → It can't be Dan ✓",
+          "examples": [
+            {
+              "en": "Leo played football all afternoon. He must be tired.",
+              "th": "ลีโอเล่นฟุตบอลทั้งบ่าย เขาน่าจะเหนื่อย"
+            },
+            {
+              "en": "Ray is not answering. He might be asleep.",
+              "th": "เรย์ไม่รับสาย เขาอาจจะหลับอยู่"
+            },
+            {
+              "en": "Someone is at the door. It may be the neighbour.",
+              "th": "มีคนอยู่ที่ประตู อาจจะเป็นเพื่อนบ้านก็ได้"
+            },
+            {
+              "en": "It can't be Dan. He is at the hospital.",
+              "th": "ไม่น่าจะใช่แดน เขาอยู่ที่โรงพยาบาล"
+            }
+          ],
+          "structures": [
+            "modals-deduction"
+          ],
+          "table": [
+            [
+              "แน่ใจแค่ไหน",
+              "รูป",
+              "ตัวอย่าง"
+            ],
+            [
+              "แน่ใจมาก (คงจะ)",
+              "must be",
+              "He must be tired."
+            ],
+            [
+              "ไม่แน่ใจ (อาจจะ)",
+              "might be / may be",
+              "She might be at home."
+            ],
+            [
+              "แน่ใจว่าไม่ใช่",
+              "can't be",
+              "It can't be Dan."
+            ]
+          ]
+        },
+        {
+          "id": "d260-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมลีโอคิดว่าไม่ใช่พ่อ"
+          },
+          "audioText": "Rose: Someone is knocking at the door. Leo: It can't be Dan. He is at the hospital until eight. Rose: Perhaps it is the neighbour. Leo: Yes, it might be her.",
+          "question": {
+            "en": "Why does Leo think it can't be Dan?",
+            "th": "ทำไมลีโอคิดว่าไม่ใช่แดน"
+          },
+          "choices": [
+            "He is at the hospital.",
+            "He is asleep.",
+            "He is in the garden."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d260-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-might"
+            },
+            {
+              "vocabId": "v-may-modal-verb"
+            },
+            {
+              "vocabId": "v-certain"
+            },
+            {
+              "vocabId": "v-impossible"
+            },
+            {
+              "vocabId": "v-perhaps"
+            },
+            {
+              "vocabId": "v-guess"
+            },
+            {
+              "vocabId": "v-asleep"
+            }
+          ]
+        },
+        {
+          "id": "d260-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสคิดว่าเรย์อยู่ที่ไหน"
+          },
+          "audioText": "Leo: Grandfather is not answering his phone. Rose: It is late. He might be asleep, or he may be in the garden. We can call him again later. Leo: I am certain he is not at the market. It is impossible. The market closes at six.",
+          "question": {
+            "en": "What does Rose think?",
+            "th": "โรสคิดว่าอย่างไร"
+          },
+          "choices": [
+            "Ray might be asleep or in the garden.",
+            "Ray must be at the hospital.",
+            "Ray can't be at home."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d260-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "He is not answering. He might be asleep."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: make a guess",
+        "th": "พูด: เดา"
+      },
+      "exercises": [
+        {
+          "id": "d260-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "It might rain later.",
+            "He may be asleep.",
+            "She must be tired.",
+            "It can't be Dan.",
+            "Perhaps it is the neighbour.",
+            "Guess who is at the door!",
+            "I am certain it is Leo's bag.",
+            "That is impossible!"
+          ]
+        },
+        {
+          "id": "d260-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เพื่อนของคุณไม่รับโทรศัพท์ เดาสองอย่างว่าเพราะอะไร ใช้ might หรือ may"
+          },
+          "prompt": "Your friend is not answering the phone. Why? Make two guesses.",
+          "sampleAnswer": "She might be asleep. She may be at work, and perhaps she can't answer now.",
+          "keywords": [
+            "might"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a guessing game",
+        "th": "อ่าน: เกมทายใจ"
+      },
+      "exercises": [
+        {
+          "id": "d260-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Saturday Ann visited Leo, and they played a guessing game. \"Guess how your mother feels,\" said Ann. Leo looked at Rose. She was singing in the kitchen. \"She must be happy,\" he said. Then a noise came from the garden. \"It may be a bird,\" said Ann. \"It can't be our cat,\" said Leo. \"Our cat is asleep on the sofa.\" At six Ray arrived for dinner. \"You must be hungry,\" said Rose. \"We have fish soup tonight.\" \"Perhaps I can eat two bowls!\" said Ray. Ann laughed. \"I am certain we will win the next game,\" she said. \"No, that is impossible,\" said Leo. \"I will win!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Why does Leo think Rose is happy?",
+                "th": "ทำไมลีโอคิดว่าโรสมีความสุข"
+              },
+              "choices": [
+                "She is singing.",
+                "She is asleep.",
+                "She is cooking a cake."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why can't the noise be the cat?",
+                "th": "ทำไมเสียงนั้นไม่น่าจะเป็นแมว"
+              },
+              "choices": [
+                "The cat is asleep on the sofa.",
+                "The cat is in the garden.",
+                "The cat is with Ray."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Rose say to Ray?",
+                "th": "โรสพูดกับเรย์ว่าอะไร"
+              },
+              "choices": [
+                "You must be hungry.",
+                "You might be asleep.",
+                "You can't be tired."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: must, might, can't",
+        "th": "เขียน: must, might, can't"
+      },
+      "exercises": [
+        {
+          "id": "d260-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม must หรือ can't (ข้อแรกแน่ใจมากว่าใช่ ข้อสองแน่ใจว่าไม่ใช่)"
+          },
+          "text": "Leo played football all afternoon. He ___ be tired. That ___ be Dan. He is at work.",
+          "answer": [
+            "must",
+            "can't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d260-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "cat",
+            "might",
+            "be",
+            "asleep",
+            "on",
+            "the",
+            "sofa"
+          ],
+          "answer": "The cat might be asleep on the sofa",
+          "statementOnly": true
+        },
+        {
+          "id": "d260-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนน่าจะเหนื่อยมาก",
+          "accept": [
+            "Dan must be very tired",
+            "Dan must be tired",
+            "Dan is probably very tired",
+            "Dan is probably tired",
+            "Dan's probably very tired",
+            "Dan's probably tired"
+          ]
+        },
+        {
+          "id": "d260-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "อาจจะเป็นเพื่อนบ้านก็ได้",
+          "accept": [
+            "It might be the neighbour",
+            "It might be our neighbour",
+            "It may be the neighbour",
+            "It may be our neighbour",
+            "Maybe it is the neighbour",
+            "Maybe it is our neighbour",
+            "Perhaps it is the neighbour",
+            "Perhaps it is our neighbour"
+          ]
+        },
+        {
+          "id": "d260-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-might",
+          "prompt": "เขียนหนึ่งประโยคเดาว่าคนในครอบครัวหรือเพื่อนของคุณอาจจะอยู่ที่ไหนหรือเป็นอย่างไรตอนนี้ (ไม่แน่ใจ) ใช้ might be",
+          "samples": [
+            {
+              "en": "My brother might be asleep in his room.",
+              "th": "น้องชายของฉันอาจจะหลับอยู่ในห้อง"
+            },
+            {
+              "en": "My best friend might be at the market now.",
+              "th": "ตอนนี้เพื่อนสนิทของฉันอาจจะอยู่ที่ตลาด"
+            }
+          ]
+        },
+        {
+          "id": "d260-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-impossible"
+        }
+      ]
+    }
+  ]
+}

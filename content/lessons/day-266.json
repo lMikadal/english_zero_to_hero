@@ -1,0 +1,284 @@
+{
+  "day": 266,
+  "phase": 3,
+  "week": 38,
+  "type": "challenge",
+  "cefr": "A2",
+  "title": {
+    "en": "Challenge: be a detective",
+    "th": "ภารกิจ: เป็นนักสืบ"
+  },
+  "objectives": [
+    {
+      "en": "Solve a mystery from clues and explain your answer with must, might and can't",
+      "th": "ไขปริศนาจากเบาะแส และอธิบายคำตอบด้วย must, might และ can't"
+    },
+    {
+      "en": "Tell a short mystery story to a friend",
+      "th": "เล่าเรื่องปริศนาสั้น ๆ ให้เพื่อนฟัง"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d266-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้น can't และ must ให้ชัด"
+          },
+          "text": "It can't be the cat. It must be the rabbit!",
+          "ipa": "/ɪt kænt bi ðə kæt ɪt mʌst bi ðə ˈræbɪt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a new mystery",
+        "th": "ฟัง: ปริศนาเรื่องใหม่"
+      },
+      "exercises": [
+        {
+          "id": "d266-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าใครทำรูในสวน"
+          },
+          "audioText": "Leo: There is a new hole in the garden, near the fence! Rose: It can't be the cat. Our cat does not make holes. Leo: There are small marks in the ground, and some carrots disappeared. Rose: Then it must be your new rabbit!",
+          "question": {
+            "en": "Who made the hole?",
+            "th": "ใครทำรูในสวน"
+          },
+          "choices": [
+            "The rabbit",
+            "The cat",
+            "Leo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d266-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแอนได้อะไรจากเกมตอบคำถาม"
+          },
+          "audioText": "Ann: Our class had a quiz today. The last question was very hard. I guessed, and I was right! I won a pencil with a star on it. Leo: Lucky you! Your brain must be tired now.",
+          "question": {
+            "en": "What did Ann win?",
+            "th": "แอนได้รางวัลอะไร"
+          },
+          "choices": [
+            "A pencil with a star on it",
+            "A pet rabbit",
+            "A handbag"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d266-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "It can't be the cat. It must be the rabbit.",
+          "accept": [
+            "It cannot be the cat. It must be the rabbit"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: solve it",
+        "th": "พูด: ไขปริศนา"
+      },
+      "exercises": [
+        {
+          "id": "d266-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "There is a new hole in the garden.",
+            "It can't be the cat.",
+            "It might be a bird.",
+            "It must be the rabbit!",
+            "I guessed, and I was right.",
+            "The whale may be lost.",
+            "The officer found the reason.",
+            "This envelope must belong to our neighbour."
+          ]
+        },
+        {
+          "id": "d266-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เลือกปริศนาหนึ่งเรื่อง (ของหาย รูในสวน หรือเสียงแปลก ๆ ตอนกลางคืน) แล้วเล่าเบาะแสสองข้อและคำตอบของคุณ ใช้ must, might และ can't"
+          },
+          "prompt": "Tell me about a strange thing at home. Give two details. What do you think happened?",
+          "sampleAnswer": "My phone disappeared. It can't be in the kitchen, because I looked there. It might be in my car. No, it must be in my bag!",
+          "keywords": [
+            "must",
+            "can't"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the last puzzle",
+        "th": "อ่าน: ปริศนาข้อสุดท้าย"
+      },
+      "exercises": [
+        {
+          "id": "d266-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Sunday Ann gave Leo one last puzzle. \"An envelope came to my house,\" she said. \"There is a stamp from Chiang Mai on it, but there is no name on it. Inside there is a short note: 'I will see you in December.' Who sent it?\" Leo looked at every detail. \"Your aunt has a farm near Chiang Mai,\" he said. \"So it might be from her.\" \"Good,\" said Ann. \"But my aunt never writes notes.\" Leo thought again. \"The handwriting is big... I know this writing. Mali lives in Chiang Mai, and we will visit her in December. It must be from Mali!\" Ann laughed. \"Yes! She sent it to my house by mistake. You are a good detective!\"",
+          "glossary": {
+            "handwriting": "ลายมือ"
+          },
+          "questions": [
+            {
+              "question": {
+                "en": "Why did Leo first think the note was from Ann's aunt?",
+                "th": "ทำไมตอนแรกลีโอคิดว่าโน้ตมาจากป้าของแอน"
+              },
+              "choices": [
+                "Her farm is near Chiang Mai.",
+                "She writes a lot of notes.",
+                "She visited Ann on Sunday."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who sent the envelope?",
+                "th": "ใครส่งซองจดหมาย"
+              },
+              "choices": [
+                "Mali",
+                "Ann's aunt",
+                "The neighbour"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why will Leo see Mali in December?",
+                "th": "ทำไมลีโอจะได้เจอมาลีในเดือนธันวาคม"
+              },
+              "choices": [
+                "The family will visit her.",
+                "She will come to Bangkok for a quiz.",
+                "Ann will take him."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my mystery",
+        "th": "เขียน: ปริศนาของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d266-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "note",
+            "must",
+            "be",
+            "from",
+            "Mali"
+          ],
+          "answer": "The note must be from Mali",
+          "statementOnly": true
+        },
+        {
+          "id": "d266-write-02",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม might หรือ can't (ข้อแรกไม่แน่ใจ ใช้ might; ข้อสองแน่ใจว่าไม่ใช่)"
+          },
+          "text": "The envelope ___ be from Ann's aunt. It ___ be from the neighbour. She does not know Ann.",
+          "answer": [
+            "might",
+            "can't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d266-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โน้ตนี้น่าจะมาจากมาลี",
+          "accept": [
+            "This note must be from Mali",
+            "The note must be from Mali",
+            "This note is probably from Mali",
+            "The note is probably from Mali"
+          ]
+        },
+        {
+          "id": "d266-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ปลาวาฬตัวนั้นอาจจะหิว",
+          "accept": [
+            "That whale might be hungry",
+            "That whale may be hungry",
+            "The whale might be hungry",
+            "The whale may be hungry",
+            "Maybe that whale is hungry",
+            "Maybe the whale is hungry",
+            "Perhaps that whale is hungry",
+            "Perhaps the whale is hungry"
+          ]
+        },
+        {
+          "id": "d266-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนเรื่องปริศนาสั้น ๆ 6 ประโยค: เกิดอะไรขึ้น มีเบาะแสอะไร คุณเดาอะไร (must, might / may, can't) และคำตอบสุดท้ายคืออะไร แต่งเรื่องได้"
+          },
+          "prompt": "Write a short mystery story. What happened? What were the clues? What did you guess with must, might / may and can't? What was the answer? Write six sentences.",
+          "minWords": 30
+        },
+        {
+          "id": "d266-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-disappear"
+        }
+      ]
+    }
+  ]
+}

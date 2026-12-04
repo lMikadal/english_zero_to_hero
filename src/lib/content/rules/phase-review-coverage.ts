@@ -1,4 +1,4 @@
-// Rule "phase-review-coverage" (WARNING): the closing review days of a phase (days 148-149 for phase 2) are the last look at the whole phase, so their
+// Rule "phase-review-coverage" (WARNING): the closing review days of a phase (days 148-149 for phase 2, 267-269 for phase 3) are the last look at the whole phase, so their
 // English must use at least one form of EVERY grammar structure the phase introduced (week 21 review: comparatives, there is / are, some / any and much / many were missing).
 // A structure counts as used when a gate form of it (grammar-not-yet GRAMMAR_NOT_BEFORE and the sentence-level keys) occurs in the learner English of those days.
 // Structures that have no gate form (question word order, how-questions, continuous-question) cannot be detected and are never required.
@@ -8,7 +8,10 @@ import { GRAMMAR_STRUCTURES, checkedEnglish, grammarGates, usedForms } from "./g
 
 export const PHASE_REVIEW_COVERAGE_RULE = "phase-review-coverage";
 /** The phase, the days its structures come from and the closing review days. */
-export const PHASE_REVIEWS: readonly { phase: number; from: number; to: number; days: readonly number[] }[] = [{ phase: 2, from: 61, to: 150, days: [148, 149] }];
+export const PHASE_REVIEWS: readonly { phase: number; from: number; to: number; days: readonly number[] }[] = [
+  { phase: 2, from: 61, to: 150, days: [148, 149] },
+  { phase: 3, from: 151, to: 270, days: [267, 268, 269] }, // week 39: 267 tenses, 268 conditionals / passive / relatives, 269 phrasal verbs (270 is the challenge)
+];
 
 export function checkPhaseReviewCoverage(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
