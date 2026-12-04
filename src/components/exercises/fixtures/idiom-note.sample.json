@@ -1,0 +1,17 @@
+{
+  "id": "d999-read-02",
+  "type": "grammar_note",
+  "instruction": { "th": "อ่านสำนวนแล้วฟังตัวอย่าง", "en": "Read the idioms and listen to the examples" },
+  "titleTh": "สำนวนประจำสัปดาห์",
+  "bodyTh": "สำนวนคือกลุ่มคำที่ความหมายไม่ตรงกับคำแปลทีละคำ ใช้บ่อยในการพูดแบบเป็นกันเอง\nจำทั้งกลุ่มคำ ไม่ต้องแปลทีละคำ",
+  "table": [
+    ["สำนวน", "ความหมาย"],
+    ["piece of cake", "ง่ายมาก"],
+    ["break the ice", "ทำลายความอึดอัดตอนเริ่มคุย"]
+  ],
+  "examples": [
+    { "en": "The test was a piece of cake, so I finished early.", "th": "ข้อสอบง่ายมาก ฉันเลยทำเสร็จเร็ว" },
+    { "en": "At the party, Leo told a funny story to break the ice.", "th": "ที่งานเลี้ยง ลีโอเล่าเรื่องตลกเพื่อละลายความอึดอัดตอนเริ่มคุย" }
+  ],
+  "structures": ["idiom"]
+}

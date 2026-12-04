@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { cleanup, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { fakeAudio, renderWithAudio } from "@/components/exercises/test-helpers";
@@ -8,6 +8,7 @@ import { exerciseSchema, type ExerciseOf } from "@/lib/content/schema";
 import type { SyncSink } from "@/lib/offline/sink";
 import { GrammarNote } from "./GrammarNote";
 import sample from "./fixtures/grammar-note.sample.json";
+import idiomSample from "./fixtures/idiom-note.sample.json";
 import { renderExercise } from "./registry";
 import { smallTargets } from "./touch-target-check";
 
@@ -120,6 +121,35 @@ describe("the preview fixture (docs/FEATURE_MAP.md: how to look at the card)", (
     renderWithAudio(<GrammarNote exercise={ex} vocab={{}} onAnswer={vi.fn()} onContinue={vi.fn()} />, fakeAudio(true));
     expect(screen.getAllByRole("button", { name: /^ฟัง / })).toHaveLength(6);
     expect(screen.getAllByRole("row")).toHaveLength(7);
+  });
+});
+
+describe("the idiom box (a grammar_note with structures [\"idiom\"])", () => {
+  const idiomBox = exerciseSchema.parse(idiomSample) as ExerciseOf<"grammar_note">;
+  it("the fixture is a valid idiom box: two idioms in the table, one example each", () => {
+    expect(idiomBox.structures).toEqual(["idiom"]);
+    expect(idiomBox.table).toHaveLength(3);
+    expect(idiomBox.examples).toHaveLength(2);
+  });
+  it("is labelled สำนวน instead of ไวยากรณ์, with the same label style", () => {
+    setup(idiomBox);
+    const label = screen.getByText("สำนวน", { selector: "p" });
+    expect(screen.queryByText("ไวยากรณ์")).not.toBeInTheDocument();
+    cleanup();
+    setup();
+    expect(label.className).toBe(screen.getByText("ไวยากรณ์").className);
+  });
+  it("shows each idiom with its Thai meaning, and each example with its listen buttons", async () => {
+    const { source } = setup(idiomBox);
+    const table = screen.getByRole("table");
+    for (const t of ["piece of cake", "ง่ายมาก", "break the ice"]) expect(within(table).getByText(t)).toBeInTheDocument();
+    for (const e of idiomBox.examples) {
+      expect(screen.getByText(e.en)).toHaveAttribute("lang", "en");
+      expect(screen.getByRole("button", { name: `ฟัง ${e.en}` })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: `ฟังช้า 0.75× ${e.en}` })).toBeInTheDocument();
+    }
+    await userEvent.click(screen.getByRole("button", { name: `ฟัง ${idiomBox.examples[1].en}` }));
+    expect(source.play).toHaveBeenLastCalledWith(idiomBox.examples[1].en, expect.objectContaining({ rate: 1 }));
   });
 });
 

@@ -182,11 +182,46 @@ ERROR content/lessons/day-019.json [d019-read-01]: text "My mother lives in Bang
 - **แนวทางเขียนการ์ด (template, ตัดสินใจ 2026-11-29):** `titleTh` บอกกฎใน ≤ 8 คำพร้อมรูปอังกฤษ; `bodyTh` ≤ ~350 ตัวอักษร (5–6 บรรทัดบนมือถือ) เรียงตามลำดับ (1) ใช้เมื่อไร (2) กฎ พร้อมตัวอย่างในบรรทัดไม่เกิน 2 (3) ข้อผิดพลาดที่พบบ่อยเป็น ผิด ✗ → ถูก ✓ (4) การออกเสียง (ถ้ามี) เป็น IPA ห้ามถอดเสียงไทยที่อาศัยตัวสะกด ซ/ส เพราะอ่านเป็น /t/; ศัพท์ไวยากรณ์ (ประธาน, กริยา, กริยาหลัก) ใส่คำอธิบายในวงเล็บครั้งแรกที่ปรากฏในหลักสูตร (การ์ดวัน 29) หลังจากนั้นใช้เปล่าได้; `table` 2–3 คอลัมน์ ≤ 6 แถว หัวตารางเป็นภาษาไทย; `examples` 3–5 ประโยคจากตัวละครและคำที่สอนแล้ว ใส่ประโยคคำถามหรือปฏิเสธเฉพาะเมื่อการ์ดนั้นสอน; ห้ามสอนซ้ำเรื่องของการ์ดก่อนหน้า ใช้คำชี้ 1 บรรทัดแทน (ทบทวน: …) ตัวตรวจ `grammar-note-length` เตือนเมื่อ `bodyTh` > 400 ตัวอักษร หรือ `table` > 6 แถว (นับรวมหัวตาราง)
 - Player: การ์ดจริง `GrammarNote.tsx` (ป้าย "ไวยากรณ์", ชื่อเรื่อง, เนื้อหาแยกย่อหน้าตามบรรทัด, ตาราง, ตัวอย่างพร้อมปุ่มเสียง, "ถัดไป"; ดู `docs/FEATURE_MAP.md`)
 
+#### กล่องสำนวน (idiom box, เฟส 4): `grammar_note` ที่ `structures` เป็น `["idiom"]`
+ตาม CURRICULUM 7 (อนุมัติแล้ว): สำนวนเป็น **กล่องสั้นสัปดาห์ละ 2 สำนวน** ในวันหัวข้อ ไม่แยกเป็นสัปดาห์ และ **ไม่อยู่ในคลังคำ** (ไม่ใส่ใน `vocab` ของบท ไม่เข้าบัตรทบทวน SRS) ใช้ schema เดิมของ `grammar_note` ทั้งหมด (ไม่มี field ใหม่ ไฟล์เดิมใช้ได้เหมือนเดิม) ต่างกันที่ `structures: ["idiom"]` (`IDIOM_STRUCTURE`, `isIdiomNote` ใน `schema.ts`) Player ใช้การ์ดเดียวกัน ป้ายเปลี่ยนจาก "ไวยากรณ์" เป็น **"สำนวน"** (สีและรูปแบบเดิม) ตัวอย่างมีปุ่ม "ฟัง" / "ฟังช้า" เหมือนการ์ดไวยากรณ์
+
+วิธีเขียน:
+- `structures`: `["idiom"]` เท่านั้น (ห้ามรวมกับ id ไวยากรณ์ ถ้าวันนั้นมีการ์ดไวยากรณ์ด้วยให้แยกเป็นอีกการ์ด)
+- `table` (จำเป็น): แถวแรกเป็นหัวตารางภาษาไทย `["สำนวน", "ความหมาย"]` แล้ว **1–2 แถว** แถวละสำนวน `[สำนวนอังกฤษ (ไม่มีอักษรไทย), ความหมายภาษาไทย]` ทุกแถวมี 2 เซลล์
+- `examples`: **1 ประโยคต่อสำนวน เรียงตามตาราง** ประโยคต้องใช้สำนวนนั้น คำแรกของสำนวนเปลี่ยนรูปได้ (`break the ice` → `broke the ice`) สรรพนามเปลี่ยนตามผู้พูดได้ (`make up your mind` → `made up my mind`) และ `someone` / `something` แทนคำใดก็ได้ 1 คำ
+- `titleTh` สั้น ๆ (เช่น "สำนวนประจำสัปดาห์"), `bodyTh` 1–2 บรรทัดว่าใช้เมื่อไร (ทางการ/กันเอง) ใช้ขีดจำกัดของ `grammar-note-length` เดิม (เกิน 400 ตัวอักษรเป็น error)
+- **คำที่ใช้ได้:** ตัวอย่างใช้ได้เฉพาะคำที่สอนแล้ว **บวกคำของสำนวนเอง** (และรูป -s / -es / -ed / -d / -ing ของคำเหล่านั้น) ข้อยกเว้นนี้ใช้ **ในกล่องนั้นเท่านั้น** ข้ออื่นในบทที่ใช้คำของสำนวนยังต้องเป็นคำที่สอนแล้ว (รูปอดีตไม่ปกติ เช่น `broke` ต้องเป็นคำที่สอนแล้ว)
+- **ตำแหน่ง:** section ใดก็ได้ที่ไม่ใช่ `pronunciation` และ **ไม่ต้องเป็นข้อแรก** (ไม่ได้อธิบายแบบฝึกที่ตามมา) วางไว้ใกล้ข้อที่เข้ากับหัวข้อ
+- **ไม่ใช่การ์ดไวยากรณ์:** ไม่มีประตู (`GRAMMAR_STRUCTURES` ไม่มี `idiom`), ไม่นับในเกณฑ์ "การ์ดใหม่ไม่เกิน 2 ต่อสัปดาห์" ของ CURRICULUM, ไม่ทำให้บทเป็น "วันไวยากรณ์" (`new-words-per-day` ยังให้สอนได้ 12 คำ), ไม่เกี่ยวกับ `grammar-note-required`
+- จำนวน: กล่องละ 1–2 สำนวน, **ไม่เกิน 1 กล่องต่อบท และ 2 กล่องต่อสัปดาห์** (warning `idiom-note-count`)
+
+```json
+{
+  "id": "d281-read-02", "type": "grammar_note",
+  "instruction": { "th": "อ่านสำนวนแล้วฟังตัวอย่าง", "en": "Read the idioms and listen to the examples" },
+  "titleTh": "สำนวนประจำสัปดาห์",
+  "bodyTh": "สำนวนคือกลุ่มคำที่ความหมายไม่ตรงกับคำแปลทีละคำ ใช้บ่อยในการพูดแบบเป็นกันเอง",
+  "table": [["สำนวน", "ความหมาย"], ["piece of cake", "ง่ายมาก"], ["break the ice", "ทำลายความอึดอัดตอนเริ่มคุย"]],
+  "examples": [
+    { "en": "The test was a piece of cake, so I finished early.", "th": "ข้อสอบง่ายมาก ฉันเลยทำเสร็จเร็ว" },
+    { "en": "At the party, Leo told a funny story to break the ice.", "th": "ที่งานเลี้ยง ลีโอเล่าเรื่องตลกเพื่อละลายความอึดอัดตอนเริ่มคุย" }
+  ],
+  "structures": ["idiom"]
+}
+```
+
 ### `grammar-note`: โครงสร้างของการ์ด
 **error** (ตรวจโครงสร้างล้วน ไม่มีทางผิดพลาด): id ใน `structures` ต้องมีใน `GRAMMAR_STRUCTURES` (ข้อความบอก id ที่ใช้ได้ทั้งหมด), structure ต้องไม่ถูกสอนก่อนวันของมัน (การ์ดนำรูปเข้ามาก่อนวันไม่ได้: `structure "has" is not taught before day 29`), การ์ดต้องเป็นข้อแรกของ section, ไม่อยู่ใน section `pronunciation`, structure หนึ่งอยู่ในการ์ดเดียวของบท (`list a structure in only one grammar_note per lesson`), และทุกแถวของ `table` มีจำนวนเซลล์เท่าแถวแรก
 
 ```
 ERROR content/lessons/day-036.json [d036-read-01]: structures: "third-person" is not a grammar structure id. Use one of: has, third-person-s, es-ending, do-does-question, do-not, but (the table GRAMMAR_STRUCTURES in src/lib/content/rules/grammar-not-yet.ts; add the structure there first if it is new).
+```
+
+### `idiom-note` และ `idiom-note-count`: กล่องสำนวน
+`idiom-note` (**error**, `src/lib/content/rules/idiom-note.ts`): `structures` มีแค่ `["idiom"]`, มี `table`, ทุกแถว 2 เซลล์, หลังหัวตารางมี 1–2 แถว, เซลล์สำนวนไม่มีอักษรไทย, เซลล์ความหมายมีอักษรไทย, จำนวน `examples` เท่าจำนวนสำนวน และตัวอย่างที่ i ใช้สำนวนที่ i (ดูกติกาการเปลี่ยนรูปข้างบน) `idiom-note-count` (**warning**): กล่องที่ 2 ในบทเดียวกัน หรือกล่องที่ 3 ในสัปดาห์เดียวกัน (`week` ของบท) `grammar-note` ยังใช้กับกล่อง: ห้ามอยู่ใน `pronunciation` และหัวตารางเป็นภาษาไทย
+
+```
+ERROR content/lessons/day-281.json [d281-read-02]: examples[0] "We told jokes to break the ice." does not use its idiom "piece of cake" (examples follow the table order, one per idiom). Use the idiom in the sentence; only its first word may change form (break the ice -> broke the ice).
 ```
 
 ### `grammar-not-yet`: คำตอบสำรองไม่ถูกตรวจประตูไวยากรณ์
@@ -514,7 +549,7 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 | `vocab_match` | `pairs: [{ vocabId }]` | จับคู่คำกับความหมายไทย |
 | `spell_word` | `vocabId` | ฟังเสียงแล้วสะกดคำ (เล่นได้แล้ว: ตรวจอัตโนมัติ 0/1 กับตัวสะกดของคำในคลัง, กลับมาในรอบทบทวนเหมือน `dictation`; เครื่องไม่มีเสียงอังกฤษ = แสดงคำใบ้ ตัวแรก + จำนวนตัวอักษร ไม่ข้าม) กฎ: หัวข้อ `spell-word` คู่มือเขียน: [AUTHORING_PHASE3_TYPES.md](AUTHORING_PHASE3_TYPES.md) |
 | `use_in_sentence` | `vocabId`, `prompt`, `samples?: [{ en, th }]` (1–2) | แต่งประโยคด้วยคำที่กำหนด (เล่นได้แล้ว ไม่ใช้ AI: ผู้เรียนเห็นคำ + ความหมายไทย + `prompt` ภาษาไทย พิมพ์ประโยค เครื่องตรวจว่ามีรูปหนึ่งของคำและมีอย่างน้อย 3 คำ แล้วแสดงประโยคตัวอย่าง (`samples`; ไม่มี = ตัวอย่าง 2 ประโยคแรกของคำในคลัง) ให้เทียบ แล้วประเมินตนเอง "เขียนได้ / ยังไม่มั่นใจ"; `score` เป็น `null` เหมือน `speak_answer`: ไม่นับในคะแนนบท ไม่กลับมาในรอบทบทวน) กฎ: หัวข้อ `use-in-sentence` คู่มือเขียน: [AUTHORING_PHASE3_TYPES.md](AUTHORING_PHASE3_TYPES.md) |
-| `grammar_note` | `titleTh`, `bodyTh`, `table?`, `examples[]`, `structures[]` | การ์ดอธิบายไวยากรณ์ (แสดงอย่างเดียว ไม่มีคำถาม ไม่มี attempt ไม่มีคะแนน เหมือน `phoneme_intro`) |
+| `grammar_note` | `titleTh`, `bodyTh`, `table?`, `examples[]`, `structures[]` | การ์ดอธิบายไวยากรณ์ (แสดงอย่างเดียว ไม่มีคำถาม ไม่มี attempt ไม่มีคะแนน เหมือน `phoneme_intro`); `structures: ["idiom"]` = กล่องสำนวน (ป้าย "สำนวน") |
 
 **ข้อความที่ต้องมีเสียง** (`text`, `audioText`, `lines`, `examples`, รวมถึง `word` และ `examples[].en` ในคลังคำศัพท์ ทั้งเสียง US และ UK) จะถูกสร้างเป็นไฟล์ TTS โดยอัตโนมัติด้วย `pnpm audio:generate`
 

@@ -9,6 +9,7 @@
 // word-exposure counts only what the learner hears, reads as text, says or produces (see exposureByExercise); week-recycle counts
 // every English text of the review days (learnerEnglish: vocab_match excluded) and the entry's usage forms (so "cats" counts for "cat" and "wakes" for "wake up").
 import type { Problem } from "../loader";
+import { isIdiomNote } from "../schema";
 import type { RuleContext } from "./context";
 import { learnerEnglish } from "./learner-text";
 import { tokenize, usageForms } from "./lexicon";
@@ -145,7 +146,7 @@ export function checkVocabMatch(ctx: RuleContext, fromDay = VOCAB_MATCH_FROM_DAY
 export function checkNewWordsPerDay(ctx: RuleContext, fromDay = GRAMMAR_DAY_FROM_DAY): Problem[] {
   const problems: Problem[] = [];
   for (const { file, lesson } of ctx.lessons) {
-    const hasNote = lesson.sections.some((s) => s.exercises.some((e) => e.type === "grammar_note"));
+    const hasNote = lesson.sections.some((s) => s.exercises.some((e) => e.type === "grammar_note" && !isIdiomNote(e))); // an idiom box is not a grammar form
     if (lesson.day < fromDay || !hasNote || lesson.vocab.length <= GRAMMAR_DAY_MAX_NEW_WORDS) continue;
     problems.push({
       rule: NEW_WORDS_RULE, file,
