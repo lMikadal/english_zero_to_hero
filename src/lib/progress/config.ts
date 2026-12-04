@@ -42,8 +42,8 @@ export const CHECKPOINT_RESUME_HOURS = 24;
  * A2+ = 80% of ~1,553 words taught by day 270; B1 = 80% of ~2,040 taught by day 365 (docs/PROGRESS.md section 4).
  */
 export const CEFR_REQUIREMENTS = [
-  { level: "A1", checkpointDay: 60, minKnownWords: 400 },
-  { level: "A2", checkpointDay: 150, minKnownWords: 1200 },
+  { level: "A1", checkpointDay: 60, minKnownWords: 310 },
+  { level: "A2", checkpointDay: 150, minKnownWords: 710 },
   { level: "A2+", checkpointDay: 270, minKnownWords: 1240 },
   { level: "B1", checkpointDay: 360, minKnownWords: 1630 },
 ] as const;
