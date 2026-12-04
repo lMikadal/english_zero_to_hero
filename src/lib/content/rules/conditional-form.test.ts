@@ -158,3 +158,14 @@ describe("clause-order-accept (week 44): an although clause is reversible too (A
     expect(run(tr(["We went out although it was late", "Although it was late, we went out"]))).toEqual([]);
   });
 });
+
+describe("clause-order-accept (week 45): a before / after clause inside a verb-ing subject is not reversed", () => {
+  const run = (ex: Exercise) => checkClauseOrderAccept(ctxOf(ex));
+  it("is quiet on Turning off the gas after you cook is essential (the clause is part of the subject)", () => {
+    expect(run(tr(["Turning off the gas after you cook is essential"]))).toEqual([]);
+    expect(run(tr(["Washing the bottles before you recycle them is important"]))).toEqual([]);
+  });
+  it("still reverses a plain sentence with an after clause", () => {
+    expect(run(tr(["It is essential to turn off the gas after you cook"]))[0].message).toContain("After you cook, it is essential to turn off the gas");
+  });
+});
