@@ -178,3 +178,13 @@ describe("clause-order-accept (week 46): the noun phrase that moves to the main 
     expect(m).toContain("She would have had no money if the officer hadn't found the wallet");
   });
 });
+
+describe("clause-order-accept (week 46): 'd before a past participle is had, not would", () => {
+  const run = (ex: Exercise) => checkClauseOrderAccept(ctxOf(ex));
+  it("reverses if she'd taken ... as if she had taken, never if she would taken", () => {
+    const m = run(tr(["Nan wouldn't have missed the flight if she'd taken her phone"])).map((p) => p.message).join(" ");
+    expect(m).not.toContain("would taken");
+    expect(m).toContain("If she had taken her phone, Nan wouldn't have missed the flight");
+    expect(run(tr(["Nan wouldn't have missed the flight if she'd taken her phone", "If she'd taken her phone, Nan wouldn't have missed the flight"]))).toEqual([]);
+  });
+});

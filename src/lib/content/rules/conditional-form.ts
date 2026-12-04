@@ -33,6 +33,7 @@ export const ZERO_WHEN_ACCEPT_RULE = "zero-when-accept";
 
 const NAMES = new Set(PROPER_NAMES.map((n) => n.toLowerCase()));
 const SUBJECT_PRONOUNS = new Set(["i", "you", "he", "she", "it", "we", "they"]);
+const NP_DETERMINERS = new Set(["the", "a", "an", "my", "your", "his", "her", "its", "our", "their", "this", "that", "these", "those", "some", "any"]);
 const INDIRECT_WHEN = /\b(?:know|knows|knew|tell|tells|told|ask|asks|asked|wonder|wonders|sure|remember|remembers|say|says|said|see|idea)\s+(?:(?:me|him|her|us|them|you)\s+)?when\b/;
 const WILL_AFTER = (conj: string) => new RegExp(`\\b(?:${conj})\\s+(?:${CLAUSE_SUBJECT}\\s+(?:will|won't)\\b|(?:i|you|he|she|it|we|they)'ll\\b)`);
 const WILL_IN_IF = WILL_AFTER("if");
@@ -250,9 +251,13 @@ function reverseClauses(s: string, finite: ReadonlySet<string>): string[] {
         for (const n of [1, 2, 3]) {
           if (k + n > sub.length) continue;
           const np = sub.slice(k, k + n);
+          // never a lone determiner or the middle of a noun phrase ("The would have ... if she officer ...", week 46)
+          if (NP_DETERMINERS.has(np[np.length - 1].toLowerCase()) || (k > 0 && NP_DETERMINERS.has(sub[k - 1].toLowerCase()))) continue;
+          if (np.some((w) => /n't$|^(?:had|has|have|was|were|is|are|would|will|did|does|do)$/i.test(w))) continue; // a noun phrase has no verb in it
           const npCap = [cap(np[0]), ...np.slice(1)];
           // the subject of the fronted clause, when it is a name or a noun phrase (not a pronoun), is what a speaker moves
-          const natural = k === 0 && !SUBJECT_PRONOUNS.has(np[0].toLowerCase()) && /^(he|she|it|they)$/.test(pronoun);
+          // a name is what a speaker moves; with a common noun ("the officer ..., she ...") the pronoun may be someone else, so the plain reversal comes first
+          const natural = k === 0 && !SUBJECT_PRONOUNS.has(np[0].toLowerCase()) && /^(he|she|it|they)$/.test(pronoun) && (NAMES.has(np[0].toLowerCase()) || /^(it|they)$/.test(pronoun));
           for (const r of rests) (natural ? preferred : other).push(`${r.joinNoun(npCap)} ${conj} ${[...sub.slice(0, k), k === 0 ? pronoun : OBJECT_OF[pronoun], ...sub.slice(k + n)].join(" ")}`.replace(/\s+/g, " "));
         }
       }
