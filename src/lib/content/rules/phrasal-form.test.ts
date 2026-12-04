@@ -89,3 +89,15 @@ describe("phrasal-blank (warning): a typed blank right before a particle with no
   });
 });
 
+
+describe("phrasal-object-accept: two objects joined by and are one object (review PR 110, the second time the rule removed correct answers)", () => {
+  const run = (ex: Exercise) => checkPhrasalAccept(ctxOf(ex));
+  it("moves the whole 'NP and NP' and never asks for 'take your belt off and your jacket'", () => {
+    const out = run(translate(["Please put on your coat and your glasses"]));
+    expect(out).toHaveLength(1);
+    expect(out[0].message).toContain("Please put your coat and your glasses on");
+    expect(out[0].message).not.toContain("put your coat on and");
+    expect(run(translate(["Please put on your coat and your glasses", "Please put your coat and your glasses on"]))).toEqual([]);
+    expect(run(translate(["Put on your coat and glasses", "Put your coat and glasses on"]))).toEqual([]);
+  });
+});
