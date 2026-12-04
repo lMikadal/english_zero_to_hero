@@ -45,7 +45,7 @@ describe("reported-that-accept (error): a typed reported statement must be accep
   });
   it("is quiet when both forms are accepted, and on sentences that are not reported statements", () => {
     expect(run(["He said that he would come", "He said he would come"])).toEqual([]);
-    expect(run(["Rose told me that the shop was closed", "Rose told me the shop was closed", "Rose said that the shop was closed", "Rose said the shop was closed"])).toEqual([]);
+    expect(run(["Rose told me that the shop was closed", "Rose told me the shop was closed", "Rose said that the shop was closed", "Rose said the shop was closed", "Rose said to me that the shop was closed", "Rose said to me the shop was closed"])).toEqual([]);
     expect(run(["Ann told me a story", "Leo said hello", "Dan told him to rest", "Ray says a calm life is good"])).toEqual([]);
   });
 });

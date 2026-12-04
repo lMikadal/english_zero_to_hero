@@ -6,7 +6,8 @@
 //                                   warning because an unshifted will is right when the future is still ahead ("Dan said he will call tomorrow", told today);
 //                                   extra accepted answers are not read (they may accept the unshifted form on purpose).
 //  "reported-that-accept" (ERROR)   a translate_th_en accept with a reported statement must accept it with and without that (He said (that) he would come;
-//                                   Rose told me (that) the shop was closed). The grader does not add or drop words.
+//                                   Rose told me (that) the shop was closed), told + person with said to + person, and "X said yesterday ..." when the Thai
+//                                   puts เมื่อวาน after บอก. The grader does not add or drop words.
 // Not checked: a time or place word that was not shifted ("He said he would come tomorrow", told days later): whether the report is later and elsewhere
 // is in the story, not in the sentence (docs/FINDINGS.md week 42).
 import { canonicalAnswer } from "@/lib/answers/equivalents";
@@ -72,6 +73,23 @@ export function thatVariants(sentence: string, finite: ReadonlySet<string>): str
   return out;
 }
 
+const TOLD_PERSON = new RegExp(`\\btold\\s+(me|him|her|us|them|you|${NAMES})\\b`, "i");
+/** told + person -> said to + person (both are right for a Thai บอก ... ว่า). */
+export function saidToVariants(sentence: string, finite: ReadonlySet<string>): string[] {
+  const m = TOLD_PERSON.exec(sentence);
+  if (!m || !hasReportedStatement(sentence, finite)) return [];
+  const v = sentence.slice(0, m.index) + `said to ${m[1]}` + sentence.slice(m.index + m[0].length);
+  return hasReportedStatement(v, finite) ? [v] : [];
+}
+/** "Yesterday X said ..." -> "X said yesterday ...", asked for only when the Thai puts เมื่อวาน after บอก (แนนบอกเมื่อวานว่า ...). */
+export function yesterdayOrderVariants(sentence: string, th: string): string[] {
+  if (!/บอก(?:ฉัน|เขา|เธอ|เรา)?\s*เมื่อวาน/.test(th)) return [];
+  const m = /^yesterday\s+(.+?)\s+(said|told\s+\S+|said\s+to\s+\S+)\s+/i.exec(sentence);
+  if (!m) return [];
+  const who = m[1].charAt(0).toUpperCase() + m[1].slice(1);
+  return [`${who} ${m[2]} yesterday ${sentence.slice(m[0].length)}`];
+}
+
 export function checkReportedThatAccept(ctx: RuleContext): Problem[] {
   const finite = grammarGates(ctx).get("said / told + clause (reported statement)")?.verbs ?? new Set<string>();
   const problems: Problem[] = [];
@@ -81,11 +99,11 @@ export function checkReportedThatAccept(ctx: RuleContext): Problem[] {
         if (ex.type !== "translate_th_en") continue;
         const accepted = new Set(ex.accept.map(norm));
         const missing: string[] = [];
-        for (const a of ex.accept) for (const v of thatVariants(a, finite)) if (!accepted.has(norm(v)) && !missing.some((m) => norm(m) === norm(v))) missing.push(v);
+        for (const a of ex.accept) for (const v of [...thatVariants(a, finite), ...saidToVariants(a, finite), ...yesterdayOrderVariants(a, ex.th)]) if (!accepted.has(norm(v)) && !missing.some((m) => norm(m) === norm(v))) missing.push(v);
         if (missing.length === 0) continue;
         problems.push({
           rule: REPORTED_THAT_ACCEPT_RULE, file, id: ex.id,
-          message: `accept has a reported statement but not its other form with / without that: add ${missing.map((m) => `"${m}"`).join(", ")}. "He said (that) he would come" and "She told me (that) ..." are both right; the grader does not add or drop words.`,
+          message: `accept has a reported statement but not all its other correct forms (with / without that, said to + person for told + person, X said yesterday when the Thai puts the time after บอก): add ${missing.map((m) => `"${m}"`).join(", ")}. "He said (that) he would come" and "She told me (that) ..." are both right; the grader does not add or drop words.`,
         });
       }
     }
