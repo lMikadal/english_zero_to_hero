@@ -1,0 +1,350 @@
+{
+  "day": 273,
+  "phase": 4,
+  "week": 39,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review and challenge: town news and jobs at home",
+    "th": "ทบทวนและภารกิจ: ข่าวในเมืองและงานในบ้าน"
+  },
+  "objectives": [
+    {
+      "en": "Use there was / were / will be and myself ... themselves in a short news report",
+      "th": "ใช้ there was / were / will be และ myself ... themselves ในข่าวสั้น"
+    },
+    {
+      "en": "Write a short news report about your town after reading a model",
+      "th": "อ่านข่าวตัวอย่างแล้วเขียนข่าวสั้นเรื่องเมืองของคุณ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d273-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม were ออกเสียงเบา /wər/ และเน้นที่ -selves"
+          },
+          "text": "There were branches everywhere, so we cut them ourselves.",
+          "ipa": "/ðər wər ˈbræntʃɪz ˈevriwer soʊ wi kʌt ðəm ˌaʊərˈselvz/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d273-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: there was / were / will be และ myself ... themselves",
+          "bodyTh": "there was + เอกพจน์ / นับไม่ได้, there were + พหูพจน์, there will be + ได้ทั้งสองแบบ ถามโดยสลับ: Was there ...? Will there be ...? คำที่ลงท้าย -self ใช้เมื่อทำเองหรือทำกับตัวเอง: I did it myself. by myself = คนเดียว\nผิดบ่อย: There was two cars ✗ → There were two cars ✓ และ They did it theirselves ✗ → They did it themselves ✓",
+          "examples": [
+            {
+              "en": "There were two cars on the road.",
+              "th": "มีรถสองคันอยู่บนถนน"
+            },
+            {
+              "en": "Will there be a clean-up day? Yes, there will.",
+              "th": "จะมีวันทำความสะอาดไหม มีสิ"
+            },
+            {
+              "en": "The children tidied the park themselves.",
+              "th": "เด็ก ๆ เก็บกวาดสวนกันเอง"
+            }
+          ],
+          "structures": [
+            "there-was-will-be",
+            "reflexives"
+          ],
+          "table": [
+            [
+              "รูป",
+              "ใช้กับ"
+            ],
+            [
+              "there was / wasn't",
+              "เอกพจน์ หรือนามนับไม่ได้ ในอดีต"
+            ],
+            [
+              "there were / weren't",
+              "พหูพจน์ ในอดีต"
+            ],
+            [
+              "there will be / won't be",
+              "อนาคต ทุกแบบ"
+            ],
+            [
+              "myself ... themselves",
+              "ทำเอง ทำกับตัวเอง"
+            ]
+          ]
+        },
+        {
+          "id": "d273-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าววิทยุแล้วตอบว่าวันทำความสะอาดเป็นอย่างไร"
+          },
+          "audioText": "Radio: Good news from the park. There was a clean-up day this morning, and there were over a hundred volunteers! Fortunately, the rain stopped at eight. People cut the old branches themselves, and a little girl painted a new sign by herself. There is still some damage to the library roof, but there will be workers there next week.",
+          "question": {
+            "en": "What happened at the clean-up day?",
+            "th": "วันทำความสะอาดเกิดอะไรขึ้น"
+          },
+          "choices": [
+            "A lot of volunteers came and cut the branches.",
+            "It rained all day, so nobody came.",
+            "Workers fixed the library roof."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d273-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าทำไมแอนคิดว่าลีโอเก่ง"
+          },
+          "audioText": "Ann: Did you paint the gate yourself? Leo: Yes, I did it by myself. Ann: Great job! I can't paint very well. Last year I painted my bedroom myself, and unfortunately there was paint on the floor, on the bed and on the cat! Leo: Was there any paint on you? Ann: Yes, a lot!",
+          "question": {
+            "en": "Why does Ann say great job?",
+            "th": "ทำไมแอนชมว่าทำได้ดี"
+          },
+          "choices": [
+            "Leo painted the gate by himself.",
+            "Leo painted the cat.",
+            "Leo fixed the roof."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d273-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าแดนอยากให้ทุกคนทำอะไรทันที"
+          },
+          "audioText": "Dan: There is a new storm warning on the radio. Leo, please bring your bike inside immediately. Rose, did the shelf come with instructions? Rose: Yes, but I can fix it myself later. Leo: Will there be a storm tonight? Dan: Yes, there will. The wind might hit the house hard.",
+          "question": {
+            "en": "What does Dan ask Leo to do?",
+            "th": "แดนขอให้ลีโอทำอะไร"
+          },
+          "choices": [
+            "Bring his bike inside immediately.",
+            "Read the instructions.",
+            "Fix the shelf himself."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d273-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "There will be workers at the library next week."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d273-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "A storm hit the town.",
+            "A big branch fell on a car.",
+            "There was some damage to the roof.",
+            "Fortunately, nobody was hurt.",
+            "Unfortunately, it rained again.",
+            "There was a warning on the radio.",
+            "Come inside immediately!",
+            "The volunteers came early.",
+            "I did it myself.",
+            "Did you make it yourself?",
+            "He cut himself a little.",
+            "She fixed it herself.",
+            "The gate closes by itself.",
+            "We did it ourselves.",
+            "They read the instructions themselves."
+          ]
+        },
+        {
+          "id": "d273-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ภารกิจสั้น: เล่าข่าวในเมืองของคุณ (แต่งได้) 4 ประโยค: เกิดอะไรขึ้น มีอะไรบ้าง (there was / there were) ใครทำอะไรเอง (themselves / by himself) และจะมีอะไรต่อไป (there will be)"
+          },
+          "prompt": "Tell me a short piece of news about your town. What happened? Who did something themselves? What will there be next?",
+          "sampleAnswer": "There was a big storm in my town last week. There were branches on every road. Our neighbours tidied the street themselves. There will be a party for the volunteers on Sunday.",
+          "keywords": [
+            "there",
+            "themselves"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a model news report",
+        "th": "อ่าน: ข่าวตัวอย่าง"
+      },
+      "exercises": [
+        {
+          "id": "d273-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo wrote a short news report for his school paper. \"Our town after the storm. Last week a strong storm hit our town. There were branches on every road, and there was some damage to the library roof. Fortunately, nobody was hurt. Unfortunately, two old trees in the park fell. The next morning volunteers came immediately, and they cut the branches themselves. My father cut himself a little, but he is fine. My mother read the instructions, and we fixed our neighbour's fence ourselves. I painted the gate by myself. Will there be another storm? There is no warning on the radio this week, so there will probably be sun!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What did the volunteers do?",
+                "th": "อาสาสมัครทำอะไร"
+              },
+              "choices": [
+                "They cut the branches themselves.",
+                "They fixed the library roof.",
+                "They painted the gate."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who painted the gate?",
+                "th": "ใครทาสีประตูรั้ว"
+              },
+              "choices": [
+                "Leo, by himself.",
+                "Leo's father.",
+                "The volunteers."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why will there probably be sun this week?",
+                "th": "ทำไมสัปดาห์นี้น่าจะมีแดด"
+              },
+              "choices": [
+                "There is no warning on the radio.",
+                "The trees fell.",
+                "The volunteers said so."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Challenge: write the news",
+        "th": "ภารกิจ: เขียนข่าว"
+      },
+      "exercises": [
+        {
+          "id": "d273-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม was, were หรือ will"
+          },
+          "text": "There ___ a storm last night. There ___ two trees on the road. There ___ be more rain tomorrow.",
+          "answer": [
+            "was",
+            "were",
+            "will"
+          ]
+        },
+        {
+          "id": "d273-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "There",
+            "will",
+            "be",
+            "a",
+            "clean-up",
+            "day",
+            "next",
+            "week"
+          ],
+          "answer": "There will be a clean-up day next week",
+          "statementOnly": true
+        },
+        {
+          "id": "d273-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หลังพายุเมื่อวาน มีกิ่งไม้อยู่บนถนนทุกสาย",
+          "accept": [
+            "After the storm yesterday, there were branches on every road",
+            "After the storm yesterday, there were branches on all the roads",
+            "After yesterday's storm, there were branches on every road",
+            "After yesterday's storm, there were branches on all the roads",
+            "There were branches on every road after the storm yesterday",
+            "There were branches on every road after yesterday's storm",
+            "There were branches on all the roads after the storm yesterday",
+            "There were branches on all the roads after yesterday's storm"
+          ]
+        },
+        {
+          "id": "d273-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานพวกเขาซ่อมหลังคาเองโดยไม่มีใครช่วย",
+          "accept": [
+            "Yesterday they fixed the roof by themselves",
+            "Yesterday they fixed the roof themselves",
+            "Yesterday they repaired the roof by themselves",
+            "Yesterday they repaired the roof themselves",
+            "They fixed the roof by themselves yesterday",
+            "They fixed the roof themselves yesterday",
+            "They repaired the roof by themselves yesterday",
+            "They repaired the roof themselves yesterday"
+          ]
+        },
+        {
+          "id": "d273-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "ภารกิจ: อ่านข่าวของลีโอเป็นตัวอย่างอีกครั้ง แล้วเขียนข่าวสั้น 5 ประโยคเรื่องเมืองหรือหมู่บ้านของคุณ (แต่งได้) ตรวจตัวเองก่อนส่ง: (1) มี there was หรือ there were ไหม (2) มี there will be ไหม (3) มีคำที่ลงท้าย -self หรือ -selves ไหม (4) มี fortunately หรือ unfortunately ไหม"
+          },
+          "prompt": "Write a short news report about your town or village: what happened, what there was, who did something themselves and what there will be. Write five sentences.",
+          "minWords": 30
+        }
+      ]
+    }
+  ]
+}

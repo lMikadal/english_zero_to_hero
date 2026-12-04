@@ -26,6 +26,8 @@ export function checkTenselessPastPrompt(ctx: RuleContext): Problem[] {
         if (ex.type !== "translate_th_en") continue;
         // present perfect (have / has + participle): the Thai เคย / ไม่เคย / แล้ว carries the tense, a past marker would be wrong
         if (/\b(?:have|has)\b(?!\s+to\b)/i.test(ex.accept[0]) || /'ve\b/i.test(ex.accept[0])) continue;
+        // past perfect (had / 'd + participle): พอ ... ก็ ... ไปแล้ว / แล้ว in the Thai carries the order and the past (week 40)
+        if (/\b(?:had|i'd|you'd|he'd|she'd|we'd|they'd)\s+(?:(?:already|never|just|not)\s+)?[a-z]+(?:ed|en|ne|wn|ft|st|nt|lt|ht|ck|ng|un|ut|ad|ld)\b/i.test(ex.accept[0]) && ex.th.includes("แล้ว")) continue;
         // past continuous (was / were + -ing): กำลัง ... ตอนที่ / ขณะที่ in the Thai carries the tense
         if (/\b(?:was|were)\s+(?:not\s+|never\s+)?[a-z]{3,}ing\b/i.test(ex.accept[0])) continue;
         // second conditional (if + past, would): the past form is unreal, not past time; the Thai carries สมมติว่า / ถ้าฉันเป็นคุณ instead

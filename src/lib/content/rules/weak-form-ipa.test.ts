@@ -83,3 +83,11 @@ describe("weak-form-ipa: too / two (/tuː/) are not a strong 'to'", () => {
     expect(run(rep("ฟังแล้วพูดตาม to ออกเสียงเบา", "I want to go to Leo.", "/aɪ wɑːnt tə ɡoʊ tuː ˈliːoʊ/"))).toHaveLength(1);
   });
 });
+
+describe("weak-form-ipa: had /həd/ (the past perfect, week 40)", () => {
+  it("is in the table and a weak had needs /həd/ (or /əd/)", () => {
+    expect(WEAK_FORMS.had).toEqual(["həd", "əd"]);
+    expect(run(rep("ฟังแล้วพูดตาม had ออกเสียงเบา", "The bus had left.", "/ðə bʌs hæd left/"))).toHaveLength(1);
+    expect(run(rep("ฟังแล้วพูดตาม had ออกเสียงเบา", "The bus had left.", "/ðə bʌs həd left/"))).toEqual([]);
+  });
+});

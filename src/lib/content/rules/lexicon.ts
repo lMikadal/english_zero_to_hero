@@ -1,6 +1,6 @@
 // Small deterministic English word handling for the content rules: tokens and the surface forms of a taught word.
 // Deliberately simple: regular -s/-es/-ies/-ing/-ed plus the forms listed in the vocab entry. No stemmer, no dictionary.
-import { CONTRACTIONS } from "@/lib/answers/equivalents";
+import { CONTRACTIONS, isParticipleLike } from "@/lib/answers/equivalents";
 import type { VocabItem } from "../schema";
 
 /** What the form logic reads of a bank entry (so the player can pass the little it has). */
@@ -10,18 +10,26 @@ const CONTRACTED = new Map<string, string[]>(CONTRACTIONS.map(([c, full]) => [c,
 // I'd / you'd / he'd / she'd / we'd / they'd are "would" in this course ("I'd like"); grading folds 'd only before like / love, so the rules read the same way. A name + 'd is not expanded.
 for (const p of ["i", "you", "he", "she", "we", "they"]) CONTRACTED.set(`${p}'d`, [p, "would"]);
 
+const PERFECT_ADVERBS = new Set(["already", "never", "just", "not", "ever", "also", "all", "only", "recently"]);
+/** Participles spelled like their base verb: after 'd they may be "would" (I'd come, I'd put it here). */
+export const BASE_LIKE_PARTICIPLES: ReadonlySet<string> = new Set("quit put hit cut read let set hurt cost come run become shut spread burst bet split upset".split(" "));
+
 /**
  * Lower-case word tokens of learner-facing English. Contractions become their words (I'm -> i am), a possessive 's
  * is dropped (Sam's -> sam), hyphens split (B-U-S -> b u s), digits and punctuation are ignored.
  */
 export function tokenize(text: string): string[] {
   const out: string[] = [];
-  for (const raw of text.toLowerCase().replace(/[’‘ʼ´`]/g, "'").match(/[a-z]+(?:'[a-z]+)*/g) ?? []) {
-    const expanded = CONTRACTED.get(raw);
+  const raws = text.toLowerCase().replace(/[’‘ʼ´`]/g, "'").match(/[a-z]+(?:'[a-z]+)*/g) ?? [];
+  raws.forEach((raw, i) => {
+    // pronoun'd before a past participle (after already / never / just ...) is had: the past perfect (week 40); a participle spelled like its base (come, put) stays would
+    let k = i + 1;
+    while (PERFECT_ADVERBS.has(raws[k] ?? "")) k++;
+    const expanded = /^(?:i|you|he|she|we|they)'d$/.test(raw) && isParticipleLike(raws[k] ?? "") && !BASE_LIKE_PARTICIPLES.has(raws[k] ?? "") ? [raw.slice(0, -2), "had"] : CONTRACTED.get(raw);
     if (expanded) out.push(...expanded);
     else if (/^[a-z]+'s$/.test(raw)) out.push(raw.slice(0, -2));
     else out.push(raw);
-  }
+  });
   return out;
 }
 

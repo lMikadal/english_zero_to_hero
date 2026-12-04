@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkButComma, checkFirstDeterminer, checkPosSense, checkReportedSpeechNotYet, checkThaiSynonymAccept, checkUseInSentenceCopy } from "./sense-and-style";
+import { checkButComma, checkFirstDeterminer, checkPosSense, checkReportedSpeechNotYet, checkSampleCopiesModel, checkThaiSynonymAccept, checkUseInSentenceCopy } from "./sense-and-style";
 import { structuresIn } from "./structure-not-yet";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -48,7 +48,9 @@ describe("reported-speech-not-yet (error): says / said (that) + subject + could 
   const run = (t: string, day = 217) => tags(checkReportedSpeechNotYet(ctxOf(say(t, day), day)));
   it("flags reported speech before phase 4 and not after", () => {
     for (const t of ["He says he could count the people.", "Rose said that she was tired.", "Dan said he would come.", "They say they were late.", "Ann said she had a cat."]) expect(run(t), t).toEqual(["reported-speech-not-yet:error"]);
-    expect(run("Rose said that she was tired.", 271)).toEqual([]);
+    // the real day of reported statements in the approved phase-4 outline (docs/CURRICULUM.md 7.3), not the phase-4 placeholder 271
+    expect(run("Rose said that she was tired.", 287)).toEqual(["reported-speech-not-yet:error"]);
+    expect(run("Rose said that she was tired.", 288)).toEqual([]);
   });
   it("is quiet on a direct quote and on says + a present clause", () => {
     for (const t of ["He said: I was nervous.", "Rose says: \"I was tired.\"", "Ray says a calm life is a good life.", "Leo said sorry.", "She said, \"I would go.\""]) expect(run(t), t).toEqual([]);
@@ -58,7 +60,7 @@ describe("reported-speech-not-yet (error): says / said (that) + subject + could 
     const ids = (s: string) => structuresIn(s, h).map((d) => d.id);
     expect(ids("Ann told me an embarrassing story.")).toEqual([]);
     expect(ids("She told me that she was tired.")).toContain("reported-speech");
-    expect(ids("Dan told him to rest.")).toContain("reported-speech");
+    expect(ids("Dan told him to rest.")).toContain("reported-command"); // its own detector since week 39b (day 296)
   });
 });
 
@@ -102,3 +104,18 @@ describe("use-in-sentence-copy (warning): a use_in_sentence sample that repeats 
   });
 });
 
+
+describe("sample-copies-model (error): a speaking sample answer or a use_in_sentence sample that repeats a model text of the lesson (review PR 110)", () => {
+  const MODEL = "And now, the news. There was a small fire in a cafe. Nobody was hurt.";
+  const listen: Exercise = { id: exId(280, "listen"), type: "listen_choose", instruction, audioText: MODEL, question: { en: "Q?", th: "ก" }, choices: ["a", "b"], answer: 0 };
+  const speak = (sampleAnswer: string): Exercise => ({ id: exId(280, "speak"), type: "speak_answer", instruction, prompt: "Tell the news.", sampleAnswer, keywords: ["news"] });
+  const run = (ex: Exercise) => tags(checkSampleCopiesModel(buildContext(data([lessonFile(280, [], [listen, ex])], [vocabFile(BANK)]))));
+  it("flags a sample answer equal to an audio or reading text (case, punctuation and spaces ignored)", () => {
+    expect(run(speak(MODEL))).toEqual(["sample-copies-model:error"]);
+    expect(run(speak("and now the news there was a small fire in a cafe nobody was hurt"))).toEqual(["sample-copies-model:error"]);
+  });
+  it("is quiet for a different story, and before day 271 (days 9, 97, 209, 270 repeat the model on purpose)", () => {
+    expect(run(speak("And now, the news. There was a small fire in a shop. Nobody was hurt."))).toEqual([]);
+    expect(checkSampleCopiesModel(buildContext(data([lessonFile(280, [], [listen, speak(MODEL)])], [vocabFile(BANK)])), 281)).toEqual([]);
+  });
+});

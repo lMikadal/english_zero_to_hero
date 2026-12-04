@@ -36,6 +36,10 @@ describe("tenseless-past-prompt (warning): a past model answer needs a past mark
     expect(run(tr("ฉันต้องไปเที่ยว", ["I have to visit"]))).toEqual([]);
     expect(run(tr("เราสนุกกับหนังเรื่องนี้", ["We enjoyed the film"]))).toHaveLength(1);
   });
+  it("is quiet for a past perfect model answer (had + participle) whose Thai has แล้ว: พอ ... ก็ ... ไปแล้ว carries the order and the past (week 40)", () => {
+    expect(run(tr("พอเราไปถึง พวกเขาก็ปีนเขาไปแล้ว", ["When we arrived, they had climbed the mountain"]))).toEqual([]);
+    expect(run(tr("พอเราไปถึง พวกเขาก็ปีนเขา", ["When we arrived, they had climbed the mountain"]))).toHaveLength(1);
+  });
   it("is quiet for a past continuous model answer (was / were + -ing): กำลัง ... ตอนที่ carries the tense", () => {
     expect(run(tr("ฉันกำลังทำอาหารตอนที่โทรศัพท์ดัง", ["I was cooking when the phone rang"]))).toEqual([]);
     expect(run(tr("พวกเขากำลังเล่นฟุตบอล", ["They were playing football"]))).toEqual([]);

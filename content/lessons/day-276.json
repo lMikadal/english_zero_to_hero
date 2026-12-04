@@ -1,0 +1,477 @@
+{
+  "day": 276,
+  "phase": 4,
+  "week": 40,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "At the airport again: what had gone wrong?",
+    "th": "สนามบินอีกครั้ง: มีอะไรผิดพลาดไปแล้ว"
+  },
+  "objectives": [
+    {
+      "en": "Understand airport instructions: remove your belt, put liquids in a small bag, confirm your seat",
+      "th": "เข้าใจคำสั่งที่สนามบิน: ถอดเข็มขัด ใส่ของเหลวในถุงเล็ก ยืนยันที่นั่ง"
+    },
+    {
+      "en": "Tell what had gone wrong on a trip with had + past participle",
+      "th": "เล่าว่ามีอะไรผิดพลาดไปแล้วในการเดินทางด้วย had + กริยาช่อง 3"
+    },
+    {
+      "en": "Stress the right part of airline, confirm and connection",
+      "th": "เน้นเสียงให้ถูกพยางค์ใน airline, confirm และ connection"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-airline",
+    "v-liquid",
+    "v-remove",
+    "v-confirm",
+    "v-connection",
+    "v-purse",
+    "v-apology",
+    "v-eventually"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in airport words",
+        "th": "เน้นเสียงในคำที่สนามบิน"
+      },
+      "exercises": [
+        {
+          "id": "d276-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "airline เน้นพยางค์แรก ˈerlaɪn แต่ confirm, connection, apology และ eventually เน้นพยางค์ที่สอง: kənˈfɜːrm, kəˈnekʃn, əˈpɑːlədʒi, ɪˈventʃuəli พยางค์แรกของคำเหล่านี้เบามาก คนไทยมักเน้นพยางค์แรกทุกคำ ผู้ฟังจึงจับคำไม่ได้",
+          "examples": [
+            "confirm",
+            "connection",
+            "apology"
+          ]
+        },
+        {
+          "id": "d276-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียงท้ายคำ she'd ให้ชัด และเน้นที่ left"
+          },
+          "text": "She'd left her phone at home.",
+          "ipa": "/ʃiːd left hər foʊn ət hoʊm/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: at the airport",
+        "th": "ฟัง: ที่สนามบิน"
+      },
+      "exercises": [
+        {
+          "id": "d276-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแนนเล่าให้แดนฟัง แล้วตอบว่าทำไมแนนตกเครื่อง"
+          },
+          "audioText": "Dan: Nan, I am flying to England in the spring. Do you have any advice? Nan: Check everything twice! Once I missed my flight to Chiang Mai. When I got to the airport, I realised that I'd left my phone at home, and my boarding pass was on it. Eventually I flew on Monday.",
+          "question": {
+            "en": "Why did Nan miss her flight?",
+            "th": "ทำไมแนนตกเครื่อง"
+          },
+          "choices": [
+            "She had left her phone at home.",
+            "The airline had cancelled the flight.",
+            "She had lost her passport."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d276-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-airline"
+            },
+            {
+              "vocabId": "v-liquid"
+            },
+            {
+              "vocabId": "v-remove"
+            },
+            {
+              "vocabId": "v-confirm"
+            },
+            {
+              "vocabId": "v-connection"
+            },
+            {
+              "vocabId": "v-purse"
+            },
+            {
+              "vocabId": "v-apology"
+            },
+            {
+              "vocabId": "v-eventually"
+            }
+          ]
+        },
+        {
+          "id": "d276-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังประกาศแล้วตอบว่าผู้โดยสารต้องทำอย่างไรกับของเหลว"
+          },
+          "audioText": "Announcement: Passengers, please remove your belt and your jacket at security. Put all liquids in a small plastic bag. You cannot take big bottles of water. Thank you.",
+          "question": {
+            "en": "What must passengers do with liquids?",
+            "th": "ผู้โดยสารต้องทำอย่างไรกับของเหลว"
+          },
+          "choices": [
+            "Put them in a small plastic bag.",
+            "Drink them on the plane.",
+            "Give them to the airline."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d276-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังประกาศแล้วตอบว่าใครต้องไปที่โต๊ะที่ประตู 5"
+          },
+          "audioText": "Announcement: We are sorry. Flight 302 is late because the plane had a small problem. Please accept our apology. Passengers with a connection, please go to the desk at gate 5. We will confirm your new flights there.",
+          "question": {
+            "en": "Who must go to the desk at gate 5?",
+            "th": "ใครต้องไปที่โต๊ะที่ประตู 5"
+          },
+          "choices": [
+            "Passengers with a connection.",
+            "Passengers with liquids.",
+            "Passengers with no passport."
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at the check-in desk",
+        "th": "พูด: ที่เคาน์เตอร์เช็กอิน"
+      },
+      "exercises": [
+        {
+          "id": "d276-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Please remove your belt.",
+            "Put your liquids in a small bag.",
+            "Can I confirm my seat, please?",
+            "I have a connection in the afternoon.",
+            "The airline sent an apology.",
+            "I left my purse on the plane.",
+            "Eventually, the plane left at ten.",
+            "When I got to the gate, the plane had left."
+          ]
+        },
+        {
+          "id": "d276-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: เช็กอินที่เคาน์เตอร์สายการบิน"
+          },
+          "scenario": {
+            "en": "You are at the airline check-in desk. Answer the officer's questions.",
+            "th": "คุณอยู่ที่เคาน์เตอร์เช็กอินของสายการบิน ตอบคำถามของเจ้าหน้าที่"
+          },
+          "aiRole": "an airline officer at the check-in desk",
+          "goals": [
+            {
+              "en": "Give your passport and confirm your seat",
+              "th": "ยื่นพาสปอร์ตและยืนยันที่นั่ง"
+            },
+            {
+              "en": "Say that you packed your bag yourself and talk about liquids",
+              "th": "บอกว่าจัดกระเป๋าเองและพูดเรื่องของเหลว"
+            },
+            {
+              "en": "Ask about your connection",
+              "th": "ถามเรื่องเที่ยวบินต่อ"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Good morning. Can I see your passport, please?",
+                "th": "สวัสดีครับ ขอดูพาสปอร์ตหน่อยครับ"
+              },
+              "sample": {
+                "en": "This is my passport. Can I confirm my window seat, please?",
+                "th": "นี่ค่ะ ขอยืนยันที่นั่งริมหน้าต่างด้วยได้ไหมคะ"
+              },
+              "hint": {
+                "th": "ยื่นพาสปอร์ตและขอยืนยันที่นั่ง"
+              }
+            },
+            {
+              "partner": {
+                "en": "Did you pack your bag yourself?",
+                "th": "คุณจัดกระเป๋าเองหรือเปล่าครับ"
+              },
+              "sample": {
+                "en": "Yes, I packed it myself.",
+                "th": "ใช่ค่ะ ฉันจัดเอง"
+              },
+              "hint": {
+                "th": "ตอบว่าคุณจัดกระเป๋าเองไหม"
+              }
+            },
+            {
+              "partner": {
+                "en": "Are there any liquids in your hand luggage?",
+                "th": "ในกระเป๋าถือขึ้นเครื่องมีของเหลวไหมครับ"
+              },
+              "sample": {
+                "en": "Yes, but they are small, and they are all in a plastic bag.",
+                "th": "มีค่ะ แต่เป็นขวดเล็ก และใส่ถุงพลาสติกไว้หมดแล้วค่ะ"
+              },
+              "hint": {
+                "th": "บอกว่ามีของเหลวในกระเป๋าถือขึ้นเครื่องไหม"
+              }
+            },
+            {
+              "partner": {
+                "en": "Do you have a question for me?",
+                "th": "มีคำถามอะไรไหมครับ"
+              },
+              "sample": {
+                "en": "Yes. Where do I go for my connection?",
+                "th": "ค่ะ ต้องไปต่อเครื่องที่ไหนคะ"
+              },
+              "hint": {
+                "th": "ถามเรื่องเที่ยวบินต่อ"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's purse",
+        "th": "อ่าน: กระเป๋าใส่เงินของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d276-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last month Nan flew to Chiang Mai again. This time she was very careful. She had checked in online, and she had put her liquids in a small bag before she left home. At security she removed her belt and her jacket immediately. But on the plane she realised that she had left her purse at security! When the plane landed, she called the airline. A woman confirmed that an officer had found the purse. The next day the airline sent the purse to Mali's house with an apology. \"Eventually everything was fine,\" Nan said, \"but next time I will check twice!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What had Nan done before she left home?",
+                "th": "แนนทำอะไรไปแล้วก่อนออกจากบ้าน"
+              },
+              "choices": [
+                "She had put her liquids in a small bag.",
+                "She had sent her purse to Mali.",
+                "She had called the airline."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where had Nan left her purse?",
+                "th": "แนนลืมกระเป๋าใส่เงินไว้ที่ไหน"
+              },
+              "choices": [
+                "At security.",
+                "On the plane.",
+                "At Mali's house."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the airline send with the purse?",
+                "th": "สายการบินส่งอะไรมาพร้อมกระเป๋า"
+              },
+              "choices": [
+                "An apology.",
+                "A new ticket.",
+                "A boarding pass."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: at the airport",
+        "th": "เขียน: ที่สนามบิน"
+      },
+      "exercises": [
+        {
+          "id": "d276-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมอดีตของ land ในช่องแรก และกริยาช่อง 3 ของ leave ในช่องที่สอง"
+          },
+          "text": "The plane ___ at six. When we got to the gate, our connection had ___.",
+          "answer": [
+            "landed",
+            "left"
+          ]
+        },
+        {
+          "id": "d276-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "She",
+            "realised",
+            "that",
+            "she",
+            "had",
+            "left",
+            "her",
+            "purse",
+            "at",
+            "security"
+          ],
+          "answer": "She realised that she had left her purse at security",
+          "statementOnly": true
+        },
+        {
+          "id": "d276-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กรุณาถอดเข็มขัดและเสื้อแจ็กเก็ตด้วย",
+          "accept": [
+            "Please remove your belt and your jacket",
+            "Please remove your belt and jacket",
+            "Remove your belt and your jacket please",
+            "Remove your belt and jacket please",
+            "Please take off your belt and your jacket",
+            "Please take off your belt and jacket",
+            "Please take your belt and your jacket off",
+            "Please take your belt and jacket off",
+            "Take off your belt and your jacket please",
+            "Take off your belt and jacket please",
+            "Take your belt and your jacket off please",
+            "Take your belt and jacket off please"
+          ]
+        },
+        {
+          "id": "d276-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พอเราไปถึงประตูขึ้นเครื่อง เครื่องบินก็ออกไปแล้ว",
+          "accept": [
+            "When we got to the gate the plane had already left",
+            "When we got to the gate the plane had already gone",
+            "When we got to the gate the plane had left",
+            "When we got to the gate the plane had gone",
+            "When we arrived at the gate the plane had already left",
+            "When we arrived at the gate the plane had already gone",
+            "When we arrived at the gate the plane had left",
+            "When we arrived at the gate the plane had gone",
+            "When we reached the gate the plane had already left",
+            "When we reached the gate the plane had already gone",
+            "When we reached the gate the plane had left",
+            "When we reached the gate the plane had gone",
+            "The plane had already left when we got to the gate",
+            "The plane had already left when we arrived at the gate",
+            "The plane had already left when we reached the gate",
+            "The plane had already gone when we got to the gate",
+            "The plane had already gone when we arrived at the gate",
+            "The plane had already gone when we reached the gate",
+            "The plane had left when we got to the gate",
+            "The plane had left when we arrived at the gate",
+            "The plane had left when we reached the gate",
+            "The plane had gone when we got to the gate",
+            "The plane had gone when we arrived at the gate",
+            "The plane had gone when we reached the gate",
+            "By the time we got to the gate the plane had already left",
+            "By the time we got to the gate the plane had already gone",
+            "By the time we got to the gate the plane had left",
+            "By the time we got to the gate the plane had gone",
+            "By the time we arrived at the gate the plane had already left",
+            "By the time we arrived at the gate the plane had already gone",
+            "By the time we arrived at the gate the plane had left",
+            "By the time we arrived at the gate the plane had gone",
+            "By the time we reached the gate the plane had already left",
+            "By the time we reached the gate the plane had already gone",
+            "By the time we reached the gate the plane had left",
+            "By the time we reached the gate the plane had gone",
+            "The plane had already left by the time we got to the gate",
+            "The plane had already left by the time we arrived at the gate",
+            "The plane had already left by the time we reached the gate",
+            "The plane had already gone by the time we got to the gate",
+            "The plane had already gone by the time we arrived at the gate",
+            "The plane had already gone by the time we reached the gate",
+            "The plane had left by the time we got to the gate",
+            "The plane had left by the time we arrived at the gate",
+            "The plane had left by the time we reached the gate",
+            "The plane had gone by the time we got to the gate",
+            "The plane had gone by the time we arrived at the gate",
+            "The plane had gone by the time we reached the gate"
+          ]
+        },
+        {
+          "id": "d276-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-remove",
+          "prompt": "เขียนคำสั่งหนึ่งประโยคที่เจ้าหน้าที่สนามบินหรือโรงแรมอาจพูด ใช้ remove",
+          "samples": [
+            {
+              "en": "Please remove your shoes at security.",
+              "th": "กรุณาถอดรองเท้าตอนตรวจค้น"
+            },
+            {
+              "en": "Remove the label before you wash the shirt.",
+              "th": "แกะฉลากออกก่อนซักเสื้อ"
+            }
+          ]
+        },
+        {
+          "id": "d276-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-liquid"
+        }
+      ]
+    }
+  ]
+}

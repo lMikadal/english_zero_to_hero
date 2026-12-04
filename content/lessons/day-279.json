@@ -1,0 +1,365 @@
+{
+  "day": 279,
+  "phase": 4,
+  "week": 40,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: what had happened?",
+    "th": "ทบทวน: เกิดอะไรขึ้นไปแล้ว"
+  },
+  "objectives": [
+    {
+      "en": "Choose the past simple or had + past participle in a story",
+      "th": "เลือกอดีตธรรมดาหรือ had + กริยาช่อง 3 ในเรื่องเล่า"
+    },
+    {
+      "en": "Retell the news and the trips of the week",
+      "th": "เล่าข่าวและการเดินทางของสัปดาห์อีกครั้ง"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d279-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม had ออกเสียงเบา /həd/ เน้นที่ left"
+          },
+          "text": "When we got to the gate, the plane had left.",
+          "ipa": "/wen wi ɡɑːt tə ðə ɡeɪt ðə pleɪn həd left/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d279-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: อดีตธรรมดา หรือ had + กริยาช่อง 3",
+          "bodyTh": "สองเหตุการณ์ในอดีต อันที่เกิดก่อนใช้ had + ช่อง 3 อันที่เกิดทีหลังใช้อดีตธรรมดา ถ้ามี before / after บอกลำดับแล้ว ใช้อดีตธรรมดาทั้งสองก้อนก็ได้: The bus left before we arrived. แต่กับ when ความหมายเปลี่ยน: When we arrived, the bus left (ต่อกัน) / When we arrived, the bus had left (ไปก่อนแล้ว) 'd + ช่อง 3 = had\nผิดบ่อย: I had went ✗ → I had gone ✓",
+          "examples": [
+            {
+              "en": "The bus left before we arrived.",
+              "th": "รถเมล์ออกไปก่อนที่เราจะถึง"
+            },
+            {
+              "en": "When we arrived, the bus had left.",
+              "th": "พอเราไปถึง รถเมล์ก็ออกไปแล้ว"
+            },
+            {
+              "en": "When we arrived, the bus left.",
+              "th": "เราไปถึง แล้วรถเมล์ก็ออก"
+            }
+          ],
+          "structures": [
+            "past-perfect",
+            "past-perfect-story"
+          ],
+          "table": [
+            [
+              "ประโยค",
+              "ความหมาย"
+            ],
+            [
+              "The bus had left before we arrived.",
+              "รถออกก่อน (บอกด้วย had)"
+            ],
+            [
+              "The bus left before we arrived.",
+              "รถออกก่อน (before บอกลำดับแล้ว)"
+            ],
+            [
+              "When we arrived, the bus left.",
+              "เราถึงก่อน แล้วรถจึงออก"
+            ]
+          ]
+        },
+        {
+          "id": "d279-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าวแล้วตอบว่าร้านขนมปังจะเปิดอีกเมื่อไร"
+          },
+          "audioText": "Radio: Good news from the bakery on the corner. It will open again on Monday. The owner says, \"I was relieved, because nobody was hurt. The smoke damaged the kitchen, but the firefighters were wonderful.\"",
+          "question": {
+            "en": "When will the bakery open again?",
+            "th": "ร้านขนมปังจะเปิดอีกเมื่อไร"
+          },
+          "choices": [
+            "On Monday.",
+            "Tomorrow.",
+            "Next year."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d279-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังลีโอกับโรสแล้วตอบว่าเกิดอะไรขึ้นไปแล้วตอนพวกเขาไปถึงโรงแรม"
+          },
+          "audioText": "Leo: Do you remember our trip to the hills? When we got back to the car, it was freezing, and I was exhausted. Rose: And when we arrived at the hotel, the restaurant had closed! Leo: Yes, but the owner made fried rice for us.",
+          "question": {
+            "en": "What had happened when they arrived at the hotel?",
+            "th": "ตอนพวกเขาไปถึงโรงแรม เกิดอะไรขึ้นไปแล้ว"
+          },
+          "choices": [
+            "The restaurant had closed.",
+            "The owner had gone home.",
+            "The car had broken down."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d279-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแนนกับแดนแล้วตอบว่าทำไมแดนเลือกเที่ยวบินเช้า"
+          },
+          "audioText": "Nan: Dan, did you confirm your seat? Dan: Yes. And I have a connection, so I chose an early flight. Nan: Good. The previous time I flew, I almost lost my purse at security. Remember: remove your belt, and put your liquids in a small bag!",
+          "question": {
+            "en": "Why did Dan choose an early flight?",
+            "th": "ทำไมแดนเลือกเที่ยวบินเช้า"
+          },
+          "choices": [
+            "He has a connection.",
+            "He had missed a flight before.",
+            "The airline sent an apology."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d279-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "By the time we got home, the neighbour had fed the rabbit."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d279-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "There was black smoke in the kitchen.",
+            "The firefighters came immediately.",
+            "All the bread had burned.",
+            "I realised that I had dropped my purse.",
+            "We had almost missed our connection.",
+            "The airline sent an apology.",
+            "Please remove all liquids from your bag.",
+            "Can I confirm my seat, please?",
+            "Eventually, the plane left.",
+            "The sea was rough, and a boat sank.",
+            "The old tree survived the storm.",
+            "We took the route through the valley.",
+            "It was freezing, and we were exhausted.",
+            "We were relieved when we got home.",
+            "Our host translated a few phrases for us."
+          ]
+        },
+        {
+          "id": "d279-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าเรื่องการเดินทางที่มีบางอย่างผิดพลาด (แต่งได้) ใช้ when หรือ by the time กับ had + กริยาช่อง 3 อย่างน้อยหนึ่งประโยค"
+          },
+          "prompt": "Tell me about a trip when something went wrong. What had happened?",
+          "sampleAnswer": "Last year I went to the beach with my friends. When we got to the station, the train had left. Eventually, we took a bus, and we arrived at exactly six.",
+          "keywords": [
+            "had",
+            "when"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's week",
+        "th": "อ่าน: สัปดาห์ของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d279-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's notebook. What a week! On Monday there was a fire at the bakery on the corner. By the time the firefighters arrived, everyone had left the shop. On Tuesday I dropped my phone on the bus, but a driver found it. On Wednesday night the sea was rough, and an old boat sank near the beach. I also read some unexpected news: a boy had found a letter in the sand. The captain of the town team has a small injury, so he did not play on Thursday. The match started at exactly four, and our town lost. On Friday Ann told me about her trip to Japan. Her family had stayed with a host, and the accommodation was a small house. They communicated with their hands! Ann is a good traveller. And next spring my father will fly to England. He has a connection on the way, so now he is reading about airline rules. Last weekend we walked to the top of a hill, and it took the whole morning. Next time I want to go to England too!",
+          "questions": [
+            {
+              "question": {
+                "en": "What had happened by the time the firefighters arrived?",
+                "th": "ตอนนักดับเพลิงมาถึง เกิดอะไรขึ้นไปแล้ว"
+              },
+              "choices": [
+                "Everyone had left the shop.",
+                "The bakery had closed for a week.",
+                "Leo had dropped his phone."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What unexpected news did Leo read?",
+                "th": "ลีโออ่านข่าวที่ไม่คาดคิดเรื่องอะไร"
+              },
+              "choices": [
+                "A boy had found a letter in the sand.",
+                "An old tree had fallen.",
+                "The captain had won a prize."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why is Leo's father reading about airline rules?",
+                "th": "ทำไมพ่อของลีโอจึงอ่านเรื่องกฎของสายการบิน"
+              },
+              "choices": [
+                "He will fly to England in the spring.",
+                "He had lost his purse.",
+                "He works for an airline."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d279-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาให้ถูก ข้อแรกเกิดไปแล้ว (กริยาช่อง 3 ของ go) ข้อสองเกิดต่อจากนั้น (อดีตของ start)"
+          },
+          "text": "When I got to the gate, the plane had ___. When the teacher arrived, the lesson ___.",
+          "answer": [
+            "gone",
+            "started"
+          ]
+        },
+        {
+          "id": "d279-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "When",
+            "we",
+            "landed",
+            "the",
+            "airline",
+            "had",
+            "cancelled",
+            "our",
+            "connection"
+          ],
+          "answer": "When we landed the airline had cancelled our connection",
+          "statementOnly": true,
+          "accept": [
+            "The airline had cancelled our connection when we landed"
+          ]
+        },
+        {
+          "id": "d279-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พอเรากลับถึงบ้าน เพื่อนบ้านก็ให้อาหารกระต่ายไปแล้ว",
+          "accept": [
+            "When we got home the neighbour had already fed the rabbit",
+            "When we got home the neighbour had fed the rabbit",
+            "The neighbour had already fed the rabbit when we got home",
+            "The neighbour had fed the rabbit when we got home",
+            "By the time we got home the neighbour had already fed the rabbit",
+            "By the time we got home the neighbour had fed the rabbit",
+            "The neighbour had already fed the rabbit by the time we got home",
+            "The neighbour had fed the rabbit by the time we got home",
+            "When we arrived home the neighbour had already fed the rabbit",
+            "When we arrived home the neighbour had fed the rabbit",
+            "The neighbour had already fed the rabbit when we arrived home",
+            "The neighbour had fed the rabbit when we arrived home"
+          ]
+        },
+        {
+          "id": "d279-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานฉันนึกขึ้นได้ว่าทำกระเป๋าใส่เงินตกไว้บนรถเมล์",
+          "accept": [
+            "Yesterday I realised that I had dropped my purse on the bus",
+            "Yesterday I realised that I had dropped my wallet on the bus",
+            "Yesterday I realised that I'd dropped my purse on the bus",
+            "Yesterday I realised that I'd dropped my wallet on the bus",
+            "Yesterday I realised I had dropped my purse on the bus",
+            "Yesterday I realised I had dropped my wallet on the bus",
+            "Yesterday I realised I'd dropped my purse on the bus",
+            "Yesterday I realised I'd dropped my wallet on the bus",
+            "I realised yesterday that I had dropped my purse on the bus",
+            "I realised yesterday that I had dropped my wallet on the bus",
+            "I realised yesterday that I'd dropped my purse on the bus",
+            "I realised yesterday that I'd dropped my wallet on the bus"
+          ]
+        },
+        {
+          "id": "d279-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5 ประโยค เล่าเรื่องที่เกิดขึ้นในสัปดาห์นี้หรือการเดินทางครั้งหนึ่ง (แต่งได้) ดูสมุดของลีโอเป็นตัวอย่าง ใช้ had + กริยาช่อง 3 อย่างน้อยสองประโยค"
+          },
+          "prompt": "Write about your week or a trip. What happened, and what had already happened? Use had + past participle at least twice. Write five sentences.",
+          "minWords": 30
+        },
+        {
+          "id": "d279-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-eventually"
+        }
+      ]
+    }
+  ]
+}
