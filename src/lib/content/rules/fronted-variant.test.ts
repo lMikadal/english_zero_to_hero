@@ -108,3 +108,9 @@ describe("frontedVariants (review PR 118): two sentences joined by However are n
     expect(variants("Ray does not like technology. However, he uses a smart phone every day")).toEqual([]);
   });
 });
+
+describe("frontedVariants (week 45): a sentence with despite / in spite of is not fronted (the phrase may come first)", () => {
+  it("does not build Every morning despite ..., Ray walks", () => {
+    for (const s of ["Despite the hot weather, Ray walks every morning", "In spite of the hot weather, many volunteers come to help every year", "Ray walks every morning despite the hot weather"]) expect(variants(s), s).toEqual([]);
+  });
+});
