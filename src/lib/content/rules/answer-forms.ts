@@ -53,6 +53,8 @@ function acceptedOf(ex: Exercise): string[] {
 
 /** Pronoun + 'd or would: grading folds only "'d like/love". */
 const WOULD_SUBJECT = new Set(["i", "you", "he", "she", "we", "they"]);
+/** Participles spelled like their base verb: after 'd they may be "would" ("I'd not quit my job", "I'd come"), so 'd is not provably "had". */
+const BASE_LIKE_PARTICIPLES = new Set("quit put hit cut read let set hurt cost come run become shut spread burst bet split upset".split(" "));
 /** Words that are a noun AND an adjective/adverb/place: after Name's they make it a contraction ("Tom's home"), never a possessive. */
 const AMBIGUOUS_AFTER_NAME = new Set(["home", "back", "out", "in", "off", "up", "down", "here", "there", "right", "left", "long", "near", "fast", "late", "early", "free", "hard", "well"]);
 /** After a common noun's 's these can only follow a contraction ("my mother's a teacher"), never a possessive. */
@@ -161,6 +163,20 @@ export function checkAnswerForms(ctx: RuleContext): Problem[] {
                 }
               }
             }
+            // the past perfect (week 40): pronoun + had + participle is not folded with pronoun'd (grading leaves 'd alone outside like / love)
+            if (t === "had" && prev !== undefined && WOULD_SUBJECT.has(prev)) {
+              const w = skipAdverbs(rest);
+              if (w !== undefined && isParticipleLike(w) && !listed(variant(i - 1, `${prev}'d`, 2))) {
+                add(`"${raw}": "${prev} had" + a past participle is not folded with "${prev}'d" (grading folds 'd only before like / love). Also accept the contracted form ("${variant(i - 1, `${prev}'d`, 2)}"), ${STRICT}.`);
+              }
+            }
+            const pd = /^(i|you|he|she|we|they)'d$/.exec(t);
+            if (pd) {
+              const w = skipAdverbs(rest);
+              if (w !== undefined && isParticipleLike(w) && !BASE_LIKE_PARTICIPLES.has(w) && !listed(variant(i, `${pd[1]} had`))) {
+                add(`"${raw}": "${t}" before the past participle "${w}" means "had", and it is not folded. Also accept the full form ("${variant(i, `${pd[1]} had`)}"), ${STRICT}.`);
+              }
+            }
             if (t === "would" && prev !== undefined && WOULD_SUBJECT.has(prev) && next !== undefined && next !== "like" && next !== "love") {
               if (!listed(variant(i - 1, `${prev}'d`, 2))) add(`"${raw}": "${prev} would" is not folded with "${prev}'d" (only 'd like/love is). Also accept the contracted form ("${variant(i - 1, `${prev}'d`, 2)}"), ${STRICT}.`);
             }
@@ -180,7 +196,9 @@ export function checkAnswerForms(ctx: RuleContext): Problem[] {
             } else if (t.includes("'") && !CONTRACTED_KEYS.has(t) && !isSForm(t) && !/^[a-z]+'s$/.test(t) && !/^[a-z]+s'$/.test(t) && t !== "o'clock") {
               const would = /^(i|you|he|she|we|they)'d$/.test(t) && (next === "like" || next === "love");
               const subject = t.slice(0, t.indexOf("'"));
-              if (!would && !(t.endsWith("'d") && listed(variant(i, `${subject} would`), variant(i, `${subject} had`)))) {
+              const after = skipAdverbs(rest) ?? "";
+              const beforeParticiple = /^(i|you|he|she|we|they)'d$/.test(t) && isParticipleLike(after) && !BASE_LIKE_PARTICIPLES.has(after); // asked above, with "had" only
+              if (!would && !beforeParticiple && !(t.endsWith("'d") && listed(variant(i, `${subject} would`), variant(i, `${subject} had`)))) {
                 add(`"${raw}": "${t}" is not folded (only the forms in CONTRACTIONS and 'd like/love are) and can mean "would" or "had". Also accept the full form that is correct, ${STRICT}.`);
               }
             }

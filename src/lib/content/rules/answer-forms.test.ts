@@ -311,5 +311,7 @@ describe("answer-forms: the past perfect and 'd (week 40): grading does not fold
   it("had as a main verb, had to, a name or a noun before had, and 'd like / would are unchanged", () => {
     for (const t of ["We had lunch", "I had to go", "Dan had left", "The bus had left", "I had a cat", "I'd like tea", "He hadn't seen it"]) expect(check(translate([t])), t).toEqual([]);
     expect(check(translate(["I would go", "I'd go"]))).toEqual([]);
+    // a participle spelled like its base may follow would: the old rule (would or had listed) still decides (checkpoint 210)
+    expect(check(translate(["I'd not quit my job", "I would not quit my job"]))).toEqual([]);
   });
 });
