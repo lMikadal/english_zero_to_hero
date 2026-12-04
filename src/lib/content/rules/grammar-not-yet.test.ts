@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, RELATIVE_WHERE_WHOSE_DAY, PHRASAL_VERBS_1_DAY, PHRASAL_VERBS_2_DAY, MODALS_DEDUCTION_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, RELATIVE_WHERE_WHOSE_DAY, PHRASAL_VERBS_1_DAY, PHRASAL_VERBS_2_DAY, MODALS_DEDUCTION_DAY, THERE_WAS_DAY, REFLEXIVES_DAY, PAST_PERFECT_DAY, PAST_PERFECT_STORY_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -966,5 +966,51 @@ describe("phase 3 week 38: deduction with might / may / must be / can't be (260)
   });
   it("must for rules, can't for ability, maybe and the month May are older and free", () => {
     for (const t of ["You must be careful.", "Students must be quiet.", "He must be careful and safe.", "You must stop.", "You mustn't swim here.", "I can't swim.", "Maybe he is tired.", "My birthday is in May.", "May is hot in Thailand.", "In March, April and May it is hot.", "Leo was born in May, and Ann was born in June.", "You can't go now."]) expect(has(200, t), t).toBe(false);
+  });
+});
+
+describe("phase 4 weeks 39b-40: there was / were / will be 271, reflexives 272, past perfect 274, past perfect with when in a story 275", () => {
+  const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
+  const bank = [vb("leave", { past: "left", pastParticiple: "left" }), vb("see", { past: "saw", pastParticiple: "seen" }), vb("eat", { past: "ate", pastParticiple: "eaten" }), vb("start"), vb("finish"), vb("arrive"),
+    vb("go", { past: "went", pastParticiple: "gone" }), vb("lose", { past: "lost", pastParticiple: "lost" }), vb("make", { past: "made", pastParticiple: "made" }), vb("hurt", { past: "hurt", pastParticiple: "hurt" }), vb("like"), vb("love"), vb("come", { past: "came", pastParticiple: "come" })];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  const has = (day: number, t: string, d: number) => at(day, t).some((p) => p.message.includes(`first allowed on day ${d}`));
+  it("registers the days and the structures", () => {
+    expect([THERE_WAS_DAY, REFLEXIVES_DAY, PAST_PERFECT_DAY, PAST_PERFECT_STORY_DAY]).toEqual([271, 272, 274, 275]);
+    for (const [id, day] of [["there-was-will-be", 271], ["reflexives", 272], ["past-perfect", 274], ["past-perfect-story", 275]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
+  });
+  it("there was / were / will be, their negatives and questions are gated at 271 (an error)", () => {
+    for (const t of ["There was a small fire.", "There were two cats in the garden.", "There will be a party on Friday.", "There wasn't any rain.", "There weren't many people.", "There won't be a bus.", "There'll be a show.", "Was there a problem?", "Were there many people at the market?", "Will there be a bus tomorrow?"]) {
+      expect(has(270, t, 271), t).toBe(true);
+      expect(has(271, t, 271), t).toBe(false);
+    }
+    expect(at(270, "There was a small fire.").every((p) => p.severity !== "warning")).toBe(true);
+  });
+  it("there is / are and was / were there as a place are older and free", () => {
+    for (const t of ["There is a cat.", "There are two cats.", "Is there a bank?", "Leo was there yesterday.", "Were you there?", "And the actor was there, too!", "We were there at six."]) expect(has(200, t, 271), t).toBe(false);
+  });
+  it("reflexive pronouns are gated at 272; introduce yourself / about yourself are instruction chunks since day 1", () => {
+    for (const t of ["I did it myself.", "Leo made the cake by himself.", "She hurt herself.", "They enjoyed themselves.", "We painted the room ourselves.", "The door closes by itself.", "Help yourself."]) {
+      expect(has(271, t, 272), t).toBe(true);
+      expect(has(272, t, 272), t).toBe(false);
+    }
+    for (const t of ["Introduce yourself.", "Tell me about yourself.", "Write two sentences about yourself."]) expect(has(10, t, 272), t).toBe(false);
+  });
+  it("had / 'd + a past participle is gated at 274, with before / after / by the time", () => {
+    for (const t of ["The bus had left.", "I had never seen it.", "She'd already eaten.", "They had gone home.", "We hadn't finished.", "By the time we arrived, the film had started.", "The bus had left before we arrived.", "Had you finished your work?", "I'd lost my key."]) {
+      expect(has(273, t, 274), t).toBe(true);
+      expect(has(274, t, 274), t).toBe(false);
+    }
+    expect(at(273, "The bus had left.").every((p) => p.severity !== "warning")).toBe(true);
+  });
+  it("had as a main verb, had to and 'd like / love are older and free", () => {
+    for (const t of ["I had a cat.", "I had to go.", "We had lunch at noon.", "He had a cold.", "I'd like tea.", "I'd love a cake.", "I had breakfast before school.", "I'd come with you."]) expect(has(200, t, 274), t).toBe(false);
+  });
+  it("when + past simple with a past perfect (When we arrived, the bus had left) is the story card of 275", () => {
+    for (const t of ["When we arrived, the bus had left.", "The film had started when we got there.", "When Dan got home, Leo had eaten."]) {
+      expect(has(274, t, 275), t).toBe(true);
+      expect(has(275, t, 275), t).toBe(false);
+    }
+    for (const t of ["By the time we arrived, the bus had left.", "The bus had left before we arrived.", "When we arrived, the bus left.", "After Leo had eaten, he went out."]) expect(has(274, t, 275), t).toBe(false);
   });
 });

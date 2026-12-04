@@ -158,6 +158,33 @@ export const PHRASAL_VERBS_2_DAY = 254;
  * the perfect modals (must have been) are phase 4 (structure-not-yet). Day 261 reviews the conditionals with the older card ids (no new structure).
  */
 export const MODALS_DEDUCTION_DAY = 260;
+/**
+ * Phase 4 (docs/CURRICULUM.md 7.3). Week 39b: there was / were / will be (+ questions and negatives) 271, reflexive pronouns 272. Week 40: the past
+ * perfect (had / 'd + past participle, with before / after / by the time, already) 274, and 275 the story card that sets it against the past simple
+ * with when ("When we arrived, the bus had left"). there is / are (120) and "was there" as a place ("Leo was there") are older and free;
+ * "introduce yourself" / "about yourself" are instruction chunks since day 1 and are free.
+ */
+export const THERE_WAS_DAY = 271;
+export const REFLEXIVES_DAY = 272;
+export const PAST_PERFECT_DAY = 274;
+export const PAST_PERFECT_STORY_DAY = 275;
+/** there was / were / will be (and the negatives, there'll), or a question that opens with Was / Were / Will there. */
+export const hasThereWasWillBe = (s: string): boolean =>
+  /\bthere\s+(?:was|were|wasn't|weren't|will\s+(?:not\s+)?be|won't\s+be)\b|\bthere'll\s+be\b/.test(s) || /^\W*(?:was|were|wasn't|weren't)\s+there\b|^\W*(?:will|won't)\s+there\s+be\b/.test(s.trim());
+/** A reflexive pronoun; "yourself" right after introduce / about is the older instruction chunk. */
+export const hasReflexive = (s: string): boolean =>
+  /\b(?:myself|himself|herself|itself|ourselves|yourselves|themselves)\b/.test(s) || /(?<!\b(?:introduce|about)\s)\byourself\b/.test(s);
+const PP_ADVERBS = "(?:(?:not|never|already|just|ever|also|all|only|recently)\\s+)*";
+/**
+ * had / hadn't / pronoun + 'd (+ adverbs) + a past participle of the bank, or a question that opens with Had / Hadn't + subject + participle.
+ * After 'd a participle spelled like its base verb (come, run, put, read) may be "would" ("I'd come with you"): pass the bases to skip it.
+ */
+export function hasPastPerfect(s: string, participles: ReadonlySet<string>, bases: ReadonlySet<string> = new Set()): boolean {
+  const ok = (w: string | undefined) => w !== undefined && participles.has(w);
+  for (const m of s.matchAll(new RegExp(`\\b(had|hadn't|i'd|you'd|he'd|she'd|it'd|we'd|they'd)\\s+${PP_ADVERBS}([a-z]+)\\b`, "g"))) if (ok(m[2]) && !(m[1].endsWith("'d") && bases.has(m[2]))) return true;
+  const q = new RegExp(`^\\W*(?:had|hadn't)\\s+(?:i|you|he|she|it|we|they|the\\s+[a-z]+|[a-z]+)\\s+${PP_ADVERBS}([a-z]+)\\b`).exec(s.trim());
+  return ok(q?.[1]);
+}
 const SPEECH_BEFORE_WHERE = /^(?:ask|asks|asked|tell|tells|told)$/;
 /**
  * A relative clause with where / whose after a noun of the bank: "the place where we met", "the town where Ray was born", "the woman whose bag is red".
@@ -327,6 +354,10 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "relative-who-which-that": { day: RELATIVE_DAY, what: "relative clauses with who (people), which (things) and that (both) as the subject of the clause (the man who lives here, the bus that goes to the market)" },
   "relative-where-whose": { day: RELATIVE_WHERE_WHOSE_DAY, what: "relative clauses with where for a place (the town where Ray was born) and whose for the owner (the woman whose bag is red)" },
   "phrasal-verbs-1": { day: PHRASAL_VERBS_1_DAY, what: "phrasal verbs: a verb + a small word that together have one meaning (look for, turn on / off, pick up, give up)" },
+  "there-was-will-be": { day: THERE_WAS_DAY, what: "there was / there were / there will be, their negatives and questions (There was a small fire. Were there many people? There will be a market on Sunday)" },
+  reflexives: { day: REFLEXIVES_DAY, what: "reflexive pronouns myself ... themselves and by myself (= alone, without help): I made it myself. Leo cooked by himself" },
+  "past-perfect": { day: PAST_PERFECT_DAY, what: "the past perfect: had + past participle for the earlier of two past events, with before / after / by the time and already (The bus had left before we arrived)" },
+  "past-perfect-story": { day: PAST_PERFECT_STORY_DAY, what: "the past perfect against the past simple in a story with when (When we arrived, the bus had left = it left before we arrived; When we arrived, the bus left = after)" },
   "modals-deduction": { day: MODALS_DEDUCTION_DAY, what: "might / may for possibility and must be / can't be for a deduction about now (It might rain. He must be tired. It can't be the cat)" },
   "phrasal-verbs-2": { day: PHRASAL_VERBS_2_DAY, what: "phrasal verbs with an object: a noun before or after the small word (put on your coat / put your coat on), a pronoun always before it (put it on)" },
   "defining-relative": { day: OBJECT_RELATIVE_DAY, what: "defining relative clauses: the person who ..., the thing that / which ..., and the object relative (the cake that Rose made, the man who we met)" },
@@ -632,6 +663,11 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   out.set("is / are + subject + participle (passive question)", { structure: "passive-question", day: PASSIVE_QUESTION_DAY, verbs: participles, adjectives: allAdjectives, what: 'a passive question (Is it made of wood? When was the bridge built?)', fix: `Ask with an active verb ("What does Leo say about the table?", "Do people grow rice here?"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("have + participle", { structure: "present-perfect", day: PRESENT_PERFECT_DAY, verbs: participles, what: '"have / has" + a past participle (I have visited, she has never eaten)', fix: `Rewrite the sentence in the past simple ("I visited Mali") or the present, or explain the present perfect in the \`glossary\` of a read_passage.` });
   out.set("have question", { structure: "present-perfect-question", day: PP_QUESTION_DAY, verbs: participles, what: 'a present perfect question or short answer (Have you ...? Yes, I have. No, I haven\'t)', fix: `Use a statement ("I have visited Mali"), or explain the question in the \`glossary\` of a read_passage.` });
+  // weeks 39b-40 (phase 4): sentence-level keys, see usedForms
+  out.set("there was / will be", { structure: "there-was-will-be", day: THERE_WAS_DAY, what: '"there was / were / will be" (what existed or will exist; questions Was there ...? Will there be ...?)', fix: `Use "there is / are" for now, or "had" / "will have" with a subject ("The town had a fire", "The park will have a market"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("reflexive pronoun", { structure: "reflexives", day: REFLEXIVES_DAY, what: "a reflexive pronoun (myself, himself, themselves, by myself)", fix: `Use "alone" or a plain object ("Leo made it alone", "She hurt her hand"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("had + participle (past perfect)", { structure: "past-perfect", day: PAST_PERFECT_DAY, verbs: participles, adjectives: verbBases, what: "the past perfect (had / 'd + past participle: The bus had left)", fix: `Use the past simple with before / after ("The bus left before we arrived"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("when + past perfect", { structure: "past-perfect-story", day: PAST_PERFECT_STORY_DAY, verbs: participles, what: "the past perfect with a when clause (When we arrived, the bus had left)", fix: `Use by the time / before ("By the time we arrived, the bus had left"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
   out.set("most + adjective", { structure: "superlative", day: SUPERLATIVE_DAY, adjectives: mostAdj, what: `the superlative with "most" + a long adjective (the most expensive; superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "most" in the \`glossary\` of a read_passage.` });
   return out;
@@ -751,6 +787,12 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
     add("if I were", hasUnrealWere(s));
     add("could / was able to (past ability)", hasPastAbility(s));
     add("present continuous (future)", isPresentContinuousFuture(s, gate.get("present continuous (future)")?.verbs));
+    add("there was / will be", hasThereWasWillBe(s));
+    add("reflexive pronoun", hasReflexive(s));
+    const pf = gate.get("had + participle (past perfect)");
+    const pastPerfect = !!pf && hasPastPerfect(s, pf.verbs ?? new Set(), pf.adjectives);
+    add("had + participle (past perfect)", pastPerfect);
+    add("when + past perfect", pastPerfect && /\bwhen\b/.test(s));
   }
   // more / most + a bank adjective, and "better than": sentence-level keys
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {

@@ -148,3 +148,14 @@ describe("forms.pattern is a marker (ing / to / both), not a word form", () => {
   });
 });
 
+
+describe("tokenize: pronoun + 'd before a past participle is had (the past perfect, week 40)", () => {
+  it("reads I'd left / we'd missed / she'd already gone as had, and I'd like / I'd go / I'd come as would", () => {
+    expect(tokenize("I'd left my bag.")).toEqual(["i", "had", "left", "my", "bag"]);
+    expect(tokenize("We'd missed the bus.")).toEqual(["we", "had", "missed", "the", "bus"]);
+    expect(tokenize("She'd already gone.")).toEqual(["she", "had", "already", "gone"]);
+    expect(tokenize("I'd like tea.")).toEqual(["i", "would", "like", "tea"]);
+    expect(tokenize("I'd go home.")).toEqual(["i", "would", "go", "home"]);
+    expect(tokenize("I'd come with you.")).toEqual(["i", "would", "come", "with", "you"]);
+  });
+});

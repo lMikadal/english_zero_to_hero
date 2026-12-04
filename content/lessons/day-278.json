@@ -1,0 +1,421 @@
+{
+  "day": 278,
+  "phase": 4,
+  "week": 40,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Ann in Japan: a trip abroad",
+    "th": "แอนไปญี่ปุ่น: เที่ยวต่างประเทศ"
+  },
+  "objectives": [
+    {
+      "en": "Understand a travel story: accommodation, a host family and a new language",
+      "th": "เข้าใจเรื่องเล่าการเดินทาง: ที่พัก ครอบครัวเจ้าบ้าน และภาษาใหม่"
+    },
+    {
+      "en": "Say what you had done before a trip: I had learned some phrases",
+      "th": "บอกว่าคุณทำอะไรไว้แล้วก่อนเดินทาง: I had learned some phrases"
+    },
+    {
+      "en": "Stress accommodation, communicate and translate on the right part",
+      "th": "เน้นเสียงให้ถูกพยางค์ใน accommodation, communicate และ translate"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-translate",
+    "v-phrase",
+    "v-accommodation",
+    "v-traveller",
+    "v-host",
+    "v-communicate"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in long words",
+        "th": "เน้นเสียงในคำยาว"
+      },
+      "exercises": [
+        {
+          "id": "d278-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "accommodation เน้นพยางค์ที่สี่ əˌkɑːməˈdeɪʃn ส่วน communicate เน้นพยางค์ที่สอง kəˈmjuːnɪkeɪt และ translate เน้นพยางค์หลัง trænsˈleɪt คนไทยมักเน้นพยางค์สุดท้ายของทุกคำ ให้ฟังว่าพยางค์ไหนดังและยาวที่สุด",
+          "examples": [
+            "accommodation",
+            "communicate",
+            "translate"
+          ]
+        },
+        {
+          "id": "d278-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม had ออกเสียงเบา /həd/ เน้นที่ learned และ phrases"
+          },
+          "text": "I had learned a few phrases before the trip.",
+          "ipa": "/aɪ həd lɜːrnd ə fjuː ˈfreɪzɪz bɪˈfɔːr ðə trɪp/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Ann's trip",
+        "th": "ฟัง: การเดินทางของแอน"
+      },
+      "exercises": [
+        {
+          "id": "d278-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแอนแล้วตอบว่าแอนทำอะไรไว้ก่อนเดินทาง"
+          },
+          "audioText": "Ann: Last winter my family went to Japan. We stayed with a host family. Before the trip, I had learned some phrases in their language. Leo: Did they help? Ann: Yes! Our host laughed when I said thank you in her language.",
+          "question": {
+            "en": "What had Ann done before the trip?",
+            "th": "แอนทำอะไรไว้ก่อนเดินทาง"
+          },
+          "choices": [
+            "She had learned some phrases.",
+            "She had found a hotel.",
+            "She had bought a guidebook."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d278-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-translate"
+            },
+            {
+              "vocabId": "v-phrase"
+            },
+            {
+              "vocabId": "v-accommodation"
+            },
+            {
+              "vocabId": "v-traveller"
+            },
+            {
+              "vocabId": "v-host"
+            },
+            {
+              "vocabId": "v-communicate"
+            }
+          ]
+        },
+        {
+          "id": "d278-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าครอบครัวของแอนสื่อสารกับเจ้าบ้านอย่างไร"
+          },
+          "audioText": "Ann: The accommodation was a small house with a garden. Our host could not speak English, and we could not speak her language. So we communicated with our hands, and in the evenings her son translated for us. Leo: Was it difficult? Ann: A little, but it was fun.",
+          "question": {
+            "en": "How did Ann's family communicate with the host?",
+            "th": "ครอบครัวของแอนสื่อสารกับเจ้าบ้านอย่างไร"
+          },
+          "choices": [
+            "With their hands, and her son translated.",
+            "In English.",
+            "They wrote letters."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d278-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังรายการวิทยุแล้วตอบว่าแนะนำให้นักเดินทางทำอะไร"
+          },
+          "audioText": "Radio: This is our travel tip of the week. Before you go abroad, learn ten useful phrases: hello, thank you, sorry, where is ... and how much is ... Travellers who speak a few words of the local language often have a better trip.",
+          "question": {
+            "en": "What does the radio tell travellers to do?",
+            "th": "รายการวิทยุแนะนำให้นักเดินทางทำอะไร"
+          },
+          "choices": [
+            "Learn ten useful phrases.",
+            "Stay in a big hotel.",
+            "Travel with a guide."
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: talk about a trip abroad",
+        "th": "พูด: เล่าการเที่ยวต่างประเทศ"
+      },
+      "exercises": [
+        {
+          "id": "d278-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "We stayed with a host family.",
+            "The accommodation was clean and quiet.",
+            "Can you translate this, please?",
+            "I had learned a few phrases before the trip.",
+            "We communicated with our hands.",
+            "Ann is a good traveller.",
+            "How do you say thank you?"
+          ]
+        },
+        {
+          "id": "d278-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: เล่าเรื่องเที่ยวต่างประเทศให้เพื่อนฟัง"
+          },
+          "scenario": {
+            "en": "A friend asks about a trip abroad (a real trip or one you make up).",
+            "th": "เพื่อนถามเรื่องการเที่ยวต่างประเทศ (เรื่องจริงหรือแต่งก็ได้)"
+          },
+          "aiRole": "a friend who wants to hear about your trip",
+          "goals": [
+            {
+              "en": "Say where you stayed",
+              "th": "บอกว่าพักที่ไหน"
+            },
+            {
+              "en": "Say what you had done before the trip",
+              "th": "บอกสิ่งที่ทำไว้ก่อนเดินทาง ใช้ had + กริยาช่อง 3"
+            },
+            {
+              "en": "Say how you communicated with people",
+              "th": "บอกว่าสื่อสารกับคนที่นั่นอย่างไร"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Tell me about your trip. Where did you stay?",
+                "th": "เล่าเรื่องทริปให้ฟังหน่อย พักที่ไหน"
+              },
+              "sample": {
+                "en": "We stayed with a host family in a small town.",
+                "th": "เราพักกับครอบครัวเจ้าบ้านในเมืองเล็ก ๆ"
+              },
+              "hint": {
+                "th": "บอกที่พัก"
+              }
+            },
+            {
+              "partner": {
+                "en": "Did you do anything before the trip to get ready?",
+                "th": "ก่อนเดินทางเตรียมตัวอะไรบ้างไหม"
+              },
+              "sample": {
+                "en": "Yes. Before we left, I'd learned some useful phrases and read a guidebook.",
+                "th": "เตรียม ก่อนออกเดินทาง ฉันเรียนวลีที่มีประโยชน์และอ่านหนังสือนำเที่ยวไว้แล้ว"
+              },
+              "hint": {
+                "th": "บอกสิ่งที่ทำไว้ก่อนเดินทาง ใช้ had + กริยาช่อง 3"
+              }
+            },
+            {
+              "partner": {
+                "en": "How did you talk to people there?",
+                "th": "คุยกับคนที่นั่นอย่างไร"
+              },
+              "sample": {
+                "en": "I used my phrases, and our host translated for us.",
+                "th": "ฉันใช้วลีที่เรียนมา และเจ้าบ้านช่วยแปลให้"
+              },
+              "hint": {
+                "th": "บอกว่าสื่อสารกับคนที่นั่นอย่างไร"
+              }
+            },
+            {
+              "partner": {
+                "en": "Would you go there again?",
+                "th": "จะไปที่นั่นอีกไหม"
+              },
+              "sample": {
+                "en": "Yes, I would. But I want to learn more of the language first.",
+                "th": "ไป แต่อยากเรียนภาษาเพิ่มก่อน"
+              },
+              "hint": {
+                "th": "บอกว่าจะไปอีกไหม และเพราะอะไร"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ann's trip to Japan",
+        "th": "อ่าน: แอนไปญี่ปุ่น"
+      },
+      "exercises": [
+        {
+          "id": "d278-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last winter Ann went to Japan with her parents. Before the trip, her mother had found their accommodation: a room in a family home in a small town. Ann had learned twenty useful phrases from a book. When they arrived, it was very cold, and their host was waiting at the station. She was a kind old woman, and she did not speak English. They communicated with their hands and with pictures, and in the evenings her son translated for them. Ann used her phrases every day, and by the end of the week she had learned twenty more. \"You are a good traveller,\" the host's son told her. They went skiing three times. \"Now I want to learn the whole language,\" Ann says.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who had found the accommodation?",
+                "th": "ใครหาที่พักไว้"
+              },
+              "choices": [
+                "Ann's mother.",
+                "Ann.",
+                "The host."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who translated for them in the evenings?",
+                "th": "ใครแปลให้พวกเขาตอนเย็น"
+              },
+              "choices": [
+                "The host's son.",
+                "Ann.",
+                "Ann's father."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What had Ann done by the end of the week?",
+                "th": "พอถึงปลายสัปดาห์ แอนทำอะไรได้แล้ว"
+              },
+              "choices": [
+                "She had learned twenty more phrases.",
+                "She had lost her phrase book.",
+                "She had stopped skiing."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: before the trip",
+        "th": "เขียน: ก่อนเดินทาง"
+      },
+      "exercises": [
+        {
+          "id": "d278-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาช่อง 3 ของ find ในช่องแรก และ had ในช่องที่สอง"
+          },
+          "text": "Before the trip, my mother had ___ our accommodation. By the end of the week, we ___ made new friends.",
+          "answer": [
+            "found",
+            "had"
+          ]
+        },
+        {
+          "id": "d278-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Our",
+            "host",
+            "translated",
+            "the",
+            "letter",
+            "for",
+            "us"
+          ],
+          "answer": "Our host translated the letter for us",
+          "statementOnly": true
+        },
+        {
+          "id": "d278-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ had + กริยาช่อง 3 หรืออดีตธรรมดาก็ได้ เพราะ before บอกลำดับแล้ว)"
+          },
+          "th": "ก่อนไปเที่ยวเมื่อปีที่แล้ว ฉันเรียนวลีที่มีประโยชน์ไว้สองสามวลี",
+          "accept": [
+            "Before the trip last year I had learned a few useful phrases",
+            "Before the trip last year I'd learned a few useful phrases",
+            "Before my trip last year I had learned a few useful phrases",
+            "Before my trip last year I'd learned a few useful phrases",
+            "Before the trip last year I learned a few useful phrases",
+            "Before my trip last year I learned a few useful phrases",
+            "I had learned a few useful phrases before the trip last year",
+            "I had learned a few useful phrases before my trip last year",
+            "I'd learned a few useful phrases before the trip last year",
+            "I'd learned a few useful phrases before my trip last year",
+            "I learned a few useful phrases before the trip last year",
+            "I learned a few useful phrases before my trip last year"
+          ]
+        },
+        {
+          "id": "d278-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานเจ้าบ้านช่วยแปลให้พวกเรา",
+          "accept": [
+            "Yesterday our host translated for us",
+            "Yesterday the host translated for us",
+            "Our host translated for us yesterday",
+            "The host translated for us yesterday"
+          ]
+        },
+        {
+          "id": "d278-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-translate",
+          "prompt": "ขอให้ใครสักคนช่วยแปลอะไรสักอย่าง หรือเล่าว่าใครเคยแปลอะไรให้คุณ (แต่งได้) ใช้ translate",
+          "samples": [
+            {
+              "en": "Could you translate this menu for me, please?",
+              "th": "ช่วยแปลเมนูนี้ให้หน่อยได้ไหม"
+            },
+            {
+              "en": "My friend translated the letter into English.",
+              "th": "เพื่อนของฉันแปลจดหมายเป็นภาษาอังกฤษ"
+            }
+          ]
+        },
+        {
+          "id": "d278-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-accommodation"
+        }
+      ]
+    }
+  ]
+}

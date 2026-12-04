@@ -20,6 +20,8 @@ describe("canonicalAnswer: contractions", () => {
     ["i cannot spell it", "i can not spell it"],
     ["i'll go", "i will go"],
     ["my name's ann", "my name is ann"],
+    // week 39b (there will be): there'll has one reading only
+    ["there'll be a market", "there will be a market"],
   ])("%s -> %s", (input, expected) => expect(canonicalAnswer(input)).toBe(expected));
 
   it("leaves a full form unchanged", () => expect(canonicalAnswer("he is ten")).toBe("he is ten"));

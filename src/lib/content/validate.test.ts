@@ -19,7 +19,7 @@ function word(id: string, level: VocabItem["oxford"]["level"] = "A1", topics: To
 function lessonOf(day: number, over: Partial<Lesson> = {}, exercises: Exercise[] = []): LoadedLesson {
   const dd = String(day).padStart(3, "0");
   const lesson: Lesson = {
-    day, phase: day <= 60 ? 1 : day <= 150 ? 2 : day <= 270 ? 3 : 4, week: Math.ceil(day / 7), type: "lesson", cefr: "A1",
+    day, phase: day <= 60 ? 1 : day <= 150 ? 2 : day <= 270 ? 3 : 4, week: Math.ceil(day / 7), type: "lesson", cefr: day > 270 ? "B1" : "A1",
     title: bi, objectives: [bi], estimatedMinutes: 20, vocab: [],
     sections: [{
       skill: "listening", title: bi,
@@ -252,6 +252,24 @@ describe("checkContent: files and levels (S4)", () => {
     const five: VocabItem = { ...word("v-x", "C1"), oxford: { list: "5000", level: "C1" } };
     expect(at("content/vocab/oxford-3000/b2.json", five).length).toBeGreaterThan(0);
     expect(at("content/vocab/oxford-5000/b2-c1.json", five)).toEqual([]);
+  });
+});
+
+describe("checkContent: b1.json and the phase-4 level (docs/CURRICULUM.md 7.5 item 1: phase-4 lessons are B1, words in oxford-3000/b1.json)", () => {
+  const b1 = vocabOf([word("v-myself", "B1")], "content/vocab/oxford-3000/b1.json");
+  it("accepts a B1 entry in b1.json taught in a B1 lesson of phase 4", () => {
+    expect(text([lessonOf(272, { cefr: "B1", vocab: ["v-myself"] })], [b1])).toEqual([]);
+  });
+  it("flags a B1 entry taught in an A2 lesson, and a B1 entry in a2.json", () => {
+    expect(text([lessonOf(260, { cefr: "A2", vocab: ["v-myself"] })], [b1]).join("\n")).toContain("is Oxford B1 but the lesson is A2");
+    expect(text([], [vocabOf([word("v-myself", "B1")], "content/vocab/oxford-3000/a2.json")]).join("\n")).toContain("does not match file name a2.json");
+  });
+  it("a phase-4 lesson (day 271 on) is cefr B1, whatever level its own words have", () => {
+    const out = text([lessonOf(271, { cefr: "A2" })], [b1]);
+    expect(out).toHaveLength(1);
+    expect(out[0]).toContain("cefr A2 is wrong for day 271 (phase 4 lessons are B1");
+    expect(text([lessonOf(271, { cefr: "B1" })], [b1])).toEqual([]);
+    expect(text([lessonOf(270, { cefr: "A2" })], [b1])).toEqual([]);
   });
 });
 
