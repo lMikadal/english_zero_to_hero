@@ -64,7 +64,7 @@ import { checkRequestFillBlank } from "./request-fill-blank";
 import { checkCastFixedFacts } from "./cast-fixed-facts";
 import { checkIrregularFormPractice } from "./irregular-form-practice";
 import { checkWrongPastForm } from "./wrong-past-form";
-import { checkPastPerfectForm, checkReflexiveForm, checkThereWasPlural } from "./past-perfect-form";
+import { checkLonePastPerfect, checkPastPerfectForm, checkReflexiveForm, checkThereWasPlural } from "./past-perfect-form";
 import { checkPronunciation } from "./pronunciation";
 import { checkThaiNames } from "./thai-names";
 import { checkVocabForms } from "./vocab-forms";
@@ -117,6 +117,7 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkPastPerfectForm(ctx),
     ...checkReflexiveForm(ctx),
     ...checkThereWasPlural(ctx),
+    ...checkLonePastPerfect(ctx),
     ...checkDidPast(ctx),
     ...checkLiteralEscape(ctx),
     ...checkModalBase(ctx),
