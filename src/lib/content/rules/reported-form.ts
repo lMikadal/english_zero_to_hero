@@ -15,12 +15,13 @@ import { normalizeAnswer } from "@/lib/answers/normalize";
 import type { Problem } from "../loader";
 import { PROPER_NAMES } from "./allowlists";
 import type { RuleContext } from "./context";
-import { checkedEnglish, grammarGates, hasReportedStatement, isExtraAccept } from "./grammar-not-yet";
+import { checkedEnglish, grammarGates, hasReportedStatement, isExtraAccept, SHIFTED_TIME } from "./grammar-not-yet";
 
 export const SAID_ME_RULE = "said-me";
 export const TOLD_THAT_RULE = "told-that";
 export const SAID_WILL_RULE = "said-will";
 export const REPORTED_THAT_ACCEPT_RULE = "reported-that-accept";
+export const REPORTED_SAME_DAY_SHIFT_RULE = "reported-same-day-shift";
 
 const NAMES = PROPER_NAMES.map((n) => n.toLowerCase()).join("|");
 const SUBJECT = `(?:i|you|he|she|it|we|they|there|${NAMES})`;
@@ -105,6 +106,37 @@ export function checkReportedThatAccept(ctx: RuleContext): Problem[] {
           rule: REPORTED_THAT_ACCEPT_RULE, file, id: ex.id,
           message: `accept has a reported statement but not all its other correct forms (with / without that, said to + person for told + person, X said yesterday when the Thai puts the time after บอก): add ${missing.map((m) => `"${m}"`).join(", ")}. "He said (that) he would come" and "She told me (that) ..." are both right; the grader does not add or drop words.`,
         });
+      }
+    }
+  }
+  return problems;
+}
+
+/** A word that puts the report on another day than the one it is told on. */
+const OTHER_DAY = /\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|yesterday|ago|last\s+(?:week|month|year|night|weekend|time)|weekend|january|february|march|april|may|june|july|august|september|october|november|december)\b/i;
+
+/**
+ * "reported-same-day-shift" (WARNING): a reported statement with the next day / that day / the following day when nothing else in the same exercise
+ * (its learner-facing English) names another day. A report told the same day keeps tomorrow / today (the card of day 289); the reviewer of PR 114
+ * found three such lines. Only texts of two sentences or more are read (a dialogue, a story, a sample answer): a lone drill line has no story to
+ * place it in. Grammar cards are not read (they teach the shift with their own examples).
+ */
+export function checkReportedSameDayShift(ctx: RuleContext): Problem[] {
+  const finite = grammarGates(ctx).get("said / told + clause (reported statement)")?.verbs ?? new Set<string>();
+  const problems: Problem[] = [];
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type === "grammar_note") continue;
+        const fields = checkedEnglish(ex).filter((f) => !f.drill && !isExtraAccept(ex, f.field));
+        const all = fields.map((f) => f.text).join(" ");
+        if (OTHER_DAY.test(all) || ("th" in ex && typeof ex.th === "string" && /วันจันทร์|วันอังคาร|วันพุธ|วันพฤหัส|วันศุกร์|วันเสาร์|วันอาทิตย์|เมื่อวาน|ที่แล้ว/.test(ex.th))) continue;
+        for (const f of fields) {
+          const sentences = f.text.split(/(?<=[.!?])\s+|\n+/).filter((x) => x.trim());
+          if (sentences.length < 2) continue; // a lone drill sentence (shadowing line, dictation, tiles) has no story to place it in
+          const hit = sentences.find((s) => SHIFTED_TIME.test(s.toLowerCase()) && hasReportedStatement(s, finite));
+          if (hit) { problems.push({ rule: REPORTED_SAME_DAY_SHIFT_RULE, file, id: ex.id, severity: "warning", message: `${f.field} "${hit.trim()}": the report moves the time word (the next day / that day), but nothing in this exercise says it is told on another day. Told the same day, keep tomorrow / today; told later, name the day (On Monday ..., Yesterday ...).` }); break; }
+        }
       }
     }
   }

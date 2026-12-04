@@ -76,7 +76,7 @@ import { checkCouldAbleForm, checkEdIngFeeling, checkSecondConditionalForm } fro
 import { checkAsAsForm, checkBothEitherForm, checkMakeDoForm, checkPassiveForm, checkPassiveVagueAgent } from "./collocation-forms";
 import { checkButComma, checkFirstDeterminer, checkPosSense, checkSampleCopiesModel, checkThaiSynonymAccept, checkUseInSentenceCopy } from "./sense-and-style";
 import { checkRelativeAccept, checkRelativeForm } from "./relative-form";
-import { checkReportedForm, checkReportedThatAccept } from "./reported-form";
+import { checkReportedForm, checkReportedSameDayShift, checkReportedThatAccept } from "./reported-form";
 import { checkPhrasalAccept, checkPhrasalBlank, checkPhrasalOrder } from "./phrasal-form";
 import { checkUseInSentence } from "./use-in-sentence";
 import { checkRoleplay } from "./roleplay";
@@ -117,6 +117,7 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkStativeContinuous(ctx),
     ...checkReportedForm(ctx),
     ...checkReportedThatAccept(ctx),
+    ...checkReportedSameDayShift(ctx),
     ...checkStrictContraction(ctx),
     ...checkTenselessPastPrompt(ctx),
     ...checkBathVowel(ctx),
