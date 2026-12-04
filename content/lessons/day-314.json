@@ -1,0 +1,352 @@
+{
+  "day": 314,
+  "phase": 4,
+  "week": 45,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: the environment, despite and It is ... to",
+    "th": "ทบทวน: สิ่งแวดล้อม despite และ It is ... to"
+  },
+  "objectives": [
+    {
+      "en": "Use despite / in spite of + a noun and It is + adjective + to + verb",
+      "th": "ใช้ despite / in spite of + คำนาม และ It is + คำคุณศัพท์ + to + กริยา"
+    },
+    {
+      "en": "Review the words about rubbish, saving water and electricity, and plastic",
+      "th": "ทบทวนคำศัพท์เรื่องขยะ การประหยัดน้ำและไฟ และพลาสติก"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d314-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์ที่สองของ despite และ environment"
+          },
+          "text": "Despite the rain, we helped the environment.",
+          "ipa": "/dɪˈspaɪt ðə reɪn wi helpt ði ɪnˈvaɪrənmənt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d314-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: despite และ It is ... to",
+          "bodyTh": "แม้จะ ... = despite / in spite of + คำนามหรือ -ing (ถ้าเป็นประโยค ใช้ although)\nการ ... เป็นเรื่อง ... = It is + คำคุณศัพท์ + to + กริยา หรือกริยา -ing เป็นประธาน\nผิดบ่อย: Despite it was hot ✗ → Despite the hot weather ✓ และ Is easy to recycle ✗ → It is easy to recycle ✓",
+          "examples": [
+            {
+              "en": "Despite the hot weather, many volunteers came.",
+              "th": "แม้อากาศจะร้อน อาสาสมัครหลายคนก็มา"
+            },
+            {
+              "en": "It is easy to sort rubbish.",
+              "th": "การแยกขยะเป็นเรื่องง่าย"
+            },
+            {
+              "en": "Saving water is important.",
+              "th": "การประหยัดน้ำเป็นเรื่องสำคัญ"
+            }
+          ],
+          "structures": [
+            "despite",
+            "it-adj-to"
+          ]
+        },
+        {
+          "id": "d314-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Leo, despite your busy week, you helped a lot. Leo: It was easy to sort the bottles, and it was fun to work by the stream! Rose: And Ray? Leo: In spite of his knee, he sorted all the bottles at the table.",
+          "question": {
+            "en": "What did Ray do in spite of his knee?",
+            "th": "เรย์ทำอะไรทั้ง ๆ ที่เข่าไม่ดี"
+          },
+          "choices": [
+            "He sorted all the bottles.",
+            "He walked along the stream.",
+            "He cooked lunch."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d314-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Mali: I don't use chemicals in my garden. I put organic rubbish in the soil, and I collect rain in a bucket. Everything is natural, and wild birds love my garden.",
+          "question": {
+            "en": "What does Mali NOT use in her garden?",
+            "th": "มาลีไม่ใช้อะไรในสวน"
+          },
+          "choices": [
+            "Chemicals.",
+            "Rain.",
+            "Organic rubbish."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d314-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Radio: Pollution is a global problem, and the climate is changing. However, small things help. Recycle, reduce plastic and save electricity, because some power stations burn coal or gas. Cars need fuel, so walk when you can. It is essential to start at home.",
+          "question": {
+            "en": "Where is it essential to start?",
+            "th": "ต้องเริ่มที่ไหน"
+          },
+          "choices": [
+            "At home.",
+            "At the airport.",
+            "In big factories."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d314-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Despite the hot weather, many volunteers came."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d314-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "We must protect the environment.",
+            "Plastic can destroy natural places.",
+            "It is necessary to recycle glass.",
+            "Water is essential for life.",
+            "Our electricity bill increased in the hot season.",
+            "Pollution has a bad effect on wildlife.",
+            "Walking has many benefits.",
+            "Sort the rubbish and separate the glass.",
+            "This container contains old food.",
+            "Put the lid on the container.",
+            "Don't wrap fruit in plastic.",
+            "Have a short shower, not a bath.",
+            "Turn off the gas and the water heater.",
+            "The water supply stopped for an hour.",
+            "Wait for a full load.",
+            "Take a cotton bag to the market.",
+            "Clean the table with a cloth.",
+            "The government can help, but everyone must help."
+          ]
+        },
+        {
+          "id": "d314-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่าสองสิ่งที่คุณทำเพื่อสิ่งแวดล้อม และหนึ่งสิ่งที่ยังทำได้ยาก ใช้ It is ... to และ despite"
+          },
+          "prompt": "Tell two things that you do for the environment and one thing that is still difficult. Use It is ... to and despite.",
+          "sampleAnswer": "I always turn off the lights when I leave a room, and I take a cotton bag to the market. It is easy to do these things. However, it is difficult for me to reduce plastic, because many shops wrap everything. Despite that, I try every day.",
+          "keywords": [
+            "it is",
+            "despite"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's environment week",
+        "th": "อ่าน: สัปดาห์สิ่งแวดล้อมของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d314-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's environment week. On Monday, despite the rain, my class went to the park to learn about the environment. On Tuesday our school made new rules: it is necessary to turn off the fans when we leave a room. At home we now sort our rubbish into three bins, and old food goes into a container with a lid. Our electricity bill increased, so nobody has a bath now, and my father turns off the water heater. On Saturday we picked up rubbish by the stream in the park. In spite of the hot weather, many volunteers came, and now the fish and the wildlife have clean water.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Leo's school say is necessary?",
+                "th": "โรงเรียนของลีโอบอกว่าอะไรจำเป็น"
+              },
+              "choices": [
+                "To turn off the fans when they leave a room.",
+                "To bring plastic cups.",
+                "To have a bath every day."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where does old food go at Leo's house?",
+                "th": "ที่บ้านลีโอ เศษอาหารใส่ไว้ที่ไหน"
+              },
+              "choices": [
+                "Into a container with a lid.",
+                "Into the blue bin.",
+                "Into the stream."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What happened on Saturday?",
+                "th": "วันเสาร์เกิดอะไรขึ้น"
+              },
+              "choices": [
+                "They picked up rubbish by the stream.",
+                "They bought a new heater.",
+                "They went to the beach."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d314-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม Despite หรือ It ในช่องว่าง"
+          },
+          "text": "___ the rain, we went out. ___ is important to save water.",
+          "answer": [
+            "Despite",
+            "It"
+          ]
+        },
+        {
+          "id": "d314-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "It",
+            "is",
+            "easy",
+            "to",
+            "recycle",
+            "paper",
+            "and",
+            "glass"
+          ],
+          "answer": "It is easy to recycle paper and glass",
+          "statementOnly": true
+        },
+        {
+          "id": "d314-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ despite หรือ in spite of + กริยา -ing)"
+          },
+          "th": "แม้จะเหนื่อย ลีโอก็ช่วยแยกขยะ",
+          "accept": [
+            "Despite being tired, Leo helps to sort the rubbish",
+            "In spite of being tired, Leo helps to sort the rubbish",
+            "Leo helps to sort the rubbish despite being tired",
+            "Leo helps to sort the rubbish in spite of being tired",
+            "Although he is tired, Leo helps to sort the rubbish",
+            "Although he's tired, Leo helps to sort the rubbish",
+            "Despite being tired, Leo helps sort the rubbish",
+            "In spite of being tired, Leo helps sort the rubbish",
+            "Leo helps sort the rubbish despite being tired",
+            "Leo helps sort the rubbish in spite of being tired",
+            "Although he is tired, Leo helps sort the rubbish",
+            "Although he's tired, Leo helps sort the rubbish",
+            "Leo helps to sort the rubbish although he is tired",
+            "Leo helps to sort the rubbish although he's tired",
+            "Leo helps sort the rubbish although he is tired",
+            "Leo helps sort the rubbish although he's tired",
+            "Although Leo is tired, he helps to sort the rubbish",
+            "Although Leo is tired, he helps sort the rubbish",
+            "Although Leo's tired, he helps to sort the rubbish",
+            "Although Leo's tired, he helps sort the rubbish",
+            "Leo is tired, but he helps to sort the rubbish",
+            "Leo is tired, but he helps sort the rubbish",
+            "Leo's tired, but he helps to sort the rubbish",
+            "Leo's tired, but he helps sort the rubbish",
+            "Leo is tired. However, he helps to sort the rubbish",
+            "Leo is tired. However, he helps sort the rubbish",
+            "Leo's tired. However, he helps to sort the rubbish",
+            "Leo's tired. However, he helps sort the rubbish"
+          ]
+        },
+        {
+          "id": "d314-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ It is + คำคุณศัพท์ + to)"
+          },
+          "th": "การประหยัดน้ำเป็นเรื่องสำคัญ",
+          "accept": [
+            "It is important to save water",
+            "Saving water is important"
+          ]
+        },
+        {
+          "id": "d314-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5 ประโยคเรื่องสิ่งที่บ้านของคุณทำเพื่อสิ่งแวดล้อม ใช้ despite หรือ in spite of หนึ่งครั้ง และ It is ... to สองครั้ง"
+          },
+          "prompt": "Write about what your home does for the environment. What is easy, and what is difficult? Write five sentences.",
+          "minWords": 35
+        },
+        {
+          "id": "d314-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-pollution"
+        }
+      ]
+    }
+  ]
+}

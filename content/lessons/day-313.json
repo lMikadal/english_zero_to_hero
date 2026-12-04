@@ -14,6 +14,10 @@
       "th": "พูดเรื่องพลาสติกและวันทำความสะอาดริมลำธาร"
     },
     {
+      "en": "Give an example with For example, ...",
+      "th": "ยกตัวอย่างด้วย For example, ..."
+    },
+    {
       "en": "Use two idioms about working together: many hands make light work, every little helps",
       "th": "ใช้สำนวนเรื่องการช่วยกัน many hands make light work และ every little helps"
     },
@@ -30,6 +34,7 @@
     "v-stream",
     "v-wildlife",
     "v-soil",
+    "v-example",
     "v-chemical"
   ],
   "sections": [
@@ -117,6 +122,9 @@
               "vocabId": "v-soil"
             },
             {
+              "vocabId": "v-example"
+            },
+            {
               "vocabId": "v-chemical"
             }
           ]
@@ -127,7 +135,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Ann: Why is plastic so bad? Rose: Plastic stays in the soil and in the water for a very long time. Fish and birds sometimes eat it. That is why it is dangerous for wildlife. The government can help, but everyone must help too.",
+          "audioText": "Ann: Why is plastic so bad? Rose: Plastic stays in the soil and in the water for a very long time. For example, fish and birds sometimes eat it. That is why it is dangerous for wildlife. The government can help, but everyone must help too.",
           "question": {
             "en": "Why is plastic dangerous for wildlife?",
             "th": "ทำไมพลาสติกเป็นอันตรายต่อสัตว์ป่า"
@@ -163,6 +171,7 @@
             "th": "พูดตามทันทีทีละประโยค"
           },
           "lines": [
+            "For example, take a cotton bag to the market.",
             "Ray takes a cotton bag to the market.",
             "Clean the table with a cloth.",
             "The government built a new road.",
@@ -267,7 +276,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "A clean-up day by the stream. On Saturday morning I went to the park with my mother, Ann and Ray for a clean-up day. Despite the hot weather, many volunteers came. The town gave us gloves and cotton bags, and Nan made more bags from old cloth. We worked by the small stream, and we found plastic bottles, bags and an old shoe! We did not pick up broken glass or chemicals with our hands. Ray did not walk far because of his knee, so he sat at a table and sorted the bottles. By the afternoon the stream was clean, and we saw fish in the water. My mother said that the government cannot do everything: everyone must help.",
+          "text": "A clean-up day by the stream. On Saturday morning I went to the park with my mother, Ann and Ray for a clean-up day. Despite the hot weather, many volunteers came. The town gave us gloves and cotton bags, and Nan made more bags from old cloth. We worked by the small stream, and we found a lot of rubbish. For example, there were plastic bottles, bags and an old shoe! We did not pick up broken glass or chemicals with our hands. Ray did not walk far because of his knee, so he sat at a table and sorted the bottles. By the afternoon the stream was clean, and we saw fish in the water. My mother said that the government cannot do everything: everyone must help.",
           "questions": [
             {
               "question": {

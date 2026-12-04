@@ -1,0 +1,255 @@
+{
+  "day": 315,
+  "phase": 4,
+  "week": 45,
+  "type": "challenge",
+  "cefr": "B1",
+  "title": {
+    "en": "Challenge: a paragraph about the environment",
+    "th": "ภารกิจ: ย่อหน้าเรื่องสิ่งแวดล้อม"
+  },
+  "objectives": [
+    {
+      "en": "Write a paragraph of 60-70 words about what you do for the environment",
+      "th": "เขียนย่อหน้า 60-70 คำเรื่องสิ่งที่คุณทำเพื่อสิ่งแวดล้อม"
+    },
+    {
+      "en": "Give an example and a problem: For example, ..., although / despite, However, ...",
+      "th": "ยกตัวอย่างและบอกปัญหา: For example, ..., although / despite, However, ..."
+    },
+    {
+      "en": "Read and hear a model first, then check your paragraph with a list",
+      "th": "อ่านและฟังตัวอย่างก่อน แล้วตรวจย่อหน้าของตัวเองด้วยรายการ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d315-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม หยุดสั้น ๆ ที่จุลภาคหลัง For example"
+          },
+          "text": "For example, my family sorts the rubbish.",
+          "ipa": "/fər ɪɡˈzæmpl maɪ ˈfæməli sɔːrts ðə ˈrʌbɪʃ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a model paragraph",
+        "th": "ฟัง: ย่อหน้าตัวอย่าง"
+      },
+      "exercises": [
+        {
+          "id": "d315-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังย่อหน้าตัวอย่างของโรสทั้งหมดก่อน แล้วตอบว่าครอบครัวของโรสรีไซเคิลอะไร"
+          },
+          "audioText": "Small changes at home. I think everyone can help the environment at home. For example, my family sorts the rubbish into three bins, and we recycle paper, plastic and glass. It is also easy to save water: we have short showers, not baths. Despite being busy, we take cotton bags to the market. However, we still use too much plastic, so we must try harder.",
+          "question": {
+            "en": "What does Rose's family recycle?",
+            "th": "ครอบครัวของโรสรีไซเคิลอะไร"
+          },
+          "choices": [
+            "Paper, plastic and glass.",
+            "Old food.",
+            "Cotton bags."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d315-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังอีกครั้งแล้วตอบว่าครอบครัวของโรสยังมีปัญหาอะไร"
+          },
+          "audioText": "Small changes at home. I think everyone can help the environment at home. For example, my family sorts the rubbish into three bins, and we recycle paper, plastic and glass. It is also easy to save water: we have short showers, not baths. Despite being busy, we take cotton bags to the market. However, we still use too much plastic, so we must try harder.",
+          "question": {
+            "en": "What is still a problem for Rose's family?",
+            "th": "ครอบครัวของโรสยังมีปัญหาอะไร"
+          },
+          "choices": [
+            "They still use too much plastic.",
+            "They have long baths.",
+            "They do not sort the rubbish."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d315-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Despite being busy, we take cotton bags to the market."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: your ideas first",
+        "th": "พูด: เล่าความคิดของคุณก่อน"
+      },
+      "exercises": [
+        {
+          "id": "d315-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I think everyone can help the environment.",
+            "For example, my family sorts the rubbish.",
+            "It is easy to save water.",
+            "Despite being busy, we take cotton bags to the market.",
+            "However, we still use too much plastic.",
+            "Pollution is a global problem, but every little helps."
+          ]
+        },
+        {
+          "id": "d315-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "พูดก่อนเขียน: บอกความเห็นของคุณเรื่องการดูแลสิ่งแวดล้อมที่บ้าน (แต่งได้) ยกตัวอย่างหนึ่งอย่าง และบอกปัญหาหนึ่งอย่าง ใช้ For example, และ despite หรือ although"
+          },
+          "prompt": "Before you write, say your ideas: what can people do for the environment at home? Give one example and one problem. Use For example and despite or although.",
+          "sampleAnswer": "I think people can save electricity at home. For example, we can turn off the fans when we go out. It is not difficult. Although it is very hot in April, I try to use the fan only at night.",
+          "keywords": [
+            "for example",
+            "although"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Rose's paragraph",
+        "th": "อ่าน: ย่อหน้าของโรส"
+      },
+      "exercises": [
+        {
+          "id": "d315-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Small changes at home. I think everyone can help the environment at home. For example, my family sorts the rubbish into three bins, and we recycle paper, plastic and glass. It is also easy to save water: we have short showers, not baths. Despite being busy, we take cotton bags to the market. However, we still use too much plastic, so we must try harder.",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Rose's family take to the market?",
+                "th": "ครอบครัวของโรสเอาอะไรไปตลาด"
+              },
+              "choices": [
+                "Cotton bags.",
+                "Plastic bags.",
+                "Old bottles."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which word starts the sentence with the problem?",
+                "th": "ประโยคที่บอกปัญหาขึ้นต้นด้วยคำว่าอะไร"
+              },
+              "choices": [
+                "However.",
+                "Although.",
+                "Despite."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write your paragraph",
+        "th": "เขียนย่อหน้าของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d315-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "For",
+            "example",
+            "we",
+            "recycle",
+            "paper",
+            "plastic",
+            "and",
+            "glass"
+          ],
+          "answer": "For example we recycle paper plastic and glass",
+          "statementOnly": true
+        },
+        {
+          "id": "d315-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ For example,)"
+          },
+          "th": "ตัวอย่างเช่น เราแยกขยะลงถังสามใบ",
+          "accept": [
+            "For example, we sort the rubbish into three bins",
+            "For example, we sort our rubbish into three bins"
+          ]
+        },
+        {
+          "id": "d315-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ despite หรือ in spite of + กริยา -ing)"
+          },
+          "th": "แม้จะยุ่ง เราก็เอาถุงผ้าไปตลาด",
+          "accept": [
+            "Despite being busy, we take cotton bags to the market",
+            "Despite being busy, we take cloth bags to the market",
+            "In spite of being busy, we take cotton bags to the market",
+            "In spite of being busy, we take cloth bags to the market",
+            "We take cotton bags to the market despite being busy",
+            "We take cotton bags to the market in spite of being busy",
+            "We take cloth bags to the market despite being busy",
+            "We take cloth bags to the market in spite of being busy",
+            "Although we are busy, we take cotton bags to the market",
+            "Although we are busy, we take cloth bags to the market",
+            "We take cotton bags to the market although we are busy",
+            "We take cloth bags to the market although we are busy",
+            "We are busy, but we take cotton bags to the market",
+            "We are busy, but we take cloth bags to the market",
+            "We are busy. However, we take cotton bags to the market",
+            "We are busy. However, we take cloth bags to the market"
+          ]
+        },
+        {
+          "id": "d315-write-04",
+          "type": "free_write",
+          "instruction": {
+            "th": "ภารกิจเขียน: เขียนย่อหน้า 60-70 คำเรื่องสิ่งที่คุณหรือครอบครัวทำเพื่อสิ่งแวดล้อม (แต่งได้) แล้วตรวจตามรายการ: (1) ประโยคแรกบอกความคิดหลัก (I think ...) (2) มีตัวอย่างที่ขึ้นต้นด้วย For example, (3) มี It is + คำคุณศัพท์ + to หนึ่งครั้ง (4) มี although + ประโยค หรือ despite + คำนาม / -ing หนึ่งครั้ง (5) มีปัญหาหรืออีกด้านที่ขึ้นต้นด้วย However, (6) นับคำให้ได้ 60-70 คำ แล้วอ่านเทียบกับย่อหน้าของโรสอีกครั้ง"
+          },
+          "prompt": "Write a paragraph about what you or your family do for the environment (60-70 words). Start with your main idea, give an example, and say one problem.",
+          "minWords": 60
+        }
+      ]
+    }
+  ]
+}
