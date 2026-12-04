@@ -19,7 +19,7 @@ export const CONTRACTIONS: readonly (readonly [contracted: string, full: string]
   ["what's", "what is"], ["where's", "where is"], ["who's", "who is"], ["how's", "how is"], ["name's", "name is"],
   ["let's", "let us"],
   ["i'll", "i will"], ["you'll", "you will"], ["he'll", "he will"], ["she'll", "she will"], ["it'll", "it will"],
-  ["we'll", "we will"], ["they'll", "they will"],
+  ["we'll", "we will"], ["they'll", "they will"], ["there'll", "there will"],
   ["i've", "i have"], ["you've", "you have"], ["we've", "we have"], ["they've", "they have"],
   ["isn't", "is not"], ["aren't", "are not"], ["wasn't", "was not"], ["weren't", "were not"],
   ["don't", "do not"], ["doesn't", "does not"], ["didn't", "did not"],
@@ -66,6 +66,7 @@ export const ADJECTIVES: ReadonlySet<string> = new Set((
   "useful simple powerful handmade " +
   "large main huge normal common excellent awful fantastic handsome ordinary colourful colorful helpful " +
   "close similar missing certain impossible asleep public " +
+  "whole previous freezing rough " + // week 40
   "favourite favorite next last wonderful terrible windy dark spicy fresh lazy strange better boring dangerous comfortable modern noisy deep wide popular rainy cloudy sunny wet dry nervous healthy fit sore vegetarian single double available proud lucky shy polite honest clever smart cute proud brave calm crazy rude silly all foreign local ancient amazing scary exciting unusual allergic tiny spacious born brave gentle clear perfect proper fluent rude quick hard traditional careless unforgettable honest"
 ).split(" "));
 const NUMBER_WORD_SET = new Set<string>([...NUMBER_WORDS.flatMap(([, w]) => w.split(" ")), "zero", "hundred", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]);
@@ -138,7 +139,7 @@ export const PARTICIPLES: ReadonlySet<string> = new Set((
   "hung hidden knelt laid lain led leapt lent lit mistaken overcome proven proved quit rung rode sawn sewn shone shorn slain " +
   "slit smelt sown spat spelt spilt spun stolen strung strode swollen thrust trodden upset wept withdrawn " +
   "meant learnt learned beaten sought crept used died tied lied dyed lay laid swept wept leant leapt dwelt " +
-  "forgot got saw ate took gave knew wrote spoke broke chose drove flew grew threw drew rose rang sang swam wore began did went came was were drank woke ran fell broke rang rung kept froze blew forgave chose quit hid stole"
+  "forgot got saw ate took gave knew wrote spoke broke chose drove flew grew threw drew rose rang sang swam wore began did went came was were drank woke ran fell broke rang rung kept froze blew forgave chose quit hid stole sank"
 ).split(" "));
 
 /** A word after 's that may be a past participle (so 's may be "has"): the table, or an -ed word of 4+ letters. */

@@ -1,0 +1,414 @@
+{
+  "day": 274,
+  "phase": 4,
+  "week": 40,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "The bus had left: the past perfect",
+    "th": "รถเมล์ออกไปแล้ว: had + กริยาช่อง 3"
+  },
+  "objectives": [
+    {
+      "en": "Say which past event happened first: The bus had left before we arrived",
+      "th": "บอกว่าเหตุการณ์ไหนในอดีตเกิดก่อน: The bus had left before we arrived"
+    },
+    {
+      "en": "Use before, after, by the time and already with had + past participle",
+      "th": "ใช้ before, after, by the time และ already กับ had + กริยาช่อง 3"
+    },
+    {
+      "en": "Say had weakly: /həd/",
+      "th": "พูด had เบา: /həd/"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-realise",
+    "v-firefighter",
+    "v-burn",
+    "v-drop",
+    "v-previous",
+    "v-almost",
+    "v-smoke-noun"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak had",
+        "th": "had เสียงเบา"
+      },
+      "exercises": [
+        {
+          "id": "d274-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "had",
+          "ipa": "/həd/",
+          "tipTh": "ใน had + กริยาช่อง 3 คำว่า had ออกเสียงเบา /həd/ หรือเหลือ /əd/ ต่อกับคำหน้า และเน้นที่กริยาช่อง 3: The bus had ˈleft ส่วน 'd (I'd, we'd) เหลือแค่เสียง /d/ ติดท้ายประธาน คนไทยมักไม่ออกเสียง /d/ ท้ายคำ I'd left จึงฟังเป็น I left ซึ่งความหมายเปลี่ยน",
+          "examples": [
+            "The bus had left.",
+            "I'd left my bag."
+          ]
+        },
+        {
+          "id": "d274-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม had ออกเสียงเบา /həd/ เน้นที่ left"
+          },
+          "text": "The bus had left before we arrived.",
+          "ipa": "/ðə bʌs həd left bɪˈfɔːr wi əˈraɪvd/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: what had happened first?",
+        "th": "ฟัง: อะไรเกิดขึ้นก่อน"
+      },
+      "exercises": [
+        {
+          "id": "d274-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "had + กริยาช่อง 3: เหตุการณ์ที่เกิดก่อนในอดีต",
+          "bodyTh": "เล่าเรื่องอดีตสองเหตุการณ์ อันที่เกิดก่อนใช้ had + กริยาช่อง 3 อันที่เกิดทีหลังใช้อดีตธรรมดา: The bus had left before we arrived. ใช้กับ before, after, by the time (ตอนที่ ... ก็ ... แล้ว) และ already: By the time the firefighters arrived, everyone had already left. 'd อาจย่อมาจาก had: I'd left = I had left\nผิดบ่อย: The bus had went ✗ → The bus had gone ✓ และ I had saw it ✗ → I had seen it ✓",
+          "examples": [
+            {
+              "en": "The bus had left before we arrived.",
+              "th": "รถเมล์ออกไปก่อนที่เราจะไปถึง"
+            },
+            {
+              "en": "By the time the firefighters arrived, everyone had left the shop.",
+              "th": "ตอนที่นักดับเพลิงมาถึง ทุกคนออกจากร้านไปหมดแล้ว"
+            },
+            {
+              "en": "After Leo had eaten, he went out.",
+              "th": "หลังจากลีโอกินข้าวเสร็จ เขาก็ออกไปข้างนอก"
+            },
+            {
+              "en": "I realised that I'd left my keys at home.",
+              "th": "ฉันนึกขึ้นได้ว่าลืมกุญแจไว้ที่บ้าน"
+            }
+          ],
+          "structures": [
+            "past-perfect"
+          ],
+          "table": [
+            [
+              "เกิดก่อน (had + ช่อง 3)",
+              "เกิดทีหลัง (อดีตธรรมดา)"
+            ],
+            [
+              "The bus had left",
+              "before we arrived."
+            ],
+            [
+              "Everyone had left",
+              "by the time the firefighters arrived."
+            ],
+            [
+              "After Leo had eaten,",
+              "he went out."
+            ]
+          ]
+        },
+        {
+          "id": "d274-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าวแล้วตอบว่าเจ้าของร้านทำอะไรไปแล้วก่อนนักดับเพลิงมาถึง"
+          },
+          "audioText": "Radio: There was a small fire at the bakery on the corner this morning. By the time the firefighters arrived, the owner had already turned off the oven, and everyone had left the shop. There was a lot of smoke, but nobody was hurt. Unfortunately, all the bread had burned.",
+          "question": {
+            "en": "What had the owner done before the firefighters arrived?",
+            "th": "เจ้าของร้านทำอะไรไปแล้วก่อนนักดับเพลิงมาถึง"
+          },
+          "choices": [
+            "He had turned off the oven.",
+            "He had called the radio.",
+            "He had eaten the bread."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d274-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-realise"
+            },
+            {
+              "vocabId": "v-firefighter"
+            },
+            {
+              "vocabId": "v-burn"
+            },
+            {
+              "vocabId": "v-drop"
+            },
+            {
+              "vocabId": "v-previous"
+            },
+            {
+              "vocabId": "v-almost"
+            },
+            {
+              "vocabId": "v-smoke-noun"
+            }
+          ]
+        },
+        {
+          "id": "d274-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโอทำโทรศัพท์ตกที่ไหน"
+          },
+          "audioText": "Leo: I couldn't find my phone at dinner, and I almost cried. Then I realised that I had dropped it on the bus. Rose: Yes, and fortunately the driver called me. He had found it on a seat. And the previous time you lost it, a driver found it too!",
+          "question": {
+            "en": "Where had Leo dropped his phone?",
+            "th": "ลีโอทำโทรศัพท์ตกไว้ที่ไหน"
+          },
+          "choices": [
+            "On the bus.",
+            "At school.",
+            "At home."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d274-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "By the time the firefighters arrived, everyone had left."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: it had already happened",
+        "th": "พูด: มันเกิดขึ้นไปแล้ว"
+      },
+      "exercises": [
+        {
+          "id": "d274-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The bus had left before we arrived.",
+            "Everyone had left the shop.",
+            "There was a lot of black smoke.",
+            "All the bread had burned.",
+            "The firefighters arrived quickly.",
+            "I realised that I had dropped my phone.",
+            "We had almost finished dinner.",
+            "The previous day had been very hot."
+          ]
+        },
+        {
+          "id": "d274-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าเรื่องที่คุณไปถึงช้า (แต่งได้) ตอนคุณไปถึง อะไรเกิดขึ้นไปแล้ว ใช้ had + กริยาช่อง 3 กับ before หรือ by the time"
+          },
+          "prompt": "Tell me about a time you were late. What had happened before you arrived?",
+          "sampleAnswer": "Last week I was late for my class because I had dropped my phone in the taxi. By the time I arrived, the teacher had already started the lesson.",
+          "keywords": [
+            "had"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: small fire at the bakery",
+        "th": "อ่าน: ไฟไหม้เล็ก ๆ ที่ร้านขนมปัง"
+      },
+      "exercises": [
+        {
+          "id": "d274-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Small fire at the bakery. There was a small fire at the bakery on the corner yesterday morning. At six o'clock the owner put the bread in the oven, and then he went to the market. At the market he realised that he had not turned off the oven! He ran back, but there was already black smoke in the kitchen. He called the firefighters immediately. By the time they arrived, the neighbours had carried the cakes outside, and everyone had left the shop. The bread had burned, and there was some damage to the kitchen. Fortunately, nobody was hurt. The previous week the owner had almost burned some cakes too. \"Next time I will stay in the shop,\" he said.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did the owner run back?",
+                "th": "ทำไมเจ้าของร้านจึงวิ่งกลับมา"
+              },
+              "choices": [
+                "He realised that he had not turned off the oven.",
+                "He had dropped his keys.",
+                "He had seen the firefighters."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What had the neighbours done by the time the firefighters arrived?",
+                "th": "ตอนนักดับเพลิงมาถึง เพื่อนบ้านทำอะไรไปแล้ว"
+              },
+              "choices": [
+                "They had carried the cakes outside.",
+                "They had turned off the oven.",
+                "They had called the radio."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What happened the previous week?",
+                "th": "สัปดาห์ก่อนหน้านั้นเกิดอะไรขึ้น"
+              },
+              "choices": [
+                "The owner had almost burned some cakes.",
+                "There was a big fire.",
+                "The firefighters came to the bakery."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: had + past participle",
+        "th": "เขียน: had + กริยาช่อง 3"
+      },
+      "exercises": [
+        {
+          "id": "d274-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมให้ถูก: ข้อแรกเติม had ข้อสองเติมกริยาช่อง 3 ของ leave"
+          },
+          "text": "By the time we arrived, the film ___ started. I realised that I had ___ my bag at home.",
+          "answer": [
+            "had",
+            "left"
+          ]
+        },
+        {
+          "id": "d274-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "The",
+            "bus",
+            "had",
+            "left",
+            "before",
+            "we",
+            "arrived"
+          ],
+          "answer": "The bus had left before we arrived",
+          "statementOnly": true,
+          "accept": [
+            "Before we arrived the bus had left"
+          ]
+        },
+        {
+          "id": "d274-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวาน ตอนที่นักดับเพลิงมาถึง ทุกคนออกจากร้านไปหมดแล้ว",
+          "accept": [
+            "Yesterday by the time the firefighters arrived everyone had already left the shop",
+            "Yesterday by the time the firefighters arrived everyone had left the shop",
+            "By the time the firefighters arrived yesterday everyone had already left the shop",
+            "By the time the firefighters arrived yesterday everyone had left the shop",
+            "Everyone had already left the shop by the time the firefighters arrived yesterday",
+            "Everyone had left the shop by the time the firefighters arrived yesterday",
+            "Yesterday everyone had already left the shop by the time the firefighters arrived",
+            "Yesterday everyone had left the shop by the time the firefighters arrived",
+            "Yesterday everyone had already left the shop when the firefighters arrived",
+            "Yesterday everyone had left the shop when the firefighters arrived",
+            "Yesterday when the firefighters arrived everyone had already left the shop",
+            "Yesterday when the firefighters arrived everyone had left the shop",
+            "When the firefighters arrived yesterday everyone had already left the shop",
+            "When the firefighters arrived yesterday everyone had left the shop",
+            "Everyone had already left the shop when the firefighters arrived yesterday",
+            "Everyone had left the shop when the firefighters arrived yesterday"
+          ]
+        },
+        {
+          "id": "d274-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานตอนอยู่ที่สถานี ฉันนึกขึ้นได้ว่าลืมกุญแจไว้ที่บ้าน",
+          "accept": [
+            "Yesterday at the station I realised that I had left my keys at home",
+            "Yesterday at the station I realised that I had forgotten my keys at home",
+            "Yesterday at the station I realised that I'd left my keys at home",
+            "Yesterday at the station I realised that I'd forgotten my keys at home",
+            "Yesterday at the station I realised I had left my keys at home",
+            "Yesterday at the station I realised I had forgotten my keys at home",
+            "Yesterday at the station I realised I'd left my keys at home",
+            "Yesterday at the station I realised I'd forgotten my keys at home",
+            "At the station yesterday I realised that I had left my keys at home",
+            "At the station yesterday I realised that I had forgotten my keys at home",
+            "At the station yesterday I realised that I'd left my keys at home",
+            "At the station yesterday I realised that I'd forgotten my keys at home",
+            "At the station yesterday I realised I had left my keys at home",
+            "At the station yesterday I realised I had forgotten my keys at home",
+            "At the station yesterday I realised I'd left my keys at home",
+            "At the station yesterday I realised I'd forgotten my keys at home"
+          ]
+        },
+        {
+          "id": "d274-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-realise",
+          "prompt": "เล่าว่าครั้งหนึ่งคุณนึกขึ้นได้ว่าลืมของหรือลืมทำอะไรไว้ (แต่งได้) ใช้ realised that + had + กริยาช่อง 3",
+          "samples": [
+            {
+              "en": "At school I realised that I had left my lunch at home.",
+              "th": "ที่โรงเรียนฉันนึกขึ้นได้ว่าลืมข้าวกลางวันไว้ที่บ้าน"
+            },
+            {
+              "en": "On the bus Dan realised that he had not locked the door.",
+              "th": "บนรถเมล์แดนนึกขึ้นได้ว่ายังไม่ได้ล็อกประตู"
+            }
+          ]
+        },
+        {
+          "id": "d274-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-firefighter"
+        }
+      ]
+    }
+  ]
+}

@@ -138,6 +138,8 @@ export function checkContent(data: ContentData): Problem[] {
     }
     if (lesson.week !== Math.ceil(lesson.day / 7)) add(file, `week ${lesson.week} is wrong for day ${lesson.day} (expected ${Math.ceil(lesson.day / 7)})`);
     if (lesson.phase !== expectedPhase(lesson.day)) add(file, `phase ${lesson.phase} is wrong for day ${lesson.day} (expected ${expectedPhase(lesson.day)})`);
+    // phase 4 opens oxford-3000/b1.json and its lessons are B1 (docs/CURRICULUM.md 7.5 item 1); earlier phases keep the levels they were written with
+    if (expectedPhase(lesson.day) === 4 && lesson.cefr !== "B1") add(file, `cefr ${lesson.cefr} is wrong for day ${lesson.day} (phase 4 lessons are B1: docs/CURRICULUM.md 7.5 item 1)`);
     // the closing days of phase 2 (148-150) and phase 3 (267-270) have no teaching day: their review and challenge days may teach a few new words (word-exposure and week-recycle still apply)
     const closingWeek = CLOSING_DAYS.some(([from, to]) => lesson.day >= from && lesson.day <= to);
     if (lesson.vocab.length > 0 && lesson.type !== "lesson" && !closingWeek) add(file, `new vocab is allowed only on "lesson" days, but type is "${lesson.type}"`);

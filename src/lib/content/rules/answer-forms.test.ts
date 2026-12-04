@@ -294,3 +294,24 @@ describe("answer-forms: possession written as 's (warning)", () => {
     for (const t of ["He's ten", "He's two years old", "He has two cars", "He's a doctor"]) expect(run2(translate([t])).filter((p) => p.severity === "warning"), t).toEqual([]);
   });
 });
+
+describe("answer-forms: the past perfect and 'd (week 40): grading does not fold 'd (it may be had or would), so both spellings are listed", () => {
+  it("pronoun + had + a participle needs the 'd form, and the 'd form needs the had form", () => {
+    expect(messages(translate(["I had left"]))).toContain("i'd left");
+    expect(messages(translate(["She had never seen it"]))).toContain("she'd never seen it");
+    expect(messages(translate(["They had already gone home"]))).toContain("they'd already gone home");
+    expect(messages(translate(["I had been there before"]))).toContain("i'd been there before");
+    expect(check(translate(["I had left", "I'd left"]))).toEqual([]);
+    expect(check(translate(["When we arrived, they had gone", "When we arrived, they'd gone"]))).toEqual([]);
+    expect(messages(translate(["I'd left"]))).toContain("i had left");
+    // "would" is not the full form of 'd before a participle: only "had" is
+    expect(messages(translate(["I'd left", "I would left"]))).toContain("i had left");
+    expect(check(translate(["I had left"], true))).toEqual([]);
+  });
+  it("had as a main verb, had to, a name or a noun before had, and 'd like / would are unchanged", () => {
+    for (const t of ["We had lunch", "I had to go", "Dan had left", "The bus had left", "I had a cat", "I'd like tea", "He hadn't seen it"]) expect(check(translate([t])), t).toEqual([]);
+    expect(check(translate(["I would go", "I'd go"]))).toEqual([]);
+    // a participle spelled like its base may follow would: the old rule (would or had listed) still decides (checkpoint 210)
+    expect(check(translate(["I'd not quit my job", "I would not quit my job"]))).toEqual([]);
+  });
+});

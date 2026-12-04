@@ -12671,5 +12671,39 @@
     "examples": [{ "en": "I can see a lot of stars tonight.", "th": "คืนนี้ฉันเห็นดาวเยอะมาก" }, { "en": "The sun is a star.", "th": "ดวงอาทิตย์เป็นดาวดวงหนึ่ง" }],
     "collocations": ["a bright star"],
     "forms": { "plural": "stars" }
+  },
+  {
+    "id": "v-myself",
+    "word": "myself",
+    "pos": "pronoun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/maɪˈself/", "uk": "/maɪˈself/" },
+    "th": "ตัวฉันเอง (by myself = คนเดียว ไม่มีใครช่วย)",
+    "topics": ["function_words"],
+    "examples": [{ "en": "I made this cake myself.", "th": "ฉันทำเค้กนี้เองกับมือ" }, { "en": "I like to walk by myself in the park.", "th": "ฉันชอบเดินเล่นในสวนคนเดียว" }],
+    "collocations": ["by myself"]
+  },
+  {
+    "id": "v-yourself",
+    "word": "yourself",
+    "pos": "pronoun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/jʊrˈself/", "uk": "/jɔːˈself/" },
+    "th": "ตัวคุณเอง",
+    "topics": ["function_words"],
+    "examples": [{ "en": "Did you paint this room yourself?", "th": "คุณทาสีห้องนี้เองเหรอ" }, { "en": "Be careful! Do not hurt yourself.", "th": "ระวังนะ อย่าทำตัวเองบาดเจ็บ" }],
+    "collocations": ["help yourself"]
+  },
+  {
+    "id": "v-cut",
+    "word": "cut",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/kʌt/", "uk": "/kʌt/" },
+    "th": "ตัด, หั่น",
+    "topics": ["home"],
+    "examples": [{ "en": "Cut the bread into small pieces.", "th": "หั่นขนมปังเป็นชิ้นเล็ก ๆ" }, { "en": "Rose cut the cake into eight pieces.", "th": "โรสตัดเค้กเป็นแปดชิ้น" }],
+    "collocations": ["cut the grass"],
+    "forms": { "past": "cut", "pastParticiple": "cut" }
   }
 ]
