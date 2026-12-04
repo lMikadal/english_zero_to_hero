@@ -7,7 +7,7 @@
 import type { Problem } from "../loader";
 import { PROPER_NAMES } from "./allowlists";
 import type { RuleContext } from "./context";
-import { checkedEnglish } from "./grammar-not-yet";
+import { IRREGULAR_PAST, checkedEnglish } from "./grammar-not-yet";
 import { tokenize } from "./lexicon";
 
 export const QUESTION_WORD_ORDER_RULE = "question-word-order";
@@ -17,6 +17,7 @@ const AUX = new Set(["do", "does", "did", "is", "are", "am", "was", "were", "can
 const PREPOSITIONS = new Set(["of", "in", "on", "at", "to", "for", "with", "from", "by", "near"]); // "Which part of the word is stronger?": the noun phrase after a preposition is not the subject
 const DETERMINERS = new Set(["the", "my", "your", "his", "her", "our", "their", "this", "that", "these", "those"]);
 const MAIN_CLAUSE_DETERMINERS = new Set([...DETERMINERS, "a", "an"]); // only for the when-clause exception: "What a nice day!" must not read "a" as a subject
+const PAST_FORMS: ReadonlySet<string> = new Set(IRREGULAR_PAST);
 /** Words that can start a main clause after a when-clause (week 40). */
 const MAIN_START = new Set(["the", "my", "your", "his", "her", "our", "their", "everyone", "everybody", "nobody", "someone", "i", "you", "he", "she", "we", "they", "it", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 const SUBJECTS = new Set(["i", "you", "he", "she", "we", "they", "it", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
@@ -72,7 +73,7 @@ export function checkQuestionOrder(ctx: RuleContext): Problem[] {
         // "When we arrived at the hotel the restaurant had closed", "When the firefighters arrived yesterday everyone had left" (week 40): a place or time phrase
         // ends the when-clause, then a subject (not right after a preposition or a determiner) with a helper or a verb within three words
         if (t[0] === "when" && !sentence.includes("?")) {
-          const verbAt = t.findIndex((w, i) => i > k && (forms.has(w) || AUX.has(w)));
+          const verbAt = t.findIndex((w, i) => i > k && (forms.has(w) || AUX.has(w) || PAST_FORMS.has(w))); // "got" has no verb entry of its own (get up, get on)
           if (verbAt > 0 && t.some((w, j) => j > verbAt + 1 && MAIN_START.has(w) && !PREPOSITIONS.has(t[j - 1]) && !MAIN_CLAUSE_DETERMINERS.has(t[j - 1]) && t.slice(j + 1, j + 4).some((x) => AUX.has(x) || forms.has(x)))) break;
         }
         if (t[k + 1] !== undefined) problems.push({ rule: QUESTION_WORD_ORDER_RULE, file, id, message: `${field} "${sentence}": after a question word the helper (do / does / did / is / are) comes BEFORE the subject: "Where do you live?", "What are you doing?", not "Where you live?".` });

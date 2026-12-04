@@ -75,5 +75,7 @@ describe("question-word-order: a when-clause with a place or time phrase before 
     const acc = (t: string) => checkQuestionOrder(buildContext(data([lessonFile(275, [], [{ id: exId(275, "write"), type: "translate_th_en", instruction, th: "ก", accept: ["Ok it", t] } as Exercise])], [vocabFile(bank40)])));
     for (const t of ["When we arrived at the hotel the restaurant had closed", "When we got home the neighbour had fed the rabbit", "When the firefighters arrived yesterday everyone had left the shop", "When Nan arrived at the gate the plane had already gone"]) expect(acc(t), t).toEqual([]);
     for (const t of ["When you arrived at the hotel?", "Where you live?"]) expect(checkQuestionOrder(ctx(t)), t).toHaveLength(1);
+    // got has no verb entry of its own in the bank (only get up / get on): the irregular past list still marks the end of the when-clause
+    expect(checkQuestionOrder(buildContext(data([lessonFile(275, [], [{ id: exId(275, "write"), type: "translate_th_en", instruction, th: "ก", accept: ["Ok it", "When we got home the neighbour had fed the rabbit"] } as Exercise])], [vocabFile(bank)])))).toEqual([]);
   });
 });
