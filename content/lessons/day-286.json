@@ -1,0 +1,327 @@
+{
+  "day": 286,
+  "phase": 4,
+  "week": 41,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: what has been happening?",
+    "th": "ทบทวน: ช่วงนี้มีอะไรเกิดขึ้นบ้าง"
+  },
+  "objectives": [
+    {
+      "en": "Choose have been + -ing, have + past participle or has been + past participle",
+      "th": "เลือกใช้ have been + -ing, have + ช่อง 3 หรือ has been + ช่อง 3 ให้ถูก"
+    },
+    {
+      "en": "Review the words of week 41: hobbies and town news",
+      "th": "ทบทวนคำศัพท์สัปดาห์ 41: งานอดิเรกและข่าวในเมือง"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d286-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม have และ been ออกเสียงเบา"
+          },
+          "text": "How long have you been waiting?",
+          "ipa": "/haʊ lɔːŋ həv ju bɪn ˈweɪtɪŋ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d286-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: ยังทำอยู่ ทำเสร็จแล้ว หรือถูกทำแล้ว",
+          "bodyTh": "have / has been + -ing = กิจกรรมที่ทำต่อเนื่องและยังทำอยู่: Workers have been repairing the tunnel since Monday. have / has + ช่อง 3 = ผลหรือจำนวนที่ทำเสร็จ: They have repaired two bridges. has / have been + ช่อง 3 = ข่าวว่ามีอะไรถูกทำแล้ว: The bridge has been repaired.\nผิดบ่อย: I am collecting stamps since I was ten ✗ → I have been collecting stamps since I was ten ✓",
+          "examples": [
+            {
+              "en": "Workers have been repairing the tunnel since Monday.",
+              "th": "คนงานซ่อมอุโมงค์มาตั้งแต่วันจันทร์"
+            },
+            {
+              "en": "They have repaired two bridges this month.",
+              "th": "เดือนนี้พวกเขาซ่อมสะพานไปแล้วสองแห่ง"
+            },
+            {
+              "en": "The library roof has been repaired.",
+              "th": "หลังคาห้องสมุดซ่อมเสร็จแล้ว"
+            }
+          ],
+          "structures": [
+            "present-perfect-continuous",
+            "perfect-passive"
+          ]
+        },
+        {
+          "id": "d286-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Radio: Good news for people who cycle. The railway tunnel has been repaired, and the trains are running again. The temporary buses have stopped. The council has also announced a new outdoor exhibition in the park. It is not permanent: it finishes at the end of the month.",
+          "question": {
+            "en": "What has happened to the temporary buses?",
+            "th": "รถเมล์ชั่วคราวเป็นอย่างไรแล้ว"
+          },
+          "choices": [
+            "They have stopped.",
+            "They have been painted.",
+            "They go through the tunnel."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d286-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ann: Rose, how long have you been learning the guitar? Rose: About four months. I practise regularly in my spare time, but it needs patience. Ann: You should play with me! My drums give a good rhythm. Rose: I would love that.",
+          "question": {
+            "en": "What does Ann want Rose to do?",
+            "th": "แอนอยากให้โรสทำอะไร"
+          },
+          "choices": [
+            "Play music with her.",
+            "Buy new drums.",
+            "Stop practising."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d286-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo: Ray, I have been going climbing for three weeks now, and I have climbed to the top five times! Ray: That is a great achievement. I admire your safety rules too. Leo: The coach always checks the equipment first.",
+          "question": {
+            "en": "How many times has Leo climbed to the top?",
+            "th": "ลีโอปีนถึงยอดไปแล้วกี่ครั้ง"
+          },
+          "choices": [
+            "Five times.",
+            "Three times.",
+            "Once."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d286-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "A new entrance has been built at the station."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d286-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I have been learning the guitar.",
+            "She practises regularly in her spare time.",
+            "Rose is very keen.",
+            "Ann is creative, and she plays the drums.",
+            "I can't concentrate in a noisy room.",
+            "There has been a big improvement.",
+            "The council has completed the new road.",
+            "A council official opened the exhibition.",
+            "Vehicles cannot use the bike path.",
+            "Many people cycle to work now.",
+            "The old wooden bridge has been painted.",
+            "The road has a new surface.",
+            "Ray has a collection of rare stamps.",
+            "Some of them are valuable.",
+            "Nan knits with wool for pleasure."
+          ]
+        },
+        {
+          "id": "d286-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: ช่วงนี้ชีวิตคุณมีอะไรเกิดขึ้นบ้าง เล่ากิจกรรมที่ทำต่อเนื่องหนึ่งอย่างและสิ่งที่ทำเสร็จแล้วหนึ่งอย่าง"
+          },
+          "prompt": "What has been happening in your life lately? Tell one thing you have been doing and one thing you have finished.",
+          "sampleAnswer": "I have been learning to cook since January. So far I have learned six dishes, and my family says there has been a big improvement. I cook regularly at the weekend.",
+          "keywords": [
+            "have been",
+            "have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a busy month",
+        "th": "อ่าน: เดือนที่ยุ่ง"
+      },
+      "exercises": [
+        {
+          "id": "d286-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's notebook: a busy month. A lot has happened in our town. The library roof has been repaired, and a new entrance has been built at the station. Workers have been repairing the railway tunnel, and the temporary buses have stopped now. A new sports centre has been opened, too. It has an indoor pool and a climbing wall, and the equipment is new. I have been going climbing there for three weeks. Grandpa Ray encourages me, and Dad says climbing is good for a healthy lifestyle. At home Mum has been playing the guitar every evening. She is very keen, but sometimes I can't concentrate on my homework!",
+          "questions": [
+            {
+              "question": {
+                "en": "What has Leo been doing for three weeks?",
+                "th": "ลีโอทำอะไรมาสามสัปดาห์แล้ว"
+              },
+              "choices": [
+                "Going climbing at the sports centre.",
+                "Repairing the railway tunnel.",
+                "Playing the guitar."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What has been built at the station?",
+                "th": "มีการสร้างอะไรที่สถานี"
+              },
+              "choices": [
+                "A new entrance.",
+                "A new tunnel.",
+                "A climbing wall."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why can't Leo concentrate sometimes?",
+                "th": "ทำไมบางครั้งลีโอไม่มีสมาธิ"
+              },
+              "choices": [
+                "His mother plays the guitar.",
+                "The workers are noisy.",
+                "The sports centre is closed."
+              ],
+              "answer": 0
+            }
+          ],
+          "glossary": {
+            "Grandpa": "คุณตา",
+            "Dad": "พ่อ",
+            "Mum": "แม่"
+          }
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d286-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมรูปของ learn และ repair ในช่องว่าง"
+          },
+          "text": "Rose has been ___ the guitar for four months. The library roof has been ___.",
+          "answer": [
+            "learning",
+            "repaired"
+          ]
+        },
+        {
+          "id": "d286-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำเป็นประโยค: รถเมล์ชั่วคราวหยุดวิ่งแล้ว"
+          },
+          "words": [
+            "The",
+            "temporary",
+            "buses",
+            "have",
+            "stopped"
+          ],
+          "answer": "The temporary buses have stopped",
+          "statementOnly": true
+        },
+        {
+          "id": "d286-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ห้องสมุดจัดแสดงภาพถ่ายไปแล้วสี่สิบภาพ",
+          "accept": [
+            "The library has displayed forty photos",
+            "Forty photos have been displayed at the library",
+            "Forty photos have been displayed in the library"
+          ]
+        },
+        {
+          "id": "d286-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "คุณรอมานานแค่ไหนแล้ว",
+          "accept": [
+            "How long have you been waiting",
+            "How long have you waited",
+            "How long have you been waiting for"
+          ]
+        },
+        {
+          "id": "d286-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write about your month. What have you been doing, and what have you finished? What has been built, opened or repaired near you? Use have been + -ing at least twice. Write five sentences.",
+          "minWords": 35
+        },
+        {
+          "id": "d286-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-improvement"
+        }
+      ]
+    }
+  ]
+}
