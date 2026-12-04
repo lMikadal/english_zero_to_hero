@@ -85,6 +85,10 @@ describe("colour guard self-test: real tokens and non-colour utilities are allow
     'import { checkFillBlankHint } from "./fill-blank-hint";',
     'describe("to-infinitive (error): to + a base verb", () => {',
     'className="fill-current to-bg from-accent via-surface"',
+    // pull-request and issue numbers in comments and test names are not colours (tripped writers three times)
+    'describe("PR #114 review fixes", () => {',
+    "// found by the PR #106 review",
+    "it(\"keeps issue #123 fixed\", () => {",
   ])("allows %s", (line) => {
     expect(scan(line)).toEqual([]);
   });
