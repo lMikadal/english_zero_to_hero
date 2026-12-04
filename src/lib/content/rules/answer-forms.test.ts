@@ -315,3 +315,21 @@ describe("answer-forms: the past perfect and 'd (week 40): grading does not fold
     expect(check(translate(["I'd not quit my job", "I would not quit my job"]))).toEqual([]);
   });
 });
+
+describe("answer-forms: the third conditional (weeks 45-46): 'd as had AND as would in one sentence, would've folded", () => {
+  const FULL = "If I had known, I would have come";
+  it("asks for each 'd spelling of had and of would, one at a time, until all four are listed", () => {
+    const m = messages(translate([FULL]));
+    expect(m).toContain("if i'd known i would have come");
+    expect(m).toContain("if i had known i'd have come");
+    expect(messages(translate(["If I'd known, I'd have come"]))).toContain("if i had known i'd have come");
+    expect(messages(translate(["If I'd known, I'd have come"]))).toContain("if i'd known i would have come");
+    expect(check(translate([FULL, "If I'd known, I would have come", "If I had known, I'd have come", "If I'd known, I'd have come"]))).toEqual([]);
+    expect(check(translate(["I would have come if I had known", "I'd have come if I had known", "I would have come if I'd known", "I'd have come if I'd known"]))).toEqual([]);
+  });
+  it("would've, wouldn't have, hadn't are folded (no extra spelling is asked for them)", () => {
+    expect(check(translate(["I would've come"]))).toEqual([]);
+    expect(check(translate(["If Nan hadn't forgotten her phone, she wouldn't have missed the flight"]))).toEqual([]);
+    expect(matchesAny("I would've come", ["I would have come"])).toBe(true);
+  });
+});
