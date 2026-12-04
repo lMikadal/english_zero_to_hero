@@ -77,7 +77,7 @@ describe("estimateCefr: the level comes from checkpoint RESULTS, not from the le
 describe("estimateCefr: progress towards the next level", () => {
   it("is the smaller of vocab and lesson progress, rounded down", () => {
     expect(estimateCefr(200, days(1, 30), []).percentToNext).toBe(50);
-    expect(estimateCefr(100, days(1, 30), []).percentToNext).toBe(25);
+    expect(estimateCefr(100, days(1, 30), []).percentToNext).toBe(32); // min(100/310 = 32.3%, 30/60 = 50%)
     expect(estimateCefr(309, days(1, 6), []).percentToNext).toBe(10);
     expect(estimateCefr(309, days(1, 59), []).percentToNext).toBe(98);
   });
@@ -90,7 +90,7 @@ describe("estimateCefr: progress towards the next level", () => {
   it("caps vocab progress at 100% and counts days only up to the next checkpoint day", () => {
     expect(estimateCefr(9999, days(1, 30), []).percentToNext).toBe(50);
     // A1 reached; the next target is A2 (day 150): days 1..60 count towards it
-    expect(estimateCefr(310, days(1, 60), [cp(60, 0.7)])).toMatchObject({ level: "A1", next: "A2", percentToNext: 33 }); // min(400/1200 = 33.3%, 60/150 = 40%)
+    expect(estimateCefr(310, days(1, 60), [cp(60, 0.7)])).toMatchObject({ level: "A1", next: "A2", percentToNext: 40 }); // min(310/710 = 43.7%, 60/150 = 40%)
   });
 
   it("the lesson score of a checkpoint day has no say any more", () => {
@@ -106,8 +106,8 @@ describe("estimateCefr: ladder capped at B1 (A2+ after day 270, never B2)", () =
 
   it("the ladder is A1, A2, A2+, B1 and every step needs a later checkpoint and more words", () => {
     expect(CEFR_REQUIREMENTS.map((r) => [r.level, r.checkpointDay, r.minKnownWords])).toEqual([
-      ["A1", 60, 400],
-      ["A2", 150, 1200],
+      ["A1", 60, 310],
+      ["A2", 150, 710],
       ["A2+", 270, 1240],
       ["B1", 360, 1630],
     ]);
