@@ -31,6 +31,7 @@ import { checkDidPast } from "./did-past";
 import { checkLiteralEscape } from "./literal-escape";
 import { checkBedGloss } from "./bed-gloss";
 import { checkBlankChoices } from "./blank-choices";
+import { checkAsleepSleepingAccept, checkBeforeSpeakingOrder } from "./instruction-order";
 import { checkClauseOrderAccept, checkConditionalForm, checkUnlessIfNotAccept, checkZeroWhenAccept } from "./conditional-form";
 import { checkCountability } from "./countability";
 import { checkFutureFormsAccept, checkPcFutureTime } from "./future-arrangement";
@@ -52,6 +53,7 @@ import { checkDomesticFlight } from "./domestic-flight";
 import { checkHavePolicyAccepts } from "./have-policy-accepts";
 import { checkProhibitionAccepts } from "./prohibition-accepts";
 import { checkHaveToForm, checkModalBase, checkModalDoSupport, checkWouldLikeForm } from "./modal-base";
+import { checkDeductionForm, checkMaybeForm } from "./deduction-form";
 import { checkWrongComparative } from "./wrong-comparative";
 import { checkMissingTheSuperlative, checkSuperlativeGroup, checkWrongSuperlative } from "./wrong-superlative";
 import { checkInfinitiveForm, checkWantBareVerb } from "./infinitive-form";
@@ -115,6 +117,8 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkLiteralEscape(ctx),
     ...checkModalBase(ctx),
     ...checkModalDoSupport(ctx),
+    ...checkDeductionForm(ctx),
+    ...checkMaybeForm(ctx),
     ...checkHaveToForm(ctx),
     ...checkWouldLikeForm(ctx),
     ...checkWrongComparative(ctx),
@@ -128,9 +132,11 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkPossessiveAccept(ctx),
     ...checkEllipticalAccept(ctx),
     ...checkSynonymComparativeAccept(ctx),
+    ...checkAsleepSleepingAccept(ctx),
     ...checkWeakFormIpa(ctx),
     ...checkRequestFillBlank(ctx),
     ...checkBlankChoices(ctx),
+    ...checkBeforeSpeakingOrder(ctx),
     ...checkBedGloss(ctx),
     ...checkCountability(ctx),
     ...checkStrictSpelling(ctx),

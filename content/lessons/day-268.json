@@ -1,0 +1,415 @@
+{
+  "day": 268,
+  "phase": 3,
+  "week": 39,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Phase 3 review: inventions with if, the passive and who / which / where",
+    "th": "ทบทวนเฟส 3: สิ่งประดิษฐ์กับ if, passive และ who / which / where"
+  },
+  "objectives": [
+    {
+      "en": "Use the passive for things: The wheel was invented a long time ago. Newspapers are printed at night",
+      "th": "ใช้ passive กับสิ่งของ: The wheel was invented a long time ago. Newspapers are printed at night"
+    },
+    {
+      "en": "Join ideas with who, which, that, where and whose, and choose the right if sentence",
+      "th": "เชื่อมความคิดด้วย who, which, that, where, whose และเลือกประโยค if ให้ถูก"
+    },
+    {
+      "en": "Say was and were weakly in the passive: /wəz/, /wər/",
+      "th": "พูด was และ were เบา ๆ ใน passive: /wəz/, /wər/"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-invention",
+    "v-wheel",
+    "v-print"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d268-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม was พูดเบา /wəz/ เน้น wheel และ invented"
+          },
+          "text": "The wheel was invented a very long time ago.",
+          "ipa": "/ðə wiːl wəz ɪnˈventɪd ə ˈveri lɔːŋ taɪm əˈɡoʊ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the museum of inventions",
+        "th": "ฟัง: พิพิธภัณฑ์สิ่งประดิษฐ์"
+      },
+      "exercises": [
+        {
+          "id": "d268-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: passive และ who / which / where",
+          "bodyTh": "สนใจสิ่งของมากกว่าคนทำ → passive: is / are + ช่อง 3 (Newspapers are printed every night.) อดีต → was / were + ช่อง 3 (The wheel was invented a long time ago.) ขยายนาม: คน → who / that, สิ่งของ → which / that, สถานที่ → where, เจ้าของ → whose\nผิดบ่อย: The wheel invented long ago ✗ → The wheel was invented long ago ✓ และ the room which the machine is ✗ → the room where the machine is ✓",
+          "examples": [
+            {
+              "en": "Newspapers are printed every night.",
+              "th": "หนังสือพิมพ์ถูกพิมพ์ทุกคืน"
+            },
+            {
+              "en": "The wheel was invented a long time ago.",
+              "th": "ล้อถูกประดิษฐ์ขึ้นนานมาแล้ว"
+            },
+            {
+              "en": "This is the room where the old machine is kept.",
+              "th": "นี่คือห้องที่เก็บเครื่องจักรเก่า"
+            },
+            {
+              "en": "The man whose machine is in this room was a teacher.",
+              "th": "ผู้ชายที่เป็นเจ้าของเครื่องจักรในห้องนี้เคยเป็นครู"
+            }
+          ],
+          "structures": [
+            "passive-present",
+            "passive-past",
+            "relative-who-which-that"
+          ],
+          "table": [
+            [
+              "ใช้",
+              "รูป"
+            ],
+            [
+              "passive ปัจจุบัน",
+              "is / are + ช่อง 3"
+            ],
+            [
+              "passive อดีต",
+              "was / were + ช่อง 3"
+            ],
+            [
+              "คน / สิ่งของ",
+              "who, which, that"
+            ],
+            [
+              "สถานที่ / เจ้าของ",
+              "where, whose"
+            ]
+          ]
+        },
+        {
+          "id": "d268-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-invention"
+            },
+            {
+              "vocabId": "v-wheel"
+            },
+            {
+              "vocabId": "v-print"
+            }
+          ]
+        },
+        {
+          "id": "d268-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังไกด์แล้วตอบว่ากระดาษทำจากอะไร"
+          },
+          "audioText": "Guide: Hello, pupils! Welcome to the museum of inventions. The wheel was invented a very long time ago, and nobody knows the name of the person who invented it. Paper is made from wood. When was this paper made? It was made two centuries ago in our town.",
+          "question": {
+            "en": "What is paper made from?",
+            "th": "กระดาษทำจากอะไร"
+          },
+          "choices": [
+            "Wood",
+            "Metal",
+            "Leather"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d268-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าเครื่องจักรเก่าเคยใช้ทำอะไร"
+          },
+          "audioText": "Guide: This is the room where the old printing machine is kept. It is the machine that printed the town's newspaper for fifty years. The man whose family owned it was a teacher. Is the machine still used? No, it is not. Today the newspaper is printed in a big factory.",
+          "question": {
+            "en": "What did the old machine do?",
+            "th": "เครื่องจักรเก่าเคยใช้ทำอะไร"
+          },
+          "choices": [
+            "It printed the town's newspaper.",
+            "It made wheels.",
+            "It made paper from wood."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d268-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังลีโอกับแดนแล้วตอบว่าแดนแนะนำอะไร"
+          },
+          "audioText": "Leo: If we did not have wheels, we would walk everywhere! Dan: And if you heat water, it boils. Old trains used this idea. Leo: Both Ann and I love inventions. Dan: If I were you, I would read the book that the museum sells. If it rains tomorrow, you will have time to read it.",
+          "question": {
+            "en": "What does Dan tell Leo to do?",
+            "th": "แดนแนะนำให้ลีโอทำอะไร"
+          },
+          "choices": [
+            "Read the book that the museum sells",
+            "Make a new wheel",
+            "Walk everywhere"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d268-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The wheel was invented a very long time ago."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: inventions",
+        "th": "พูด: สิ่งประดิษฐ์"
+      },
+      "exercises": [
+        {
+          "id": "d268-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Paper is made from wood.",
+            "The wheel was invented a long time ago.",
+            "When was the wheel invented?",
+            "Is the machine still used?",
+            "This is the room where the machine is kept.",
+            "The machine that Leo liked is very old.",
+            "The man whose family owned it was a teacher.",
+            "If you heat water, it boils.",
+            "If it rains tomorrow, we will read at home.",
+            "If I had a printer, I would print photos.",
+            "Both Leo and Ann love inventions.",
+            "That machine might be very heavy."
+          ]
+        },
+        {
+          "id": "d268-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "บอกสิ่งประดิษฐ์ที่คุณคิดว่าสำคัญที่สุด และสมมติว่าถ้าไม่มีมัน ชีวิตจะเป็นอย่างไร ใช้ If we did not have ..., we would ..."
+          },
+          "prompt": "What is the most important invention for you? What would happen if we did not have it?",
+          "sampleAnswer": "The phone is the most important invention for me. If we did not have phones, I would write a lot of letters.",
+          "keywords": [
+            "would"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a visit to the museum",
+        "th": "อ่าน: ไปพิพิธภัณฑ์"
+      },
+      "exercises": [
+        {
+          "id": "d268-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "On Thursday Leo and Ann visited the museum of inventions in the old town. First, they saw a very old wheel which was found near the river. \"It must be two thousand years old,\" said Leo. \"It can't be that old,\" said Ann. \"Look at the label: it was made two centuries ago.\" Then they went to the room where the old printing machine is kept. A guide showed them how a newspaper is printed. He grew up in the old town, and he knows every machine. The man whose family owned the machine was a teacher, and the newspaper that he printed is in the museum too. At the end Ann said, \"If I were an inventor, I would invent a machine that does my homework!\" Leo laughed. \"If you invent it, I will buy one.\"",
+          "glossary": {
+            "inventor": "นักประดิษฐ์",
+            "printing machine": "เครื่องพิมพ์"
+          },
+          "questions": [
+            {
+              "question": {
+                "en": "How old is the wheel?",
+                "th": "ล้ออายุเท่าไร"
+              },
+              "choices": [
+                "Two centuries old",
+                "Two thousand years old",
+                "Ten years old"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where is the old printing machine kept?",
+                "th": "เครื่องพิมพ์เก่าเก็บไว้ที่ไหน"
+              },
+              "choices": [
+                "In a room in the museum",
+                "At Leo's school",
+                "In the river"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What would Ann invent?",
+                "th": "แอนจะประดิษฐ์อะไร"
+              },
+              "choices": [
+                "A machine that does her homework",
+                "A new wheel",
+                "A printing machine"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: if, passive and relatives",
+        "th": "เขียน: if, passive และ relative"
+      },
+      "exercises": [
+        {
+          "id": "d268-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาช่อง 3 (ทำ; ประดิษฐ์)"
+          },
+          "text": "Paper is ___ from wood. The wheel was ___ a very long time ago.",
+          "answer": [
+            "made",
+            "invented"
+          ]
+        },
+        {
+          "id": "d268-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หนังสือพิมพ์ถูกพิมพ์ทุกคืน",
+          "accept": [
+            "Newspapers are printed every night",
+            "The newspaper is printed every night",
+            "Every night, newspapers are printed",
+            "Every night, the newspaper is printed",
+            "Every night newspapers are printed",
+            "Every night the newspaper is printed",
+            "They print newspapers every night",
+            "They print the newspaper every night",
+            "People print newspapers every night",
+            "People print the newspaper every night",
+            "Every night, they print newspapers",
+            "Every night, they print the newspaper",
+            "Every night, people print newspapers",
+            "Every night, people print the newspaper",
+            "Every night they print newspapers",
+            "Every night they print the newspaper",
+            "Every night people print newspapers",
+            "Every night people print the newspaper"
+          ]
+        },
+        {
+          "id": "d268-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "นี่คือเครื่องจักรที่พิมพ์หนังสือพิมพ์",
+          "accept": [
+            "This is the machine that prints the newspapers",
+            "This is the machine that prints newspapers",
+            "This is the machine which prints the newspapers",
+            "This is the machine which prints newspapers",
+            "This is the machine that prints the newspaper",
+            "This is the machine which prints the newspaper",
+            "This is a machine that prints the newspapers",
+            "This is a machine that prints newspapers",
+            "This is a machine which prints the newspapers",
+            "This is a machine which prints newspapers",
+            "This is a machine that prints the newspaper",
+            "This is a machine which prints the newspaper",
+            "This is the machine that printed the newspapers",
+            "This is the machine that printed newspapers",
+            "This is the machine which printed the newspapers",
+            "This is the machine which printed newspapers",
+            "This is the machine that printed the newspaper",
+            "This is the machine which printed the newspaper"
+          ]
+        },
+        {
+          "id": "d268-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สมมติว่าเราไม่มีล้อ เราจะต้องเดินไปทุกที่",
+          "accept": [
+            "If we did not have wheels, we would have to walk everywhere",
+            "If we did not have wheels, we would walk everywhere",
+            "If we did not have wheels, we'd have to walk everywhere",
+            "If we did not have wheels, we'd walk everywhere",
+            "If we didn't have wheels, we would have to walk everywhere",
+            "If we didn't have wheels, we would walk everywhere",
+            "If we didn't have wheels, we'd have to walk everywhere",
+            "If we didn't have wheels, we'd walk everywhere",
+            "We would have to walk everywhere if we did not have wheels",
+            "We would have to walk everywhere if we didn't have wheels",
+            "We would walk everywhere if we did not have wheels",
+            "We would walk everywhere if we didn't have wheels",
+            "We'd have to walk everywhere if we did not have wheels",
+            "We'd have to walk everywhere if we didn't have wheels",
+            "We'd walk everywhere if we did not have wheels",
+            "We'd walk everywhere if we didn't have wheels"
+          ]
+        },
+        {
+          "id": "d268-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5 ประโยคเกี่ยวกับสิ่งประดิษฐ์หนึ่งอย่าง: ทำจากอะไร ใครใช้ (who / that) และถ้าไม่มีมันจะเป็นอย่างไร (If we did not have ..., we would ...)"
+          },
+          "prompt": "Write about an invention. What is it made of? Who uses it? Use who, which or that. What would happen if we did not have it? Write five sentences.",
+          "minWords": 25
+        },
+        {
+          "id": "d268-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-invention"
+        }
+      ]
+    }
+  ]
+}

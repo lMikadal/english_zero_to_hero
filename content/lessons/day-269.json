@@ -1,0 +1,413 @@
+{
+  "day": 269,
+  "phase": 3,
+  "week": 39,
+  "type": "review",
+  "cefr": "A2",
+  "title": {
+    "en": "Phase 3 review: phrasal verbs for a weekend away",
+    "th": "ทบทวนเฟส 3: กริยาวลีกับการไปเที่ยวสุดสัปดาห์"
+  },
+  "objectives": [
+    {
+      "en": "Use the phrasal verbs of phase 3: go away, get back, put down, lie down, look for, pick up, turn off",
+      "th": "ใช้กริยาวลีของเฟส 3: go away, get back, put down, lie down, look for, pick up, turn off"
+    },
+    {
+      "en": "Put a noun object before or after the small word, and a pronoun in the middle: put the bag down, put it down",
+      "th": "วางกรรมที่เป็นคำนามไว้หน้าหรือหลังคำเล็ก และสรรพนามไว้ตรงกลาง: put the bag down, put it down"
+    },
+    {
+      "en": "Stress the small word: put it ˈdown, get ˈback",
+      "th": "เน้นคำเล็ก: put it ˈdown, get ˈback"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-go-away",
+    "v-lie-down",
+    "v-put-down",
+    "v-get-back"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d269-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้น down ไม่เน้น put"
+          },
+          "text": "Put it down, please.",
+          "ipa": "/pʊt ɪt ˈdaʊn pliːz/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a weekend away",
+        "th": "ฟัง: ไปเที่ยวสุดสัปดาห์"
+      },
+      "exercises": [
+        {
+          "id": "d269-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: กริยาวลีและตำแหน่งของกรรม",
+          "bodyTh": "กรรมเป็นคำนาม วางหน้าหรือหลังคำเล็กก็ได้: put down the bag = put the bag down สรรพนามอยู่ตรงกลางเท่านั้น: put it down บางคำไม่มีกรรม: go away, lie down, get back, grow up, break down บางคำกรรมอยู่ท้ายเสมอ: look for it, get off the bus\nผิดบ่อย: put down it ✗ → put it down ✓ และ We got back at home ✗ → We got back home ✓",
+          "examples": [
+            {
+              "en": "We are going away for the weekend.",
+              "th": "สุดสัปดาห์นี้เราจะไปเที่ยวต่างจังหวัด"
+            },
+            {
+              "en": "Put your bag down, please.",
+              "th": "วางกระเป๋าลงก่อนนะ"
+            },
+            {
+              "en": "Leo lay down on the sofa.",
+              "th": "ลีโอนอนลงบนโซฟา"
+            },
+            {
+              "en": "We got back home at nine.",
+              "th": "เรากลับมาถึงบ้านตอนสามทุ่ม"
+            }
+          ],
+          "structures": [
+            "phrasal-verbs-1",
+            "phrasal-verbs-2"
+          ],
+          "table": [
+            [
+              "คำ",
+              "ความหมาย",
+              "อดีต"
+            ],
+            [
+              "go away",
+              "ไปเที่ยวที่อื่น",
+              "went away"
+            ],
+            [
+              "lie down",
+              "นอนลง",
+              "lay down"
+            ],
+            [
+              "put down",
+              "วางลง",
+              "put down"
+            ],
+            [
+              "get back",
+              "กลับมาถึง",
+              "got back"
+            ]
+          ]
+        },
+        {
+          "id": "d269-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-go-away"
+            },
+            {
+              "vocabId": "v-lie-down"
+            },
+            {
+              "vocabId": "v-put-down"
+            },
+            {
+              "vocabId": "v-get-back"
+            }
+          ]
+        },
+        {
+          "id": "d269-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าโรสขอให้ลีโอหาอะไร"
+          },
+          "audioText": "Rose: We are going away for the weekend, Leo! Our neighbour will feed the cat and your rabbit. Turn off the TV and pick up your toys, please. Then look for your swimming things. Leo: I can't find my hat. Rose: Look in the drawer. And put that box down. We do not need it.",
+          "question": {
+            "en": "What does Rose ask Leo to look for?",
+            "th": "โรสขอให้ลีโอหาอะไร"
+          },
+          "choices": [
+            "His swimming things",
+            "The TV",
+            "A box"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d269-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าครอบครัวกลับถึงบ้านกี่โมง"
+          },
+          "audioText": "Dan: Last month we had a great weekend by the sea, but we got back late. We left at five, but the traffic was very bad. We got back home at nine. The next day Leo printed the photos, and he gave one to Ray.",
+          "question": {
+            "en": "What time did the family get back home?",
+            "th": "ครอบครัวกลับถึงบ้านกี่โมง"
+          },
+          "choices": [
+            "At nine",
+            "At five",
+            "At six"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d269-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบว่าลีโออยากทำอะไร"
+          },
+          "audioText": "Leo: I am so tired. I want to lie down. Rose: Take off your shoes first and lie down on the sofa. You can finish your drawing tomorrow. Do not give up! Leo: I will not give up. It is my invention: a car with five wheels!",
+          "question": {
+            "en": "What does Leo want to do?",
+            "th": "ลีโออยากทำอะไร"
+          },
+          "choices": [
+            "Lie down",
+            "Go away again",
+            "Print photos"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d269-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Put your bag down and lie down on the sofa.",
+          "accept": [
+            "Put down your bag and lie down on the sofa"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: phrasal verbs",
+        "th": "พูด: กริยาวลี"
+      },
+      "exercises": [
+        {
+          "id": "d269-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "We are going away for the weekend.",
+            "Turn off the TV.",
+            "Pick up your toys.",
+            "Look for your hat.",
+            "Put the box down.",
+            "Put it down, please.",
+            "Take off your shoes.",
+            "Lie down on the sofa.",
+            "We got back home at nine.",
+            "Do not give up!",
+            "Leo grew up in Bangkok."
+          ]
+        },
+        {
+          "id": "d269-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าว่าครั้งล่าสุดที่คุณไปเที่ยวต่างจังหวัด คุณไปที่ไหนและกลับถึงบ้านเมื่อไร ใช้ went away และ got back"
+          },
+          "prompt": "Tell me about the last time you went away. When did you get back?",
+          "sampleAnswer": "Last month I went away to the sea with my family. We got back home on Sunday evening, and I lay down on my bed.",
+          "keywords": [
+            "went away",
+            "got back"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the weekend by the sea",
+        "th": "อ่าน: สุดสัปดาห์ริมทะเล"
+      },
+      "exercises": [
+        {
+          "id": "d269-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Last month Leo's family went away to the sea for a weekend. On Saturday morning Rose looked for the swimming things, and Leo picked up his toys. Dan turned off the lights and checked the windows. At the beach Leo put his bag down and took off his shoes. In the afternoon it was very hot, so Leo lay down under a tree. On Sunday they started home at five, but the traffic was bad, so they got back at nine. The next day Leo printed his photos. His best photo shows a happy boy, a sand castle and a broken bike wheel. Ray looked at it and said, \"I grew up far from the sea, so I love this photo!\"",
+          "glossary": {
+            "sand castle": "ปราสาททราย"
+          },
+          "questions": [
+            {
+              "question": {
+                "en": "What did Leo do at the beach?",
+                "th": "ลีโอทำอะไรที่ชายหาด"
+              },
+              "choices": [
+                "He put his bag down and took off his shoes.",
+                "He looked for the swimming things.",
+                "He turned off the lights."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why did they get back late?",
+                "th": "ทำไมพวกเขากลับถึงบ้านช้า"
+              },
+              "choices": [
+                "The traffic was bad.",
+                "The car broke down.",
+                "Leo lay down under a tree."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo do the next day?",
+                "th": "วันต่อมาลีโอทำอะไร"
+              },
+              "choices": [
+                "He printed his photos.",
+                "He went away again.",
+                "He made a wheel."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: phrasal verbs",
+        "th": "เขียน: กริยาวลี"
+      },
+      "exercises": [
+        {
+          "id": "d269-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาอดีตของกริยาวลี (ไปเที่ยว: go away; กลับมาถึง: get back)"
+          },
+          "text": "Last weekend we ___ away to the sea. We ___ back home on Sunday evening.",
+          "answer": [
+            "went",
+            "got"
+          ]
+        },
+        {
+          "id": "d269-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "วางกระเป๋าลงบนโต๊ะ",
+          "accept": [
+            "Put the bag down on the table",
+            "Put down the bag on the table",
+            "Put your bag down on the table",
+            "Put down your bag on the table",
+            "Please put the bag down on the table",
+            "Please put your bag down on the table",
+            "Please put down the bag on the table",
+            "Please put down your bag on the table",
+            "Put the bag on the table",
+            "Put your bag on the table",
+            "Please put the bag on the table",
+            "Please put your bag on the table"
+          ]
+        },
+        {
+          "id": "d269-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานเรากลับมาถึงบ้านตอนสามทุ่ม",
+          "accept": [
+            "We got back home at nine yesterday",
+            "Yesterday, we got back home at nine",
+            "Yesterday we got back home at nine",
+            "We got back home yesterday at nine",
+            "We got home at nine yesterday",
+            "Yesterday, we got home at nine",
+            "Yesterday we got home at nine",
+            "We came back home at nine yesterday",
+            "Yesterday, we came back home at nine",
+            "Yesterday we came back home at nine"
+          ]
+        },
+        {
+          "id": "d269-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานลีโอรู้สึกเหนื่อย เลยนอนลงบนโซฟา",
+          "accept": [
+            "Yesterday, Leo felt tired, so he lay down on the sofa",
+            "Yesterday, Leo felt tired so he lay down on the sofa",
+            "Yesterday, Leo was tired, so he lay down on the sofa",
+            "Yesterday, Leo was tired so he lay down on the sofa",
+            "Yesterday Leo felt tired, so he lay down on the sofa",
+            "Yesterday Leo felt tired so he lay down on the sofa",
+            "Yesterday Leo was tired, so he lay down on the sofa",
+            "Yesterday Leo was tired so he lay down on the sofa",
+            "Leo felt tired yesterday, so he lay down on the sofa",
+            "Leo felt tired yesterday so he lay down on the sofa",
+            "Leo was tired yesterday, so he lay down on the sofa",
+            "Leo was tired yesterday so he lay down on the sofa",
+            "Yesterday, Leo felt tired and lay down on the sofa",
+            "Yesterday, Leo was tired and lay down on the sofa",
+            "Yesterday Leo felt tired and lay down on the sofa",
+            "Yesterday Leo was tired and lay down on the sofa",
+            "Leo felt tired yesterday and lay down on the sofa",
+            "Leo was tired yesterday and lay down on the sofa"
+          ]
+        },
+        {
+          "id": "d269-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5 ประโยคเล่าวันที่คุณไปเที่ยว ใช้กริยาวลีอย่างน้อยห้าคำ เช่น go away, get back, look for, put on, take off, lie down"
+          },
+          "prompt": "Write about a day out. Use five phrasal verbs (for example: go away, get back, look for, put on, take off, lie down). Write five sentences.",
+          "minWords": 25
+        },
+        {
+          "id": "d269-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-wheel"
+        }
+      ]
+    }
+  ]
+}

@@ -18,6 +18,7 @@ import { glossedWords, learnerEnglish, type LearnerField } from "./learner-text"
 import type { Exercise } from "../schema";
 import { surfaceForms, tokenize } from "./lexicon";
 import { phrasalEntries, phrasalTokens, phrasalUses, type PhrasalEntry } from "./phrasal";
+import { hasMightMay, hasMustCantDeduction } from "./deduction";
 
 export const GRAMMAR_NOT_YET_RULE = "grammar-not-yet";
 
@@ -151,6 +152,12 @@ export const OBJECT_RELATIVE_DAY = 240;
 export const RELATIVE_WHERE_WHOSE_DAY = 246;
 export const PHRASAL_VERBS_1_DAY = 253;
 export const PHRASAL_VERBS_2_DAY = 254;
+/**
+ * Week 38: deduction and possibility 260: might / may (It might rain. He may be at home) and must be / can't be + a state, a noun phrase or a name
+ * (He must be tired. It can't be the cat). must for rules (You must be careful, day 114) and can't for ability (day 85) are older and stay free;
+ * the perfect modals (must have been) are phase 4 (structure-not-yet). Day 261 reviews the conditionals with the older card ids (no new structure).
+ */
+export const MODALS_DEDUCTION_DAY = 260;
 const SPEECH_BEFORE_WHERE = /^(?:ask|asks|asked|tell|tells|told)$/;
 /**
  * A relative clause with where / whose after a noun of the bank: "the place where we met", "the town where Ray was born", "the woman whose bag is red".
@@ -320,6 +327,7 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "relative-who-which-that": { day: RELATIVE_DAY, what: "relative clauses with who (people), which (things) and that (both) as the subject of the clause (the man who lives here, the bus that goes to the market)" },
   "relative-where-whose": { day: RELATIVE_WHERE_WHOSE_DAY, what: "relative clauses with where for a place (the town where Ray was born) and whose for the owner (the woman whose bag is red)" },
   "phrasal-verbs-1": { day: PHRASAL_VERBS_1_DAY, what: "phrasal verbs: a verb + a small word that together have one meaning (look for, turn on / off, pick up, give up)" },
+  "modals-deduction": { day: MODALS_DEDUCTION_DAY, what: "might / may for possibility and must be / can't be for a deduction about now (It might rain. He must be tired. It can't be the cat)" },
   "phrasal-verbs-2": { day: PHRASAL_VERBS_2_DAY, what: "phrasal verbs with an object: a noun before or after the small word (put on your coat / put your coat on), a pronoun always before it (put it on)" },
   "defining-relative": { day: OBJECT_RELATIVE_DAY, what: "defining relative clauses: the person who ..., the thing that / which ..., and the object relative (the cake that Rose made, the man who we met)" },
   "passive-question": { day: PASSIVE_QUESTION_DAY, what: "passive questions: is / are / was / were + subject + past participle (Is it made of wood? When was the bridge built?)" },
@@ -567,6 +575,9 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
       fix: `Use a one-word verb (find, open, close, take, stop, wear ...) or teach the phrasal verb first, or explain it in the \`glossary\` of a read_passage.`,
     });
   }
+  // deduction (260): sentence-level keys, see usedForms
+  out.set("might / may (possibility)", { structure: "modals-deduction", day: MODALS_DEDUCTION_DAY, what: '"might" / "may" for possibility (It might rain. He may be at home)', fix: `Use "maybe" + a sentence ("Maybe it will rain") or "probably" (taught), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("must be / can't be (deduction)", { structure: "modals-deduction", day: MODALS_DEDUCTION_DAY, what: '"must be" / "can\'t be" for a deduction about now (He must be tired. It can\'t be the cat)', fix: `Use "I think" / "I am sure" + a sentence ("I am sure he is tired"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("much + noun", { structure: "much-many", day: MUCH_MANY_DAY, verbs: nounWords, what: '"much" before a noun and "How much" + a noun (many, How many + a noun and "How much is it?" are older: "many" has been vocabulary since day 19)', fix: `Rewrite the sentence with a number ("two eggs") or "some", or explain "much" in the \`glossary\` of a read_passage.` });
   // too / enough (164): "too" before an adjective, adverb, much or many (not "me too"), and an adjective before "enough"
   const adjWords = new Set<string>(["late", "early", "soon", "fast", "well"]); // "too much / too many" are older (day 113, health advice) and stay free
@@ -735,6 +746,8 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
     const pq = gate.get("is / are + subject + participle (passive question)");
     add("is / are + subject + participle (passive question)", !!pq && hasPassiveQuestion(s, pq.verbs ?? new Set(), pq.adjectives ?? new Set()));
     add("would + verb (second conditional)", hasWouldBeyondLike(s));
+    add("might / may (possibility)", hasMightMay(raw));
+    add("must be / can't be (deduction)", hasMustCantDeduction(s));
     add("if I were", hasUnrealWere(s));
     add("could / was able to (past ability)", hasPastAbility(s));
     add("present continuous (future)", isPresentContinuousFuture(s, gate.get("present continuous (future)")?.verbs));

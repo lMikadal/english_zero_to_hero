@@ -92,3 +92,27 @@ describe("would-like-form (error): would like + noun or to + verb, never would l
     for (const t of ["I would like to go.", "I would like some tea.", "Would you like a tea?", "Would you like to swim?", "I'd like to swim.", "I would like it.", "I don't like swimming.", "She likes tea.", "I would like you to go.", "I'd like tea.", "I would like cooking lessons.", "Yes, I would."]) expect(runWith(checkWouldLikeForm, t), t).toEqual([]);
   });
 });
+
+describe("modal-base: might / may / must take the base form, never be-forms (week 38)", () => {
+  const run38 = (text: string) => checkModalBase(buildContext(data([lessonFile(260, [], [say(text)])], [vocabFile(verbs)])));
+  it("flags to, -s, -ed and is / are after might / may / must", () => {
+    for (const t of ["It might to rain.", "He might is at home.", "She may goes.", "It might cooked.", "He must is tired.", "They might are asleep.", "It may is the cat.", "He must to be tired.", "It can't to be true.", "He mights go."]) {
+      const out = run38(t);
+      expect(out, t).toHaveLength(1);
+      expect(out[0]).toMatchObject({ rule: "modal-base" });
+    }
+  });
+  it("is quiet for the base form and the month May", () => {
+    for (const t of ["It might rain.", "He may be at home.", "My birthday is in May.", "May is hot.", "In May we go to the beach.", "May I come in?", "It might not be the cat.", "He must be tired.", "The can is empty."]) expect(run38(t), t).toEqual([]);
+  });
+});
+
+describe("modal-base: a list of modals is not two modals in a row (seen twice in week 38: scenario, hint and free_write prompts)", () => {
+  const run38 = (text: string) => checkModalBase(buildContext(data([lessonFile(260, [], [say(text)])], [vocabFile(verbs)])));
+  it("is quiet for modals separated by a comma, a slash or Thai text", () => {
+    for (const t of ["Guess with must, might and can't.", "Make guesses with must, might / may and can't.", "What did you guess with must, might / may and can't?", "ใช้ might แล้วใช้ can't บอก", "Use will / would here."]) expect(run38(t), t).toEqual([]);
+  });
+  it("still flags two modals in a row", () => {
+    for (const t of ["You will can go.", "He must should go.", "It might can be the cat."]) expect(run38(t), t).toHaveLength(1);
+  });
+});

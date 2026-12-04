@@ -15,7 +15,8 @@ const POSITIVE: [string, string][] = [
   ["bare-quote-command", "The referee says stop."], ["bare-quote-command", "The teacher said wait."],
   ["non-defining-relative", "My friend, who lives in Chiang Mai, is a nurse."], ["non-defining-relative", "Leo, who is nine, likes chess."], ["non-defining-relative", "The house, which is old, is big."],
   ["reported-speech", "He said that he was tired."], ["reported-speech", "She told me that she was late."], ["reported-speech", "Leo asked if I was ready."],
-  ["might-may-shall", "It might rain."], ["might-may-shall", "May I sit here?"], ["might-may-shall", "We may go."], ["might-may-shall", "Shall we go?"],
+  ["shall", "Shall we go?"], ["shall", "Shall I help you?"],
+  ["perfect-modal", "He must have been tired."], ["perfect-modal", "She might have gone home."], ["perfect-modal", "It can't have been the cat."], ["perfect-modal", "You should have visited Mali."], ["perfect-modal", "They may not have seen it."],
   ["past-perfect", "I had finished my homework."], ["past-perfect", "She had never seen it."],
   ["contracted-perfect", "He's been to Japan."], ["contracted-perfect", "I've seen it."], ["contracted-perfect", "She's gone home."],
   ["have-got", "I have got a cat."], ["have-got", "She's got a bag."], ["have-got", "I've got a pen."],
@@ -34,6 +35,7 @@ const NEGATIVE: string[] = [
   "Leo is as happy.", "She is tall.", "I am reading now.", "It is raining.", "We are going to visit Mali.", "He is going home.", "We are sitting next to the bank.",
   "I had a cat.", "I had to go.", "I had lunch.", "He's tired.", "She's at home.", "He's a doctor.", "It's big.",
   "I have a cat.", "I have been to Japan.", "She has seen it.", "Do you want tea?", "It is easy.", "It is Monday.", "It is time to go.",
+  "It might rain.", "May I sit here?", "We may go.", "He must be tired.", "You must have a ticket.", "I would have a big house.", "She might have a cold.",
   "I get up at six.", "Stand up.", "Wake up.", "Look at the map.", "Turn left.", "Come back soon.",
 ];
 
@@ -53,6 +55,10 @@ describe("structure-not-yet detectors: every structure the validator should hold
     expect(ids("The man who lives here is a doctor.")).toEqual([]);
     expect(ids("The house has been built.")).toContain("passive");
     expect(STRUCTURE_DETECTORS.find((d) => d.id === "reported-speech")?.day).toBe(271);
+    // might / may (260) are ERROR gates of grammar-not-yet since week 38 (modals-deduction); shall and the perfect modals (must have been) stay phase 4
+    expect(STRUCTURE_DETECTORS.filter((d) => d.id === "might-may-shall")).toEqual([]);
+    expect(STRUCTURE_DETECTORS.find((d) => d.id === "shall")?.day).toBe(271);
+    expect(STRUCTURE_DETECTORS.find((d) => d.id === "perfect-modal")?.day).toBe(271);
     // conditionals (190, 197) and the present continuous for the future (198) are ERROR gates of grammar-not-yet since weeks 28-29, not warnings here
     expect(STRUCTURE_DETECTORS.filter((d) => d.id === "conditional-if" || d.id === "present-continuous-future")).toEqual([]);
     // would outside would like (204) and could / was able to (211) are ERROR gates of grammar-not-yet since weeks 30-31
