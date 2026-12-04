@@ -26,6 +26,8 @@ export const CONTRACTIONS: readonly (readonly [contracted: string, full: string]
   ["can't", "can not"], ["cannot", "can not"], ["won't", "will not"],
   ["wouldn't", "would not"], ["shouldn't", "should not"], ["couldn't", "could not"], ["mustn't", "must not"],
   ["haven't", "have not"], ["hasn't", "has not"], ["hadn't", "had not"],
+  // modal + 've: 've after a modal can only be "have" (week 46: would've; should've / must've come in weeks 47-48)
+  ["would've", "would have"], ["could've", "could have"], ["should've", "should have"], ["might've", "might have"], ["must've", "must have"],
 ];
 
 /** [digits, word]. Whole tokens only: "110" is not "ten". */

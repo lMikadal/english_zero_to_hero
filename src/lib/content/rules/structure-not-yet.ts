@@ -5,7 +5,7 @@
 // Conditionals (if / unless) and the present continuous for the future were detectors here until weeks 28-29; they are now ERROR gates of grammar-not-yet; so are would beyond would like (204) and could / was able to (211) since weeks 30-31,
 // and where / whose relatives (246) and the phrasal verbs of the bank (253 / 254, one gate per entry) since weeks 36-37, and might / may (260) since week 38,
 // and the present perfect continuous (281), the perfect passive (282) and reported statements (288, 289) since weeks 41-42,
-// and reported questions (295) and reported commands (296) since week 43.
+// and reported questions (295) and reported commands (296) since week 43, and It is + adjective + to (310) and the third conditional (316, 317) since weeks 45-46.
 import type { Problem } from "../loader";
 import type { Exercise } from "../schema";
 import { isParticipleLike } from "@/lib/answers/equivalents";
@@ -21,8 +21,6 @@ export const STRUCTURE_NOT_YET_RULE = "structure-not-yet";
 export const PHASE_4_DAY = 271;
 /** The real days of the phase-4 structures (approved outline, docs/CURRICULUM.md 7.3). Each detector waits for its own week. */
 export const PAST_PERFECT_DAY = 274;
-export const IT_ADJ_TO_DAY = 310;
-export const THIRD_CONDITIONAL_DAY = 316;
 export const SHOULD_HAVE_DAY = 323;
 export const PERFECT_MODALS_DAY = 330;
 export const NON_DEFINING_DAY = 331;
@@ -53,10 +51,7 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
   { id: "bare-quote-command", day: NEVER_DAY, what: "a bare reported command (The referee says stop: use a verb, The referee stops the match)", test: (s) => /\b(?:referee|teacher|coach|police|guard|doctor|boss|manager)\s+(?:says|said)\s+(?:stop|go|wait|run|sit|stand)\b/.test(s) },
   // might / may (260) are an ERROR gate of grammar-not-yet since week 38 (modals-deduction); shall (offers, suggestions) stays phase 4
   { id: "shall", day: SHALL_DAY, what: "shall for offers and suggestions (Shall we go? Shall I help you?)", test: (s) => /\bshall\b/.test(s) },
-  {
-    id: "third-conditional", day: THIRD_CONDITIONAL_DAY, what: "would / wouldn't have + past participle (the third conditional: I would have gone)",
-    test: (s, h) => [...s.matchAll(/\b(?:would|wouldn't|i'd|you'd|he'd|she'd|we'd|they'd)\s+(?:not\s+)?have\s+([a-z]+)\b/g)].some((m) => perfectParticiple(m[1], h)),
-  },
+  // the third conditional (316, would have + participle) and its spoken forms (317, would've, I'd have) are ERROR gates of grammar-not-yet since week 46
   {
     id: "should-have", day: SHOULD_HAVE_DAY, what: "should / shouldn't have + past participle (a regret about the past: You should have visited Mali)",
     test: (s, h) => [...s.matchAll(/\b(?:should|shouldn't)\s+(?:not\s+)?have\s+([a-z]+)\b/g)].some((m) => perfectParticiple(m[1], h)),
@@ -68,7 +63,7 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
   { id: "contracted-perfect", day: 151, what: "'s / 've before a past participle (He's been, I've seen)", test: (s) => /\b(?:he|she|it|there|that|who|what|where|i|you|we|they)'(?:s|ve)\s+(?:never\s+|already\s+|just\s+|not\s+|also\s+)?(?:been|gone|seen|eaten|written|taken|given|driven|ridden|spoken|swum|sung|drawn|forgotten|flown|done)\b/.test(s) },
   { id: "have-got", day: NEVER_DAY, what: "have got / has got", test: (s) => /\b(?:have|has|haven't|hasn't)\s+(?:not\s+)?got\b|\b(?:i|you|we|they|he|she|it)'(?:ve|s)\s+(?:not\s+)?got\b/.test(s) },
   { id: "question-tag", day: QUESTION_TAGS_DAY, what: "a question tag (..., isn't it? ..., don't you?)", test: (s) => /,\s*(?:isn't|aren't|wasn't|weren't|don't|doesn't|didn't|haven't|hasn't|won't|can't|couldn't|shouldn't|wouldn't|is|are|do|does|did|has|have)\s+(?:it|he|she|you|we|they|i|there)\s*\?\s*$/.test(s.trim()) },
-  { id: "it-adj-to", day: IT_ADJ_TO_DAY, what: "It is + adjective + to + verb (It is easy to learn)", test: (s, h) => [...s.matchAll(/\bit(?:'s|\s+is|\s+was)\s+(?:not\s+|very\s+|so\s+)?([a-z]+)\s+to\s+(?!(?:the|a|an|my|your|his|her|our|their|this|that|these|those|me|him|us|them|it|you|school|home|bed|work)\b)[a-z]+/g)].some((m) => h.adjectives.has(m[1])) },
+  // It is + adjective + to (310) is an ERROR gate of grammar-not-yet since week 45 (it-adj-to)
 ];
 
 /** The detectors that fire on one sentence (apostrophes folded, lower case). */

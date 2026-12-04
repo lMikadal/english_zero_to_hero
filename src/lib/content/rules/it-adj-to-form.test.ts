@@ -21,7 +21,7 @@ describe("it-adj-to-form (error): It is + adjective needs to before the verb, an
     for (const t of ["It is easy learn English.", "It's important recycle plastic.", "It is difficult for me speak English.", "It was not easy sort the rubbish.", "Is important to save water.", "Is very easy to recycle glass."]) expect(run(t), t).toEqual(["it-adj-to-form:error"]);
   });
   it("is quiet on the right forms, a question, a noun after the adjective and old patterns", () => {
-    for (const t of ["It is easy to learn English.", "Is it easy to learn English?", "It is important for children to learn.", "It is easy work.", "It is hot today.", "Is it important?", "It is nice to meet you.", "It is time to go.", "Learning English is easy.", "Swimming is easy."]) expect(run(t), t).toEqual([]);
+    for (const t of ["It is easy to learn English.", "Is it easy to learn English?", "It is important for children to learn.", "It is easy work.", "It was hard work, but it was fun.", "It is hot today.", "Is it important?", "It is nice to meet you.", "It is time to go.", "Learning English is easy.", "Swimming is easy."]) expect(run(t), t).toEqual([]);
   });
   it("leaves It is important for to ... to for-to (one report, not two)", () => {
     expect(tags(checkForTo(ctxOf(say("It is important for to recycle plastic."))))).toEqual(["for-to:error"]);
