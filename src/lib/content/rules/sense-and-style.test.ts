@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkButComma, checkFirstDeterminer, checkPosSense, checkReportedSpeechNotYet, checkThaiSynonymAccept, checkUseInSentenceCopy } from "./sense-and-style";
+import { checkButComma, checkFirstDeterminer, checkPosSense, checkReportedSpeechNotYet, checkSampleCopiesModel, checkThaiSynonymAccept, checkUseInSentenceCopy } from "./sense-and-style";
 import { structuresIn } from "./structure-not-yet";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -104,3 +104,17 @@ describe("use-in-sentence-copy (warning): a use_in_sentence sample that repeats 
   });
 });
 
+
+describe("sample-copies-model (error): a speaking sample answer or a use_in_sentence sample that repeats a model text of the lesson (review PR 110)", () => {
+  const MODEL = "And now, the news. There was a small fire in a cafe. Nobody was hurt.";
+  const listen: Exercise = { id: exId(280, "listen"), type: "listen_choose", instruction, audioText: MODEL, question: { en: "Q?", th: "ก" }, choices: ["a", "b"], answer: 0 };
+  const speak = (sampleAnswer: string): Exercise => ({ id: exId(280, "speak"), type: "speak_answer", instruction, prompt: "Tell the news.", sampleAnswer, keywords: ["news"] });
+  const run = (ex: Exercise) => tags(checkSampleCopiesModel(buildContext(data([lessonFile(280, [], [listen, ex])], [vocabFile(BANK)]))));
+  it("flags a sample answer equal to an audio or reading text (case, punctuation and spaces ignored)", () => {
+    expect(run(speak(MODEL))).toEqual(["sample-copies-model:error"]);
+    expect(run(speak("and now the news there was a small fire in a cafe nobody was hurt"))).toEqual(["sample-copies-model:error"]);
+  });
+  it("is quiet for a different story", () => {
+    expect(run(speak("And now, the news. There was a small fire in a shop. Nobody was hurt."))).toEqual([]);
+  });
+});
