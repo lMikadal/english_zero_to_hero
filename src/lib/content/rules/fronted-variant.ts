@@ -64,7 +64,7 @@ export function frontedVariants(sentence: string, bankVerbs: ReadonlySet<string>
 
   const n = tokens.length;
   // a trailing time phrase after although / so (that) / because / but / in order to may belong to that clause ("... so that it is ready in the morning", week 44)
-  if (/\b(?:although|because|but|so\s+that|in\s+order\s+to|so\s+(?:i|you|he|she|it|we|they))\b/.test(lower.join(" "))) return out;
+  if (/\b(?:although|however|because|but|so\s+that|in\s+order\s+to|so\s+(?:i|you|he|she|it|we|they))\b/.test(lower.join(" "))) return out;
   let start = -1;
   if (n >= 4 && lower[n - 2] === "every" && EVERY_UNIT.has(lower[n - 1])) start = n - 2;
   if (start < 0 && n >= 4 && lower[n - 3] === "at" && lower[n - 2] === "the" && lower[n - 1] === "weekend") start = n - 3;
