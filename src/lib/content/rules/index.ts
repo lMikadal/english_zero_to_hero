@@ -31,6 +31,7 @@ import { checkDidPast } from "./did-past";
 import { checkLiteralEscape } from "./literal-escape";
 import { checkBedGloss } from "./bed-gloss";
 import { checkBlankChoices } from "./blank-choices";
+import { checkAsleepSleepingAccept, checkBeforeSpeakingOrder } from "./instruction-order";
 import { checkClauseOrderAccept, checkConditionalForm, checkUnlessIfNotAccept, checkZeroWhenAccept } from "./conditional-form";
 import { checkCountability } from "./countability";
 import { checkFutureFormsAccept, checkPcFutureTime } from "./future-arrangement";
@@ -131,9 +132,11 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkPossessiveAccept(ctx),
     ...checkEllipticalAccept(ctx),
     ...checkSynonymComparativeAccept(ctx),
+    ...checkAsleepSleepingAccept(ctx),
     ...checkWeakFormIpa(ctx),
     ...checkRequestFillBlank(ctx),
     ...checkBlankChoices(ctx),
+    ...checkBeforeSpeakingOrder(ctx),
     ...checkBedGloss(ctx),
     ...checkCountability(ctx),
     ...checkStrictSpelling(ctx),
