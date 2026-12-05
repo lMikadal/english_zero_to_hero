@@ -5,7 +5,8 @@
 // Conditionals (if / unless) and the present continuous for the future were detectors here until weeks 28-29; they are now ERROR gates of grammar-not-yet; so are would beyond would like (204) and could / was able to (211) since weeks 30-31,
 // and where / whose relatives (246) and the phrasal verbs of the bank (253 / 254, one gate per entry) since weeks 36-37, and might / may (260) since week 38,
 // and the present perfect continuous (281), the perfect passive (282) and reported statements (288, 289) since weeks 41-42,
-// and reported questions (295) and reported commands (296) since week 43, and It is + adjective + to (310) and the third conditional (316, 317) since weeks 45-46.
+// and reported questions (295) and reported commands (296) since week 43, and It is + adjective + to (310) and the third conditional (316, 317) since weeks 45-46,
+// and should have (323), wish (324), the perfect modals of deduction (330) and non-defining relatives (331) since weeks 47-48.
 import type { Problem } from "../loader";
 import type { Exercise } from "../schema";
 import { isParticipleLike } from "@/lib/answers/equivalents";
@@ -13,17 +14,11 @@ import type { RuleContext } from "./context";
 import { checkedEnglish, isExtraAccept } from "./grammar-not-yet";
 import { glossedWords } from "./learner-text";
 import { surfaceForms, tokenize } from "./lexicon";
-import { PROPER_NAMES } from "./allowlists";
-
-const NAMES = new Set(PROPER_NAMES.map((n) => n.toLowerCase()));
 
 export const STRUCTURE_NOT_YET_RULE = "structure-not-yet";
 export const PHASE_4_DAY = 271;
 /** The real days of the phase-4 structures (approved outline, docs/CURRICULUM.md 7.3). Each detector waits for its own week. */
 export const PAST_PERFECT_DAY = 274;
-export const SHOULD_HAVE_DAY = 323;
-export const PERFECT_MODALS_DAY = 330;
-export const NON_DEFINING_DAY = 331;
 export const SHALL_DAY = 344;
 export const QUESTION_TAGS_DAY = 345;
 /** A structure the course never uses as a model (CURRICULUM 7.6: have got is only named on a card; a bare quoted command is a style error). */
@@ -34,8 +29,6 @@ export type StructureDetector = { id: string; day: number; what: string; test: (
 
 const BY_NOT_AGENT = /^(?:by\s+(?:\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight|then|bus|train|car|boat|taxi|plane|bike|air|sea|hand|myself|yourself|himself|herself|itself|ourselves|themselves|the\s+(?:end|time|way|side|sea|river|lake|window|door)))/;
 
-const perfectParticiple = (w: string, h: StructureHelpers) => h.participles.has(w) || (isParticipleLike(w) && !h.nouns.has(w));
-
 export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
   // the perfect passive (has / have been + past participle, 282) is an ERROR gate of grammar-not-yet since week 41 (perfect-passive); what is left here is a
   // passive with a modal or with being + a by-agent (will be opened by, is being repaired by), which phase 4 does not teach (docs/CURRICULUM.md 7.6)
@@ -43,23 +36,13 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
     id: "modal-passive", day: NEVER_DAY, what: "a passive with a modal or being + by (will be opened by the mayor, is being repaired by the town); not taught in this course",
     test: (s, h) => [...s.matchAll(/\b(?:be|being)\s+(?:not\s+)?([a-z]+)\s+(by\b[^.?!]*)/g)].some((m) => (h.participles.has(m[1]) || isParticipleLike(m[1])) && !BY_NOT_AGENT.test(m[2])),
   },
-  {
-    id: "non-defining-relative", day: NON_DEFINING_DAY, what: "a non-defining relative clause (a comma + who / which: My friend, who lives in Chiang Mai, ...)",
-    test: (s, h) => !s.trim().endsWith("?") && [...s.matchAll(/\b([a-z]+)\s*,\s*(?:who|which)\s+[a-z]/g)].some((m) => h.nouns.has(m[1]) || NAMES.has(m[1])),
-  },
+  // non-defining relatives (331) are an ERROR gate of grammar-not-yet since week 48 (non-defining-relative)
   // reported statements (288, 289), reported questions (295) and reported commands (296) are ERROR gates of grammar-not-yet since weeks 42-43
   { id: "bare-quote-command", day: NEVER_DAY, what: "a bare reported command (The referee says stop: use a verb, The referee stops the match)", test: (s) => /\b(?:referee|teacher|coach|police|guard|doctor|boss|manager)\s+(?:says|said)\s+(?:stop|go|wait|run|sit|stand)\b/.test(s) },
   // might / may (260) are an ERROR gate of grammar-not-yet since week 38 (modals-deduction); shall (offers, suggestions) stays phase 4
   { id: "shall", day: SHALL_DAY, what: "shall for offers and suggestions (Shall we go? Shall I help you?)", test: (s) => /\bshall\b/.test(s) },
   // the third conditional (316, would have + participle) and its spoken forms (317, would've, I'd have) are ERROR gates of grammar-not-yet since week 46
-  {
-    id: "should-have", day: SHOULD_HAVE_DAY, what: "should / shouldn't have + past participle (a regret about the past: You should have visited Mali)",
-    test: (s, h) => [...s.matchAll(/\b(?:should|shouldn't)\s+(?:not\s+)?have\s+([a-z]+)\b/g)].some((m) => perfectParticiple(m[1], h)),
-  },
-  {
-    id: "perfect-modal", day: PERFECT_MODALS_DAY, what: "a perfect modal for a guess about the past (must have been, might have gone, can't have seen); week 38 teaches deduction about now only (He must be tired)",
-    test: (s, h) => [...s.matchAll(/\b(?:must|mustn't|might|mightn't|may|can't|cannot|could|couldn't)\s+(?:not\s+)?have\s+([a-z]+)\b/g)].some((m) => perfectParticiple(m[1], h)),
-  },
+  // should have (323) and the perfect modals of deduction (330) are ERROR gates of grammar-not-yet since weeks 47-48 (should-have, perfect-modals-deduction)
   { id: "contracted-perfect", day: 151, what: "'s / 've before a past participle (He's been, I've seen)", test: (s) => /\b(?:he|she|it|there|that|who|what|where|i|you|we|they)'(?:s|ve)\s+(?:never\s+|already\s+|just\s+|not\s+|also\s+)?(?:been|gone|seen|eaten|written|taken|given|driven|ridden|spoken|swum|sung|drawn|forgotten|flown|done)\b/.test(s) },
   { id: "have-got", day: NEVER_DAY, what: "have got / has got", test: (s) => /\b(?:have|has|haven't|hasn't)\s+(?:not\s+)?got\b|\b(?:i|you|we|they|he|she|it)'(?:ve|s)\s+(?:not\s+)?got\b/.test(s) },
   { id: "question-tag", day: QUESTION_TAGS_DAY, what: "a question tag (..., isn't it? ..., don't you?)", test: (s) => /,\s*(?:isn't|aren't|wasn't|weren't|don't|doesn't|didn't|haven't|hasn't|won't|can't|couldn't|shouldn't|wouldn't|is|are|do|does|did|has|have)\s+(?:it|he|she|you|we|they|i|there)\s*\?\s*$/.test(s.trim()) },

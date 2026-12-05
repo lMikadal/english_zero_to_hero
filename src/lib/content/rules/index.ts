@@ -80,6 +80,7 @@ import { checkCardPlanningNote, checkModelLength } from "./model-length";
 import { checkIfWhetherAccept, checkReportedCommandForm, checkReportedForm, checkReportedQuestionOrder, checkReportedSameDayShift, checkReportedThatAccept } from "./reported-form";
 import { checkItAdjToAccept, checkItAdjToForm } from "./it-adj-to-form";
 import { checkThirdConditionalForm, checkThirdConditionalMixed } from "./third-conditional-form";
+import { checkModalOf, checkMustPastObligation, checkNonDefiningThat, checkWishForm, checkWishWould } from "./regret-form";
 import { checkAlthoughBut, checkDespiteAccept, checkDespiteForm, checkForTo, checkHoweverAccept, checkHoweverPunctuation, checkPurposeAccept, checkSoThatTo, checkTtsSymbols, checkTurnOpensHowever } from "./linking-form";
 import { checkPhrasalAccept, checkPhrasalBlank, checkPhrasalOrder } from "./phrasal-form";
 import { checkUseInSentence } from "./use-in-sentence";
@@ -139,6 +140,11 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkItAdjToAccept(ctx),
     ...checkThirdConditionalForm(ctx),
     ...checkThirdConditionalMixed(ctx),
+    ...checkModalOf(ctx),
+    ...checkWishForm(ctx),
+    ...checkWishWould(ctx),
+    ...checkMustPastObligation(ctx),
+    ...checkNonDefiningThat(ctx),
     ...checkModelLength(ctx),
     ...checkCardPlanningNote(ctx),
     ...checkStrictContraction(ctx),

@@ -1197,6 +1197,6 @@ describe("phase 4 weeks 47-48: should have 323, wish 324, the perfect modals of 
       expect(has(330, t, 331), t).toBe(true);
       expect(has(331, t, 331), t).toBe(false);
     }
-    for (const t of ["Who is that man?", "Leo, who is that?", "Excuse me, where is the bank?", "The man who lives here is a doctor.", "Ann, where are you?", "It was cold, which bag did you take?", "I know Leo, and he knows me."]) expect(has(250, t, 331), t).toBe(false);
+    for (const t of ["Who is that man?", "Leo, who is that?", "Excuse me, where is the bank?", "The man who lives here is a doctor.", "Ann, where are you?", "It was cold, which bag did you take?", "I know Leo, and he knows me.", "Use who or that for people, which or that for things."]) expect(has(250, t, 331), t).toBe(false);
   });
 });

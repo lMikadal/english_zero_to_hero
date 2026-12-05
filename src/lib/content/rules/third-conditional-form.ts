@@ -2,7 +2,8 @@
 // the classic mistakes of Thai learners. Read in every learner-facing English text and accepted answer; grammar cards are skipped.
 //  "third-conditional-form"  (ERROR)   would in the if clause ("If I would have known", "If I'd have known", "if I would've known": the if clause
 //                                      takes had + participle), and would / could / should / might / must (+ not) + have + a past form that is not
-//                                      the participle ("would have went", "could have saw", "would've ate"; had went is past-perfect-form).
+//                                      the participle ("would have went", "could have saw", "would've ate"; had went is past-perfect-form); since
+//                                      weeks 47-48 also may / can't / cannot / mustn't / mightn't have ("should have went", "must have went", "can't have went").
 //                                      Not reported: an indirect question ("I do not know if he would have come"), participles spelled like the past
 //                                      (left, caught, put, met).
 //  "third-conditional-mixed" (WARNING) if + had + participle and would + a base verb in a sentence about a finished past time (yesterday, last ...,
@@ -50,7 +51,7 @@ function sentences(ctx: RuleContext, read: (file: string, id: string, where: str
 }
 
 const IF_WOULD_HAVE = new RegExp(`\\bif\\s+(?:${CLAUSE_SUBJECT}\\s+(?:would(?:n't)?(?:\\s+not)?\\s+have|would(?:n't)?'ve)|(?:i|you|he|she|it|we|they)'d\\s+have)\\s+([a-z]+)`);
-const MODAL_HAVE = /\b(?:would|wouldn't|could|couldn't|should|shouldn't|might|must|(?:i|you|he|she|it|we|they)'d)(?:\s+not)?\s+have\s+([a-z]+)|\b(?:would|could|should|might|must)(?:n't)?'ve\s+([a-z]+)/g;
+const MODAL_HAVE = /\b(?:would|wouldn't|could|couldn't|should|shouldn't|might|mightn't|must|mustn't|may|can't|cannot|(?:i|you|he|she|it|we|they)'d)(?:\s+not)?\s+have\s+([a-z]+)|\b(?:would|could|should|might|must)(?:n't)?'ve\s+([a-z]+)/g;
 
 export function checkThirdConditionalForm(ctx: RuleContext): Problem[] {
   const { participles, wrongPast } = forms(ctx);

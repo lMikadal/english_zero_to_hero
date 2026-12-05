@@ -63,7 +63,7 @@ describe("must-past-obligation (warning): must + a base verb with a finished pas
     for (const t of ["Yesterday I must go to work.", "Last week we must finish the work.", "Two days ago he must rest.", "I must visit my friend yesterday."]) expect(run(t), t).toEqual(["must-past-obligation:warning"]);
   });
   it("is quiet on had to, on must now, on must have + participle (a guess), on must be, and on must in a reported statement", () => {
-    for (const t of ["Yesterday I had to go to work.", "You must go to bed now.", "He must have gone home yesterday.", "He must be tired after yesterday.", "Yesterday the doctor said that I must rest.", "Yesterday she told me that I must rest."]) expect(run(t), t).toEqual([]);
+    for (const t of ["Yesterday I had to go to work.", "You must go to bed now.", "He must have gone home yesterday.", "He must be tired after yesterday.", "Yesterday the doctor said that I must rest.", "Yesterday she told me that I must rest.", "Last week the water stopped, and Leo learned that we must not waste water."]) expect(run(t), t).toEqual([]);
   });
 });
 
