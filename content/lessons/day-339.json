@@ -79,14 +79,14 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Emma: Before I came to Thailand, I went to the Thai embassy in England, and I got a visa. I'm not a Thai citizen, so I also needed a work permit. My school helped me with the permit.",
+          "audioText": "Emma: Before I came to Thailand, I got a visa from the Thai embassy in England. I'm not a Thai citizen, so I also needed a work permit. My school helped me with the permit.",
           "question": {
             "en": "Where did Emma get her visa?",
             "th": "เอ็มม่าได้วีซ่าจากที่ไหน"
           },
           "choices": [
-            "At the Thai embassy in England.",
-            "At her school in Bangkok.",
+            "From the Thai embassy in England.",
+            "From her school in Bangkok.",
             "At the airport."
           ],
           "answer": 0
@@ -272,12 +272,12 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Dan's plans for England. In the spring Dan is going to visit England. He is a Thai citizen, so he needs a visa. As usual, he made a list. Next month he will take his documents to the embassy: his passport, a letter from the hospital and an English translation of his bank documents. Emma gave him some advice. \"If you lose your passport in England, contact the Thai embassy there. People drive on the left in England, as in Thailand, so driving will be easy. But you will have to get used to the cold weather, so take a warm jacket!\"",
+          "text": "Dan's plans for England. In the spring Dan is going to visit England. He is a Thai citizen, so he needs a visa. As usual, he made a list. Next month he will apply online and take his documents to the visa centre: his passport, a letter from the hospital and an English translation of his bank documents. Emma gave him some advice. \"If you lose your passport in England, contact the Thai embassy there. People drive on the left in England, as in Thailand, so driving will be easy. But you will have to get used to the cold weather, so take a warm jacket!\"",
           "questions": [
             {
               "question": {
-                "en": "What will Dan take to the embassy?",
-                "th": "แดนจะเอาอะไรไปที่สถานทูต"
+                "en": "What will Dan take to the visa centre?",
+                "th": "แดนจะเอาอะไรไปที่ศูนย์ยื่นวีซ่า"
               },
               "choices": [
                 "His documents.",
@@ -360,9 +360,12 @@
             "Foreign teachers need a work permit",
             "Foreign teachers must have a work permit",
             "Foreign teachers have to have a work permit",
+            "Foreign teachers need to have a work permit",
             "Teachers from other countries need a work permit",
             "Teachers from other countries must have a work permit",
-            "Teachers from other countries have to have a work permit"
+            "Teachers from other countries have to have a work permit",
+            "Teachers from other countries need to have a work permit",
+            "Foreign teachers need work permits"
           ]
         },
         {
@@ -379,8 +382,12 @@
             "Contact your embassy if you lose your passport abroad",
             "If you lose your passport in another country, contact the embassy",
             "If you lose your passport in another country, contact your embassy",
+            "If you lose your passport in a foreign country, contact the embassy",
+            "If you lose your passport in a foreign country, contact your embassy",
             "Contact the embassy if you lose your passport in another country",
-            "Contact your embassy if you lose your passport in another country"
+            "Contact the embassy if you lose your passport in a foreign country",
+            "Contact your embassy if you lose your passport in another country",
+            "Contact your embassy if you lose your passport in a foreign country"
           ]
         },
         {

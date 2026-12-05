@@ -210,8 +210,8 @@
             },
             {
               "partner": {
-                "en": "I see. What would you like to do?",
-                "th": "เข้าใจแล้วค่ะ ต้องการทำอย่างไรคะ"
+                "en": "I see. Could you tell me more, please?",
+                "th": "เข้าใจแล้วค่ะ ช่วยเล่าเพิ่มอีกหน่อยได้ไหมคะ"
               },
               "sample": {
                 "en": "I'm sorry, but I have to postpone it. I have to go to another meeting.",

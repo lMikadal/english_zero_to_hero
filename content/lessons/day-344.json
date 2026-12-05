@@ -160,14 +160,14 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Pim: Shall we have lunch together on Friday? Dan: Good idea! Why don't we try the new restaurant near the bank? Pim: It's always full at lunchtime. How about ordering pizza instead? Then we can eat in the office and chat. Dan: Absolutely! Shall I order it?",
+          "audioText": "Dan: Shall we have lunch together on Friday? Pim: Good idea! Why don't we go to the noodle place near the bank? Dan: It's always full at lunchtime. How about ordering pizza instead? Then we can eat in the office and chat. Pim: Absolutely! Shall I buy a cake?",
           "question": {
-            "en": "What does Pim suggest?",
-            "th": "พิมชวนทำอะไร"
+            "en": "What does Dan suggest?",
+            "th": "แดนชวนทำอะไร"
           },
           "choices": [
             "Ordering pizza.",
-            "Going to the new restaurant.",
+            "Going to the noodle place.",
             "Having lunch on Monday."
           ],
           "answer": 0

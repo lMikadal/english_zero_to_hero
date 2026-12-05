@@ -31,7 +31,7 @@
             "th": "ฟังแล้วพูดตาม (used ออกเสียง s ไม่ใช่ z)"
           },
           "text": "Now I'm used to it.",
-          "ipa": "/naʊ aɪm juːst tu ɪt/"
+          "ipa": "/naʊ aɪm juːs tu ɪt/"
         }
       ]
     },
@@ -207,7 +207,9 @@
             "I used to drive to work, but now I go by train",
             "I used to drive to work, but now I go to work by train",
             "I used to drive to work. Now I take the train",
-            "I used to drive to work. Now I go by train"
+            "I used to drive to work. Now I go by train",
+            "I used to drive to work, but I take the train now",
+            "I used to drive to work, but now I take the train to work"
           ]
         },
         {

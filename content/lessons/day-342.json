@@ -35,7 +35,7 @@
             "th": "ฟังแล้วพูดตาม (used ออกเสียง s ไม่ใช่ z)"
           },
           "text": "I'm getting used to the traffic.",
-          "ipa": "/aɪm ˈɡetɪŋ juːst tə ðə ˈtræfɪk/"
+          "ipa": "/aɪm ˈɡetɪŋ juːs tə ðə ˈtræfɪk/"
         }
       ]
     },
@@ -115,7 +115,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Dan: Last Tuesday the mechanic checked my tyres and gave me an estimate. Next month I'll go to the embassy with my passport and a translation of my documents. I'm a Thai citizen, so I need a visa for England.",
+          "audioText": "Dan: Last Tuesday the mechanic checked my tyres and gave me an estimate. Next month I'll go to the visa centre with my passport and a translation of my documents. I'm a Thai citizen, so I need a visa for England.",
           "question": {
             "en": "What does Dan need for England?",
             "th": "แดนต้องใช้อะไรไปอังกฤษ"
@@ -165,6 +165,7 @@
             "The repair shop gave us a guarantee.",
             "English is Emma's native language.",
             "Foreign teachers need a work permit.",
+            "If you lose your passport, contact your embassy.",
             "What is your nationality?",
             "As usual, she studies after work.",
             "My boss was very direct.",
@@ -180,7 +181,7 @@
           "instruction": {
             "th": "ตอบด้วยเสียง: แนะนำเพื่อนต่างชาติที่จะย้ายมาเมืองของคุณ"
           },
-          "prompt": "A friend from another country is moving to your city. Tell them what will be easy, what they will have to get used to, and where they can get things done, for example a hair cut or a phone repair.",
+          "prompt": "A friend from another country is moving to your city. Tell them what will be easy, what they will have to get used to, and where they can get things done, for example: you can have your hair cut or your phone repaired.",
           "sampleAnswer": "Life here is quite easy, because the city is international. You will have to get used to the traffic and the hot weather. You can have your hair cut at a small hairdresser's near my house, and you can get your phone repaired at the market.",
           "keywords": [
             "get used to",
@@ -202,7 +203,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Hi Kate, I have lived in Bangkok for four months now, and I am quite used to it. Last week I had my hair cut at a hairdresser's near the school, and the hairdresser asked me lots of questions about England. Here a typical greeting is hands together, and people smile, so I don't shake hands or kiss friends on the cheek any more! When we eat out, the older person often pays, so we don't usually split the bill. My students' behaviour is great, and they are getting used to my accent. Bangkok is an international city, so it is easy to adapt. Love, Emma",
+          "text": "Hi Kate, I have lived in Bangkok for four months now, and I am quite used to it. Last week I had my hair cut at a hairdresser's near the school, and the hairdresser asked me lots of questions about England. Here people often put their hands together and smile, so I don't shake hands or kiss friends on the cheek any more! When we eat out, the older person often pays, so we don't usually split the bill. My students' behaviour is great, and they are getting used to my accent. Bangkok is an international city, so it is easy to adapt. Love, Emma",
           "questions": [
             {
               "question": {
@@ -276,11 +277,10 @@
             "used",
             "to",
             "driving",
-            "on",
-            "the",
-            "left"
+            "in",
+            "Bangkok"
           ],
-          "answer": "I am not used to driving on the left",
+          "answer": "I am not used to driving in Bangkok",
           "statementOnly": true
         },
         {

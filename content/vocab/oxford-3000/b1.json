@@ -3503,7 +3503,7 @@
     "ipa": { "us": "/ˈembəsi/", "uk": "/ˈembəsi/" },
     "th": "สถานทูต",
     "topics": ["travel_transport", "places_city"],
-    "examples": [{ "en": "If you lose your passport abroad, contact your embassy.", "th": "ถ้าทำพาสปอร์ตหายในต่างประเทศ ให้ติดต่อสถานทูตของคุณ" }, { "en": "Dan has to get a visa from the embassy.", "th": "แดนต้องไปขอวีซ่าที่สถานทูต" }],
+    "examples": [{ "en": "If you lose your passport abroad, contact your embassy.", "th": "ถ้าทำพาสปอร์ตหายในต่างประเทศ ให้ติดต่อสถานทูตของคุณ" }, { "en": "Emma got her visa from the Thai embassy in England.", "th": "เอ็มม่าได้วีซ่าจากสถานทูตไทยในอังกฤษ" }],
     "collocations": ["the Thai embassy"],
     "forms": { "plural": "embassies" }
   },
@@ -3587,7 +3587,7 @@
     "ipa": { "us": "/splɪt/", "uk": "/splɪt/" },
     "th": "แบ่ง, หาร (ค่าใช้จ่าย)",
     "topics": ["numbers_money"],
-    "examples": [{ "en": "In England, friends often split the bill.", "th": "ในอังกฤษ เพื่อน ๆ มักหารค่าอาหารกัน" }, { "en": "Ann split the cake into four pieces.", "th": "แอนแบ่งเค้กเป็นสี่ชิ้น" }],
+    "examples": [{ "en": "In England, friends often split the bill.", "th": "ในอังกฤษ เพื่อน ๆ มักหารค่าอาหารกัน" }, { "en": "The four friends split the cost of the taxi.", "th": "เพื่อนสี่คนหารค่าแท็กซี่กัน" }],
     "collocations": ["split the bill"],
     "forms": { "past": "split", "pastParticiple": "split" }
   },

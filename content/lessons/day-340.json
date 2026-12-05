@@ -80,7 +80,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Emma: In England, people often shake hands when they meet someone new. Good friends sometimes kiss on the cheek. In Thailand, people put their hands together and smile. At first, the different greetings confused me!",
+          "audioText": "Emma: In England, people often shake hands when they meet someone new. Good friends sometimes kiss on the cheek. In Thailand, people often put their hands together and smile. At first, the different greetings confused me!",
           "question": {
             "en": "How do people in England often greet someone new?",
             "th": "คนในอังกฤษมักทักทายคนที่เพิ่งรู้จักอย่างไร"
@@ -205,7 +205,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Emma's comparison. When I came to Bangkok, some small things confused me. Greetings were one of them. In England we often shake hands when we meet someone new, and good friends sometimes kiss on the cheek. Here people put their hands together and smile, and I love this greeting. Then there is the bill. In England, friends often split the bill at a restaurant. Here, the older person or the person who invites often pays. My boss in England was very direct: he said \"No\" or \"This is wrong.\" Rose says that many Thai people say no politely, for example \"Maybe next time.\" I don't think one way is better. They are just different, and I am getting used to them.",
+          "text": "Emma's comparison. When I came to Bangkok, some small things confused me. Greetings were one of them. In England we often shake hands when we meet someone new, and good friends sometimes kiss on the cheek. Here people often put their hands together and smile, and I love this greeting. Then there is the bill. In England, friends often split the bill at a restaurant. Here, the older person or the person who invites often pays. My boss in England was very direct: he said \"No\" or \"This is wrong.\" Rose says that many Thai people say no politely, for example \"Maybe next time.\" I don't think one way is better. They are just different, and I am getting used to them.",
           "questions": [
             {
               "question": {
@@ -336,7 +336,9 @@
             "The different greetings confused Emma at first",
             "At first, Emma was confused by the different greetings",
             "At first Emma was confused by the different greetings",
-            "Emma was confused by the different greetings at first"
+            "Emma was confused by the different greetings at first",
+            "At first, different greetings confused Emma",
+            "At first different greetings confused Emma"
           ],
           "strict": true
         },
@@ -387,7 +389,15 @@
             "Emma still is not used to taking off the shoes at home",
             "Emma still is not used to taking off the shoes in the house",
             "Emma still is not used to taking the shoes off at home",
-            "Emma still is not used to taking the shoes off in the house"
+            "Emma still is not used to taking the shoes off in the house",
+            "Emma is still not used to taking off her shoes at home",
+            "Emma is still not used to taking off her shoes in the house",
+            "Emma is still not used to taking her shoes off at home",
+            "Emma is still not used to taking her shoes off in the house",
+            "Emma's still not used to taking off her shoes at home",
+            "Emma's still not used to taking off her shoes in the house",
+            "Emma's still not used to taking her shoes off at home",
+            "Emma's still not used to taking her shoes off in the house"
           ]
         },
         {

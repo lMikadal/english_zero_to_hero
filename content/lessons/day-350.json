@@ -211,7 +211,15 @@
             "Can you tell me if Friday is possible?",
             "Can you tell me if Friday is convenient?",
             "Can you tell me whether Friday is possible?",
-            "Can you tell me whether Friday is convenient?"
+            "Can you tell me whether Friday is convenient?",
+            "Could you tell me if Friday is convenient for you?",
+            "Could you tell me if Friday is fine?",
+            "Could you tell me if Friday is good for you?",
+            "Could you tell me whether Friday is convenient for you?",
+            "Could you tell me whether Friday is fine?",
+            "Could you tell me whether Friday is good for you?",
+            "Can you tell me if Friday is convenient for you?",
+            "Can you tell me whether Friday is convenient for you?"
           ]
         },
         {
@@ -222,7 +230,10 @@
           },
           "th": "ฉันตั้งตารอคำตอบจากคุณ",
           "accept": [
-            "I look forward to hearing from you"
+            "I look forward to hearing from you",
+            "I'm looking forward to hearing from you",
+            "I look forward to your reply",
+            "I'm looking forward to your reply"
           ]
         },
         {
