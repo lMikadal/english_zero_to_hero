@@ -1,0 +1,342 @@
+{
+  "day": 342,
+  "phase": 4,
+  "week": 49,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: have something done, be used to and life abroad",
+    "th": "ทบทวน: have something done, be used to และชีวิตต่างประเทศ"
+  },
+  "objectives": [
+    {
+      "en": "Review have / get something done and be / get used to",
+      "th": "ทบทวน have / get something done และ be / get used to"
+    },
+    {
+      "en": "Review the words about living abroad, customs and repairs",
+      "th": "ทบทวนคำเรื่องการใช้ชีวิตต่างประเทศ ธรรมเนียม และการซ่อมของ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d342-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (used ออกเสียง s ไม่ใช่ z)"
+          },
+          "text": "I'm getting used to the traffic.",
+          "ipa": "/aɪm ˈɡetɪŋ juːs tə ðə ˈtræfɪk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d342-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: have something done และ be used to",
+          "bodyTh": "ให้คนอื่นทำให้ = have / get + สิ่งของ + ช่อง 3: I had my hair cut.\nชินแล้ว = be used to + คำนาม / -ing, ค่อย ๆ ชิน = get used to\nเมื่อก่อนเคย = used to + กริยาช่อง 1\nผิดบ่อย: I'm used to live ✗ → I'm used to living ✓",
+          "examples": [
+            {
+              "en": "Nan had her trousers made shorter.",
+              "th": "แนนเอากางเกงไปทำให้สั้นลง"
+            },
+            {
+              "en": "Emma is used to spicy food.",
+              "th": "เอ็มม่าชินกับอาหารเผ็ด"
+            },
+            {
+              "en": "Dan will have to get used to the cold weather.",
+              "th": "แดนจะต้องปรับตัวให้ชินกับอากาศหนาว"
+            }
+          ],
+          "structures": [
+            "have-something-done",
+            "be-used-to"
+          ]
+        },
+        {
+          "id": "d342-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Last week I bought new trousers, but they were the wrong length, so I had them made shorter at a small shop. The shop also put a new zip on my old bag. And on Saturday I had my nails done for a wedding.",
+          "question": {
+            "en": "Why did Nan have her trousers made shorter?",
+            "th": "ทำไมแนนเอากางเกงไปทำให้สั้นลง"
+          },
+          "choices": [
+            "They were the wrong length.",
+            "The zip was broken.",
+            "They were too small."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d342-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Emma: I'm quite used to life in Bangkok now, and I'm adapting well. I registered for a Thai class. My Thai accent is terrible, but people understand me! I still confuse some Thai words, but my teacher is very kind.",
+          "question": {
+            "en": "What does Emma still confuse?",
+            "th": "เอ็มม่ายังสับสนอะไรอยู่"
+          },
+          "choices": [
+            "Some Thai words.",
+            "The buses.",
+            "Her students' names."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d342-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: Last Tuesday the mechanic checked my tyres and gave me an estimate. Next month I'll go to the visa centre with my passport and a translation of my documents. I'm a Thai citizen, so I need a visa for England.",
+          "question": {
+            "en": "What does Dan need for England?",
+            "th": "แดนต้องใช้อะไรไปอังกฤษ"
+          },
+          "choices": [
+            "A visa.",
+            "New tyres.",
+            "A work permit."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d342-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Emma is used to spicy food, but she is still getting used to the traffic.",
+          "accept": [
+            "Emma is used to spicy food, but she is still getting used to the traffic",
+            "Emma is used to spicy food, but she's still getting used to the traffic",
+            "Emma's used to spicy food, but she is still getting used to the traffic",
+            "Emma's used to spicy food, but she's still getting used to the traffic"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d342-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I had my hair cut at the hairdresser's.",
+            "Dan is having a new suit made.",
+            "A man measured him.",
+            "There was a crack in the screen.",
+            "Dan shaves every morning.",
+            "The repair shop gave us a guarantee.",
+            "English is Emma's native language.",
+            "Foreign teachers need a work permit.",
+            "If you lose your passport abroad, contact your embassy.",
+            "What is your nationality?",
+            "As usual, she studies after work.",
+            "My boss was very direct.",
+            "Here is a comparison of the two countries.",
+            "The frame of my glasses broke.",
+            "One lens has a crack.",
+            "I'm used to it now."
+          ]
+        },
+        {
+          "id": "d342-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: แนะนำเพื่อนต่างชาติที่จะย้ายมาเมืองของคุณ"
+          },
+          "prompt": "A friend from another country is moving to your city. Tell them what will be easy, what they will have to get used to, and where they can get things done, for example: you can have your hair cut or your phone repaired.",
+          "sampleAnswer": "Life here is quite easy, because the city is international. You will have to get used to the traffic and the hot weather. You can have your hair cut at a small hairdresser's near my house, and you can get your phone repaired at the market.",
+          "keywords": [
+            "get used to",
+            "have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Emma's email to a friend",
+        "th": "อ่าน: อีเมลของเอ็มม่าถึงเพื่อน"
+      },
+      "exercises": [
+        {
+          "id": "d342-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Hi Kate, I have lived in Bangkok for four months now, and I am quite used to it. Last week I had my hair cut at a hairdresser's near the school, and the hairdresser asked me lots of questions about England. Here people often put their hands together and smile, so I don't shake hands or kiss friends on the cheek any more! When we eat out, the older person often pays, so we don't usually split the bill. My students' behaviour is great, and they are getting used to my accent. Bangkok is an international city, so it is easy to adapt. Love, Emma",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Emma not do any more?",
+                "th": "เอ็มม่าไม่ทำอะไรแล้ว"
+              },
+              "choices": [
+                "Shake hands or kiss friends on the cheek.",
+                "Eat spicy food.",
+                "Have her hair cut."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who often pays when they eat out?",
+                "th": "เวลาไปกินข้าวนอกบ้าน ใครมักจ่าย"
+              },
+              "choices": [
+                "The older person.",
+                "Emma.",
+                "Everyone splits the bill."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why is it easy for Emma to adapt?",
+                "th": "ทำไมเอ็มม่าปรับตัวได้ง่าย"
+              },
+              "choices": [
+                "Bangkok is an international city.",
+                "Her students speak Thai.",
+                "She used to live in Thailand."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d342-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมรูปที่ถูกของ go และ cut"
+          },
+          "text": "I'm used to ___ to bed early. I had my hair ___ yesterday.",
+          "answer": [
+            "going",
+            "cut"
+          ]
+        },
+        {
+          "id": "d342-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "am",
+            "not",
+            "used",
+            "to",
+            "driving",
+            "in",
+            "Bangkok"
+          ],
+          "answer": "I am not used to driving in Bangkok",
+          "statementOnly": true
+        },
+        {
+          "id": "d342-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อสัปดาห์ที่แล้วแนนเอากางเกงไปทำให้สั้นลง",
+          "accept": [
+            "Nan had her trousers made shorter last week",
+            "Nan got her trousers made shorter last week",
+            "Nan had the trousers made shorter last week",
+            "Nan got the trousers made shorter last week",
+            "Last week Nan had her trousers made shorter",
+            "Last week Nan got her trousers made shorter",
+            "Last week Nan had the trousers made shorter",
+            "Last week Nan got the trousers made shorter"
+          ]
+        },
+        {
+          "id": "d342-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันยังไม่ชินกับอากาศร้อน",
+          "accept": [
+            "I'm not used to the hot weather yet",
+            "I'm not used to hot weather yet",
+            "I'm still not used to the hot weather",
+            "I'm still not used to hot weather",
+            "I still haven't got used to the hot weather",
+            "I still haven't got used to hot weather",
+            "I haven't got used to the hot weather yet",
+            "I haven't got used to hot weather yet"
+          ]
+        },
+        {
+          "id": "d342-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write about a time when you moved, started a new job or visited a new place. What was new? What did you get used to? Use be used to or get used to in one sentence, and write one sentence like: I had my phone repaired. Write five sentences.",
+          "minWords": 35
+        },
+        {
+          "id": "d342-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-nationality"
+        }
+      ]
+    }
+  ]
+}

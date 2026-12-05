@@ -8,7 +8,7 @@ import { GRAMMAR_STRUCTURES, checkGrammarNotYet } from "./grammar-not-yet";
 import { checkGrammarNoteLength } from "./grammar-note-length";
 import {
   IDIOM_MAX_NOTES_PER_LESSON, IDIOM_MAX_NOTES_PER_WEEK, IDIOM_MAX_PER_NOTE, IDIOM_NOTE_COUNT_RULE, IDIOM_NOTE_RULE,
-  checkIdiomNote, checkIdiomNoteCount, idiomWordsOf,
+  checkIdiomNote, checkIdiomNoteCount, checkIdiomOnce, idiomWordsOf,
 } from "./idiom-note";
 import { checkTaughtWords } from "./taught-words";
 import { checkNewWordsPerDay } from "./word-load";
@@ -164,5 +164,14 @@ describe("taught-words: the idiom's own words are allowed inside its box only", 
     expect(out).toHaveLength(1);
     expect(out[0].id).toBe("d281-speak-01");
     expect(out[0].message).toContain('"cake"');
+  });
+});
+
+describe("idiom-once (error, review PR 125): an idiom is taught in one idiom box only, course-wide", () => {
+  const ctxOf = (lessons: LoadedLesson[]) => buildContext(data(lessons, [vocabFile(bank)]));
+  it("is an error on the second box with the same idiom (case and spaces ignored), quiet on different idioms", () => {
+    const again = idiom(300, { table: [["สำนวน", "ความหมาย"], ["Break the  ice", "ทำลายความอึดอัด"]], examples: [{ en: "We told jokes to break the ice.", th: "ก" }] });
+    expect(checkIdiomOnce(ctxOf([lessonFile(281, [], [idiom(281)]), lessonFile(300, [], [again])])).map((p) => `${p.rule}:${p.severity ?? "error"}:${p.id}`)).toEqual(["idiom-once:error:d300-read-01"]);
+    expect(checkIdiomOnce(ctxOf([lessonFile(281, [], [idiom(281)])]))).toEqual([]);
   });
 });

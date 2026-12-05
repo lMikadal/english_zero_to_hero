@@ -1,0 +1,432 @@
+{
+  "day": 337,
+  "phase": 4,
+  "week": 49,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Rose had her hair cut: have / get something done",
+    "th": "โรสไปตัดผมมา: have / get something done"
+  },
+  "objectives": [
+    {
+      "en": "Say what other people do for you with have / get + something + past participle",
+      "th": "บอกว่าให้คนอื่นทำอะไรให้ ด้วย have / get + สิ่งของ + กริยาช่อง 3"
+    },
+    {
+      "en": "Use the words hairdresser, suit, measure, crack, nail, shave, guarantee",
+      "th": "ใช้คำ hairdresser, suit, measure, crack, nail, shave, guarantee"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-hairdresser",
+    "v-suit",
+    "v-measure",
+    "v-crack",
+    "v-nail",
+    "v-shave",
+    "v-guarantee"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in have something done",
+        "th": "การเน้นเสียงใน have something done"
+      },
+      "exercises": [
+        {
+          "id": "d337-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈher kʌt/",
+          "tipTh": "ในประโยค I had my hair cut ให้เน้นคำที่มีความหมาย คือ hair และ cut ส่วน had กับ my พูดเบาและเร็ว ไม่ต้องเน้นทุกคำเท่ากัน ฟังแล้วจะเป็นจังหวะ da da da DA DA",
+          "examples": [
+            "hair",
+            "cut",
+            "repaired"
+          ]
+        },
+        {
+          "id": "d337-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (เน้น hair และ cut)"
+          },
+          "text": "I had my hair cut at the hairdresser's.",
+          "ipa": "/aɪ həd maɪ ˈher kʌt ət ðə ˈherdresərz/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a busy Saturday",
+        "th": "ฟัง: วันเสาร์ที่วุ่นวาย"
+      },
+      "exercises": [
+        {
+          "id": "d337-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ให้คนอื่นทำให้: have / get + สิ่งของ + ช่อง 3",
+          "bodyTh": "ใช้เมื่อคนอื่นทำงานให้เรา (ตัดผม ซ่อม ทำความสะอาด)\nhave / get + สิ่งของ + กริยาช่อง 3: I had my hair cut. = ไปตัดผมมา (ช่างตัดให้)\nget เป็นภาษาพูดกว่า ความหมายเท่ากัน: I got my phone repaired.\nเทียบ: I cut my hair. = ตัดเอง\nผิดบ่อย: I had cut my hair (= ตัดเองไปแล้ว) → I had my hair cut ✓",
+          "examples": [
+            {
+              "en": "Rose had her hair cut on Saturday.",
+              "th": "วันเสาร์โรสไปตัดผมมา"
+            },
+            {
+              "en": "We got the screen repaired in an hour.",
+              "th": "เราเอาหน้าจอไปซ่อม ใช้เวลาหนึ่งชั่วโมง"
+            },
+            {
+              "en": "Dan is having a new suit made.",
+              "th": "แดนกำลังสั่งตัดสูทใหม่"
+            },
+            {
+              "en": "You should get your eyes checked.",
+              "th": "คุณควรไปตรวจตา"
+            }
+          ],
+          "structures": [
+            "have-something-done"
+          ]
+        },
+        {
+          "id": "d337-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: On Saturday I went to the hairdresser's, and I had my hair cut. It was quick, and I like it. Then Leo and I went to a phone shop, because his tablet had a crack in the screen. We had it repaired in an hour.",
+          "question": {
+            "en": "What did Rose do at the hairdresser's?",
+            "th": "โรสทำอะไรที่ร้านทำผม"
+          },
+          "choices": [
+            "She had her hair cut.",
+            "She cut Leo's hair.",
+            "She bought a tablet."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d337-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-hairdresser"
+            },
+            {
+              "vocabId": "v-suit"
+            },
+            {
+              "vocabId": "v-measure"
+            },
+            {
+              "vocabId": "v-crack"
+            },
+            {
+              "vocabId": "v-nail"
+            },
+            {
+              "vocabId": "v-shave"
+            },
+            {
+              "vocabId": "v-guarantee"
+            }
+          ]
+        },
+        {
+          "id": "d337-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: I'm having a new suit made for a colleague's wedding next month. Today a man at the shop measured me. The suit will be ready in two weeks. Nan has her nails done before every wedding, but I just shave!",
+          "question": {
+            "en": "Why is Dan having a suit made?",
+            "th": "ทำไมแดนสั่งตัดสูท"
+          },
+          "choices": [
+            "For a colleague's wedding.",
+            "For his new job.",
+            "For the England trip."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d337-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "We had the screen repaired, and it has a guarantee."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what did you have done?",
+        "th": "พูด: คุณให้ใครทำอะไรให้"
+      },
+      "exercises": [
+        {
+          "id": "d337-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I had my hair cut at the hairdresser's.",
+            "There was a crack in the screen.",
+            "We got the screen repaired in an hour.",
+            "The shop gave us a six-month guarantee.",
+            "Dan is having a new suit made.",
+            "A man measured him carefully.",
+            "Nan has her nails done before weddings.",
+            "Dan shaves every morning."
+          ]
+        },
+        {
+          "id": "d337-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่าครั้งล่าสุดที่คุณให้คนอื่นทำอะไรให้"
+          },
+          "prompt": "Think of the last time you had something done: your hair cut, your phone repaired, your car washed. Where did you go? What did they do? Use have or get, for example: I had my phone repaired.",
+          "sampleAnswer": "Last month I had my phone repaired. There was a crack in the screen, so I took it to a small shop near my office. They repaired it in two hours, and I got a guarantee. Next week I will get my hair cut.",
+          "keywords": [
+            "had my",
+            "repaired"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a busy Saturday",
+        "th": "อ่าน: วันเสาร์ที่วุ่นวาย"
+      },
+      "exercises": [
+        {
+          "id": "d337-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "A busy Saturday. On Saturday morning Rose went to the hairdresser's. She had her hair cut, and a woman next to her was having her nails done. Then she went to a phone shop with Leo, because there was a crack in the screen of his tablet. They had the screen repaired in an hour, and the shop gave them a six-month guarantee. Dan went to a clothes shop. He is having a new suit made for a colleague's wedding next month. A man measured him carefully. \"Should I get my hair cut too?\" Dan asked at dinner. \"Yes, and shave before the wedding!\" said Leo.",
+          "questions": [
+            {
+              "question": {
+                "en": "What was wrong with Leo's tablet?",
+                "th": "แท็บเล็ตของลีโอเป็นอะไร"
+              },
+              "choices": [
+                "There was a crack in the screen.",
+                "It had no battery.",
+                "Leo lost it."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who measured Dan?",
+                "th": "ใครวัดตัวแดน"
+              },
+              "choices": [
+                "A man at the clothes shop.",
+                "Rose.",
+                "Leo."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo say Dan should do?",
+                "th": "ลีโอบอกว่าแดนควรทำอะไร"
+              },
+              "choices": [
+                "Shave before the wedding.",
+                "Buy a tablet.",
+                "Go to the phone shop."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: have something done",
+        "th": "เขียน: ให้คนอื่นทำให้"
+      },
+      "exercises": [
+        {
+          "id": "d337-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาช่อง 3 ให้ถูก (cut, repaired)"
+          },
+          "text": "Rose had her hair ___. We got the screen ___ in an hour.",
+          "answer": [
+            "cut",
+            "repaired"
+          ]
+        },
+        {
+          "id": "d337-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "We",
+            "got",
+            "the",
+            "screen",
+            "repaired",
+            "in",
+            "an",
+            "hour"
+          ],
+          "answer": "We got the screen repaired in an hour",
+          "statementOnly": true
+        },
+        {
+          "id": "d337-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานฉันไปตัดผมมา",
+          "accept": [
+            "I had my hair cut yesterday",
+            "Yesterday I had my hair cut",
+            "I got my hair cut yesterday",
+            "Yesterday I got my hair cut"
+          ]
+        },
+        {
+          "id": "d337-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวันเสาร์ที่แล้วลีโอเอาแท็บเล็ตไปซ่อมที่ร้านโทรศัพท์",
+          "accept": [
+            "Leo had his tablet repaired at a phone shop last Saturday",
+            "Leo had his tablet repaired at the phone shop last Saturday",
+            "Leo had the tablet repaired at a phone shop last Saturday",
+            "Leo had the tablet repaired at the phone shop last Saturday",
+            "Leo got his tablet repaired at a phone shop last Saturday",
+            "Leo got his tablet repaired at the phone shop last Saturday",
+            "Leo got the tablet repaired at a phone shop last Saturday",
+            "Leo got the tablet repaired at the phone shop last Saturday",
+            "Leo had his tablet fixed at a phone shop last Saturday",
+            "Leo had his tablet fixed at the phone shop last Saturday",
+            "Leo had the tablet fixed at a phone shop last Saturday",
+            "Leo had the tablet fixed at the phone shop last Saturday",
+            "Leo got his tablet fixed at a phone shop last Saturday",
+            "Leo got his tablet fixed at the phone shop last Saturday",
+            "Leo got the tablet fixed at a phone shop last Saturday",
+            "Leo got the tablet fixed at the phone shop last Saturday",
+            "Leo took his tablet to a phone shop to have it repaired last Saturday",
+            "Leo took his tablet to a phone shop to have it fixed last Saturday",
+            "Leo took his tablet to a phone shop to get it repaired last Saturday",
+            "Leo took his tablet to a phone shop to get it fixed last Saturday",
+            "Leo took his tablet to the phone shop to have it repaired last Saturday",
+            "Leo took his tablet to the phone shop to have it fixed last Saturday",
+            "Leo took his tablet to the phone shop to get it repaired last Saturday",
+            "Leo took his tablet to the phone shop to get it fixed last Saturday",
+            "Leo took the tablet to a phone shop to have it repaired last Saturday",
+            "Leo took the tablet to a phone shop to have it fixed last Saturday",
+            "Leo took the tablet to a phone shop to get it repaired last Saturday",
+            "Leo took the tablet to a phone shop to get it fixed last Saturday",
+            "Leo took the tablet to the phone shop to have it repaired last Saturday",
+            "Leo took the tablet to the phone shop to have it fixed last Saturday",
+            "Leo took the tablet to the phone shop to get it repaired last Saturday",
+            "Leo took the tablet to the phone shop to get it fixed last Saturday",
+            "Leo took his tablet to a phone shop and had it repaired last Saturday",
+            "Leo took his tablet to a phone shop and got it repaired last Saturday",
+            "Last Saturday Leo had his tablet repaired at a phone shop",
+            "Last Saturday Leo had his tablet repaired at the phone shop",
+            "Last Saturday Leo had the tablet repaired at a phone shop",
+            "Last Saturday Leo had the tablet repaired at the phone shop",
+            "Last Saturday Leo got his tablet repaired at a phone shop",
+            "Last Saturday Leo got his tablet repaired at the phone shop",
+            "Last Saturday Leo got the tablet repaired at a phone shop",
+            "Last Saturday Leo got the tablet repaired at the phone shop",
+            "Last Saturday Leo had his tablet fixed at a phone shop",
+            "Last Saturday Leo had his tablet fixed at the phone shop",
+            "Last Saturday Leo had the tablet fixed at a phone shop",
+            "Last Saturday Leo had the tablet fixed at the phone shop",
+            "Last Saturday Leo got his tablet fixed at a phone shop",
+            "Last Saturday Leo got his tablet fixed at the phone shop",
+            "Last Saturday Leo got the tablet fixed at a phone shop",
+            "Last Saturday Leo got the tablet fixed at the phone shop",
+            "Last Saturday Leo took his tablet to a phone shop to have it repaired",
+            "Last Saturday Leo took his tablet to a phone shop to have it fixed",
+            "Last Saturday Leo took his tablet to a phone shop to get it repaired",
+            "Last Saturday Leo took his tablet to a phone shop to get it fixed",
+            "Last Saturday Leo took his tablet to the phone shop to have it repaired",
+            "Last Saturday Leo took his tablet to the phone shop to have it fixed",
+            "Last Saturday Leo took his tablet to the phone shop to get it repaired",
+            "Last Saturday Leo took his tablet to the phone shop to get it fixed",
+            "Last Saturday Leo took the tablet to a phone shop to have it repaired",
+            "Last Saturday Leo took the tablet to a phone shop to have it fixed",
+            "Last Saturday Leo took the tablet to a phone shop to get it repaired",
+            "Last Saturday Leo took the tablet to a phone shop to get it fixed",
+            "Last Saturday Leo took the tablet to the phone shop to have it repaired",
+            "Last Saturday Leo took the tablet to the phone shop to have it fixed",
+            "Last Saturday Leo took the tablet to the phone shop to get it repaired",
+            "Last Saturday Leo took the tablet to the phone shop to get it fixed",
+            "Last Saturday Leo took his tablet to a phone shop and had it repaired",
+            "Last Saturday Leo took his tablet to a phone shop and got it repaired"
+          ]
+        },
+        {
+          "id": "d337-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-guarantee",
+          "prompt": "เขียนหนึ่งประโยคเรื่องของที่ซื้อหรือเอาไปซ่อม แล้วมีการรับประกัน ใช้ guarantee",
+          "samples": [
+            {
+              "en": "My new fridge has a two-year guarantee.",
+              "th": "ตู้เย็นใหม่ของฉันรับประกันสองปี"
+            },
+            {
+              "en": "I had my camera repaired, and the shop gave me a guarantee.",
+              "th": "ฉันเอากล้องไปซ่อม และร้านให้การรับประกันมา"
+            }
+          ]
+        },
+        {
+          "id": "d337-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-hairdresser"
+        }
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@ import { checkGlossUniqueness } from "./gloss";
 import { checkGlossHeadword } from "./gloss-headword";
 import { checkGrammarNote, checkGrammarNoteRequired } from "./grammar-note";
 import { checkGrammarNoteLength } from "./grammar-note-length";
-import { checkIdiomNote, checkIdiomNoteCount } from "./idiom-note";
+import { checkIdiomNote, checkIdiomNoteCount, checkIdiomOnce } from "./idiom-note";
 import { checkFrontedVariant } from "./fronted-variant";
 import { checkMinimalPairAccents } from "./minimal-pair-accents";
 import { checkStressClaims } from "./stress-claims";
@@ -60,7 +60,7 @@ import { checkWrongComparative } from "./wrong-comparative";
 import { checkMissingTheSuperlative, checkSuperlativeGroup, checkWrongSuperlative } from "./wrong-superlative";
 import { checkInfinitiveForm, checkWantBareVerb } from "./infinitive-form";
 import { checkCardPairMismatch } from "./card-pair-mismatch";
-import { checkEllipticalAccept, checkPossessiveAccept, checkSynonymComparativeAccept, checkTimeOfDayAccept } from "./translate-variants";
+import { checkEllipticalAccept, checkLookForwardAccept, checkPossessiveAccept, checkStillOrderAccept, checkSynonymComparativeAccept, checkTagItemInstruction, checkTimeOfDayAccept } from "./translate-variants";
 import { checkWeakFormIpa } from "./weak-form-ipa";
 import { checkRequestFillBlank } from "./request-fill-blank";
 import { checkCastFixedFacts } from "./cast-fixed-facts";
@@ -82,6 +82,8 @@ import { checkIfWhetherAccept, checkReportedCommandForm, checkReportedForm, chec
 import { checkItAdjToAccept, checkItAdjToForm } from "./it-adj-to-form";
 import { checkThirdConditionalForm, checkThirdConditionalMixed } from "./third-conditional-form";
 import { checkBodyPartPossessive, checkModalOf, checkMustPastObligation, checkNonDefiningThat, checkWishCouldPast, checkWishForm, checkWishWould } from "./regret-form";
+import { checkBeUsedToForm, checkCausativeAccept, checkUsedToIng } from "./used-to-form";
+import { checkHowAboutForm, checkLetsForm, checkQuestionTagForm, checkSuggestionAccept, checkWhyDontWeForm } from "./suggestion-form";
 import { checkAlthoughBut, checkDespiteAccept, checkDespiteForm, checkForTo, checkHoweverAccept, checkHoweverPunctuation, checkPurposeAccept, checkSoThatTo, checkTtsSymbols, checkTurnOpensHowever } from "./linking-form";
 import { checkPhrasalAccept, checkPhrasalBlank, checkPhrasalOrder } from "./phrasal-form";
 import { checkUseInSentence } from "./use-in-sentence";
@@ -149,6 +151,18 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkNonDefiningThat(ctx),
     ...checkBodyPartPossessive(ctx),
     ...checkWishCouldPast(ctx),
+    ...checkBeUsedToForm(ctx),
+    ...checkUsedToIng(ctx),
+    ...checkCausativeAccept(ctx),
+    ...checkHowAboutForm(ctx),
+    ...checkLetsForm(ctx),
+    ...checkWhyDontWeForm(ctx),
+    ...checkSuggestionAccept(ctx),
+    ...checkQuestionTagForm(ctx),
+    ...checkLookForwardAccept(ctx),
+    ...checkStillOrderAccept(ctx),
+    ...checkTagItemInstruction(ctx),
+    ...checkIdiomOnce(ctx),
     ...checkModelLength(ctx),
     ...checkCardPlanningNote(ctx),
     ...checkStrictContraction(ctx),

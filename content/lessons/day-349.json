@@ -1,0 +1,333 @@
+{
+  "day": 349,
+  "phase": 4,
+  "week": 50,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: suggestions, question tags and work",
+    "th": "ทบทวน: การชวน question tags และเรื่องงาน"
+  },
+  "objectives": [
+    {
+      "en": "Review Shall we / Let's / Why don't we / How about and question tags",
+      "th": "ทบทวน Shall we / Let's / Why don't we / How about และ question tags"
+    },
+    {
+      "en": "Review the words for meetings, phone calls and emails",
+      "th": "ทบทวนคำเรื่องการประชุม การโทรศัพท์ และอีเมล"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d349-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (shall ออกเสียงเบา /ʃəl/)"
+          },
+          "text": "Shall we discuss it at lunchtime?",
+          "ipa": "/ʃəl wi dɪˈskʌs ɪt ət ˈlʌntʃtaɪm/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d349-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: ชวน เสนอ และ question tags",
+          "bodyTh": "ชวน: Shall we / Let's / Why don't we + กริยา, How about + กริยา -ing\nเสนอช่วย: Shall I + กริยา?\nขอให้ยืนยัน: It's hot, isn't it? / You aren't busy, are you?\nผิดบ่อย: How about to go ✗ → How about going ✓, You are new, isn't it? ✗ → You are new, aren't you? ✓",
+          "examples": [
+            {
+              "en": "Shall I book a table?",
+              "th": "ให้ฉันจองโต๊ะไหม"
+            },
+            {
+              "en": "Why don't we discuss it at lunchtime?",
+              "th": "เอาไว้คุยกันตอนพักเที่ยงดีไหม"
+            },
+            {
+              "en": "The report is due on Friday, isn't it?",
+              "th": "รายงานกำหนดส่งวันศุกร์ใช่ไหม"
+            }
+          ],
+          "structures": [
+            "suggestions-shall",
+            "question-tags"
+          ]
+        },
+        {
+          "id": "d349-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan's boss: Let's start. Our main issue today is the reading corner. The books came on Thursday, didn't they? Pim: Yes, they did. They are in the meeting room now. Dan's boss: Brilliant! Shall we discuss the next proposal?",
+          "question": {
+            "en": "When did the books come?",
+            "th": "หนังสือมาถึงเมื่อไร"
+          },
+          "choices": [
+            "On Thursday.",
+            "On Monday.",
+            "They haven't come yet."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d349-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Secretary: Good morning, children's department. Pardon? The line is bad. I see. You have to postpone Tuesday's meeting. I suppose Wednesday is fine. Don't worry, I'll deal with it.",
+          "question": {
+            "en": "What does the caller want?",
+            "th": "คนที่โทรมาต้องการอะไร"
+          },
+          "choices": [
+            "To postpone a meeting.",
+            "To speak to Pim.",
+            "To order some books."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d349-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Pim: Congratulations on your promotion! Let's have lunch together. How about Wednesday at lunchtime? Secretary: Absolutely! Dan, you'll tell some jokes, won't you? Dan: Only funny jokes!",
+          "question": {
+            "en": "When will they have lunch together?",
+            "th": "พวกเขาจะกินข้าวกลางวันด้วยกันเมื่อไร"
+          },
+          "choices": [
+            "On Wednesday at lunchtime.",
+            "On Monday morning.",
+            "After work today."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d349-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Shall we have a short break? We can chat for ten minutes."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d349-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Let's have a short break.",
+            "Why don't we discuss it at lunchtime?",
+            "How about ordering pizza?",
+            "That's a brilliant suggestion.",
+            "The new nurse is cheerful, isn't he?",
+            "It's a pleasant morning, isn't it?",
+            "The report is due on Friday, isn't it?",
+            "Sorry to interrupt, but can I say something?",
+            "The main issue is the waiting time.",
+            "Our target is twenty minutes.",
+            "Let's vote on the proposal.",
+            "What is our conclusion?",
+            "She handles the phone for the department.",
+            "Please keep your message brief.",
+            "I have attached the report.",
+            "This email is quite formal."
+          ]
+        },
+        {
+          "id": "d349-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เสนอวิธีทำให้ประชุมสั้นลง"
+          },
+          "prompt": "Your team's meetings are too long. In a meeting, make two suggestions, make one offer with Shall I, and check one fact with a question like \"The next meeting is on Monday, isn't it?\"",
+          "sampleAnswer": "Why don't we start at nine and finish at ten? How about sending the reports before the meeting? Shall I write the notes this time? The next meeting is on Monday, isn't it?",
+          "keywords": [
+            "why don't we",
+            "shall i"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: an email to the team",
+        "th": "อ่าน: อีเมลถึงทีม"
+      },
+      "exercises": [
+        {
+          "id": "d349-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Dear all, Thank you for a brilliant discussion on Monday. Here is our conclusion: the books are here, and the reading corner will open next month. Next month we will vote on Pim's proposal, so please think about it. Our target is still twenty minutes or less, and our aim is happy families. I have attached the notes from the meeting. They are also in the team folder. If you have a suggestion, please send me an email. It can be informal! I look forward to hearing your ideas. Kind regards, Dan",
+          "questions": [
+            {
+              "question": {
+                "en": "What is the conclusion about the reading corner?",
+                "th": "ข้อสรุปเรื่องมุมอ่านหนังสือคืออะไร"
+              },
+              "choices": [
+                "It will open next month.",
+                "It is too small.",
+                "It will close next month."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where are the notes from the meeting?",
+                "th": "บันทึกการประชุมอยู่ที่ไหน"
+              },
+              "choices": [
+                "In the email and in the team folder.",
+                "On Pim's desk.",
+                "In the waiting room."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Dan ask the team to send?",
+                "th": "แดนขอให้ทีมส่งอะไรมา"
+              },
+              "choices": [
+                "Suggestions.",
+                "Photos.",
+                "Books."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d349-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมรูปที่ถูกของ have และ tag ให้ถูก"
+          },
+          "text": "How about ___ lunch together? You're new here, ___ you?",
+          "answer": [
+            "having",
+            "aren't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d349-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Why",
+            "don't",
+            "we",
+            "discuss",
+            "it",
+            "at",
+            "lunchtime"
+          ],
+          "answer": "Why don't we discuss it at lunchtime"
+        },
+        {
+          "id": "d349-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เราเลื่อนการประชุมไปวันศุกร์กันดีไหม",
+          "accept": [
+            "Shall we postpone the meeting until Friday?",
+            "Shall we postpone the meeting to Friday?",
+            "Let's postpone the meeting until Friday",
+            "Let's postpone the meeting to Friday",
+            "Why don't we postpone the meeting until Friday?",
+            "Why don't we postpone the meeting to Friday?",
+            "How about postponing the meeting until Friday?",
+            "How about postponing the meeting to Friday?",
+            "Shall we move the meeting to Friday?",
+            "Let's move the meeting to Friday",
+            "Why don't we move the meeting to Friday?",
+            "How about moving the meeting to Friday?"
+          ]
+        },
+        {
+          "id": "d349-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ ลงท้ายด้วย question tag"
+          },
+          "th": "คุณไม่ยุ่งใช่ไหม",
+          "accept": [
+            "You aren't busy, are you?",
+            "You're not busy, are you?"
+          ]
+        },
+        {
+          "id": "d349-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write a short informal message to a colleague. Suggest a lunch or a meeting with Shall we, Let's or How about, offer to help with Shall I, and check one fact with a question like \"You're free on Friday, aren't you?\" Write four sentences.",
+          "minWords": 25
+        },
+        {
+          "id": "d349-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-proposal"
+        }
+      ]
+    }
+  ]
+}

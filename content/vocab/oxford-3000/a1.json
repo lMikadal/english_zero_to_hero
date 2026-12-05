@@ -12789,5 +12789,53 @@
     "examples": [{ "en": "I wish my job were different.", "th": "ฉันอยากให้งานของฉันไม่เป็นแบบนี้" }, { "en": "Leo and Ann like different games.", "th": "ลีโอกับแอนชอบเกมคนละแบบ" }],
     "collocations": ["different from"],
     "forms": { "comparative": "more different", "superlative": "most different" }
+  },
+  {
+    "id": "v-quite",
+    "word": "quite",
+    "pos": "adverb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/kwaɪt/", "uk": "/kwaɪt/" },
+    "th": "ค่อนข้าง",
+    "topics": ["function_words"],
+    "examples": [{ "en": "Life in Bangkok is quite different from life in England.", "th": "ชีวิตในกรุงเทพฯ ค่อนข้างต่างจากชีวิตในอังกฤษ" }, { "en": "The food here is quite spicy.", "th": "อาหารที่นี่ค่อนข้างเผ็ด" }],
+    "collocations": ["quite different", "quite good"],
+    "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-let",
+    "word": "let",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/let/", "uk": "/let/" },
+    "th": "ให้ (อนุญาต); ...'s + กริยา = มา ... กันเถอะ",
+    "topics": ["communication"],
+    "examples": [{ "en": "Let's have a short break.", "th": "พักสักครู่กันเถอะ" }, { "en": "Let me help you with that bag.", "th": "ให้ฉันช่วยถือกระเป๋าใบนั้นนะ" }],
+    "collocations": ["let's go", "let me know"],
+    "forms": { "past": "let", "pastParticiple": "let" }
+  },
+  {
+    "id": "v-hear",
+    "word": "hear",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/hɪr/", "uk": "/hɪə/" },
+    "th": "ได้ยิน; ... from = ได้รับข่าวหรือคำตอบจาก",
+    "topics": ["communication"],
+    "examples": [{ "en": "I look forward to hearing from you.", "th": "ฉันตั้งตารอคำตอบจากคุณ" }, { "en": "Can you hear me? The line is bad.", "th": "ได้ยินฉันไหม สัญญาณไม่ค่อยดี" }],
+    "collocations": ["hear from", "hear about"],
+    "forms": { "past": "heard", "pastParticiple": "heard" }
+  },
+  {
+    "id": "v-dear",
+    "word": "dear",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/dɪr/", "uk": "/dɪə/" },
+    "th": "คำขึ้นต้นจดหมายหรืออีเมล (เรียน ...), ที่รัก",
+    "topics": ["communication"],
+    "examples": [{ "en": "Dear Emma, thank you for your email.", "th": "เรียนคุณเอ็มม่า ขอบคุณสำหรับอีเมลของคุณ" }, { "en": "Dear Ann, I hope you are well.", "th": "แอนที่รัก หวังว่าเธอสบายดีนะ" }],
+    "collocations": ["Dear Sir or Madam"],
+    "forms": { "gradable": "no" }
   }
 ]

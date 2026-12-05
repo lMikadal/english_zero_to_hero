@@ -6,7 +6,8 @@
 // and where / whose relatives (246) and the phrasal verbs of the bank (253 / 254, one gate per entry) since weeks 36-37, and might / may (260) since week 38,
 // and the present perfect continuous (281), the perfect passive (282) and reported statements (288, 289) since weeks 41-42,
 // and reported questions (295) and reported commands (296) since week 43, and It is + adjective + to (310) and the third conditional (316, 317) since weeks 45-46,
-// and should have (323), wish (324), the perfect modals of deduction (330) and non-defining relatives (331) since weeks 47-48.
+// and should have (323), wish (324), the perfect modals of deduction (330) and non-defining relatives (331) since weeks 47-48,
+// and shall / suggestions (344) and question tags (345) since weeks 49-50: no phase-4 detector is left here, only the never-taught forms.
 import type { Problem } from "../loader";
 import type { Exercise } from "../schema";
 import { isParticipleLike } from "@/lib/answers/equivalents";
@@ -19,8 +20,6 @@ export const STRUCTURE_NOT_YET_RULE = "structure-not-yet";
 export const PHASE_4_DAY = 271;
 /** The real days of the phase-4 structures (approved outline, docs/CURRICULUM.md 7.3). Each detector waits for its own week. */
 export const PAST_PERFECT_DAY = 274;
-export const SHALL_DAY = 344;
-export const QUESTION_TAGS_DAY = 345;
 /** A structure the course never uses as a model (CURRICULUM 7.6: have got is only named on a card; a bare quoted command is a style error). */
 export const NEVER_DAY = 366;
 
@@ -39,13 +38,11 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
   // non-defining relatives (331) are an ERROR gate of grammar-not-yet since week 48 (non-defining-relative)
   // reported statements (288, 289), reported questions (295) and reported commands (296) are ERROR gates of grammar-not-yet since weeks 42-43
   { id: "bare-quote-command", day: NEVER_DAY, what: "a bare reported command (The referee says stop: use a verb, The referee stops the match)", test: (s) => /\b(?:referee|teacher|coach|police|guard|doctor|boss|manager)\s+(?:says|said)\s+(?:stop|go|wait|run|sit|stand)\b/.test(s) },
-  // might / may (260) are an ERROR gate of grammar-not-yet since week 38 (modals-deduction); shall (offers, suggestions) stays phase 4
-  { id: "shall", day: SHALL_DAY, what: "shall for offers and suggestions (Shall we go? Shall I help you?)", test: (s) => /\bshall\b/.test(s) },
+  // might / may (260) are an ERROR gate of grammar-not-yet since week 38 (modals-deduction); shall (344) and question tags (345) since weeks 49-50 (suggestions-shall, question-tags)
   // the third conditional (316, would have + participle) and its spoken forms (317, would've, I'd have) are ERROR gates of grammar-not-yet since week 46
   // should have (323) and the perfect modals of deduction (330) are ERROR gates of grammar-not-yet since weeks 47-48 (should-have, perfect-modals-deduction)
   { id: "contracted-perfect", day: 151, what: "'s / 've before a past participle (He's been, I've seen)", test: (s) => /\b(?:he|she|it|there|that|who|what|where|i|you|we|they)'(?:s|ve)\s+(?:never\s+|already\s+|just\s+|not\s+|also\s+)?(?:been|gone|seen|eaten|written|taken|given|driven|ridden|spoken|swum|sung|drawn|forgotten|flown|done)\b/.test(s) },
   { id: "have-got", day: NEVER_DAY, what: "have got / has got", test: (s) => /\b(?:have|has|haven't|hasn't)\s+(?:not\s+)?got\b|\b(?:i|you|we|they|he|she|it)'(?:ve|s)\s+(?:not\s+)?got\b/.test(s) },
-  { id: "question-tag", day: QUESTION_TAGS_DAY, what: "a question tag (..., isn't it? ..., don't you?)", test: (s) => /,\s*(?:isn't|aren't|wasn't|weren't|don't|doesn't|didn't|haven't|hasn't|won't|can't|couldn't|shouldn't|wouldn't|is|are|do|does|did|has|have)\s+(?:it|he|she|you|we|they|i|there)\s*\?\s*$/.test(s.trim()) },
   // It is + adjective + to (310) is an ERROR gate of grammar-not-yet since week 45 (it-adj-to)
 ];
 

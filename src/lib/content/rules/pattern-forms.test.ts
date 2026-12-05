@@ -19,7 +19,9 @@ describe("pattern-forms: past continuous, used to, verb patterns, a few / a litt
     for (const t of ["I was cooking.", "They were swimming.", "You were cooking.", "He was swimming when Ann came.", "Were you cooking?"]) expect(fired(t, "past-continuous-form"), t).toBe(false);
   });
   it("used-to-form: use to without did, didn't used to, used to + -ing, a finished count, be used to", () => {
-    for (const t of ["I use to play football.", "I didn't used to cook.", "Did you used to swim?", "I used to going home.", "I used to play football three times.", "I am used to cooking.", "She was used to swimming."]) expect(fired(t, "used-to-form"), t).toBe(true);
+    for (const t of ["I use to play football.", "I didn't used to cook.", "Did you used to swim?", "I used to play football three times."]) expect(fired(t, "used-to-form"), t).toBe(true);
+    // be / get used to + -ing is taught on day 338 (a grammar-not-yet gate before it); used to + -ing is the rule "used-to-ing" (used-to-form.ts) since week 49
+    for (const t of ["I am used to cooking.", "She was used to swimming.", "She is getting used to driving.", "I'm not really used to cooking.", "I used to going home."]) expect(fired(t, "used-to-form"), t).toBe(false);
     for (const t of ["I used to play football.", "I didn't use to cook.", "Did you use to swim?", "I use the lamp to read.", "I used to play football every day.", "We used to go there every summer."]) expect(fired(t, "used-to-form"), t).toBe(false);
   });
   it("used-to-form: a count followed by a / an / every / per is the frequency of a habit, not a finished count (PR #91 review)", () => {

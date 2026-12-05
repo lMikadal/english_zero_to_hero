@@ -121,3 +121,24 @@ export function checkIdiomNoteCount(ctx: RuleContext): Problem[] {
   }
   return problems;
 }
+
+/** Rule "idiom-once" (ERROR, review PR 125): an idiom (the first table cell, lower case, spaces collapsed) is taught in one idiom box only, course-wide. */
+export const IDIOM_ONCE_RULE = "idiom-once";
+export function checkIdiomOnce(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  const seen = new Map<string, string>();
+  for (const { file, lesson } of [...ctx.lessons].sort((a, b) => a.lesson.day - b.lesson.day)) {
+    for (const section of lesson.sections) {
+      for (const ex of section.exercises) {
+        if (!isIdiomNote(ex) || ex.type !== "grammar_note") continue;
+        for (const row of (ex.table ?? []).slice(1)) {
+          const key = (row[0] ?? "").toLowerCase().replace(/\s+/g, " ").trim();
+          const first = seen.get(key);
+          if (first) problems.push({ rule: IDIOM_ONCE_RULE, file, id: ex.id, message: `the idiom "${row[0]}" is already taught in ${first}: each idiom gets one idiom box in the course. Choose another idiom.` });
+          else seen.set(key, ex.id);
+        }
+      }
+    }
+  }
+  return problems;
+}

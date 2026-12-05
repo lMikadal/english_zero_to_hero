@@ -1,0 +1,464 @@
+{
+  "day": 346,
+  "phase": 4,
+  "week": 50,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "At a meeting: aims, ideas and a vote",
+    "th": "ในที่ประชุม: เป้าหมาย ข้อเสนอ และการลงคะแนน"
+  },
+  "objectives": [
+    {
+      "en": "Take part in a meeting: give a proposal, interrupt politely and vote",
+      "th": "ร่วมประชุมได้: เสนอความคิด ขัดจังหวะอย่างสุภาพ และลงคะแนน"
+    },
+    {
+      "en": "Use the words discuss, discussion, conclusion, issue, vote, aim, interrupt, target, proposal",
+      "th": "ใช้คำ discuss, discussion, conclusion, issue, vote, aim, interrupt, target, proposal"
+    },
+    {
+      "en": "Learn two idioms: break the ice; call it a day",
+      "th": "รู้จักสำนวน break the ice และ call it a day"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-discuss",
+    "v-discussion",
+    "v-conclusion",
+    "v-issue",
+    "v-vote",
+    "v-aim",
+    "v-interrupt",
+    "v-target",
+    "v-proposal"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress before -sion",
+        "th": "การเน้นพยางค์ก่อน -sion"
+      },
+      "exercises": [
+        {
+          "id": "d346-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/dɪˈskʌʃn/",
+          "tipTh": "คำที่ลงท้ายด้วย -sion หรือ -tion เน้นพยางค์ที่อยู่ก่อนหน้า: discussion /dɪˈskʌʃn/, conclusion /kənˈkluːʒn/, promotion /prəˈmoʊʃn/ ส่วน -sion เองพูดเบาและสั้น",
+          "examples": [
+            "discussion",
+            "conclusion",
+            "promotion"
+          ]
+        },
+        {
+          "id": "d346-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (เน้นพยางค์ cus ใน discussion)"
+          },
+          "text": "We had a long discussion.",
+          "ipa": "/wi hæd ə lɔːŋ dɪˈskʌʃn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the Monday meeting",
+        "th": "ฟัง: การประชุมวันจันทร์"
+      },
+      "exercises": [
+        {
+          "id": "d346-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan's boss: Good morning, everyone. The aim of today's meeting is to make waiting easier for children and their families. The main issue is Monday mornings: families wait for more than an hour. Our target is twenty minutes or less. Let's discuss some ideas.",
+          "question": {
+            "en": "What is the main issue?",
+            "th": "ประเด็นหลักคืออะไร"
+          },
+          "choices": [
+            "Families wait for a long time on Monday mornings.",
+            "The nurses are tired.",
+            "The waiting room is too small."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d346-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-discuss"
+            },
+            {
+              "vocabId": "v-discussion"
+            },
+            {
+              "vocabId": "v-conclusion"
+            },
+            {
+              "vocabId": "v-issue"
+            },
+            {
+              "vocabId": "v-vote"
+            }
+          ]
+        },
+        {
+          "id": "d346-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-aim"
+            },
+            {
+              "vocabId": "v-interrupt"
+            },
+            {
+              "vocabId": "v-target"
+            },
+            {
+              "vocabId": "v-proposal"
+            }
+          ]
+        },
+        {
+          "id": "d346-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: My proposal is a reading corner for children in the waiting room. Pim: Sorry to interrupt, but where can we put it? Dan: Next to the window. There is space there. Dan's boss: Thank you. That was a good discussion. Let's vote now, and then we can reach a conclusion.",
+          "question": {
+            "en": "Where does Dan want to put the reading corner?",
+            "th": "แดนอยากวางมุมอ่านหนังสือไว้ที่ไหน"
+          },
+          "choices": [
+            "Next to the window.",
+            "In his office.",
+            "Near the door."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d346-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Sorry to interrupt, but can I say something?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: in a meeting",
+        "th": "พูด: ในที่ประชุม"
+      },
+      "exercises": [
+        {
+          "id": "d346-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The aim of today's meeting is simple.",
+            "The main issue is the long waiting time.",
+            "Our target is twenty minutes or less.",
+            "Let's discuss some ideas.",
+            "My proposal is a reading corner.",
+            "Sorry to interrupt, but can I say something?",
+            "That was a good discussion.",
+            "Let's vote now.",
+            "What is our conclusion?"
+          ]
+        },
+        {
+          "id": "d346-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: ประชุมทีมเพื่อเลือกกิจกรรม"
+          },
+          "scenario": {
+            "en": "You are in a team meeting at work. The team wants to choose an activity for the end of the year. Your manager leads the meeting.",
+            "th": "คุณอยู่ในที่ประชุมของทีมที่ทำงาน ทีมอยากเลือกกิจกรรมช่วงปลายปี ผู้จัดการเป็นผู้นำการประชุม"
+          },
+          "aiRole": "a friendly manager who leads a team meeting",
+          "goals": [
+            {
+              "en": "Make a suggestion",
+              "th": "เสนอความคิด"
+            },
+            {
+              "en": "Give a reason for your idea",
+              "th": "ให้เหตุผลของความคิด"
+            },
+            {
+              "en": "Say what you think about another idea",
+              "th": "บอกความเห็นต่อความคิดอื่น"
+            },
+            {
+              "en": "Vote",
+              "th": "ลงคะแนน"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Good morning, everyone. The aim of this meeting is to choose something fun for our team at the end of the year. Do you have a suggestion?",
+                "th": "สวัสดีทุกคน จุดมุ่งหมายของการประชุมนี้คือเลือกกิจกรรมสนุก ๆ ของทีมช่วงปลายปี คุณมีข้อเสนอไหม"
+              },
+              "sample": {
+                "en": "Yes. Why don't we have a picnic in the park?",
+                "th": "มีครับ ไปปิกนิกที่สวนสาธารณะกันดีไหมครับ"
+              },
+              "hint": {
+                "th": "เสนอความคิดด้วย Why don't we หรือ How about"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. Why do you like that idea?",
+                "th": "ขอบคุณ ทำไมคุณชอบความคิดนี้"
+              },
+              "sample": {
+                "en": "It isn't expensive, and everyone can bring their family.",
+                "th": "ไม่แพง และทุกคนพาครอบครัวมาได้ครับ"
+              },
+              "hint": {
+                "th": "ให้เหตุผล"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. Another suggestion is a dinner at a restaurant. What do you think?",
+                "th": "เข้าใจแล้ว อีกข้อเสนอหนึ่งคือกินมื้อเย็นที่ร้านอาหาร คุณคิดว่าอย่างไร"
+              },
+              "sample": {
+                "en": "It's a nice idea, but some people work late, so a picnic is better for them.",
+                "th": "เป็นความคิดที่ดีครับ แต่บางคนเลิกงานดึก ปิกนิกจึงสะดวกกว่า"
+              },
+              "hint": {
+                "th": "บอกความเห็นอย่างสุภาพ"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. Let's vote now. Which idea do you vote for?",
+                "th": "ขอบคุณ ลงคะแนนกันเลย คุณลงคะแนนให้ความคิดไหน"
+              },
+              "sample": {
+                "en": "I vote for the picnic.",
+                "th": "ผมลงคะแนนให้ปิกนิกครับ"
+              },
+              "hint": {
+                "th": "ลงคะแนน"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: notes from the meeting",
+        "th": "อ่าน: บันทึกการประชุม"
+      },
+      "exercises": [
+        {
+          "id": "d346-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Notes from Monday's meeting. Aim: to make waiting easier for children and their families. Main issue: on Monday mornings, families wait for more than an hour. Our target is twenty minutes or less. Proposals: Pim's proposal is one more nurse on Monday mornings. Dan's proposal is a reading corner for children in the waiting room. Discussion: everyone liked both ideas, but a new nurse is expensive. Vote: most people voted for the reading corner. Conclusion: the reading corner will open next month. We will discuss Pim's proposal again at the next meeting.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is the target?",
+                "th": "เป้าหมายคืออะไร"
+              },
+              "choices": [
+                "Twenty minutes or less.",
+                "One more nurse.",
+                "An hour."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which proposal won the vote?",
+                "th": "ข้อเสนอไหนได้คะแนนมากที่สุด"
+              },
+              "choices": [
+                "The reading corner.",
+                "One more nurse.",
+                "Both of them."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will happen at the next meeting?",
+                "th": "จะเกิดอะไรขึ้นในการประชุมครั้งหน้า"
+              },
+              "choices": [
+                "They will discuss Pim's proposal again.",
+                "They will open the reading corner.",
+                "They will vote for a new boss."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "d346-read-02",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านสำนวนแล้วฟังตัวอย่าง"
+          },
+          "titleTh": "สำนวนประจำสัปดาห์",
+          "bodyTh": "สำนวนที่ใช้บ่อยในที่ทำงาน ใช้ได้ทั้งตอนประชุมและตอนคุยกันเอง",
+          "table": [
+            [
+              "สำนวน",
+              "ความหมาย"
+            ],
+            [
+              "break the ice",
+              "ทำลายความอึดอัดตอนเริ่มคุย"
+            ],
+            [
+              "call it a day",
+              "พอแค่นี้ก่อน เลิกงานวันนี้"
+            ]
+          ],
+          "examples": [
+            {
+              "en": "At the start of the meeting, the boss asked about everyone's weekend to break the ice.",
+              "th": "ตอนเริ่มประชุม เจ้านายถามเรื่องสุดสัปดาห์ของทุกคนเพื่อทำลายความอึดอัด"
+            },
+            {
+              "en": "After eight hours of work, the boss said, \"Let's call it a day.\"",
+              "th": "หลังทำงานแปดชั่วโมง เจ้านายพูดว่า วันนี้พอแค่นี้ก่อนนะ"
+            }
+          ],
+          "structures": [
+            "idiom"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: meeting language",
+        "th": "เขียน: ภาษาในที่ประชุม"
+      },
+      "exercises": [
+        {
+          "id": "d346-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ target หรือ interrupt"
+          },
+          "text": "Our ___ is twenty minutes or less. Sorry to ___, but can I say something?",
+          "answer": [
+            "target",
+            "interrupt"
+          ]
+        },
+        {
+          "id": "d346-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สัปดาห์ที่แล้วเราหารือเรื่องตารางเวลาใหม่ในที่ประชุม",
+          "accept": [
+            "We discussed the new schedule at the meeting last week",
+            "We discussed the new schedule in the meeting last week",
+            "Last week we discussed the new schedule at the meeting",
+            "Last week we discussed the new schedule in the meeting"
+          ]
+        },
+        {
+          "id": "d346-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ในที่ประชุมเมื่อวาน คนส่วนใหญ่ลงคะแนนให้มุมอ่านหนังสือ",
+          "accept": [
+            "At the meeting yesterday, most people voted for the reading corner",
+            "At the meeting yesterday, most of the people voted for the reading corner",
+            "At the meeting yesterday most people voted for the reading corner",
+            "At the meeting yesterday most of the people voted for the reading corner",
+            "Yesterday at the meeting, most people voted for the reading corner",
+            "Yesterday at the meeting, most of the people voted for the reading corner",
+            "Yesterday at the meeting most people voted for the reading corner",
+            "Yesterday at the meeting most of the people voted for the reading corner",
+            "At yesterday's meeting, most people voted for the reading corner",
+            "At yesterday's meeting, most of the people voted for the reading corner",
+            "At yesterday's meeting most people voted for the reading corner",
+            "At yesterday's meeting most of the people voted for the reading corner",
+            "Most people voted for the reading corner at the meeting yesterday",
+            "Most of the people voted for the reading corner at the meeting yesterday",
+            "Most people voted for the reading corner at yesterday's meeting",
+            "Most of the people voted for the reading corner at yesterday's meeting",
+            "In the meeting yesterday, most people voted for the reading corner",
+            "In yesterday's meeting, most people voted for the reading corner",
+            "Most people voted for the reading corner in the meeting yesterday",
+            "Most people voted for the reading corner in yesterday's meeting"
+          ]
+        },
+        {
+          "id": "d346-write-04",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-discuss",
+          "prompt": "เขียนหนึ่งประโยคเรื่องสิ่งที่คุณหารือกับคนอื่น (ที่ทำงาน ที่บ้าน) ใช้ discuss (หลัง discuss ไม่ต้องมี about)",
+          "samples": [
+            {
+              "en": "My team discussed the problem for an hour.",
+              "th": "ทีมของฉันหารือเรื่องปัญหานั้นหนึ่งชั่วโมง"
+            },
+            {
+              "en": "Let's discuss the plan after lunch.",
+              "th": "หลังมื้อกลางวันค่อยคุยเรื่องแผนกัน"
+            }
+          ]
+        },
+        {
+          "id": "d346-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-discussion"
+        }
+      ]
+    }
+  ]
+}

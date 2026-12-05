@@ -342,6 +342,79 @@ export function hasWishClause(s: string, pastForms: ReadonlySet<string>): boolea
 }
 /** wish / wishes / wished or If only before a clause: the past after them is unreal (a wish about now or a regret), not past time. Shared by the rules that read tense. */
 export const hasUnrealWishLead = (s: string): boolean => /\b(?:wish(?:es|ed)?|if\s+only)\b/i.test(s);
+/**
+ * Phase 4 weeks 49-50 (docs/CURRICULUM.md 7.3): have / get something done 337 (have / has / had / get / got + a noun phrase (a determiner or a
+ * possessive + one or two words, or it / them) + a past participle: I had my hair cut, Did you get it fixed?), be / get used to + a noun, a pronoun,
+ * an adjective + noun or verb-ing 338 (I am used to the heat, You will get used to it, She is getting used to driving), suggestions 344 (shall,
+ * Let's, Why don't we + verb?, How about + verb-ing?; shall was a warning of structure-not-yet) and question tags 345 (a comma + an auxiliary (+ n't)
+ * + a pronoun + ? at the end: It is cold, isn't it?; was a warning of structure-not-yet). Not read: the present perfect (I have finished the work),
+ * questions that start with have (Have the children eaten?), have + a noun (I have a friend called Tom), used to + a base verb (a past habit, 177)
+ * and the passive is used to + verb (This knife is used to cut bread), Why don't you ...? (also a real question), How about you / lunch?
+ */
+export const HAVE_SOMETHING_DONE_DAY = 337;
+export const BE_USED_TO_DAY = 338;
+export const SUGGESTIONS_DAY = 344;
+export const QUESTION_TAGS_DAY = 345;
+const CAUSATIVE_VERBS = new Set(["have", "has", "had", "having", "get", "gets", "got", "getting"]);
+const NP_START = new Set(["my", "your", "his", "her", "our", "their", "its", "the", "a", "an", "this", "that", "these", "those", "some", "all", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
+const NP_STOP = new Set(["to", "and", "or", "but", "of", "in", "at", "on", "for", "with", "from", "by", "i", "you", "he", "she", "we", "they", "it", "is", "are", "am", "was", "were", "be", "been",
+  "not", "will", "would", "can", "could", "should", "must", "so", "because", "when", "if", "then", "after", "before"]);
+/** Participles that name a thing (a cat called Tom, a dog named Max), not something done to it. */
+const NAMING_PARTICIPLES = new Set(["called", "named"]);
+const QUESTION_WORDS = new Set(["what", "where", "when", "why", "how", "who", "which"]);
+/** have / get + a noun phrase + a past participle (the causative), in one clause (lower case; commas end a clause). */
+export function hasCausative(s: string, participles: ReadonlySet<string>): boolean {
+  for (const clause of s.split(/[,;:]/)) {
+    const t = tokenize(clause);
+    for (let i = 0; i < t.length; i++) {
+      if (!CAUSATIVE_VERBS.has(t[i])) continue;
+      if (["have", "has", "had"].includes(t[i]) && (i === 0 || QUESTION_WORDS.has(t[i - 1]))) continue; // Have the children eaten? Where has it gone?
+      const pp = (w: string | undefined) => !!w && isParticiple(w, participles) && !NAMING_PARTICIPLES.has(w);
+      if ((t[i + 1] === "it" || t[i + 1] === "them") && pp(t[i + 2])) return true;
+      if (!NP_START.has(t[i + 1] ?? "")) continue;
+      for (let j = i + 2; j <= i + 4 && j < t.length; j++) {
+        if (NP_STOP.has(t[j])) break;
+        if (j >= i + 3 && pp(t[j])) return true;
+      }
+    }
+  }
+  return false;
+}
+const BE_WORDS = new Set(["am", "is", "are", "was", "were", "be", "been", "being"]);
+const GET_WORDS = new Set(["get", "gets", "got", "getting", "gotten"]);
+const USED_TO_ADVERBS = new Set(["not", "never", "really", "quite", "already", "still", "now", "completely", "slowly", "so", "very", "more", "all", "just"]);
+const SUBJECT_WORDS = new Set(["i", "you", "he", "she", "it", "we", "they", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
+const USED_TO_OBJECT_START = new Set(["the", "a", "an", "my", "your", "his", "her", "our", "their", "its", "this", "that", "these", "those", "it", "them", "me", "him", "us", "you", "some", "all", "people", "life"]);
+/** A name's / noun's before (not ...) used / getting / got is "is" (Emma's not used to it, Leo's getting used to it): tokenize drops a possessive 's. */
+export const expandIsBeforeUsed = (s: string): string =>
+  s.replace(/[’]/g, "'").replace(/\b([a-z]+)'s(?=\s+(?:(?:not|never|really|quite|already|still|now|just|so|very)\s+)*(?:used|getting)\b)/gi, "$1 is");
+/** be / get (+ not, really ...) used to + a noun phrase, a pronoun, an adjective or verb-ing (lower case). */
+export function hasBeUsedTo(s: string, objects: ReadonlySet<string>, bases: ReadonlySet<string> = new Set()): boolean {
+  const t = tokenize(expandIsBeforeUsed(s));
+  for (let i = 0; i < t.length - 2; i++) {
+    if (t[i] !== "used" || t[i + 1] !== "to") continue;
+    let k = i - 1;
+    while (k >= 0 && USED_TO_ADVERBS.has(t[k])) k--;
+    const beOrGet = BE_WORDS.has(t[k] ?? "") || GET_WORDS.has(t[k] ?? "") || (SUBJECT_WORDS.has(t[k] ?? "") && BE_WORDS.has(t[k - 1] ?? "")); // Are you used to ...?
+    const next = t[i + 2];
+    const adjectiveNoun = !bases.has(next) && objects.has(t[i + 3] ?? ""); // used to spicy food (an adjective the bank does not list)
+    if (beOrGet && (USED_TO_OBJECT_START.has(next) || objects.has(next) || SUBJECT_WORDS.has(next) || adjectiveNoun)) return true;
+  }
+  return false;
+}
+/** Why don't we + a base verb (a suggestion; Why don't you ...? is also a real question and is not read). */
+export const hasWhyDontWe = (s: string, verbs: ReadonlySet<string>): boolean => {
+  const t = tokenize(s);
+  return t.some((w, i) => w === "why" && t[i + 1] === "do" && t[i + 2] === "not" && t[i + 3] === "we" && verbs.has(t[i + 4] ?? ""));
+};
+/** How about + verb-ing (How about going to the beach?); How about you / lunch? is older and free. */
+export const hasHowAboutIng = (s: string, ingForms: ReadonlySet<string>): boolean => {
+  const t = tokenize(s);
+  return t.some((w, i) => w === "how" && t[i + 1] === "about" && ingForms.has(t[i + 2] ?? ""));
+};
+/** A question tag at the end of a sentence: a comma + an auxiliary (+ n't) + a pronoun + ? (lower case; a dialogue label and quotes are ignored). */
+export const QUESTION_TAG = /,\s*((?:is|are|am|was|were|do|does|did|have|has|had|can|could|will|would|shall|should|must|might)(?:n't)?|won't|shan't|can't)\s+(it|he|she|you|we|they|i|there)\s*\?["”'’]?\s*$/;
+export const hasQuestionTag = (s: string): boolean => QUESTION_TAG.test(s.replace(/[’]/g, "'").trim());
 const ND_PRONOUN = new Set(["who", "which", "where", "whose"]);
 /** A comma + who / which / where / whose + the start of a clause after a noun of the bank or a name, in a sentence that is not a question (lower case). */
 export function hasNonDefiningRelative(s: string, nouns: ReadonlySet<string>, verbs: ReadonlySet<string>, names: ReadonlySet<string> = NAME_WORDS): boolean {
@@ -548,6 +621,10 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "should-have": { day: SHOULD_HAVE_DAY, what: "should / shouldn't have + past participle for a regret or a criticism about the past (I should have gone to bed earlier. You shouldn't have eaten so much)" },
   wish: { day: WISH_DAY, what: "I wish + the past for a wish about now (I wish I had more time. I wish I could swim), and I wish I had + past participle for a regret about the past" },
   "perfect-modals-deduction": { day: PERFECT_MODALS_DAY, what: "must / might / can't have + past participle for a guess about the past (He must have been tired. She might have missed the bus. It can't have been Leo)" },
+  "have-something-done": { day: HAVE_SOMETHING_DONE_DAY, what: "have / get something done: have / get + a thing + past participle when another person does the work for you (I had my hair cut. I'm getting my phone repaired)" },
+  "be-used-to": { day: BE_USED_TO_DAY, what: "be / get used to + a noun or verb-ing for something that feels normal now (I am used to the heat. She is getting used to driving on the left); used to + a base verb is a past habit" },
+  "suggestions-shall": { day: SUGGESTIONS_DAY, what: "offers and suggestions: Shall I / we ...?, Let's ..., Why don't we ...?, How about + verb-ing? (Shall we start? Let's have a break. How about meeting on Friday?)" },
+  "question-tags": { day: QUESTION_TAGS_DAY, what: "question tags: the auxiliary of the statement with the other polarity and the subject's pronoun (It's cold, isn't it? You work here, don't you? You weren't there, were you?)" },
   "non-defining-relative": { day: NON_DEFINING_DAY, what: "a non-defining relative clause: a comma + who / which / where after a name or a known thing, never that (Songkran, which is in April, is a water festival)" },
   "purpose": { day: PURPOSE_DAY, what: "purpose: to / in order to + verb and so that + a clause (I use an app to learn English. I saved money so that I could buy a bike)" },
   "past-perfect-story": { day: PAST_PERFECT_STORY_DAY, what: "the past perfect against the past simple in a story with when (When we arrived, the bus had left = it left before we arrived; When we arrived, the bus left = after)" },
@@ -690,6 +767,7 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
     structure: "although-however", day: ALTHOUGH_HOWEVER_DAY, what: `the linking word "${w}" (a contrast)`,
     fix: `Use ", but" (taught: "It was late, but we went out"), or explain "${w}" in the \`glossary\` of a read_passage.`,
   } satisfies GrammarGate])),
+  shall: { structure: "suggestions-shall", day: SUGGESTIONS_DAY, what: 'the modal "shall" (Shall I ...? Shall we ...? offers and suggestions)', fix: `Use "Do you want me to ...?" or "Can I ...?" ("Can I help you?"), or explain "shall" in the \`glossary\` of a read_passage.` },
   could: { structure: "can-request", day: CAN_REQUEST_DAY, what: 'the polite request "Could you ...?" / "Could I ...?"', fix: `Rewrite the sentence without "could" (use "please": "Help me, please"), or explain "could" in the \`glossary\` of a read_passage.` },
   "can (request)": { structure: "can-request", day: CAN_REQUEST_DAY, what: 'a request or permission with can ("Can I have ...?", "Can we ...?", "Can you ..., please?")', fix: `Rewrite the sentence as a statement ("I want the menu, please") or explain the request in the \`glossary\` of a read_passage.` },
   than: { structure: "comparative", day: COMPARATIVE_DAY, what: 'the word "than" of the comparative', fix: `Rewrite the sentence without a comparison (for example "This bag is big"), or explain "than" in the \`glossary\` of a read_passage.` },
@@ -891,6 +969,14 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   out.set("wish + clause", { structure: "wish", day: WISH_DAY, verbs: pastForms, what: "wish + a clause (I wish I had more time, I wish I could swim, If only ...)", fix: `Use "I want" / "I would like" ("I want more time"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("must / might / can't have + participle (deduction)", { structure: "perfect-modals-deduction", day: PERFECT_MODALS_DAY, verbs: participles, what: "a perfect modal for a guess about the past (must / might / can't / could have + past participle: He must have been tired)", fix: `Use "I think" / "maybe" + the past simple ("Maybe he was tired"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set(", who / which (non-defining relative)", { structure: "non-defining-relative", day: NON_DEFINING_DAY, nouns: nounWords, verbs: verbForms, what: "a non-defining relative clause (a comma + who / which / where / whose: My friend, who lives in Chiang Mai, is a nurse)", fix: `Use two sentences ("My friend lives in Chiang Mai. She is a nurse"), or explain the form in the \`glossary\` of a read_passage.` });
+  // weeks 49-50 (phase 4): sentence-level keys, see usedForms
+  const usedToObjects = new Set<string>([...ingForms, ...nounWords, ...allAdjectives]);
+  out.set("have / get + thing + participle (causative)", { structure: "have-something-done", day: HAVE_SOMETHING_DONE_DAY, verbs: participles, what: "have / get something done (have / get + a thing + past participle: I had my hair cut)", fix: `Say who did it with an active verb ("The hairdresser cut my hair") or use go to + a place ("I went to the hairdresser's"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("be / get used to + noun / -ing", { structure: "be-used-to", day: BE_USED_TO_DAY, verbs: usedToObjects, adjectives: verbBases, what: "be / get used to + a noun or verb-ing (I am used to the heat. She is getting used to driving)", fix: `Use "It is normal for me" / "I like it now" or the past habit used to + a base verb (taught: "I used to live in Chiang Mai"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("Why don't we + verb (suggestion)", { structure: "suggestions-shall", day: SUGGESTIONS_DAY, verbs: verbBases, what: "a suggestion with Why don't we + a base verb (Why don't we take a taxi?)", fix: `Use "We can ..." or "Do you want to ...?", or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("Let's (suggestion)", { structure: "suggestions-shall", day: SUGGESTIONS_DAY, what: "a suggestion with Let's + a base verb (Let's have a break)", fix: `Use "We can ..." or "Do you want to ...?" ("Do you want to have a break?"), or explain "let's" in the \`glossary\` of a read_passage.` });
+  out.set("How about + -ing (suggestion)", { structure: "suggestions-shall", day: SUGGESTIONS_DAY, verbs: ingForms, what: "a suggestion with How about + verb-ing (How about going to the beach?)", fix: `Use "Do you want to ...?" ("Do you want to go to the beach?"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set(", isn't it? (question tag)", { structure: "question-tags", day: QUESTION_TAGS_DAY, what: "a question tag (It's cold, isn't it? You work here, don't you?)", fix: `Ask a plain yes / no question ("Is it cold?"), or explain the tag in the \`glossary\` of a read_passage.` });
   out.set("reported time / place words", { structure: "reported-time-place", day: REPORTED_TIME_PLACE_DAY, verbs: finite, what: "a time word of a report told later (that day, the next day, the day before, the previous week) in a reported statement", fix: `Keep the words of the speaker in a direct quote (He said: "I will come tomorrow."), or tell it as a fact with a day ("He came on Friday").` });
   out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
   out.set("most + adjective", { structure: "superlative", day: SUPERLATIVE_DAY, adjectives: mostAdj, what: `the superlative with "most" + a long adjective (the most expensive; superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "most" in the \`glossary\` of a read_passage.` });
@@ -1041,6 +1127,16 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
     add("must / might / can't have + participle (deduction)", !!pm && hasPerfectModal(s, pm.verbs ?? new Set()));
     const nd = gate.get(", who / which (non-defining relative)");
     add(", who / which (non-defining relative)", !!nd && hasNonDefiningRelative(s, nd.nouns ?? new Set(), nd.verbs ?? new Set()));
+    const cv = gate.get("have / get + thing + participle (causative)");
+    add("have / get + thing + participle (causative)", !!cv && hasCausative(s, cv.verbs ?? new Set()));
+    const bu = gate.get("be / get used to + noun / -ing");
+    add("be / get used to + noun / -ing", !!bu && hasBeUsedTo(s, bu.verbs ?? new Set(), bu.adjectives));
+    const wd = gate.get("Why don't we + verb (suggestion)");
+    add("Why don't we + verb (suggestion)", !!wd && hasWhyDontWe(s, wd.verbs ?? new Set()));
+    add("Let's (suggestion)", /\blet's\b/.test(s));
+    const ha = gate.get("How about + -ing (suggestion)");
+    add("How about + -ing (suggestion)", !!ha && hasHowAboutIng(s, ha.verbs ?? new Set()));
+    add(", isn't it? (question tag)", hasQuestionTag(s));
     const tr = gate.get("would've / 'd have + participle (third conditional, spoken)");
     add("would've / 'd have + participle (third conditional, spoken)", !!tr && hasThirdConditionalContracted(s, tr.verbs ?? new Set()));
   }

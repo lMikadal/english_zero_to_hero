@@ -6,7 +6,7 @@ import { checkFutureFormsAccept, checkPcFutureTime } from "./future-arrangement"
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const tr = (th: string, accept: string[]): Exercise => ({ id: exId(198, "write"), type: "translate_th_en", instruction, th, accept });
-const ctxOf = (ex: Exercise) => buildContext(data([lessonFile(198, [], [ex])], [vocabFile([vocabItem({ id: "v-meet", word: "meet", pos: "verb" })])]));
+const ctxOf = (ex: Exercise) => buildContext(data([lessonFile(198, [], [ex])], [vocabFile([vocabItem({ id: "v-meet", word: "meet", pos: "verb" }), vocabItem({ id: "v-look", word: "look", pos: "verb" }), vocabItem({ id: "v-hear", word: "hear", pos: "verb" })])]));
 
 describe("future-forms-accept (error): a translation whose model is the present continuous for the future also accepts going to", () => {
   const run = (accept: string[]) => checkFutureFormsAccept(ctxOf(tr("ฉันจะไปพบแอนวันศุกร์ (นัดไว้แล้ว)", accept))).map((p) => `${p.rule}:${p.severity ?? "error"}`);
@@ -16,6 +16,10 @@ describe("future-forms-accept (error): a translation whose model is the present 
     expect(run(["I am meeting Ann on Friday", "I am going to meet Ann on Friday"])).toEqual([]);
     expect(run(["I am reading a book"])).toEqual([]);
     expect(run(["I am going to meet Ann on Friday"])).toEqual([]);
+  });
+  it("does not ask for going to after I'm looking forward to (review PR 125: a feeling now, not an arrangement)", () => {
+    expect(run(["I look forward to hearing from you", "I'm looking forward to hearing from you"])).toEqual([]);
+    expect(run(["I look forward to meeting you on Friday", "I'm looking forward to meeting you on Friday"])).toEqual([]);
   });
 });
 

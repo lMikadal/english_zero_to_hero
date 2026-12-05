@@ -1,0 +1,343 @@
+{
+  "day": 348,
+  "phase": 4,
+  "week": 50,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Polite emails: formal and informal",
+    "th": "อีเมลสุภาพ: แบบทางการและไม่เป็นทางการ"
+  },
+  "objectives": [
+    {
+      "en": "Tell a formal email from an informal one, and use the parts of a polite work email",
+      "th": "แยกอีเมลแบบทางการกับไม่เป็นทางการ และใช้ส่วนต่าง ๆ ของอีเมลงานที่สุภาพ"
+    },
+    {
+      "en": "Use the words dear, regard, attach, forward, formal, informal, folder, hear",
+      "th": "ใช้คำ dear, regard, attach, forward, formal, informal, folder, hear"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-dear",
+    "v-regard",
+    "v-attach",
+    "v-forward",
+    "v-formal",
+    "v-informal",
+    "v-folder",
+    "v-hear"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The weak sound /ə/",
+        "th": "เสียงเบา /ə/"
+      },
+      "exercises": [
+        {
+          "id": "d348-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/ə/",
+          "tipTh": "พยางค์ที่ไม่เน้นในคำยาวมักเป็นเสียงเบา /ə/: /ə/ ใน attach, forward และ suggestion พูดสั้นและเบา แล้วเน้นพยางค์หลักให้ชัด (aTTACH, FORward) คนไทยมักออกเสียงทุกพยางค์ชัดเท่ากัน",
+          "examples": [
+            "attach",
+            "forward",
+            "suggestion"
+          ]
+        },
+        {
+          "id": "d348-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (พยางค์แรกของ attached ออกเสียงเบา /ə/)"
+          },
+          "text": "I have attached the report.",
+          "ipa": "/aɪ həv əˈtætʃt ðə rɪˈpɔːrt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: formal or informal?",
+        "th": "ฟัง: ทางการหรือไม่เป็นทางการ"
+      },
+      "exercises": [
+        {
+          "id": "d348-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: An email to a friend or to a colleague you know well is informal. You can start with Hi and finish with Thanks. An email to a hotel, a shop or a person you don't know is formal. Start with Dear, and finish with Kind regards.",
+          "question": {
+            "en": "How should you finish a formal email?",
+            "th": "ควรจบอีเมลแบบทางการอย่างไร"
+          },
+          "choices": [
+            "With Kind regards.",
+            "With Thanks.",
+            "With See you."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d348-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-dear"
+            },
+            {
+              "vocabId": "v-regard"
+            },
+            {
+              "vocabId": "v-attach"
+            },
+            {
+              "vocabId": "v-forward"
+            },
+            {
+              "vocabId": "v-formal"
+            },
+            {
+              "vocabId": "v-informal"
+            },
+            {
+              "vocabId": "v-folder"
+            },
+            {
+              "vocabId": "v-hear"
+            }
+          ]
+        },
+        {
+          "id": "d348-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: Hi Pim, I have attached the photos of the new reading corner. They are in the blue folder on my computer, too. I look forward to hearing your ideas. Thanks, Dan.",
+          "question": {
+            "en": "Is Dan's email to Pim formal or informal?",
+            "th": "อีเมลของแดนถึงพิมเป็นแบบทางการหรือไม่เป็นทางการ"
+          },
+          "choices": [
+            "Informal.",
+            "Formal.",
+            "It is not an email."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d348-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I look forward to hearing from you."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: emails in your life",
+        "th": "พูด: อีเมลในชีวิตของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d348-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Dear Lisa,",
+            "I am writing to confirm the new date.",
+            "Could you bring the books, please?",
+            "I have attached a map.",
+            "I look forward to hearing from you.",
+            "Kind regards, Dan.",
+            "This email is formal.",
+            "Hi Pim, thanks for helping me!",
+            "This email is informal.",
+            "The photos are in the blue folder."
+          ]
+        },
+        {
+          "id": "d348-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: อีเมลไหนทางการ อีเมลไหนไม่เป็นทางการ"
+          },
+          "prompt": "Think about the emails you write or get. Which emails are formal, and which are informal? Give two examples, and say how they start and finish.",
+          "sampleAnswer": "Emails to my manager and to customers are formal. I start with Dear and finish with Kind regards. Emails to my friends at work are informal: I start with Hi and finish with Thanks.",
+          "keywords": [
+            "formal",
+            "informal"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: two emails",
+        "th": "อ่าน: อีเมลสองฉบับ"
+      },
+      "exercises": [
+        {
+          "id": "d348-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Email 1. Subject: New delivery date. Dear Lisa, Thank you for calling this morning. I am writing to confirm the new delivery date for our books: Thursday at ten. Could you bring the books to the children's department, please? I have attached a map of the hospital. I look forward to hearing from you. Kind regards, Dan. Email 2. Subject: Books! Hi Pim, Good news: the books for the reading corner are coming on Thursday. The photos of the corner are in the blue folder. Shall we put the books on the shelf together? Thanks, Dan",
+          "questions": [
+            {
+              "question": {
+                "en": "Which email is formal?",
+                "th": "อีเมลฉบับไหนเป็นแบบทางการ"
+              },
+              "choices": [
+                "Email 1, to Lisa.",
+                "Email 2, to Pim.",
+                "Both of them."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Dan attach to his email to Lisa?",
+                "th": "แดนแนบอะไรไปกับอีเมลถึงลิซ่า"
+              },
+              "choices": [
+                "A map of the hospital.",
+                "Photos of the reading corner.",
+                "A list of books."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Dan's suggestion to Pim?",
+                "th": "แดนชวนพิมทำอะไร"
+              },
+              "choices": [
+                "Putting the books on the shelf together.",
+                "Calling the shop.",
+                "Writing to Lisa."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: parts of an email",
+        "th": "เขียน: ส่วนต่าง ๆ ของอีเมล"
+      },
+      "exercises": [
+        {
+          "id": "d348-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ Dear หรือ attached"
+          },
+          "text": "___ Lisa, thank you for calling. I have ___ a map of the hospital.",
+          "answer": [
+            "Dear",
+            "attached"
+          ]
+        },
+        {
+          "id": "d348-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "look",
+            "forward",
+            "to",
+            "hearing",
+            "from",
+            "you"
+          ],
+          "answer": "I look forward to hearing from you",
+          "statementOnly": true
+        },
+        {
+          "id": "d348-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันแนบรายงานมาแล้ว",
+          "accept": [
+            "I have attached the report",
+            "I attached the report",
+            "I have attached the report to this email",
+            "I attached the report to this email"
+          ]
+        },
+        {
+          "id": "d348-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันตั้งตารอที่จะได้พบคุณ",
+          "accept": [
+            "I look forward to meeting you",
+            "I look forward to seeing you",
+            "I'm looking forward to meeting you",
+            "I'm looking forward to seeing you"
+          ]
+        },
+        {
+          "id": "d348-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-attach",
+          "prompt": "เขียนหนึ่งประโยคที่ใช้ในอีเมลเพื่อบอกว่าแนบอะไรมา ใช้ attach",
+          "samples": [
+            {
+              "en": "I have attached the photos from our trip.",
+              "th": "ฉันแนบรูปจากทริปของเรามาแล้ว"
+            },
+            {
+              "en": "Please attach your report to the email.",
+              "th": "กรุณาแนบรายงานของคุณมากับอีเมล"
+            }
+          ]
+        },
+        {
+          "id": "d348-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-informal"
+        }
+      ]
+    }
+  ]
+}

@@ -93,3 +93,63 @@ export function checkSynonymComparativeAccept(ctx: RuleContext): Problem[] {
   }
   return problems;
 }
+
+// Review PR 125 (weeks 49-50):
+//  - "look-forward-accept" (ERROR): an accept list with "look forward to" also accepts "I'm / I am looking forward to" and the other way round (both are
+//    natural for ตั้งตารอ; future-forms-accept does not ask going to for them).
+//  - "still-order-accept" (WARNING): "still isn't / aren't / don't / is not ..." also needs the "is still not" order (contraction folding makes
+//    "still isn't" = "still is not", which is a different string from "is still not").
+//  - "tag-item-instruction" (WARNING): Thai ending in ใช่ไหม whose accepted answers are question tags must say "question tag" in the instruction
+//    (the plain question "Is it ...?" is not accepted, so the learner must know a tag is asked for).
+export const LOOK_FORWARD_ACCEPT_RULE = "look-forward-accept";
+export const STILL_ORDER_ACCEPT_RULE = "still-order-accept";
+export const TAG_ITEM_INSTRUCTION_RULE = "tag-item-instruction";
+const low = (s: string) => norm(s).toLowerCase();
+
+export function checkLookForwardAccept(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type !== "translate_th_en") continue;
+        const all = ex.accept.map(low);
+        const simple = all.some((a) => /\blook\s+forward\s+to\b/.test(a));
+        const continuous = all.some((a) => /\b(?:i'm|i\s+am|we're|we\s+are)\s+looking\s+forward\s+to\b/.test(a));
+        if (simple === continuous) continue;
+        problems.push({ rule: LOOK_FORWARD_ACCEPT_RULE, file, id: ex.id, message: `accept has ${simple ? '"look forward to" but not "I\'m looking forward to"' : '"I\'m looking forward to" but not "I look forward to"'}: both are natural for ตั้งตารอ (the -ing form is a little less formal). Add the other form.` });
+      }
+    }
+  }
+  return problems;
+}
+
+export function checkStillOrderAccept(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type !== "translate_th_en") continue;
+        const all = ex.accept.map(low);
+        const still = all.find((a) => /\bstill\s+(?:isn't|aren't|don't|doesn't|is\s+not|are\s+not|do\s+not|does\s+not)\b/.test(a));
+        if (!still || all.some((a) => /\b(?:is|are|'s|'re|do|does)\s+still\s+not\b/.test(a))) continue;
+        problems.push({ rule: STILL_ORDER_ACCEPT_RULE, file, id: ex.id, severity: "warning", message: `accept has "${still}" but not the order "is still not" (She is still not used to it, She's still not ...): add it; the grader folds isn't = is not but does not move still.` });
+      }
+    }
+  }
+  return problems;
+}
+
+const TAG_END = /,\s*(?:(?:is|are|am|was|were|do|does|did|have|has|had|can|could|will|would|shall|should)(?:n't)?|won't|can't)\s+(?:it|he|she|you|we|they|i|there)\s*\?\s*$/;
+export function checkTagItemInstruction(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type !== "translate_th_en" || !/ใช่ไหม\s*$/.test(ex.th.trim())) continue;
+        if (!TAG_END.test(low(ex.accept[0])) || /question tag/i.test(`${ex.instruction.th} ${ex.instruction.en ?? ""}`)) continue;
+        problems.push({ rule: TAG_ITEM_INSTRUCTION_RULE, file, id: ex.id, severity: "warning", message: `th "${ex.th}" ends in ใช่ไหม and the answers are question tags, but the instruction does not ask for one: write "แปลเป็นภาษาอังกฤษ ลงท้ายด้วย question tag" (the plain question is not accepted).` });
+      }
+    }
+  }
+  return problems;
+}

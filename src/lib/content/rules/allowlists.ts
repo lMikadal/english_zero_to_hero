@@ -55,7 +55,8 @@ export const NUMBER_WORDS_WITHOUT_ENTRY: readonly string[] = [];
  * arrange_words checks that a capitalised mid-sentence word is in this list (UI and content must agree).
  */
 export const PROPER_NAMES: readonly string[] = [
-  "Sam", "Ann", "Ben", "Mai", "Tom", "Nok", "Max", "Jen", "Jim", "Lek", "Jack", "Pim", "Kate", "Lisa", "Fon", "Rose", "Dan", "Leo", "Mali", "Ray", "Nan", "Thailand", "Bangkok", "England", "Japan", "Chiang",
+  "Sam", "Ann", "Ben", "Mai", "Tom", "Nok", "Max", "Jen", "Jim", "Lek", "Jack", "Pim", "Kate", "Lisa", "Fon", "Rose", "Dan", "Leo", "Mali", "Ray", "Nan", "Emma", "Thailand", "Bangkok", "England", "Japan", "Chiang",
+  // Emma (line above, week 49): a teacher from England at Rose's school in Bangkok (docs/CAST.md)
   "Thai", "Songkran", "Loy", "Krathong", // week 48: the Thai festivals (Songkran, Loy Krathong; a krathong is the small float) and the word Thai, not Oxford words
 ];
 
@@ -65,7 +66,7 @@ export const PROPER_NAMES: readonly string[] = [
  */
 export const THAI_NAMES: Readonly<Record<string, string>> = {
   Sam: "แซม", Ann: "แอน", Ben: "เบน", Mai: "ไหม", Tom: "ทอม", Nok: "นก", Max: "แม็กซ์", Jen: "เจน", Jim: "จิม", Lek: "เล็ก", Jack: "แจ็ค", Pim: "พิม",
-  Kate: "เคท", Lisa: "ลิซ่า", Fon: "ฝน", Rose: "โรส", Dan: "แดน", Leo: "ลีโอ", Mali: "มาลี", Ray: "เรย์", Nan: "แนน",
+  Kate: "เคท", Lisa: "ลิซ่า", Fon: "ฝน", Rose: "โรส", Dan: "แดน", Leo: "ลีโอ", Mali: "มาลี", Ray: "เรย์", Nan: "แนน", Emma: "เอ็มม่า",
 };
 
 /**

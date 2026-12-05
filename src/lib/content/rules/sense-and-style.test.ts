@@ -120,3 +120,14 @@ describe("pos-sense (review PR 118): a noun-only word used as a third-person ver
     for (const t of ["He works here.", "He has two changes of clothes."]) expect(run(t), t).toEqual([]);
   });
 });
+
+describe("pos-sense (week 49): have / get + a noun phrase + a participle is the causative, not a noun compound", () => {
+  const bank = [w("cut", "verb"), w("repair", "verb"), vocabItem({ id: "v-hair", word: "hair", pos: "noun", examples: ["x"] }), vocabItem({ id: "v-phone", word: "phone", pos: "noun", examples: ["x"] })];
+  const run = (t: string) => tags(checkPosSense(buildContext(data([lessonFile(337, [], [say(t, 337)])], [vocabFile(bank)]))));
+  it("is quiet on I had my hair cut / We got the phone repaired", () => {
+    for (const t of ["I had my hair cut at the hairdresser's.", "She has her hair cut every month.", "We got the phone repaired.", "Are you getting your hair cut?"]) expect(run(t), t).toEqual([]);
+  });
+  it("still warns on the noun use without have / get", () => {
+    expect(run("I like my hair cut.")).toEqual(["pos-sense:warning"]);
+  });
+});
