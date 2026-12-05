@@ -1,0 +1,386 @@
+{
+  "day": 344,
+  "phase": 4,
+  "week": 50,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Shall we have a break? Suggestions and offers",
+    "th": "พักกันไหม: การชวนและการเสนอ"
+  },
+  "objectives": [
+    {
+      "en": "Make suggestions with Shall we, Let's, Why don't we and How about + -ing, and offers with Shall I",
+      "th": "ชวนทำอะไรด้วย Shall we, Let's, Why don't we และ How about + -ing และเสนอช่วยด้วย Shall I"
+    },
+    {
+      "en": "Use the words shall, let, suggestion, chat, joke, break, lunchtime, absolutely",
+      "th": "ใช้คำ shall, let, suggestion, chat, joke, break, lunchtime, absolutely"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-shall",
+    "v-let",
+    "v-suggestion",
+    "v-chat",
+    "v-joke",
+    "v-break-noun",
+    "v-lunchtime",
+    "v-absolutely"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak shall",
+        "th": "shall เบา"
+      },
+      "exercises": [
+        {
+          "id": "d344-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/ʃəl/",
+          "tipTh": "shall ในคำถาม Shall we ...? และ Shall I ...? ออกเสียงเบา /ʃəl/ แล้วเน้นที่กริยาหลักแทน (Shall we START?) ถ้าพูด shall คำเดียวหรือเน้นเป็นพิเศษจึงออกเสียงเต็ม /ʃæl/",
+          "examples": [
+            "shall we",
+            "shall I"
+          ]
+        },
+        {
+          "id": "d344-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (shall ออกเสียงเบา /ʃəl/)"
+          },
+          "text": "Shall we have a short break?",
+          "ipa": "/ʃəl wi hæv ə ʃɔːrt breɪk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a long meeting",
+        "th": "ฟัง: การประชุมที่ยาวนาน"
+      },
+      "exercises": [
+        {
+          "id": "d344-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ชวนและเสนอ: Shall we / Let's / Why don't we / How about",
+          "bodyTh": "เสนอช่วย: Shall I + กริยา? = ให้ฉัน ... ไหม\nชวนกันทำ: Shall we + กริยา? / Let's + กริยา / Why don't we + กริยา? / How about + กริยา -ing?\nตอบรับ: Good idea! / Absolutely! ปฏิเสธสุภาพ: I'm not sure. How about ...?\nผิดบ่อย: Let's to go ✗ → Let's go ✓, How about go ✗ → How about going ✓",
+          "examples": [
+            {
+              "en": "Shall I open the window?",
+              "th": "ให้ฉันเปิดหน้าต่างไหม"
+            },
+            {
+              "en": "Shall we have lunch together on Friday?",
+              "th": "วันศุกร์กินข้าวกลางวันด้วยกันไหม"
+            },
+            {
+              "en": "Let's have a short break.",
+              "th": "พักกันสักครู่เถอะ"
+            },
+            {
+              "en": "Why don't we try the new restaurant?",
+              "th": "ลองไปร้านอาหารใหม่กันดีไหม"
+            },
+            {
+              "en": "How about ordering pizza?",
+              "th": "สั่งพิซซ่ากันดีไหม"
+            }
+          ],
+          "structures": [
+            "suggestions-shall"
+          ]
+        },
+        {
+          "id": "d344-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan's boss: We have talked for an hour, so let's have a short break. There is coffee and tea at the back. Shall we start again at half past ten?",
+          "question": {
+            "en": "What does Dan's boss suggest?",
+            "th": "เจ้านายของแดนชวนทำอะไร"
+          },
+          "choices": [
+            "A short break.",
+            "Lunch at a restaurant.",
+            "A new meeting tomorrow."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d344-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-shall"
+            },
+            {
+              "vocabId": "v-let"
+            },
+            {
+              "vocabId": "v-suggestion"
+            },
+            {
+              "vocabId": "v-chat"
+            },
+            {
+              "vocabId": "v-joke"
+            },
+            {
+              "vocabId": "v-break-noun"
+            },
+            {
+              "vocabId": "v-lunchtime"
+            },
+            {
+              "vocabId": "v-absolutely"
+            }
+          ]
+        },
+        {
+          "id": "d344-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Pim: Shall we have lunch together on Friday? Dan: Good idea! Why don't we try the new restaurant near the bank? Pim: It's always full at lunchtime. How about ordering pizza instead? Then we can eat in the office and chat. Dan: Absolutely! Shall I order it?",
+          "question": {
+            "en": "What does Pim suggest?",
+            "th": "พิมชวนทำอะไร"
+          },
+          "choices": [
+            "Ordering pizza.",
+            "Going to the new restaurant.",
+            "Having lunch on Monday."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d344-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Let's have a short break and chat for ten minutes."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: make suggestions",
+        "th": "พูด: ชวนทำอะไรด้วยกัน"
+      },
+      "exercises": [
+        {
+          "id": "d344-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Shall I open the window?",
+            "Shall we have a short break?",
+            "Let's have lunch together.",
+            "Why don't we try the new restaurant?",
+            "How about ordering pizza?",
+            "That's a good suggestion.",
+            "Absolutely!",
+            "We can chat at lunchtime.",
+            "Dan told a funny joke."
+          ]
+        },
+        {
+          "id": "d344-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: ชวนเพื่อนร่วมงานสามแบบ และเสนอช่วยหนึ่งอย่าง"
+          },
+          "prompt": "Your team wants to do something together after work this week. Make three suggestions with Shall we, Why don't we and How about (How about going ...?), and make one offer with Shall I.",
+          "sampleAnswer": "Shall we go out after work on Thursday? Why don't we try the new restaurant near the station? Or how about going to the cinema? Shall I check the times of the films?",
+          "keywords": [
+            "shall we",
+            "how about"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the team chat",
+        "th": "อ่าน: แชตของทีม"
+      },
+      "exercises": [
+        {
+          "id": "d344-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Team chat. Dan: Hi everyone! It's our secretary's birthday on Friday. Shall we have lunch together? Pim: Absolutely! Why don't we go to the noodle place near the bank? Dan: It's always full at lunchtime. How about ordering pizza instead? We can eat in the meeting room and chat. Pim: Good suggestion. Shall I buy a cake? Dan: Yes, please! And I'll tell some of my best jokes. Pim: No, not your jokes! Let's just sing and eat the cake.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why is Friday a special day?",
+                "th": "ทำไมวันศุกร์เป็นวันพิเศษ"
+              },
+              "choices": [
+                "It's the secretary's birthday.",
+                "It's Dan's birthday.",
+                "It's the last day of work."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why doesn't Dan want to go to the noodle place?",
+                "th": "ทำไมแดนไม่อยากไปร้านก๋วยเตี๋ยว"
+              },
+              "choices": [
+                "It's always full at lunchtime.",
+                "It's too expensive.",
+                "It's far from the office."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Pim offer to do?",
+                "th": "พิมเสนอว่าจะทำอะไร"
+              },
+              "choices": [
+                "Buy a cake.",
+                "Order the pizza.",
+                "Tell some jokes."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: suggestions and offers",
+        "th": "เขียน: การชวนและการเสนอ"
+      },
+      "exercises": [
+        {
+          "id": "d344-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม Shall และรูปที่ถูกของ order"
+          },
+          "text": "___ we have a break? How about ___ pizza for lunch?",
+          "answer": [
+            "Shall",
+            "ordering"
+          ]
+        },
+        {
+          "id": "d344-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Why",
+            "don't",
+            "we",
+            "try",
+            "the",
+            "new",
+            "restaurant"
+          ],
+          "answer": "Why don't we try the new restaurant"
+        },
+        {
+          "id": "d344-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เราพักกันสักครู่ไหม",
+          "accept": [
+            "Shall we have a short break?",
+            "Shall we have a break?",
+            "Shall we take a short break?",
+            "Shall we take a break?",
+            "Let's have a short break",
+            "Let's have a break",
+            "Let's take a short break",
+            "Let's take a break",
+            "Why don't we have a short break?",
+            "Why don't we have a break?",
+            "Why don't we take a short break?",
+            "Why don't we take a break?",
+            "How about having a short break?",
+            "How about having a break?",
+            "How about taking a short break?",
+            "How about taking a break?"
+          ]
+        },
+        {
+          "id": "d344-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ให้ฉันจองโต๊ะไหม",
+          "accept": [
+            "Shall I book a table?",
+            "Do you want me to book a table?",
+            "Would you like me to book a table?",
+            "Should I book a table?"
+          ]
+        },
+        {
+          "id": "d344-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-suggestion",
+          "prompt": "เขียนหนึ่งประโยคเรื่องข้อเสนอแนะในที่ทำงาน ที่บ้าน หรือกับเพื่อน ใช้ suggestion",
+          "samples": [
+            {
+              "en": "Does anyone have a suggestion for the team lunch?",
+              "th": "มีใครมีข้อเสนอแนะเรื่องมื้อกลางวันของทีมไหม"
+            },
+            {
+              "en": "My boss liked my suggestion, so now our meetings start at ten.",
+              "th": "เจ้านายชอบข้อเสนอของฉัน ตอนนี้การประชุมจึงเริ่มสิบโมง"
+            }
+          ]
+        },
+        {
+          "id": "d344-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-lunchtime"
+        }
+      ]
+    }
+  ]
+}

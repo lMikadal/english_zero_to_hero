@@ -1,0 +1,240 @@
+{
+  "day": 350,
+  "phase": 4,
+  "week": 50,
+  "type": "challenge",
+  "cefr": "B1",
+  "title": {
+    "en": "Challenge: a polite work email",
+    "th": "ภารกิจ: อีเมลงานที่สุภาพ"
+  },
+  "objectives": [
+    {
+      "en": "Write a polite work email (75-85 words) with Dear, I am writing to, Could you, I look forward to and Kind regards",
+      "th": "เขียนอีเมลงานที่สุภาพ (75-85 คำ) ด้วย Dear, I am writing to, Could you, I look forward to และ Kind regards"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d350-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (forward เน้นพยางค์แรก พยางค์หลังเบา /ə/)"
+          },
+          "text": "I look forward to hearing from you.",
+          "ipa": "/aɪ lʊk ˈfɔːrwərd tə ˈhɪrɪŋ frəm ju/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a model email",
+        "th": "ฟัง: อีเมลตัวอย่าง"
+      },
+      "exercises": [
+        {
+          "id": "d350-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Subject: Two weeks of holiday in the spring. Dear Jen, I am writing to ask for two weeks of holiday in the spring. I am going to visit England, and I have to get my visa soon. Could you tell me which two weeks are good for the department? Pim can deal with my work while I am away. I have attached my plan for the reading corner, so the work will not stop. I look forward to hearing from you. Kind regards, Dan",
+          "question": {
+            "en": "Why is Dan writing to Jen?",
+            "th": "แดนเขียนถึงเจนเพราะอะไร"
+          },
+          "choices": [
+            "To ask for two weeks of holiday.",
+            "To postpone a meeting.",
+            "To say thank you for a promotion."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d350-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Subject: Two weeks of holiday in the spring. Dear Jen, I am writing to ask for two weeks of holiday in the spring. I am going to visit England, and I have to get my visa soon. Could you tell me which two weeks are good for the department? Pim can deal with my work while I am away. I have attached my plan for the reading corner, so the work will not stop. I look forward to hearing from you. Kind regards, Dan",
+          "question": {
+            "en": "Who can deal with Dan's work while he is away?",
+            "th": "ใครจัดการงานของแดนได้ระหว่างที่เขาไม่อยู่"
+          },
+          "choices": [
+            "Pim.",
+            "Jen.",
+            "The secretary."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d350-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Could you tell me which two weeks are good for the department?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: your ideas first",
+        "th": "พูด: เล่าความคิดก่อนเขียน"
+      },
+      "exercises": [
+        {
+          "id": "d350-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Dear Jen,",
+            "I am writing to ask for two weeks of holiday.",
+            "Could you tell me which weeks are good?",
+            "Pim can deal with my work while I am away.",
+            "I have attached my plan.",
+            "I look forward to hearing from you.",
+            "Kind regards, Dan"
+          ]
+        },
+        {
+          "id": "d350-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่าความคิดก่อนเขียน"
+          },
+          "prompt": "Before you write, say your ideas: who will you write to (your manager or a colleague)? What will you ask for (a day off, a new meeting time, some help)? What will you ask with Could you ...? What will you attach?",
+          "sampleAnswer": "I will write to my manager. I want a day off next Friday, because my sister is getting married. I will ask: Could you tell me if Friday is possible? I will attach my plan for next week.",
+          "keywords": [
+            "could you",
+            "attach"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Dan's email",
+        "th": "อ่าน: อีเมลของแดน"
+      },
+      "exercises": [
+        {
+          "id": "d350-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Subject: Two weeks of holiday in the spring. Dear Jen, I am writing to ask for two weeks of holiday in the spring. I am going to visit England, and I have to get my visa soon. Could you tell me which two weeks are good for the department? Pim can deal with my work while I am away. I have attached my plan for the reading corner, so the work will not stop. I look forward to hearing from you. Kind regards, Dan",
+          "questions": [
+            {
+              "question": {
+                "en": "Which sentence is the polite question?",
+                "th": "ประโยคไหนเป็นคำถามแบบสุภาพ"
+              },
+              "choices": [
+                "Could you tell me which two weeks are good for the department?",
+                "I am going to visit England.",
+                "Kind regards, Dan"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Dan attach?",
+                "th": "แดนแนบอะไรมา"
+              },
+              "choices": [
+                "His plan for the reading corner.",
+                "His visa.",
+                "A photo of England."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write your email",
+        "th": "เขียนอีเมลของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d350-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "am",
+            "writing",
+            "to",
+            "ask",
+            "for",
+            "a",
+            "day",
+            "off"
+          ],
+          "answer": "I am writing to ask for a day off",
+          "statementOnly": true
+        },
+        {
+          "id": "d350-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ช่วยบอกฉันได้ไหมว่าวันศุกร์สะดวกไหม",
+          "accept": [
+            "Could you tell me if Friday is possible?",
+            "Could you tell me if Friday is convenient?",
+            "Could you tell me whether Friday is possible?",
+            "Could you tell me whether Friday is convenient?",
+            "Can you tell me if Friday is possible?",
+            "Can you tell me if Friday is convenient?",
+            "Can you tell me whether Friday is possible?",
+            "Can you tell me whether Friday is convenient?"
+          ]
+        },
+        {
+          "id": "d350-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันตั้งตารอคำตอบจากคุณ",
+          "accept": [
+            "I look forward to hearing from you"
+          ]
+        },
+        {
+          "id": "d350-write-04",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนอีเมลตามรายการตรวจ แล้วอ่านทวนว่าครบทุกข้อ"
+          },
+          "prompt": "Write a polite email to your manager or a colleague (75-85 words): ask for a day off, a new meeting time or some help. Check: 1) Dear + a name, 2) I am writing to ..., 3) one question with Could you ...?, 4) one more detail (I have attached ... or ... can deal with ...), 5) I look forward to hearing from you., 6) Kind regards + your name, 7) 75-85 words.",
+          "minWords": 75
+        }
+      ]
+    }
+  ]
+}

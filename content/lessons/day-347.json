@@ -1,0 +1,417 @@
+{
+  "day": 347,
+  "phase": 4,
+  "week": 50,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "On the phone at work",
+    "th": "คุยโทรศัพท์ที่ทำงาน"
+  },
+  "objectives": [
+    {
+      "en": "Make and answer phone calls at work: ask someone to repeat, take a message and postpone a meeting",
+      "th": "โทรและรับโทรศัพท์ที่ทำงาน: ขอให้พูดซ้ำ รับฝากข้อความ และเลื่อนนัดประชุม"
+    },
+    {
+      "en": "Use the words pardon, deal, handle, brief, postpone, suppose",
+      "th": "ใช้คำ pardon, deal, handle, brief, postpone, suppose"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-pardon",
+    "v-deal",
+    "v-handle",
+    "v-brief",
+    "v-postpone",
+    "v-suppose"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /p/ in pardon",
+        "th": "เสียง /p/ ใน pardon"
+      },
+      "exercises": [
+        {
+          "id": "d347-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "p",
+          "ipa": "/p/",
+          "tipTh": "pardon และ postpone ขึ้นต้นด้วย /p/ ที่มีลมพ่นออกมาแรง ๆ คล้าย พ ไม่ใช่ ป ลองเอากระดาษไว้หน้าปาก ถ้าพูดถูก กระดาษจะขยับ",
+          "examples": [
+            "pardon",
+            "postpone",
+            "people"
+          ]
+        },
+        {
+          "id": "d347-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (/p/ ใน pardon มีลมพ่น)"
+          },
+          "text": "Pardon? Could you say that again?",
+          "ipa": "/ˈpɑːrdn kʊd ju seɪ ðæt əˈɡen/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: phone calls",
+        "th": "ฟัง: การคุยโทรศัพท์"
+      },
+      "exercises": [
+        {
+          "id": "d347-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Secretary: Good morning, children's department. How can I help you? Man: Hello, can I speak to Dan, please? Secretary: I'm sorry, he's in a meeting. Can I take a message? Man: Yes, it's about the ... Secretary: Pardon? The line is bad. Could you say that again, please?",
+          "question": {
+            "en": "Why can't Dan answer the phone?",
+            "th": "ทำไมแดนรับโทรศัพท์ไม่ได้"
+          },
+          "choices": [
+            "He is in a meeting.",
+            "He is on holiday.",
+            "The line is bad."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d347-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-pardon"
+            },
+            {
+              "vocabId": "v-deal"
+            },
+            {
+              "vocabId": "v-handle"
+            },
+            {
+              "vocabId": "v-brief"
+            },
+            {
+              "vocabId": "v-postpone"
+            },
+            {
+              "vocabId": "v-suppose"
+            }
+          ]
+        },
+        {
+          "id": "d347-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Woman: Hello, this is the book shop. I'm sorry, but we have to postpone the delivery of your books until Thursday. Secretary: I see. I suppose that's fine, but I'll check with Dan. Don't worry, I'll deal with it. Thank you for calling.",
+          "question": {
+            "en": "When will the books arrive?",
+            "th": "หนังสือจะมาถึงเมื่อไร"
+          },
+          "choices": [
+            "On Thursday.",
+            "On Monday.",
+            "Tomorrow."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d347-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Could you say that again, please? The line is bad."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: on the phone",
+        "th": "พูด: ทางโทรศัพท์"
+      },
+      "exercises": [
+        {
+          "id": "d347-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Pardon? Could you say that again?",
+            "I'm sorry, he's in a meeting.",
+            "Can I take a message?",
+            "Please keep your message brief.",
+            "We have to postpone the delivery.",
+            "I suppose that's fine.",
+            "Don't worry. I'll deal with it.",
+            "She handles the phone for the whole department."
+          ]
+        },
+        {
+          "id": "d347-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: โทรไปขอเลื่อนนัดประชุม"
+          },
+          "scenario": {
+            "en": "You have a meeting with a manager at another company on Friday, but you can't go. You call the company to postpone the meeting.",
+            "th": "คุณมีนัดประชุมกับผู้จัดการของอีกบริษัทหนึ่งวันศุกร์ แต่ไปไม่ได้ คุณจึงโทรไปที่บริษัทเพื่อขอเลื่อนนัด"
+          },
+          "aiRole": "a polite receptionist at a company",
+          "goals": [
+            {
+              "en": "Say who you are and why you are calling",
+              "th": "บอกว่าคุณเป็นใครและโทรมาเรื่องอะไร"
+            },
+            {
+              "en": "Ask to postpone the meeting",
+              "th": "ขอเลื่อนนัดประชุม"
+            },
+            {
+              "en": "Suggest a new day",
+              "th": "เสนอวันใหม่"
+            },
+            {
+              "en": "Spell your name",
+              "th": "สะกดชื่อของคุณ"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Good afternoon. How can I help you?",
+                "th": "สวัสดีค่ะ มีอะไรให้ช่วยคะ"
+              },
+              "sample": {
+                "en": "Hello, this is Nok. I'm calling about my meeting with your manager on Friday.",
+                "th": "สวัสดีครับ ผมนกนะครับ โทรมาเรื่องนัดประชุมกับผู้จัดการของคุณวันศุกร์ครับ"
+              },
+              "hint": {
+                "th": "บอกชื่อและเรื่องที่โทรมา"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. What would you like to do?",
+                "th": "เข้าใจแล้วค่ะ ต้องการทำอย่างไรคะ"
+              },
+              "sample": {
+                "en": "I'm sorry, but I have to postpone it. I have to go to another meeting.",
+                "th": "ขอโทษครับ แต่ผมต้องขอเลื่อนครับ ผมต้องไปประชุมอีกที่หนึ่ง"
+              },
+              "hint": {
+                "th": "ขอเลื่อนนัดพร้อมเหตุผล"
+              }
+            },
+            {
+              "partner": {
+                "en": "Let me check. Which day is good for you?",
+                "th": "ขอดูก่อนนะคะ วันไหนสะดวกสำหรับคุณคะ"
+              },
+              "sample": {
+                "en": "How about Tuesday morning next week?",
+                "th": "วันอังคารหน้าช่วงเช้าได้ไหมครับ"
+              },
+              "hint": {
+                "th": "เสนอวันใหม่"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. Could you spell your name for me, please?",
+                "th": "ขอบคุณค่ะ ช่วยสะกดชื่อให้หน่อยได้ไหมคะ"
+              },
+              "sample": {
+                "en": "Yes. It's Nok: N, O, K.",
+                "th": "ได้ครับ นก สะกดว่า N, O, K ครับ"
+              },
+              "hint": {
+                "th": "สะกดชื่อ"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a phone message",
+        "th": "อ่าน: ข้อความทางโทรศัพท์"
+      },
+      "exercises": [
+        {
+          "id": "d347-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Phone message. For: Dan. From: the book shop. Time: quarter past ten. Her message was brief. Message: The books for the reading corner can't come on Monday. The shop has to postpone the delivery until Thursday. Please call them back before five if Thursday is a problem. I suppose Thursday is fine for us, but please check. If you are busy, I can deal with it. I handle the other deliveries too. Your secretary",
+          "questions": [
+            {
+              "question": {
+                "en": "Who called?",
+                "th": "ใครโทรมา"
+              },
+              "choices": [
+                "The book shop.",
+                "Dan's boss.",
+                "The hospital in Chiang Mai."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What should Dan do if Thursday is a problem?",
+                "th": "ถ้าวันพฤหัสไม่สะดวก แดนควรทำอะไร"
+              },
+              "choices": [
+                "Call the shop back before five.",
+                "Go to the shop on Monday.",
+                "Write an email to the secretary."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does the secretary offer?",
+                "th": "เลขาฯ เสนอว่าจะทำอะไร"
+              },
+              "choices": [
+                "To deal with it.",
+                "To buy the books.",
+                "To postpone the meeting."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: on the phone",
+        "th": "เขียน: ภาษาทางโทรศัพท์"
+      },
+      "exercises": [
+        {
+          "id": "d347-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ Pardon หรือ postpone"
+          },
+          "text": "___? Could you say that again? We have to ___ the meeting until Friday.",
+          "answer": [
+            "Pardon",
+            "postpone"
+          ]
+        },
+        {
+          "id": "d347-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "We",
+            "have",
+            "to",
+            "postpone",
+            "the",
+            "meeting",
+            "until",
+            "Friday"
+          ],
+          "answer": "We have to postpone the meeting until Friday",
+          "statementOnly": true
+        },
+        {
+          "id": "d347-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ไม่ต้องห่วง ฉันจะจัดการเอง",
+          "accept": [
+            "Don't worry, I'll deal with it",
+            "Don't worry, I'll handle it",
+            "Don't worry, I'll deal with it myself",
+            "Don't worry, I'll handle it myself",
+            "Don't worry. I'll deal with it",
+            "Don't worry. I'll handle it",
+            "Don't worry. I'll deal with it myself",
+            "Don't worry. I'll handle it myself"
+          ]
+        },
+        {
+          "id": "d347-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ช่วยฝากข้อความสั้น ๆ ได้ไหม",
+          "accept": [
+            "Could you leave a brief message?",
+            "Could you leave a brief message, please?",
+            "Could you leave a short message?",
+            "Could you leave a short message, please?",
+            "Can you leave a brief message?",
+            "Can you leave a brief message, please?",
+            "Can you leave a short message?",
+            "Can you leave a short message, please?",
+            "Could you please leave a brief message?",
+            "Could you please leave a short message?",
+            "Can you please leave a brief message?",
+            "Can you please leave a short message?"
+          ]
+        },
+        {
+          "id": "d347-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-handle",
+          "prompt": "เขียนหนึ่งประโยคเรื่องงานหรือปัญหาที่คุณหรือคนอื่นรับมือ ใช้ handle",
+          "samples": [
+            {
+              "en": "I handle all the emails in our office.",
+              "th": "ฉันดูแลอีเมลทั้งหมดในออฟฟิศของเรา"
+            },
+            {
+              "en": "She handled the angry customer very politely.",
+              "th": "เธอรับมือกับลูกค้าที่โกรธได้อย่างสุภาพมาก"
+            }
+          ]
+        },
+        {
+          "id": "d347-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-postpone"
+        }
+      ]
+    }
+  ]
+}

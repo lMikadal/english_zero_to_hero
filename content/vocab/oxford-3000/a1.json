@@ -12815,12 +12815,24 @@
     "forms": { "past": "let", "pastParticiple": "let" }
   },
   {
+    "id": "v-hear",
+    "word": "hear",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/hɪr/", "uk": "/hɪə/" },
+    "th": "ได้ยิน; ... from = ได้รับข่าวหรือคำตอบจาก",
+    "topics": ["communication"],
+    "examples": [{ "en": "I look forward to hearing from you.", "th": "ฉันตั้งตารอคำตอบจากคุณ" }, { "en": "Can you hear me? The line is bad.", "th": "ได้ยินฉันไหม สัญญาณไม่ค่อยดี" }],
+    "collocations": ["hear from", "hear about"],
+    "forms": { "past": "heard", "pastParticiple": "heard" }
+  },
+  {
     "id": "v-dear",
     "word": "dear",
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A1" },
     "ipa": { "us": "/dɪr/", "uk": "/dɪə/" },
-    "th": "เรียน (คำขึ้นต้นจดหมายหรืออีเมล), ที่รัก",
+    "th": "คำขึ้นต้นจดหมายหรืออีเมล (เรียน ...), ที่รัก",
     "topics": ["communication"],
     "examples": [{ "en": "Dear Emma, thank you for your email.", "th": "เรียนคุณเอ็มม่า ขอบคุณสำหรับอีเมลของคุณ" }, { "en": "Dear Ann, I hope you are well.", "th": "แอนที่รัก หวังว่าเธอสบายดีนะ" }],
     "collocations": ["Dear Sir or Madam"],
