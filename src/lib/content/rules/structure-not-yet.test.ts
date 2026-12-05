@@ -12,10 +12,8 @@ const ids = (s: string) => structuresIn(s, H).map((x) => x.id);
 const POSITIVE: [string, string][] = [
   ["modal-passive", "The park will be opened by the mayor."], ["modal-passive", "The road is being repaired by the town."], ["modal-passive", "The work will be finished by the team."], 
   ["bare-quote-command", "The referee says stop."], ["bare-quote-command", "The teacher said wait."],
-  ["shall", "Shall we go?"], ["shall", "Shall I help you?"],
   ["contracted-perfect", "He's been to Japan."], ["contracted-perfect", "I've seen it."], ["contracted-perfect", "She's gone home."],
   ["have-got", "I have got a cat."], ["have-got", "She's got a bag."], ["have-got", "I've got a pen."],
-  ["question-tag", "It is cold, isn't it?"], ["question-tag", "You like tea, don't you?"],
 ];
 const NEGATIVE: string[] = [
   "He has been tired.", "She has been married for ten years.", "The shop is closed.", "He was born in May.", "I am married.", "She is lost.", "He has been to Japan.", "It has been a long day.", "We have been busy.", "No one is hurt.", "The bag is red.",
@@ -56,7 +54,9 @@ describe("structure-not-yet detectors: every structure the validator should hold
   });
   it("puts every phase-4 structure on its real day from the approved outline (docs/CURRICULUM.md 7.3), so day 271 does not unlock them all at once", () => {
     const dayOf = (id: string) => STRUCTURE_DETECTORS.find((d) => d.id === id)?.day;
-    expect(Object.fromEntries(["shall", "question-tag"].map((id) => [id, dayOf(id)]))).toEqual({ shall: 344, "question-tag": 345 });
+    // shall / suggestions (344) and question tags (345) are ERROR gates of grammar-not-yet since weeks 49-50: no phase-4 warning detector is left
+    expect(STRUCTURE_DETECTORS.filter((d) => ["shall", "question-tag"].includes(d.id))).toEqual([]);
+    expect(STRUCTURE_DETECTORS.filter((d) => d.day >= PHASE_4_DAY && d.day < NEVER_DAY).map((d) => [d.id, d.day])).toEqual([]);
     // not taught as a model at all (CURRICULUM 7.6: have got is only named on a card; a bare quoted command is a style error): never allowed
     expect(dayOf("have-got")).toBe(NEVER_DAY);
     expect(dayOf("bare-quote-command")).toBe(NEVER_DAY);

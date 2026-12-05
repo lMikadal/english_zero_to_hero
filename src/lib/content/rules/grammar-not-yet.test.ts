@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, RELATIVE_WHERE_WHOSE_DAY, PHRASAL_VERBS_1_DAY, PHRASAL_VERBS_2_DAY, MODALS_DEDUCTION_DAY, THERE_WAS_DAY, REFLEXIVES_DAY, PAST_PERFECT_DAY, PAST_PERFECT_STORY_DAY, PP_CONTINUOUS_DAY, PERFECT_PASSIVE_DAY, REPORTED_STATEMENTS_DAY, REPORTED_TIME_PLACE_DAY, REPORTED_QUESTIONS_DAY, REPORTED_COMMANDS_DAY, ALTHOUGH_HOWEVER_DAY, PURPOSE_DAY, DESPITE_DAY, IT_ADJ_TO_DAY, THIRD_CONDITIONAL_DAY, THIRD_CONDITIONAL_REGRET_DAY, SHOULD_HAVE_DAY, WISH_DAY, PERFECT_MODALS_DAY, NON_DEFINING_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, RELATIVE_WHERE_WHOSE_DAY, PHRASAL_VERBS_1_DAY, PHRASAL_VERBS_2_DAY, MODALS_DEDUCTION_DAY, THERE_WAS_DAY, REFLEXIVES_DAY, PAST_PERFECT_DAY, PAST_PERFECT_STORY_DAY, PP_CONTINUOUS_DAY, PERFECT_PASSIVE_DAY, REPORTED_STATEMENTS_DAY, REPORTED_TIME_PLACE_DAY, REPORTED_QUESTIONS_DAY, REPORTED_COMMANDS_DAY, ALTHOUGH_HOWEVER_DAY, PURPOSE_DAY, DESPITE_DAY, IT_ADJ_TO_DAY, THIRD_CONDITIONAL_DAY, THIRD_CONDITIONAL_REGRET_DAY, SHOULD_HAVE_DAY, WISH_DAY, PERFECT_MODALS_DAY, NON_DEFINING_DAY, HAVE_SOMETHING_DONE_DAY, BE_USED_TO_DAY, SUGGESTIONS_DAY, QUESTION_TAGS_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -1198,5 +1198,57 @@ describe("phase 4 weeks 47-48: should have 323, wish 324, the perfect modals of 
       expect(has(331, t, 331), t).toBe(false);
     }
     for (const t of ["Who is that man?", "Leo, who is that?", "Excuse me, where is the bank?", "The man who lives here is a doctor.", "Ann, where are you?", "It was cold, which bag did you take?", "I know Leo, and he knows me.", "Use who or that for people, which or that for things."]) expect(has(250, t, 331), t).toBe(false);
+  });
+});
+
+describe("phase 4 weeks 49-50: have something done 337, be / get used to 338, suggestions 344, question tags 345 (shall and tags were warnings of structure-not-yet)", () => {
+  const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
+  const noun = (word: string) => vocabItem({ id: `v-${word}-n`, word, pos: "noun" });
+  const bank = [vb("cut", { past: "cut", pastParticiple: "cut" }), vb("repair"), vb("fix"), vb("wash"), vb("paint"), vb("finish"), vb("check"), vb("live"), vb("drive", { past: "drove", pastParticiple: "driven" }),
+    vb("eat", { past: "ate", pastParticiple: "eaten" }), vb("go", { past: "went", pastParticiple: "gone" }), vb("arrive"), vb("get", { past: "got", pastParticiple: "got" }), vb("use"), vb("smoke"),
+    vb("make", { past: "made", pastParticiple: "made" }), vb("call"), vb("take", { past: "took", pastParticiple: "taken" }), vb("open"), vb("have", { past: "had", pastParticiple: "had" }), vb("play"), vb("know", { past: "knew", pastParticiple: "known" }),
+    noun("hair"), noun("phone"), noun("car"), noun("house"), noun("bike"), noun("eye"), noun("nail"), noun("friend"), noun("cat"), noun("heat"), noun("food"), noun("noise"), noun("bread"), noun("lunch"), noun("letter"),
+    noun("child"), noun("post"), noun("bus"), noun("cold"), noun("work"), noun("window"), noun("beach"), noun("taxi")];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  const has = (day: number, t: string, d: number) => at(day, t).some((p) => p.message.includes(`first allowed on day ${d}`));
+  it("registers the days and the structures", () => {
+    expect([HAVE_SOMETHING_DONE_DAY, BE_USED_TO_DAY, SUGGESTIONS_DAY, QUESTION_TAGS_DAY]).toEqual([337, 338, 344, 345]);
+    for (const [id, day] of [["have-something-done", 337], ["be-used-to", 338], ["suggestions-shall", 344], ["question-tags", 345]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
+  });
+  it("have / has / had / get / got + a noun phrase (a determiner or a possessive and a noun, or it / them) + a past participle is gated at 337 (an error)", () => {
+    for (const t of ["I had my hair cut yesterday.", "We are having our house painted.", "Leo gets his bike repaired at the shop.", "Dan got the car washed.", "You should have your eyes checked.",
+      "I've had my phone repaired.", "Did you get it fixed?", "She has her nails done every month.", "Have you had your hair cut?", "We will get them checked."]) {
+      expect(has(336, t, 337), t).toBe(true);
+      expect(has(337, t, 337), t).toBe(false);
+    }
+    expect(at(336, "I had my hair cut yesterday.").every((p) => p.severity !== "warning")).toBe(true);
+  });
+  it("the present perfect, have + a noun, questions that start with have and a participle after a name word are not the causative", () => {
+    for (const t of ["I have finished the work.", "Have the children eaten?", "Has the post arrived?", "Where have the children gone?", "I have a friend called Tom.", "I have a cat.",
+      "I had my lunch and went home.", "We got the bus.", "I have had a cold.", "I got a used car.", "After I had my lunch, I washed the bus.", "When I got the letter I opened it.", "Have the boys finished their work?",
+      "They have known my family for years.", "I had to go.", "He has a cut on his hand."]) expect(has(250, t, 337), t).toBe(false);
+  });
+  it("be / get used to + a noun, a pronoun or verb-ing is gated at 338; used to + a base verb (a past habit, day 177) and the passive is used to + verb stay free", () => {
+    for (const t of ["I am used to the heat.", "She isn't used to spicy food.", "We are getting used to living here.", "You will get used to it.", "Dan is not used to driving on the left.",
+      "I'm used to getting up early.", "He got used to the noise.", "Are you used to the food?", "Emma is used to it now."]) {
+      expect(has(337, t, 338), t).toBe(true);
+      expect(has(338, t, 338), t).toBe(false);
+    }
+    for (const t of ["I used to live in Chiang Mai.", "Did you use to play football?", "This knife is used to cut bread.", "It is used to make paper.", "Ray used to smoke."]) expect(has(250, t, 338), t).toBe(false);
+  });
+  it("shall, let's, why don't we + verb and how about + verb-ing are gated at 344", () => {
+    for (const t of ["Shall we go to the beach?", "Shall I open the window?", "Let's have lunch.", "Let's not go.", "Why don't we take a taxi?", "How about going to the beach?", "What shall we do?"]) {
+      expect(has(343, t, 344), t).toBe(true);
+      expect(has(344, t, 344), t).toBe(false);
+    }
+    for (const t of ["Why don't you like it?", "How about you?", "How about lunch?", "Why do we need it?", "How are you?", "I know a lot about cooking."]) expect(has(250, t, 344), t).toBe(false);
+  });
+  it("a question tag (a comma + an auxiliary (+ n't) + a pronoun + ? at the end) is gated at 345", () => {
+    for (const t of ["It is cold, isn't it?", "You like tea, don't you?", "You're new here, aren't you?", "She can swim, can't she?", "You will come, won't you?", "He wasn't there, was he?", "I'm late, aren't I?",
+      "Ann: You work in sales, don't you?"]) {
+      expect(has(344, t, 345), t).toBe(true);
+      expect(has(345, t, 345), t).toBe(false);
+    }
+    for (const t of ["Are you new here?", "Ann, are you ready?", "Is it cold?", "Leo, can you help me?", "Excuse me, is this your bag?"]) expect(has(250, t, 345), t).toBe(false);
   });
 });
