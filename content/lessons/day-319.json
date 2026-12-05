@@ -1,0 +1,386 @@
+{
+  "day": 319,
+  "phase": 4,
+  "week": 46,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Forgetting things on a trip",
+    "th": "ลืมของตอนเดินทาง"
+  },
+  "objectives": [
+    {
+      "en": "Talk about packing and things that people forget on a trip",
+      "th": "พูดเรื่องการจัดกระเป๋าและของที่คนมักลืมตอนเดินทาง"
+    },
+    {
+      "en": "Use two idioms about mistakes: learn the hard way, better safe than sorry",
+      "th": "ใช้สำนวนเรื่องความผิดพลาด learn the hard way และ better safe than sorry"
+    },
+    {
+      "en": "Say the plural endings of socks, pyjamas and sunglasses",
+      "th": "ออกเสียงท้ายพหูพจน์ของ socks, pyjamas และ sunglasses"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-currency",
+    "v-cable",
+    "v-sunglasses",
+    "v-toothpaste",
+    "v-tube",
+    "v-recognise",
+    "v-pyjamas"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Plural endings",
+        "th": "เสียงท้ายพหูพจน์"
+      },
+      "exercises": [
+        {
+          "id": "d319-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "s",
+          "ipa": "/s/ /z/",
+          "tipTh": "-s ท้ายพหูพจน์มีสามเสียง: หลังเสียงไม่ก้อง เป็น /s/ (socks sɑːks) หลังเสียงก้องหรือสระ เป็น /z/ (pyjamas pəˈdʒɑːməz) หลัง s, sh, ch เป็น /ɪz/ (sunglasses ˈsʌnɡlæsɪz) คนไทยมักไม่ออกเสียงท้ายเลย",
+          "examples": [
+            "socks",
+            "pyjamas",
+            "sunglasses"
+          ]
+        },
+        {
+          "id": "d319-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม ออกเสียงท้ายพหูพจน์ให้ครบ"
+          },
+          "text": "I packed my socks, my pyjamas and my sunglasses.",
+          "ipa": "/aɪ pækt maɪ sɑːks maɪ pəˈdʒɑːməz ənd maɪ ˈsʌnɡlæsɪz/",
+          "phonemes": [
+            "s",
+            "z"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: we forgot something",
+        "th": "ฟัง: เราลืมของ"
+      },
+      "exercises": [
+        {
+          "id": "d319-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: On our trip to the hills, I forgot the cable for my phone and the toothpaste! Luckily, the hotel had a small tube of toothpaste. But I couldn't charge my phone, so I didn't take many photos.",
+          "question": {
+            "en": "Why didn't Rose take many photos?",
+            "th": "ทำไมโรสถ่ายรูปไม่ค่อยได้"
+          },
+          "choices": [
+            "She couldn't charge her phone.",
+            "It was too dark.",
+            "She lost her phone."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d319-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-currency"
+            },
+            {
+              "vocabId": "v-cable"
+            },
+            {
+              "vocabId": "v-sunglasses"
+            },
+            {
+              "vocabId": "v-toothpaste"
+            },
+            {
+              "vocabId": "v-tube"
+            },
+            {
+              "vocabId": "v-recognise"
+            },
+            {
+              "vocabId": "v-pyjamas"
+            }
+          ]
+        },
+        {
+          "id": "d319-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: On my last trip to Chiang Mai, I left my wallet at security. Luckily, an officer recognised that it was mine from the photo on my card, and the airline sent it to Mali's house. If the officer hadn't found it, I would have had no money in Chiang Mai.",
+          "question": {
+            "en": "How did the officer know that the wallet was Nan's?",
+            "th": "เจ้าหน้าที่รู้ได้อย่างไรว่ากระเป๋าสตางค์เป็นของแนน"
+          },
+          "choices": [
+            "From the photo on her card.",
+            "Nan called him.",
+            "Mali told him."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d319-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Don't forget your sunglasses and your socks."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what do you forget?",
+        "th": "พูด: คุณมักลืมอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d319-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Don't forget your sunglasses.",
+            "I forgot the toothpaste.",
+            "Buy a small tube of toothpaste.",
+            "Pack some warm socks.",
+            "I forgot my pyjamas.",
+            "I forgot the cable for my phone.",
+            "Dan will need some currency for England.",
+            "I recognised my bag at the airport."
+          ]
+        },
+        {
+          "id": "d319-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เวลาเดินทางคุณมักลืมอะไร (แต่งได้) เล่าครั้งหนึ่งที่ลืมของ และบอกว่าถ้าตอนนั้นไม่ลืม อะไรจะต่างไป ใช้ If I hadn't forgotten ..., I would have ..."
+          },
+          "prompt": "What do you often forget when you travel? Tell about one time when you forgot something. What would have happened if you had remembered it?",
+          "sampleAnswer": "I often forget my sunglasses. Last year I went to the beach, but I didn't take them, and the sun was very strong. I had a headache all afternoon. If I hadn't forgotten my sunglasses, I would have enjoyed the day more.",
+          "keywords": [
+            "forgot",
+            "if i hadn't"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Dan's list for England",
+        "th": "อ่าน: รายการของแดนสำหรับอังกฤษ"
+      },
+      "exercises": [
+        {
+          "id": "d319-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Dan's list for England. Dan will fly to England in the spring, so he is making a list. He needs his passport, his visa and some currency for England. The hotel has heating, but the nights are cold, so he will pack warm socks and his pyjamas. He will also take his phone, the cable for it, and a tube of toothpaste. Rose told him about her trip to the hills: she forgot her cable and the toothpaste, and she learned the hard way. Ray said, \"Check your list twice. Better safe than sorry!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What will Dan need for money?",
+                "th": "แดนต้องใช้อะไรเป็นเงิน"
+              },
+              "choices": [
+                "Some currency for England.",
+                "Only his bank card.",
+                "Only baht."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why will Dan pack warm socks?",
+                "th": "ทำไมแดนจะแพ็กถุงเท้าอุ่น ๆ"
+              },
+              "choices": [
+                "The nights are cold.",
+                "The hotel has no heating.",
+                "He will go skiing."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Ray tell Dan to do?",
+                "th": "เรย์บอกให้แดนทำอะไร"
+              },
+              "choices": [
+                "Check his list twice.",
+                "Buy a new phone.",
+                "Take sunglasses."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "d319-read-02",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านสำนวนแล้วฟังตัวอย่าง",
+            "en": "Read the idioms and listen to the examples"
+          },
+          "titleTh": "สำนวนประจำสัปดาห์",
+          "bodyTh": "สำนวนที่ใช้เวลาพูดถึงความผิดพลาดและการระวังไว้ก่อน เป็นภาษาพูดแบบเป็นกันเอง",
+          "examples": [
+            {
+              "en": "Nan learned the hard way: now she always checks her bag twice.",
+              "th": "แนนได้บทเรียนจากความผิดพลาด ตอนนี้เธอตรวจกระเป๋าสองรอบเสมอ"
+            },
+            {
+              "en": "Take an umbrella. It might not rain, but better safe than sorry.",
+              "th": "เอาร่มไปด้วย ฝนอาจไม่ตก แต่กันไว้ดีกว่าแก้"
+            }
+          ],
+          "structures": [
+            "idiom"
+          ],
+          "table": [
+            [
+              "สำนวน",
+              "ความหมาย"
+            ],
+            [
+              "learn the hard way",
+              "ได้บทเรียนจากความผิดพลาดของตัวเอง"
+            ],
+            [
+              "better safe than sorry",
+              "กันไว้ดีกว่าแก้"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: packing for a trip",
+        "th": "เขียน: จัดกระเป๋าเดินทาง"
+      },
+      "exercises": [
+        {
+          "id": "d319-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม currency หรือ cable ในช่องว่าง"
+          },
+          "text": "The ___ of Thailand is the baht. I forgot the ___ for my phone.",
+          "answer": [
+            "currency",
+            "cable"
+          ]
+        },
+        {
+          "id": "d319-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Pack",
+            "some",
+            "warm",
+            "socks",
+            "for",
+            "the",
+            "mountains"
+          ],
+          "answer": "Pack some warm socks for the mountains",
+          "statementOnly": true
+        },
+        {
+          "id": "d319-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "อย่าลืมแว่นกันแดดนะ",
+          "accept": [
+            "Don't forget your sunglasses",
+            "Don't forget the sunglasses",
+            "Don't forget to take your sunglasses",
+            "Don't forget to bring your sunglasses"
+          ]
+        },
+        {
+          "id": "d319-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ If + hadn't ..., would have ...)"
+          },
+          "th": "ถ้าเจ้าหน้าที่ไม่เจอกระเป๋าสตางค์ แนนก็คงไม่มีเงินใช้ที่เชียงใหม่",
+          "accept": [
+            "If the officer hadn't found the wallet, Nan would have had no money in Chiang Mai",
+            "If the officer hadn't found the wallet, Nan wouldn't have had any money in Chiang Mai",
+            "If the officer hadn't found her wallet, Nan would have had no money in Chiang Mai",
+            "If the officer hadn't found her wallet, Nan wouldn't have had any money in Chiang Mai",
+            "Nan would have had no money in Chiang Mai if the officer hadn't found the wallet",
+            "Nan would have had no money in Chiang Mai if the officer hadn't found her wallet",
+            "Nan wouldn't have had any money in Chiang Mai if the officer hadn't found the wallet",
+            "Nan wouldn't have had any money in Chiang Mai if the officer hadn't found her wallet"
+          ]
+        },
+        {
+          "id": "d319-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-recognise",
+          "prompt": "เขียนหนึ่งประโยคเรื่องคนหรือของที่คุณจำได้ (หรือจำไม่ได้) ใช้ recognise",
+          "samples": [
+            {
+              "en": "I didn't recognise my teacher when she wasn't wearing her glasses.",
+              "th": "ฉันจำครูไม่ได้ตอนที่เธอไม่ใส่แว่น"
+            },
+            {
+              "en": "Leo recognised his bag because of its colour.",
+              "th": "ลีโอจำกระเป๋าของตัวเองได้เพราะสีของมัน"
+            }
+          ]
+        },
+        {
+          "id": "d319-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-sunglasses"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "day": 320,
+  "phase": 4,
+  "week": 46,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Life so far",
+    "th": "ชีวิตที่ผ่านมา"
+  },
+  "objectives": [
+    {
+      "en": "Talk about big decisions in your life so far and what would have happened without them",
+      "th": "พูดเรื่องการตัดสินใจครั้งสำคัญในชีวิตที่ผ่านมา และอะไรจะเกิดขึ้นถ้าไม่ได้ตัดสินใจแบบนั้น"
+    },
+    {
+      "en": "Ask and answer questions about someone's life",
+      "th": "ถามและตอบเรื่องชีวิตของคนอื่น"
+    },
+    {
+      "en": "Stress success on the second part and confidence on the first",
+      "th": "เน้นพยางค์ที่สองของ success และพยางค์แรกของ confidence"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-consider",
+    "v-success",
+    "v-sense",
+    "v-wise",
+    "v-hostel",
+    "v-confidence",
+    "v-youth",
+    "v-retirement"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in success and confidence",
+        "th": "การเน้นพยางค์ใน success และ confidence"
+      },
+      "exercises": [
+        {
+          "id": "d320-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "success เน้นพยางค์ที่สอง səkˈses (cc ออกเสียง /ks/) confidence เน้นพยางค์แรก ˈkɑːnfɪdəns และ retirement เน้นพยางค์ที่สอง rɪˈtaɪərmənt คนไทยมักพูด success เป็น ซัก-เซส หนักเท่ากัน",
+          "examples": [
+            "success",
+            "confidence",
+            "retirement"
+          ]
+        },
+        {
+          "id": "d320-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์แรกของ confidence"
+          },
+          "text": "Travelling alone gave Nan confidence.",
+          "ipa": "/ˈtrævəlɪŋ əˈloʊn ɡeɪv næn ˈkɑːnfɪdəns/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: my life so far",
+        "th": "ฟัง: ชีวิตของฉันที่ผ่านมา"
+      },
+      "exercises": [
+        {
+          "id": "d320-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ray: I retired ten years ago. In my youth I could run fast, but now I walk. In my retirement I walk every day and I look after my stamps. My retirement is a happy time. If I hadn't retired, I wouldn't have had time for my long walks.",
+          "question": {
+            "en": "What does Ray do in his retirement?",
+            "th": "เรย์ทำอะไรหลังเกษียณ"
+          },
+          "choices": [
+            "He walks every day and looks after his stamps.",
+            "He works at a bank.",
+            "He plays football."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d320-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-consider"
+            },
+            {
+              "vocabId": "v-success"
+            },
+            {
+              "vocabId": "v-sense"
+            },
+            {
+              "vocabId": "v-wise"
+            },
+            {
+              "vocabId": "v-hostel"
+            },
+            {
+              "vocabId": "v-confidence"
+            },
+            {
+              "vocabId": "v-youth"
+            },
+            {
+              "vocabId": "v-retirement"
+            }
+          ]
+        },
+        {
+          "id": "d320-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: In my youth I travelled around Thailand alone and stayed in hostels. It gave me confidence. If I hadn't travelled alone, I wouldn't have met so many interesting people.",
+          "question": {
+            "en": "What did travelling alone give Nan?",
+            "th": "การเดินทางคนเดียวให้อะไรกับแนน"
+          },
+          "choices": [
+            "Confidence.",
+            "A lot of money.",
+            "A new job."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d320-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Mali: I started painting when I was thirty. My friends said that it was too late, but I didn't listen, and painting was a big success for me. If I had listened to them, I wouldn't have won a prize two years ago!",
+          "question": {
+            "en": "What would Mali not have done if she had listened to her friends?",
+            "th": "ถ้ามาลีเชื่อเพื่อน เธอคงไม่ได้ทำอะไร"
+          },
+          "choices": [
+            "Won a prize.",
+            "Moved to Chiang Mai.",
+            "Met Ray."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d320-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "When Nan was young, she stayed in hostels."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: your life so far",
+        "th": "พูด: ชีวิตของคุณที่ผ่านมา"
+      },
+      "exercises": [
+        {
+          "id": "d320-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "He considered many jobs.",
+            "Hard work is the key to success.",
+            "Your plan makes sense.",
+            "It was a wise decision.",
+            "Nan stayed in cheap hostels.",
+            "Travelling alone gave her confidence.",
+            "In his youth, Ray could run fast.",
+            "Ray enjoys his retirement."
+          ]
+        },
+        {
+          "id": "d320-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: เพื่อนใหม่ถามเรื่องชีวิตที่ผ่านมาของคุณ (แต่งได้) ตอบทีละตาด้วยเสียงหรือพิมพ์"
+          },
+          "scenario": {
+            "en": "A new friend asks you about your life so far.",
+            "th": "เพื่อนใหม่ถามเรื่องชีวิตที่ผ่านมาของคุณ"
+          },
+          "aiRole": "a new friend who is curious about your life",
+          "goals": [
+            {
+              "en": "Say where you grew up",
+              "th": "บอกว่าคุณเติบโตที่ไหน"
+            },
+            {
+              "en": "Talk about a big decision",
+              "th": "เล่าเรื่องการตัดสินใจครั้งสำคัญ"
+            },
+            {
+              "en": "Say what would have happened without it",
+              "th": "บอกว่าอะไรจะเกิดขึ้นถ้าไม่ได้ตัดสินใจแบบนั้น"
+            },
+            {
+              "en": "Say what you regret",
+              "th": "บอกสิ่งที่คุณเสียใจ"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "So, tell me about your life. Where did you grow up?",
+                "th": "เล่าเรื่องชีวิตของคุณให้ฟังหน่อย คุณเติบโตที่ไหน"
+              },
+              "sample": {
+                "en": "I grew up in a small town near the sea.",
+                "th": "ฉันเติบโตในเมืองเล็ก ๆ ใกล้ทะเล"
+              },
+              "hint": {
+                "th": "บอกว่าคุณเติบโตที่ไหน"
+              }
+            },
+            {
+              "partner": {
+                "en": "What was the biggest decision of your life?",
+                "th": "การตัดสินใจครั้งใหญ่ที่สุดในชีวิตของคุณคืออะไร"
+              },
+              "sample": {
+                "en": "I moved to Bangkok for a job when I was twenty-two.",
+                "th": "ฉันย้ายมากรุงเทพฯ เพื่อทำงานตอนอายุยี่สิบสอง"
+              },
+              "hint": {
+                "th": "เล่าเรื่องการตัดสินใจครั้งสำคัญ"
+              }
+            },
+            {
+              "partner": {
+                "en": "And what would have happened if you hadn't made that decision?",
+                "th": "แล้วถ้าไม่ได้ตัดสินใจแบบนั้น จะเกิดอะไรขึ้น"
+              },
+              "sample": {
+                "en": "If I hadn't moved, I wouldn't have met my best friends.",
+                "th": "ถ้าฉันไม่ได้ย้ายมา ฉันก็คงไม่ได้เจอเพื่อนสนิท"
+              },
+              "hint": {
+                "th": "ใช้ If I hadn't ..., I wouldn't have ..."
+              }
+            },
+            {
+              "partner": {
+                "en": "Is there anything that you regret?",
+                "th": "มีอะไรที่คุณเสียใจภายหลังไหม"
+              },
+              "sample": {
+                "en": "Yes, a little. I regret that I didn't learn English earlier.",
+                "th": "มีนิดหน่อย ฉันเสียใจที่ไม่ได้เรียนภาษาอังกฤษให้เร็วกว่านี้"
+              },
+              "hint": {
+                "th": "บอกสิ่งที่คุณเสียใจ (หรือบอกว่าไม่มี)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: my cousin's life so far",
+        "th": "อ่าน: ชีวิตที่ผ่านมาของลูกพี่ลูกน้องผม"
+      },
+      "exercises": [
+        {
+          "id": "d320-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "My cousin's life so far, by Leo. My cousin graduated two years ago. Then he worked for a company, but he did not enjoy it, so he left last year. He considered many jobs, and in November he started work at the hospital. It was a wise decision: he met his girlfriend there, and soon he will start as an assistant nurse. If he hadn't left the company, he wouldn't have met her. He says that it makes sense to choose a job that you love. His success gives me confidence.",
+          "questions": [
+            {
+              "question": {
+                "en": "When did Leo's cousin leave the company?",
+                "th": "ลูกพี่ลูกน้องของลีโอลาออกจากบริษัทเมื่อไร"
+              },
+              "choices": [
+                "Last year.",
+                "Two years ago.",
+                "In November."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where did he meet his girlfriend?",
+                "th": "เขาเจอแฟนที่ไหน"
+              },
+              "choices": [
+                "At the hospital.",
+                "At the company.",
+                "At school."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does he say makes sense?",
+                "th": "เขาบอกว่าอะไรสมเหตุสมผล"
+              },
+              "choices": [
+                "To choose a job that you love.",
+                "To stay in the same company.",
+                "To work at night."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my life so far",
+        "th": "เขียน: ชีวิตของฉันที่ผ่านมา"
+      },
+      "exercises": [
+        {
+          "id": "d320-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม sense หรือ wise ในช่องว่าง"
+          },
+          "text": "It makes ___ to set off early. Ray is old and ___.",
+          "answer": [
+            "sense",
+            "wise"
+          ]
+        },
+        {
+          "id": "d320-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "If",
+            "he",
+            "hadn't",
+            "left",
+            "the",
+            "company",
+            "he",
+            "wouldn't",
+            "have",
+            "met",
+            "her"
+          ],
+          "answer": "If he hadn't left the company he wouldn't have met her",
+          "statementOnly": true,
+          "accept": [
+            "He wouldn't have met her if he hadn't left the company"
+          ]
+        },
+        {
+          "id": "d320-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ If + hadn't ..., wouldn't have ...)"
+          },
+          "th": "ถ้าลูกพี่ลูกน้องของลีโอไม่ได้ลาออกจากบริษัท เขาก็คงไม่ได้เจอแฟน",
+          "accept": [
+            "If Leo's cousin hadn't left the company, he wouldn't have met his girlfriend",
+            "If Leo's cousin hadn't left his company, he wouldn't have met his girlfriend",
+            "Leo's cousin wouldn't have met his girlfriend if he hadn't left the company",
+            "Leo's cousin wouldn't have met his girlfriend if he hadn't left his company",
+            "If he hadn't left the company, Leo's cousin wouldn't have met his girlfriend",
+            "If he hadn't left his company, Leo's cousin wouldn't have met his girlfriend"
+          ]
+        },
+        {
+          "id": "d320-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ It is + คำคุณศัพท์ + to)"
+          },
+          "th": "การเลือกงานที่คุณรักเป็นเรื่องสำคัญ",
+          "accept": [
+            "It is important to choose a job that you love",
+            "It is important to choose a job which you love",
+            "It is important to choose a job you love",
+            "Choosing a job that you love is important",
+            "Choosing a job which you love is important",
+            "Choosing a job you love is important"
+          ]
+        },
+        {
+          "id": "d320-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-consider",
+          "prompt": "เขียนหนึ่งประโยคเรื่องสิ่งที่คุณหรือคนอื่นเคยพิจารณาหรือกำลังพิจารณา ใช้ consider",
+          "samples": [
+            {
+              "en": "Before I moved, I considered many cities.",
+              "th": "ก่อนย้าย ฉันพิจารณาหลายเมือง"
+            },
+            {
+              "en": "My sister is considering a new job.",
+              "th": "พี่สาวของฉันกำลังพิจารณางานใหม่"
+            }
+          ]
+        },
+        {
+          "id": "d320-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-success"
+        }
+      ]
+    }
+  ]
+}

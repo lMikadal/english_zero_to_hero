@@ -15,11 +15,9 @@ const POSITIVE: [string, string][] = [
   ["non-defining-relative", "My friend, who lives in Chiang Mai, is a nurse."], ["non-defining-relative", "Leo, who is nine, likes chess."], ["non-defining-relative", "The house, which is old, is big."],
   ["shall", "Shall we go?"], ["shall", "Shall I help you?"],
   ["perfect-modal", "He must have been tired."], ["perfect-modal", "She might have gone home."], ["perfect-modal", "It can't have been the cat."], ["should-have", "You should have visited Mali."], ["should-have", "We shouldn't have eaten it."], ["perfect-modal", "They may not have seen it."],
-  ["third-conditional", "I would have gone."], ["third-conditional", "We wouldn't have seen it."], ["third-conditional", "I'd have visited Mali."],
   ["contracted-perfect", "He's been to Japan."], ["contracted-perfect", "I've seen it."], ["contracted-perfect", "She's gone home."],
   ["have-got", "I have got a cat."], ["have-got", "She's got a bag."], ["have-got", "I've got a pen."],
   ["question-tag", "It is cold, isn't it?"], ["question-tag", "You like tea, don't you?"],
-  ["it-adj-to", "It is easy to learn English."], ["it-adj-to", "It's important to rest."],
 ];
 const NEGATIVE: string[] = [
   "He has been tired.", "She has been married for ten years.", "The shop is closed.", "He was born in May.", "I am married.", "She is lost.", "He has been to Japan.", "It has been a long day.", "We have been busy.", "No one is hurt.", "The bag is red.",
@@ -60,8 +58,8 @@ describe("structure-not-yet detectors: every structure the validator should hold
   });
   it("puts every phase-4 structure on its real day from the approved outline (docs/CURRICULUM.md 7.3), so day 271 does not unlock them all at once", () => {
     const dayOf = (id: string) => STRUCTURE_DETECTORS.find((d) => d.id === id)?.day;
-    expect(Object.fromEntries(["it-adj-to", "third-conditional", "should-have", "perfect-modal", "non-defining-relative", "shall", "question-tag"].map((id) => [id, dayOf(id)]))).toEqual({
-      "it-adj-to": 310, "third-conditional": 316, "should-have": 323,
+    expect(Object.fromEntries(["should-have", "perfect-modal", "non-defining-relative", "shall", "question-tag"].map((id) => [id, dayOf(id)]))).toEqual({
+      "should-have": 323,
       "perfect-modal": 330, "non-defining-relative": 331, shall: 344, "question-tag": 345,
     });
     // not taught as a model at all (CURRICULUM 7.6: have got is only named on a card; a bare quoted command is a style error): never allowed
@@ -71,8 +69,12 @@ describe("structure-not-yet detectors: every structure the validator should hold
     expect(dayOf("modal-passive")).toBe(NEVER_DAY);
     expect(NEVER_DAY).toBeGreaterThan(365);
     // there was / will be (271), the past perfect (274), the present perfect continuous (281), the perfect passive (282), reported statements (288, 289),
-    // reported questions (295) and commands (296) are ERROR gates of grammar-not-yet: no warning detector left before day 310
-    expect(STRUCTURE_DETECTORS.filter((d) => d.day >= PHASE_4_DAY && d.day < 310).map((d) => [d.id, d.day])).toEqual([]);
+    // reported questions (295) and commands (296), It is + adjective + to (310) and the third conditional (316, 317) are ERROR gates of
+    // grammar-not-yet: no warning detector left before day 323
+    expect(STRUCTURE_DETECTORS.filter((d) => d.day >= PHASE_4_DAY && d.day < 323).map((d) => [d.id, d.day])).toEqual([]);
+    expect(STRUCTURE_DETECTORS.filter((d) => d.id === "it-adj-to" || d.id === "third-conditional")).toEqual([]);
+    expect(ids("It is easy to learn English.")).toEqual([]);
+    expect(ids("I would have gone.")).toEqual([]);
     expect(STRUCTURE_DETECTORS.filter((d) => d.id === "reported-question" || d.id === "reported-command")).toEqual([]);
     expect(ids("Leo asked if I was ready.")).toEqual([]);
     expect(ids("The doctor told me to rest.")).toEqual([]);

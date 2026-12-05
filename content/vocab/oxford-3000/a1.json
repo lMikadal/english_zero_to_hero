@@ -12741,5 +12741,29 @@
     "examples": [{ "en": "Ray's blood pressure has changed a little.", "th": "ความดันโลหิตของเรย์เปลี่ยนไปเล็กน้อย" }, { "en": "Leo changed his shoes after football.", "th": "ลีโอเปลี่ยนรองเท้าหลังเล่นฟุตบอล" }],
     "collocations": ["change your password"],
     "forms": { "past": "changed", "pastParticiple": "changed" }
+  },
+  {
+    "id": "v-bath",
+    "word": "bath",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/bæθ/", "uk": "/bɑːθ/" },
+    "th": "การอาบน้ำในอ่าง อ่างอาบน้ำ",
+    "topics": ["home", "daily_routine"],
+    "examples": [{ "en": "A bath uses more water than a short shower.", "th": "การอาบน้ำในอ่างใช้น้ำมากกว่าการอาบฝักบัวสั้น ๆ" }, { "en": "The hotel room had a big bath.", "th": "ห้องในโรงแรมมีอ่างอาบน้ำใหญ่" }],
+    "collocations": ["have a bath", "a hot bath"],
+    "forms": { "plural": "baths" }
+  },
+  {
+    "id": "v-example",
+    "word": "example",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ɪɡˈzæmpl/", "uk": "/ɪɡˈzɑːmpl/" },
+    "th": "ตัวอย่าง (for example = ตัวอย่างเช่น)",
+    "topics": ["communication"],
+    "examples": [{ "en": "We can help wildlife. For example, we can pick up plastic.", "th": "เราช่วยสัตว์ป่าได้ ตัวอย่างเช่น เราเก็บพลาสติกได้" }, { "en": "Can you give me an example?", "th": "ช่วยยกตัวอย่างให้หน่อยได้ไหม" }],
+    "collocations": ["for example", "give an example"],
+    "forms": { "plural": "examples" }
   }
 ]

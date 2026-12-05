@@ -1,0 +1,441 @@
+{
+  "day": 318,
+  "phase": 4,
+  "week": 46,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Missing a flight",
+    "th": "ตกเครื่องบิน"
+  },
+  "objectives": [
+    {
+      "en": "Understand announcements and talk about missing a flight or a train",
+      "th": "ฟังประกาศเข้าใจ และพูดเรื่องการตกเครื่องบินหรือตกรถไฟ"
+    },
+    {
+      "en": "Ask for a new flight at the airline counter",
+      "th": "ขอเปลี่ยนเที่ยวบินที่เคาน์เตอร์สายการบิน"
+    },
+    {
+      "en": "Stress the first part of actually and certainly",
+      "th": "เน้นพยางค์แรกของ actually และ certainly"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-depart",
+    "v-actually",
+    "v-anyway",
+    "v-nowhere",
+    "v-certainly",
+    "v-familiar",
+    "v-motorbike"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in actually",
+        "th": "การเน้นพยางค์ใน actually"
+      },
+      "exercises": [
+        {
+          "id": "d318-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "actually เน้นพยางค์แรก ˈæktʃuəli และ ct ออกเสียง /ktʃ/ certainly ก็เน้นพยางค์แรก ˈsɜːrtnli ส่วน familiar เน้นพยางค์ที่สอง fəˈmɪliər คนไทยมักเน้นพยางค์สุดท้าย",
+          "examples": [
+            "actually",
+            "certainly",
+            "familiar"
+          ]
+        },
+        {
+          "id": "d318-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์แรกของ actually"
+          },
+          "text": "Actually, the flight departs at seven.",
+          "ipa": "/ˈæktʃuəli ðə flaɪt dɪˈpɑːrts ət ˈsevn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: at the airport",
+        "th": "ฟัง: ที่สนามบิน"
+      },
+      "exercises": [
+        {
+          "id": "d318-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังประกาศแล้วตอบคำถาม"
+          },
+          "audioText": "Announcement: Good morning. The flight to Chiang Mai departs at seven fifteen from gate twelve. Passengers must be at the gate by a quarter to seven. Thank you.",
+          "question": {
+            "en": "What time does the flight depart?",
+            "th": "เที่ยวบินออกกี่โมง"
+          },
+          "choices": [
+            "At seven fifteen.",
+            "At a quarter to seven.",
+            "At twelve o'clock."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d318-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-depart"
+            },
+            {
+              "vocabId": "v-actually"
+            },
+            {
+              "vocabId": "v-anyway"
+            },
+            {
+              "vocabId": "v-nowhere"
+            },
+            {
+              "vocabId": "v-certainly"
+            },
+            {
+              "vocabId": "v-familiar"
+            },
+            {
+              "vocabId": "v-motorbike"
+            }
+          ]
+        },
+        {
+          "id": "d318-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Man: Last month I almost missed a flight. The traffic was terrible, so I got out of the taxi and took a motorbike taxi. I arrived at the counter just in time. If I had stayed in the taxi, I would have missed the flight. Next time I will certainly set off earlier.",
+          "question": {
+            "en": "How did the man get to the airport in time?",
+            "th": "ผู้ชายไปสนามบินทันได้อย่างไร"
+          },
+          "choices": [
+            "He took a motorbike taxi.",
+            "He took the train.",
+            "He ran."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d318-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ann: We almost missed our flight home from Japan last winter. My father thought that it departed at nine, but actually it departed at eight! Anyway, we rushed to the airport, and we got on the plane just in time.",
+          "question": {
+            "en": "What was Ann's father's mistake?",
+            "th": "พ่อของแอนพลาดเรื่องอะไร"
+          },
+          "choices": [
+            "He thought that the flight departed at nine.",
+            "He forgot the passports.",
+            "He went to the wrong airport."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d318-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Actually, the flight departs at seven, not eight."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at the airline counter",
+        "th": "พูด: ที่เคาน์เตอร์สายการบิน"
+      },
+      "exercises": [
+        {
+          "id": "d318-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The flight departs at seven.",
+            "Actually, it departs at eight.",
+            "Anyway, we arrived on time.",
+            "There was nowhere to sit at the gate.",
+            "I will certainly check the time next time.",
+            "Your face is familiar.",
+            "He took a motorbike taxi to the airport."
+          ]
+        },
+        {
+          "id": "d318-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: คุณตกเครื่องและไปขอเที่ยวบินใหม่ที่เคาน์เตอร์สายการบิน ตอบทีละตาด้วยเสียงหรือพิมพ์"
+          },
+          "scenario": {
+            "en": "You missed your flight to Chiang Mai. Talk to the woman at the airline counter.",
+            "th": "คุณตกเครื่องไปเชียงใหม่ คุยกับพนักงานที่เคาน์เตอร์สายการบิน"
+          },
+          "aiRole": "a helpful airline worker at the counter",
+          "goals": [
+            {
+              "en": "Say that you missed your flight",
+              "th": "บอกว่าคุณตกเครื่อง"
+            },
+            {
+              "en": "Say what happened",
+              "th": "เล่าว่าเกิดอะไรขึ้น"
+            },
+            {
+              "en": "Choose a new flight",
+              "th": "เลือกเที่ยวบินใหม่"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Good morning. How can I help you?",
+                "th": "สวัสดีค่ะ ให้ช่วยอะไรคะ"
+              },
+              "sample": {
+                "en": "Good morning. I'm sorry, but I missed my flight to Chiang Mai.",
+                "th": "สวัสดีค่ะ ขอโทษนะคะ ฉันตกเครื่องไปเชียงใหม่"
+              },
+              "hint": {
+                "th": "บอกว่าคุณตกเครื่อง"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. What happened?",
+                "th": "เข้าใจค่ะ เกิดอะไรขึ้นคะ"
+              },
+              "sample": {
+                "en": "The traffic was terrible, and I arrived too late.",
+                "th": "รถติดมาก ฉันเลยมาถึงสายเกินไป"
+              },
+              "hint": {
+                "th": "เล่าว่าเกิดอะไรขึ้น"
+              }
+            },
+            {
+              "partner": {
+                "en": "There are two flights this afternoon: one at two and one at five. Which one would you like?",
+                "th": "บ่ายนี้มีสองเที่ยวบินค่ะ บ่ายสองโมงกับห้าโมงเย็น อยากได้เที่ยวไหนคะ"
+              },
+              "sample": {
+                "en": "The flight at two, please.",
+                "th": "เที่ยวบ่ายสองโมงค่ะ"
+              },
+              "hint": {
+                "th": "เลือกเที่ยวบิน"
+              }
+            },
+            {
+              "partner": {
+                "en": "Can I see your ticket, please?",
+                "th": "ขอดูตั๋วหน่อยค่ะ"
+              },
+              "sample": {
+                "en": "Yes. This is my ticket.",
+                "th": "ได้ค่ะ นี่ตั๋วของฉัน"
+              },
+              "hint": {
+                "th": "ยื่นตั๋วให้"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: how not to miss a flight",
+        "th": "อ่าน: วิธีไม่ให้ตกเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d318-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "How not to miss a flight. First, check the time on your ticket. Many people actually read the wrong time! Then set off early, because the traffic can be terrible. If you are late, a motorbike taxi can be faster than a car. When you arrive, check the screens: sometimes the gate changes. The airport may be familiar to you, but do not stay in the shops for too long, because the queue at the gate can be long. There is often nowhere to sit near the gate, too. Anyway, if you miss your flight, go to the airline counter. They will certainly try to help you.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why should you set off early?",
+                "th": "ทำไมควรออกเดินทางแต่เช้า"
+              },
+              "choices": [
+                "The traffic can be terrible.",
+                "The shops close early.",
+                "The flight is free."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What can be faster than a car?",
+                "th": "อะไรเร็วกว่ารถยนต์ได้"
+              },
+              "choices": [
+                "A motorbike taxi.",
+                "A bus.",
+                "A train to the gate."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where should you go if you miss your flight?",
+                "th": "ถ้าตกเครื่องควรไปที่ไหน"
+              },
+              "choices": [
+                "To the airline counter.",
+                "To the shops.",
+                "Home."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: missing a flight",
+        "th": "เขียน: ตกเครื่องบิน"
+      },
+      "exercises": [
+        {
+          "id": "d318-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม Actually หรือ Anyway ในช่องว่าง"
+          },
+          "text": "I thought it was far, but ___, it was very near. The bus was late. ___, we arrived on time.",
+          "answer": [
+            "actually",
+            "Anyway"
+          ]
+        },
+        {
+          "id": "d318-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "There",
+            "was",
+            "nowhere",
+            "to",
+            "sit",
+            "at",
+            "the",
+            "gate"
+          ],
+          "answer": "There was nowhere to sit at the gate",
+          "statementOnly": true
+        },
+        {
+          "id": "d318-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ Actually,)"
+          },
+          "th": "ที่จริงแล้วเที่ยวบินออกเจ็ดโมง ไม่ใช่แปดโมง",
+          "accept": [
+            "Actually, the flight departs at seven, not eight",
+            "Actually, the flight leaves at seven, not eight",
+            "Actually, the flight is at seven, not eight",
+            "Actually, the flight departs at seven o'clock, not eight o'clock",
+            "Actually, the flight leaves at seven o'clock, not eight o'clock",
+            "Actually, the flight departs at seven, not at eight",
+            "Actually, the flight leaves at seven, not at eight"
+          ]
+        },
+        {
+          "id": "d318-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ If + had ..., would have ...)"
+          },
+          "th": "ถ้าเขาอยู่ในแท็กซี่ต่อ เขาก็คงตกเครื่องไปแล้ว",
+          "accept": [
+            "If he had stayed in the taxi, he would have missed the flight",
+            "If he had stayed in the taxi, he would have missed his flight",
+            "If he had stayed in the taxi, he'd have missed the flight",
+            "If he had stayed in the taxi, he'd have missed his flight",
+            "If he'd stayed in the taxi, he would have missed the flight",
+            "If he'd stayed in the taxi, he would have missed his flight",
+            "If he'd stayed in the taxi, he'd have missed the flight",
+            "If he'd stayed in the taxi, he'd have missed his flight",
+            "He would have missed the flight if he had stayed in the taxi",
+            "He would have missed the flight if he'd stayed in the taxi",
+            "He would have missed his flight if he had stayed in the taxi",
+            "He would have missed his flight if he'd stayed in the taxi",
+            "He'd have missed the flight if he had stayed in the taxi",
+            "He'd have missed the flight if he'd stayed in the taxi",
+            "He'd have missed his flight if he had stayed in the taxi",
+            "He'd have missed his flight if he'd stayed in the taxi"
+          ]
+        },
+        {
+          "id": "d318-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-familiar",
+          "prompt": "เขียนหนึ่งประโยคเรื่องสถานที่ คน หรือเสียงที่คุณคุ้นเคย ใช้ familiar",
+          "samples": [
+            {
+              "en": "This street is familiar: I walked on it every day when I was a child.",
+              "th": "ถนนนี้คุ้นตา ตอนเด็ก ๆ ฉันเดินบนถนนนี้ทุกวัน"
+            },
+            {
+              "en": "The song on the radio was familiar.",
+              "th": "เพลงในวิทยุคุ้นหู"
+            }
+          ]
+        },
+        {
+          "id": "d318-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-certainly"
+        }
+      ]
+    }
+  ]
+}

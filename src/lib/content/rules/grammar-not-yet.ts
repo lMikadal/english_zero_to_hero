@@ -19,7 +19,7 @@ import type { Exercise } from "../schema";
 import { surfaceForms, tokenize } from "./lexicon";
 import { phrasalEntries, phrasalTokens, phrasalUses, type PhrasalEntry } from "./phrasal";
 import { hasMightMay, hasMustCantDeduction } from "./deduction";
-import { isParticipleLike } from "@/lib/answers/equivalents";
+import { PARTICIPLES, isParticipleLike } from "@/lib/answers/equivalents";
 
 export const GRAMMAR_NOT_YET_RULE = "grammar-not-yet";
 
@@ -290,6 +290,29 @@ export const hasReportedCommand = (s: string): boolean => REPORTED_COMMAND.test(
 const PURPOSE_SUBJECT = `(?:i|you|he|she|it|we|they|everyone|everybody|nobody|people|${W43_NAMES}|(?:the|my|your|his|her|our|their)\\s+[a-z]+)`;
 /** in order to + verb, or so that + a subject (so that he can ...): the purpose card of day 303; "so that day" and "so ... that" are not read. */
 export const hasPurposeLink = (s: string): boolean => /\bin\s+order\s+to\s+[a-z]/.test(s) || new RegExp(`\\bso\\s+that\\s+${PURPOSE_SUBJECT}\\b`).test(s);
+/**
+ * Phase 4 weeks 45-46 (docs/CURRICULUM.md 7.3): despite / in spite of 309 (the words), It is + adjective + to 310 (was a warning of structure-not-yet),
+ * the third conditional 316 (would / wouldn't / would not + have + past participle; was a warning of structure-not-yet) and its spoken regret forms 317
+ * (would've, pronoun'd + have + past participle). Not read: Nice to meet you (a fixed chunk of day 1, no It), It is time to go (a noun), too / enough + to
+ * (day 164), next to / close to + a place, would have + a noun (the second conditional: I would have a robot).
+ */
+export const DESPITE_DAY = 309;
+export const IT_ADJ_TO_DAY = 310;
+export const THIRD_CONDITIONAL_DAY = 316;
+export const THIRD_CONDITIONAL_REGRET_DAY = 317;
+const IT_ADJ_MOD = "(?:(?:not|very|so|really|quite|always|often|usually|sometimes|never)\\s+)?";
+const IT_ADJ_FOR = "(?:for\\s+[a-z]+(?:\\s+[a-z]+)?\\s+)?";
+/** It is / was / 's / will be (+ not / very) + an adjective of the bank (+ for + someone) + to + a verb of the bank, and the question Is it ... to ...? (lower case). */
+export function hasItAdjTo(s: string, adjectives: ReadonlySet<string>, verbs: ReadonlySet<string>): boolean {
+  const re = new RegExp(`\\b(?:it(?:'s|\\s+is|\\s+was|\\s+isn't|\\s+wasn't|\\s+will\\s+be|\\s+would\\s+be)|(?:is|was|isn't|wasn't)\\s+it)\\s+${IT_ADJ_MOD}([a-z]+)\\s+${IT_ADJ_FOR}to\\s+([a-z]+)`, "g");
+  return [...s.matchAll(re)].some((m) => adjectives.has(m[1]) && verbs.has(m[2]));
+}
+/** would / wouldn't / would not + have + a past participle (the third conditional), lower case. */
+export const hasThirdConditional = (s: string, participles: ReadonlySet<string>): boolean =>
+  [...s.matchAll(/\bwould(?:n't|\s+not)?\s+have\s+(?:never\s+|not\s+|already\s+)?([a-z]+)\b/g)].some((m) => participles.has(m[1]) || PARTICIPLES.has(m[1]));
+/** would've / wouldn't've and pronoun'd + have + a past participle: the spoken forms of the regret card (317), lower case. */
+export const hasThirdConditionalContracted = (s: string, participles: ReadonlySet<string>): boolean =>
+  [...s.matchAll(/\b(?:would(?:n't)?'ve|(?:i|you|he|she|it|we|they)'d\s+have)\s+(?:never\s+|not\s+|already\s+)?([a-z]+)\b/g)].some((m) => participles.has(m[1]) || PARTICIPLES.has(m[1]));
 const SPEECH_BEFORE_WHERE = /^(?:ask|asks|asked|tell|tells|told)$/;
 /**
  * A relative clause with where / whose after a noun of the bank: "the place where we met", "the town where Ray was born", "the woman whose bag is red".
@@ -474,6 +497,10 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "reported-questions": { day: REPORTED_QUESTIONS_DAY, what: "reported and indirect questions: asked if / whether, asked where / what + the statement word order (She asked where the station was. Do you know where the bank is?)" },
   "reported-commands": { day: REPORTED_COMMANDS_DAY, what: "reported commands and requests: told / asked + person + to / not to + verb (The doctor told me to rest. She asked me not to run)" },
   "although-however": { day: ALTHOUGH_HOWEVER_DAY, what: "although + a clause (never with but in the same sentence) and However, at the start of a new sentence (Although it was late, we went out. It was late. However, we went out)" },
+  despite: { day: DESPITE_DAY, what: "despite / in spite of + a noun or verb-ing, never a clause (Despite the rain, we went out. In spite of being tired, Leo helped); although takes the clause" },
+  "it-adj-to": { day: IT_ADJ_TO_DAY, what: "It is + adjective (+ for + someone) + to + verb (It is important to save water. It is easy for me to sort rubbish)" },
+  "third-conditional": { day: THIRD_CONDITIONAL_DAY, what: "the third conditional: if + had + past participle, would (not) have + past participle for a past that did not happen (If Nan had taken her phone, she would have caught the flight)" },
+  "third-conditional-regret": { day: THIRD_CONDITIONAL_REGRET_DAY, what: "the third conditional about your own mistakes, in speech: would've / wouldn't have, I'd have, If I'd known (If I'd checked the time, I wouldn't have missed the train)" },
   "purpose": { day: PURPOSE_DAY, what: "purpose: to / in order to + verb and so that + a clause (I use an app to learn English. I saved money so that I could buy a bike)" },
   "past-perfect-story": { day: PAST_PERFECT_STORY_DAY, what: "the past perfect against the past simple in a story with when (When we arrived, the bus had left = it left before we arrived; When we arrived, the bus left = after)" },
   "modals-deduction": { day: MODALS_DEDUCTION_DAY, what: "might / may for possibility and must be / can't be for a deduction about now (It might rain. He must be tired. It can't be the cat)" },
@@ -606,6 +633,10 @@ export const GRAMMAR_NOT_BEFORE: Readonly<Record<string, GrammarGate>> = {
   ...Object.fromEntries(["both", "either", "neither", "nor"].map((w) => [w, {
     structure: "both-either-neither", day: BOTH_EITHER_DAY, what: `the word "${w}" (both ... and, either ... or, neither ... nor)`,
     fix: `Use "and" / "or" / two sentences ("Leo likes chess. Ann likes chess, too"), or explain "${w}" in the \`glossary\` of a read_passage.`,
+  } satisfies GrammarGate])),
+  ...Object.fromEntries(["despite", "spite"].map((w) => [w, {
+    structure: "despite", day: DESPITE_DAY, what: `the word "${w}" (despite / in spite of + a noun)`,
+    fix: `Use although + a clause (taught: "Although it rained, we went out"), or explain "${w}" in the \`glossary\` of a read_passage.`,
   } satisfies GrammarGate])),
   ...Object.fromEntries(["although", "however"].map((w) => [w, {
     structure: "although-however", day: ALTHOUGH_HOWEVER_DAY, what: `the linking word "${w}" (a contrast)`,
@@ -798,6 +829,9 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   out.set("Do you know where + clause (indirect question)", { structure: "reported-questions", day: REPORTED_QUESTIONS_DAY, what: "an indirect question (Do you know where the bank is? Can you tell me what time it is? I wonder if ...)", fix: `Ask the direct question ("Where is the bank?"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("told + person + to (reported command)", { structure: "reported-commands", day: REPORTED_COMMANDS_DAY, what: "a reported command (told + person + (not) to, asked + person + not to: The doctor told me to rest)", fix: `Use a direct quote (The doctor said: "Rest.") or ask + person + to (phase 3: "She asked me to help").` });
   out.set("in order to / so that (purpose)", { structure: "purpose", day: PURPOSE_DAY, what: "a purpose link (in order to + verb, so that + a clause: I left early so that I could get a seat)", fix: `Use to + verb (old and free: "I left early to get a seat"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("it is + adjective + to (it-adj-to)", { structure: "it-adj-to", day: IT_ADJ_TO_DAY, verbs: verbBases, adjectives: allAdjectives, what: "It is + adjective + to + verb (It is important to save water)", fix: `Use a verb-ing subject ("Saving water is important") or the adjective alone ("It is easy"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("would have + participle (third conditional)", { structure: "third-conditional", day: THIRD_CONDITIONAL_DAY, verbs: participles, what: "the third conditional (would / wouldn't have + past participle: I would have gone)", fix: `Tell what happened in the past simple ("Nan forgot her phone, so she missed the flight"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("would've / 'd have + participle (third conditional, spoken)", { structure: "third-conditional-regret", day: THIRD_CONDITIONAL_REGRET_DAY, verbs: participles, what: "the spoken third conditional (would've, I'd have + past participle)", fix: `Write the full form "would have" (taught on day ${THIRD_CONDITIONAL_DAY}), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("reported time / place words", { structure: "reported-time-place", day: REPORTED_TIME_PLACE_DAY, verbs: finite, what: "a time word of a report told later (that day, the next day, the day before, the previous week) in a reported statement", fix: `Keep the words of the speaker in a direct quote (He said: "I will come tomorrow."), or tell it as a fact with a day ("He came on Friday").` });
   out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
   out.set("most + adjective", { structure: "superlative", day: SUPERLATIVE_DAY, adjectives: mostAdj, what: `the superlative with "most" + a long adjective (the most expensive; superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "most" in the \`glossary\` of a read_passage.` });
@@ -936,6 +970,12 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
     add("Do you know where + clause (indirect question)", hasIndirectQuestion(s));
     add("told + person + to (reported command)", hasReportedCommand(s));
     add("in order to / so that (purpose)", hasPurposeLink(s));
+    const ia = gate.get("it is + adjective + to (it-adj-to)");
+    add("it is + adjective + to (it-adj-to)", !!ia && hasItAdjTo(s, ia.adjectives ?? new Set(), ia.verbs ?? new Set()));
+    const tc = gate.get("would have + participle (third conditional)");
+    add("would have + participle (third conditional)", !!tc && hasThirdConditional(s, tc.verbs ?? new Set()));
+    const tr = gate.get("would've / 'd have + participle (third conditional, spoken)");
+    add("would've / 'd have + participle (third conditional, spoken)", !!tr && hasThirdConditionalContracted(s, tr.verbs ?? new Set()));
   }
   // more / most + a bank adjective, and "better than": sentence-level keys
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {

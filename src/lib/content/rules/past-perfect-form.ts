@@ -126,6 +126,8 @@ export function checkLonePastPerfect(ctx: RuleContext): Problem[] {
           const sents = sentencesOf(text).map((x) => x.replace(/^[A-Z][A-Za-z' ]{0,20}:\s*/, "").toLowerCase());
           sents.forEach((s, i) => {
             if (!hasPastPerfect(s, participles, bases)) return;
+            // the if clause of a third conditional (week 46: If she had taken her phone, she wouldn't have missed it) is not a narrative past perfect
+            if (/\bif\b/.test(s) && /\bwould(?:n't)?\b|'d\s+have\b|\bwould(?:n't)?'ve\b/.test(s)) return;
             const prev = sents[i - 1] ?? "";
             const presentBefore = prev !== "" && PRESENT_BE_HAVE.test(prev) && !hasPast(prev) && !STRONG_ANCHOR.test(s);
             const anchored = ANCHOR.test(s) || ANCHOR.test(prev) || hasPast(s.replace(/\b(?:had|'d)\s+(?:[a-z]+\s+)?[a-z]+/g, "")) || hasPast(prev);

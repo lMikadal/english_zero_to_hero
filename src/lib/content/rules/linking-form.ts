@@ -17,6 +17,11 @@
 //                                  card and vocab examples): TTS reads them unpredictably ("hash", "pound", or nothing).
 //  "turn-opens-however"  (WARNING) a dialogue turn ("Dan: However, ...") or a roleplay line that starts with However, right after another speaker:
 //                                  However links two sentences of one writer; in speech a reply starts with "Yes, but ...".
+//  "despite-form"        (ERROR)   week 45: despite of ("Despite of the rain"), in spite without of ("In spite the rain"), and despite / in spite of + a clause
+//                                  ("Despite it was raining", "in spite of the weather was bad"): they take a noun or verb-ing; a clause needs although.
+//                                  "despite the fact that ..." is right and not read.
+//  "despite-accept"      (ERROR)   a translate_th_en accept with despite must also accept in spite of for the same sentence, and the other way round (both right,
+//                                  the grader does not swap them).
 // Grammar cards are not read by the form rules (they show the wrong form on purpose).
 import { canonicalAnswer } from "@/lib/answers/equivalents";
 import { normalizeAnswer } from "@/lib/answers/normalize";
@@ -25,6 +30,7 @@ import type { RuleContext } from "./context";
 import { checkedEnglish } from "./grammar-not-yet";
 import { learnerEnglish } from "./learner-text";
 import { surfaceForms } from "./lexicon";
+import { PROPER_NAMES } from "./allowlists";
 
 export const ALTHOUGH_BUT_RULE = "although-but";
 export const HOWEVER_PUNCTUATION_RULE = "however-punctuation";
@@ -34,6 +40,8 @@ export const PURPOSE_ACCEPT_RULE = "purpose-accept";
 export const HOWEVER_ACCEPT_RULE = "however-accept";
 export const TTS_SYMBOLS_RULE = "tts-symbols";
 export const TURN_OPENS_HOWEVER_RULE = "turn-opens-however";
+export const DESPITE_FORM_RULE = "despite-form";
+export const DESPITE_ACCEPT_RULE = "despite-accept";
 
 /** The learner-facing English of every exercise (not grammar cards) and of vocab examples, sentence by sentence, as written (case and punctuation kept). */
 function eachSentence(ctx: RuleContext, read: (file: string, id: string, where: string, sentence: string) => void) {
@@ -234,6 +242,83 @@ export function checkTurnOpensHowever(ctx: RuleContext): Problem[] {
             last = m[1];
           }
         }
+      }
+    }
+  }
+  return problems;
+}
+
+const DESPITE_AUX = new Set(["am", "is", "are", "was", "were", "isn't", "aren't", "wasn't", "weren't", "has", "have", "had", "hasn't", "haven't", "hadn't", "do", "does", "did", "don't", "doesn't", "didn't",
+  "can", "can't", "could", "couldn't", "will", "won't", "would", "wouldn't", "must", "should", "might", "may"]);
+const DESPITE_PRONOUNS = new Set(["i", "you", "he", "she", "it", "we", "they", "there"]);
+const DESPITE_DETS = new Set(["the", "my", "your", "his", "her", "our", "their", "this", "that", "a", "an", "its"]);
+const DESPITE_NAMES = new Set(PROPER_NAMES.map((n) => n.toLowerCase()));
+
+/** The verb forms that can follow a subject: every form of a bank verb but -ing (any subject), and the past / -s forms of verbs that are not nouns too (after a noun subject). */
+function despiteVerbs(ctx: RuleContext): { any: Set<string>; afterNoun: Set<string> } {
+  const nouns = new Set<string>();
+  for (const { item } of ctx.bank.values()) if (item.pos === "noun") for (const f of surfaceForms(item)) nouns.add(f);
+  const any = new Set<string>(DESPITE_AUX), afterNoun = new Set<string>(DESPITE_AUX);
+  for (const { item } of ctx.bank.values()) {
+    if (item.pos !== "verb") continue;
+    const base = item.word.toLowerCase().split(/\s+/)[0];
+    for (const f of surfaceForms(item)) {
+      if (/ing$/.test(f) || f.includes(" ")) continue;
+      any.add(f);
+      if (f !== base && !nouns.has(f)) afterNoun.add(f);
+    }
+  }
+  return { any, afterNoun };
+}
+
+/** What is wrong with despite / in spite of in one sentence (lower case), or nothing. */
+export function despiteProblem(sentence: string, verbs: { any: ReadonlySet<string>; afterNoun: ReadonlySet<string> }): string | undefined {
+  const s = sentence.replace(/[’]/g, "'").toLowerCase();
+  if (/\bdespite\s+of\b/.test(s)) return `"despite of" is not English: write "despite the rain" or "in spite of the rain".`;
+  if (/\bin\s+spite\b(?!\s+of\b)/.test(s)) return `"in spite" needs "of": "in spite of the rain" (or "despite the rain").`;
+  for (const m of s.matchAll(/\b(?:despite|in\s+spite\s+of)\s+([^,.;:!?]*)/g)) {
+    const t = m[1].match(/[a-z]+(?:'[a-z]+)?/g) ?? [];
+    if (t[0] === "the" && t[1] === "fact" && t[2] === "that") continue;
+    let clause = false;
+    if ((DESPITE_PRONOUNS.has(t[0] ?? "") || DESPITE_NAMES.has(t[0] ?? "")) && verbs.any.has(t[1] ?? "")) clause = true;
+    else if (/^(?:i|you|he|she|it|we|they|there)'(?:s|re|m|ve|d|ll)$/.test(t[0] ?? "")) clause = true;
+    else if (DESPITE_DETS.has(t[0] ?? "")) {
+      for (let k = 2; k <= 3; k++) if (verbs.afterNoun.has(t[k] ?? "") && !DESPITE_DETS.has(t[k - 1] ?? "")) { clause = true; break; }
+    }
+    if (clause) return `despite / in spite of take a noun or verb-ing, not a clause ("despite the rain", "despite being tired"); with a subject and a verb use although ("although it was raining").`;
+  }
+  return undefined;
+}
+
+export function checkDespiteForm(ctx: RuleContext): Problem[] {
+  const verbs = despiteVerbs(ctx);
+  const problems: Problem[] = [];
+  eachSentence(ctx, (file, id, where, sentence) => {
+    const why = despiteProblem(sentence, verbs);
+    if (why) problems.push({ rule: DESPITE_FORM_RULE, file, id, message: `${where} "${sentence}": ${why}` });
+  });
+  return problems;
+}
+
+/** despite <-> in spite of in one accepted answer (the first one only). */
+export function despiteVariants(sentence: string): string[] {
+  const m = /\b(despite|in\s+spite\s+of)\b/i.exec(sentence);
+  if (!m) return [];
+  const capital = /^[A-Z]/.test(m[1]);
+  const other = /^despite$/i.test(m[1]) ? (capital ? "In spite of" : "in spite of") : (capital ? "Despite" : "despite");
+  return [`${sentence.slice(0, m.index)}${other}${sentence.slice(m.index + m[0].length)}`];
+}
+
+export function checkDespiteAccept(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type !== "translate_th_en") continue;
+        const accepted = new Set(ex.accept.map(norm));
+        const missing: string[] = [];
+        for (const a of ex.accept) for (const v of despiteVariants(a)) if (!accepted.has(norm(v)) && !missing.some((m) => norm(m) === norm(v))) missing.push(v);
+        if (missing.length) problems.push({ rule: DESPITE_ACCEPT_RULE, file, id: ex.id, message: `accept has one of despite / in spite of but not the other: add ${missing.map((m) => `"${m}"`).join(", ")}. Both are right; the grader does not swap them.` });
       }
     }
   }

@@ -158,3 +158,33 @@ describe("clause-order-accept (week 44): an although clause is reversible too (A
     expect(run(tr(["We went out although it was late", "Although it was late, we went out"]))).toEqual([]);
   });
 });
+
+describe("clause-order-accept (week 45): a before / after clause inside a verb-ing subject is not reversed", () => {
+  const run = (ex: Exercise) => checkClauseOrderAccept(ctxOf(ex));
+  it("is quiet on Turning off the gas after you cook is essential (the clause is part of the subject)", () => {
+    expect(run(tr(["Turning off the gas after you cook is essential"]))).toEqual([]);
+    expect(run(tr(["Washing the bottles before you recycle them is important"]))).toEqual([]);
+  });
+  it("still reverses a plain sentence with an after clause", () => {
+    expect(run(tr(["It is essential to turn off the gas after you cook"]))[0].message).toContain("After you cook, it is essential to turn off the gas");
+  });
+});
+
+describe("clause-order-accept (week 46): the noun phrase that moves to the main clause is never a lone determiner", () => {
+  const run = (ex: Exercise) => checkClauseOrderAccept(ctxOf(ex));
+  it("does not suggest The would have ... if she officer ...", () => {
+    const m = run(tr(["If the officer hadn't found the wallet, she would have had no money"])).map((p) => p.message).join(" ");
+    expect(m).not.toContain("The would have");
+    expect(m).toContain("She would have had no money if the officer hadn't found the wallet");
+  });
+});
+
+describe("clause-order-accept (week 46): 'd before a past participle is had, not would", () => {
+  const run = (ex: Exercise) => checkClauseOrderAccept(ctxOf(ex));
+  it("reverses if she'd taken ... as if she had taken, never if she would taken", () => {
+    const m = run(tr(["Nan wouldn't have missed the flight if she'd taken her phone"])).map((p) => p.message).join(" ");
+    expect(m).not.toContain("would taken");
+    expect(m).toContain("If she had taken her phone, Nan wouldn't have missed the flight");
+    expect(run(tr(["Nan wouldn't have missed the flight if she'd taken her phone", "If she'd taken her phone, Nan wouldn't have missed the flight"]))).toEqual([]);
+  });
+});

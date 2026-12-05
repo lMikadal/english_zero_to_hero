@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, RELATIVE_WHERE_WHOSE_DAY, PHRASAL_VERBS_1_DAY, PHRASAL_VERBS_2_DAY, MODALS_DEDUCTION_DAY, THERE_WAS_DAY, REFLEXIVES_DAY, PAST_PERFECT_DAY, PAST_PERFECT_STORY_DAY, PP_CONTINUOUS_DAY, PERFECT_PASSIVE_DAY, REPORTED_STATEMENTS_DAY, REPORTED_TIME_PLACE_DAY, REPORTED_QUESTIONS_DAY, REPORTED_COMMANDS_DAY, ALTHOUGH_HOWEVER_DAY, PURPOSE_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, RELATIVE_WHERE_WHOSE_DAY, PHRASAL_VERBS_1_DAY, PHRASAL_VERBS_2_DAY, MODALS_DEDUCTION_DAY, THERE_WAS_DAY, REFLEXIVES_DAY, PAST_PERFECT_DAY, PAST_PERFECT_STORY_DAY, PP_CONTINUOUS_DAY, PERFECT_PASSIVE_DAY, REPORTED_STATEMENTS_DAY, REPORTED_TIME_PLACE_DAY, REPORTED_QUESTIONS_DAY, REPORTED_COMMANDS_DAY, ALTHOUGH_HOWEVER_DAY, PURPOSE_DAY, DESPITE_DAY, IT_ADJ_TO_DAY, THIRD_CONDITIONAL_DAY, THIRD_CONDITIONAL_REGRET_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -1109,5 +1109,50 @@ describe("phase 4 weeks 43-44: reported questions 295, reported commands 296, al
       expect(has(303, t, 303), t).toBe(false);
     }
     for (const t of ["I went to the shop to buy milk.", "It rained, so that day we stayed home.", "I was tired, so that is why I slept.", "He was so tired that he slept.", "So that's why!", "In order of size, put them on the table."]) expect(has(250, t, 303), t).toBe(false);
+  });
+});
+
+describe("phase 4 weeks 45-46: despite / in spite of 309, It is + adjective + to 310, the third conditional 316 and its spoken regret forms 317", () => {
+  const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
+  const adj = (word: string) => vocabItem({ id: `v-${word}`, word, pos: "adjective" });
+  const bank = [vb("learn"), vb("recycle"), vb("save"), vb("sort"), vb("meet", { past: "met", pastParticiple: "met" }), vb("go", { past: "went", pastParticiple: "gone" }), vb("come", { past: "came", pastParticiple: "come" }),
+    vb("miss"), vb("know", { past: "knew", pastParticiple: "known" }), vb("take", { past: "took", pastParticiple: "taken" }), vb("rain"), vb("swim", { past: "swam", pastParticiple: "swum" }),
+    adj("easy"), adj("important"), adj("difficult"), adj("necessary"), adj("nice"), adj("hot"), adj("next"), adj("close"), adj("cold"), adj("good"),
+    vocabItem({ id: "v-despite", word: "despite", pos: "preposition" }), vocabItem({ id: "v-in-spite-of", word: "in spite of", pos: "preposition" })];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  const has = (day: number, t: string, d: number) => at(day, t).some((p) => p.message.includes(`first allowed on day ${d}`));
+  it("registers the days and the structures", () => {
+    expect([DESPITE_DAY, IT_ADJ_TO_DAY, THIRD_CONDITIONAL_DAY, THIRD_CONDITIONAL_REGRET_DAY]).toEqual([309, 310, 316, 317]);
+    for (const [id, day] of [["despite", 309], ["it-adj-to", 310], ["third-conditional", 316], ["third-conditional-regret", 317]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
+  });
+  it("despite and in spite of are gated at 309", () => {
+    for (const t of ["Despite the rain, we went out.", "We went out in spite of the rain.", "Despite being tired, Leo helped."]) {
+      expect(has(308, t, 309), t).toBe(true);
+      expect(has(309, t, 309), t).toBe(false);
+    }
+  });
+  it("It is / was / 's (not / very) + adjective (+ for + person) + to + verb, and Is it ... to ...?, are gated at 310 (an error, was a warning of structure-not-yet)", () => {
+    for (const t of ["It is easy to learn English.", "It's important to recycle.", "It was difficult for me to sort the rubbish.", "It is not necessary to save it.", "Is it easy to recycle glass?", "It is very important for children to learn.", "It is nice to meet you."]) {
+      expect(has(309, t, 310), t).toBe(true);
+      expect(has(310, t, 310), t).toBe(false);
+    }
+    expect(at(309, "It is easy to learn English.").every((p) => p.severity !== "warning")).toBe(true);
+  });
+  it("fixed chunks and older patterns stay free: Nice to meet you, It is time to go, too / enough + to, next to / close to + a place, going to", () => {
+    for (const t of ["Nice to meet you.", "Nice to meet you, too.", "It is time to go.", "It is too hot to swim.", "It is good enough to eat.", "It is next to the bank.", "It is close to the station.", "It is going to rain.", "It is easy.", "Learning English is easy."]) expect(has(250, t, 310), t).toBe(false);
+  });
+  it("would / wouldn't / would not + have + past participle is gated at 316 (an error, was a warning of structure-not-yet); would have + a noun stays free", () => {
+    for (const t of ["If Nan had taken her phone, she would have caught the flight.", "I would have gone.", "We wouldn't have missed it.", "She would not have known."]) {
+      expect(has(315, t, 316), t).toBe(true);
+      expect(has(316, t, 316), t).toBe(false);
+    }
+    for (const t of ["I would have a robot.", "If I had a horse, I would have a big farm.", "I would like to go."]) expect(has(250, t, 316), t).toBe(false);
+  });
+  it("the spoken forms would've and pronoun'd + have + participle are gated at 317", () => {
+    for (const t of ["I would've come.", "If I'd known, I'd have come.", "We'd have missed the bus.", "She wouldn't have known, and I would've gone."]) {
+      expect(has(316, t, 317), t).toBe(true);
+      expect(has(317, t, 317), t).toBe(false);
+    }
+    for (const t of ["I would have come.", "I'd like to come.", "I'd have a tea, please.", "If I'd known, I would have come."]) expect(has(316, t, 317), t).toBe(false);
   });
 });

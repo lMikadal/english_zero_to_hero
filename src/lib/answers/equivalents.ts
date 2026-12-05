@@ -26,6 +26,8 @@ export const CONTRACTIONS: readonly (readonly [contracted: string, full: string]
   ["can't", "can not"], ["cannot", "can not"], ["won't", "will not"],
   ["wouldn't", "would not"], ["shouldn't", "should not"], ["couldn't", "could not"], ["mustn't", "must not"],
   ["haven't", "have not"], ["hasn't", "has not"], ["hadn't", "had not"],
+  // modal + 've: 've after a modal can only be "have" (week 46: would've; should've / must've come in weeks 47-48)
+  ["would've", "would have"], ["could've", "could have"], ["should've", "should have"], ["might've", "might have"], ["must've", "must have"],
 ];
 
 /** [digits, word]. Whole tokens only: "110" is not "ten". */
@@ -69,6 +71,7 @@ export const ADJECTIVES: ReadonlySet<string> = new Set((
   "whole previous freezing rough " + // week 40
   "spare keen creative wooden temporary permanent outdoor rare valuable indoor urgent unable following " + // weeks 41-42
   "curious painful physical suitable reliable successful grateful convenient digital electronic private personal fake unknown sensible automatic electric " + // weeks 43-44
+  "natural wild necessary essential organic global unlucky silly guilty familiar wise " + // weeks 45-46
   "favourite favorite next last wonderful terrible windy dark spicy fresh lazy strange better boring dangerous comfortable modern noisy deep wide popular rainy cloudy sunny wet dry nervous healthy fit sore vegetarian single double available proud lucky shy polite honest clever smart cute proud brave calm crazy rude silly all foreign local ancient amazing scary exciting unusual allergic tiny spacious born brave gentle clear perfect proper fluent rude quick hard traditional careless unforgettable honest"
 ).split(" "));
 const NUMBER_WORD_SET = new Set<string>([...NUMBER_WORDS.flatMap(([, w]) => w.split(" ")), "zero", "hundred", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]);

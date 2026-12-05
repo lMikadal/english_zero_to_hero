@@ -1,11 +1,11 @@
 // Rule "weak-form-ipa" (ERROR): an instruction that calls a word weak (เบา, ไม่เน้น, อ่อน, weak) while the item's IPA shows the strong form teaches the opposite of what
 // it says (d086-pron-02: "can ... not stressed" with /kæn/). A small table of the weak forms taught so far: can /kən/, was /wəz/, were /wər/ or /wə/,
-// are /ər/ or /ə/, to /tə/, will /wəl/, must /məst/, had /həd/ or /əd/ (the past perfect, week 40), been /bɪn/ (week 41), that /ðət/ (week 42). Read in repeat_after_me (text + ipa) when the Thai instruction names the word in Latin letters.
+// are /ər/ or /ə/, to /tə/, will /wəl/, must /məst/, had /həd/ or /əd/ (the past perfect, week 40), been /bɪn/ (week 41), that /ðət/ (week 42), have /əv/ in would have (week 46). Read in repeat_after_me (text + ipa) when the Thai instruction names the word in Latin letters.
 import type { Problem } from "../loader";
 import type { RuleContext } from "./context";
 
 export const WEAK_FORM_IPA_RULE = "weak-form-ipa";
-export const WEAK_FORMS: Readonly<Record<string, readonly string[]>> = { can: ["kən"], will: ["wəl"], must: ["məst"], was: ["wəz"], were: ["wər", "wə"], are: ["ər", "ə"], to: ["tə"], had: ["həd", "əd"], been: ["bɪn"], that: ["ðət"] };
+export const WEAK_FORMS: Readonly<Record<string, readonly string[]>> = { can: ["kən"], will: ["wəl"], must: ["məst"], was: ["wəz"], were: ["wər", "wə"], are: ["ər", "ə"], to: ["tə"], had: ["həd", "əd"], been: ["bɪn"], that: ["ðət"], have: ["əv", "həv"] };
 
 /** The strong spellings of the words whose weak form is checked inside a sentence. */
 const STRONG_FORMS: Readonly<Record<string, readonly string[]>> = { can: ["kæn"], to: ["tuː", "tu"], will: ["wɪl"], must: ["mʌst"] };

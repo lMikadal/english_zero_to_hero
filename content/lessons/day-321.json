@@ -1,0 +1,354 @@
+{
+  "day": 321,
+  "phase": 4,
+  "week": 46,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: the third conditional, mistakes and travel",
+    "th": "ทบทวน: if แบบที่ 3 ความผิดพลาด และการเดินทาง"
+  },
+  "objectives": [
+    {
+      "en": "Talk about a past that did not happen with If + had ..., would have ...",
+      "th": "พูดถึงอดีตที่ไม่ได้เกิดขึ้นด้วย If + had ..., would have ..."
+    },
+    {
+      "en": "Review the words about travel mistakes, feelings and life so far",
+      "th": "ทบทวนคำศัพท์เรื่องความผิดพลาดตอนเดินทาง ความรู้สึก และชีวิตที่ผ่านมา"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "วอร์มอัป"
+      },
+      "exercises": [
+        {
+          "id": "d321-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม would've ออกเสียงต่อกัน /ˈwʊdəv/"
+          },
+          "text": "If I'd known, I would've come.",
+          "ipa": "/ɪf aɪd noʊn aɪ ˈwʊdəv kʌm/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d321-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: if แบบที่ 3",
+          "bodyTh": "ถ้า ... (ตอนนั้น) ... ก็คง ... ไปแล้ว = If + had + ช่อง 3, would have + ช่อง 3 (ความจริงตรงข้าม)\nภาษาพูด: I'd known, would've, wouldn't have (I'd ในก้อน if = had, I'd ก่อน have = would)\nผิดบ่อย: If I would have known ✗ → If I had known ✓ และ would have went ✗ → would have gone ✓",
+          "examples": [
+            {
+              "en": "If Nan had taken her phone, she wouldn't have missed her flight.",
+              "th": "ถ้าแนนเอาโทรศัพท์ไปด้วย เธอก็คงไม่ตกเครื่อง"
+            },
+            {
+              "en": "If I'd checked my bag, I would've seen it.",
+              "th": "ถ้าฉันตรวจกระเป๋า ฉันก็คงเห็นแล้ว"
+            },
+            {
+              "en": "We would have missed the ferry if it had left on time.",
+              "th": "เราคงตกเรือข้ามฟากไปแล้วถ้าเรือออกตรงเวลา"
+            }
+          ],
+          "structures": [
+            "third-conditional",
+            "third-conditional-regret"
+          ]
+        },
+        {
+          "id": "d321-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo: Last March we almost missed the ferry. We set off late, and I was upset because I didn't want to miss the trip. Actually, the ferry was late too! If it had departed on time, we would've missed it.",
+          "question": {
+            "en": "Why didn't they miss the ferry?",
+            "th": "ทำไมพวกเขาไม่ตกเรือข้ามฟาก"
+          },
+          "choices": [
+            "It was late too.",
+            "They set off early.",
+            "They took a motorbike taxi."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d321-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ann: In Japan my father didn't recognise the coins at first, so he gave a shop owner the wrong money. Luckily, she was kind and helped him. If she hadn't helped him, he would've felt very silly. Now he thinks it is a funny story.",
+          "question": {
+            "en": "Why did Ann's father give the wrong money?",
+            "th": "ทำไมพ่อของแอนจ่ายเงินผิด"
+          },
+          "choices": [
+            "He didn't recognise the coins.",
+            "He had no currency.",
+            "The shop was closed."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d321-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Radio: Some travel advice. Set off early; otherwise you will have to rush. Change some currency before you go, and pack a small tube of toothpaste, a phone cable, your sunglasses and your pyjamas. If you forget something, don't blame yourself: you can buy most things there.",
+          "question": {
+            "en": "What does the radio say about currency?",
+            "th": "วิทยุพูดถึงเงินสกุลต่างประเทศว่าอย่างไร"
+          },
+          "choices": [
+            "Change some before you go.",
+            "You don't need any.",
+            "Change it at the hotel."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d321-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If I hadn't forgotten my phone, I wouldn't have missed the flight."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d321-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "We hurried to the station.",
+            "Don't rush; we have time.",
+            "We were unlucky with the traffic.",
+            "Luckily, the next ferry had seats.",
+            "We set off early in the morning.",
+            "Go to the airline counter.",
+            "I regret it now.",
+            "It was a silly mistake, and I felt guilty.",
+            "What a shame!",
+            "The flight departs at seven.",
+            "Anyway, we arrived on time.",
+            "There was nowhere to sit at the gate.",
+            "I will certainly check next time.",
+            "Your face is familiar.",
+            "He took a motorbike taxi.",
+            "Pack your sunglasses and your pyjamas."
+          ]
+        },
+        {
+          "id": "d321-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่าเรื่องหนึ่งที่คุณเสียใจภายหลัง (แต่งได้) บอกว่าเกิดอะไรขึ้น ถ้าตอนนั้นทำอีกแบบผลจะเป็นอย่างไร และตอนนี้คุณทำอะไรต่างไป ใช้ If I'd ..., I would've / wouldn't have ..."
+          },
+          "prompt": "Tell about something that you regret (you can invent it). What happened? What would have happened if you had made a better choice? What do you do now?",
+          "sampleAnswer": "Last year I left my umbrella at home, and it rained all afternoon. I got very wet, and I had a cold for a week. If I'd checked the weather, I would've taken my umbrella. Now I check the weather every morning.",
+          "keywords": [
+            "if i'd",
+            "would've"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's life so far",
+        "th": "อ่าน: ชีวิตที่ผ่านมาของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d321-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan's life so far. In her youth Nan travelled around Thailand alone and stayed in hostels. It gave her confidence. Later she considered many jobs, but she decided to teach. It was a wise decision: she loves her job, and her students' success makes her happy. Nan says that it makes sense to travel when you are young. Ray agrees with her. He says that his retirement is a happy time, but he regrets one thing: in his youth he never travelled far. If he had travelled more, he would have seen more of the world.",
+          "questions": [
+            {
+              "question": {
+                "en": "What gave Nan confidence?",
+                "th": "อะไรทำให้แนนมั่นใจ"
+              },
+              "choices": [
+                "Travelling alone in her youth.",
+                "Her job at a hotel.",
+                "Her retirement."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Ray regret?",
+                "th": "เรย์เสียใจเรื่องอะไร"
+              },
+              "choices": [
+                "He never travelled far in his youth.",
+                "He retired too early.",
+                "He stayed in hostels."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d321-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม had หรือ wouldn't ในช่องว่าง"
+          },
+          "text": "If Leo ___ remembered his jacket, Dan ___ have walked back.",
+          "answer": [
+            "had",
+            "wouldn't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d321-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "We",
+            "would",
+            "have",
+            "missed",
+            "the",
+            "ferry",
+            "if",
+            "it",
+            "had",
+            "left",
+            "on",
+            "time"
+          ],
+          "answer": "We would have missed the ferry if it had left on time",
+          "statementOnly": true,
+          "accept": [
+            "If it had left on time we would have missed the ferry"
+          ]
+        },
+        {
+          "id": "d321-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ If + had ..., wouldn't have ...)"
+          },
+          "th": "ถ้าฉันออกจากบ้านเร็วกว่านี้ ฉันก็คงไม่ต้องรีบแล้ว",
+          "accept": [
+            "If I had set off earlier, I wouldn't have had to hurry",
+            "If I had set off earlier, I wouldn't have had to rush",
+            "If I'd set off earlier, I wouldn't have had to hurry",
+            "If I'd set off earlier, I wouldn't have had to rush",
+            "I wouldn't have had to hurry if I had set off earlier",
+            "I wouldn't have had to hurry if I'd set off earlier",
+            "I wouldn't have had to rush if I had set off earlier",
+            "I wouldn't have had to rush if I'd set off earlier",
+            "If I had left home earlier, I wouldn't have had to hurry",
+            "If I had left home earlier, I wouldn't have had to rush",
+            "If I'd left home earlier, I wouldn't have had to hurry",
+            "If I'd left home earlier, I wouldn't have had to rush",
+            "I wouldn't have had to hurry if I had left home earlier",
+            "I wouldn't have had to hurry if I'd left home earlier",
+            "I wouldn't have had to rush if I had left home earlier",
+            "I wouldn't have had to rush if I'd left home earlier",
+            "If I had set off earlier, I wouldn't have hurried",
+            "If I had set off earlier, I wouldn't have rushed",
+            "If I'd set off earlier, I wouldn't have hurried",
+            "If I'd set off earlier, I wouldn't have rushed",
+            "I wouldn't have hurried if I had set off earlier",
+            "I wouldn't have hurried if I'd set off earlier",
+            "I wouldn't have rushed if I had set off earlier",
+            "I wouldn't have rushed if I'd set off earlier",
+            "If I had left home earlier, I wouldn't have hurried",
+            "If I had left home earlier, I wouldn't have rushed",
+            "If I'd left home earlier, I wouldn't have hurried",
+            "If I'd left home earlier, I wouldn't have rushed",
+            "I wouldn't have hurried if I had left home earlier",
+            "I wouldn't have hurried if I'd left home earlier",
+            "I wouldn't have rushed if I had left home earlier",
+            "I wouldn't have rushed if I'd left home earlier"
+          ]
+        },
+        {
+          "id": "d321-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ What a shame!)"
+          },
+          "th": "น่าเสียดายจัง เมื่อวานเราตกรถไฟ",
+          "accept": [
+            "What a shame! We missed the train yesterday",
+            "What a shame! Yesterday we missed the train",
+            "It's a shame. We missed the train yesterday",
+            "It's a shame. Yesterday we missed the train",
+            "That's a shame. We missed the train yesterday",
+            "That's a shame. Yesterday we missed the train"
+          ]
+        },
+        {
+          "id": "d321-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5 ประโยคเรื่องความผิดพลาดตอนเดินทางของคุณ (แต่งได้) ใช้ If + had ..., would have ... สองครั้ง และคำบอกความรู้สึก เช่น upset, silly, guilty หนึ่งคำ"
+          },
+          "prompt": "Write about a mistake that you made on a trip. What happened, how did you feel, and what would have happened if you had made a better choice? Write five sentences.",
+          "minWords": 35
+        },
+        {
+          "id": "d321-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-otherwise"
+        }
+      ]
+    }
+  ]
+}

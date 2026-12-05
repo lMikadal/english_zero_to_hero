@@ -1,0 +1,400 @@
+{
+  "day": 310,
+  "phase": 4,
+  "week": 45,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "It is important to recycle: It is + adjective + to",
+    "th": "การรีไซเคิลเป็นเรื่องสำคัญ: It is + คำคุณศัพท์ + to"
+  },
+  "objectives": [
+    {
+      "en": "Say what is important, easy or necessary with It is + adjective + to + verb",
+      "th": "บอกว่าอะไรสำคัญ ง่าย หรือจำเป็นด้วย It is + คำคุณศัพท์ + to + กริยา"
+    },
+    {
+      "en": "Say the same idea with verb-ing: Recycling is important",
+      "th": "พูดความคิดเดียวกันด้วยกริยา -ing: Recycling is important"
+    },
+    {
+      "en": "Stress the second part of recycle",
+      "th": "เน้นพยางค์ที่สองของ recycle"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-necessary",
+    "v-essential",
+    "v-recycle",
+    "v-reduce",
+    "v-increase",
+    "v-effect",
+    "v-benefit",
+    "v-global"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in recycle",
+        "th": "การเน้นพยางค์ใน recycle"
+      },
+      "exercises": [
+        {
+          "id": "d310-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "recycle เน้นพยางค์ที่สอง ˌriːˈsaɪkl (cy ออกเสียง ไซ) essential ก็เน้นพยางค์ที่สอง ɪˈsenʃl ส่วน necessary เน้นพยางค์แรก ˈnesəseri คนไทยมักพูดว่า รี-ไซ-เคิ้ล หนักเท่ากันทุกพยางค์",
+          "examples": [
+            "recycle",
+            "essential",
+            "necessary"
+          ]
+        },
+        {
+          "id": "d310-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์ที่สองของ recycle"
+          },
+          "text": "It is important to recycle.",
+          "ipa": "/ɪt ɪz ɪmˈpɔːrtnt tə ˌriːˈsaɪkl/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: rules for the environment",
+        "th": "ฟัง: กติกาเพื่อสิ่งแวดล้อม"
+      },
+      "exercises": [
+        {
+          "id": "d310-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "It is + คำคุณศัพท์ + to + กริยา",
+          "bodyTh": "การ ... เป็นเรื่อง ... / มัน ... ที่จะ ... = It is + คำคุณศัพท์ + to + กริยาช่อง 1 ภาษาอังกฤษต้องมี It เป็นประธาน\nบอกว่าสำหรับใคร ใส่ for + คน หน้า to: It is easy for me to ...\nพูดอีกแบบได้ด้วยกริยา -ing เป็นประธาน: Recycling is important\nผิดบ่อย: Is important to recycle ✗ → It is important to recycle ✓ และ It is easy learn ✗ → It is easy to learn ✓",
+          "examples": [
+            {
+              "en": "It is important to recycle plastic bottles.",
+              "th": "การรีไซเคิลขวดพลาสติกเป็นเรื่องสำคัญ"
+            },
+            {
+              "en": "It is easy to recycle glass.",
+              "th": "การรีไซเคิลแก้วเป็นเรื่องง่าย"
+            },
+            {
+              "en": "It is not necessary to buy a new bag.",
+              "th": "ไม่จำเป็นต้องซื้อถุงใบใหม่"
+            },
+            {
+              "en": "It is difficult for Ray to carry heavy bags.",
+              "th": "การถือกระเป๋าหนัก ๆ เป็นเรื่องยากสำหรับเรย์"
+            }
+          ],
+          "structures": [
+            "it-adj-to"
+          ],
+          "table": [
+            [
+              "แบบ",
+              "ตัวอย่าง"
+            ],
+            [
+              "It is + คำคุณศัพท์ + to + กริยา",
+              "It is important to recycle."
+            ],
+            [
+              "It is + คำคุณศัพท์ + for + คน + to + กริยา",
+              "It is easy for me to recycle."
+            ],
+            [
+              "กริยา -ing + is + คำคุณศัพท์",
+              "Recycling is important."
+            ]
+          ]
+        },
+        {
+          "id": "d310-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Teacher: Rubbish is a global problem, so it is essential to reduce it. It is easy to recycle paper and glass at school. Plastic has a bad effect on sea animals, so it is also important to bring a bag from home when you go shopping.",
+          "question": {
+            "en": "What does the teacher say is easy?",
+            "th": "ครูบอกว่าอะไรง่าย"
+          },
+          "choices": [
+            "Recycling paper and glass at school.",
+            "Stopping all cars.",
+            "Stopping all pollution."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d310-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-necessary"
+            },
+            {
+              "vocabId": "v-essential"
+            },
+            {
+              "vocabId": "v-recycle"
+            },
+            {
+              "vocabId": "v-reduce"
+            },
+            {
+              "vocabId": "v-increase"
+            },
+            {
+              "vocabId": "v-effect"
+            },
+            {
+              "vocabId": "v-benefit"
+            },
+            {
+              "vocabId": "v-global"
+            }
+          ]
+        },
+        {
+          "id": "d310-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: Our electricity bill has increased again. Rose: It is necessary to turn off the fans when we go out. Leo: And it is important to turn off the lights when nobody is in the room!",
+          "question": {
+            "en": "What has increased?",
+            "th": "อะไรเพิ่มขึ้น"
+          },
+          "choices": [
+            "The electricity bill.",
+            "The water bill.",
+            "The number of fans."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d310-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "It is important to recycle plastic bottles."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what is important?",
+        "th": "พูด: อะไรสำคัญ"
+      },
+      "exercises": [
+        {
+          "id": "d310-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "It is important to recycle.",
+            "It is easy to recycle glass.",
+            "It is not necessary to buy a new bag.",
+            "Water is essential for life.",
+            "We can reduce plastic.",
+            "Our electricity bill has increased.",
+            "Pollution has a bad effect on our health.",
+            "Walking has many benefits.",
+            "Pollution is a global problem."
+          ]
+        },
+        {
+          "id": "d310-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: บอกสามอย่างที่สำคัญ ง่าย หรือยาก เวลาดูแลสิ่งแวดล้อมที่บ้านของคุณ ใช้ It is ... to สามครั้ง"
+          },
+          "prompt": "What is important, easy or difficult when you help the environment at home? Use It is ... to three times.",
+          "sampleAnswer": "It is important to save water, so I turn off the tap when I brush my teeth. It is easy to recycle paper at my office. However, it is difficult for me to stop using plastic bags, because the shops near my house give them to me.",
+          "keywords": [
+            "it is",
+            "to"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: our school and the environment",
+        "th": "อ่าน: โรงเรียนของเรากับสิ่งแวดล้อม"
+      },
+      "exercises": [
+        {
+          "id": "d310-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Our school and the environment. Pollution is a global problem, and it is essential to start at school. These are our new rules. It is necessary to turn off the lights and the fans when you leave a room. It is easy to recycle paper: put it in the blue bin. It is important to bring water from home in a bottle, because plastic cups increase our rubbish, and we want to reduce it. Plastic also has a bad effect on animals. One benefit of these rules is a cleaner school. Another benefit is a smaller electricity bill.",
+          "questions": [
+            {
+              "question": {
+                "en": "Where do you put paper?",
+                "th": "ใส่กระดาษไว้ที่ไหน"
+              },
+              "choices": [
+                "In the blue bin.",
+                "In the green bin.",
+                "In a plastic bag."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why must students bring water from home in a bottle?",
+                "th": "ทำไมนักเรียนต้องเอาน้ำใส่ขวดมาจากบ้าน"
+              },
+              "choices": [
+                "Plastic cups increase the rubbish.",
+                "The water at school is dirty.",
+                "Bottles are cheap."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is one benefit of the rules?",
+                "th": "ข้อดีอย่างหนึ่งของกติกาคืออะไร"
+              },
+              "choices": [
+                "A cleaner school.",
+                "More plastic cups.",
+                "Longer lessons."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: It is ... to",
+        "th": "เขียน: It is ... to"
+      },
+      "exercises": [
+        {
+          "id": "d310-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม It หรือ to ในช่องว่าง"
+          },
+          "text": "___ is easy ___ recycle glass.",
+          "answer": [
+            "It",
+            "to"
+          ]
+        },
+        {
+          "id": "d310-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "It",
+            "is",
+            "important",
+            "to",
+            "turn",
+            "off",
+            "the",
+            "lights"
+          ],
+          "answer": "It is important to turn off the lights",
+          "statementOnly": true,
+          "accept": [
+            "It is important to turn the lights off"
+          ]
+        },
+        {
+          "id": "d310-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ It is + คำคุณศัพท์ + to)"
+          },
+          "th": "การรีไซเคิลกระดาษเป็นเรื่องง่าย",
+          "accept": [
+            "It is easy to recycle paper",
+            "Recycling paper is easy"
+          ]
+        },
+        {
+          "id": "d310-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ It is not necessary to)"
+          },
+          "th": "ไม่จำเป็นต้องซื้อถุงใหม่",
+          "accept": [
+            "It is not necessary to buy a new bag",
+            "It is not necessary to buy new bags",
+            "Buying a new bag is not necessary",
+            "Buying new bags is not necessary",
+            "You do not have to buy a new bag",
+            "You do not have to buy new bags",
+            "You do not need to buy a new bag",
+            "You do not need to buy new bags"
+          ]
+        },
+        {
+          "id": "d310-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-necessary",
+          "prompt": "เขียนหนึ่งประโยคว่าอะไรจำเป็นหรือไม่จำเป็นต้องทำเพื่อสิ่งแวดล้อม ใช้ It is (not) necessary to + กริยา",
+          "samples": [
+            {
+              "en": "It is necessary to wash the bottles before you recycle them.",
+              "th": "จำเป็นต้องล้างขวดก่อนเอาไปรีไซเคิล"
+            },
+            {
+              "en": "It is not necessary to use a new plastic bag every day.",
+              "th": "ไม่จำเป็นต้องใช้ถุงพลาสติกใบใหม่ทุกวัน"
+            }
+          ]
+        },
+        {
+          "id": "d310-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-recycle"
+        }
+      ]
+    }
+  ]
+}

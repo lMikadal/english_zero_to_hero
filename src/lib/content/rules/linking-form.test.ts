@@ -2,11 +2,11 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkAlthoughBut, checkForTo, checkHoweverAccept, checkHoweverPunctuation, checkPurposeAccept, checkSoThatTo, checkTtsSymbols, checkTurnOpensHowever } from "./linking-form";
+import { checkAlthoughBut, checkDespiteAccept, checkDespiteForm, checkForTo, checkHoweverAccept, checkHoweverPunctuation, checkPurposeAccept, checkSoThatTo, checkTtsSymbols, checkTurnOpensHowever } from "./linking-form";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
-const BANK = [vb("buy", { past: "bought", pastParticiple: "bought" }), vb("protect"), vb("save"), vb("get", { past: "got", pastParticiple: "got" }), vb("want"), vb("learn"), vb("go", { past: "went", pastParticiple: "gone" }), vb("call"), vb("charge"), vb("use"), vb("remember")];
+const BANK = [vb("buy", { past: "bought", pastParticiple: "bought" }), vb("protect"), vb("save"), vb("get", { past: "got", pastParticiple: "got" }), vb("want"), vb("learn"), vb("go", { past: "went", pastParticiple: "gone" }), vb("call"), vb("charge"), vb("use"), vb("remember"), vb("live"), vb("rain"), vb("come", { past: "came", pastParticiple: "come" })];
 const tags = (ps: { rule?: string; severity?: string }[]) => ps.map((p) => `${p.rule}:${p.severity ?? "error"}`);
 const say = (text: string, day = 303): Exercise => ({ id: exId(day, "speak"), type: "repeat_after_me", instruction, text });
 const tr = (th: string, accept: string[], day = 303): Exercise => ({ id: exId(day, "write"), type: "translate_th_en", instruction, th, accept });
@@ -108,5 +108,35 @@ describe("turn-opens-however (warning): a dialogue turn that starts with However
     expect(run(say("Nan: My camera is old. However, I love it."))).toEqual([]);
     expect(run(say("The app is free. However, it has advertisements."))).toEqual([]);
     expect(run(say("Leo: Look! Ray: Nice. Leo: However, it is expensive."))).toEqual(["turn-opens-however:warning"]);
+  });
+});
+
+describe("despite-form (error): despite / in spite of take a noun or -ing, never of after despite, never a clause", () => {
+  const run = (t: string) => tags(checkDespiteForm(ctxOf(say(t, 309), 309)));
+  it("is an error on despite of, in spite without of, and despite / in spite of + a clause", () => {
+    for (const t of ["Despite of the rain, we went out.", "In spite the rain, we went out.", "Despite it was raining, we went out.", "We went out despite it rained.", "In spite of the weather was bad, they came.",
+      "Despite Leo was tired, he helped.", "Despite we live near the river, we never swim.", "We went out in spite of it was late.", "Despite the river is dirty, people swim in it."]) expect(run(t), t).toEqual(["despite-form:error"]);
+  });
+  it("is quiet on despite / in spite of + a noun phrase or -ing, on the fact that, and on an object pronoun", () => {
+    for (const t of ["Despite the rain, we went out.", "In spite of the rain, we went out.", "Despite being tired, Leo helped.", "Despite the fact that it was raining, we went out.", "Despite this, we went out.",
+      "We went out despite the bad weather.", "In spite of everything, Ray was happy.", "Despite the heat, Ray walks every day.", "We came despite it.", "Despite the hot weather, many people came."]) expect(run(t), t).toEqual([]);
+  });
+  it("does not read a grammar card (it shows the wrong form on purpose)", () => {
+    const card: Exercise = { id: exId(309, "listen"), type: "grammar_note", instruction, titleTh: "ก", bodyTh: "ผิดบ่อย: Despite of the rain ✗ → Despite the rain ✓", examples: [{ en: "Despite the rain, we went out.", th: "ข" }], structures: ["despite"] };
+    expect(tags(checkDespiteForm(ctxOf(card, 309)))).toEqual([]);
+  });
+});
+
+describe("despite-accept (error): an accepted answer with despite must also accept in spite of, and the other way round", () => {
+  const run = (accept: string[]) => tags(checkDespiteAccept(ctxOf(tr("ถึงแม้ฝนจะตก เราก็ออกไปข้างนอก", accept, 309), 309)));
+  const msg = (accept: string[]) => checkDespiteAccept(ctxOf(tr("ถึงแม้ฝนจะตก เราก็ออกไปข้างนอก", accept, 309), 309)).map((p) => p.message).join(" ");
+  it("asks for the other preposition, at the start and in the middle", () => {
+    expect(run(["Despite the rain, we went out"])).toEqual(["despite-accept:error"]);
+    expect(msg(["Despite the rain, we went out"])).toContain('"In spite of the rain, we went out"');
+    expect(msg(["We went out in spite of the rain"])).toContain('"We went out despite the rain"');
+  });
+  it("is quiet when both are accepted and when neither is used", () => {
+    expect(run(["Despite the rain, we went out", "In spite of the rain, we went out", "We went out despite the rain", "We went out in spite of the rain"])).toEqual([]);
+    expect(run(["Although it rained, we went out"])).toEqual([]);
   });
 });

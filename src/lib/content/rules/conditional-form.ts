@@ -19,7 +19,8 @@
 //                                 If + present, present (no will / going to) must also accept the When form in both clause orders
 //                                 (docs/CURRICULUM.md, writing note of weeks 28-29). will in the main clause stays a manual extra.
 //  "unless-if-not-accept" (ERROR) a translation that accepts "unless" must also accept "if ... not" (Thai ถ้าไม่ / เว้นแต่ allows both).
-import { canonicalAnswer } from "@/lib/answers/equivalents";
+import { canonicalAnswer, isParticipleLike } from "@/lib/answers/equivalents";
+import { BASE_LIKE_PARTICIPLES } from "./lexicon";
 import { normalizeAnswer } from "@/lib/answers/normalize";
 import type { Problem } from "../loader";
 import { PROPER_NAMES } from "./allowlists";
@@ -33,6 +34,7 @@ export const ZERO_WHEN_ACCEPT_RULE = "zero-when-accept";
 
 const NAMES = new Set(PROPER_NAMES.map((n) => n.toLowerCase()));
 const SUBJECT_PRONOUNS = new Set(["i", "you", "he", "she", "it", "we", "they"]);
+const NP_DETERMINERS = new Set(["the", "a", "an", "my", "your", "his", "her", "its", "our", "their", "this", "that", "these", "those", "some", "any"]);
 const INDIRECT_WHEN = /\b(?:know|knows|knew|tell|tells|told|ask|asks|asked|wonder|wonders|sure|remember|remembers|say|says|said|see|idea)\s+(?:(?:me|him|her|us|them|you)\s+)?when\b/;
 const WILL_AFTER = (conj: string) => new RegExp(`\\b(?:${conj})\\s+(?:${CLAUSE_SUBJECT}\\s+(?:will|won't)\\b|(?:i|you|he|she|it|we|they)'ll\\b)`);
 const WILL_IN_IF = WILL_AFTER("if");
@@ -75,7 +77,10 @@ export function checkConditionalForm(ctx: RuleContext): Problem[] {
   return problems;
 }
 
-const expandModals = (s: string) => s.replace(/\b([A-Za-z]+)['’]d\b(?!\s+(?:been|better)\b)/g, "$1 would").replace(/\b([A-Za-z]+)['’]ll\b/g, "$1 will");
+// 'd before a past participle is had ("if she'd taken", the past perfect and the third conditional, weeks 40 and 46); before a base verb it is would
+const expandModals = (s: string) => s
+  .replace(/\b([A-Za-z]+)['’]d\s+(?:(?:already|never|just|not)\s+)?([A-Za-z]+)\b/g, (m: string, who: string, w: string) => (isParticipleLike(w.toLowerCase()) && !BASE_LIKE_PARTICIPLES.has(w.toLowerCase()) && w.toLowerCase() !== "been" ? m.replace(/['’]d\b/, " had") : m))
+  .replace(/\b([A-Za-z]+)['’]d\b(?!\s+(?:been|better)\b)/g, "$1 would").replace(/\b([A-Za-z]+)['’]ll\b/g, "$1 will");
 const norm = (s: string) => canonicalAnswer(normalizeAnswer(expandModals(s)));
 const CONJ = new Set(["if", "unless", "when", "while", "before", "after", "although"]); // although since week 44
 const CLAUSE_OPENERS = new Set([...SUBJECT_PRONOUNS, ...NAMES, "the", "my", "your", "his", "her", "our", "their", "a", "an", "this", "that", "there"]);
@@ -191,6 +196,8 @@ function reverseClauses(s: string, finite: ReadonlySet<string>): string[] {
   if (i >= 2) {
     const main = clean(tokens.slice(0, i)), sub = clean(tokens.slice(i + 1)), conj = cap(words[i]);
     if (sub.length < 2) return [];
+    // "Turning off the gas after you cook is essential": the clause sits inside a verb-ing subject (week 45, It is + adjective + to)
+    if (/ing$/i.test(main[0]) && sub.slice(1).some((w) => /^(?:is|are|was|were)$/i.test(w))) return [];
     const plain = `${conj} ${sub.join(" ")}, ${[low(main[0]), ...main.slice(1)].join(" ")}`;
     // a pronoun for a THING of the main clause (one, it, this, that): the noun goes to the fronted clause, "it" stays in the main clause
     const thing = thingPronoun(sub);
@@ -248,9 +255,13 @@ function reverseClauses(s: string, finite: ReadonlySet<string>): string[] {
         for (const n of [1, 2, 3]) {
           if (k + n > sub.length) continue;
           const np = sub.slice(k, k + n);
+          // never a lone determiner or the middle of a noun phrase ("The would have ... if she officer ...", week 46)
+          if (NP_DETERMINERS.has(np[np.length - 1].toLowerCase()) || (k > 0 && NP_DETERMINERS.has(sub[k - 1].toLowerCase()))) continue;
+          if (np.some((w) => /n't$|^(?:had|has|have|was|were|is|are|would|will|did|does|do)$/i.test(w))) continue; // a noun phrase has no verb in it
           const npCap = [cap(np[0]), ...np.slice(1)];
           // the subject of the fronted clause, when it is a name or a noun phrase (not a pronoun), is what a speaker moves
-          const natural = k === 0 && !SUBJECT_PRONOUNS.has(np[0].toLowerCase()) && /^(he|she|it|they)$/.test(pronoun);
+          // a name is what a speaker moves; with a common noun ("the officer ..., she ...") the pronoun may be someone else, so the plain reversal comes first
+          const natural = k === 0 && !SUBJECT_PRONOUNS.has(np[0].toLowerCase()) && /^(he|she|it|they)$/.test(pronoun) && (NAMES.has(np[0].toLowerCase()) || /^(it|they)$/.test(pronoun));
           for (const r of rests) (natural ? preferred : other).push(`${r.joinNoun(npCap)} ${conj} ${[...sub.slice(0, k), k === 0 ? pronoun : OBJECT_OF[pronoun], ...sub.slice(k + n)].join(" ")}`.replace(/\s+/g, " "));
         }
       }

@@ -1,0 +1,430 @@
+{
+  "day": 309,
+  "phase": 4,
+  "week": 45,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Despite the rain: despite and in spite of",
+    "th": "แม้ฝนจะตก: despite และ in spite of"
+  },
+  "objectives": [
+    {
+      "en": "Use despite / in spite of + a noun or verb-ing",
+      "th": "ใช้ despite / in spite of + คำนาม หรือกริยา -ing"
+    },
+    {
+      "en": "Choose although + a sentence or despite + a noun",
+      "th": "เลือกใช้ although + ประโยค หรือ despite + คำนาม"
+    },
+    {
+      "en": "Stress the second part of environment and despite",
+      "th": "เน้นพยางค์ที่สองของ environment และ despite"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-despite",
+    "v-spite",
+    "v-environment",
+    "v-pollution",
+    "v-natural",
+    "v-wild",
+    "v-destroy",
+    "v-climate"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in environment",
+        "th": "การเน้นพยางค์ใน environment"
+      },
+      "exercises": [
+        {
+          "id": "d309-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "environment เน้นพยางค์ที่สอง ɪnˈvaɪrənmənt (vi ออกเสียง ไว) despite และ pollution ก็เน้นพยางค์ที่สอง dɪˈspaɪt, pəˈluːʃn ส่วน climate เน้นพยางค์แรก ˈklaɪmət คนไทยมักเน้นพยางค์สุดท้ายของทุกคำ",
+          "examples": [
+            "environment",
+            "despite",
+            "pollution"
+          ]
+        },
+        {
+          "id": "d309-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์ที่สองของ environment"
+          },
+          "text": "We must protect the environment.",
+          "ipa": "/wi məst prəˈtekt ði ɪnˈvaɪrənmənt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a rainy day in the park",
+        "th": "ฟัง: วันฝนตกในสวนสาธารณะ"
+      },
+      "exercises": [
+        {
+          "id": "d309-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "despite / in spite of + คำนาม หรือ -ing",
+          "bodyTh": "แม้จะ ... / ทั้ง ๆ ที่ ... = despite หรือ in spite of ตามด้วยคำนามหรือกริยา -ing ไม่ใช่ประโยค ถ้ามีประธาน + กริยา ใช้ although\nวางหน้าหรือหลังประโยคหลักก็ได้ ถ้าวางหน้าใส่จุลภาค\nผิดบ่อย: Despite of the rain ✗ → Despite the rain ✓ และ Despite it was raining ✗ → Although it was raining ✓",
+          "examples": [
+            {
+              "en": "Despite the rain, the volunteers came.",
+              "th": "แม้ฝนจะตก อาสาสมัครก็มา"
+            },
+            {
+              "en": "We went out in spite of the bad weather.",
+              "th": "เราออกไปข้างนอกทั้ง ๆ ที่อากาศไม่ดี"
+            },
+            {
+              "en": "Despite being tired, Leo helped his mother.",
+              "th": "แม้จะเหนื่อย ลีโอก็ช่วยแม่"
+            },
+            {
+              "en": "Although it was raining, we went out.",
+              "th": "แม้ว่าฝนกำลังตก เราก็ออกไปข้างนอก"
+            }
+          ],
+          "structures": [
+            "despite"
+          ],
+          "table": [
+            [
+              "แบบ",
+              "ตัวอย่าง"
+            ],
+            [
+              "Despite + คำนาม, ประโยค",
+              "Despite the rain, we went out."
+            ],
+            [
+              "ประโยค + in spite of + คำนาม",
+              "We went out in spite of the rain."
+            ],
+            [
+              "Despite + กริยา -ing",
+              "Despite being tired, Leo helped."
+            ],
+            [
+              "Although + ประโยค",
+              "Although it was raining, we went out."
+            ]
+          ]
+        },
+        {
+          "id": "d309-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ann: Our class went to the park today to learn about the environment. Despite the rain, we stayed there all morning. We saw wild birds in the trees, but we also found a lot of plastic on the ground.",
+          "question": {
+            "en": "What did Ann's class do despite the rain?",
+            "th": "ห้องของแอนทำอะไรแม้ฝนจะตก"
+          },
+          "choices": [
+            "They stayed in the park all morning.",
+            "They went back to school early.",
+            "They watched a film about birds."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d309-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-despite"
+            },
+            {
+              "vocabId": "v-spite"
+            },
+            {
+              "vocabId": "v-environment"
+            },
+            {
+              "vocabId": "v-pollution"
+            },
+            {
+              "vocabId": "v-natural"
+            },
+            {
+              "vocabId": "v-wild"
+            },
+            {
+              "vocabId": "v-destroy"
+            },
+            {
+              "vocabId": "v-climate"
+            }
+          ]
+        },
+        {
+          "id": "d309-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: In spite of the bad weather, a lot of people came to the meeting about the climate last night. A scientist said that pollution can destroy natural places, so everyone must help.",
+          "question": {
+            "en": "What did the scientist say about pollution?",
+            "th": "นักวิทยาศาสตร์บอกอะไรเกี่ยวกับมลพิษ"
+          },
+          "choices": [
+            "It can destroy natural places.",
+            "It is not a problem.",
+            "It comes only from cars."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d309-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Despite the rain, we went to the park."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: despite a problem",
+        "th": "พูด: แม้จะมีปัญหา"
+      },
+      "exercises": [
+        {
+          "id": "d309-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Despite the rain, we went out.",
+            "We went out in spite of the rain.",
+            "Despite being tired, Leo helped.",
+            "We must protect the environment.",
+            "Pollution makes the river dirty.",
+            "There are wild birds near the river.",
+            "Plastic can destroy natural places.",
+            "Thailand has a hot climate."
+          ]
+        },
+        {
+          "id": "d309-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่าเรื่องที่คุณทำแม้จะมีปัญหา (ฝนตก อากาศร้อน เหนื่อย) ใช้ despite หรือ in spite of สองครั้ง และ although หนึ่งครั้ง"
+          },
+          "prompt": "Tell about something that you did despite a problem (rain, hot weather, being tired). Use despite or in spite of twice and although once.",
+          "sampleAnswer": "Last Sunday I went for a walk despite the hot weather. I took some water, and I walked slowly. In spite of being tired, I walked for an hour. Although it was very hot, I enjoyed it.",
+          "keywords": [
+            "despite",
+            "in spite of"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's environment project",
+        "th": "อ่าน: โครงงานสิ่งแวดล้อมของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d309-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's environment project. This month Leo's class is learning about the environment. On Monday the children went to the park with their teacher. Despite the rain, they stayed there all morning. They saw wild birds in the trees, but they also found plastic bags on the ground. Their teacher talked about the climate of Thailand, too. Their teacher told them that plastic can destroy natural places, because animals sometimes eat it. In spite of the bad weather, nobody wanted to go home. Now Leo and Ann are writing a story about wild birds for the school newspaper.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did the children do despite the rain?",
+                "th": "เด็ก ๆ ทำอะไรแม้ฝนจะตก"
+              },
+              "choices": [
+                "They stayed in the park all morning.",
+                "They went back to school.",
+                "They watched a film."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did they find on the ground?",
+                "th": "พวกเขาพบอะไรบนพื้น"
+              },
+              "choices": [
+                "Plastic bags.",
+                "Wild flowers.",
+                "A small bird."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What are Leo and Ann writing?",
+                "th": "ลีโอกับแอนกำลังเขียนอะไร"
+              },
+              "choices": [
+                "A story for the school newspaper.",
+                "A letter to their teacher.",
+                "A book about fish."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: despite or although",
+        "th": "เขียน: despite หรือ although"
+      },
+      "exercises": [
+        {
+          "id": "d309-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม Despite หรือ Although ในช่องว่าง"
+          },
+          "text": "___ the rain, we went out. ___ it was raining, we went out.",
+          "answer": [
+            "Despite",
+            "Although"
+          ]
+        },
+        {
+          "id": "d309-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Despite",
+            "the",
+            "rain",
+            "the",
+            "volunteers",
+            "came",
+            "to",
+            "the",
+            "park"
+          ],
+          "answer": "Despite the rain the volunteers came to the park",
+          "statementOnly": true,
+          "accept": [
+            "The volunteers came to the park despite the rain"
+          ]
+        },
+        {
+          "id": "d309-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ despite หรือ in spite of + คำนาม)"
+          },
+          "th": "แม้อากาศจะร้อน เรย์ก็เดินทุกเช้า",
+          "accept": [
+            "Despite the hot weather, Ray walks every morning",
+            "In spite of the hot weather, Ray walks every morning",
+            "Ray walks every morning despite the hot weather",
+            "Ray walks every morning in spite of the hot weather",
+            "Although it is hot, Ray walks every morning",
+            "Although the weather is hot, Ray walks every morning",
+            "Ray walks every morning although it is hot",
+            "Ray walks every morning although the weather is hot",
+            "It is hot, but Ray walks every morning",
+            "The weather is hot, but Ray walks every morning",
+            "It is hot. However, Ray walks every morning",
+            "The weather is hot. However, Ray walks every morning"
+          ]
+        },
+        {
+          "id": "d309-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ despite หรือ in spite of)"
+          },
+          "th": "แม้จะมีมลพิษ นกป่าก็ยังอยู่ใกล้แม่น้ำ",
+          "accept": [
+            "Despite the pollution, wild birds still live near the river",
+            "Despite the pollution, wild birds live near the river",
+            "In spite of the pollution, wild birds still live near the river",
+            "In spite of the pollution, wild birds live near the river",
+            "Wild birds still live near the river despite the pollution",
+            "Wild birds still live near the river in spite of the pollution",
+            "Wild birds live near the river despite the pollution",
+            "Wild birds live near the river in spite of the pollution",
+            "Although there is pollution, wild birds still live near the river",
+            "Although there is pollution, wild birds live near the river",
+            "Although there's pollution, wild birds still live near the river",
+            "Although there's pollution, wild birds live near the river",
+            "Wild birds still live near the river although there is pollution",
+            "Wild birds still live near the river although there's pollution",
+            "Wild birds live near the river although there is pollution",
+            "Wild birds live near the river although there's pollution",
+            "There is pollution, but wild birds still live near the river",
+            "There is pollution, but wild birds live near the river",
+            "There's pollution, but wild birds still live near the river",
+            "There's pollution, but wild birds live near the river",
+            "There is pollution. However, wild birds still live near the river",
+            "There is pollution. However, wild birds live near the river",
+            "There's pollution. However, wild birds still live near the river",
+            "There's pollution. However, wild birds live near the river"
+          ]
+        },
+        {
+          "id": "d309-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-despite",
+          "prompt": "เขียนหนึ่งประโยคเรื่องสิ่งที่คุณหรือคนอื่นทำแม้จะมีปัญหา ใช้ despite + คำนามหรือกริยา -ing (ไม่ใช่ despite + ประโยค)",
+          "samples": [
+            {
+              "en": "Despite the traffic, I arrived on time.",
+              "th": "แม้รถจะติด ฉันก็มาถึงตรงเวลา"
+            },
+            {
+              "en": "My grandmother goes to the market every day despite her age.",
+              "th": "ยายของฉันไปตลาดทุกวันแม้จะอายุมากแล้ว"
+            }
+          ]
+        },
+        {
+          "id": "d309-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-environment"
+        }
+      ]
+    }
+  ]
+}

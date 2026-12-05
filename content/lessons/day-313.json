@@ -1,0 +1,464 @@
+{
+  "day": 313,
+  "phase": 4,
+  "week": 45,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Plastic and a clean-up day",
+    "th": "พลาสติกและวันทำความสะอาดชุมชน"
+  },
+  "objectives": [
+    {
+      "en": "Talk about plastic and a clean-up day by a stream",
+      "th": "พูดเรื่องพลาสติกและวันทำความสะอาดริมลำธาร"
+    },
+    {
+      "en": "Give an example with For example, ...",
+      "th": "ยกตัวอย่างด้วย For example, ..."
+    },
+    {
+      "en": "Use two idioms about working together: many hands make light work, every little helps",
+      "th": "ใช้สำนวนเรื่องการช่วยกัน many hands make light work และ every little helps"
+    },
+    {
+      "en": "Stress the first part of government, chemical and wildlife",
+      "th": "เน้นพยางค์แรกของ government, chemical และ wildlife"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-cotton",
+    "v-cloth",
+    "v-government",
+    "v-stream",
+    "v-wildlife",
+    "v-soil",
+    "v-example",
+    "v-chemical"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in government",
+        "th": "การเน้นพยางค์ใน government"
+      },
+      "exercises": [
+        {
+          "id": "d313-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตจังหวะหนักเบา"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "government เน้นพยางค์แรก ˈɡʌvərnmənt และตัว n ตัวแรกแทบไม่ออกเสียง chemical และ wildlife ก็เน้นพยางค์แรก ˈkemɪkl, ˈwaɪldlaɪf (ch ใน chemical ออกเสียง /k/) คนไทยมักเน้นพยางค์สุดท้าย",
+          "examples": [
+            "government",
+            "chemical",
+            "wildlife"
+          ]
+        },
+        {
+          "id": "d313-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เน้นพยางค์แรกของ wildlife"
+          },
+          "text": "Plastic is dangerous for wildlife.",
+          "ipa": "/ˈplæstɪk ɪz ˈdeɪndʒərəs fər ˈwaɪldlaɪf/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: the clean-up day",
+        "th": "ฟัง: วันทำความสะอาด"
+      },
+      "exercises": [
+        {
+          "id": "d313-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Radio: On Saturday morning many volunteers came to the park for a clean-up day. They worked by the small stream and picked up plastic bottles, bags and an old shoe. The town gave everyone gloves and a cotton bag.",
+          "question": {
+            "en": "What did the town give everyone?",
+            "th": "เมืองแจกอะไรให้ทุกคน"
+          },
+          "choices": [
+            "Gloves and a cotton bag.",
+            "A plastic bottle.",
+            "A new shoe."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d313-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-cotton"
+            },
+            {
+              "vocabId": "v-cloth"
+            },
+            {
+              "vocabId": "v-government"
+            },
+            {
+              "vocabId": "v-stream"
+            },
+            {
+              "vocabId": "v-wildlife"
+            },
+            {
+              "vocabId": "v-soil"
+            },
+            {
+              "vocabId": "v-example"
+            },
+            {
+              "vocabId": "v-chemical"
+            }
+          ]
+        },
+        {
+          "id": "d313-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ann: Why is plastic so bad? Rose: Plastic stays in the soil and in the water for a very long time, and it can hurt animals. For example, fish and birds sometimes eat it. That is why it is dangerous for wildlife. The government can help, but everyone must help too.",
+          "question": {
+            "en": "Why is plastic dangerous for wildlife?",
+            "th": "ทำไมพลาสติกเป็นอันตรายต่อสัตว์ป่า"
+          },
+          "choices": [
+            "Fish and birds sometimes eat it.",
+            "It is very heavy.",
+            "It makes a loud noise."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d313-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "We picked up a lot of plastic by the stream."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at the clean-up day",
+        "th": "พูด: ที่งานวันทำความสะอาด"
+      },
+      "exercises": [
+        {
+          "id": "d313-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "For example, take a cotton bag to the market.",
+            "Ray takes a cotton bag to the market.",
+            "Clean the table with a cloth.",
+            "The government built a new road.",
+            "A small stream goes through the park.",
+            "Plastic is dangerous for wildlife.",
+            "Plastic stays in the soil for a long time.",
+            "Don't pour chemicals into the sink."
+          ]
+        },
+        {
+          "id": "d313-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: คุยกับผู้จัดงานวันทำความสะอาดริมลำธาร ตอบทีละตาด้วยเสียงหรือพิมพ์"
+          },
+          "scenario": {
+            "en": "You arrive at a clean-up day in the park. Talk to the woman who organises it.",
+            "th": "คุณมาถึงงานวันทำความสะอาดในสวนสาธารณะ คุยกับผู้หญิงที่จัดงาน"
+          },
+          "aiRole": "a friendly volunteer who organises a clean-up day by a stream",
+          "goals": [
+            {
+              "en": "Say whether you have done this before",
+              "th": "บอกว่าเคยมาร่วมงานแบบนี้ไหม"
+            },
+            {
+              "en": "Choose a job",
+              "th": "เลือกงานที่จะทำ"
+            },
+            {
+              "en": "Say why you came",
+              "th": "บอกว่าทำไมคุณมา"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Good morning! Thank you for coming. Have you been to a clean-up day before?",
+                "th": "สวัสดีค่ะ ขอบคุณที่มานะคะ เคยมางานวันทำความสะอาดมาก่อนไหมคะ"
+              },
+              "sample": {
+                "en": "No, I have never done this before.",
+                "th": "ไม่เคยค่ะ ไม่เคยทำแบบนี้มาก่อน"
+              },
+              "hint": {
+                "th": "บอกว่าเคยหรือไม่เคย"
+              }
+            },
+            {
+              "partner": {
+                "en": "These are your gloves and a cotton bag. What would you like to do: pick up rubbish or sort it?",
+                "th": "นี่ถุงมือกับถุงผ้าค่ะ อยากทำอะไรคะ เก็บขยะหรือแยกขยะ"
+              },
+              "sample": {
+                "en": "I would like to pick up rubbish by the stream.",
+                "th": "ฉันอยากเก็บขยะริมลำธารค่ะ"
+              },
+              "hint": {
+                "th": "เลือกงานที่อยากทำ"
+              }
+            },
+            {
+              "partner": {
+                "en": "All right. Be careful: broken glass and chemicals are dangerous, so always wear your gloves.",
+                "th": "ได้ค่ะ ระวังนะคะ เศษแก้วกับสารเคมีอันตราย ใส่ถุงมือไว้ตลอดนะคะ"
+              },
+              "sample": {
+                "en": "All right. I will be careful.",
+                "th": "ได้ค่ะ ฉันจะระวัง"
+              },
+              "hint": {
+                "th": "รับคำแนะนำ"
+              }
+            },
+            {
+              "partner": {
+                "en": "Can I ask: why did you decide to come today?",
+                "th": "ขอถามหน่อยค่ะ ทำไมวันนี้ตัดสินใจมาคะ"
+              },
+              "sample": {
+                "en": "Because it is important to protect the wildlife in our town.",
+                "th": "เพราะการปกป้องสัตว์ป่าในเมืองของเราเป็นเรื่องสำคัญค่ะ"
+              },
+              "hint": {
+                "th": "บอกเหตุผล ใช้ It is ... to ได้"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's story for the school newspaper",
+        "th": "อ่าน: ข่าวของลีโอในหนังสือพิมพ์โรงเรียน"
+      },
+      "exercises": [
+        {
+          "id": "d313-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "A clean-up day by the stream. On Saturday morning I went to the park with my mother, Ann and Ray for a clean-up day. Despite the hot weather, many volunteers came. The town gave us gloves and cotton bags, and Nan made more bags from old cloth. We worked by the small stream, and we found a lot of rubbish. For example, there were plastic bottles, bags and an old shoe! We did not pick up broken glass or chemicals with our hands. Ray did not walk far because of his knee, so he sat at a table and sorted the bottles. By the afternoon the stream was clean, and we saw fish in the water. My mother said that the government cannot do everything: everyone must help.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Ray do?",
+                "th": "เรย์ทำอะไร"
+              },
+              "choices": [
+                "He sorted the bottles at a table.",
+                "He walked along the stream.",
+                "He gave out the gloves."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did they see in the stream in the afternoon?",
+                "th": "ตอนบ่ายพวกเขาเห็นอะไรในลำธาร"
+              },
+              "choices": [
+                "Fish.",
+                "An old shoe.",
+                "Chemicals."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Leo's mother say?",
+                "th": "แม่ของลีโอพูดว่าอะไร"
+              },
+              "choices": [
+                "Everyone must help.",
+                "The government must do everything.",
+                "The stream is dangerous."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "d313-read-02",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านสำนวนแล้วฟังตัวอย่าง",
+            "en": "Read the idioms and listen to the examples"
+          },
+          "titleTh": "สำนวนประจำสัปดาห์",
+          "bodyTh": "สำนวนที่ใช้เวลาพูดถึงการช่วยกันทำงาน ใช้ได้ทั้งพูดและเขียนแบบเป็นกันเอง",
+          "examples": [
+            {
+              "en": "So many volunteers came that we finished in two hours: many hands make light work.",
+              "th": "อาสาสมัครมาเยอะมากจนเราเสร็จในสองชั่วโมง หลายคนช่วยกัน งานก็เบา"
+            },
+            {
+              "en": "I only picked up a few bottles, but every little helps.",
+              "th": "ฉันเก็บขวดได้แค่สองสามใบ แต่เล็ก ๆ น้อย ๆ ก็ช่วยได้"
+            }
+          ],
+          "structures": [
+            "idiom"
+          ],
+          "table": [
+            [
+              "สำนวน",
+              "ความหมาย"
+            ],
+            [
+              "many hands make light work",
+              "หลายคนช่วยกัน งานก็เบา"
+            ],
+            [
+              "every little helps",
+              "เล็ก ๆ น้อย ๆ ก็ช่วยได้"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: plastic and the clean-up day",
+        "th": "เขียน: พลาสติกและวันทำความสะอาด"
+      },
+      "exercises": [
+        {
+          "id": "d313-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม cotton หรือ cloth ในช่องว่าง"
+          },
+          "text": "Ray takes a ___ bag to the market. Clean the table with a ___.",
+          "answer": [
+            "cotton",
+            "cloth"
+          ]
+        },
+        {
+          "id": "d313-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Plastic",
+            "stays",
+            "in",
+            "the",
+            "soil",
+            "for",
+            "a",
+            "very",
+            "long",
+            "time"
+          ],
+          "answer": "Plastic stays in the soil for a very long time",
+          "statementOnly": true
+        },
+        {
+          "id": "d313-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ despite หรือ in spite of + คำนาม)"
+          },
+          "th": "แม้อากาศจะร้อน อาสาสมัครหลายคนก็มาช่วยทุกปี",
+          "accept": [
+            "Despite the hot weather, many volunteers come to help every year",
+            "In spite of the hot weather, many volunteers come to help every year",
+            "Many volunteers come to help every year despite the hot weather",
+            "Many volunteers come to help every year in spite of the hot weather",
+            "Although it is hot, many volunteers come to help every year",
+            "Although the weather is hot, many volunteers come to help every year",
+            "Many volunteers come to help every year although it is hot",
+            "Many volunteers come to help every year although the weather is hot",
+            "It is hot, but many volunteers come to help every year",
+            "The weather is hot, but many volunteers come to help every year",
+            "It is hot. However, many volunteers come to help every year",
+            "The weather is hot. However, many volunteers come to help every year"
+          ]
+        },
+        {
+          "id": "d313-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "พลาสติกเป็นอันตรายต่อสัตว์ป่า",
+          "accept": [
+            "Plastic is dangerous for wildlife",
+            "Plastic is dangerous to wildlife",
+            "Plastic is dangerous for wild animals",
+            "Plastic is dangerous to wild animals"
+          ]
+        },
+        {
+          "id": "d313-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-wildlife",
+          "prompt": "เขียนหนึ่งประโยคว่าเราช่วยสัตว์ป่าได้อย่างไร ใช้ wildlife (ใช้ It is important to ... ได้)",
+          "samples": [
+            {
+              "en": "It is important to keep plastic away from wildlife.",
+              "th": "การเก็บพลาสติกให้ห่างจากสัตว์ป่าเป็นเรื่องสำคัญ"
+            },
+            {
+              "en": "We can protect wildlife if we keep the stream clean.",
+              "th": "เราปกป้องสัตว์ป่าได้ถ้าเรารักษาลำธารให้สะอาด"
+            }
+          ]
+        },
+        {
+          "id": "d313-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-government"
+        }
+      ]
+    }
+  ]
+}

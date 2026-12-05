@@ -10,6 +10,7 @@
 //                                      taste / remember / understand is right; a general ability ("I could swim when I was six") is right.
 //  "ed-ing-feeling"          (WARNING) I / we + be / feel + an -ing adjective ("I am boring" for เบื่อ), anyone + feel + -ing, and a thing
 //                                      (film, book, lesson ...) + be + an -ed adjective. "I am a boring person" needs ED_ING_FEELING_ALLOWED (allowlists.ts).
+import { PARTICIPLES } from "@/lib/answers/equivalents";
 import type { Problem } from "../loader";
 import { ED_ING_FEELING_ALLOWED } from "./allowlists";
 import type { RuleContext } from "./context";
@@ -42,7 +43,8 @@ function run(ctx: RuleContext, find: Finder, allowed: Readonly<Record<string, st
   return problems;
 }
 
-const WOULD_IN_IF = new RegExp(`\\bif\\s+${CLAUSE_SUBJECT}\\s+(?:would|wouldn't)\\b(?!\\s+(?:like|love)\\b)`);
+// would have + a participle in the if clause is the third conditional, reported by third-conditional-form (one report, a better example)
+const WOULD_IN_IF = new RegExp(`\\bif\\s+${CLAUSE_SUBJECT}\\s+(?:would|wouldn't)\\b(?!\\s+(?:like|love)\\b)(?!\\s+(?:not\\s+)?have\\s+(?:[a-z]+ed|${[...PARTICIPLES].join("|")})\\b)`);
 export const checkSecondConditionalForm = (ctx: RuleContext): Problem[] => run(ctx, (s) => {
   const out: Found[] = [];
   if (WOULD_IN_IF.test(s) && hasConditionIf(s)) out.push({ rule: SECOND_CONDITIONAL_FORM_RULE, message: `the if clause takes the PAST, and would goes in the other clause: "If I had money, I would buy a car", never "If I would have money".` });

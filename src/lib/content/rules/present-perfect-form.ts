@@ -56,7 +56,7 @@ export function checkPresentPerfectForm(ctx: RuleContext): Problem[] {
             const t = tokenize(sentence);
             const question = /\?\s*$/.test(sentence.trim());
             const add = (rule: string, message: string, severity?: "warning") => problems.push({ rule, file, id: ex.id, ...(severity ? { severity } : {}), message: `${f.field} "${sentence.trim()}": ${message}` });
-            const hv = t.flatMap((w, i) => ((w === "have" || w === "has") && t[i - 1] !== "to" && !["do", "does", "did", "will", "would", "should", "must", "can"].includes(t[i - 1] ?? "") ? [i] : []));
+            const hv = t.flatMap((w, i) => ((w === "have" || w === "has") && t[i - 1] !== "to" && !["do", "does", "did", "will", "would", "should", "must", "can", "could", "might", "may", "wouldn't", "shouldn't", "couldn't", "mustn't", "won't", "can't", "not", "would've"].includes(t[i - 1] ?? "") ? [i] : []));
             let perfect = false;
             for (const i of hv) {
               let j = i + 1;

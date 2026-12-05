@@ -197,7 +197,10 @@ export function checkAnswerForms(ctx: RuleContext): Problem[] {
               const subject = t.slice(0, t.indexOf("'"));
               const after = skipAdverbs(rest) ?? "";
               const beforeParticiple = /^(i|you|he|she|we|they)'d$/.test(t) && isParticipleLike(after) && !BASE_LIKE_PARTICIPLES.has(after); // asked above, with "had" only
-              if (!would && !beforeParticiple && !(t.endsWith("'d") && listed(variant(i, `${subject} would`), variant(i, `${subject} had`)))) {
+              if (/^(i|you|he|she|we|they)'d$/.test(t) && next === "have") {
+                // 'd + have is always would (the third conditional "I'd have come", "I'd have a tea"): "had have" is not English
+                if (!listed(variant(i, `${subject} would`))) add(`"${raw}": "${t}" before "have" means "would", and it is not folded. Also accept the full form ("${variant(i, `${subject} would`)}"), ${STRICT}.`);
+              } else if (!would && !beforeParticiple && !(t.endsWith("'d") && listed(variant(i, `${subject} would`), variant(i, `${subject} had`)))) {
                 add(`"${raw}": "${t}" is not folded (only the forms in CONTRACTIONS and 'd like/love are) and can mean "would" or "had". Also accept the full form that is correct, ${STRICT}.`);
               }
             }
