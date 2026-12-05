@@ -110,3 +110,11 @@ describe("weak-form-ipa: have /əv/ in would have (week 46)", () => {
     expect(run(rep("ฟังแล้วพูดตาม have ออกเสียงเบา", "I would have come.", "/aɪ ˈwʊdəv kʌm/"))).toEqual([]);
   });
 });
+
+describe("weak-form-ipa: shall /ʃəl/ (week 50)", () => {
+  it("is in the table: a weak shall needs /ʃəl/", () => {
+    expect(WEAK_FORMS.shall).toEqual(["ʃəl"]);
+    expect(run(rep("ฟังแล้วพูดตาม shall ออกเสียงเบา", "Shall we start?", "/ʃæl wi stɑːrt/"))).toHaveLength(1);
+    expect(run(rep("ฟังแล้วพูดตาม shall ออกเสียงเบา", "Shall we start?", "/ʃəl wi stɑːrt/"))).toEqual([]);
+  });
+});
