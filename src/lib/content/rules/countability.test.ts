@@ -26,6 +26,8 @@ const nouns = [
   vocabItem({ id: "v-bus", word: "bus", forms: { plural: "buses" } }),
   vocabItem({ id: "v-park", word: "park" }),
   vocabItem({ id: "v-big", word: "big", pos: "adjective" }),
+  vocabItem({ id: "v-sleep-noun", word: "sleep", countability: "uncountable" }),
+  vocabItem({ id: "v-sleep", word: "sleep", pos: "verb" }),
 ];
 const say = (text: string): Exercise => ({ id: exId(122, "speak"), type: "repeat_after_me", instruction, text });
 const run = (text: string) => checkCountability(buildContext(data([lessonFile(122, [], [say(text)])], [vocabFile(nouns)])));
@@ -67,6 +69,10 @@ describe("countability: many / a / plural with the marker of the bank", () => {
 });
 
 describe("countability: false positives from the week 18 review", () => {
+  it("uncountable-plural does not read a verb after and as a plural when the bank also has the verb (He goes to bed and sleeps; week 47 adds the noun sleep)", () => {
+    expect(rules("He goes to bed and sleeps.").filter((r) => r.startsWith("uncountable-plural"))).toEqual([]);
+    expect(rules("We had good sleeps.").filter((r) => r.startsWith("uncountable-plural"))).toHaveLength(1);
+  });
   it("uncountable-plural does not read a verb as a plural (It rains, It snows, Mali waters the garden)", () => {
     for (const t of ["It rains in July.", "It snows in winter.", "Mali waters the garden.", "She always waters the park.", "It never rains here.", "Dan sometimes waters the park."]) expect(rules(t).filter((r) => r.startsWith("uncountable-plural")), t).toEqual([]);
     for (const t of ["I need two advices.", "We buy furnitures.", "She has many homeworks.", "Leo's homeworks are here.", "Rose’s furnitures are new.", "It is Dan's luggages."]) expect(rules(t).filter((r) => r.startsWith("uncountable-plural")), t).toHaveLength(1);
