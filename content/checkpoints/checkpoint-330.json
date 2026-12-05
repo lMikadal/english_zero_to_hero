@@ -1,0 +1,1141 @@
+{
+  "afterDay": 330,
+  "cefr": "B1",
+  "title": {
+    "en": "Checkpoint 11: days 301–330",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 11: วันที่ 301–330"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        307,
+        314,
+        321,
+        328
+      ],
+      "exercises": [
+        {
+          "id": "c330-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "day",
+              "b": "they",
+              "answer": "b"
+            },
+            {
+              "a": "breed",
+              "b": "breathe",
+              "answer": "b"
+            },
+            {
+              "a": "then",
+              "b": "den",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "dh",
+            "d"
+          ]
+        },
+        {
+          "id": "c330-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "thin",
+              "b": "tin",
+              "answer": "b"
+            },
+            {
+              "a": "three",
+              "b": "tree",
+              "answer": "a"
+            },
+            {
+              "a": "both",
+              "b": "boat",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "th",
+            "t"
+          ]
+        },
+        {
+          "id": "c330-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "vest",
+              "b": "west",
+              "answer": "b"
+            },
+            {
+              "a": "vet",
+              "b": "wet",
+              "answer": "a"
+            },
+            {
+              "a": "vine",
+              "b": "wine",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "v",
+            "w"
+          ]
+        },
+        {
+          "id": "c330-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "sort",
+              "b": "short",
+              "answer": "a"
+            },
+            {
+              "a": "seat",
+              "b": "sheet",
+              "answer": "b"
+            },
+            {
+              "a": "sip",
+              "b": "ship",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "sh",
+            "s"
+          ]
+        },
+        {
+          "id": "c330-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "lose",
+              "b": "loose",
+              "answer": "a"
+            },
+            {
+              "a": "eyes",
+              "b": "ice",
+              "answer": "b"
+            },
+            {
+              "a": "prize",
+              "b": "price",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "z",
+            "s"
+          ]
+        },
+        {
+          "id": "c330-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "coat",
+              "b": "cot",
+              "answer": "a"
+            },
+            {
+              "a": "bun",
+              "b": "bone",
+              "answer": "b"
+            },
+            {
+              "a": "note",
+              "b": "not",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "ou"
+          ]
+        },
+        {
+          "id": "c330-pron-07",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังคำนี้แล้วตอบว่าพยางค์ไหนออกเสียงแรงที่สุด"
+          },
+          "audioText": "environment.",
+          "question": {
+            "en": "Which part of the word is the strongest?",
+            "th": "พยางค์ไหนของคำนี้ออกเสียงแรงที่สุด"
+          },
+          "choices": [
+            "พยางค์แรก",
+            "พยางค์ที่สอง",
+            "พยางค์ที่สาม",
+            "พยางค์ที่สี่"
+          ],
+          "answer": 1,
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "c330-pron-08",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังคำนี้แล้วตอบว่าพยางค์ไหนออกเสียงแรงที่สุด"
+          },
+          "audioText": "automatic.",
+          "question": {
+            "en": "Which part of the word is the strongest?",
+            "th": "พยางค์ไหนของคำนี้ออกเสียงแรงที่สุด"
+          },
+          "choices": [
+            "พยางค์แรก",
+            "พยางค์ที่สอง",
+            "พยางค์ที่สาม",
+            "พยางค์ที่สี่"
+          ],
+          "answer": 2,
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "c330-pron-09",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังให้ดีว่าได้ยิน had หรือ hadn't แล้วตอบคำถาม"
+          },
+          "audioText": "If Kate hadn't missed the bus, she would have been on time.",
+          "question": {
+            "en": "Did Kate miss the bus?",
+            "th": "เคทตกรถเมล์หรือเปล่า"
+          },
+          "choices": [
+            "Yes, she did.",
+            "No, she didn't."
+          ],
+          "answer": 0,
+          "phonemes": [
+            "nt"
+          ]
+        },
+        {
+          "id": "c330-pron-10",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังให้ดี have หลัง should ออกเสียงเบามาก แล้วเลือกประโยคที่ได้ยิน"
+          },
+          "audioText": "You should have called me.",
+          "question": {
+            "en": "What did the speaker say?",
+            "th": "ผู้พูดพูดว่าอะไร"
+          },
+          "choices": [
+            "You should call me.",
+            "You should have called me."
+          ],
+          "answer": 1,
+          "phonemes": [
+            "schwa"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        307,
+        314,
+        321,
+        328
+      ],
+      "exercises": [
+        {
+          "id": "c330-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเคทคุยกับทอมเรื่องข้อความในโทรศัพท์ แล้วตอบคำถาม"
+          },
+          "audioText": "Kate: Tom, I got a message from an unknown number. Although it has my bank's name, it asks for my password. Tom: Don't click the link, Kate. Banks never ask for your password by message. Call the bank with the number on your card in order to check. Kate: Good idea. I will call them now.",
+          "question": {
+            "en": "What does Tom tell Kate to do?",
+            "th": "ทอมบอกให้เคททำอะไร"
+          },
+          "choices": [
+            "Send her password to the bank",
+            "Call the bank with the number on her card",
+            "Click the link and check her account"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c330-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าววิทยุ แล้วตอบคำถาม"
+          },
+          "audioText": "Radio: On Sunday there was a clean-up day at the beach. Despite the rain, many volunteers came. They picked up plastic bottles, bags and an old chair. The town says that it is important to take your rubbish home after a day at the beach.",
+          "question": {
+            "en": "What happened despite the rain?",
+            "th": "อะไรเกิดขึ้นทั้ง ๆ ที่ฝนตก"
+          },
+          "choices": [
+            "Nobody came to the beach.",
+            "The volunteers stayed at home.",
+            "Many volunteers came."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c330-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังทอมเล่าเรื่องเมื่อวันศุกร์ แล้วตอบคำถาม"
+          },
+          "audioText": "Tom: Last Friday I missed my bus to work because I couldn't find my keys. If I had put them on the table, I would have found them quickly. In the end I took a taxi, and I was only five minutes late.",
+          "question": {
+            "en": "What would have happened if Tom had put his keys on the table?",
+            "th": "ถ้าทอมวางกุญแจไว้บนโต๊ะ จะเกิดอะไรขึ้น"
+          },
+          "choices": [
+            "He would have found them quickly.",
+            "He would have taken a taxi.",
+            "He would have been very late."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c330-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเคทคุยกับทอม แล้วตอบคำถาม"
+          },
+          "audioText": "Kate: You look tired, Tom. Tom: I watched a film until midnight, and then I couldn't sleep. Kate: You shouldn't have watched a film so late. Tom: I know. I wish I could sleep like you. You never have problems!",
+          "question": {
+            "en": "What does Tom wish?",
+            "th": "ทอมอยากให้เป็นอย่างไร"
+          },
+          "choices": [
+            "He could sleep like Kate.",
+            "He had watched another film.",
+            "He could stay up later."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c330-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "Although the hotel was small, our room was very comfortable."
+        },
+        {
+          "id": "c330-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "If I had known about the traffic, I would have taken the train.",
+          "accept": [
+            "If I'd known about the traffic, I would have taken the train",
+            "If I had known about the traffic, I'd have taken the train",
+            "If I'd known about the traffic, I'd have taken the train"
+          ]
+        },
+        {
+          "id": "c330-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "You should have told the doctor about the pain in your knee."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        307,
+        314,
+        321,
+        328
+      ],
+      "exercises": [
+        {
+          "id": "c330-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด หยุดสั้น ๆ ที่จุลภาค เสียงท้ายส่วนแรกขึ้นเล็กน้อย แล้วเสียงตกตอนจบ although มีเสียง /ð/ (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "Although it was late, Tom finished his work.",
+            "The app is free. However, it has a lot of advertisements.",
+            "In order to save water, we have short showers.",
+            "Despite the hot weather, many people came."
+          ],
+          "phonemes": [
+            "intonation",
+            "dh"
+          ]
+        },
+        {
+          "id": "c330-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม I'd ในก้อน if คือ I had ส่วน wouldn't have ออกเสียงต่อกันเป็น /ˈwʊdnt əv/ ให้ได้ยิน /nt/ เบา ๆ (ไม่นับคะแนน)"
+          },
+          "text": "If I'd set off earlier, I wouldn't have missed the train.",
+          "ipa": "/ɪf aɪd set ɔːf ˈɜːrliər aɪ ˈwʊdnt əv mɪst ðə treɪn/",
+          "phonemes": [
+            "schwa",
+            "nt"
+          ]
+        },
+        {
+          "id": "c330-speak-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม wish ลงท้ายด้วยลม /ʃ/ ส่วน socks ลงท้าย /s/ และ sunglasses ลงท้าย /ɪz/ (ไม่นับคะแนน)"
+          },
+          "text": "I wish I had packed my socks and my sunglasses.",
+          "ipa": "/aɪ wɪʃ aɪ həd pækt maɪ sɑːks ənd maɪ ˈsʌnɡlæsɪz/",
+          "phonemes": [
+            "sh",
+            "s"
+          ]
+        },
+        {
+          "id": "c330-speak-04",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม must have ออกเสียงต่อกันเป็น /ˈmʌst əv/ have เบามาก (ไม่นับคะแนน)"
+          },
+          "text": "The garden is wet. It must have rained in the night.",
+          "ipa": "/ðə ˈɡɑːrdn ɪz wet ɪt ˈmʌst əv reɪnd ɪn ðə naɪt/",
+          "phonemes": [
+            "schwa"
+          ]
+        },
+        {
+          "id": "c330-speak-05",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ ใช้ It is ... to และ despite หรือ although (ไม่นับคะแนน)"
+          },
+          "prompt": "What do you do for the environment at home? What is easy, and what is difficult?",
+          "sampleAnswer": "At home we sort our rubbish into two bins. It is easy to recycle paper. However, it is difficult for me to stop using plastic bags. Despite that, I take a cotton bag to the market every week.",
+          "keywords": [
+            "easy",
+            "difficult"
+          ]
+        },
+        {
+          "id": "c330-speak-06",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง เล่าเรื่องจริงหรือแต่งก็ได้ ใช้ If + had ..., would have ... และ should have หรือ I wish (ไม่นับคะแนน)"
+          },
+          "prompt": "Tell me about a small mistake that you made. What happened? What would have happened if you had made a better choice?",
+          "sampleAnswer": "Last month I forgot my umbrella, and it rained all afternoon. I got very wet. If I had checked the weather, I would have taken my umbrella. I should have looked at my phone before I left home.",
+          "keywords": [
+            "would have",
+            "should have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        307,
+        314,
+        321,
+        328
+      ],
+      "exercises": [
+        {
+          "id": "c330-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องคุณยายของทอมกับโทรศัพท์ แล้วตอบคำถาม"
+          },
+          "text": "Tom's grandmother and her phone. Last month Tom gave his grandmother his old smart phone. Although she was nervous at first, she now uses it every day. She uses it to call her friends and to read the news. Tom showed her how to lock it with a code so that nobody else could open it. He also told her never to click links from unknown numbers. Last week she got a fake message, but she was sensible: she didn't answer it, and she called Tom. However, she still forgets to charge the phone at night, so Tom has bought her a long cable in order to charge it next to her bed.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did Tom show his grandmother how to lock the phone with a code?",
+                "th": "ทำไมทอมสอนคุณยายล็อกโทรศัพท์ด้วยรหัส"
+              },
+              "choices": [
+                "So that she could read the news",
+                "So that nobody else could open it",
+                "In order to charge it at night"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What did she do when she got the fake message?",
+                "th": "คุณยายทำอย่างไรเมื่อได้ข้อความปลอม"
+              },
+              "choices": [
+                "She clicked the link.",
+                "She answered it.",
+                "She called Tom."
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "Why has Tom bought her a long cable?",
+                "th": "ทำไมทอมซื้อสายชาร์จยาว ๆ ให้คุณยาย"
+              },
+              "choices": [
+                "In order to charge the phone next to her bed",
+                "Because her old cable was broken",
+                "So that she can call her friends"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "c330-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องถนนบ้านเคท แล้วตอบคำถาม"
+          },
+          "text": "Kate's street and the environment. This year Kate's street has started a new recycling plan. Every house now has two bins: a blue one for paper and a yellow one for plastic, metal and glass. It is easy to sort the rubbish, but it is important to wash plastic containers first. Old food does not go in the bins: Kate puts it in her garden, because it is good for the soil. On Saturday the neighbours had a clean-up day by the river. Despite the hot weather, almost everyone came. They found bottles, plastic bags and an old bike. An old man from number ten could not walk far, so he made drinks for everyone.",
+          "questions": [
+            {
+              "question": {
+                "en": "How many bins does every house have now?",
+                "th": "ตอนนี้ทุกบ้านมีถังขยะกี่ใบ"
+              },
+              "choices": [
+                "Two",
+                "Three",
+                "Four"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is important to do with plastic containers?",
+                "th": "ต้องทำอะไรกับภาชนะพลาสติก"
+              },
+              "choices": [
+                "Put old food in them",
+                "Wash them first",
+                "Put them in the blue bin"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What did the old man from number ten do?",
+                "th": "ชายสูงอายุจากบ้านเลขที่สิบทำอะไร"
+              },
+              "choices": [
+                "He picked up the bottles.",
+                "He found an old bike.",
+                "He made drinks for everyone."
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c330-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องทริปของทอม แล้วตอบคำถาม"
+          },
+          "text": "Tom's trip to the island. Last summer Tom and two friends went to an island for the weekend. They set off late, and when they arrived, the morning ferry had left. They waited three hours for the next one. \"If we had set off earlier, we would have caught the morning ferry,\" Tom said. On the island the sun was very strong, but Tom had left his sunglasses at home, and he got a headache. \"I should have checked my bag before I left,\" he said. Despite these problems, they had a wonderful time. Now Tom is back at work, and he wishes he had more holidays.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did they wait three hours?",
+                "th": "ทำไมพวกเขาต้องรอสามชั่วโมง"
+              },
+              "choices": [
+                "The ferry was late.",
+                "They had missed the morning ferry.",
+                "The sea was too rough."
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What does Tom say he should have done?",
+                "th": "ทอมบอกว่าเขาน่าจะทำอะไร"
+              },
+              "choices": [
+                "Checked his bag before he left",
+                "Bought new sunglasses on the island",
+                "Stayed at home"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Tom wish now?",
+                "th": "ตอนนี้ทอมอยากให้เป็นอย่างไร"
+              },
+              "choices": [
+                "He lived on the island.",
+                "He had a different job.",
+                "He had more holidays."
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        307,
+        314,
+        321,
+        328
+      ],
+      "exercises": [
+        {
+          "id": "c330-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค: แม้ว่าอากาศจะไม่ดี เราก็ไปทะเล"
+          },
+          "words": [
+            "Although",
+            "the",
+            "weather",
+            "was",
+            "bad",
+            "we",
+            "went",
+            "to",
+            "the",
+            "beach"
+          ],
+          "answer": "Although the weather was bad we went to the beach",
+          "accept": [
+            "We went to the beach although the weather was bad"
+          ]
+        },
+        {
+          "id": "c330-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค: ฉันล็อกโทรศัพท์เพื่อไม่ให้ใครอ่านข้อความของฉันได้"
+          },
+          "words": [
+            "I",
+            "lock",
+            "my",
+            "phone",
+            "so",
+            "that",
+            "nobody",
+            "can",
+            "read",
+            "my",
+            "messages"
+          ],
+          "answer": "I lock my phone so that nobody can read my messages",
+          "accept": [
+            "So that nobody can read my messages I lock my phone"
+          ]
+        },
+        {
+          "id": "c330-write-03",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค: ถ้าเราออกเร็วกว่านี้ เราก็คงขึ้นรถไฟทันแล้ว"
+          },
+          "words": [
+            "If",
+            "we",
+            "had",
+            "left",
+            "earlier",
+            "we",
+            "would",
+            "have",
+            "caught",
+            "the",
+            "train"
+          ],
+          "answer": "If we had left earlier we would have caught the train",
+          "accept": [
+            "We would have caught the train if we had left earlier"
+          ]
+        },
+        {
+          "id": "c330-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม Although, However หรือ Despite (ใช้คำละหนึ่งครั้ง)"
+          },
+          "text": "___ the rain, the volunteers worked all morning. ___ it was very hot, Tom walked to work. The new phone is very fast. ___, it is expensive.",
+          "answer": [
+            "Despite",
+            "Although",
+            "However"
+          ]
+        },
+        {
+          "id": "c330-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม It, to หรือ that (ใช้คำละหนึ่งครั้ง)"
+          },
+          "text": "___ is important to turn off the gas after cooking. Tom went to the market ___ buy some fish. Kate spoke quietly so ___ the baby could sleep.",
+          "answer": [
+            "It",
+            "to",
+            "that"
+          ]
+        },
+        {
+          "id": "c330-write-06",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม had, have, could หรือ if (ใช้คำละหนึ่งครั้ง ดูความจริงในประโยคแรกของแต่ละข้อ)"
+          },
+          "text": "I didn't know about the party. If I ___ known about it, I would have come. You look tired. You should ___ gone to bed earlier. I can't swim. I wish I ___ swim. We didn't check the time, so we missed the train. We would have caught it ___ we had checked the time.",
+          "answer": [
+            "had",
+            "have",
+            "could",
+            "if"
+          ],
+          "strict": false
+        },
+        {
+          "id": "c330-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานแม้ฝนจะตก อาสาสมัครหลายคนก็มาช่วย",
+          "accept": [
+            "Despite the rain, many volunteers came to help yesterday",
+            "Yesterday, despite the rain, many volunteers came to help",
+            "Yesterday many volunteers came to help despite the rain",
+            "Many volunteers came to help yesterday despite the rain",
+            "In spite of the rain, many volunteers came to help yesterday",
+            "Yesterday, in spite of the rain, many volunteers came to help",
+            "Yesterday many volunteers came to help in spite of the rain",
+            "Many volunteers came to help yesterday in spite of the rain",
+            "Although it was raining, many volunteers came to help yesterday",
+            "Yesterday, although it was raining, many volunteers came to help",
+            "Yesterday many volunteers came to help although it was raining",
+            "Many volunteers came to help yesterday although it was raining",
+            "Although it was raining yesterday, many volunteers came to help",
+            "Many volunteers came to help although it was raining yesterday",
+            "Although it rained, many volunteers came to help yesterday",
+            "Yesterday, although it rained, many volunteers came to help",
+            "Yesterday many volunteers came to help although it rained",
+            "Many volunteers came to help yesterday although it rained",
+            "Although it rained yesterday, many volunteers came to help",
+            "Many volunteers came to help although it rained yesterday",
+            "Yesterday it was raining, but many volunteers came to help",
+            "It was raining yesterday, but many volunteers came to help",
+            "Yesterday it was raining. However, many volunteers came to help",
+            "It was raining yesterday. However, many volunteers came to help",
+            "Yesterday it rained, but many volunteers came to help",
+            "It rained yesterday, but many volunteers came to help",
+            "Yesterday it rained. However, many volunteers came to help",
+            "It rained yesterday. However, many volunteers came to help",
+            "Despite the rain, a lot of volunteers came to help yesterday",
+            "Yesterday, despite the rain, a lot of volunteers came to help",
+            "Yesterday a lot of volunteers came to help despite the rain",
+            "A lot of volunteers came to help yesterday despite the rain",
+            "In spite of the rain, a lot of volunteers came to help yesterday",
+            "Yesterday, in spite of the rain, a lot of volunteers came to help",
+            "Yesterday a lot of volunteers came to help in spite of the rain",
+            "A lot of volunteers came to help yesterday in spite of the rain",
+            "Although it was raining, a lot of volunteers came to help yesterday",
+            "Yesterday, although it was raining, a lot of volunteers came to help",
+            "Yesterday a lot of volunteers came to help although it was raining",
+            "A lot of volunteers came to help yesterday although it was raining",
+            "Although it was raining yesterday, a lot of volunteers came to help",
+            "A lot of volunteers came to help although it was raining yesterday",
+            "Although it rained, a lot of volunteers came to help yesterday",
+            "Yesterday, although it rained, a lot of volunteers came to help",
+            "Yesterday a lot of volunteers came to help although it rained",
+            "A lot of volunteers came to help yesterday although it rained",
+            "Although it rained yesterday, a lot of volunteers came to help",
+            "A lot of volunteers came to help although it rained yesterday",
+            "Yesterday it was raining, but a lot of volunteers came to help",
+            "It was raining yesterday, but a lot of volunteers came to help",
+            "Yesterday it was raining. However, a lot of volunteers came to help",
+            "It was raining yesterday. However, a lot of volunteers came to help",
+            "Yesterday it rained, but a lot of volunteers came to help",
+            "It rained yesterday, but a lot of volunteers came to help",
+            "Yesterday it rained. However, a lot of volunteers came to help",
+            "It rained yesterday. However, a lot of volunteers came to help",
+            "Despite the rain, many volunteers came and helped yesterday",
+            "Yesterday, despite the rain, many volunteers came and helped",
+            "Yesterday many volunteers came and helped despite the rain",
+            "Many volunteers came and helped yesterday despite the rain",
+            "In spite of the rain, many volunteers came and helped yesterday",
+            "Yesterday, in spite of the rain, many volunteers came and helped",
+            "Yesterday many volunteers came and helped in spite of the rain",
+            "Many volunteers came and helped yesterday in spite of the rain",
+            "Although it was raining, many volunteers came and helped yesterday",
+            "Yesterday, although it was raining, many volunteers came and helped",
+            "Yesterday many volunteers came and helped although it was raining",
+            "Many volunteers came and helped yesterday although it was raining",
+            "Although it was raining yesterday, many volunteers came and helped",
+            "Many volunteers came and helped although it was raining yesterday",
+            "Although it rained, many volunteers came and helped yesterday",
+            "Yesterday, although it rained, many volunteers came and helped",
+            "Yesterday many volunteers came and helped although it rained",
+            "Many volunteers came and helped yesterday although it rained",
+            "Although it rained yesterday, many volunteers came and helped",
+            "Many volunteers came and helped although it rained yesterday",
+            "Yesterday it was raining, but many volunteers came and helped",
+            "It was raining yesterday, but many volunteers came and helped",
+            "Yesterday it was raining. However, many volunteers came and helped",
+            "It was raining yesterday. However, many volunteers came and helped",
+            "Yesterday it rained, but many volunteers came and helped",
+            "It rained yesterday, but many volunteers came and helped",
+            "Yesterday it rained. However, many volunteers came and helped",
+            "It rained yesterday. However, many volunteers came and helped",
+            "Despite the rain, a lot of volunteers came and helped yesterday",
+            "Yesterday, despite the rain, a lot of volunteers came and helped",
+            "Yesterday a lot of volunteers came and helped despite the rain",
+            "A lot of volunteers came and helped yesterday despite the rain",
+            "In spite of the rain, a lot of volunteers came and helped yesterday",
+            "Yesterday, in spite of the rain, a lot of volunteers came and helped",
+            "Yesterday a lot of volunteers came and helped in spite of the rain",
+            "A lot of volunteers came and helped yesterday in spite of the rain",
+            "Although it was raining, a lot of volunteers came and helped yesterday",
+            "Yesterday, although it was raining, a lot of volunteers came and helped",
+            "Yesterday a lot of volunteers came and helped although it was raining",
+            "A lot of volunteers came and helped yesterday although it was raining",
+            "Although it was raining yesterday, a lot of volunteers came and helped",
+            "A lot of volunteers came and helped although it was raining yesterday",
+            "Although it rained, a lot of volunteers came and helped yesterday",
+            "Yesterday, although it rained, a lot of volunteers came and helped",
+            "Yesterday a lot of volunteers came and helped although it rained",
+            "A lot of volunteers came and helped yesterday although it rained",
+            "Although it rained yesterday, a lot of volunteers came and helped",
+            "A lot of volunteers came and helped although it rained yesterday",
+            "Yesterday it was raining, but a lot of volunteers came and helped",
+            "It was raining yesterday, but a lot of volunteers came and helped",
+            "Yesterday it was raining. However, a lot of volunteers came and helped",
+            "It was raining yesterday. However, a lot of volunteers came and helped",
+            "Yesterday it rained, but a lot of volunteers came and helped",
+            "It rained yesterday, but a lot of volunteers came and helped",
+            "Yesterday it rained. However, a lot of volunteers came and helped",
+            "It rained yesterday. However, a lot of volunteers came and helped",
+            "Despite the rain yesterday, many volunteers came to help",
+            "Many volunteers came to help despite the rain yesterday",
+            "Despite the rain yesterday, many volunteers came and helped",
+            "Many volunteers came and helped despite the rain yesterday",
+            "Despite the rain yesterday, a lot of volunteers came to help",
+            "A lot of volunteers came to help despite the rain yesterday",
+            "Despite the rain yesterday, a lot of volunteers came and helped",
+            "A lot of volunteers came and helped despite the rain yesterday",
+            "Despite the rain yesterday, lots of volunteers came to help",
+            "Lots of volunteers came to help despite the rain yesterday",
+            "Despite the rain yesterday, lots of volunteers came and helped",
+            "Lots of volunteers came and helped despite the rain yesterday",
+            "In spite of the rain yesterday, many volunteers came to help",
+            "Many volunteers came to help in spite of the rain yesterday",
+            "In spite of the rain yesterday, many volunteers came and helped",
+            "Many volunteers came and helped in spite of the rain yesterday",
+            "In spite of the rain yesterday, a lot of volunteers came to help",
+            "A lot of volunteers came to help in spite of the rain yesterday",
+            "In spite of the rain yesterday, a lot of volunteers came and helped",
+            "A lot of volunteers came and helped in spite of the rain yesterday",
+            "In spite of the rain yesterday, lots of volunteers came to help",
+            "Lots of volunteers came to help in spite of the rain yesterday",
+            "In spite of the rain yesterday, lots of volunteers came and helped",
+            "Lots of volunteers came and helped in spite of the rain yesterday",
+            "Despite the rain, lots of volunteers came to help yesterday",
+            "Yesterday, despite the rain, lots of volunteers came to help",
+            "Yesterday lots of volunteers came to help despite the rain",
+            "Lots of volunteers came to help yesterday despite the rain",
+            "In spite of the rain, lots of volunteers came to help yesterday",
+            "Yesterday, in spite of the rain, lots of volunteers came to help",
+            "Yesterday lots of volunteers came to help in spite of the rain",
+            "Lots of volunteers came to help yesterday in spite of the rain",
+            "Although it was raining, lots of volunteers came to help yesterday",
+            "Yesterday, although it was raining, lots of volunteers came to help",
+            "Yesterday lots of volunteers came to help although it was raining",
+            "Lots of volunteers came to help yesterday although it was raining",
+            "Although it was raining yesterday, lots of volunteers came to help",
+            "Lots of volunteers came to help although it was raining yesterday",
+            "Although it rained, lots of volunteers came to help yesterday",
+            "Yesterday, although it rained, lots of volunteers came to help",
+            "Yesterday lots of volunteers came to help although it rained",
+            "Lots of volunteers came to help yesterday although it rained",
+            "Although it rained yesterday, lots of volunteers came to help",
+            "Lots of volunteers came to help although it rained yesterday",
+            "Yesterday it was raining, but lots of volunteers came to help",
+            "It was raining yesterday, but lots of volunteers came to help",
+            "Yesterday it was raining. However, lots of volunteers came to help",
+            "It was raining yesterday. However, lots of volunteers came to help",
+            "Yesterday it rained, but lots of volunteers came to help",
+            "It rained yesterday, but lots of volunteers came to help",
+            "Yesterday it rained. However, lots of volunteers came to help",
+            "It rained yesterday. However, lots of volunteers came to help",
+            "Despite the rain, lots of volunteers came and helped yesterday",
+            "Yesterday, despite the rain, lots of volunteers came and helped",
+            "Yesterday lots of volunteers came and helped despite the rain",
+            "Lots of volunteers came and helped yesterday despite the rain",
+            "In spite of the rain, lots of volunteers came and helped yesterday",
+            "Yesterday, in spite of the rain, lots of volunteers came and helped",
+            "Yesterday lots of volunteers came and helped in spite of the rain",
+            "Lots of volunteers came and helped yesterday in spite of the rain",
+            "Although it was raining, lots of volunteers came and helped yesterday",
+            "Yesterday, although it was raining, lots of volunteers came and helped",
+            "Yesterday lots of volunteers came and helped although it was raining",
+            "Lots of volunteers came and helped yesterday although it was raining",
+            "Although it was raining yesterday, lots of volunteers came and helped",
+            "Lots of volunteers came and helped although it was raining yesterday",
+            "Although it rained, lots of volunteers came and helped yesterday",
+            "Yesterday, although it rained, lots of volunteers came and helped",
+            "Yesterday lots of volunteers came and helped although it rained",
+            "Lots of volunteers came and helped yesterday although it rained",
+            "Although it rained yesterday, lots of volunteers came and helped",
+            "Lots of volunteers came and helped although it rained yesterday",
+            "Yesterday it was raining, but lots of volunteers came and helped",
+            "It was raining yesterday, but lots of volunteers came and helped",
+            "Yesterday it was raining. However, lots of volunteers came and helped",
+            "It was raining yesterday. However, lots of volunteers came and helped",
+            "Yesterday it rained, but lots of volunteers came and helped",
+            "It rained yesterday, but lots of volunteers came and helped",
+            "Yesterday it rained. However, lots of volunteers came and helped",
+            "It rained yesterday. However, lots of volunteers came and helped"
+          ]
+        },
+        {
+          "id": "c330-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ขึ้นต้นด้วย It is ... หรือใช้กริยา -ing เป็นประธาน)"
+          },
+          "th": "การแยกแก้วออกจากพลาสติกเป็นเรื่องจำเป็น",
+          "accept": [
+            "It is necessary to separate the glass from the plastic",
+            "Separating the glass from the plastic is necessary",
+            "It is necessary to separate glass from plastic",
+            "Separating glass from plastic is necessary",
+            "It is necessary to separate the glass from plastic",
+            "Separating the glass from plastic is necessary",
+            "It is necessary to separate glass from the plastic",
+            "Separating glass from the plastic is necessary",
+            "It is essential to separate the glass from the plastic",
+            "Separating the glass from the plastic is essential",
+            "It is essential to separate glass from plastic",
+            "Separating glass from plastic is essential",
+            "It is essential to separate the glass from plastic",
+            "Separating the glass from plastic is essential",
+            "It is essential to separate glass from the plastic",
+            "Separating glass from the plastic is essential"
+          ]
+        },
+        {
+          "id": "c330-write-09",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ทอมไม่ได้ตั้งนาฬิกาปลุก)"
+          },
+          "th": "ถ้าทอมตั้งนาฬิกาปลุก เขาก็คงไม่ตกรถเมล์แล้ว",
+          "accept": [
+            "If Tom had set an alarm, he wouldn't have missed the bus",
+            "If he had set an alarm, Tom wouldn't have missed the bus",
+            "If he'd set an alarm, Tom wouldn't have missed the bus",
+            "Tom wouldn't have missed the bus if he had set an alarm",
+            "Tom wouldn't have missed the bus if he'd set an alarm",
+            "If Tom had set an alarm, he wouldn't have missed his bus",
+            "If he had set an alarm, Tom wouldn't have missed his bus",
+            "If he'd set an alarm, Tom wouldn't have missed his bus",
+            "Tom wouldn't have missed his bus if he had set an alarm",
+            "Tom wouldn't have missed his bus if he'd set an alarm",
+            "If Tom had set his alarm, he wouldn't have missed the bus",
+            "If he had set his alarm, Tom wouldn't have missed the bus",
+            "If he'd set his alarm, Tom wouldn't have missed the bus",
+            "Tom wouldn't have missed the bus if he had set his alarm",
+            "Tom wouldn't have missed the bus if he'd set his alarm",
+            "If Tom had set his alarm, he wouldn't have missed his bus",
+            "If he had set his alarm, Tom wouldn't have missed his bus",
+            "If he'd set his alarm, Tom wouldn't have missed his bus",
+            "Tom wouldn't have missed his bus if he had set his alarm",
+            "Tom wouldn't have missed his bus if he'd set his alarm",
+            "If Tom had set the alarm, he wouldn't have missed the bus",
+            "If he had set the alarm, Tom wouldn't have missed the bus",
+            "If he'd set the alarm, Tom wouldn't have missed the bus",
+            "Tom wouldn't have missed the bus if he had set the alarm",
+            "Tom wouldn't have missed the bus if he'd set the alarm",
+            "If Tom had set the alarm, he wouldn't have missed his bus",
+            "If he had set the alarm, Tom wouldn't have missed his bus",
+            "If he'd set the alarm, Tom wouldn't have missed his bus",
+            "Tom wouldn't have missed his bus if he had set the alarm",
+            "Tom wouldn't have missed his bus if he'd set the alarm",
+            "If Tom had set an alarm clock, he wouldn't have missed the bus",
+            "If he had set an alarm clock, Tom wouldn't have missed the bus",
+            "If he'd set an alarm clock, Tom wouldn't have missed the bus",
+            "Tom wouldn't have missed the bus if he had set an alarm clock",
+            "Tom wouldn't have missed the bus if he'd set an alarm clock",
+            "If Tom had set an alarm clock, he wouldn't have missed his bus",
+            "If he had set an alarm clock, Tom wouldn't have missed his bus",
+            "If he'd set an alarm clock, Tom wouldn't have missed his bus",
+            "Tom wouldn't have missed his bus if he had set an alarm clock",
+            "Tom wouldn't have missed his bus if he'd set an alarm clock",
+            "If Tom had set his alarm clock, he wouldn't have missed the bus",
+            "If he had set his alarm clock, Tom wouldn't have missed the bus",
+            "If he'd set his alarm clock, Tom wouldn't have missed the bus",
+            "Tom wouldn't have missed the bus if he had set his alarm clock",
+            "Tom wouldn't have missed the bus if he'd set his alarm clock",
+            "If Tom had set his alarm clock, he wouldn't have missed his bus",
+            "If he had set his alarm clock, Tom wouldn't have missed his bus",
+            "If he'd set his alarm clock, Tom wouldn't have missed his bus",
+            "Tom wouldn't have missed his bus if he had set his alarm clock",
+            "Tom wouldn't have missed his bus if he'd set his alarm clock",
+            "If Tom had set the alarm clock, he wouldn't have missed the bus",
+            "If he had set the alarm clock, Tom wouldn't have missed the bus",
+            "If he'd set the alarm clock, Tom wouldn't have missed the bus",
+            "Tom wouldn't have missed the bus if he had set the alarm clock",
+            "Tom wouldn't have missed the bus if he'd set the alarm clock",
+            "If Tom had set the alarm clock, he wouldn't have missed his bus",
+            "If he had set the alarm clock, Tom wouldn't have missed his bus",
+            "If he'd set the alarm clock, Tom wouldn't have missed his bus",
+            "Tom wouldn't have missed his bus if he had set the alarm clock",
+            "Tom wouldn't have missed his bus if he'd set the alarm clock"
+          ]
+        },
+        {
+          "id": "c330-write-10",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ should have)"
+          },
+          "th": "ฉันน่าจะไปหาหมอเร็วกว่านี้",
+          "accept": [
+            "I should have gone to the doctor earlier",
+            "I should have gone to a doctor earlier",
+            "I should have seen the doctor earlier",
+            "I should have seen a doctor earlier",
+            "I should have gone to see the doctor earlier",
+            "I should have gone to see a doctor earlier",
+            "I should have visited the doctor earlier",
+            "I should have visited a doctor earlier",
+            "I should have gone to the doctor's earlier",
+            "I should have gone to my doctor earlier",
+            "I should have seen my doctor earlier"
+          ]
+        },
+        {
+          "id": "c330-write-11",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-convenient"
+            },
+            {
+              "vocabId": "v-permission"
+            },
+            {
+              "vocabId": "v-fake"
+            },
+            {
+              "vocabId": "v-pollution"
+            },
+            {
+              "vocabId": "v-container"
+            }
+          ]
+        },
+        {
+          "id": "c330-write-12",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-confidence"
+            },
+            {
+              "vocabId": "v-regret"
+            },
+            {
+              "vocabId": "v-disturb"
+            },
+            {
+              "vocabId": "v-portion"
+            },
+            {
+              "vocabId": "v-muscle"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
