@@ -135,7 +135,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Ann: Why is plastic so bad? Rose: Plastic stays in the soil and in the water for a very long time. For example, fish and birds sometimes eat it. That is why it is dangerous for wildlife. The government can help, but everyone must help too.",
+          "audioText": "Ann: Why is plastic so bad? Rose: Plastic stays in the soil and in the water for a very long time, and it can hurt animals. For example, fish and birds sometimes eat it. That is why it is dangerous for wildlife. The government can help, but everyone must help too.",
           "question": {
             "en": "Why is plastic dangerous for wildlife?",
             "th": "ทำไมพลาสติกเป็นอันตรายต่อสัตว์ป่า"
@@ -235,8 +235,8 @@
             },
             {
               "partner": {
-                "en": "All right. Please don't pick up broken glass or chemicals with your hands.",
-                "th": "ได้ค่ะ อย่าจับเศษแก้วหรือสารเคมีด้วยมือนะคะ"
+                "en": "All right. Be careful: broken glass and chemicals are dangerous, so always wear your gloves.",
+                "th": "ได้ค่ะ ระวังนะคะ เศษแก้วกับสารเคมีอันตราย ใส่ถุงมือไว้ตลอดนะคะ"
               },
               "sample": {
                 "en": "All right. I will be careful.",
@@ -327,12 +327,12 @@
           "bodyTh": "สำนวนที่ใช้เวลาพูดถึงการช่วยกันทำงาน ใช้ได้ทั้งพูดและเขียนแบบเป็นกันเอง",
           "examples": [
             {
-              "en": "So many volunteers came that we finished before lunch: many hands make light work.",
-              "th": "อาสาสมัครมาเยอะมากจนเราเสร็จก่อนมื้อเที่ยง หลายคนช่วยกัน งานก็เบา"
+              "en": "So many volunteers came that we finished in two hours: many hands make light work.",
+              "th": "อาสาสมัครมาเยอะมากจนเราเสร็จในสองชั่วโมง หลายคนช่วยกัน งานก็เบา"
             },
             {
               "en": "I only picked up a few bottles, but every little helps.",
-              "th": "ฉันเก็บขวดได้แค่สองสามใบ แต่ทุกอย่างเล็ก ๆ ก็ช่วยได้"
+              "th": "ฉันเก็บขวดได้แค่สองสามใบ แต่เล็ก ๆ น้อย ๆ ก็ช่วยได้"
             }
           ],
           "structures": [
@@ -349,7 +349,7 @@
             ],
             [
               "every little helps",
-              "ทุกอย่างเล็ก ๆ ก็ช่วยได้"
+              "เล็ก ๆ น้อย ๆ ก็ช่วยได้"
             ]
           ]
         }
@@ -426,7 +426,9 @@
           "th": "พลาสติกเป็นอันตรายต่อสัตว์ป่า",
           "accept": [
             "Plastic is dangerous for wildlife",
-            "Plastic is dangerous to wildlife"
+            "Plastic is dangerous to wildlife",
+            "Plastic is dangerous for wild animals",
+            "Plastic is dangerous to wild animals"
           ]
         },
         {

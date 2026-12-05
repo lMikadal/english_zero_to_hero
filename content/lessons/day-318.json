@@ -285,7 +285,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "How not to miss a flight. First, check the time on your ticket: actually, many people read the wrong time. Then set off early, because the traffic can be terrible. If you are late, a motorbike taxi can be faster than a car. When you arrive, check the screens: sometimes the gate changes. Do not stop in the shops because the airport is familiar: there is often nowhere to sit near the gate, and the queue can be long. Anyway, if you miss your flight, go to the airline counter. They will certainly try to help you.",
+          "text": "How not to miss a flight. First, check the time on your ticket. Many people actually read the wrong time! Then set off early, because the traffic can be terrible. If you are late, a motorbike taxi can be faster than a car. When you arrive, check the screens: sometimes the gate changes. The airport may be familiar to you, but do not stay in the shops for too long, because the queue at the gate can be long. There is often nowhere to sit near the gate, too. Anyway, if you miss your flight, go to the airline counter. They will certainly try to help you.",
           "questions": [
             {
               "question": {
@@ -375,6 +375,7 @@
           "accept": [
             "Actually, the flight departs at seven, not eight",
             "Actually, the flight leaves at seven, not eight",
+            "Actually, the flight is at seven, not eight",
             "Actually, the flight departs at seven o'clock, not eight o'clock",
             "Actually, the flight leaves at seven o'clock, not eight o'clock",
             "Actually, the flight departs at seven, not at eight",

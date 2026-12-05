@@ -2098,7 +2098,7 @@
     "ipa": { "us": "/ʌpˈset/", "uk": "/ʌpˈset/" },
     "th": "เสียใจ ไม่สบายใจ",
     "topics": ["feelings"],
-    "examples": [{ "en": "Leo was upset when he lost his jacket.", "th": "ลีโอไม่สบายใจตอนที่ทำเสื้อแจ็กเก็ตหาย" }, { "en": "Don't be upset; it was an accident.", "th": "อย่าเสียใจไปเลย มันเป็นอุบัติเหตุ" }],
+    "examples": [{ "en": "Leo was upset when he dropped his phone on the bus.", "th": "ลีโอไม่สบายใจตอนที่ทำโทรศัพท์ตกบนรถเมล์" }, { "en": "Don't be upset; it was an accident.", "th": "อย่าเสียใจไปเลย มันเป็นอุบัติเหตุ" }],
     "collocations": ["upset about"],
     "forms": { "comparative": "more upset", "superlative": "most upset" }
   },
@@ -2158,7 +2158,7 @@
     "ipa": { "us": "/ˈnoʊwer/", "uk": "/ˈnəʊweə/" },
     "th": "ไม่มีที่ไหนเลย",
     "topics": ["function_words"],
-    "examples": [{ "en": "My passport was nowhere in the bag.", "th": "หนังสือเดินทางของฉันไม่อยู่ที่ไหนในกระเป๋าเลย" }, { "en": "There was nowhere to sit at the gate.", "th": "ที่ประตูขึ้นเครื่องไม่มีที่ให้นั่งเลย" }],
+    "examples": [{ "en": "We had nowhere to stay that night.", "th": "คืนนั้นเราไม่มีที่พักเลย" }, { "en": "There was nowhere to sit at the gate.", "th": "ที่ประตูขึ้นเครื่องไม่มีที่ให้นั่งเลย" }],
     "collocations": ["nowhere to sit"],
     "forms": { "gradable": "no" }
   },
@@ -2182,7 +2182,7 @@
     "ipa": { "us": "/ˈkɜːrənsi/", "uk": "/ˈkʌrənsi/" },
     "th": "สกุลเงิน",
     "topics": ["numbers_money", "travel_transport"],
-    "examples": [{ "en": "The currency of Thailand is the baht.", "th": "สกุลเงินของประเทศไทยคือบาท" }, { "en": "Dan will change some baht into English currency.", "th": "แดนจะแลกเงินบาทเป็นเงินสกุลของอังกฤษ" }],
+    "examples": [{ "en": "The currency of Thailand is the baht.", "th": "สกุลเงินของประเทศไทยคือบาท" }, { "en": "Dan will change some baht into currency for England.", "th": "แดนจะแลกเงินบาทเป็นเงินสกุลของอังกฤษ" }],
     "collocations": ["foreign currency", "change currency"],
     "forms": { "plural": "currencies" }
   },
@@ -2216,7 +2216,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈrekəɡnaɪz/", "uk": "/ˈrekəɡnaɪz/" },
-    "th": "จำหน้าหรือจำเสียงได้ (เมื่อเห็นหรือได้ยิน)",
+    "th": "จำได้เมื่อเห็นหรือได้ยิน (หน้า เสียง ของ)",
     "topics": ["communication"],
     "examples": [{ "en": "I recognised my bag at the airport.", "th": "ฉันจำกระเป๋าของตัวเองได้ที่สนามบิน" }, { "en": "Do you recognise this man?", "th": "คุณจำผู้ชายคนนี้ได้ไหม" }],
     "collocations": ["recognise a face"],
@@ -2312,7 +2312,7 @@
     "pos": "preposition",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/dɪˈspaɪt/", "uk": "/dɪˈspaɪt/" },
-    "th": "แม้จะมี ... (despite + คำนาม / -ing)",
+    "th": "แม้จะ ... (despite + คำนาม / -ing)",
     "topics": ["function_words"],
     "examples": [{ "en": "Despite the rain, the volunteers came to the park.", "th": "แม้ฝนจะตก อาสาสมัครก็มาที่สวนสาธารณะ" }, { "en": "Ray walks every morning despite his bad knee.", "th": "เรย์เดินทุกเช้า แม้เข่าจะไม่ค่อยดี" }],
     "collocations": ["despite the rain", "despite being tired"]
@@ -2323,7 +2323,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/spaɪt/", "uk": "/spaɪt/" },
-    "th": "in spite of = ทั้ง ๆ ที่ (+ คำนาม / -ing)",
+    "th": "ทั้ง ๆ ที่ (ใช้ในวลี in ... of + คำนาม / -ing)",
     "topics": ["function_words"],
     "examples": [{ "en": "In spite of the hot weather, Leo played football.", "th": "ทั้ง ๆ ที่อากาศร้อน ลีโอก็เล่นฟุตบอล" }, { "en": "We went out in spite of the bad weather.", "th": "เราออกไปข้างนอกทั้ง ๆ ที่อากาศไม่ดี" }],
     "countability": "uncountable",
