@@ -56,6 +56,7 @@ export const NUMBER_WORDS_WITHOUT_ENTRY: readonly string[] = [];
  */
 export const PROPER_NAMES: readonly string[] = [
   "Sam", "Ann", "Ben", "Mai", "Tom", "Nok", "Max", "Jen", "Jim", "Lek", "Jack", "Pim", "Kate", "Lisa", "Fon", "Rose", "Dan", "Leo", "Mali", "Ray", "Nan", "Thailand", "Bangkok", "England", "Japan", "Chiang",
+  "Thai", "Songkran", "Loy", "Krathong", // week 48: the Thai festivals (Songkran, Loy Krathong; a krathong is the small float) and the word Thai, not Oxford words
 ];
 
 /**
@@ -78,7 +79,7 @@ export const CALENDAR_WORDS: readonly string[] = [
 ];
 
 /** Names that are not people (no Thai spelling is required). */
-export const PLACE_NAMES: readonly string[] = ["Thailand", "Bangkok", "England", "Japan", "Chiang"];
+export const PLACE_NAMES: readonly string[] = ["Thailand", "Bangkok", "England", "Japan", "Chiang", "Thai", "Songkran", "Loy", "Krathong"];
 
 /**
  * People whose Thai spelling is also an everyday Thai word (ไหม = the question particle, นก = bird, เล็ก = small, ฝน = rain):
