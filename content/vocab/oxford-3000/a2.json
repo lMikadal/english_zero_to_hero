@@ -7865,7 +7865,7 @@
     "ipa": { "us": "/pɪn/", "uk": "/pɪn/" },
     "th": "เข็มหมุด",
     "topics": ["home"],
-    "examples": [{ "en": "Nan used pins to hold the flowers.", "th": "แนนใช้เข็มหมุดติดดอกไม้" }, { "en": "Be careful: the pin is sharp.", "th": "ระวังนะ เข็มหมุดแหลม" }],
+    "examples": [{ "en": "Nan used pins to hold the flowers.", "th": "แนนใช้เข็มหมุดติดดอกไม้" }, { "en": "Be careful with the pins.", "th": "ระวังเข็มหมุดด้วย" }],
     "collocations": ["a small pin"],
     "forms": { "plural": "pins" }
   },

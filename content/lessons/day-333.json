@@ -1,0 +1,356 @@
+{
+  "day": 333,
+  "phase": 4,
+  "week": 48,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Loy Krathong: a festival of light",
+    "th": "ลอยกระทง: เทศกาลแห่งแสงไฟ"
+  },
+  "objectives": [
+    {
+      "en": "Explain simply what people do at Loy Krathong and how to make a krathong",
+      "th": "อธิบายง่าย ๆ ว่าคนทำอะไรช่วงลอยกระทง และทำกระทงอย่างไร"
+    },
+    {
+      "en": "Use the words basket, pin, fold, float, release, stick, canal, flame",
+      "th": "ใช้คำ basket, pin, fold, float, release, stick, canal, flame"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-basket",
+    "v-pin",
+    "v-fold",
+    "v-float",
+    "v-release",
+    "v-stick",
+    "v-canal",
+    "v-flame"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in release and canal",
+        "th": "การเน้นเสียงใน release และ canal"
+      },
+      "exercises": [
+        {
+          "id": "d333-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "release เน้นพยางค์ที่สอง rɪˈliːs และ canal ก็เน้นพยางค์ที่สอง kəˈnæl (พยางค์แรกเบาเป็น /ə/) ส่วน basket เน้นพยางค์แรก ˈbæskɪt คนไทยมักเน้นพยางค์สุดท้ายทุกคำ",
+          "examples": [
+            "release",
+            "canal",
+            "basket"
+          ]
+        },
+        {
+          "id": "d333-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม"
+          },
+          "text": "People float a krathong on the river.",
+          "ipa": "/ˈpiːpl floʊt ə krəˈtɑːŋ ɑːn ðə ˈrɪvər/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Loy Krathong",
+        "th": "ฟัง: ลอยกระทง"
+      },
+      "exercises": [
+        {
+          "id": "d333-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Loy Krathong is usually in November, on the night of the full moon. People make a krathong: a small basket of banana leaves with flowers, a candle and three small sticks. Then they float it on a river, a lake or a canal, and they say thank you to the water.",
+          "question": {
+            "en": "What is a krathong?",
+            "th": "กระทงคืออะไร"
+          },
+          "choices": [
+            "A small basket of banana leaves.",
+            "A paper light.",
+            "A boat for people."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d333-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-basket"
+            },
+            {
+              "vocabId": "v-pin"
+            },
+            {
+              "vocabId": "v-fold"
+            },
+            {
+              "vocabId": "v-float"
+            },
+            {
+              "vocabId": "v-release"
+            },
+            {
+              "vocabId": "v-stick"
+            },
+            {
+              "vocabId": "v-canal"
+            },
+            {
+              "vocabId": "v-flame"
+            }
+          ]
+        },
+        {
+          "id": "d333-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Mali: In Chiang Mai, people also release paper lights into the sky. They are beautiful, but you must be careful with the flame. Keep the paper lights away from trees and houses.",
+          "question": {
+            "en": "What does Mali say about the flame?",
+            "th": "มาลีพูดถึงเปลวไฟว่าอย่างไร"
+          },
+          "choices": [
+            "You must be careful with it.",
+            "It is never dangerous.",
+            "It must be very big."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d333-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Fold the banana leaves and hold them with small pins."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: how to make a krathong",
+        "th": "พูด: วิธีทำกระทง"
+      },
+      "exercises": [
+        {
+          "id": "d333-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Loy Krathong is usually in November.",
+            "People float a krathong on the river.",
+            "A krathong is a small basket of banana leaves.",
+            "Fold the banana leaves.",
+            "Hold the flowers with small pins.",
+            "Put a candle and three small sticks in the middle.",
+            "Be careful with the flame.",
+            "In Chiang Mai, people release paper lights into the sky.",
+            "We floated our krathong on the canal."
+          ]
+        },
+        {
+          "id": "d333-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: อธิบายวิธีทำกระทงให้นักท่องเที่ยวฟัง"
+          },
+          "prompt": "Tell a visitor how to make a krathong and what people do with it. Use first, then and finally.",
+          "sampleAnswer": "First, fold some banana leaves and make a small basket. Then hold the flowers with pins and put a candle in the middle. Finally, go to a river or a canal, wish for good luck and float your basket.",
+          "keywords": [
+            "first",
+            "then"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's krathong",
+        "th": "อ่าน: กระทงของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d333-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Leo's krathong. Last year, Nan showed Leo and Ann how to make a krathong. They folded banana leaves into a small basket and held the leaves with pins. Then they put flowers, a candle and three small sticks on top. Leo made another krathong from bread, because fish can eat bread, so it does not hurt the water. In the evening the family went to the canal near the temple. They wished for good luck and floated their baskets on the water. The small flames looked beautiful in the dark.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did they use to hold the leaves?",
+                "th": "พวกเขาใช้อะไรยึดใบตอง"
+              },
+              "choices": [
+                "Pins.",
+                "Sticks.",
+                "Candles."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why did Leo make a krathong from bread?",
+                "th": "ทำไมลีโอทำกระทงจากขนมปัง"
+              },
+              "choices": [
+                "Because fish can eat bread.",
+                "Because bread is beautiful.",
+                "Because he had no banana leaves."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where did the family go in the evening?",
+                "th": "ตอนเย็นครอบครัวไปที่ไหน"
+              },
+              "choices": [
+                "To the canal near the temple.",
+                "To the sea.",
+                "To Chiang Mai."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: Loy Krathong",
+        "th": "เขียน: ลอยกระทง"
+      },
+      "exercises": [
+        {
+          "id": "d333-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ Fold หรือ flame"
+          },
+          "text": "___ the banana leaves into a small basket. Be careful with the ___.",
+          "answer": [
+            "Fold",
+            "flame"
+          ]
+        },
+        {
+          "id": "d333-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "People",
+            "float",
+            "a",
+            "krathong",
+            "on",
+            "the",
+            "river"
+          ],
+          "answer": "People float a krathong on the river",
+          "statementOnly": true
+        },
+        {
+          "id": "d333-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อปีที่แล้วเราลอยกระทงที่คลอง",
+          "accept": [
+            "Last year we floated a krathong on the canal",
+            "Last year we floated our krathong on the canal",
+            "We floated a krathong on the canal last year",
+            "We floated our krathong on the canal last year"
+          ]
+        },
+        {
+          "id": "d333-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลอยกระทง ซึ่งมักจะอยู่ในเดือนพฤศจิกายน เป็นเทศกาลแห่งแสงไฟ",
+          "accept": [
+            "Loy Krathong, which is usually in November, is a festival of light",
+            "Loy Krathong, which is usually in November, is a festival of lights",
+            "Loy Krathong is usually in November, and it is a festival of light",
+            "Loy Krathong is usually in November, and it is a festival of lights",
+            "Loy Krathong's usually in November, and it is a festival of light",
+            "Loy Krathong's usually in November, and it is a festival of lights",
+            "Loy Krathong is usually in November. It is a festival of light",
+            "Loy Krathong is usually in November. It is a festival of lights",
+            "Loy Krathong's usually in November. It is a festival of light",
+            "Loy Krathong's usually in November. It is a festival of lights",
+            "Usually Loy Krathong is in November, and it is a festival of light",
+            "Usually Loy Krathong is in November, and it is a festival of lights",
+            "Usually Loy Krathong's in November, and it is a festival of light",
+            "Usually Loy Krathong's in November, and it is a festival of lights",
+            "Usually Loy Krathong is in November. It is a festival of light",
+            "Usually Loy Krathong is in November. It is a festival of lights",
+            "Usually Loy Krathong's in November. It is a festival of light",
+            "Usually Loy Krathong's in November. It is a festival of lights"
+          ]
+        },
+        {
+          "id": "d333-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-release",
+          "prompt": "เขียนหนึ่งประโยคเรื่องการปล่อยบางอย่าง (ปลา นก โคม) ใช้ release",
+          "samples": [
+            {
+              "en": "We released the small fish back into the lake.",
+              "th": "เราปล่อยปลาตัวเล็กกลับลงทะเลสาบ"
+            },
+            {
+              "en": "People release paper lights at Loy Krathong in Chiang Mai.",
+              "th": "ที่เชียงใหม่ ผู้คนปล่อยโคมกระดาษช่วงลอยกระทง"
+            }
+          ]
+        },
+        {
+          "id": "d333-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-release"
+        }
+      ]
+    }
+  ]
+}
