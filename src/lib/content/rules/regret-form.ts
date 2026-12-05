@@ -14,6 +14,10 @@
 //  "non-defining-that"    (ERROR)   that after a comma in a non-defining relative clause: a name + comma + that + a clause ("Leo, that is nine, ...") or a
 //                                   noun + comma + that ... + a second comma ("My brother, that lives in Bangkok, is ..."); use who / which. A comma + that
 //                                   with no second comma ("It was a good day, that is true") is not read.
+//  "body-part-possessive" (WARNING) a person subject + injure / hurt / break / cut + the + a body part ("Nan injured the ankle"): English says
+//                                   whose body part it is (her ankle, my knee). Review PR 123 (d326 had "the ankle" accepts).
+//  "wish-could-past"      (WARNING) I wish I could ... in a text that tells a finished time (yesterday, last ..., ago) and has no now / today: a wish
+//                                   about a finished event is I wish I had + participle ("I wish I had stayed longer"). Review PR 123 (d335-read-01).
 // (should have went / must have went: the past form after a perfect modal is the rule "third-conditional-form".)
 import { PARTICIPLES } from "@/lib/answers/equivalents";
 import type { Problem } from "../loader";
@@ -128,5 +132,39 @@ export function checkNonDefiningThat(ctx: RuleContext): Problem[] {
       }
     }
   });
+  return problems;
+}
+
+export const BODY_PART_POSSESSIVE_RULE = "body-part-possessive";
+export const BODY_PARTS = ["ankle", "knee", "leg", "arm", "hand", "back", "neck", "shoulder", "foot", "head", "finger", "toe", "wrist", "elbow", "nose", "eye", "ear"];
+const PERSON = `(?:i|you|he|she|we|they|${NAMES.join("|")})`;
+const BODY_PART_THE = new RegExp(`\\b${PERSON}\\s+(?:(?:has|have|had|just|also)\\s+)*(?:injure|injures|injured|hurt|hurts|break|breaks|broke|broken|cut|cuts)\\s+the\\s+(${BODY_PARTS.join("|")})s?\\b`);
+export function checkBodyPartPossessive(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  sentences(ctx, (file, id, where, raw, s) => {
+    const m = BODY_PART_THE.exec(s);
+    if (m) problems.push({ rule: BODY_PART_POSSESSIVE_RULE, file, id, severity: "warning", message: `${where} "${raw}": a person hurts their own body part: "injured her ${m[1]}", "hurt my ${m[1]}", not "the ${m[1]}".` });
+  });
+  return problems;
+}
+
+export const WISH_COULD_PAST_RULE = "wish-could-past";
+const FINISHED_TIME = /\b(?:yesterday|last\s+(?:night|week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend|summer|winter|spring)|ago)\b/i;
+export function checkWishCouldPast(ctx: RuleContext): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, sections } of ctx.units) {
+    for (const section of sections) {
+      for (const ex of section.exercises) {
+        if (ex.type === "grammar_note") continue;
+        for (const f of checkedEnglish(ex)) {
+          if (f.drill || f.bilingual) continue;
+          const t = f.text.replace(/[’]/g, "'");
+          const m = /\b(?:i|we|he|she|they)\s+wish(?:es)?\s+(?:i|we|he|she|they)\s+could\b[^.!?]*/i.exec(t);
+          if (!m || !FINISHED_TIME.test(t) || /\b(?:now|today|still|these\s+days)\b/i.test(t)) continue;
+          problems.push({ rule: WISH_COULD_PAST_RULE, file, id: ex.id, severity: "warning", message: `${f.field} "${m[0].trim()}": this text tells a finished time, so a wish about it is I wish I had + past participle ("I wish I had stayed longer"); I wish I could is a wish about now.` });
+        }
+      }
+    }
+  }
   return problems;
 }

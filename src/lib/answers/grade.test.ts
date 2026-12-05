@@ -4,7 +4,7 @@ import type { Exercise, ExerciseType } from "@/lib/content/schema";
 import {
   correctAnswerText, countWords, gradeExercise, isAttemptNoAllowed, isRetryable, RETRYABLE_TYPES, SUPPORTED_TYPES, UNGRADED_TYPES,
 } from "./grade";
-import { allExercises, get } from "./test-content";
+import { allExercises, get, readLesson } from "./test-content";
 
 const ok = { kind: "self", rating: "ok" } as const;
 const unsure = { kind: "self", rating: "unsure" } as const;
@@ -410,7 +410,7 @@ describe("grading a typed answer with a colon (review PR 123, d335-write-03): de
 
 describe("the real item d330-write-04 (colon in the card's model sentence): every punctuation between the clauses grades the same", () => {
   it("accepts colon, full stop, comma and semicolon forms, and rejects must have", () => {
-    const ex = get("d330-write-04");
+    const ex = readLesson(330).sections.flatMap((x) => x.exercises).find((e) => e.id === "d330-write-04")!;
     for (const t of ["It can't have been Leo: he was asleep", "It can't have been Leo. He was asleep.", "It can't have been Leo, he was asleep", "It cannot have been Leo; he was sleeping"])
       expect(gradeExercise(ex, { kind: "text", text: t }), t).toEqual({ correct: true, score: 1 });
     expect(gradeExercise(ex, { kind: "text", text: "It must have been Leo: he was asleep" })).toEqual({ correct: false, score: 0 });

@@ -4,6 +4,7 @@
 //    "the / a + noun" must exist. my / our / your are left out on purpose (a Thai speaker's own things are "my" in English too, and the false positives were all of them).
 import type { Problem } from "../loader";
 import type { RuleContext } from "./context";
+import { BODY_PARTS } from "./regret-form";
 
 export const TIME_OF_DAY_ACCEPT_RULE = "time-of-day-accept";
 export const POSSESSIVE_ACCEPT_RULE = "possessive-accept";
@@ -39,6 +40,8 @@ export function checkPossessiveAccept(ctx: RuleContext): Problem[] {
         const m = /\b(his|her|their|its)\s+([a-z]+)/i.exec(ex.accept[0]);
         if (!m) continue;
         const noun = m[2].toLowerCase();
+        // one's own body part after injure / hurt / break / cut keeps the possessive (review PR 123: "Nan injured the ankle" is wrong)
+        if (BODY_PARTS.includes(noun.replace(/s$/, "")) && /\b(?:injure[ds]?|hurts?|break|breaks|broke|broken|cuts?)\s+$/i.test(ex.accept[0].slice(0, m.index))) continue;
         if (ex.accept.some((a) => new RegExp(String.raw`\b(the|a|an)\s+${noun}\b`, "i").test(a))) continue;
         problems.push({ rule: POSSESSIVE_ACCEPT_RULE, file, id: ex.id, severity: "warning", message: `the model answer "${ex.accept[0]}" says "${m[1]} ${noun}" but the Thai "${ex.th}" has no ของ…: "the ${noun}" is just as right. Add an accepted answer with "the ${noun}".` });
       }
