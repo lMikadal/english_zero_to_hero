@@ -399,3 +399,11 @@ describe("correctAnswerText: one entry per item", () => {
     }
   });
 });
+
+describe("grading a typed answer with a colon (review PR 123, d335-write-03): device and server share normalizeAnswer", () => {
+  it("accepts the card's colon pattern for an item that lists the full stop / comma form, and the other way round", () => {
+    const ex: Exercise = { id: "d335-write-03", type: "translate_th_en", instruction: { th: "แปล" }, th: "ก", accept: ["The cat can't have eaten the cake, it was asleep on the sofa all night"] };
+    expect(gradeExercise(ex, { kind: "text", text: "The cat can't have eaten the cake: it was asleep on the sofa all night" })).toEqual({ correct: true, score: 1 });
+    expect(gradeExercise(ex, { kind: "text", text: "The cat must have eaten the cake: it was asleep on the sofa all night" })).toEqual({ correct: false, score: 0 });
+  });
+});

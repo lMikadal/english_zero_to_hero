@@ -333,3 +333,9 @@ describe("answer-forms: the third conditional (weeks 45-46): 'd as had AND as wo
     expect(matchesAny("I would've come", ["I would have come"])).toBe(true);
   });
 });
+
+describe("answer-forms: a colon ends a clause like . ! ? , ; (review PR 123)", () => {
+  it("reads It is + adjective before a colon as foldable: no request for It's", () => {
+    expect(messages(dictation("It is easy: it must have been the cat."))).not.toContain("it's easy");
+  });
+});
