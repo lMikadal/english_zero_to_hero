@@ -79,9 +79,9 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Rose: Leo, despite your busy week, you helped a lot. Leo: It was easy to sort the bottles, and it was fun to work by the stream! Rose: And Ray? Leo: In spite of his knee, he sorted all the bottles at the table.",
+          "audioText": "Rose: Leo, despite your busy week, you helped a lot. Leo: It was easy to sort the bottles, and it was fun to work by the stream! Rose: And Ray? Leo: In spite of his bad knee, he sorted all the bottles at the table.",
           "question": {
-            "en": "What did Ray do in spite of his knee?",
+            "en": "What did Ray do in spite of his bad knee?",
             "th": "เรย์ทำอะไรทั้ง ๆ ที่เข่าไม่ดี"
           },
           "choices": [
@@ -164,7 +164,7 @@
             "Don't wrap fruit in plastic.",
             "Have a short shower, not a bath.",
             "Turn off the gas and the water heater.",
-            "The water supply stopped for an hour.",
+            "The water supply stopped for two hours.",
             "Wait for a full load.",
             "Take a cotton bag to the market.",
             "Clean the table with a cloth.",
@@ -314,7 +314,25 @@
             "Leo is tired. However, he helps to sort the rubbish",
             "Leo is tired. However, he helps sort the rubbish",
             "Leo's tired. However, he helps to sort the rubbish",
-            "Leo's tired. However, he helps sort the rubbish"
+            "Leo's tired. However, he helps sort the rubbish",
+            "Despite being tired, Leo helped to sort the rubbish",
+            "Despite being tired, Leo helped sort the rubbish",
+            "In spite of being tired, Leo helped to sort the rubbish",
+            "In spite of being tired, Leo helped sort the rubbish",
+            "Leo helped to sort the rubbish despite being tired",
+            "Leo helped to sort the rubbish in spite of being tired",
+            "Leo helped sort the rubbish despite being tired",
+            "Leo helped sort the rubbish in spite of being tired",
+            "Although he was tired, Leo helped to sort the rubbish",
+            "Although he was tired, Leo helped sort the rubbish",
+            "Leo helped to sort the rubbish although he was tired",
+            "Leo helped sort the rubbish although he was tired",
+            "Although Leo was tired, he helped to sort the rubbish",
+            "Although Leo was tired, he helped sort the rubbish",
+            "Leo was tired, but he helped to sort the rubbish",
+            "Leo was tired, but he helped sort the rubbish",
+            "Leo was tired. However, he helped to sort the rubbish",
+            "Leo was tired. However, he helped sort the rubbish"
           ]
         },
         {

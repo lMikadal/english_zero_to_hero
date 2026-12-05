@@ -218,7 +218,7 @@
             "I would've come if I'd known.",
             "I regret it now.",
             "Don't blame Leo; it was my mistake.",
-            "Leo was upset when he lost his jacket.",
+            "Leo was upset when he dropped his phone.",
             "It was a silly mistake.",
             "Set off early; otherwise you will miss the train.",
             "I felt guilty.",
@@ -253,7 +253,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "My silliest mistake, by Leo. Once I dropped my phone on the bus. I was talking to my friend, and I didn't put my phone in my bag. If I'd put it in my bag, I wouldn't have dropped it. Luckily, the driver found it and called my mother. If he hadn't found it, I would've lost all my photos. My mother was a little upset, but she didn't blame me. It was a shame, and I felt guilty. Now I always check my pockets; otherwise I worry all day.",
+          "text": "My silliest mistake, by Leo. Once I dropped my phone on the bus. I was talking to my friend, and I didn't put my phone in my bag. If I'd put it in my bag, I wouldn't have dropped it. Luckily, the driver found it and called my mother. If he hadn't found it, I would've lost all my photos. My mother was a little upset, but she didn't blame me. It was a shame, and I felt guilty. Now I always put my phone in my bag; otherwise I worry all day.",
           "questions": [
             {
               "question": {
@@ -285,7 +285,7 @@
                 "th": "ตอนนี้ลีโอทำอะไรเสมอ"
               },
               "choices": [
-                "He checks his pockets.",
+                "He puts his phone in his bag.",
                 "He leaves his phone at home.",
                 "He takes a taxi."
               ],
@@ -369,9 +369,13 @@
           "th": "ถ้าฉันไม่ได้ลืมโทรศัพท์ ฉันก็คงไม่พลาดเที่ยวบินแล้ว",
           "accept": [
             "If I hadn't forgotten my phone, I wouldn't have missed the flight",
+            "If I hadn't forgotten my phone, I wouldn't have missed the plane",
             "If I hadn't forgotten my phone, I wouldn't have missed my flight",
+            "If I hadn't forgotten my phone, I wouldn't have missed my plane",
             "I wouldn't have missed the flight if I hadn't forgotten my phone",
-            "I wouldn't have missed my flight if I hadn't forgotten my phone"
+            "I wouldn't have missed the plane if I hadn't forgotten my phone",
+            "I wouldn't have missed my flight if I hadn't forgotten my phone",
+            "I wouldn't have missed my plane if I hadn't forgotten my phone"
           ]
         },
         {

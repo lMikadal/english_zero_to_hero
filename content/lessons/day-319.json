@@ -131,7 +131,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Nan: Last month I left my wallet at security. Luckily, an officer recognised that it was mine from the photo on my card, and the airline sent it to Mali's house. If the officer hadn't found it, I would have had no money in Chiang Mai.",
+          "audioText": "Nan: On my last trip to Chiang Mai, I left my wallet at security. Luckily, an officer recognised that it was mine from the photo on my card, and the airline sent it to Mali's house. If the officer hadn't found it, I would have had no money in Chiang Mai.",
           "question": {
             "en": "How did the officer know that the wallet was Nan's?",
             "th": "เจ้าหน้าที่รู้ได้อย่างไรว่ากระเป๋าสตางค์เป็นของแนน"
@@ -173,7 +173,7 @@
             "Pack some warm socks.",
             "I forgot my pyjamas.",
             "I forgot the cable for my phone.",
-            "Dan will need some English currency.",
+            "Dan will need some currency for England.",
             "I recognised my bag at the airport."
           ]
         },
@@ -205,7 +205,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Dan's list for England. Dan will fly to England in the spring, so he is making a list. He needs his passport, his visa and some English currency. The hotel has heating, but the nights are cold, so he will pack warm socks and his pyjamas. He will also take his phone, the cable for it, and a tube of toothpaste. Rose told him about her trip to the hills: she forgot her cable and the toothpaste, and she learned the hard way. Ray said, \"Check your list twice. Better safe than sorry!\"",
+          "text": "Dan's list for England. Dan will fly to England in the spring, so he is making a list. He needs his passport, his visa and some currency for England. The hotel has heating, but the nights are cold, so he will pack warm socks and his pyjamas. He will also take his phone, the cable for it, and a tube of toothpaste. Rose told him about her trip to the hills: she forgot her cable and the toothpaste, and she learned the hard way. Ray said, \"Check your list twice. Better safe than sorry!\"",
           "questions": [
             {
               "question": {
@@ -213,7 +213,7 @@
                 "th": "แดนต้องใช้อะไรเป็นเงิน"
               },
               "choices": [
-                "Some English currency.",
+                "Some currency for England.",
                 "Only his bank card.",
                 "Only baht."
               ],

@@ -52,7 +52,7 @@
           "instruction": {
             "th": "ฟังเรื่องของแนนทั้งหมดก่อน แล้วตอบว่าแนนพบปัญหาอะไรที่เคาน์เตอร์"
           },
-          "audioText": "Hi, I'm Nan, and this is the story of my silliest mistake. Once I wanted to visit Mali in Chiang Mai. On Friday I set off for the airport, and I felt very happy. At the airline counter I looked in my bag, but my phone was nowhere. My boarding pass was on it! I had left it at home. I rushed home, but I was too late: the plane departed, and I was not on it. I felt silly and upset, and I was angry with myself. Luckily, there was a seat on a flight on Monday. If I'd checked my bag before I set off, I wouldn't have missed the flight. Now I always check my bag twice. Better safe than sorry!",
+          "audioText": "Hi, I'm Nan, and this is the story of my silliest mistake. Once I wanted to visit Mali in Chiang Mai. On Friday I set off for the airport, and I felt very happy. At the airline counter I looked in my bag, but my phone wasn't there. My boarding pass was on it! I had left it at home. I rushed home, but I was too late: the plane had already departed. I felt silly and upset, and I was angry with myself. Luckily, there was a seat on a flight on Monday. If I'd checked my bag before I set off, I wouldn't have missed the flight. Now I always check my bag twice. Better safe than sorry!",
           "question": {
             "en": "What was the problem at the airline counter?",
             "th": "แนนพบปัญหาอะไรที่เคาน์เตอร์สายการบิน"
@@ -70,7 +70,7 @@
           "instruction": {
             "th": "ฟังอีกครั้งแล้วตอบว่าแนนทำอะไรเสมอในตอนนี้"
           },
-          "audioText": "Hi, I'm Nan, and this is the story of my silliest mistake. Once I wanted to visit Mali in Chiang Mai. On Friday I set off for the airport, and I felt very happy. At the airline counter I looked in my bag, but my phone was nowhere. My boarding pass was on it! I had left it at home. I rushed home, but I was too late: the plane departed, and I was not on it. I felt silly and upset, and I was angry with myself. Luckily, there was a seat on a flight on Monday. If I'd checked my bag before I set off, I wouldn't have missed the flight. Now I always check my bag twice. Better safe than sorry!",
+          "audioText": "Hi, I'm Nan, and this is the story of my silliest mistake. Once I wanted to visit Mali in Chiang Mai. On Friday I set off for the airport, and I felt very happy. At the airline counter I looked in my bag, but my phone wasn't there. My boarding pass was on it! I had left it at home. I rushed home, but I was too late: the plane had already departed. I felt silly and upset, and I was angry with myself. Luckily, there was a seat on a flight on Monday. If I'd checked my bag before I set off, I wouldn't have missed the flight. Now I always check my bag twice. Better safe than sorry!",
           "question": {
             "en": "What does Nan always do now?",
             "th": "ตอนนี้แนนทำอะไรเสมอ"
@@ -111,7 +111,7 @@
           "lines": [
             "This is the story of my silliest mistake.",
             "I set off for the airport.",
-            "My phone was nowhere.",
+            "My phone wasn't there.",
             "I rushed home, but I was too late.",
             "I felt silly and upset.",
             "If I'd checked my bag, I wouldn't have missed the flight.",
@@ -146,7 +146,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo's mistake. On our trip to the hills, it was very cold at the top, so I took off my jacket to take a photo. Then I forgot it! When we were back at the car, I remembered it. My father walked all the way back to the top for it, and I felt guilty. If I'd put my jacket in my bag, he wouldn't have walked back. Now I always check that I have everything before I leave a place.",
+          "text": "Leo's mistake. On our trip to the hills, it was very cold at the top, but I took off my jacket to take a photo. Then I forgot it! When we were back at the car, I remembered it. My father walked all the way back to the top for it, and I felt guilty. If I'd put my jacket in my bag, he wouldn't have walked back. Now I always check that I have everything before I leave a place.",
           "questions": [
             {
               "question": {

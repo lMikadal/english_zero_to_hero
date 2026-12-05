@@ -79,7 +79,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Leo: Last March we almost missed the ferry. We set off late, and I was upset because I didn't want to miss the island. Actually, the ferry was late too! If it had departed on time, we would've missed it.",
+          "audioText": "Leo: Last March we almost missed the ferry. We set off late, and I was upset because I didn't want to miss the trip. Actually, the ferry was late too! If it had departed on time, we would've missed it.",
           "question": {
             "en": "Why didn't they miss the ferry?",
             "th": "ทำไมพวกเขาไม่ตกเรือข้ามฟาก"
@@ -97,7 +97,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Ann: In Japan my father didn't recognise the coins at first, so he gave a shop owner the wrong money. Luckily, she was kind and helped him. If she hadn't helped him, he would've felt very silly. Now he considers it a funny story.",
+          "audioText": "Ann: In Japan my father didn't recognise the coins at first, so he gave a shop owner the wrong money. Luckily, she was kind and helped him. If she hadn't helped him, he would've felt very silly. Now he thinks it is a funny story.",
           "question": {
             "en": "Why did Ann's father give the wrong money?",
             "th": "ทำไมพ่อของแอนจ่ายเงินผิด"
@@ -326,7 +326,9 @@
             "What a shame! We missed the train yesterday",
             "What a shame! Yesterday we missed the train",
             "It's a shame. We missed the train yesterday",
-            "It's a shame. Yesterday we missed the train"
+            "It's a shame. Yesterday we missed the train",
+            "That's a shame. We missed the train yesterday",
+            "That's a shame. Yesterday we missed the train"
           ]
         },
         {
