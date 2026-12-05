@@ -1,0 +1,372 @@
+{
+  "day": 324,
+  "phase": 4,
+  "week": 47,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "I wish I had more time: wish",
+    "th": "อยากให้มีเวลามากกว่านี้: wish"
+  },
+  "objectives": [
+    {
+      "en": "Say what you want to be different now with I wish + the past (I wish I had, I wish I could, I wish I were)",
+      "th": "บอกสิ่งที่อยากให้ต่างไปจากตอนนี้ด้วย I wish + อดีต (I wish I had, I wish I could, I wish I were)"
+    },
+    {
+      "en": "Say a regret about the past with I wish I had + past participle",
+      "th": "บอกความเสียดายในอดีตด้วย I wish I had + กริยาช่อง 3"
+    },
+    {
+      "en": "Use the words different, less, else, active, stay up, whatever",
+      "th": "ใช้คำ different, less, else, active, stay up, whatever"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-different",
+    "v-less",
+    "v-else",
+    "v-active",
+    "v-stay-up",
+    "v-whatever"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /ʃ/ in wish",
+        "th": "เสียง /ʃ/ ใน wish"
+      },
+      "exercises": [
+        {
+          "id": "d324-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "sh",
+          "ipa": "/ʃ/",
+          "tipTh": "wish ลงท้ายด้วยเสียง /ʃ/ (ห่อปากเล็กน้อย ลมออกยาว เหมือนเสียงบอกให้เงียบ ชู่) ไม่ใช่ /s/ หรือ /t/ คนไทยมักออกเป็น วิส หรือ วิช ต้องได้ยินลมท้ายคำ should ก็ขึ้นต้นด้วย /ʃ/ เดียวกัน",
+          "examples": [
+            "wish",
+            "should",
+            "shop"
+          ]
+        },
+        {
+          "id": "d324-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม"
+          },
+          "text": "I wish I had more spare time.",
+          "ipa": "/aɪ wɪʃ aɪ hæd mɔːr sper taɪm/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: wishes",
+        "th": "ฟัง: สิ่งที่อยากให้เป็น"
+      },
+      "exercises": [
+        {
+          "id": "d324-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "I wish + อดีต: อยากให้ตอนนี้เป็นอีกแบบ",
+          "bodyTh": "ใช้บอกสิ่งที่อยากให้ต่างจากความจริงตอนนี้: I wish + ประธาน + กริยาช่อง 2 (หรือ could, were) แม้จะพูดถึงตอนนี้\nI wish I had more time = แต่ตอนนี้ไม่มี\nเสียดายอดีต: I wish I had + ช่อง 3 (I wish I had gone to bed earlier)\nผิดบ่อย: I wish I have ✗ → I wish I had ✓, I wish I would ✗ → I wish I could ✓\nอวยพรแบบเดิมยังใช้ได้: I wish you a good trip",
+          "examples": [
+            {
+              "en": "I wish I had more spare time.",
+              "th": "ฉันอยากมีเวลาว่างมากกว่านี้"
+            },
+            {
+              "en": "Mali wishes she lived closer to Leo.",
+              "th": "มาลีอยากอยู่ใกล้ลีโอมากกว่านี้"
+            },
+            {
+              "en": "Ray wishes he could run.",
+              "th": "เรย์อยากวิ่งได้"
+            },
+            {
+              "en": "I wish I had gone to bed earlier.",
+              "th": "ฉันเสียดายที่ไม่ได้เข้านอนเร็วกว่านี้"
+            }
+          ],
+          "structures": [
+            "wish"
+          ]
+        },
+        {
+          "id": "d324-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: I love my job, but I wish I had less work and more spare time. I teach all day, and in the evening I practise the guitar. I wish I could sleep for nine hours!",
+          "question": {
+            "en": "What does Rose wish?",
+            "th": "โรสอยากให้เป็นอย่างไร"
+          },
+          "choices": [
+            "She had more spare time.",
+            "She had a different job.",
+            "She could play the piano."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d324-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-different"
+            },
+            {
+              "vocabId": "v-less"
+            },
+            {
+              "vocabId": "v-else"
+            },
+            {
+              "vocabId": "v-active"
+            },
+            {
+              "vocabId": "v-stay-up"
+            },
+            {
+              "vocabId": "v-whatever"
+            }
+          ]
+        },
+        {
+          "id": "d324-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ray: When I was young, I was very active. I ran everywhere. Now I can only walk and ride my bike slowly. I wish I could run again. What else? I wish I had never started smoking. I stopped ten years ago, but I should have stopped much earlier.",
+          "question": {
+            "en": "What does Ray wish?",
+            "th": "เรย์อยากให้เป็นอย่างไร"
+          },
+          "choices": [
+            "He could run again.",
+            "He lived in a different town.",
+            "He had a faster bike."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d324-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I wish I didn't stay up so late."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my wishes",
+        "th": "พูด: สิ่งที่ฉันอยากให้เป็น"
+      },
+      "exercises": [
+        {
+          "id": "d324-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I wish I had more spare time.",
+            "I wish I could run again.",
+            "Mali wishes she lived closer to us.",
+            "I wish I were more active.",
+            "I wish I didn't stay up so late.",
+            "I wish I could eat whatever I wanted.",
+            "Who else wants tea?",
+            "I wish I had less work.",
+            "Our days are very different."
+          ]
+        },
+        {
+          "id": "d324-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: บอกสิ่งที่อยากให้เป็นสามข้อ แล้วบอกเรื่องที่เสียดายในอดีตหนึ่งเรื่อง"
+          },
+          "prompt": "Say three wishes about your life now: one about time, one about your health and one about something else. Then say one thing that you wish you had done in the past.",
+          "sampleAnswer": "I wish I had more spare time. I wish I were more active, because I sit at a desk all day. I also wish I could cook like my mother: she can cook whatever she likes. And I wish I had started English when I was a child.",
+          "keywords": [
+            "i wish",
+            "i had"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: wishes at dinner",
+        "th": "อ่าน: คำอธิษฐานตอนมื้อเย็น"
+      },
+      "exercises": [
+        {
+          "id": "d324-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Wishes at dinner. On Wednesday evening the family talked about wishes. Leo said, \"I wish I didn't have to go to bed at nine. I want to stay up like you!\" Rose laughed: \"I wish I could go to bed at nine!\" Dan said, \"I wish I had less work. I wish my hours at the hospital were different, because I rarely see you in the evening.\" Ray wished he could run again, and he wished he were as active as in his youth. Then Leo said, \"And I wish I could eat whatever I wanted!\" Rose said, \"Not tonight. Eat your rice.\" Finally, Leo asked Ray, \"What else do you wish for?\" Ray smiled: \"I wish I had more time with all of you.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Leo wish at the start?",
+                "th": "ตอนแรกลีโออยากให้เป็นอย่างไร"
+              },
+              "choices": [
+                "He didn't have to go to bed at nine.",
+                "He had a different tablet.",
+                "He could run faster."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does Dan wish that his hours were different?",
+                "th": "ทำไมแดนอยากให้เวลาทำงานต่างไปจากนี้"
+              },
+              "choices": [
+                "He rarely sees the family in the evening.",
+                "He wants to stay up late.",
+                "He wants to work more."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Ray wish at the end?",
+                "th": "ตอนท้ายเรย์อยากให้เป็นอย่างไร"
+              },
+              "choices": [
+                "He had more time with his family.",
+                "He had a new bike.",
+                "He lived in Chiang Mai."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: I wish",
+        "th": "เขียน: I wish"
+      },
+      "exercises": [
+        {
+          "id": "d324-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำให้ถูก: had หรือ could"
+          },
+          "text": "I wish I ___ more spare time. I wish I ___ run like you.",
+          "answer": [
+            "had",
+            "could"
+          ]
+        },
+        {
+          "id": "d324-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "We",
+            "wish",
+            "Mali",
+            "lived",
+            "closer",
+            "to",
+            "us"
+          ],
+          "answer": "We wish Mali lived closer to us",
+          "statementOnly": true
+        },
+        {
+          "id": "d324-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าฉันมีเวลาว่างมากกว่านี้ก็ดีสิ",
+          "accept": [
+            "I wish I had more spare time",
+            "I wish I had more free time",
+            "If only I had more spare time",
+            "If only I had more free time"
+          ]
+        },
+        {
+          "id": "d324-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันเสียดายที่ไม่ได้เข้านอนเร็วกว่านี้",
+          "accept": [
+            "I wish I had gone to bed earlier",
+            "I wish I'd gone to bed earlier",
+            "I wish I had gone to sleep earlier",
+            "I wish I'd gone to sleep earlier",
+            "If only I had gone to bed earlier",
+            "If only I'd gone to bed earlier",
+            "I should have gone to bed earlier",
+            "I should have gone to sleep earlier"
+          ]
+        },
+        {
+          "id": "d324-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-different",
+          "prompt": "เขียนหนึ่งประโยคเรื่องสิ่งที่คุณอยากให้ต่างไปจากตอนนี้ ใช้ different (จะใช้ I wish ... ด้วยก็ได้)",
+          "samples": [
+            {
+              "en": "I wish my weekends were different: I always work on Saturdays.",
+              "th": "ฉันอยากให้วันหยุดสุดสัปดาห์ต่างไปจากนี้ ฉันทำงานทุกวันเสาร์"
+            },
+            {
+              "en": "My brother and I have very different hobbies.",
+              "th": "พี่ชายกับฉันมีงานอดิเรกที่ต่างกันมาก"
+            }
+          ]
+        },
+        {
+          "id": "d324-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-whatever"
+        }
+      ]
+    }
+  ]
+}

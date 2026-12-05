@@ -1,0 +1,368 @@
+{
+  "day": 323,
+  "phase": 4,
+  "week": 47,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Leo should have gone to bed earlier: should have",
+    "th": "ลีโอน่าจะเข้านอนเร็วกว่านี้: should have"
+  },
+  "objectives": [
+    {
+      "en": "Say what someone should or shouldn't have done in the past with should have / shouldn't have + past participle",
+      "th": "บอกได้ว่าใครน่าจะทำหรือไม่น่าทำอะไรในอดีต ด้วย should have / shouldn't have + กริยาช่อง 3"
+    },
+    {
+      "en": "Use words about sleep and a bad morning: catch, midnight, nearly, without, weak, ignore, mood, rarely",
+      "th": "ใช้คำเรื่องการนอนและเช้าที่แย่: catch, midnight, nearly, without, weak, ignore, mood, rarely"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-catch",
+    "v-midnight",
+    "v-nearly",
+    "v-without",
+    "v-weak",
+    "v-ignore",
+    "v-mood",
+    "v-rarely"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak have in should have",
+        "th": "have เบาใน should have"
+      },
+      "exercises": [
+        {
+          "id": "d323-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/əv/",
+          "tipTh": "should have ในประโยคจริงออกเสียงต่อกันเป็น /ˈʃʊdəv/ ตัว l ใน should ไม่ออกเสียง และ have เบาเหลือแค่ /əv/ จึงฟังคล้าย should of แต่เขียนว่า have เสมอ ส่วน shouldn't have ออกเสียง /ˈʃʊdntəv/",
+          "examples": [
+            "should have",
+            "shouldn't have"
+          ]
+        },
+        {
+          "id": "d323-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (have ออกเสียงเบา /əv/)"
+          },
+          "text": "I should have caught the earlier train.",
+          "ipa": "/aɪ ˈʃʊd əv kɔːt ði ˈɜːrliər treɪn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a bad morning",
+        "th": "ฟัง: เช้าที่แย่"
+      },
+      "exercises": [
+        {
+          "id": "d323-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "น่าจะ ... (ตอนนั้น): should have + ช่อง 3",
+          "bodyTh": "ใช้พูดถึงเรื่องที่ผ่านไปแล้วว่าควรทำอีกแบบ (เสียดายหรือติ)\nshould have + กริยาช่อง 3 = น่าจะ ... (แต่ไม่ได้ทำ)\nshouldn't have + ช่อง 3 = ไม่น่า ... เลย (แต่ทำไปแล้ว)\nภาษาพูดย่อเป็น should've\nเทียบ: You should go to bed early = แนะนำสำหรับตอนนี้\nผิดบ่อย: should of ✗, should have went ✗ → should have gone ✓",
+          "examples": [
+            {
+              "en": "Leo should have gone to bed earlier.",
+              "th": "ลีโอน่าจะเข้านอนเร็วกว่านี้"
+            },
+            {
+              "en": "He shouldn't have played chess until midnight.",
+              "th": "เขาไม่น่าเล่นหมากรุกจนเที่ยงคืนเลย"
+            },
+            {
+              "en": "I should've caught the earlier train.",
+              "th": "ฉันน่าจะขึ้นรถไฟเที่ยวก่อนหน้านี้"
+            },
+            {
+              "en": "You should go to bed early tonight.",
+              "th": "คืนนี้คุณควรเข้านอนเร็ว ๆ"
+            }
+          ],
+          "structures": [
+            "should-have"
+          ]
+        },
+        {
+          "id": "d323-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Leo was awake until midnight last night. He played chess on his tablet. This morning he ignored his alarm, and he went to school without breakfast. He should have gone to bed earlier.",
+          "question": {
+            "en": "What did Leo do last night?",
+            "th": "เมื่อคืนลีโอทำอะไร"
+          },
+          "choices": [
+            "He played chess until midnight.",
+            "He went to bed early.",
+            "He read a book in bed."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d323-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-catch"
+            },
+            {
+              "vocabId": "v-midnight"
+            },
+            {
+              "vocabId": "v-nearly"
+            },
+            {
+              "vocabId": "v-without"
+            },
+            {
+              "vocabId": "v-weak"
+            },
+            {
+              "vocabId": "v-ignore"
+            },
+            {
+              "vocabId": "v-mood"
+            },
+            {
+              "vocabId": "v-rarely"
+            }
+          ]
+        },
+        {
+          "id": "d323-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: This morning I nearly missed my train. I caught it at the last minute! I should have set off earlier. And I shouldn't have drunk coffee so late last night: I rarely sleep well after coffee.",
+          "question": {
+            "en": "What does Nan say that she should have done?",
+            "th": "แนนบอกว่าเธอน่าจะทำอะไร"
+          },
+          "choices": [
+            "Set off earlier.",
+            "Taken a taxi.",
+            "Drunk more coffee."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d323-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "He shouldn't have ignored his alarm."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what should you have done?",
+        "th": "พูด: คุณน่าจะทำอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d323-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "You should have gone to bed earlier.",
+            "I shouldn't have stayed awake until midnight.",
+            "Leo ignored his alarm.",
+            "He went to school without breakfast.",
+            "He felt weak and tired.",
+            "He was in a bad mood all morning.",
+            "Nan nearly missed her train, but she caught it.",
+            "I rarely drink coffee at night."
+          ]
+        },
+        {
+          "id": "d323-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่าเรื่องที่คุณเหนื่อยมาก แล้วบอกว่าน่าจะทำอะไร (แต่งได้)"
+          },
+          "prompt": "Think of a time when you were very tired (you can invent it). What did you do the night before? What should you have done? Use should have and shouldn't have.",
+          "sampleAnswer": "Last Friday I watched films until midnight. In the morning I felt weak, and I was in a bad mood at work. I shouldn't have watched so many films. I should have gone to bed at ten.",
+          "keywords": [
+            "should have",
+            "shouldn't have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a bad morning",
+        "th": "อ่าน: เช้าที่แย่"
+      },
+      "exercises": [
+        {
+          "id": "d323-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "A bad morning. On Monday night Leo was awake until midnight. He was playing chess on his tablet, and he forgot the time. On Tuesday morning he ignored his alarm. When he woke up, it was nearly eight! He rushed to school without breakfast. In class he felt weak, and he was in a bad mood all morning. After school Rose said, \"You shouldn't have played chess so late. You should have gone to bed at nine.\" Leo agreed with her. Now he rarely uses his tablet after dinner.",
+          "questions": [
+            {
+              "question": {
+                "en": "When did Leo go to sleep on Monday?",
+                "th": "วันจันทร์ลีโอนอนกี่โมง"
+              },
+              "choices": [
+                "At about midnight.",
+                "At nine.",
+                "At eight."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How did Leo feel in class?",
+                "th": "ลีโอรู้สึกอย่างไรในห้องเรียน"
+              },
+              "choices": [
+                "Weak and in a bad mood.",
+                "Happy and full.",
+                "Very hungry but happy."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Rose say?",
+                "th": "โรสพูดว่าอะไร"
+              },
+              "choices": [
+                "He should have gone to bed at nine.",
+                "He should have eaten more.",
+                "He should have taken the bus."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: should have",
+        "th": "เขียน: should have"
+      },
+      "exercises": [
+        {
+          "id": "d323-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม have หรือ shouldn't"
+          },
+          "text": "You should ___ gone to bed earlier. You ___ have played chess so late.",
+          "answer": [
+            "have",
+            "shouldn't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d323-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "You",
+            "should",
+            "have",
+            "gone",
+            "to",
+            "bed",
+            "earlier"
+          ],
+          "answer": "You should have gone to bed earlier",
+          "statementOnly": true
+        },
+        {
+          "id": "d323-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แนนน่าจะออกจากบ้านเร็วกว่านี้",
+          "accept": [
+            "Nan should have left home earlier",
+            "Nan should have set off earlier",
+            "Nan should have left the house earlier",
+            "Nan should have left earlier"
+          ]
+        },
+        {
+          "id": "d323-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ลีโอไม่น่าเล่นหมากรุกจนเที่ยงคืนเลย",
+          "accept": [
+            "Leo shouldn't have played chess until midnight"
+          ]
+        },
+        {
+          "id": "d323-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-ignore",
+          "prompt": "เขียนหนึ่งประโยคเรื่องคำแนะนำ เสียงเตือน หรืออาการที่คุณหรือคนอื่นไม่สนใจ ใช้ ignore (จะใช้ should have / shouldn't have ด้วยก็ได้)",
+          "samples": [
+            {
+              "en": "I ignored the dark clouds, and I got very wet.",
+              "th": "ฉันไม่สนใจเมฆดำ เลยเปียกโชก"
+            },
+            {
+              "en": "You shouldn't have ignored the pain in your knee.",
+              "th": "คุณไม่น่าเพิกเฉยต่ออาการปวดเข่าเลย"
+            }
+          ]
+        },
+        {
+          "id": "d323-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-midnight"
+        }
+      ]
+    }
+  ]
+}
