@@ -8,7 +8,7 @@ import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./tes
 const tr = (th: string, accept: string[]): Exercise => ({ id: exId(184, "write", 3), type: "translate_th_en", instruction, th, accept });
 const note = (en: string, th: string): Exercise => ({ id: exId(184, "listen"), type: "grammar_note", instruction, titleTh: "ก", bodyTh: "ข", examples: [{ en, th }], structures: ["x"] });
 const read = (en: string, th: string): Exercise => ({ id: exId(188, "read"), type: "read_passage", instruction, text: "A few fans complain.", questions: [{ question: { en, th }, choices: ["a", "b"], answer: 0 }] });
-const run = (exs: Exercise[], bank = [vocabItem({ id: "v-few", word: "few", th: "ไม่กี่ (a few = มีอยู่บ้าง)" })]) => checkAFewThai(buildContext(data([lessonFile(184, [], exs)], [vocabFile(bank)])));
+const run = (exs: Exercise[], bank = [vocabItem({ id: "v-few", word: "few", th: "ไม่กี่ (มี a ข้างหน้า = มีอยู่บ้าง)" })]) => checkAFewThai(buildContext(data([lessonFile(184, [], exs)], [vocabFile(bank)])));
 
 describe("a-few-thai (warning): ไม่กี่ reads as 'few / not many', so it must not be the Thai of 'a few'", () => {
   it("warns on a translate prompt, a card example and a question whose English has 'a few'", () => {
@@ -22,7 +22,7 @@ describe("a-few-thai (warning): ไม่กี่ reads as 'few / not many', so
     const f = lessonFile(184, [], [tr("ก", ["Ok"])]);
     const titled = { ...f, lesson: { ...f.lesson, title: { en: "A few friends, a little time", th: "เพื่อนอยู่ไม่กี่คน เวลาอยู่นิดหน่อย" } } };
     expect(checkAFewThai(buildContext(data([titled], [vocabFile([])])))).toMatchObject([{ rule: "a-few-thai", severity: "warning", file: "content/lessons/day-184.json" }]);
-    const out = run([], [vocabItem({ id: "v-few", word: "few", th: "ไม่กี่ (a few = มีอยู่บ้าง)", examples: ["I have a few friends."] }), vocabItem({ id: "v-toy", word: "toy", examples: ["Leo has a toy."] })].map((v) => ({ ...v, examples: v.examples.map((e) => ({ ...e, th: "ฉันมีของอยู่ไม่กี่ชิ้น" })) })));
+    const out = run([], [vocabItem({ id: "v-few", word: "few", th: "ไม่กี่ (มี a ข้างหน้า = มีอยู่บ้าง)", examples: ["I have a few friends."] }), vocabItem({ id: "v-toy", word: "toy", examples: ["Leo has a toy."] })].map((v) => ({ ...v, examples: v.examples.map((e) => ({ ...e, th: "ฉันมีของอยู่ไม่กี่ชิ้น" })) })));
     expect(out).toHaveLength(1);
     expect(out[0]).toMatchObject({ rule: "a-few-thai", severity: "warning", id: "v-few" });
   });
