@@ -331,7 +331,11 @@
             "I can't concentrate when I don't get enough sleep",
             "When I don't get enough sleep, I can't concentrate",
             "I can't concentrate when I don't sleep enough",
-            "When I don't sleep enough, I can't concentrate"
+            "When I don't sleep enough, I can't concentrate",
+            "I can't concentrate if I don't get enough sleep",
+            "If I don't get enough sleep, I can't concentrate",
+            "I can't concentrate if I don't sleep enough",
+            "If I don't sleep enough, I can't concentrate"
           ]
         },
         {
@@ -345,7 +349,11 @@
             "Last night the noise from the street disturbed my sleep",
             "The noise from the street disturbed my sleep last night",
             "Last night the noise from the street disturbed me",
-            "The noise from the street disturbed me last night"
+            "The noise from the street disturbed me last night",
+            "Last night the noise from the road disturbed my sleep",
+            "The noise from the road disturbed my sleep last night",
+            "Last night the noise from the road disturbed me",
+            "The noise from the road disturbed me last night"
           ]
         },
         {

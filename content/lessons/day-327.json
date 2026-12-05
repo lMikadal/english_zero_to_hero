@@ -127,7 +127,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Rose: Ray had some unhealthy habits when he was young. He smoked, and he ate big portions of fried food. Now he eats small portions, he walks every day, and he never smokes. His doctor says that he is in good condition for his age.",
+          "audioText": "Rose: Ray had some unhealthy habits when he was young. He smoked, and he ate big portions of fried food. Now he eats small portions, he walks every day, and he doesn't smoke any more. His doctor says that he is in good condition for his age.",
           "question": {
             "en": "What does Ray do now?",
             "th": "ตอนนี้เรย์ทำอะไร"
@@ -218,7 +218,7 @@
             {
               "question": {
                 "en": "When should you eat cakes and chocolate?",
-                "th": "ควรกินขนมหวานและเค้กเมื่อไร"
+                "th": "ควรกินเค้กและช็อกโกแลตเมื่อไร"
               },
               "choices": [
                 "As a treat at the weekend.",
@@ -291,7 +291,8 @@
             "Soft drinks are bad for your health",
             "Soft drinks are not good for your health",
             "Soft drinks are bad for you",
-            "Soft drinks are not good for you"
+            "Soft drinks are not good for you",
+            "Soft drinks are not healthy"
           ]
         },
         {
@@ -300,14 +301,20 @@
           "instruction": {
             "th": "แปลเป็นภาษาอังกฤษ"
           },
-          "th": "เรย์อยากให้ตัวเองเลิกสูบบุหรี่เร็วกว่านั้น",
+          "th": "เรย์เสียดายที่ไม่ได้เลิกสูบบุหรี่เร็วกว่านี้",
           "accept": [
             "Ray wishes he had stopped smoking earlier",
+            "Ray wishes he had stopped smoking sooner",
             "Ray wishes he had quit smoking earlier",
+            "Ray wishes he had quit smoking sooner",
             "Ray wishes he had given up smoking earlier",
+            "Ray wishes he had given up smoking sooner",
             "Ray wishes he'd stopped smoking earlier",
+            "Ray wishes he'd stopped smoking sooner",
             "Ray wishes he'd quit smoking earlier",
-            "Ray wishes he'd given up smoking earlier"
+            "Ray wishes he'd quit smoking sooner",
+            "Ray wishes he'd given up smoking earlier",
+            "Ray wishes he'd given up smoking sooner"
           ]
         },
         {

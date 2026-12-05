@@ -202,7 +202,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Leo's krathong. Last year, Nan showed Leo and Ann how to make a krathong. They folded banana leaves into a small basket and held the leaves with pins. Then they put flowers, a candle and three small sticks on top. Leo made another krathong from bread, because fish can eat bread, so it does not hurt the water. In the evening the family went to the canal near the temple. They wished for good luck and floated their baskets on the water. The small flames looked beautiful in the dark.",
+          "text": "Leo's krathong. Last year, Nan showed Leo and Ann how to make a krathong. They folded banana leaves into a small basket and held the leaves with pins. Then they put flowers, a candle and three small sticks on top. Leo made another krathong from bread: fish can eat bread, so it does no harm to the water. In the evening the family went to the canal near the temple. They wished for good luck and floated their baskets on the water. The small flames looked beautiful in the dark.",
           "questions": [
             {
               "question": {
@@ -290,9 +290,13 @@
           "th": "เมื่อปีที่แล้วเราลอยกระทงที่คลอง",
           "accept": [
             "Last year we floated a krathong on the canal",
+            "Last year we floated a krathong in the canal",
             "Last year we floated our krathong on the canal",
+            "Last year we floated our krathong in the canal",
             "We floated a krathong on the canal last year",
-            "We floated our krathong on the canal last year"
+            "We floated a krathong in the canal last year",
+            "We floated our krathong on the canal last year",
+            "We floated our krathong in the canal last year"
           ]
         },
         {

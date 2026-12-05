@@ -53,7 +53,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "ทบทวน: เดาอดีต และข้อมูลเพิ่มระหว่างจุลภาค",
-          "bodyTh": "คง ... ไปแล้วแน่ ๆ = must have + ช่อง 3, อาจจะ ... = might / could have + ช่อง 3, ไม่น่าจะ ... ได้ = can't have + ช่อง 3\nซึ่ง (บอกข้อมูลเพิ่ม) = จุลภาค + who (คน) / which (สิ่งของ) / where (สถานที่)\nผิดบ่อย: mustn't have ✗ → can't have ✓, Songkran, that is ... ✗ → Songkran, which is ... ✓",
+          "bodyTh": "คง ... ไปแล้วแน่ ๆ = must have + ช่อง 3, อาจจะ ... = might / could have + ช่อง 3, ไม่น่าจะ ... ได้ = can't have + ช่อง 3\nซึ่ง (บอกข้อมูลเพิ่ม) = จุลภาค + who (คน) / which (สิ่งของ) / where (สถานที่)\nผิดบ่อย: Songkran, that is ... ✗ → Songkran, which is ... ✓\nเดาว่าไม่ใช่แน่ ๆ ใช้ can't have (ไม่ใช้ mustn't have เพราะ mustn't = ห้าม)",
           "examples": [
             {
               "en": "The cat must have come in from the garden.",
@@ -133,7 +133,7 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "It can't have been a ghost: there must be an explanation."
+          "audioText": "It can't have been a ghost. There must be an explanation."
         }
       ]
     },
@@ -197,7 +197,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "My week in Thailand. I am a teacher from England, and last week I visited Thailand. In Bangkok, which is the capital, I visited an old temple. A young woman, who was very kind, explained the customs to me: take off your shoes, cover your shoulders and don't touch anyone's head. On Friday I went to Chiang Mai, where I watched the Loy Krathong festival. I made a krathong from banana leaves and floated it on the river. I wish I could stay longer! I should have stayed for two weeks, not one.",
+          "text": "My week in Thailand. I am a teacher from England, and last week I visited Thailand. In Bangkok, which is the capital, I visited an old temple. A young woman, who was very kind, explained the customs to me: take off your shoes, cover your shoulders and don't touch anyone's head. On Friday I went to Chiang Mai, where I watched the Loy Krathong festival. I made a krathong from banana leaves and floated it on the river. I wish I had stayed longer! I should have stayed for two weeks, not one.",
           "questions": [
             {
               "question": {
@@ -318,7 +318,9 @@
             "Chiang Mai, where Mali lives, is in the north of Thailand",
             "Mali lives in Chiang Mai, which is in northern Thailand",
             "Mali lives in Chiang Mai, which is in the north of Thailand",
-            "Mali lives in Chiang Mai. It is in northern Thailand"
+            "Mali lives in Chiang Mai. It is in northern Thailand",
+            "Mali lives in Chiang Mai. It is in the north of Thailand",
+            "Mali lives in Chiang Mai, and it is in northern Thailand"
           ]
         },
         {

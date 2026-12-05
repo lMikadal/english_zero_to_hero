@@ -77,7 +77,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "เดาอดีต: must / might / can't have + ช่อง 3",
-          "bodyTh": "ใช้เดาเรื่องที่เกิดไปแล้วจากเบาะแส\nmust have + ช่อง 3 = คง ... ไปแล้วแน่ ๆ (เกือบแน่ใจ)\nmight have / could have + ช่อง 3 = อาจจะ ... (ไม่แน่ใจ)\ncan't have + ช่อง 3 = ไม่น่าจะ ... ได้เลย (เป็นไปไม่ได้)\nทบทวน: He must be tired = เดาเรื่องตอนนี้\nผิดบ่อย: mustn't have ✗ → can't have ✓, must have went ✗ → must have gone ✓",
+          "bodyTh": "ใช้เดาเรื่องที่เกิดไปแล้วจากเบาะแส\nmust have + ช่อง 3 = คง ... ไปแล้วแน่ ๆ (เกือบแน่ใจ)\nmight have / could have + ช่อง 3 = อาจจะ ... (ไม่แน่ใจ)\ncan't have + ช่อง 3 = ไม่น่าจะ ... ได้เลย (เป็นไปไม่ได้)\nทบทวน: He must be tired = เดาเรื่องตอนนี้\nผิดบ่อย: must have went ✗ → must have gone ✓\nเดาว่าไม่ใช่แน่ ๆ ใช้ can't have (ไม่ใช้ mustn't have เพราะ mustn't = ห้าม)",
           "examples": [
             {
               "en": "There is mud on the floor. The cat must have come in from the garden.",
@@ -175,9 +175,9 @@
           "instruction": {
             "th": "ฟังแล้วพิมพ์ตาม"
           },
-          "audioText": "It is obvious: it must have been the cat.",
+          "audioText": "It is obvious. It must have been the cat.",
           "accept": [
-            "It's obvious: it must have been the cat"
+            "It's obvious. It must have been the cat"
           ]
         }
       ]

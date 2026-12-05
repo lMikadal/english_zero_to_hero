@@ -2711,7 +2711,7 @@
     "ipa": { "us": "/ɪɡˈnɔːr/", "uk": "/ɪɡˈnɔː/" },
     "th": "เพิกเฉย, ไม่สนใจ",
     "topics": ["communication"],
-    "examples": [{ "en": "Leo ignored his alarm this morning.", "th": "เช้านี้ลีโอไม่สนใจนาฬิกาปลุก" }, { "en": "You shouldn't have ignored the pain.", "th": "คุณไม่ควรเพิกเฉยต่ออาการปวดเลย" }],
+    "examples": [{ "en": "Leo ignored his alarm this morning.", "th": "เช้านี้ลีโอไม่สนใจนาฬิกาปลุก" }, { "en": "You shouldn't have ignored the pain.", "th": "คุณไม่น่าเพิกเฉยต่ออาการปวดเลย" }],
     "collocations": ["ignore advice", "ignore the pain"],
     "forms": { "past": "ignored", "pastParticiple": "ignored" }
   },
@@ -2794,7 +2794,7 @@
     "ipa": { "us": "/breθ/", "uk": "/breθ/" },
     "th": "ลมหายใจ",
     "topics": ["body_health"],
-    "examples": [{ "en": "Take a deep breath and relax.", "th": "หายใจลึก ๆ แล้วผ่อนคลาย" }, { "en": "After the stairs, Ray was out of breath.", "th": "หลังขึ้นบันได เรย์หายใจไม่ทัน" }],
+    "examples": [{ "en": "Take a deep breath and relax.", "th": "หายใจลึก ๆ แล้วผ่อนคลาย" }, { "en": "After the stairs, Ray was out of breath.", "th": "หลังขึ้นบันได เรย์หอบ" }],
     "collocations": ["a deep breath", "out of breath"],
     "forms": { "plural": "breaths" }
   },
@@ -2818,7 +2818,7 @@
     "ipa": { "us": "/hɑːrm/", "uk": "/hɑːm/" },
     "th": "ผลเสีย (ต่อร่างกายหรือสิ่งต่าง ๆ)",
     "topics": ["body_health"],
-    "examples": [{ "en": "A short nap does no harm.", "th": "การงีบสั้น ๆ ไม่มีผลเสีย" }, { "en": "Too much sugar can do harm.", "th": "น้ำตาลมากเกินไปอาจเป็นผลเสียได้" }],
+    "examples": [{ "en": "A short nap does no harm.", "th": "การงีบสั้น ๆ ไม่มีผลเสีย" }, { "en": "Too much sugar can do a lot of harm.", "th": "น้ำตาลมากเกินไปมีผลเสียมาก" }],
     "countability": "uncountable",
     "collocations": ["do harm", "no harm"]
   },
@@ -2974,7 +2974,7 @@
     "ipa": { "us": "/kluː/", "uk": "/kluː/" },
     "th": "เบาะแส",
     "topics": ["communication"],
-    "examples": [{ "en": "Leo found a clue on the floor.", "th": "ลีโอพบเบาะแสบนพื้น" }, { "en": "The mud was the first clue.", "th": "โคลนเป็นเบาะแสแรก" }],
+    "examples": [{ "en": "Leo found a clue on the floor.", "th": "ลีโอพบเบาะแสบนพื้น" }, { "en": "The mud was an important clue.", "th": "โคลนเป็นเบาะแสสำคัญ" }],
     "collocations": ["find a clue"],
     "forms": { "plural": "clues" }
   },
@@ -3022,7 +3022,7 @@
     "ipa": { "us": "/ˈpɑːsəbli/", "uk": "/ˈpɒsəbli/" },
     "th": "อาจเป็นไปได้ (ไม่แน่ใจ)",
     "topics": ["function_words"],
-    "examples": [{ "en": "It was possibly the cat.", "th": "อาจจะเป็นแมว" }, { "en": "Possibly, Rose is at the market.", "th": "โรสอาจจะอยู่ที่ตลาด" }],
+    "examples": [{ "en": "It was possibly the cat.", "th": "อาจจะเป็นแมว" }, { "en": "Rose is possibly at the market.", "th": "โรสอาจจะอยู่ที่ตลาด" }],
     "collocations": ["possibly not"],
     "forms": { "gradable": "no" }
   },
@@ -3058,7 +3058,7 @@
     "ipa": { "us": "/ɡoʊst/", "uk": "/ɡəʊst/" },
     "th": "ผี",
     "topics": ["hobbies_sport"],
-    "examples": [{ "en": "Ann likes ghost stories.", "th": "แอนชอบเรื่องผี" }, { "en": "It can't have been a ghost!", "th": "เป็นผีไม่ได้หรอก" }],
+    "examples": [{ "en": "Ann likes ghost stories.", "th": "แอนชอบเรื่องผี" }, { "en": "It can't have been a ghost!", "th": "ไม่น่าจะเป็นผีได้หรอก" }],
     "collocations": ["a ghost story"],
     "forms": { "plural": "ghosts" }
   },
@@ -3236,7 +3236,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/stɪk/", "uk": "/stɪk/" },
-    "th": "ก้านไม้เล็ก ๆ",
+    "th": "ไม้ท่อนเล็กยาว, ก้าน",
     "topics": ["home"],
     "examples": [{ "en": "A krathong has a candle and three small sticks.", "th": "กระทงมีเทียนหนึ่งเล่มกับไม้เล็ก ๆ (ธูป) สามก้าน" }, { "en": "Leo found a long stick in the garden.", "th": "ลีโอเจอไม้ยาวในสวน" }],
     "collocations": ["a small stick"],

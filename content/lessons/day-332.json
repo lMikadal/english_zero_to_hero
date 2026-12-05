@@ -127,7 +127,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Rose: Songkran is not only water fights. Families gather at home, and many people go to the temple to pray. We also pour a little water over the hands of elderly people, because we respect them. People do this in northern and southern Thailand.",
+          "audioText": "Rose: Songkran is not only water fights. Families gather at home, and many people go to the temple to pray. We also pour a little water over the hands of elderly people, because we respect them. People do this everywhere, from northern to southern Thailand.",
           "question": {
             "en": "Why do people pour water over the hands of elderly people?",
             "th": "ทำไมคนรดน้ำที่มือผู้สูงอายุ"
@@ -169,7 +169,7 @@
             "Many people go to the temple to pray.",
             "We pour a little water over the hands of elderly people.",
             "The streets have colourful decorations.",
-            "People celebrate Songkran in northern and southern Thailand."
+            "People celebrate Songkran everywhere, from northern to southern Thailand."
           ]
         },
         {
@@ -358,9 +358,17 @@
           "th": "ช่วงสงกรานต์ ผู้คนสาดน้ำใส่ทุกคนบนถนน",
           "accept": [
             "At Songkran, people throw water at everyone in the street",
+            "At Songkran, people throw water at everyone in the streets",
+            "At Songkran, people throw water at everyone on the street",
             "During Songkran, people throw water at everyone in the street",
+            "During Songkran, people throw water at everyone in the streets",
+            "During Songkran, people throw water at everyone on the street",
             "People throw water at everyone in the street at Songkran",
-            "People throw water at everyone in the street during Songkran"
+            "People throw water at everyone in the street during Songkran",
+            "People throw water at everyone in the streets at Songkran",
+            "People throw water at everyone in the streets during Songkran",
+            "People throw water at everyone on the street at Songkran",
+            "People throw water at everyone on the street during Songkran"
           ]
         },
         {
@@ -382,7 +390,10 @@
             "Ray's seventy, and he loves Songkran",
             "Ray's seventy, and he likes Songkran very much",
             "Ray's seventy years old, and he loves Songkran",
-            "Ray's seventy years old, and he likes Songkran very much"
+            "Ray's seventy years old, and he likes Songkran very much",
+            "Ray, who is seventy, likes Songkran a lot",
+            "Ray is seventy, and he likes Songkran a lot",
+            "Ray's seventy, and he likes Songkran a lot"
           ]
         },
         {

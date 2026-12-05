@@ -48,7 +48,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Hi, I'm Rose, and I want to tell you about Songkran. Songkran, which is the Thai New Year, is in the middle of April. It is a national holiday, so many people go back to their families. In the morning, families gather and go to the temple to pray. Then young people pour a little water over the hands of elderly people, because they respect them. In the afternoon, the fun starts: people throw water at everyone in the street, and children have water fights. It is the hottest time of the year, so the water feels great. Chiang Mai, where Mali lives, has the biggest water fights of all. If you visit Thailand in April, put your phone in a plastic bag, and don't throw water at people on motorbikes. I wish Songkran were every month!",
+          "audioText": "Hi, I'm Rose, and I want to tell you about Songkran. Songkran, which is the Thai New Year, is in the middle of April. It is a national holiday, so many people go back to their families. In the morning, families gather and go to the temple to pray. Then young people pour a little water over the hands of elderly people, because they respect them. In the afternoon, the fun starts: people throw water at everyone in the street, and children have water fights. It is the hottest time of the year, so the water feels great. Chiang Mai, where my mother lives, has the biggest water fights of all. If you visit Thailand in April, put your phone in a plastic bag, and don't throw water at people on motorbikes. I wish Songkran were every month!",
           "question": {
             "en": "What do families do in the morning?",
             "th": "ตอนเช้าครอบครัวทำอะไร"
@@ -66,7 +66,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Hi, I'm Rose, and I want to tell you about Songkran. Songkran, which is the Thai New Year, is in the middle of April. It is a national holiday, so many people go back to their families. In the morning, families gather and go to the temple to pray. Then young people pour a little water over the hands of elderly people, because they respect them. In the afternoon, the fun starts: people throw water at everyone in the street, and children have water fights. It is the hottest time of the year, so the water feels great. Chiang Mai, where Mali lives, has the biggest water fights of all. If you visit Thailand in April, put your phone in a plastic bag, and don't throw water at people on motorbikes. I wish Songkran were every month!",
+          "audioText": "Hi, I'm Rose, and I want to tell you about Songkran. Songkran, which is the Thai New Year, is in the middle of April. It is a national holiday, so many people go back to their families. In the morning, families gather and go to the temple to pray. Then young people pour a little water over the hands of elderly people, because they respect them. In the afternoon, the fun starts: people throw water at everyone in the street, and children have water fights. It is the hottest time of the year, so the water feels great. Chiang Mai, where my mother lives, has the biggest water fights of all. If you visit Thailand in April, put your phone in a plastic bag, and don't throw water at people on motorbikes. I wish Songkran were every month!",
           "question": {
             "en": "What advice does Rose give visitors?",
             "th": "โรสให้คำแนะนำอะไรกับนักท่องเที่ยว"
@@ -139,7 +139,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Loy Krathong, by Leo. Loy Krathong, which is usually in November, is my favourite festival. On the night of the full moon, we go to the canal near the temple. Everyone carries a krathong, a small basket of banana leaves with flowers, a candle and three sticks. We wish for good luck, and then we float our baskets on the water. Last year my krathong was made of bread, so the fish must have enjoyed it!",
+          "text": "Loy Krathong, by Leo. Loy Krathong, which is usually in November, is my favourite festival. On the night of the full moon, we go to the canal near the temple. Everyone carries a krathong, a small basket of banana leaves with flowers, a candle and three sticks. We wish for good luck, and then we float our baskets on the water. Last year I also made a krathong from bread, so the fish must have enjoyed it!",
           "questions": [
             {
               "question": {
@@ -216,8 +216,10 @@
           "accept": [
             "If you visit Thailand in April, put your phone in a plastic bag",
             "If you come to Thailand in April, put your phone in a plastic bag",
+            "If you go to Thailand in April, put your phone in a plastic bag",
             "Put your phone in a plastic bag if you visit Thailand in April",
-            "Put your phone in a plastic bag if you come to Thailand in April"
+            "Put your phone in a plastic bag if you come to Thailand in April",
+            "Put your phone in a plastic bag if you go to Thailand in April"
           ]
         },
         {

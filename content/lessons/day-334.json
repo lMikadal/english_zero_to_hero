@@ -277,7 +277,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "The missing shoes. Last Saturday Rose took a visitor from England to a temple. The visitor's clothes were appropriate: her shirt had long sleeves, and she didn't touch anyone's head. They took off their shoes at the door. An hour later, the visitor's shoes were not there. \"Someone must have taken them!\" she said. Rose looked at the door. There were many pairs of black shoes, and they all looked the same. \"Another visitor might have taken them by mistake,\" she said. Then a young man came back with a pair of black shoes in his hand. He had good manners: he greeted them and said sorry. \"I must have taken the wrong shoes!\" he said. The visitor laughed: \"It can't have been easy. Every pair here is black!\"",
+          "text": "The missing shoes. Last Saturday Rose took a visitor from England to a temple. The visitor's clothes were appropriate: her shirt had long sleeves, and she wore long trousers. They took off their shoes at the door. An hour later, the visitor's shoes were not there. \"Someone must have taken them!\" she said. Rose looked at the door. There were many pairs of black shoes, and they all looked the same. \"Another visitor might have taken them by mistake,\" she said. Then a young man came back with a pair of black shoes in his hand. He had good manners: he greeted them and said sorry. \"I must have taken the wrong shoes!\" he said. The visitor laughed: \"It can't have been easy. Every pair here is black!\"",
           "questions": [
             {
               "question": {
@@ -341,8 +341,8 @@
           ],
           "examples": [
             {
-              "en": "When in Rome, do as the Romans do, so the visitor took off her shoes.",
-              "th": "เข้าเมืองตาหลิ่วต้องหลิ่วตาตาม นักท่องเที่ยวจึงถอดรองเท้า"
+              "en": "The visitor took off her shoes and said, \"When in Rome, do as the Romans do!\"",
+              "th": "นักท่องเที่ยวถอดรองเท้าแล้วพูดว่า เข้าเมืองตาหลิ่วต้องหลิ่วตาตาม"
             },
             {
               "en": "Leo saw the mud and the cat's brown feet, and he put two and two together.",
@@ -405,7 +405,12 @@
             "Shorts are not appropriate in a temple",
             "Shorts are not appropriate for a temple",
             "Shorts are not appropriate for a visit to a temple",
-            "You shouldn't wear shorts in a temple"
+            "You shouldn't wear shorts in a temple",
+            "Shorts are not appropriate at a temple",
+            "Shorts are not appropriate for visiting a temple",
+            "Shorts are not appropriate when you visit a temple",
+            "When you visit a temple, shorts are not appropriate",
+            "You shouldn't wear shorts to a temple"
           ]
         },
         {
@@ -417,7 +422,8 @@
           "th": "เขาคงหยิบรองเท้าผิดคู่ไปแน่ ๆ",
           "accept": [
             "He must have taken the wrong shoes",
-            "He must have taken the wrong pair of shoes"
+            "He must have taken the wrong pair of shoes",
+            "He must have taken the wrong pair"
           ]
         },
         {
