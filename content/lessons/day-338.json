@@ -1,0 +1,385 @@
+{
+  "day": 338,
+  "phase": 4,
+  "week": 49,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Emma is getting used to Bangkok: be / get used to",
+    "th": "เอ็มม่ากำลังชินกับกรุงเทพฯ: be / get used to"
+  },
+  "objectives": [
+    {
+      "en": "Say what feels normal to you now with be used to + noun / -ing, and what is becoming normal with get used to",
+      "th": "บอกสิ่งที่ชินแล้วด้วย be used to + คำนาม / -ing และสิ่งที่กำลังชินด้วย get used to"
+    },
+    {
+      "en": "Tell be used to + -ing from used to + base verb (a past habit)",
+      "th": "แยก be used to + -ing ออกจาก used to + กริยาช่อง 1 (สิ่งที่เคยทำ)"
+    },
+    {
+      "en": "Use the words used, native, accent, adapt, typical, behaviour, international, quite",
+      "th": "ใช้คำ used, native, accent, adapt, typical, behaviour, international, quite"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-used",
+    "v-native",
+    "v-accent",
+    "v-adapt",
+    "v-typical",
+    "v-behaviour",
+    "v-international",
+    "v-quite"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound of used to",
+        "th": "เสียงของ used to"
+      },
+      "exercises": [
+        {
+          "id": "d338-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "used to",
+          "ipa": "/juːst tə/",
+          "tipTh": "used to ออกเสียง /ˈjuːstə/ ตัว s เป็น /s/ ไม่ใช่ /z/ ตัว d ไม่ออกเสียง และ to เบามาก ทั้งใน I used to drive และ I'm used to driving ออกเสียงเหมือนกัน ต่างจาก use (ใช้) ที่เป็น /juːz/",
+          "examples": [
+            "used to",
+            "I'm used to it"
+          ]
+        },
+        {
+          "id": "d338-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (used ออกเสียง s ไม่ใช่ z)"
+          },
+          "text": "I'm used to living in Bangkok.",
+          "ipa": "/aɪm juːst tə ˈlɪvɪŋ ɪn ˈbæŋkɑːk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a new life in Bangkok",
+        "th": "ฟัง: ชีวิตใหม่ในกรุงเทพฯ"
+      },
+      "exercises": [
+        {
+          "id": "d338-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ชินกับ ...: be / get used to + คำนาม / -ing",
+          "bodyTh": "be used to + คำนาม / -ing = ชินแล้ว เป็นเรื่องปกติแล้ว: I'm used to spicy food.\nget used to = ค่อย ๆ ชิน: I'm getting used to the traffic.\nเทียบ: used to + กริยาช่อง 1 = เมื่อก่อนเคยทำ (ตอนนี้ไม่แล้ว): I used to drive.\nผิดบ่อย: I'm used to live here ✗ → I'm used to living here ✓, I used to living here ✗ → I used to live here ✓",
+          "examples": [
+            {
+              "en": "Emma is used to spicy food now.",
+              "th": "ตอนนี้เอ็มม่าชินกับอาหารเผ็ดแล้ว"
+            },
+            {
+              "en": "She is getting used to the hot weather.",
+              "th": "เธอกำลังเริ่มชินกับอากาศร้อน"
+            },
+            {
+              "en": "She isn't used to driving on the left.",
+              "th": "เธอไม่ชินกับการขับรถชิดซ้าย"
+            },
+            {
+              "en": "In England she used to drive to work.",
+              "th": "ตอนอยู่อังกฤษ เมื่อก่อนเธอขับรถไปทำงาน"
+            }
+          ],
+          "structures": [
+            "be-used-to"
+          ]
+        },
+        {
+          "id": "d338-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Emma: Hello! I'm Emma, and I'm from England, so English is my native language. Bangkok is an international city, and I came here four months ago. At first the hot weather was hard, but I'm getting used to it. And I'm used to spicy food now. I love it!",
+          "question": {
+            "en": "What is Emma getting used to?",
+            "th": "เอ็มม่ากำลังเริ่มชินกับอะไร"
+          },
+          "choices": [
+            "The hot weather.",
+            "Cold weather.",
+            "Her students."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d338-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-used"
+            },
+            {
+              "vocabId": "v-native"
+            },
+            {
+              "vocabId": "v-accent"
+            },
+            {
+              "vocabId": "v-adapt"
+            },
+            {
+              "vocabId": "v-typical"
+            },
+            {
+              "vocabId": "v-behaviour"
+            },
+            {
+              "vocabId": "v-international"
+            },
+            {
+              "vocabId": "v-quite"
+            }
+          ]
+        },
+        {
+          "id": "d338-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Emma teaches English at my school. Her accent is quite different from my accent, but the students are getting used to it. She likes their behaviour in class, and she has adapted quickly. She loves a typical Thai lunch. In England she used to drive to work, but here she takes the train. She isn't used to the traffic yet!",
+          "question": {
+            "en": "How did Emma use to go to work in England?",
+            "th": "ตอนอยู่อังกฤษ เอ็มม่าไปทำงานอย่างไร"
+          },
+          "choices": [
+            "She drove.",
+            "She took the train.",
+            "She walked."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d338-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Emma isn't used to the traffic, but she is getting used to it."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: what are you used to?",
+        "th": "พูด: คุณชินกับอะไร"
+      },
+      "exercises": [
+        {
+          "id": "d338-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I'm used to spicy food.",
+            "I'm getting used to the hot weather.",
+            "She isn't used to the traffic yet.",
+            "In England she used to drive to work.",
+            "English is Emma's native language.",
+            "A typical Thai lunch is her favourite meal.",
+            "The students are getting used to her accent.",
+            "She has adapted quickly.",
+            "Bangkok is an international city.",
+            "Life here is quite different.",
+            "Their behaviour is great."
+          ]
+        },
+        {
+          "id": "d338-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่าเรื่องสิ่งใหม่ในชีวิต และสิ่งที่คุณชินหรือกำลังชิน"
+          },
+          "prompt": "Think of something new in your life: a new home, a new job or a new city. What are you used to now? What are you still getting used to? What did you use to do before?",
+          "sampleAnswer": "Last year I started a new job in a big office. I'm used to the long meetings now, but I'm still getting used to getting up early. I used to get up at eight, but now I get up at six.",
+          "keywords": [
+            "used to"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Emma's new life",
+        "th": "อ่าน: ชีวิตใหม่ของเอ็มม่า"
+      },
+      "exercises": [
+        {
+          "id": "d338-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "My new life in Bangkok. English is my native language, and I came to Bangkok four months ago to teach English at a school. Life here is quite different from life in a small town in England. In England I used to drive to work, but here I take the train, because the traffic is terrible. At first, the hot weather was hard. Now I am getting used to it, but I am still not used to the traffic. I am used to spicy food now, and a typical Thai lunch is my favourite meal of the day. My students are polite, and their behaviour is great: they stand up and greet me every morning. They are getting used to my accent, and I am learning Thai. Bangkok is an international city, so it is easy to adapt. Emma",
+          "questions": [
+            {
+              "question": {
+                "en": "How did Emma use to go to work in England?",
+                "th": "ตอนอยู่อังกฤษ เอ็มม่าไปทำงานอย่างไร"
+              },
+              "choices": [
+                "She drove.",
+                "She took the train.",
+                "She walked."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Emma still not used to?",
+                "th": "เอ็มม่ายังไม่ชินกับอะไร"
+              },
+              "choices": [
+                "The traffic.",
+                "Spicy food.",
+                "Her students."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why is it easy to adapt in Bangkok?",
+                "th": "ทำไมปรับตัวในกรุงเทพฯ ได้ง่าย"
+              },
+              "choices": [
+                "It is an international city.",
+                "It is a small town.",
+                "The weather is cold."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: be used to or used to",
+        "th": "เขียน: be used to หรือ used to"
+      },
+      "exercises": [
+        {
+          "id": "d338-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมรูปที่ถูกของ live และ drive"
+          },
+          "text": "I'm used to ___ in Bangkok. In England I used to ___ to work.",
+          "answer": [
+            "living",
+            "drive"
+          ]
+        },
+        {
+          "id": "d338-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "She",
+            "is",
+            "getting",
+            "used",
+            "to",
+            "the",
+            "hot",
+            "weather"
+          ],
+          "answer": "She is getting used to the hot weather",
+          "statementOnly": true
+        },
+        {
+          "id": "d338-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตอนนี้เอ็มม่าชินกับอาหารเผ็ดแล้ว",
+          "accept": [
+            "Emma is used to spicy food now",
+            "Emma's used to spicy food now",
+            "Now Emma is used to spicy food",
+            "Now Emma's used to spicy food",
+            "Emma has got used to spicy food now",
+            "Emma's got used to spicy food now",
+            "Now Emma has got used to spicy food",
+            "Now Emma's got used to spicy food",
+            "Emma has got used to spicy food",
+            "Emma's got used to spicy food",
+            "Emma is used to spicy food",
+            "Emma's used to spicy food"
+          ]
+        },
+        {
+          "id": "d338-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันกำลังเริ่มชินกับรถติด",
+          "accept": [
+            "I'm getting used to the traffic",
+            "I'm slowly getting used to the traffic",
+            "I'm starting to get used to the traffic",
+            "I'm beginning to get used to the traffic"
+          ]
+        },
+        {
+          "id": "d338-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-adapt",
+          "prompt": "เขียนหนึ่งประโยคเรื่องการปรับตัวกับสิ่งใหม่ (ที่อยู่ งาน โรงเรียน) ใช้ adapt (จะใช้ be used to หรือ get used to ด้วยก็ได้)",
+          "samples": [
+            {
+              "en": "My son adapted to his new school quickly.",
+              "th": "ลูกชายของฉันปรับตัวกับโรงเรียนใหม่ได้เร็ว"
+            },
+            {
+              "en": "It took me a month to adapt to the new office, but now I'm used to it.",
+              "th": "ฉันใช้เวลาหนึ่งเดือนปรับตัวกับออฟฟิศใหม่ แต่ตอนนี้ชินแล้ว"
+            }
+          ]
+        },
+        {
+          "id": "d338-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-typical"
+        }
+      ]
+    }
+  ]
+}

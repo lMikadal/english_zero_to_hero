@@ -1,0 +1,437 @@
+{
+  "day": 341,
+  "phase": 4,
+  "week": 49,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "At the repair shop",
+    "th": "ที่ร้านซ่อม"
+  },
+  "objectives": [
+    {
+      "en": "Ask a shop to repair something, ask for an estimate and say when you need it",
+      "th": "ขอให้ร้านซ่อมของ ขอราคาประมาณ และบอกว่าต้องการเมื่อไร"
+    },
+    {
+      "en": "Use the words tyre, zip, length, frame, estimate, lens",
+      "th": "ใช้คำ tyre, zip, length, frame, estimate, lens"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-tyre",
+    "v-zip",
+    "v-length",
+    "v-frame",
+    "v-estimate",
+    "v-lens"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /θ/ in length",
+        "th": "เสียง /θ/ ใน length"
+      },
+      "exercises": [
+        {
+          "id": "d341-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "th",
+          "ipa": "/θ/",
+          "tipTh": "length ลงท้ายด้วย /ŋθ/ หลังเสียง ng ให้ยื่นปลายลิ้นแตะฟันหน้าแล้วเป่าลมออก ไม่ใช่ /t/ หรือ /s/ ฝึกกับ month และ mouth ที่ลงท้ายด้วย /θ/ เหมือนกัน",
+          "examples": [
+            "length",
+            "month",
+            "mouth"
+          ]
+        },
+        {
+          "id": "d341-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (ปลายลิ้นแตะฟันตอนท้าย length)"
+          },
+          "text": "The trousers were the wrong length.",
+          "ipa": "/ðə ˈtraʊzərz wər ðə rɔːŋ leŋθ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: small repairs",
+        "th": "ฟัง: ซ่อมของเล็ก ๆ น้อย ๆ"
+      },
+      "exercises": [
+        {
+          "id": "d341-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Mechanic: Your back tyres are quite old, so we should change them. I'll give you an estimate first, and then you can decide. If you say yes, we can have the car ready tomorrow.",
+          "question": {
+            "en": "What is wrong with Dan's car?",
+            "th": "รถของแดนมีปัญหาอะไร"
+          },
+          "choices": [
+            "The back tyres are old.",
+            "The engine is broken.",
+            "It has no petrol."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d341-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-tyre"
+            },
+            {
+              "vocabId": "v-zip"
+            },
+            {
+              "vocabId": "v-length"
+            },
+            {
+              "vocabId": "v-frame"
+            },
+            {
+              "vocabId": "v-estimate"
+            },
+            {
+              "vocabId": "v-lens"
+            }
+          ]
+        },
+        {
+          "id": "d341-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ray: The frame of my glasses broke, and one lens has a crack. I'm having them repaired at the glasses shop near the bank. The new lens will be ready on Friday, so I'm wearing my old glasses.",
+          "question": {
+            "en": "When will Ray's new lens be ready?",
+            "th": "เลนส์ใหม่ของเรย์จะเสร็จเมื่อไร"
+          },
+          "choices": [
+            "On Friday.",
+            "Tomorrow.",
+            "Next month."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d341-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Nan had her trousers made shorter, because the length was wrong."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at the repair shop",
+        "th": "พูด: ที่ร้านซ่อม"
+      },
+      "exercises": [
+        {
+          "id": "d341-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Your back tyres are quite old.",
+            "I'll give you an estimate first.",
+            "The frame of my glasses broke.",
+            "One lens has a crack.",
+            "The zip on my bag is broken.",
+            "Can you put in a new zip?",
+            "My trousers are the wrong length.",
+            "Can I have an estimate before you start?"
+          ]
+        },
+        {
+          "id": "d341-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: เอาของไปซ่อมที่ร้าน"
+          },
+          "scenario": {
+            "en": "Something of yours is broken (a bag, your glasses, your phone or a pair of shoes). You take it to a repair shop.",
+            "th": "ของของคุณเสีย (กระเป๋า แว่นตา โทรศัพท์ หรือรองเท้า) คุณเอาไปที่ร้านซ่อม"
+          },
+          "aiRole": "a helpful assistant at a repair shop",
+          "goals": [
+            {
+              "en": "Say what is broken",
+              "th": "บอกว่าอะไรเสีย"
+            },
+            {
+              "en": "Say when you need it",
+              "th": "บอกว่าต้องการเมื่อไร"
+            },
+            {
+              "en": "Ask for an estimate",
+              "th": "ขอราคาประมาณ"
+            },
+            {
+              "en": "Give your name and phone number",
+              "th": "บอกชื่อและเบอร์โทรศัพท์"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hello! What can I do for you?",
+                "th": "สวัสดีค่ะ มีอะไรให้ช่วยคะ"
+              },
+              "sample": {
+                "en": "Hi. The zip on my bag is broken. Can you repair it?",
+                "th": "สวัสดีครับ ซิปกระเป๋าผมเสีย ซ่อมได้ไหมครับ"
+              },
+              "hint": {
+                "th": "บอกว่าอะไรเสีย"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. When do you need it?",
+                "th": "เข้าใจแล้วค่ะ ต้องการเมื่อไรคะ"
+              },
+              "sample": {
+                "en": "I need it by Friday, if possible.",
+                "th": "ถ้าเป็นไปได้ อยากได้ภายในวันศุกร์ครับ"
+              },
+              "hint": {
+                "th": "บอกวันที่ต้องการ"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. Is there anything else?",
+                "th": "ขอบคุณค่ะ มีอะไรอีกไหมคะ"
+              },
+              "sample": {
+                "en": "Yes. Can I have an estimate before you start?",
+                "th": "มีครับ ขอราคาประมาณก่อนเริ่มงานได้ไหมครับ"
+              },
+              "hint": {
+                "th": "ขอราคาประมาณ"
+              }
+            },
+            {
+              "partner": {
+                "en": "Sure. Can I have your name and phone number?",
+                "th": "ได้ค่ะ ขอชื่อและเบอร์โทรศัพท์ด้วยค่ะ"
+              },
+              "sample": {
+                "en": "My name is Nok, and my number is 081 234 5678.",
+                "th": "ผมชื่อนก เบอร์ 081 234 5678 ครับ"
+              },
+              "hint": {
+                "th": "บอกชื่อและเบอร์"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a sign at a repair shop",
+        "th": "อ่าน: ป้ายที่ร้านซ่อม"
+      },
+      "exercises": [
+        {
+          "id": "d341-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Quick Repairs. We repair bags, shoes and clothes. Is the zip on your bag broken? We can put in a new zip while you wait. Are your new trousers the wrong length? We measure them and make them shorter or longer. We can also repair the frame of your glasses. Please ask for a free estimate before we start. Most repairs are ready the next day, and all our work has a three-month guarantee. Open Monday to Saturday, from nine to six.",
+          "questions": [
+            {
+              "question": {
+                "en": "What can you get while you wait?",
+                "th": "อะไรที่รอรับได้เลย"
+              },
+              "choices": [
+                "A new zip.",
+                "New trousers.",
+                "A new bag."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What should you ask for before they start?",
+                "th": "ควรขออะไรก่อนร้านเริ่มงาน"
+              },
+              "choices": [
+                "A free estimate.",
+                "A new guarantee.",
+                "A receipt."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When is the shop closed?",
+                "th": "ร้านปิดวันไหน"
+              },
+              "choices": [
+                "On Sunday.",
+                "On Monday.",
+                "On Saturday."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: getting things repaired",
+        "th": "เขียน: เอาของไปซ่อม"
+      },
+      "exercises": [
+        {
+          "id": "d341-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ tyre หรือ lens"
+          },
+          "text": "The back ___ of my bike is flat. One ___ of my glasses has a crack.",
+          "answer": [
+            "tyre",
+            "lens"
+          ]
+        },
+        {
+          "id": "d341-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "had",
+            "the",
+            "zip",
+            "on",
+            "my",
+            "bag",
+            "repaired"
+          ],
+          "answer": "I had the zip on my bag repaired",
+          "statementOnly": true
+        },
+        {
+          "id": "d341-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวันอังคารที่แล้วแดนเอารถไปตรวจยางที่อู่",
+          "accept": [
+            "Dan had his tyres checked at the garage last Tuesday",
+            "Dan had the tyres checked at the garage last Tuesday",
+            "Dan got his tyres checked at the garage last Tuesday",
+            "Dan got the tyres checked at the garage last Tuesday",
+            "Dan took his car to the garage to have the tyres checked last Tuesday",
+            "Dan took his car to the garage to get the tyres checked last Tuesday",
+            "Dan took the car to the garage to have the tyres checked last Tuesday",
+            "Dan took the car to the garage to get the tyres checked last Tuesday",
+            "Last Tuesday Dan had his tyres checked at the garage",
+            "Last Tuesday Dan had the tyres checked at the garage",
+            "Last Tuesday Dan got his tyres checked at the garage",
+            "Last Tuesday Dan got the tyres checked at the garage",
+            "Last Tuesday Dan took his car to the garage to have the tyres checked",
+            "Last Tuesday Dan took his car to the garage to get the tyres checked",
+            "Last Tuesday Dan took the car to the garage to have the tyres checked",
+            "Last Tuesday Dan took the car to the garage to get the tyres checked"
+          ]
+        },
+        {
+          "id": "d341-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ขอราคาประมาณก่อนเริ่มงานได้ไหม",
+          "accept": [
+            "Can I have an estimate before you start?",
+            "Can I have an estimate before you begin?",
+            "Can I get an estimate before you start?",
+            "Can I get an estimate before you begin?",
+            "Could I have an estimate before you start?",
+            "Could I have an estimate before you begin?",
+            "Could I get an estimate before you start?",
+            "Could I get an estimate before you begin?",
+            "Can you give me an estimate before you start?",
+            "Can you give me an estimate before you begin?",
+            "Could you give me an estimate before you start?",
+            "Could you give me an estimate before you begin?",
+            "Before you start, can I have an estimate?",
+            "Before you start, can I get an estimate?",
+            "Before you start, could I have an estimate?",
+            "Before you start, could I get an estimate?",
+            "Before you begin, can I have an estimate?",
+            "Before you begin, can I get an estimate?",
+            "Before you begin, could I have an estimate?",
+            "Before you begin, could I get an estimate?",
+            "Before you start, can you give me an estimate?",
+            "Before you start, could you give me an estimate?",
+            "Before you begin, can you give me an estimate?",
+            "Before you begin, could you give me an estimate?"
+          ]
+        },
+        {
+          "id": "d341-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-estimate",
+          "prompt": "เขียนหนึ่งประโยคเรื่องการขอหรือได้ราคาประมาณก่อนซ่อมหรือทำงาน ใช้ estimate",
+          "samples": [
+            {
+              "en": "The mechanic gave me an estimate for the new tyres.",
+              "th": "ช่างให้ราคาประมาณค่ายางใหม่กับฉัน"
+            },
+            {
+              "en": "Always ask for an estimate before they start the work.",
+              "th": "ขอราคาประมาณก่อนที่เขาจะเริ่มงานเสมอ"
+            }
+          ]
+        },
+        {
+          "id": "d341-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-length"
+        }
+      ]
+    }
+  ]
+}

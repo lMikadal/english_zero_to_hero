@@ -1,0 +1,225 @@
+{
+  "day": 343,
+  "phase": 4,
+  "week": 49,
+  "type": "challenge",
+  "cefr": "B1",
+  "title": {
+    "en": "Challenge: getting used to a new place",
+    "th": "ภารกิจ: ปรับตัวกับที่ใหม่"
+  },
+  "objectives": [
+    {
+      "en": "Speak for about 90 seconds about getting used to a new place, with used to, be / get used to and have something done",
+      "th": "พูดประมาณ 90 วินาทีเรื่องการปรับตัวกับที่ใหม่ ด้วย used to, be / get used to และ have something done"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d343-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (used ออกเสียง s ไม่ใช่ z)"
+          },
+          "text": "Now I'm used to it.",
+          "ipa": "/naʊ aɪm juːst tu ɪt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Emma's story",
+        "th": "ฟัง: เรื่องของเอ็มม่า"
+      },
+      "exercises": [
+        {
+          "id": "d343-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "When I arrived in Bangkok, I felt like a fish out of water. Everything was new: the hot weather, the traffic and the language. In England I used to drive to work, but here I take the train. At first the spicy food was hard for me, but now I'm used to it, and a typical Thai lunch is my favourite meal. I'm still getting used to the traffic! Some customs confused me, for example greetings, but now I put my hands together and smile. I registered for a Thai class, and I had my contract translated. Last week I had my hair cut at a small hairdresser's, and I spoke a little Thai. My advice is simple: be patient, ask a lot of questions, and don't compare everything with home.",
+          "question": {
+            "en": "What is Emma still getting used to?",
+            "th": "เอ็มม่ายังกำลังปรับตัวให้ชินกับอะไร"
+          },
+          "choices": [
+            "The traffic.",
+            "Spicy food.",
+            "The greetings."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d343-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "When I arrived in Bangkok, I felt like a fish out of water. Everything was new: the hot weather, the traffic and the language. In England I used to drive to work, but here I take the train. At first the spicy food was hard for me, but now I'm used to it, and a typical Thai lunch is my favourite meal. I'm still getting used to the traffic! Some customs confused me, for example greetings, but now I put my hands together and smile. I registered for a Thai class, and I had my contract translated. Last week I had my hair cut at a small hairdresser's, and I spoke a little Thai. My advice is simple: be patient, ask a lot of questions, and don't compare everything with home.",
+          "question": {
+            "en": "What did Emma have done last week?",
+            "th": "สัปดาห์ที่แล้วเอ็มม่าไปให้คนอื่นทำอะไรให้"
+          },
+          "choices": [
+            "She had her hair cut.",
+            "She had her car repaired.",
+            "She had her nails done."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d343-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "In England I used to drive to work, but here I take the train."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: your new place",
+        "th": "พูด: ที่ใหม่ของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d343-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "When I arrived, I felt like a fish out of water.",
+            "In England I used to drive to work.",
+            "Now I'm used to spicy food.",
+            "I'm still getting used to the traffic.",
+            "Some customs confused me.",
+            "I had my contract translated.",
+            "Be patient, and ask a lot of questions."
+          ]
+        },
+        {
+          "id": "d343-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: พูดประมาณ 90 วินาทีตามหัวข้อ 1–6"
+          },
+          "prompt": "Talk for about 90 seconds about getting used to a new place: a city, a job or a school (you can invent it). Say 1) what was new, 2) what you used to do before, 3) what you are used to now, 4) what you are still getting used to, 5) one thing you had done there (I had my ... repaired / cut), 6) one piece of advice.",
+          "sampleAnswer": "Two years ago I started a new job in a big office in Bangkok. Everything was new: the people, the long meetings and the computer system. I used to work in a small shop, so I used to stand all day. Now I'm used to sitting at a desk, and I'm used to the meetings too. But I'm still getting used to getting up early! After a month my laptop broke, and I had it repaired by the company. My advice: ask your colleagues for help, and don't worry about small mistakes.",
+          "keywords": [
+            "used to",
+            "getting used to"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Emma's story",
+        "th": "อ่าน: เรื่องของเอ็มม่า"
+      },
+      "exercises": [
+        {
+          "id": "d343-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "When I arrived in Bangkok, I felt like a fish out of water. Everything was new: the hot weather, the traffic and the language. In England I used to drive to work, but here I take the train. At first the spicy food was hard for me, but now I'm used to it, and a typical Thai lunch is my favourite meal. I'm still getting used to the traffic! Some customs confused me, for example greetings, but now I put my hands together and smile. I registered for a Thai class, and I had my contract translated. Last week I had my hair cut at a small hairdresser's, and I spoke a little Thai. My advice is simple: be patient, ask a lot of questions, and don't compare everything with home.",
+          "questions": [
+            {
+              "question": {
+                "en": "How did Emma use to go to work in England?",
+                "th": "ตอนอยู่อังกฤษ เอ็มม่าไปทำงานอย่างไร"
+              },
+              "choices": [
+                "She drove.",
+                "She took the train.",
+                "She walked."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Emma's advice?",
+                "th": "คำแนะนำของเอ็มม่าคืออะไร"
+              },
+              "choices": [
+                "Be patient and ask a lot of questions.",
+                "Never compare anything.",
+                "Learn Thai before you come."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: your new place",
+        "th": "เขียน: ที่ใหม่ของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d343-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "am",
+            "still",
+            "getting",
+            "used",
+            "to",
+            "the",
+            "traffic"
+          ],
+          "answer": "I am still getting used to the traffic",
+          "statementOnly": true
+        },
+        {
+          "id": "d343-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อก่อนฉันขับรถไปทำงาน แต่ตอนนี้ฉันนั่งรถไฟ",
+          "accept": [
+            "I used to drive to work, but now I take the train",
+            "I used to drive to work, but now I go by train",
+            "I used to drive to work, but now I go to work by train",
+            "I used to drive to work. Now I take the train",
+            "I used to drive to work. Now I go by train"
+          ]
+        },
+        {
+          "id": "d343-write-03",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามรายการตรวจ แล้วอ่านทวนว่าครบทุกข้อ"
+          },
+          "prompt": "Write about getting used to a new place (a city, a job or a school). Check: 1) what was new, 2) one sentence with used to + a verb, 3) one with be used to, 4) one with getting used to, 5) one sentence like I had my phone repaired. Write six sentences.",
+          "minWords": 45
+        }
+      ]
+    }
+  ]
+}

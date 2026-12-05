@@ -1,0 +1,416 @@
+{
+  "day": 339,
+  "phase": 4,
+  "week": 49,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Living abroad: visas, permits and forms",
+    "th": "ใช้ชีวิตต่างประเทศ: วีซ่า ใบอนุญาต และแบบฟอร์ม"
+  },
+  "objectives": [
+    {
+      "en": "Talk about the documents you need when you live or work abroad",
+      "th": "พูดเรื่องเอกสารที่ต้องใช้เมื่ออยู่หรือทำงานต่างประเทศ"
+    },
+    {
+      "en": "Answer questions when you register for a class",
+      "th": "ตอบคำถามตอนลงทะเบียนเรียน"
+    },
+    {
+      "en": "Use the words register, permit, embassy, nationality, translation, usual, citizen",
+      "th": "ใช้คำ register, permit, embassy, nationality, translation, usual, citizen"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-register",
+    "v-permit",
+    "v-embassy",
+    "v-nationality",
+    "v-translation",
+    "v-usual",
+    "v-citizen"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in nationality",
+        "th": "การเน้นเสียงใน nationality"
+      },
+      "exercises": [
+        {
+          "id": "d339-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˌnæʃəˈnæləti/",
+          "tipTh": "nationality เน้นพยางค์ที่สาม /ˈnæl/ ไม่ใช่พยางค์แรกแบบ nation ส่วน embassy เน้นพยางค์แรก /ˈem/ และ citizen เน้นพยางค์แรก /ˈsɪt/ ฟังแล้วตบมือตามพยางค์ที่เน้น",
+          "examples": [
+            "nationality",
+            "embassy",
+            "citizen"
+          ]
+        },
+        {
+          "id": "d339-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (เน้นพยางค์ที่สามของ nationality)"
+          },
+          "text": "What is your nationality?",
+          "ipa": "/wʌt ɪz jʊr ˌnæʃəˈnæləti/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Emma's documents",
+        "th": "ฟัง: เอกสารของเอ็มม่า"
+      },
+      "exercises": [
+        {
+          "id": "d339-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Emma: Before I came to Thailand, I went to the Thai embassy in England, and I got a visa. I'm not a Thai citizen, so I also needed a work permit. My school helped me with the permit.",
+          "question": {
+            "en": "Where did Emma get her visa?",
+            "th": "เอ็มม่าได้วีซ่าจากที่ไหน"
+          },
+          "choices": [
+            "At the Thai embassy in England.",
+            "At her school in Bangkok.",
+            "At the airport."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d339-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-register"
+            },
+            {
+              "vocabId": "v-permit"
+            },
+            {
+              "vocabId": "v-embassy"
+            },
+            {
+              "vocabId": "v-nationality"
+            },
+            {
+              "vocabId": "v-translation"
+            },
+            {
+              "vocabId": "v-usual"
+            },
+            {
+              "vocabId": "v-citizen"
+            }
+          ]
+        },
+        {
+          "id": "d339-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Emma: My contract was in Thai, so I had it translated. The translation was quick. Then I registered for a Thai class. Now I study twice a week after work, and on Saturday I meet Rose for coffee, as usual.",
+          "question": {
+            "en": "What did Emma do with her contract?",
+            "th": "เอ็มม่าทำอะไรกับสัญญาของเธอ"
+          },
+          "choices": [
+            "She had it translated.",
+            "She lost it.",
+            "She wrote it in English."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d339-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I'm not a Thai citizen, so I need a work permit."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at a language school",
+        "th": "พูด: ที่โรงเรียนสอนภาษา"
+      },
+      "exercises": [
+        {
+          "id": "d339-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I got a visa at the embassy.",
+            "Foreign teachers need a work permit.",
+            "Emma is not a Thai citizen.",
+            "I had my contract translated.",
+            "The translation was quick.",
+            "I registered for a Thai class.",
+            "What is your nationality?",
+            "As usual, I study after work."
+          ]
+        },
+        {
+          "id": "d339-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: ลงทะเบียนเรียนภาษาอังกฤษที่โรงเรียนในอังกฤษ"
+          },
+          "scenario": {
+            "en": "You live in England for a year, and you want to register for an English class. The receptionist at the language school asks you some questions.",
+            "th": "คุณอยู่ที่อังกฤษหนึ่งปี และอยากลงทะเบียนเรียนภาษาอังกฤษ พนักงานต้อนรับของโรงเรียนสอนภาษาถามคำถามคุณ"
+          },
+          "aiRole": "a friendly receptionist at a language school in England",
+          "goals": [
+            {
+              "en": "Say that you want to register for a class",
+              "th": "บอกว่าอยากลงทะเบียนเรียน"
+            },
+            {
+              "en": "Give your name and nationality",
+              "th": "บอกชื่อและสัญชาติ"
+            },
+            {
+              "en": "Say which days are good for you",
+              "th": "บอกว่าวันไหนสะดวก"
+            },
+            {
+              "en": "Ask one question about the class",
+              "th": "ถามคำถามหนึ่งข้อเกี่ยวกับชั้นเรียน"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Good morning! How can I help you?",
+                "th": "สวัสดีค่ะ มีอะไรให้ช่วยไหมคะ"
+              },
+              "sample": {
+                "en": "Good morning. I'd like to register for an English class, please.",
+                "th": "สวัสดีครับ ผมอยากลงทะเบียนเรียนภาษาอังกฤษครับ"
+              },
+              "hint": {
+                "th": "บอกว่าอยากลงทะเบียน"
+              }
+            },
+            {
+              "partner": {
+                "en": "Sure. What is your name, and what is your nationality?",
+                "th": "ได้ค่ะ คุณชื่ออะไร และสัญชาติอะไรคะ"
+              },
+              "sample": {
+                "en": "My name is Nok, and my nationality is Thai.",
+                "th": "ผมชื่อนก สัญชาติไทยครับ"
+              },
+              "hint": {
+                "th": "บอกชื่อและสัญชาติ"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. Which days are good for you?",
+                "th": "ขอบคุณค่ะ วันไหนสะดวกสำหรับคุณคะ"
+              },
+              "sample": {
+                "en": "Monday and Wednesday evenings are good for me, after work.",
+                "th": "เย็นวันจันทร์กับวันพุธสะดวกครับ หลังเลิกงาน"
+              },
+              "hint": {
+                "th": "บอกวันที่สะดวก"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. Do you have any questions?",
+                "th": "เข้าใจแล้วค่ะ มีคำถามไหมคะ"
+              },
+              "sample": {
+                "en": "Yes. Do I need to bring my passport to the class?",
+                "th": "มีครับ ต้องเอาพาสปอร์ตมาเรียนด้วยไหมครับ"
+              },
+              "hint": {
+                "th": "ถามคำถามหนึ่งข้อ"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Dan's plans for England",
+        "th": "อ่าน: แผนไปอังกฤษของแดน"
+      },
+      "exercises": [
+        {
+          "id": "d339-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Dan's plans for England. In the spring Dan is going to visit England. He is a Thai citizen, so he needs a visa. As usual, he made a list. Next month he will take his documents to the embassy: his passport, a letter from the hospital and an English translation of his bank documents. Emma gave him some advice. \"If you lose your passport in England, contact the Thai embassy there. People drive on the left in England, as in Thailand, so driving will be easy. But you will have to get used to the cold weather, so take a warm jacket!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What will Dan take to the embassy?",
+                "th": "แดนจะเอาอะไรไปที่สถานทูต"
+              },
+              "choices": [
+                "His documents.",
+                "His car.",
+                "A warm jacket."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why is driving in England easy for Dan?",
+                "th": "ทำไมการขับรถในอังกฤษจึงง่ายสำหรับแดน"
+              },
+              "choices": [
+                "People drive on the left, as in Thailand.",
+                "There is no traffic.",
+                "Emma will drive for him."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will Dan have to get used to?",
+                "th": "แดนจะต้องปรับตัวให้ชินกับอะไร"
+              },
+              "choices": [
+                "The cold weather.",
+                "Spicy food.",
+                "Driving on the right."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: forms and documents",
+        "th": "เขียน: แบบฟอร์มและเอกสาร"
+      },
+      "exercises": [
+        {
+          "id": "d339-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ nationality หรือ registered"
+          },
+          "text": "Write your name and ___ on the form. Emma ___ for a Thai class.",
+          "answer": [
+            "nationality",
+            "registered"
+          ]
+        },
+        {
+          "id": "d339-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "had",
+            "my",
+            "contract",
+            "translated"
+          ],
+          "answer": "I had my contract translated",
+          "statementOnly": true
+        },
+        {
+          "id": "d339-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ครูต่างชาติต้องมีใบอนุญาตทำงาน",
+          "accept": [
+            "Foreign teachers need a work permit",
+            "Foreign teachers must have a work permit",
+            "Foreign teachers have to have a work permit",
+            "Teachers from other countries need a work permit",
+            "Teachers from other countries must have a work permit",
+            "Teachers from other countries have to have a work permit"
+          ]
+        },
+        {
+          "id": "d339-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าคุณทำพาสปอร์ตหายในต่างประเทศ ให้ติดต่อสถานทูต",
+          "accept": [
+            "If you lose your passport abroad, contact the embassy",
+            "If you lose your passport abroad, contact your embassy",
+            "Contact the embassy if you lose your passport abroad",
+            "Contact your embassy if you lose your passport abroad",
+            "If you lose your passport in another country, contact the embassy",
+            "If you lose your passport in another country, contact your embassy",
+            "Contact the embassy if you lose your passport in another country",
+            "Contact your embassy if you lose your passport in another country"
+          ]
+        },
+        {
+          "id": "d339-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-register",
+          "prompt": "เขียนหนึ่งประโยคเรื่องการลงทะเบียน (เรียน คอร์ส ยิม) ใช้ register",
+          "samples": [
+            {
+              "en": "I registered for a cooking class last month.",
+              "th": "เดือนที่แล้วฉันลงทะเบียนเรียนทำอาหาร"
+            },
+            {
+              "en": "You have to register before you can use the gym.",
+              "th": "คุณต้องลงทะเบียนก่อนจึงจะใช้ยิมได้"
+            }
+          ]
+        },
+        {
+          "id": "d339-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-embassy"
+        }
+      ]
+    }
+  ]
+}

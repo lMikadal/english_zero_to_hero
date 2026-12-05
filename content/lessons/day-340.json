@@ -1,0 +1,423 @@
+{
+  "day": 340,
+  "phase": 4,
+  "week": 49,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Different cultures, different customs",
+    "th": "วัฒนธรรมต่าง ธรรมเนียมก็ต่าง"
+  },
+  "objectives": [
+    {
+      "en": "Compare customs of two countries politely, with often, many people and some people",
+      "th": "เปรียบเทียบธรรมเนียมของสองประเทศอย่างสุภาพ ด้วย often, many people และ some people"
+    },
+    {
+      "en": "Use the words kiss, shake, cheek, greeting, direct, comparison, confuse, split",
+      "th": "ใช้คำ kiss, shake, cheek, greeting, direct, comparison, confuse, split"
+    },
+    {
+      "en": "Learn two idioms: a fish out of water; the grass is always greener on the other side",
+      "th": "รู้จักสำนวน a fish out of water และ the grass is always greener on the other side"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-kiss",
+    "v-shake",
+    "v-cheek",
+    "v-greeting",
+    "v-direct",
+    "v-comparison",
+    "v-confuse",
+    "v-split"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sounds /ʃ/ and /tʃ/",
+        "th": "เสียง /ʃ/ และ /tʃ/"
+      },
+      "exercises": [
+        {
+          "id": "d340-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "sh",
+          "ipa": "/ʃ/",
+          "tipTh": "shake ขึ้นต้นด้วย /ʃ/ ปล่อยลมไหลยาวต่อเนื่อง ไม่มีเสียงกระแทก ส่วน cheek ขึ้นต้นด้วย /tʃ/ ลิ้นแตะปุ่มเหงือกก่อนแล้วปล่อยลมออกทีเดียว คนไทยมักออกเสียงทั้งสองเป็น ช เหมือนกัน",
+          "examples": [
+            "shake",
+            "shop",
+            "she"
+          ]
+        },
+        {
+          "id": "d340-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (/ʃ/ ใน shake ลมไหลยาว)"
+          },
+          "text": "We shake hands when we meet.",
+          "ipa": "/wi ʃeɪk hændz wen wi miːt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: greetings and the bill",
+        "th": "ฟัง: การทักทายและการจ่ายเงิน"
+      },
+      "exercises": [
+        {
+          "id": "d340-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Emma: In England, people often shake hands when they meet someone new. Good friends sometimes kiss on the cheek. In Thailand, people put their hands together and smile. At first, the different greetings confused me!",
+          "question": {
+            "en": "How do people in England often greet someone new?",
+            "th": "คนในอังกฤษมักทักทายคนที่เพิ่งรู้จักอย่างไร"
+          },
+          "choices": [
+            "They shake hands.",
+            "They put their hands together.",
+            "They kiss on the cheek."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d340-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-kiss"
+            },
+            {
+              "vocabId": "v-shake"
+            },
+            {
+              "vocabId": "v-cheek"
+            },
+            {
+              "vocabId": "v-greeting"
+            },
+            {
+              "vocabId": "v-direct"
+            },
+            {
+              "vocabId": "v-comparison"
+            },
+            {
+              "vocabId": "v-confuse"
+            },
+            {
+              "vocabId": "v-split"
+            }
+          ]
+        },
+        {
+          "id": "d340-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Here is a comparison. When friends eat at a restaurant in England, they often split the bill. In Thailand, the older person or the person who invites often pays. Neither way is wrong. It's just a different custom.",
+          "question": {
+            "en": "Who often pays the bill in Thailand?",
+            "th": "ในประเทศไทย ใครมักเป็นคนจ่ายเงิน"
+          },
+          "choices": [
+            "The older person or the person who invites.",
+            "Everyone splits it.",
+            "The youngest person."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d340-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "In England, friends often split the bill."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: compare two customs",
+        "th": "พูด: เปรียบเทียบธรรมเนียม"
+      },
+      "exercises": [
+        {
+          "id": "d340-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "In England, people often shake hands.",
+            "Good friends sometimes kiss on the cheek.",
+            "We put our hands together and smile.",
+            "It's a polite greeting.",
+            "The different greetings confused me.",
+            "Friends often split the bill.",
+            "My boss was very direct.",
+            "Here is a comparison of the two countries."
+          ]
+        },
+        {
+          "id": "d340-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เปรียบเทียบธรรมเนียมของสองประเทศอย่างสุภาพ"
+          },
+          "prompt": "Compare one custom in your country with the same custom in another country: greetings, food, time or paying the bill. Be polite: use often, many people or some people.",
+          "sampleAnswer": "In Thailand, many people take off their shoes at home. In some other countries, people often keep their shoes on. This can confuse visitors at first, but it is easy to get used to it. Some visitors ask about it in a very direct way.",
+          "keywords": [
+            "often",
+            "people"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Emma's comparison",
+        "th": "อ่าน: การเปรียบเทียบของเอ็มม่า"
+      },
+      "exercises": [
+        {
+          "id": "d340-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Emma's comparison. When I came to Bangkok, some small things confused me. Greetings were one of them. In England we often shake hands when we meet someone new, and good friends sometimes kiss on the cheek. Here people put their hands together and smile, and I love this greeting. Then there is the bill. In England, friends often split the bill at a restaurant. Here, the older person or the person who invites often pays. My boss in England was very direct: he said \"No\" or \"This is wrong.\" Rose says that many Thai people say no politely, for example \"Maybe next time.\" I don't think one way is better. They are just different, and I am getting used to them.",
+          "questions": [
+            {
+              "question": {
+                "en": "What do good friends in England sometimes do when they meet?",
+                "th": "เพื่อนสนิทในอังกฤษบางครั้งทำอะไรเมื่อพบกัน"
+              },
+              "choices": [
+                "They kiss on the cheek.",
+                "They split the bill.",
+                "They put their hands together."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How was Emma's boss in England?",
+                "th": "เจ้านายของเอ็มม่าที่อังกฤษเป็นอย่างไร"
+              },
+              "choices": [
+                "Very direct.",
+                "Very shy.",
+                "Very confused."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Emma think about the two ways?",
+                "th": "เอ็มม่าคิดอย่างไรกับสองแบบนี้"
+              },
+              "choices": [
+                "They are just different.",
+                "The English way is better.",
+                "The Thai way is wrong."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "d340-read-02",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านสำนวนแล้วฟังตัวอย่าง"
+          },
+          "titleTh": "สำนวนประจำสัปดาห์",
+          "bodyTh": "สำนวนเรื่องการอยู่ในที่ใหม่ และการคิดว่าที่อื่นดีกว่า ใช้เวลาพูดแบบเป็นกันเอง",
+          "table": [
+            [
+              "สำนวน",
+              "ความหมาย"
+            ],
+            [
+              "a fish out of water",
+              "รู้สึกไม่เข้าที่ ไม่คุ้นกับที่ใหม่ (เหมือนปลาพ้นน้ำ)"
+            ],
+            [
+              "the grass is always greener on the other side",
+              "ของของคนอื่นหรือที่อื่นดูดีกว่าเสมอ (แต่อาจไม่จริง)"
+            ]
+          ],
+          "examples": [
+            {
+              "en": "When she arrived in Bangkok, Emma felt like a fish out of water.",
+              "th": "ตอนมาถึงกรุงเทพฯ ใหม่ ๆ เอ็มม่ารู้สึกไม่คุ้นกับอะไรเลย"
+            },
+            {
+              "en": "Dan thinks life in England is easier, but Emma says the grass is always greener on the other side.",
+              "th": "แดนคิดว่าชีวิตในอังกฤษง่ายกว่า แต่เอ็มม่าบอกว่าที่อื่นก็ดูดีกว่าเสมอแหละ"
+            }
+          ],
+          "structures": [
+            "idiom"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: compare customs",
+        "th": "เขียน: เปรียบเทียบธรรมเนียม"
+      },
+      "exercises": [
+        {
+          "id": "d340-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ shake หรือ cheek"
+          },
+          "text": "In England people often ___ hands. Good friends sometimes kiss on the ___.",
+          "answer": [
+            "shake",
+            "cheek"
+          ]
+        },
+        {
+          "id": "d340-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "In",
+            "England",
+            "friends",
+            "often",
+            "split",
+            "the",
+            "bill"
+          ],
+          "answer": "In England friends often split the bill",
+          "accept": [
+            "Friends often split the bill in England"
+          ],
+          "statementOnly": true
+        },
+        {
+          "id": "d340-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตอนแรก การทักทายที่ต่างกันทำให้เอ็มม่างง",
+          "accept": [
+            "At first, the different greetings confused Emma",
+            "At first the different greetings confused Emma",
+            "The different greetings confused Emma at first",
+            "At first, Emma was confused by the different greetings",
+            "At first Emma was confused by the different greetings",
+            "Emma was confused by the different greetings at first"
+          ],
+          "strict": true
+        },
+        {
+          "id": "d340-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เอ็มม่ายังไม่ชินกับการถอดรองเท้าในบ้าน",
+          "accept": [
+            "Emma isn't used to taking off her shoes at home yet",
+            "Emma isn't used to taking off her shoes in the house yet",
+            "Emma isn't used to taking her shoes off at home yet",
+            "Emma isn't used to taking her shoes off in the house yet",
+            "Emma isn't used to taking off the shoes at home yet",
+            "Emma isn't used to taking off the shoes in the house yet",
+            "Emma isn't used to taking the shoes off at home yet",
+            "Emma isn't used to taking the shoes off in the house yet",
+            "Emma is not used to taking off her shoes at home yet",
+            "Emma is not used to taking off her shoes in the house yet",
+            "Emma is not used to taking her shoes off at home yet",
+            "Emma is not used to taking her shoes off in the house yet",
+            "Emma is not used to taking off the shoes at home yet",
+            "Emma is not used to taking off the shoes in the house yet",
+            "Emma is not used to taking the shoes off at home yet",
+            "Emma is not used to taking the shoes off in the house yet",
+            "Emma's not used to taking off her shoes at home yet",
+            "Emma's not used to taking off her shoes in the house yet",
+            "Emma's not used to taking her shoes off at home yet",
+            "Emma's not used to taking her shoes off in the house yet",
+            "Emma's not used to taking off the shoes at home yet",
+            "Emma's not used to taking off the shoes in the house yet",
+            "Emma's not used to taking the shoes off at home yet",
+            "Emma's not used to taking the shoes off in the house yet",
+            "Emma still isn't used to taking off her shoes at home",
+            "Emma still isn't used to taking off her shoes in the house",
+            "Emma still isn't used to taking her shoes off at home",
+            "Emma still isn't used to taking her shoes off in the house",
+            "Emma still isn't used to taking off the shoes at home",
+            "Emma still isn't used to taking off the shoes in the house",
+            "Emma still isn't used to taking the shoes off at home",
+            "Emma still isn't used to taking the shoes off in the house",
+            "Emma still is not used to taking off her shoes at home",
+            "Emma still is not used to taking off her shoes in the house",
+            "Emma still is not used to taking her shoes off at home",
+            "Emma still is not used to taking her shoes off in the house",
+            "Emma still is not used to taking off the shoes at home",
+            "Emma still is not used to taking off the shoes in the house",
+            "Emma still is not used to taking the shoes off at home",
+            "Emma still is not used to taking the shoes off in the house"
+          ]
+        },
+        {
+          "id": "d340-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-confuse",
+          "prompt": "เขียนหนึ่งประโยคเรื่องสิ่งที่เคยทำให้คุณงง (ในที่ใหม่ งานใหม่ หรือประเทศอื่น) ใช้ confuse",
+          "samples": [
+            {
+              "en": "The bus map confused me in a new city.",
+              "th": "แผนที่รถเมล์ทำให้ฉันงงตอนไปเมืองใหม่"
+            },
+            {
+              "en": "Some English words still confuse me.",
+              "th": "คำภาษาอังกฤษบางคำยังทำให้ฉันสับสน"
+            }
+          ]
+        },
+        {
+          "id": "d340-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-greeting"
+        }
+      ]
+    }
+  ]
+}
