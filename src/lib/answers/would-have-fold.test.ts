@@ -36,3 +36,21 @@ describe("the real item d317-write-03 grades would've as correct (one grader for
     expect(gradeExercise(ex, { kind: "text", text: "If I would have known, I would have come" })).toEqual({ correct: false, score: 0 });
   });
 });
+
+describe("the perfect modals of weeks 47-48 fold only with their own full forms (shouldn't have, mustn't are not misfolded)", () => {
+  it("shouldn't have = should not have, should've = should have, and the two never meet", () => {
+    expect(matchesAny("You shouldn't have eaten it", ["You should not have eaten it"])).toBe(true);
+    expect(matchesAny("You should not have eaten it", ["You shouldn't have eaten it"])).toBe(true);
+    expect(matchesAny("You should've eaten it", ["You shouldn't have eaten it"])).toBe(false);
+    expect(matchesAny("You should have eaten it", ["You shouldn't have eaten it"])).toBe(false);
+    expect(canonicalAnswer(normalizeAnswer("You shouldn’t have eaten it"))).toBe("you should not have eaten it");
+  });
+  it("mustn't = must not and never must've; might've / must've / can't have keep their meaning", () => {
+    expect(matchesAny("You mustn't go", ["You must not go"])).toBe(true);
+    expect(matchesAny("He must've left", ["He mustn't have left"])).toBe(false);
+    expect(matchesAny("He must've left", ["He must not have left"])).toBe(false);
+    expect(matchesAny("It can't have been Leo", ["It cannot have been Leo"])).toBe(true);
+    expect(matchesAny("She might've gone home", ["She might have gone home"])).toBe(true);
+    expect(matchesAny("She might've gone home", ["She must have gone home"])).toBe(false);
+  });
+});

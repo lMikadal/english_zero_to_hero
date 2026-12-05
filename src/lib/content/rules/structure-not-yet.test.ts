@@ -12,9 +12,7 @@ const ids = (s: string) => structuresIn(s, H).map((x) => x.id);
 const POSITIVE: [string, string][] = [
   ["modal-passive", "The park will be opened by the mayor."], ["modal-passive", "The road is being repaired by the town."], ["modal-passive", "The work will be finished by the team."], 
   ["bare-quote-command", "The referee says stop."], ["bare-quote-command", "The teacher said wait."],
-  ["non-defining-relative", "My friend, who lives in Chiang Mai, is a nurse."], ["non-defining-relative", "Leo, who is nine, likes chess."], ["non-defining-relative", "The house, which is old, is big."],
   ["shall", "Shall we go?"], ["shall", "Shall I help you?"],
-  ["perfect-modal", "He must have been tired."], ["perfect-modal", "She might have gone home."], ["perfect-modal", "It can't have been the cat."], ["should-have", "You should have visited Mali."], ["should-have", "We shouldn't have eaten it."], ["perfect-modal", "They may not have seen it."],
   ["contracted-perfect", "He's been to Japan."], ["contracted-perfect", "I've seen it."], ["contracted-perfect", "She's gone home."],
   ["have-got", "I have got a cat."], ["have-got", "She's got a bag."], ["have-got", "I've got a pen."],
   ["question-tag", "It is cold, isn't it?"], ["question-tag", "You like tea, don't you?"],
@@ -58,10 +56,7 @@ describe("structure-not-yet detectors: every structure the validator should hold
   });
   it("puts every phase-4 structure on its real day from the approved outline (docs/CURRICULUM.md 7.3), so day 271 does not unlock them all at once", () => {
     const dayOf = (id: string) => STRUCTURE_DETECTORS.find((d) => d.id === id)?.day;
-    expect(Object.fromEntries(["should-have", "perfect-modal", "non-defining-relative", "shall", "question-tag"].map((id) => [id, dayOf(id)]))).toEqual({
-      "should-have": 323,
-      "perfect-modal": 330, "non-defining-relative": 331, shall: 344, "question-tag": 345,
-    });
+    expect(Object.fromEntries(["shall", "question-tag"].map((id) => [id, dayOf(id)]))).toEqual({ shall: 344, "question-tag": 345 });
     // not taught as a model at all (CURRICULUM 7.6: have got is only named on a card; a bare quoted command is a style error): never allowed
     expect(dayOf("have-got")).toBe(NEVER_DAY);
     expect(dayOf("bare-quote-command")).toBe(NEVER_DAY);
@@ -69,9 +64,13 @@ describe("structure-not-yet detectors: every structure the validator should hold
     expect(dayOf("modal-passive")).toBe(NEVER_DAY);
     expect(NEVER_DAY).toBeGreaterThan(365);
     // there was / will be (271), the past perfect (274), the present perfect continuous (281), the perfect passive (282), reported statements (288, 289),
-    // reported questions (295) and commands (296), It is + adjective + to (310) and the third conditional (316, 317) are ERROR gates of
-    // grammar-not-yet: no warning detector left before day 323
-    expect(STRUCTURE_DETECTORS.filter((d) => d.day >= PHASE_4_DAY && d.day < 323).map((d) => [d.id, d.day])).toEqual([]);
+    // reported questions (295) and commands (296), It is + adjective + to (310), the third conditional (316, 317), should have (323), the perfect
+    // modals of deduction (330) and non-defining relatives (331) are ERROR gates of grammar-not-yet: no warning detector left before day 344
+    expect(STRUCTURE_DETECTORS.filter((d) => d.day >= PHASE_4_DAY && d.day < 344).map((d) => [d.id, d.day])).toEqual([]);
+    expect(STRUCTURE_DETECTORS.filter((d) => ["should-have", "perfect-modal", "non-defining-relative"].includes(d.id))).toEqual([]);
+    expect(ids("You should have visited Mali.")).toEqual([]);
+    expect(ids("He must have been tired.")).toEqual([]);
+    expect(ids("My friend, who lives in Chiang Mai, is a nurse.")).toEqual([]);
     expect(STRUCTURE_DETECTORS.filter((d) => d.id === "it-adj-to" || d.id === "third-conditional")).toEqual([]);
     expect(ids("It is easy to learn English.")).toEqual([]);
     expect(ids("I would have gone.")).toEqual([]);
