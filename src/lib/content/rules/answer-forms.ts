@@ -113,7 +113,7 @@ export function checkAnswerForms(ctx: RuleContext): Problem[] {
           // clauses end at . ! ? , ; : an "is" at the end of a clause ("Yes, it is.") can never be contracted
           const tokens: string[] = [];
           const clauseEnd: number[] = [];
-          for (const clause of raw.split(/[.!?,;]+/)) {
+          for (const clause of raw.split(/[.!?,;:]+/)) {
             const ts = joinOrdinals(normalizeAnswer(clause)).split(" ").filter(Boolean);
             if (ts.length === 0) continue;
             tokens.push(...ts);
