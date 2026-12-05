@@ -1,0 +1,244 @@
+{
+  "day": 357,
+  "phase": 4,
+  "week": 51,
+  "type": "challenge",
+  "cefr": "B1",
+  "title": {
+    "en": "Challenge: an opinion paragraph",
+    "th": "ภารกิจ: ย่อหน้าแสดงความเห็น"
+  },
+  "objectives": [
+    {
+      "en": "Write an opinion paragraph of 100-120 words about technology and work",
+      "th": "เขียนย่อหน้าแสดงความเห็น 100-120 คำเรื่องเทคโนโลยีกับการทำงาน"
+    },
+    {
+      "en": "Use the plan: opinion, two reasons, an example, the other side, a conclusion",
+      "th": "ใช้โครง: ความเห็น เหตุผลสองข้อ ตัวอย่าง อีกด้านหนึ่ง และข้อสรุป"
+    },
+    {
+      "en": "Hear and read a model first, then check your paragraph with a list",
+      "th": "ฟังและอ่านตัวอย่างก่อน แล้วตรวจย่อหน้าของตัวเองด้วยรายการ"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d357-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม หยุดสั้น ๆ ที่จุลภาคหลัง However แล้วเน้น not และ perfect"
+          },
+          "text": "However, technology is not perfect.",
+          "ipa": "/haʊˈevər tekˈnɑːlədʒi ɪz nɑːt ˈpɜːrfɪkt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a model paragraph",
+        "th": "ฟัง: ย่อหน้าตัวอย่าง"
+      },
+      "exercises": [
+        {
+          "id": "d357-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังย่อหน้าตัวอย่างของแดนทั้งหมดก่อน แล้วตอบว่าความเห็นของแดนคืออะไร"
+          },
+          "audioText": "Technology at the hospital. In my opinion, technology makes our work at the hospital better. First, it saves time. We can check a patient's results on the computer in a few minutes, so families wait less. Also, it helps communication. Nurses and doctors can share notes, and nobody loses a paper. For example, last month a nurse saw a problem in a child's notes and called me immediately. However, technology is not perfect. When the computers stop, our work stops too, and some doctors look at the screen more than at the patient. In conclusion, technology is a useful tool, but people are still the most important thing in a hospital.",
+          "question": {
+            "en": "What is Dan's opinion?",
+            "th": "ความเห็นของแดนคืออะไร"
+          },
+          "choices": [
+            "Technology makes his work at the hospital better.",
+            "Doctors should not use computers.",
+            "Families wait too long at the hospital."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d357-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังอีกครั้งแล้วตอบว่าแดนเขียนอะไรในส่วน However"
+          },
+          "audioText": "Technology at the hospital. In my opinion, technology makes our work at the hospital better. First, it saves time. We can check a patient's results on the computer in a few minutes, so families wait less. Also, it helps communication. Nurses and doctors can share notes, and nobody loses a paper. For example, last month a nurse saw a problem in a child's notes and called me immediately. However, technology is not perfect. When the computers stop, our work stops too, and some doctors look at the screen more than at the patient. In conclusion, technology is a useful tool, but people are still the most important thing in a hospital.",
+          "question": {
+            "en": "What problem does Dan write about after However?",
+            "th": "หลัง However แดนเขียนถึงปัญหาอะไร"
+          },
+          "choices": [
+            "The computers sometimes stop, and some doctors look at the screen too much.",
+            "Nurses lose papers every day.",
+            "Families do not like computers."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d357-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "In conclusion, technology is a useful tool, but people are still the most important thing."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: your ideas first",
+        "th": "พูด: เล่าความคิดของคุณก่อน"
+      },
+      "exercises": [
+        {
+          "id": "d357-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "In my opinion, technology makes our work better.",
+            "First, it saves time.",
+            "Also, it helps communication.",
+            "For example, a nurse saw a problem in a child's notes.",
+            "However, technology is not perfect.",
+            "In conclusion, technology is a useful tool."
+          ]
+        },
+        {
+          "id": "d357-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "พูดก่อนเขียน: เลือกหัวข้อ แล้วบอกความเห็น เหตุผลสองข้อ ตัวอย่างหนึ่งอย่าง และอีกด้านหนึ่ง (แต่งได้)"
+          },
+          "prompt": "Before you write, say your ideas. Choose one: Is working from home a good idea? Or: Do phones help us at work? Give your opinion, two reasons, one example and the other side.",
+          "sampleAnswer": "I will write about working from home. In my opinion, it is a good idea. First, I don't spend two hours in traffic. Also, I have more freedom. For example, I can start early and finish early. However, I sometimes feel lonely.",
+          "keywords": [
+            "first",
+            "however"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Dan's paragraph",
+        "th": "อ่าน: ย่อหน้าของแดน"
+      },
+      "exercises": [
+        {
+          "id": "d357-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Technology at the hospital. In my opinion, technology makes our work at the hospital better. First, it saves time. We can check a patient's results on the computer in a few minutes, so families wait less. Also, it helps communication. Nurses and doctors can share notes, and nobody loses a paper. For example, last month a nurse saw a problem in a child's notes and called me immediately. However, technology is not perfect. When the computers stop, our work stops too, and some doctors look at the screen more than at the patient. In conclusion, technology is a useful tool, but people are still the most important thing in a hospital.",
+          "questions": [
+            {
+              "question": {
+                "en": "Which sentence gives Dan's opinion?",
+                "th": "ประโยคไหนบอกความเห็นของแดน"
+              },
+              "choices": [
+                "In my opinion, technology makes our work at the hospital better.",
+                "First, it saves time.",
+                "However, technology is not perfect."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Dan's example?",
+                "th": "ตัวอย่างของแดนคืออะไร"
+              },
+              "choices": [
+                "A nurse saw a problem in a child's notes and called him.",
+                "The computers stopped last month.",
+                "Families waited for an hour."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Dan say in his conclusion?",
+                "th": "แดนสรุปว่าอย่างไร"
+              },
+              "choices": [
+                "People are still the most important thing.",
+                "Computers are better than doctors.",
+                "Hospitals do not need technology."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write your paragraph",
+        "th": "เขียนย่อหน้าของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d357-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "In",
+            "my",
+            "opinion",
+            "technology",
+            "makes",
+            "our",
+            "work",
+            "better"
+          ],
+          "answer": "In my opinion technology makes our work better",
+          "accept": [
+            "Technology makes our work better in my opinion"
+          ]
+        },
+        {
+          "id": "d357-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ข้อแรก ช่วยประหยัดเวลา",
+          "accept": [
+            "First, it saves time",
+            "First, it saves us time"
+          ],
+          "strict": true
+        },
+        {
+          "id": "d357-write-03",
+          "type": "free_write",
+          "instruction": {
+            "th": "ภารกิจเขียน: เขียนย่อหน้า 100-120 คำ เลือกหนึ่งหัวข้อ (การทำงานที่บ้าน หรือ โทรศัพท์ในที่ทำงาน) แต่งได้ แล้วตรวจตามรายการ: (1) ประโยคแรกบอกความเห็น ขึ้นต้นด้วย In my opinion, (2) เหตุผลข้อที่หนึ่งขึ้นต้นด้วย First, (3) เหตุผลข้อที่สองขึ้นต้นด้วย Also, (4) มีตัวอย่างที่ขึ้นต้นด้วย For example, (5) มีอีกด้านหนึ่งที่ขึ้นต้นด้วย However, (6) ประโยคสุดท้ายขึ้นต้นด้วย In conclusion, และบอกความเห็นซ้ำด้วยคำใหม่ (7) มีจุลภาคหลังวลีขึ้นต้นทุกวลี (8) นับคำให้ได้ 100-120 คำ แล้วอ่านเทียบกับย่อหน้าของแดนอีกครั้ง"
+          },
+          "prompt": "Write an opinion paragraph (100-120 words). Choose one question: Is working from home a good idea? Or: Do phones help us at work? Give your opinion, two reasons, an example and the other side, and end with a conclusion.",
+          "minWords": 100
+        }
+      ]
+    }
+  ]
+}
