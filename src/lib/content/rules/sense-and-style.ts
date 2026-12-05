@@ -14,6 +14,7 @@
 //                                      ("First, heat the oil"): "the first time" is the ordinal, which the learner has not met. Add a determiner entry.
 //  "use-in-sentence-copy"    (WARNING) a use_in_sentence sample equal (case, punctuation and a "Name:" label aside) to a sentence of another
 //                                      exercise of the same lesson: the sample should show a new sentence, not the one the learner just built.
+import { PARTICIPLES } from "@/lib/answers/equivalents";
 import type { Problem } from "../loader";
 import { PROPER_NAMES } from "./allowlists";
 import type { RuleContext } from "./context";
@@ -94,6 +95,8 @@ const PREPOSITIONS = new Set(["at", "in", "on", "for", "with", "of", "and", "too
 const AUXILIARIES = new Set(["do", "does", "did", "will", "can", "could", "should", "must", "would", "to"]);
 /** Verb-only bank words whose noun use is the same idea and has been in the lessons since phase 1-2 (counted on days 1-217, see docs/FINDINGS.md). */
 // counted on 217 lessons + 6 checkpoints (2026-12-01): promise 13 uses since day 107, work 3, hurt 3 ("his stomach hurt"), pass 1 (boarding pass), drink 1
+/** have / get before a determiner: what follows is the causative object and its participle (I had my hair cut), not a noun compound. */
+const CAUSATIVE_HAVE_GET = new Set(["have", "has", "had", "having", "get", "gets", "got", "getting"]);
 export const NOUN_USE_OK: ReadonlySet<string> = new Set(["walk", "promise", "work", "hurt", "pass", "drink"]);
 
 // he / she / it, or a name that is not a possessive ("Leo's class" is a noun phrase), then a word ending in -s; "teach Ann chess" is an object, so a name only opens a sentence
@@ -121,6 +124,10 @@ export function checkPosSense(ctx: RuleContext): Problem[] {
             const t = tokenize(sentence);
             const hit = t.flatMap((d, i) => {
               if (!DETERMINERS.has(d)) return [];
+              // had my hair cut, got the phone repaired: a participle after have / get + a noun phrase is the causative (week 49), not a noun ("He has a magic show" still is)
+              const causative = CAUSATIVE_HAVE_GET.has(t[i - 1] ?? "") && [t[i + 1], t[i + 2]].some((x) => !!x && (PARTICIPLES.has(x) || /ed$/.test(x)));
+              if (causative) return [];
+
               const direct = verbOnly(t[i + 1] ?? "");
               const pluralAfterA = (d === "a" || d === "an") && direct !== t[i + 1]; // "a cooks": a letter or a table cell, not a noun phrase
               if (direct && !pluralAfterA && !nouns.has(t[i + 2] ?? "")) return [`${d} ${t[i + 1]}`];
