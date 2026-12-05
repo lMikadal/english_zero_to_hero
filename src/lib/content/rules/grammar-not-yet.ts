@@ -340,6 +340,8 @@ export function hasWishClause(s: string, pastForms: ReadonlySet<string>): boolea
   const re = new RegExp(`\\bwish(?:es|ed)?\\s+(?:that\\s+)?${WISH_SUBJECT}(?:\\s+|(?='d))('d|[a-z']+)`, "g");
   return [...s.matchAll(re)].some((m) => WISH_PAST.has(m[1]) || pastForms.has(m[1]));
 }
+/** wish / wishes / wished or If only before a clause: the past after them is unreal (a wish about now or a regret), not past time. Shared by the rules that read tense. */
+export const hasUnrealWishLead = (s: string): boolean => /\b(?:wish(?:es|ed)?|if\s+only)\b/i.test(s);
 const ND_PRONOUN = new Set(["who", "which", "where", "whose"]);
 /** A comma + who / which / where / whose + the start of a clause after a noun of the bank or a name, in a sentence that is not a question (lower case). */
 export function hasNonDefiningRelative(s: string, nouns: ReadonlySet<string>, verbs: ReadonlySet<string>, names: ReadonlySet<string> = NAME_WORDS): boolean {
