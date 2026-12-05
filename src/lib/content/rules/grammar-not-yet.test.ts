@@ -1230,7 +1230,7 @@ describe("phase 4 weeks 49-50: have something done 337, be / get used to 338, su
   });
   it("be / get used to + a noun, a pronoun or verb-ing is gated at 338; used to + a base verb (a past habit, day 177) and the passive is used to + verb stay free", () => {
     for (const t of ["I am used to the heat.", "She isn't used to spicy food.", "We are getting used to living here.", "You will get used to it.", "Dan is not used to driving on the left.",
-      "I'm used to getting up early.", "He got used to the noise.", "Are you used to the food?", "Emma is used to it now."]) {
+      "I'm used to getting up early.", "He got used to the noise.", "Are you used to the food?", "Emma is used to it now.", "Emma's not used to the noise."]) {
       expect(has(337, t, 338), t).toBe(true);
       expect(has(338, t, 338), t).toBe(false);
     }

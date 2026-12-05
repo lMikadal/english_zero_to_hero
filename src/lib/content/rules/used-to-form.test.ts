@@ -20,7 +20,7 @@ describe("be-used-to-form (error): be / get used to + a base verb (I am used to 
   const run = (t: string) => tags(checkBeUsedToForm(ctxOf(say(t))));
   it("is an error after a person subject + be, and after get / got / getting", () => {
     for (const t of ["I am used to live here.", "I'm used to eat spicy food.", "She isn't used to drive on the left.", "We are getting used to live in Bangkok.", "You will get used to play here.",
-      "Emma got used to smoke.", "Are you used to eat rice?"]) expect(run(t), t).toEqual(["be-used-to-form:error"]);
+      "Emma got used to smoke.", "Are you used to eat rice?", "Leo's used to cook dinner."]) expect(run(t), t).toEqual(["be-used-to-form:error"]);
   });
   it("is quiet on the right forms, on the old used to + base verb, on the passive is used to + verb and on a verb that is also a noun", () => {
     for (const t of ["I am used to living here.", "I'm used to the heat.", "She got used to it.", "I used to live in Chiang Mai.", "Did you use to play football?", "This knife is used to cut bread.",
@@ -38,7 +38,7 @@ describe("used-to-ing (error): used to + verb-ing without be / get (I used to li
   });
   it("is quiet on be / get used to + -ing, on used to + a base verb and on -ing nouns", () => {
     for (const t of ["I am used to living here.", "She is getting used to driving.", "He got used to waking up early.", "I'm not used to cooking.", "I used to live here.", "I used to the morning.",
-      "We were used to working late.", "You'll get used to eating with a spoon."]) expect(run(t), t).toEqual([]);
+      "We were used to working late.", "You'll get used to eating with a spoon.", "Emma's not used to taking off her shoes.", "Leo's getting used to waking up early."]) expect(run(t), t).toEqual([]);
   });
 });
 
