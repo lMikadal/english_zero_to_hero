@@ -12837,5 +12837,28 @@
     "examples": [{ "en": "Dear Emma, thank you for your email.", "th": "เรียนคุณเอ็มม่า ขอบคุณสำหรับอีเมลของคุณ" }, { "en": "Dear Ann, I hope you are well.", "th": "แอนที่รัก หวังว่าเธอสบายดีนะ" }],
     "collocations": ["Dear Sir or Madam"],
     "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-sentence",
+    "word": "sentence",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈsentəns/", "uk": "/ˈsentəns/" },
+    "th": "ประโยค",
+    "topics": ["communication", "work_study"],
+    "examples": [{ "en": "Write one sentence about your family.", "th": "เขียนหนึ่งประโยคเกี่ยวกับครอบครัวของคุณ" }, { "en": "This sentence is too long.", "th": "ประโยคนี้ยาวเกินไป" }],
+    "collocations": ["a short sentence", "the first sentence"],
+    "forms": { "plural": "sentences" }
+  },
+  {
+    "id": "v-first-determiner",
+    "word": "first",
+    "pos": "determiner",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/fɜːrst/", "uk": "/fɜːst/" },
+    "th": "(ลำดับ) ที่หนึ่ง, ... แรก (ครั้งแรก = the ... time)",
+    "topics": ["time_dates", "function_words"],
+    "examples": [{ "en": "The first sentence of your paragraph gives your opinion.", "th": "ประโยคแรกของย่อหน้าบอกความเห็นของคุณ" }, { "en": "It was Emma's first year in Bangkok.", "th": "เป็นปีแรกของเอ็มม่าในกรุงเทพฯ" }],
+    "collocations": ["the first time", "my first day"]
   }
 ]
