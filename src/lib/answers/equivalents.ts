@@ -4,7 +4,7 @@
 //   - a number word and its digits ("ten" / "10", "twenty-one" / "21", "a hundred" / "100").
 // What is NOT folded (the author must list both forms, or set `strict`; the validator rule "answer-forms" checks it):
 //   's unless what follows is provably not a verb (see sReading: an ALLOW-list, so an unknown word can only under-accept),
-//   'd except before like/love, Name+'s, ordinals, 101+, "zero", 3:30.
+//   'd except before like/love, Name+'s, ordinals, 101+, "zero".
 // Rule is documented in docs/CONTENT_SCHEMA.md ("การเทียบคำตอบ"). Input must already be normalised
 // (lower case, straight apostrophe, punctuation removed).
 import { foldCompounds, foldSpelling } from "./spelling";

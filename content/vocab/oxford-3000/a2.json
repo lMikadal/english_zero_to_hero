@@ -7699,7 +7699,7 @@
     "ipa": { "us": "/ˈmɪdnaɪt/", "uk": "/ˈmɪdnaɪt/" },
     "th": "เที่ยงคืน",
     "topics": ["time_dates"],
-    "examples": [{ "en": "Leo stayed awake until midnight.", "th": "ลีโอไม่ได้นอนจนเที่ยงคืน" }, { "en": "The cafe closes at midnight.", "th": "คาเฟ่ปิดตอนเที่ยงคืน" }],
+    "examples": [{ "en": "Leo stayed awake until midnight.", "th": "ลีโอยังไม่นอนจนถึงเที่ยงคืน" }, { "en": "The cafe closes at midnight.", "th": "คาเฟ่ปิดตอนเที่ยงคืน" }],
     "countability": "uncountable",
     "collocations": ["at midnight", "until midnight"]
   },
