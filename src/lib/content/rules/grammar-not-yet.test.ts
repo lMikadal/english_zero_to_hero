@@ -1241,7 +1241,8 @@ describe("phase 4 weeks 49-50: have something done 337, be / get used to 338, su
       expect(has(343, t, 344), t).toBe(true);
       expect(has(344, t, 344), t).toBe(false);
     }
-    for (const t of ["Why don't you like it?", "How about you?", "How about lunch?", "Why do we need it?", "How are you?", "I know a lot about cooking."]) expect(has(250, t, 344), t).toBe(false);
+    for (const t of ["Why don't you like it?", "How about you?", "How about lunch?", "Why do we need it?", "How are you?", "I know a lot about cooking.",
+      "Let your voice go up a little at the end."]) expect(has(250, t, 344), t).toBe(false);
   });
   it("a question tag (a comma + an auxiliary (+ n't) + a pronoun + ? at the end) is gated at 345", () => {
     for (const t of ["It is cold, isn't it?", "You like tea, don't you?", "You're new here, aren't you?", "She can swim, can't she?", "You will come, won't you?", "He wasn't there, was he?", "I'm late, aren't I?",
