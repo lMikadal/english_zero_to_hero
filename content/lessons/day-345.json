@@ -78,7 +78,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "ถามให้ยืนยัน: question tags (..., isn't it?)",
-          "bodyTh": "ใช้ขอให้ยืนยัน (... นะ / ... ใช่ไหม) และคุยเล่น\nบอกเล่า + tag ปฏิเสธ: It's hot, isn't it? ปฏิเสธ + tag บอกเล่า: You aren't busy, are you?\ntag ใช้กริยาช่วยตัวเดิม (is, do, can, will) + สรรพนาม: You work here, don't you?\nผิดบ่อย: You are new, isn't it? ✗ → You are new, aren't you? ✓",
+          "bodyTh": "ใช้ขอให้ยืนยัน (... นะ / ... ใช่ไหม) และคุยเล่น\nบอกเล่า + tag ปฏิเสธ: It's hot, isn't it? ปฏิเสธ + tag บอกเล่า: You aren't busy, are you?\ntag ใช้กริยาช่วยตัวเดิม (is, can, will) ถ้าไม่มีให้ใช้ do / does / did + สรรพนาม: You work here, don't you?\nผิดบ่อย: You are new, isn't it? ✗ → You are new, aren't you? ✓",
           "examples": [
             {
               "en": "It's a pleasant morning, isn't it?",
@@ -327,34 +327,27 @@
           "id": "d345-write-02",
           "type": "translate_th_en",
           "instruction": {
-            "th": "แปลเป็นภาษาอังกฤษ"
+            "th": "แปลเป็นภาษาอังกฤษ ลงท้ายด้วย question tag"
           },
           "th": "รายงานกำหนดส่งวันศุกร์ใช่ไหม",
           "accept": [
             "The report is due on Friday, isn't it?",
-            "The report is due on Friday, right?",
-            "The report is due Friday, isn't it?",
-            "The report is due Friday, right?"
+            "The report is due Friday, isn't it?"
           ]
         },
         {
           "id": "d345-write-03",
           "type": "translate_th_en",
           "instruction": {
-            "th": "แปลเป็นภาษาอังกฤษ"
+            "th": "แปลเป็นภาษาอังกฤษ ลงท้ายด้วย question tag"
           },
           "th": "คุณเริ่มงานเมื่อวานใช่ไหม",
           "accept": [
             "You started work yesterday, didn't you?",
-            "You started work yesterday, right?",
             "You started yesterday, didn't you?",
-            "You started yesterday, right?",
             "You began work yesterday, didn't you?",
-            "You began work yesterday, right?",
             "You began yesterday, didn't you?",
-            "You began yesterday, right?",
-            "Yesterday you started work, didn't you?",
-            "Yesterday you started work, right?"
+            "Yesterday you started work, didn't you?"
           ]
         },
         {

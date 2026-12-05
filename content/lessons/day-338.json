@@ -48,7 +48,7 @@
             "th": "ฟังและสังเกตรูปปาก"
           },
           "phoneme": "used to",
-          "ipa": "/juːst tə/",
+          "ipa": "/ˈjuːstə/",
           "tipTh": "used to ออกเสียง /ˈjuːstə/ ตัว s เป็น /s/ ไม่ใช่ /z/ ตัว d ไม่ออกเสียง และ to เบามาก ทั้งใน I used to drive และ I'm used to driving ออกเสียงเหมือนกัน ต่างจาก use (ใช้) ที่เป็น /juːz/",
           "examples": [
             "used to",
@@ -62,7 +62,7 @@
             "th": "ฟังแล้วพูดตาม (used ออกเสียง s ไม่ใช่ z)"
           },
           "text": "I'm used to living in Bangkok.",
-          "ipa": "/aɪm juːst tə ˈlɪvɪŋ ɪn ˈbæŋkɑːk/"
+          "ipa": "/aɪm juːs tə ˈlɪvɪŋ ɪn ˈbæŋkɑːk/"
         }
       ]
     },
@@ -91,8 +91,8 @@
               "th": "เธอกำลังเริ่มชินกับอากาศร้อน"
             },
             {
-              "en": "She isn't used to driving on the left.",
-              "th": "เธอไม่ชินกับการขับรถชิดซ้าย"
+              "en": "She isn't used to taking off her shoes at home.",
+              "th": "เธอไม่ชินกับการถอดรองเท้าในบ้าน"
             },
             {
               "en": "In England she used to drive to work.",
@@ -335,7 +335,9 @@
             "Emma has got used to spicy food",
             "Emma's got used to spicy food",
             "Emma is used to spicy food",
-            "Emma's used to spicy food"
+            "Emma's used to spicy food",
+            "Emma is now used to spicy food",
+            "Emma's now used to spicy food"
           ]
         },
         {
@@ -347,9 +349,13 @@
           "th": "ฉันกำลังเริ่มชินกับรถติด",
           "accept": [
             "I'm getting used to the traffic",
+            "I'm getting used to traffic",
             "I'm slowly getting used to the traffic",
+            "I'm slowly getting used to traffic",
             "I'm starting to get used to the traffic",
-            "I'm beginning to get used to the traffic"
+            "I'm starting to get used to traffic",
+            "I'm beginning to get used to the traffic",
+            "I'm beginning to get used to traffic"
           ]
         },
         {

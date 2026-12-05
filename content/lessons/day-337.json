@@ -44,7 +44,7 @@
           },
           "phoneme": "stress",
           "ipa": "/ˈher kʌt/",
-          "tipTh": "ในประโยค I had my hair cut ให้เน้นคำที่มีความหมาย คือ hair และ cut ส่วน had กับ my พูดเบาและเร็ว ไม่ต้องเน้นทุกคำเท่ากัน ฟังแล้วจะเป็นจังหวะ da da DA DA",
+          "tipTh": "ในประโยค I had my hair cut ให้เน้นคำที่มีความหมาย คือ hair และ cut ส่วน had กับ my พูดเบาและเร็ว ไม่ต้องเน้นทุกคำเท่ากัน ฟังแล้วจะเป็นจังหวะ da da da DA DA",
           "examples": [
             "hair",
             "cut",
@@ -361,6 +361,8 @@
             "Leo took the tablet to the phone shop to have it fixed last Saturday",
             "Leo took the tablet to the phone shop to get it repaired last Saturday",
             "Leo took the tablet to the phone shop to get it fixed last Saturday",
+            "Leo took his tablet to a phone shop and had it repaired last Saturday",
+            "Leo took his tablet to a phone shop and got it repaired last Saturday",
             "Last Saturday Leo had his tablet repaired at a phone shop",
             "Last Saturday Leo had his tablet repaired at the phone shop",
             "Last Saturday Leo had the tablet repaired at a phone shop",
@@ -392,7 +394,9 @@
             "Last Saturday Leo took the tablet to the phone shop to have it repaired",
             "Last Saturday Leo took the tablet to the phone shop to have it fixed",
             "Last Saturday Leo took the tablet to the phone shop to get it repaired",
-            "Last Saturday Leo took the tablet to the phone shop to get it fixed"
+            "Last Saturday Leo took the tablet to the phone shop to get it fixed",
+            "Last Saturday Leo took his tablet to a phone shop and had it repaired",
+            "Last Saturday Leo took his tablet to a phone shop and got it repaired"
           ]
         },
         {

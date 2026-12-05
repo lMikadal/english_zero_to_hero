@@ -253,8 +253,8 @@
                 "th": "เข้าใจแล้ว อีกข้อเสนอหนึ่งคือกินมื้อเย็นที่ร้านอาหาร คุณคิดว่าอย่างไร"
               },
               "sample": {
-                "en": "It's a nice idea, but some people work late, so lunch is better for them.",
-                "th": "เป็นความคิดที่ดีครับ แต่บางคนเลิกงานดึก มื้อกลางวันจึงสะดวกกว่า"
+                "en": "It's a nice idea, but some people work late, so a picnic is better for them.",
+                "th": "เป็นความคิดที่ดีครับ แต่บางคนเลิกงานดึก ปิกนิกจึงสะดวกกว่า"
               },
               "hint": {
                 "th": "บอกความเห็นอย่างสุภาพ"
@@ -358,8 +358,8 @@
               "th": "ตอนเริ่มประชุม เจ้านายถามเรื่องสุดสัปดาห์ของทุกคนเพื่อทำลายความอึดอัด"
             },
             {
-              "en": "After three hours of work, the boss said, \"Let's call it a day.\"",
-              "th": "หลังทำงานสามชั่วโมง เจ้านายพูดว่า วันนี้พอแค่นี้ก่อนนะ"
+              "en": "After eight hours of work, the boss said, \"Let's call it a day.\"",
+              "th": "หลังทำงานแปดชั่วโมง เจ้านายพูดว่า วันนี้พอแค่นี้ก่อนนะ"
             }
           ],
           "structures": [
@@ -424,7 +424,11 @@
             "Most people voted for the reading corner at the meeting yesterday",
             "Most of the people voted for the reading corner at the meeting yesterday",
             "Most people voted for the reading corner at yesterday's meeting",
-            "Most of the people voted for the reading corner at yesterday's meeting"
+            "Most of the people voted for the reading corner at yesterday's meeting",
+            "In the meeting yesterday, most people voted for the reading corner",
+            "In yesterday's meeting, most people voted for the reading corner",
+            "Most people voted for the reading corner in the meeting yesterday",
+            "Most people voted for the reading corner in yesterday's meeting"
           ]
         },
         {

@@ -74,7 +74,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Mechanic: Your back tyres are quite old, so we should change them. I'll give you an estimate first, and then you can decide. If you say yes, we can have the car ready tomorrow.",
+          "audioText": "Mechanic: Dan, your back tyres are quite old, so we should change them. I'll give you an estimate first, and then you can decide. If you say yes, we can have the car ready tomorrow.",
           "question": {
             "en": "What is wrong with Dan's car?",
             "th": "รถของแดนมีปัญหาอะไร"
@@ -236,7 +236,7 @@
             },
             {
               "partner": {
-                "en": "Sure. Can I have your name and phone number?",
+                "en": "All right. Can I have your name and phone number?",
                 "th": "ได้ค่ะ ขอชื่อและเบอร์โทรศัพท์ด้วยค่ะ"
               },
               "sample": {
@@ -360,6 +360,8 @@
             "Dan took his car to the garage to get the tyres checked last Tuesday",
             "Dan took the car to the garage to have the tyres checked last Tuesday",
             "Dan took the car to the garage to get the tyres checked last Tuesday",
+            "Dan took his car to the garage and had the tyres checked last Tuesday",
+            "Dan took his car to the garage and got the tyres checked last Tuesday",
             "Last Tuesday Dan had his tyres checked at the garage",
             "Last Tuesday Dan had the tyres checked at the garage",
             "Last Tuesday Dan got his tyres checked at the garage",
@@ -367,7 +369,9 @@
             "Last Tuesday Dan took his car to the garage to have the tyres checked",
             "Last Tuesday Dan took his car to the garage to get the tyres checked",
             "Last Tuesday Dan took the car to the garage to have the tyres checked",
-            "Last Tuesday Dan took the car to the garage to get the tyres checked"
+            "Last Tuesday Dan took the car to the garage to get the tyres checked",
+            "Last Tuesday Dan took his car to the garage and had the tyres checked",
+            "Last Tuesday Dan took his car to the garage and got the tyres checked"
           ]
         },
         {

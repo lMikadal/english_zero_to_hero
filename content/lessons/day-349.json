@@ -291,21 +291,23 @@
             "Why don't we postpone the meeting until Friday?",
             "Why don't we postpone the meeting to Friday?",
             "How about postponing the meeting until Friday?",
-            "How about postponing the meeting to Friday?"
+            "How about postponing the meeting to Friday?",
+            "Shall we move the meeting to Friday?",
+            "Let's move the meeting to Friday",
+            "Why don't we move the meeting to Friday?",
+            "How about moving the meeting to Friday?"
           ]
         },
         {
           "id": "d349-write-04",
           "type": "translate_th_en",
           "instruction": {
-            "th": "แปลเป็นภาษาอังกฤษ"
+            "th": "แปลเป็นภาษาอังกฤษ ลงท้ายด้วย question tag"
           },
           "th": "คุณไม่ยุ่งใช่ไหม",
           "accept": [
             "You aren't busy, are you?",
-            "You aren't busy, right?",
-            "You're not busy, are you?",
-            "You're not busy, right?"
+            "You're not busy, are you?"
           ]
         },
         {
