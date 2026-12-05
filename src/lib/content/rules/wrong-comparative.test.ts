@@ -44,6 +44,7 @@ describe("wrong-comparative (week 47): more + a compound noun that starts with a
   const run2 = (t: string) => checkWrongComparative(buildContext(data([lessonFile(324, [], [say(t)])], [vocabFile(bank2)])));
   it("is quiet on more free time and still flags more free on its own", () => {
     expect(run2("I wish I had more free time.")).toEqual([]);
+    expect(checkWrongComparative(buildContext(data([lessonFile(328, [], [say("She drank more soft drinks than water.")])], [vocabFile([adj("soft", "softer", "softest")])])))).toEqual([]);
     expect(run2("I am more free on Sunday.")).toHaveLength(1);
     expect(run2("I want a more big house.")).toHaveLength(1);
   });

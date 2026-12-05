@@ -71,6 +71,7 @@ describe("countability: many / a / plural with the marker of the bank", () => {
 describe("countability: false positives from the week 18 review", () => {
   it("uncountable-plural does not read a verb after and as a plural when the bank also has the verb (He goes to bed and sleeps; week 47 adds the noun sleep)", () => {
     expect(rules("He goes to bed and sleeps.").filter((r) => r.startsWith("uncountable-plural"))).toEqual([]);
+    expect(rules("Give advice to a friend who sleeps badly.").filter((r) => r.startsWith("uncountable-plural"))).toEqual([]);
     expect(rules("We had good sleeps.").filter((r) => r.startsWith("uncountable-plural"))).toHaveLength(1);
   });
   it("uncountable-plural does not read a verb as a plural (It rains, It snows, Mali waters the garden)", () => {
