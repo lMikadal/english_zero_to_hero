@@ -62,3 +62,9 @@ describe("tenseless-past-prompt (warning): a past model answer needs a past mark
     expect(PAST_MARKERS).toContain("ที่แล้ว");
   });
 });
+
+describe("tenseless-past-prompt (week 47): the past after wish / If only is unreal, not past time", () => {
+  it("is quiet on I wish I had more time, I wish I had gone to bed earlier and If only I visited", () => {
+    for (const a of ["I wish I had more time", "I wish I'd gone to bed earlier", "If only I visited Mali more", "Leo wishes he could stay up", "I wish I enjoyed my job"]) expect(run(tr("ถ้าฉันมีเวลามากกว่านี้ก็ดี", [a])), a).toEqual([]);
+  });
+});

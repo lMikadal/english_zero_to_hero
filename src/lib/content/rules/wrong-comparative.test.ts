@@ -38,3 +38,13 @@ describe("wrong-comparative (error): which adjectives take -er and which take mo
     expect(run(ex)).toHaveLength(1);
   });
 });
+
+describe("wrong-comparative (week 47): more + a compound noun that starts with an adjective (free time) is a quantity, not a comparative", () => {
+  const bank2 = [adj("free", "freer", "freest"), adj("big", "bigger", "biggest")];
+  const run2 = (t: string) => checkWrongComparative(buildContext(data([lessonFile(324, [], [say(t)])], [vocabFile(bank2)])));
+  it("is quiet on more free time and still flags more free on its own", () => {
+    expect(run2("I wish I had more free time.")).toEqual([]);
+    expect(run2("I am more free on Sunday.")).toHaveLength(1);
+    expect(run2("I want a more big house.")).toHaveLength(1);
+  });
+});

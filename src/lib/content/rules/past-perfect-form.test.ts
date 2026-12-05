@@ -80,3 +80,15 @@ describe("lone-past-perfect (week 46): had + participle in the if clause of a th
     for (const t of ["If she had taken her phone, she wouldn't have missed the flight.", "If I'd taken it, I would've been fine.", "She would not have missed it if she had taken her phone."]) expect(runL({ id: exId(316, "listen"), type: "dictation", instruction, audioText: t }), t).toEqual([]);
   });
 });
+
+describe("lone-past-perfect (week 47): wish / If only + had + participle is a regret, not a narrative past perfect", () => {
+  const vbs = [...bank, vb("start", "started", "started"), vb("check", "checked", "checked")];
+  const runL = (ex: Exercise) => checkLonePastPerfect(buildContext(data([lessonFile(324, [], [ex])], [vocabFile(vbs)])));
+  it("is quiet on I wish I had never started smoking and If only I had checked it, right after a present sentence", () => {
+    for (const t of ["I can't run now. I wish I had never started smoking.", "I wish I'd taken my umbrella.", "If only I had checked my bag.", "Ray wishes he had never started."])
+      expect(runL({ id: exId(324, "listen"), type: "dictation", instruction, audioText: t }), t).toEqual([]);
+  });
+  it("still warns on a lone narrative past perfect without wish", () => {
+    expect(runL({ id: exId(324, "listen"), type: "dictation", instruction, audioText: "I can't run now. I had never started smoking." })).toHaveLength(1);
+  });
+});
