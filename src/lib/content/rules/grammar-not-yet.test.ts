@@ -1253,3 +1253,13 @@ describe("phase 4 weeks 49-50: have something done 337, be / get used to 338, su
     for (const t of ["Are you new here?", "Ann, are you ready?", "Is it cold?", "Leo, can you help me?", "Excuse me, is this your bag?"]) expect(has(250, t, 345), t).toBe(false);
   });
 });
+
+describe("phase 4 week 51: the opinion paragraph card 351 is a card id only (no gate: its phrases In my opinion, First, Also, However, For example, In conclusion are words of the bank)", () => {
+  it("registers the card at day 351", () => {
+    expect(GRAMMAR_STRUCTURES["opinion-paragraph"]).toMatchObject({ day: 351 });
+  });
+  it("has no gate form: the phrases stay free before day 351", () => {
+    const bank = [...BANK, vocabItem({ id: "v-opinion", word: "opinion", pos: "noun" }), vocabItem({ id: "v-conclusion", word: "conclusion", pos: "noun" }), vocabItem({ id: "v-example", word: "example", pos: "noun" })];
+    expect(check(on(300, say(300, "In my opinion, it is good. For example, it is fast. In conclusion, I like it.")), bank)).toEqual([]);
+  });
+});

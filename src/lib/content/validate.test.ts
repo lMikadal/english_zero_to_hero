@@ -308,6 +308,12 @@ describe("checkContent: introduction order and limits (S5, S11, S8, N4)", () => 
     expect(text([lessonOf(265, { type: "review", vocab: ["v-hello"] })], bank).some((m) => /allowed only on "lesson" days/.test(m))).toBe(true);
     expect(text([lessonOf(271, { type: "review", vocab: ["v-hello"] })], bank).some((m) => /allowed only on "lesson" days/.test(m))).toBe(true);
   });
+  it("allows new vocab on the review and challenge days 358-364 (the closing week of phase 4), not on the review day 356 or the final challenge day 365", () => {
+    const out = text([lessonOf(358, { type: "review", vocab: ["v-hello"] }), lessonOf(364, { type: "challenge", vocab: ["v-name"] })], bank);
+    expect(out.filter((m) => /allowed only on "lesson" days/.test(m))).toEqual([]);
+    expect(text([lessonOf(356, { type: "review", vocab: ["v-hello"] })], bank).some((m) => /allowed only on "lesson" days/.test(m))).toBe(true);
+    expect(text([lessonOf(365, { type: "challenge", vocab: ["v-hello"] })], bank).some((m) => /allowed only on "lesson" days/.test(m))).toBe(true);
+  });
   it("flags more than 12 new words in one lesson", () => {
     const items = Array.from({ length: 13 }, (_, i) => word(`v-w${i}`));
     const out = text([lessonOf(1, { vocab: items.map((i) => i.id) })], [vocabOf(items)]);

@@ -38,4 +38,18 @@ describe("phase-review-coverage (warning): the closing review days of phase 2 us
     const list = better[0].message.split("use no form of: ")[1].split(". The closing")[0].split(", ");
     for (const id of ["present-perfect", "past-continuous", "used-to", "zero-conditional", "first-conditional", "modals-deduction"]) expect(list, id).not.toContain(id);
   });
+  it("phase 4: the review days 358-363 must use every phase-4 structure (271-365) that a gate can see", () => {
+    const days = [358, 359, 360, 361, 362, 363];
+    const at = (texts: string[]) => checkPhaseReviewCoverage(buildContext(data([review(358, texts), ...days.slice(1).map((d) => review(d, ["Hello."])), lessonFile(271, [], [say(271, "Hi.")])], [vocabFile([vocabItem({ id: "v-cat" }), ...["go", "cook", "leave", "learn", "rain", "stay", "call"].map((w) => vocabItem({ id: `v-${w}`, word: w, pos: "verb", forms: w === "go" ? { past: "went", pastParticiple: "gone" } : w === "leave" ? { past: "left", pastParticiple: "left" } : undefined }))])])));
+    const out = at(["Hello."]);
+    expect(out).toHaveLength(1);
+    expect(out[0].message).toContain("phase 4");
+    expect(out[0].message).toContain("358, 359, 360, 361, 362, 363");
+    expect(out[0].file).toContain("day-363");
+    for (const id of ["there-was-will-be", "past-perfect", "present-perfect-continuous", "reported-statements", "although-however", "third-conditional", "should-have", "wish", "question-tags"]) expect(out[0].message, id).toContain(id);
+    for (const id of ["present-perfect", "used-to", "will"]) expect(out[0].message, id).not.toMatch(new RegExp(`[:,] ${id}(,|\\.)`));
+    const better = at(["There was a storm. The bus had left before we arrived. I have been learning English for a year. Although it was late, we went out. I wish I could stay. You should have called. It is cold, isn't it?"]);
+    const list = better[0].message.split("use no form of: ")[1].split(". The closing")[0].split(", ");
+    for (const id of ["there-was-will-be", "past-perfect", "present-perfect-continuous", "although-however", "wish", "should-have", "question-tags"]) expect(list, id).not.toContain(id);
+  });
 });
