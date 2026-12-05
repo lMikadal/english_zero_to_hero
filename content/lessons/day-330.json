@@ -1,0 +1,386 @@
+{
+  "day": 330,
+  "phase": 4,
+  "week": 48,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "It must have been the cat: must / might / can't have",
+    "th": "ต้องเป็นแมวแน่ ๆ: must / might / can't have"
+  },
+  "objectives": [
+    {
+      "en": "Guess what happened in the past from clues with must have, might have and can't have + past participle",
+      "th": "เดาเรื่องที่เกิดไปแล้วจากเบาะแสด้วย must have, might have และ can't have + กริยาช่อง 3"
+    },
+    {
+      "en": "Use the words clue, evidence, mystery, mud, possibly, obvious, explanation, ghost",
+      "th": "ใช้คำ clue, evidence, mystery, mud, possibly, obvious, explanation, ghost"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-clue",
+    "v-evidence",
+    "v-mystery",
+    "v-mud",
+    "v-possibly",
+    "v-obvious",
+    "v-explanation",
+    "v-ghost"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Weak have in must have",
+        "th": "have เบาใน must have"
+      },
+      "exercises": [
+        {
+          "id": "d330-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/əv/",
+          "tipTh": "must have, might have และ can't have ในประโยคจริงออกเสียงต่อกัน: /ˈmʌstəv/, /ˈmaɪtəv/, /ˈkæntəv/ เน้นที่ must / might / can't ส่วน have เบาเหลือแค่ /əv/ ไม่ต้องออกเสียง h",
+          "examples": [
+            "must have",
+            "might have",
+            "can't have"
+          ]
+        },
+        {
+          "id": "d330-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (have ออกเสียงเบา /əv/)"
+          },
+          "text": "It must have been the cat.",
+          "ipa": "/ɪt ˈmʌst əv bɪn ðə kæt/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a small mystery",
+        "th": "ฟัง: ปริศนาเล็ก ๆ"
+      },
+      "exercises": [
+        {
+          "id": "d330-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "เดาอดีต: must / might / can't have + ช่อง 3",
+          "bodyTh": "ใช้เดาเรื่องที่เกิดไปแล้วจากเบาะแส\nmust have + ช่อง 3 = คง ... ไปแล้วแน่ ๆ (เกือบแน่ใจ)\nmight have / could have + ช่อง 3 = อาจจะ ... (ไม่แน่ใจ)\ncan't have + ช่อง 3 = ไม่น่าจะ ... ได้เลย (เป็นไปไม่ได้)\nทบทวน: He must be tired = เดาเรื่องตอนนี้\nผิดบ่อย: mustn't have ✗ → can't have ✓, must have went ✗ → must have gone ✓",
+          "examples": [
+            {
+              "en": "There is mud on the floor. The cat must have come in from the garden.",
+              "th": "มีโคลนบนพื้น แมวคงเข้ามาจากสวนแน่ ๆ"
+            },
+            {
+              "en": "My umbrella isn't in my bag. I might have left it on the bus.",
+              "th": "ร่มของฉันไม่อยู่ในกระเป๋า ฉันอาจจะลืมไว้บนรถเมล์"
+            },
+            {
+              "en": "It can't have been Leo: he was asleep.",
+              "th": "ไม่น่าจะเป็นลีโอได้เลย เขาหลับอยู่"
+            },
+            {
+              "en": "Leo isn't answering. He must be asleep.",
+              "th": "ลีโอไม่ตอบ เขาคงหลับอยู่"
+            }
+          ],
+          "structures": [
+            "perfect-modals-deduction"
+          ]
+        },
+        {
+          "id": "d330-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo: On Sunday morning there was mud on the kitchen floor. It was a mystery! It rained in the night, and the back door was open. The marks were small, and the cat's feet were brown. That is good evidence. The cat must have come in from the garden. There is always an explanation.",
+          "question": {
+            "en": "What does Leo think?",
+            "th": "ลีโอคิดว่าอย่างไร"
+          },
+          "choices": [
+            "The cat must have come in from the garden.",
+            "His father must have walked on the floor.",
+            "A ghost must have come in."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d330-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-clue"
+            },
+            {
+              "vocabId": "v-evidence"
+            },
+            {
+              "vocabId": "v-mystery"
+            },
+            {
+              "vocabId": "v-mud"
+            },
+            {
+              "vocabId": "v-possibly"
+            },
+            {
+              "vocabId": "v-obvious"
+            },
+            {
+              "vocabId": "v-explanation"
+            },
+            {
+              "vocabId": "v-ghost"
+            }
+          ]
+        },
+        {
+          "id": "d330-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: My umbrella isn't in my bag. I had it at school, because it rained in the afternoon. Then I took the bus home. I might have left it at school, or possibly I left it on the bus.",
+          "question": {
+            "en": "Where is Rose's umbrella?",
+            "th": "ร่มของโรสอยู่ที่ไหน"
+          },
+          "choices": [
+            "She isn't sure: at school or on the bus.",
+            "It must be on the bus.",
+            "It can't be at school."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d330-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "It is obvious: it must have been the cat.",
+          "accept": [
+            "It's obvious: it must have been the cat"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: guess from the clues",
+        "th": "พูด: เดาจากเบาะแส"
+      },
+      "exercises": [
+        {
+          "id": "d330-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "It must have been the cat.",
+            "She might have left it on the bus.",
+            "It can't have been Leo: he was asleep.",
+            "There was mud on the kitchen floor.",
+            "The mud was an important clue.",
+            "We have no evidence.",
+            "Possibly, it was the wind.",
+            "It is obvious.",
+            "Leo loves mystery stories.",
+            "There must be an explanation.",
+            "It can't have been a ghost."
+          ]
+        },
+        {
+          "id": "d330-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เดาจากเบาะแสด้วย must have, might have และ can't have"
+          },
+          "prompt": "Look at the clues and guess: your friend's bag is wet, there is mud on his shoes and he is smiling. What must have happened? What might have happened? What can't have happened?",
+          "sampleAnswer": "It must have rained, because his bag is wet. He might have played football in the park. He can't have stayed at home all day, because there is mud on his shoes. And it can't have been a ghost!",
+          "keywords": [
+            "must have",
+            "can't have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: mud in the kitchen",
+        "th": "อ่าน: โคลนในครัว"
+      },
+      "exercises": [
+        {
+          "id": "d330-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Mud in the kitchen. On Sunday morning Rose found mud on the kitchen floor. It was a mystery, so Leo looked for clues. The marks were small, and they went from the back door to the sofa. It rained in the night, so the garden was full of mud. \"It can't have been my father,\" said Leo. \"His shoes are big. And it can't have been the rabbit: it sleeps in my room.\" Then he looked at the cat on the sofa. Its feet were brown. That was good evidence. \"It is obvious,\" said Leo. \"The cat must have come in through the back door.\" But who opened the door? Dan came home late from the hospital. \"I might have left it open,\" he said. \"Or possibly it was the wind.\" Later Leo told Ann the story. She loves ghost stories, so she said, \"It might have been a ghost!\" Leo laughed: \"Ghosts don't leave mud. There is always an explanation.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Why can't it have been Leo's father?",
+                "th": "ทำไมไม่น่าจะเป็นพ่อของลีโอ"
+              },
+              "choices": [
+                "His shoes are big.",
+                "He was asleep.",
+                "He was at the hospital all night."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does Leo think that it was the cat?",
+                "th": "ทำไมลีโอคิดว่าเป็นแมว"
+              },
+              "choices": [
+                "Its feet were brown and the marks were small.",
+                "The cat was in the garden.",
+                "Ann told him."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who might have left the door open?",
+                "th": "ใครอาจจะเปิดประตูทิ้งไว้"
+              },
+              "choices": [
+                "Dan, or possibly the wind.",
+                "Leo.",
+                "The rabbit."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: must / might / can't have",
+        "th": "เขียน: must / might / can't have"
+      },
+      "exercises": [
+        {
+          "id": "d330-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม must หรือ can't ตามเบาะแส"
+          },
+          "text": "The cat's feet are brown, so it ___ have come in from the garden. Leo was asleep, so it ___ have been him.",
+          "answer": [
+            "must",
+            "can't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d330-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "She",
+            "might",
+            "have",
+            "left",
+            "it",
+            "on",
+            "the",
+            "bus"
+          ],
+          "answer": "She might have left it on the bus",
+          "statementOnly": true
+        },
+        {
+          "id": "d330-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แมวคงเข้ามาจากสวนแน่ ๆ",
+          "accept": [
+            "The cat must have come in from the garden",
+            "The cat must have come into the house from the garden",
+            "The cat must have come from the garden"
+          ]
+        },
+        {
+          "id": "d330-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ไม่น่าจะเป็นลีโอได้เลย เขาหลับอยู่",
+          "accept": [
+            "It can't have been Leo: he was asleep",
+            "It can't have been Leo he was sleeping",
+            "It can't have been Leo, he was asleep",
+            "It can't have been Leo, he was sleeping",
+            "It can't have been Leo because he was asleep",
+            "It can't have been Leo because he was sleeping",
+            "It couldn't have been Leo he was asleep",
+            "It couldn't have been Leo he was sleeping",
+            "It couldn't have been Leo, he was asleep",
+            "It couldn't have been Leo, he was sleeping",
+            "It couldn't have been Leo because he was asleep",
+            "It couldn't have been Leo because he was sleeping"
+          ]
+        },
+        {
+          "id": "d330-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-clue",
+          "prompt": "เขียนหนึ่งประโยคเรื่องเบาะแสที่ช่วยให้เดาเรื่องที่เกิดขึ้น ใช้ clue (จะใช้ must have / might have ด้วยก็ได้)",
+          "samples": [
+            {
+              "en": "The wet umbrella was a clue: it must have rained.",
+              "th": "ร่มที่เปียกเป็นเบาะแส ฝนคงตกแน่ ๆ"
+            },
+            {
+              "en": "Leo found a clue under the sofa.",
+              "th": "ลีโอเจอเบาะแสใต้โซฟา"
+            }
+          ]
+        },
+        {
+          "id": "d330-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-mystery"
+        }
+      ]
+    }
+  ]
+}
