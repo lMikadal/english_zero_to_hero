@@ -1,0 +1,370 @@
+{
+  "day": 331,
+  "phase": 4,
+  "week": 48,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Songkran, which is the Thai New Year: non-defining relative clauses",
+    "th": "สงกรานต์ ซึ่งเป็นวันปีใหม่ไทย: ข้อมูลเพิ่มระหว่างจุลภาค"
+  },
+  "objectives": [
+    {
+      "en": "Add extra information about a person, a thing or a place with a comma + who / which / where",
+      "th": "เพิ่มข้อมูลเกี่ยวกับคน สิ่งของ หรือสถานที่ด้วยจุลภาค + who / which / where"
+    },
+    {
+      "en": "Use the words custom, ceremony, national, religious, occasion, northern, period",
+      "th": "ใช้คำ custom, ceremony, national, religious, occasion, northern, period"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-custom",
+    "v-ceremony",
+    "v-national",
+    "v-religious",
+    "v-occasion",
+    "v-northern",
+    "v-period"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The extra part between commas",
+        "th": "ส่วนที่แทรกระหว่างจุลภาค"
+      },
+      "exercises": [
+        {
+          "id": "d331-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "intonation",
+          "ipa": "intonation",
+          "tipTh": "ส่วนที่แทรกระหว่างจุลภาค (, which is the Thai New Year,) พูดเร็วขึ้นเล็กน้อยและเสียงต่ำลงกว่าส่วนหลัก หยุดสั้น ๆ ที่จุลภาคทั้งสองที่ แล้วกลับมาเสียงปกติ: Songkran | ↘ which is the Thai New Year ↘ | is in April ผู้ฟังจึงรู้ว่าส่วนกลางเป็นข้อมูลเสริม",
+          "examples": [
+            "Songkran, which is the Thai New Year, is in April.",
+            "Mali, who lives in Chiang Mai, loves the festival."
+          ]
+        },
+        {
+          "id": "d331-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม"
+          },
+          "text": "Chiang Mai, where Mali lives, is in northern Thailand.",
+          "ipa": "/tʃiˈæŋ maɪ wer ˈmɑːli lɪvz ɪz ɪn ˈnɔːrðərn ˈtaɪlænd/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: festivals in Thailand",
+        "th": "ฟัง: เทศกาลในประเทศไทย"
+      },
+      "exercises": [
+        {
+          "id": "d331-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ข้อมูลเพิ่มระหว่างจุลภาค: , who / , which / , where",
+          "bodyTh": "ใช้เพิ่มข้อมูลเกี่ยวกับคนหรือสิ่งที่รู้อยู่แล้วว่าคือใคร อะไร (ชื่อ เมือง เทศกาล) ภาษาไทยมักใช้ ซึ่ง\nคน → , who ...  สิ่งของ เทศกาล → , which ...  สถานที่ → , where ...\nใส่จุลภาคหน้าและหลังส่วนที่แทรก (ถ้าอยู่ท้ายประโยค ใส่แค่ข้างหน้า)\nตัดส่วนที่แทรกออก ประโยคยังสมบูรณ์\nผิดบ่อย: Songkran, that is in April, ✗ → Songkran, which is in April, ✓",
+          "examples": [
+            {
+              "en": "Songkran, which is the Thai New Year, is in April.",
+              "th": "สงกรานต์ ซึ่งเป็นวันปีใหม่ไทย อยู่ในเดือนเมษายน"
+            },
+            {
+              "en": "Mali, who lives in Chiang Mai, loves Songkran.",
+              "th": "มาลี ซึ่งอยู่เชียงใหม่ ชอบสงกรานต์มาก"
+            },
+            {
+              "en": "We visited Chiang Mai, where Mali lives.",
+              "th": "เราไปเชียงใหม่ ซึ่งเป็นเมืองที่มาลีอยู่"
+            }
+          ],
+          "structures": [
+            "non-defining-relative"
+          ]
+        },
+        {
+          "id": "d331-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Songkran, which is the Thai New Year, is in the middle of April. It is a national holiday and a happy occasion, so many people go back to their families. Chiang Mai, which is in northern Thailand, has very big Songkran celebrations.",
+          "question": {
+            "en": "What is Songkran?",
+            "th": "สงกรานต์คืออะไร"
+          },
+          "choices": [
+            "The Thai New Year.",
+            "A city in northern Thailand.",
+            "A ceremony in November."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d331-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-custom"
+            },
+            {
+              "vocabId": "v-ceremony"
+            },
+            {
+              "vocabId": "v-national"
+            },
+            {
+              "vocabId": "v-religious"
+            },
+            {
+              "vocabId": "v-occasion"
+            },
+            {
+              "vocabId": "v-northern"
+            },
+            {
+              "vocabId": "v-period"
+            }
+          ]
+        },
+        {
+          "id": "d331-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Mali: Chiang Mai, where I live, is very busy during the holiday period. In the morning, many families go to the temple for a short religious ceremony. It is an old custom, and I go every year.",
+          "question": {
+            "en": "Where do many families go in the morning?",
+            "th": "ตอนเช้าหลายครอบครัวไปที่ไหน"
+          },
+          "choices": [
+            "To the temple.",
+            "To the river.",
+            "To the market."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d331-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Songkran, which is a national holiday, is in April."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: extra information",
+        "th": "พูด: เพิ่มข้อมูล"
+      },
+      "exercises": [
+        {
+          "id": "d331-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Songkran, which is the Thai New Year, is in April.",
+            "Mali, who lives in Chiang Mai, loves the festival.",
+            "Chiang Mai, where Mali lives, is in northern Thailand.",
+            "It is a national holiday.",
+            "It is an old custom.",
+            "There is a short religious ceremony at the temple.",
+            "New Year is a special occasion.",
+            "The holiday period is very busy."
+          ]
+        },
+        {
+          "id": "d331-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่าเรื่องคนหรือสถานที่ที่คุณรู้จัก ใช้ , who / , which / , where สองครั้ง"
+          },
+          "prompt": "Tell a visitor about a person or a place that you know. Use , who / , which / , where twice.",
+          "sampleAnswer": "Our town, which is small, has a beautiful old temple. The temple, where my parents got married, is three hundred years old. My grandmother, who is eighty, goes there every week.",
+          "keywords": [
+            "which",
+            "who"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: festivals in Thailand",
+        "th": "อ่าน: เทศกาลในประเทศไทย"
+      },
+      "exercises": [
+        {
+          "id": "d331-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Festivals in Thailand. Thailand has many festivals. Some are religious, and some are national holidays. Songkran, which is the Thai New Year, is in the middle of April. It is the hottest period of the year, so water is very important in the festival. Loy Krathong, which is usually in November, is a festival of light on the water. Chiang Mai, which is in northern Thailand, is famous for both festivals. On these occasions, many Thai people follow old customs: they go to the temple, they visit their families, and they wear their best clothes for the ceremonies. If you visit Thailand at one of these times, ask a local person to explain the customs to you.",
+          "questions": [
+            {
+              "question": {
+                "en": "When is Songkran?",
+                "th": "สงกรานต์อยู่ช่วงไหน"
+              },
+              "choices": [
+                "In the middle of April.",
+                "In November.",
+                "In December."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which city is famous for both festivals?",
+                "th": "เมืองไหนมีชื่อเสียงเรื่องทั้งสองเทศกาล"
+              },
+              "choices": [
+                "Chiang Mai.",
+                "Bangkok.",
+                "A town in England."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does the text tell visitors to do?",
+                "th": "บทความแนะนำให้นักท่องเที่ยวทำอะไร"
+              },
+              "choices": [
+                "Ask a local person to explain the customs.",
+                "Stay in the hotel.",
+                "Visit only in December."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: who, which, where",
+        "th": "เขียน: who, which, where"
+      },
+      "exercises": [
+        {
+          "id": "d331-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม who หรือ which"
+          },
+          "text": "Mali, ___ lives in Chiang Mai, loves Songkran. Songkran, ___ is the Thai New Year, is in April.",
+          "answer": [
+            "who",
+            "which"
+          ]
+        },
+        {
+          "id": "d331-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "We",
+            "visited",
+            "Chiang",
+            "Mai,",
+            "where",
+            "Mali",
+            "lives"
+          ],
+          "answer": "We visited Chiang Mai, where Mali lives",
+          "statementOnly": true
+        },
+        {
+          "id": "d331-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "สงกรานต์ ซึ่งเป็นวันปีใหม่ไทย อยู่ในเดือนเมษายน",
+          "accept": [
+            "Songkran, which is the Thai New Year, is in April",
+            "Songkran, which is Thai New Year, is in April",
+            "Songkran is the Thai New Year, and it is in April",
+            "Songkran is Thai New Year, and it is in April",
+            "Songkran's the Thai New Year, and it is in April",
+            "Songkran's Thai New Year, and it is in April",
+            "Songkran is the Thai New Year. It is in April",
+            "Songkran is Thai New Year. It is in April",
+            "Songkran's the Thai New Year. It is in April",
+            "Songkran's Thai New Year. It is in April",
+            "Songkran, the Thai New Year, is in April",
+            "Songkran, Thai New Year, is in April"
+          ]
+        },
+        {
+          "id": "d331-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "มาลี ซึ่งอยู่เชียงใหม่ ชอบสงกรานต์มาก",
+          "accept": [
+            "Mali, who lives in Chiang Mai, loves Songkran",
+            "Mali, who lives in Chiang Mai, likes Songkran very much",
+            "Mali lives in Chiang Mai, and she loves Songkran",
+            "Mali lives in Chiang Mai. She loves Songkran"
+          ]
+        },
+        {
+          "id": "d331-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-custom",
+          "prompt": "เขียนหนึ่งประโยคเรื่องธรรมเนียมของประเทศหรือครอบครัวของคุณ ใช้ custom (จะใช้ , which ... ด้วยก็ได้)",
+          "samples": [
+            {
+              "en": "In my family, it is a custom to eat together on Sunday.",
+              "th": "ในครอบครัวของฉัน การกินข้าวด้วยกันวันอาทิตย์เป็นธรรมเนียม"
+            },
+            {
+              "en": "Taking off your shoes at home, which is an old custom, keeps the floor clean.",
+              "th": "การถอดรองเท้าในบ้าน ซึ่งเป็นธรรมเนียมเก่า ทำให้พื้นสะอาด"
+            }
+          ]
+        },
+        {
+          "id": "d331-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-ceremony"
+        }
+      ]
+    }
+  ]
+}
