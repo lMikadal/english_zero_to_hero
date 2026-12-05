@@ -2876,10 +2876,10 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/əˈtempt/", "uk": "/əˈtempt/" },
-    "th": "ความพยายาม (ครั้งหนึ่ง)",
+    "th": "การลองทำ (หนึ่งครั้ง)",
     "topics": ["hobbies_sport"],
-    "examples": [{ "en": "Leo solved the puzzle at his second attempt.", "th": "ลีโอแก้ปริศนาได้ในครั้งที่สอง" }, { "en": "It was my first attempt, so I started slowly.", "th": "เป็นครั้งแรกที่ลอง ฉันจึงเริ่มช้า ๆ" }],
-    "collocations": ["first attempt"],
+    "examples": [{ "en": "Leo solved the puzzle at his second attempt.", "th": "ลีโอแก้ปริศนาได้ในครั้งที่สอง" }, { "en": "My attempt at the cake was not very good.", "th": "เค้กที่ฉันลองทำออกมาไม่ค่อยดี" }],
+    "collocations": ["an attempt at"],
     "forms": { "plural": "attempts" }
   },
   {
@@ -2926,7 +2926,7 @@
     "ipa": { "us": "/dɪˈziːz/", "uk": "/dɪˈziːz/" },
     "th": "โรค",
     "topics": ["body_health"],
-    "examples": [{ "en": "Smoking can cause heart disease.", "th": "การสูบบุหรี่ทำให้เป็นโรคหัวใจได้" }, { "en": "Dan helps children with many diseases.", "th": "แดนช่วยเด็ก ๆ ที่เป็นโรคต่าง ๆ" }],
+    "examples": [{ "en": "Smoking can give you heart disease.", "th": "การสูบบุหรี่ทำให้เป็นโรคหัวใจได้" }, { "en": "Dan helps children with many diseases.", "th": "แดนช่วยเด็ก ๆ ที่เป็นโรคต่าง ๆ" }],
     "collocations": ["heart disease"],
     "forms": { "plural": "diseases" }
   },

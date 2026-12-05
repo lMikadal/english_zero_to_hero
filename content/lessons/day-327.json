@@ -1,0 +1,343 @@
+{
+  "day": 327,
+  "phase": 4,
+  "week": 47,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Healthy and unhealthy habits",
+    "th": "นิสัยที่ดีและไม่ดีต่อสุขภาพ"
+  },
+  "objectives": [
+    {
+      "en": "Talk about healthy and unhealthy habits and give simple, safe advice",
+      "th": "พูดถึงนิสัยที่ดีและไม่ดีต่อสุขภาพ และให้คำแนะนำง่าย ๆ ที่ปลอดภัย"
+    },
+    {
+      "en": "Use should have and I wish about your own habits",
+      "th": "ใช้ should have และ I wish กับนิสัยของตัวเอง"
+    },
+    {
+      "en": "Use the words illness, soft, unhealthy, disease, alcohol, portion, treat",
+      "th": "ใช้คำ illness, soft, unhealthy, disease, alcohol, portion, treat"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-illness",
+    "v-soft",
+    "v-unhealthy",
+    "v-disease",
+    "v-alcohol",
+    "v-portion",
+    "v-treat"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /z/ in disease",
+        "th": "เสียง /z/ ใน disease"
+      },
+      "exercises": [
+        {
+          "id": "d327-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "z",
+          "ipa": "/z/",
+          "tipTh": "disease /dɪˈziːz/ เขียนด้วย s แต่ออกเสียง /z/ ทั้งสองที่ เสียง /z/ คือ /s/ ที่ลำคอสั่น (เอามือแตะคอจะรู้สึกได้) คนไทยมักออกเป็น /s/ ลองฝึกกับ lose และ easy ที่เป็น /z/ เหมือนกัน",
+          "examples": [
+            "disease",
+            "lose",
+            "easy"
+          ]
+        },
+        {
+          "id": "d327-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม"
+          },
+          "text": "Smoking can give you heart disease.",
+          "ipa": "/ˈsmoʊkɪŋ kən ɡɪv ju hɑːrt dɪˈziːz/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: habits",
+        "th": "ฟัง: นิสัยการกินอยู่"
+      },
+      "exercises": [
+        {
+          "id": "d327-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: In my job I see many children with bad teeth. Soft drinks have a lot of sugar, so at home Leo only has them as a treat on Saturday. Water is better. And after an illness, children need rest and a lot of water.",
+          "question": {
+            "en": "When does Leo have soft drinks?",
+            "th": "ลีโอได้ดื่มน้ำอัดลมเมื่อไร"
+          },
+          "choices": [
+            "As a treat on Saturday.",
+            "Every day after school.",
+            "Never."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d327-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-illness"
+            },
+            {
+              "vocabId": "v-soft"
+            },
+            {
+              "vocabId": "v-unhealthy"
+            },
+            {
+              "vocabId": "v-disease"
+            },
+            {
+              "vocabId": "v-alcohol"
+            },
+            {
+              "vocabId": "v-portion"
+            },
+            {
+              "vocabId": "v-treat"
+            }
+          ]
+        },
+        {
+          "id": "d327-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Ray had some unhealthy habits when he was young. He smoked, and he ate big portions of fried food. Now he eats small portions, he walks every day, and he never smokes. His doctor says that he is in good condition for his age.",
+          "question": {
+            "en": "What does Ray do now?",
+            "th": "ตอนนี้เรย์ทำอะไร"
+          },
+          "choices": [
+            "He eats small portions and walks every day.",
+            "He smokes and eats fried food.",
+            "He drinks a lot of soft drinks."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d327-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Eat smaller portions and drink water, not soft drinks."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my habits",
+        "th": "พูด: นิสัยของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d327-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Soft drinks have a lot of sugar.",
+            "Chocolate is a treat on Saturday.",
+            "Eat smaller portions.",
+            "Smoking can give you heart disease.",
+            "Don't drink alcohol before you drive.",
+            "Rest is important after an illness.",
+            "I wish I didn't have so many unhealthy habits.",
+            "I should have stopped earlier."
+          ]
+        },
+        {
+          "id": "d327-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่านิสัยที่ไม่ดีต่อสุขภาพของคุณหนึ่งอย่าง (แต่งได้)"
+          },
+          "prompt": "What is one unhealthy habit that you have, or had? Why is it unhealthy? What do you wish, and what should you have done?",
+          "sampleAnswer": "I drink too many soft drinks at work. They have a lot of sugar, so they are unhealthy. I wish I liked water more! I should have stopped last year, but now I only have one as a treat on Friday.",
+          "keywords": [
+            "unhealthy",
+            "i wish"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: small changes, big results",
+        "th": "อ่าน: เปลี่ยนนิดเดียว ได้ผลมาก"
+      },
+      "exercises": [
+        {
+          "id": "d327-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Small changes, big results. Some diseases come from unhealthy habits, so small changes can help a lot. First, drink water, not soft drinks: they have a lot of sugar. Then eat smaller portions, and keep cakes and chocolate as a treat for the weekend. Too much alcohol is bad for your health, and you should never drink it before you drive. If you smoke, stop: it is never too late. Finally, rest after an illness, and give your body time. Ray read this and said, \"I wish I had known all this when I was young!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Why should you drink water, not soft drinks?",
+                "th": "ทำไมควรดื่มน้ำเปล่าแทนน้ำอัดลม"
+              },
+              "choices": [
+                "Soft drinks have a lot of sugar.",
+                "Water is colder.",
+                "Soft drinks are expensive."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When should you eat cakes and chocolate?",
+                "th": "ควรกินขนมหวานและเค้กเมื่อไร"
+              },
+              "choices": [
+                "As a treat at the weekend.",
+                "Every evening.",
+                "After an illness."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Ray wish?",
+                "th": "เรย์อยากให้เป็นอย่างไร"
+              },
+              "choices": [
+                "He had known this when he was young.",
+                "He could eat more cake.",
+                "He had a different doctor."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: habits",
+        "th": "เขียน: นิสัย"
+      },
+      "exercises": [
+        {
+          "id": "d327-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ sugar หรือ alcohol"
+          },
+          "text": "Soft drinks have a lot of ___. Don't drink ___ before you drive.",
+          "answer": [
+            "sugar",
+            "alcohol"
+          ]
+        },
+        {
+          "id": "d327-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Smoking",
+            "can",
+            "give",
+            "you",
+            "heart",
+            "disease"
+          ],
+          "answer": "Smoking can give you heart disease",
+          "statementOnly": true
+        },
+        {
+          "id": "d327-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "น้ำอัดลมไม่ดีต่อสุขภาพ",
+          "accept": [
+            "Soft drinks are unhealthy",
+            "Soft drinks are bad for your health",
+            "Soft drinks are not good for your health",
+            "Soft drinks are bad for you",
+            "Soft drinks are not good for you"
+          ]
+        },
+        {
+          "id": "d327-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เรย์อยากให้ตัวเองเลิกสูบบุหรี่เร็วกว่านั้น",
+          "accept": [
+            "Ray wishes he had stopped smoking earlier",
+            "Ray wishes he had quit smoking earlier",
+            "Ray wishes he had given up smoking earlier",
+            "Ray wishes he'd stopped smoking earlier",
+            "Ray wishes he'd quit smoking earlier",
+            "Ray wishes he'd given up smoking earlier"
+          ]
+        },
+        {
+          "id": "d327-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-treat",
+          "prompt": "เขียนหนึ่งประโยคเรื่องของอร่อยพิเศษที่คุณให้ตัวเองนาน ๆ ครั้ง ใช้ treat",
+          "samples": [
+            {
+              "en": "On Sunday I buy a small cake as a treat.",
+              "th": "วันอาทิตย์ฉันซื้อเค้กชิ้นเล็กเป็นรางวัลให้ตัวเอง"
+            },
+            {
+              "en": "Ice cream is a treat in my family.",
+              "th": "ไอศกรีมเป็นของพิเศษในบ้านของฉัน"
+            }
+          ]
+        },
+        {
+          "id": "d327-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-disease"
+        }
+      ]
+    }
+  ]
+}
