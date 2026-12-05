@@ -407,3 +407,12 @@ describe("grading a typed answer with a colon (review PR 123, d335-write-03): de
     expect(gradeExercise(ex, { kind: "text", text: "The cat must have eaten the cake: it was asleep on the sofa all night" })).toEqual({ correct: false, score: 0 });
   });
 });
+
+describe("the real item d330-write-04 (colon in the card's model sentence): every punctuation between the clauses grades the same", () => {
+  it("accepts colon, full stop, comma and semicolon forms, and rejects must have", () => {
+    const ex = get("d330-write-04");
+    for (const t of ["It can't have been Leo: he was asleep", "It can't have been Leo. He was asleep.", "It can't have been Leo, he was asleep", "It cannot have been Leo; he was sleeping"])
+      expect(gradeExercise(ex, { kind: "text", text: t }), t).toEqual({ correct: true, score: 1 });
+    expect(gradeExercise(ex, { kind: "text", text: "It must have been Leo: he was asleep" })).toEqual({ correct: false, score: 0 });
+  });
+});

@@ -123,6 +123,8 @@ export const BLOCKED_WORDS: readonly string[] = [
  * a natural alternative a learner who knows more would type, none changes the meaning.
  */
 export const EXTRA_ACCEPT_ALLOWED: Record<string, string> = {
+  "d327-write-04:sooner": "soon is taught; sooner is its comparative (wished he had stopped sooner), review of PR 123",
+  "d329-write-03:nearer": "near is taught; nearer is its comparative (lived nearer to you), review of PR 123",
   "d240-write-04:whom": "formal object relative (The man whom we met); correct English a learner may know, review of PR 103",
   "d001-write-02:pleased": "natural greeting alternative (day 1)",
   "d001-write-02:glad": "natural greeting alternative (day 1)",

@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import { buildContext } from "./context";
-import { checkModalOf, checkMustPastObligation, checkNonDefiningThat, checkWishForm, checkWishWould } from "./regret-form";
+import { checkBodyPartPossessive, checkModalOf, checkMustPastObligation, checkNonDefiningThat, checkWishCouldPast, checkWishForm, checkWishWould } from "./regret-form";
 import { checkThirdConditionalForm } from "./third-conditional-form";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -74,5 +74,27 @@ describe("non-defining-that (error): never that after a comma in a non-defining 
   });
   it("is quiet on which / who after the comma, on defining that, and on a comma + that is ... with no second comma", () => {
     for (const t of ["Ann, who is nine, likes chess.", "The festival that I love is in November.", "It was a good day, that is true.", "I was tired after the festival, that is why I slept.", "Leo said, that was fun."]) expect(run(t), t).toEqual([]);
+  });
+});
+
+describe("body-part-possessive (warning, review PR 123): a person hurts HIS / HER / MY body part, not the body part", () => {
+  const run = (t: string) => tags(checkBodyPartPossessive(ctxOf(say(t))));
+  it("warns on a person subject + injure / hurt / break / cut + the + a body part", () => {
+    for (const t of ["Last month Nan injured the ankle at the gym.", "I hurt the knee.", "Leo broke the arm.", "He has hurt the back.", "She cut the hand."]) expect(run(t), t).toEqual(["body-part-possessive:warning"]);
+  });
+  it("is quiet on the possessive, on a non-person subject and on other nouns", () => {
+    for (const t of ["Nan injured her ankle at the gym.", "The fall hurt the knee.", "Leo broke the window.", "I cut the cake.", "The doctor looked at the knee."]) expect(run(t), t).toEqual([]);
+  });
+});
+
+describe("wish-could-past (warning, review PR 123): I wish I could ... in a text about a finished time is a present wish", () => {
+  const passage = (text: string): Exercise => ({ id: exId(335, "read"), type: "read_passage", instruction, text, questions: [{ question: { en: "Q?", th: "ถาม" }, choices: ["a", "b"], answer: 0 }] });
+  const run = (t: string) => tags(checkWishCouldPast(buildContext(data([lessonFile(335, [], [passage(t)])], [vocabFile(BANK)]))));
+  it("warns when the text tells a finished time and has no now / today", () => {
+    expect(run("Last week I visited Thailand. I wish I could stay longer!")).toEqual(["wish-could-past:warning"]);
+    expect(run("Yesterday we went to the beach. We wish we could stay there.")).toEqual(["wish-could-past:warning"]);
+  });
+  it("is quiet on I wish I had stayed, on a wish about now, and without a finished time", () => {
+    for (const t of ["Last week I visited Thailand. I wish I had stayed longer!", "Last week I hurt my knee. Now I wish I could run.", "I wish I could swim.", "Ray ran fast in his youth. Today he wishes he could run."]) expect(run(t), t).toEqual([]);
   });
 });
