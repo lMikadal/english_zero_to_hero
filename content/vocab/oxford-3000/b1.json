@@ -4115,7 +4115,7 @@
     "ipa": { "us": "/ˈfeɪljər/", "uk": "/ˈfeɪljə(r)/" },
     "th": "ความล้มเหลว",
     "topics": ["work_study", "feelings"],
-    "examples": [{ "en": "Failure is part of learning.", "th": "ความล้มเหลวเป็นส่วนหนึ่งของการเรียนรู้" }, { "en": "Tell me about a failure and what you learned.", "th": "เล่าเรื่องความล้มเหลวครั้งหนึ่งและสิ่งที่คุณได้เรียนรู้" }],
+    "examples": [{ "en": "Failure can teach you a lot.", "th": "ความล้มเหลวสอนอะไรเราได้มาก" }, { "en": "Tell me about a failure and what you learned.", "th": "เล่าเรื่องความล้มเหลวครั้งหนึ่งและสิ่งที่คุณได้เรียนรู้" }],
     "collocations": ["learn from failure"],
     "forms": { "plural": "failures" }
   },
@@ -4137,7 +4137,7 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈkɜːrəntli/", "uk": "/ˈkʌrəntli/" },
-    "th": "ในปัจจุบัน, ช่วงนี้",
+    "th": "ในปัจจุบัน (ตอนนี้กำลัง ...)",
     "topics": ["time_dates", "work_study"],
     "examples": [{ "en": "I am currently working in a small company.", "th": "ช่วงนี้ฉันทำงานอยู่ที่บริษัทเล็ก ๆ" }, { "en": "Nan currently teaches at a school in Bangkok.", "th": "ปัจจุบันแนนสอนที่โรงเรียนแห่งหนึ่งในกรุงเทพฯ" }]
   },

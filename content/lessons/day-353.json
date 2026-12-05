@@ -1,0 +1,456 @@
+{
+  "day": 353,
+  "phase": 4,
+  "week": 51,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "The job interview",
+    "th": "การสัมภาษณ์งาน"
+  },
+  "objectives": [
+    {
+      "en": "Answer common interview questions: your background, a failure and why you want the job",
+      "th": "ตอบคำถามสัมภาษณ์งานที่พบบ่อย: ภูมิหลัง ความล้มเหลวครั้งหนึ่ง และทำไมอยากได้งานนี้"
+    },
+    {
+      "en": "Use the words attitude, lead, organisation, failure, prove, currently, persuade",
+      "th": "ใช้คำ attitude, lead, organisation, failure, prove, currently, persuade"
+    },
+    {
+      "en": "Learn two idioms: learn the ropes; think outside the box",
+      "th": "รู้จักสำนวน learn the ropes และ think outside the box"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-attitude",
+    "v-lead",
+    "v-organisation",
+    "v-failure",
+    "v-prove",
+    "v-currently",
+    "v-persuade"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /v/ in prove",
+        "th": "เสียง /v/ ใน prove"
+      },
+      "exercises": [
+        {
+          "id": "d353-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "v",
+          "ipa": "/v/",
+          "tipTh": "/v/ ฟันบนแตะริมฝีปากล่างแล้วเปล่งเสียงให้สั่น ไม่ใช่ /w/ และไม่ใช่ /f/ ที่ไม่มีเสียง ระวังท้ายคำ prove /pruːv/ ต้องได้ยิน /v/ ชัด ๆ ไม่ใช่ proof",
+          "examples": [
+            "prove",
+            "positive",
+            "very"
+          ]
+        },
+        {
+          "id": "d353-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (ท้าย prove เป็น /v/ ส่วน can และ that พูดเบา)"
+          },
+          "text": "I can prove that I am a good leader.",
+          "ipa": "/aɪ kən pruːv ðət aɪ əm ə ɡʊd ˈliːdər/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Nan's interview",
+        "th": "ฟัง: การสัมภาษณ์ของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d353-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Head teacher: Good morning, Nan. Please sit down. Can you tell us about your background? Nan: Sure. I am currently teaching ten-year-old pupils. I have worked at this school for twelve years, so I know our organisation well.",
+          "question": {
+            "en": "What is Nan doing now?",
+            "th": "ตอนนี้แนนทำงานอะไร"
+          },
+          "choices": [
+            "She is teaching ten-year-old pupils.",
+            "She is working in a hospital.",
+            "She is leading a big organisation."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d353-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-attitude"
+            },
+            {
+              "vocabId": "v-lead"
+            },
+            {
+              "vocabId": "v-organisation"
+            },
+            {
+              "vocabId": "v-failure"
+            },
+            {
+              "vocabId": "v-prove"
+            },
+            {
+              "vocabId": "v-currently"
+            },
+            {
+              "vocabId": "v-persuade"
+            }
+          ]
+        },
+        {
+          "id": "d353-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Head teacher: Tell us about a failure. Nan: Two years ago I started a reading club, but only three pupils came. It was a failure, but my attitude was positive. I asked the pupils what they wanted to read. Now forty pupils come every week. Head teacher: So you learned from it.",
+          "question": {
+            "en": "Why was the reading club a failure at the start?",
+            "th": "ทำไมชมรมอ่านหนังสือล้มเหลวในตอนแรก"
+          },
+          "choices": [
+            "Only three pupils came.",
+            "The books were too expensive.",
+            "Nan did not have time."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d353-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Head teacher: A few teachers are not happy with new ideas. How would you persuade them? Nan: First, I would listen to them. Then I would prove that the idea works. For example, I would try it in my class and show them the results.",
+          "question": {
+            "en": "How would Nan prove that an idea works?",
+            "th": "แนนจะพิสูจน์ว่าความคิดหนึ่งได้ผลอย่างไร"
+          },
+          "choices": [
+            "She would try it in her class and show the results.",
+            "She would ask the head teacher to decide.",
+            "She would write a long email."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d353-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I am currently teaching at a school in Bangkok."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: a job interview",
+        "th": "พูด: สัมภาษณ์งาน"
+      },
+      "exercises": [
+        {
+          "id": "d353-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I am currently teaching at a school in Bangkok.",
+            "I know our organisation well.",
+            "It was a failure, but I learned from it.",
+            "My attitude was positive.",
+            "I would like to lead a team.",
+            "How would you persuade them?",
+            "I would prove that the idea works.",
+            "Thank you for your time."
+          ]
+        },
+        {
+          "id": "d353-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: สัมภาษณ์งานที่คุณอยากได้"
+          },
+          "scenario": {
+            "en": "You are at a job interview for a job that you want. The manager asks you some questions.",
+            "th": "คุณมาสัมภาษณ์งานที่อยากได้ ผู้จัดการถามคำถามคุณ"
+          },
+          "aiRole": "a friendly manager who interviews a candidate for a job",
+          "goals": [
+            {
+              "en": "Talk about your background",
+              "th": "เล่าภูมิหลังของคุณ"
+            },
+            {
+              "en": "Say why you want the job",
+              "th": "บอกว่าทำไมอยากได้งานนี้"
+            },
+            {
+              "en": "Talk about a failure and what you learned",
+              "th": "เล่าความล้มเหลวครั้งหนึ่งและสิ่งที่ได้เรียนรู้"
+            },
+            {
+              "en": "Ask a question about the job",
+              "th": "ถามคำถามเกี่ยวกับงานหนึ่งข้อ"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Good morning, and thank you for coming. Can you tell me about your background?",
+                "th": "สวัสดีครับ ขอบคุณที่มานะครับ ช่วยเล่าภูมิหลังของคุณหน่อยได้ไหม"
+              },
+              "sample": {
+                "en": "I am currently working at a small hotel. I have a background in customer service.",
+                "th": "ตอนนี้ฉันทำงานที่โรงแรมเล็ก ๆ ฉันมีพื้นฐานด้านบริการลูกค้า"
+              },
+              "hint": {
+                "th": "ใช้ currently และ background"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. Why do you want this job?",
+                "th": "ขอบคุณครับ ทำไมคุณอยากได้งานนี้"
+              },
+              "sample": {
+                "en": "I would like to lead a team, and I want to learn new skills in a bigger organisation.",
+                "th": "ฉันอยากเป็นหัวหน้าทีม และอยากเรียนทักษะใหม่ในองค์กรที่ใหญ่ขึ้น"
+              },
+              "hint": {
+                "th": "บอกเหตุผลหนึ่งหรือสองข้อ"
+              }
+            },
+            {
+              "partner": {
+                "en": "Can you tell me about a failure? What did you learn?",
+                "th": "เล่าความล้มเหลวครั้งหนึ่งได้ไหม คุณได้เรียนรู้อะไร"
+              },
+              "sample": {
+                "en": "Last year I made a mistake with a booking. It was a failure, but now I check everything twice.",
+                "th": "ปีที่แล้วฉันทำการจองผิดพลาด เป็นความล้มเหลว แต่ตอนนี้ฉันตรวจทุกอย่างสองครั้ง"
+              },
+              "hint": {
+                "th": "เล่าเรื่องสั้น ๆ แล้วบอกสิ่งที่ได้เรียนรู้"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. Do you have any questions for us?",
+                "th": "เข้าใจแล้วครับ คุณมีคำถามอะไรถึงเราไหม"
+              },
+              "sample": {
+                "en": "Yes. When does the job start?",
+                "th": "มีค่ะ งานเริ่มเมื่อไรคะ"
+              },
+              "hint": {
+                "th": "ถามคำถามหนึ่งข้อ"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: after the interview",
+        "th": "อ่าน: หลังการสัมภาษณ์"
+      },
+      "exercises": [
+        {
+          "id": "d353-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "After the interview, Nan called Rose. \"How was it?\" Rose asked. \"I was nervous at first,\" Nan said, \"but the head teacher was kind. She asked me about a failure, so I told her the story of my reading club. Then she asked how I would persuade teachers who are not happy with new ideas. I said that I would listen first and then prove that the idea works.\" \"That's perfect,\" Rose said. \"What about your attitude?\" \"I told them that I want to lead a happy team, not a big organisation.\" The school will choose the best candidate on Friday.",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Nan talk about when the head teacher asked about a failure?",
+                "th": "เมื่อครูใหญ่ถามเรื่องความล้มเหลว แนนเล่าเรื่องอะไร"
+              },
+              "choices": [
+                "Her reading club",
+                "Her first day at school",
+                "A trip to Chiang Mai"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What kind of team does Nan want to lead?",
+                "th": "แนนอยากเป็นหัวหน้าทีมแบบไหน"
+              },
+              "choices": [
+                "A happy team",
+                "A big organisation",
+                "A football team"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When will the school choose a candidate?",
+                "th": "โรงเรียนจะเลือกผู้สมัครเมื่อไร"
+              },
+              "choices": [
+                "On Friday",
+                "Next term",
+                "Today"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "d353-read-02",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านสำนวนแล้วฟังตัวอย่าง",
+            "en": "Read the idioms and listen to the examples"
+          },
+          "titleTh": "สำนวนประจำสัปดาห์",
+          "bodyTh": "สำนวนที่ได้ยินบ่อยเรื่องงาน ใช้ได้ทั้งตอนสัมภาษณ์และตอนคุยกันเอง",
+          "table": [
+            [
+              "สำนวน",
+              "ความหมาย"
+            ],
+            [
+              "learn the ropes",
+              "เรียนรู้วิธีทำงานใหม่จนคล่อง"
+            ],
+            [
+              "think outside the box",
+              "คิดนอกกรอบ หาทางใหม่ที่ไม่มีใครเคยลอง"
+            ]
+          ],
+          "examples": [
+            {
+              "en": "In my first month at the hotel, my colleagues helped me to learn the ropes.",
+              "th": "เดือนแรกที่โรงแรม เพื่อนร่วมงานช่วยให้ฉันเรียนรู้งานจนคล่อง"
+            },
+            {
+              "en": "Nan thought outside the box and asked the pupils what they wanted to read.",
+              "th": "แนนคิดนอกกรอบ แล้วถามนักเรียนว่าอยากอ่านอะไร"
+            }
+          ],
+          "structures": [
+            "idiom"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: interview answers",
+        "th": "เขียน: คำตอบในการสัมภาษณ์"
+      },
+      "exercises": [
+        {
+          "id": "d353-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ทัศนคติ; ความล้มเหลว)"
+          },
+          "text": "My ___ is positive. I learned a lot from my ___.",
+          "answer": [
+            "attitude",
+            "failure"
+          ]
+        },
+        {
+          "id": "d353-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "would",
+            "like",
+            "to",
+            "lead",
+            "a",
+            "small",
+            "team"
+          ],
+          "answer": "I would like to lead a small team",
+          "statementOnly": true
+        },
+        {
+          "id": "d353-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานโรสโน้มน้าวจนแนนยอมสมัครงานนี้",
+          "accept": [
+            "Yesterday Rose persuaded Nan to apply for the job",
+            "Yesterday Rose persuaded Nan to apply for this job",
+            "Rose persuaded Nan to apply for the job yesterday",
+            "Rose persuaded Nan to apply for this job yesterday",
+            "Yesterday, Rose persuaded Nan to apply for the job",
+            "Yesterday, Rose persuaded Nan to apply for this job"
+          ]
+        },
+        {
+          "id": "d353-write-04",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-attitude",
+          "prompt": "เขียนหนึ่งประโยคเรื่องทัศนคติของคุณหรือของคนที่คุณรู้จักต่องานหรือการเรียน ใช้ attitude",
+          "samples": [
+            {
+              "en": "My boss has a very positive attitude, so our team is happy.",
+              "th": "เจ้านายของฉันมีทัศนคติที่ดีมาก ทีมของเราจึงมีความสุข"
+            },
+            {
+              "en": "Your attitude is more important than your mistakes.",
+              "th": "ทัศนคติของคุณสำคัญกว่าความผิดพลาด"
+            }
+          ]
+        },
+        {
+          "id": "d353-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-failure"
+        }
+      ]
+    }
+  ]
+}
