@@ -313,6 +313,50 @@ export const hasThirdConditional = (s: string, participles: ReadonlySet<string>)
 /** would've / wouldn't've and pronoun'd + have + a past participle: the spoken forms of the regret card (317), lower case. */
 export const hasThirdConditionalContracted = (s: string, participles: ReadonlySet<string>): boolean =>
   [...s.matchAll(/\b(?:would(?:n't)?'ve|(?:i|you|he|she|it|we|they)'d\s+have)\s+(?:never\s+|not\s+|already\s+)?([a-z]+)\b/g)].some((m) => participles.has(m[1]) || PARTICIPLES.has(m[1]));
+/**
+ * Phase 4 weeks 47-48 (docs/CURRICULUM.md 7.3; were warnings of structure-not-yet): should / shouldn't have + past participle 323 (a regret or a
+ * criticism about the past), wish + a clause 324 (I wish I had / knew / could, I wish I had + participle, If only ...), must / might / may / can't /
+ * could (+ not) have + past participle 330 (a guess about the past) and a comma + who / which / where / whose after a noun or a name 331 (a
+ * non-defining relative). Not read: should / must / might have + a noun (You should have a ticket, She might have a cold), wish + person + noun
+ * (I wish you a good trip: old since day 187), wish to, questions (Leo, who is that?), a comma + where in a question (Excuse me, where is ...?).
+ */
+export const SHOULD_HAVE_DAY = 323;
+export const WISH_DAY = 324;
+export const PERFECT_MODALS_DAY = 330;
+export const NON_DEFINING_DAY = 331;
+const PERFECT_ADVERB = "(?:never\\s+|not\\s+|already\\s+|just\\s+|really\\s+)?";
+const isParticiple = (w: string, participles: ReadonlySet<string>) => participles.has(w) || PARTICIPLES.has(w);
+/** should / shouldn't / should not have + a past participle, should've / shouldn't've, and the question Should I have + participle (lower case). */
+export const hasShouldHave = (s: string, participles: ReadonlySet<string>): boolean =>
+  [...s.matchAll(new RegExp(`\\b(?:should(?:n't)?(?:\\s+not)?\\s+have|should(?:n't)?'ve|should(?:n't)?\\s+(?:i|you|he|she|it|we|they)\\s+have)\\s+${PERFECT_ADVERB}([a-z]+)\\b`, "g"))].some((m) => isParticiple(m[1], participles));
+/** must / might / may / can't / cannot / could (+ n't / not) + have + a past participle, and must've / might've / could've (lower case). */
+export const hasPerfectModal = (s: string, participles: ReadonlySet<string>): boolean =>
+  [...s.matchAll(new RegExp(`\\b(?:(?:must|mustn't|might|mightn't|may|can't|cannot|could|couldn't)(?:\\s+not)?\\s+have|(?:must|might|could)(?:n't)?'ve)\\s+${PERFECT_ADVERB}([a-z]+)\\b`, "g"))].some((m) => isParticiple(m[1], participles));
+const WISH_SUBJECT = `(?:i|you|he|she|it|we|they|there|${PROPER_NAMES.map((n) => n.toLowerCase()).join("|")}|(?:the|my|your|his|her|our|their)\\s+[a-z]+)`;
+const WISH_PAST = new Set(["was", "were", "wasn't", "weren't", "had", "hadn't", "'d", "could", "couldn't", "would", "wouldn't", "did", "didn't"]);
+/** wish / wishes / wished (+ that) + a subject + a past form or could / would (I wish I had more time, I wish I could swim), and If only + a subject. */
+export function hasWishClause(s: string, pastForms: ReadonlySet<string>): boolean {
+  if (new RegExp(`\\bif\\s+only\\s+${WISH_SUBJECT}\\b`).test(s)) return true;
+  const re = new RegExp(`\\bwish(?:es|ed)?\\s+(?:that\\s+)?${WISH_SUBJECT}(?:\\s+|(?='d))('d|[a-z']+)`, "g");
+  return [...s.matchAll(re)].some((m) => WISH_PAST.has(m[1]) || pastForms.has(m[1]));
+}
+/** wish / wishes / wished or If only before a clause: the past after them is unreal (a wish about now or a regret), not past time. Shared by the rules that read tense. */
+export const hasUnrealWishLead = (s: string): boolean => /\b(?:wish(?:es|ed)?|if\s+only)\b/i.test(s);
+const ND_PRONOUN = new Set(["who", "which", "where", "whose"]);
+/** A comma + who / which / where / whose + the start of a clause after a noun of the bank or a name, in a sentence that is not a question (lower case). */
+export function hasNonDefiningRelative(s: string, nouns: ReadonlySet<string>, verbs: ReadonlySet<string>, names: ReadonlySet<string> = NAME_WORDS): boolean {
+  if (s.trim().endsWith("?")) return false;
+  const t = s.replace(/[’]/g, "'").toLowerCase().match(/[a-z]+(?:'[a-z]+)?|[,:;?]/g) ?? [];
+  for (let i = 2; i < t.length - 1; i++) {
+    if (!ND_PRONOUN.has(t[i]) || t[i - 1] !== ",") continue;
+    const prev = t[i - 2];
+    if (!(nouns.has(prev) || names.has(prev))) continue;
+    // the clause starts with a verb, an auxiliary, a subject or a determiner ("who lives", "where Mali lives", "whose mother"), not "which or that"
+    const next = t[i + 1];
+    if (verbs.has(next) || REL_AUX.has(next) || REL_SUBJECT.has(next) || REL_DET.has(next) || names.has(next) || nouns.has(next)) return true;
+  }
+  return false;
+}
 const SPEECH_BEFORE_WHERE = /^(?:ask|asks|asked|tell|tells|told)$/;
 /**
  * A relative clause with where / whose after a noun of the bank: "the place where we met", "the town where Ray was born", "the woman whose bag is red".
@@ -501,6 +545,10 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "it-adj-to": { day: IT_ADJ_TO_DAY, what: "It is + adjective (+ for + someone) + to + verb (It is important to save water. It is easy for me to sort rubbish)" },
   "third-conditional": { day: THIRD_CONDITIONAL_DAY, what: "the third conditional: if + had + past participle, would (not) have + past participle for a past that did not happen (If Nan had taken her phone, she would have caught the flight)" },
   "third-conditional-regret": { day: THIRD_CONDITIONAL_REGRET_DAY, what: "the third conditional about your own mistakes, in speech: would've / wouldn't have, I'd have, If I'd known (If I'd checked the time, I wouldn't have missed the train)" },
+  "should-have": { day: SHOULD_HAVE_DAY, what: "should / shouldn't have + past participle for a regret or a criticism about the past (I should have gone to bed earlier. You shouldn't have eaten so much)" },
+  wish: { day: WISH_DAY, what: "I wish + the past for a wish about now (I wish I had more time. I wish I could swim), and I wish I had + past participle for a regret about the past" },
+  "perfect-modals-deduction": { day: PERFECT_MODALS_DAY, what: "must / might / can't have + past participle for a guess about the past (He must have been tired. She might have missed the bus. It can't have been Leo)" },
+  "non-defining-relative": { day: NON_DEFINING_DAY, what: "a non-defining relative clause: a comma + who / which / where after a name or a known thing, never that (Songkran, which is in April, is a water festival)" },
   "purpose": { day: PURPOSE_DAY, what: "purpose: to / in order to + verb and so that + a clause (I use an app to learn English. I saved money so that I could buy a bike)" },
   "past-perfect-story": { day: PAST_PERFECT_STORY_DAY, what: "the past perfect against the past simple in a story with when (When we arrived, the bus had left = it left before we arrived; When we arrived, the bus left = after)" },
   "modals-deduction": { day: MODALS_DEDUCTION_DAY, what: "might / may for possibility and must be / can't be for a deduction about now (It might rain. He must be tired. It can't be the cat)" },
@@ -832,6 +880,17 @@ function gates(ctx: RuleContext): Map<string, GrammarGate & { base?: string }> {
   out.set("it is + adjective + to (it-adj-to)", { structure: "it-adj-to", day: IT_ADJ_TO_DAY, verbs: verbBases, adjectives: allAdjectives, what: "It is + adjective + to + verb (It is important to save water)", fix: `Use a verb-ing subject ("Saving water is important") or the adjective alone ("It is easy"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("would have + participle (third conditional)", { structure: "third-conditional", day: THIRD_CONDITIONAL_DAY, verbs: participles, what: "the third conditional (would / wouldn't have + past participle: I would have gone)", fix: `Tell what happened in the past simple ("Nan forgot her phone, so she missed the flight"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("would've / 'd have + participle (third conditional, spoken)", { structure: "third-conditional-regret", day: THIRD_CONDITIONAL_REGRET_DAY, verbs: participles, what: "the spoken third conditional (would've, I'd have + past participle)", fix: `Write the full form "would have" (taught on day ${THIRD_CONDITIONAL_DAY}), or explain the form in the \`glossary\` of a read_passage.` });
+  const pastForms = new Set<string>();
+  for (const { item } of ctx.bank.values()) {
+    if (item.pos !== "verb") continue;
+    const past = item.forms?.past;
+    if (past) for (const x of past.toLowerCase().split("/")) pastForms.add(x.trim());
+    else for (const f of surfaceForms(item)) if (/ed$/.test(f) && f !== item.word.toLowerCase()) pastForms.add(f);
+  }
+  out.set("should have + participle", { structure: "should-have", day: SHOULD_HAVE_DAY, verbs: participles, what: "should / shouldn't have + past participle (I should have gone to bed earlier)", fix: `Use the past simple and "should" for advice now ("I went to bed late. I should go to bed earlier"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("wish + clause", { structure: "wish", day: WISH_DAY, verbs: pastForms, what: "wish + a clause (I wish I had more time, I wish I could swim, If only ...)", fix: `Use "I want" / "I would like" ("I want more time"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set("must / might / can't have + participle (deduction)", { structure: "perfect-modals-deduction", day: PERFECT_MODALS_DAY, verbs: participles, what: "a perfect modal for a guess about the past (must / might / can't / could have + past participle: He must have been tired)", fix: `Use "I think" / "maybe" + the past simple ("Maybe he was tired"), or explain the form in the \`glossary\` of a read_passage.` });
+  out.set(", who / which (non-defining relative)", { structure: "non-defining-relative", day: NON_DEFINING_DAY, nouns: nounWords, verbs: verbForms, what: "a non-defining relative clause (a comma + who / which / where / whose: My friend, who lives in Chiang Mai, is a nurse)", fix: `Use two sentences ("My friend lives in Chiang Mai. She is a nurse"), or explain the form in the \`glossary\` of a read_passage.` });
   out.set("reported time / place words", { structure: "reported-time-place", day: REPORTED_TIME_PLACE_DAY, verbs: finite, what: "a time word of a report told later (that day, the next day, the day before, the previous week) in a reported statement", fix: `Keep the words of the speaker in a direct quote (He said: "I will come tomorrow."), or tell it as a fact with a day ("He came on Friday").` });
   out.set("more + adjective", { structure: "comparative-more", day: COMPARATIVE_MORE_DAY, adjectives: moreAdj, what: 'the comparative with "more" + a long adjective (more expensive)', fix: `Rewrite the sentence without a comparison, or explain "more" in the \`glossary\` of a read_passage.` });
   out.set("most + adjective", { structure: "superlative", day: SUPERLATIVE_DAY, adjectives: mostAdj, what: `the superlative with "most" + a long adjective (the most expensive; superlatives come on day ${SUPERLATIVE_DAY})`, fix: `Rewrite the sentence without a superlative, or explain "most" in the \`glossary\` of a read_passage.` });
@@ -974,6 +1033,14 @@ export function usedForms(text: string, gate: Gates, allowed: ReadonlySet<string
     add("it is + adjective + to (it-adj-to)", !!ia && hasItAdjTo(s, ia.adjectives ?? new Set(), ia.verbs ?? new Set()));
     const tc = gate.get("would have + participle (third conditional)");
     add("would have + participle (third conditional)", !!tc && hasThirdConditional(s, tc.verbs ?? new Set()));
+    const sh = gate.get("should have + participle");
+    add("should have + participle", !!sh && hasShouldHave(s, sh.verbs ?? new Set()));
+    const wc = gate.get("wish + clause");
+    add("wish + clause", !!wc && hasWishClause(s, wc.verbs ?? new Set()));
+    const pm = gate.get("must / might / can't have + participle (deduction)");
+    add("must / might / can't have + participle (deduction)", !!pm && hasPerfectModal(s, pm.verbs ?? new Set()));
+    const nd = gate.get(", who / which (non-defining relative)");
+    add(", who / which (non-defining relative)", !!nd && hasNonDefiningRelative(s, nd.nouns ?? new Set(), nd.verbs ?? new Set()));
     const tr = gate.get("would've / 'd have + participle (third conditional, spoken)");
     add("would've / 'd have + participle (third conditional, spoken)", !!tr && hasThirdConditionalContracted(s, tr.verbs ?? new Set()));
   }

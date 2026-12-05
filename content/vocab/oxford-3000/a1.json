@@ -12765,5 +12765,29 @@
     "examples": [{ "en": "We can help wildlife. For example, we can pick up plastic.", "th": "เราช่วยสัตว์ป่าได้ ตัวอย่างเช่น เราเก็บพลาสติกได้" }, { "en": "Can you give me an example?", "th": "ช่วยยกตัวอย่างให้หน่อยได้ไหม" }],
     "collocations": ["for example", "give an example"],
     "forms": { "plural": "examples" }
+  },
+  {
+    "id": "v-here",
+    "word": "here",
+    "pos": "adverb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/hɪr/", "uk": "/hɪə/" },
+    "th": "ที่นี่",
+    "topics": ["places_city"],
+    "examples": [{ "en": "Please wait here.", "th": "กรุณารอที่นี่" }, { "en": "Shorts are not appropriate here.", "th": "ที่นี่ใส่กางเกงขาสั้นไม่เหมาะ" }],
+    "collocations": ["over here", "come here"],
+    "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-different",
+    "word": "different",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈdɪfrənt/", "uk": "/ˈdɪfrənt/" },
+    "th": "แตกต่าง, ไม่เหมือนกัน",
+    "topics": ["communication"],
+    "examples": [{ "en": "I wish my job were different.", "th": "ฉันอยากให้งานของฉันไม่เป็นแบบนี้" }, { "en": "Leo and Ann like different games.", "th": "ลีโอกับแอนชอบเกมคนละแบบ" }],
+    "collocations": ["different from"],
+    "forms": { "comparative": "more different", "superlative": "most different" }
   }
 ]

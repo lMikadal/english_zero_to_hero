@@ -1,0 +1,234 @@
+{
+  "day": 329,
+  "phase": 4,
+  "week": 47,
+  "type": "challenge",
+  "cefr": "B1",
+  "title": {
+    "en": "Challenge: advice to a friend",
+    "th": "ภารกิจ: เขียนคำแนะนำถึงเพื่อน"
+  },
+  "objectives": [
+    {
+      "en": "Write a short message of advice (65-75 words) with should have, shouldn't have and I wish",
+      "th": "เขียนข้อความให้คำแนะนำสั้น ๆ (65-75 คำ) ด้วย should have, shouldn't have และ I wish"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d329-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม"
+          },
+          "text": "You should have gone to bed at ten.",
+          "ipa": "/ju ˈʃʊd əv ɡɔːn tə bed ət ten/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a model message",
+        "th": "ฟัง: ข้อความตัวอย่าง"
+      },
+      "exercises": [
+        {
+          "id": "d329-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Hi Nan, I'm sorry that you had a hard week. I think you stayed up too late: you shouldn't have worked until midnight every night. You should have gone to bed at ten. Next week, please try two things. First, turn off your phone an hour before bed. Then go for a short walk after school. I wish I had more spare time, because then we could walk together! Love, Rose",
+          "question": {
+            "en": "What does Rose think was Nan's problem?",
+            "th": "โรสคิดว่าปัญหาของแนนคืออะไร"
+          },
+          "choices": [
+            "She stayed up too late.",
+            "She was ill.",
+            "She lost her phone."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d329-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Hi Nan, I'm sorry that you had a hard week. I think you stayed up too late: you shouldn't have worked until midnight every night. You should have gone to bed at ten. Next week, please try two things. First, turn off your phone an hour before bed. Then go for a short walk after school. I wish I had more spare time, because then we could walk together! Love, Rose",
+          "question": {
+            "en": "What two things should Nan try next week?",
+            "th": "สัปดาห์หน้าแนนควรลองทำอะไรสองอย่าง"
+          },
+          "choices": [
+            "Turn off her phone before bed and walk after school.",
+            "Stay up late and sleep in the afternoon.",
+            "Drink more coffee and work at night."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d329-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "You shouldn't have worked until midnight every night."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: your ideas first",
+        "th": "พูด: เล่าความคิดก่อนเขียน"
+      },
+      "exercises": [
+        {
+          "id": "d329-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I'm sorry that you had a hard week.",
+            "You shouldn't have worked until midnight.",
+            "You should have gone to bed at ten.",
+            "Turn off your phone an hour before bed.",
+            "Go for a short walk after school.",
+            "I wish I had more spare time."
+          ]
+        },
+        {
+          "id": "d329-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่าความคิดก่อนเขียน"
+          },
+          "prompt": "Before you write, say your ideas: a friend had a bad week (you can invent it). What happened? What should your friend have done? What can your friend try next week? Say one wish.",
+          "sampleAnswer": "My friend Tom ate fast food every day last week, and now he feels weak. He should have cooked at home, and he shouldn't have had so many soft drinks. Next week he can make his own lunch. I wish I could cook for him!",
+          "keywords": [
+            "should have",
+            "i wish"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Rose's message",
+        "th": "อ่าน: ข้อความของโรส"
+      },
+      "exercises": [
+        {
+          "id": "d329-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Hi Nan, I'm sorry that you had a hard week. I think you stayed up too late: you shouldn't have worked until midnight every night. You should have gone to bed at ten. Next week, please try two things. First, turn off your phone an hour before bed. Then go for a short walk after school. I wish I had more spare time, because then we could walk together! Love, Rose",
+          "questions": [
+            {
+              "question": {
+                "en": "What should Nan have done?",
+                "th": "แนนน่าจะทำอะไร"
+              },
+              "choices": [
+                "Gone to bed at ten.",
+                "Worked until midnight.",
+                "Gone for a walk at night."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which sentence is a wish?",
+                "th": "ประโยคไหนเป็นสิ่งที่อยากให้เป็น"
+              },
+              "choices": [
+                "I wish I had more spare time.",
+                "Next week, please try two things.",
+                "Then go for a short walk after school."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write your message",
+        "th": "เขียนข้อความของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d329-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Turn",
+            "off",
+            "your",
+            "phone",
+            "an",
+            "hour",
+            "before",
+            "bed"
+          ],
+          "answer": "Turn off your phone an hour before bed",
+          "statementOnly": true
+        },
+        {
+          "id": "d329-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เธอไม่น่าทำงานจนเที่ยงคืนเลย",
+          "accept": [
+            "You shouldn't have worked until midnight"
+          ]
+        },
+        {
+          "id": "d329-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าฉันอยู่ใกล้เธอกว่านี้ก็ดีสิ",
+          "accept": [
+            "I wish I lived closer to you",
+            "If only I lived closer to you",
+            "I wish I lived nearer to you",
+            "If only I lived nearer to you"
+          ]
+        },
+        {
+          "id": "d329-write-04",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนข้อความถึงเพื่อนตามรายการตรวจ แล้วอ่านทวนว่าครบทุกข้อ"
+          },
+          "prompt": "Write a message to a friend who had a bad week (65-75 words). Check: 1) say what happened, 2) one sentence with should have, 3) one with shouldn't have, 4) two ideas for next week, 5) one sentence with I wish, 6) 65-75 words.",
+          "minWords": 65
+        }
+      ]
+    }
+  ]
+}

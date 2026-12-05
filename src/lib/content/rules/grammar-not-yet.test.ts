@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "../schema";
 import type { LoadedLesson } from "../loader";
 import { buildContext } from "./context";
-import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, RELATIVE_WHERE_WHOSE_DAY, PHRASAL_VERBS_1_DAY, PHRASAL_VERBS_2_DAY, MODALS_DEDUCTION_DAY, THERE_WAS_DAY, REFLEXIVES_DAY, PAST_PERFECT_DAY, PAST_PERFECT_STORY_DAY, PP_CONTINUOUS_DAY, PERFECT_PASSIVE_DAY, REPORTED_STATEMENTS_DAY, REPORTED_TIME_PLACE_DAY, REPORTED_QUESTIONS_DAY, REPORTED_COMMANDS_DAY, ALTHOUGH_HOWEVER_DAY, PURPOSE_DAY, DESPITE_DAY, IT_ADJ_TO_DAY, THIRD_CONDITIONAL_DAY, THIRD_CONDITIONAL_REGRET_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
+import { GRAMMAR_NOT_BEFORE, GRAMMAR_STRUCTURES, IRREGULAR_PAST_DAYS, COMPARATIVE_DAY, COMPARATIVE_MORE_DAY, SUPERLATIVE_DAY, GOING_TO_DAY, GOING_TO_QUESTION_DAY, INFINITIVE_WANT_DAY, WILL_DAY, SHOULD_DAY, MUST_DAY, HAVE_TO_DAY, HAVE_TO_PAST_FUTURE_DAY, THERE_DAY, SOME_ANY_DAY, MUCH_MANY_DAY, WOULD_LIKE_DAY, QUESTION_WORDS_DAY, WHICH_WHOSE_DAY, HOW_QUESTIONS_DAY, PREP_PLACE_DAY, DIRECTIONS_DAY, PRESENT_PERFECT_DAY, PP_QUESTION_DAY, JUST_ALREADY_YET_DAY, BEEN_GONE_DAY, PARTICIPLE_DAYS, TOO_ENOUGH_DAY, ADVERB_MANNER_DAY, PAST_CONTINUOUS_DAY, USED_TO_DAY, GERUND_DAY, FEW_LITTLE_DAY, SO_BECAUSE_DAY, FOR_SINCE_DAY, PP_VS_PAST_DAY, ZERO_CONDITIONAL_DAY, TIME_CLAUSES_DAY, FIRST_CONDITIONAL_DAY, PC_FUTURE_DAY, SECOND_CONDITIONAL_DAY, IF_I_WERE_DAY, BUT_DAY, COULD_ABLE_DAY, ED_ING_DAY, MAKE_DO_DAY, BOTH_EITHER_DAY, AS_AS_DAY, PASSIVE_PRESENT_DAY, PASSIVE_QUESTION_DAY, PASSIVE_PAST_DAY, RELATIVE_DAY, OBJECT_RELATIVE_DAY, RELATIVE_WHERE_WHOSE_DAY, PHRASAL_VERBS_1_DAY, PHRASAL_VERBS_2_DAY, MODALS_DEDUCTION_DAY, THERE_WAS_DAY, REFLEXIVES_DAY, PAST_PERFECT_DAY, PAST_PERFECT_STORY_DAY, PP_CONTINUOUS_DAY, PERFECT_PASSIVE_DAY, REPORTED_STATEMENTS_DAY, REPORTED_TIME_PLACE_DAY, REPORTED_QUESTIONS_DAY, REPORTED_COMMANDS_DAY, ALTHOUGH_HOWEVER_DAY, PURPOSE_DAY, DESPITE_DAY, IT_ADJ_TO_DAY, THIRD_CONDITIONAL_DAY, THIRD_CONDITIONAL_REGRET_DAY, SHOULD_HAVE_DAY, WISH_DAY, PERFECT_MODALS_DAY, NON_DEFINING_DAY, checkGrammarNotYet, thirdPersonS } from "./grammar-not-yet";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
@@ -1154,5 +1154,49 @@ describe("phase 4 weeks 45-46: despite / in spite of 309, It is + adjective + to
       expect(has(317, t, 317), t).toBe(false);
     }
     for (const t of ["I would have come.", "I'd like to come.", "I'd have a tea, please.", "If I'd known, I would have come."]) expect(has(316, t, 317), t).toBe(false);
+  });
+});
+
+describe("phase 4 weeks 47-48: should have 323, wish 324, the perfect modals of deduction 330, non-defining relatives 331 (were warnings of structure-not-yet)", () => {
+  const vb = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
+  const noun = (word: string) => vocabItem({ id: `v-${word}`, word, pos: "noun" });
+  const bank = [vb("go", { past: "went", pastParticiple: "gone" }), vb("eat", { past: "ate", pastParticiple: "eaten" }), vb("visit"), vb("leave", { past: "left", pastParticiple: "left" }),
+    vb("see", { past: "saw", pastParticiple: "seen" }), vb("know", { past: "knew", pastParticiple: "known" }), vb("live"), vb("sleep", { past: "slept", pastParticiple: "slept" }),
+    vb("take", { past: "took", pastParticiple: "taken" }), vb("wish"), vb("swim", { past: "swam", pastParticiple: "swum" }),
+    noun("friend"), noun("house"), noun("man"), noun("mother"), noun("bank"), noun("ticket"), noun("cold"), noun("tea"), noun("festival"), noun("town")];
+  const at = (day: number, t: string) => check(on(day, say(day, t)), bank);
+  const has = (day: number, t: string, d: number) => at(day, t).some((p) => p.message.includes(`first allowed on day ${d}`));
+  it("registers the days and the structures", () => {
+    expect([SHOULD_HAVE_DAY, WISH_DAY, PERFECT_MODALS_DAY, NON_DEFINING_DAY]).toEqual([323, 324, 330, 331]);
+    for (const [id, day] of [["should-have", 323], ["wish", 324], ["perfect-modals-deduction", 330], ["non-defining-relative", 331]] as const) expect(GRAMMAR_STRUCTURES[id], id).toMatchObject({ day });
+  });
+  it("should / shouldn't / should not have + past participle and should've are gated at 323 (an error); should have + a noun stays free", () => {
+    for (const t of ["You should have visited Mali.", "We shouldn't have eaten it.", "I should've gone to bed earlier.", "He should not have left.", "Should I have taken it?"]) {
+      expect(has(322, t, 323), t).toBe(true);
+      expect(has(323, t, 323), t).toBe(false);
+    }
+    expect(at(322, "You should have visited Mali.").every((p) => p.severity !== "warning")).toBe(true);
+    for (const t of ["You should have a ticket.", "You should go to bed.", "We should have some tea.", "You shouldn't eat it."]) expect(has(250, t, 323), t).toBe(false);
+  });
+  it("wish + a clause (I wish I had, I wish I knew, I wish I could, I wish I had + participle) and if only are gated at 324; wish + person + noun is old and free", () => {
+    for (const t of ["I wish I had more time.", "I wish I knew the answer.", "I wish I could swim.", "Leo wishes he lived near the sea.", "I wish I had gone to bed earlier.", "I wish that I was taller.", "If only I had more time.", "I wish you were here.", "We wish it wasn't so hot."]) {
+      expect(has(323, t, 324), t).toBe(true);
+      expect(has(324, t, 324), t).toBe(false);
+    }
+    for (const t of ["I wish you a happy birthday.", "We wish you a good trip.", "I wish him a good game and I hope he improves.", "I wish you luck.", "Make a wish."]) expect(has(250, t, 324), t).toBe(false);
+  });
+  it("must / might / may / can't / could (+ not) have + past participle and must've / might've are gated at 330 (an error); have + a noun stays free", () => {
+    for (const t of ["He must have been tired.", "She might have gone home.", "It can't have been the cat.", "They may not have seen it.", "Leo must've left it on the bus.", "It could have been Dan.", "He couldn't have known.", "It cannot have been Leo.", "She mightn't have seen it."]) {
+      expect(has(329, t, 330), t).toBe(true);
+      expect(has(330, t, 330), t).toBe(false);
+    }
+    for (const t of ["You must have a ticket.", "She might have a cold.", "He must be tired.", "It can't be the cat.", "We may have some tea.", "I would have gone."]) expect(has(250, t, 330), t).toBe(false);
+  });
+  it("a comma + who / which / where / whose after a noun or a name (a non-defining relative) is gated at 331; questions and defining relatives stay free", () => {
+    for (const t of ["My friend, who lives in Chiang Mai, is a nurse.", "Leo, who is nine, likes chess.", "The house, which is old, is big.", "Mali, who lives in Chiang Mai, paints.", "We went to the town, where Ray was born.", "Ann, whose mother is a lawyer, is clever.", "Ray visited Bangkok, which is the capital."]) {
+      expect(has(330, t, 331), t).toBe(true);
+      expect(has(331, t, 331), t).toBe(false);
+    }
+    for (const t of ["Who is that man?", "Leo, who is that?", "Excuse me, where is the bank?", "The man who lives here is a doctor.", "Ann, where are you?", "It was cold, which bag did you take?", "I know Leo, and he knows me.", "Use who or that for people, which or that for things."]) expect(has(250, t, 331), t).toBe(false);
   });
 });

@@ -10,6 +10,8 @@ import { checkedEnglish } from "./grammar-not-yet";
 import { tokenize } from "./lexicon";
 
 export const WRONG_COMPARATIVE_RULE = "wrong-comparative";
+/** Compound nouns that start with an adjective: "more free time", "more soft drinks" is more of the noun, not a comparative of free (week 47). */
+const COMPOUND_NOUNS = new Set(["free time", "soft drink", "soft drinks"]);
 const ALWAYS_WRONG = ["gooder", "badder", "worser", "more bad", "more worse", "more good", "more better", "more worser"];
 /**
  * Adjectives that take both forms (quieter / more quiet, friendlier / more friendly): "more X" is correct for them, so it is not an error and the
@@ -53,7 +55,7 @@ export function checkWrongComparative(ctx: RuleContext): Problem[] {
             let hit = false;
             for (let i = 0; i < t.length && !hit; i++) {
               if (wrong.has(t[i])) { problem(wrong.get(t[i])!); hit = true; }
-              else if (i + 1 < t.length && wrong.has(`${t[i]} ${t[i + 1]}`)) { problem(wrong.get(`${t[i]} ${t[i + 1]}`)!); hit = true; }
+              else if (i + 1 < t.length && wrong.has(`${t[i]} ${t[i + 1]}`) && !COMPOUND_NOUNS.has(`${t[i + 1]} ${t[i + 2] ?? ""}`)) { problem(wrong.get(`${t[i]} ${t[i + 1]}`)!); hit = true; }
               else {
                 const comparativeEnds = comparatives.has(t[i]) ? i : t[i] === "more" && moreAdjectives.has(t[i + 1] ?? "") ? i + 1 : -1;
                 if (comparativeEnds >= 0 && THAN_TYPOS.has(t[comparativeEnds + 1] ?? "")) { problem(`after a comparative the word is "than", not "${t[comparativeEnds + 1]}"`); hit = true; }

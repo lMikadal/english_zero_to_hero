@@ -66,3 +66,21 @@ describe("matchesAny", () => {
     expect(matchesAny(" ?! ", [""])).toBe(false);
   });
 });
+
+describe("normalizeAnswer: colon and semicolon (review PR 123: a colon cannot be heard in a dictation)", () => {
+  it("removes : and ; like . ! ? ,", () => {
+    expect(normalizeAnswer("It is obvious: it must have been the cat.")).toBe("it is obvious it must have been the cat");
+    expect(normalizeAnswer("Leo:yes;no")).toBe("leo yes no");
+  });
+  it("a colon, a comma and a full stop between the same clauses grade the same", () => {
+    const accepted = ["The cat can't have eaten the cake: it was asleep on the sofa all night"];
+    for (const t of ["The cat can't have eaten the cake. It was asleep on the sofa all night.", "The cat can't have eaten the cake, it was asleep on the sofa all night", "The cat cannot have eaten the cake; it was asleep on the sofa all night"])
+      expect(matchesAny(t, accepted), t).toBe(true);
+  });
+  it("nothing wrong becomes right: other words still differ, and a colon never joins two words", () => {
+    expect(matchesAny("The cat must have eaten the cake: it was asleep", ["The cat can't have eaten the cake: it was asleep"])).toBe(false);
+    expect(matchesAny("it is obvious it must", ["it is obvious: it must"])).toBe(true);
+    expect(matchesAny("obviousit must", ["obvious: it must"])).toBe(false);
+    expect(normalizeAnswer(" : ; ")).toBe("");
+  });
+});

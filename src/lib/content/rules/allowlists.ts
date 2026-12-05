@@ -56,6 +56,7 @@ export const NUMBER_WORDS_WITHOUT_ENTRY: readonly string[] = [];
  */
 export const PROPER_NAMES: readonly string[] = [
   "Sam", "Ann", "Ben", "Mai", "Tom", "Nok", "Max", "Jen", "Jim", "Lek", "Jack", "Pim", "Kate", "Lisa", "Fon", "Rose", "Dan", "Leo", "Mali", "Ray", "Nan", "Thailand", "Bangkok", "England", "Japan", "Chiang",
+  "Thai", "Songkran", "Loy", "Krathong", // week 48: the Thai festivals (Songkran, Loy Krathong; a krathong is the small float) and the word Thai, not Oxford words
 ];
 
 /**
@@ -78,7 +79,7 @@ export const CALENDAR_WORDS: readonly string[] = [
 ];
 
 /** Names that are not people (no Thai spelling is required). */
-export const PLACE_NAMES: readonly string[] = ["Thailand", "Bangkok", "England", "Japan", "Chiang"];
+export const PLACE_NAMES: readonly string[] = ["Thailand", "Bangkok", "England", "Japan", "Chiang", "Thai", "Songkran", "Loy", "Krathong"];
 
 /**
  * People whose Thai spelling is also an everyday Thai word (ไหม = the question particle, นก = bird, เล็ก = small, ฝน = rain):
@@ -122,6 +123,8 @@ export const BLOCKED_WORDS: readonly string[] = [
  * a natural alternative a learner who knows more would type, none changes the meaning.
  */
 export const EXTRA_ACCEPT_ALLOWED: Record<string, string> = {
+  "d327-write-04:sooner": "soon is taught; sooner is its comparative (wished he had stopped sooner), review of PR 123",
+  "d329-write-03:nearer": "near is taught; nearer is its comparative (lived nearer to you), review of PR 123",
   "d240-write-04:whom": "formal object relative (The man whom we met); correct English a learner may know, review of PR 103",
   "d001-write-02:pleased": "natural greeting alternative (day 1)",
   "d001-write-02:glad": "natural greeting alternative (day 1)",

@@ -58,3 +58,10 @@ describe("synonym-comparative-accept (warning): เย็นกว่า / ห�
     expect(checkSynonymComparativeAccept(ctx(tr("ห้องนี้สะอาดกว่า", ["This room is cleaner"])))).toEqual([]);
   });
 });
+
+describe("possessive-accept (review PR 123): her + a body part after injure / hurt / break / cut keeps the possessive", () => {
+  it("does not ask for the ankle in Nan injured her ankle", () => {
+    expect(checkPossessiveAccept(ctx(tr("แนนทำข้อเท้าบาดเจ็บที่ยิม", ["Nan injured her ankle at the gym"])))).toEqual([]);
+    expect(checkPossessiveAccept(ctx(tr("แนนเจ็บเข่า", ["Nan hurt her knee"])))).toEqual([]);
+  });
+});

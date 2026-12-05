@@ -8,7 +8,7 @@
 import type { Problem } from "../loader";
 import type { Exercise } from "../schema";
 import type { RuleContext } from "./context";
-import { checkedEnglish, hasPastPerfect } from "./grammar-not-yet";
+import { checkedEnglish, hasPastPerfect, hasUnrealWishLead } from "./grammar-not-yet";
 
 export const PAST_PERFECT_FORM_RULE = "past-perfect-form";
 export const REFLEXIVE_FORM_RULE = "reflexive-form";
@@ -128,6 +128,8 @@ export function checkLonePastPerfect(ctx: RuleContext): Problem[] {
             if (!hasPastPerfect(s, participles, bases)) return;
             // the if clause of a third conditional (week 46: If she had taken her phone, she wouldn't have missed it) is not a narrative past perfect
             if (/\bif\b/.test(s) && /\bwould(?:n't)?\b|'d\s+have\b|\bwould(?:n't)?'ve\b/.test(s)) return;
+            // wish / If only + had + participle (week 47: I wish I had never started smoking) is a regret, not a narrative past perfect
+            if (hasUnrealWishLead(s)) return;
             const prev = sents[i - 1] ?? "";
             const presentBefore = prev !== "" && PRESENT_BE_HAVE.test(prev) && !hasPast(prev) && !STRONG_ANCHOR.test(s);
             const anchored = ANCHOR.test(s) || ANCHOR.test(prev) || hasPast(s.replace(/\b(?:had|'d)\s+(?:[a-z]+\s+)?[a-z]+/g, "")) || hasPast(prev);

@@ -1,0 +1,429 @@
+{
+  "day": 332,
+  "phase": 4,
+  "week": 48,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Songkran: the Thai New Year",
+    "th": "สงกรานต์: ปีใหม่ไทย"
+  },
+  "objectives": [
+    {
+      "en": "Explain simply what people do at Songkran",
+      "th": "อธิบายง่าย ๆ ว่าคนทำอะไรกันช่วงสงกรานต์"
+    },
+    {
+      "en": "Answer a visitor's questions about Songkran",
+      "th": "ตอบคำถามนักท่องเที่ยวเรื่องสงกรานต์"
+    },
+    {
+      "en": "Use the words fight, elderly, pray, gather, southern, decoration, throw",
+      "th": "ใช้คำ fight, elderly, pray, gather, southern, decoration, throw"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-fight",
+    "v-elderly",
+    "v-pray",
+    "v-gather",
+    "v-southern",
+    "v-decoration",
+    "v-throw"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /θ/ in throw",
+        "th": "เสียง /θ/ ใน throw"
+      },
+      "exercises": [
+        {
+          "id": "d332-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "th",
+          "ipa": "/θ/",
+          "tipTh": "throw ขึ้นต้นด้วย /θ/ ปลายลิ้นแตะฟันบนเบา ๆ แล้วเป่าลมออก ตามด้วย r ทันที /θroʊ/ คนไทยมักออกเป็น /t/ หรือ /s/ ซึ่งทำให้ฟังเป็นคำอื่น ฝึกกับ thank และ three ที่ขึ้นต้นด้วย /θ/ เหมือนกัน",
+          "examples": [
+            "throw",
+            "thank",
+            "three"
+          ]
+        },
+        {
+          "id": "d332-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม"
+          },
+          "text": "At Songkran, people throw water at their friends.",
+          "ipa": "/æt ˈsɑːŋkrɑːn ˈpiːpl θroʊ ˈwɔːtər æt ðer frendz/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Songkran",
+        "th": "ฟัง: สงกรานต์"
+      },
+      "exercises": [
+        {
+          "id": "d332-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Leo: Last Songkran, Ann and I had a water fight in our street. We threw water at everyone, and everyone threw water at us! Our street had colourful decorations, and it was very hot, so the water felt great.",
+          "question": {
+            "en": "What did Leo and Ann do last Songkran?",
+            "th": "สงกรานต์ที่แล้วลีโอกับแอนทำอะไร"
+          },
+          "choices": [
+            "They had a water fight in their street.",
+            "They stayed at home.",
+            "They went to the sea."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d332-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-fight"
+            },
+            {
+              "vocabId": "v-elderly"
+            },
+            {
+              "vocabId": "v-pray"
+            },
+            {
+              "vocabId": "v-gather"
+            },
+            {
+              "vocabId": "v-southern"
+            },
+            {
+              "vocabId": "v-decoration"
+            },
+            {
+              "vocabId": "v-throw"
+            }
+          ]
+        },
+        {
+          "id": "d332-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Songkran is not only water fights. Families gather at home, and many people go to the temple to pray. We also pour a little water over the hands of elderly people, because we respect them. People do this everywhere, from northern to southern Thailand.",
+          "question": {
+            "en": "Why do people pour water over the hands of elderly people?",
+            "th": "ทำไมคนรดน้ำที่มือผู้สูงอายุ"
+          },
+          "choices": [
+            "Because they respect them.",
+            "To wash their hands.",
+            "To start a water fight."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d332-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Families gather at home, and many people go to the temple to pray."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: explain Songkran",
+        "th": "พูด: อธิบายสงกรานต์"
+      },
+      "exercises": [
+        {
+          "id": "d332-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "At Songkran, people throw water at their friends.",
+            "We had a water fight in our street.",
+            "Families gather at home.",
+            "Many people go to the temple to pray.",
+            "We pour a little water over the hands of elderly people.",
+            "The streets have colourful decorations.",
+            "People celebrate Songkran everywhere, from northern to southern Thailand."
+          ]
+        },
+        {
+          "id": "d332-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: อธิบายสงกรานต์ให้นักท่องเที่ยวฟัง"
+          },
+          "scenario": {
+            "en": "A visitor from England is staying at a hotel in Bangkok in April. He asks you about Songkran.",
+            "th": "นักท่องเที่ยวจากอังกฤษพักที่โรงแรมในกรุงเทพฯ ช่วงเดือนเมษายน เขาถามคุณเรื่องสงกรานต์"
+          },
+          "aiRole": "a friendly visitor from England",
+          "goals": [
+            {
+              "en": "Explain what Songkran is",
+              "th": "อธิบายว่าสงกรานต์คืออะไร"
+            },
+            {
+              "en": "Say what people do",
+              "th": "เล่าว่าคนทำอะไรกัน"
+            },
+            {
+              "en": "Describe a custom for elderly people",
+              "th": "เล่าธรรมเนียมเกี่ยวกับผู้สูงอายุ"
+            },
+            {
+              "en": "Give the visitor one piece of advice",
+              "th": "ให้คำแนะนำนักท่องเที่ยวหนึ่งข้อ"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hi! Everyone is talking about Songkran. What is it?",
+                "th": "สวัสดี ทุกคนพูดถึงสงกรานต์ มันคืออะไรเหรอ"
+              },
+              "sample": {
+                "en": "Songkran, which is the Thai New Year, is in the middle of April.",
+                "th": "สงกรานต์ ซึ่งเป็นวันปีใหม่ไทย อยู่กลางเดือนเมษายน"
+              },
+              "hint": {
+                "th": "บอกว่าสงกรานต์คืออะไร ลองใช้ , which"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thanks. What do people do?",
+                "th": "ขอบคุณ แล้วคนทำอะไรกันบ้าง"
+              },
+              "sample": {
+                "en": "Families gather at home, and many people go to the temple. In the streets, people throw water at everyone.",
+                "th": "ครอบครัวมารวมตัวกันที่บ้าน และหลายคนไปวัด บนถนนคนสาดน้ำใส่ทุกคน"
+              },
+              "hint": {
+                "th": "เล่าว่าคนทำอะไรกัน"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. Is there anything special for older people?",
+                "th": "เข้าใจแล้ว มีอะไรพิเศษสำหรับผู้สูงอายุไหม"
+              },
+              "sample": {
+                "en": "Yes. We pour a little water over the hands of elderly people, because we respect them.",
+                "th": "มี เรารดน้ำที่มือผู้สูงอายุเล็กน้อย เพราะเราเคารพท่าน"
+              },
+              "hint": {
+                "th": "เล่าธรรมเนียมเกี่ยวกับผู้สูงอายุ"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. Is there anything that a visitor should or shouldn't do?",
+                "th": "ขอบคุณ มีอะไรที่นักท่องเที่ยวควรทำหรือไม่ควรทำไหม"
+              },
+              "sample": {
+                "en": "Put your phone in a plastic bag, and don't throw water at elderly people or at people on motorbikes.",
+                "th": "ใส่โทรศัพท์ในถุงพลาสติก และอย่าสาดน้ำใส่ผู้สูงอายุหรือคนที่ขี่มอเตอร์ไซค์"
+              },
+              "hint": {
+                "th": "ให้คำแนะนำนักท่องเที่ยวหนึ่งข้อ"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Songkran at Leo's house",
+        "th": "อ่าน: สงกรานต์ที่บ้านลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d332-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Songkran at Leo's house. Every April, Songkran is a busy time for Leo's family. Before the festival, Rose and Leo clean the house and make paper decorations. In the morning, the family goes to the temple, and Rose prays for good health for everyone. In the afternoon, the family gathers at Ray's house. Leo and Rose pour a little water over Ray's hands, because young people respect elderly people, and Ray wishes them a happy new year. Then the fun starts: Leo and Ann have a water fight in the street, and they throw water at everyone. People celebrate Songkran everywhere, from northern to southern Thailand. In the evening Mali, who lives in Chiang Mai, calls the family. In Chiang Mai the water fights are very big!",
+          "questions": [
+            {
+              "question": {
+                "en": "What does Rose do at the temple?",
+                "th": "โรสทำอะไรที่วัด"
+              },
+              "choices": [
+                "She prays for good health for everyone.",
+                "She has a water fight.",
+                "She makes decorations."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why do Leo and Rose pour water over Ray's hands?",
+                "th": "ทำไมลีโอกับโรสรดน้ำที่มือของเรย์"
+              },
+              "choices": [
+                "Because young people respect elderly people.",
+                "Because it is hot.",
+                "Because he is dirty."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Who calls the family in the evening?",
+                "th": "ใครโทรหาครอบครัวตอนเย็น"
+              },
+              "choices": [
+                "Mali.",
+                "Ann.",
+                "Nan."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: Songkran",
+        "th": "เขียน: สงกรานต์"
+      },
+      "exercises": [
+        {
+          "id": "d332-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ throw หรือ pray"
+          },
+          "text": "At Songkran, people ___ water at their friends. Many people go to the temple to ___.",
+          "answer": [
+            "throw",
+            "pray"
+          ]
+        },
+        {
+          "id": "d332-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Families",
+            "gather",
+            "at",
+            "home",
+            "at",
+            "Songkran"
+          ],
+          "answer": "Families gather at home at Songkran",
+          "statementOnly": true
+        },
+        {
+          "id": "d332-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ช่วงสงกรานต์ ผู้คนสาดน้ำใส่ทุกคนบนถนน",
+          "accept": [
+            "At Songkran, people throw water at everyone in the street",
+            "At Songkran, people throw water at everyone in the streets",
+            "At Songkran, people throw water at everyone on the street",
+            "During Songkran, people throw water at everyone in the street",
+            "During Songkran, people throw water at everyone in the streets",
+            "During Songkran, people throw water at everyone on the street",
+            "People throw water at everyone in the street at Songkran",
+            "People throw water at everyone in the street during Songkran",
+            "People throw water at everyone in the streets at Songkran",
+            "People throw water at everyone in the streets during Songkran",
+            "People throw water at everyone on the street at Songkran",
+            "People throw water at everyone on the street during Songkran"
+          ]
+        },
+        {
+          "id": "d332-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เรย์ ซึ่งอายุเจ็ดสิบปี ชอบสงกรานต์มาก",
+          "accept": [
+            "Ray, who is seventy, loves Songkran",
+            "Ray, who is seventy, likes Songkran very much",
+            "Ray, who is seventy years old, loves Songkran",
+            "Ray, who is seventy years old, likes Songkran very much",
+            "Ray is seventy, and he loves Songkran",
+            "Ray is seventy, and he likes Songkran very much",
+            "Ray is seventy years old, and he loves Songkran",
+            "Ray is seventy years old, and he likes Songkran very much",
+            "Ray's seventy, and he loves Songkran",
+            "Ray's seventy, and he likes Songkran very much",
+            "Ray's seventy years old, and he loves Songkran",
+            "Ray's seventy years old, and he likes Songkran very much",
+            "Ray, who is seventy, likes Songkran a lot",
+            "Ray is seventy, and he likes Songkran a lot",
+            "Ray's seventy, and he likes Songkran a lot"
+          ]
+        },
+        {
+          "id": "d332-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-gather",
+          "prompt": "เขียนหนึ่งประโยคเรื่องครอบครัวหรือเพื่อนที่มารวมตัวกันในวันสำคัญ ใช้ gather",
+          "samples": [
+            {
+              "en": "My family gathers at my grandmother's house every New Year.",
+              "th": "ครอบครัวของฉันมารวมตัวกันที่บ้านยายทุกปีใหม่"
+            },
+            {
+              "en": "People gathered near the river to watch the fireworks.",
+              "th": "ผู้คนมารวมตัวกันใกล้แม่น้ำเพื่อดูดอกไม้ไฟ"
+            }
+          ]
+        },
+        {
+          "id": "d332-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-elderly"
+        }
+      ]
+    }
+  ]
+}

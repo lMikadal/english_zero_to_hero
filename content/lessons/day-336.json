@@ -1,0 +1,237 @@
+{
+  "day": 336,
+  "phase": 4,
+  "week": 48,
+  "type": "challenge",
+  "cefr": "B1",
+  "title": {
+    "en": "Challenge: explain a Thai festival",
+    "th": "ภารกิจ: อธิบายเทศกาลไทย"
+  },
+  "objectives": [
+    {
+      "en": "Explain a Thai festival to a visitor for about 90 seconds, with , which / , who / , where",
+      "th": "อธิบายเทศกาลไทยให้นักท่องเที่ยวฟังราว 90 วินาที ใช้ , which / , who / , where"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d336-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม"
+          },
+          "text": "Songkran, which is the Thai New Year, is in April.",
+          "ipa": "/ˈsɑːŋkrɑːn wɪtʃ ɪz ðə taɪ nuː jɪr ɪz ɪn ˈeɪprəl/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a model explanation",
+        "th": "ฟัง: ตัวอย่างการอธิบาย"
+      },
+      "exercises": [
+        {
+          "id": "d336-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Hi, I'm Rose, and I want to tell you about Songkran. Songkran, which is the Thai New Year, is in the middle of April. It is a national holiday, so many people go back to their families. In the morning, families gather and go to the temple to pray. Then young people pour a little water over the hands of elderly people, because they respect them. In the afternoon, the fun starts: people throw water at everyone in the street, and children have water fights. It is the hottest time of the year, so the water feels great. Chiang Mai, where my mother lives, has the biggest water fights of all. If you visit Thailand in April, put your phone in a plastic bag, and don't throw water at people on motorbikes. I wish Songkran were every month!",
+          "question": {
+            "en": "What do families do in the morning?",
+            "th": "ตอนเช้าครอบครัวทำอะไร"
+          },
+          "choices": [
+            "They go to the temple to pray.",
+            "They have water fights.",
+            "They go to the sea."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d336-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Hi, I'm Rose, and I want to tell you about Songkran. Songkran, which is the Thai New Year, is in the middle of April. It is a national holiday, so many people go back to their families. In the morning, families gather and go to the temple to pray. Then young people pour a little water over the hands of elderly people, because they respect them. In the afternoon, the fun starts: people throw water at everyone in the street, and children have water fights. It is the hottest time of the year, so the water feels great. Chiang Mai, where my mother lives, has the biggest water fights of all. If you visit Thailand in April, put your phone in a plastic bag, and don't throw water at people on motorbikes. I wish Songkran were every month!",
+          "question": {
+            "en": "What advice does Rose give visitors?",
+            "th": "โรสให้คำแนะนำอะไรกับนักท่องเที่ยว"
+          },
+          "choices": [
+            "Put your phone in a plastic bag.",
+            "Stay in the hotel in April.",
+            "Throw water at people on motorbikes."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d336-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Songkran, which is the Thai New Year, is in the middle of April."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Challenge: explain a festival",
+        "th": "ภารกิจ: อธิบายเทศกาล"
+      },
+      "exercises": [
+        {
+          "id": "d336-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I want to tell you about Songkran.",
+            "Songkran, which is the Thai New Year, is in the middle of April.",
+            "It is a national holiday.",
+            "Families gather and go to the temple to pray.",
+            "Young people pour a little water over the hands of elderly people.",
+            "People throw water at everyone in the street.",
+            "Put your phone in a plastic bag."
+          ]
+        },
+        {
+          "id": "d336-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: อธิบายเทศกาลไทยหนึ่งเทศกาลให้นักท่องเที่ยวฟังราว 90 วินาที"
+          },
+          "prompt": "Explain a Thai festival to a visitor for about 90 seconds. Say what it is and when it is (use , which ...), what people do, one custom for families or elderly people, and one piece of advice. Finish with I wish ...",
+          "sampleAnswer": "I want to tell you about Loy Krathong. Loy Krathong, which is usually in November, is a festival of light on the water. People fold banana leaves into small baskets and put flowers, a candle and three sticks on top. At night they go to a river or a canal and float their baskets. Families often go together, and young people help elderly people near the water. In Chiang Mai, where the festival is very big, people also release paper lights. If you come, be careful with the flames, and don't use plastic. I wish you could see it!",
+          "keywords": [
+            "which",
+            "i wish"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Leo's festival",
+        "th": "อ่าน: เทศกาลของลีโอ"
+      },
+      "exercises": [
+        {
+          "id": "d336-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Loy Krathong, by Leo. Loy Krathong, which is usually in November, is my favourite festival. On the night of the full moon, we go to the canal near the temple. Everyone carries a krathong, a small basket of banana leaves with flowers, a candle and three sticks. We wish for good luck, and then we float our baskets on the water. Last year I also made a krathong from bread, so the fish must have enjoyed it!",
+          "questions": [
+            {
+              "question": {
+                "en": "When is Loy Krathong?",
+                "th": "ลอยกระทงอยู่ช่วงไหน"
+              },
+              "choices": [
+                "Usually in November.",
+                "In the middle of April.",
+                "Every month."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Leo's family do at the canal?",
+                "th": "ครอบครัวของลีโอทำอะไรที่คลอง"
+              },
+              "choices": [
+                "They wish for good luck and float their baskets.",
+                "They have a water fight.",
+                "They release fish."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does Leo think the fish enjoyed his krathong?",
+                "th": "ทำไมลีโอคิดว่าปลาคงชอบกระทงของเขา"
+              },
+              "choices": [
+                "It was made of bread.",
+                "It had flowers.",
+                "It was very big."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write your explanation",
+        "th": "เขียนคำอธิบายของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d336-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Many",
+            "people",
+            "go",
+            "back",
+            "to",
+            "their",
+            "families"
+          ],
+          "answer": "Many people go back to their families",
+          "statementOnly": true
+        },
+        {
+          "id": "d336-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าคุณมาเมืองไทยเดือนเมษายน ใส่โทรศัพท์ไว้ในถุงพลาสติกนะ",
+          "accept": [
+            "If you visit Thailand in April, put your phone in a plastic bag",
+            "If you come to Thailand in April, put your phone in a plastic bag",
+            "If you go to Thailand in April, put your phone in a plastic bag",
+            "Put your phone in a plastic bag if you visit Thailand in April",
+            "Put your phone in a plastic bag if you come to Thailand in April",
+            "Put your phone in a plastic bag if you go to Thailand in April"
+          ]
+        },
+        {
+          "id": "d336-write-03",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write the explanation that you gave: what the festival is and when it is, what people do, one custom, one piece of advice and one wish. Use , which or , who at least once. Write six to eight sentences.",
+          "minWords": 50
+        }
+      ]
+    }
+  ]
+}

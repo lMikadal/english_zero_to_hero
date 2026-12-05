@@ -56,7 +56,9 @@ export function checkPresentPerfectForm(ctx: RuleContext): Problem[] {
             const t = tokenize(sentence);
             const question = /\?\s*$/.test(sentence.trim());
             const add = (rule: string, message: string, severity?: "warning") => problems.push({ rule, file, id: ex.id, ...(severity ? { severity } : {}), message: `${f.field} "${sentence.trim()}": ${message}` });
-            const hv = t.flatMap((w, i) => ((w === "have" || w === "has") && t[i - 1] !== "to" && !["do", "does", "did", "will", "would", "should", "must", "can", "could", "might", "may", "wouldn't", "shouldn't", "couldn't", "mustn't", "won't", "can't", "not", "would've"].includes(t[i - 1] ?? "") ? [i] : []));
+            const MODAL_BEFORE = ["do", "does", "did", "will", "would", "should", "must", "can", "could", "might", "may", "wouldn't", "shouldn't", "couldn't", "mustn't", "won't", "can't", "not", "would've"];
+            // a perfect modal question puts the subject between the modal and have (week 48: "Why can't it have been ...?", "Could he have seen it?")
+            const hv = t.flatMap((w, i) => ((w === "have" || w === "has") && t[i - 1] !== "to" && !MODAL_BEFORE.includes(t[i - 1] ?? "") && !(question && t.slice(Math.max(0, i - 3), i - 1).some((x) => x !== "not" && MODAL_BEFORE.includes(x))) ? [i] : []));
             let perfect = false;
             for (const i of hv) {
               let j = i + 1;

@@ -4,7 +4,7 @@
 //   - a number word and its digits ("ten" / "10", "twenty-one" / "21", "a hundred" / "100").
 // What is NOT folded (the author must list both forms, or set `strict`; the validator rule "answer-forms" checks it):
 //   's unless what follows is provably not a verb (see sReading: an ALLOW-list, so an unknown word can only under-accept),
-//   'd except before like/love, Name+'s, ordinals, 101+, "zero", 3:30.
+//   'd except before like/love, Name+'s, ordinals, 101+, "zero".
 // Rule is documented in docs/CONTENT_SCHEMA.md ("การเทียบคำตอบ"). Input must already be normalised
 // (lower case, straight apostrophe, punctuation removed).
 import { foldCompounds, foldSpelling } from "./spelling";
@@ -72,6 +72,7 @@ export const ADJECTIVES: ReadonlySet<string> = new Set((
   "spare keen creative wooden temporary permanent outdoor rare valuable indoor urgent unable following " + // weeks 41-42
   "curious painful physical suitable reliable successful grateful convenient digital electronic private personal fake unknown sensible automatic electric " + // weeks 43-44
   "natural wild necessary essential organic global unlucky silly guilty familiar wise " + // weeks 45-46
+  "active uncomfortable tight unhealthy obvious national religious northern southern elderly appropriate " + // weeks 47-48
   "favourite favorite next last wonderful terrible windy dark spicy fresh lazy strange better boring dangerous comfortable modern noisy deep wide popular rainy cloudy sunny wet dry nervous healthy fit sore vegetarian single double available proud lucky shy polite honest clever smart cute proud brave calm crazy rude silly all foreign local ancient amazing scary exciting unusual allergic tiny spacious born brave gentle clear perfect proper fluent rude quick hard traditional careless unforgettable honest"
 ).split(" "));
 const NUMBER_WORD_SET = new Set<string>([...NUMBER_WORDS.flatMap(([, w]) => w.split(" ")), "zero", "hundred", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]);

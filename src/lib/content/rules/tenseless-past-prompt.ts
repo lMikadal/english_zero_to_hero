@@ -5,7 +5,7 @@
 // The model answer is past when it uses a gated past form (was / were / did / the -ed form of a bank verb / the irregular list).
 import type { Problem } from "../loader";
 import type { RuleContext } from "./context";
-import { grammarGates, usedForms } from "./grammar-not-yet";
+import { grammarGates, hasUnrealWishLead, usedForms } from "./grammar-not-yet";
 
 export const TENSELESS_PAST_PROMPT_RULE = "tenseless-past-prompt";
 
@@ -32,6 +32,8 @@ export function checkTenselessPastPrompt(ctx: RuleContext): Problem[] {
         if (/\b(?:was|were)\s+(?:not\s+|never\s+)?[a-z]{3,}ing\b/i.test(ex.accept[0])) continue;
         // second conditional (if + past, would): the past form is unreal, not past time; the Thai carries สมมติว่า / ถ้าฉันเป็นคุณ instead
         if (/\bif\b/i.test(ex.accept[0]) && /\bwould(?:n't)?\b|'d\b/i.test(ex.accept[0])) continue;
+        // wish / If only + past (week 47): the past form is unreal (I wish I had more time = now), the Thai carries ถ้า ... ก็ดี / อยากให้ / เสียดาย instead
+        if (hasUnrealWishLead(ex.accept[0])) continue;
         // present passive (is / are + participle): the participle after am / is / are is never a past form ("This table is made of wood")
         // a present passive question (Is this ring made of silver? Are the leaves picked by hand?): is / are + one to three words + participle
         const asked = ex.accept[0].replace(/^(\s*(?:(?:what|where|when|how|why|who)\s+)?(?:is|are|isn't|aren't))((?:\s+[a-z']+){1,3}?)\s+[a-z]+(?:ed|en|ht|lt|ld|ne|de|wn)\b/i, "$1$2");

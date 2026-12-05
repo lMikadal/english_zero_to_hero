@@ -1,0 +1,331 @@
+{
+  "day": 328,
+  "phase": 4,
+  "week": 47,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: should have, wish, sleep and healthy habits",
+    "th": "ทบทวน: should have, wish การนอน และนิสัยที่ดีต่อสุขภาพ"
+  },
+  "objectives": [
+    {
+      "en": "Review should have / shouldn't have and I wish",
+      "th": "ทบทวน should have / shouldn't have และ I wish"
+    },
+    {
+      "en": "Review the words about sleep, exercise and habits",
+      "th": "ทบทวนคำเรื่องการนอน การออกกำลังกาย และนิสัย"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d328-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม"
+          },
+          "text": "I wish I had gone to bed earlier.",
+          "ipa": "/aɪ wɪʃ aɪ əd ɡɔːn tə bed ˈɜːrliər/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d328-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: should have และ I wish",
+          "bodyTh": "น่าจะ ... (แต่ไม่ได้ทำ) = should have + ช่อง 3\nไม่น่า ... เลย = shouldn't have + ช่อง 3\nอยากให้ตอนนี้ต่างไป = I wish + อดีต (I wish I had, I wish I could, I wish I were)\nเสียดายอดีต = I wish I had + ช่อง 3\nผิดบ่อย: should of ✗ → should have ✓, I wish I have ✗ → I wish I had ✓",
+          "examples": [
+            {
+              "en": "Leo should have gone to bed earlier.",
+              "th": "ลีโอน่าจะเข้านอนเร็วกว่านี้"
+            },
+            {
+              "en": "I wish I had more spare time.",
+              "th": "ฉันอยากมีเวลาว่างมากกว่านี้"
+            },
+            {
+              "en": "Ray wishes he had stopped smoking earlier.",
+              "th": "เรย์เสียดายที่ไม่ได้เลิกสูบบุหรี่เร็วกว่านี้"
+            }
+          ],
+          "structures": [
+            "should-have",
+            "wish"
+          ]
+        },
+        {
+          "id": "d328-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Last night I stayed up until midnight. This morning I ignored my alarm, and I nearly missed my train. Luckily, I caught it. But I felt weak, and I was in a bad mood all day. I should have gone to bed earlier.",
+          "question": {
+            "en": "Why was Nan in a bad mood?",
+            "th": "ทำไมแนนอารมณ์ไม่ดี"
+          },
+          "choices": [
+            "She stayed up until midnight.",
+            "She missed her train.",
+            "She lost her bag."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d328-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ray: My old bed was uncomfortable, but my new bed is great, and the new sheets are soft. I close the window, and I sleep in silence. Nothing disturbs my sleep now, and I rarely wake up at night.",
+          "question": {
+            "en": "Why does Ray sleep well now?",
+            "th": "ทำไมตอนนี้เรย์นอนหลับดี"
+          },
+          "choices": [
+            "He has a new bed and sleeps in silence.",
+            "He takes a long nap.",
+            "He stays up late."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d328-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Coach: Exercise is good for your bones and muscles, and balance exercises help at every age. If your neck and shoulders feel tight, move them slowly. Don't ignore pain, or you might injure yourself. And after an illness, give your body time.",
+          "question": {
+            "en": "What should you do after an illness?",
+            "th": "หลังป่วยควรทำอย่างไร"
+          },
+          "choices": [
+            "Give your body time.",
+            "Exercise very hard.",
+            "Drink soft drinks."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d328-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I wish I were more active, and I wish I had less work."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d328-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I should have caught the earlier train.",
+            "He went to school without breakfast.",
+            "I wish I didn't stay up so late.",
+            "What else do you wish for?",
+            "I wish I could eat whatever I wanted.",
+            "My life is very different now.",
+            "Take a deep breath.",
+            "Many people suffer from bad sleep.",
+            "A short nap does no harm.",
+            "Nan made another attempt after her injury.",
+            "Soft drinks are unhealthy.",
+            "Eat smaller portions.",
+            "Chocolate is a treat.",
+            "Smoking can give you heart disease.",
+            "Don't drink alcohol before you drive.",
+            "I should have started earlier."
+          ]
+        },
+        {
+          "id": "d328-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: ให้คำแนะนำเพื่อนที่นอนไม่ค่อยหลับ"
+          },
+          "prompt": "Give advice to a friend who sleeps badly and feels tired. Say what they should have done last week and what they should do now.",
+          "sampleAnswer": "You stayed up until midnight every night last week. You shouldn't have done that. You should have turned off your phone earlier. Now go to bed at the same time every night, and don't drink coffee in the afternoon.",
+          "keywords": [
+            "should have",
+            "shouldn't have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Ann's bad week",
+        "th": "อ่าน: สัปดาห์ที่แย่ของแอน"
+      },
+      "exercises": [
+        {
+          "id": "d328-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Ann's bad week. Last week Ann had a big project for school, so she stayed up late every night. She rarely got eight hours of sleep, and she drank soft drinks to stay awake. On Thursday she caught a cold, and on Friday she was in a bad mood. Her mother said, \"You should have started the project earlier, and you shouldn't have drunk so many soft drinks.\" Ann agreed. \"I wish I had listened to you,\" she said. This week she has different habits: she goes to bed at nine, and she drinks water.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did Ann stay up late?",
+                "th": "ทำไมแอนนอนดึก"
+              },
+              "choices": [
+                "She had a big project for school.",
+                "She watched films.",
+                "She was ill."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did her mother say?",
+                "th": "แม่ของเธอพูดว่าอะไร"
+              },
+              "choices": [
+                "She should have started the project earlier.",
+                "She should have drunk more soft drinks.",
+                "She should have stayed at school."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Ann do this week?",
+                "th": "สัปดาห์นี้แอนทำอะไร"
+              },
+              "choices": [
+                "She goes to bed at nine and drinks water.",
+                "She stays up until midnight.",
+                "She has a long nap every day."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d328-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำให้ถูก"
+          },
+          "text": "I wish I ___ more spare time. You ___ have ignored the pain.",
+          "answer": [
+            "had",
+            "shouldn't"
+          ],
+          "strict": false
+        },
+        {
+          "id": "d328-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "wish",
+            "I",
+            "had",
+            "gone",
+            "to",
+            "bed",
+            "earlier"
+          ],
+          "answer": "I wish I had gone to bed earlier",
+          "statementOnly": true
+        },
+        {
+          "id": "d328-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อเช้าลีโอไม่น่าไปโรงเรียนโดยไม่กินข้าวเช้าเลย",
+          "accept": [
+            "Leo shouldn't have gone to school without breakfast this morning",
+            "Leo shouldn't have gone to school without eating breakfast this morning",
+            "Leo shouldn't have gone to school without having breakfast this morning",
+            "This morning Leo shouldn't have gone to school without breakfast",
+            "This morning Leo shouldn't have gone to school without eating breakfast",
+            "This morning Leo shouldn't have gone to school without having breakfast"
+          ]
+        },
+        {
+          "id": "d328-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าฉันกระฉับกระเฉงกว่านี้ก็ดีสิ",
+          "accept": [
+            "I wish I were more active",
+            "I wish I was more active",
+            "If only I were more active",
+            "If only I was more active"
+          ]
+        },
+        {
+          "id": "d328-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Write about your sleep and your habits. Say one thing that you should have done last week, one wish about now, and one change that you will make. Write five sentences.",
+          "minWords": 35
+        },
+        {
+          "id": "d328-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-uncomfortable"
+        }
+      ]
+    }
+  ]
+}

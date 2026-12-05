@@ -1,0 +1,417 @@
+{
+  "day": 326,
+  "phase": 4,
+  "week": 47,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Exercise at every age",
+    "th": "ออกกำลังกายได้ทุกวัย"
+  },
+  "objectives": [
+    {
+      "en": "Talk about exercise, your body and old injuries",
+      "th": "พูดถึงการออกกำลังกาย ร่างกาย และอาการบาดเจ็บเก่า"
+    },
+    {
+      "en": "Answer a coach's questions on your first day at a gym",
+      "th": "ตอบคำถามของโค้ชในวันแรกที่ยิม"
+    },
+    {
+      "en": "Use the words bone, neck, shoulder, muscle, balance, attempt, tight, injure",
+      "th": "ใช้คำ bone, neck, shoulder, muscle, balance, attempt, tight, injure"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-bone",
+    "v-neck",
+    "v-shoulder",
+    "v-muscle",
+    "v-balance",
+    "v-attempt",
+    "v-tight",
+    "v-injure"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The vowel /oʊ/ in bone",
+        "th": "สระ /oʊ/ ใน bone"
+      },
+      "exercises": [
+        {
+          "id": "d326-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ou",
+          "ipa": "/oʊ/",
+          "tipTh": "bone และ shoulder มีสระ /oʊ/ (UK /əʊ/) เริ่มที่ /o/ แล้วห่อปากเลื่อนไปเป็น /ʊ/ ไม่ใช่สระสั้นเสียงเดียว คนไทยมักออกสั้นจนฟังเป็นอีกคำ ลากเสียงให้เห็นการเลื่อนของปาก",
+          "examples": [
+            "bone",
+            "shoulder",
+            "only"
+          ]
+        },
+        {
+          "id": "d326-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม"
+          },
+          "text": "Walking is good for your bones and muscles.",
+          "ipa": "/ˈwɔːkɪŋ ɪz ɡʊd fər jʊr boʊnz ənd ˈmʌslz/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: back to the gym",
+        "th": "ฟัง: กลับไปยิม"
+      },
+      "exercises": [
+        {
+          "id": "d326-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Last month I injured my ankle at the gym. I shouldn't have run so fast. Yesterday I went back and made another attempt. I was slow and careful, and my ankle was fine.",
+          "question": {
+            "en": "How did Nan exercise yesterday?",
+            "th": "เมื่อวานแนนออกกำลังกายอย่างไร"
+          },
+          "choices": [
+            "Slowly and carefully.",
+            "Very fast.",
+            "She didn't exercise."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d326-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-bone"
+            },
+            {
+              "vocabId": "v-neck"
+            },
+            {
+              "vocabId": "v-shoulder"
+            },
+            {
+              "vocabId": "v-muscle"
+            },
+            {
+              "vocabId": "v-balance"
+            },
+            {
+              "vocabId": "v-attempt"
+            },
+            {
+              "vocabId": "v-tight"
+            },
+            {
+              "vocabId": "v-injure"
+            }
+          ]
+        },
+        {
+          "id": "d326-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Coach: Good balance is important at every age. Stand on one leg for thirty seconds, then change legs. Walking is good for your bones, too. If your neck and shoulders feel tight after work, turn your head slowly and move your shoulders up and down. Never ignore pain: stop and rest.",
+          "question": {
+            "en": "What should you do if you feel pain?",
+            "th": "ถ้ารู้สึกปวดควรทำอย่างไร"
+          },
+          "choices": [
+            "Stop and rest.",
+            "Exercise faster.",
+            "Stand on one leg."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d326-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Ray stands on one leg next to a chair every morning to improve his balance."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at the gym",
+        "th": "พูด: ที่ยิม"
+      },
+      "exercises": [
+        {
+          "id": "d326-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Walking is good for your bones.",
+            "My neck and shoulders feel tight.",
+            "Nan injured her ankle at the gym.",
+            "Swimming is good for your muscles.",
+            "Stand on one leg to practise your balance.",
+            "Nan made another attempt after her injury.",
+            "Don't ignore pain.",
+            "Turn your head slowly."
+          ]
+        },
+        {
+          "id": "d326-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: ตอบคำถามโค้ชในวันแรกที่ยิม"
+          },
+          "scenario": {
+            "en": "It is your first day at a gym. The coach asks you some questions.",
+            "th": "วันนี้เป็นวันแรกที่คุณมายิม โค้ชถามคำถามคุณ"
+          },
+          "aiRole": "a friendly gym coach",
+          "goals": [
+            {
+              "en": "Say how often you exercise",
+              "th": "บอกว่าคุณออกกำลังกายบ่อยแค่ไหน"
+            },
+            {
+              "en": "Say if you have any pain or old injuries",
+              "th": "บอกว่าคุณมีอาการปวดหรือเคยบาดเจ็บไหม"
+            },
+            {
+              "en": "Say what you want to improve",
+              "th": "บอกสิ่งที่คุณอยากพัฒนา"
+            },
+            {
+              "en": "Say one regret with should have or I wish I had",
+              "th": "บอกเรื่องที่เสียดายหนึ่งเรื่องด้วย should have หรือ I wish I had"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Hi, welcome to the gym! How often do you exercise?",
+                "th": "สวัสดี ยินดีต้อนรับสู่ยิม คุณออกกำลังกายบ่อยแค่ไหน"
+              },
+              "sample": {
+                "en": "Not very often. I walk to work, but I rarely do sport.",
+                "th": "ไม่ค่อยบ่อย ฉันเดินไปทำงาน แต่แทบไม่ได้เล่นกีฬา"
+              },
+              "hint": {
+                "th": "บอกว่าคุณออกกำลังกายบ่อยแค่ไหน"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. Do you have any pain, or any old injuries?",
+                "th": "เข้าใจแล้ว คุณมีอาการปวดหรือเคยบาดเจ็บไหม"
+              },
+              "sample": {
+                "en": "Yes. My neck and shoulders are often tight, because I sit at a computer all day.",
+                "th": "มี คอกับไหล่ของฉันตึงบ่อย เพราะนั่งหน้าคอมพิวเตอร์ทั้งวัน"
+              },
+              "hint": {
+                "th": "บอกว่ามีอาการปวดหรือเคยบาดเจ็บไหม"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thanks for telling me. What do you want to improve?",
+                "th": "ขอบคุณที่บอกนะ คุณอยากพัฒนาอะไร"
+              },
+              "sample": {
+                "en": "I want stronger muscles, and I want to improve my balance.",
+                "th": "ฉันอยากมีกล้ามเนื้อที่แข็งแรงขึ้น และอยากทรงตัวได้ดีขึ้น"
+              },
+              "hint": {
+                "th": "บอกสิ่งที่คุณอยากพัฒนา"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. Last question: do you regret anything about exercise in the past?",
+                "th": "ขอบคุณ คำถามสุดท้าย คุณเสียดายอะไรเรื่องการออกกำลังกายในอดีตไหม"
+              },
+              "sample": {
+                "en": "Yes. I should have started earlier. I wish I had been more active when I was younger.",
+                "th": "เสียดาย ฉันน่าจะเริ่มเร็วกว่านี้ เสียดายที่ตอนหนุ่มสาวไม่ได้ขยับตัวมากกว่านี้"
+              },
+              "hint": {
+                "th": "บอกเรื่องที่เสียดาย ใช้ should have หรือ I wish I had"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan goes back to the gym",
+        "th": "อ่าน: แนนกลับไปยิม"
+      },
+      "exercises": [
+        {
+          "id": "d326-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan goes back to the gym. Last month Nan injured her ankle at the gym. She started too fast, and she ignored the pain. The doctor told her to rest for two weeks. This week she went back, but this time she was careful. The coach showed her some exercises for balance, and she practised standing on one leg. Then she did some slow exercises for her neck and shoulders, because they were tight after her long days at school. Her attempt at running was short, but her ankle didn't hurt. \"I should have started slowly last time,\" she said. \"Now I know.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did Nan injure her ankle?",
+                "th": "ทำไมแนนข้อเท้าบาดเจ็บ"
+              },
+              "choices": [
+                "She started too fast and ignored the pain.",
+                "She fell on the stairs.",
+                "She ran in the rain."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why were her neck and shoulders tight?",
+                "th": "ทำไมคอและไหล่ของเธอตึง"
+              },
+              "choices": [
+                "Because of her long days at school.",
+                "Because she slept badly.",
+                "Because she ran too fast."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Nan say now?",
+                "th": "ตอนนี้แนนพูดว่าอะไร"
+              },
+              "choices": [
+                "She should have started slowly last time.",
+                "She should have stayed at home.",
+                "She wishes she had a different coach."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: exercise",
+        "th": "เขียน: การออกกำลังกาย"
+      },
+      "exercises": [
+        {
+          "id": "d326-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ shoulders หรือ muscles"
+          },
+          "text": "My neck and ___ feel tight. Swimming is good for your ___.",
+          "answer": [
+            "shoulders",
+            "muscles"
+          ]
+        },
+        {
+          "id": "d326-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Stand",
+            "on",
+            "one",
+            "leg",
+            "to",
+            "practise",
+            "your",
+            "balance"
+          ],
+          "answer": "Stand on one leg to practise your balance",
+          "statementOnly": true
+        },
+        {
+          "id": "d326-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อเดือนที่แล้วแนนทำข้อเท้าบาดเจ็บที่ยิม",
+          "accept": [
+            "Last month Nan injured her ankle at the gym",
+            "Last month Nan hurt her ankle at the gym",
+            "Nan injured her ankle at the gym last month",
+            "Nan hurt her ankle at the gym last month"
+          ]
+        },
+        {
+          "id": "d326-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันน่าจะเริ่มช้า ๆ (ตอนนั้น)",
+          "accept": [
+            "I should have started slowly",
+            "I should have started more slowly",
+            "I should have begun slowly",
+            "I should have begun more slowly"
+          ]
+        },
+        {
+          "id": "d326-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-injure",
+          "prompt": "เขียนหนึ่งประโยคเรื่องอาการบาดเจ็บของคุณหรือคนที่คุณรู้จัก (แต่งได้) ใช้ injure",
+          "samples": [
+            {
+              "en": "I injured my knee when I played football.",
+              "th": "ฉันเจ็บเข่าตอนเล่นฟุตบอล"
+            },
+            {
+              "en": "Be careful, or you might injure your back.",
+              "th": "ระวังนะ ไม่อย่างนั้นอาจเจ็บหลังได้"
+            }
+          ]
+        },
+        {
+          "id": "d326-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-muscle"
+        }
+      ]
+    }
+  ]
+}

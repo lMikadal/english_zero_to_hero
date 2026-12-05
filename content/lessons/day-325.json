@@ -1,0 +1,389 @@
+{
+  "day": 325,
+  "phase": 4,
+  "week": 47,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Sleeping well",
+    "th": "นอนหลับให้ดี"
+  },
+  "objectives": [
+    {
+      "en": "Talk about sleep problems and give simple tips for good sleep",
+      "th": "พูดถึงปัญหาการนอนและให้คำแนะนำง่าย ๆ เรื่องการนอนหลับ"
+    },
+    {
+      "en": "Use the words uncomfortable, sheet, breath, sleep (noun), suffer, harm, disturb, silence",
+      "th": "ใช้คำ uncomfortable, sheet, breath, sleep (noun), suffer, harm, disturb, silence"
+    },
+    {
+      "en": "Learn two idioms: under the weather, sleep like a log",
+      "th": "รู้จักสำนวน under the weather และ sleep like a log"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-uncomfortable",
+    "v-sheet",
+    "v-breath",
+    "v-sleep-noun",
+    "v-suffer",
+    "v-harm",
+    "v-disturb",
+    "v-silence"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in uncomfortable",
+        "th": "การเน้นเสียงใน uncomfortable"
+      },
+      "exercises": [
+        {
+          "id": "d325-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˈ/",
+          "tipTh": "uncomfortable เน้นพยางค์ที่สอง ʌnˈkʌmftərbl และคนพูดจริงมักออกแค่สี่พยางค์ (ไม่ออก or ชัด ๆ) disturb เน้นพยางค์หลัง dɪˈstɜːrb ส่วน silence เน้นพยางค์แรก ˈsaɪləns คนไทยมักเน้นพยางค์สุดท้ายทุกคำ",
+          "examples": [
+            "uncomfortable",
+            "disturb",
+            "silence"
+          ]
+        },
+        {
+          "id": "d325-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม"
+          },
+          "text": "An uncomfortable bed can disturb your sleep.",
+          "ipa": "/ən ʌnˈkʌmftərbl bed kən dɪˈstɜːrb jʊr sliːp/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: sleep problems",
+        "th": "ฟัง: ปัญหาการนอน"
+      },
+      "exercises": [
+        {
+          "id": "d325-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: Many of my patients suffer from bad sleep. My advice is simple. Go to bed at the same time every night. Don't look at screens in bed. Keep your bedroom dark, cool and quiet, and don't drink coffee in the afternoon. A short nap after lunch does no harm.",
+          "question": {
+            "en": "What does Dan say about screens?",
+            "th": "แดนพูดถึงหน้าจออย่างไร"
+          },
+          "choices": [
+            "Don't look at them in bed.",
+            "Look at them before you sleep.",
+            "Buy a bigger screen."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d325-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-uncomfortable"
+            },
+            {
+              "vocabId": "v-sheet"
+            },
+            {
+              "vocabId": "v-breath"
+            },
+            {
+              "vocabId": "v-sleep-noun"
+            },
+            {
+              "vocabId": "v-suffer"
+            },
+            {
+              "vocabId": "v-harm"
+            },
+            {
+              "vocabId": "v-disturb"
+            },
+            {
+              "vocabId": "v-silence"
+            }
+          ]
+        },
+        {
+          "id": "d325-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ray: I slept badly for weeks. My old bed was uncomfortable, and the noise from the street disturbed me. Last month I bought a new bed, and Rose gave me some new sheets. Now I close the window, and I sleep in silence.",
+          "question": {
+            "en": "Why did Ray sleep badly?",
+            "th": "ทำไมเรย์นอนไม่ค่อยหลับ"
+          },
+          "choices": [
+            "His bed was uncomfortable and the street was noisy.",
+            "He drank too much coffee.",
+            "He went to bed too early."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d325-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I can't concentrate when I don't get enough sleep."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: how do you sleep?",
+        "th": "พูด: คุณนอนหลับอย่างไร"
+      },
+      "exercises": [
+        {
+          "id": "d325-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Take a deep breath and relax.",
+            "My old bed is uncomfortable.",
+            "The noise disturbs my sleep.",
+            "I sleep better in silence.",
+            "Good sleep is important for your health.",
+            "Many people suffer from bad sleep.",
+            "A short nap does no harm.",
+            "Clean sheets feel nice."
+          ]
+        },
+        {
+          "id": "d325-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เล่าเรื่องการนอนของคุณ และบอกสิ่งที่น่าจะทำต่างไปเมื่อสัปดาห์ที่แล้ว"
+          },
+          "prompt": "How do you sleep? What disturbs your sleep, and what do you do before bed? Say one thing that you shouldn't have done last week.",
+          "sampleAnswer": "I usually sleep well, but the noise from my neighbours sometimes disturbs me. I don't drink coffee after lunch, and I read a book in bed. Last week I watched films until midnight. I shouldn't have done that, because I couldn't concentrate at work the next day.",
+          "keywords": [
+            "disturb",
+            "shouldn't have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: tips for good sleep",
+        "th": "อ่าน: เคล็ดลับการนอนหลับ"
+      },
+      "exercises": [
+        {
+          "id": "d325-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Tips for good sleep. Many people suffer from bad sleep, and after a bad night it is difficult to concentrate. These simple tips can help. First, go to bed and get up at the same time every day. Then keep your bedroom dark, cool and quiet: most people sleep better in silence. An uncomfortable bed or old sheets can also disturb your sleep. Turn off your phone an hour before bed. If you can't sleep, don't stay in bed and worry: get up, take a few deep breaths and read a book. A short nap in the afternoon does no harm, but keep it short.",
+          "questions": [
+            {
+              "question": {
+                "en": "What can disturb your sleep?",
+                "th": "อะไรรบกวนการนอนได้"
+              },
+              "choices": [
+                "An uncomfortable bed or old sheets.",
+                "A short nap.",
+                "A good book."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What should you do if you can't sleep?",
+                "th": "ถ้านอนไม่หลับควรทำอย่างไร"
+              },
+              "choices": [
+                "Get up and read a book.",
+                "Stay in bed and worry.",
+                "Drink some coffee."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does the text say about naps?",
+                "th": "บทความพูดถึงการงีบว่าอย่างไร"
+              },
+              "choices": [
+                "A short nap does no harm.",
+                "Never take a nap.",
+                "Take a long nap every day."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "d325-read-02",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านสำนวนแล้วฟังตัวอย่าง"
+          },
+          "titleTh": "สำนวนประจำสัปดาห์",
+          "bodyTh": "สำนวนเรื่องสุขภาพและการนอน ใช้เวลาพูดแบบเป็นกันเอง",
+          "table": [
+            [
+              "สำนวน",
+              "ความหมาย"
+            ],
+            [
+              "under the weather",
+              "ไม่ค่อยสบาย ป่วยเล็กน้อย"
+            ],
+            [
+              "sleep like a log",
+              "หลับสนิท หลับเป็นตาย"
+            ]
+          ],
+          "examples": [
+            {
+              "en": "Dan stayed at home because he was feeling under the weather.",
+              "th": "แดนอยู่บ้านเพราะรู้สึกไม่ค่อยสบาย"
+            },
+            {
+              "en": "After the long walk, Leo slept like a log.",
+              "th": "หลังเดินไกล ลีโอหลับเป็นตาย"
+            }
+          ],
+          "structures": [
+            "idiom"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: sleep",
+        "th": "เขียน: การนอน"
+      },
+      "exercises": [
+        {
+          "id": "d325-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ breath หรือ silence"
+          },
+          "text": "Take a deep ___ and relax. I sleep better in ___.",
+          "answer": [
+            "breath",
+            "silence"
+          ]
+        },
+        {
+          "id": "d325-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "An",
+            "uncomfortable",
+            "bed",
+            "can",
+            "disturb",
+            "your",
+            "sleep"
+          ],
+          "answer": "An uncomfortable bed can disturb your sleep",
+          "statementOnly": true
+        },
+        {
+          "id": "d325-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันไม่มีสมาธิเวลานอนไม่พอ",
+          "accept": [
+            "I can't concentrate when I don't get enough sleep",
+            "When I don't get enough sleep, I can't concentrate",
+            "I can't concentrate when I don't sleep enough",
+            "When I don't sleep enough, I can't concentrate",
+            "I can't concentrate if I don't get enough sleep",
+            "If I don't get enough sleep, I can't concentrate",
+            "I can't concentrate if I don't sleep enough",
+            "If I don't sleep enough, I can't concentrate"
+          ]
+        },
+        {
+          "id": "d325-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อคืนเสียงจากถนนรบกวนการนอนของฉัน",
+          "accept": [
+            "Last night the noise from the street disturbed my sleep",
+            "The noise from the street disturbed my sleep last night",
+            "Last night the noise from the street disturbed me",
+            "The noise from the street disturbed me last night",
+            "Last night the noise from the road disturbed my sleep",
+            "The noise from the road disturbed my sleep last night",
+            "Last night the noise from the road disturbed me",
+            "The noise from the road disturbed me last night"
+          ]
+        },
+        {
+          "id": "d325-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-suffer",
+          "prompt": "เขียนหนึ่งประโยคเรื่องคนที่มีปัญหาสุขภาพหรือปัญหาการนอน ใช้ suffer from",
+          "samples": [
+            {
+              "en": "My father suffers from back pain.",
+              "th": "พ่อของฉันปวดหลังบ่อย"
+            },
+            {
+              "en": "Some students suffer from stress before exams.",
+              "th": "นักเรียนบางคนเครียดก่อนสอบ"
+            }
+          ]
+        },
+        {
+          "id": "d325-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-breath"
+        }
+      ]
+    }
+  ]
+}

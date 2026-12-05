@@ -71,3 +71,10 @@ describe("present-perfect-time (week 46): would / should / could have + particip
     expect(rules("I have seen him yesterday.")).toEqual(["present-perfect-time:error"]);
   });
 });
+
+describe("present-perfect-form (week 48): a perfect modal question (Why can't it have been ...? Could he have seen it?) is not he / it + have", () => {
+  it("is quiet when a modal stands before the subject", () => {
+    for (const t of ["Why can't it have been Leo's father?", "Could he have seen it?", "Might she have seen it?", "Should he have seen it?"]) expect(rules(t), t).toEqual([]);
+    expect(rules("He have seen it.")).toEqual(["present-perfect-form:error"]);
+  });
+});

@@ -4,7 +4,7 @@ import { canonicalAnswer } from "./equivalents";
 /**
  * Strip zero-width characters (U+200B-U+200D, U+FEFF); map the apostrophe look-alikes ’ ‘ ʼ ´ ` to '
  * (before NFKC, which would turn ´ into a combining accent); apply NFKC (fullwidth forms, the ellipsis
- * character becomes "..."); lower-case; `. ! ? ,` anywhere become spaces; collapse and trim whitespace.
+ * character becomes "..."); lower-case; `. ! ? , : ;` anywhere become spaces (a colon cannot be heard in a dictation, review PR 123); collapse and trim whitespace.
  */
 export function normalizeAnswer(s: string): string {
   return s
@@ -12,7 +12,7 @@ export function normalizeAnswer(s: string): string {
     .replace(/[’‘ʼ´`]/g, "'")
     .normalize("NFKC")
     .toLowerCase()
-    .replace(/[.!?,]/g, " ")
+    .replace(/[.!?,:;]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }

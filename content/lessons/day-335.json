@@ -1,0 +1,346 @@
+{
+  "day": 335,
+  "phase": 4,
+  "week": 48,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: must have, who / which and Thai festivals",
+    "th": "ทบทวน: must have, who / which และเทศกาลไทย"
+  },
+  "objectives": [
+    {
+      "en": "Review must / might / can't have and non-defining relative clauses",
+      "th": "ทบทวน must / might / can't have และข้อมูลเพิ่มระหว่างจุลภาค"
+    },
+    {
+      "en": "Review the words about puzzles, festivals and good manners",
+      "th": "ทบทวนคำเรื่องปริศนา เทศกาล และมารยาท"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d335-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม"
+          },
+          "text": "Songkran, which is in April, is a national holiday.",
+          "ipa": "/ˈsɑːŋkrɑːn wɪtʃ ɪz ɪn ˈeɪprəl ɪz ə ˈnæʃnəl ˈhɑːlədeɪ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d335-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: เดาอดีต และข้อมูลเพิ่มระหว่างจุลภาค",
+          "bodyTh": "คง ... ไปแล้วแน่ ๆ = must have + ช่อง 3, อาจจะ ... = might / could have + ช่อง 3, ไม่น่าจะ ... ได้ = can't have + ช่อง 3\nซึ่ง (บอกข้อมูลเพิ่ม) = จุลภาค + who (คน) / which (สิ่งของ) / where (สถานที่)\nผิดบ่อย: Songkran, that is ... ✗ → Songkran, which is ... ✓\nเดาว่าไม่ใช่แน่ ๆ ใช้ can't have (ไม่ใช้ mustn't have เพราะ mustn't = ห้าม)",
+          "examples": [
+            {
+              "en": "The cat must have come in from the garden.",
+              "th": "แมวคงเข้ามาจากสวนแน่ ๆ"
+            },
+            {
+              "en": "Songkran, which is the Thai New Year, is in April.",
+              "th": "สงกรานต์ ซึ่งเป็นวันปีใหม่ไทย อยู่ในเดือนเมษายน"
+            },
+            {
+              "en": "It can't have been Leo: he was asleep.",
+              "th": "ไม่น่าจะเป็นลีโอได้เลย เขาหลับอยู่"
+            }
+          ],
+          "structures": [
+            "perfect-modals-deduction",
+            "non-defining-relative"
+          ]
+        },
+        {
+          "id": "d335-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Ann: Where is my pencil? It's a mystery! It isn't in my bag: I looked there. I had it in class, so that is a clue. I might have left it on my desk, or possibly it is behind my ear again!",
+          "question": {
+            "en": "Where might Ann's pencil be?",
+            "th": "ดินสอของแอนอาจจะอยู่ที่ไหน"
+          },
+          "choices": [
+            "On her desk or behind her ear.",
+            "In her bag.",
+            "At home."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d335-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Loy Krathong, which is usually in November, is a beautiful occasion. People fold banana leaves into small baskets, hold the flowers with pins and put a candle and three sticks on top. Then they float them on a river or a canal. In Chiang Mai, people also release paper lights. Be careful with the flame!",
+          "question": {
+            "en": "What do people put on top of a krathong?",
+            "th": "คนใส่อะไรไว้ด้านบนกระทง"
+          },
+          "choices": [
+            "A candle and three sticks.",
+            "A paper light.",
+            "A small fish."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d335-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Guide: Welcome! Here are some customs for visitors. Please behave well at the religious ceremony. Shorts and shirts without sleeves are not appropriate. Don't point your feet at the statues, and don't touch anyone's head. Thai people greet elderly people first: it is good manners.",
+          "question": {
+            "en": "What clothes are not appropriate?",
+            "th": "เสื้อผ้าแบบไหนไม่เหมาะ"
+          },
+          "choices": [
+            "Shorts and shirts without sleeves.",
+            "Long trousers.",
+            "White shirts."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d335-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "It can't have been a ghost. There must be an explanation."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d335-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The cat must have come in from the garden.",
+            "She might have left it on the bus.",
+            "There was mud on the floor.",
+            "The mud was an important clue.",
+            "We have no evidence.",
+            "It is obvious.",
+            "Possibly, it was the wind.",
+            "Songkran, which is the Thai New Year, is in April.",
+            "It is a national holiday.",
+            "During the holiday period, families gather at home.",
+            "Many people go to the temple to pray.",
+            "Children have water fights and throw water at everyone.",
+            "Chiang Mai is in northern Thailand.",
+            "People celebrate in southern Thailand, too.",
+            "The streets have colourful decorations.",
+            "Every country has its own customs."
+          ]
+        },
+        {
+          "id": "d335-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: เดาจากเบาะแสด้วย must have, might have และ can't have"
+          },
+          "prompt": "Look at the clues and guess: your neighbour's car is not outside, his house is dark and there are three newspapers at his door. What must have happened? What might have happened? What can't have happened?",
+          "sampleAnswer": "He must have gone away for a few days, because there are three newspapers at his door. He might have visited his family. He can't have gone to work, because nobody stays at work for three days.",
+          "keywords": [
+            "must have",
+            "can't have"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: a visitor's week",
+        "th": "อ่าน: หนึ่งสัปดาห์ของนักท่องเที่ยว"
+      },
+      "exercises": [
+        {
+          "id": "d335-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "My week in Thailand. I am a teacher from England, and last week I visited Thailand. In Bangkok, which is the capital, I visited an old temple. A young woman, who was very kind, explained the customs to me: take off your shoes, cover your shoulders and don't touch anyone's head. On Friday I went to Chiang Mai, where I watched the Loy Krathong festival. I made a krathong from banana leaves and floated it on the river. I wish I had stayed longer! I should have stayed for two weeks, not one.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who explained the customs?",
+                "th": "ใครอธิบายธรรมเนียม"
+              },
+              "choices": [
+                "A kind young woman.",
+                "A teacher from England.",
+                "A man at the hotel."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did the visitor do in Chiang Mai?",
+                "th": "นักท่องเที่ยวทำอะไรที่เชียงใหม่"
+              },
+              "choices": [
+                "Watched Loy Krathong and floated a krathong.",
+                "Had a water fight.",
+                "Visited the capital."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does the visitor say at the end?",
+                "th": "ตอนท้ายนักท่องเที่ยวพูดว่าอะไร"
+              },
+              "choices": [
+                "The visitor should have stayed for two weeks.",
+                "The visitor didn't like the trip.",
+                "The visitor wants to live in Bangkok."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d335-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม which หรือ who"
+          },
+          "text": "Songkran, ___ is the Thai New Year, is in April. Mali, ___ lives in Chiang Mai, loves it.",
+          "answer": [
+            "which",
+            "who"
+          ]
+        },
+        {
+          "id": "d335-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "I",
+            "might",
+            "have",
+            "left",
+            "my",
+            "pencil",
+            "on",
+            "the",
+            "desk"
+          ],
+          "answer": "I might have left my pencil on the desk",
+          "statementOnly": true
+        },
+        {
+          "id": "d335-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แมวไม่น่าจะกินเค้กได้เลย มันหลับอยู่บนโซฟาทั้งคืน",
+          "accept": [
+            "The cat can't have eaten the cake it was asleep on the sofa all night",
+            "The cat can't have eaten the cake it was sleeping on the sofa all night",
+            "The cat can't have eaten the cake, it was asleep on the sofa all night",
+            "The cat can't have eaten the cake, it was sleeping on the sofa all night",
+            "The cat can't have eaten the cake because it was asleep on the sofa all night",
+            "The cat can't have eaten the cake because it was sleeping on the sofa all night",
+            "The cat couldn't have eaten the cake it was asleep on the sofa all night",
+            "The cat couldn't have eaten the cake it was sleeping on the sofa all night",
+            "The cat couldn't have eaten the cake, it was asleep on the sofa all night",
+            "The cat couldn't have eaten the cake, it was sleeping on the sofa all night",
+            "The cat couldn't have eaten the cake because it was asleep on the sofa all night",
+            "The cat couldn't have eaten the cake because it was sleeping on the sofa all night",
+            "The cat can't have eaten the cake it slept on the sofa all night",
+            "The cat can't have eaten the cake, it slept on the sofa all night",
+            "The cat can't have eaten the cake because it slept on the sofa all night",
+            "The cat couldn't have eaten the cake it slept on the sofa all night",
+            "The cat couldn't have eaten the cake, it slept on the sofa all night",
+            "The cat couldn't have eaten the cake because it slept on the sofa all night"
+          ]
+        },
+        {
+          "id": "d335-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เชียงใหม่ ซึ่งเป็นที่ที่มาลีอาศัยอยู่ อยู่ภาคเหนือของประเทศไทย",
+          "accept": [
+            "Chiang Mai, where Mali lives, is in northern Thailand",
+            "Chiang Mai, where Mali lives, is in the north of Thailand",
+            "Mali lives in Chiang Mai, which is in northern Thailand",
+            "Mali lives in Chiang Mai, which is in the north of Thailand",
+            "Mali lives in Chiang Mai. It is in northern Thailand",
+            "Mali lives in Chiang Mai. It is in the north of Thailand",
+            "Mali lives in Chiang Mai, and it is in northern Thailand"
+          ]
+        },
+        {
+          "id": "d335-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ"
+          },
+          "prompt": "Describe a festival or a custom of your country for a visitor. Use , which or , who once, and one guess with must have or might have. Write five sentences.",
+          "minWords": 35
+        },
+        {
+          "id": "d335-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-explanation"
+        }
+      ]
+    }
+  ]
+}
