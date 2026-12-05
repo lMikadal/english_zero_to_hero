@@ -7841,7 +7841,7 @@
     "ipa": { "us": "/faɪt/", "uk": "/faɪt/" },
     "th": "การต่อสู้, การเล่นสาดน้ำกัน",
     "topics": ["hobbies_sport"],
-    "examples": [{ "en": "At Songkran, children have water fights in the street.", "th": "ช่วงสงกรานต์ เด็ก ๆ เล่นสาดน้ำกันบนถนน" }, { "en": "The water fight lasted all afternoon.", "th": "การสาดน้ำกันกินเวลาทั้งบ่าย" }],
+    "examples": [{ "en": "At Songkran, children have water fights in the street.", "th": "ช่วงสงกรานต์ เด็ก ๆ เล่นสาดน้ำกันบนถนน" }, { "en": "We had a water fight all afternoon.", "th": "เราเล่นสาดน้ำกันทั้งบ่าย" }],
     "collocations": ["a water fight"],
     "forms": { "plural": "fights" }
   },
@@ -7889,7 +7889,7 @@
     "ipa": { "us": "/θroʊ/", "uk": "/θrəʊ/" },
     "th": "โยน, ขว้าง, สาด (น้ำ)",
     "topics": ["hobbies_sport"],
-    "examples": [{ "en": "At Songkran, people throw water at each other.", "th": "ช่วงสงกรานต์ ผู้คนสาดน้ำใส่กัน" }, { "en": "Leo threw the ball to Ann.", "th": "ลีโอโยนลูกบอลให้แอน" }],
+    "examples": [{ "en": "At Songkran, people throw water at their friends.", "th": "ช่วงสงกรานต์ ผู้คนสาดน้ำใส่เพื่อน ๆ" }, { "en": "Leo threw the ball to Ann.", "th": "ลีโอโยนลูกบอลให้แอน" }],
     "collocations": ["throw water", "throw a ball"],
     "forms": { "past": "threw", "pastParticiple": "thrown" }
   },

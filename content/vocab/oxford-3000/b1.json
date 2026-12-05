@@ -3154,7 +3154,7 @@
     "ipa": { "us": "/ˈeldərli/", "uk": "/ˈeldəli/" },
     "th": "สูงวัย (สุภาพ)",
     "topics": ["people_family"],
-    "examples": [{ "en": "At Songkran, people show respect to elderly people.", "th": "ช่วงสงกรานต์ คนแสดงความเคารพต่อผู้สูงอายุ" }, { "en": "An elderly man helped Leo.", "th": "ชายสูงวัยคนหนึ่งช่วยลีโอ" }],
+    "examples": [{ "en": "At Songkran, young people pour water over the hands of elderly people.", "th": "ช่วงสงกรานต์ คนหนุ่มสาวรดน้ำที่มือผู้สูงอายุ" }, { "en": "An elderly man helped Leo.", "th": "ชายสูงวัยคนหนึ่งช่วยลีโอ" }],
     "collocations": ["elderly people"],
     "forms": { "gradable": "no" }
   },
