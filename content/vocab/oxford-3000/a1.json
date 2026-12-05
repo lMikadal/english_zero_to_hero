@@ -12767,6 +12767,18 @@
     "forms": { "plural": "examples" }
   },
   {
+    "id": "v-here",
+    "word": "here",
+    "pos": "adverb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/hɪr/", "uk": "/hɪə/" },
+    "th": "ที่นี่",
+    "topics": ["places_city"],
+    "examples": [{ "en": "Please wait here.", "th": "กรุณารอที่นี่" }, { "en": "Shorts are not appropriate here.", "th": "ที่นี่ใส่กางเกงขาสั้นไม่เหมาะ" }],
+    "collocations": ["over here", "come here"],
+    "forms": { "gradable": "no" }
+  },
+  {
     "id": "v-different",
     "word": "different",
     "pos": "adjective",

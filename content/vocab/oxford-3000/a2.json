@@ -7894,6 +7894,18 @@
     "forms": { "past": "threw", "pastParticiple": "thrown" }
   },
   {
+    "id": "v-point",
+    "word": "point",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/pɔɪnt/", "uk": "/pɔɪnt/" },
+    "th": "ชี้",
+    "topics": ["communication"],
+    "examples": [{ "en": "Don't point your feet at the statues.", "th": "อย่าชี้เท้าไปที่พระพุทธรูป" }, { "en": "Leo pointed at the moon.", "th": "ลีโอชี้ไปที่ดวงจันทร์" }],
+    "collocations": ["point at"],
+    "forms": { "past": "pointed", "pastParticiple": "pointed" }
+  },
+  {
     "id": "v-touch",
     "word": "touch",
     "pos": "verb",

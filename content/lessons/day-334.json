@@ -1,0 +1,453 @@
+{
+  "day": 334,
+  "phase": 4,
+  "week": 48,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Visiting a temple: good manners",
+    "th": "ไปวัด: มารยาทที่ดี"
+  },
+  "objectives": [
+    {
+      "en": "Tell a visitor about good manners in Thailand and at a temple",
+      "th": "บอกนักท่องเที่ยวเรื่องมารยาทในประเทศไทยและที่วัด"
+    },
+    {
+      "en": "Use the words touch, greet, manner, behave, sleeve, appropriate, point, here",
+      "th": "ใช้คำ touch, greet, manner, behave, sleeve, appropriate, point, here"
+    },
+    {
+      "en": "Learn two idioms: when in Rome, do as the Romans do; put two and two together",
+      "th": "รู้จักสำนวน when in Rome, do as the Romans do และ put two and two together"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-touch",
+    "v-greet",
+    "v-manner",
+    "v-behave",
+    "v-sleeve",
+    "v-appropriate",
+    "v-point",
+    "v-here"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /tʃ/ in touch",
+        "th": "เสียง /tʃ/ ใน touch"
+      },
+      "exercises": [
+        {
+          "id": "d334-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "ch",
+          "ipa": "/tʃ/",
+          "tipTh": "touch ลงท้ายด้วย /tʃ/ ห่อปากเล็กน้อยแล้วปล่อยลมออกให้ได้ยินชัด ไม่ใช่ตัดเสียงจบแบบ /t/ คนไทยมักไม่ออกเสียงท้ายคำ ฝึกกับ teach และ watch ที่ลงท้ายด้วย /tʃ/ เหมือนกัน",
+          "examples": [
+            "touch",
+            "teach",
+            "watch"
+          ]
+        },
+        {
+          "id": "d334-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม"
+          },
+          "text": "Please don't touch anyone's head.",
+          "ipa": "/pliːz doʊnt tʌtʃ ˈeniwʌnz hed/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: manners in Thailand",
+        "th": "ฟัง: มารยาทในประเทศไทย"
+      },
+      "exercises": [
+        {
+          "id": "d334-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Thai people often greet people with their hands together, and they smile. It is good manners to greet elderly people first. And please don't touch anyone's head: for many Thai people, the head is special.",
+          "question": {
+            "en": "How do Thai people often greet people?",
+            "th": "คนไทยมักทักทายผู้อื่นอย่างไร"
+          },
+          "choices": [
+            "With their hands together.",
+            "They touch the other person's head.",
+            "They shout hello."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d334-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-touch"
+            },
+            {
+              "vocabId": "v-greet"
+            },
+            {
+              "vocabId": "v-manner"
+            },
+            {
+              "vocabId": "v-behave"
+            },
+            {
+              "vocabId": "v-sleeve"
+            },
+            {
+              "vocabId": "v-appropriate"
+            },
+            {
+              "vocabId": "v-point"
+            },
+            {
+              "vocabId": "v-here"
+            }
+          ]
+        },
+        {
+          "id": "d334-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Guide: Welcome to the temple. Please behave well and speak quietly. Shorts and shirts without sleeves are not appropriate here, so please cover your shoulders and knees. Take off your shoes before you go in, and don't point your feet at the statues.",
+          "question": {
+            "en": "What must visitors do before they go in?",
+            "th": "นักท่องเที่ยวต้องทำอะไรก่อนเข้าไป"
+          },
+          "choices": [
+            "Take off their shoes.",
+            "Buy a ticket.",
+            "Put on shorts."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d334-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Wear a shirt with sleeves when you visit a temple."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: at the temple",
+        "th": "พูด: ที่วัด"
+      },
+      "exercises": [
+        {
+          "id": "d334-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Thai people often greet people with their hands together.",
+            "It is good manners to greet elderly people first.",
+            "Please don't touch anyone's head.",
+            "Wear a shirt with sleeves in the temple.",
+            "Shorts are not appropriate in a temple.",
+            "Please behave well in the temple.",
+            "Take off your shoes before you go in.",
+            "Don't point your feet at anyone.",
+            "Please wait here."
+          ]
+        },
+        {
+          "id": "d334-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: บอกกติกาการเข้าวัดให้นักท่องเที่ยว"
+          },
+          "scenario": {
+            "en": "You are at a temple in Bangkok with a visitor from England. She asks you about the rules.",
+            "th": "คุณอยู่ที่วัดในกรุงเทพฯ กับนักท่องเที่ยวจากอังกฤษ เธอถามคุณเรื่องกติกา"
+          },
+          "aiRole": "a polite visitor from England",
+          "goals": [
+            {
+              "en": "Say what is not appropriate to wear",
+              "th": "บอกว่าใส่อะไรไม่เหมาะ"
+            },
+            {
+              "en": "Say what a visitor should do",
+              "th": "บอกสิ่งที่นักท่องเที่ยวควรทำ"
+            },
+            {
+              "en": "Say what a visitor shouldn't do",
+              "th": "บอกสิ่งที่นักท่องเที่ยวไม่ควรทำ"
+            },
+            {
+              "en": "Explain how Thai people say hello",
+              "th": "อธิบายว่าคนไทยทักทายอย่างไร"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "This temple is beautiful! Can I go in like this, in shorts?",
+                "th": "วัดนี้สวยมาก ฉันเข้าไปแบบนี้ ใส่กางเกงขาสั้นได้ไหม"
+              },
+              "sample": {
+                "en": "I'm sorry, but shorts are not appropriate here. You should cover your knees.",
+                "th": "ขอโทษนะ แต่กางเกงขาสั้นไม่เหมาะที่นี่ คุณควรปิดเข่า"
+              },
+              "hint": {
+                "th": "บอกว่าการแต่งกายแบบนี้เหมาะไหม"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. What else should I do?",
+                "th": "เข้าใจแล้ว ฉันควรทำอะไรอีก"
+              },
+              "sample": {
+                "en": "Take off your shoes before you go in, and please speak quietly.",
+                "th": "ถอดรองเท้าก่อนเข้าไป และพูดเบา ๆ นะ"
+              },
+              "hint": {
+                "th": "บอกสิ่งที่ควรทำ"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. Is there anything that I shouldn't do?",
+                "th": "ขอบคุณ มีอะไรที่ฉันไม่ควรทำไหม"
+              },
+              "sample": {
+                "en": "Don't point your feet at the statues, and don't touch anyone's head.",
+                "th": "อย่าชี้เท้าไปที่พระพุทธรูป และอย่าแตะศีรษะของใคร"
+              },
+              "hint": {
+                "th": "บอกสิ่งที่ไม่ควรทำ"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. How do Thai people say hello?",
+                "th": "เข้าใจแล้ว คนไทยทักทายกันอย่างไร"
+              },
+              "sample": {
+                "en": "We usually greet people with our hands together. It is good manners.",
+                "th": "เรามักทักทายด้วยการพนมมือ เป็นมารยาทที่ดี"
+              },
+              "hint": {
+                "th": "อธิบายการไหว้"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the missing shoes",
+        "th": "อ่าน: รองเท้าที่หายไป"
+      },
+      "exercises": [
+        {
+          "id": "d334-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "The missing shoes. Last Saturday Rose took a visitor from England to a temple. The visitor's clothes were appropriate: her shirt had long sleeves, and she didn't touch anyone's head. They took off their shoes at the door. An hour later, the visitor's shoes were not there. \"Someone must have taken them!\" she said. Rose looked at the door. There were many pairs of black shoes, and they all looked the same. \"Another visitor might have taken them by mistake,\" she said. Then a young man came back with a pair of black shoes in his hand. He had good manners: he greeted them and said sorry. \"I must have taken the wrong shoes!\" he said. The visitor laughed: \"It can't have been easy. Every pair here is black!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did the visitor think that someone had taken her shoes?",
+                "th": "ทำไมนักท่องเที่ยวคิดว่ามีคนเอารองเท้าไป"
+              },
+              "choices": [
+                "They were not at the door.",
+                "She saw a man with them.",
+                "Rose told her."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What happened to the shoes?",
+                "th": "เกิดอะไรขึ้นกับรองเท้า"
+              },
+              "choices": [
+                "A young man took them by mistake.",
+                "A dog took them.",
+                "Rose put them in her bag."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why was the mistake easy to make?",
+                "th": "ทำไมจึงหยิบผิดได้ง่าย"
+              },
+              "choices": [
+                "Many shoes looked the same.",
+                "It was dark.",
+                "The man couldn't see well."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "d334-read-02",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านสำนวนแล้วฟังตัวอย่าง"
+          },
+          "titleTh": "สำนวนประจำสัปดาห์",
+          "bodyTh": "สำนวนเรื่องการทำตามธรรมเนียมของที่ที่ไปเยือน และการเดาจากเบาะแส ใช้เวลาพูดแบบเป็นกันเอง",
+          "table": [
+            [
+              "สำนวน",
+              "ความหมาย"
+            ],
+            [
+              "when in Rome, do as the Romans do",
+              "เข้าเมืองตาหลิ่วต้องหลิ่วตาตาม (ทำตามธรรมเนียมของที่นั่น)"
+            ],
+            [
+              "put two and two together",
+              "ปะติดปะต่อเบาะแสจนเข้าใจเรื่อง"
+            ]
+          ],
+          "examples": [
+            {
+              "en": "When in Rome, do as the Romans do, so the visitor took off her shoes.",
+              "th": "เข้าเมืองตาหลิ่วต้องหลิ่วตาตาม นักท่องเที่ยวจึงถอดรองเท้า"
+            },
+            {
+              "en": "Leo saw the mud and the cat's brown feet, and he put two and two together.",
+              "th": "ลีโอเห็นโคลนกับเท้าสีน้ำตาลของแมว แล้วก็ปะติดปะต่อเรื่องได้"
+            }
+          ],
+          "structures": [
+            "idiom"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: good manners",
+        "th": "เขียน: มารยาทที่ดี"
+      },
+      "exercises": [
+        {
+          "id": "d334-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ touch หรือ sleeves"
+          },
+          "text": "Please don't ___ anyone's head. Wear a shirt with long ___.",
+          "answer": [
+            "touch",
+            "sleeves"
+          ]
+        },
+        {
+          "id": "d334-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "It",
+            "is",
+            "good",
+            "manners",
+            "to",
+            "greet",
+            "elderly",
+            "people",
+            "first"
+          ],
+          "answer": "It is good manners to greet elderly people first",
+          "statementOnly": true
+        },
+        {
+          "id": "d334-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "กางเกงขาสั้นไม่เหมาะกับการเข้าวัด",
+          "accept": [
+            "Shorts are not appropriate in a temple",
+            "Shorts are not appropriate for a temple",
+            "Shorts are not appropriate for a visit to a temple",
+            "You shouldn't wear shorts in a temple"
+          ]
+        },
+        {
+          "id": "d334-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เขาคงหยิบรองเท้าผิดคู่ไปแน่ ๆ",
+          "accept": [
+            "He must have taken the wrong shoes",
+            "He must have taken the wrong pair of shoes"
+          ]
+        },
+        {
+          "id": "d334-write-05",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-behave",
+          "prompt": "เขียนหนึ่งประโยคเรื่องการประพฤติตัวในสถานที่หรือโอกาสพิเศษ ใช้ behave",
+          "samples": [
+            {
+              "en": "Children should behave well at a wedding.",
+              "th": "เด็ก ๆ ควรประพฤติตัวดีในงานแต่งงาน"
+            },
+            {
+              "en": "My son always behaves well at his grandmother's house.",
+              "th": "ลูกชายของฉันประพฤติตัวดีเสมอที่บ้านยาย"
+            }
+          ]
+        },
+        {
+          "id": "d334-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-appropriate"
+        }
+      ]
+    }
+  ]
+}

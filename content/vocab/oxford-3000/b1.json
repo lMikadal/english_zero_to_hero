@@ -3274,7 +3274,7 @@
     "ipa": { "us": "/ɡriːt/", "uk": "/ɡriːt/" },
     "th": "ทักทาย",
     "topics": ["greetings"],
-    "examples": [{ "en": "Thai people often greet each other with their hands together.", "th": "คนไทยมักทักทายกันด้วยการพนมมือ" }, { "en": "Ray greeted the visitors at the door.", "th": "เรย์ทักทายแขกที่ประตู" }],
+    "examples": [{ "en": "Thai people often greet people with their hands together.", "th": "คนไทยมักทักทายผู้อื่นด้วยการพนมมือ" }, { "en": "Ray greeted the visitors at the door.", "th": "เรย์ทักทายแขกที่ประตู" }],
     "collocations": ["greet someone"],
     "forms": { "past": "greeted", "pastParticiple": "greeted" }
   },
