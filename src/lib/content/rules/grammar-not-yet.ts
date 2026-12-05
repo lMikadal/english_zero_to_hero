@@ -385,9 +385,12 @@ const GET_WORDS = new Set(["get", "gets", "got", "getting", "gotten"]);
 const USED_TO_ADVERBS = new Set(["not", "never", "really", "quite", "already", "still", "now", "completely", "slowly", "so", "very", "more", "all", "just"]);
 const SUBJECT_WORDS = new Set(["i", "you", "he", "she", "it", "we", "they", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 const USED_TO_OBJECT_START = new Set(["the", "a", "an", "my", "your", "his", "her", "our", "their", "its", "this", "that", "these", "those", "it", "them", "me", "him", "us", "you", "some", "all", "people", "life"]);
+/** A name's / noun's before (not ...) used / getting / got is "is" (Emma's not used to it, Leo's getting used to it): tokenize drops a possessive 's. */
+export const expandIsBeforeUsed = (s: string): string =>
+  s.replace(/[’]/g, "'").replace(/\b([a-z]+)'s(?=\s+(?:(?:not|never|really|quite|already|still|now|just|so|very)\s+)*(?:used|getting)\b)/gi, "$1 is");
 /** be / get (+ not, really ...) used to + a noun phrase, a pronoun, an adjective or verb-ing (lower case). */
 export function hasBeUsedTo(s: string, objects: ReadonlySet<string>, bases: ReadonlySet<string> = new Set()): boolean {
-  const t = tokenize(s);
+  const t = tokenize(expandIsBeforeUsed(s));
   for (let i = 0; i < t.length - 2; i++) {
     if (t[i] !== "used" || t[i + 1] !== "to") continue;
     let k = i - 1;

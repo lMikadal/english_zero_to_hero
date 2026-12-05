@@ -16,7 +16,7 @@ import { normalizeAnswer } from "@/lib/answers/normalize";
 import type { Problem } from "../loader";
 import { PROPER_NAMES } from "./allowlists";
 import type { RuleContext } from "./context";
-import { checkedEnglish, hasCausative } from "./grammar-not-yet";
+import { checkedEnglish, expandIsBeforeUsed, hasCausative } from "./grammar-not-yet";
 import { surfaceForms, tokenize } from "./lexicon";
 
 export const BE_USED_TO_FORM_RULE = "be-used-to-form";
@@ -74,7 +74,7 @@ export function checkBeUsedToForm(ctx: RuleContext): Problem[] {
   const { bases, nouns } = verbWords(ctx);
   const problems: Problem[] = [];
   sentences(ctx, (file, id, where, raw) => {
-    const t = tokenize(raw);
+    const t = tokenize(expandIsBeforeUsed(raw));
     for (let i = 0; i < t.length - 2; i++) {
       if (t[i] !== "used" || t[i + 1] !== "to") continue;
       const next = t[i + 2];
@@ -92,7 +92,7 @@ export function checkUsedToIng(ctx: RuleContext): Problem[] {
   const { ing, nouns } = verbWords(ctx);
   const problems: Problem[] = [];
   sentences(ctx, (file, id, where, raw) => {
-    const t = tokenize(raw);
+    const t = tokenize(expandIsBeforeUsed(raw));
     for (let i = 0; i < t.length - 2; i++) {
       if ((t[i] !== "used" && t[i] !== "use") || t[i + 1] !== "to") continue;
       const next = t[i + 2];
