@@ -79,7 +79,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Dan's boss: Let's start. Our main issue today is the reading corner. The books came on Thursday, didn't they? Pim: Yes, they did, and the children love them. Dan's boss: Brilliant! Shall we discuss the next proposal?",
+          "audioText": "Dan's boss: Let's start. Our main issue today is the reading corner. The books came on Thursday, didn't they? Pim: Yes, they did. They are in the meeting room now. Dan's boss: Brilliant! Shall we discuss the next proposal?",
           "question": {
             "en": "When did the books come?",
             "th": "หนังสือมาถึงเมื่อไร"
@@ -115,13 +115,13 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Pim: Congratulations on your promotion! Let's have lunch together. How about Friday at lunchtime? Secretary: Absolutely! Dan, you'll tell some jokes, won't you? Dan: Only funny jokes!",
+          "audioText": "Pim: Congratulations on your promotion! Let's have lunch together. How about Wednesday at lunchtime? Secretary: Absolutely! Dan, you'll tell some jokes, won't you? Dan: Only funny jokes!",
           "question": {
             "en": "When will they have lunch together?",
             "th": "พวกเขาจะกินข้าวกลางวันด้วยกันเมื่อไร"
           },
           "choices": [
-            "On Friday at lunchtime.",
+            "On Wednesday at lunchtime.",
             "On Monday morning.",
             "After work today."
           ],
@@ -197,7 +197,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Dear all, Thank you for a brilliant discussion on Monday. Here is our conclusion: the reading corner is a success, and the children love it. Next month we will vote on Pim's proposal, so please think about it. Our target is still twenty minutes or less, and our aim is happy families. I have attached the notes from the meeting. They are also in the team folder. If you have a suggestion, please send me an email. It can be informal! I look forward to hearing your ideas. Kind regards, Dan",
+          "text": "Dear all, Thank you for a brilliant discussion on Monday. Here is our conclusion: the books are here, and the reading corner will open next month. Next month we will vote on Pim's proposal, so please think about it. Our target is still twenty minutes or less, and our aim is happy families. I have attached the notes from the meeting. They are also in the team folder. If you have a suggestion, please send me an email. It can be informal! I look forward to hearing your ideas. Kind regards, Dan",
           "questions": [
             {
               "question": {
@@ -205,7 +205,7 @@
                 "th": "ข้อสรุปเรื่องมุมอ่านหนังสือคืออะไร"
               },
               "choices": [
-                "It is a success.",
+                "It will open next month.",
                 "It is too small.",
                 "It will close next month."
               ],
