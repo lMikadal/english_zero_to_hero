@@ -308,6 +308,13 @@ ERROR content/vocab/oxford-3000/a1.json [v-nice]: th "ดี, น่ายิน
 WARN content/vocab/oxford-3000/a1.json [v-not]: near-clash: the gloss item "ไม่ (วางหลัง is)" matches "ไม่" in v-no ("ไม่ (คำตอบ)") once the parenthetical qualifiers are removed. ...
 ```
 
+### `gloss-no-headword`: คำแปลต้องไม่มีตัวคำตอบ
+การ์ดไทย→อังกฤษ, `spell_word` และ `vocab_match` แสดง `th` ของคำแล้วให้ผู้เรียนนึกคำอังกฤษ ถ้า `th` มีหัวคำ (`word`) หรือรูปใน `forms` ของคำนั้นเอง การ์ดก็พิมพ์คำตอบให้เห็น **error** ทั้งคลัง (สอนแล้วหรือยัง) ไม่มีทางหนี: ตรวจทั้งคำ ไม่สนตัวพิมพ์เล็กใหญ่ ค่าใน `forms` ที่คั่นด้วย `/` (`am / is / are`) นับทีละรูป รูปสองคำ (`more fluent`, `gave up`) นับเมื่อปรากฏทั้งวลี และไม่นับเครื่องหมาย `pattern` / `gradable` ตัวอย่างวลีที่มีหัวคำอยู่ข้างใน (`at home = ที่บ้าน`) ก็ผิด เพราะบอกคำตอบเหมือนกัน คำอังกฤษ**คำอื่น**ใส่เป็นคำใบ้ได้ (`กว่า (ใช้หลังคำเปรียบเทียบ เช่น bigger ...)`) วิธีแก้: เขียน `...` แทนหัวคำ (`ที่บ้าน = at ...`) หรืออธิบายรูปแบบเป็นไทย (`แม้จะ ... (ตามด้วยคำนาม หรือ -ing)`)
+
+```
+ERROR content/vocab/oxford-3000/b1.json [v-despite]: th "แม้จะ ... (despite + คำนาม / -ing)" contains "despite", the answer of its own card: ...
+```
+
 ### `pronunciation`: ความสอดคล้องของข้อฝึกออกเสียง
 - `repeat_after_me` ที่มี `ipa`: จำนวนคำใน `ipa` ต้องเท่ากับจำนวนคำใน `text` (กัน IPA ของประโยคอื่น)
 - `minimal_pair`: ห้ามใช้คำที่ออกเสียงได้หลายแบบตามความหมาย (`HETERONYMS` ใน `pronunciation.ts`: live, read, lead, wind, tear, close, bow, row, use, present, record, object, minute ...) เพราะ TTS อ่านไม่แน่นอน

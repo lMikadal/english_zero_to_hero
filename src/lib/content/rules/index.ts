@@ -10,6 +10,7 @@ import { checkCastFacts } from "./cast-facts";
 import { checkCastProps } from "./cast-props";
 import { checkCheckpoints } from "./checkpoint";
 import { checkGlossUniqueness } from "./gloss";
+import { checkGlossHeadword } from "./gloss-headword";
 import { checkGrammarNote, checkGrammarNoteRequired } from "./grammar-note";
 import { checkGrammarNoteLength } from "./grammar-note-length";
 import { checkIdiomNote, checkIdiomNoteCount } from "./idiom-note";
@@ -112,6 +113,7 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkStressClaims(ctx),
     ...checkVocabUsedOnItsDay(ctx),
     ...checkGlossUniqueness(ctx),
+    ...checkGlossHeadword(ctx),
     ...checkPronunciation(ctx),
     ...checkSoundWords(ctx),
     ...checkPhonemeTags(ctx),
