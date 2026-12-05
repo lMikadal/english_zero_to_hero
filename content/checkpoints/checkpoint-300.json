@@ -1,0 +1,1050 @@
+{
+  "afterDay": 300,
+  "cefr": "B1",
+  "title": {
+    "en": "Checkpoint 10: days 271–300",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 10: วันที่ 271–300"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        279,
+        286,
+        293,
+        300
+      ],
+      "exercises": [
+        {
+          "id": "c300-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "said",
+              "b": "sad",
+              "answer": "a"
+            },
+            {
+              "a": "bad",
+              "b": "bed",
+              "answer": "b"
+            },
+            {
+              "a": "men",
+              "b": "man",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "eh",
+            "ae"
+          ]
+        },
+        {
+          "id": "c300-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "day",
+              "b": "they",
+              "answer": "b"
+            },
+            {
+              "a": "there",
+              "b": "dare",
+              "answer": "a"
+            },
+            {
+              "a": "den",
+              "b": "then",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "dh",
+            "d"
+          ]
+        },
+        {
+          "id": "c300-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน ฟังเสียงท้ายคำให้ดี"
+          },
+          "pairs": [
+            {
+              "a": "coast",
+              "b": "coat",
+              "answer": "b"
+            },
+            {
+              "a": "best",
+              "b": "bet",
+              "answer": "a"
+            },
+            {
+              "a": "pass",
+              "b": "past",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "st",
+            "s",
+            "t"
+          ]
+        },
+        {
+          "id": "c300-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "shoes",
+              "b": "choose",
+              "answer": "b"
+            },
+            {
+              "a": "cheap",
+              "b": "sheep",
+              "answer": "a"
+            },
+            {
+              "a": "shop",
+              "b": "chop",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "sh",
+            "ch"
+          ]
+        },
+        {
+          "id": "c300-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "seat",
+              "b": "sheet",
+              "answer": "b"
+            },
+            {
+              "a": "short",
+              "b": "sort",
+              "answer": "a"
+            },
+            {
+              "a": "sea",
+              "b": "she",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "sh",
+            "s"
+          ]
+        },
+        {
+          "id": "c300-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "three",
+              "b": "tree",
+              "answer": "a"
+            },
+            {
+              "a": "boat",
+              "b": "both",
+              "answer": "b"
+            },
+            {
+              "a": "thank",
+              "b": "tank",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "th",
+            "t"
+          ]
+        },
+        {
+          "id": "c300-pron-07",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "long",
+              "b": "wrong",
+              "answer": "b"
+            },
+            {
+              "a": "glass",
+              "b": "grass",
+              "answer": "a"
+            },
+            {
+              "a": "fly",
+              "b": "fry",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "r",
+            "l"
+          ]
+        },
+        {
+          "id": "c300-pron-08",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังคำนี้แล้วตอบว่าพยางค์ไหนออกเสียงแรงที่สุด"
+          },
+          "audioText": "equipment.",
+          "question": {
+            "en": "Which part of the word is the strongest?",
+            "th": "พยางค์ไหนของคำนี้ออกเสียงแรงที่สุด"
+          },
+          "choices": [
+            "พยางค์แรก",
+            "พยางค์ที่สอง",
+            "พยางค์ที่สาม"
+          ],
+          "answer": 1,
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "c300-pron-09",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังคำนี้แล้วตอบว่าพยางค์ไหนออกเสียงแรงที่สุด"
+          },
+          "audioText": "exhibition.",
+          "question": {
+            "en": "Which part of the word is the strongest?",
+            "th": "พยางค์ไหนของคำนี้ออกเสียงแรงที่สุด"
+          },
+          "choices": [
+            "พยางค์แรก",
+            "พยางค์ที่สอง",
+            "พยางค์ที่สาม",
+            "พยางค์ที่สี่"
+          ],
+          "answer": 2,
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "c300-pron-10",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังให้ดีว่ามีคำว่า had หรือไม่ แล้วตอบคำถาม"
+          },
+          "audioText": "When Kate got to the station, her train had left.",
+          "question": {
+            "en": "What happened first?",
+            "th": "อะไรเกิดขึ้นก่อน"
+          },
+          "choices": [
+            "Kate got to the station.",
+            "Her train left."
+          ],
+          "answer": 1,
+          "phonemes": [
+            "had"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        279,
+        286,
+        293,
+        300
+      ],
+      "exercises": [
+        {
+          "id": "c300-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังบทสนทนาเรื่องพายุ แล้วตอบคำถาม"
+          },
+          "audioText": "Kate: Was there any damage after the storm last night? Tom: Yes. There were branches on every road, and there was some water in the school. Kate: Will there be classes tomorrow? Tom: No, but there will be a clean-up day on Saturday. Everyone is welcome.",
+          "question": {
+            "en": "What will there be on Saturday?",
+            "th": "วันเสาร์จะมีอะไร"
+          },
+          "choices": [
+            "Branches on every road",
+            "A clean-up day",
+            "Some water in the school"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c300-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังทอมเล่าเรื่องสุดสัปดาห์ แล้วตอบคำถาม"
+          },
+          "audioText": "Kate: How was your weekend at the coast, Tom? Tom: Not great. When we got to the hotel, they had given our room to another guest! Fortunately, there was another hotel near the beach. Kate: Did you swim? Tom: No. The sea was too rough.",
+          "question": {
+            "en": "What was the problem at the hotel?",
+            "th": "ที่โรงแรมมีปัญหาอะไร"
+          },
+          "choices": [
+            "They had given Tom's room to another guest.",
+            "The restaurant had closed.",
+            "The hotel was closed for the winter."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c300-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังข่าววิทยุของเมืองเล็ก ๆ แห่งหนึ่ง แล้วตอบคำถาม"
+          },
+          "audioText": "Radio: This is the news from our town. The old bridge near the school has been repaired, and it has been painted blue. Workers have been building a new post office since January, but it hasn't been finished yet. The council says that it will open in June.",
+          "question": {
+            "en": "What hasn't been finished yet?",
+            "th": "อะไรที่ยังสร้างไม่เสร็จ"
+          },
+          "choices": [
+            "The old bridge",
+            "The school",
+            "The new post office"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "c300-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังทอมส่งต่อข้อความให้เคท แล้วตอบคำถาม"
+          },
+          "audioText": "Kate: Tom, has anyone called this morning? Tom: Yes, your mother called. She said that she was at the airport, and her flight was late. She told me that she would call you again from the hotel.",
+          "question": {
+            "en": "What did Kate's mother say?",
+            "th": "แม่ของเคทบอกว่าอะไร"
+          },
+          "choices": [
+            "She was at the hotel.",
+            "Her flight was late.",
+            "She had missed her flight."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c300-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "When we got to the station, the last train had left."
+        },
+        {
+          "id": "c300-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "I have been waiting for the bus for twenty minutes."
+        },
+        {
+          "id": "c300-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "The nurse asked me to wait outside for ten minutes."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        273,
+        280,
+        287,
+        294
+      ],
+      "exercises": [
+        {
+          "id": "c300-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด was และ were หลัง there ออกเสียงเบา ส่วน been ออกเสียงสั้นและเบา /bɪn/ (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "There was a strong wind last night.",
+            "There were branches on the road.",
+            "The roof has been repaired.",
+            "There will be no rain tomorrow."
+          ],
+          "phonemes": [
+            "was",
+            "been"
+          ]
+        },
+        {
+          "id": "c300-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม we'd ย่อมาจาก we had ให้ได้ยินเสียง /d/ เบา ๆ ต่อท้าย we (ไม่นับคะแนน)"
+          },
+          "text": "By the time we got to the airport, we'd missed our flight.",
+          "ipa": "/baɪ ðə taɪm wi ɡɑːt tu ði ˈerpɔːrt wid mɪst ˈaʊər flaɪt/",
+          "phonemes": [
+            "had"
+          ]
+        },
+        {
+          "id": "c300-speak-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม said สั้นเหมือน bed ส่วน that และ was ออกเสียงเบา (ไม่นับคะแนน)"
+          },
+          "text": "He said that the shop was closed on Sunday.",
+          "phonemes": [
+            "eh",
+            "that"
+          ]
+        },
+        {
+          "id": "c300-speak-04",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม asked if ... เป็นประโยคบอกเล่า เสียงตกตอนจบ ไม่ขึ้นแบบคำถาม และ to ใน told me to ออกเสียงเบา /tə/ (ไม่นับคะแนน)"
+          },
+          "text": "The receptionist asked if I had an appointment and told me to wait.",
+          "ipa": "/ðə rɪˈsepʃənɪst æskt ɪf aɪ həd ən əˈpɔɪntmənt ənd toʊld mi tə weɪt/",
+          "phonemes": [
+            "intonation",
+            "schwa"
+          ]
+        },
+        {
+          "id": "c300-speak-05",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ตอบตามจริงหรือแต่งเรื่องก็ได้ ใช้ have been + -ing (ไม่นับคะแนน)"
+          },
+          "prompt": "What have you been learning or doing in your free time? How long have you been doing it?",
+          "sampleAnswer": "I have been learning to swim since March. I go to the pool every Saturday, and I have learned a lot.",
+          "keywords": [
+            "been"
+          ]
+        },
+        {
+          "id": "c300-speak-06",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง เล่าต่อคำพูดของเพื่อน ถอยกาลและเปลี่ยนคำบอกเวลา เพราะเล่าในวันอื่น (ไม่นับคะแนน)"
+          },
+          "prompt": "On Monday your friend said to you: \"I am ill today. I can't come to the class. I will call you tomorrow.\" Today is Friday. Tell your teacher what your friend said.",
+          "sampleAnswer": "On Monday my friend said that she was ill that day. She said that she couldn't come to the class, and she told me that she would call me the next day.",
+          "keywords": [
+            "said",
+            "would"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        279,
+        286,
+        293,
+        300
+      ],
+      "exercises": [
+        {
+          "id": "c300-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องวันเที่ยวทะเลของเคทกับทอม แล้วตอบคำถาม"
+          },
+          "text": "Last Saturday Kate and Tom drove to the beach for the day. When they arrived, the small cafe on the beach had closed for the winter. Fortunately, Kate had made some sandwiches herself before they left home. There were not many people on the beach, and the sea was quiet. In the afternoon Tom realised that he had left his phone in the car. He went back, but the car was locked, and Kate had the key! They both laughed. When they got home, it was dark, and they were exhausted.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why couldn't they eat at the cafe?",
+                "th": "ทำไมพวกเขากินที่คาเฟ่ไม่ได้"
+              },
+              "choices": [
+                "It was full of people.",
+                "It had closed for the winter.",
+                "Kate did not like it."
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "Who made the sandwiches?",
+                "th": "ใครทำแซนด์วิช"
+              },
+              "choices": [
+                "Kate made them herself.",
+                "Tom made them.",
+                "They bought them at the cafe."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why did Tom go back to the car?",
+                "th": "ทำไมทอมเดินกลับไปที่รถ"
+              },
+              "choices": [
+                "He had left the key in it.",
+                "Kate had left her bag in it.",
+                "He had left his phone in it."
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c300-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านข่าวในเมืองของเคท แล้วตอบคำถาม"
+          },
+          "text": "News from Kate's town. It has been a busy year in our town. The old cinema has been closed, because it was too small, and a new one has been built next to the market. It has been open since May. The roads near the school have been repaired, and a new bike path has been painted. Workers have been building a new swimming pool since March, but it hasn't been finished yet. The council says that it will open in December.",
+          "questions": [
+            {
+              "question": {
+                "en": "What has happened to the old cinema?",
+                "th": "เกิดอะไรขึ้นกับโรงหนังเก่า"
+              },
+              "choices": [
+                "It has been repaired.",
+                "It has been closed.",
+                "It has been painted."
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What hasn't been finished yet?",
+                "th": "อะไรที่ยังสร้างไม่เสร็จ"
+              },
+              "choices": [
+                "The new cinema",
+                "The bike path",
+                "The new swimming pool"
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "How long has the new cinema been open?",
+                "th": "โรงหนังใหม่เปิดมานานแค่ไหนแล้ว"
+              },
+              "choices": [
+                "Since May",
+                "Since March",
+                "Since December"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "c300-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องงานใหม่ของเคท แล้วตอบคำถาม"
+          },
+          "text": "Kate's new job. Last Thursday Kate had an interview for a job at a hotel. First the manager asked her why she wanted the job. Then she asked whether Kate could work at weekends, and Kate said that she could. Kate told her that she had worked in a cafe for two years. At the end the manager told Kate to wait for an email. On Friday the email came: the interview was successful! Kate will start next month. She will work the morning shift, and her duties are to answer the phone and help the guests. \"It is a big responsibility,\" Kate says, \"but I am ready.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What did the manager want to know about weekends?",
+                "th": "ผู้จัดการอยากรู้อะไรเรื่องวันเสาร์อาทิตย์"
+              },
+              "choices": [
+                "Whether the hotel was busy at weekends",
+                "Whether Kate could work at weekends",
+                "Whether Kate was free last weekend"
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What did the manager tell Kate to do?",
+                "th": "ผู้จัดการบอกให้เคททำอะไร"
+              },
+              "choices": [
+                "Wait for an email",
+                "Call the hotel on Friday",
+                "Start the next day"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where had Kate worked before the interview?",
+                "th": "ก่อนสัมภาษณ์ เคทเคยทำงานที่ไหน"
+              },
+              "choices": [
+                "In a hotel",
+                "In a school",
+                "In a cafe"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        279,
+        286,
+        293,
+        300
+      ],
+      "exercises": [
+        {
+          "id": "c300-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค: พอฉันกลับถึงบ้าน น้องชายของฉันก็กินเค้กไปแล้ว"
+          },
+          "words": [
+            "When",
+            "I",
+            "got",
+            "home",
+            "my",
+            "brother",
+            "had",
+            "eaten",
+            "the",
+            "cake"
+          ],
+          "answer": "When I got home my brother had eaten the cake",
+          "accept": [
+            "My brother had eaten the cake when I got home"
+          ]
+        },
+        {
+          "id": "c300-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "A",
+            "new",
+            "playground",
+            "has",
+            "been",
+            "built",
+            "near",
+            "the",
+            "school"
+          ],
+          "answer": "A new playground has been built near the school",
+          "accept": [
+            "Has a new playground been built near the school",
+            "Near the school a new playground has been built"
+          ]
+        },
+        {
+          "id": "c300-write-03",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค (เล่าต่อคำถาม)"
+          },
+          "words": [
+            "The",
+            "driver",
+            "asked",
+            "me",
+            "where",
+            "the",
+            "station",
+            "was"
+          ],
+          "answer": "The driver asked me where the station was"
+        },
+        {
+          "id": "c300-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำในช่องว่าง: was, were หรือ be"
+          },
+          "text": "There ___ a lot of rain in our town last night. Before the storm, there ___ two old trees in the park. Will there ___ more rain tomorrow?",
+          "answer": [
+            "was",
+            "were",
+            "be"
+          ]
+        },
+        {
+          "id": "c300-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำที่ลงท้ายด้วย -self หรือ -selves (ดูจากประธานของแต่ละประโยค)"
+          },
+          "text": "Kate painted the kitchen by ___. Be careful, Tom! Don't burn ___ on the cooker. We didn't buy this cake. We made it ___.",
+          "answer": [
+            "herself",
+            "yourself",
+            "ourselves"
+          ]
+        },
+        {
+          "id": "c300-write-06",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำในช่องว่างเมื่อเล่าต่อ (ช่องแรกเติม said หรือ told ช่องสองถอยกาล ช่องสามเล่าในวันเดียวกัน ช่องสี่เล่าในวันอื่น)"
+          },
+          "text": "Kate said, \"I am very tired.\" I tell Tom: Kate ___ me that she was very tired. Tom said, \"I will help you.\" Later I say: Tom said that he ___ help me. This morning my sister said, \"I will visit you tomorrow.\" This evening I tell a friend: My sister said that she would visit me ___. On Monday Tom said, \"I am busy today.\" On Friday I tell Kate: Tom said that he was busy ___ day.",
+          "answer": [
+            "told",
+            "would",
+            "tomorrow",
+            "that"
+          ]
+        },
+        {
+          "id": "c300-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (โรงหนัง = cinema, หนัง = film)"
+          },
+          "th": "เมื่อวานพอเราไปถึงโรงหนัง หนังก็เริ่มไปแล้ว",
+          "accept": [
+            "Yesterday when we got to the cinema, the film had started",
+            "When we got to the cinema yesterday, the film had started",
+            "The film had started when we got to the cinema yesterday",
+            "Yesterday the film had started when we got to the cinema",
+            "Yesterday when we got to the cinema, the film had already started",
+            "When we got to the cinema yesterday, the film had already started",
+            "The film had already started when we got to the cinema yesterday",
+            "Yesterday the film had already started when we got to the cinema",
+            "Yesterday when we got to the cinema, the film had begun",
+            "When we got to the cinema yesterday, the film had begun",
+            "The film had begun when we got to the cinema yesterday",
+            "Yesterday the film had begun when we got to the cinema",
+            "Yesterday when we got to the cinema, the film had already begun",
+            "When we got to the cinema yesterday, the film had already begun",
+            "The film had already begun when we got to the cinema yesterday",
+            "Yesterday the film had already begun when we got to the cinema",
+            "Yesterday by the time we got to the cinema, the film had started",
+            "By the time we got to the cinema yesterday, the film had started",
+            "The film had started by the time we got to the cinema yesterday",
+            "Yesterday the film had started by the time we got to the cinema",
+            "Yesterday by the time we got to the cinema, the film had already started",
+            "By the time we got to the cinema yesterday, the film had already started",
+            "The film had already started by the time we got to the cinema yesterday",
+            "Yesterday the film had already started by the time we got to the cinema",
+            "Yesterday by the time we got to the cinema, the film had begun",
+            "By the time we got to the cinema yesterday, the film had begun",
+            "The film had begun by the time we got to the cinema yesterday",
+            "Yesterday the film had begun by the time we got to the cinema",
+            "Yesterday by the time we got to the cinema, the film had already begun",
+            "By the time we got to the cinema yesterday, the film had already begun",
+            "The film had already begun by the time we got to the cinema yesterday",
+            "Yesterday the film had already begun by the time we got to the cinema",
+            "Yesterday when we arrived at the cinema, the film had started",
+            "When we arrived at the cinema yesterday, the film had started",
+            "The film had started when we arrived at the cinema yesterday",
+            "Yesterday the film had started when we arrived at the cinema",
+            "Yesterday when we arrived at the cinema, the film had already started",
+            "When we arrived at the cinema yesterday, the film had already started",
+            "The film had already started when we arrived at the cinema yesterday",
+            "Yesterday the film had already started when we arrived at the cinema",
+            "Yesterday when we arrived at the cinema, the film had begun",
+            "When we arrived at the cinema yesterday, the film had begun",
+            "The film had begun when we arrived at the cinema yesterday",
+            "Yesterday the film had begun when we arrived at the cinema",
+            "Yesterday when we arrived at the cinema, the film had already begun",
+            "When we arrived at the cinema yesterday, the film had already begun",
+            "The film had already begun when we arrived at the cinema yesterday",
+            "Yesterday the film had already begun when we arrived at the cinema",
+            "Yesterday by the time we arrived at the cinema, the film had started",
+            "By the time we arrived at the cinema yesterday, the film had started",
+            "The film had started by the time we arrived at the cinema yesterday",
+            "Yesterday the film had started by the time we arrived at the cinema",
+            "Yesterday by the time we arrived at the cinema, the film had already started",
+            "By the time we arrived at the cinema yesterday, the film had already started",
+            "The film had already started by the time we arrived at the cinema yesterday",
+            "Yesterday the film had already started by the time we arrived at the cinema",
+            "Yesterday by the time we arrived at the cinema, the film had begun",
+            "By the time we arrived at the cinema yesterday, the film had begun",
+            "The film had begun by the time we arrived at the cinema yesterday",
+            "Yesterday the film had begun by the time we arrived at the cinema",
+            "Yesterday by the time we arrived at the cinema, the film had already begun",
+            "By the time we arrived at the cinema yesterday, the film had already begun",
+            "The film had already begun by the time we arrived at the cinema yesterday",
+            "Yesterday the film had already begun by the time we arrived at the cinema",
+            "Yesterday when we reached the cinema, the film had started",
+            "When we reached the cinema yesterday, the film had started",
+            "The film had started when we reached the cinema yesterday",
+            "Yesterday the film had started when we reached the cinema",
+            "Yesterday when we reached the cinema, the film had already started",
+            "When we reached the cinema yesterday, the film had already started",
+            "The film had already started when we reached the cinema yesterday",
+            "Yesterday the film had already started when we reached the cinema",
+            "Yesterday when we reached the cinema, the film had begun",
+            "When we reached the cinema yesterday, the film had begun",
+            "The film had begun when we reached the cinema yesterday",
+            "Yesterday the film had begun when we reached the cinema",
+            "Yesterday when we reached the cinema, the film had already begun",
+            "When we reached the cinema yesterday, the film had already begun",
+            "The film had already begun when we reached the cinema yesterday",
+            "Yesterday the film had already begun when we reached the cinema",
+            "Yesterday by the time we reached the cinema, the film had started",
+            "By the time we reached the cinema yesterday, the film had started",
+            "The film had started by the time we reached the cinema yesterday",
+            "Yesterday the film had started by the time we reached the cinema",
+            "Yesterday by the time we reached the cinema, the film had already started",
+            "By the time we reached the cinema yesterday, the film had already started",
+            "The film had already started by the time we reached the cinema yesterday",
+            "Yesterday the film had already started by the time we reached the cinema",
+            "Yesterday by the time we reached the cinema, the film had begun",
+            "By the time we reached the cinema yesterday, the film had begun",
+            "The film had begun by the time we reached the cinema yesterday",
+            "Yesterday the film had begun by the time we reached the cinema",
+            "Yesterday by the time we reached the cinema, the film had already begun",
+            "By the time we reached the cinema yesterday, the film had already begun",
+            "The film had already begun by the time we reached the cinema yesterday",
+            "Yesterday the film had already begun by the time we reached the cinema",
+            "Yesterday when we got to the cinema, the film had started already",
+            "When we got to the cinema yesterday, the film had started already",
+            "The film had started already when we got to the cinema yesterday",
+            "Yesterday the film had started already when we got to the cinema",
+            "Yesterday when we got to the cinema, the film had begun already",
+            "When we got to the cinema yesterday, the film had begun already",
+            "The film had begun already when we got to the cinema yesterday",
+            "Yesterday the film had begun already when we got to the cinema",
+            "Yesterday by the time we got to the cinema, the film had started already",
+            "By the time we got to the cinema yesterday, the film had started already",
+            "The film had started already by the time we got to the cinema yesterday",
+            "Yesterday the film had started already by the time we got to the cinema",
+            "Yesterday by the time we got to the cinema, the film had begun already",
+            "By the time we got to the cinema yesterday, the film had begun already",
+            "The film had begun already by the time we got to the cinema yesterday",
+            "Yesterday the film had begun already by the time we got to the cinema",
+            "Yesterday when we arrived at the cinema, the film had started already",
+            "When we arrived at the cinema yesterday, the film had started already",
+            "The film had started already when we arrived at the cinema yesterday",
+            "Yesterday the film had started already when we arrived at the cinema",
+            "Yesterday when we arrived at the cinema, the film had begun already",
+            "When we arrived at the cinema yesterday, the film had begun already",
+            "The film had begun already when we arrived at the cinema yesterday",
+            "Yesterday the film had begun already when we arrived at the cinema",
+            "Yesterday by the time we arrived at the cinema, the film had started already",
+            "By the time we arrived at the cinema yesterday, the film had started already",
+            "The film had started already by the time we arrived at the cinema yesterday",
+            "Yesterday the film had started already by the time we arrived at the cinema",
+            "Yesterday by the time we arrived at the cinema, the film had begun already",
+            "By the time we arrived at the cinema yesterday, the film had begun already",
+            "The film had begun already by the time we arrived at the cinema yesterday",
+            "Yesterday the film had begun already by the time we arrived at the cinema",
+            "Yesterday when we reached the cinema, the film had started already",
+            "When we reached the cinema yesterday, the film had started already",
+            "The film had started already when we reached the cinema yesterday",
+            "Yesterday the film had started already when we reached the cinema",
+            "Yesterday when we reached the cinema, the film had begun already",
+            "When we reached the cinema yesterday, the film had begun already",
+            "The film had begun already when we reached the cinema yesterday",
+            "Yesterday the film had begun already when we reached the cinema",
+            "Yesterday by the time we reached the cinema, the film had started already",
+            "By the time we reached the cinema yesterday, the film had started already",
+            "The film had started already by the time we reached the cinema yesterday",
+            "Yesterday the film had started already by the time we reached the cinema",
+            "Yesterday by the time we reached the cinema, the film had begun already",
+            "By the time we reached the cinema yesterday, the film had begun already",
+            "The film had begun already by the time we reached the cinema yesterday",
+            "Yesterday the film had begun already by the time we reached the cinema"
+          ]
+        },
+        {
+          "id": "c300-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ has been + -ing หรือ has + กริยาช่อง 3)"
+          },
+          "th": "เคทเล่นเทนนิสมาสองปีแล้ว",
+          "accept": [
+            "Kate has been playing tennis for two years",
+            "Kate's been playing tennis for two years",
+            "Kate has played tennis for two years",
+            "Kate's played tennis for two years",
+            "For two years Kate has been playing tennis",
+            "For two years Kate's been playing tennis",
+            "For two years Kate has played tennis",
+            "For two years Kate's played tennis"
+          ]
+        },
+        {
+          "id": "c300-write-09",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (เล่าต่อ ใช้ said หรือ told และถอยกาล)"
+          },
+          "th": "เมื่อวานเคทบอกฉันว่าเธอเหนื่อยมาก",
+          "accept": [
+            "Yesterday Kate told me that she was very tired",
+            "Kate told me yesterday that she was very tired",
+            "Yesterday Kate told me that she was exhausted",
+            "Kate told me yesterday that she was exhausted",
+            "Yesterday Kate told me she was very tired",
+            "Kate told me yesterday she was very tired",
+            "Yesterday Kate told me she was exhausted",
+            "Kate told me yesterday she was exhausted",
+            "Yesterday Kate said to me that she was very tired",
+            "Kate said to me yesterday that she was very tired",
+            "Yesterday Kate said to me that she was exhausted",
+            "Kate said to me yesterday that she was exhausted",
+            "Yesterday Kate said to me she was very tired",
+            "Kate said to me yesterday she was very tired",
+            "Yesterday Kate said to me she was exhausted",
+            "Kate said to me yesterday she was exhausted",
+            "Yesterday Kate said that she was very tired",
+            "Kate said yesterday that she was very tired",
+            "Yesterday Kate said that she was exhausted",
+            "Kate said yesterday that she was exhausted",
+            "Yesterday Kate said she was very tired",
+            "Kate said yesterday she was very tired",
+            "Yesterday Kate said she was exhausted",
+            "Kate said yesterday she was exhausted"
+          ]
+        },
+        {
+          "id": "c300-write-10",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ข่าว ใช้ has been + กริยาช่อง 3)"
+          },
+          "th": "หลังคาของโรงเรียนซ่อมเสร็จแล้ว",
+          "accept": [
+            "The school roof has been repaired",
+            "The school roof has already been repaired",
+            "The school roof has been repaired already",
+            "The school roof has been fixed",
+            "The school roof has already been fixed",
+            "The school roof has been fixed already",
+            "The roof of the school has been repaired",
+            "The roof of the school has already been repaired",
+            "The roof of the school has been repaired already",
+            "The roof of the school has been fixed",
+            "The roof of the school has already been fixed",
+            "The roof of the school has been fixed already",
+            "The school's roof has been repaired",
+            "The school's roof has already been repaired",
+            "The school's roof has been repaired already",
+            "The school's roof has been fixed",
+            "The school's roof has already been fixed",
+            "The school's roof has been fixed already"
+          ]
+        },
+        {
+          "id": "c300-write-11",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-volunteer"
+            },
+            {
+              "vocabId": "v-firefighter"
+            },
+            {
+              "vocabId": "v-exhibition"
+            },
+            {
+              "vocabId": "v-secretary"
+            },
+            {
+              "vocabId": "v-insurance"
+            }
+          ]
+        },
+        {
+          "id": "c300-write-12",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-temporary"
+            },
+            {
+              "vocabId": "v-exhausted"
+            },
+            {
+              "vocabId": "v-urgent"
+            },
+            {
+              "vocabId": "v-reliable"
+            },
+            {
+              "vocabId": "v-curious"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
