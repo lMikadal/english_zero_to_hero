@@ -19,7 +19,8 @@ export function checkFutureFormsAccept(ctx: RuleContext): Problem[] {
       for (const ex of section.exercises) {
         if (ex.type !== "translate_th_en") continue;
         const answers = ex.accept.map(lower);
-        const pc = answers.find((a) => isPresentContinuousFuture(a));
+        // "I'm looking forward to ..." is a feeling now, not an arrangement: no going to form exists for it (review PR 125)
+        const pc = answers.find((a) => !/\blooking\s+forward\s+to\b/.test(a) && isPresentContinuousFuture(a));
         if (!pc || answers.some((a) => /\bgoing\s+to\b/.test(a))) continue;
         problems.push({
           rule: FUTURE_FORMS_ACCEPT_RULE, file, id: ex.id,

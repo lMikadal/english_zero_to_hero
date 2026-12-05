@@ -13,7 +13,7 @@ import { checkGlossUniqueness } from "./gloss";
 import { checkGlossHeadword } from "./gloss-headword";
 import { checkGrammarNote, checkGrammarNoteRequired } from "./grammar-note";
 import { checkGrammarNoteLength } from "./grammar-note-length";
-import { checkIdiomNote, checkIdiomNoteCount } from "./idiom-note";
+import { checkIdiomNote, checkIdiomNoteCount, checkIdiomOnce } from "./idiom-note";
 import { checkFrontedVariant } from "./fronted-variant";
 import { checkMinimalPairAccents } from "./minimal-pair-accents";
 import { checkStressClaims } from "./stress-claims";
@@ -60,7 +60,7 @@ import { checkWrongComparative } from "./wrong-comparative";
 import { checkMissingTheSuperlative, checkSuperlativeGroup, checkWrongSuperlative } from "./wrong-superlative";
 import { checkInfinitiveForm, checkWantBareVerb } from "./infinitive-form";
 import { checkCardPairMismatch } from "./card-pair-mismatch";
-import { checkEllipticalAccept, checkPossessiveAccept, checkSynonymComparativeAccept, checkTimeOfDayAccept } from "./translate-variants";
+import { checkEllipticalAccept, checkLookForwardAccept, checkPossessiveAccept, checkStillOrderAccept, checkSynonymComparativeAccept, checkTagItemInstruction, checkTimeOfDayAccept } from "./translate-variants";
 import { checkWeakFormIpa } from "./weak-form-ipa";
 import { checkRequestFillBlank } from "./request-fill-blank";
 import { checkCastFixedFacts } from "./cast-fixed-facts";
@@ -159,6 +159,10 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkWhyDontWeForm(ctx),
     ...checkSuggestionAccept(ctx),
     ...checkQuestionTagForm(ctx),
+    ...checkLookForwardAccept(ctx),
+    ...checkStillOrderAccept(ctx),
+    ...checkTagItemInstruction(ctx),
+    ...checkIdiomOnce(ctx),
     ...checkModelLength(ctx),
     ...checkCardPlanningNote(ctx),
     ...checkStrictContraction(ctx),
