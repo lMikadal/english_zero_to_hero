@@ -146,17 +146,6 @@
     "forms": { "plural": "pages" }
   },
   {
-    "id": "v-next-to",
-    "word": "next to",
-    "pos": "preposition",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈnekst tə/", "uk": "/ˈnekst tə/" },
-    "th": "ข้าง ๆ, ติดกับ",
-    "topics": ["places_city", "function_words"],
-    "examples": [{ "en": "My bag is next to the door.", "th": "กระเป๋าของฉันอยู่ข้างประตู" }, { "en": "The bank is next to the supermarket.", "th": "ธนาคารอยู่ติดกับซูเปอร์มาร์เก็ต" }],
-    "collocations": ["next to the door", "sit next to"]
-  },
-  {
     "id": "v-purple",
     "word": "purple",
     "pos": "adjective",
@@ -240,6 +229,19 @@
     "examples": [{ "en": "Is that a real cat?", "th": "นั่นแมวจริงหรือเปล่า" }, { "en": "His real name is Ben.", "th": "ชื่อจริงของเขาคือเบน" }],
     "collocations": ["real name", "real life"],
     "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-dialogue",
+    "word": "dialogue",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈdaɪəlɔːɡ/", "uk": "/ˈdaɪəlɒɡ/" },
+    "th": "บทพูดโต้ตอบ (ในหนังสือเรียน ละคร)",
+    "topics": ["communication", "work_study"],
+    "examples": [{ "en": "Listen to the dialogue.", "th": "ฟังบทสนทนา" }, { "en": "This dialogue is in a restaurant.", "th": "บทสนทนานี้เกิดขึ้นในร้านอาหาร" }],
+    "collocations": ["a short dialogue"],
+    "countability": "countable",
+    "forms": { "plural": "dialogues", "usSpelling": "dialog" }
   },
   {
     "id": "v-bye",
@@ -384,17 +386,6 @@
     "countability": "uncountable"
   },
   {
-    "id": "v-because-of",
-    "word": "because of",
-    "pos": "preposition",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/bɪˈkɔːz əv/", "uk": "/bɪˈkɒz əv/" },
-    "th": "เพราะ (ตามด้วยคำนาม)",
-    "topics": ["function_words"],
-    "examples": [{ "en": "We are at home because of the rain.", "th": "พวกเราอยู่บ้านเพราะฝนตก" }, { "en": "I am late because of the bus.", "th": "ฉันมาสายเพราะรถเมล์" }],
-    "collocations": ["because of the rain", "because of you"]
-  },
-  {
     "id": "v-blonde",
     "word": "blonde",
     "pos": "adjective",
@@ -478,6 +469,18 @@
     "forms": { "plural": "objects" }
   },
   {
+    "id": "v-create",
+    "word": "create",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/kriˈeɪt/", "uk": "/kriˈeɪt/" },
+    "th": "สร้างสรรค์, สร้างขึ้นใหม่",
+    "topics": ["work_study", "technology"],
+    "examples": [{ "en": "Sam creates a new menu at his restaurant.", "th": "แซมคิดเมนูใหม่ที่ร้านอาหารของเขา" }, { "en": "Leo creates games on the computer.", "th": "ลีโอสร้างเกมในคอมพิวเตอร์" }],
+    "collocations": ["create a game", "create a new menu"],
+    "forms": { "past": "created", "pastParticiple": "created" }
+  },
+  {
     "id": "v-yeah",
     "word": "yeah",
     "pos": "exclamation",
@@ -498,18 +501,6 @@
     "examples": [{ "en": "I go swimming every Saturday.", "th": "ฉันไปว่ายน้ำทุกวันเสาร์" }, { "en": "Swimming is my favourite sport.", "th": "ว่ายน้ำเป็นกีฬาที่ฉันชอบที่สุด" }],
     "collocations": ["go swimming", "a swimming pool"],
     "countability": "uncountable"
-  },
-  {
-    "id": "v-have-to",
-    "word": "have to",
-    "pos": "modal verb",
-    "oxford": { "list": "3000", "level": "A1" },
-    "ipa": { "us": "/ˈhæf tə/", "uk": "/ˈhæf tə/" },
-    "th": "ต้อง (จำเป็นต้องทำ ตามด้วยกริยาเดิม)",
-    "topics": ["function_words", "daily_routine"],
-    "examples": [{ "en": "I have to go to work now.", "th": "ฉันต้องไปทำงานแล้ว" }, { "en": "Leo has to wake up at six.", "th": "ลีโอต้องตื่นตอนหกโมง" }],
-    "collocations": ["have to go", "have to work"],
-    "forms": { "thirdPerson": "has to", "past": "had to" }
   },
   {
     "id": "v-kind-noun",
@@ -594,6 +585,19 @@
     "examples": [{ "en": "I get a letter from my aunt every month.", "th": "ฉันได้รับจดหมายจากป้าทุกเดือน" }, { "en": "Please get some bread at the market.", "th": "ช่วยไปซื้อขนมปังที่ตลาดหน่อย" }],
     "collocations": ["get a letter", "get home"],
     "forms": { "past": "got", "pastParticiple": "got / gotten" }
+  },
+  {
+    "id": "v-description",
+    "word": "description",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/dɪˈskrɪpʃn/", "uk": "/dɪˈskrɪpʃn/" },
+    "th": "คำบรรยาย, การบอกลักษณะ",
+    "topics": ["communication"],
+    "examples": [{ "en": "Write a short description of your house.", "th": "เขียนคำบรรยายสั้น ๆ เกี่ยวกับบ้านของคุณ" }, { "en": "The description of the hotel is nice.", "th": "คำบรรยายของโรงแรมนี้ฟังดูดี" }],
+    "collocations": ["a short description", "a description of"],
+    "countability": "countable",
+    "forms": { "plural": "descriptions" }
   },
   {
     "id": "v-oh",
@@ -713,5 +717,259 @@
     "collocations": ["the spelling of", "a spelling exam"],
     "countability": "both",
     "forms": { "plural": "spellings" }
+  },
+  {
+    "id": "v-correct",
+    "word": "correct",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/kəˈrekt/", "uk": "/kəˈrekt/" },
+    "th": "ถูกแล้ว (คำตอบ ตัวสะกด), ไม่ผิด",
+    "topics": ["communication", "work_study"],
+    "examples": [{ "en": "Is this spelling correct?", "th": "ตัวสะกดนี้ถูกไหม" }, { "en": "Yes, that is correct.", "th": "ใช่ ถูกต้องแล้ว" }],
+    "collocations": ["the correct answer", "correct spelling"],
+    "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-false",
+    "word": "false",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/fɔːls/", "uk": "/fɔːls/" },
+    "th": "ไม่จริง, เท็จ",
+    "topics": ["communication"],
+    "examples": [{ "en": "That is false. He is not a doctor.", "th": "นั่นไม่จริง เขาไม่ได้เป็นหมอ" }, { "en": "She gives a false name.", "th": "เธอให้ชื่อปลอม" }],
+    "collocations": ["true or false", "a false name"],
+    "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-meaning",
+    "word": "meaning",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈmiːnɪŋ/", "uk": "/ˈmiːnɪŋ/" },
+    "th": "ความหมาย",
+    "topics": ["communication"],
+    "examples": [{ "en": "What is the meaning of this name?", "th": "ชื่อนี้มีความหมายว่าอะไร" }, { "en": "My name has a nice meaning.", "th": "ชื่อของฉันมีความหมายดี" }],
+    "collocations": ["the meaning of"],
+    "countability": "countable",
+    "forms": { "plural": "meanings" }
+  },
+  {
+    "id": "v-moment",
+    "word": "moment",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈmoʊmənt/", "uk": "/ˈməʊmənt/" },
+    "th": "ชั่วครู่, ขณะนี้ (at the ...)",
+    "topics": ["time_dates"],
+    "examples": [{ "en": "One moment, please.", "th": "รอสักครู่นะคะ" }, { "en": "She is busy at the moment.", "th": "ตอนนี้เธอยุ่งอยู่" }],
+    "collocations": ["at the moment", "one moment"],
+    "countability": "countable",
+    "forms": { "plural": "moments" }
+  },
+  {
+    "id": "v-part",
+    "word": "part",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/pɑːrt/", "uk": "/pɑːt/" },
+    "th": "ส่วนหนึ่ง, ตอน (ของเรื่อง)",
+    "topics": ["function_words"],
+    "examples": [{ "en": "I like this part of the film.", "th": "ฉันชอบตอนนี้ของหนัง" }, { "en": "My favourite part of the day is the evening.", "th": "ช่วงที่ฉันชอบที่สุดของวันคือตอนเย็น" }],
+    "collocations": ["part of", "the first part"],
+    "countability": "countable",
+    "forms": { "plural": "parts" }
+  },
+  {
+    "id": "v-actress",
+    "word": "actress",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈæktrəs/", "uk": "/ˈæktrəs/" },
+    "th": "นักแสดงหญิง",
+    "topics": ["hobbies_sport", "work_study"],
+    "examples": [{ "en": "My aunt is an actress.", "th": "ป้าของฉันเป็นนักแสดงหญิง" }, { "en": "I like the actress in this film.", "th": "ฉันชอบนักแสดงหญิงในหนังเรื่องนี้" }],
+    "collocations": ["a film actress"],
+    "countability": "countable",
+    "forms": { "plural": "actresses" }
+  },
+  {
+    "id": "v-writer",
+    "word": "writer",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈraɪtər/", "uk": "/ˈraɪtə/" },
+    "th": "คนเขียน (หนังสือ เรื่องราว บทความ)",
+    "topics": ["work_study"],
+    "examples": [{ "en": "My uncle is a writer.", "th": "ลุงของฉันเป็นนักเขียน" }, { "en": "This writer is from Japan.", "th": "นักเขียนคนนี้มาจากญี่ปุ่น" }],
+    "collocations": ["a good writer"],
+    "countability": "countable",
+    "forms": { "plural": "writers" }
+  },
+  {
+    "id": "v-reader",
+    "word": "reader",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈriːdər/", "uk": "/ˈriːdə/" },
+    "th": "ผู้อ่าน, คนที่อ่านหนังสือ",
+    "topics": ["work_study", "hobbies_sport"],
+    "examples": [{ "en": "My daughter is a good reader.", "th": "ลูกสาวของฉันอ่านหนังสือเก่ง" }, { "en": "This book has many readers.", "th": "หนังสือเล่มนี้มีผู้อ่านมาก" }],
+    "collocations": ["a good reader"],
+    "countability": "countable",
+    "forms": { "plural": "readers" }
+  },
+  {
+    "id": "v-sound",
+    "word": "sound",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/saʊnd/", "uk": "/saʊnd/" },
+    "th": "เสียงที่ได้ยิน (ทุกชนิด)",
+    "topics": ["communication", "weather_nature"],
+    "examples": [{ "en": "What is that sound?", "th": "นั่นเสียงอะไร" }, { "en": "I like the sound of the rain.", "th": "ฉันชอบเสียงฝน" }],
+    "collocations": ["the sound of", "a loud sound"],
+    "countability": "countable",
+    "forms": { "plural": "sounds" }
+  },
+  {
+    "id": "v-as-preposition",
+    "word": "as",
+    "pos": "preposition",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/æz/", "uk": "/æz/" },
+    "th": "ในฐานะ, ทำหน้าที่ (ทำงาน ... ครู = ทำงานเป็นครู)",
+    "topics": ["work_study", "function_words"],
+    "examples": [{ "en": "My mother works as a teacher.", "th": "แม่ของฉันทำงานเป็นครู" }, { "en": "Sam works as a waiter at a hotel.", "th": "แซมทำงานเป็นพนักงานเสิร์ฟที่โรงแรม" }],
+    "collocations": ["work as"]
+  },
+  {
+    "id": "v-course",
+    "word": "course",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/kɔːrs/", "uk": "/kɔːs/" },
+    "th": "คอร์สเรียน, หลักสูตร",
+    "topics": ["work_study"],
+    "examples": [{ "en": "I have a cooking course on Saturday.", "th": "ฉันมีคอร์สเรียนทำอาหารวันเสาร์" }, { "en": "This course is three months long.", "th": "คอร์สนี้ยาวสามเดือน" }],
+    "collocations": ["a cooking course", "take a course"],
+    "countability": "countable",
+    "forms": { "plural": "courses" }
+  },
+  {
+    "id": "v-activity",
+    "word": "activity",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ækˈtɪvəti/", "uk": "/ækˈtɪvəti/" },
+    "th": "กิจกรรม",
+    "topics": ["hobbies_sport", "work_study"],
+    "examples": [{ "en": "Swimming is my favourite activity.", "th": "ว่ายน้ำเป็นกิจกรรมที่ฉันชอบที่สุด" }, { "en": "The school has many activities after class.", "th": "โรงเรียนมีกิจกรรมหลายอย่างหลังเลิกเรียน" }],
+    "collocations": ["after-school activities"],
+    "countability": "countable",
+    "forms": { "plural": "activities" }
+  },
+  {
+    "id": "v-action",
+    "word": "action",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈækʃn/", "uk": "/ˈækʃn/" },
+    "th": "การกระทำ, แอ็กชัน (หนังบู๊)",
+    "topics": ["hobbies_sport"],
+    "examples": [{ "en": "I like action films.", "th": "ฉันชอบหนังแอ็กชัน" }, { "en": "The new action movie starts at eight.", "th": "หนังแอ็กชันเรื่องใหม่เริ่มฉายตอนสองทุ่ม" }],
+    "collocations": ["an action film", "take action"],
+    "countability": "both",
+    "forms": { "plural": "actions" }
+  },
+  {
+    "id": "v-model",
+    "word": "model",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈmɑːdl/", "uk": "/ˈmɒdl/" },
+    "th": "นางแบบ, นายแบบ, รุ่นของสินค้า (รถ โทรศัพท์)",
+    "topics": ["work_study", "technology"],
+    "examples": [{ "en": "Her sister is a model.", "th": "พี่สาวของเธอเป็นนางแบบ" }, { "en": "My phone is an old model.", "th": "โทรศัพท์ของฉันเป็นรุ่นเก่า" }],
+    "collocations": ["a new model", "a fashion model"],
+    "countability": "countable",
+    "forms": { "plural": "models" }
+  },
+  {
+    "id": "v-present",
+    "word": "present",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈpreznt/", "uk": "/ˈpreznt/" },
+    "th": "มาอยู่ด้วย, ไม่ขาด (มาเรียน มาประชุม)",
+    "topics": ["work_study"],
+    "examples": [{ "en": "All the students are present today.", "th": "วันนี้นักเรียนมาครบทุกคน" }, { "en": "Ten people are present at the meeting.", "th": "มีคนมาประชุมสิบคน" }],
+    "collocations": ["be present"],
+    "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-land-noun",
+    "word": "land",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/lænd/", "uk": "/lænd/" },
+    "th": "ที่ดิน, แผ่นดิน",
+    "topics": ["weather_nature"],
+    "examples": [{ "en": "My grandfather has land in Chiang Mai.", "th": "คุณตาของฉันมีที่ดินที่เชียงใหม่" }, { "en": "This land is very dry.", "th": "ที่ดินแปลงนี้แห้งมาก" }],
+    "collocations": ["a piece of land", "on land"],
+    "countability": "both",
+    "forms": { "plural": "lands" }
+  },
+  {
+    "id": "v-lie-verb",
+    "word": "lie",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/laɪ/", "uk": "/laɪ/" },
+    "th": "นอนราบ, นอนเอนอยู่ (ลงนอน = ... down)",
+    "topics": ["daily_routine", "home"],
+    "examples": [{ "en": "I lie on the sofa after work.", "th": "ฉันนอนเอนบนโซฟาหลังเลิกงาน" }, { "en": "The cat lies in the sun.", "th": "แมวนอนผึ่งแดด" }],
+    "collocations": ["lie on the bed", "lie in the sun"],
+    "forms": { "past": "lay", "pastParticiple": "lain" }
+  },
+  {
+    "id": "v-interest",
+    "word": "interest",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈɪntrəst/", "uk": "/ˈɪntrəst/" },
+    "th": "สิ่งที่สนใจ, ความชอบ (งานอดิเรก)",
+    "topics": ["hobbies_sport", "feelings"],
+    "examples": [{ "en": "My interests are music and sport.", "th": "สิ่งที่ฉันสนใจคือดนตรีและกีฬา" }, { "en": "He has no interest in football.", "th": "เขาไม่สนใจฟุตบอลเลย" }],
+    "collocations": ["an interest in", "show interest"],
+    "countability": "both",
+    "forms": { "plural": "interests" }
+  },
+  {
+    "id": "v-title",
+    "word": "title",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈtaɪtl/", "uk": "/ˈtaɪtl/" },
+    "th": "ชื่อเรื่อง (หนังสือ เพลง หนัง)",
+    "topics": ["hobbies_sport", "work_study"],
+    "examples": [{ "en": "What is the title of the book?", "th": "หนังสือเล่มนั้นชื่อเรื่องว่าอะไร" }, { "en": "The title of this film is very long.", "th": "ชื่อเรื่องของหนังเรื่องนี้ยาวมาก" }],
+    "collocations": ["the title of"],
+    "countability": "countable",
+    "forms": { "plural": "titles" }
+  },
+  {
+    "id": "v-blog",
+    "word": "blog",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/blɑːɡ/", "uk": "/blɒɡ/" },
+    "th": "บล็อก (เว็บที่เขียนเล่าเรื่องของตัวเอง)",
+    "topics": ["technology"],
+    "examples": [{ "en": "My sister has a food blog.", "th": "พี่สาวของฉันมีบล็อกเรื่องอาหาร" }, { "en": "I write my blog every weekend.", "th": "ฉันเขียนบล็อกทุกสุดสัปดาห์" }],
+    "collocations": ["write a blog", "a food blog"],
+    "countability": "countable",
+    "forms": { "plural": "blogs" }
   }
 ]
