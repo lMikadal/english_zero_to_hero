@@ -118,6 +118,10 @@ function withoutRuns(tokens: string[], runs: readonly string[][]): string[] {
   return out;
 }
 
+// An amount of money: digits or a number word right before a currency word, or a currency symbol before digits.
+const NUMBER_WORD = "(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion)";
+const PRICE = new RegExp(`(?:\\d[\\d,.]*|\\b${NUMBER_WORD})\\s+(?:baht|dollars?|pounds?|euros?|pence|penn(?:y|ies)|cents?|yen)\\b|[$£€฿]\\s?\\d`, "i");
+
 export function checkBonusExamples(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
   const firstDay = firstDayOfForms(ctx);
@@ -144,6 +148,12 @@ export function checkBonusExamples(ctx: RuleContext): Problem[] {
   for (const { id, item, file, level } of bonus) {
     const { singles: extra, runs } = upTo.get(level!)!;
     item.examples.forEach((ex, i) => {
+      if (PRICE.test(ex.en)) {
+        problems.push({
+          rule: BONUS_EXAMPLES_RULE, file, id,
+          message: `examples[${i}] "${ex.en}" gives a price (an amount of money): the course uses no real prices (docs/CAST.md). Say cheap / expensive, or use another sentence.`,
+        });
+      }
       const day = BONUS_UNLOCK_AFTER_DAY[level!];
       const bad = unknownTokens(withoutRuns(tokenize(ex.en), runs), day, firstDay, extra);
       if (bad.length) {
