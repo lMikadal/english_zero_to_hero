@@ -14,7 +14,13 @@ import type { Checkpoint } from "@/lib/content/checkpoint-schema";
 import { getCheckpoint, getLesson, getTaughtWords, getVocabEntry } from "@/lib/content/repo";
 import { hasRole } from "@/lib/progress/sources";
 import type { Lesson } from "@/lib/content/schema";
+import { isGeneratedId } from "@/lib/drills/generated";
+import { buildDrillSession, findSessionItem, type DrillSession } from "@/lib/drills/session";
+import { isValidDate, localDate } from "@/lib/progress/dates";
+import { parseWeaknessTag, weaknessTag } from "@/lib/progress/weakness";
+import { loadDrillData } from "@/db/queries/drills";
 import { clampTimestamp, timestampFloor } from "./clamp";
+import { drillContent } from "./drill-session";
 
 export type HandlerDeps = { db: Db; userId: string; now: Date };
 export type HandlerResult<T> = { status: 200; body: T } | { status: 400 | 409; body: { error: string } };
@@ -82,6 +88,7 @@ export async function handlePostAttempts(body: unknown, { db, userId, now, conte
 
   const fixed: (AttemptResult | undefined)[] = new Array(parsed.items.length);
   const work: Prepared[] = [];
+  const drillWork: { index: number; a: AttemptInput }[] = [];
   parsed.items.forEach((item, index) => {
     if (!item.ok) {
       fixed[index] = { id: item.id, status: "rejected", reason: "invalid" };
@@ -93,6 +100,17 @@ export async function handlePostAttempts(body: unknown, { db, userId, now, conte
     const checkpoint = isCheckpointId(a.exerciseId);
     if (checkpoint ? !isCheckpointSource(a.source) || a.attemptNo !== 1 : isCheckpointSource(a.source)) {
       fixed[index] = { id: a.id, status: "rejected", reason: "invalid" };
+      return;
+    }
+    // A drill or retest answer names the set it belongs to (and only those answers may: a generated vocab item exists only
+    // inside a drill). Its exercise is looked up in that set, inside the transaction below. Drills have no retry round.
+    const drill = hasRole(a.source, "drillActivity");
+    if (drill !== (a.drill !== undefined) || (isGeneratedId(a.exerciseId) && !drill) || (drill && a.attemptNo !== 1)) {
+      fixed[index] = { id: a.id, status: "rejected", reason: "invalid" };
+      return;
+    }
+    if (drill) {
+      drillWork.push({ index, a });
       return;
     }
     const day = dayOf(a.exerciseId);
@@ -111,12 +129,54 @@ export async function handlePostAttempts(body: unknown, { db, userId, now, conte
   // Checkpoint rows go first, in REQUEST order: when one exercise appears twice in a batch the first one sent is the answer
   // that counts, never the one with the smaller id (a deadlock between two such batches is retried by withTransactionRetry).
   const byId = (x: Prepared, y: Prepared) => (x.a.id < y.a.id ? -1 : x.a.id > y.a.id ? 1 : 0);
-  const ordered = [...work.filter((w) => isCheckpointId(w.a.exerciseId)), ...work.filter((w) => !isCheckpointId(w.a.exerciseId)).sort(byId)];
 
   const results = await withTransactionRetry(db, async (tx) => {
     const out = [...fixed];
     const profile = await getProfileShared(tx, userId);
     const floor = timestampFloor(now, profile.startDate, profile.timezone);
+    const drillPrepared = drillWork.length === 0 ? [] : await prepareDrillItems(tx);
+    const ordered = [
+      ...work.filter((w) => isCheckpointId(w.a.exerciseId)),
+      ...[...work.filter((w) => !isCheckpointId(w.a.exerciseId)), ...drillPrepared].sort(byId),
+    ];
+
+    /**
+     * Drill and retest answers (docs/PROGRESS.md 3.1): the set of the named weakness, date and round is built again here from
+     * the learner's data (what happened before that date began, so it is the set the page showed) and the exercise must be in
+     * the drill (source drill) or the retest (source retest) of it. The stored tags are the exercise's own plus the weakness tag.
+     */
+    async function prepareDrillItems(t: typeof tx): Promise<Prepared[]> {
+      const data = await loadDrillData(t, userId, profile.timezone);
+      const today = localDate(now, profile.timezone);
+      const earliest = localDate(floor, profile.timezone);
+      const sessions = new Map<string, DrillSession>();
+      const prepared: Prepared[] = [];
+      for (const { index, a } of drillWork) {
+        const meta = a.drill!;
+        const w = parseWeaknessTag(meta.weakness);
+        if (!w || !isValidDate(meta.date) || meta.date > today || meta.date < earliest) {
+          out[index] = { id: a.id, status: "rejected", reason: "invalid" };
+          continue;
+        }
+        const key = `${weaknessTag(w)}|${meta.date}|${meta.round}`;
+        if (!sessions.has(key)) sessions.set(key, buildDrillSession(data, drillContent(content), w, meta.date, meta.round));
+        const session = sessions.get(key)!;
+        const it = session.ok ? findSessionItem(session, a.source === "retest" ? "retest" : "drill", a.exerciseId) : null;
+        if (!it) {
+          out[index] = { id: a.id, status: "rejected", reason: "not_in_session" };
+          continue;
+        }
+        // a lesson exercise is tagged within its own lesson (sound exercises read the lesson's phoneme_intro); a generated one alone
+        const lesson = isGeneratedId(it.id) ? null : containerFor(false, it.day);
+        const found = lesson ? findExercise(lesson, it.id) : undefined;
+        const section = found?.section ?? { ...it.section, exercises: [it.exercise] };
+        const container = lesson ?? { sections: [section] };
+        const words = taughtFor(it.day) ?? new Map<string, string>();
+        const tags = [...new Set([...deriveTags(container, it.exercise, section, words), weaknessTag(w)])].sort();
+        prepared.push({ index, a, day: it.day, container, found: { section, exercise: it.exercise }, tags });
+      }
+      return prepared;
+    }
     const firstCreated = new Map<number, Date>(); // day -> earliest created_at of a newly stored attempt
     // a checkpoint that has not been taken holds day A+1 back: the highest playable day is then A (docs/plans/checkpoint-plan.md D1)
     const { playableDay } = await getCheckpointGate(tx, userId, profile, content);
