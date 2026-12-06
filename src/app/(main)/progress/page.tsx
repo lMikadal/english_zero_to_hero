@@ -1,9 +1,211 @@
-// Placeholder: this feature is a later PR (design/README.md ui-v2). No data and no controls until it exists.
-export default function Page() {
+import type { ReactNode } from "react";
+import { checkpointNumber, percentShown } from "@/components/checkpoint/view";
+import { thaiDate } from "@/components/player/LessonSummary";
+import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
+import { getDb } from "@/db/client";
+import { getProgressPage, type ProgressPageData } from "@/db/queries/progress-page";
+import { CHECKPOINT_PASS_SCORE } from "@/lib/progress/config";
+import { cefrLabel } from "@/lib/progress/labels";
+import { getCurrentUserId } from "@/lib/server/current-user";
+
+// Every number depends on the learner and the clock: never cache.
+export const dynamic = "force-dynamic";
+
+const count = (n: number) => n.toLocaleString("en-US");
+
+function Section({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-4 px-4 pt-10">
-      <h1 className="text-2xl font-bold">พัฒนาการ</h1>
-      <p className="text-base text-muted">ยังไม่เปิดใช้ในเวอร์ชันนี้</p>
+    <section aria-label={title} className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-base font-semibold">{title}</h2>
+        {aside ? <span className="shrink-0 text-sm text-muted">{aside}</span> : null}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/** A label and its value on one line (the value next to its <dt>, so a test can read it as the label's sibling). */
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex items-baseline justify-between gap-3">
+      <dt className="text-[15px] text-muted">{label}</dt>
+      <dd className="m-0 text-right text-[15px] font-semibold">{children}</dd>
+    </div>
+  );
+}
+
+function LevelCard({ cefr }: { cefr: ProgressPageData["cefr"] }) {
+  const next = cefr.next;
+  const percent = cefr.percentToNext ?? 0;
+  return (
+    <section aria-labelledby="progress-level" className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5">
+      <h2 id="progress-level" className="text-sm font-medium text-muted">ระดับโดยประมาณ</h2>
+      <div className="flex items-end justify-between gap-3">
+        <p className="text-4xl font-bold tracking-tight">{cefrLabel(cefr.level)}</p>
+        {next ? <p className="shrink-0 text-sm text-muted">ไป {next.level} แล้ว {percent}%</p> : null}
+      </div>
+      {next ? (
+        <>
+          <div
+            role="progressbar"
+            aria-label={`ความคืบหน้าไประดับ ${next.level}`}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={percent}
+            className="h-1.5 w-full overflow-hidden rounded-full bg-surface"
+          >
+            <div className="h-full min-w-1.5 rounded-full bg-accent" style={{ width: `${percent}%` }} />
+          </div>
+          <p className="text-sm text-muted">
+            {next.level} ต้องผ่านแบบทดสอบครั้งที่ {checkpointNumber(next.checkpointDay)} (หลังวันที่ {next.checkpointDay}) ได้ {Math.round(CHECKPOINT_PASS_SCORE * 100)}% ขึ้นไป และรู้จริง {count(next.minKnownWords)} คำ
+          </p>
+        </>
+      ) : (
+        <p className="text-sm text-muted">ระดับสูงสุดของหลักสูตรนี้</p>
+      )}
+      <p className="text-xs text-muted">ประมาณจากผลในแอป ไม่ใช่ผลสอบมาตรฐาน</p>
+    </section>
+  );
+}
+
+function planStatus(plan: NonNullable<ProgressPageData["plan"]>): { text: string; good: boolean } {
+  if (plan.status === "on_track") return { text: "ทันแผน", good: true };
+  if (plan.status === "slightly_behind") return { text: `ช้าเล็กน้อย ${plan.daysBehind} วัน`, good: false };
+  return { text: `ช้ากว่าแผน ${plan.daysBehind} วัน`, good: false };
+}
+
+function PlanCard({ plan }: { plan: NonNullable<ProgressPageData["plan"]> }) {
+  const status = planStatus(plan);
+  return (
+    <Section title="แผน 365 วัน">
+      <dl className="flex flex-col gap-2">
+        <Row label="เรียนจบแล้ว">{plan.done} / {plan.total} บท</Row>
+        {plan.courseComplete ? null : (
+          <>
+            <Row label="สถานะ">
+              <span className={status.good ? "text-good-fg" : "text-fg"}>{status.text}</span>
+            </Row>
+            <Row label="คาดว่าจบ">{plan.projectedFinish ? thaiDate(plan.projectedFinish) : "ยังคำนวณวันจบไม่ได้"}</Row>
+          </>
+        )}
+      </dl>
+      {plan.courseComplete ? <p className="text-[15px] font-semibold text-good-fg">เรียนครบ {plan.total} วันแล้ว</p> : null}
+    </Section>
+  );
+}
+
+function WordsCard({ words }: { words: ProgressPageData["words"] }) {
+  return (
+    <Section title="คำศัพท์">
+      <dl className="flex flex-col gap-2">
+        <Row label="รู้จริง">{count(words.known)} คำ</Row>
+        <Row label="เรียนแล้ว">{count(words.learned)} คำ</Row>
+      </dl>
+      {words.byLevel.length > 0 ? (
+        <table className="w-full text-[15px]">
+          <thead>
+            <tr className="text-left text-xs text-muted">
+              <th scope="col" className="py-1 font-medium">ระดับ Oxford</th>
+              <th scope="col" className="py-1 text-right font-medium">รู้จริง</th>
+              <th scope="col" className="py-1 text-right font-medium">เรียนแล้ว</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line border-t border-line">
+            {words.byLevel.map((l) => (
+              <tr key={l.level}>
+                <th scope="row" className="py-1.5 text-left font-semibold">{l.level}</th>
+                <td className="py-1.5 text-right">{count(l.known)}</td>
+                <td className="py-1.5 text-right">{count(l.learned)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : null}
+      <p className="text-xs text-muted">รู้จริง = นึกออกทั้งอังกฤษเป็นไทยและไทยเป็นอังกฤษ และระบบคาดว่าจำได้เกิน 3 สัปดาห์</p>
+    </Section>
+  );
+}
+
+function CheckpointsCard({ checkpoints }: { checkpoints: ProgressPageData["checkpoints"] }) {
+  return (
+    <Section title="แบบทดสอบประจำเดือน">
+      {checkpoints.length === 0 ? (
+        <p className="text-[15px] text-muted">ยังไม่ได้ทำแบบทดสอบประจำเดือน ครั้งแรกเปิดหลังเรียนจบวันที่ 30</p>
+      ) : (
+        <ul className="flex flex-col divide-y divide-line">
+          {checkpoints.map((c) => (
+            <li key={c.afterDay} className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
+              <span className="min-w-0">
+                <span className="block text-[15px] font-semibold">ครั้งที่ {checkpointNumber(c.afterDay)} · วันที่ 1–{c.afterDay}</span>
+                <span className="block text-sm text-muted">ดีที่สุด {percentShown(c.best)}%{c.sittings > 1 ? ` · ${c.sittings} รอบ` : ""}</span>
+              </span>
+              <span
+                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${c.passed ? "bg-good-soft text-good-fg" : "bg-surface text-muted"}`}
+              >
+                {c.passed ? "ผ่าน" : "ยังไม่ผ่าน"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
+  );
+}
+
+function WeakPointsCard({ points }: { points: ProgressPageData["weakPoints"] }) {
+  return (
+    <Section title="จุดอ่อนที่ต้องแก้" aside={points.length > 0 ? `${points.length} จุด` : undefined}>
+      {points.length === 0 ? (
+        <p className="text-[15px] text-muted">ยังไม่พบจุดอ่อน (นับเมื่อตอบเรื่องเดียวกันอย่างน้อย 5 ข้อใน 14 วันล่าสุด และผิด 30% ขึ้นไป)</p>
+      ) : (
+        <ul className="flex flex-col divide-y divide-line">
+          {points.map((p) => (
+            <li key={`${p.angle}:${p.key}`} className="flex items-baseline justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
+              <span className="min-w-0 break-words text-[15px] font-semibold">
+                {p.label.th}
+                {p.label.en ? <>{" "}<span lang="en">{p.label.en}</span></> : null}
+              </span>
+              <span className="shrink-0 text-sm text-muted">ผิด {Math.round(p.errorRate * 100)}%</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
+  );
+}
+
+export default async function ProgressPage() {
+  let data: ProgressPageData;
+  try {
+    const userId = await getCurrentUserId();
+    data = await getProgressPage(getDb(), userId, new Date());
+  } catch (e) {
+    console.error("Cannot read the learner's progress:", e);
+    return <DbErrorScreen retryHref="/progress" underNav />;
+  }
+
+  return (
+    <main className="mx-auto flex max-w-md flex-col gap-4 px-4 pb-6 pt-14">
+      <h1 className="text-2xl font-bold tracking-tight">พัฒนาการ</h1>
+      <LevelCard cefr={data.cefr} />
+      {data.plan ? <PlanCard plan={data.plan} /> : null}
+      <section aria-label="สตรีค">
+        <dl className="grid grid-cols-2 gap-3">
+          {[
+            { label: "สตรีคต่อเนื่อง", value: `${data.streak.current} วัน` },
+            { label: "สตรีคนานที่สุด", value: `${data.streak.longest} วัน` },
+          ].map((s) => (
+            <div key={s.label} className="flex flex-col-reverse gap-1 rounded-2xl border border-line bg-card p-3">
+              <dt className="text-xs text-muted">{s.label}</dt>
+              <dd className="m-0 text-lg font-bold">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <WordsCard words={data.words} />
+      <CheckpointsCard checkpoints={data.checkpoints} />
+      <WeakPointsCard points={data.weakPoints} />
     </main>
   );
 }
