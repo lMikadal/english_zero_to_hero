@@ -66,3 +66,9 @@ export const COURSE_DAYS = 365;
 export const PACE_WINDOW_DAYS = 14;
 export const SLIGHTLY_BEHIND_MAX_DAYS = 3;
 export const DEFAULT_TIME_ZONE = "Asia/Bangkok";
+
+// 5.1 History charts on /progress (docs/PROGRESS.md section 5.1)
+/** The active-day grid: this many Monday-to-Sunday weeks, ending with the current one. */
+export const ACTIVITY_GRID_WEEKS = 8;
+/** The weekly lesson score and the cumulative words: this many weeks, ending with the current one. */
+export const HISTORY_WEEKS = 12;
