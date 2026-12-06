@@ -2847,7 +2847,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈkɪlɪŋ/", "uk": "/ˈkɪlɪŋ/" },
-    "th": "การฆ่า, การฆาตกรรม",
+    "th": "การฆ่า (คำทั่วไป ใช้กับคนหรือสัตว์)",
     "topics": ["places_city"],
     "examples": [{ "en": "The police are investigating the killing.", "th": "ตำรวจกำลังสืบสวนการฆาตกรรมครั้งนี้" }, { "en": "The killing of elephants is against the law.", "th": "การฆ่าช้างผิดกฎหมาย" }],
     "collocations": ["the killing of"],
