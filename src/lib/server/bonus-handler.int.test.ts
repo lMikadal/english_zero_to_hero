@@ -90,6 +90,21 @@ describe("POST /api/bonus/learn", () => {
     expect(await cards()).toEqual([]);
   });
 
+  it("a request mixing a valid word and an unknown id writes nothing (not even the valid word's cards)", async () => {
+    await finishDays(60);
+    expect(await learn(body({ vocabIds: ["v-afraid", "v-not-a-word"] }))).toEqual({ status: 400, body: { error: "unknown_word" } });
+    expect(await cards()).toEqual([]);
+  });
+
+  it("a duplicate request creates no second card: still exactly two rows per word", async () => {
+    await finishDays(60);
+    const b = body({ vocabIds: ["v-bicycle"] });
+    await learn(b);
+    await learn(b);
+    await learn({ ...b, id: randomUUID() });
+    expect((await cards()).map((c) => `${c.vocabId}|${c.direction}`)).toEqual(["v-bicycle|en_th", "v-bicycle|th_en"]);
+  });
+
   it("an invalid body is 400 invalid_body (more than the batch size, duplicates, a bad level)", async () => {
     await finishDays(60);
     const eleven = Array.from({ length: 11 }, (_, i) => `v-w${i}`);

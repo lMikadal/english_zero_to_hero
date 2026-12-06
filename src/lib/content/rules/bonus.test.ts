@@ -8,6 +8,7 @@ import { checkGlossUniqueness, GLOSS_RULE } from "./gloss";
 import { checkGlossHeadword } from "./gloss-headword";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem, type WordSpec } from "./test-support";
 import { summarize } from "../validate";
+import { BONUS_UNLOCK_AFTER_DAY } from "@/lib/bonus/config";
 
 const bonusFile = (level: string) => `content/vocab/oxford-3000-bonus/${level}.json`;
 const at = (level: VocabItem["oxford"]["level"], spec: WordSpec): VocabItem => ({ ...vocabItem(spec), oxford: { list: "3000", level } });
@@ -58,7 +59,35 @@ describe("bonus-words (structure)", () => {
   });
 });
 
+describe("bonus-words: forms of bank words", () => {
+  it("a bonus headword must not be a listed form of a bank word, nor a bonus form a bank headword (case-insensitive, / lists split)", () => {
+    const bank = [vocabItem({ id: "v-mouse", word: "mouse", forms: { plural: "mice / Mouses" } })];
+    const ctx = ctxWith({
+      a1: [at("A1", { id: "v-mice", word: "Mice" }), at("A1", { id: "v-dogs-verb", word: "dogs", pos: "verb" })],
+      a2: [at("A2", { id: "v-hound", word: "hound", pos: "verb", forms: { past: "houNDed", other: "CAT" } })],
+    }, course, bank);
+    const out = checkBonusWords(ctx);
+    expect(out.map((p) => p.id).sort()).toEqual(["v-hound", "v-mice"]);
+    expect(out.find((p) => p.id === "v-mice")!.message).toContain("v-mouse");
+    expect(out.find((p) => p.id === "v-hound")!.message).toContain("v-cat");
+  });
+});
+
 describe("bonus-examples (readability)", () => {
+  // day 61 teaches "zebra", day 151 teaches "lion": after the A1 unlock day, after the A2 unlock day
+  const later = [...course, lessonFile(BONUS_UNLOCK_AFTER_DAY.A1 + 1, ["v-zebra"], []), lessonFile(BONUS_UNLOCK_AFTER_DAY.A2 + 1, ["v-lion"], [])];
+  const laterBank = [vocabItem({ id: "v-zebra", word: "zebra" }), vocabItem({ id: "v-lion", word: "lion" })];
+  it("each deck is read as of its own unlock day (BONUS_UNLOCK_AFTER_DAY): a word taught after it is not allowed", () => {
+    const ctx = ctxWith({
+      a1: [at("A1", { id: "v-bicycle", word: "bicycle", examples: ["My zebra."] })],
+      a2: [at("A2", { id: "v-among", word: "among", examples: ["My zebra.", "My lion."] })],
+      b1: [at("B1", { id: "v-border", word: "border", examples: ["My lion and my zebra."] })],
+    }, later, laterBank);
+    const out = checkBonusExamples(ctx);
+    expect(out.map((p) => `${p.id} ${p.message.match(/"(zebra|lion)"/g)?.join(",")}`)).toEqual(['v-bicycle "zebra"', 'v-among "lion"']);
+    expect(out[0].message).toContain(`day ${BONUS_UNLOCK_AFTER_DAY.A1}`);
+  });
+
   it("allows every word taught in the course (any day), the headword and its forms", () => {
     const ctx = ctxWith({ a1: [at("A1", { id: "v-bicycle", word: "bicycle", forms: { plural: "bicycles" }, examples: ["I like my dog.", "My bicycles."] })] });
     expect(checkBonusExamples(ctx)).toEqual([]);

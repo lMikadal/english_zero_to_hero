@@ -85,4 +85,13 @@ describe("BonusLearn (/bonus)", () => {
     expect(screen.getByText("ตอนนี้ไม่มีคำใหม่ให้เรียน")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "กลับไปหน้าฝึกเพิ่ม" })).toHaveAttribute("href", "/practice");
   });
+
+  it("a batch still waiting in the offline queue: the same words are not offered again, the queued state is shown", () => {
+    const learnBonus = vi.fn();
+    render(<BonusLearn level="A1" words={WORDS} sink={{ learnBonus }} now={() => NOW} newId={() => ID} pendingSave />);
+    expect(screen.getByText("จะบันทึกเมื่อออนไลน์")).toBeInTheDocument();
+    expect(screen.queryByText("afraid")).toBeNull();
+    expect(screen.queryByRole("button", { name: "ถัดไป" })).toBeNull();
+    expect(screen.getByRole("link", { name: "กลับไปหน้าฝึกเพิ่ม" })).toHaveAttribute("href", "/practice");
+  });
 });
