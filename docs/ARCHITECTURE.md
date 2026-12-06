@@ -52,15 +52,18 @@ english_zero_to_hero/
 │   │   ├── (main)/              # หน้าที่มีแถบเมนูหลัก: / , practice, progress, settings (layout.tsx ใส่ MainNav)
 │   │   ├── (learn)/day/[day]/   # Lesson Player (ไม่มีแถบเมนู)
 │   │   ├── (learn)/review/      # ทวนคำศัพท์ (SRS) ไม่มีแถบเมนู อยู่ใต้ (learn) ร่วมกับตัวเล่นบทเรียน
+│   │   ├── (learn)/weak-points/ # บทพัฒนาจุดอ่อน: รายการ + drill/ + retest/ (?w=<weakness tag>) ไม่มีแถบเมนู
 │   │   ├── words/               # Word Bank + หน้ารายละเอียดคำ
 │   │   ├── pronunciation/       # Pronunciation Lab
 │   │   └── api/                 # AI, scoring, STT
 │   ├── components/
 │   │   ├── nav/            # MainNav (แถบเมนูหลัก) + items.ts (รายการเมนู)
+│   │   ├── drill/          # ตัวเล่นบทฝึก/บททดสอบจุดอ่อน, หน้าจบ, รายการจุดอ่อน
 │   │   └── exercises/      # 1 component ต่อ exercise type
 │   ├── lib/
 │   │   ├── content/        # schema.ts, loader.ts
 │   │   ├── srs/
+│   │   ├── drills/         # สร้างชุดบทฝึก/บททดสอบจุดอ่อน (pure; server สร้างซ้ำเพื่อตรวจ)
 │   │   ├── audio/
 │   │   ├── ai/
 │   │   ├── storage/        # เก็บไฟล์เสียงที่อัดลงดิสก์ (data/recordings)
@@ -295,6 +298,7 @@ Request: `{ attempts: AttemptInput[] }` 1–50 รายการ (`PostAttempts
 | `sessionId` | uuid | สร้างครั้งเดียวต่อการเล่นบท |
 | `source` | `lesson\|drill\|retest\|checkpoint\|practice\|checkpoint_retake` | default `lesson` (ต้องตรง `AttemptSource` ใน `src/db/schema.ts`) ข้อสอบ `c…` ต้องใช้ `checkpoint` หรือ `checkpoint_retake` เท่านั้น และ `d…` ห้ามใช้สองค่านี้ (ผิด = `rejected` `invalid`) |
 | `attemptNo` | `1 \| 2` | default 1; 2 = รอบทวนท้ายบท |
+| `drill` | `{ weakness, date, round }` | ต้องมีเมื่อ `source` เป็น `drill`/`retest` เท่านั้น (ไม่ตรง = `invalid`): tag ของจุดอ่อน, วันท้องถิ่นของชุด, รอบ server สร้างชุดของวันนั้นซ้ำด้วย `src/lib/drills/session.ts` ข้อที่ไม่อยู่ในชุด = `rejected` `not_in_session`; `exerciseId` แบบสร้าง (`g.spell.v-…`, `g.use.v-…`, `g.match.v-….v-…`) ใช้ได้กับ drill/retest เท่านั้น, `attemptNo` ต้องเป็น 1; ข้อเหล่านี้ไม่เขียน `progress` |
 | `answer` | union ตาม `kind` | `choice{selected}`, `choices{selected[]}`, `pairs{selected[]: a\|b}`, `text{text, checklist?}`, `texts{texts[]}`, `match{pairs: {vocabId: vocabId}}`, `roleplay{turns[]: {mode: spoken} \| {mode: typed, text}, goals: boolean[]}` (หนึ่งคำตอบต่อข้อ `roleplay` ทั้งบทสนทนา), `self{rating: ok\|unsure, recordingId?, text?, checklist?}` (`text` = ประโยคของ `use_in_sentence`, ไม่บังคับ: client รุ่นเก่าและคิวออฟไลน์ที่ค้างอยู่ไม่มี field นี้และยังใช้ได้; `checklist: boolean[]` 1–10 ค่า = ที่ผู้เรียนติ๊กในรายการตรวจของ `free_write` / `speak_answer` ที่มี `checklist` หนึ่งค่าต่อข้อตามลำดับ ใช้ได้กับ `text` และ `self` เท่านั้น) |
 | `durationMs` | int 0..3 600 000 | ไม่บังคับ client วัดด้วยนาฬิกา monotonic (`performance.now()`) แล้วครอบด้วย `clampDurationMs()` ก่อนส่งเสมอ (ปล่อยเครื่องข้ามคืนหรือปรับนาฬิกาแล้วค่าจึงไม่หลุดช่วง) |
 | `createdAt` | ISO 8601 datetime | `Z` หรือ offset ตัวเลข (`+07:00`) ปีต้องอยู่ช่วง 1900–2100 (นอกช่วง = `invalid` เฉพาะรายการนั้น; ปี 0000 เก็บใน Postgres ไม่ได้) server ตัดค่าให้อยู่ใน `[max(now − 30 วัน, start_date ของ profile ที่เที่ยงคืนท้องถิ่น), now]` (ไม่มีส่วนเผื่ออนาคต เพราะค่านี้กำหนดวันที่ปฏิทิน) |
