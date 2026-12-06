@@ -8261,5 +8261,63 @@
     "examples": [{ "en": "Ray has a busy social life.", "th": "เรย์พบปะผู้คนบ่อย" }, { "en": "Social media helps me stay in contact with friends.", "th": "โซเชียลมีเดียช่วยให้ฉันติดต่อกับเพื่อน ๆ ได้" }],
     "collocations": ["social media", "a social life"],
     "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-statement",
+    "word": "statement",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈsteɪtmənt/", "uk": "/ˈsteɪtmənt/" },
+    "th": "คำกล่าว, ประโยคบอกเล่า (ไม่ใช่คำถาม)",
+    "topics": ["communication"],
+    "examples": [{ "en": "\"I am tired\" is a statement, not a question.", "th": "\"I am tired\" เป็นประโยคบอกเล่า ไม่ใช่คำถาม" }, { "en": "The hospital made a short statement about the new building.", "th": "โรงพยาบาลออกแถลงการณ์สั้น ๆ เรื่องตึกใหม่" }],
+    "collocations": ["make a statement"],
+    "forms": { "plural": "statements" }
+  },
+  {
+    "id": "v-therefore",
+    "word": "therefore",
+    "pos": "adverb",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈðerfɔːr/", "uk": "/ˈðeəfɔː(r)/" },
+    "th": "ด้วยเหตุนี้ (ทางการกว่า so)",
+    "topics": ["communication", "function_words"],
+    "examples": [{ "en": "Dan works at night. Therefore, he sleeps in the afternoon.", "th": "แดนทำงานกลางคืน ด้วยเหตุนี้เขาจึงนอนตอนบ่าย" }, { "en": "The road was closed. Therefore, we took the train.", "th": "ถนนปิด เราจึงนั่งรถไฟไปแทน" }]
+  },
+  {
+    "id": "v-addition",
+    "word": "addition",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/əˈdɪʃn/", "uk": "/əˈdɪʃn/" },
+    "th": "สิ่งที่เพิ่มเข้ามา (นอกจากนี้ = in ...)",
+    "topics": ["communication", "function_words"],
+    "examples": [{ "en": "In addition, the app is free.", "th": "นอกจากนี้ แอปนี้ยังฟรีด้วย" }, { "en": "The new library is a great addition to the school.", "th": "ห้องสมุดใหม่เป็นสิ่งที่เพิ่มเข้ามาที่ดีมากของโรงเรียน" }],
+    "collocations": ["in addition"],
+    "forms": { "plural": "additions" }
+  },
+  {
+    "id": "v-continue",
+    "word": "continue",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/kənˈtɪnjuː/", "uk": "/kənˈtɪnjuː/" },
+    "th": "ทำต่อไป, ดำเนินต่อ",
+    "topics": ["work_study", "communication"],
+    "examples": [{ "en": "Emma wants to continue her Thai lessons next year.", "th": "เอ็มม่าอยากเรียนภาษาไทยต่อในปีหน้า" }, { "en": "Please continue. I'm listening.", "th": "พูดต่อเลย ฉันฟังอยู่" }],
+    "collocations": ["continue to", "continue working"],
+    "forms": { "past": "continued", "pastParticiple": "continued" }
+  },
+  {
+    "id": "v-final",
+    "word": "final",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈfaɪnl/", "uk": "/ˈfaɪnl/" },
+    "th": "สุดท้าย (ไม่มีอันต่อจากนี้แล้ว)",
+    "topics": ["time_dates"],
+    "examples": [{ "en": "This is the final day of the year.", "th": "นี่คือวันสุดท้ายของปี" }, { "en": "The final match is on Saturday.", "th": "การแข่งขันนัดสุดท้ายมีวันเสาร์" }],
+    "collocations": ["the final day", "the final match"],
+    "forms": { "gradable": "no" }
   }
 ]

@@ -4295,5 +4295,15 @@
     "examples": [{ "en": "Social media has a big influence on young people.", "th": "โซเชียลมีเดียมีอิทธิพลมากต่อคนหนุ่มสาว" }, { "en": "My teacher was a good influence on me.", "th": "ครูของฉันเป็นแบบอย่างที่ดี" }],
     "collocations": ["a big influence on"],
     "forms": { "plural": "influences" }
+  },
+  {
+    "id": "v-obviously",
+    "word": "obviously",
+    "pos": "adverb",
+    "oxford": { "list": "3000", "level": "B1" },
+    "ipa": { "us": "/ˈɑːbviəsli/", "uk": "/ˈɒbviəsli/" },
+    "th": "อย่างที่เห็นได้ชัด, แน่นอนอยู่แล้ว",
+    "topics": ["communication"],
+    "examples": [{ "en": "Obviously, Leo was very happy.", "th": "เห็นได้ชัดว่าลีโอดีใจมาก" }, { "en": "You obviously worked hard this year.", "th": "เห็นได้ชัดว่าปีนี้คุณทำงานหนัก" }]
   }
 ]
