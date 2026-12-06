@@ -294,7 +294,7 @@
     "ipa": { "us": "/iːtʃ/", "uk": "/iːtʃ/" },
     "th": "แต่ละ (ตามด้วยนามเอกพจน์)",
     "topics": ["function_words"],
-    "examples": [{ "en": "Each student has a book.", "th": "นักเรียนแต่ละคนมีหนังสือหนึ่งเล่ม" }, { "en": "The apples are ten baht each.", "th": "แอปเปิลราคาลูกละสิบบาท" }],
+    "examples": [{ "en": "Each student has a book.", "th": "นักเรียนแต่ละคนมีหนังสือหนึ่งเล่ม" }, { "en": "We have two apples each.", "th": "เรามีแอปเปิลคนละสองลูก" }],
     "collocations": ["each day", "each one"]
   },
   {
