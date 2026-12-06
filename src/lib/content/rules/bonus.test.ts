@@ -142,6 +142,6 @@ describe("bank rules that also apply to bonus words", () => {
 describe("summary", () => {
   it("bonus words are not counted as 'not yet in any lesson' (they are exempt); they are counted on their own", () => {
     const d = data(course, [vocabFile(taught), vocabFile([at("A1", { id: "v-bicycle", word: "bicycle" })], bonusFile("a1"))]);
-    expect(summarize(d)).toEqual({ lessons: 2, words: 5, introduced: 5, notIntroduced: 0, bonus: 1 });
+    expect(summarize(d)).toEqual({ lessons: 2, words: 5, introduced: 5, notIntroduced: 0, bonus: 1, aboveLevel: {} });
   });
 });

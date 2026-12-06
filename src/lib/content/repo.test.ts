@@ -78,7 +78,7 @@ describe("the bank spans every folder under content/vocab/", () => {
     expect(getVocabEntry("v-wake-up", realRoot)?.oxford).toEqual({ list: "none", level: "A1" });
     expect(getVocabEntry("v-cat", realRoot)?.oxford.list).toBe("3000");
     const { vocab } = readContent(realRoot);
-    expect(new Set(vocab.map((v) => v.file.split("/").slice(-2, -1)[0]))).toEqual(new Set(["oxford-3000", "outside-oxford"]));
+    expect(new Set(vocab.map((v) => v.file.split("/").slice(-2, -1)[0]))).toEqual(new Set(["oxford-3000", "outside-oxford", "oxford-3000-bonus"]));
     expect(vocab.flatMap((v) => v.items).length).toBe(Object.keys(getVocabLookup(vocab.flatMap((v) => v.items.map((i) => i.id)), realRoot)).length);
   });
 });
