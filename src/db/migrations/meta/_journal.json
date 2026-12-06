@@ -50,6 +50,13 @@
       "when": 1795849562673,
       "tag": "0006_illegal_lily_hollister",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796569224864,
+      "tag": "0007_confused_wolfpack",
+      "breakpoints": true
     }
   ]
 }

@@ -244,10 +244,10 @@ export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillPr
   );
 }
 
-const FEEDBACK_ID = "step-feedback";
+export const FEEDBACK_ID = "step-feedback";
 
-/** One live region, always mounted, so screen readers announce the text when it changes. */
-function Feedback({ type, grade, lines }: { type: ExerciseType; grade: Grade | undefined; lines: string[] }) {
+/** One live region, always mounted, so screen readers announce the text when it changes. Shared with the drill player. */
+export function Feedback({ type, grade, lines }: { type: ExerciseType; grade: Grade | undefined; lines: string[] }) {
   let body: ReactNode = null;
   let tone = "";
   if (grade && !isRetryable(type)) {

@@ -223,12 +223,18 @@ describe("progress page", () => {
     });
   });
 
-  it("has no buttons or inputs and one link only, to the word bank (read only; drills do not exist yet)", async () => {
+  it("has no buttons or inputs; its two links lead to the word bank and from the weak points to their drills", async () => {
     query.result = { ...fresh, weakPoints: [{ angle: "skill", key: "listening", label: { th: "ทักษะการฟัง", en: null }, errorRate: 0.5 }] };
     await show();
     expect(screen.queryAllByRole("button")).toEqual([]);
-    expect(screen.queryAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/words"]);
     expect(screen.queryAllByRole("textbox")).toEqual([]);
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href")).sort()).toEqual(["/weak-points", "/words"]);
+    expect(within(section("จุดอ่อนที่ต้องแก้")).getByRole("link", { name: "ดูทั้งหมดและฝึก" })).toHaveAttribute("href", "/weak-points");
+  });
+
+  it("links to the drills even when no weak point is shown (fixed ones are listed there)", async () => {
+    await show();
+    expect(within(section("จุดอ่อนที่ต้องแก้")).getByRole("link", { name: "ดูทั้งหมดและฝึก" })).toHaveAttribute("href", "/weak-points");
   });
 
   it("a database error shows the retry screen pointing back to /progress", async () => {
