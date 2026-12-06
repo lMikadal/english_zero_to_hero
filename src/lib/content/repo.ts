@@ -127,6 +127,33 @@ export function vocabCardReader(root = defaultRoot()): { read: (id: string) => V
   return { read: (id) => index.get(id) ?? null, sharedPos: sharedPosOf(index) };
 }
 
+/** Every entry of the bank (every folder under content/vocab/, bonus decks included), in index order. */
+export function allVocabEntries(root = defaultRoot()): VocabItem[] {
+  return [...vocabIndex(root).values()];
+}
+
+const teachingDays = new Map<string, ReadonlyMap<string, number>>();
+
+/**
+ * vocab id -> the lesson day that teaches it (lesson.vocab; a word is taught as new once). Bonus words are not in it.
+ * A missing or broken lesson file is skipped: only its own words have no day.
+ */
+export function getTeachingDays(root = defaultRoot()): ReadonlyMap<string, number> {
+  if (cached() && teachingDays.has(root)) return teachingDays.get(root)!;
+  const out = new Map<string, number>();
+  for (let d = 1; d <= 365; d++) {
+    let lesson: Lesson | null = null;
+    try {
+      lesson = getLesson(d, root);
+    } catch {
+      continue;
+    }
+    for (const id of lesson?.vocab ?? []) if (!out.has(id)) out.set(id, d);
+  }
+  if (cached()) teachingDays.set(root, out);
+  return out;
+}
+
 const taught = new Map<string, ReadonlyMap<string, string>>();
 
 /**
