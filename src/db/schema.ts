@@ -123,6 +123,8 @@ export const attempts = pgTable(
     // One answer per exercise per checkpoint sitting, by construction: a client cannot "fix" an answer by sending a second
     // one for the same session (docs/plans/checkpoint-plan.md 3.4). A new session (a second sitting) is a new key.
     uniqueIndex("attempts_checkpoint_one_answer_idx").on(t.userId, t.sessionId, t.exerciseId).where(sql`${t.source} IN ('checkpoint', 'checkpoint_retake')`),
+    // The same for a weakness drill or retest session (docs/PROGRESS.md 3.1): a retest cannot be passed by sending one item 8 times.
+    uniqueIndex("attempts_drill_one_answer_idx").on(t.userId, t.sessionId, t.exerciseId).where(sql`${t.source} IN ('drill', 'retest')`),
     check("attempts_day_range", sql`${t.day} BETWEEN 1 AND 365`),
     check("attempts_skill_valid", inList(t.skill, SKILLS)),
     check("attempts_source_valid", inList(t.source, ATTEMPT_SOURCES)),

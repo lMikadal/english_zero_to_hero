@@ -58,6 +58,9 @@ export type SinkState = {
   status: SinkStatus;
 };
 
+/** What became of one attempt that left the queue (onAttemptResult). */
+export type AttemptOutcome = { id: string; status: "stored"; score: number | null } | { id: string; status: "rejected"; reason: string };
+
 /** A SyncSink plus what a UI needs to show the wait ("กำลังรอสัญญาณ"). Not part of the SyncSink interface. */
 export type HttpSink = SyncSink & {
   getState(): SinkState;
@@ -69,6 +72,12 @@ export type HttpSink = SyncSink & {
    * Returns the unsubscribe function. A listener that throws is logged and does not affect the others or the queue.
    */
   onReviewResult(cb: (r: ReviewResult) => void): () => void;
+  /**
+   * The same for attempts (the weakness retest gives its verdict only for stored answers, docs/PROGRESS.md 3.1): `stored`
+   * (created or duplicate, with the server's score when it sent one) or `rejected` with the reason; a batch dropped without
+   * an answer delivers `rejected` / `invalid`. Nothing is delivered for attempts that stay queued.
+   */
+  onAttemptResult(cb: (r: AttemptOutcome) => void): () => void;
   /**
    * The cards of a batch of bonus words (docs/VOCABULARY.md 8): same FIFO rules as a completion, deduplicated in the queue
    * by the request id. Not part of SyncSink: only the bonus page uses it.
@@ -100,6 +109,17 @@ function settledReviews(results: { status?: unknown; card?: unknown; reason?: un
     const id = batch[i].id;
     if ((r.status === "created" || r.status === "duplicate") && isObject(r.card)) out.push({ id, status: r.status, card: r.card as WireCardState });
     else if (r.status === "rejected") out.push({ id, status: "rejected", reason: r.reason === "unknown_word" || r.reason === "not_taught" ? r.reason : "invalid" });
+  });
+  return out;
+}
+
+/** The settled items of a 200 answer to POST /api/attempts as AttemptOutcomes, with the attempt's own id. */
+function settledAttempts(results: { status?: unknown; score?: unknown; reason?: unknown }[], batch: { id: string }[]): AttemptOutcome[] {
+  const out: AttemptOutcome[] = [];
+  results.forEach((r, i) => {
+    const id = batch[i].id;
+    if (r.status === "created" || r.status === "duplicate") out.push({ id, status: "stored", score: typeof r.score === "number" ? r.score : null });
+    else if (r.status === "rejected") out.push({ id, status: "rejected", reason: typeof r.reason === "string" ? r.reason : "invalid" });
   });
   return out;
 }
@@ -145,6 +165,19 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       }
     }
   };
+  const attemptListeners = new Set<(r: AttemptOutcome) => void>();
+  const deliverAttempts = (outcomes: AttemptOutcome[]) => {
+    for (const r of outcomes) {
+      for (const cb of [...attemptListeners]) {
+        try {
+          cb(r);
+        } catch (e) {
+          console.error("attempt result listener threw", e);
+        }
+      }
+    }
+  };
+  const attemptsRejected = (items: (AttemptInput | ReviewInput)[]): AttemptOutcome[] => items.map((i) => ({ id: i.id, status: "rejected", reason: "invalid" }));
   const rejectedAll = (items: (AttemptInput | ReviewInput)[]): ReviewResult[] =>
     items.map((i) => ({ id: i.id, status: "rejected" as const, reason: "invalid" as const }));
   let batchSize = configuredBatch;
@@ -276,6 +309,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       queue.unshift(...kept);
       notify();
       if (kind === "review") deliver(settledReviews(results as { status?: unknown; card?: unknown; reason?: unknown }[], batch));
+      else deliverAttempts(settledAttempts(results as { status?: unknown; score?: unknown; reason?: unknown }[], batch));
       return kept.length === 0 ? { next: "continue" } : { next: "retry" };
     }
     if (res.status === 401 || res.status === 403) return { next: "pause" };
@@ -287,6 +321,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       console.error(`POST ${url} answered 413 for a single item; dropping it`, batch[0].id);
       dropHead(1);
       if (kind === "review") deliver(rejectedAll(batch));
+      else deliverAttempts(attemptsRejected(batch));
       return { next: "continue" };
     }
     if (res.status === 408 || res.status === 429 || res.status >= 500) return { next: "retry", afterMs: retryAfterMs(res) };
@@ -294,6 +329,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       console.error(`POST ${url} answered ${res.status}; dropping the batch`, batch.map((a) => a.id));
       dropHead(batch.length);
       if (kind === "review") deliver(rejectedAll(batch));
+      else deliverAttempts(attemptsRejected(batch));
       return { next: "continue" };
     }
     return { next: "retry" };
@@ -412,6 +448,10 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
     onReviewResult(cb) {
       resultListeners.add(cb);
       return () => void resultListeners.delete(cb);
+    },
+    onAttemptResult(cb) {
+      attemptListeners.add(cb);
+      return () => void attemptListeners.delete(cb);
     },
     subscribe(cb) {
       listeners.add(cb);

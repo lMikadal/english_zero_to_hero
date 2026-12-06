@@ -14,6 +14,8 @@ import { PracticeReviewCard, type ReviewNumbers } from "@/components/review/Revi
 import { getCurrentUserId } from "@/lib/server/current-user";
 import { getReviewSummary } from "@/lib/srs/cards";
 import { getBonusOverview, type BonusOverview } from "@/lib/bonus/server";
+import { WeakPointsPracticeCard } from "@/components/drill/WeakPointList";
+import { getWeakPointsSummary, type WeakPointsPage } from "@/lib/server/drill-session";
 
 // Which days are finished depends on the learner: never cache.
 export const dynamic = "force-dynamic";
@@ -25,6 +27,7 @@ export default async function PracticePage() {
   let summary: ReviewNumbers = null;
   let checkpoints: CheckpointOverviewEntry[] = [];
   let bonus: BonusOverview | null = null;
+  let weak: WeakPointsPage | null = null;
   try {
     const userId = await getCurrentUserId();
     days = await listDoneDays(getDb(), userId);
@@ -44,6 +47,11 @@ export default async function PracticePage() {
       bonus = await getBonusOverview(getDb(), userId);
     } catch (e) {
       console.error("Cannot read the bonus word decks:", e); // the card is left out
+    }
+    try {
+      weak = await getWeakPointsSummary(getDb(), userId, new Date());
+    } catch (e) {
+      console.error("Cannot read the weak points:", e); // the card is left out
     }
   } catch (e) {
     console.error("Cannot read the finished days:", e);
@@ -67,6 +75,7 @@ export default async function PracticePage() {
         <p className="text-sm text-muted">เล่นทั้งบทจนจบและตอบอย่างน้อยหนึ่งข้อ นับสตรีค · เล่นทีละทักษะไม่นับ · คะแนนเดิมของบทไม่เปลี่ยน</p>
       </header>
       <PracticeReviewCard summary={summary} />
+      {weak ? <WeakPointsPracticeCard points={weak.points} /> : null}
       <BonusDecksCard overview={bonus} />
       <WordBankCard />
       <PracticeCheckpointSection entries={checkpoints} />

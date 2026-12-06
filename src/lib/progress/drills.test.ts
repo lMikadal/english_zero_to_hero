@@ -50,7 +50,7 @@ describe("matchesWeakness", () => {
 });
 
 describe("sessionResults", () => {
-  it("passes at a mean score of exactly 0.8 and not below, with 5 or more graded attempts", () => {
+  it("passes at a mean score of exactly 0.8 and not below, only when all 8 items were graded", () => {
     const a = [
       ...session("s-4of5", "retest", 4, 5, daysAgo(3)),
       ...session("s-79", "retest", 79, 100, daysAgo(3)),
@@ -60,7 +60,7 @@ describe("sessionResults", () => {
       ...session("s-6of8", "retest", 6, 8, daysAgo(3)),
     ];
     const byId = Object.fromEntries(sessionResults(a, W, TZ).map((r) => [r.sessionId, r.passed]));
-    expect(byId).toEqual({ "s-4of5": true, "s-79": false, "s-80": true, "s-7of9": false, "s-7of8": true, "s-6of8": false });
+    expect(byId).toEqual({ "s-4of5": false, "s-79": false, "s-80": true, "s-7of9": false, "s-7of8": true, "s-6of8": false });
   });
 
   it("uses partial credit: the session score is the mean of scores", () => {
@@ -72,20 +72,20 @@ describe("sessionResults", () => {
     expect(sessionResults(eight(0.79), W, TZ)[0].passed).toBe(false);
   });
 
-  it("cannot be passed with fewer than 5 graded attempts", () => {
-    const [r] = sessionResults(session("s", "retest", 4, 4, daysAgo(2)), W, TZ);
-    expect(r).toMatchObject({ passed: false, graded: 4, score: 1 });
+  it("cannot be passed with fewer than 8 graded attempts (7 right answers and then leaving is not a pass)", () => {
+    const [r] = sessionResults(session("s", "retest", 7, 7, daysAgo(2)), W, TZ);
+    expect(r).toMatchObject({ passed: false, graded: 7, score: 1 });
   });
 
   it("ignores ungraded attempts when scoring and counting", () => {
     const ungraded = Array.from({ length: 10 }, () =>
       attempt({ source: "retest", sessionId: "s", tags: [TAG], correct: true, score: null, createdAt: daysAgo(2) }),
     );
-    // only 4 graded perfect answers + 10 self-rated: cannot pass
-    expect(sessionResults([...session("s", "retest", 4, 4, daysAgo(2)), ...ungraded], W, TZ)[0].passed).toBe(false);
-    // 5 graded perfect + 10 self-rated wrong: score only from graded
+    // only 7 graded perfect answers + 10 self-rated: cannot pass
+    expect(sessionResults([...session("s", "retest", 7, 7, daysAgo(2)), ...ungraded], W, TZ)[0].passed).toBe(false);
+    // 8 graded perfect + 10 self-rated wrong: score only from graded
     const wrong = ungraded.map((a) => ({ ...a, correct: false }));
-    expect(sessionResults([...session("s", "retest", 5, 5, daysAgo(2)), ...wrong], W, TZ)[0]).toMatchObject({ passed: true, score: 1, graded: 5 });
+    expect(sessionResults([...session("s", "retest", 8, 8, daysAgo(2)), ...wrong], W, TZ)[0]).toMatchObject({ passed: true, score: 1, graded: 8 });
   });
 
   it("ignores drill attempts, attempts without a session, and other weaknesses", () => {

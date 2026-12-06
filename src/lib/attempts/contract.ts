@@ -8,6 +8,8 @@ import { MAX_ROLEPLAY_REPLY_CHARS, ROLEPLAY_MAX_GOALS, ROLEPLAY_MAX_TURNS } from
 import { MAX_SENTENCE_CHARS } from "@/lib/answers/sentence-check";
 import { isCheckpointDay } from "@/lib/content/checkpoint-schema";
 import { EXERCISE_ID_PATTERN } from "@/lib/content/schema";
+import { GENERATED_ID_PATTERN } from "@/lib/drills/generated";
+import { MAX_DRILL_ROUND } from "@/lib/progress/config";
 
 /** Kept equal to `AttemptSource` in src/db/schema.ts by a type test (contract.test.ts). */
 export const ATTEMPT_SOURCES = ["lesson", "drill", "retest", "checkpoint", "practice", "checkpoint_retake"] as const;
@@ -19,7 +21,8 @@ export const API = {
   completeCheckpoint: "/api/checkpoints/complete",
 } as const;
 
-const exerciseId = z.string().regex(EXERCISE_ID_PATTERN);
+// a lesson or checkpoint exercise, or a vocab drill item generated from the word bank (drill and retest only: the handler checks)
+const exerciseId = z.string().max(400).refine((s) => EXERCISE_ID_PATTERN.test(s) || GENERATED_ID_PATTERN.test(s), "unknown exercise id format");
 const index = z.number().int().min(0).max(1000);
 
 // Postgres jsonb refuses U+0000 and unpaired surrogates (22P05); one such item must be `invalid`, not a 500.
@@ -70,6 +73,18 @@ export const attemptAnswerSchema = z.discriminatedUnion("kind", [
 ]);
 export type AttemptAnswer = z.infer<typeof attemptAnswerSchema>;
 
+/**
+ * Which drill or retest an answer belongs to (docs/PROGRESS.md 3.1): the weakness tag (`weaknessTag()`), the learner's local
+ * date the set was built for, and the round of that day. Required with source drill/retest, refused with any other source.
+ * The server rebuilds that set and stores the answer only when the exercise is part of it.
+ */
+export const drillMetaSchema = z.strictObject({
+  weakness: z.string().min(1).max(200),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  round: z.number().int().min(0).max(MAX_DRILL_ROUND),
+});
+export type DrillMeta = z.infer<typeof drillMetaSchema>;
+
 export const attemptInputSchema = z.strictObject({
   id: z.uuid(),
   exerciseId,
@@ -80,6 +95,7 @@ export const attemptInputSchema = z.strictObject({
   answer: attemptAnswerSchema,
   durationMs: z.number().int().min(0).max(3_600_000).optional(),
   createdAt: isoTimestamp,
+  drill: drillMetaSchema.optional(),
 });
 /** An item as sent: defaults are filled in. */
 export type AttemptInput = z.infer<typeof attemptInputSchema>;
@@ -128,7 +144,15 @@ export function parseAttemptBatch(body: unknown): ParsedAttemptBatch {
   };
 }
 
-export type RejectedReason = "unknown_exercise" | "kind_mismatch" | "unsupported" | "locked_day" | "not_finished" | "invalid" | "already_answered";
+/**
+ * Drill and retest answers (docs/PROGRESS.md 3.1): `not_in_session` = the exercise is not part of the set the server builds for
+ * its weakness, date and round; `weakness_closed` = that weakness was not weak when that day began, or it is fixed;
+ * `wrong_round` = the round is not that day's round. `already_answered` also covers a second answer to one exercise in one
+ * drill or retest session.
+ */
+export type RejectedReason =
+  | "unknown_exercise" | "kind_mismatch" | "unsupported" | "locked_day" | "not_finished" | "invalid" | "already_answered" | "not_in_session"
+  | "weakness_closed" | "wrong_round";
 export type AttemptResult =
   | ({ id: string; status: "created" } & Grade)
   | ({ id: string; status: "duplicate" } & Partial<Grade>)

@@ -32,6 +32,7 @@ function makeSink() {
     getState: () => ({ pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, status: "idle" as const }),
     dispose: () => {},
     onReviewResult: () => () => {},
+    onAttemptResult: () => () => {},
     learnBonus: vi.fn(),
   } satisfies HttpSink;
 }
