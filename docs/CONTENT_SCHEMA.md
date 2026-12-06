@@ -759,5 +759,6 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 - **`phase-review-coverage`** เพิ่มเฟส 4: วัน 358–363 ต้องใช้ทุกโครงสร้างของวัน 271–365 ที่ตัวตรวจจับได้ (364 และ 365 เป็นภารกิจ ไม่นับ)
 - **`relative-form`**: `PERSON_NOUNS` เพิ่ม pupil(s), candidate(s), leader(s) (ร่างวัน 364 "my pupils who read ..." ถูกบอกว่าเป็นสิ่งของ)
 - **การตรวจคำตอบ:** `ADJECTIVES` เพิ่ม general, social, positive, negative, ambitious, independent, patient, likely, effective, final (เทสต์ของคลังจาก PR 125 บังคับ; qualified เป็นรูป -ed จึงไม่ต้องเพิ่ม)
+- **กฎจากรีวิว PR 126 (`finale-checks.ts`, เทสต์ก่อน):** `model-meets-checklist` (error: ในบทภารกิจ รายการตรวจในคำสั่ง free_write / speak_answer ที่อ้างกลุ่มภาษาอังกฤษ "(although, therefore, despite หรือ so that)" หรือ "ขึ้นต้นด้วย Also, หรือ In addition," ต้องมีอย่างน้อยหนึ่งรูปของทุกกลุ่มในข้อความตัวอย่าง read_passage / listening ของบท), `opener-not-last` (error: accept ของ translate_th_en และ answer / accept ของ arrange_words ห้ามจบด้วย in conclusion, however, for example, in addition, therefore; ไม่อ่าน in my opinion และ first), `student-accept` (warning: Thai มี นักเรียน และรับ pupil แต่ไม่มี student)
 - **เทสต์หน้า `/day/[day]` และ `/practice`:** เคยใช้วัน 365 เป็น "ไม่มีไฟล์บทเรียน" ตอนนี้มีครบ 365 วัน จึงจำลองไฟล์หายด้วย mock (`missing`) แทน
 
