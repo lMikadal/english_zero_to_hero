@@ -8302,7 +8302,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/kənˈtɪnjuː/", "uk": "/kənˈtɪnjuː/" },
-    "th": "ทำต่อไป, ดำเนินต่อ",
+    "th": "ดำเนินต่อ, ทำต่อจากที่ค้างไว้",
     "topics": ["work_study", "communication"],
     "examples": [{ "en": "Emma wants to continue her Thai lessons next year.", "th": "เอ็มม่าอยากเรียนภาษาไทยต่อในปีหน้า" }, { "en": "Please continue. I'm listening.", "th": "พูดต่อเลย ฉันฟังอยู่" }],
     "collocations": ["continue to", "continue working"],
