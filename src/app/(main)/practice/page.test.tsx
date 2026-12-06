@@ -294,4 +294,14 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
     expect(screen.getByRole("heading", { level: 1, name: "ฝึกเพิ่ม" })).toBeInTheDocument();
     err.mockRestore();
   });
+
+  it("links the word bank (คลังคำ) right after the bonus decks card, with no database read of its own", async () => {
+    getCheckpointOverview.mockResolvedValue([]);
+    getBonusOverview.mockResolvedValue({ decks: [{ level: "A1", total: 3, learned: 0, unlocked: false, unlockAfterDay: 60 }], next: null });
+    await show();
+    const region = screen.getByRole("region", { name: "คลังคำ" });
+    expect(within(region).getByRole("link", { name: "เปิดคลังคำ" })).toHaveAttribute("href", "/words");
+    const bonus = screen.getByRole("region", { name: "ชุดคำเสริม" });
+    expect(bonus.nextElementSibling).toBe(region);
+  });
 });

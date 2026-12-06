@@ -99,6 +99,11 @@ describe("progress page", () => {
       expect(within(s).queryByRole("table")).not.toBeInTheDocument();
     });
 
+    it("links the word bank (/words) from the words card", async () => {
+      await show();
+      expect(within(section("คำศัพท์")).getByRole("link", { name: "ดูคำทั้งหมดในคลังคำ" })).toHaveAttribute("href", "/words");
+    });
+
     it("shows the totals with thousands separators and a row per Oxford level", async () => {
       query.result = {
         ...fresh,
