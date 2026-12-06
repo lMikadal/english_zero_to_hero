@@ -15,10 +15,11 @@ vi.mock("../../access", () => ({
     return { currentDay, blocking: gate.blocking, playableDay: gate.blocking === null ? currentDay : currentDay - 1 };
   },
 }));
-const getLessonMock = vi.hoisted(() => ({ fail: false, without: null as string | null }));
+// missing: days whose lesson file is treated as absent (all 365 files exist since the content roadmap was finished)
+const getLessonMock = vi.hoisted(() => ({ fail: false, without: null as string | null, missing: new Set<number>() }));
 vi.mock("@/lib/content/repo", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/lib/content/repo")>();
-  return { ...real, getLesson: (day: number) => { if (getLessonMock.fail) throw new Error("bad lesson file"); const l = real.getLesson(day); return l && getLessonMock.without ? { ...l, sections: l.sections.filter((x) => x.skill !== getLessonMock.without) } : l; } };
+  return { ...real, getLesson: (day: number) => { if (getLessonMock.fail) throw new Error("bad lesson file"); if (getLessonMock.missing.has(day)) return null; const l = real.getLesson(day); return l && getLessonMock.without ? { ...l, sections: l.sections.filter((x) => x.skill !== getLessonMock.without) } : l; } };
 });
 
 const params = (day: string) => Promise.resolve({ day });
@@ -59,7 +60,9 @@ describe("day page", () => {
   });
 
   it("shows a friendly screen, not a crash, when the day has no lesson yet", async () => {
+    getLessonMock.missing.add(365);
     await show("365");
+    getLessonMock.missing.clear();
     expect(screen.getByText("ยังไม่มีบทเรียนของวันนี้")).toBeInTheDocument();
   });
 
@@ -130,7 +133,9 @@ describe("day page replay", () => {
   });
 
   it("keeps the no-lesson screen for a finished day whose file is missing", async () => {
+    getLessonMock.missing.add(365);
     await show("365");
+    getLessonMock.missing.clear();
     expect(screen.getByText("ยังไม่มีบทเรียนของวันนี้")).toBeInTheDocument();
   });
 });

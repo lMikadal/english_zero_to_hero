@@ -1,0 +1,352 @@
+{
+  "day": 358,
+  "phase": 4,
+  "week": 52,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: stories from our year",
+    "th": "ทบทวน: เรื่องเล่าจากปีของเรา"
+  },
+  "objectives": [
+    {
+      "en": "Tell a story with when and had + past participle: When Nan got to the airport, the plane had already left",
+      "th": "เล่าเรื่องด้วย when และ had + ช่อง 3: When Nan got to the airport, the plane had already left"
+    },
+    {
+      "en": "Talk about actions from the past up to now: Emma has been learning Thai since she arrived",
+      "th": "พูดถึงสิ่งที่ทำต่อเนื่องจากอดีตถึงตอนนี้: Emma has been learning Thai since she arrived"
+    },
+    {
+      "en": "Use the words grammar and vocabulary",
+      "th": "ใช้คำ grammar และ vocabulary"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-grammar",
+    "v-vocabulary"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d358-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม had พูดเบา /həd/ เน้น got, plane และ left"
+          },
+          "text": "When I got there, the plane had already left.",
+          "ipa": "/wen aɪ ɡɑːt ðer ðə pleɪn həd ɔːlˈredi left/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d358-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: เลือกกาลในเรื่องเล่า",
+          "bodyTh": "เหตุการณ์หลักของเรื่อง → อดีต: Nan got to the airport.\nเกิดก่อนเหตุการณ์นั้นอีก → had + ช่อง 3: The plane had already left.\nทำต่อเนื่องจากอดีตถึงตอนนี้ → have / has been + -ing: Emma has been learning Thai.\nสนใจผล ไม่สนใจคนทำ → has / have been + ช่อง 3: The library has been painted.\nผิดบ่อย: When I got there, the plane already left ✗ → the plane had already left ✓",
+          "examples": [
+            {
+              "en": "When Nan got to the airport, the plane had already left.",
+              "th": "ตอนที่แนนไปถึงสนามบิน เครื่องบินออกไปแล้ว"
+            },
+            {
+              "en": "Emma has been learning Thai since she arrived.",
+              "th": "เอ็มม่าเรียนภาษาไทยมาตั้งแต่มาถึง"
+            },
+            {
+              "en": "The old library has been painted.",
+              "th": "ห้องสมุดเก่าถูกทาสีใหม่แล้ว"
+            }
+          ],
+          "structures": [
+            "past-perfect",
+            "present-perfect-continuous",
+            "perfect-passive"
+          ]
+        },
+        {
+          "id": "d358-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-grammar"
+            },
+            {
+              "vocabId": "v-vocabulary"
+            }
+          ]
+        },
+        {
+          "id": "d358-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแนนเล่าวันที่แย่ที่สุดของการเดินทาง แล้วตอบคำถาม"
+          },
+          "audioText": "Emma: Nan, what was your worst travel day? Nan: The day I missed my flight! When I got to the airline counter, I realised that I had left my phone at home. My boarding pass was on it. I went home as fast as I could, but when I got back to the airport, the plane had already left. I flew on Monday. Now I always check my bag twice.",
+          "question": {
+            "en": "Why did Nan miss her flight?",
+            "th": "ทำไมแนนพลาดเที่ยวบิน"
+          },
+          "choices": [
+            "She had left her phone at home.",
+            "She had lost her passport.",
+            "The plane was very late."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d358-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเอ็มม่าคุยกับโรส แล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Emma, how long have you been learning Thai? Emma: Since I arrived in Bangkok. I've been going to lessons twice a week after work. The grammar is quite easy, but the vocabulary is hard for me. Rose: But you've been speaking Thai at the market! Emma: Yes, a little. I've been writing five new words in my diary every day.",
+          "question": {
+            "en": "What is hard for Emma?",
+            "th": "อะไรยากสำหรับเอ็มม่า"
+          },
+          "choices": [
+            "The vocabulary",
+            "The grammar",
+            "The market"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d358-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังลีโอเล่าเรื่องโรงเรียน แล้วตอบคำถาม"
+          },
+          "audioText": "Leo: There were a lot of changes at my school this year. The old library has been painted, and a lot of new books have been bought. Ann and I made a short film about the library by ourselves. And on Saturday there will be a big football match. I'm so excited!",
+          "question": {
+            "en": "What did Leo and Ann make by themselves?",
+            "th": "ลีโอกับแอนทำอะไรด้วยตัวเอง"
+          },
+          "choices": [
+            "A short film about the library",
+            "New books for the library",
+            "A football match"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d358-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Emma has been learning Thai since she arrived in Bangkok."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d358-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "When Nan got to the airport, the plane had already left.",
+            "She realised that she had left her phone at home.",
+            "Emma has been learning Thai since she arrived.",
+            "I've been writing new words in my diary.",
+            "Thai grammar is quite easy.",
+            "My vocabulary has been growing every week.",
+            "The old library has been painted.",
+            "A lot of new books have been bought.",
+            "There were a lot of changes this year.",
+            "There will be a big match on Saturday.",
+            "Leo and Ann made a film by themselves."
+          ]
+        },
+        {
+          "id": "d358-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าเรื่องสั้น ๆ จากปีนี้: วันที่มีบางอย่างผิดพลาดเพราะคุณลืมบางอย่างไว้ ใช้ When I got to ..., I realised that I had ..."
+          },
+          "prompt": "Tell a short story from your year. What went wrong? Use When I got to ..., I realised that I had ...",
+          "sampleAnswer": "When I got to work last Monday, I realised that I had left my lunch at home. I was very busy that morning. So I bought some noodles near the office.",
+          "keywords": [
+            "when",
+            "had"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: stories for the magazine",
+        "th": "อ่าน: เรื่องเล่าสำหรับนิตยสาร"
+      },
+      "exercises": [
+        {
+          "id": "d358-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Stories from our year. Rose and Emma are making a magazine for the end of the year at their school, so they asked their families and friends for short stories. Here are three of them. Ray: \"I have been walking every morning since I retired. This year I also taught myself to stand on one leg. It's good for your balance!\" Dan: \"I have been preparing for my trip to England. I haven't been there yet, but a reservation has been made at a hotel, and I'm going to apply for my visa soon. My English vocabulary has been growing too.\" Emma: \"When I arrived in Bangkok, I had never eaten food that was so spicy. At first I drank a lot of water at every meal! Now Thai lunch is my favourite meal of the day, and I have been studying Thai grammar twice a week.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What has Ray been doing since he retired?",
+                "th": "เรย์ทำอะไรมาตั้งแต่เกษียณ"
+              },
+              "choices": [
+                "Walking every morning",
+                "Teaching at a school",
+                "Learning English"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Has Dan been to England?",
+                "th": "แดนเคยไปอังกฤษหรือยัง"
+              },
+              "choices": [
+                "No, he hasn't. He is preparing for the trip.",
+                "Yes, he has. He went last year.",
+                "Yes, he has. He lived there."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What had Emma never done before she arrived in Bangkok?",
+                "th": "ก่อนมากรุงเทพฯ เอ็มม่าไม่เคยทำอะไร"
+              },
+              "choices": [
+                "Eaten food that was so spicy",
+                "Taken a train",
+                "Taught English"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d358-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม had และกริยาช่อง 3 ของ start"
+          },
+          "text": "When we got to the cinema, the film ___ already ___.",
+          "answer": [
+            "had",
+            "started"
+          ]
+        },
+        {
+          "id": "d358-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตอนที่แนนไปถึงสนามบิน เครื่องบินออกไปแล้ว",
+          "accept": [
+            "When Nan got to the airport, the plane had already left",
+            "The plane had already left when Nan got to the airport",
+            "When Nan got to the airport, the plane had left",
+            "The plane had left when Nan got to the airport",
+            "When Nan arrived at the airport, the plane had already left",
+            "The plane had already left when Nan arrived at the airport",
+            "When Nan arrived at the airport, the plane had left",
+            "The plane had left when Nan arrived at the airport"
+          ]
+        },
+        {
+          "id": "d358-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เอ็มม่าเรียนภาษาไทยมาตั้งแต่เธอมาถึงกรุงเทพฯ",
+          "accept": [
+            "Emma has been learning Thai since she arrived in Bangkok",
+            "Emma's been learning Thai since she arrived in Bangkok",
+            "Emma has been learning Thai since she came to Bangkok",
+            "Emma's been learning Thai since she came to Bangkok",
+            "Emma has been studying Thai since she arrived in Bangkok",
+            "Emma's been studying Thai since she arrived in Bangkok",
+            "Emma has been studying Thai since she came to Bangkok",
+            "Emma's been studying Thai since she came to Bangkok"
+          ]
+        },
+        {
+          "id": "d358-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ห้องสมุดเก่าถูกทาสีใหม่แล้ว",
+          "accept": [
+            "The old library has been painted",
+            "The old library has already been painted",
+            "The old library has been painted again",
+            "They have painted the old library",
+            "They've painted the old library",
+            "They have already painted the old library",
+            "They've already painted the old library"
+          ]
+        },
+        {
+          "id": "d358-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5 ประโยคเกี่ยวกับปีของคุณ: เรื่องหนึ่งเรื่องด้วย When ..., I had ... สิ่งที่คุณทำมาตั้งแต่ ... (I have been ...) และแผนหนึ่งอย่างด้วย There will be ..."
+          },
+          "prompt": "Write five sentences about your year. Tell one short story with When ..., I had ..., say what you have been doing since a time, and write one plan with There will be ...",
+          "minWords": 30
+        },
+        {
+          "id": "d358-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-vocabulary"
+        }
+      ]
+    }
+  ]
+}

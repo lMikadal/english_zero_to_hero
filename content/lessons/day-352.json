@@ -1,0 +1,349 @@
+{
+  "day": 352,
+  "phase": 4,
+  "week": 51,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "A job advertisement: is it the right job for you?",
+    "th": "ประกาศรับสมัครงาน: งานนี้เหมาะกับคุณไหม"
+  },
+  "objectives": [
+    {
+      "en": "Understand a job advertisement and talk about what a good candidate needs",
+      "th": "เข้าใจประกาศรับสมัครงาน และพูดได้ว่าผู้สมัครที่ดีต้องมีอะไร"
+    },
+    {
+      "en": "Use the words candidate, hire, background, qualified, ambitious, communication, independent, patient, term",
+      "th": "ใช้คำ candidate, hire, background, qualified, ambitious, communication, independent, patient, term"
+    },
+    {
+      "en": "Say the weak /ə/ in candidate and communication",
+      "th": "ออกเสียง /ə/ เบา ๆ ใน candidate และ communication"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-candidate",
+    "v-hire",
+    "v-background",
+    "v-qualified",
+    "v-ambitious",
+    "v-communication",
+    "v-independent",
+    "v-patient-adjective",
+    "v-term"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The weak /ə/",
+        "th": "เสียง /ə/ เบา ๆ"
+      },
+      "exercises": [
+        {
+          "id": "d352-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "schwa",
+          "ipa": "/ə/",
+          "tipTh": "พยางค์ที่ไม่เน้นในคำยาวมักออกเสียง /ə/ สั้นและเบา ไม่ออกตามตัวสะกด: candidate /ˈkændɪdət/ ท้ายคำไม่ใช่ เดท, communication /kəˌmjuːnɪˈkeɪʃn/ พยางค์แรกเบา, ambitious /æmˈbɪʃəs/ ท้ายคำเบา",
+          "examples": [
+            "candidate",
+            "communication",
+            "ambitious"
+          ]
+        },
+        {
+          "id": "d352-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (and พูดเบา /ənd/ เน้น qualified และ patient)"
+          },
+          "text": "Nan is a qualified and patient teacher.",
+          "ipa": "/næn ɪz ə ˈkwɑːlɪfaɪd ənd ˈpeɪʃnt ˈtiːtʃər/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a job at Nan's school",
+        "th": "ฟัง: งานที่โรงเรียนของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d352-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังประกาศรับสมัครงานแล้วตอบคำถาม"
+          },
+          "audioText": "Job advertisement. Our school wants to hire a team leader for six teachers. The job starts next term. Candidates should be qualified teachers with five years of experience or more. We are looking for a patient and ambitious person with good communication skills. The interviews are on Thursday.",
+          "question": {
+            "en": "What kind of person is the school looking for?",
+            "th": "โรงเรียนกำลังหาคนแบบไหน"
+          },
+          "choices": [
+            "A patient and ambitious teacher.",
+            "A young nurse.",
+            "A new head teacher with no experience."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d352-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-candidate"
+            },
+            {
+              "vocabId": "v-hire"
+            },
+            {
+              "vocabId": "v-background"
+            },
+            {
+              "vocabId": "v-qualified"
+            },
+            {
+              "vocabId": "v-ambitious"
+            }
+          ]
+        },
+        {
+          "id": "d352-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-communication"
+            },
+            {
+              "vocabId": "v-independent"
+            },
+            {
+              "vocabId": "v-patient-adjective"
+            },
+            {
+              "vocabId": "v-term"
+            }
+          ]
+        },
+        {
+          "id": "d352-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Did you see the job advertisement? I'm not sure about it. I've never been a team leader. Rose: But you have the right background. You've taught for twelve years, and you're very patient. Nan: That's true. And I am independent. I can work alone. Rose: So apply! You're the best candidate.",
+          "question": {
+            "en": "Why is Nan not sure about the job?",
+            "th": "ทำไมแนนไม่แน่ใจเรื่องงานนี้"
+          },
+          "choices": [
+            "She has never been a team leader.",
+            "She doesn't like her school.",
+            "She has only taught for two years."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d352-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "The school wants to hire a team leader next term.",
+          "accept": [
+            "Next term the school wants to hire a team leader"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: are you the right candidate?",
+        "th": "พูด: คุณเหมาะกับงานไหม"
+      },
+      "exercises": [
+        {
+          "id": "d352-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Our school wants to hire a team leader.",
+            "The job starts next term.",
+            "Candidates should be qualified teachers.",
+            "I have a background in teaching.",
+            "I am patient with children.",
+            "Good communication is important in a team.",
+            "I am independent, and I can work alone.",
+            "She is ambitious, but she is also kind.",
+            "I think I am the right candidate."
+          ]
+        },
+        {
+          "id": "d352-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: บอกว่าคุณเหมาะกับงานในฝันหนึ่งงานเพราะอะไร ใช้ background และคำคุณศัพท์บอกนิสัยสองคำ"
+          },
+          "prompt": "Think of a job that you would like. Tell me about your background, and say why you are a good candidate. Use two words for your qualities, for example patient, independent, ambitious or reliable.",
+          "sampleAnswer": "I would like to work in a hotel. I have a background in sales, and I speak some English. I am patient with customers, and I am independent. I think I am a good candidate.",
+          "keywords": [
+            "background",
+            "candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's application",
+        "th": "อ่าน: อีเมลสมัครงานของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d352-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Subject: The team leader job. Dear Head Teacher, I am writing to apply for the team leader job next term. I am a qualified teacher, and I have taught at this school for twelve years, so I know our pupils and their families well. My background is in teaching young children, and I am patient and calm in difficult situations. I believe that good communication is the key to a happy team. I am independent and can work alone, but I also love to share ideas with my colleagues. I am ambitious for our pupils, and I would like to help our teachers to grow. I look forward to hearing from you. Kind regards, Nan",
+          "questions": [
+            {
+              "question": {
+                "en": "Why does Nan know the pupils and their families well?",
+                "th": "ทำไมแนนรู้จักนักเรียนและครอบครัวของพวกเขาดี"
+              },
+              "choices": [
+                "She has taught at the school for twelve years.",
+                "She lives next to the school.",
+                "She is a parent at the school."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Nan think is the key to a happy team?",
+                "th": "แนนคิดว่าอะไรคือหัวใจของทีมที่มีความสุข"
+              },
+              "choices": [
+                "Good communication",
+                "Long meetings",
+                "A big office"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "When does the job start?",
+                "th": "งานนี้เริ่มเมื่อไร"
+              },
+              "choices": [
+                "Next term",
+                "Next week",
+                "Today"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: describe a candidate",
+        "th": "เขียน: บรรยายผู้สมัคร"
+      },
+      "exercises": [
+        {
+          "id": "d352-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (อดทน; ภูมิหลัง)"
+          },
+          "text": "Nan is very ___ with children. Her ___ is in teaching.",
+          "answer": [
+            "patient",
+            "background"
+          ]
+        },
+        {
+          "id": "d352-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โรงเรียนอยากรับครูที่มีคุณวุฒิเข้าทำงาน",
+          "accept": [
+            "The school wants to hire a qualified teacher",
+            "The school would like to hire a qualified teacher",
+            "The school wants to employ a qualified teacher",
+            "The school would like to employ a qualified teacher",
+            "The school wants to hire qualified teachers",
+            "The school would like to hire qualified teachers",
+            "The school wants to employ qualified teachers",
+            "The school would like to employ qualified teachers"
+          ]
+        },
+        {
+          "id": "d352-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "การสื่อสารที่ดีสำคัญในทีม",
+          "accept": [
+            "Good communication is important in a team",
+            "Good communication is important in teams",
+            "Good communication is important in a group",
+            "In a team, good communication is important",
+            "Good communication is important for a team"
+          ]
+        },
+        {
+          "id": "d352-write-04",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-qualified",
+          "prompt": "เขียนหนึ่งประโยคว่าใครมีคุณวุฒิหรือคุณสมบัติตรงกับงานอะไร ใช้ qualified",
+          "samples": [
+            {
+              "en": "My sister is a qualified nurse.",
+              "th": "พี่สาวฉันเป็นพยาบาลที่มีคุณวุฒิ"
+            },
+            {
+              "en": "I am not qualified for this job yet, but I am learning.",
+              "th": "ฉันยังไม่มีคุณสมบัติตรงกับงานนี้ แต่ฉันกำลังเรียนอยู่"
+            }
+          ]
+        },
+        {
+          "id": "d352-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-candidate"
+        }
+      ]
+    }
+  ]
+}

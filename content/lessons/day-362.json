@@ -1,0 +1,363 @@
+{
+  "day": 362,
+  "phase": 4,
+  "week": 52,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: modals and language for work",
+    "th": "ทบทวน: modal และภาษาในที่ทำงาน"
+  },
+  "objectives": [
+    {
+      "en": "Guess about the past with must have, might have and can't have",
+      "th": "เดาเรื่องที่ผ่านมาด้วย must have, might have และ can't have"
+    },
+    {
+      "en": "Use work language: I had my suit made. I'm used to long days. Shall we start? It's late, isn't it?",
+      "th": "ใช้ภาษาในที่ทำงาน: I had my suit made. I'm used to long days. Shall we start? It's late, isn't it?"
+    },
+    {
+      "en": "Use the words obviously and continue",
+      "th": "ใช้คำ obviously และ continue"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-obviously",
+    "v-continue"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d362-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม เสียงลงที่ question tag เพราะผู้พูดแน่ใจและแค่ถามย้ำ"
+          },
+          "text": "You're used to it, aren't you?",
+          "ipa": "/jʊr juːst tu ɪt ˈɑːrnt juː/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d362-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: modal และภาษาในที่ทำงาน",
+          "bodyTh": "เดาอดีต: must have + ช่อง 3 (แน่ใจ), might have (อาจจะ), can't have (เป็นไปไม่ได้)\nให้คนอื่นทำให้: have + ของ + ช่อง 3 (Dan had his suit made.)\nชินกับ: be used to + คำนาม / -ing\nชวนหรือเสนอ: Shall we ...? Shall I ...?\nถามย้ำ: It's late, isn't it?\nผิดบ่อย: Emma is used to eat spicy food ✗ → Emma is used to eating spicy food ✓",
+          "examples": [
+            {
+              "en": "Dan must have left his phone in the meeting room.",
+              "th": "แดนคงลืมโทรศัพท์ไว้ในห้องประชุมแน่ ๆ"
+            },
+            {
+              "en": "Dan had his new suit made.",
+              "th": "แดนให้ร้านตัดสูทใหม่ให้"
+            },
+            {
+              "en": "Shall we continue after lunch?",
+              "th": "เราทำต่อหลังมื้อกลางวันกันไหม"
+            }
+          ],
+          "structures": [
+            "perfect-modals-deduction",
+            "have-something-done",
+            "be-used-to",
+            "suggestions-shall",
+            "question-tags"
+          ]
+        },
+        {
+          "id": "d362-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-obviously"
+            },
+            {
+              "vocabId": "v-continue"
+            }
+          ]
+        },
+        {
+          "id": "d362-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังพิมคุยกับแดนที่โรงพยาบาล แล้วตอบคำถาม"
+          },
+          "audioText": "Pim: Dan, your phone was on the desk this morning, but now it's gone. Dan: I must have left it in the meeting room. Or someone might have moved it. Pim: Nobody has been in here. It can't have gone far. Look! It's under your notes. Dan: Obviously I need more sleep!",
+          "question": {
+            "en": "Where was Dan's phone?",
+            "th": "โทรศัพท์ของแดนอยู่ที่ไหน"
+          },
+          "choices": [
+            "Under his notes",
+            "In the meeting room",
+            "In his car"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d362-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเอ็มม่าเล่าชีวิตในกรุงเทพฯ แล้วตอบคำถาม"
+          },
+          "audioText": "Emma: I had my hair cut near the school a few weeks ago, and I spoke a little Thai to the woman there. I'm used to the hot weather now, and I'm used to taking the train. But I'm still not used to the traffic. And my pronunciation? I'll continue to practise!",
+          "question": {
+            "en": "What is Emma still not used to?",
+            "th": "เอ็มม่ายังไม่ชินกับอะไร"
+          },
+          "choices": [
+            "The traffic",
+            "The hot weather",
+            "Taking the train"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d362-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแนนคุยกับโรส แล้วตอบคำถาม"
+          },
+          "audioText": "Nan: The meeting for next term is at nine, isn't it? Rose: Yes, it is. Shall I come with you? Nan: Yes, please. Obviously I'm a little nervous. It's my first meeting as team leader. Rose: You'll be fine. You've led meetings before, haven't you? Nan: Only small meetings. Rose: Then this is just a bigger one!",
+          "question": {
+            "en": "Why is Nan a little nervous?",
+            "th": "ทำไมแนนประหม่านิดหน่อย"
+          },
+          "choices": [
+            "It's her first meeting as team leader.",
+            "She is late for the meeting.",
+            "She hasn't prepared her slides."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d362-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Dan must have left his phone in the meeting room."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d362-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "I must have left it in the meeting room.",
+            "Someone might have moved it.",
+            "It can't have gone far.",
+            "Emma had her hair cut near the school.",
+            "I'm used to the hot weather now.",
+            "I'm still not used to the traffic.",
+            "Shall I come with you?",
+            "Shall we continue after lunch?",
+            "The meeting is at nine, isn't it?",
+            "You've led meetings before, haven't you?",
+            "Obviously I'm a little nervous."
+          ]
+        },
+        {
+          "id": "d362-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "พูดเรื่องงานหรือการเรียนของคุณ: สิ่งที่คุณชินแล้ว สิ่งที่ให้คนอื่นทำให้ (I had my ... + ช่อง 3) และชวนเพื่อนร่วมงานด้วย Shall we ...?"
+          },
+          "prompt": "Talk about your work or studies. Say one thing you are used to, one thing that you had done for you (for example, I had my hair cut), and make one suggestion with Shall we ...?",
+          "sampleAnswer": "I'm used to starting work at eight. Last week I had my car washed near the office. Shall we have lunch together on Friday?",
+          "keywords": [
+            "used to",
+            "shall we"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Dan's busy year",
+        "th": "อ่าน: ปีที่ยุ่งของแดน"
+      },
+      "exercises": [
+        {
+          "id": "d362-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Dan's busy year. Dan is used to long days at the hospital. This year he has worked with a lot of children and their families, and his English has helped him to talk to families from other countries. His new suit is ready: he had it made for a colleague's wedding. \"Obviously, I can't wear my hospital clothes to a wedding!\" he laughed. Next spring Dan is going to England, so he will continue his English lessons. \"Shall I teach you some words?\" Emma asked him last week. \"Yes, please,\" he said. \"But not too fast. You speak very fast, don't you?\" Emma smiled. \"My pupils say that too! I promise I'll take my time.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did Dan have a new suit made?",
+                "th": "ทำไมแดนให้ร้านตัดสูทใหม่"
+              },
+              "choices": [
+                "For a colleague's wedding",
+                "For his trip to England",
+                "For a meeting at the hospital"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What will Dan continue?",
+                "th": "แดนจะทำอะไรต่อไป"
+              },
+              "choices": [
+                "His English lessons",
+                "His job in England",
+                "His Thai lessons"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Emma offer to do?",
+                "th": "เอ็มม่าเสนอจะทำอะไร"
+              },
+              "choices": [
+                "Teach Dan some words",
+                "Make Dan a suit",
+                "Take Dan to the hospital"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d362-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (เห็นได้ชัดว่า ขึ้นต้นด้วยตัวใหญ่; ทำต่อ)"
+          },
+          "text": "___, Leo was very happy. Please ___. I'm listening.",
+          "answer": [
+            "Obviously",
+            "continue"
+          ]
+        },
+        {
+          "id": "d362-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ ใช้ question tag ท้ายประโยค"
+          },
+          "th": "คุณชินกับอากาศร้อนแล้ว ใช่ไหม",
+          "accept": [
+            "You're used to the hot weather now, aren't you",
+            "You're used to the hot weather, aren't you",
+            "You're used to the hot weather here now, aren't you",
+            "You're used to the hot weather here, aren't you",
+            "You are used to the hot weather now, aren't you",
+            "You are used to the hot weather, aren't you",
+            "You are used to the hot weather here now, aren't you",
+            "You are used to the hot weather here, aren't you",
+            "You're used to hot weather now, aren't you",
+            "You're used to hot weather, aren't you",
+            "You are used to hot weather now, aren't you",
+            "You are used to hot weather, aren't you"
+          ]
+        },
+        {
+          "id": "d362-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ ใช้ had + สิ่งของ + กริยาช่อง 3"
+          },
+          "th": "เมื่อวานแดนเอารถไปให้ร้านล้าง",
+          "accept": [
+            "Yesterday Dan had his car washed",
+            "Yesterday, Dan had his car washed",
+            "Dan had his car washed yesterday",
+            "Yesterday Dan had the car washed",
+            "Yesterday, Dan had the car washed",
+            "Dan had the car washed yesterday",
+            "Yesterday Dan got his car washed",
+            "Yesterday, Dan got his car washed",
+            "Dan got his car washed yesterday",
+            "Yesterday Dan got the car washed",
+            "Yesterday, Dan got the car washed",
+            "Dan got the car washed yesterday"
+          ]
+        },
+        {
+          "id": "d362-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนคงลืมโทรศัพท์ไว้ในห้องประชุมแน่ ๆ",
+          "accept": [
+            "Dan must have left his phone in the meeting room",
+            "Dan must have left the phone in the meeting room",
+            "Dan must have forgotten his phone in the meeting room",
+            "Dan must have forgotten the phone in the meeting room",
+            "Dan must've left his phone in the meeting room",
+            "Dan must've left the phone in the meeting room",
+            "Dan must've forgotten his phone in the meeting room",
+            "Dan must've forgotten the phone in the meeting room"
+          ]
+        },
+        {
+          "id": "d362-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนข้อความสั้น ๆ ถึงเพื่อนร่วมงาน 4-5 ประโยค: เดาเรื่องที่ผ่านมา (must have / might have) ชวนทำอะไรด้วย Shall we ...? และจบด้วย question tag"
+          },
+          "prompt": "Write a short message to a colleague. Make one guess about the past with must have or might have, make one suggestion with Shall we ...?, and end with a question tag.",
+          "minWords": 30
+        },
+        {
+          "id": "d362-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-continue"
+        }
+      ]
+    }
+  ]
+}

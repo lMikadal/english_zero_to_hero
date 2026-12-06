@@ -12837,5 +12837,76 @@
     "examples": [{ "en": "Dear Emma, thank you for your email.", "th": "เรียนคุณเอ็มม่า ขอบคุณสำหรับอีเมลของคุณ" }, { "en": "Dear Ann, I hope you are well.", "th": "แอนที่รัก หวังว่าเธอสบายดีนะ" }],
     "collocations": ["Dear Sir or Madam"],
     "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-sentence",
+    "word": "sentence",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈsentəns/", "uk": "/ˈsentəns/" },
+    "th": "ประโยค",
+    "topics": ["communication", "work_study"],
+    "examples": [{ "en": "Write one sentence about your family.", "th": "เขียนหนึ่งประโยคเกี่ยวกับครอบครัวของคุณ" }, { "en": "This sentence is too long.", "th": "ประโยคนี้ยาวเกินไป" }],
+    "collocations": ["a short sentence", "the first sentence"],
+    "forms": { "plural": "sentences" }
+  },
+  {
+    "id": "v-first-determiner",
+    "word": "first",
+    "pos": "determiner",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/fɜːrst/", "uk": "/fɜːst/" },
+    "th": "(ลำดับ) ที่หนึ่ง, ... แรก (ครั้งแรก = the ... time)",
+    "topics": ["time_dates", "function_words"],
+    "examples": [{ "en": "The first sentence of your paragraph gives your opinion.", "th": "ประโยคแรกของย่อหน้าบอกความเห็นของคุณ" }, { "en": "It was Emma's first year in Bangkok.", "th": "เป็นปีแรกของเอ็มม่าในกรุงเทพฯ" }],
+    "collocations": ["the first time", "my first day"]
+  },
+  {
+    "id": "v-grammar",
+    "word": "grammar",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈɡræmər/", "uk": "/ˈɡræmə(r)/" },
+    "th": "ไวยากรณ์, หลักการเรียงคำเป็นประโยค",
+    "topics": ["communication", "work_study"],
+    "examples": [{ "en": "Emma is learning Thai grammar.", "th": "เอ็มม่ากำลังเรียนไวยากรณ์ภาษาไทย" }, { "en": "Good grammar helps people understand you.", "th": "ไวยากรณ์ที่ถูกต้องช่วยให้คนอื่นเข้าใจคุณ" }],
+    "collocations": ["English grammar", "a grammar mistake"],
+    "countability": "uncountable"
+  },
+  {
+    "id": "v-vocabulary",
+    "word": "vocabulary",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/voʊˈkæbjəleri/", "uk": "/vəˈkæbjələri/" },
+    "th": "คลังคำ, คำศัพท์ทั้งหมดที่รู้",
+    "topics": ["communication", "work_study"],
+    "examples": [{ "en": "Reading is a good way to learn new vocabulary.", "th": "การอ่านเป็นวิธีที่ดีในการเรียนคำใหม่ ๆ" }, { "en": "My vocabulary is much bigger than last year.", "th": "ฉันรู้คำศัพท์มากกว่าปีที่แล้วเยอะ" }],
+    "collocations": ["new vocabulary", "learn vocabulary"],
+    "countability": "uncountable"
+  },
+  {
+    "id": "v-conversation",
+    "word": "conversation",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˌkɑːnvərˈseɪʃn/", "uk": "/ˌkɒnvəˈseɪʃn/" },
+    "th": "บทสนทนา, การพูดคุยกัน",
+    "topics": ["communication"],
+    "examples": [{ "en": "Emma had a long conversation with Rose.", "th": "เอ็มม่าคุยกับโรสนานมาก" }, { "en": "I can have a short conversation in English now.", "th": "ตอนนี้ฉันคุยเป็นภาษาอังกฤษสั้น ๆ ได้แล้ว" }],
+    "collocations": ["have a conversation", "a long conversation"],
+    "forms": { "plural": "conversations" }
+  },
+  {
+    "id": "v-pronunciation",
+    "word": "pronunciation",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/prəˌnʌnsiˈeɪʃn/", "uk": "/prəˌnʌnsiˈeɪʃn/" },
+    "th": "การออกเสียง (คำ ภาษา)",
+    "topics": ["communication"],
+    "examples": [{ "en": "Emma's Thai pronunciation is getting better.", "th": "การออกเสียงภาษาไทยของเอ็มม่าดีขึ้นเรื่อย ๆ" }, { "en": "Listen and copy the pronunciation.", "th": "ฟังแล้วออกเสียงตาม" }],
+    "collocations": ["good pronunciation"],
+    "countability": "uncountable"
   }
 ]

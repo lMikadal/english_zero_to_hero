@@ -1,0 +1,394 @@
+{
+  "day": 360,
+  "phase": 4,
+  "week": 52,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: wishes, regrets and if",
+    "th": "ทบทวน: ความปรารถนา ความเสียดาย และ if"
+  },
+  "objectives": [
+    {
+      "en": "Choose the right if sentence: real, imagined or past",
+      "th": "เลือกประโยค if ให้ถูก: เรื่องจริง เรื่องสมมติ หรือเรื่องในอดีตที่ไม่ได้เกิด"
+    },
+    {
+      "en": "Talk about regrets and wishes: I should have gone to bed earlier. I wish I had more free time",
+      "th": "พูดถึงความเสียดายและความปรารถนา: I should have gone to bed earlier. I wish I had more free time"
+    },
+    {
+      "en": "Use the word pronunciation",
+      "th": "ใช้คำ pronunciation"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-pronunciation"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d360-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม had และ have พูดเบา /həd/, /əv/ เน้น known และ come"
+          },
+          "text": "If I had known, I would have come.",
+          "ipa": "/ɪf aɪ həd noʊn aɪ wʊd əv kʌm/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d360-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: if สี่แบบ, wish และ should have",
+          "bodyTh": "จริงเสมอ: If + ปัจจุบัน, ปัจจุบัน\nอาจเกิด: If + ปัจจุบัน, will\nสมมติ (ไม่จริงตอนนี้): If + อดีต, would\nอดีตที่ไม่ได้เกิด: If + had + ช่อง 3, would have + ช่อง 3\nเสียดาย: should have + ช่อง 3 / อยากให้ต่างไป: I wish + อดีต\nผิดบ่อย: If I would have time, I would read more ✗ → If I had time, I would read more ✓",
+          "examples": [
+            {
+              "en": "If you heat water, it boils.",
+              "th": "ถ้าต้มน้ำ น้ำก็เดือด"
+            },
+            {
+              "en": "If I had more time, I would read more.",
+              "th": "ถ้าฉันมีเวลามากกว่านี้ ฉันจะอ่านหนังสือมากขึ้น"
+            },
+            {
+              "en": "If Leo had gone to bed early, he would have had breakfast.",
+              "th": "ถ้าลีโอเข้านอนเร็ว เขาคงได้กินข้าวเช้า"
+            },
+            {
+              "en": "I wish I could speak Thai better.",
+              "th": "ฉันอยากพูดภาษาไทยได้ดีกว่านี้"
+            }
+          ],
+          "structures": [
+            "third-conditional",
+            "should-have",
+            "wish"
+          ],
+          "table": [
+            [
+              "แบบ",
+              "รูป"
+            ],
+            [
+              "จริงเสมอ",
+              "If + ปัจจุบัน, ปัจจุบัน"
+            ],
+            [
+              "อาจเกิด",
+              "If + ปัจจุบัน, will"
+            ],
+            [
+              "สมมติ",
+              "If + อดีต, would"
+            ],
+            [
+              "อดีตที่ไม่ได้เกิด",
+              "If + had + ช่อง 3, would have + ช่อง 3"
+            ]
+          ]
+        },
+        {
+          "id": "d360-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-pronunciation"
+            },
+            {
+              "vocabId": "v-vocabulary"
+            }
+          ]
+        },
+        {
+          "id": "d360-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเอ็มม่าคุยกับโรสเรื่องการออกเสียง แล้วตอบคำถาม"
+          },
+          "audioText": "Emma: My Thai teacher says that if you listen every day, your pronunciation gets better. So every morning on the train I listen to Thai songs. If I do it every day, I'll speak like a Thai person one day! Rose: Well, maybe not, but your pronunciation is already much better than in your first month.",
+          "question": {
+            "en": "What does Emma do on the train?",
+            "th": "เอ็มม่าทำอะไรบนรถไฟ"
+          },
+          "choices": [
+            "She listens to Thai songs.",
+            "She reads Thai grammar.",
+            "She writes new vocabulary."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d360-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังครอบครัวคุยกันตอนมื้อเย็น แล้วตอบคำถาม"
+          },
+          "audioText": "Leo: I wish I could stay up late on Saturdays. Dan: If you stayed up late, you would be tired on Sunday. Rose: And I wish I had more free time. If I had more time, I would read more books in English. Dan: I wish I could spend more evenings with my family.",
+          "question": {
+            "en": "What would Rose do if she had more time?",
+            "th": "ถ้าโรสมีเวลามากกว่านี้ เธอจะทำอะไร"
+          },
+          "choices": [
+            "Read more books in English",
+            "Stay up late",
+            "Visit her family"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d360-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังลีโอเล่าเรื่องที่เสียดาย แล้วตอบคำถาม"
+          },
+          "audioText": "Leo: One night I played chess on my tablet until midnight. The next morning I didn't hear my alarm, and I woke up at almost eight. I ran to school without breakfast. If I had gone to bed early, I would have had breakfast. Rose: You should have turned off your tablet after dinner. Leo: You're right.",
+          "question": {
+            "en": "What does Leo regret?",
+            "th": "ลีโอเสียดายเรื่องอะไร"
+          },
+          "choices": [
+            "He played chess until midnight.",
+            "He walked to school.",
+            "He had a big breakfast."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d360-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "If I had gone to bed early, I would have had breakfast.",
+          "accept": [
+            "If I had gone to bed early, I'd have had breakfast.",
+            "If I had gone to bed early, I would've had breakfast.",
+            "If I'd gone to bed early, I would have had breakfast.",
+            "If I'd gone to bed early, I'd have had breakfast.",
+            "If I'd gone to bed early, I would've had breakfast."
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d360-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "If you listen every day, your pronunciation gets better.",
+            "If it rains on Saturday, we'll stay at home.",
+            "If I had more time, I would read more.",
+            "If you stayed up late, you would be tired.",
+            "If I had gone to bed early, I would have had breakfast.",
+            "I should have turned off my tablet.",
+            "I wish I could stay up late.",
+            "I wish I had more free time.",
+            "Her grammar is good, and her vocabulary is growing."
+          ]
+        },
+        {
+          "id": "d360-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "พูดถึงเรื่องที่เสียดายในปีนี้หนึ่งเรื่อง และสิ่งที่อยากให้เป็นในปีหน้า ใช้ I should have ..., If I had ..., I would have ... และ I wish ..."
+          },
+          "prompt": "Talk about one regret from this year and one wish. Use I should have ..., If I had ..., I would have ... and I wish ...",
+          "sampleAnswer": "I should have started my English lessons earlier. If I had started in January, I would have learned more words. I wish I had more time to read in English.",
+          "keywords": [
+            "should have",
+            "wish"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: wishes and regrets",
+        "th": "อ่าน: ความปรารถนาและความเสียดาย"
+      },
+      "exercises": [
+        {
+          "id": "d360-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Wishes and regrets. For the magazine, Emma asked everyone the same two questions: \"What do you regret about this year?\" and \"What do you wish for?\" Nan said, \"I almost didn't apply for the team leader job. If Rose hadn't persuaded me, I wouldn't have applied! I should have believed in myself earlier.\" Ray said, \"I wish I could run again. But if I walk every day, I feel young.\" Emma said, \"I wish my pronunciation were better. If my Thai were better, I would talk more at the market. If I had practised more in my first month, I'd have learned faster.\" Leo said, \"I wish every day were Saturday!\"",
+          "questions": [
+            {
+              "question": {
+                "en": "Who persuaded Nan to apply?",
+                "th": "ใครโน้มน้าวให้แนนสมัคร"
+              },
+              "choices": [
+                "Rose",
+                "Emma",
+                "Ray"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Emma wish?",
+                "th": "เอ็มม่าอยากให้อะไรเป็นจริง"
+              },
+              "choices": [
+                "That her pronunciation were better",
+                "That she could run again",
+                "That every day were Saturday"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Ray do to feel young?",
+                "th": "เรย์ทำอะไรเพื่อให้รู้สึกหนุ่ม"
+              },
+              "choices": [
+                "He walks every day.",
+                "He runs every morning.",
+                "He goes to the market."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d360-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (มี รูปอดีต; การออกเสียง)"
+          },
+          "text": "If I ___ more time, I would read more. Emma's Thai ___ is getting better.",
+          "answer": [
+            "had",
+            "pronunciation"
+          ]
+        },
+        {
+          "id": "d360-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ถ้าแนนตรวจกระเป๋าตอนนั้น เธอคงไม่พลาดเที่ยวบิน",
+          "accept": [
+            "If Nan had checked her bag, she would not have missed her flight",
+            "Nan would not have missed her flight if she had checked her bag",
+            "Nan would not have missed her flight if she'd checked her bag",
+            "If Nan had checked her bag, she would not have missed the flight",
+            "Nan would not have missed the flight if she had checked her bag",
+            "Nan would not have missed the flight if she'd checked her bag",
+            "If Nan had checked her bag, she wouldn't have missed her flight",
+            "Nan wouldn't have missed her flight if she had checked her bag",
+            "Nan wouldn't have missed her flight if she'd checked her bag",
+            "If Nan had checked her bag, she wouldn't have missed the flight",
+            "Nan wouldn't have missed the flight if she had checked her bag",
+            "Nan wouldn't have missed the flight if she'd checked her bag",
+            "If Nan had checked the bag, she would not have missed her flight",
+            "Nan would not have missed her flight if she had checked the bag",
+            "Nan would not have missed her flight if she'd checked the bag",
+            "If Nan had checked the bag, she would not have missed the flight",
+            "Nan would not have missed the flight if she had checked the bag",
+            "Nan would not have missed the flight if she'd checked the bag",
+            "If Nan had checked the bag, she wouldn't have missed her flight",
+            "Nan wouldn't have missed her flight if she had checked the bag",
+            "Nan wouldn't have missed her flight if she'd checked the bag",
+            "If Nan had checked the bag, she wouldn't have missed the flight",
+            "Nan wouldn't have missed the flight if she had checked the bag",
+            "Nan wouldn't have missed the flight if she'd checked the bag"
+          ],
+          "strict": true
+        },
+        {
+          "id": "d360-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อคืนฉันน่าจะเข้านอนเร็วกว่านี้",
+          "accept": [
+            "I should have gone to bed earlier last night",
+            "Last night I should have gone to bed earlier",
+            "Last night, I should have gone to bed earlier",
+            "I should've gone to bed earlier last night",
+            "Last night I should've gone to bed earlier",
+            "Last night, I should've gone to bed earlier"
+          ]
+        },
+        {
+          "id": "d360-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันอยากมีเวลาว่างมากกว่านี้ (ใช้ wish)",
+          "accept": [
+            "I wish I had more free time",
+            "I wish I had more spare time",
+            "I wish that I had more free time",
+            "I wish that I had more spare time"
+          ]
+        },
+        {
+          "id": "d360-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5 ประโยค: สิ่งที่อยากให้เป็น (I wish ...), เรื่องที่เสียดาย (I should have ...), ประโยค If ... had ..., ... would have ... หนึ่งประโยค และประโยค If ..., I would ... หนึ่งประโยค"
+          },
+          "prompt": "Write five sentences about your year: one wish with I wish, one regret with I should have, one sentence with If ... had ..., ... would have ..., and one with If ..., I would ...",
+          "minWords": 30
+        },
+        {
+          "id": "d360-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-pronunciation"
+        }
+      ]
+    }
+  ]
+}

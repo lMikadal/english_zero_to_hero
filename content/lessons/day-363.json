@@ -1,0 +1,391 @@
+{
+  "day": 363,
+  "phase": 4,
+  "week": 52,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: the final interview",
+    "th": "ทบทวนรวม: บทสัมภาษณ์สุดท้าย"
+  },
+  "objectives": [
+    {
+      "en": "Use the grammar of the last three months together in one story",
+      "th": "ใช้ไวยากรณ์ของสามเดือนที่ผ่านมารวมกันในเรื่องเดียว"
+    },
+    {
+      "en": "Talk about your year: a story, something you have been doing, a wish and a plan",
+      "th": "พูดถึงปีของคุณ: เรื่องเล่า สิ่งที่ทำมาต่อเนื่อง ความปรารถนา และแผน"
+    },
+    {
+      "en": "Use the word final",
+      "th": "ใช้คำ final"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-final"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d363-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม been พูดเบา /bɪn/ เน้น learning, English และ year"
+          },
+          "text": "I have been learning English for a year.",
+          "ipa": "/aɪ həv bɪn ˈlɜːrnɪŋ ˈɪŋɡlɪʃ fər ə jɪr/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d363-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวนรวม: เลือกรูปตามสิ่งที่อยากพูด",
+          "bodyTh": "ดูตารางแล้วเลือกรูปตามความหมาย ทุกรูปเรียนมาแล้วทั้งหมด\nผิดบ่อย: I am learning English since January ✗ → I have been learning English since January ✓",
+          "examples": [
+            {
+              "en": "When I got to the station, the train had already left.",
+              "th": "ตอนที่ฉันไปถึงสถานี รถไฟออกไปแล้ว"
+            },
+            {
+              "en": "She told me that she would call me the next day.",
+              "th": "เธอบอกฉันว่าเธอจะโทรหาฉันวันรุ่งขึ้น"
+            },
+            {
+              "en": "If I had known, I would have helped you.",
+              "th": "ถ้าฉันรู้ ฉันคงช่วยคุณแล้ว"
+            }
+          ],
+          "structures": [
+            "past-perfect",
+            "reported-statements",
+            "third-conditional"
+          ],
+          "table": [
+            [
+              "อยากพูดว่า",
+              "รูป"
+            ],
+            [
+              "เกิดก่อนอีกเรื่องในอดีต",
+              "had + ช่อง 3"
+            ],
+            [
+              "ทำต่อเนื่องถึงตอนนี้",
+              "have been learning"
+            ],
+            [
+              "เล่าคำพูด",
+              "said that, asked if, told ... to"
+            ],
+            [
+              "อดีตที่ไม่ได้เกิด",
+              "If + had + ช่อง 3, would have"
+            ],
+            [
+              "เดาอดีต",
+              "must have / might have / can't have"
+            ]
+          ]
+        },
+        {
+          "id": "d363-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-final"
+            },
+            {
+              "vocabId": "v-statement"
+            }
+          ]
+        },
+        {
+          "id": "d363-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังโรสกับเอ็มม่า แล้วตอบคำถาม"
+          },
+          "audioText": "Rose: The school magazine is ready! It has been printed, and the pupils have been reading it all morning. Emma: I'm so proud of them. If they hadn't written so many good stories, the magazine wouldn't have been so good.",
+          "question": {
+            "en": "What have the pupils been doing all morning?",
+            "th": "นักเรียนทำอะไรมาทั้งเช้า"
+          },
+          "choices": [
+            "Reading the magazine",
+            "Writing stories",
+            "Printing the magazine"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d363-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเอ็มม่าเล่าเรื่องบทสัมภาษณ์สุดท้ายในนิตยสาร แล้วตอบคำถาม"
+          },
+          "audioText": "Emma: The final story in the magazine is a short interview with me. The pupils asked me what I learned this year. I told them that I had learned to be patient. I also said that I wished my Thai were better. Obviously, I'll continue my Thai lessons next year.",
+          "question": {
+            "en": "What will Emma continue next year?",
+            "th": "ปีหน้าเอ็มม่าจะทำอะไรต่อ"
+          },
+          "choices": [
+            "Her Thai lessons",
+            "The school magazine",
+            "Her interviews"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d363-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแดนคุยกับแนน แล้วตอบคำถาม"
+          },
+          "audioText": "Dan: You've had a busy year, haven't you? Nan: Yes! Although I was nervous, I got the job. Dan: Shall we celebrate on Saturday? Nan: Good idea. And it's Emma's last week before the holidays. Dan: Then she must be tired, so the party should be short!",
+          "question": {
+            "en": "What does Dan suggest?",
+            "th": "แดนเสนออะไร"
+          },
+          "choices": [
+            "To celebrate on Saturday",
+            "To go to England",
+            "To write a story"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d363-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "This is the final story in the school magazine."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d363-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The magazine has been printed.",
+            "The pupils have been reading it all morning.",
+            "They asked me what I learned.",
+            "I told them that I had learned to be patient.",
+            "If they hadn't helped, it wouldn't have been so good.",
+            "I wish my Thai were better.",
+            "Although I was nervous, I got the job.",
+            "Shall we celebrate on Saturday?",
+            "You've had a busy year, haven't you?",
+            "This is the final story."
+          ]
+        },
+        {
+          "id": "d363-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "พูดถึงปีของคุณ 5 ประโยค: เรื่องเล่าหนึ่งเรื่อง (When ..., I had ...), สิ่งที่ทำมาตั้งแต่ ... (I have been ...), สิ่งที่อยากให้เป็น (I wish ...), เรื่องที่เสียดาย (I should have ...) และแผน"
+          },
+          "prompt": "Talk about your year in five sentences: a short story, something you have been doing since a time, something you wish for, something you regret and a plan.",
+          "sampleAnswer": "In March, when I got to my new office, my boss had already left for a meeting. I have been working there since then. I wish I had more free time. I should have started English earlier. Next year I'm going to read one English book every month.",
+          "keywords": [
+            "have been",
+            "wish"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: the final interview",
+        "th": "อ่าน: บทสัมภาษณ์สุดท้าย"
+      },
+      "exercises": [
+        {
+          "id": "d363-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "The final interview: our teacher Emma. Emma, who comes from England, has been teaching at our school since she arrived in Bangkok. We asked her ten questions, and here are her answers. When she arrived, she had never eaten spicy food, but now she loves it. She told us that her first month had been hard, although everyone was kind. She is used to the hot weather now, but she said that she wasn't used to the traffic yet. Her favourite Thai phrase means \"Don't worry, it's fine.\" If she hadn't come to Bangkok, she would never have met us! Her wish for next year? \"I wish I could talk to all your parents in Thai,\" she said. Therefore, she will continue her lessons.",
+          "questions": [
+            {
+              "question": {
+                "en": "How long has Emma been teaching at the school?",
+                "th": "เอ็มม่าสอนที่โรงเรียนมานานเท่าไร"
+              },
+              "choices": [
+                "Since she arrived in Bangkok",
+                "For ten years",
+                "Since last week"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Emma still not used to?",
+                "th": "เอ็มม่ายังไม่ชินกับอะไร"
+              },
+              "choices": [
+                "The traffic",
+                "Spicy food",
+                "The hot weather"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Emma wish?",
+                "th": "เอ็มม่าอยากให้อะไรเป็นจริง"
+              },
+              "choices": [
+                "That she could talk to the pupils' parents in Thai",
+                "That she had stayed in England",
+                "That she could eat spicy food"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d363-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (สุดท้าย; ประโยคบอกเล่า)"
+          },
+          "text": "This is the ___ day of the year. \"I am happy\" is a ___.",
+          "answer": [
+            "final",
+            "statement"
+          ]
+        },
+        {
+          "id": "d363-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ฉันเรียนภาษาอังกฤษมาหนึ่งปีแล้ว",
+          "accept": [
+            "I have been learning English for a year",
+            "I have been learning English for one year",
+            "I have been studying English for a year",
+            "I have been studying English for one year",
+            "I've been learning English for a year",
+            "I've been learning English for one year",
+            "I've been studying English for a year",
+            "I've been studying English for one year",
+            "I have studied English for a year",
+            "I have studied English for one year",
+            "I've studied English for a year",
+            "I've studied English for one year"
+          ]
+        },
+        {
+          "id": "d363-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "การเรียนภาษาใหม่เป็นเรื่องสนุก",
+          "accept": [
+            "It is fun to learn a new language",
+            "It is fun learning a new language",
+            "It's fun to learn a new language",
+            "It's fun learning a new language",
+            "Learning a new language is fun"
+          ]
+        },
+        {
+          "id": "d363-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานนักเรียนถามฉันว่าปีนี้ฉันได้เรียนรู้อะไรบ้าง",
+          "accept": [
+            "Yesterday the pupils asked me what I learned this year",
+            "Yesterday the pupils asked me what I had learned this year",
+            "Yesterday the pupils asked me what I'd learned this year",
+            "Yesterday, the pupils asked me what I learned this year",
+            "Yesterday, the pupils asked me what I had learned this year",
+            "Yesterday, the pupils asked me what I'd learned this year",
+            "The pupils asked me yesterday what I learned this year",
+            "The pupils asked me yesterday what I had learned this year",
+            "The pupils asked me yesterday what I'd learned this year",
+            "Yesterday the students asked me what I learned this year",
+            "Yesterday the students asked me what I had learned this year",
+            "Yesterday the students asked me what I'd learned this year",
+            "Yesterday my students asked me what I learned this year",
+            "Yesterday my students asked me what I had learned this year",
+            "Yesterday my pupils asked me what I learned this year",
+            "Yesterday my pupils asked me what I had learned this year",
+            "The students asked me yesterday what I learned this year",
+            "The students asked me yesterday what I had learned this year",
+            "Yesterday my students asked me what I'd learned this year",
+            "Yesterday my pupils asked me what I'd learned this year",
+            "The students asked me yesterday what I'd learned this year"
+          ]
+        },
+        {
+          "id": "d363-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 6 ประโยคเกี่ยวกับปีของคุณ: เรื่องเล่าหนึ่งเรื่อง สิ่งที่ทำมาตั้งแต่ ... สิ่งที่มีคนบอกคุณ (He / She told me that ...) เรื่องที่เสียดาย สิ่งที่อยากให้เป็น และแผนปีหน้า"
+          },
+          "prompt": "Write six sentences about your year: a short story, something you have been doing since a time, something that a person told you, a regret, a wish and a plan for next year.",
+          "minWords": 40
+        },
+        {
+          "id": "d363-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-final"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "day": 364,
+  "phase": 4,
+  "week": 52,
+  "type": "challenge",
+  "cefr": "B1",
+  "title": {
+    "en": "Final challenge: write your opinion",
+    "th": "ภารกิจสุดท้าย: เขียนย่อหน้าแสดงความเห็น"
+  },
+  "objectives": [
+    {
+      "en": "Write an opinion paragraph of 110-130 words about learning English, technology or work",
+      "th": "เขียนย่อหน้าแสดงความเห็น 110-130 คำ เรื่องการเรียนภาษาอังกฤษ เทคโนโลยี หรือการทำงาน"
+    },
+    {
+      "en": "Hear and read a model first, then check your paragraph with an 8-point list and give yourself a score",
+      "th": "ฟังและอ่านตัวอย่างก่อน แล้วตรวจย่อหน้าของตัวเองด้วยรายการ 8 ข้อ และให้คะแนนตัวเอง"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d364-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม หยุดสั้น ๆ หลัง In conclusion แล้วเน้น little, better และ lot"
+          },
+          "text": "In conclusion, a little every day is better than a lot once a week.",
+          "ipa": "/ɪn kənˈkluːʒn ə ˈlɪtl ˈevri deɪ ɪz ˈbetər ðən ə lɑːt wʌns ə wiːk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a model paragraph",
+        "th": "ฟัง: ย่อหน้าตัวอย่าง"
+      },
+      "exercises": [
+        {
+          "id": "d364-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังย่อหน้าตัวอย่างของแนนทั้งหมดก่อน แล้วตอบว่าความเห็นของแนนคืออะไร"
+          },
+          "audioText": "Learning English: a little every day. In my opinion, the best way to learn English is to study a little every day. First, short lessons are easy to remember. Thirty minutes every day is better than four hours on Sunday. Also, a daily habit builds your confidence, because you can see your progress every week. For example, my pupils who read for ten minutes every evening have learned much more vocabulary this year. However, it is not always easy. When you are tired or busy, it is easy to stop. Therefore, you need a clear goal. In conclusion, a little every day is better than a lot once a week, and after one year you will see how much you can do.",
+          "question": {
+            "en": "What is Nan's opinion?",
+            "th": "ความเห็นของแนนคืออะไร"
+          },
+          "choices": [
+            "The best way to learn English is to study a little every day.",
+            "It is better to study for four hours on Sunday.",
+            "Pupils should not read in the evening."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d364-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังอีกครั้งแล้วตอบว่าตัวอย่างของแนนคืออะไร"
+          },
+          "audioText": "Learning English: a little every day. In my opinion, the best way to learn English is to study a little every day. First, short lessons are easy to remember. Thirty minutes every day is better than four hours on Sunday. Also, a daily habit builds your confidence, because you can see your progress every week. For example, my pupils who read for ten minutes every evening have learned much more vocabulary this year. However, it is not always easy. When you are tired or busy, it is easy to stop. Therefore, you need a clear goal. In conclusion, a little every day is better than a lot once a week, and after one year you will see how much you can do.",
+          "question": {
+            "en": "What is Nan's example?",
+            "th": "ตัวอย่างของแนนคืออะไร"
+          },
+          "choices": [
+            "Her pupils who read every evening learned more vocabulary.",
+            "Her pupils study for four hours on Sunday.",
+            "Her pupils were too tired to read."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d364-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "In my opinion, the best way to learn English is to study a little every day."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: your ideas first",
+        "th": "พูด: เล่าความคิดของคุณก่อน"
+      },
+      "exercises": [
+        {
+          "id": "d364-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "In my opinion, the best way to learn English is to study a little every day.",
+            "First, short lessons are easy to remember.",
+            "Also, a daily habit builds your confidence.",
+            "For example, my pupils read for ten minutes every evening.",
+            "However, it is not always easy.",
+            "In conclusion, a little every day is better than a lot once a week."
+          ]
+        },
+        {
+          "id": "d364-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "พูดก่อนเขียน: เลือกหนึ่งหัวข้อ แล้วบอกความเห็น เหตุผลสองข้อ ตัวอย่างหนึ่งอย่าง และอีกด้านหนึ่ง (แต่งได้)"
+          },
+          "prompt": "Before you write, say your ideas. Choose one question: What is the best way to learn English? Does technology make our lives better? Is it better to work in a big organisation or a small one? Give your opinion, two reasons, one example and the other side.",
+          "sampleAnswer": "I will write about technology. In my opinion, it makes our lives better. First, I can talk to my family in Chiang Mai every evening. In addition, I can learn anything online. For example, I learned to cook Thai curry online. However, I spend too much time on my phone.",
+          "keywords": [
+            "in my opinion",
+            "however"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's paragraph",
+        "th": "อ่าน: ย่อหน้าของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d364-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Learning English: a little every day. In my opinion, the best way to learn English is to study a little every day. First, short lessons are easy to remember. Thirty minutes every day is better than four hours on Sunday. Also, a daily habit builds your confidence, because you can see your progress every week. For example, my pupils who read for ten minutes every evening have learned much more vocabulary this year. However, it is not always easy. When you are tired or busy, it is easy to stop. Therefore, you need a clear goal. In conclusion, a little every day is better than a lot once a week, and after one year you will see how much you can do.",
+          "questions": [
+            {
+              "question": {
+                "en": "Which sentence gives Nan's opinion?",
+                "th": "ประโยคไหนบอกความเห็นของแนน"
+              },
+              "choices": [
+                "In my opinion, the best way to learn English is to study a little every day.",
+                "First, short lessons are easy to remember.",
+                "However, it is not always easy."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Nan write after However?",
+                "th": "หลัง However แนนเขียนว่าอะไร"
+              },
+              "choices": [
+                "It is easy to stop when you are tired or busy.",
+                "Thirty minutes is too short.",
+                "Pupils should study on Sunday."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How does Nan end her paragraph?",
+                "th": "แนนจบย่อหน้าอย่างไร"
+              },
+              "choices": [
+                "She says her opinion again in new words.",
+                "She asks a question.",
+                "She gives a new example."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write your final paragraph",
+        "th": "เขียนย่อหน้าสุดท้ายของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d364-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "However,",
+            "it",
+            "is",
+            "not",
+            "always",
+            "easy"
+          ],
+          "answer": "However, it is not always easy",
+          "statementOnly": true
+        },
+        {
+          "id": "d364-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "นอกจากนี้ นิสัยที่ทำทุกวันช่วยให้มั่นใจขึ้น",
+          "accept": [
+            "In addition, a daily habit builds your confidence",
+            "In addition, a daily habit builds confidence",
+            "In addition, a daily habit gives you confidence",
+            "In addition, a daily habit gives you more confidence",
+            "In addition, a daily habit helps you to feel more confident",
+            "In addition, a daily habit helps you feel more confident",
+            "Also, a daily habit builds your confidence",
+            "Also, a daily habit builds confidence",
+            "Also, a daily habit gives you confidence",
+            "Also, a daily habit gives you more confidence",
+            "Also, a daily habit helps you to feel more confident",
+            "Also, a daily habit helps you feel more confident",
+            "In addition, a daily habit makes you more confident",
+            "Also, a daily habit makes you more confident"
+          ]
+        },
+        {
+          "id": "d364-write-03",
+          "type": "free_write",
+          "instruction": {
+            "th": "ภารกิจเขียนสุดท้าย: เขียนย่อหน้า 110-130 คำ เลือกหนึ่งหัวข้อ (การเรียนภาษาอังกฤษ / เทคโนโลยี / การทำงาน) แต่งได้ เขียนเสร็จแล้วตรวจตามรายการ 8 ข้อ: (1) ประโยคแรกบอกความเห็น ขึ้นต้นด้วย In my opinion, (2) เหตุผลข้อที่หนึ่งขึ้นต้นด้วย First, (3) เหตุผลข้อที่สองขึ้นต้นด้วย Also, หรือ In addition, (4) มีตัวอย่างที่ขึ้นต้นด้วย For example, (5) มีอีกด้านหนึ่งที่ขึ้นต้นด้วย However, (6) ประโยคสุดท้ายขึ้นต้นด้วย In conclusion, และบอกความเห็นซ้ำด้วยคำใหม่ (7) ใช้คำเชื่อมที่เรียนมาอย่างน้อยหนึ่งคำ (although, therefore, despite หรือ so that) (8) มีจุลภาคหลังวลีขึ้นต้นทุกวลี และนับคำได้ 110-130 คำ จากนั้นให้คะแนนตัวเอง: ได้ 1 คะแนนต่อ 1 ข้อที่ทำครบ (เต็ม 8) แล้วอ่านเทียบกับย่อหน้าของแนนอีกครั้ง ข้อไหนยังไม่ได้ ให้แก้แล้วนับใหม่ ตัวนับคำในแอปบอกจำนวนคำ ถ้าเกิน 130 คำให้ตัดประโยคที่ไม่จำเป็นออก"
+          },
+          "prompt": "Write your final opinion paragraph (110-130 words). Choose one question: What is the best way to learn English? Does technology make our lives better? Is it better to work in a big organisation or a small one? Give your opinion, two reasons, an example and the other side, and end with a conclusion.",
+          "minWords": 110
+        }
+      ]
+    }
+  ]
+}

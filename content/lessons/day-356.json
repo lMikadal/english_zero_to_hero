@@ -1,0 +1,329 @@
+{
+  "day": 356,
+  "phase": 4,
+  "week": 51,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: opinions, interviews and presentations",
+    "th": "ทบทวน: ความเห็น การสัมภาษณ์ และการนำเสนอ"
+  },
+  "objectives": [
+    {
+      "en": "Review the plan of an opinion paragraph: In my opinion, First, Also, For example, However, In conclusion",
+      "th": "ทบทวนโครงย่อหน้าแสดงความเห็น: In my opinion, First, Also, For example, However, In conclusion"
+    },
+    {
+      "en": "Review the words for job interviews, presentations and technology at work",
+      "th": "ทบทวนคำเรื่องการสัมภาษณ์งาน การนำเสนอ และเทคโนโลยีในที่ทำงาน"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d356-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (เน้น opinion, freedom และ people ส่วน in my และ to พูดเบา)"
+          },
+          "text": "In my opinion, freedom is important to people.",
+          "ipa": "/ɪn maɪ əˈpɪnjən ˈfriːdəm ɪz ɪmˈpɔːrtnt tə ˈpiːpl/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d356-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: โครงย่อหน้าแสดงความเห็น",
+          "bodyTh": "ความเห็น: In my opinion, ...\nเหตุผล: First, ... Also, ...\nตัวอย่าง: For example, ...\nอีกด้านหนึ่ง: However, ...\nสรุป: In conclusion, ... (บอกความเห็นซ้ำด้วยคำใหม่)\nผิดบ่อย: In the conclusion, phones are useful ✗ → In conclusion, phones are useful ✓",
+          "examples": [
+            {
+              "en": "In my opinion, every team needs good communication.",
+              "th": "ในความเห็นของฉัน ทุกทีมต้องการการสื่อสารที่ดี"
+            },
+            {
+              "en": "Also, a positive attitude helps a lot.",
+              "th": "นอกจากนี้ ทัศนคติที่ดีช่วยได้มาก"
+            },
+            {
+              "en": "However, technology can have a negative effect.",
+              "th": "อย่างไรก็ตาม เทคโนโลยีอาจส่งผลเสียได้"
+            }
+          ],
+          "structures": [
+            "opinion-paragraph"
+          ]
+        },
+        {
+          "id": "d356-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Nan, tell me everything! Nan: Well, the head teacher said that my presentation had a clear structure. She liked my graph on the first slide. And she said that I was the most qualified candidate. Rose: So they hired you! Nan: Yes! I'm going to lead the team from next term.",
+          "question": {
+            "en": "What did the head teacher like?",
+            "th": "ครูใหญ่ชอบอะไร"
+          },
+          "choices": [
+            "The graph on Nan's first slide",
+            "Nan's long speech",
+            "Nan's social media"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d356-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Emma: Nan persuaded me! I'm going to try the reading app in my class next term. It's an effective way to practise, and the pupils can work alone. But I'll be patient. Some pupils need more time.",
+          "question": {
+            "en": "Why does Emma want to try the reading app?",
+            "th": "ทำไมเอ็มม่าอยากลองใช้แอปอ่านหนังสือ"
+          },
+          "choices": [
+            "It is an effective way to practise.",
+            "It is free for teachers.",
+            "Her pupils asked for it."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d356-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Dan: I'm currently writing a short report for the hospital. It has an introduction and three sections, and at the end I summarise my main points. My boss always says, \"Pay attention to the structure, and keep it short.\"",
+          "question": {
+            "en": "What does Dan's report have?",
+            "th": "รายงานของแดนมีอะไรบ้าง"
+          },
+          "choices": [
+            "An introduction and three sections",
+            "Only one long paragraph",
+            "Ten slides and a speech"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d356-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "In my opinion, a positive attitude is more important than a perfect speech."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d356-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "The first sentence of a paragraph expresses your opinion.",
+            "Include an example in every paragraph.",
+            "That's a good point.",
+            "In general, I like my job.",
+            "The school wants to hire a team leader.",
+            "Tell us about your background.",
+            "I am currently working in a big organisation.",
+            "It was a failure, but I learned from it.",
+            "Can you prove it?",
+            "Let me summarise my main points.",
+            "Thank you for your attention.",
+            "Do you have any comments?",
+            "Social media has a big influence on society.",
+            "Screens can affect your sleep.",
+            "Technology develops very fast.",
+            "It is likely that more people will work from home.",
+            "Let's think outside the box."
+          ]
+        },
+        {
+          "id": "d356-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: บอกความเห็นเรื่องการใช้โทรศัพท์ในที่ประชุม ใช้ In my opinion, First, For example, However, และ In conclusion,"
+          },
+          "prompt": "Should people use their phones in meetings? Give your opinion with In my opinion, one reason with First, an example with For example, the other side with However, and end with In conclusion.",
+          "sampleAnswer": "In my opinion, people should not use their phones in meetings. First, it is not polite. For example, last week my colleague read his messages while I was talking. However, sometimes there is an emergency, and then it is fine. In conclusion, we should keep our phones in our bags.",
+          "keywords": [
+            "in my opinion",
+            "in conclusion"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Nan's week",
+        "th": "อ่าน: สัปดาห์ของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d356-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Nan's week. On Monday Nan saw a job advertisement: her school wanted to hire a team leader. She was not sure, but Rose persuaded her to apply. In her application, Nan wrote about her background and her positive attitude. On Thursday she had the interview. First, she gave a short presentation about technology in class. She showed a graph of her pupils' reading, and she said that apps are effective but social media can have a negative influence on children. Then she answered questions about a failure and about communication in a team. On Friday the head teacher called: Nan was the best candidate! She will lead six teachers from next term. \"In general, it was a great week,\" she said.",
+          "questions": [
+            {
+              "question": {
+                "en": "Who persuaded Nan to apply?",
+                "th": "ใครโน้มน้าวให้แนนสมัคร"
+              },
+              "choices": [
+                "Rose",
+                "Dan",
+                "The head teacher"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Nan say about social media?",
+                "th": "แนนพูดถึงโซเชียลมีเดียว่าอย่างไร"
+              },
+              "choices": [
+                "It can have a negative influence on children.",
+                "It is the best way to learn.",
+                "It is good for every child."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "How many teachers will Nan lead?",
+                "th": "แนนจะเป็นหัวหน้าครูกี่คน"
+              },
+              "choices": [
+                "Six",
+                "Three",
+                "Forty"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d356-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ผู้สมัคร; ทัศนคติ)"
+          },
+          "text": "She was the best ___ because she had a positive ___.",
+          "answer": [
+            "candidate",
+            "attitude"
+          ]
+        },
+        {
+          "id": "d356-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "In",
+            "conclusion",
+            "technology",
+            "is",
+            "a",
+            "useful",
+            "tool"
+          ],
+          "answer": "In conclusion technology is a useful tool",
+          "statementOnly": true
+        },
+        {
+          "id": "d356-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ในความเห็นของฉัน การทำงานที่บ้านให้อิสระกับคนมากขึ้น",
+          "accept": [
+            "In my opinion, working from home gives people more freedom",
+            "In my opinion, working from home gives us more freedom",
+            "In my opinion, working at home gives people more freedom",
+            "In my opinion, working at home gives us more freedom",
+            "Working from home gives people more freedom in my opinion",
+            "Working from home gives us more freedom in my opinion"
+          ]
+        },
+        {
+          "id": "d356-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โซเชียลมีเดียส่งผลต่อสังคมของเรา",
+          "accept": [
+            "Social media affects our society",
+            "Social media has an effect on our society",
+            "Social media has an influence on our society",
+            "Social media influences our society"
+          ]
+        },
+        {
+          "id": "d356-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนตามหัวข้อ: ย่อหน้าสั้น 5 ประโยค"
+          },
+          "prompt": "Write five sentences about technology in your work or your studies. Start with In my opinion, give one reason with First, one example with For example, the other side with However, and end with In conclusion.",
+          "minWords": 35
+        },
+        {
+          "id": "d356-vocab-01",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-structure"
+        }
+      ]
+    }
+  ]
+}

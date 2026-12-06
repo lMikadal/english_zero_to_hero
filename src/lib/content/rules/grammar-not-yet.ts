@@ -355,6 +355,8 @@ export const HAVE_SOMETHING_DONE_DAY = 337;
 export const BE_USED_TO_DAY = 338;
 export const SUGGESTIONS_DAY = 344;
 export const QUESTION_TAGS_DAY = 345;
+/** Week 51: the opinion paragraph card (In my opinion, First, Also, However, For example, In conclusion). A card id only: its phrases are words of the bank, so it has no gate. */
+export const OPINION_PARAGRAPH_DAY = 351;
 const CAUSATIVE_VERBS = new Set(["have", "has", "had", "having", "get", "gets", "got", "getting"]);
 const NP_START = new Set(["my", "your", "his", "her", "our", "their", "its", "the", "a", "an", "this", "that", "these", "those", "some", "all", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 const NP_STOP = new Set(["to", "and", "or", "but", "of", "in", "at", "on", "for", "with", "from", "by", "i", "you", "he", "she", "we", "they", "it", "is", "are", "am", "was", "were", "be", "been",
@@ -624,6 +626,7 @@ export const GRAMMAR_STRUCTURES: Readonly<Record<string, { day: number; what: st
   "have-something-done": { day: HAVE_SOMETHING_DONE_DAY, what: "have / get something done: have / get + a thing + past participle when another person does the work for you (I had my hair cut. I'm getting my phone repaired)" },
   "be-used-to": { day: BE_USED_TO_DAY, what: "be / get used to + a noun or verb-ing for something that feels normal now (I am used to the heat. She is getting used to driving on the left); used to + a base verb is a past habit" },
   "suggestions-shall": { day: SUGGESTIONS_DAY, what: "offers and suggestions: Shall I / we ...?, Let's ..., Why don't we ...?, How about + verb-ing? (Shall we start? Let's have a break. How about meeting on Friday?)" },
+  "opinion-paragraph": { day: OPINION_PARAGRAPH_DAY, what: "the plan of an opinion paragraph: In my opinion, ... First, ... Also, ... For example, ... However, ... In conclusion, ... (a card id only, no gate)" },
   "question-tags": { day: QUESTION_TAGS_DAY, what: "question tags: the auxiliary of the statement with the other polarity and the subject's pronoun (It's cold, isn't it? You work here, don't you? You weren't there, were you?)" },
   "non-defining-relative": { day: NON_DEFINING_DAY, what: "a non-defining relative clause: a comma + who / which / where after a name or a known thing, never that (Songkran, which is in April, is a water festival)" },
   "purpose": { day: PURPOSE_DAY, what: "purpose: to / in order to + verb and so that + a clause (I use an app to learn English. I saved money so that I could buy a bike)" },

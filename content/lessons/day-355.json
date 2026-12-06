@@ -1,0 +1,352 @@
+{
+  "day": 355,
+  "phase": 4,
+  "week": 51,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "Technology and work: what do you think?",
+    "th": "เทคโนโลยีกับการทำงาน: คุณคิดอย่างไร"
+  },
+  "objectives": [
+    {
+      "en": "Give and compare opinions about technology at work and social media",
+      "th": "แสดงและเปรียบเทียบความเห็นเรื่องเทคโนโลยีในที่ทำงานและโซเชียลมีเดีย"
+    },
+    {
+      "en": "Use the words affect, develop, society, likely, freedom, social, media, effective, influence",
+      "th": "ใช้คำ affect, develop, society, likely, freedom, social, media, effective, influence"
+    },
+    {
+      "en": "Say /ʃ/ in social and communication",
+      "th": "ออกเสียง /ʃ/ ใน social และ communication"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-affect",
+    "v-develop",
+    "v-society",
+    "v-likely",
+    "v-freedom",
+    "v-social",
+    "v-media",
+    "v-effective",
+    "v-influence"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "The sound /ʃ/ in social",
+        "th": "เสียง /ʃ/ ใน social"
+      },
+      "exercises": [
+        {
+          "id": "d355-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "sh",
+          "ipa": "/ʃ/",
+          "tipTh": "ตัวสะกด -cial และ -tion ออกเสียง /ʃ/ ห่อปากและมีลมผ่านยาว ๆ ไม่ใช่ /s/ หรือ /tʃ/: social /ˈsoʊʃl/, communication /kəˌmjuːnɪˈkeɪʃn/, attention /əˈtenʃn/",
+          "examples": [
+            "social",
+            "communication",
+            "attention"
+          ]
+        },
+        {
+          "id": "d355-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (/ʃ/ ใน social เน้น big และ influence)"
+          },
+          "text": "Social media has a big influence on society.",
+          "ipa": "/ˈsoʊʃl ˈmiːdiə həz ə bɪɡ ˈɪnfluəns ɑːn səˈsaɪəti/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: good news and a dinner",
+        "th": "ฟัง: ข่าวดีและมื้อเย็น"
+      },
+      "exercises": [
+        {
+          "id": "d355-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Head teacher: Hello, Nan. I'm calling about the job. We were very happy with your interview, and your presentation was very effective. We would like you to lead the team from next term. Nan: Thank you so much! I'm very happy to accept.",
+          "question": {
+            "en": "Why is the head teacher calling Nan?",
+            "th": "ครูใหญ่โทรหาแนนทำไม"
+          },
+          "choices": [
+            "To tell her that she got the job.",
+            "To ask her to give another presentation.",
+            "To tell her that the interview is on Monday."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d355-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-affect"
+            },
+            {
+              "vocabId": "v-develop"
+            },
+            {
+              "vocabId": "v-society"
+            },
+            {
+              "vocabId": "v-likely"
+            },
+            {
+              "vocabId": "v-freedom"
+            }
+          ]
+        },
+        {
+          "id": "d355-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-social"
+            },
+            {
+              "vocabId": "v-media"
+            },
+            {
+              "vocabId": "v-effective"
+            },
+            {
+              "vocabId": "v-influence"
+            }
+          ]
+        },
+        {
+          "id": "d355-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Emma: Congratulations, Nan! So, will you use more technology in your team? Nan: Yes, but carefully. In my opinion, apps are effective for practice, but social media has a negative influence on some children. Dan: I agree. Screens affect children's sleep. We see it at the hospital. Emma: Still, technology develops so fast. It is likely that every class will use it.",
+          "question": {
+            "en": "What does Dan say about screens?",
+            "th": "แดนพูดถึงหน้าจอว่าอย่างไร"
+          },
+          "choices": [
+            "They affect children's sleep.",
+            "They help children to sleep.",
+            "They are too expensive for schools."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d355-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Technology develops so fast, and it affects our society."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: technology at work",
+        "th": "พูด: เทคโนโลยีในการทำงาน"
+      },
+      "exercises": [
+        {
+          "id": "d355-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Social media has a big influence on young people.",
+            "Screens can affect your sleep.",
+            "Technology develops very fast.",
+            "It is likely that robots will do more work.",
+            "Working from home gives me more freedom.",
+            "This is an effective way to learn.",
+            "Phones have changed our society.",
+            "In my opinion, we should use technology carefully."
+          ]
+        },
+        {
+          "id": "d355-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: บอกความเห็นเรื่องการทำงานที่บ้าน ใช้ In my opinion, เหตุผลสองข้อ (First, / Also,) และ However,"
+          },
+          "prompt": "Is working from home a good idea? Express your opinion. Give two reasons with First and Also, and say one thing on the other side with However.",
+          "sampleAnswer": "In my opinion, working from home is a good idea for some jobs. First, it gives people more freedom. Also, they don't waste time in traffic. However, some people feel lonely at home, so one or two days in the office is better.",
+          "keywords": [
+            "in my opinion",
+            "however"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: technology at work",
+        "th": "อ่าน: เทคโนโลยีในที่ทำงาน"
+      },
+      "exercises": [
+        {
+          "id": "d355-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Technology at work: three opinions. Dan, a doctor: \"Technology is very effective in our hospital. Computers have developed a lot, and now we can check a patient's results in a few minutes. However, I always look at the patient, not only at the screen.\" Emma, a teacher: \"Social media is part of our society now, and it has a big influence on young people. In my opinion, schools should teach children how to check facts online.\" Ray, a grandfather: \"My phone helps me to send photos to Mali. But when everyone looks at a phone at dinner, it affects the conversation. I like the freedom of a day without screens. Leo says that I am behind the times!\"",
+          "glossary": {
+            "part": "ส่วนหนึ่ง",
+            "conversation": "การสนทนา"
+          },
+          "questions": [
+            {
+              "question": {
+                "en": "What does Dan always do?",
+                "th": "แดนทำอะไรเสมอ"
+              },
+              "choices": [
+                "He looks at the patient, not only at the screen.",
+                "He checks social media at work.",
+                "He sends photos to Mali."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Emma think schools should teach?",
+                "th": "เอ็มม่าคิดว่าโรงเรียนควรสอนอะไร"
+              },
+              "choices": [
+                "How to check facts online",
+                "How to develop apps",
+                "How to take photos"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Ray like?",
+                "th": "เรย์ชอบอะไร"
+              },
+              "choices": [
+                "A day without screens",
+                "Social media",
+                "Long phone calls"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: opinions about technology",
+        "th": "เขียน: ความเห็นเรื่องเทคโนโลยี"
+      },
+      "exercises": [
+        {
+          "id": "d355-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ส่งผลต่อ; อิสระ)"
+          },
+          "text": "Screens can ___ your sleep. Working from home gives me more ___.",
+          "answer": [
+            "affect",
+            "freedom"
+          ]
+        },
+        {
+          "id": "d355-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "Social",
+            "media",
+            "has",
+            "a",
+            "big",
+            "influence",
+            "on",
+            "young",
+            "people"
+          ],
+          "answer": "Social media has a big influence on young people",
+          "statementOnly": true
+        },
+        {
+          "id": "d355-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "หลายคนรับข่าวจากโซเชียลมีเดีย",
+          "accept": [
+            "Many people get the news from social media",
+            "Many people get news from social media",
+            "Many people get their news from social media",
+            "A lot of people get the news from social media",
+            "A lot of people get news from social media",
+            "A lot of people get their news from social media"
+          ]
+        },
+        {
+          "id": "d355-write-04",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-affect",
+          "prompt": "เขียนหนึ่งประโยคว่าเทคโนโลยีหรือสิ่งอื่นส่งผลต่อชีวิตหรืองานของคุณอย่างไร ใช้ affect",
+          "samples": [
+            {
+              "en": "The traffic in my city affects my mood every morning.",
+              "th": "รถติดในเมืองของฉันมีผลกับอารมณ์ของฉันทุกเช้า"
+            },
+            {
+              "en": "Late messages affect how well I sleep.",
+              "th": "ข้อความดึก ๆ มีผลกับการนอนของฉัน"
+            }
+          ]
+        },
+        {
+          "id": "d355-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-society"
+        }
+      ]
+    }
+  ]
+}

@@ -97,8 +97,8 @@ function bankFileProblem(file: string, item: VocabItem): string | undefined {
 }
 
 export function checkContent(data: ContentData): Problem[] {
-  /** Days 148-150 close phase 2 (outline docs/CURRICULUM.md week 22; days 151-154 of the same calendar week already belong to phase 3) and days 267-270 close phase 3 (week 39). */
-  const CLOSING_DAYS: readonly (readonly [number, number])[] = [[148, 150], [267, 270]];
+  /** Days 148-150 close phase 2 (outline docs/CURRICULUM.md week 22; days 151-154 of the same calendar week already belong to phase 3), days 267-270 close phase 3 (week 39) and days 358-364 close phase 4 (week 52: review days that may still teach a few words, CURRICULUM 7.3; day 365 is the final challenge and teaches none). */
+  const CLOSING_DAYS: readonly (readonly [number, number])[] = [[148, 150], [267, 270], [358, 364]];
   const problems: Problem[] = [];
   const add = (file: string, message: string, id?: string) => problems.push({ file, id, message });
   const failed = new Set(data.failedVocabIds ?? []);
@@ -140,7 +140,7 @@ export function checkContent(data: ContentData): Problem[] {
     if (lesson.phase !== expectedPhase(lesson.day)) add(file, `phase ${lesson.phase} is wrong for day ${lesson.day} (expected ${expectedPhase(lesson.day)})`);
     // phase 4 opens oxford-3000/b1.json and its lessons are B1 (docs/CURRICULUM.md 7.5 item 1); earlier phases keep the levels they were written with
     if (expectedPhase(lesson.day) === 4 && lesson.cefr !== "B1") add(file, `cefr ${lesson.cefr} is wrong for day ${lesson.day} (phase 4 lessons are B1: docs/CURRICULUM.md 7.5 item 1)`);
-    // the closing days of phase 2 (148-150) and phase 3 (267-270) have no teaching day: their review and challenge days may teach a few new words (word-exposure and week-recycle still apply)
+    // the closing days of phase 2 (148-150), phase 3 (267-270) and phase 4 (358-364) have no teaching day: their review and challenge days may teach a few new words (word-exposure and week-recycle still apply)
     const closingWeek = CLOSING_DAYS.some(([from, to]) => lesson.day >= from && lesson.day <= to);
     if (lesson.vocab.length > 0 && lesson.type !== "lesson" && !closingWeek) add(file, `new vocab is allowed only on "lesson" days, but type is "${lesson.type}"`);
     if (lesson.vocab.length > MAX_NEW_WORDS) add(file, `${lesson.vocab.length} new words; at most ${MAX_NEW_WORDS} per lesson`);

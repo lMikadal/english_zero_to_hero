@@ -1,0 +1,410 @@
+{
+  "day": 354,
+  "phase": 4,
+  "week": 51,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "A short presentation",
+    "th": "การนำเสนอสั้น ๆ"
+  },
+  "objectives": [
+    {
+      "en": "Give a short presentation with a clear structure: an introduction, sections and a summary",
+      "th": "นำเสนอสั้น ๆ ที่มีโครงสร้างชัดเจน: ส่วนเปิด หัวข้อย่อย และการสรุป"
+    },
+    {
+      "en": "Answer questions and comments after a presentation",
+      "th": "ตอบคำถามและความเห็นหลังการนำเสนอ"
+    },
+    {
+      "en": "Use the words introduction, section, graph, speech, structure, attention, summarise, comment, slide",
+      "th": "ใช้คำ introduction, section, graph, speech, structure, attention, summarise, comment, slide"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-introduction",
+    "v-section",
+    "v-graph",
+    "v-speech",
+    "v-structure",
+    "v-attention",
+    "v-summarise",
+    "v-comment",
+    "v-slide"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress the key words",
+        "th": "เน้นคำสำคัญในประโยค"
+      },
+      "exercises": [
+        {
+          "id": "d354-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/ˌɪntrəˈdʌkʃn/",
+          "tipTh": "ในการนำเสนอ ให้เน้นคำที่มีความหมาย (คำนาม กริยาหลัก ตัวเลข) ดังและยาวกว่า ส่วน a, the, for, your, to พูดเบาและเร็ว คำยาวมีพยางค์เน้นของตัวเอง: introduction /ˌɪntrəˈdʌkʃn/ เน้น duc, attention /əˈtenʃn/ เน้น ten, summarise /ˈsʌməraɪz/ เน้นพยางค์แรก",
+          "examples": [
+            "introduction",
+            "attention",
+            "summarise"
+          ]
+        },
+        {
+          "id": "d354-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (เน้น three และ sections ส่วน my และ has พูดเบา)"
+          },
+          "text": "My presentation has three sections.",
+          "ipa": "/maɪ ˌprezənˈteɪʃn hæz θriː ˈsekʃnz/"
+        },
+        {
+          "id": "d354-pron-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (เน้น thank และ attention ส่วน for your พูดเบา /fər jər/)"
+          },
+          "text": "Thank you for your attention.",
+          "ipa": "/θæŋk ju fər jər əˈtenʃn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Nan's presentation",
+        "th": "ฟัง: การนำเสนอของแนน"
+      },
+      "exercises": [
+        {
+          "id": "d354-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังส่วนเปิดของการนำเสนอแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Good morning, everyone. Today I am going to talk about technology in class. My presentation has three sections. First, I will show you a graph. Then I will talk about two apps that my pupils use. In the last section, I will summarise my main points.",
+          "question": {
+            "en": "How many sections does Nan's presentation have?",
+            "th": "การนำเสนอของแนนมีกี่หัวข้อย่อย"
+          },
+          "choices": [
+            "Three",
+            "Two",
+            "Five"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d354-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-introduction"
+            },
+            {
+              "vocabId": "v-section"
+            },
+            {
+              "vocabId": "v-graph"
+            },
+            {
+              "vocabId": "v-speech"
+            },
+            {
+              "vocabId": "v-structure"
+            }
+          ]
+        },
+        {
+          "id": "d354-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-attention"
+            },
+            {
+              "vocabId": "v-summarise"
+            },
+            {
+              "vocabId": "v-comment"
+            },
+            {
+              "vocabId": "v-slide"
+            }
+          ]
+        },
+        {
+          "id": "d354-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Nan: Please look at this slide. The graph shows how many of my pupils read at home every week. Before we used the reading app, only ten pupils read at home. Now twenty-five pupils read at home every week. So in my opinion, the app helps.",
+          "question": {
+            "en": "What does the graph show?",
+            "th": "กราฟแสดงอะไร"
+          },
+          "choices": [
+            "How many pupils read at home every week",
+            "How many pupils have a phone",
+            "How long the pupils sleep"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d354-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Thank you for your attention. Do you have any comments or questions?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: present and answer questions",
+        "th": "พูด: นำเสนอและตอบคำถาม"
+      },
+      "exercises": [
+        {
+          "id": "d354-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "In the introduction, tell the audience what you will talk about.",
+            "Today I am going to talk about technology in class.",
+            "My presentation has three sections.",
+            "Please look at this slide.",
+            "The graph shows how many pupils read at home.",
+            "Let me summarise my main points.",
+            "Thank you for your attention.",
+            "Do you have any comments or questions?",
+            "A good speech has a clear structure."
+          ]
+        },
+        {
+          "id": "d354-speak-02",
+          "type": "roleplay",
+          "instruction": {
+            "th": "ฝึกสนทนา: ตอบคำถามหลังการนำเสนอ"
+          },
+          "scenario": {
+            "en": "You have just given a short presentation at work about a new app for customers. Your slide had a graph. Now someone in the audience asks you questions.",
+            "th": "คุณเพิ่งนำเสนองานสั้น ๆ ที่ทำงาน เรื่องแอปใหม่สำหรับลูกค้า ในสไลด์มีกราฟหนึ่งรูป ตอนนี้คนฟังคนหนึ่งถามคำถามคุณ"
+          },
+          "aiRole": "a colleague in the audience who asks polite questions after a presentation",
+          "goals": [
+            {
+              "en": "Explain your graph",
+              "th": "อธิบายกราฟของคุณ"
+            },
+            {
+              "en": "Summarise your main point in one sentence",
+              "th": "สรุปใจความหลักในหนึ่งประโยค"
+            },
+            {
+              "en": "Answer a comment politely",
+              "th": "ตอบความเห็นอย่างสุภาพ"
+            }
+          ],
+          "turns": [
+            {
+              "partner": {
+                "en": "Thank you for your presentation. It had a clear structure, and it was not a long speech. I have a question about the graph on your slide. What does it show?",
+                "th": "ขอบคุณสำหรับการนำเสนอค่ะ โครงสร้างชัดเจนและไม่ยาวเกินไป ฉันมีคำถามเรื่องกราฟในสไลด์ของคุณ กราฟแสดงอะไรคะ"
+              },
+              "sample": {
+                "en": "It shows how many customers used the app every month.",
+                "th": "แสดงว่าแต่ละเดือนมีลูกค้าใช้แอปกี่คนครับ"
+              },
+              "hint": {
+                "th": "อธิบายว่ากราฟแสดงอะไร"
+              }
+            },
+            {
+              "partner": {
+                "en": "I see. Can you summarise your main point in one sentence?",
+                "th": "เข้าใจแล้วค่ะ ช่วยสรุปใจความหลักในประโยคเดียวได้ไหมคะ"
+              },
+              "sample": {
+                "en": "Yes. In my opinion, the app saves time for our customers.",
+                "th": "ได้ครับ ในความเห็นของผม แอปนี้ช่วยให้ลูกค้าประหยัดเวลา"
+              },
+              "hint": {
+                "th": "เริ่มด้วย In my opinion,"
+              }
+            },
+            {
+              "partner": {
+                "en": "Thank you. I have one comment: older customers often do not use apps. What do you think?",
+                "th": "ขอบคุณค่ะ ฉันมีความเห็นหนึ่งข้อ ลูกค้าสูงวัยมักไม่ใช้แอป คุณคิดอย่างไรคะ"
+              },
+              "sample": {
+                "en": "That's a good point. They can still call us, and we can show them the app.",
+                "th": "เป็นข้อที่ดีครับ พวกเขายังโทรหาเราได้ และเราช่วยสอนใช้แอปได้"
+              },
+              "hint": {
+                "th": "ขอบคุณความเห็นก่อน แล้วค่อยตอบ"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: how to give a short presentation",
+        "th": "อ่าน: วิธีนำเสนอสั้น ๆ"
+      },
+      "exercises": [
+        {
+          "id": "d354-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "How to give a short presentation. A good presentation has a clear structure. In the introduction, say hello and tell your audience what you will talk about. Then talk about two or three sections, and use a slide for every main point. Don't put too many words on a slide: a picture or a graph is often better. Speak slowly and look at the audience, not at the screen. At the end, summarise your main points and thank the audience for their attention. Finally, ask the audience for comments or questions. Like a speech, a presentation gets easier with practice, so practise in front of a mirror or a friend.",
+          "glossary": {
+            "slowly": "ช้า ๆ",
+            "practice": "การฝึกซ้อม"
+          },
+          "questions": [
+            {
+              "question": {
+                "en": "What should you do in the introduction?",
+                "th": "ในส่วนเปิดควรทำอะไร"
+              },
+              "choices": [
+                "Say hello and tell the audience what you will talk about.",
+                "Show all your graphs.",
+                "Ask for comments."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is often better than many words on a slide?",
+                "th": "อะไรมักดีกว่าการใส่คำเยอะ ๆ บนสไลด์"
+              },
+              "choices": [
+                "A picture or a graph",
+                "A long paragraph",
+                "A small screen"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where should you look when you speak?",
+                "th": "ตอนพูดควรมองที่ไหน"
+              },
+              "choices": [
+                "At the audience",
+                "At the screen",
+                "At the floor"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: presentation phrases",
+        "th": "เขียน: วลีในการนำเสนอ"
+      },
+      "exercises": [
+        {
+          "id": "d354-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ส่วนเปิด; สรุปสั้น ๆ)"
+          },
+          "text": "Start with a short ___. At the end, ___ your main points.",
+          "answer": [
+            "introduction",
+            "summarise"
+          ]
+        },
+        {
+          "id": "d354-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "My",
+            "presentation",
+            "has",
+            "three",
+            "sections"
+          ],
+          "answer": "My presentation has three sections",
+          "statementOnly": true
+        },
+        {
+          "id": "d354-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ขอบคุณที่ตั้งใจฟัง",
+          "accept": [
+            "Thank you for your attention",
+            "Thank you for listening",
+            "Thanks for your attention",
+            "Thanks for listening"
+          ]
+        },
+        {
+          "id": "d354-write-04",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-summarise",
+          "prompt": "เขียนหนึ่งประโยคที่ใช้ summarise เช่น สรุปเรื่อง การประชุม หรือหนังสือ",
+          "samples": [
+            {
+              "en": "At the end of the meeting, my boss summarised the main points.",
+              "th": "ตอนจบการประชุม เจ้านายสรุปใจความหลักสั้น ๆ"
+            },
+            {
+              "en": "Can you summarise this report for me?",
+              "th": "ช่วยสรุปรายงานนี้สั้น ๆ ให้ฉันหน่อยได้ไหม"
+            }
+          ]
+        },
+        {
+          "id": "d354-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-introduction"
+        }
+      ]
+    }
+  ]
+}

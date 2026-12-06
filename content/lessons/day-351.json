@@ -1,0 +1,409 @@
+{
+  "day": 351,
+  "phase": 4,
+  "week": 51,
+  "type": "lesson",
+  "cefr": "B1",
+  "title": {
+    "en": "In my opinion: build a paragraph",
+    "th": "ในความเห็นของฉัน: วางโครงย่อหน้า"
+  },
+  "objectives": [
+    {
+      "en": "Plan an opinion paragraph: In my opinion, First, Also, For example, However, In conclusion",
+      "th": "วางโครงย่อหน้าแสดงความเห็น: In my opinion, First, Also, For example, However, In conclusion"
+    },
+    {
+      "en": "Use the words paragraph, sentence, express, point, include, positive, negative, general, first (the first sentence)",
+      "th": "ใช้คำ paragraph, sentence, express, point, include, positive, negative, general, first (the first sentence)"
+    },
+    {
+      "en": "Stress the important words: In my opinion, ...",
+      "th": "เน้นคำสำคัญในประโยค: In my opinion, ..."
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-paragraph",
+    "v-sentence",
+    "v-express",
+    "v-point-noun",
+    "v-include",
+    "v-positive",
+    "v-negative",
+    "v-general",
+    "v-first-determiner"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Stress in opinion",
+        "th": "การเน้นพยางค์ใน opinion"
+      },
+      "exercises": [
+        {
+          "id": "d351-pron-01",
+          "type": "phoneme_intro",
+          "instruction": {
+            "th": "ฟังและสังเกตรูปปาก"
+          },
+          "phoneme": "stress",
+          "ipa": "/əˈpɪnjən/",
+          "tipTh": "opinion เน้นพยางค์ที่สอง /əˈpɪnjən/ พยางค์แรกเบาเป็น /ə/ ส่วน paragraph /ˈpærəɡræf/ และ sentence /ˈsentəns/ เน้นพยางค์แรก เวลาพูดความเห็น ให้เน้นคำที่มีความหมาย แล้วพูดคำเล็ก ๆ อย่าง my, to, the เบา ๆ",
+          "examples": [
+            "opinion",
+            "paragraph",
+            "sentence"
+          ]
+        },
+        {
+          "id": "d351-pron-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม (หยุดสั้น ๆ หลัง In my opinion แล้วเน้น turn off และ phones)"
+          },
+          "text": "In my opinion, we should turn off our phones after work.",
+          "ipa": "/ɪn maɪ əˈpɪnjən wi ʃʊd tɜːrn ɔːf ˈaʊər foʊnz ˈæftər wɜːrk/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: Emma's paragraph",
+        "th": "ฟัง: ย่อหน้าของเอ็มม่า"
+      },
+      "exercises": [
+        {
+          "id": "d351-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ย่อหน้าแสดงความเห็น: วลีบอกลำดับ",
+          "bodyTh": "ย่อหน้าแสดงความเห็นมีลำดับ: ประโยคแรกบอกความเห็น → เหตุผลสองข้อ → ตัวอย่าง → อีกด้านหนึ่ง → ประโยคสรุปที่บอกความเห็นซ้ำด้วยคำใหม่\nหลังวลีขึ้นต้นใส่จุลภาคเสมอ: In my opinion, ... / For example, ...\nผิดบ่อย: In my opinion I think teachers need rest ✗ → In my opinion, teachers need rest ✓",
+          "examples": [
+            {
+              "en": "In my opinion, teachers should not answer work messages at night.",
+              "th": "ในความเห็นของฉัน ครูไม่ควรตอบข้อความเรื่องงานตอนกลางคืน"
+            },
+            {
+              "en": "First, everyone needs time to rest.",
+              "th": "ข้อแรก ทุกคนต้องการเวลาพักผ่อน"
+            },
+            {
+              "en": "For example, I sleep badly after a late message.",
+              "th": "ตัวอย่างเช่น ฉันนอนไม่ค่อยหลับหลังได้ข้อความดึก ๆ"
+            },
+            {
+              "en": "However, some messages are important.",
+              "th": "อย่างไรก็ตาม บางข้อความก็สำคัญ"
+            },
+            {
+              "en": "In conclusion, it is better to wait until the morning.",
+              "th": "สรุปแล้ว รอจนถึงเช้าดีกว่า"
+            }
+          ],
+          "structures": [
+            "opinion-paragraph"
+          ],
+          "table": [
+            [
+              "ส่วนของย่อหน้า",
+              "ขึ้นต้นด้วย"
+            ],
+            [
+              "ความเห็น",
+              "In my opinion, ..."
+            ],
+            [
+              "เหตุผลสองข้อ",
+              "First, ... Also, ..."
+            ],
+            [
+              "ตัวอย่าง",
+              "For example, ..."
+            ],
+            [
+              "อีกด้านหนึ่ง",
+              "However, ..."
+            ],
+            [
+              "สรุป",
+              "In conclusion, ..."
+            ]
+          ]
+        },
+        {
+          "id": "d351-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Emma: I'm writing a paragraph for the school website. Rose: Great! What's your main point? Emma: In my opinion, teachers should not answer work messages at night. Rose: That's a good point. Include an example in your paragraph.",
+          "question": {
+            "en": "What is Emma's main point?",
+            "th": "ใจความหลักของเอ็มม่าคืออะไร"
+          },
+          "choices": [
+            "Teachers should not answer work messages at night.",
+            "Teachers should use the school website.",
+            "Teachers should write more emails."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d351-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-paragraph"
+            },
+            {
+              "vocabId": "v-sentence"
+            },
+            {
+              "vocabId": "v-first-determiner"
+            },
+            {
+              "vocabId": "v-express"
+            },
+            {
+              "vocabId": "v-point-noun"
+            }
+          ]
+        },
+        {
+          "id": "d351-vocab-02",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-include"
+            },
+            {
+              "vocabId": "v-positive"
+            },
+            {
+              "vocabId": "v-negative"
+            },
+            {
+              "vocabId": "v-general"
+            }
+          ]
+        },
+        {
+          "id": "d351-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Your first sentence expresses your opinion clearly. Now give two reasons, and then include an example. Emma: Should I write about the other side too? Rose: Yes. Some messages are negative, but some are positive. In general, a fair paragraph shows both sides.",
+          "question": {
+            "en": "What does Rose say about a fair paragraph?",
+            "th": "โรสพูดถึงย่อหน้าที่ยุติธรรมว่าอย่างไร"
+          },
+          "choices": [
+            "It shows both sides.",
+            "It has only one sentence.",
+            "It has no example."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d351-listen-04",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "A good paragraph should express one clear opinion in one sentence."
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: give your opinion",
+        "th": "พูด: บอกความเห็นของคุณ"
+      },
+      "exercises": [
+        {
+          "id": "d351-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "In my opinion, we should turn off our phones after work.",
+            "First, everyone needs time to rest.",
+            "Also, a quick message is not always a good message.",
+            "For example, I sleep badly after a late message.",
+            "However, some messages are important.",
+            "In general, I check my phone once in the evening.",
+            "In conclusion, it is better to wait until the morning.",
+            "My main point is simple.",
+            "The first sentence of a paragraph gives your opinion."
+          ]
+        },
+        {
+          "id": "d351-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบด้วยเสียง: บอกความเห็นเรื่องโทรศัพท์ตอนกินข้าว ใช้ In my opinion, First, และ For example,"
+          },
+          "prompt": "Should people use their phones at dinner? Express your opinion. Start with In my opinion, give one reason with First, and include an example with For example.",
+          "sampleAnswer": "In my opinion, people should not use their phones at dinner. First, dinner is a time to talk with your family. For example, my sister always looks at her phone, so we don't talk much. In general, I keep my phone in my bag.",
+          "keywords": [
+            "in my opinion",
+            "for example"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Emma's paragraph",
+        "th": "อ่าน: ย่อหน้าของเอ็มม่า"
+      },
+      "exercises": [
+        {
+          "id": "d351-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Work messages at night. In my opinion, teachers should not answer work messages at night. First, everyone needs time to rest, and when I answer messages after ten, I sleep badly. Also, a quick message is not always a good message. For example, last week a parent sent me a negative message at eleven, and I answered too fast. However, some messages are important, and a short, positive answer can help a worried parent. In general, I now check my phone once in the evening. In conclusion, it is better to wait until the morning, unless there is an emergency.",
+          "questions": [
+            {
+              "question": {
+                "en": "Which sentence expresses Emma's opinion?",
+                "th": "ประโยคไหนบอกความเห็นของเอ็มม่า"
+              },
+              "choices": [
+                "In my opinion, teachers should not answer work messages at night.",
+                "Also, a quick message is not always a good message.",
+                "In general, I now check my phone once in the evening."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What is Emma's example?",
+                "th": "ตัวอย่างของเอ็มม่าคืออะไร"
+              },
+              "choices": [
+                "She answered a negative message too fast.",
+                "She lost her phone at school.",
+                "She wrote a long email to Rose."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Which word starts the other side?",
+                "th": "คำไหนขึ้นต้นประโยคที่บอกอีกด้านหนึ่ง"
+              },
+              "choices": [
+                "However",
+                "First",
+                "Also"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: plan a paragraph",
+        "th": "เขียน: วางโครงย่อหน้า"
+      },
+      "exercises": [
+        {
+          "id": "d351-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมวลีขึ้นต้น (ความเห็น; สรุป)"
+          },
+          "text": "In my ___, phones are useful at work. In ___, they help more than they hurt.",
+          "answer": [
+            "opinion",
+            "conclusion"
+          ]
+        },
+        {
+          "id": "d351-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค"
+          },
+          "words": [
+            "In",
+            "my",
+            "opinion",
+            "teachers",
+            "need",
+            "more",
+            "time",
+            "to",
+            "rest"
+          ],
+          "answer": "In my opinion teachers need more time to rest",
+          "accept": [
+            "Teachers need more time to rest in my opinion"
+          ]
+        },
+        {
+          "id": "d351-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "ตัวอย่างเช่น ข้อความสั้น ๆ ช่วยผู้ปกครองที่กังวลได้",
+          "accept": [
+            "For example, a short message can help a worried parent",
+            "For example, a short message can help worried parents",
+            "For example, short messages can help worried parents",
+            "For example, short messages can help a worried parent"
+          ]
+        },
+        {
+          "id": "d351-write-04",
+          "type": "use_in_sentence",
+          "instruction": {
+            "th": "แต่งประโยคด้วยคำนี้"
+          },
+          "vocabId": "v-express",
+          "prompt": "เขียนหนึ่งประโยคเรื่องการแสดงความเห็นหรือความรู้สึก ใช้ express",
+          "samples": [
+            {
+              "en": "In meetings, I try to express my opinion politely.",
+              "th": "ในที่ประชุม ฉันพยายามแสดงความเห็นอย่างสุภาพ"
+            },
+            {
+              "en": "Young children often cannot express their feelings in words.",
+              "th": "เด็กเล็กมักแสดงความรู้สึกออกมาเป็นคำพูดไม่ได้"
+            }
+          ]
+        },
+        {
+          "id": "d351-vocab-03",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-paragraph"
+        }
+      ]
+    }
+  ]
+}
