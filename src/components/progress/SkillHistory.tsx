@@ -1,3 +1,4 @@
+import { percentShown } from "@/components/checkpoint/view";
 import { SKILL_LABEL_TH } from "@/lib/progress/labels";
 import type { SkillComparison, SkillWindow } from "@/lib/progress/history";
 import { DataTable, HistoryCard, percent } from "./HistoryCard";
@@ -27,7 +28,7 @@ export function SkillHistory({ skills }: { skills: readonly SkillComparison[] })
   let same = 0;
   for (const s of skills) {
     if (s.current.share === null || s.previous.share === null) continue;
-    const delta = Math.round(s.current.share * 100) - Math.round(s.previous.share * 100);
+    const delta = percentShown(s.current.share) - percentShown(s.previous.share); // the two numbers the learner reads
     if (delta > 0) better += 1;
     else if (delta < 0) worse += 1;
     else same += 1;

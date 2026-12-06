@@ -1,10 +1,12 @@
 // The shell every history section of /progress shares: a titled card, one sentence on what it shows, and either the
 // chart or an honest empty state (never a chart of zeros that looks like data).
+import { percentShown } from "@/components/checkpoint/view";
 import { useId, type ReactNode } from "react";
 import { thaiDate } from "@/components/player/LessonSummary";
 
 export const count = (n: number) => n.toLocaleString("en-US");
-export const percent = (fraction: number) => `${Math.round(fraction * 100)}%`;
+/** Rounded down like every score the learner reads (percentShown): 69.9% is "69%". */
+export const percent = (fraction: number) => `${percentShown(fraction)}%`;
 export { thaiDate };
 
 export function HistoryCard({ title, description, empty, children }: { title: string; description: string; empty: string | null; children: ReactNode }) {

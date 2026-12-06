@@ -1,4 +1,5 @@
 "use client";
+import { percentShown } from "@/components/checkpoint/view";
 import Link from "next/link";
 import { Card } from "@/components/exercises/ui/Card";
 import { buttonClass } from "@/components/ui/button-styles";
@@ -30,7 +31,7 @@ export function PracticeCompletionScreen({
         <h1 className="text-2xl font-bold leading-snug">จบการเล่นซ้ำแล้ว</h1>
       </div>
       <Card pad="px-4 py-1" className="divide-y divide-line">
-        {score !== null && <p className="py-3 text-lg font-bold">คะแนนรอบนี้ {Math.round(score * 100)}%</p>}
+        {score !== null && <p className="py-3 text-lg font-bold">คะแนนรอบนี้ {percentShown(score)}%</p>}
         {score === null && skill !== null && (
           <p className="py-3 text-base font-bold">{selfRated ? "ส่วนนี้ประเมินตัวเอง ไม่มีคะแนน" : "ส่วนนี้ไม่มีข้อที่ให้คะแนน"}</p>
         )}
@@ -38,7 +39,7 @@ export function PracticeCompletionScreen({
           ? <p className="py-3 text-base font-bold">ไม่มีคำตอบที่บันทึกในรอบนี้ จึงไม่นับสตรีค</p>
           : <p className="py-3 text-base font-bold">รอบนี้ไม่มีข้อที่ให้คะแนน</p>)}
         {done && done.lessonScore !== null && (
-          <p className="py-3 text-base text-muted">คะแนนเดิมของบท {Math.round(done.lessonScore * 100)}% (ไม่เปลี่ยน)</p>
+          <p className="py-3 text-base text-muted">คะแนนเดิมของบท {percentShown(done.lessonScore)}% (ไม่เปลี่ยน)</p>
         )}
         {skill !== null && <p className="py-3 text-sm text-muted">ฝึกแยกส่วนไม่นับสตรีค นับเมื่อเล่นทั้งบทจนจบ</p>}
         {skill === null && done && (done.countedForStreak
