@@ -19,7 +19,7 @@ export type ProgressPageData = Omit<ProgressOverview, "weakPoints"> & {
   /** Every monthly test with at least one finished sitting, in afterDay order. `best` is a fraction 0..1. */
   checkpoints: { afterDay: number; best: number; passed: boolean; sittings: number }[];
   weakPoints: { angle: Angle; key: string; label: WeakPointLabel; errorRate: number }[];
-  /** The history charts (docs/PROGRESS.md section 6.1). */
+  /** The history charts (docs/PROGRESS.md section 5.1). */
   history: ProgressHistory;
 };
 

@@ -1,4 +1,4 @@
-// docs/PROGRESS.md section 6.1: the history charts of /progress. Every series reuses a number the app already has: active
+// docs/PROGRESS.md section 5.1: the history charts of /progress. Every series reuses a number the app already has: active
 // days (the streak's activity_days), the stored lesson score (progress.score = lessonScore at completion), the attempts that
 // weakness detection counts, and the cards behind "เรียนแล้ว". Weeks run Monday to Sunday in the learner's time zone.
 import { SKILLS } from "@/lib/content/schema";
