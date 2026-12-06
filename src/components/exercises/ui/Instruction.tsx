@@ -21,7 +21,8 @@ function blocks(lines: string[]): (string | string[])[] {
 /**
  * The Thai instruction (and the English one when the lesson has it) at the top of every exercise: 17px bold.
  * A long instruction may have line breaks: the first line stays the (only) heading, the rest is normal-weight text
- * under it, with "(1) ... (2) ..." lines as a list. An instruction without a line break renders as before.
+ * under it, with "(1) ... (2) ..." lines as a list (explicit role="list": Safari VoiceOver drops list semantics when
+ * list-style is none). An instruction without a line break renders as before.
  */
 export function Instruction({ th, en }: { th: string; en?: string }) {
   const [head, ...rest] = th.split("\n").map((l) => l.trim()).filter(Boolean);
@@ -37,7 +38,7 @@ export function Instruction({ th, en }: { th: string; en?: string }) {
         <div className="mt-2 flex flex-col gap-2 text-[15px] leading-relaxed text-fg">
           {blocks(rest).map((b, i) =>
             Array.isArray(b) ? (
-              <ol key={i} className="flex flex-col gap-1">
+              <ol key={i} role="list" className="flex flex-col gap-1">
                 {b.map((item, j) => <li key={j} className="break-words"><MixedText text={item} /></li>)}
               </ol>
             ) : (
