@@ -72,6 +72,26 @@ describe("getWordBank", () => {
     expect(bank.summary.byLevel).toEqual([{ level: "A1", met: 1, total: 2 }, { level: "A2", met: 1, total: 2 }]);
   });
 
+  it("only the latest review of each direction decides: an old miss does not matter, a latest miss does", async () => {
+    await db.insert(srsCards).values([
+      stable("v-hello", "en_th", day(20)), stable("v-hello", "th_en", day(25)),
+      stable("v-afraid", "en_th", day(20)), stable("v-afraid", "th_en", day(25)),
+    ]);
+    const review = (vocabId: string, direction: "en_th" | "th_en", rating: number, at: Date) => ({
+      userId, vocabId, direction, rating, reviewedAt: at, stateAfter: {}, stateBefore: { state: 2 },
+    });
+    await db.insert(srsReviews).values([
+      review("v-hello", "en_th", 1, day(-9)), review("v-hello", "en_th", 3, day(-1)), review("v-hello", "th_en", 3, day(-1)),
+      review("v-afraid", "en_th", 3, day(-9)), review("v-afraid", "en_th", 1, day(-1)), review("v-afraid", "th_en", 3, day(-1)),
+    ]);
+    const bank = await getWordBank(db, userId, source);
+    const status = Object.fromEntries(bank.entries.map((e) => [e.id, e.status]));
+    expect(status["v-hello"]).toBe("known");
+    expect(status["v-afraid"]).toBe("learning");
+    expect((await getWordDetail(db, userId, "v-hello", NOW, source))?.status).toBe("known");
+    expect((await getWordDetail(db, userId, "v-afraid", NOW, source))?.status).toBe("learning");
+  });
+
   it("the real content: every entry of the bank, Oxford 3000 total = course + bonus words of the list", async () => {
     const bank = await getWordBank(db, userId, repoWordSource());
     expect(bank.entries.length).toBeGreaterThan(2000);

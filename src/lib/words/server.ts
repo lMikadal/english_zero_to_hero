@@ -1,7 +1,7 @@
 // Server side of the word bank (/words) and the word detail page (/words/[id]). Read only: it never creates cards.
 // Not client-safe (database and content). The status of a word is the progress formula's (wordStatus, docs/PROGRESS.md 2).
 import { getProfile } from "@/db/queries/progress";
-import { listCards, listReviews } from "@/db/queries/srs";
+import { listCards, listLatestReviews } from "@/db/queries/srs";
 import type { DbOrTx } from "@/db/types";
 import type { BonusLevel } from "@/lib/bonus/config";
 import type { BonusDeck } from "@/lib/bonus/decks";
@@ -47,7 +47,7 @@ function groupByVocab<T extends { vocabId: string }>(rows: readonly T[]): Map<st
 }
 
 export async function getWordBank(db: DbOrTx, userId: string, source: WordSource = repoWordSource()): Promise<WordBankData> {
-  const [cards, reviews] = await Promise.all([listCards(db, userId), listReviews(db, userId)]);
+  const [cards, reviews] = await Promise.all([listCards(db, userId), listLatestReviews(db, userId)]);
   const cardsById = groupByVocab(cards);
   const reviewsById = groupByVocab(reviews);
   const entries = source
@@ -83,7 +83,7 @@ export type WordDetail = Pick<VocabItem, "id" | "word" | "pos" | "ipa" | "th" | 
 export async function getWordDetail(db: DbOrTx, userId: string, id: string, now: Date, source: WordSource = repoWordSource()): Promise<WordDetail | null> {
   const v = source.words().find((w) => w.id === id);
   if (!v) return null;
-  const [cards, reviews, profile] = await Promise.all([listCards(db, userId), listReviews(db, userId), getProfile(db, userId)]);
+  const [cards, reviews, profile] = await Promise.all([listCards(db, userId), listLatestReviews(db, userId, id), getProfile(db, userId)]);
   const own = cards.filter((c) => c.vocabId === id);
   const deck = source.bonusDecks().find((d) => d.ids.includes(id));
   return {

@@ -3,7 +3,7 @@
 // filter change costs no request; the list renders a page at a time. The filters are mirrored into the URL with
 // history.replaceState (no navigation: the server would send the whole bank again) so a view can be linked and reloaded.
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { buttonClass } from "@/components/ui/button-styles";
 import { posLabelTh } from "@/lib/content/pos-label";
 import { TOPICS } from "@/lib/content/schema";
@@ -14,7 +14,7 @@ import { TOPIC_LABEL_TH } from "@/lib/words/topics";
 
 export const WORDS_PAGE_SIZE = 50;
 
-const FIELD = "min-h-11 w-full rounded-xl border border-control bg-card px-3 text-[15px] text-fg";
+const FIELD = "min-h-11 w-full rounded-xl border border-control bg-card px-3 text-base text-fg";
 
 const STATUS_TONE: Record<WordBankStatus, string> = {
   not_started: "bg-surface text-muted",
@@ -56,22 +56,23 @@ export function WordBankList({ entries, levels, initial }: { entries: readonly W
   // up to date below) is the truth; on a fresh load both say the same.
   const [filters, setFilters] = useState<WordFilters>(() => (typeof window !== "undefined" && window.location.pathname === "/words" ? filtersFromSearch(window.location.search) : initial));
   const [shown, setShown] = useState(WORDS_PAGE_SIZE);
-  const first = useRef(true);
-
-  useEffect(() => {
-    if (first.current) {
-      first.current = false; // the URL already says what the page started from
-      return;
-    }
-    const query = filtersQuery(filters);
-    window.history.replaceState(null, "", `/words${query}`);
-    rememberWordsQuery(query);
-  }, [filters]);
-
+  // Written in the handler, not in an effect: an effect here was seen (real browser, dev build) to put /words back
+  // in the address bar after the learner had opened a word, so the address and the page shown disagreed.
   const update = (patch: Partial<WordFilters>) => {
-    setFilters((f) => ({ ...f, ...patch }));
+    const next = { ...filters, ...patch };
+    setFilters(next);
     setShown(WORDS_PAGE_SIZE);
+    const query = filtersQuery(next);
+    try {
+      window.history.replaceState(null, "", `/words${query}`);
+    } catch {
+      // Safari refuses more than ~100 history writes in 30 s (fast typing in the search box): the list still filters
+    }
+    rememberWordsQuery(query);
   };
+  // The way back from a word returns to this list, also when no filter was touched (storage only, never the address).
+  const currentQuery = filtersQuery(filters);
+  useEffect(() => rememberWordsQuery(currentQuery), [currentQuery]);
   /** A select's value back into a filter value: "" = all; anything unknown is dropped by the same rule as the URL. */
   const pick = (key: "level" | "topic" | "status", value: string) => update({ [key]: parseWordFilters({ [key]: value })[key] });
 
@@ -92,9 +93,9 @@ export function WordBankList({ entries, levels, initial }: { entries: readonly W
             className={`${FIELD} placeholder:text-muted`}
           />
         </label>
-        <div className="grid grid-cols-3 gap-2">
+        <Select label="หมวด" value={filters.topic ?? ""} onChange={(v) => pick("topic", v)} options={TOPIC_OPTIONS} />
+        <div className="grid grid-cols-2 gap-2">
           <Select label="ระดับ" value={filters.level ?? ""} onChange={(v) => pick("level", v)} options={levelOptions} />
-          <Select label="หมวด" value={filters.topic ?? ""} onChange={(v) => pick("topic", v)} options={TOPIC_OPTIONS} />
           <Select label="สถานะ" value={filters.status ?? ""} onChange={(v) => pick("status", v)} options={STATUS_OPTIONS} />
         </div>
       </div>
