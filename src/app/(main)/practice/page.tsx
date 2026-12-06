@@ -1,3 +1,4 @@
+import { percentShown } from "@/components/checkpoint/view";
 import Link from "next/link";
 import { BonusDecksCard } from "@/components/bonus/BonusDecksCard";
 import { WordBankCard } from "@/components/words/WordBankCard";
@@ -98,7 +99,7 @@ export default async function PracticePage() {
                       <span lang="en" className="block break-words text-base font-semibold">{lesson.title.en}</span>
                       <span className="block break-words text-sm text-muted">{lesson.title.th}</span>
                     </span>
-                    {score !== null && <span className="shrink-0 text-sm text-muted">คะแนน {Math.round(score * 100)}%</span>}
+                    {score !== null && <span className="shrink-0 text-sm text-muted">คะแนน {percentShown(score)}%</span>}
                     <svg data-chevron aria-hidden="true" viewBox="0 0 20 20" className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="m5 7.5 5 5 5-5" />
                     </svg>
