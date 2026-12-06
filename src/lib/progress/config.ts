@@ -32,6 +32,19 @@ export const RETEST_PASSES_TO_FIX = 2;
 export const MAX_DRILLS_PER_DAY = 2;
 /** A retest session needs at least this many graded (score not null) attempts to be able to pass. */
 export const MIN_RETEST_GRADED_ATTEMPTS = 5;
+/** A drill (บทฝึก) has 8 to 12 items, easy to hard. */
+export const DRILL_MIN_ITEMS = 8;
+export const DRILL_MAX_ITEMS = 12;
+/** A retest (บททดสอบ) has exactly this many graded items, none of them in today's drills of the same weakness. */
+export const RETEST_ITEMS = 8;
+/** A skill drill mixes that skill's exercises from the learner's last 14 finished lesson days. */
+export const SKILL_DRILL_LESSON_DAYS = 14;
+/** A vocab drill uses the weak word plus the learner's other weak and often forgotten words, at most this many. */
+export const VOCAB_DRILL_MAX_WORDS = 12;
+/** Words per generated vocab_match item (at most). */
+export const VOCAB_MATCH_SIZE = 4;
+/** Highest round number a drill or retest may name (rounds start at 0 each local day). */
+export const MAX_DRILL_ROUND = 50;
 
 // 4. CEFR
 export const CHECKPOINT_PASS_SCORE = 0.7;
