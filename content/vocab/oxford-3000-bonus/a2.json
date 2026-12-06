@@ -27,10 +27,10 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈævərɪdʒ/", "uk": "/ˈævərɪdʒ/" },
-    "th": "โดยเฉลี่ย, ระดับกลางๆ",
+    "th": "เฉลี่ย, ปานกลาง (ระดับทั่วไป ไม่มากไม่น้อย)",
     "topics": ["numbers_money"],
-    "examples": [{ "en": "The average price of a room in this hotel is 900 baht.", "th": "ห้องในโรงแรมนี้ราคาเฉลี่ยคืนละ 900 บาท" }, { "en": "The average student in this class is twenty years old.", "th": "นักเรียนในห้องนี้อายุเฉลี่ยยี่สิบปี" }],
-    "collocations": ["the average price", "on average"],
+    "examples": [{ "en": "The average age of the students in my class is twenty.", "th": "นักเรียนในห้องของฉันอายุเฉลี่ยยี่สิบปี" }, { "en": "My son is not the best student. He is an average student.", "th": "ลูกชายของฉันไม่ใช่นักเรียนที่เก่งที่สุด เขาเป็นนักเรียนระดับกลาง ๆ" }],
+    "collocations": ["the average age", "an average student"],
     "forms": { "gradable": "no" }
   }
 ]
