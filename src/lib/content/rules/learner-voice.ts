@@ -4,7 +4,7 @@
 // Read (LEARNER_VOICE_FIELDS, nothing else): roleplay turns[].sample.th (what the learner says) and use_in_sentence samples[].th (the
 // learner's model sentence). NOT read: partner lines (another character keeps the particles that fit them), translate_th_en prompts
 // (ฉัน there is a neutral "I" of someone's sentence), grammar card examples, titles and instructions.
-// ผม is also "hair": it is skipped before a hair word (ผมยาว, ผมของฉัน, ผมสั้น ...) and after one (ตัดผม, สระผม, ทรงผม ...).
+// ผม is also "hair": it is skipped before a clear hair word (ผมยาว, ผมของฉัน, ผมสั้น, ผมสี..., ผมหยิก, ผมร่วง) and after a hair verb or noun (ตัดผม, สระผม, ทรงผม, ไว้ผม, ดัดผม ...).
 // คะ needs no word-boundary handling here because this rule never flags the chosen voice (ลงคะแนน has คะ but is not a particle).
 import type { Problem } from "../loader";
 import type { RuleContext } from "./context";
@@ -12,8 +12,9 @@ import type { RuleContext } from "./context";
 export const LEARNER_SAMPLE_VOICE_RULE = "learner-sample-voice";
 export const LEARNER_VOICE_FIELDS = ["roleplay turns[].sample.th", "use_in_sentence samples[].th"] as const;
 
-const HAIR_AFTER = /^(?:ของ|ยาว|สั้น|สี|หยิก|ตรง|ร่วง|หงอก|เปียก|ยุ่ง|หนา|บาง|เส้น|ดำ|ขาว|น้ำตาล)/;
-const HAIR_BEFORE = /(?:ตัด|สระ|หวี|ทำ|ย้อม|เป่า|ทรง|มัด|ช่างตัด|เส้น)$/;
+// only words that cannot start an "I" sentence: not ตรง (ตรงไป, ตรงเวลา), ดำ (ดำน้ำ), บาง (บางครั้ง), หนา (หนาว), ขาว, ยุ่ง (busy), เปียก (wet), สีฟัน (brush teeth)
+const HAIR_AFTER = /^(?:ของ|ยาว|สั้น|สี(?!ฟัน)|หยิก|ร่วง|หงอก)/;
+const HAIR_BEFORE = /(?:ตัด|สระ|หวี|ทำ|ย้อม|เป่า|ทรง|มัด|ช่างตัด|เส้น|ไว้|ดัด|ซอย|ไดร์|เสย)$/;
 
 /** The other voice in one learner line: "ครับ", "ผม" (the pronoun), or null. */
 export function otherVoice(th: string): string | null {

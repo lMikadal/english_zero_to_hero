@@ -22,8 +22,10 @@ const ADVERBS = new Set(["not", "never", "already", "just", "ever", "also", "alw
 const SINGULAR = new Set(["he", "she", "it", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 const PLURAL = new Set(["i", "you", "we", "they"]);
 /** The start of a reported clause after a reporting verb (+ up to two words: an object, a time): "Yesterday my students asked me | what I have learned".
- *  A finished time of the reporting verb is not the time of a present perfect in the reported clause (d363-write-04). */
-const REPORTED_CLAUSE = /(?<=\b(?:ask|asks|asked|tell|tells|told|say|says|said|wonder|wonders|wondered|know)\b(?:\s+(?!(?:what|where|when|why|how|who|whether|if|that)\b)[\w']+){0,2})\s+(?=(?:what|where|when|why|how|who|whether|if|that)\b)/i;
+ *  A finished time of the reporting verb is not the time of a present perfect in the reported clause (d363-write-04). "that" / "if" start a clause only before a
+ *  subject (that she, if Leo, that the shop): "I have said that last week" keeps "that" as a pronoun and stays one clause (review of PR 131). */
+const CLAUSE_SUBJECT = String.raw`(?:I|i|you|he|she|it|we|they|there|[A-Z][a-z]+|(?:the|a|an|my|your|his|her|its|our|their|this|these|those|some|every|no)\s+[\w']+)\b`;
+const REPORTED_CLAUSE = new RegExp(String.raw`(?<=\b(?:ask|asks|asked|tell|tells|told|say|says|said|wonder|wonders|wondered|know)\b(?:\s+(?!(?:what|where|when|why|how|who|whether|if|that)\b)[\w']+){0,2})\s+(?=(?:what|where|when|why|how|who|whether)\b|(?:that|if)\s+${CLAUSE_SUBJECT})`);
 const SUPERLATIVE_OR_FIRST = /\b(?:best|worst|biggest|most|first|only|\w+est|never|not|if)\b/i;
 
 export function checkPresentPerfectForm(ctx: RuleContext): Problem[] {
