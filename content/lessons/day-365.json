@@ -128,13 +128,30 @@
           "id": "d365-speak-02",
           "type": "speak_answer",
           "instruction": {
-            "th": "ภารกิจปิดหลักสูตร: พูด 2 นาทีเรื่อง My year of English เตรียมโน้ตสั้น ๆ 5 ข้อก่อนพูด แล้วพูดให้ครบตามรายการ:\n(1) จุดเริ่มต้น: เมื่อปีที่แล้วภาษาอังกฤษของคุณเป็นอย่างไร\n(2) อะไรยาก\n(3) อะไรช่วยได้\n(4) ตอนนี้ทำอะไรได้แล้ว\n(5) เป้าหมายต่อไป\nใช้ I have been learning ..., I wish ... และ If ... อย่างน้อยอย่างละครั้ง และหยุดสั้น ๆ ระหว่างแต่ละส่วน\nจับเวลาด้วยนาฬิกาในโทรศัพท์ (ราว 2 นาที) ถ้าทำได้ให้อัดเสียงด้วยแอปอัดเสียงในโทรศัพท์แล้วฟังซ้ำ (แอปนี้ไม่อัดเสียง)\nแล้วให้คะแนนตัวเอง 1 คะแนนต่อ 1 ข้อที่พูดครบ (เต็ม 5) ถ้าได้ 5 คะแนนให้กด \"พูดได้\" ถ้ายังไม่ถึง 5 ให้กด \"ยังไม่คล่อง\" แล้วพูดข้อที่ขาดใหม่อีกรอบ"
+            "th": "ภารกิจปิดหลักสูตร: พูด 2 นาทีเรื่อง My year of English เตรียมโน้ตสั้น ๆ 5 ข้อก่อนพูด แล้วพูดให้ครบตามรายการด้านล่าง\nใช้ I have been learning ..., I wish ... และ If ... อย่างน้อยอย่างละครั้ง และหยุดสั้น ๆ ระหว่างแต่ละส่วน\nจับเวลาด้วยนาฬิกาในโทรศัพท์ (ราว 2 นาที) ถ้าทำได้ให้อัดเสียงด้วยแอปอัดเสียงในโทรศัพท์แล้วฟังซ้ำ (แอปนี้ไม่อัดเสียง)\nพูดจบแล้วติ๊กข้อที่พูดครบ ถ้าครบทั้ง 5 ข้อให้กด \"พูดได้\" ถ้ายังไม่ครบให้กด \"ยังไม่คล่อง\" แล้วพูดข้อที่ขาดใหม่อีกรอบ"
           },
           "prompt": "Give a two-minute talk: My year of English. Say where you started, what was hard, what helped you, what you can do now and what your next goal is.",
           "sampleAnswer": "My year of English. A year ago, I could only say hello and thank you. I have been learning English for a year now, thirty minutes every evening after work. The hardest thing was speaking, because I was shy. What helped me most was repeating short sentences every day. Now I can talk to customers at my shop and write short emails. I wish I had more time, but if I continue, I will be ready for my holiday in Japan next year.",
           "keywords": [
             "have been",
             "wish"
+          ],
+          "checklist": [
+            {
+              "th": "จุดเริ่มต้น: เมื่อปีที่แล้วภาษาอังกฤษของคุณเป็นอย่างไร"
+            },
+            {
+              "th": "อะไรยาก"
+            },
+            {
+              "th": "อะไรช่วยได้"
+            },
+            {
+              "th": "ตอนนี้ทำอะไรได้แล้ว"
+            },
+            {
+              "th": "เป้าหมายต่อไป"
+            }
           ]
         }
       ]
