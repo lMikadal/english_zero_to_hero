@@ -5,6 +5,7 @@ import { attempt } from "@/lib/progress/test-utils";
 import { ActivityHistory } from "./ActivityHistory";
 import { LessonScoreHistory } from "./LessonScoreHistory";
 import { ProgressHistory } from "./ProgressHistory";
+import { percent } from "./HistoryCard";
 import { SkillHistory } from "./SkillHistory";
 import { WordsHistory } from "./WordsHistory";
 
@@ -198,5 +199,11 @@ describe("ProgressHistory", () => {
       "ทักษะ: 14 วันล่าสุดเทียบกับ 14 วันก่อนหน้า",
       "คำที่เรียนสะสม",
     ]);
+  });
+});
+
+describe("percent: the history charts round down like the rest of the app", () => {
+  it("69.9% is 69%, 29% stays 29%, 100% is 100%", () => {
+    expect([0.699, 0.29, 1, 0].map(percent)).toEqual(["69%", "29%", "100%", "0%"]);
   });
 });

@@ -29,6 +29,12 @@ describe("PracticeCompletionScreen", () => {
     expect(screen.getByText("สตรีค 4 วัน (นานที่สุด 6 วัน)")).toBeInTheDocument();
   });
 
+  it("both scores are rounded down: 69.9% shows as 69%, 89.5% as 89%", () => {
+    show(response({ session: { sessionId: "s", day: 3, skill: null, score: 0.699, graded: 4 }, lessonScore: 0.895 }));
+    expect(screen.getByText("คะแนนรอบนี้ 69%")).toBeInTheDocument();
+    expect(screen.getByText("คะแนนเดิมของบท 89% (ไม่เปลี่ยน)")).toBeInTheDocument();
+  });
+
   it("offers replay, practice list and home, but no next lesson", () => {
     show(response());
     expect(screen.getByRole("link", { name: "เล่นอีกครั้ง" })).toHaveAttribute("href", "/day/3");

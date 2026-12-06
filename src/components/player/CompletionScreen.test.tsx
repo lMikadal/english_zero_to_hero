@@ -13,6 +13,11 @@ const show = (result: Completion | null, words = WORDS) => render(<CompletionScr
 const before = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 
 describe("CompletionScreen: the lesson summary", () => {
+  it("the score is rounded down like every other score in the app: 69.9% shows as 69%", () => {
+    show({ status: "done", response: { ...response, progress: { ...response.progress, score: 0.699 } } });
+    expect(screen.getByText("คะแนนบทเรียน 69%")).toBeInTheDocument();
+  });
+
   it("done: score and streak as before, then the summary (words learned, plan, new words), then the same buttons", () => {
     show({ status: "done", response });
     const score = screen.getByText("คะแนนบทเรียน 80%");
