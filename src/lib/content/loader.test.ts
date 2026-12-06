@@ -169,7 +169,7 @@ describe("validateContentDir", () => {
     write("vocab/oxford-3000/a1.json", [word]);
     const r = validateContentDir(root);
     expect(r.problems).toEqual([]);
-    expect(r.summary).toEqual({ lessons: 1, words: 1, introduced: 1, notIntroduced: 0 });
+    expect(r.summary).toEqual({ lessons: 1, words: 1, introduced: 1, notIntroduced: 0, bonus: 0 });
   });
 
   it("combines schema problems and cross-file problems", () => {

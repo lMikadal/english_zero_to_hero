@@ -3,6 +3,7 @@
 // apart on the card (error, no escape hatch: disambiguate the gloss). Items that are identical only once the qualifiers
 // are removed ("ไม่ (คำตอบ)" / "ไม่ (วางหลัง is)") are different cards but a near-clash: reported as a warning.
 import type { Problem } from "../loader";
+import { bonusEntries } from "./bonus";
 import type { RuleContext } from "./context";
 
 export const GLOSS_RULE = "gloss-unique";
@@ -42,7 +43,11 @@ export function checkGlossUniqueness(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
   const exact = new Map<string, string>(); // gloss item as shown -> first taught entry id
   const base = new Map<string, string>(); // item without qualifier -> first entry id
-  const ids = [...ctx.taughtIn.entries()].sort((a, b) => a[1].day - b[1].day || a[0].localeCompare(b[0])).map(([id]) => id);
+  // taught words in teaching order, then the bonus decks (they share the review queue, so their cards must differ too)
+  const ids = [
+    ...[...ctx.taughtIn.entries()].sort((a, b) => a[1].day - b[1].day || a[0].localeCompare(b[0])).map(([id]) => id),
+    ...bonusEntries(ctx).filter((b) => !ctx.taughtIn.has(b.id)).map((b) => b.id),
+  ];
   for (const id of ids) {
     const entry = ctx.bank.get(id);
     if (!entry) continue;

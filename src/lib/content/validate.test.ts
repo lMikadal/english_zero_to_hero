@@ -208,7 +208,7 @@ describe("summarize", () => {
   it("counts lessons, bank words, introduced words and the uncovered remainder", () => {
     const bank = [vocabOf([word("v-hello"), word("v-name"), word("v-cat")])];
     const s = summarize({ lessons: [lessonOf(1, { vocab: ["v-hello", "v-name"] })], vocab: bank });
-    expect(s).toEqual({ lessons: 1, words: 3, introduced: 2, notIntroduced: 1 });
+    expect(s).toEqual({ lessons: 1, words: 3, introduced: 2, notIntroduced: 1, bonus: 0 });
   });
 });
 

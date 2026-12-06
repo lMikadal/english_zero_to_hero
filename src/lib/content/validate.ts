@@ -1,5 +1,6 @@
 // Cross-file content rules (docs/VOCABULARY.md section 6, docs/TESTING.md). Pure: no file IO except validateContentDir.
 import path from "node:path";
+import { isBonusFile } from "@/lib/bonus/config";
 import { readContent, formatProblem, type ContentData, type Problem } from "./loader";
 import { checkContentRules } from "./rules";
 import { CEFR_LEVELS, type CefrLevel, type Exercise, type VocabItem } from "./schema";
@@ -7,7 +8,8 @@ import { CEFR_LEVELS, type CefrLevel, type Exercise, type VocabItem } from "./sc
 export { formatProblem };
 export type { ContentData, LoadedLesson, LoadedVocab, Problem } from "./loader";
 
-export type Summary = { lessons: number; words: number; introduced: number; notIntroduced: number };
+/** `words` / `notIntroduced` count the course bank only; `bonus` = words of the bonus decks (exempt from being introduced in a lesson). */
+export type Summary = { lessons: number; words: number; introduced: number; notIntroduced: number; bonus: number };
 
 const rank = (l: CefrLevel) => CEFR_LEVELS.indexOf(l);
 
@@ -203,14 +205,15 @@ export function checkContent(data: ContentData): Problem[] {
 }
 
 export function summarize(data: ContentData): Summary {
-  const words = new Set(data.vocab.flatMap((v) => v.items.map((i) => i.id)));
+  const words = new Set(data.vocab.filter((v) => !isBonusFile(v.file)).flatMap((v) => v.items.map((i) => i.id)));
+  const bonus = new Set(data.vocab.filter((v) => isBonusFile(v.file)).flatMap((v) => v.items.map((i) => i.id)));
   const introduced = new Set(data.lessons.flatMap((l) => l.lesson.vocab).filter((id) => words.has(id)));
-  return { lessons: data.lessons.length, words: words.size, introduced: introduced.size, notIntroduced: words.size - introduced.size };
+  return { lessons: data.lessons.length, words: words.size, introduced: introduced.size, notIntroduced: words.size - introduced.size, bonus: bonus.size };
 }
 
 export function formatSummary(s: Summary): string {
   const pct = s.words ? Math.round((s.introduced / s.words) * 100) : 0;
-  return `lessons: ${s.lessons} | vocab bank: ${s.words} words | introduced: ${s.introduced} (${pct}%) | not yet in any lesson: ${s.notIntroduced}`;
+  return `lessons: ${s.lessons} | vocab bank: ${s.words} words | introduced: ${s.introduced} (${pct}%) | not yet in any lesson: ${s.notIntroduced}${s.bonus ? ` | bonus decks: ${s.bonus} words` : ""}`;
 }
 
 export function validateContentDir(root: string): { problems: Problem[]; summary: Summary } {

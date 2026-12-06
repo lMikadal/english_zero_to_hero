@@ -1,0 +1,38 @@
+[
+  {
+    "id": "v-abandon",
+    "word": "abandon",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "B2" },
+    "ipa": { "us": "/əˈbændən/", "uk": "/əˈbændən/" },
+    "th": "ละทิ้ง, ทิ้งไว้ไม่กลับมาอีก",
+    "topics": ["communication"],
+    "examples": [{ "en": "Someone abandoned a small dog near the market.", "th": "มีคนเอาหมาตัวเล็กมาทิ้งไว้ใกล้ตลาด" }, { "en": "They had to abandon the car in the flood.", "th": "พวกเขาต้องทิ้งรถไว้กลางน้ำท่วม" }],
+    "collocations": ["abandon a plan", "abandon a car"],
+    "forms": { "past": "abandoned", "pastParticiple": "abandoned" }
+  },
+  {
+    "id": "v-accurate",
+    "word": "accurate",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "B2" },
+    "ipa": { "us": "/ˈækjərət/", "uk": "/ˈækjərət/" },
+    "th": "แม่นยำ, เที่ยงตรง",
+    "topics": ["work_study"],
+    "examples": [{ "en": "This clock is very accurate.", "th": "นาฬิกาเรือนนี้เดินตรงมาก" }, { "en": "Please give me an accurate number.", "th": "ช่วยบอกตัวเลขที่แม่นยำให้หน่อย" }],
+    "collocations": ["accurate information"],
+    "forms": { "comparative": "more accurate", "superlative": "most accurate" }
+  },
+  {
+    "id": "v-anxious",
+    "word": "anxious",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "B2" },
+    "ipa": { "us": "/ˈæŋkʃəs/", "uk": "/ˈæŋkʃəs/" },
+    "th": "กระวนกระวายใจ, ร้อนใจ",
+    "topics": ["feelings"],
+    "examples": [{ "en": "She felt anxious before the exam.", "th": "เธอรู้สึกกระวนกระวายใจก่อนสอบ" }, { "en": "My mother gets anxious when I come home late.", "th": "แม่ร้อนใจเวลาฉันกลับบ้านดึก" }],
+    "collocations": ["feel anxious", "anxious about"],
+    "forms": { "comparative": "more anxious", "superlative": "most anxious" }
+  }
+]
