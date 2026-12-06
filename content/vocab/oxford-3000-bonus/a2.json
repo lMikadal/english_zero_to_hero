@@ -27,10 +27,10 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈævərɪdʒ/", "uk": "/ˈævərɪdʒ/" },
-    "th": "โดยเฉลี่ย, ระดับกลางๆ",
+    "th": "เฉลี่ย, ปานกลาง (ระดับทั่วไป ไม่มากไม่น้อย)",
     "topics": ["numbers_money"],
-    "examples": [{ "en": "The average price of a room in this hotel is 900 baht.", "th": "ห้องในโรงแรมนี้ราคาเฉลี่ยคืนละ 900 บาท" }, { "en": "The average student in this class is twenty years old.", "th": "นักเรียนในห้องนี้อายุเฉลี่ยยี่สิบปี" }],
-    "collocations": ["the average price", "on average"],
+    "examples": [{ "en": "The average age of the students in my class is twenty.", "th": "นักเรียนในห้องของฉันอายุเฉลี่ยยี่สิบปี" }, { "en": "My son is not the best student. He is an average student.", "th": "ลูกชายของฉันไม่ใช่นักเรียนที่เก่งที่สุด เขาเป็นนักเรียนระดับกลาง ๆ" }],
+    "collocations": ["the average age", "an average student"],
     "forms": { "gradable": "no" }
   },
   {
@@ -191,7 +191,7 @@
     "ipa": { "us": "/əˈlaɪv/", "uk": "/əˈlaɪv/" },
     "th": "ยังมีชีวิตอยู่, ยังไม่ตาย",
     "topics": ["weather_nature", "people_family"],
-    "examples": [{ "en": "Is this fish alive?", "th": "ปลาตัวนี้ยังมีชีวิตอยู่ไหม" }, { "en": "My grandmother is ninety and she is alive and healthy.", "th": "คุณยายของฉันอายุเก้าสิบแล้ว ยังมีชีวิตอยู่และแข็งแรงดี" }],
+    "examples": [{ "en": "Is this fish alive?", "th": "ปลาตัวนี้ยังมีชีวิตอยู่ไหม" }, { "en": "Is your grandfather alive?", "th": "คุณตาของคุณยังมีชีวิตอยู่ไหม" }],
     "collocations": ["still alive", "keep alive"],
     "forms": { "gradable": "no" }
   },
@@ -224,7 +224,7 @@
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ɪɡˈzɪst/", "uk": "/ɪɡˈzɪst/" },
     "th": "มีอยู่ (จริง), ยังคงอยู่",
-    "topics": ["weather_nature", "communication"],
+    "topics": ["places_city", "weather_nature"],
     "examples": [{ "en": "That old cinema doesn't exist any more.", "th": "โรงหนังเก่าแห่งนั้นไม่มีอยู่แล้ว" }, { "en": "This bird exists only on one island.", "th": "นกชนิดนี้มีอยู่บนเกาะเดียวเท่านั้น" }],
     "collocations": ["still exist", "really exist"],
     "forms": { "past": "existed", "pastParticiple": "existed" }
@@ -275,7 +275,7 @@
     "th": "กระดาน (ไวท์บอร์ด กระดานดำ ป้ายติดประกาศ)",
     "topics": ["work_study"],
     "examples": [{ "en": "The teacher writes the homework on the board.", "th": "ครูเขียนการบ้านไว้บนกระดาน" }, { "en": "The train times are on the board.", "th": "เวลารถไฟอยู่บนป้ายประกาศ" }],
-    "collocations": ["on the board", "a white board"],
+    "collocations": ["on the board", "a notice board"],
     "countability": "countable",
     "forms": { "plural": "boards" }
   },
@@ -287,7 +287,7 @@
     "ipa": { "us": "/ˈkɑːntɪnənt/", "uk": "/ˈkɒntɪnənt/" },
     "th": "ทวีป",
     "topics": ["weather_nature", "places_city"],
-    "examples": [{ "en": "There are seven continents in the world.", "th": "โลกมีเจ็ดทวีป" }, { "en": "Thailand is on the biggest continent in the world.", "th": "ประเทศไทยอยู่ในทวีปที่ใหญ่ที่สุดในโลก" }],
+    "examples": [{ "en": "There are seven continents in the world.", "th": "โลกมีเจ็ดทวีป" }, { "en": "Thailand is in the biggest continent in the world.", "th": "ประเทศไทยอยู่ในทวีปที่ใหญ่ที่สุดในโลก" }],
     "collocations": ["the biggest continent"],
     "countability": "countable",
     "forms": { "plural": "continents" }
@@ -324,7 +324,7 @@
     "ipa": { "us": "/ɪnˈkluːdɪŋ/", "uk": "/ɪnˈkluːdɪŋ/" },
     "th": "รวมทั้ง, รวมถึง",
     "topics": ["function_words", "numbers_money"],
-    "examples": [{ "en": "The room costs 900 baht, including breakfast.", "th": "ห้องราคา 900 บาท รวมอาหารเช้าแล้ว" }, { "en": "Ten people came, including my boss.", "th": "มีคนมาสิบคน รวมถึงเจ้านายของฉันด้วย" }],
+    "examples": [{ "en": "We visited five cities, including Chiang Mai.", "th": "พวกเราไปเที่ยวห้าเมือง รวมถึงเชียงใหม่ด้วย" }, { "en": "Ten people came, including my boss.", "th": "มีคนมาสิบคน รวมถึงเจ้านายของฉันด้วย" }],
     "collocations": ["including breakfast", "including tax"]
   },
   {
@@ -358,7 +358,7 @@
     "ipa": { "us": "/kəmˈpiːt/", "uk": "/kəmˈpiːt/" },
     "th": "แข่งขัน, ชิงกัน",
     "topics": ["hobbies_sport"],
-    "examples": [{ "en": "Ten schools compete in the football festival.", "th": "โรงเรียนสิบแห่งแข่งกันในเทศกาลฟุตบอล" }, { "en": "Small shops can't compete with big supermarkets.", "th": "ร้านเล็ก ๆ สู้ซูเปอร์มาร์เก็ตใหญ่ ๆ ไม่ได้" }],
+    "examples": [{ "en": "Ten schools compete in the football cup.", "th": "โรงเรียนสิบแห่งแข่งกันชิงถ้วยฟุตบอล" }, { "en": "Small shops can't compete with big supermarkets.", "th": "ร้านเล็ก ๆ สู้ซูเปอร์มาร์เก็ตใหญ่ ๆ ไม่ได้" }],
     "collocations": ["compete in", "compete with"],
     "forms": { "past": "competed", "pastParticiple": "competed" }
   },
@@ -369,7 +369,7 @@
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ɪˈnɔːrməs/", "uk": "/ɪˈnɔːməs/" },
     "th": "ใหญ่มหึมา, ใหญ่โตมาก",
-    "topics": ["weather_nature"],
+    "topics": ["home", "places_city"],
     "examples": [{ "en": "There is an enormous tree in front of the temple.", "th": "มีต้นไม้ใหญ่มหึมาอยู่หน้าวัด" }, { "en": "The new shopping mall is enormous.", "th": "ห้างใหม่ใหญ่โตมาก" }],
     "collocations": ["an enormous meal", "an enormous house"],
     "forms": { "gradable": "no" }
@@ -456,7 +456,7 @@
     "ipa": { "us": "/ˈfɜːrstli/", "uk": "/ˈfɜːstli/" },
     "th": "ประการแรก (ใช้เรียงลำดับข้อ)",
     "topics": ["communication", "function_words"],
-    "examples": [{ "en": "Firstly, wash the rice. Then cook it.", "th": "ประการแรก ล้างข้าว จากนั้นค่อยหุง" }, { "en": "Firstly, I want to thank everybody.", "th": "ประการแรก ฉันอยากขอบคุณทุกคน" }],
+    "examples": [{ "en": "I like this job. Firstly, it is near my home. Also, my boss is kind.", "th": "ฉันชอบงานนี้ ประการแรก มันอยู่ใกล้บ้าน และเจ้านายก็ใจดีด้วย" }, { "en": "Firstly, I want to thank everybody.", "th": "ประการแรก ฉันอยากขอบคุณทุกคน" }],
     "collocations": ["firstly ... secondly"]
   },
   {
@@ -503,7 +503,7 @@
     "th": "มันฝรั่งทอดแท่ง (คำแบบอังกฤษ; มักใช้พหูพจน์)",
     "topics": ["food_drink"],
     "examples": [{ "en": "I want fish and chips, please.", "th": "ขอปลาทอดกับมันฝรั่งทอดค่ะ" }, { "en": "These chips are very hot.", "th": "มันฝรั่งทอดพวกนี้ร้อนมาก" }],
-    "collocations": ["fish and chips", "a bag of chips"],
+    "collocations": ["fish and chips", "a plate of chips"],
     "countability": "countable",
     "forms": { "plural": "chips" }
   },
@@ -589,7 +589,7 @@
     "ipa": { "us": "/kəmˈpliːtli/", "uk": "/kəmˈpliːtli/" },
     "th": "โดยสิ้นเชิง, อย่างสมบูรณ์",
     "topics": ["function_words"],
-    "examples": [{ "en": "The room is completely empty.", "th": "ห้องว่างเปล่าโดยสิ้นเชิง" }, { "en": "I completely forgot my homework.", "th": "ฉันลืมการบ้านไปสนิทเลย" }],
+    "examples": [{ "en": "The room is completely empty.", "th": "ห้องว่างเปล่าไม่มีอะไรเลย" }, { "en": "I completely forgot my homework.", "th": "ฉันลืมการบ้านไปสนิทเลย" }],
     "collocations": ["completely different", "completely forget"]
   },
   {
@@ -928,7 +928,7 @@
     "ipa": { "us": "/ˈkæmpɪŋ/", "uk": "/ˈkæmpɪŋ/" },
     "th": "การตั้งแคมป์",
     "topics": ["hobbies_sport", "travel_transport"],
-    "examples": [{ "en": "We often go camping in the mountains.", "th": "พวกเราไปตั้งแคมป์บนภูเขาบ่อย ๆ" }, { "en": "Camping is cheaper than a hotel.", "th": "ตั้งแคมป์ถูกกว่าพักโรงแรม" }],
+    "examples": [{ "en": "We often go camping in the mountains.", "th": "พวกเราไปตั้งแคมป์บนภูเขาบ่อย ๆ" }, { "en": "Camping is cheaper than staying in a hotel.", "th": "ตั้งแคมป์ถูกกว่าพักโรงแรม" }],
     "collocations": ["go camping", "a camping trip"],
     "countability": "uncountable"
   },
@@ -978,7 +978,7 @@
     "ipa": { "us": "/hoʊp/", "uk": "/həʊp/" },
     "th": "ความหวัง (คำนาม)",
     "topics": ["feelings"],
-    "examples": [{ "en": "Don't lose hope.", "th": "อย่าหมดหวังนะ" }, { "en": "My hope is to visit England one day.", "th": "ความหวังของฉันคือได้ไปเที่ยวอังกฤษสักวัน" }],
+    "examples": [{ "en": "Don't lose hope.", "th": "อย่าหมดหวังนะ" }, { "en": "Don't give up hope. You can do it.", "th": "อย่าเพิ่งหมดหวังนะ คุณทำได้" }],
     "collocations": ["lose hope", "give up hope"],
     "countability": "both",
     "forms": { "plural": "hopes" }
@@ -1000,7 +1000,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/kæn/", "uk": "/kæn/" },
-    "th": "กระป๋อง (คำนาม; คำแบบอเมริกันของ tin)",
+    "th": "กระป๋อง (คำนาม; ใช้กับเครื่องดื่ม, อเมริกันใช้แทน tin)",
     "topics": ["food_drink", "shopping"],
     "examples": [{ "en": "I bought two cans of soup.", "th": "ฉันซื้อซุปมาสองกระป๋อง" }, { "en": "Put the empty cans in the bin.", "th": "เอากระป๋องเปล่าใส่ถังขยะ" }],
     "collocations": ["a can of soup", "an empty can"],
@@ -1029,8 +1029,7 @@
     "topics": ["work_study"],
     "examples": [{ "en": "A good education is very important.", "th": "การศึกษาที่ดีสำคัญมาก" }, { "en": "My aunt works in education.", "th": "ป้าของฉันทำงานด้านการศึกษา" }],
     "collocations": ["a good education", "higher education"],
-    "countability": "both",
-    "forms": { "plural": "educations" }
+    "countability": "uncountable"
   },
   {
     "id": "v-figure",
@@ -1052,9 +1051,9 @@
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/kɪl/", "uk": "/kɪl/" },
     "th": "ฆ่า, ทำให้ตาย",
-    "topics": ["weather_nature"],
+    "topics": ["weather_nature", "people_family"],
     "examples": [{ "en": "My cat kills mice.", "th": "แมวของฉันฆ่าหนู" }, { "en": "The storm killed three people.", "th": "พายุทำให้มีคนตายสามคน" }],
-    "collocations": ["kill time"],
+    "collocations": ["kill a fly"],
     "forms": { "past": "killed", "pastParticiple": "killed" }
   },
   {
@@ -1101,7 +1100,7 @@
     "ipa": { "us": "/ɪkˈstriːmli/", "uk": "/ɪkˈstriːmli/" },
     "th": "สุด ๆ, มากเป็นพิเศษ (แรงกว่า very)",
     "topics": ["function_words"],
-    "examples": [{ "en": "It is extremely hot today.", "th": "วันนี้ร้อนมาก ๆ" }, { "en": "The test was extremely difficult.", "th": "ข้อสอบยากสุด ๆ" }],
+    "examples": [{ "en": "It is extremely hot today.", "th": "วันนี้ร้อนสุด ๆ" }, { "en": "The test was extremely difficult.", "th": "ข้อสอบยากสุด ๆ" }],
     "collocations": ["extremely hot", "extremely important"]
   },
   {
@@ -1148,7 +1147,7 @@
     "th": "คนดัง, ดารา, เซเลบ",
     "topics": ["hobbies_sport", "people_family"],
     "examples": [{ "en": "A celebrity came to our school yesterday.", "th": "เมื่อวานมีคนดังมาที่โรงเรียนของพวกเรา" }, { "en": "Many celebrities live in big houses.", "th": "คนดังหลายคนอยู่ในบ้านหลังใหญ่" }],
-    "collocations": ["a famous celebrity", "a TV celebrity"],
+    "collocations": ["meet a celebrity", "a TV celebrity"],
     "countability": "countable",
     "forms": { "plural": "celebrities" }
   },
@@ -1284,7 +1283,7 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ɔːl/", "uk": "/ɔːl/" },
-    "th": "ทั้งตัว, หมดเลย (ขยายคุณศัพท์ เช่น ... wet)",
+    "th": "ไปหมด, ไปทั้งตัว (ขยายคุณศัพท์ เช่น ... wet)",
     "topics": ["function_words"],
     "examples": [{ "en": "After the rain, I was all wet.", "th": "หลังฝนตก ฉันเปียกไปทั้งตัว" }, { "en": "After a day in the sun, his face was all red.", "th": "หลังตากแดดทั้งวัน หน้าของเขาแดงไปหมดเลย" }],
     "collocations": ["all wet", "all alone"]
@@ -1397,7 +1396,7 @@
     "ipa": { "us": "/ɪɡˈzækt/", "uk": "/ɪɡˈzækt/" },
     "th": "ที่แน่ชัด, ไม่คลาดเคลื่อน (คุณศัพท์ เช่น the ... time)",
     "topics": ["numbers_money", "communication"],
-    "examples": [{ "en": "What is the exact time now?", "th": "ตอนนี้กี่โมงกี่นาทีแล้ว" }, { "en": "I want the exact address of the hotel.", "th": "ฉันอยากได้ที่อยู่ที่แน่นอนของโรงแรม" }],
+    "examples": [{ "en": "What is the exact time now?", "th": "ตอนนี้กี่โมงกี่นาทีแล้ว" }, { "en": "I need the exact address of the hotel.", "th": "ฉันต้องการที่อยู่ที่แน่นอนของโรงแรม" }],
     "collocations": ["the exact time", "the exact number"],
     "forms": { "gradable": "no" }
   },
@@ -1431,7 +1430,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˌɔːl ˈraɪt/", "uk": "/ˌɔːl ˈraɪt/" },
-    "th": "ปกติดี, ไม่เป็นไร (คล้าย OK แต่สุภาพกว่าเล็กน้อย)",
+    "th": "ปกติดี, ใช้ได้, ไม่เป็นไร (ความหมายเดียวกับ OK)",
     "topics": ["communication", "feelings"],
     "examples": [{ "en": "Are you all right? You look tired.", "th": "คุณเป็นอะไรหรือเปล่า ดูเหนื่อย ๆ นะ" }, { "en": "The food was all right, but not great.", "th": "อาหารก็ใช้ได้ แต่ไม่ได้อร่อยมาก" }],
     "collocations": ["be all right", "feel all right"],
@@ -1445,7 +1444,7 @@
     "ipa": { "us": "/keɪs/", "uk": "/keɪs/" },
     "th": "กล่องหรือซองใส่ของ (เช่น ใส่แว่น ใส่โทรศัพท์), กรณี",
     "topics": ["home", "shopping"],
-    "examples": [{ "en": "My phone has a blue case.", "th": "โทรศัพท์ของฉันมีเคสสีน้ำเงิน" }, { "en": "Put your glasses in the case.", "th": "ใส่แว่นตาของคุณไว้ในกล่อง" }],
+    "examples": [{ "en": "My phone has a blue case.", "th": "โทรศัพท์ของฉันมีเคสสีน้ำเงิน" }, { "en": "Put your glasses in the case.", "th": "ใส่แว่นตาของคุณไว้ในกล่องแว่นนะ" }],
     "collocations": ["a phone case", "a pencil case", "in that case"],
     "countability": "countable",
     "forms": { "plural": "cases" }
@@ -1470,7 +1469,7 @@
     "ipa": { "us": "/fɑːrm/", "uk": "/fɑːm/" },
     "th": "ทำฟาร์ม, ทำไร่ทำนา (กริยา)",
     "topics": ["work_study", "weather_nature"],
-    "examples": [{ "en": "My uncle farms rice in the north.", "th": "ลุงของฉันทำนาอยู่ทางเหนือ" }, { "en": "My grandfather farmed rice when he was young.", "th": "ตอนหนุ่ม ๆ คุณตาของฉันทำนา" }],
+    "examples": [{ "en": "My uncle farms in the north.", "th": "ลุงของฉันทำไร่ทำนาอยู่ทางเหนือ" }, { "en": "My grandfather farmed when he was young.", "th": "ตอนหนุ่ม ๆ คุณตาของฉันทำไร่ทำนา" }],
     "collocations": ["farm the land"],
     "forms": { "past": "farmed", "pastParticiple": "farmed" }
   },
@@ -1506,7 +1505,7 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈeni/", "uk": "/ˈeni/" },
-    "th": "อีกเลย, กว่านี้ (ในคำถามและปฏิเสธ วางหน้าคำเปรียบเทียบ)",
+    "th": "...กว่านี้อีก, บ้าง (วางหน้าคำเปรียบเทียบ ในคำถามและปฏิเสธ เช่น ... better)",
     "topics": ["function_words"],
     "examples": [{ "en": "I can't walk any faster.", "th": "ฉันเดินเร็วกว่านี้ไม่ได้แล้ว" }, { "en": "Is your cough any better today?", "th": "วันนี้อาการไอของคุณดีขึ้นบ้างไหม" }],
     "collocations": ["any better", "any faster"]
@@ -1519,7 +1518,7 @@
     "ipa": { "us": "/tʃek/", "uk": "/tʃek/" },
     "th": "การตรวจเช็ก (คำนาม เช่น a quick ...)",
     "topics": ["body_health", "work_study"],
-    "examples": [{ "en": "The mechanic did a check of our car.", "th": "ช่างตรวจเช็กรถของพวกเรา" }, { "en": "Security did a check of my bag at the airport.", "th": "เจ้าหน้าที่ตรวจกระเป๋าของฉันที่สนามบิน" }],
+    "examples": [{ "en": "The doctor gives me a check every year.", "th": "หมอตรวจร่างกายให้ฉันทุกปี" }, { "en": "Can you give my homework a check, please?", "th": "ช่วยตรวจการบ้านของฉันหน่อยได้ไหมคะ" }],
     "collocations": ["a health check", "a quick check"],
     "countability": "countable",
     "forms": { "plural": "checks" }
@@ -1557,7 +1556,7 @@
     "ipa": { "us": "/ˈflaɪɪŋ/", "uk": "/ˈflaɪɪŋ/" },
     "th": "การบิน, การเดินทางโดยเครื่องบิน",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "My mother doesn't like flying.", "th": "แม่ของฉันไม่ชอบนั่งเครื่องบิน" }, { "en": "Flying is faster than the train.", "th": "ไปเครื่องบินเร็วกว่ารถไฟ" }],
+    "examples": [{ "en": "My mother doesn't like flying.", "th": "แม่ของฉันไม่ชอบนั่งเครื่องบิน" }, { "en": "Flying is faster than going by train.", "th": "ไปเครื่องบินเร็วกว่าไปรถไฟ" }],
     "collocations": ["be afraid of flying"],
     "countability": "uncountable"
   },
@@ -1645,7 +1644,7 @@
     "ipa": { "us": "/ˈfɪnɪʃ/", "uk": "/ˈfɪnɪʃ/" },
     "th": "จุดจบ, เส้นชัย (คำนาม เช่น from start to ...)",
     "topics": ["hobbies_sport", "time_dates"],
-    "examples": [{ "en": "I watched the film from start to finish.", "th": "ฉันดูหนังตั้งแต่ต้นจนจบ" }, { "en": "We were very tired at the finish.", "th": "ถึงเส้นชัยพวกเราก็เหนื่อยมาก" }],
+    "examples": [{ "en": "I watched the film from start to finish.", "th": "ฉันดูหนังตั้งแต่ต้นจนจบ" }, { "en": "We ran ten kilometres. We were very tired at the finish.", "th": "พวกเราวิ่งสิบกิโลเมตร ถึงเส้นชัยก็เหนื่อยมาก" }],
     "collocations": ["from start to finish", "the finish line"],
     "countability": "countable",
     "forms": { "plural": "finishes" }
@@ -1717,7 +1716,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈfɜːrðər/", "uk": "/ˈfɜːðə/" },
-    "th": "อีก (ข้อมูล คำถาม), ไกลออกไปอีก (รูปเปรียบเทียบอีกแบบของ far)",
+    "th": "เพิ่มเติม (ข้อมูล คำถาม), ไกลกว่า (รูปเปรียบเทียบของ far)",
     "topics": ["communication", "function_words"],
     "examples": [{ "en": "Are there any further questions?", "th": "มีคำถามเพิ่มเติมอีกไหม" }, { "en": "The station is further than the bank.", "th": "สถานีอยู่ไกลกว่าธนาคาร" }],
     "collocations": ["further information", "further questions"],
@@ -1742,7 +1741,7 @@
     "pos": "pronoun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈenibədi/", "uk": "/ˈenibədi/" },
-    "th": "ใครสักคน, ใครก็ได้ (ภาษาพูด ในคำถามและปฏิเสธ)",
+    "th": "ใครสักคน, ใครก็ได้ (ลงท้าย -body)",
     "topics": ["function_words"],
     "examples": [{ "en": "Is anybody at home?", "th": "มีใครอยู่บ้านไหม" }, { "en": "I didn't see anybody in the office.", "th": "ฉันไม่เห็นใครในสำนักงานเลย" }],
     "collocations": ["is anybody there"]
@@ -1780,7 +1779,7 @@
     "ipa": { "us": "/ɡʊd/", "uk": "/ɡʊd/" },
     "th": "ประโยชน์, ความดี (คำนาม เช่น do you ...)",
     "topics": ["body_health", "function_words"],
-    "examples": [{ "en": "Exercise does you good.", "th": "การออกกำลังกายมีประโยชน์ต่อร่างกาย" }, { "en": "It is no good. I can't open the door.", "th": "ไม่มีประโยชน์ ฉันเปิดประตูไม่ได้" }],
+    "examples": [{ "en": "Exercise does you good.", "th": "การออกกำลังกายมีประโยชน์ต่อร่างกาย" }, { "en": "It is no good. I can't open the door.", "th": "ไม่ได้ผลเลย ฉันเปิดประตูไม่ได้" }],
     "collocations": ["do you good", "no good"],
     "countability": "uncountable"
   },
