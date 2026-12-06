@@ -191,6 +191,28 @@ describe("exerciseSchema", () => {
     expect(exerciseSchema.safeParse({ ...(valid.free_write as object), minWords: 0 }).success).toBe(false);
   });
 
+  describe("checklist (free_write, speak_answer): what the learner ticks after the task", () => {
+    const items = [{ th: "ขึ้นต้นด้วย In my opinion," }, { th: "นับคำได้ 100-120 คำ", en: "100-120 words" }];
+    it("is accepted on free_write and speak_answer, 2 to 10 items of { th, en? }", () => {
+      expect(exerciseSchema.safeParse({ ...(valid.free_write as object), checklist: items }).success).toBe(true);
+      expect(exerciseSchema.safeParse({ ...(valid.speak_answer as object), checklist: items }).success).toBe(true);
+      expect(exerciseSchema.safeParse({ ...(valid.free_write as object), checklist: Array.from({ length: 10 }, () => items[0]) }).success).toBe(true);
+    });
+    it("is refused on any other type", () => {
+      for (const [type, ex] of Object.entries(valid)) {
+        if (type === "free_write" || type === "speak_answer") continue;
+        expect(exerciseSchema.safeParse({ ...(ex as object), checklist: items }).success, type).toBe(false);
+      }
+    });
+    it("refuses fewer than 2 or more than 10 items, an empty or Thai-less th, an empty en, and unknown keys", () => {
+      const bad = [
+        [items[0]], Array.from({ length: 11 }, () => items[0]), [items[0], { th: "" }], [items[0], { th: "In my opinion," }],
+        [items[0], { th: "นับคำ", en: "" }], [items[0], { th: " นับคำ" }], [items[0], { th: "นับคำ", note: "x" }],
+      ];
+      for (const checklist of bad) expect(exerciseSchema.safeParse({ ...(valid.free_write as object), checklist }).success, JSON.stringify(checklist)).toBe(false);
+    });
+  });
+
   it("lets optional fields be omitted", () => {
     const { ipa: _i, ...r } = valid.repeat_after_me as Record<string, unknown>;
     void _i;

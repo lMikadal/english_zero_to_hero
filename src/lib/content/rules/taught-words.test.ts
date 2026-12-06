@@ -21,6 +21,15 @@ describe("learnerEnglish", () => {
       ["text", "A cat."], ["questions[0].question", "What is it?"], ["questions[0].choices[0]", "A cat"], ["questions[0].choices[1]", "A dog"],
     ]);
   });
+  it("lists the English of checklist items (shown next to their Thai) of free_write and speak_answer", () => {
+    const ex: Exercise = {
+      id: exId(1, "write"), type: "free_write", instruction, prompt: "Write an email.", minWords: 10,
+      checklist: [{ th: "ขึ้นต้นด้วย Dear + ชื่อ", en: "Dear + a name," }, { th: "นับคำ" }],
+    };
+    expect(learnerEnglish(ex).map((f) => [f.field, f.text, f.bilingual])).toEqual([["prompt", "Write an email.", true], ["checklist[0].en", "Dear + a name,", true]]);
+    const sp: Exercise = { id: exId(1, "speak"), type: "speak_answer", instruction, prompt: "Talk.", sampleAnswer: "Hi.", checklist: [{ th: "ทักทาย", en: "Say hello" }, { th: "บอกชื่อ" }] };
+    expect(learnerEnglish(sp).map((f) => f.field)).toEqual(["prompt", "sampleAnswer", "checklist[0].en"]);
+  });
   it("uses the model answer (accept[0]) of translate_th_en, not every alternative", () => {
     const ex: Exercise = { id: exId(1, "write"), type: "translate_th_en", instruction, th: "ไทย", accept: ["Hello", "Pleased"] };
     expect(learnerEnglish(ex).map((f) => f.text)).toEqual(["Hello"]);
