@@ -1,0 +1,260 @@
+{
+  "day": 365,
+  "phase": 4,
+  "week": 53,
+  "type": "challenge",
+  "cefr": "B1",
+  "title": {
+    "en": "Final challenge: my year of English",
+    "th": "ภารกิจปิดหลักสูตร: ปีของฉันกับภาษาอังกฤษ"
+  },
+  "objectives": [
+    {
+      "en": "Give a two-minute talk about your year of English",
+      "th": "พูด 2 นาทีเรื่องปีของคุณกับภาษาอังกฤษ"
+    },
+    {
+      "en": "Say where you started, what was hard, what helped, what you can do now and your next goal",
+      "th": "เล่าว่าเริ่มจากตรงไหน อะไรยาก อะไรช่วยได้ ตอนนี้ทำอะไรได้แล้ว และเป้าหมายต่อไป"
+    },
+    {
+      "en": "Hear a model talk first, then check your talk with a list and give yourself a score",
+      "th": "ฟังตัวอย่างก่อน แล้วตรวจการพูดของตัวเองด้วยรายการ และให้คะแนนตัวเอง"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up: pauses in a long talk",
+        "th": "อุ่นเครื่อง: การหยุดในการพูดยาว"
+      },
+      "exercises": [
+        {
+          "id": "d365-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม หยุดสั้น ๆ หลัง A year ago และหยุดยาวขึ้นที่จุด การหยุดช่วยให้คนฟังตามทัน"
+          },
+          "text": "A year ago, my English was not very good. So I made a plan.",
+          "ipa": "/ə jɪr əˈɡoʊ maɪ ˈɪŋɡlɪʃ wəz nɑːt ˈveri ɡʊd soʊ aɪ meɪd ə plæn/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen: a model talk",
+        "th": "ฟัง: ตัวอย่างการพูด"
+      },
+      "exercises": [
+        {
+          "id": "d365-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังแดนพูดเรื่องปีของเขากับภาษาอังกฤษทั้งหมดก่อน (ราว 2 นาที) แล้วตอบคำถาม"
+          },
+          "audioText": "My year of English. A year ago, my English was not very good. I could read reports at the hospital, but I was too shy to speak. When a family asked me a question in English, I often called a colleague. I wish I had started earlier! Then I made a plan, and I have been learning English for a year now, thirty minutes every day. What was hard? Listening was the hardest thing. People spoke so fast, and at first I understood almost nothing. The grammar was difficult too, and the past perfect was the most difficult of all. What helped me? First, I listened to short stories every morning in the car. Also, I practised conversations with Emma, who is very patient. She told me not to worry about mistakes. For example, I once asked a patient's mother, \"How old are you?\" when I wanted to ask, \"How are you?\" We both laughed. What can I do now? I can have a conversation with a patient's family, write a polite email and give a short presentation at work. Last month I read a whole book in English! My next goal is my trip to England in the spring. If everything goes well, I will visit museums and talk to people there in English. I'm a little nervous, but I'm ready. If I had stopped in the first month, I would never have come this far. So don't stop. A little every day works.",
+          "question": {
+            "en": "What was the hardest thing for Dan?",
+            "th": "อะไรยากที่สุดสำหรับแดน"
+          },
+          "choices": [
+            "Listening",
+            "Writing emails",
+            "Reading reports"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d365-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังอีกครั้ง แล้วตอบว่าเป้าหมายต่อไปของแดนคืออะไร"
+          },
+          "audioText": "My year of English. A year ago, my English was not very good. I could read reports at the hospital, but I was too shy to speak. When a family asked me a question in English, I often called a colleague. I wish I had started earlier! Then I made a plan, and I have been learning English for a year now, thirty minutes every day. What was hard? Listening was the hardest thing. People spoke so fast, and at first I understood almost nothing. The grammar was difficult too, and the past perfect was the most difficult of all. What helped me? First, I listened to short stories every morning in the car. Also, I practised conversations with Emma, who is very patient. She told me not to worry about mistakes. For example, I once asked a patient's mother, \"How old are you?\" when I wanted to ask, \"How are you?\" We both laughed. What can I do now? I can have a conversation with a patient's family, write a polite email and give a short presentation at work. Last month I read a whole book in English! My next goal is my trip to England in the spring. If everything goes well, I will visit museums and talk to people there in English. I'm a little nervous, but I'm ready. If I had stopped in the first month, I would never have come this far. So don't stop. A little every day works.",
+          "question": {
+            "en": "What is Dan's next goal?",
+            "th": "เป้าหมายต่อไปของแดนคืออะไร"
+          },
+          "choices": [
+            "His trip to England in the spring",
+            "A new job in England",
+            "Teaching English at a school"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d365-listen-03",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "I have been learning English for a year now.",
+          "accept": [
+            "I've been learning English for a year now."
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak: my year of English",
+        "th": "พูด: ปีของฉันกับภาษาอังกฤษ"
+      },
+      "exercises": [
+        {
+          "id": "d365-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "A year ago, my English was not very good.",
+            "I wish I had started earlier!",
+            "I have been learning English for a year now.",
+            "Listening was the hardest thing.",
+            "I practised conversations with Emma, who is very patient.",
+            "Now I can write a polite email.",
+            "My next goal is my trip to England in the spring.",
+            "If I had stopped in the first month, I would never have come this far.",
+            "So don't stop. A little every day works."
+          ]
+        },
+        {
+          "id": "d365-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ภารกิจปิดหลักสูตร: พูด 2 นาทีเรื่อง My year of English เตรียมโน้ตสั้น ๆ 5 ข้อก่อนพูด แล้วพูดให้ครบตามรายการ: (1) จุดเริ่มต้น: เมื่อปีที่แล้วภาษาอังกฤษของคุณเป็นอย่างไร (2) อะไรยาก (3) อะไรช่วยได้ (4) ตอนนี้ทำอะไรได้แล้ว (5) เป้าหมายต่อไป ใช้ I have been learning ..., I wish ... และ If ... อย่างน้อยอย่างละครั้ง และหยุดสั้น ๆ ระหว่างแต่ละส่วน พูดเสร็จแล้วฟังเสียงตัวเอง แล้วให้คะแนนตัวเอง 1 คะแนนต่อ 1 ข้อที่พูดครบ (เต็ม 5) ข้อไหนยังขาด ให้พูดใหม่อีกรอบ"
+          },
+          "prompt": "Give a two-minute talk: My year of English. Say where you started, what was hard, what helped you, what you can do now and what your next goal is.",
+          "sampleAnswer": "My year of English. A year ago, I could only say hello and thank you. I have been learning English for a year now, thirty minutes every evening after work. The hardest thing was speaking, because I was shy. What helped me most was repeating short sentences every day. Now I can talk to customers at my shop and write short emails. I wish I had more time, but if I continue, I will be ready for my holiday in Japan next year.",
+          "keywords": [
+            "have been",
+            "wish"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: Dan's talk and a last message",
+        "th": "อ่าน: การพูดของแดน และข้อความปิดท้าย"
+      },
+      "exercises": [
+        {
+          "id": "d365-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "My year of English. A year ago, my English was not very good. I could read reports at the hospital, but I was too shy to speak. When a family asked me a question in English, I often called a colleague. I wish I had started earlier! Then I made a plan, and I have been learning English for a year now, thirty minutes every day. What was hard? Listening was the hardest thing. People spoke so fast, and at first I understood almost nothing. The grammar was difficult too, and the past perfect was the most difficult of all. What helped me? First, I listened to short stories every morning in the car. Also, I practised conversations with Emma, who is very patient. She told me not to worry about mistakes. For example, I once asked a patient's mother, \"How old are you?\" when I wanted to ask, \"How are you?\" We both laughed. What can I do now? I can have a conversation with a patient's family, write a polite email and give a short presentation at work. Last month I read a whole book in English! My next goal is my trip to England in the spring. If everything goes well, I will visit museums and talk to people there in English. I'm a little nervous, but I'm ready. If I had stopped in the first month, I would never have come this far. So don't stop. A little every day works.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did Dan often call a colleague a year ago?",
+                "th": "เมื่อปีที่แล้ว ทำไมแดนมักโทรหาเพื่อนร่วมงาน"
+              },
+              "choices": [
+                "He was too shy to speak English.",
+                "He was too busy.",
+                "His phone was broken."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Emma tell Dan?",
+                "th": "เอ็มม่าบอกแดนว่าอะไร"
+              },
+              "choices": [
+                "Not to worry about mistakes",
+                "To stop learning grammar",
+                "To read reports every day"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What can Dan do now?",
+                "th": "ตอนนี้แดนทำอะไรได้แล้ว"
+              },
+              "choices": [
+                "Have a conversation with a patient's family",
+                "Speak Thai to Emma's parents",
+                "Teach English at a school"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "d365-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "ยินดีด้วย! คุณเรียนครบทั้ง 365 วันแล้ว จากวันแรกที่เริ่มด้วย hello วันนี้คุณเล่าเรื่อง เล่าคำพูดของคนอื่น แสดงความเห็น และพูดถึงแผนในอนาคตเป็นภาษาอังกฤษได้ ทั้งหมดนี้มาจากความพยายามวันละนิดของคุณเอง ภาษาไม่มีวันเรียนจบ ขอให้ฝึกต่อวันละนิดทุกวัน แล้วคุณจะเก่งขึ้นเรื่อย ๆ อ่านข้อความปิดท้ายแล้วตอบคำถาม"
+          },
+          "text": "Congratulations! You have finished all 365 days. A year ago, you started with hello and goodbye. Now you can tell a story, report what people said, give your opinion and talk about your plans for the future. That is a big achievement, and you did it yourself, a little every day. Learning a language never ends, so continue a little every day: read a short story, listen to a song or have a conversation in English. Thank you for learning with Leo, Rose, Dan, Nan, Ray, Mali and Emma. We are very proud of you. Good luck!",
+          "questions": [
+            {
+              "question": {
+                "en": "What does the message ask you to do?",
+                "th": "ข้อความนี้ชวนให้คุณทำอะไร"
+              },
+              "choices": [
+                "Continue a little every day",
+                "Stop for a year",
+                "Start again from the first day"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write: my next goal",
+        "th": "เขียน: เป้าหมายต่อไปของฉัน"
+      },
+      "exercises": [
+        {
+          "id": "d365-write-01",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เป้าหมายต่อไปของฉันคือการอ่านหนังสือภาษาอังกฤษให้จบหนึ่งเล่ม",
+          "accept": [
+            "My next goal is to read a whole book in English",
+            "My next goal is to read a whole English book",
+            "My next goal is to read one whole book in English",
+            "My next goal is to read one whole English book",
+            "My next goal is to finish a book in English",
+            "My next goal is to finish an English book",
+            "My next goal is to finish one book in English",
+            "My next goal is to finish one English book",
+            "My next goal is to read a book in English",
+            "My next goal is to read an English book",
+            "My next goal is to read one book in English",
+            "My next goal is to read one English book"
+          ]
+        },
+        {
+          "id": "d365-write-02",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียนข้อความถึงตัวเองในอีกหนึ่งปีข้างหน้า 5-6 ประโยค: ตอนนี้คุณทำอะไรได้แล้ว คุณจะฝึกต่ออย่างไร (ทุกวันทำอะไร) และเป้าหมายต่อไปของคุณ ใช้ I have been learning ... และ I am going to ... แล้วเก็บไว้อ่านในปีหน้า"
+          },
+          "prompt": "Write a short message to yourself for next year. Say what you can do now, how you will continue to practise every day and what your next goal is. Use I have been learning ... and I am going to ...",
+          "minWords": 40
+        }
+      ]
+    }
+  ]
+}

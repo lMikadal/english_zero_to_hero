@@ -239,7 +239,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "The final interview: our teacher Emma. Emma, who comes from England, has been teaching at our school since the beginning of the year. We asked her ten questions, and here are her answers. When she arrived, she had never eaten spicy food, but now she loves it. She told us that her first month had been hard, although everyone was kind. She is used to the hot weather now, but she said that she wasn't used to the traffic yet. Her favourite Thai statement means \"Don't worry, it's fine.\" If she hadn't come to Bangkok, she would never have met us! Her wish for next year? \"I wish I could talk to all your parents in Thai,\" she said. Therefore, she will continue her lessons.",
+          "text": "The final interview: our teacher Emma. Emma, who comes from England, has been teaching at our school since she arrived in Bangkok. We asked her ten questions, and here are her answers. When she arrived, she had never eaten spicy food, but now she loves it. She told us that her first month had been hard, although everyone was kind. She is used to the hot weather now, but she said that she wasn't used to the traffic yet. Her favourite Thai statement means \"Don't worry, it's fine.\" If she hadn't come to Bangkok, she would never have met us! Her wish for next year? \"I wish I could talk to all your parents in Thai,\" she said. Therefore, she will continue her lessons.",
           "questions": [
             {
               "question": {
@@ -247,7 +247,7 @@
                 "th": "เอ็มม่าสอนที่โรงเรียนมานานเท่าไร"
               },
               "choices": [
-                "Since the beginning of the year",
+                "Since she arrived in Bangkok",
                 "For ten years",
                 "Since last week"
               ],
