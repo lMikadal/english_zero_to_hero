@@ -20,6 +20,16 @@ vi.mock("@/db/queries/home", () => ({
   getLearnerHome: async () => ({ currentDay: 1, streak: { current: 0, longest: 0 }, activeToday: false, courseComplete: false, blockingCheckpoint: null, checkpointNote: null }),
 }));
 vi.mock("@/db/queries/practice", () => ({ listDoneDays: async () => [{ day: 1, score: 0.9, completedAt: new Date("2026-11-25T10:00:00Z") }] }));
+vi.mock("@/db/queries/progress-page", () => ({
+  getProgressPage: async () => ({
+    cefr: { level: "preA1", next: { level: "A1", checkpointDay: 60, minKnownWords: 310 }, percentToNext: 0 },
+    words: { known: 0, learned: 0, byLevel: [] },
+    plan: { done: 0, total: 365, status: "on_track", daysBehind: 0, projectedFinish: null, courseComplete: false },
+    streak: { current: 0, longest: 0 },
+    checkpoints: [],
+    weakPoints: [],
+  }),
+}));
 vi.mock("@/lib/content/repo", () => ({ getLesson: () => null }));
 vi.mock("@/lib/srs/cards", () => ({ getReviewSummary: async () => ({ due: 3, withCard: 5 }) }));
 vi.mock("@/app/(learn)/access", () => ({ getAccent: async () => "us" }));

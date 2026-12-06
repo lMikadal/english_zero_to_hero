@@ -2,7 +2,8 @@
 import { and, eq } from "drizzle-orm";
 import { getCheckpoint } from "@/lib/content/repo";
 import { COURSE_DAYS } from "@/lib/progress/config";
-import { daysBetween, localDate, resolveTimeZone } from "@/lib/progress/dates";
+import { localDate, resolveTimeZone } from "@/lib/progress/dates";
+import { displayedStreak } from "@/lib/progress/streak";
 import { activityDays, progress, streaks } from "../schema";
 import type { DbOrTx } from "../types";
 import { getCheckpointGate, getCheckpointOverview, type CheckpointContent } from "./checkpoints";
@@ -51,11 +52,9 @@ export async function getLearnerHome(
   const latest = open.at(-1);
   const checkpointNote = latest && latest.status !== "passed" ? { afterDay: latest.afterDay, status: latest.status } : null;
 
-  const lastActive = streakRow?.lastActiveDate;
-  const alive = lastActive != null && daysBetween(lastActive, today) <= 1;
   return {
     currentDay: profile.currentDay,
-    streak: { current: alive ? streakRow.current : 0, longest: streakRow?.longest ?? 0 },
+    streak: displayedStreak(streakRow, today),
     activeToday: active !== undefined,
     courseComplete: last?.status === "done",
     blockingCheckpoint: gate.blocking,
