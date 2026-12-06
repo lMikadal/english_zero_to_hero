@@ -97,7 +97,8 @@ function RecordBlock({ compare }: { compare: boolean }) {
       </div>
       {mainButton ? (
         <div className="flex flex-wrap gap-2">
-          <button ref={main} type="button" className={mainButton.cls} disabled={mainButton.disabled} onClick={mainButton.onClick}>
+          {/* aria-disabled, not disabled: a disabled button loses the keyboard focus, and it would not come back */}
+          <button ref={main} type="button" className={`${mainButton.cls} aria-disabled:opacity-60`} aria-disabled={mainButton.disabled || undefined} onClick={mainButton.disabled ? undefined : mainButton.onClick}>
             {mainButton.icon ? <span aria-hidden="true" className="text-[11px]">{mainButton.icon}</span> : null}
             {mainButton.label}
           </button>

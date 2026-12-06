@@ -38,6 +38,8 @@ export function useRecorder(): Recorder {
   const audio = useRef<HTMLAudioElement | null>(null);
   const ticker = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
   const elapsed = useRef(0);
+  const startedAt = useRef(0);
+  const asking = useRef(false); // getUserMedia not answered yet
 
   const clearTimers = useCallback(() => {
     clearInterval(ticker.current);
@@ -58,6 +60,7 @@ export function useRecorder(): Recorder {
   /** Ends everything of the current session: recorder (its data ignored), microphone, timers, playback, URL. */
   const abandon = useCallback(() => {
     session.current += 1;
+    asking.current = false;
     clearTimers();
     const r = recorder.current;
     recorder.current = null;
@@ -94,12 +97,14 @@ export function useRecorder(): Recorder {
     abandon();
     const mine = session.current;
     dispatch({ type: "ask" });
+    asking.current = true;
     navigator.mediaDevices.getUserMedia({ audio: true }).then(
       (s) => {
         if (mine !== session.current) {
-          stopTracks(s); // answered after a retake or unmount
+          stopTracks(s); // answered after a retake, a cancel or unmount
           return;
         }
+        asking.current = false;
         stream.current = s;
         const mime = pickMimeType(typeof MediaRecorder.isTypeSupported === "function" ? (t) => MediaRecorder.isTypeSupported(t) : undefined);
         let r: MediaRecorder;
@@ -136,15 +141,18 @@ export function useRecorder(): Recorder {
         recorder.current = r;
         dispatch({ type: "granted" });
         elapsed.current = 0;
+        startedAt.current = Date.now();
         // one timer for the clock and the limit, so the shown time reaches the maximum exactly when it stops
         ticker.current = setInterval(() => {
           elapsed.current += 1;
           dispatch({ type: "tick" });
-          if (elapsed.current >= MAX_RECORDING_SECONDS) stop();
+          // the wall clock too: a throttled tab ticks late, and the recording must not outgrow the limit unnoticed
+          if (elapsed.current >= MAX_RECORDING_SECONDS || Date.now() - startedAt.current >= MAX_RECORDING_SECONDS * 1000) stop();
         }, 1000);
       },
       (e: unknown) => {
         if (mine !== session.current) return;
+        asking.current = false;
         dispatch({ type: "fail", failure: classifyMicError(e) });
       },
     );
@@ -163,9 +171,15 @@ export function useRecorder(): Recorder {
   }, [playing, pauseMine]);
 
   const silence = useCallback(() => {
+    if (asking.current) {
+      // The learner chose to listen while the permission prompt was open: a grant that comes now must not record the original.
+      abandon();
+      dispatch({ type: "discard" });
+      return;
+    }
     stop();
     pauseMine();
-  }, [stop, pauseMine]);
+  }, [abandon, stop, pauseMine]);
 
   useEffect(() => abandon, [abandon]);
 
