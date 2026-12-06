@@ -48,7 +48,7 @@ export function checkModelMeetsChecklist(ctx: RuleContext): Problem[] {
       if (ex.type !== "free_write" && ex.type !== "speak_answer") continue;
       for (const group of checklistGroups(ex.instruction.th)) {
         if (models.some((m) => group.some((g) => has(m, g)))) continue;
-        problems.push({ rule: MODEL_MEETS_CHECKLIST_RULE, file, id: ex.id, severity: "error", message: `the checklist asks for ${group.map((g) => `"${g}"`).join(" or ")}, but no model text of this challenge (read_passage / listening) uses any of them. The model must pass its own checklist: add one to the model, or change the list.` });
+        problems.push({ rule: MODEL_MEETS_CHECKLIST_RULE, file, id: ex.id, message: `the checklist asks for ${group.map((g) => `"${g}"`).join(" or ")}, but no model text of this challenge (read_passage / listening) uses any of them. The model must pass its own checklist: add one to the model, or change the list.` });
       }
     }
   }
@@ -64,7 +64,7 @@ export function checkOpenerNotLast(ctx: RuleContext): Problem[] {
       const answers = ex.type === "translate_th_en" ? ex.accept : ex.type === "arrange_words" ? [ex.answer, ...(ex.accept ?? [])] : [];
       for (const a of answers) {
         const m = OPENER_LAST.exec(a.toLowerCase().replace(/[.!?\s]+$/, ""));
-        if (m) problems.push({ rule: OPENER_NOT_LAST_RULE, file, id: ex.id, severity: "error", message: `"${a}" ends with "${m[1]}", which opens a sentence (or sits between commas), never ends one. Remove this answer or move the phrase to the front ("${m[1][0].toUpperCase()}${m[1].slice(1)}, ...").` });
+        if (m) problems.push({ rule: OPENER_NOT_LAST_RULE, file, id: ex.id, message: `"${a}" ends with "${m[1]}", which opens a sentence (or sits between commas), never ends one. Remove this answer or move the phrase to the front ("${m[1][0].toUpperCase()}${m[1].slice(1)}, ...").` });
       }
     }
   }
