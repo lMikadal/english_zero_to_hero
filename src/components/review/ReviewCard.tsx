@@ -2,6 +2,7 @@
 // One side of a card, drawn from CARD_FACES (faces.ts). It never looks at the direction.
 import type { ReactNode } from "react";
 import { AudioFallback, PlayButtons, useExerciseAudio } from "@/components/audio/AudioControls";
+import { posLabelTh } from "@/lib/content/pos-label";
 import { CARD_FACES, type FaceItem, type FaceItemKind } from "./faces";
 import type { ReviewItem } from "./session-state";
 
@@ -21,7 +22,12 @@ function AudioRow({ word }: { word: string }) {
 }
 
 const RENDER: Record<FaceItemKind, (item: ReviewItem, size: FaceItem["size"]) => ReactNode> = {
-  word: (c, size) => <p lang="en" className={`break-words font-bold leading-snug ${WORD_SIZE[size]}`}>{c.word}</p>,
+  word: (c, size) => (
+    <>
+      <p lang="en" className={`break-words font-bold leading-snug ${WORD_SIZE[size]}`}>{c.word}</p>
+      {c.pos && <p className="text-sm text-muted">{posLabelTh(c.pos)}</p>}
+    </>
+  ),
   ipa: (c, size) => (c.ipa ? <p lang="en-fonipa" className={`text-muted ${IPA_SIZE[size]}`}>{c.ipa}</p> : null),
   audio: (c) => <AudioRow word={c.word} />,
   th: (c, size) => <p className={`break-words font-bold leading-snug ${TH_SIZE[size]}`}>{c.th}</p>,

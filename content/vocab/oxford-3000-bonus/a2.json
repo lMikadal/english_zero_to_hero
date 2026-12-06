@@ -1,0 +1,36 @@
+[
+  {
+    "id": "v-against",
+    "word": "against",
+    "pos": "preposition",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/əˈɡenst/", "uk": "/əˈɡenst/" },
+    "th": "แข่งกับ, ไม่เห็นด้วยกับ, พิง (ชิดกับ)",
+    "topics": ["function_words"],
+    "examples": [{ "en": "Thailand will play against Japan on Sunday.", "th": "ไทยจะแข่งกับญี่ปุ่นวันอาทิตย์" }, { "en": "Put the table against the wall.", "th": "วางโต๊ะชิดผนัง" }],
+    "collocations": ["play against", "be against an idea"]
+  },
+  {
+    "id": "v-among",
+    "word": "among",
+    "pos": "preposition",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/əˈmʌŋ/", "uk": "/əˈmʌŋ/" },
+    "th": "ท่ามกลาง, ในหมู่ (มากกว่าสองอย่าง)",
+    "topics": ["function_words"],
+    "examples": [{ "en": "I found my key among the books on my desk.", "th": "ฉันเจอกุญแจอยู่ท่ามกลางหนังสือบนโต๊ะ" }, { "en": "This film is popular among young people.", "th": "หนังเรื่องนี้ดังในหมู่คนหนุ่มสาว" }],
+    "collocations": ["among friends"]
+  },
+  {
+    "id": "v-average",
+    "word": "average",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈævərɪdʒ/", "uk": "/ˈævərɪdʒ/" },
+    "th": "เฉลี่ย, ปานกลาง (ระดับทั่วไป ไม่มากไม่น้อย)",
+    "topics": ["numbers_money"],
+    "examples": [{ "en": "The average age of the students in my class is twenty.", "th": "นักเรียนในห้องของฉันอายุเฉลี่ยยี่สิบปี" }, { "en": "My son is not the best student. He is an average student.", "th": "ลูกชายของฉันไม่ใช่นักเรียนที่เก่งที่สุด เขาเป็นนักเรียนระดับกลาง ๆ" }],
+    "collocations": ["the average age", "an average student"],
+    "forms": { "gradable": "no" }
+  }
+]

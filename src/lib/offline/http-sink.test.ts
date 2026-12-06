@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { API, type AttemptInput, type CompleteCheckpointRequest, type CompleteCheckpointResponse, type CompleteLessonRequest, type CompleteLessonResponse, type CompletePracticeRequest, type CompletePracticeResponse } from "@/lib/attempts/contract";
 import { API_SRS, type CompleteReviewRequest, type CompleteReviewResponse, type ReviewInput } from "@/lib/srs/contract";
+import { API_BONUS, type LearnBonusRequest, type LearnBonusResponse } from "@/lib/bonus/contract";
 import { createHttpSink, getSyncSink } from "./http-sink";
 
 type Reply = { status: number; body?: unknown; retryAfter?: string; notJson?: boolean } | Error | "hang";
@@ -477,13 +478,13 @@ describe("createHttpSink: S4-S6", () => {
 
   it("S6: getState reports pending counts and the status through the whole cycle", async () => {
     const t = setup([{ status: 500 }, okFor(1)]);
-    expect(t.sink.getState()).toEqual({ pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, status: "idle" });
+    expect(t.sink.getState()).toEqual({ pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, status: "idle" });
     const seen: string[] = [];
     t.sink.subscribe(() => seen.push(t.sink.getState().status));
     t.sink.sendAttempt(attempt(1));
     void t.sink.completeLesson(completion);
     await settle();
-    expect(t.sink.getState()).toEqual({ pending: 2, pendingAttempts: 1, pendingReviews: 0, pendingReviewCompletions: 0, status: "retrying" });
+    expect(t.sink.getState()).toEqual({ pending: 2, pendingAttempts: 1, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, status: "retrying" });
     expect(seen).toContain("sending");
     expect(seen).toContain("retrying");
   });
@@ -957,5 +958,33 @@ describe("createHttpSink: a rejected completion carries the server's error code"
     const d = setup([{ status: 400, body: { error: "invalid_body" } }]);
     expect(await d.sink.completeCheckpoint(checkpointReq)).toEqual({ status: "rejected", code: 400, error: "invalid_body" });
     expect(a.sink.pendingCount() + b.sink.pendingCount() + c.sink.pendingCount()).toBe(0);
+  });
+});
+
+describe("learnBonus (POST /api/bonus/learn through the queue)", () => {
+  const learnReq: LearnBonusRequest = { id: uuid(4242), level: "A1", vocabIds: ["v-afraid", "v-become"], learnedAt: "2026-11-28T10:30:00.000Z" };
+  const learnResponse: LearnBonusResponse = { level: "A1", created: 4, learned: 2, total: 100 };
+
+  it("waits for earlier items, posts the request to API_BONUS.learn and resolves done", async () => {
+    const t = setup([okFor(1), { status: 200, body: learnResponse }]);
+    t.sink.sendAttempt(attempt(1));
+    expect(await t.sink.learnBonus(learnReq)).toEqual({ status: "done", response: learnResponse });
+    expect(t.calls.map((c) => c.url)).toEqual([API.attempts, API_BONUS.learn]);
+    expect(t.calls[1].body).toEqual(learnReq);
+  });
+  it("the same request id twice is queued once; offline it resolves queued and is sent later; a 409 settles rejected with the code", async () => {
+    const t = setup([new Error("offline"), { status: 200, body: learnResponse }]);
+    const p1 = t.sink.learnBonus(learnReq);
+    expect(t.sink.learnBonus(learnReq)).toBe(p1);
+    expect(await p1).toEqual({ status: "queued" });
+    expect(t.sink.getState()).toMatchObject({ pending: 1, pendingBonus: 1, pendingReviewCompletions: 0 });
+    await t.runTimer();
+    expect(t.sink.pendingCount()).toBe(0);
+    const u = setup([{ status: 409, body: { error: "locked_deck" } }]);
+    expect(await u.sink.learnBonus(learnReq)).toEqual({ status: "rejected", code: 409, error: "locked_deck" });
+  });
+  it("a body of another shape is not accepted as the answer", async () => {
+    const t = setup([{ status: 200, body: completeResponse }]);
+    expect(await t.sink.learnBonus(learnReq)).toEqual({ status: "queued" });
   });
 });

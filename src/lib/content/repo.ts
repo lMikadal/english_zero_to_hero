@@ -6,6 +6,8 @@ import fs from "node:fs";
 import path from "node:path";
 import type { VocabLookup } from "@/components/exercises/types";
 import { acceptedSpellings } from "@/lib/answers/spell-word";
+import { BONUS_DIR, BONUS_LEVELS } from "@/lib/bonus/config";
+import type { BonusDeck } from "@/lib/bonus/decks";
 import { loadCheckpoint, loadLesson } from "./loader";
 import { isCheckpointDay, type Checkpoint } from "./checkpoint-schema";
 import { vocabItemSchema, type Lesson, type VocabItem } from "./schema";
@@ -105,6 +107,26 @@ export function vocabReader(root = defaultRoot()): (id: string) => VocabItem | n
   return (id) => index.get(id) ?? null;
 }
 
+/**
+ * The part of speech a card shows next to its word: the entry's `pos` when another entry of the bank or a bonus deck
+ * has the same headword (case-insensitive: "ring" verb / noun), null when the headword is the only one.
+ */
+function sharedPosOf(index: ReadonlyMap<string, VocabItem>): (v: Pick<VocabItem, "word" | "pos">) => string | null {
+  const count = new Map<string, number>();
+  for (const v of index.values()) count.set(v.word.toLowerCase(), (count.get(v.word.toLowerCase()) ?? 0) + 1);
+  return (v) => ((count.get(v.word.toLowerCase()) ?? 0) > 1 ? v.pos : null);
+}
+
+export function sharedHeadwordPos(root = defaultRoot()): (v: Pick<VocabItem, "word" | "pos">) => string | null {
+  return sharedPosOf(vocabIndex(root));
+}
+
+/** vocabReader and sharedHeadwordPos bound to ONE read of the vocabulary tree (a card needs both). */
+export function vocabCardReader(root = defaultRoot()): { read: (id: string) => VocabItem | null; sharedPos: (v: Pick<VocabItem, "word" | "pos">) => string | null } {
+  const index = vocabIndex(root);
+  return { read: (id) => index.get(id) ?? null, sharedPos: sharedPosOf(index) };
+}
+
 const taught = new Map<string, ReadonlyMap<string, string>>();
 
 /**
@@ -132,4 +154,27 @@ export function getTaughtWords(day: number, root = defaultRoot()): ReadonlyMap<s
   }
   if (cached()) taught.set(key, out);
   return out;
+}
+
+const bonusDecks = new Map<string, BonusDeck[]>();
+
+/**
+ * The bonus word decks (content/vocab/oxford-3000-bonus/<level>.json), one per level, lowest first, ids in file order.
+ * A missing or unreadable file is an empty deck; an entry that fails the schema is skipped (content:validate reports it).
+ */
+export function getBonusDecks(root = defaultRoot()): BonusDeck[] {
+  if (cached() && bonusDecks.has(root)) return bonusDecks.get(root)!;
+  const decks = BONUS_LEVELS.map((level): BonusDeck => {
+    const file = path.join(root, "vocab", BONUS_DIR, `${level.toLowerCase()}.json`);
+    let raw: unknown = [];
+    try {
+      if (fs.existsSync(file)) raw = JSON.parse(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
+    } catch {
+      raw = [];
+    }
+    const ids = Array.isArray(raw) ? raw.flatMap((e) => { const r = vocabItemSchema.safeParse(e); return r.success ? [r.data.id] : []; }) : [];
+    return { level, ids };
+  });
+  if (cached()) bonusDecks.set(root, decks);
+  return decks;
 }

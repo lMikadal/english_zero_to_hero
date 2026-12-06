@@ -2,6 +2,7 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { readContent } from "@/lib/content/loader";
+import { isBonusFile } from "@/lib/bonus/config";
 import { PARTICIPLES, isParticipleLike } from "./equivalents";
 
 describe("PARTICIPLES (one table for grading and the answer-forms rule)", () => {
@@ -27,7 +28,8 @@ describe("PARTICIPLES (one table for grading and the answer-forms rule)", () => 
   it("every past / pastParticiple form in the vocab bank satisfies isParticipleLike itself, so the bank can never get ahead of grading", () => {
     const { vocab } = readContent(path.resolve(import.meta.dirname, "../../../content"));
     const missing: string[] = [];
-    for (const { items } of vocab) {
+    // the bonus decks are never graded (no exercise uses a bonus word: rule bonus-words), so they are not held to the grading tables
+    for (const { items } of vocab.filter((v) => !isBonusFile(v.file))) {
       for (const item of items) {
         for (const key of ["past", "pastParticiple"]) {
           for (const form of (item.forms?.[key] ?? "").toLowerCase().split("/").map((f) => f.trim().split(" ")[0]).filter(Boolean)) {

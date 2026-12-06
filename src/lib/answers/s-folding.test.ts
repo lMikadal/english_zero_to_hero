@@ -2,6 +2,7 @@
 // 's is folded to "is" only in a closed list of contexts that cannot be a verb (an ALLOW-list). Anything else is not folded:
 // grading rejects the other form and the answer-forms rule demands that the author lists both. An unknown word can only
 // under-accept, never over-accept. Property tests below try the words a deny-list would have missed.
+import { isBonusFile } from "@/lib/bonus/config";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { readContent } from "@/lib/content/loader";
@@ -145,7 +146,8 @@ describe("closed lists", () => {
   });
   it("every adjective of the vocab bank is in ADJECTIVES or is participle-like (the bank cannot get ahead of grading)", () => {
     const { vocab } = readContent(path.resolve(import.meta.dirname, "../../../content"));
-    const missing = vocab.flatMap(({ items }) => items.filter((i) => i.pos === "adjective" && !isParticipleLike(i.word.toLowerCase()) && !ADJECTIVES.has(i.word.toLowerCase())).map((i) => i.word));
+    // the bonus decks are never graded (no exercise uses a bonus word: rule bonus-words), so they are not held to ADJECTIVES
+    const missing = vocab.filter((v) => !isBonusFile(v.file)).flatMap(({ items }) => items.filter((i) => i.pos === "adjective" && !isParticipleLike(i.word.toLowerCase()) && !ADJECTIVES.has(i.word.toLowerCase())).map((i) => i.word));
     expect(missing).toEqual([]);
   });
 });

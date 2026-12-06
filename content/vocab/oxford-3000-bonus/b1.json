@@ -1,0 +1,40 @@
+[
+  {
+    "id": "v-atmosphere",
+    "word": "atmosphere",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "B1" },
+    "ipa": { "us": "/ˈætməsfɪr/", "uk": "/ˈætməsfɪə(r)/" },
+    "th": "บรรยากาศ (ความรู้สึกของสถานที่)",
+    "topics": ["places_city"],
+    "examples": [{ "en": "The cafe has a warm and friendly atmosphere.", "th": "ร้านกาแฟนี้มีบรรยากาศอบอุ่นและเป็นกันเอง" }, { "en": "There was a happy atmosphere at the party.", "th": "งานเลี้ยงมีบรรยากาศสนุกสนาน" }],
+    "collocations": ["a friendly atmosphere", "a relaxed atmosphere"],
+    "countability": "countable",
+    "forms": { "plural": "atmospheres" }
+  },
+  {
+    "id": "v-border",
+    "word": "border",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "B1" },
+    "ipa": { "us": "/ˈbɔːrdər/", "uk": "/ˈbɔːdə(r)/" },
+    "th": "ชายแดน, พรมแดน",
+    "topics": ["travel_transport"],
+    "examples": [{ "en": "We crossed the border by bus.", "th": "เรานั่งรถบัสข้ามชายแดน" }, { "en": "The town is near the border.", "th": "เมืองนี้อยู่ใกล้ชายแดน" }],
+    "collocations": ["cross the border", "near the border"],
+    "countability": "countable",
+    "forms": { "plural": "borders" }
+  },
+  {
+    "id": "v-basic",
+    "word": "basic",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "B1" },
+    "ipa": { "us": "/ˈbeɪsɪk/", "uk": "/ˈbeɪsɪk/" },
+    "th": "ขั้นพื้นฐาน, เบื้องต้น",
+    "topics": ["work_study"],
+    "examples": [{ "en": "I know some basic English words.", "th": "ฉันรู้คำศัพท์ภาษาอังกฤษพื้นฐานอยู่บ้าง" }, { "en": "The room is basic, but it is clean.", "th": "ห้องเรียบๆ ไม่มีอะไรมาก แต่สะอาด" }],
+    "collocations": ["basic skills", "basic English"],
+    "forms": { "comparative": "more basic", "superlative": "most basic" }
+  }
+]

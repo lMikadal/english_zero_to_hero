@@ -2,12 +2,11 @@
 // progress / profiles / attempts; the only writes are the streak (activity_days + streaks, source `review`).
 // The eslint rule no-restricted-imports bans the progress writers from every review-* file.
 import { getProfile, getStreak, touchStreak } from "@/db/queries/progress";
-import { listDoneDays } from "@/db/queries/practice";
 import { countDueAt, countSessionDueReviews, sessionReviewSpan } from "@/db/queries/srs";
 import { withTransactionRetry } from "@/db/queries/tx";
 import { addDays, localDate, localMidnight, resolveTimeZone } from "@/lib/progress/dates";
 import { completeReviewRequestSchema, REVIEW_DIRECTIONS, type CompleteReviewResponse } from "@/lib/srs/contract";
-import { expectedCardVocabIds, repoContent, snapshotContent } from "@/lib/srs/cards";
+import { listExpectedWords, repoContent, snapshotContent } from "@/lib/srs/cards";
 import type { HandlerResult } from "./attempts-handler";
 import { clampTimestamp, timestampFloor } from "./clamp";
 import type { ReviewDeps } from "./review-handler";
@@ -29,10 +28,9 @@ export async function handleCompleteReview(body: unknown, { db, userId, now, con
     const sessionDate = localDate(instant, tz);
     const end = localMidnight(addDays(sessionDate, 1), tz);
 
-    // "Done" = every card (BOTH directions) of the finished lessons' words that was due that day and existed when the session began,
+    // "Done" = every card (BOTH directions) of the finished lessons' words and the learned bonus words that was due that day and existed when the session began,
     // reviewed; and at least one review of the session was on a card that really was due (a lone early answer never counts)
-    const done = await listDoneDays(tx, userId);
-    const words = expectedCardVocabIds(done.map((d) => d.day), content).map((w) => w.vocabId);
+    const words = (await listExpectedWords(tx, userId, content)).map((w) => w.vocabId);
     const remainingDue = await countDueAt(tx, userId, end, instant, words, REVIEW_DIRECTIONS);
     const reviewedDue = span.count > 0 ? await countSessionDueReviews(tx, userId, sessionId, end) : 0;
     const reviewed = span.count;

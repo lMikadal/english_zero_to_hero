@@ -7,11 +7,12 @@ import { getSyncSink, type HttpSink } from "@/lib/offline/http-sink";
 
 type SinkView = Pick<HttpSink, "getState" | "subscribe">;
 
-function usePending(sink: SinkView): { pending: number; attempts: number; reviews: number; reviewCompletions: number } {
+function usePending(sink: SinkView): { pending: number; attempts: number; reviews: number; reviewCompletions: number; bonus: number } {
   const pending = useSyncExternalStore(sink.subscribe, () => sink.getState().pending, () => 0);
   const attempts = useSyncExternalStore(sink.subscribe, () => sink.getState().pendingAttempts, () => 0);
   const reviews = useSyncExternalStore(sink.subscribe, () => sink.getState().pendingReviews, () => 0);
   const reviewCompletions = useSyncExternalStore(sink.subscribe, () => sink.getState().pendingReviewCompletions, () => 0);
+  const bonus = useSyncExternalStore(sink.subscribe, () => sink.getState().pendingBonus ?? 0, () => 0);
   useEffect(() => {
     if (pending === 0) return;
     const warn = (e: BeforeUnloadEvent) => {
@@ -21,7 +22,7 @@ function usePending(sink: SinkView): { pending: number; attempts: number; review
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [pending]);
-  return { pending, attempts, reviews, reviewCompletions };
+  return { pending, attempts, reviews, reviewCompletions, bonus };
 }
 
 /** Only the beforeunload guard (used while the lesson is playing, where the note would be noise). */
@@ -36,12 +37,13 @@ export function UnsavedGuard({ sink }: { sink?: SinkView }) {
  * is on does not decide the wording: a lesson completion waiting on /review is still a lesson.
  */
 export function UnsavedNote({ sink }: { sink?: SinkView }) {
-  const { pending, attempts, reviews, reviewCompletions } = usePending(sink ?? getSyncSink());
+  const { pending, attempts, reviews, reviewCompletions, bonus } = usePending(sink ?? getSyncSink());
   if (pending === 0) return null;
   const text =
     attempts > 0 ? `มีคำตอบ ${attempts} ข้อที่ยังไม่ได้บันทึก อย่าปิดหน้านี้`
     : reviews > 0 ? `มีผลการทวนคำศัพท์ ${reviews} ใบที่ยังไม่ได้บันทึก อย่าปิดหน้านี้`
     : reviewCompletions === pending ? "มีผลการทวนคำศัพท์ที่ยังไม่ได้บันทึก อย่าปิดหน้านี้"
+    : bonus === pending ? "มีคำเสริมที่เรียนแล้วยังไม่ได้บันทึก อย่าปิดหน้านี้"
     : "มีผลบทเรียนที่ยังไม่ได้บันทึก อย่าปิดหน้านี้";
   return (
     <p role="status" className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-[13px] text-hint-fg">

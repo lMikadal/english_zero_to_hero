@@ -1,5 +1,6 @@
 // Cross-file content rules (docs/VOCABULARY.md section 6, docs/TESTING.md). Pure: no file IO except validateContentDir.
 import path from "node:path";
+import { isBonusFile } from "@/lib/bonus/config";
 import { readContent, formatProblem, type ContentData, type Problem } from "./loader";
 import { checkContentRules } from "./rules";
 import { CEFR_LEVELS, type CefrLevel, type Exercise, type VocabItem } from "./schema";
@@ -7,8 +8,11 @@ import { CEFR_LEVELS, type CefrLevel, type Exercise, type VocabItem } from "./sc
 export { formatProblem };
 export type { ContentData, LoadedLesson, LoadedVocab, Problem } from "./loader";
 
-/** aboveLevel: new words above their lesson's cefr, keyed "<word level> in <lesson cefr>" (rule 6.3, reported only). */
-export type Summary = { lessons: number; words: number; introduced: number; notIntroduced: number; aboveLevel: Record<string, number> };
+/**
+ * `words` / `notIntroduced` count the course bank only; `bonus` = words of the bonus decks (exempt from being introduced in a lesson).
+ * aboveLevel: new words above their lesson's cefr, keyed "<word level> in <lesson cefr>" (rule 6.3, reported only).
+ */
+export type Summary = { lessons: number; words: number; introduced: number; notIntroduced: number; bonus: number; aboveLevel: Record<string, number> };
 
 const rank = (l: CefrLevel) => CEFR_LEVELS.indexOf(l);
 
@@ -206,7 +210,8 @@ export function checkContent(data: ContentData): Problem[] {
 }
 
 export function summarize(data: ContentData): Summary {
-  const words = new Set(data.vocab.flatMap((v) => v.items.map((i) => i.id)));
+  const words = new Set(data.vocab.filter((v) => !isBonusFile(v.file)).flatMap((v) => v.items.map((i) => i.id)));
+  const bonus = new Set(data.vocab.filter((v) => isBonusFile(v.file)).flatMap((v) => v.items.map((i) => i.id)));
   const introduced = new Set(data.lessons.flatMap((l) => l.lesson.vocab).filter((id) => words.has(id)));
   // Rule 6.3, reported only (owner decision 2026-12-06): the bank has the REAL Oxford levels, the lessons were levelled
   // with levels from memory, and Oxford's level is an average difficulty, not a teaching order.
@@ -218,12 +223,12 @@ export function summarize(data: ContentData): Summary {
       if (level && !levelAllowed(level, lesson.cefr)) aboveLevel[`${level} in ${lesson.cefr}`] = (aboveLevel[`${level} in ${lesson.cefr}`] ?? 0) + 1;
     }
   }
-  return { lessons: data.lessons.length, words: words.size, introduced: introduced.size, notIntroduced: words.size - introduced.size, aboveLevel };
+  return { lessons: data.lessons.length, words: words.size, introduced: introduced.size, notIntroduced: words.size - introduced.size, bonus: bonus.size, aboveLevel };
 }
 
 export function formatSummary(s: Summary): string {
   const pct = s.words ? Math.round((s.introduced / s.words) * 100) : 0;
-  const line = `lessons: ${s.lessons} | vocab bank: ${s.words} words | introduced: ${s.introduced} (${pct}%) | not yet in any lesson: ${s.notIntroduced}`;
+  const line = `lessons: ${s.lessons} | vocab bank: ${s.words} words | introduced: ${s.introduced} (${pct}%) | not yet in any lesson: ${s.notIntroduced}${s.bonus ? ` | bonus decks: ${s.bonus} words` : ""}`;
   const pairs = Object.entries(s.aboveLevel).sort(([a], [b]) => (a < b ? -1 : 1));
   const total = pairs.reduce((n, [, c]) => n + c, 0);
   return total === 0 ? line : `${line} | new words above the lesson's level (Oxford, reported only): ${total} (${pairs.map(([k, c]) => `${k}: ${c}`).join(", ")})`;

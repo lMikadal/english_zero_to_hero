@@ -4,7 +4,7 @@ import type { HttpSink, SinkState } from "@/lib/offline/http-sink";
 import { UnsavedGuard, UnsavedNote } from "./UnsavedNote";
 
 function fakeSink(initial: Partial<SinkState> = {}) {
-  let state: SinkState = { pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, status: "idle", ...initial };
+  let state: SinkState = { pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, status: "idle", ...initial };
   const listeners = new Set<() => void>();
   const sink = {
     getState: () => state,
@@ -93,5 +93,12 @@ describe("UnsavedGuard", () => {
     const { container } = render(<UnsavedGuard sink={fakeSink({ pending: 1, pendingAttempts: 1 }).sink} />);
     expect(container).toBeEmptyDOMElement();
     expect(fire().defaultPrevented).toBe(true);
+  });
+});
+
+describe("UnsavedNote: a bonus-word batch waiting alone", () => {
+  it("is named as bonus words, not as a lesson", () => {
+    render(<UnsavedNote sink={fakeSink({ pending: 1, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 1 }).sink} />);
+    expect(screen.getByRole("status")).toHaveTextContent("มีคำเสริมที่เรียนแล้วยังไม่ได้บันทึก อย่าปิดหน้านี้");
   });
 });

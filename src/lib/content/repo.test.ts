@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readContent } from "./loader";
-import { getCheckpoint, getLesson, getTaughtWords, getVocabEntry, getVocabLookup, vocabReader } from "./repo";
+import { getCheckpoint, getLesson, getTaughtWords, getVocabEntry, getVocabLookup, sharedHeadwordPos, vocabReader } from "./repo";
 
 const tmp: string[] = [];
 afterEach(() => {
@@ -78,7 +78,7 @@ describe("the bank spans every folder under content/vocab/", () => {
     expect(getVocabEntry("v-wake-up", realRoot)?.oxford).toEqual({ list: "none", level: "A1" });
     expect(getVocabEntry("v-cat", realRoot)?.oxford.list).toBe("3000");
     const { vocab } = readContent(realRoot);
-    expect(new Set(vocab.map((v) => v.file.split("/").slice(-2, -1)[0]))).toEqual(new Set(["oxford-3000", "outside-oxford"]));
+    expect(new Set(vocab.map((v) => v.file.split("/").slice(-2, -1)[0]))).toEqual(new Set(["oxford-3000", "outside-oxford", "oxford-3000-bonus"]));
     expect(vocab.flatMap((v) => v.items).length).toBe(Object.keys(getVocabLookup(vocab.flatMap((v) => v.items.map((i) => i.id)), realRoot)).length);
   });
 });
@@ -187,5 +187,32 @@ describe("getCheckpoint", () => {
     fs.mkdirSync(path.join(root, "checkpoints"));
     fs.writeFileSync(path.join(root, "checkpoints", "checkpoint-030.json"), "{}");
     expect(() => getCheckpoint(30, root)).toThrow();
+  });
+});
+
+describe("sharedHeadwordPos (the part of speech a card shows when two entries share a headword)", () => {
+  const entry = (id: string, word: string, pos: string) => ({
+    id, word, pos, oxford: { list: "3000", level: "A1" }, ipa: { us: "/x/", uk: "/x/" }, th: `คำ${id}`, topics: ["greetings"], examples: [{ en: "A.", th: "ก" }],
+  });
+  it("is the entry's pos when another entry of the bank or a bonus deck has the same headword (any case), null otherwise", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "repo-"));
+    tmp.push(root);
+    fs.mkdirSync(path.join(root, "vocab", "oxford-3000"), { recursive: true });
+    fs.mkdirSync(path.join(root, "vocab", "oxford-3000-bonus"), { recursive: true });
+    fs.writeFileSync(path.join(root, "vocab", "oxford-3000", "a1.json"), JSON.stringify([entry("v-ring", "ring", "verb"), entry("v-ring-noun", "ring", "noun"), entry("v-cat", "cat", "noun"), entry("v-address", "address", "noun")]));
+    fs.writeFileSync(path.join(root, "vocab", "oxford-3000-bonus", "b2.json"), JSON.stringify([entry("v-address-verb", "Address", "verb")]));
+    const pos = sharedHeadwordPos(root);
+    const read = vocabReader(root);
+    expect(pos(read("v-ring")!)).toBe("verb");
+    expect(pos(read("v-ring-noun")!)).toBe("noun");
+    expect(pos(read("v-address")!)).toBe("noun");
+    expect(pos(read("v-address-verb")!)).toBe("verb");
+    expect(pos(read("v-cat")!)).toBeNull();
+  });
+  it("on the real bank: ring has two entries, country one", () => {
+    const pos = sharedHeadwordPos(realRoot);
+    const read = vocabReader(realRoot);
+    expect(pos(read("v-ring-noun")!)).toBe("noun");
+    expect(pos(read("v-country")!)).toBeNull();
   });
 });

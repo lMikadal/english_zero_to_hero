@@ -1,0 +1,39 @@
+[
+  {
+    "id": "v-afraid",
+    "word": "afraid",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/əˈfreɪd/", "uk": "/əˈfreɪd/" },
+    "th": "หวาดกลัว (ตามด้วย of + สิ่งที่กลัว)",
+    "topics": ["feelings"],
+    "examples": [{ "en": "My little brother is afraid of big dogs.", "th": "น้องชายของฉันกลัวหมาตัวใหญ่" }, { "en": "Don't be afraid. The dog is very old.", "th": "ไม่ต้องกลัวนะ หมาตัวนี้แก่มากแล้ว" }],
+    "collocations": ["be afraid of", "feel afraid"],
+    "forms": { "comparative": "more afraid", "superlative": "most afraid" }
+  },
+  {
+    "id": "v-become",
+    "word": "become",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/bɪˈkʌm/", "uk": "/bɪˈkʌm/" },
+    "th": "กลายเป็น, เริ่มจะ (เปลี่ยนสภาพ)",
+    "topics": ["communication"],
+    "examples": [{ "en": "She wants to become a doctor.", "th": "เธออยากเป็นหมอในอนาคต" }, { "en": "The weather became cold at night.", "th": "อากาศเริ่มหนาวตอนกลางคืน" }],
+    "collocations": ["become a teacher", "become friends"],
+    "forms": { "past": "became", "pastParticiple": "become" }
+  },
+  {
+    "id": "v-bicycle",
+    "word": "bicycle",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A1" },
+    "ipa": { "us": "/ˈbaɪsɪkl/", "uk": "/ˈbaɪsɪkl/" },
+    "th": "รถจักรยาน (คำเต็มของ bike)",
+    "topics": ["travel_transport"],
+    "examples": [{ "en": "I go to the market by bicycle.", "th": "ฉันปั่นจักรยานไปตลาด" }, { "en": "Her bicycle is old, but she likes it.", "th": "จักรยานของเธอเก่าแล้ว แต่เธอก็ชอบมัน" }],
+    "collocations": ["ride a bicycle", "by bicycle"],
+    "countability": "countable",
+    "forms": { "plural": "bicycles" }
+  }
+]

@@ -6,54 +6,64 @@ import { getProfile } from "@/db/queries/progress";
 import { listDoneDays } from "@/db/queries/practice";
 import { countDueCards, insertMissingCards, listCards, type CardRow, type NewCard } from "@/db/queries/srs";
 import type { Db, DbOrTx } from "@/db/types";
-import { getLesson, vocabReader } from "@/lib/content/repo";
+import { getBonusDecks, getLesson, vocabCardReader } from "@/lib/content/repo";
+import type { VocabItem } from "@/lib/content/schema";
 import { localDate, resolveTimeZone } from "@/lib/progress/dates";
 import { REVIEW_DIRECTIONS, toWire, type ReviewDirection, type ReviewQueue } from "./contract";
 import { initialDues, type CardOrigin } from "./initial";
 import { endOfToday, isDueBefore, orderQueue, type QueueCard } from "./queue";
 import type { CardState } from "./scheduler";
 
-export type VocabCardContent = { word: string; ipa: { us: string; uk: string }; th: string; example: { en: string; th: string } | null };
+/** `pos` is set only when another entry shares the headword (repo sharedHeadwordPos): the card then shows it in Thai. */
+export type VocabCardContent = { word: string; ipa: { us: string; uk: string }; th: string; example: { en: string; th: string } | null; pos?: string | null };
 /** Where lessons and words come from: the content files in production, a small fake in tests. */
 export type CardContent = {
   getLesson(day: number): { vocab: readonly string[] } | null;
   getVocab(id: string): VocabCardContent | null;
   /** A source that is costly to ask word by word returns a version bound to one read; reconcile and the loader call it once per call. */
   snapshot?(): CardContent;
+  /** The bonus deck words (docs/VOCABULARY.md 8), lowest deck first, in file order. None when absent. */
+  bonusIds?(): readonly string[];
 };
 
-const toCard = (v: { word: string; ipa: { us: string; uk: string }; th: string; examples: readonly { en: string; th: string }[] }): VocabCardContent => ({
-  word: v.word, ipa: v.ipa, th: v.th, example: v.examples[0] ?? null,
+const toCard = (v: VocabItem, pos: string | null): VocabCardContent => ({
+  word: v.word, ipa: v.ipa, th: v.th, example: v.examples[0] ?? null, pos,
 });
+
+const repoBonusIds = () => getBonusDecks().flatMap((d) => d.ids);
 
 export const repoContent: CardContent = {
   getLesson: (day) => getLesson(day),
+  bonusIds: repoBonusIds,
   getVocab: (id) => {
-    const v = vocabReader()(id);
-    return v ? toCard(v) : null;
+    const { read, sharedPos } = vocabCardReader();
+    const v = read(id);
+    return v ? toCard(v, sharedPos(v)) : null;
   },
   // the vocabulary tree is read once for everything done with the snapshot
   snapshot: () => {
-    const read = vocabReader();
+    const { read, sharedPos: pos } = vocabCardReader();
     return {
       getLesson: (day) => getLesson(day),
+      bonusIds: repoBonusIds,
       getVocab: (id) => {
         const v = read(id);
-        return v ? toCard(v) : null;
+        return v ? toCard(v, pos(v)) : null;
       },
     };
   },
 };
 
-export type ExpectedWord = { vocabId: string; day: number; position: number };
+/** `day` is the lesson that teaches the word, null for a bonus word (learned outside the lessons). */
+export type ExpectedWord = { vocabId: string; day: number | null; position: number };
 
 /**
  * The words that should have cards: every word of `lesson.vocab` of the finished days that exists in the vocabulary bank,
  * in teaching order (day, then position in the lesson). A word taught twice counts once (first place). A lesson that
  * is missing or fails to load only loses its own words.
  */
-export function expectedCardVocabIds(doneDays: readonly number[], content: CardContent): ExpectedWord[] {
-  const out: ExpectedWord[] = [];
+export function expectedCardVocabIds(doneDays: readonly number[], content: CardContent): (ExpectedWord & { day: number })[] {
+  const out: (ExpectedWord & { day: number })[] = [];
   const seen = new Set<string>();
   for (const day of [...new Set(doneDays)].sort((a, b) => a - b)) {
     let vocab: readonly string[] = [];
@@ -76,9 +86,24 @@ const isReviewDirection = (d: string): d is ReviewDirection => (REVIEW_DIRECTION
 /** The content source bound to one read of the vocabulary (a source without `snapshot` is used as it is). */
 export const snapshotContent = (content: CardContent): CardContent => content.snapshot?.() ?? content;
 
-async function expectedForUser(db: DbOrTx, userId: string, content: CardContent): Promise<ExpectedWord[]> {
+/**
+ * The finished lessons' words (expectedCardVocabIds), then the LEARNED bonus words: a bonus word is learned when it has a
+ * card in a review direction (POST /api/bonus/learn creates them), in deck order. A learner with no bonus card gets exactly
+ * the lesson words. `cards` may be passed when the caller already read them.
+ */
+export async function listExpectedWords(db: DbOrTx, userId: string, content: CardContent, cards?: readonly CardRow[]): Promise<ExpectedWord[]> {
   const done = await listDoneDays(db, userId);
-  return expectedCardVocabIds(done.map((d) => d.day), content);
+  const out: ExpectedWord[] = expectedCardVocabIds(done.map((d) => d.day), content);
+  const bonus = content.bonusIds?.() ?? [];
+  if (bonus.length === 0) return out;
+  const carded = new Set((cards ?? (await listCards(db, userId))).filter((c) => isReviewDirection(c.direction)).map((c) => c.vocabId));
+  const seen = new Set(out.map((w) => w.vocabId));
+  bonus.forEach((vocabId, position) => {
+    if (seen.has(vocabId) || !carded.has(vocabId) || !content.getVocab(vocabId)) return;
+    seen.add(vocabId);
+    out.push({ vocabId, day: null, position });
+  });
+  return out;
 }
 
 export type ReconcileOptions = {
@@ -96,10 +121,11 @@ export type ReconcileOptions = {
 export async function reconcileCards(db: DbOrTx, userId: string, now: Date, timeZone: string, opts: ReconcileOptions = {}): Promise<{ created: number; expected: ExpectedWord[] }> {
   const content = snapshotContent(opts.content ?? repoContent);
   const tz = resolveTimeZone(timeZone);
-  const expected = await expectedForUser(db, userId, content);
+  const cards = await listCards(db, userId);
+  const expected = await listExpectedWords(db, userId, content, cards);
   if (expected.length === 0) return { created: 0, expected };
   const have = new Map<string, Set<string>>();
-  for (const c of await listCards(db, userId)) {
+  for (const c of cards) {
     if (!isReviewDirection(c.direction)) continue; // a card of another direction (listen_spell...) says nothing about the review pair
     if (!have.has(c.vocabId)) have.set(c.vocabId, new Set());
     have.get(c.vocabId)!.add(c.direction);
@@ -115,7 +141,7 @@ export async function reconcileCards(db: DbOrTx, userId: string, now: Date, time
   for (const w of expected) {
     const dirs = have.get(w.vocabId);
     const fresh = !dirs || dirs.size === 0;
-    const origin: CardOrigin = fresh && opts.completed?.day === w.day ? { kind: "lesson", completedAt: opts.completed.completedAt } : { kind: "backfill" };
+    const origin: CardOrigin = fresh && w.day !== null && opts.completed?.day === w.day ? { kind: "lesson", completedAt: opts.completed.completedAt } : { kind: "backfill" };
     for (const direction of REVIEW_DIRECTIONS) {
       if (dirs?.has(direction)) continue;
       missing.push({ vocabId: w.vocabId, direction, due: duesFor(origin)[direction] });
@@ -153,7 +179,7 @@ export async function loadReviewQueue(db: Db, userId: string, now: Date, source:
   }
   const cards = orderQueue(due, teachOrder).flatMap((c) => {
     const v = content.getVocab(c.vocabId);
-    return v ? [{ vocabId: c.vocabId, direction: c.direction, state: toWire(c.state), word: v.word, ipa: v.ipa[profile.accent], th: v.th, example: v.example }] : [];
+    return v ? [{ vocabId: c.vocabId, direction: c.direction, state: toWire(c.state), word: v.word, ipa: v.ipa[profile.accent], th: v.th, example: v.example, ...(v.pos ? { pos: v.pos } : {}) }] : [];
   });
   return { today: localDate(now, tz), endOfToday: end.toISOString(), timeZone: tz, cards };
 }

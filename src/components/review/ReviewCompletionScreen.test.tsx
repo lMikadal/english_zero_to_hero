@@ -10,7 +10,7 @@ vi.mock("@/lib/offline/http-sink", () => ({
 }));
 
 const COUNTS = { 1: 0, 2: 0, 3: 0, 4: 1 } as const;
-const base: SinkState = { pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, status: "idle" };
+const base: SinkState = { pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, status: "idle" };
 const show = (state: Partial<SinkState>) => {
   sinkState.current = { ...base, ...state };
   render(<ReviewCompletionScreen total={1} counts={COUNTS} result={{ status: "queued" }} onRetry={() => {}} onContinue={() => {}} />);

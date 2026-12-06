@@ -207,13 +207,13 @@ describe("summarize", () => {
   it("counts lessons, bank words, introduced words and the uncovered remainder", () => {
     const bank = [vocabOf([word("v-hello"), word("v-name"), word("v-cat")])];
     const s = summarize({ lessons: [lessonOf(1, { vocab: ["v-hello", "v-name"] })], vocab: bank });
-    expect(s).toEqual({ lessons: 1, words: 3, introduced: 2, notIntroduced: 1, aboveLevel: {} });
+    expect(s).toEqual({ lessons: 1, words: 3, introduced: 2, notIntroduced: 1, bonus: 0, aboveLevel: {} });
   });
 });
 
 describe("formatSummary", () => {
   it("adds the new words above their lesson's level only when there are some", () => {
-    const s = { lessons: 2, words: 3, introduced: 3, notIntroduced: 0 };
+    const s = { lessons: 2, words: 3, introduced: 3, notIntroduced: 0, bonus: 0 };
     expect(formatSummary({ ...s, aboveLevel: {} })).toBe("lessons: 2 | vocab bank: 3 words | introduced: 3 (100%) | not yet in any lesson: 0");
     expect(formatSummary({ ...s, aboveLevel: { "B1 in A1": 1, "A2 in A1": 2 } })).toBe(
       "lessons: 2 | vocab bank: 3 words | introduced: 3 (100%) | not yet in any lesson: 0 | new words above the lesson's level (Oxford, reported only): 3 (A2 in A1: 2, B1 in A1: 1)",

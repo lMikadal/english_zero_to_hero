@@ -78,5 +78,6 @@ export type ReviewQueue = {
   today: string;
   endOfToday: string;
   timeZone: string;
-  cards: { vocabId: string; direction: ReviewDirection; state: WireCardState; word: string; ipa: string; th: string; example: { en: string; th: string } | null }[];
+  /** `pos`: only when two entries share the headword ("ring" verb / noun); the card shows it in Thai next to the word. */
+  cards: { vocabId: string; direction: ReviewDirection; state: WireCardState; word: string; ipa: string; th: string; example: { en: string; th: string } | null; pos?: string }[];
 };
