@@ -26,11 +26,12 @@
 - **ทุกช่อง `th`** (`title.th`, `objectives[].th`, `instruction.th`, `question.th`, `tipTh`, `translate_th_en.th`, `glossary` (ค่า), `th` และ `examples[].th` ของคำศัพท์) ต้องมีตัวอักษรไทยอย่างน้อย 1 ตัว (U+0E00–U+0E7F)
 - `objectives` และ `sections` ต้องมีอย่างน้อย 1 รายการ; `vocab` เป็น array ว่างได้ (วัน review / challenge); `exercises` ในแต่ละ section ต้องมีอย่างน้อย 1
 - `id` ของ exercise ต้องตรง `^[dc]\d{3}-<skill>-\d{2}$`: `d` = บทเรียน (`dXXX`, XXX = วัน), `c` = แบบทดสอบ (`cXXX`, XXX = `afterDay`) ตัวตรวจบังคับว่าไฟล์บทเรียนมีแต่ `d` ของวันตัวเอง และไฟล์แบบทดสอบมีแต่ `c` ของ `afterDay` ตัวเอง ส่วน `<skill>` ต้องเป็นหนึ่งใน `pron` `listen` `speak` `read` `write` `vocab` (ไม่บังคับให้ตรงกับ `skill` ของ section)
-- `instruction` = `{ th, en? }`; `th` จำเป็น
+- `instruction` = `{ th, en? }`; `th` จำเป็น คำสั่งยาวที่มีรายการตรวจ (ภารกิจท้ายสัปดาห์) ขึ้นบรรทัดใหม่ได้ด้วยตัวขึ้นบรรทัดจริง (`\n` ใน JSON): บรรทัดแรกเป็นหัว `h3` ตัวหนาเพียงหัวเดียว บรรทัดที่ขึ้นต้นด้วย `(1)`, `(2)` ... ติดกันเป็นรายการ `<ol>` (เลขยังเป็นข้อความเดิม) บรรทัดอื่นเป็นย่อหน้าตัวปกติ คำสั่งที่ไม่มีบรรทัดใหม่แสดงเหมือนเดิม (`Instruction.tsx`) ใช้แล้วใน d357-write-03, d364-write-03, d365-speak-02
 - `question` ของ `listen_choose` และ `read_passage.questions[]` เป็น `{ en, th }`; `choices` เป็น `string[]` อย่างน้อย 2 ตัว; `answer` เป็นเลข index (เริ่มที่ 0) ของ `choices`
 - `minimal_pair.pairs[].answer` เป็น `"a"` หรือ `"b"`
 - `roleplay`: `scenario` เป็น `{ en, th }`, `aiRole` เป็น string (อังกฤษ, เก็บไว้สำหรับโหมด AI ในอนาคต ผู้เรียนไม่เห็น), `goals` เป็น `{ en, th }[]` 1–6 รายการ, `turns` (ไม่บังคับ) เป็นบทสนทนา 3–5 ตา แต่ละตาเป็น `{ partner: { en, th? }, sample: { en, th }, hint?: { th } }` (ดูหัวข้อกฎ `roleplay`)
-- `free_write`: `prompt` เป็น string, `minWords` เป็นจำนวนเต็มบวก, `rubric` เป็น `string[]` (เกณฑ์ให้ AI ตรวจ) ใส่หรือไม่ก็ได้
+- `free_write`: `prompt` เป็น string (ขึ้นบรรทัดใหม่ได้: แสดงแบบ `whitespace-pre-line` เช่นรายการตรวจของ d350-write-04), `minWords` เป็นจำนวนเต็มบวก, `rubric` เป็น `string[]` (เกณฑ์ให้ AI ตรวจ) ใส่หรือไม่ก็ได้
+- `read_passage.text` แสดงแบบ `whitespace-pre-line`: `\n` = ขึ้นบรรทัดใหม่ (บทสนทนา, หัวข่าว), `\n\n` = ย่อหน้าใหม่ที่มีบรรทัดว่างคั่น (d365-read-01)
 - `read_passage.glossary` เป็น `{ [word]: คำแปลไทย }`
 - `vocab_match.pairs` ต้องมีอย่างน้อย 2 คู่; `vocabId` ทุกที่ต้องตรง `^v-[a-z0-9]+(-[a-z0-9]+)*$`
 - `dictation`, `translate_th_en`, `fill_blank` มี `strict: boolean` (ไม่บังคับ) ปิดการพับคำย่อ/ตัวเลขของข้อนั้น
