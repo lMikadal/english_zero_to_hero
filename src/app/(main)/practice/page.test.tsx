@@ -11,10 +11,10 @@ vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
 vi.mock("@/lib/server/current-user", () => ({ getCurrentUserId: async () => "local" }));
 vi.mock("@/db/queries/practice", () => ({ listDoneDays }));
 vi.mock("@/lib/srs/cards", () => ({ getReviewSummary }));
-const lessons = vi.hoisted(() => ({ throwFor: new Set<number>(), override: null as null | ((l: import("@/lib/content/schema").Lesson) => import("@/lib/content/schema").Lesson) }));
+const lessons = vi.hoisted(() => ({ throwFor: new Set<number>(), missing: new Set<number>(), override: null as null | ((l: import("@/lib/content/schema").Lesson) => import("@/lib/content/schema").Lesson) }));
 vi.mock("@/lib/content/repo", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/lib/content/repo")>();
-  return { ...real, getLesson: (day: number) => { if (lessons.throwFor.has(day)) throw new Error("bad file"); const l = real.getLesson(day); return l && lessons.override ? lessons.override(l) : l; } };
+  return { ...real, getLesson: (day: number) => { if (lessons.throwFor.has(day)) throw new Error("bad file"); if (lessons.missing.has(day)) return null; const l = real.getLesson(day); return l && lessons.override ? lessons.override(l) : l; } };
 });
 
 const done = (day: number, score: number | null) => ({ day, score, completedAt: new Date("2026-11-25T10:00:00Z") });
@@ -24,6 +24,7 @@ const rows = () => within(screen.getByRole("list")).getAllByRole("listitem");
 describe("practice page", () => {
   beforeEach(() => {
     lessons.throwFor.clear();
+    lessons.missing.clear();
     lessons.override = null;
     listDoneDays.mockResolvedValue([done(2, 0.8), done(1, 0.94)]);
     getReviewSummary.mockReset();
@@ -113,6 +114,7 @@ describe("practice page", () => {
 
   it.each([["no lesson file", 365], ["an invalid lesson file", 1]])("keeps the page alive for %s: row without title or links", async (_n, day) => {
     if (day === 1) lessons.throwFor.add(1);
+    else lessons.missing.add(day); // every day has a file now, so "no file" is simulated
     listDoneDays.mockResolvedValue([done(day, 0.5), done(2, 0.9)]);
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     await show();
@@ -223,6 +225,7 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
   const ov = (afterDay: number, over: Record<string, unknown> = {}) => ({ afterDay, status: "not_taken", sittings: 0, latest: null, best: null, passed: false, completedToday: false, ...over });
   beforeEach(() => {
     lessons.throwFor.clear();
+    lessons.missing.clear();
     lessons.override = null;
     listDoneDays.mockResolvedValue([done(1, 0.94)]);
     getReviewSummary.mockReset();
