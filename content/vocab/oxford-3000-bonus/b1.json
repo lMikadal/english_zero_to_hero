@@ -1684,10 +1684,10 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈdʌbl/", "uk": "/ˈdʌbl/" },
-    "th": "สองเท่า (กริยาวิเศษณ์ เช่น จ่าย ... , มองเห็นภาพซ้อน = see ...)",
+    "th": "สองเท่า (กริยาวิเศษณ์ เช่น กิน ...), เห็นภาพซ้อน (see ...)",
     "topics": ["numbers_money"],
-    "examples": [{ "en": "My new job pays double.", "th": "งานใหม่ของฉันได้เงินเป็นสองเท่า" }, { "en": "I was so tired that I was seeing double.", "th": "ฉันเหนื่อยมากจนตาเห็นภาพซ้อน" }],
-    "collocations": ["pay double", "see double"]
+    "examples": [{ "en": "My son is a teenager now, and he eats double.", "th": "ลูกชายฉันเป็นวัยรุ่นแล้ว กินเยอะเป็นสองเท่า" }, { "en": "I was so tired that I was seeing double.", "th": "ฉันเหนื่อยมากจนตาเห็นภาพซ้อน" }],
+    "collocations": ["see double", "eat double"]
   },
   {
     "id": "v-episode",
