@@ -1303,9 +1303,9 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈkrɪmɪnl/", "uk": "/ˈkrɪmɪnl/" },
-    "th": "ผิดกฎหมาย, เกี่ยวกับอาชญากรรม (คุณศัพท์)",
+    "th": "เกี่ยวกับอาชญากรรม, เป็นความผิดทางอาญา (คุณศัพท์)",
     "topics": ["places_city"],
-    "examples": [{ "en": "Stealing is a criminal act.", "th": "การขโมยเป็นการกระทำที่ผิดกฎหมาย" }, { "en": "The police are looking at his criminal past.", "th": "ตำรวจกำลังตรวจสอบประวัติอาชญากรรมของเขา" }],
+    "examples": [{ "en": "Stealing is a criminal act.", "th": "การขโมยเป็นความผิดทางอาญา" }, { "en": "The police are looking at his criminal past.", "th": "ตำรวจกำลังตรวจสอบประวัติอาชญากรรมของเขา" }],
     "collocations": ["a criminal act", "a criminal record"],
     "forms": { "gradable": "no" }
   },
