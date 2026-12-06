@@ -749,7 +749,7 @@
     "ipa": { "us": "/kənˈtɪnjuəs/", "uk": "/kənˈtɪnjuəs/" },
     "th": "ต่อเนื่อง, ไม่หยุดเลย",
     "topics": ["time_dates"],
-    "examples": [{ "en": "There was continuous rain for three days.", "th": "ฝนตกต่อเนื่องสามวัน" }, { "en": "The noise from the road is continuous.", "th": "เสียงจากถนนดังไม่หยุดเลย" }],
+    "examples": [{ "en": "We had continuous rain for three days.", "th": "ฝนตกต่อเนื่องสามวัน" }, { "en": "The noise from the road is continuous.", "th": "เสียงจากถนนดังไม่หยุดเลย" }],
     "collocations": ["continuous rain", "continuous noise"],
     "forms": { "gradable": "no" }
   },
@@ -946,7 +946,7 @@
     "ipa": { "us": "/kəmˈpetətɪv/", "uk": "/kəmˈpetətɪv/" },
     "th": "มีการแข่งขันสูง, ชอบเอาชนะ",
     "topics": ["work_study", "hobbies_sport"],
-    "examples": [{ "en": "It is very competitive to get into this university.", "th": "การสอบเข้ามหาวิทยาลัยนี้มีการแข่งขันสูงมาก" }, { "en": "My brother is very competitive. He hates losing.", "th": "พี่ชายของฉันชอบเอาชนะมาก เขาเกลียดการแพ้" }],
+    "examples": [{ "en": "Getting into this university is very competitive.", "th": "การสอบเข้ามหาวิทยาลัยนี้มีการแข่งขันสูงมาก" }, { "en": "My brother is very competitive. He hates losing.", "th": "พี่ชายของฉันชอบเอาชนะมาก เขาเกลียดการแพ้" }],
     "collocations": ["a competitive market", "very competitive"],
     "forms": { "comparative": "more competitive", "superlative": "most competitive" }
   },
@@ -1526,7 +1526,7 @@
     "ipa": { "us": "/drɑːp/", "uk": "/drɒp/" },
     "th": "หยด (น้ำ), การลดลง (คำนาม)",
     "topics": ["food_drink", "numbers_money"],
-    "examples": [{ "en": "Add a few drops of lemon juice.", "th": "เติมน้ำมะนาวสองสามหยด" }, { "en": "There was a big drop in sales last month.", "th": "เดือนที่แล้วยอดขายลดลงมาก" }],
+    "examples": [{ "en": "Add a few drops of lemon juice.", "th": "เติมน้ำมะนาวสองสามหยด" }, { "en": "We saw a big drop in sales last month.", "th": "เดือนที่แล้วยอดขายของเราลดลงมาก" }],
     "collocations": ["a drop of", "a drop in"],
     "countability": "countable",
     "forms": { "plural": "drops" }
@@ -1674,7 +1674,7 @@
     "ipa": { "us": "/ɪmˈplɔɪmənt/", "uk": "/ɪmˈplɔɪmənt/" },
     "th": "การจ้างงาน, การมีงานทำ",
     "topics": ["work_study"],
-    "examples": [{ "en": "It is hard to find employment in a small town.", "th": "ในเมืองเล็ก ๆ หางานทำได้ยาก" }, { "en": "The new factory will bring employment to the area.", "th": "โรงงานใหม่จะทำให้คนในพื้นที่มีงานทำ" }],
+    "examples": [{ "en": "Finding employment in a small town is hard.", "th": "ในเมืองเล็ก ๆ หางานทำได้ยาก" }, { "en": "The new factory will bring employment to the area.", "th": "โรงงานใหม่จะทำให้คนในพื้นที่มีงานทำ" }],
     "collocations": ["find employment", "full-time employment"],
     "countability": "uncountable"
   },
