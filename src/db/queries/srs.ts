@@ -13,6 +13,18 @@ export async function listCards(db: DbOrTx, userId: string): Promise<CardRow[]> 
   return db.select().from(srsCards).where(eq(srsCards.userId, userId)).orderBy(srsCards.vocabId, srsCards.direction);
 }
 
+/**
+ * The "Again" reviews of the user made before `before`, oldest first: all that the weakness drills need to count lapses
+ * (forgottenAsOf in src/lib/drills/session.ts), so the drill pages and POST /api/attempts never read every review.
+ */
+export async function listAgainReviews(db: DbOrTx, userId: string, before: Date) {
+  return db
+    .select({ vocabId: srsReviews.vocabId, direction: srsReviews.direction, rating: srsReviews.rating, reviewedAt: srsReviews.reviewedAt, stateBefore: srsReviews.stateBefore })
+    .from(srsReviews)
+    .where(and(eq(srsReviews.userId, userId), eq(srsReviews.rating, 1), lt(srsReviews.reviewedAt, before)))
+    .orderBy(srsReviews.reviewedAt, srsReviews.id);
+}
+
 /** Every review of the user (the fields the progress formulas read: docs/PROGRESS.md section 2), oldest first. Read only. */
 export async function listReviews(db: DbOrTx, userId: string) {
   return db

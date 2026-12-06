@@ -14,7 +14,7 @@ import { getCurrentUserId } from "@/lib/server/current-user";
 import { getReviewSummary } from "@/lib/srs/cards";
 import { getBonusOverview, type BonusOverview } from "@/lib/bonus/server";
 import { WeakPointsPracticeCard } from "@/components/drill/WeakPointList";
-import { getWeakPointsPage, type WeakPointsPage } from "@/lib/server/drill-session";
+import { getWeakPointsSummary, type WeakPointsPage } from "@/lib/server/drill-session";
 
 // Which days are finished depends on the learner: never cache.
 export const dynamic = "force-dynamic";
@@ -48,7 +48,7 @@ export default async function PracticePage() {
       console.error("Cannot read the bonus word decks:", e); // the card is left out
     }
     try {
-      weak = await getWeakPointsPage(getDb(), userId, new Date());
+      weak = await getWeakPointsSummary(getDb(), userId, new Date());
     } catch (e) {
       console.error("Cannot read the weak points:", e); // the card is left out
     }

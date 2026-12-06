@@ -178,6 +178,8 @@ describe("drill and retest answers", () => {
     const all = [noMeta, metaOnLesson, generatedAsLesson, retry, future, badTag, beforeStart];
     const res = await post(all);
     expect(res.body).toEqual({ results: all.map((a) => ({ id: a.id, status: "rejected", reason: "invalid" })) });
+    // a sound that is weak has no set yet (no sound drills): nothing belongs to it
+    await lessonRows(5, 5, "minimal_pair", ["phoneme:ae"]);
     expect((await post([sound])).body).toEqual({ results: [{ id: sound.id, status: "rejected", reason: "not_in_session" }] });
     expect(await rows()).toHaveLength(0);
   });

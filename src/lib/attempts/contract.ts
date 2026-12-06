@@ -144,8 +144,15 @@ export function parseAttemptBatch(body: unknown): ParsedAttemptBatch {
   };
 }
 
-/** `not_in_session`: a drill or retest answer whose exercise is not part of the set the server builds for its weakness, date and round. */
-export type RejectedReason = "unknown_exercise" | "kind_mismatch" | "unsupported" | "locked_day" | "not_finished" | "invalid" | "already_answered" | "not_in_session";
+/**
+ * Drill and retest answers (docs/PROGRESS.md 3.1): `not_in_session` = the exercise is not part of the set the server builds for
+ * its weakness, date and round; `weakness_closed` = that weakness was not weak when that day began, or it is fixed;
+ * `wrong_round` = the round is not that day's round. `already_answered` also covers a second answer to one exercise in one
+ * drill or retest session.
+ */
+export type RejectedReason =
+  | "unknown_exercise" | "kind_mismatch" | "unsupported" | "locked_day" | "not_finished" | "invalid" | "already_answered" | "not_in_session"
+  | "weakness_closed" | "wrong_round";
 export type AttemptResult =
   | ({ id: string; status: "created" } & Grade)
   | ({ id: string; status: "duplicate" } & Partial<Grade>)

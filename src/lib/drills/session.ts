@@ -3,9 +3,9 @@
 // the local date began (lessons finished, answers, reviews), so the set does not move during the day whatever the learner
 // does meanwhile, and an answer sent later from the offline queue is still checked against the set that was shown.
 // Pure: data and content come in as arguments.
-import { OFTEN_FORGOTTEN_LAPSES } from "@/lib/progress/config";
-import { localMidnight, resolveTimeZone } from "@/lib/progress/dates";
-import { sessionResults } from "@/lib/progress/drills";
+import { OFTEN_FORGOTTEN_LAPSES, RETEST_ITEMS } from "@/lib/progress/config";
+import { localDate, localMidnight, resolveTimeZone } from "@/lib/progress/dates";
+import { evaluateWeakness, matchesWeakness, weakPoints } from "@/lib/progress/drills";
 import type { AttemptLike, SrsReviewLike } from "@/lib/progress/types";
 import { oftenForgotten } from "@/lib/progress/vocab";
 import { compareRates, groupStats, type Weakness } from "@/lib/progress/weakness";
@@ -78,7 +78,7 @@ function pool(data: DrillData, content: DrillContent, w: Weakness, cutoff: Date,
       const taughtDay = new Map<string, number>();
       for (const l of lessons) for (const id of l.lesson.vocab) if (!taughtDay.has(id) && content.word(id) !== null) taughtDay.set(id, l.day);
       const weakVocab = groupStats(before, cutoff).filter((s) => s.angle === "vocab" && s.weak).sort(compareRates).map((s) => s.key.slice("vocab:".length));
-      const ids = vocabDrillWords({ target: w.key.slice("vocab:".length), taughtDay, weakVocab, forgotten: forgottenAsOf(data.reviews, cutoff) });
+      const ids = vocabDrillWords({ target: w.key.slice("vocab:".length), taughtDay, weakVocab, forgotten: forgottenAsOf(data.reviews, cutoff), word: (id) => content.word(id) });
       return vocabPool(ids.map((id) => ({ id, word: content.word(id) ?? id, day: taughtDay.get(id)! })), seed);
     }
   }
@@ -97,7 +97,67 @@ export function findSessionItem(session: Extract<DrillSession, { ok: true }>, mo
   return (mode === "drill" ? session.drill : session.retest).find((i) => i.id === exerciseId) ?? null;
 }
 
-/** Today's round: the number of retest sessions of this weakness already made on `today` (the learner's calendar). */
-export function retestRound(attempts: readonly AttemptLike[], w: Weakness, timeZone: string, today: string): number {
-  return sessionResults(attempts, w, timeZone).filter((s) => s.localDate === today).length;
+type DrillRow = AttemptLike & { exerciseId: string };
+
+/** Sessions (by id) of `mode` answers to weakness `w` made on local date `date`: the distinct exercises of each, with their score. */
+function sessionsOn(attempts: readonly DrillRow[], w: Weakness, mode: DrillMode, tz: string, date: string) {
+  const out = new Map<string, { last: number; answered: Map<string, number | null> }>();
+  for (const a of attempts) {
+    if (a.source !== mode || a.sessionId === null || !matchesWeakness(a, w) || localDate(a.createdAt, tz) !== date) continue;
+    const s = out.get(a.sessionId) ?? { last: -Infinity, answered: new Map<string, number | null>() };
+    s.last = Math.max(s.last, a.createdAt.getTime());
+    if (!s.answered.has(a.exerciseId)) s.answered.set(a.exerciseId, a.score);
+    out.set(a.sessionId, s);
+  }
+  return out;
+}
+
+/**
+ * Today's round: the number of retest sessions of this weakness made on `today` (the learner's calendar) that reached all
+ * RETEST_ITEMS answers. A retest left midway (reload, closed tab) does not count: it is resumed (unfinishedSession), so it
+ * never uses up a round.
+ */
+export function retestRound(attempts: readonly DrillRow[], w: Weakness, timeZone: string, today: string): number {
+  let n = 0;
+  for (const s of sessionsOn(attempts, w, "retest", resolveTimeZone(timeZone), today).values()) if (s.answered.size >= RETEST_ITEMS) n += 1;
+  return n;
+}
+
+export type SessionProgress = { sessionId: string; answered: { exerciseId: string; score: number | null }[] };
+
+/**
+ * The latest session of `mode` on `date` whose answers all belong to `items` (today's set of this round) and that does not
+ * cover all of them yet: the page resumes it (same session id, only the remaining items) instead of starting the set again.
+ */
+export function unfinishedSession(attempts: readonly DrillRow[], w: Weakness, mode: DrillMode, items: readonly DrillItem[], timeZone: string, date: string): SessionProgress | null {
+  const ids = new Set(items.map((i) => i.id));
+  let best: { sessionId: string; last: number; answered: Map<string, number | null> } | null = null;
+  for (const [sessionId, s] of sessionsOn(attempts, w, mode, resolveTimeZone(timeZone), date)) {
+    if (s.answered.size >= items.length || ![...s.answered.keys()].every((id) => ids.has(id))) continue;
+    if (!best || s.last > best.last) best = { sessionId, ...s };
+  }
+  if (!best) return null;
+  // in the set's order, so the end screen lists them as they were asked
+  const order = items.map((i) => i.id);
+  const answered = [...best.answered].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0])).map(([exerciseId, score]) => ({ exerciseId, score }));
+  return { sessionId: best.sessionId, answered };
+}
+
+/**
+ * Whether drills of `w` may be answered on local date `date`, and in which round. Open = weak when that day began (in
+ * weakPoints() as of local midnight, or its drill cycle was open then): the set is built from that moment, so a point found
+ * only today gets its set tomorrow. Closed for good once fixed (evaluated at `now`, so the second pass closes it at once).
+ * The page and POST /api/attempts both ask this, so the server never stores an answer the page would not offer.
+ */
+export type DrillGate = { open: true; round: number } | { open: false; reason: "fixed" | "not_weak" };
+export function drillGate(data: DrillData, w: Weakness, date: string, now: Date): DrillGate {
+  const tz = resolveTimeZone(data.timeZone);
+  if (evaluateWeakness(data.attempts, w, now, tz).status === "fixed") return { open: false, reason: "fixed" };
+  const cutoff = localMidnight(date, tz);
+  const before = data.attempts.filter((a) => a.createdAt.getTime() < cutoff.getTime());
+  const listed = weakPoints(before, cutoff, tz).some((p) => p.angle === w.angle && p.key === w.key);
+  const ev = evaluateWeakness(before, w, cutoff, tz);
+  const cycleOpen = (ev.status === "in_progress" || ev.status === "awaiting_retest") && !ev.recovered;
+  if (!listed && !cycleOpen) return { open: false, reason: "not_weak" };
+  return { open: true, round: retestRound(data.attempts, w, tz, date) };
 }

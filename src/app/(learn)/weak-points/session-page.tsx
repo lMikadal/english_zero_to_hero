@@ -22,6 +22,7 @@ const BLOCKED_TH: Record<Extract<DrillPageData, { kind: "blocked" }>["reason"], 
   not_enough: { title: "ข้อยังไม่พอ", text: NOTE_TH.not_enough },
   tomorrow: { title: "ทดสอบซ้ำได้พรุ่งนี้", text: "วันนี้ผ่านบททดสอบของจุดนี้แล้ว การทดสอบซ้ำต้องเป็นอีกวันเพื่อยืนยันว่าจำได้จริง" },
   fixed: { title: "แก้ได้แล้ว", text: "จุดนี้ผ่านบททดสอบครบ 2 วันแล้ว ถ้ากลับมาผิดบ่อยในบทเรียนอีก จะขึ้นในรายการให้ฝึกใหม่" },
+  new_today: { title: "บทฝึกพร้อมพรุ่งนี้", text: "เพิ่งพบจุดนี้วันนี้ ข้อในบทฝึกมาจากบทที่เรียนจบก่อนวันนี้ บทฝึกจึงพร้อมพรุ่งนี้" },
   not_weak: { title: "ตอนนี้ไม่ใช่จุดอ่อน", text: "ตอนนี้ไม่ใช่จุดอ่อน: อัตราผิดในบทเรียน 14 วันล่าสุดต่ำกว่าเกณฑ์ หรือยังมีข้อไม่พอ" },
 };
 
@@ -49,7 +50,7 @@ export async function sessionPage(mode: DrillMode, searchParams: SearchParams | 
   return (
     <DrillApp
       mode={page.mode} items={page.items} vocab={getVocabLookup(page.vocabIds)} meta={page.meta} angle={page.angle} label={page.label}
-      before={page.before} earlier={page.earlier} priorPassOn={page.priorPassOn}
+      before={page.before} earlier={page.earlier} priorPassOn={page.priorPassOn} resume={page.resume}
     />
   );
 }

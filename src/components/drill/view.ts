@@ -20,6 +20,7 @@ export const NOTE_TH: Record<NonNullable<WeakPointNote>, string> = {
   sound: "ยังไม่มีบทฝึกเรื่องเสียง ตอนนี้ฝึกเสียงนี้ได้จากการเล่นบทที่เรียนแล้วซ้ำ",
   not_enough: "ข้อจากบทที่เรียนจบแล้วยังไม่พอสำหรับบทฝึกและบททดสอบชุดใหม่ของวันนี้ เรียนต่อหรือกลับมาพรุ่งนี้",
   tomorrow: "ผ่านบททดสอบวันนี้แล้ว ทดสอบซ้ำได้พรุ่งนี้",
+  new_today: "เพิ่งพบจุดนี้วันนี้ บทฝึกจะพร้อมพรุ่งนี้ (ข้อในชุดมาจากบทที่เรียนจบก่อนวันนี้)",
 };
 
 /** The short explanation shown before a drill: what was wrong and what this drill does about it. */

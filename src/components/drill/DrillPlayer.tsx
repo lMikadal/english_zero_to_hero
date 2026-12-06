@@ -17,11 +17,15 @@ import { canAdvance, createPlayerState, currentItem, elapsedMs, playerReducer, r
 import { buttonClass } from "@/components/ui/button-styles";
 import { correctAnswerText, gradeExercise, isRetryable } from "@/lib/answers/grade";
 import { newId, type AttemptAnswer, type DrillMeta } from "@/lib/attempts/contract";
+import type { SessionProgress } from "@/lib/drills/session";
 import type { DrillItem, DrillMode } from "@/lib/drills/types";
 import type { SyncSink } from "@/lib/offline/sink";
 
-/** One answered item, in play order: its score (null = self-rated). Skipped items are not in the list. */
-export type DrillAnswered = { score: number | null };
+/**
+ * One answered item, in play order: the attempt id sent for it (null = stored before this page, in the resumed session) and
+ * its score as graded on the device (null = self-rated). Skipped items are not in the list.
+ */
+export type DrillAnswered = { attemptId: string | null; score: number | null };
 
 /** What a retest exercise is given once its answer is stored: the same for every answer, so it shows nothing. */
 const SAVED = { correct: true, score: 1 } as const;
@@ -34,20 +38,23 @@ export type DrillPlayerProps = {
   meta: DrillMeta;
   /** The weak point's Thai label, shown in the header pill. */
   label: string;
+  /** A session of this set left midway: continue it (same session id, only the items it has no answer to yet). */
+  resume?: SessionProgress | null;
   /** The screen after the last item. */
   end(answered: DrillAnswered[]): ReactNode;
   /** Monotonic clock in ms; tests pass a fake. */
   clock?: () => number;
 };
 
-export function DrillPlayer({ mode, items, vocab, sink, meta, label, end, clock = () => performance.now() }: DrillPlayerProps) {
-  const [state, dispatch] = useReducer(playerReducer, undefined, () =>
-    createPlayerState({
-      lesson: { sections: items.map((it) => ({ skill: it.section.skill, title: it.section.title, exercises: [it.exercise] })) },
-      sessionId: newId(), now: clock(), isSupported: canPlay, retry: false,
-    }),
-  );
-  const [sent] = useState(() => new Set<string>()); // step keys already sent: one answer per item
+export function DrillPlayer({ mode, items, vocab, sink, meta, label, resume = null, end, clock = () => performance.now() }: DrillPlayerProps) {
+  const [state, dispatch] = useReducer(playerReducer, undefined, () => {
+    const done = new Set(resume?.answered.map((a) => a.exerciseId));
+    return createPlayerState({
+      lesson: { sections: items.filter((it) => !done.has(it.id)).map((it) => ({ skill: it.section.skill, title: it.section.title, exercises: [it.exercise] })) },
+      sessionId: resume?.sessionId ?? newId(), now: clock(), isSupported: canPlay, retry: false,
+    });
+  });
+  const [sent] = useState(() => new Map<string, string>()); // step key -> attempt id: one answer per item
   const heading = useRef<HTMLHeadingElement>(null);
   const shownKey = useRef<string | null>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
@@ -70,7 +77,9 @@ export function DrillPlayer({ mode, items, vocab, sink, meta, label, end, clock 
   }, [hasRecord, stepKey]);
 
   if (state.phase === "complete") {
-    return <>{end(state.items.flatMap((i) => (i.key in state.answers ? [{ score: state.answers[i.key].grade.score }] : [])))}</>;
+    const before: DrillAnswered[] = (resume?.answered ?? []).map((a) => ({ attemptId: null, score: a.score }));
+    const now: DrillAnswered[] = state.items.flatMap((i) => (i.key in state.answers ? [{ attemptId: sent.get(i.key) ?? null, score: state.answers[i.key].grade.score }] : []));
+    return <>{end([...before, ...now])}</>;
   }
 
   const item = currentItem(state);
@@ -88,10 +97,11 @@ export function DrillPlayer({ mode, items, vocab, sink, meta, label, end, clock 
       dispatch({ type: "broken", key: item.key });
       return;
     }
-    sent.add(item.key);
+    const id = newId();
+    sent.set(item.key, id);
     const now = clock();
     sink.sendAttempt({
-      id: newId(), exerciseId: exercise.id, sessionId: state.sessionId, source: mode, attemptNo: 1, answer,
+      id, exerciseId: exercise.id, sessionId: state.sessionId, source: mode, attemptNo: 1, answer,
       durationMs: elapsedMs(state, now), createdAt: new Date().toISOString(), drill: meta,
     });
     dispatch({ type: "answer", key: item.key, answer, grade, now });

@@ -97,14 +97,25 @@ export function vocabDrillWords(args: {
   weakVocab: readonly string[];
   forgotten: readonly string[];
   max?: number;
+  /**
+   * The English word of an id. The bank has entries that share a word (v-switch, v-switch-verb): one card per word only,
+   * the first one met (so the weak word wins), or a match item would hold two identical words and a spell set the same
+   * spelling twice. Without it, ids are only deduplicated.
+   */
+  word?(id: string): string | null;
 }): string[] {
   if (!args.taughtDay.has(args.target)) return [];
-  const out = [args.target];
-  for (const id of [...args.weakVocab, ...args.forgotten]) {
-    if (out.length >= (args.max ?? VOCAB_DRILL_MAX_WORDS)) break;
-    if (args.taughtDay.has(id) && !out.includes(id)) out.push(id);
+  const max = args.max ?? VOCAB_DRILL_MAX_WORDS;
+  const key = (id: string) => (args.word?.(id) ?? id).trim().toLowerCase();
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const id of [args.target, ...args.weakVocab, ...args.forgotten]) {
+    if (out.length >= max) break;
+    if (!args.taughtDay.has(id) || seen.has(key(id))) continue;
+    seen.add(key(id));
+    out.push(id);
   }
-  return out.slice(0, args.max ?? VOCAB_DRILL_MAX_WORDS);
+  return out;
 }
 
 /** Split into ceil(n / 4) groups whose sizes differ by at most one; groups of one word are dropped (nothing to match). */
