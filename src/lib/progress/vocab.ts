@@ -74,7 +74,10 @@ function statusPerWord(bank: readonly VocabBankItem[], cards: readonly SrsCardLi
   }));
 }
 
-/** Counts per status over the vocab bank, overall and per Oxford level. Cards of words not in the bank are ignored. */
+/** The byLevel key of the words outside the Oxford lists (list "none"): their level is only the course's estimate. */
+export const OUTSIDE_OXFORD = "outside";
+
+/** Counts per status over the vocab bank, overall and per Oxford level (OUTSIDE_OXFORD for list "none"). Cards of words not in the bank are ignored. */
 export function countByStatus(
   bank: readonly VocabBankItem[],
   cards: readonly SrsCardLike[],
@@ -84,7 +87,7 @@ export function countByStatus(
   const byLevel: Record<string, StatusCounts> = {};
   for (const { item, status } of statusPerWord(bank, cards, reviews)) {
     total[status] += 1;
-    (byLevel[item.oxford.level] ??= emptyCounts())[status] += 1;
+    (byLevel[item.oxford.list === "none" ? OUTSIDE_OXFORD : item.oxford.level] ??= emptyCounts())[status] += 1;
   }
   return { total, byLevel };
 }

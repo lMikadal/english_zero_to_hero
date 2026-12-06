@@ -66,7 +66,7 @@
 - [x] Playwright E2E รันผ่านจริงใน Docker บน CI (ครั้งแรก 2026-11-25) ตั้งแต่ 2026-11-28 เครื่อง dev รัน `make e2e` ได้แล้ว: ดึง image `mcr.microsoft.com/playwright:v1.65.1-noble` สำเร็จ (ดาวน์โหลดประมาณ 1 GB) และรันผ่าน 13/13 เทสต์ 4 รอบ (ก่อนหน้านั้นดึง image ไม่สำเร็จบนเครือข่ายนี้)
 - [x] ลอง build image ชุด prod (PR `chore/selfhost-deploy`: build ผ่าน 414 MB disk, รันเป็น uid 1000, ตรวจกับ stack ทดลองแล้ว ดู FEATURE_MAP.md หัวข้อ "ตรวจ production stack")
 - [x] Zod schema สำหรับตรวจไฟล์บทเรียนและคลังคำศัพท์ + สคริปต์ `pnpm content:validate`
-- [ ] สคริปต์ `pnpm vocab:import` นำเข้ารายการ Oxford 3000/5000 (headword, pos, level) แล้วสร้างโครงคำใน `content/vocab/`
+- [x] สคริปต์ `pnpm vocab:import` นำเข้ารายการ Oxford 3000/5000 (headword, pos, level) แล้วสร้างโครงคำใน `content/vocab/` **ทำแล้วสำหรับ Oxford 3000 (2026-12-06, branch `content/oxford-levels`):** ทำเป็น `pnpm vocab:oxford` อ่านรายการ Oxford 3000 จริง (PDF → `pdftotext`) แล้วเขียนระดับจริงลงคลังทุกคำ (VOCABULARY.md 4.1) คำนอกรายการเป็น list `"none"` ใน `outside-oxford/` **ยังไม่ได้:** Oxford 5000 (ยังไม่มีรายการ), การสร้างโครงคำของคำที่ยังไม่สอน (bonus deck: PR ถัดไป), เปิดหน้า /progress ด้วยข้อมูลจริงหลังเปลี่ยน (ตรวจด้วย unit test เท่านั้น)
 - [ ] จัดคำ Oxford 3000 ทุกคำเข้าหมวด (topic) และวางแผนว่าคำไหนสอนวันที่เท่าไร
 - [x] `docker-compose.yml` (PostgreSQL 17), `.env.example`, Drizzle config + migration แรก (schema, `make db-*`, integration test กับ Postgres จริง)
 - [x] ตั้ง CI ให้รัน lint, typecheck, test, ตรวจ content, ตรวจ migration และ E2E ทุก PR (`.github/workflows/ci.yml`)

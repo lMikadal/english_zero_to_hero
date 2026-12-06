@@ -7,14 +7,14 @@ import { weakPoints, type WeakPoint } from "./drills";
 import { estimatePace, type PaceStatus } from "./pace";
 import { displayedStreak } from "./streak";
 import type { AttemptLike, CheckpointResultLike, ProgressLike, SrsCardLike, SrsReviewLike, VocabBankItem } from "./types";
-import { countByStatus } from "./vocab";
+import { countByStatus, OUTSIDE_OXFORD } from "./vocab";
 import { ANGLES, compareRates } from "./weakness";
 
 /** At most this many weak points on the page (the worst ones over all four angles). */
 export const PAGE_WEAK_POINTS = 5;
 
-/** The Oxford levels in the order the page lists them. */
-const LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1"];
+/** The Oxford levels in the order the page lists them; the words outside the Oxford lists come last. */
+const LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1", OUTSIDE_OXFORD];
 
 export type OverviewInput = {
   now: Date;

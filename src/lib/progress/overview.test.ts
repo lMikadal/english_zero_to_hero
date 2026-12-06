@@ -9,6 +9,7 @@ const BANK: Record<string, VocabBankItem> = {
   "v-dog": { id: "v-dog", oxford: { list: "3000", level: "A1" } },
   "v-idea": { id: "v-idea", oxford: { list: "3000", level: "A2" } },
   "v-argue": { id: "v-argue", oxford: { list: "3000", level: "B1" } },
+  "v-noodle": { id: "v-noodle", oxford: { list: "none", level: "A1" } },
 };
 
 const fresh: OverviewInput = {
@@ -64,6 +65,14 @@ describe("buildProgressOverview", () => {
         { level: "B1", known: 0, learned: 1 },
       ],
     });
+  });
+
+  it("lists the words outside the Oxford lists as one row after the CEFR levels", () => {
+    const out = buildProgressOverview({ ...fresh, cards: [card({ vocabId: "v-noodle", stability: 1 }), card({ vocabId: "v-argue", stability: 1 })] });
+    expect(out.words.byLevel).toEqual([
+      { level: "B1", known: 0, learned: 1 },
+      { level: "outside", known: 0, learned: 1 },
+    ]);
   });
 
   it("a word whose latest review was a miss is learned but not known", () => {

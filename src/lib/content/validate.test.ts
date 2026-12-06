@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise, Lesson, Topic, VocabItem } from "./schema";
 import type { LoadedCheckpoint } from "./loader";
-import { checkContent, formatProblem, summarize, type LoadedLesson, type LoadedVocab } from "./validate";
+import { checkContent, formatProblem, formatSummary, summarize, type LoadedLesson, type LoadedVocab } from "./validate";
 
 const bi = { en: "Hello", th: "สวัสดี" };
 const instruction = { th: "ทำตามคำสั่ง" };
@@ -117,21 +117,20 @@ describe("checkContent", () => {
     expect(text([lessonOf(1, { vocab: ["v-hello", "v-hello"] })], bank).join("\n")).toMatch(/listed twice in vocab/);
   });
 
-  describe("CEFR level rule", () => {
+  // Owner decision 2026-12-06: with the REAL Oxford levels (pnpm vocab:oxford) a new word above its lesson's cefr is
+  // counted in the validator summary, not an error: the words are already taught, and Oxford's level is an average
+  // difficulty, not a teaching order (docs/VOCABULARY.md section 6 rule 3).
+  describe("CEFR level rule (reported, not an error)", () => {
     const b = [vocabOf([word("v-a1", "A1"), word("v-a2", "A2"), word("v-b1", "B1")], "content/vocab/test/words.json")];
-    it("flags a word whose Oxford level is above the lesson cefr", () => {
-      const out = text([lessonOf(1, { cefr: "A1", vocab: ["v-a2"] })], b);
-      expect(out).toHaveLength(1);
-      expect(out[0]).toMatch(/v-a2.*A2.*A1/);
+    it("does not fail a word whose Oxford level is above the lesson cefr", () => {
+      expect(text([lessonOf(1, { cefr: "A1", vocab: ["v-a2"] })], b)).toEqual([]);
     });
-    it("accepts words at or below the lesson cefr", () => {
-      expect(text([lessonOf(1, { cefr: "B1", vocab: ["v-a1", "v-a2", "v-b1"] })], b)).toEqual([]);
+    it("counts new words above the lesson cefr per word level and lesson level; a preA1 lesson may still teach A1", () => {
+      const lessons = [lessonOf(1, { cefr: "preA1", vocab: ["v-a1", "v-a2"] }), lessonOf(2, { cefr: "A1", vocab: ["v-b1"] })];
+      expect(summarize({ lessons, vocab: b }).aboveLevel).toEqual({ "A2 in preA1": 1, "B1 in A1": 1 });
     });
-    it("lets a preA1 lesson introduce A1 words (phase 1 rule)", () => {
-      expect(text([lessonOf(1, { cefr: "preA1", vocab: ["v-a1"] })], b)).toEqual([]);
-    });
-    it("still rejects A2 words in a preA1 lesson", () => {
-      expect(text([lessonOf(1, { cefr: "preA1", vocab: ["v-a2"] })], b)).toHaveLength(1);
+    it("counts nothing for words at or below the lesson cefr", () => {
+      expect(summarize({ lessons: [lessonOf(1, { cefr: "B1", vocab: ["v-a1", "v-a2", "v-b1"] })], vocab: b }).aboveLevel).toEqual({});
     });
   });
 
@@ -208,7 +207,17 @@ describe("summarize", () => {
   it("counts lessons, bank words, introduced words and the uncovered remainder", () => {
     const bank = [vocabOf([word("v-hello"), word("v-name"), word("v-cat")])];
     const s = summarize({ lessons: [lessonOf(1, { vocab: ["v-hello", "v-name"] })], vocab: bank });
-    expect(s).toEqual({ lessons: 1, words: 3, introduced: 2, notIntroduced: 1, bonus: 0 });
+    expect(s).toEqual({ lessons: 1, words: 3, introduced: 2, notIntroduced: 1, bonus: 0, aboveLevel: {} });
+  });
+});
+
+describe("formatSummary", () => {
+  it("adds the new words above their lesson's level only when there are some", () => {
+    const s = { lessons: 2, words: 3, introduced: 3, notIntroduced: 0, bonus: 0 };
+    expect(formatSummary({ ...s, aboveLevel: {} })).toBe("lessons: 2 | vocab bank: 3 words | introduced: 3 (100%) | not yet in any lesson: 0");
+    expect(formatSummary({ ...s, aboveLevel: { "B1 in A1": 1, "A2 in A1": 2 } })).toBe(
+      "lessons: 2 | vocab bank: 3 words | introduced: 3 (100%) | not yet in any lesson: 0 | new words above the lesson's level (Oxford, reported only): 3 (A2 in A1: 2, B1 in A1: 1)",
+    );
   });
 });
 
@@ -255,13 +264,32 @@ describe("checkContent: files and levels (S4)", () => {
   });
 });
 
+describe("checkContent: words outside the Oxford lists (list none, content/vocab/outside-oxford/<level>.json)", () => {
+  const at = (file: string, item: VocabItem) => text([], [vocabOf([item], file)]);
+  const none = (id: string, level: VocabItem["oxford"]["level"]): VocabItem => ({ ...word(id, level), oxford: { list: "none", level } });
+  it("accepts a list-none entry in outside-oxford/<its level>.json", () => {
+    expect(at("content/vocab/outside-oxford/a2.json", none("v-x", "A2"))).toEqual([]);
+  });
+  it("flags a list-none entry in the wrong level file, and a list-3000 entry under outside-oxford/", () => {
+    expect(at("content/vocab/outside-oxford/a1.json", none("v-x", "A2")).join("\n")).toContain("does not match file name a1.json");
+    expect(at("content/vocab/outside-oxford/a1.json", word("v-x", "A1")).join("\n")).toContain("list is 3000 but the file is under outside-oxford/");
+  });
+  it("flags a list-none entry under oxford-3000/", () => {
+    expect(at("content/vocab/oxford-3000/a1.json", none("v-x", "A1")).join("\n")).toContain("list is none but the file is under oxford-3000/");
+  });
+  it("still counts a list-none word above its lesson (the course's own estimate) in the summary", () => {
+    const bank = vocabOf([none("v-x", "A2")], "content/vocab/outside-oxford/a2.json");
+    expect(summarize({ lessons: [lessonOf(20, { cefr: "A1", vocab: ["v-x"] })], vocab: [bank] }).aboveLevel).toEqual({ "A2 in A1": 1 });
+  });
+});
+
 describe("checkContent: b1.json and the phase-4 level (docs/CURRICULUM.md 7.5 item 1: phase-4 lessons are B1, words in oxford-3000/b1.json)", () => {
   const b1 = vocabOf([word("v-myself", "B1")], "content/vocab/oxford-3000/b1.json");
   it("accepts a B1 entry in b1.json taught in a B1 lesson of phase 4", () => {
     expect(text([lessonOf(272, { cefr: "B1", vocab: ["v-myself"] })], [b1])).toEqual([]);
   });
-  it("flags a B1 entry taught in an A2 lesson, and a B1 entry in a2.json", () => {
-    expect(text([lessonOf(260, { cefr: "A2", vocab: ["v-myself"] })], [b1]).join("\n")).toContain("is Oxford B1 but the lesson is A2");
+  it("counts a B1 entry taught in an A2 lesson, and flags a B1 entry in a2.json", () => {
+    expect(summarize({ lessons: [lessonOf(260, { cefr: "A2", vocab: ["v-myself"] })], vocab: [b1] }).aboveLevel).toEqual({ "B1 in A2": 1 });
     expect(text([], [vocabOf([word("v-myself", "B1")], "content/vocab/oxford-3000/a2.json")]).join("\n")).toContain("does not match file name a2.json");
   });
   it("a phase-4 lesson (day 271 on) is cefr B1, whatever level its own words have", () => {

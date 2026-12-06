@@ -59,5 +59,5 @@ export type ProgressLike = {
 /** The part of a VocabItem (src/lib/content/schema.ts) the formulas need. */
 export type VocabBankItem = {
   id: string;
-  oxford: { list: "3000" | "5000"; level: string };
+  oxford: { list: "3000" | "5000" | "none"; level: string };
 };
