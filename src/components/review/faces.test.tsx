@@ -57,6 +57,26 @@ describe("no leak: the th_en front shows only the Thai meaning", () => {
   });
 });
 
+describe("a headword with two entries shows its part of speech in Thai next to the word", () => {
+  const ring = (direction: ReviewDirection) => ({ ...item(direction), vocabId: "v-ring", word: "ring", pos: "verb" });
+  it("en_th front and th_en back: the Thai label under the English word", () => {
+    for (const [d, s] of [["en_th", "front"], ["th_en", "back"]] as const) {
+      const view = renderWithAudio(<ReviewCard item={ring(d)} side={s} />);
+      const label = view.getByText("คำกริยา");
+      expect(label).not.toHaveAttribute("lang", "en");
+      expect(view.container.querySelector('[lang="en"]')).toHaveTextContent(/^ring$/);
+      view.unmount();
+    }
+  });
+  it("the th_en front stays Thai meaning only; a word without `pos` has no label", () => {
+    const front = renderWithAudio(<ReviewCard item={ring("th_en")} side="front" />);
+    expect(front.container.textContent).not.toContain("คำกริยา");
+    front.unmount();
+    const plain = renderWithAudio(<ReviewCard item={item("en_th")} side="front" />);
+    expect(plain.container.textContent).not.toMatch(/คำนาม|คำกริยา/);
+  });
+});
+
 describe("touch targets", () => {
   it.each(REVIEW_DIRECTIONS.flatMap((d) => (["front", "back"] as const).map((s) => [d, s] as const)))("%s %s: every interactive element has a 44px class", (d, s) => {
     const view = renderWithAudio(<ReviewCard item={item(d)} side={s} />);

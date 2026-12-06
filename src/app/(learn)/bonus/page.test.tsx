@@ -26,6 +26,13 @@ describe("bonus learn page", () => {
     expect(screen.queryByRole("navigation")).toBeNull();
   });
 
+  it("a word whose headword has another entry shows its part of speech in Thai (ring has a verb and a noun entry)", async () => {
+    getBonusOverview.mockResolvedValue({ decks: [], next: { level: "A1", ids: ["v-ring-noun", "v-afraid"] } });
+    await show();
+    expect(screen.getByText("ring")).toHaveAttribute("lang", "en");
+    expect(screen.getByText("คำนาม")).toBeInTheDocument();
+  });
+
   it("nothing to learn (locked or finished): the empty state", async () => {
     getBonusOverview.mockResolvedValue({ decks: [], next: null });
     await show();

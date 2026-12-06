@@ -40,14 +40,43 @@ describe("bonus-words (structure)", () => {
     expect(checkBonusWords(ctx).every((p) => p.rule === BONUS_WORDS_RULE && p.severity === undefined)).toBe(true);
   });
 
-  it("a bonus headword must not be a headword already in the bank (any pos), nor appear twice among the decks", () => {
+  it("headword + part of speech is unique across the bank and the decks (case-insensitive); another pos of a taught headword is allowed", () => {
     const ctx = ctxWith({
-      a1: [at("A1", { id: "v-cat-verb", word: "cat", pos: "verb" }), at("A1", { id: "v-bicycle", word: "bicycle" })],
-      a2: [at("A2", { id: "v-bicycle-verb", word: "Bicycle", pos: "verb" })],
+      a1: [
+        at("A1", { id: "v-cat-verb", word: "cat", pos: "verb" }), // the bank teaches cat (noun): allowed
+        at("A1", { id: "v-dog-noun", word: "Dog", pos: "noun" }), // the bank teaches dog (noun): same headword + pos
+        at("A1", { id: "v-bicycle", word: "bicycle" }),
+      ],
+      a2: [
+        at("A2", { id: "v-bicycle-verb", word: "Bicycle", pos: "verb" }), // another pos of a deck word: allowed
+        at("A2", { id: "v-bicycle-noun", word: "BICYCLE", pos: "Noun" }), // same headword + pos as a deck word
+      ],
     });
     const out = checkBonusWords(ctx);
-    expect(out.map((p) => p.id).sort()).toEqual(["v-bicycle-verb", "v-cat-verb"]);
-    expect(out.find((p) => p.id === "v-cat-verb")!.message).toContain("v-cat");
+    expect(out.map((p) => p.id).sort()).toEqual(["v-bicycle-noun", "v-dog-noun"]);
+    expect(out.find((p) => p.id === "v-dog-noun")!.message).toContain("v-dog");
+    expect(out.find((p) => p.id === "v-bicycle-noun")!.message).toContain("v-bicycle");
+  });
+
+  it("a bonus entry whose headword the bank already has must use the id v-<word>-<pos>", () => {
+    const point = vocabItem({ id: "v-point-noun", word: "point", pos: "noun" });
+    const ok = checkBonusWords(ctxWith({ b1: [at("B1", { id: "v-point-verb", word: "point", pos: "verb" })] }, course, [point]));
+    expect(ok).toEqual([]);
+    const out = checkBonusWords(ctxWith({ b1: [at("B1", { id: "v-point", word: "point", pos: "verb" })] }, course, [point]));
+    expect(out).toHaveLength(1);
+    expect(out[0].message).toContain("v-point-verb");
+    expect(out[0].message).toContain("v-point-noun");
+    // a modal verb or an article gets a hyphen, as in the bank (v-may-modal-verb)
+    const may = vocabItem({ id: "v-may", word: "may", pos: "noun" });
+    expect(checkBonusWords(ctxWith({ a2: [at("A2", { id: "v-may-modal-verb", word: "may", pos: "modal verb" })] }, course, [may]))).toEqual([]);
+  });
+
+  it("the gloss of a same-headword bonus entry must differ from the taught entry's gloss (gloss-unique)", () => {
+    const ctx = ctxWith({ a1: [at("A1", { id: "v-cat-verb", word: "cat", pos: "verb", th: "คำv-cat" })] });
+    const out = checkGlossUniqueness(ctx);
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({ rule: GLOSS_RULE, id: "v-cat-verb" });
+    expect(out[0].message).toContain("v-cat");
   });
 
   it("a lesson must not teach a bonus word nor use its id in an exercise", () => {
@@ -70,6 +99,13 @@ describe("bonus-words: forms of bank words", () => {
     expect(out.map((p) => p.id).sort()).toEqual(["v-hound", "v-mice"]);
     expect(out.find((p) => p.id === "v-mice")!.message).toContain("v-mouse");
     expect(out.find((p) => p.id === "v-hound")!.message).toContain("v-cat");
+  });
+});
+
+describe("bonus-words: a form equal to its own headword", () => {
+  it("run (pastParticiple run) does not make a bonus run noun a 'form of a bank word'", () => {
+    const run = vocabItem({ id: "v-run", word: "run", pos: "verb", forms: { past: "ran", pastParticiple: "run" } });
+    expect(checkBonusWords(ctxWith({ b1: [at("B1", { id: "v-run-noun", word: "run", pos: "noun" })] }, course, [run]))).toEqual([]);
   });
 });
 

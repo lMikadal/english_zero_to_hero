@@ -268,6 +268,15 @@ describe("loadReviewQueue", () => {
     expect(q.cards.map((c) => c.vocabId)).toEqual(ALL_WORDS_1_7); // new cards in teaching order
   });
 
+  it("a card carries `pos` only when the content says the headword is shared (ring verb / noun)", async () => {
+    await markDone(1);
+    const base = fakeContent({ 1: ["v-ring", "v-cat"] }, ["v-ring", "v-cat"]);
+    const content: CardContent = { ...base, getVocab: (id) => { const v = base.getVocab(id); return v && { ...v, pos: id === "v-ring" ? "verb" : null }; } };
+    const q = await load(NOW, content);
+    expect(q.cards.find((c) => c.vocabId === "v-ring")).toMatchObject({ pos: "verb" });
+    expect(q.cards.find((c) => c.vocabId === "v-cat")).not.toHaveProperty("pos");
+  });
+
   it("reports today, the end of today and the zone it used", async () => {
     await markDone(1);
     const q = await load();

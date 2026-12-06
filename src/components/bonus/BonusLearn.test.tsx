@@ -43,6 +43,18 @@ describe("BonusLearn (/bonus)", () => {
     expect(smallTargets(container)).toEqual([]);
   });
 
+  it("a headword with two entries: the part of speech in Thai under the word", () => {
+    const words: BonusLearnWord[] = [{ vocabId: "v-address-verb", word: "address", ipa: "/əˈdres/", th: "กล่าวปราศรัย", example: null, pos: "verb" }, WORDS[1]];
+    render(<BonusLearn level="B2" words={words} sink={{ learnBonus: vi.fn() }} now={() => NOW} newId={() => ID} />);
+    expect(screen.getByText("address")).toHaveAttribute("lang", "en");
+    expect(screen.getByText("คำกริยา")).toBeInTheDocument();
+  });
+
+  it("no label for a word with one entry", () => {
+    setup();
+    expect(screen.queryByText(/^คำ(นาม|กริยา|คุณศัพท์)$/)).toBeNull();
+  });
+
   it("ถัดไป moves on; the last word's button saves the whole batch once, with the request id, the level and the time", async () => {
     const { learnBonus } = setup();
     await userEvent.click(screen.getByRole("button", { name: "ถัดไป" }));
