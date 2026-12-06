@@ -18,8 +18,8 @@ describe("present-perfect-form: the classic mistakes of Thai learners", () => {
   });
   it("a finished time of the reporting verb is not the time of a present perfect in the reported clause (d363-write-04)", () => {
     for (const t of ["Yesterday my students asked me what I have seen this year.", "My pupils asked me yesterday what I have seen this year.", "Last week she told me that she has visited Mali.", "Two days ago Leo asked me if I have seen it."]) expect(rules(t).filter((r) => r.startsWith("present-perfect-time")), t).toEqual([]);
-    // the finished time inside the reported clause is still the mistake
-    for (const t of ["My students asked me what I have seen yesterday.", "She told me that she has visited Mali last week."]) expect(rules(t), t).toContain("present-perfect-time:error");
+    // the finished time inside the reported clause is still the mistake; "that" as a pronoun (not followed by a subject) starts no clause
+    for (const t of ["My students asked me what I have seen yesterday.", "She told me that she has visited Mali last week.", "She said that she has seen it yesterday.", "I have said that last week.", "I have told him that two days ago."]) expect(rules(t), t).toContain("present-perfect-time:error");
   });
   it("the past form instead of the participle, and has / have agreement, are errors", () => {
     for (const t of ["I have went to Japan.", "She has saw the temple.", "We have ate rice.", "They have took a bus.", "I has been to Japan.", "She have visited Mali.", "Leo have seen it.", "They has eaten."]) expect(rules(t), t).toContain("present-perfect-form:error");

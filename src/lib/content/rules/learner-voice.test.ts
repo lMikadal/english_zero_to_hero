@@ -42,6 +42,12 @@ describe("learner-sample-voice: the learner's own Thai lines use one voice (ฉ�
     expect(run([roleplay([turn("ฉันลงคะแนนให้ปิกนิกค่ะ"), turn("ต้องเอาพาสปอร์ตมาไหมคะ"), turn("ขอบคุณค่ะ")])])).toEqual([]);
     for (const th of ["ผมของฉันยาวและสีดำ", "ฉันไปตัดผมเมื่อวาน", "เขามีผมสั้น", "ทรงผมใหม่ของฉันสวย", "ฉันสระผมทุกเช้า"]) expect(run([sampleItem(th)]), th).toEqual([]);
   });
+  it("flags ผม = I even when the next word starts like a hair word (หนาว, ตรงไป, ตรงเวลา, บางครั้ง, ดำน้ำ)", () => {
+    for (const th of ["ผมหนาวมาก", "ผมตรงไปที่สถานี", "ผมตรงเวลาเสมอ", "ผมบางครั้งไปว่ายน้ำ", "ผมดำน้ำเป็น"]) expect(run([sampleItem(th)]), th).toMatchObject([{ rule: "learner-sample-voice" }]);
+  });
+  it("still skips the clear hair words, and hair after ไว้ / ดัด / ซอย / ไดร์ / เสย", () => {
+    for (const th of ["ผมของฉันยาว", "ผมยาวถึงไหล่", "เธอผมสั้น", "ผมสีน้ำตาลของเขา", "ผมหยิกของแม่", "ผมร่วงเยอะ", "ฉันไว้ผมยาว", "ฉันดัดผมเมื่อวาน", "ช่างซอยผมให้ฉัน", "ฉันไดร์ผมทุกเช้า", "เขาเสยผมขึ้น"]) expect(run([sampleItem(th)]), th).toEqual([]);
+  });
   it("does not read other characters' lines, translate prompts or grammar cards", () => {
     expect(run([roleplay(neutral(3).map((t) => ({ ...t, partner: { en: "Hi.", th: "สวัสดีครับ ผมชื่อแดน" } })))])).toEqual([]);
     expect(run([translate("ผมชื่อนกครับ")])).toEqual([]);

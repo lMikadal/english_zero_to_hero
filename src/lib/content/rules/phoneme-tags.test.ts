@@ -94,6 +94,11 @@ describe("phoneme-tag-sounds: an item's IPA must contain at least one of the sou
     const introSt: Exercise = { id: exId(1, "pron", 6), type: "phoneme_intro", instruction, phoneme: "st", ipa: "/st/", tipTh: "ทิป", examples: ["stop"] };
     expect(run([introSt, rep(2, "Yes, ten.", "/jes ten/", ["st"])])).toHaveLength(1);
   });
+  it("joins IPA words only for the item's own ipa, never for the bank IPA of its words (/ʃən/ is not in 'fish an')", () => {
+    const introShun: Exercise = { id: exId(1, "pron", 1), type: "phoneme_intro", instruction, phoneme: "tion", ipa: "/ʃən/", tipTh: "ทิป", examples: ["nation"] };
+    expect(run([introShun, rep(2, "Fish an", undefined, ["tion"])], [bankWord("fish", "/fɪʃ/"), bankWord("an", "/ən/")])).toHaveLength(1);
+    expect(run([introShun, rep(2, "Fish an", "/fɪʃ ən/", ["tion"])])).toEqual([]);
+  });
   it("skips a tag no phoneme_intro defines (nothing to compare with) and untagged items", () => {
     expect(run([rep(2, "A big cat.", "/ə bɪɡ kæt/", ["zz"])])).toEqual([]);
     expect(run([introY(), { id: exId(1, "pron", 5), type: "repeat_after_me", instruction, text: "A cat.", ipa: "/ə kæt/" } as Exercise])).toEqual([]);
