@@ -1860,6 +1860,19 @@
     "forms": { "comparative": "lighter", "superlative": "lightest" }
   },
   {
+    "id": "v-musician",
+    "word": "musician",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/mjuˈzɪʃn/", "uk": "/mjuˈzɪʃn/" },
+    "th": "นักดนตรี",
+    "topics": ["hobbies_sport", "work_study"],
+    "examples": [{ "en": "My uncle is a musician. He plays the guitar.", "th": "ลุงของฉันเป็นนักดนตรี เขาเล่นกีตาร์" }, { "en": "There are three musicians in the hotel lobby.", "th": "ในล็อบบี้โรงแรมมีนักดนตรีสามคน" }],
+    "collocations": ["a famous musician", "a street musician"],
+    "countability": "countable",
+    "forms": { "plural": "musicians" }
+  },
+  {
     "id": "v-look-noun",
     "word": "look",
     "pos": "noun",
@@ -1873,6 +1886,17 @@
     "forms": { "plural": "looks" }
   },
   {
+    "id": "v-per",
+    "word": "per",
+    "pos": "preposition",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/pɜːr/", "uk": "/pɜː/" },
+    "th": "ต่อ (ต่อคืน ต่อคน ต่อชั่วโมง)",
+    "topics": ["numbers_money", "function_words"],
+    "examples": [{ "en": "The room costs 800 baht per night.", "th": "ห้องราคาคืนละ 800 บาท" }, { "en": "Do not drive faster than 60 kilometres per hour in the city.", "th": "ในเมืองอย่าขับเร็วเกินหกสิบกิโลเมตรต่อชั่วโมง" }],
+    "collocations": ["per night", "per person", "per hour"]
+  },
+  {
     "id": "v-mostly",
     "word": "mostly",
     "pos": "adverb",
@@ -1882,6 +1906,18 @@
     "topics": ["function_words"],
     "examples": [{ "en": "The people at the party were mostly students.", "th": "คนที่งานเลี้ยงส่วนใหญ่เป็นนักเรียน" }, { "en": "I mostly walk to work.", "th": "ฉันเดินไปทำงานเป็นส่วนใหญ่" }],
     "collocations": ["mostly students", "mostly at night"]
+  },
+  {
+    "id": "v-narrow",
+    "word": "narrow",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈnæroʊ/", "uk": "/ˈnærəʊ/" },
+    "th": "แคบ",
+    "topics": ["places_city", "home"],
+    "examples": [{ "en": "The streets in the old town are very narrow.", "th": "ถนนในเมืองเก่าแคบมาก" }, { "en": "This road is narrower than our street.", "th": "ถนนเส้นนี้แคบกว่าถนนบ้านเรา" }],
+    "collocations": ["a narrow street", "a narrow bridge"],
+    "forms": { "comparative": "narrower", "superlative": "narrowest" }
   },
   {
     "id": "v-lorry",
@@ -1897,6 +1933,18 @@
     "forms": { "plural": "lorries" }
   },
   {
+    "id": "v-plant-verb",
+    "word": "plant",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/plænt/", "uk": "/plɑːnt/" },
+    "th": "ปลูก (เอาต้นหรือเมล็ดลงดิน; กริยา)",
+    "topics": ["weather_nature", "home"],
+    "examples": [{ "en": "Farmers plant rice in June.", "th": "ชาวนาปลูกข้าวในเดือนมิถุนายน" }, { "en": "My grandmother planted a tree in the garden.", "th": "คุณยายของฉันปลูกต้นไม้ในสวน" }],
+    "collocations": ["plant a tree", "plant rice"],
+    "forms": { "past": "planted", "pastParticiple": "planted" }
+  },
+  {
     "id": "v-last-verb",
     "word": "last",
     "pos": "verb",
@@ -1907,6 +1955,17 @@
     "examples": [{ "en": "The film lasts two hours.", "th": "หนังเรื่องนี้ยาวสองชั่วโมง" }, { "en": "The rainy season lasts from June to October.", "th": "หน้าฝนกินเวลาตั้งแต่มิถุนายนถึงตุลาคม" }],
     "collocations": ["last for hours", "last a long time"],
     "forms": { "past": "lasted", "pastParticiple": "lasted" }
+  },
+  {
+    "id": "v-none",
+    "word": "none",
+    "pos": "pronoun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/nʌn/", "uk": "/nʌn/" },
+    "th": "ไม่มีเลย (สักอันหรือสักคน)",
+    "topics": ["function_words"],
+    "examples": [{ "en": "I wanted some cake, but there was none.", "th": "ฉันอยากกินเค้ก แต่ไม่เหลือเลย" }, { "en": "None of my friends live near me.", "th": "ไม่มีเพื่อนของฉันคนไหนอยู่ใกล้ฉันเลย" }],
+    "collocations": ["none of"]
   },
   {
     "id": "v-mathematics",
@@ -1933,6 +1992,30 @@
     "forms": { "comparative": "lower", "superlative": "lowest" }
   },
   {
+    "id": "v-pay-noun",
+    "word": "pay",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/peɪ/", "uk": "/peɪ/" },
+    "th": "ค่าจ้าง, ค่าแรง (คำนาม)",
+    "topics": ["work_study", "numbers_money"],
+    "examples": [{ "en": "The pay is good, but the hours are long.", "th": "ค่าจ้างดี แต่ชั่วโมงทำงานยาว" }, { "en": "Waiters get low pay in some restaurants.", "th": "พนักงานเสิร์ฟในบางร้านได้ค่าแรงต่ำ" }],
+    "collocations": ["good pay", "low pay"],
+    "countability": "uncountable"
+  },
+  {
+    "id": "v-pleased",
+    "word": "pleased",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/pliːzd/", "uk": "/pliːzd/" },
+    "th": "ยินดี, พอใจ (... with = พอใจกับ)",
+    "topics": ["feelings"],
+    "examples": [{ "en": "I am very pleased with my new phone.", "th": "ฉันพอใจกับโทรศัพท์เครื่องใหม่มาก" }, { "en": "Pleased to meet you.", "th": "ยินดีที่ได้รู้จักค่ะ" }],
+    "collocations": ["pleased with", "pleased to meet you"],
+    "forms": { "comparative": "more pleased", "superlative": "most pleased" }
+  },
+  {
     "id": "v-listener",
     "word": "listener",
     "pos": "noun",
@@ -1946,6 +2029,18 @@
     "forms": { "plural": "listeners" }
   },
   {
+    "id": "v-parking",
+    "word": "parking",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈpɑːrkɪŋ/", "uk": "/ˈpɑːkɪŋ/" },
+    "th": "การจอดรถ, ที่จอดรถ",
+    "topics": ["travel_transport", "places_city"],
+    "examples": [{ "en": "Parking is free at the mall.", "th": "ที่ห้างจอดรถฟรี" }, { "en": "There is no parking in front of the school.", "th": "หน้าโรงเรียนห้ามจอดรถ" }],
+    "collocations": ["free parking", "a parking ticket"],
+    "countability": "uncountable"
+  },
+  {
     "id": "v-last-adverb",
     "word": "last",
     "pos": "adverb",
@@ -1955,6 +2050,17 @@
     "topics": ["time_dates", "function_words"],
     "examples": [{ "en": "I always eat my favourite food last.", "th": "ฉันกินอาหารที่ชอบที่สุดเป็นอย่างสุดท้ายเสมอ" }, { "en": "Dan arrived last, at ten o'clock.", "th": "แดนมาถึงเป็นคนสุดท้าย ตอนสิบโมง" }],
     "collocations": ["come last", "arrive last"]
+  },
+  {
+    "id": "v-normally",
+    "word": "normally",
+    "pos": "adverb",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈnɔːrməli/", "uk": "/ˈnɔːməli/" },
+    "th": "โดยปกติแล้ว, ตามธรรมดา",
+    "topics": ["daily_routine"],
+    "examples": [{ "en": "I normally wake up at six.", "th": "โดยปกติแล้วฉันตื่นตอนหกโมง" }, { "en": "Normally, the bus comes every ten minutes.", "th": "ตามปกติรถเมล์มาทุกสิบนาที" }],
+    "collocations": ["normally get up"]
   },
   {
     "id": "v-major",
@@ -1969,6 +2075,18 @@
     "forms": { "gradable": "no" }
   },
   {
+    "id": "v-physics",
+    "word": "physics",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈfɪzɪks/", "uk": "/ˈfɪzɪks/" },
+    "th": "ฟิสิกส์",
+    "topics": ["work_study"],
+    "examples": [{ "en": "Physics is my sister's favourite subject.", "th": "ฟิสิกส์เป็นวิชาที่พี่สาวของฉันชอบที่สุด" }, { "en": "We have a physics test on Thursday.", "th": "พวกเรามีสอบฟิสิกส์วันพฤหัสบดี" }],
+    "collocations": ["a physics lesson", "a physics teacher"],
+    "countability": "uncountable"
+  },
+  {
     "id": "v-learning",
     "word": "learning",
     "pos": "noun",
@@ -1981,6 +2099,18 @@
     "countability": "uncountable"
   },
   {
+    "id": "v-number-verb",
+    "word": "number",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈnʌmbər/", "uk": "/ˈnʌmbə/" },
+    "th": "ใส่เลข, ใส่หมายเลข (กริยา)",
+    "topics": ["numbers_money", "work_study"],
+    "examples": [{ "en": "Number the questions from one to ten.", "th": "ใส่เลขข้อคำถามตั้งแต่หนึ่งถึงสิบ" }, { "en": "The teacher numbered our tests.", "th": "ครูใส่หมายเลขข้อสอบของพวกเรา" }],
+    "collocations": ["number the pages"],
+    "forms": { "past": "numbered", "pastParticiple": "numbered" }
+  },
+  {
     "id": "v-little-adverb",
     "word": "little",
     "pos": "adverb",
@@ -1990,6 +2120,17 @@
     "topics": ["function_words"],
     "examples": [{ "en": "I eat very little in the evening.", "th": "ตอนเย็นฉันกินนิดเดียว" }, { "en": "The baby sleeps very little at night.", "th": "ตอนกลางคืนเจ้าตัวเล็กแทบไม่นอนเลย" }],
     "collocations": ["very little"]
+  },
+  {
+    "id": "v-onto",
+    "word": "onto",
+    "pos": "preposition",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈɑːntuː/", "uk": "/ˈɒntuː/" },
+    "th": "ขึ้นไปบน, ลงไปบน (บอกการเคลื่อนที่)",
+    "topics": ["function_words"],
+    "examples": [{ "en": "The cat jumped onto the table.", "th": "แมวกระโดดขึ้นไปบนโต๊ะ" }, { "en": "The boy climbed onto the wall.", "th": "เด็กผู้ชายปีนขึ้นไปบนกำแพง" }],
+    "collocations": ["jump onto", "climb onto"]
   },
   {
     "id": "v-male",
@@ -2004,6 +2145,18 @@
     "forms": { "gradable": "no" }
   },
   {
+    "id": "v-original",
+    "word": "original",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/əˈrɪdʒənl/", "uk": "/əˈrɪdʒənl/" },
+    "th": "ดั้งเดิม, ต้นฉบับ, แปลกใหม่ไม่เหมือนใคร",
+    "topics": ["communication", "hobbies_sport"],
+    "examples": [{ "en": "The original plan was to go by train.", "th": "แผนเดิมคือจะไปโดยรถไฟ" }, { "en": "This film is very original. I love it.", "th": "หนังเรื่องนี้แปลกใหม่มาก ฉันชอบมาก" }],
+    "collocations": ["the original plan", "an original design"],
+    "forms": { "comparative": "more original", "superlative": "most original" }
+  },
+  {
     "id": "v-laughter",
     "word": "laughter",
     "pos": "noun",
@@ -2014,6 +2167,19 @@
     "examples": [{ "en": "There was a lot of laughter at the party.", "th": "ในงานเลี้ยงมีเสียงหัวเราะเยอะมาก" }, { "en": "Laughter is good medicine.", "th": "เสียงหัวเราะเป็นยาวิเศษ" }],
     "collocations": ["a lot of laughter"],
     "countability": "uncountable"
+  },
+  {
+    "id": "v-personality",
+    "word": "personality",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˌpɜːrsəˈnæləti/", "uk": "/ˌpɜːsəˈnæləti/" },
+    "th": "บุคลิกภาพ, นิสัยใจคอ",
+    "topics": ["people_family", "feelings"],
+    "examples": [{ "en": "Ann has a friendly personality.", "th": "แอนมีนิสัยเป็นมิตร" }, { "en": "My dog has a big personality.", "th": "หมาของฉันมีนิสัยโดดเด่นมาก" }],
+    "collocations": ["a friendly personality", "a strong personality"],
+    "countability": "both",
+    "forms": { "plural": "personalities" }
   },
   {
     "id": "v-motorcycle",
@@ -2029,6 +2195,17 @@
     "forms": { "plural": "motorcycles" }
   },
   {
+    "id": "v-past-adverb",
+    "word": "past",
+    "pos": "adverb",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/pæst/", "uk": "/pɑːst/" },
+    "th": "ผ่านไป (กริยาวิเศษณ์ วางหลังกริยา เช่น walk ...)",
+    "topics": ["travel_transport", "function_words"],
+    "examples": [{ "en": "A bus went past, but it didn't stop.", "th": "รถเมล์คันหนึ่งแล่นผ่านไป แต่ไม่จอด" }, { "en": "Every morning, Leo walks past the bakery.", "th": "ทุกเช้าลีโอเดินผ่านร้านขนมปัง" }],
+    "collocations": ["go past", "walk past"]
+  },
+  {
     "id": "v-least",
     "word": "least",
     "pos": "determiner",
@@ -2038,6 +2215,18 @@
     "topics": ["function_words", "numbers_money"],
     "examples": [{ "en": "This phone costs the least.", "th": "โทรศัพท์เครื่องนี้ราคาถูกที่สุด" }, { "en": "Who has the least money?", "th": "ใครมีเงินน้อยที่สุด" }],
     "collocations": ["the least", "at least"]
+  },
+  {
+    "id": "v-peace",
+    "word": "peace",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/piːs/", "uk": "/piːs/" },
+    "th": "ความสงบ, สันติภาพ",
+    "topics": ["feelings", "weather_nature"],
+    "examples": [{ "en": "I like the peace of the countryside.", "th": "ฉันชอบความสงบของชนบท" }, { "en": "My mother wants some peace after work.", "th": "แม่ของฉันอยากได้ความสงบบ้างหลังเลิกงาน" }],
+    "collocations": ["peace and quiet", "world peace"],
+    "countability": "uncountable"
   },
   {
     "id": "v-matter",
@@ -2053,6 +2242,18 @@
     "forms": { "plural": "matters" }
   },
   {
+    "id": "v-pop",
+    "word": "pop",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/pɑːp/", "uk": "/pɒp/" },
+    "th": "เพลงป๊อป (ดนตรีสมัยนิยม)",
+    "topics": ["hobbies_sport"],
+    "examples": [{ "en": "I like pop more than jazz.", "th": "ฉันชอบเพลงป๊อปมากกว่าแจ๊ส" }, { "en": "My sister listens to pop music all day.", "th": "พี่สาวของฉันฟังเพลงป๊อปทั้งวัน" }],
+    "collocations": ["pop music", "a pop star"],
+    "countability": "uncountable"
+  },
+  {
     "id": "v-lecture",
     "word": "lecture",
     "pos": "noun",
@@ -2066,6 +2267,17 @@
     "forms": { "plural": "lectures" }
   },
   {
+    "id": "v-per-cent",
+    "word": "per cent",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/pər ˈsent/", "uk": "/pə ˈsent/" },
+    "th": "เปอร์เซ็นต์, ร้อยละ (อเมริกันเขียนติดกันเป็นคำเดียว)",
+    "topics": ["numbers_money"],
+    "examples": [{ "en": "Ninety per cent of the students passed the test.", "th": "นักเรียนเก้าสิบเปอร์เซ็นต์สอบผ่าน" }, { "en": "Prices went up ten per cent this year.", "th": "ปีนี้ราคาขึ้นไปสิบเปอร์เซ็นต์" }],
+    "collocations": ["ten per cent", "per cent of"]
+  },
+  {
     "id": "v-medical",
     "word": "medical",
     "pos": "adjective",
@@ -2076,6 +2288,17 @@
     "examples": [{ "en": "My sister is a medical student.", "th": "พี่สาวของฉันเป็นนักศึกษาแพทย์" }, { "en": "You need medical help. Call a doctor.", "th": "คุณต้องได้รับการรักษา โทรหาหมอเถอะ" }],
     "collocations": ["a medical student", "medical help"],
     "forms": { "gradable": "no" }
+  },
+  {
+    "id": "v-pants",
+    "word": "pants",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/pænts/", "uk": "/pænts/" },
+    "th": "กางเกงขายาว (คำแบบอเมริกันของ trousers)",
+    "topics": ["clothes"],
+    "examples": [{ "en": "I need new pants. These are too small.", "th": "ฉันต้องซื้อกางเกงขายาวใหม่ ตัวนี้เล็กเกินไปแล้ว" }, { "en": "Leo wears black pants to school.", "th": "ลีโอใส่กางเกงขายาวสีดำไปโรงเรียน" }],
+    "collocations": ["a pair of pants", "black pants"]
   },
   {
     "id": "v-level",
@@ -2091,6 +2314,18 @@
     "forms": { "plural": "levels" }
   },
   {
+    "id": "v-please-verb",
+    "word": "please",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/pliːz/", "uk": "/pliːz/" },
+    "th": "ทำให้พอใจ, เอาใจ (กริยา)",
+    "topics": ["feelings", "people_family"],
+    "examples": [{ "en": "My grandmother is difficult to please.", "th": "คุณยายของฉันเอาใจยาก" }, { "en": "Leo wants to please his teacher.", "th": "ลีโออยากทำให้ครูพอใจ" }],
+    "collocations": ["difficult to please", "please everybody"],
+    "forms": { "past": "pleased", "pastParticiple": "pleased" }
+  },
+  {
     "id": "v-light-verb",
     "word": "light",
     "pos": "verb",
@@ -2101,6 +2336,19 @@
     "examples": [{ "en": "Please light the fire. It is cold.", "th": "ช่วยจุดไฟหน่อย อากาศหนาว" }, { "en": "We lit a small fire on the beach.", "th": "พวกเราจุดกองไฟเล็ก ๆ บนชายหาด" }],
     "collocations": ["light a fire", "light a candle"],
     "forms": { "past": "lit", "pastParticiple": "lit" }
+  },
+  {
+    "id": "v-penny",
+    "word": "penny",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈpeni/", "uk": "/ˈpeni/" },
+    "th": "เพนนี (เหรียญอังกฤษ หนึ่งร้อยเพนนีเท่ากับหนึ่งปอนด์)",
+    "topics": ["numbers_money"],
+    "examples": [{ "en": "This pen costs ninety pence.", "th": "ปากกาด้ามนี้ราคาเก้าสิบเพนนี" }, { "en": "I don't have a penny in my wallet.", "th": "ในกระเป๋าสตางค์ฉันไม่มีเงินสักแดง" }],
+    "collocations": ["ten pence", "a penny"],
+    "countability": "countable",
+    "forms": { "plural": "pence / pennies" }
   },
   {
     "id": "v-method",
@@ -2116,6 +2364,18 @@
     "forms": { "plural": "methods" }
   },
   {
+    "id": "v-photograph-verb",
+    "word": "photograph",
+    "pos": "verb",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˈfoʊtəɡræf/", "uk": "/ˈfəʊtəɡrɑːf/" },
+    "th": "ถ่ายรูป (กริยา; ทางการกว่า take a photo)",
+    "topics": ["hobbies_sport", "technology"],
+    "examples": [{ "en": "My uncle photographs birds in the forest.", "th": "ลุงของฉันถ่ายรูปนกในป่า" }, { "en": "Tourists photographed the old temple.", "th": "นักท่องเที่ยวถ่ายรูปวัดเก่า" }],
+    "collocations": ["photograph a bird"],
+    "forms": { "past": "photographed", "pastParticiple": "photographed" }
+  },
+  {
     "id": "v-movement",
     "word": "movement",
     "pos": "noun",
@@ -2127,6 +2387,18 @@
     "collocations": ["a quick movement"],
     "countability": "both",
     "forms": { "plural": "movements" }
+  },
+  {
+    "id": "v-particular",
+    "word": "particular",
+    "pos": "adjective",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/pərˈtɪkjələr/", "uk": "/pəˈtɪkjələ/" },
+    "th": "เฉพาะ, เจาะจง (อันนี้ ไม่ใช่อันอื่น)",
+    "topics": ["function_words", "communication"],
+    "examples": [{ "en": "Is there a particular book you want?", "th": "มีหนังสือเล่มไหนที่คุณอยากได้เป็นพิเศษไหม" }, { "en": "I don't like this particular colour.", "th": "ฉันไม่ชอบสีนี้โดยเฉพาะ" }],
+    "collocations": ["in particular", "a particular day"],
+    "forms": { "gradable": "no" }
   },
   {
     "id": "v-mail",
@@ -2141,6 +2413,17 @@
     "countability": "uncountable"
   },
   {
+    "id": "v-outside-preposition",
+    "word": "outside",
+    "pos": "preposition",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/ˌaʊtˈsaɪd/", "uk": "/ˌaʊtˈsaɪd/" },
+    "th": "นอก (บุพบท + นาม เช่น ... the bank = หน้าธนาคาร)",
+    "topics": ["places_city", "function_words"],
+    "examples": [{ "en": "I will wait outside the bank.", "th": "ฉันจะรออยู่หน้าธนาคาร" }, { "en": "There is a big tree outside my window.", "th": "มีต้นไม้ใหญ่อยู่นอกหน้าต่างของฉัน" }],
+    "collocations": ["outside the house", "outside the city"]
+  },
+  {
     "id": "v-musical",
     "word": "musical",
     "pos": "adjective",
@@ -2151,5 +2434,18 @@
     "examples": [{ "en": "Nan is very musical. She plays the piano.", "th": "แนนมีหัวทางดนตรีมาก เธอเล่นเปียโนได้" }, { "en": "My family is very musical. We all play music.", "th": "ครอบครัวของฉันมีหัวทางดนตรี ทุกคนเล่นดนตรีเป็น" }],
     "collocations": ["a musical family", "a musical instrument", "musical talent"],
     "forms": { "comparative": "more musical", "superlative": "most musical" }
+  },
+  {
+    "id": "v-need-noun",
+    "word": "need",
+    "pos": "noun",
+    "oxford": { "list": "3000", "level": "A2" },
+    "ipa": { "us": "/niːd/", "uk": "/niːd/" },
+    "th": "ความจำเป็น (คำนาม; There is no ... = ไม่จำเป็น)",
+    "topics": ["communication"],
+    "examples": [{ "en": "There is no need to pay. It is free.", "th": "ไม่ต้องจ่ายเงิน ฟรี" }, { "en": "This old house is in need of a new roof.", "th": "บ้านเก่าหลังนี้ต้องการหลังคาใหม่" }],
+    "collocations": ["no need to", "in need of"],
+    "countability": "both",
+    "forms": { "plural": "needs" }
   }
 ]
