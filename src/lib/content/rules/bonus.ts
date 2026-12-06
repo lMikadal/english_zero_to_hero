@@ -120,7 +120,8 @@ function withoutRuns(tokens: string[], runs: readonly string[][]): string[] {
 
 // An amount of money: digits or a number word right before a currency word, or a currency symbol before digits.
 const NUMBER_WORD = "(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion)";
-const PRICE = new RegExp(`(?:\\d[\\d,.]*|\\b${NUMBER_WORD})\\s+(?:baht|dollars?|pounds?|euros?|pence|penn(?:y|ies)|cents?|yen)\\b|[$£€฿]\\s?\\d`, "i");
+const CURRENCY = "(?:baht|thb|usd|dollars?|pounds?|euros?|pence|penn(?:y|ies)|cents?|yen)";
+const PRICE = new RegExp(`(?:\\d[\\d,.]*|\\b${NUMBER_WORD}|\\ban?)\\s+${CURRENCY}\\b|\\b(?:baht|thb|usd)\\s?\\d|[$£€฿]\\s?\\d|\\b\\d+p\\b`, "i");
 
 export function checkBonusExamples(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];

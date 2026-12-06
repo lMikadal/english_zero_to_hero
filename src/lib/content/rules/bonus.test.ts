@@ -159,13 +159,13 @@ describe("bonus-examples (readability)", () => {
 describe("bonus-examples: no prices (docs/CAST.md: no real prices; found 5 times in the A2 deck's review)", () => {
   const prices = (examples: string[]) => checkBonusExamples(ctxWith({ a1: [at("A1", { id: "v-bicycle", word: "bicycle", examples })] })).filter((p) => p.message.includes("price"));
   it("flags an amount of money in digits or words, with a currency word or a symbol", () => {
-    for (const en of ["My bicycle costs 900 baht.", "My bicycle costs 1,000 baht a night.", "My bicycle costs ninety pence.", "My bicycle costs two hundred dollars.", "My bicycle costs $20.", "My bicycle costs £5.", "My bicycle costs 5 euros."]) {
+    for (const en of ["My bicycle costs 900 baht.", "My bicycle costs 1,000 baht a night.", "My bicycle costs ninety pence.", "My bicycle costs two hundred dollars.", "My bicycle costs $20.", "My bicycle costs £5.", "My bicycle costs 5 euros.", "My bicycle costs 900 THB.", "My bicycle costs baht 900.", "My bicycle costs a dollar.", "My bicycle costs 50p."]) {
       expect(prices([en]).length, en).toBe(1);
     }
     expect(prices(["My bicycle costs 900 baht."])[0].message).toContain("examples[0]");
   });
   it("does not flag money words without an amount, nor other numbers", () => {
-    expect(prices(["I like my dollars.", "My bicycle costs a pound or two.", "I like my 3 dogs.", "I like ninety dogs."])).toEqual([]);
+    expect(prices(["I like my dollars.", "I like my 3 dogs.", "I like ninety dogs."])).toEqual([]);
   });
 });
 
