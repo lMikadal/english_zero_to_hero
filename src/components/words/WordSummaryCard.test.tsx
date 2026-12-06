@@ -8,7 +8,7 @@ describe("WordSummaryCard (/words)", () => {
     const region = screen.getByRole("region", { name: "Oxford 3000" });
     expect(within(region).getByText("เรียนแล้ว 1,234 / 2,950 คำ")).toBeInTheDocument();
     const bar = within(region).getByRole("progressbar", { name: "เรียนแล้ว 1,234 จาก 2,950 คำของ Oxford 3000" });
-    expect(bar).toHaveAttribute("aria-valuenow", "42");
+    expect(bar).toHaveAttribute("aria-valuenow", "41"); // 41.8% rounded down, like the level bar on /progress
     const rows = within(region).getAllByRole("listitem").map((li) => li.textContent);
     expect(rows).toEqual(["A1800 / 902", "B20 / 700"]);
   });
