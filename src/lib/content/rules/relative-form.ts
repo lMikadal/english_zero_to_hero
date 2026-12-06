@@ -34,6 +34,8 @@ export const PERSON_NOUNS: ReadonlySet<string> = new Set([
   "beginner", "expert", "champion", "receptionist", "cleaner", "designer", "agent", "client", "clients", "coach", "inventor", "genius", "stranger", "classmate", "classmates",
   // week 36: family and relationships
   "girlfriend", "boyfriend", "partner", "partners", "relative", "relatives", "grandchild", "grandchildren", "nephew", "niece", "twin", "twins", "grandparent", "grandparents",
+  // weeks 51-52: school and job words
+  "pupil", "pupils", "candidate", "candidates", "leader", "leaders",
 ]);
 const PEOPLE_FORMS = [...PERSON_NOUNS].flatMap((w) => [w, `${w}s`]);
 /** Neither clearly people nor clearly things: who and which both occur (pets, groups), or the word has both senses. */
