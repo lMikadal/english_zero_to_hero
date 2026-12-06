@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { smallTargets } from "@/components/exercises/touch-target-check";
@@ -24,7 +24,7 @@ function setup(result: CompleteResult<LearnBonusResponse> | Error = done) {
 }
 const finish = async () => {
   await userEvent.click(screen.getByRole("button", { name: "ถัดไป" }));
-  await act(async () => userEvent.click(screen.getByRole("button", { name: "เรียนครบแล้ว บันทึก" })));
+  await userEvent.click(screen.getByRole("button", { name: "เรียนครบแล้ว บันทึก" }));
 };
 
 describe("BonusLearn (/bonus)", () => {
@@ -49,32 +49,32 @@ describe("BonusLearn (/bonus)", () => {
     expect(screen.getByText("คำที่ 2 / 2")).toBeInTheDocument();
     expect(screen.getByText("become")).toBeInTheDocument();
     expect(learnBonus).not.toHaveBeenCalled();
-    await act(async () => userEvent.click(screen.getByRole("button", { name: "เรียนครบแล้ว บันทึก" })));
+    await userEvent.click(screen.getByRole("button", { name: "เรียนครบแล้ว บันทึก" }));
     expect(learnBonus).toHaveBeenCalledTimes(1);
     expect(learnBonus).toHaveBeenCalledWith({ id: ID, level: "A1", vocabIds: ["v-afraid", "v-become"], learnedAt: NOW.toISOString() });
-    expect(screen.getByRole("heading", { level: 1, name: "เรียนคำใหม่ 2 คำแล้ว" })).toBeInTheDocument();
-    expect(screen.getByText("ชุด A1 เรียนแล้ว 2 / 100 คำ · คำเหล่านี้จะเข้าคิวทวนคำศัพท์ตั้งแต่พรุ่งนี้")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "เรียนคำใหม่ 2 คำแล้ว" })).toBeInTheDocument();
+    expect(await screen.findByText("ชุด A1 เรียนแล้ว 2 / 100 คำ · คำเหล่านี้จะเข้าคิวทวนคำศัพท์ตั้งแต่พรุ่งนี้")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "กลับไปหน้าฝึกเพิ่ม" })).toHaveAttribute("href", "/practice");
   });
 
   it("offline: says it will be saved when online (the queue keeps the request)", async () => {
     setup({ status: "queued" });
     await finish();
-    expect(screen.getByText("จะบันทึกเมื่อออนไลน์")).toBeInTheDocument();
+    expect(await screen.findByText("จะบันทึกเมื่อออนไลน์")).toBeInTheDocument();
   });
 
   it("a locked deck (409) and another refusal are explained; nothing to retry", async () => {
     setup({ status: "rejected", code: 409, error: "locked_deck" });
     await finish();
-    expect(screen.getByRole("alert")).toHaveTextContent("ชุดนี้ยังไม่เปิด");
+    expect(await screen.findByRole("alert")).toHaveTextContent("ชุดนี้ยังไม่เปิด");
     expect(screen.queryByRole("button", { name: "ลองอีกครั้ง" })).toBeNull();
   });
 
   it("an error lets the learner retry with the SAME request id", async () => {
     const { learnBonus } = setup(new Error("boom"));
     await finish();
-    expect(screen.getByRole("alert")).toHaveTextContent("บันทึกไม่สำเร็จ");
-    await act(async () => userEvent.click(screen.getByRole("button", { name: "ลองอีกครั้ง" })));
+    expect(await screen.findByRole("alert")).toHaveTextContent("บันทึกไม่สำเร็จ");
+    await userEvent.click(screen.getByRole("button", { name: "ลองอีกครั้ง" }));
     expect(learnBonus).toHaveBeenCalledTimes(2);
     expect((learnBonus.mock.calls as unknown as [{ id: string }][]).map(([r]) => r.id)).toEqual([ID, ID]);
   });
