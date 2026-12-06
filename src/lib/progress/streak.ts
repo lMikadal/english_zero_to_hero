@@ -19,3 +19,16 @@ export function computeStreak(dates: readonly string[]): StreakState {
   }
   return { current: run, longest, lastActiveDate: days[days.length - 1] };
 }
+
+/**
+ * What a screen shows today: the stored run while the last active day is today or yesterday (it can still be extended
+ * today), 0 once a whole day was missed. `longest` is never reduced. `today` is the learner's local date.
+ */
+export function displayedStreak(
+  row: { current: number; longest: number; lastActiveDate: string | null } | null | undefined,
+  today: string,
+): { current: number; longest: number } {
+  if (!row) return { current: 0, longest: 0 };
+  const alive = row.lastActiveDate != null && daysBetween(row.lastActiveDate, today) <= 1;
+  return { current: alive ? row.current : 0, longest: row.longest };
+}

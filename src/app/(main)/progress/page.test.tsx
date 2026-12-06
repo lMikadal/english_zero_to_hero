@@ -1,18 +1,201 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
-import Page from "./page";
+import { render, screen, within } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { ProgressPageData } from "@/db/queries/progress-page";
+import Page, { dynamic } from "./page";
 
-describe("progress placeholder page", () => {
-  it("has its Thai heading and one honest line that the feature is not available yet", () => {
-    render(<Page />);
-    expect(screen.getByRole("heading", { level: 1, name: "พัฒนาการ" })).toBeInTheDocument();
-    expect(screen.getByText("ยังไม่เปิดใช้ในเวอร์ชันนี้")).toBeInTheDocument();
+const query = vi.hoisted(() => ({ result: null as unknown as ProgressPageData | Error }));
+vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
+vi.mock("@/lib/server/current-user", () => ({ getCurrentUserId: async () => "local" }));
+vi.mock("@/db/queries/progress-page", () => ({
+  getProgressPage: async () => {
+    if (query.result instanceof Error) throw query.result;
+    return query.result;
+  },
+}));
+
+const fresh: ProgressPageData = {
+  cefr: { level: "preA1", next: { level: "A1", checkpointDay: 60, minKnownWords: 310 }, percentToNext: 0 },
+  words: { known: 0, learned: 0, byLevel: [] },
+  plan: { done: 0, total: 365, status: "on_track", daysBehind: 0, projectedFinish: null, courseComplete: false },
+  streak: { current: 0, longest: 0 },
+  checkpoints: [],
+  weakPoints: [],
+};
+const show = async () => render(await Page());
+const section = (name: string) => screen.getByRole("region", { name });
+
+describe("progress page", () => {
+  beforeEach(() => {
+    query.result = fresh;
+    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
-  it("has no buttons, links or inputs (nothing fake to press)", () => {
-    render(<Page />);
+  it("is rendered per request (learner data, never cached)", () => expect(dynamic).toBe("force-dynamic"));
+
+  it("has its Thai heading", async () => {
+    await show();
+    expect(screen.getByRole("heading", { level: 1, name: "พัฒนาการ" })).toBeInTheDocument();
+  });
+
+  describe("estimated level", () => {
+    it("a new learner: Pre-A1, labelled as an estimate, 0% towards A1 and what A1 needs", async () => {
+      await show();
+      const s = section("ระดับโดยประมาณ");
+      expect(within(s).getByText("Pre-A1")).toBeInTheDocument();
+      expect(within(s).getByText(/ประมาณจากผลในแอป/)).toBeInTheDocument();
+      const bar = within(s).getByRole("progressbar", { name: "ความคืบหน้าไประดับ A1" });
+      expect(bar).toHaveAttribute("aria-valuenow", "0");
+      expect(within(s).getByText("ไป A1 แล้ว 0%")).toBeInTheDocument();
+      expect(within(s).getByText("A1 ต้องผ่านแบบทดสอบครั้งที่ 2 (หลังวันที่ 60) ได้ 70% ขึ้นไป และรู้จริง 310 คำ")).toBeInTheDocument();
+    });
+
+    it("A2+ on the way to B1 shows the B1 requirement", async () => {
+      query.result = { ...fresh, cefr: { level: "A2+", next: { level: "B1", checkpointDay: 360, minKnownWords: 1630 }, percentToNext: 61 } };
+      await show();
+      const s = section("ระดับโดยประมาณ");
+      expect(within(s).getByText("A2+")).toBeInTheDocument();
+      expect(within(s).getByText("ไป B1 แล้ว 61%")).toBeInTheDocument();
+      expect(within(s).getByText("B1 ต้องผ่านแบบทดสอบครั้งที่ 12 (หลังวันที่ 360) ได้ 70% ขึ้นไป และรู้จริง 1,630 คำ")).toBeInTheDocument();
+    });
+
+    it("at B1 there is no next level and no bar", async () => {
+      query.result = { ...fresh, cefr: { level: "B1", next: null, percentToNext: null } };
+      await show();
+      const s = section("ระดับโดยประมาณ");
+      expect(within(s).getByText("B1")).toBeInTheDocument();
+      expect(within(s).queryByRole("progressbar")).not.toBeInTheDocument();
+      expect(within(s).getByText("ระดับสูงสุดของหลักสูตรนี้")).toBeInTheDocument();
+    });
+  });
+
+  describe("words", () => {
+    it("a new learner sees 0 known and 0 learned and no level split", async () => {
+      await show();
+      const s = section("คำศัพท์");
+      expect(within(s).getByText("รู้จริง", { selector: "dt" }).nextSibling).toHaveTextContent("0 คำ");
+      expect(within(s).getByText("เรียนแล้ว", { selector: "dt" }).nextSibling).toHaveTextContent("0 คำ");
+      expect(within(s).queryByRole("table")).not.toBeInTheDocument();
+    });
+
+    it("shows the totals with thousands separators and a row per Oxford level", async () => {
+      query.result = {
+        ...fresh,
+        words: { known: 1240, learned: 1553, byLevel: [{ level: "A1", known: 800, learned: 900 }, { level: "A2", known: 440, learned: 653 }] },
+      };
+      await show();
+      const s = section("คำศัพท์");
+      expect(within(s).getByText("รู้จริง", { selector: "dt" }).nextSibling).toHaveTextContent("1,240 คำ");
+      expect(within(s).getByText("เรียนแล้ว", { selector: "dt" }).nextSibling).toHaveTextContent("1,553 คำ");
+      const rows = within(s).getAllByRole("row").map((r) => r.textContent);
+      expect(rows).toEqual(["ระดับ Oxfordรู้จริงเรียนแล้ว", "A1800900", "A2440653"]);
+    });
+  });
+
+  describe("plan", () => {
+    it("on track with no finish date yet", async () => {
+      await show();
+      const s = section("แผน 365 วัน");
+      expect(within(s).getByText("เรียนจบแล้ว").nextSibling).toHaveTextContent("0 / 365 บท");
+      expect(within(s).getByText("ทันแผน")).toBeInTheDocument();
+      expect(within(s).getByText("คาดว่าจบ").nextSibling).toHaveTextContent("ยังคำนวณวันจบไม่ได้");
+    });
+
+    it("behind: the days and the projected finish date in Thai", async () => {
+      query.result = { ...fresh, plan: { done: 40, total: 365, status: "behind", daysBehind: 6, projectedFinish: "2027-03-12", courseComplete: false } };
+      await show();
+      const s = section("แผน 365 วัน");
+      expect(within(s).getByText("ช้ากว่าแผน 6 วัน")).toBeInTheDocument();
+      expect(within(s).getByText("คาดว่าจบ").nextSibling).toHaveTextContent("12 มี.ค. 2570");
+    });
+
+    it("slightly behind", async () => {
+      query.result = { ...fresh, plan: { done: 40, total: 365, status: "slightly_behind", daysBehind: 2, projectedFinish: "2027-03-12", courseComplete: false } };
+      await show();
+      expect(within(section("แผน 365 วัน")).getByText("ช้าเล็กน้อย 2 วัน")).toBeInTheDocument();
+    });
+
+    it("all 365 done says so instead of a finish date", async () => {
+      query.result = { ...fresh, plan: { done: 365, total: 365, status: "on_track", daysBehind: -1, projectedFinish: "2027-03-12", courseComplete: true } };
+      await show();
+      const s = section("แผน 365 วัน");
+      expect(within(s).getByText("เรียนครบ 365 วันแล้ว")).toBeInTheDocument();
+      expect(within(s).queryByText("คาดว่าจบ")).not.toBeInTheDocument();
+    });
+
+    it("no plan (a start date that is not a date): the section is left out, the rest stays", async () => {
+      query.result = { ...fresh, plan: null };
+      await show();
+      expect(screen.queryByRole("region", { name: "แผน 365 วัน" })).not.toBeInTheDocument();
+      expect(section("สตรีค")).toBeInTheDocument();
+    });
+
+    it("streak current and longest", async () => {
+      query.result = { ...fresh, streak: { current: 3, longest: 12 } };
+      await show();
+      const s = section("สตรีค");
+      expect(within(s).getByText("สตรีคต่อเนื่อง").nextSibling).toHaveTextContent("3 วัน");
+      expect(within(s).getByText("สตรีคนานที่สุด").nextSibling).toHaveTextContent("12 วัน");
+    });
+  });
+
+  describe("monthly tests", () => {
+    it("none taken yet: one plain line", async () => {
+      await show();
+      const s = section("แบบทดสอบประจำเดือน");
+      expect(within(s).getByText("ยังไม่ได้ทำแบบทดสอบประจำเดือน ครั้งแรกเปิดหลังเรียนจบวันที่ 30")).toBeInTheDocument();
+      expect(within(s).queryByRole("listitem")).not.toBeInTheDocument();
+    });
+
+    it("lists each taken test with its best score and pass / not passed", async () => {
+      query.result = {
+        ...fresh,
+        checkpoints: [
+          { afterDay: 30, best: 0.82, passed: true, sittings: 1 },
+          { afterDay: 60, best: 0.655, passed: false, sittings: 2 },
+        ],
+      };
+      await show();
+      const items = within(section("แบบทดสอบประจำเดือน")).getAllByRole("listitem").map((li) => li.textContent);
+      expect(items).toEqual(["ครั้งที่ 1 · วันที่ 1–30ดีที่สุด 82%ผ่าน", "ครั้งที่ 2 · วันที่ 1–60ดีที่สุด 65% · 2 รอบยังไม่ผ่าน"]);
+    });
+  });
+
+  describe("weak points", () => {
+    it("none: says so and when one would appear", async () => {
+      await show();
+      const s = section("จุดอ่อนที่ต้องแก้");
+      expect(within(s).getByText(/ยังไม่พบจุดอ่อน/)).toBeInTheDocument();
+      expect(within(s).queryByRole("listitem")).not.toBeInTheDocument();
+    });
+
+    it("a plain list with the error rate; an English word is marked lang=en; nothing to press", async () => {
+      query.result = {
+        ...fresh,
+        weakPoints: [
+          { angle: "phoneme", key: "phoneme:dh", label: { th: "เสียง /ð/", en: null }, errorRate: 0.42 },
+          { angle: "vocab", key: "vocab:v-cat", label: { th: "คำว่า", en: "cat" }, errorRate: 0.335 },
+        ],
+      };
+      await show();
+      const s = section("จุดอ่อนที่ต้องแก้");
+      expect(within(s).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["เสียง /ð/ผิด 42%", "คำว่า catผิด 34%"]);
+      expect(within(s).getByText("cat")).toHaveAttribute("lang", "en");
+      expect(within(s).getByText("2 จุด")).toBeInTheDocument();
+    });
+  });
+
+  it("has no buttons, links or inputs (read only; drills do not exist yet)", async () => {
+    query.result = { ...fresh, weakPoints: [{ angle: "skill", key: "listening", label: { th: "ทักษะการฟัง", en: null }, errorRate: 0.5 }] };
+    await show();
     expect(screen.queryAllByRole("button")).toEqual([]);
     expect(screen.queryAllByRole("link")).toEqual([]);
     expect(screen.queryAllByRole("textbox")).toEqual([]);
+  });
+
+  it("a database error shows the retry screen pointing back to /progress", async () => {
+    query.result = new Error("connection refused");
+    await show();
+    expect(screen.getByRole("alert")).toHaveTextContent("เชื่อมต่อฐานข้อมูลไม่ได้");
+    expect(screen.getByRole("link", { name: "ลองใหม่" })).toHaveAttribute("href", "/progress");
   });
 });
