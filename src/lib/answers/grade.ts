@@ -51,7 +51,19 @@ const exact = (ok: boolean): Grade => ({ correct: ok, score: ok ? 1 : 0 });
  */
 export type GradeWords = (vocabId: string) => { word?: string; spellings?: readonly string[]; pos?: string; forms?: Record<string, string> } | null | undefined;
 
+/**
+ * Checklist ticks (free_write / speak_answer with a `checklist`) must be one per item of THIS exercise's list; ticks for an
+ * exercise without a list are not an answer to it. No ticks at all is fine (an answer an older build queued offline).
+ */
+function ticksFit(ex: Exercise, answer: AttemptAnswer): boolean {
+  const ticks = "checklist" in answer ? answer.checklist : undefined;
+  if (ticks === undefined) return true;
+  const list = ex.type === "free_write" || ex.type === "speak_answer" ? ex.checklist : undefined;
+  return list !== undefined && ticks.length === list.length;
+}
+
 export function gradeExercise(ex: Exercise, answer: AttemptAnswer, words?: GradeWords): Grade | GradeError {
+  if (!ticksFit(ex, answer)) return MISMATCH;
   switch (ex.type) {
     case "listen_choose":
       if (answer.kind !== "choice" || answer.selected >= ex.choices.length) return MISMATCH;

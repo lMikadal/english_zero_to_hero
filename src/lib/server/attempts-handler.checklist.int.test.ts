@@ -45,9 +45,10 @@ describe("POST /api/attempts: checklist ticks", () => {
     const s = { kind: "self", rating: "unsure", checklist: [true, true] } as const;
     const r = await post(attemptItem(WRITE.id, w), attemptItem(SPEAK.id, s));
     expect(r.body).toMatchObject({ results: [{ status: "created", correct: true, score: null }, { status: "created", correct: false, score: null }] });
-    expect(await rows()).toMatchObject([
-      { exerciseId: WRITE.id, exerciseType: "free_write", score: null, answer: w },
+    const stored = (await rows()).sort((a, b) => a.exerciseId.localeCompare(b.exerciseId)); // same createdAt: order by id is random
+    expect(stored).toMatchObject([
       { exerciseId: SPEAK.id, exerciseType: "speak_answer", score: null, answer: s },
+      { exerciseId: WRITE.id, exerciseType: "free_write", score: null, answer: w },
     ]);
   });
 
