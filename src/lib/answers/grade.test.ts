@@ -222,6 +222,35 @@ describe("free_write", () => {
   });
 });
 
+describe("checklist ticks (challenge free_write / speak_answer): stored with the answer, never scored, must fit the item's list", () => {
+  const list = [{ th: "ขึ้นต้นด้วย In my opinion," }, { th: "มีตัวอย่าง" }, { th: "นับคำ" }];
+  const fw = { ...get("d007-write-01"), checklist: list } as Exercise; // minWords 15
+  const sp = { ...get("d001-speak-02"), checklist: list } as Exercise;
+  const enough = Array(15).fill("word").join(" ");
+  it("ticks of the right length are accepted with any number ticked (0 too); grade and score are as without a list", () => {
+    expect(gradeExercise(fw, { kind: "text", text: enough, checklist: [false, false, false] })).toEqual({ correct: true, score: null });
+    expect(gradeExercise(fw, { kind: "text", text: "too short", checklist: [true, true, true] })).toEqual({ correct: false, score: null });
+    expect(gradeExercise(sp, { kind: "self", rating: "ok", checklist: [true, false, true] })).toEqual({ correct: true, score: null });
+    expect(gradeExercise(sp, { kind: "self", rating: "unsure", checklist: [true, true, true] })).toEqual({ correct: false, score: null });
+  });
+  it("a wrong number of ticks is not an answer to this item", () => {
+    for (const checklist of [[true], [true, true], [true, true, true, true]]) {
+      expect(gradeExercise(fw, { kind: "text", text: enough, checklist })).toEqual({ error: "kind_mismatch" });
+      expect(gradeExercise(sp, { kind: "self", rating: "ok", checklist })).toEqual({ error: "kind_mismatch" });
+    }
+  });
+  it("no ticks at all is still accepted (an answer queued offline by an older build)", () => {
+    expect(gradeExercise(fw, { kind: "text", text: enough })).toEqual({ correct: true, score: null });
+    expect(gradeExercise(sp, { kind: "self", rating: "ok" })).toEqual({ correct: true, score: null });
+  });
+  it("ticks for an item without a checklist (any type) are refused", () => {
+    expect(gradeExercise(get("d007-write-01"), { kind: "text", text: enough, checklist: [true, true] })).toEqual({ error: "kind_mismatch" });
+    expect(gradeExercise(get("d001-speak-02"), { kind: "self", rating: "ok", checklist: [true, true] })).toEqual({ error: "kind_mismatch" });
+    expect(gradeExercise(get("d001-pron-03"), { kind: "self", rating: "ok", checklist: [true, true] })).toEqual({ error: "kind_mismatch" });
+    expect(gradeExercise(get("d001-listen-02"), { kind: "text", text: "Nice to meet you", checklist: [true, true] })).toEqual({ error: "kind_mismatch" });
+  });
+});
+
 describe("fractional scores (0..1) and per-item feedback for multi-item exercises", () => {
   it("minimal_pair: 2 of 3 right is 2/3, not fully correct, items in pair order", () => {
     expect(gradeExercise(get("d001-pron-02"), { kind: "pairs", selected: ["a", "b", "b"] })).toEqual({ correct: false, score: 2 / 3, items: [true, true, false] });
