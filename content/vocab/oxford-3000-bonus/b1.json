@@ -3458,7 +3458,7 @@
     "ipa": { "us": "/ˈɔːrɡənaɪzər/", "uk": "/ˈɔːɡənaɪzə/" },
     "th": "ผู้จัดงาน",
     "topics": ["work_study", "hobbies_sport"],
-    "examples": [{ "en": "The organizers of the race gave everyone water.", "th": "ผู้จัดงานวิ่งแจกน้ำให้ทุกคน" }, { "en": "Rose was the organizer of the school trip.", "th": "โรสเป็นผู้จัดทริปของโรงเรียน" }],
+    "examples": [{ "en": "The organizers of the race gave everyone water.", "th": "ผู้จัดงานวิ่งแจกน้ำให้ทุกคน" }, { "en": "Our class teacher was the organizer of the school trip.", "th": "ครูประจำชั้นของเราเป็นผู้จัดทริปของโรงเรียน" }],
     "collocations": ["the organizer of", "event organizers"],
     "countability": "countable",
     "forms": { "plural": "organizers" }
