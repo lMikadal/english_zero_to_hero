@@ -104,7 +104,7 @@ function RecordBlock({ compare }: { compare: boolean }) {
           {state.phase === "recorded" ? <button type="button" className={CHIP} onClick={retake}>อัดใหม่</button> : null}
         </div>
       ) : null}
-      <p role="status" className={`min-h-5 text-[13px] leading-relaxed ${failed ? "text-hint-fg" : "text-muted"}`}>{statusText(state, compare)}</p>
+      <p role="status" className={`min-h-[1.625em] text-[13px] leading-relaxed ${failed ? "text-hint-fg" : "text-muted"}`}>{statusText(state, compare)}</p>
       <p className="text-xs text-muted">{PRIVACY_NOTE}</p>
     </section>
   );
