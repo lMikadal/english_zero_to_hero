@@ -59,12 +59,14 @@ english_zero_to_hero/
 │   ├── components/
 │   │   ├── nav/            # MainNav (แถบเมนูหลัก) + items.ts (รายการเมนู)
 │   │   ├── drill/          # ตัวเล่นบทฝึก/บททดสอบจุดอ่อน, หน้าจบ, รายการจุดอ่อน
+│   │   ├── recording/      # บล็อก "อัดเสียงของฉัน" (RecordCompare) ใช้ในข้อพูดและหน้าคำ
 │   │   └── exercises/      # 1 component ต่อ exercise type
 │   ├── lib/
 │   │   ├── content/        # schema.ts, loader.ts
 │   │   ├── srs/
 │   │   ├── drills/         # สร้างชุดบทฝึก/บททดสอบจุดอ่อน (pure; server สร้างซ้ำเพื่อตรวจ)
 │   │   ├── audio/
+│   │   ├── recording/      # Record & Compare: state machine (state.ts), useRecorder (MediaRecorder), PlaybackScope (ไม่เล่นสองเสียงพร้อมกัน)
 │   │   ├── ai/
 │   │   ├── storage/        # เก็บไฟล์เสียงที่อัดลงดิสก์ (data/recordings)
 │   │   ├── offline/        # IndexedDB, คิว sync, ดาวน์โหลดบทล่วงหน้า
@@ -184,6 +186,7 @@ english_zero_to_hero/
 
 **ข้อควรรู้**
 - อัดเสียง (MediaRecorder) ใน PWA ใช้ได้ทุกแพลตฟอร์ม แต่ iOS Safari จะได้ไฟล์ `audio/mp4` แทน `audio/webm` ฝั่ง server ต้องรองรับทั้งสองแบบ
+- **Record & Compare v1 (`src/lib/recording/`, `src/components/recording/`):** เลือก mime ด้วย `MediaRecorder.isTypeSupported` ตามลำดับ webm/opus → webm → mp4 → ogg/opus (ไม่มีที่รองรับ = ให้เบราว์เซอร์เลือก) เสียงเป็น Blob + object URL ในแท็บเท่านั้น: ไม่ผ่านคิว offline ไม่มี API ไม่เขียน `recordings`/`data/recordings/` ไม่แตะ service worker ปล่อยไมค์ (หยุดทุก track) ทันทีที่หยุดอัด/ผิดพลาด/unmount, revoke URL เมื่ออัดใหม่/unmount; บล็อกถูก remount ด้วย `key` (id ของข้อ, คำ) จึงทิ้งเสียงเมื่อเปลี่ยนข้อ หยุดเองที่ `MAX_RECORDING_SECONDS` (30) **ไม่เล่นสองเสียงพร้อมกัน:** หน้าที่มีบล็อกต้องห่อด้วย `<PlaybackScope>` ซึ่งครอบ `AudioSource` เดิม: ทุกครั้งที่ต้นฉบับเล่น (เช่น `PlayButtons`) จะเรียก listener ก่อน บล็อกจึงหยุดอัดและหยุดเสียงของเรา ส่วนบล็อกเรียก `source.stop()` ก่อนอัดและก่อนเล่นเสียงของเรา บล็อกที่อยู่นอก scope จะไม่แสดง (กันลืม) ข้อที่ซ่อนผลตรวจ (`reveal=false`: แบบทดสอบประจำเดือน, บททดสอบจุดอ่อน) ไม่แสดงบล็อก
 - Service Worker และไมโครโฟนต้องใช้ HTTPS (ยกเว้น `localhost`)
 - ทดสอบด้วย Lighthouse PWA audit ใน CI
 
@@ -279,7 +282,7 @@ reminder_settings   user_id PK, enabled bool, remind_at time, types text[], upda
 4c. ปุ่มล่างของ player: feedback (live region เดียวที่ mount ตลอด) กับปุ่ม "ถัดไป" อยู่ใน action bar แบบ `sticky bottom-0` พื้นทึบ มีเส้นขอบบนและ `safe-area-inset-bottom` รายการ "คำตอบที่ถูกต้อง" ยาวจะเลื่อนในแถบ (`max-h-[30dvh]`) ไม่ดันปุ่มออกนอกจอ ส่วนปุ่ม "ตรวจคำตอบ" เป็นของ component อยู่ในเนื้อหา
 4d. `GET /api/health` ตอบ `{ "ok": true }` โดยไม่แตะฐานข้อมูลและไม่สร้างผู้เรียน ใช้เป็น healthcheck ของ compose (dev) และ `HEALTHCHECK` ใน Dockerfile (prod); `/` ไม่ใช้เป็น healthcheck เพราะทุกครั้งที่เรียกจะเขียน seed ผู้เรียน
 4e. หนึ่ง request อ่านโปรไฟล์ครั้งเดียว: layout (accent) และหน้า (current day) ใช้ `getLearnerProfile()` ที่ห่อด้วย React `cache()`
-5. การ์ดทวนคำศัพท์เกิดเมื่อจบบท (`reconcileCards` ใน transaction เดียวกับ `POST /api/lessons/complete`, ไม่มีใน response) และตอนโหลดคิวทวน (backfill/ซ่อม) ยังไม่ทำ: ไฟล์เสียงจริง (ตอนนี้ใช้ `speechSynthesis` ของอุปกรณ์), การอัดเสียง, หน้าสรุปหลังบท, คิว IndexedDB/service worker (PWA)
+5. การ์ดทวนคำศัพท์เกิดเมื่อจบบท (`reconcileCards` ใน transaction เดียวกับ `POST /api/lessons/complete`, ไม่มีใน response) และตอนโหลดคิวทวน (backfill/ซ่อม) ยังไม่ทำ: ไฟล์เสียงจริง (ตอนนี้ใช้ `speechSynthesis` ของอุปกรณ์), การเก็บเสียงที่อัด (v1 อัดแล้วฟังในเบราว์เซอร์เท่านั้น), หน้าสรุปหลังบท, คิว IndexedDB/service worker (PWA)
 
 ### 5.1 API contract (Milestone 1)
 
