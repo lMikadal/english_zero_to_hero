@@ -76,15 +76,15 @@ export function checkGlossUniqueness(ctx: RuleContext): Problem[] {
   return problems;
 }
 
+/** "พ่อ ()": a bracket with nothing in it would pass as a hint and show as a blank bracket on the card. */
+const EMPTY_BRACKET = /[(（]\s*[)）]/;
+
 /**
  * The bonus decks share the review queue with the taught words, so their Thai -> English cards must differ too. A bonus
  * item may share its main text with another entry (a true synonym: dad "พ่อ (คำเรียกแบบเป็นกันเอง)" next to father "พ่อ")
  * when the bonus item carries a bracketed hint (the card shows the whole gloss, bracket included). Errors: the identical
  * item (bracket included), or a shared main text with no bracket on the bonus item. No near-clash warnings.
  */
-/** "พ่อ ()": a bracket with nothing in it would pass as a hint and show as a blank bracket on the card. */
-const EMPTY_BRACKET = /[(（]\s*[)）]/;
-
 function bonusGlossProblems(ctx: RuleContext, taughtExact: ReadonlyMap<string, string>, entryOf: (id: string) => { item: { th: string } } | undefined): Problem[] {
   const problems: Problem[] = [];
   const ids = bonusEntries(ctx).filter((b) => !ctx.taughtIn.has(b.id)).map((b) => b.id);
