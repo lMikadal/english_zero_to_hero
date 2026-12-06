@@ -25,6 +25,11 @@ describe("parseOxfordList", () => {
     expect(rows.map((r) => r.word)).toEqual(["apple", "bread"]);
   });
 
+  it("writes a curly apostrophe as a straight one and drops the trademark sign", () => {
+    const rows = parseOxfordList(sample("A1", "o’clock adv.", "B1", "Wi-Fi™ n."));
+    expect(rows.map((r) => r.word)).toEqual(["o'clock", "Wi-Fi"]);
+  });
+
   it("reads every part of speech of a line, split by comma and slash, as full names", () => {
     const rows = parseOxfordList(sample("A1", "each det./pron./adv.", "few det./adj., pron.", "OK exclam., adj./adv."));
     expect(rows[0].pos).toEqual(["determiner", "pronoun", "adverb"]);

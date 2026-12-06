@@ -59,11 +59,30 @@ describe("matchBankItem", () => {
   });
 
   it("resolves an ambiguous sense with a chosen level", () => {
-    expect(matchBankItem(item("bank", "noun"), index, { "v-bank": "A1" })).toMatchObject({ kind: "in-list", level: "A1" });
+    expect(matchBankItem(item("bank", "noun"), index, { senseLevel: { "v-bank": "A1" } })).toMatchObject({ kind: "in-list", level: "A1" });
   });
 
   it("refuses a chosen level that is not one of the ambiguous ones", () => {
-    expect(() => matchBankItem(item("bank", "noun"), index, { "v-bank": "B2" })).toThrow(/v-bank/);
+    expect(() => matchBankItem(item("bank", "noun"), index, { senseLevel: { "v-bank": "B2" } })).toThrow(/v-bank/);
+  });
+
+  it("matches a decided Oxford part of speech when Oxford labels the same word differently (other: determiner vs adj./pron.)", () => {
+    expect(matchBankItem(item("past", "adverb"), index)).toMatchObject({ kind: "not-in-list", reason: "pos" });
+    expect(matchBankItem(item("past", "adverb"), index, { otherPos: { "v-past": "preposition" } })).toMatchObject({ kind: "in-list", level: "A2" });
+  });
+
+  it("refuses a decided part of speech that the headword does not have", () => {
+    expect(() => matchBankItem(item("past", "adverb"), index, { otherPos: { "v-past": "verb" } })).toThrow(/v-past/);
+  });
+
+  it("matches a decided base form for an inflected bank headword (these -> this, socks -> sock)", () => {
+    expect(matchBankItem(item("answers", "noun"), index)).toEqual({ kind: "not-in-list", reason: "absent" });
+    expect(matchBankItem(item("answers", "noun"), index, { lemma: { "v-answers": "answer" } })).toMatchObject({ kind: "in-list", level: "A1", spelling: "answer" });
+  });
+
+  it("matches across hyphens and spaces only when the exact form finds nothing (wifi -> Wi-Fi)", () => {
+    const idx = buildOxfordIndex([{ word: "Wi-Fi", pos: ["noun"], level: "B1" }]);
+    expect(matchBankItem(item("wifi", "noun"), idx)).toMatchObject({ kind: "in-list", level: "B1", spelling: "wi-fi" });
   });
 
   it("matches the other spelling: UK -ise bank word to Oxford -ize, and forms.usSpelling", () => {
