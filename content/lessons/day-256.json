@@ -227,7 +227,7 @@
               },
               "sample": {
                 "en": "I would like a ticket to Chiang Mai, please.",
-                "th": "ขอตั๋วไปเชียงใหม่หนึ่งใบครับ"
+                "th": "ขอตั๋วไปเชียงใหม่หนึ่งใบค่ะ"
               },
               "hint": {
                 "th": "บอกปลายทาง ใช้ I would like a ticket to ..."
@@ -240,7 +240,7 @@
               },
               "sample": {
                 "en": "Tomorrow morning, please. What time does the train leave, and which platform is it?",
-                "th": "พรุ่งนี้เช้าครับ รถไฟออกกี่โมง และที่ชานชาลาไหนครับ"
+                "th": "พรุ่งนี้เช้าค่ะ รถไฟออกกี่โมง และที่ชานชาลาไหนคะ"
               },
               "hint": {
                 "th": "บอกวันและถามเวลากับชานชาลา"
@@ -253,7 +253,7 @@
               },
               "sample": {
                 "en": "Thank you. How much is the fare?",
-                "th": "ขอบคุณครับ ค่าโดยสารเท่าไรครับ"
+                "th": "ขอบคุณค่ะ ค่าโดยสารเท่าไรคะ"
               },
               "hint": {
                 "th": "ถามค่าโดยสาร"
@@ -266,7 +266,7 @@
               },
               "sample": {
                 "en": "Thank you. One ticket for the morning train, please. I will pay now.",
-                "th": "ขอบคุณครับ ขอตั๋วรถไฟรอบเช้าหนึ่งใบ จ่ายเงินตอนนี้เลยครับ"
+                "th": "ขอบคุณค่ะ ขอตั๋วรถไฟรอบเช้าหนึ่งใบ จ่ายเงินตอนนี้เลยค่ะ"
               },
               "hint": {
                 "th": "เลือกรอบรถไฟและจ่ายเงิน"
