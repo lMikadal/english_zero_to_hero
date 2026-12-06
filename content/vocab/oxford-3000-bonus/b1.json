@@ -956,7 +956,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/kənˈkluːd/", "uk": "/kənˈkluːd/" },
-    "th": "สรุปว่า (หลังจากดูข้อมูลหรือคิดแล้ว), จบ (การประชุม งาน)",
+    "th": "สรุปว่า (หลังจากดูข้อมูลหรือคิดแล้ว), จบ (การประชุม งาน; ทางการกว่า finish)",
     "topics": ["communication", "work_study"],
     "examples": [{ "en": "After the tests, the doctor concluded that I was fine.", "th": "หลังตรวจแล้ว หมอสรุปว่าฉันไม่เป็นอะไร" }, { "en": "The meeting concluded at five o'clock.", "th": "การประชุมจบตอนห้าโมงเย็น" }],
     "collocations": ["conclude that"],
