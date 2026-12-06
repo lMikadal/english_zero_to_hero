@@ -89,6 +89,20 @@ describe("attemptAnswerSchema", () => {
     expect(attemptAnswerSchema.safeParse({ kind: "self", rating: "ok", text: "ok", html: "<p>" }).success).toBe(false); // still strict
   });
 
+  it("checklist ticks (free_write text, speak_answer self): optional booleans, 1 to 10, only on text and self", () => {
+    const ok = (a: object) => attemptAnswerSchema.safeParse(a).success;
+    expect(ok({ kind: "text", text: "My paragraph.", checklist: [true, false, true] })).toBe(true);
+    expect(ok({ kind: "self", rating: "unsure", checklist: [false, false] })).toBe(true);
+    expect(ok({ kind: "self", rating: "ok", checklist: Array(10).fill(true) })).toBe(true);
+    expect(ok({ kind: "text", text: "x" })).toBe(true); // older clients and items without a checklist send none
+    expect(ok({ kind: "self", rating: "ok", checklist: [] })).toBe(false);
+    expect(ok({ kind: "self", rating: "ok", checklist: Array(11).fill(true) })).toBe(false);
+    expect(ok({ kind: "self", rating: "ok", checklist: [1, 0] })).toBe(false);
+    expect(ok({ kind: "self", rating: "ok", checklist: "yes" })).toBe(false);
+    expect(ok({ kind: "texts", texts: ["a"], checklist: [true, true] })).toBe(false);
+    expect(ok({ kind: "choice", selected: 0, checklist: [true, true] })).toBe(false);
+  });
+
   describe("roleplay: one answer for the whole conversation", () => {
     const rp = (turns: unknown, goals: unknown = [true, false], extra: object = {}) => attemptAnswerSchema.safeParse({ kind: "roleplay", turns, goals, ...extra }).success;
     const spoken = { mode: "spoken" };

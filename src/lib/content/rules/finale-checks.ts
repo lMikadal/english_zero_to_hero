@@ -1,5 +1,5 @@
 // Rules from the review of PR 126 (days 351-365).
-//  "model-meets-checklist" (ERROR)   in a challenge lesson, the self-check list in a free_write / speak_answer instruction quotes English the learner must
+//  "model-meets-checklist" (ERROR)   in a challenge lesson, the self-check list of a free_write / speak_answer (its instruction or its `checklist` items) quotes English the learner must
 //                                    use: a group "(although, therefore, despite หรือ so that)" or an opener "ขึ้นต้นด้วย Also, หรือ In addition,". One
 //                                    form of every group must be in the model (a read_passage text or a listening audioText of the lesson): the d364
 //                                    draft asked for although / therefore / despite / so that and its model used none.
@@ -46,7 +46,8 @@ export function checkModelMeetsChecklist(ctx: RuleContext): Problem[] {
     if (models.length === 0) continue;
     for (const ex of exs) {
       if (ex.type !== "free_write" && ex.type !== "speak_answer") continue;
-      for (const group of checklistGroups(ex.instruction.th)) {
+      const listed = [ex.instruction.th, ...(ex.checklist ?? []).map((c) => c.th)].join("\n");
+      for (const group of checklistGroups(listed)) {
         if (models.some((m) => group.some((g) => has(m, g)))) continue;
         problems.push({ rule: MODEL_MEETS_CHECKLIST_RULE, file, id: ex.id, message: `the checklist asks for ${group.map((g) => `"${g}"`).join(" or ")}, but no model text of this challenge (read_passage / listening) uses any of them. The model must pass its own checklist: add one to the model, or change the list.` });
       }

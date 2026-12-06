@@ -31,6 +31,14 @@ describe("model-meets-checklist (error): the model of a challenge must pass its 
     const model = passage("In my opinion, it is good. In addition, it is cheap. Therefore, you need a goal.");
     expect(tags(checkModelMeetsChecklist(ctxOf([model, write(CHECKLIST)])))).toEqual([]);
   });
+  it("reads the groups from the checklist field too (the items moved out of the instruction), for free_write and speak_answer", () => {
+    const model = passage("In my opinion, it is good. In addition, it is cheap. It is easy to stop, so you need a goal.");
+    const listed = (ex: Exercise): Exercise => ({ ...ex, instruction: { th: "เขียนเสร็จแล้วติ๊กข้อที่ทำได้" }, checklist: [{ th: "เหตุผลข้อที่สองขึ้นต้นด้วย Also, หรือ In addition," }, { th: "ใช้คำเชื่อมอย่างน้อยหนึ่งคำ (although, therefore, despite หรือ so that)" }] } as Exercise);
+    expect(tags(checkModelMeetsChecklist(ctxOf([model, listed(write("x"))])))).toEqual(["model-meets-checklist:error"]);
+    const speak: Exercise = { id: exId(364, "speak"), type: "speak_answer", instruction, prompt: "Talk.", sampleAnswer: "In my opinion, it is good." };
+    expect(tags(checkModelMeetsChecklist(ctxOf([model, listed(speak)])))).toEqual(["model-meets-checklist:error"]);
+    expect(tags(checkModelMeetsChecklist(ctxOf([passage("In addition, it is cheap. Therefore, it is good."), listed(write("x"))])))).toEqual([]);
+  });
   it("reads only challenge lessons", () => {
     const model = passage("Nothing here.");
     expect(tags(checkModelMeetsChecklist(ctxOf([model, write(CHECKLIST)], "lesson")))).toEqual([]);
