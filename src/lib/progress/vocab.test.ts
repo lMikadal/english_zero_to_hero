@@ -3,6 +3,7 @@ import {
   countByStatus,
   oftenForgotten,
   oxford3000Progress,
+  OUTSIDE_OXFORD,
   retentionRate,
   wordStatus,
 } from "./vocab";
@@ -119,11 +120,24 @@ describe("countByStatus", () => {
   });
 });
 
+describe("countByStatus: words outside the Oxford lists", () => {
+  it('counts list-none words under their own key "outside", not under a CEFR level', () => {
+    const r = countByStatus([...bank, { id: "v-noodle", oxford: { list: "none", level: "A1" } }], [...knownCards("v-cat"), ...knownCards("v-noodle")], [...knownReviews("v-cat"), ...knownReviews("v-noodle")]);
+    expect(r.byLevel.A1).toEqual({ not_started: 1, learning: 0, remembered: 0, known: 1 });
+    expect(r.byLevel[OUTSIDE_OXFORD]).toEqual({ not_started: 0, learning: 0, remembered: 0, known: 1 });
+  });
+});
+
 describe("oxford3000Progress", () => {
   it("counts known words of the 3000 list over 3000", () => {
     const cards = [...knownCards("v-cat"), ...knownCards("v-abandon")];
     const reviews = [...knownReviews("v-cat"), ...knownReviews("v-abandon")];
     expect(oxford3000Progress(bank, cards, reviews)).toEqual({ known: 1, total: 3000, fraction: 1 / 3000 });
+  });
+
+  it("does not count words outside the Oxford lists", () => {
+    const outside: VocabBankItem[] = [{ id: "v-noodle", oxford: { list: "none", level: "A1" } }];
+    expect(oxford3000Progress(outside, knownCards("v-noodle"), knownReviews("v-noodle")).known).toBe(0);
   });
 
   it("is zero with nothing known", () => {

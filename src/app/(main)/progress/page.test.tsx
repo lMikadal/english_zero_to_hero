@@ -113,6 +113,18 @@ describe("progress page", () => {
     });
   });
 
+  describe("words outside the Oxford list", () => {
+    it('labels the "outside" row in Thai after the CEFR rows', async () => {
+      query.result = {
+        ...fresh,
+        words: { known: 3, learned: 5, byLevel: [{ level: "A1", known: 2, learned: 3 }, { level: "outside", known: 1, learned: 2 }] },
+      };
+      await show();
+      const rows = within(section("คำศัพท์")).getAllByRole("row").map((r) => r.textContent);
+      expect(rows).toEqual(["ระดับ Oxfordรู้จริงเรียนแล้ว", "A123", "นอก Oxford 300012"]);
+    });
+  });
+
   describe("plan", () => {
     it("on track with no finish date yet", async () => {
       await show();

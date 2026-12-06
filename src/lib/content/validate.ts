@@ -7,7 +7,8 @@ import { CEFR_LEVELS, type CefrLevel, type Exercise, type VocabItem } from "./sc
 export { formatProblem };
 export type { ContentData, LoadedLesson, LoadedVocab, Problem } from "./loader";
 
-export type Summary = { lessons: number; words: number; introduced: number; notIntroduced: number };
+/** aboveLevel: new words above their lesson's cefr, keyed "<word level> in <lesson cefr>" (rule 6.3, reported only). */
+export type Summary = { lessons: number; words: number; introduced: number; notIntroduced: number; aboveLevel: Record<string, number> };
 
 const rank = (l: CefrLevel) => CEFR_LEVELS.indexOf(l);
 
@@ -85,11 +86,15 @@ function answerProblems(ex: Exercise): string[] {
 
 const expectedPhase = (day: number) => (day <= 60 ? 1 : day <= 150 ? 2 : day <= 270 ? 3 : 4);
 
+/** Bank folders whose files are named by level: oxford-3000/<level>.json holds list 3000, outside-oxford/<level>.json list none. */
+const LEVEL_FOLDERS = { "oxford-3000": "3000", "outside-oxford": "none" } as const;
+
 function bankFileProblem(file: string, item: VocabItem): string | undefined {
-  const m3 = /oxford-3000\/([^/]+)\.json$/.exec(file);
-  if (m3) {
-    if (item.oxford.list !== "3000") return `list is ${item.oxford.list} but the file is under oxford-3000/`;
-    if (item.oxford.level.toLowerCase() !== m3[1]) return `level ${item.oxford.level} does not match file name ${m3[1]}.json`;
+  const m = /(oxford-3000|outside-oxford)\/([^/]+)\.json$/.exec(file);
+  if (m) {
+    const folder = m[1] as keyof typeof LEVEL_FOLDERS;
+    if (item.oxford.list !== LEVEL_FOLDERS[folder]) return `list is ${item.oxford.list} but the file is under ${folder}/`;
+    if (item.oxford.level.toLowerCase() !== m[2]) return `level ${item.oxford.level} does not match file name ${m[2]}.json`;
   } else if (/oxford-5000\//.test(file) && item.oxford.list !== "5000") {
     return `list is ${item.oxford.list} but the file is under oxford-5000/`;
   }
@@ -166,9 +171,7 @@ export function checkContent(data: ContentData): Problem[] {
       else introducedIn.set(id, file);
       const entry = bank.get(id);
       if (!entry && !failed.has(id)) add(file, `${at}${id} is not in the vocab bank`);
-      if (entry && !levelAllowed(entry.item.oxford.level, lesson.cefr)) {
-        add(file, `${at}${id} is Oxford ${entry.item.oxford.level} but the lesson is ${lesson.cefr}`);
-      }
+      // rule 6.3 (word level <= lesson cefr) is counted in summarize(), not an error: owner decision 2026-12-06
     });
 
     for (const section of lesson.sections) {
@@ -205,12 +208,25 @@ export function checkContent(data: ContentData): Problem[] {
 export function summarize(data: ContentData): Summary {
   const words = new Set(data.vocab.flatMap((v) => v.items.map((i) => i.id)));
   const introduced = new Set(data.lessons.flatMap((l) => l.lesson.vocab).filter((id) => words.has(id)));
-  return { lessons: data.lessons.length, words: words.size, introduced: introduced.size, notIntroduced: words.size - introduced.size };
+  // Rule 6.3, reported only (owner decision 2026-12-06): the bank has the REAL Oxford levels, the lessons were levelled
+  // with levels from memory, and Oxford's level is an average difficulty, not a teaching order.
+  const levelOf = new Map(data.vocab.flatMap((v) => v.items.map((i) => [i.id, i.oxford.level] as const)));
+  const aboveLevel: Record<string, number> = {};
+  for (const { lesson } of data.lessons) {
+    for (const id of new Set(lesson.vocab)) {
+      const level = levelOf.get(id);
+      if (level && !levelAllowed(level, lesson.cefr)) aboveLevel[`${level} in ${lesson.cefr}`] = (aboveLevel[`${level} in ${lesson.cefr}`] ?? 0) + 1;
+    }
+  }
+  return { lessons: data.lessons.length, words: words.size, introduced: introduced.size, notIntroduced: words.size - introduced.size, aboveLevel };
 }
 
 export function formatSummary(s: Summary): string {
   const pct = s.words ? Math.round((s.introduced / s.words) * 100) : 0;
-  return `lessons: ${s.lessons} | vocab bank: ${s.words} words | introduced: ${s.introduced} (${pct}%) | not yet in any lesson: ${s.notIntroduced}`;
+  const line = `lessons: ${s.lessons} | vocab bank: ${s.words} words | introduced: ${s.introduced} (${pct}%) | not yet in any lesson: ${s.notIntroduced}`;
+  const pairs = Object.entries(s.aboveLevel).sort(([a], [b]) => (a < b ? -1 : 1));
+  const total = pairs.reduce((n, [, c]) => n + c, 0);
+  return total === 0 ? line : `${line} | new words above the lesson's level (Oxford, reported only): ${total} (${pairs.map(([k, c]) => `${k}: ${c}`).join(", ")})`;
 }
 
 export function validateContentDir(root: string): { problems: Problem[]; summary: Summary } {

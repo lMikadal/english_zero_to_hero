@@ -250,6 +250,12 @@ describe("oxford list/level (S4) and topics (S13)", () => {
   it.each([["3000", "B2"], ["5000", "B2"], ["5000", "C1"]])("accepts list %s with level %s", (list, level) => {
     expect(vocabItemSchema.safeParse({ ...word, oxford: { list, level } }).success).toBe(true);
   });
+  it.each(["A1", "A2", "B1", "B2"])('accepts list "none" (not in the Oxford lists; the level is the course\'s estimate) with level %s', (level) => {
+    expect(vocabItemSchema.safeParse({ ...word, oxford: { list: "none", level } }).success).toBe(true);
+  });
+  it('rejects list "none" with level C1', () => {
+    expect(vocabItemSchema.safeParse({ ...word, oxford: { list: "none", level: "C1" } }).success).toBe(false);
+  });
   it("names the bad topic slug in the error", () => {
     const r = vocabItemSchema.safeParse({ ...word, topics: ["greetings", "wibble"] });
     expect(r.success).toBe(false);

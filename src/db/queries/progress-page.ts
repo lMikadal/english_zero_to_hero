@@ -21,7 +21,7 @@ export type ProgressPageData = Omit<ProgressOverview, "weakPoints"> & {
 
 /** Where words, sounds and checkpoint files come from: content/ by default, a small fake in tests. */
 export type ProgressPageContent = CheckpointContent & {
-  vocab(id: string): { word: string; oxford: { list: "3000" | "5000"; level: string } } | null;
+  vocab(id: string): { word: string; oxford: { list: "3000" | "5000" | "none"; level: string } } | null;
   phonemeIpa(code: string): string | null;
 };
 

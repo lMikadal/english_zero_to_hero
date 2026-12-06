@@ -39,7 +39,7 @@
 - `arrange_words.words` อย่างน้อย 2 คำ; `answer` เป็นประโยคเดียว (string); `accept` (ไม่บังคับ) เป็น `string[]` อย่างน้อย 1 รายการ; `statementOnly` (ไม่บังคับ, boolean) บอกกฎ `arrange-question` ว่าข้อนี้รับเฉพาะประโยคบอกเล่า
 - `fill_blank.answer` เป็น array ของคำตอบ **หนึ่งตัวต่อหนึ่ง `___`** ตามลำดับ
 - ใน VocabItem `forms` เป็น `{ [ชื่อรูปผัน]: string }` ชื่อใดก็ได้ (ไม่จำกัดแค่ตัวอย่าง) และ `topics` ต้องเป็น slug ในรายการของ VOCABULARY.md หัวข้อ 3 เท่านั้น ห้ามซ้ำ
-- `oxford`: list `"3000"` ใช้ระดับ A1–B2, list `"5000"` ใช้ระดับ B2–C1
+- `oxford`: list `"3000"` ใช้ระดับ A1–B2, list `"5000"` ใช้ระดับ B2–C1, list `"none"` (คำที่ไม่อยู่ในรายการ Oxford; `level` เป็นระดับที่หลักสูตรประเมินเอง) ใช้ระดับ A1–B2
 
 ## การเทียบคำตอบ (`src/lib/answers/normalize.ts`)
 
@@ -504,14 +504,14 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 
 ## VocabItem
 
-คลังคำศัพท์อยู่ที่ `content/vocab/oxford-3000/<level>.json` และ `content/vocab/oxford-5000/b2-c1.json` แต่ละไฟล์เป็น array ของ VocabItem รายละเอียดแผนคำศัพท์ดูได้ที่ [VOCABULARY.md](VOCABULARY.md)
+คลังคำศัพท์อยู่ที่ `content/vocab/oxford-3000/<level>.json`, `content/vocab/oxford-5000/b2-c1.json` และ `content/vocab/outside-oxford/<level>.json` (คำที่ไม่อยู่ในรายการ Oxford, list `"none"`) แต่ละไฟล์เป็น array ของ VocabItem รายละเอียดแผนคำศัพท์ดูได้ที่ [VOCABULARY.md](VOCABULARY.md)
 
 | field | type | หมายเหตุ |
 |---|---|---|
 | `id` | string | `v-<word>` ถ้าคำเดียวกันมีหลายชนิดให้ต่อท้ายด้วย pos เช่น `v-book-verb` |
 | `word` | string | headword ตามรายการ Oxford |
 | `pos` | string | ชนิดของคำตามรายการ Oxford (noun, verb, adjective, ...) |
-| `oxford` | `{ list: "3000" \| "5000", level: "A1" \| "A2" \| "B1" \| "B2" \| "C1" }` | |
+| `oxford` | `{ list: "3000" \| "5000" \| "none", level: "A1" \| "A2" \| "B1" \| "B2" \| "C1" }` | `"none"` = ไม่อยู่ในรายการ Oxford (ตรวจกับรายการจริงด้วย `pnpm vocab:oxford`) และ `level` เป็นระดับที่หลักสูตรประเมินเอง; ระดับที่สูงกว่า `cefr` ของบทที่สอนเป็นแค่ตัวเลขในสรุปของตัวตรวจ ไม่ใช่ error (เจ้าของตัดสิน 2026-12-06, VOCABULARY.md 6 ข้อ 3); หน้า /progress นับคำเหล่านี้เป็นแถว "นอก Oxford 3000" แยกจากระดับ CEFR |
 | `ipa` | `{ us, uk }` | |
 | `th` | string | คำแปลไทย (เขียนเอง) |
 | `topics` | `string[]` | อย่างน้อย 1 หมวด ตามรายการใน VOCABULARY.md |

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { readContent } from "./loader";
 import { getCheckpoint, getLesson, getTaughtWords, getVocabEntry, getVocabLookup, vocabReader } from "./repo";
 
 const tmp: string[] = [];
@@ -69,6 +70,16 @@ describe("getVocabLookup", () => {
     const good = JSON.parse(fs.readFileSync(path.join(realRoot, "vocab/oxford-3000/a1.json"), "utf8")).find((x: { id: string }) => x.id === "v-cat");
     fs.writeFileSync(path.join(root, "vocab", "x.json"), JSON.stringify([good, { id: "v-bad" }]));
     expect(Object.keys(getVocabLookup(["v-cat", "v-bad"], root))).toEqual(["v-cat"]);
+  });
+});
+
+describe("the bank spans every folder under content/vocab/", () => {
+  it("reads oxford-3000/ and outside-oxford/ (list none) as one bank, in repo.ts and in the loader", () => {
+    expect(getVocabEntry("v-wake-up", realRoot)?.oxford).toEqual({ list: "none", level: "A1" });
+    expect(getVocabEntry("v-cat", realRoot)?.oxford.list).toBe("3000");
+    const { vocab } = readContent(realRoot);
+    expect(new Set(vocab.map((v) => v.file.split("/").slice(-2, -1)[0]))).toEqual(new Set(["oxford-3000", "outside-oxford"]));
+    expect(vocab.flatMap((v) => v.items).length).toBe(Object.keys(getVocabLookup(vocab.flatMap((v) => v.items.map((i) => i.id)), realRoot)).length);
   });
 });
 

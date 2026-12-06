@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Checkpoint } from "@/lib/content/checkpoint-schema";
-import { lessonSchema, vocabFileSchema, type Exercise, type Lesson, type Section } from "@/lib/content/schema";
+import { lessonSchema, vocabFileSchema, type Exercise, type Lesson, type Section, type VocabItem } from "@/lib/content/schema";
 
 const root = path.resolve(import.meta.dirname, "../../../content");
 
@@ -15,10 +15,15 @@ export function readLesson(day: number): Lesson {
 
 export const weekOne: Lesson[] = WEEK_ONE_DAYS.map(readLesson);
 
-/** vocab id -> word, from content/vocab/oxford-3000/a1.json */
+/** Every entry of the real vocab bank (all files under content/vocab/: words move between level files when their level changes). */
+export function bankItems(): VocabItem[] {
+  const files = (fs.readdirSync(path.join(root, "vocab"), { recursive: true }) as string[]).filter((f) => f.endsWith(".json")).sort();
+  return files.flatMap((f) => vocabFileSchema.parse(JSON.parse(fs.readFileSync(path.join(root, "vocab", f), "utf8"))));
+}
+
+/** vocab id -> word, over the whole bank */
 export function vocabWords(): Map<string, string> {
-  const items = vocabFileSchema.parse(JSON.parse(fs.readFileSync(path.join(root, "vocab/oxford-3000/a1.json"), "utf8")));
-  return new Map(items.map((v) => [v.id, v.word]));
+  return new Map(bankItems().map((v) => [v.id, v.word]));
 }
 
 export type Located = { lesson: Lesson; section: Section; exercise: Exercise };

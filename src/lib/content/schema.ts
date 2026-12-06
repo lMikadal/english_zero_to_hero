@@ -159,9 +159,10 @@ export const vocabItemSchema = z.strictObject({
   word: text,
   pos: text,
   oxford: z
-    .strictObject({ list: z.enum(["3000", "5000"]), level: z.enum(VOCAB_LEVELS) })
-    .refine((o) => (o.list === "3000" ? o.level !== "C1" : o.level === "B2" || o.level === "C1"), {
-      message: "Oxford 3000 covers A1-B2 and Oxford 5000 covers B2-C1",
+    // list "none": not in the Oxford 3000/5000 (checked against the real list by `pnpm vocab:oxford`); level is then the course's own estimate
+    .strictObject({ list: z.enum(["3000", "5000", "none"]), level: z.enum(VOCAB_LEVELS) })
+    .refine((o) => (o.list === "5000" ? o.level === "B2" || o.level === "C1" : o.level !== "C1"), {
+      message: "Oxford 3000 (and a word outside the lists) covers A1-B2 and Oxford 5000 covers B2-C1",
       path: ["level"],
     }),
   ipa: z.strictObject({ us: text, uk: text }),
