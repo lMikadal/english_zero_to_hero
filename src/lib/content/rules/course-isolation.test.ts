@@ -8,7 +8,9 @@ import { isBonusFile } from "@/lib/bonus/config";
 import { readContent, type ContentData, type Problem } from "../loader";
 import type { Exercise, VocabItem } from "../schema";
 import { checkContent } from "../validate";
+import { buildContext } from "./context";
 import { checkContentRules } from "./index";
+import { surfaceForms } from "./lexicon";
 import { data, exId, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const courseOnly = (problems: Problem[]) => problems.filter((p) => !isBonusFile(p.file)).map((p) => JSON.stringify(p)).sort();
@@ -48,4 +50,21 @@ describe("a same-headword bonus entry does not change the course results", () =>
     const after = [...checkContent(changed), ...checkContentRules(changed)];
     expect(courseOnly(after)).toEqual(courseOnly(before));
   });
+
+  it("a bonus entry for a function word or a multi-word headword does not make an allowlist word look 'covered'", () => {
+    const real = readContent(path.resolve(import.meta.dirname, "../../../../content"));
+    const extra = [
+      { ...vocabItem({ id: "v-the", word: "the", pos: "definite article", th: "คำนำหน้านามเฉพาะ" }) },
+      { ...vocabItem({ id: "v-next-to", word: "next to", pos: "preposition", th: "ข้าง ๆ" }) },
+    ];
+    const ctx = buildContext(withBonus(real, extra));
+    const covered = (w: string) => [...ctx.bank.values()].some(({ item }) => surfaceForms(item).has(w));
+    expect(covered("the")).toBe(false);
+    expect(covered("next")).toBe(buildContextCovered(real, "next"));
+    expect(ctx.bonus.has("v-the")).toBe(true);
+  });
 });
+
+function buildContextCovered(d: ContentData, w: string): boolean {
+  return [...buildContext(d).bank.values()].some(({ item }) => surfaceForms(item).has(w));
+}

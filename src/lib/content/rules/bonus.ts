@@ -12,12 +12,12 @@
 //                           always-allowed list (names, numbers...) applies as in taught-words.
 // Bonus words are exempt from "must be introduced in a lesson". The other bank rules (gloss-no-headword, gloss-unique,
 // word-blocklist, vocab-forms, ...) apply to them as to any bank entry.
-import { BONUS_LEVELS, BONUS_UNLOCK_AFTER_DAY, bonusFileLevel, isBonusFile, type BonusLevel } from "@/lib/bonus/config";
+import { BONUS_LEVELS, BONUS_UNLOCK_AFTER_DAY, bonusFileLevel, type BonusLevel } from "@/lib/bonus/config";
 import type { Problem } from "../loader";
 import type { Exercise, VocabItem } from "../schema";
 import type { RuleContext } from "./context";
-import { surfaceForms } from "./lexicon";
-import { firstDayOfForms, unknown } from "./taught-words";
+import { listedAlternatives, surfaceForms, tokenize } from "./lexicon";
+import { firstDayOfForms, unknownTokens } from "./taught-words";
 
 export const BONUS_WORDS_RULE = "bonus-words";
 export const BONUS_EXAMPLES_RULE = "bonus-examples";
@@ -35,7 +35,7 @@ export type BonusEntry = { id: string; item: VocabItem; file: string; level: Bon
 /** The bonus entries, lowest deck first and in file order inside a deck (the order a learner meets them). */
 export function bonusEntries(ctx: RuleContext): BonusEntry[] {
   const out: BonusEntry[] = [];
-  for (const [id, { item, file }] of ctx.bank) if (isBonusFile(file)) out.push({ id, item, file, level: bonusFileLevel(file) });
+  for (const [id, { item, file }] of ctx.bonus) out.push({ id, item, file, level: bonusFileLevel(file) });
   const rank = (l: BonusLevel | null) => (l === null ? BONUS_LEVELS.length : BONUS_LEVELS.indexOf(l));
   return out.map((e, i) => ({ e, i })).sort((a, b) => rank(a.e.level) - rank(b.e.level) || a.i - b.i).map(({ e }) => e);
 }
@@ -107,23 +107,45 @@ export function checkBonusWords(ctx: RuleContext): Problem[] {
   return problems;
 }
 
+/** The tokens with every occurrence of the runs taken out (longest run first). */
+function withoutRuns(tokens: string[], runs: readonly string[][]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < tokens.length; ) {
+    const run = runs.find((r) => r.every((t, k) => tokens[i + k] === t));
+    if (run) i += run.length;
+    else out.push(tokens[i++]);
+  }
+  return out;
+}
+
 export function checkBonusExamples(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
   const firstDay = firstDayOfForms(ctx);
   const bonus = bonusEntries(ctx).filter((b) => b.level !== null);
-  // forms readable at each deck level: the bonus words of that level and below
-  const upTo = new Map<BonusLevel, Set<string>>();
+  // forms readable at each deck level: the bonus words of that level and below. A shape the sentence tokenizer cuts into
+  // several tokens (cannot -> can not, T-shirt -> t shirt) counts only as that whole run of tokens, never token by token.
+  const upTo = new Map<BonusLevel, { singles: Set<string>; runs: string[][] }>();
   for (const level of BONUS_LEVELS) {
     const rank = BONUS_LEVELS.indexOf(level);
-    const forms = new Set<string>();
-    for (const b of bonus) if (BONUS_LEVELS.indexOf(b.level!) <= rank) for (const f of surfaceForms(b.item)) forms.add(f);
-    upTo.set(level, forms);
+    const singles = new Set<string>();
+    const runs: string[][] = [];
+    for (const b of bonus) {
+      if (BONUS_LEVELS.indexOf(b.level!) > rank) continue;
+      for (const shape of new Set([b.item.word.toLowerCase(), ...listedAlternatives(b.item), ...surfaceForms(b.item)])) {
+        const toks = tokenize(shape);
+        if (toks.length === 1) singles.add(toks[0]);
+        else if (toks.length > 1 && !/\s/.test(shape)) runs.push(toks); // a spaced headword (next to) is read word by word, as in the course
+        if (!/\s/.test(shape)) singles.add(shape);
+      }
+    }
+    runs.sort((a, b) => b.length - a.length);
+    upTo.set(level, { singles, runs });
   }
   for (const { id, item, file, level } of bonus) {
-    const extra = upTo.get(level!)!;
+    const { singles: extra, runs } = upTo.get(level!)!;
     item.examples.forEach((ex, i) => {
       const day = BONUS_UNLOCK_AFTER_DAY[level!];
-      const bad = unknown(ex.en, day, firstDay, extra);
+      const bad = unknownTokens(withoutRuns(tokenize(ex.en), runs), day, firstDay, extra);
       if (bad.length) {
         problems.push({
           rule: BONUS_EXAMPLES_RULE, file, id,

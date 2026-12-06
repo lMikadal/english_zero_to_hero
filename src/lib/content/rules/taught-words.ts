@@ -43,8 +43,13 @@ function inflectionHints(bad: string[], heads: ReadonlySet<string>): string {
 
 /** Unknown tokens of `text` for a reader who knows what was taught by `day`; `extra` are always allowed. */
 export function unknown(text: string, day: number, firstDay: Map<string, number>, extra: ReadonlySet<string> = new Set()): string[] {
+  return unknownTokens(tokenize(text), day, firstDay, extra);
+}
+
+/** `unknown` for tokens already cut (tokenize): the bonus examples remove their own multi-token headwords first. */
+export function unknownTokens(tokens: readonly string[], day: number, firstDay: Map<string, number>, extra: ReadonlySet<string> = new Set()): string[] {
   const seen = new Set<string>();
-  for (const t of tokenize(text)) {
+  for (const t of tokens) {
     const d = firstDay.get(t);
     const until = USED_BEFORE_TAUGHT[t];
     if (!ALWAYS_ALLOWED.has(t) && !extra.has(t) && (until === undefined || day > until) && (d === undefined || d > day)) seen.add(t);

@@ -5,7 +5,7 @@ import type { Exercise, VocabItem } from "../schema";
 import { buildContext } from "./context";
 import { BONUS_EXAMPLES_RULE, BONUS_WORDS_RULE, checkBonusExamples, checkBonusWords } from "./bonus";
 import { checkGlossUniqueness, GLOSS_RULE } from "./gloss";
-import { checkGlossHeadword } from "./gloss-headword";
+import { checkContentRules } from "./index";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem, type WordSpec } from "./test-support";
 import { summarize } from "../validate";
 import { BONUS_UNLOCK_AFTER_DAY } from "@/lib/bonus/config";
@@ -156,12 +156,31 @@ describe("bonus-examples (readability)", () => {
   });
 });
 
+describe("bonus-examples: the entry's own headword in the tokens the sentence is cut into", () => {
+  it("cannot (cut into can + not) passes in its own sentences; can alone still fails elsewhere", () => {
+    const ctx = ctxWith({ a1: [at("A1", { id: "v-cannot", word: "cannot", pos: "modal verb", examples: ["I cannot like my dog."] }), at("A1", { id: "v-bicycle", word: "bicycle", examples: ["I can like my bicycle."] })] });
+    const out = checkBonusExamples(ctx);
+    expect(out.map((p) => p.id)).toEqual(["v-bicycle"]);
+    expect(out[0].message).toContain('"can"');
+  });
+  it("hyphenated, multi-word and apostrophe headwords: T-shirt, next to, no one, o'clock", () => {
+    const ctx = ctxWith({ a1: [
+      at("A1", { id: "v-t-shirt", word: "T-shirt", forms: { plural: "T-shirts" }, examples: ["My T-shirt.", "My T-shirts."] }),
+      at("A1", { id: "v-next-to", word: "next to", pos: "preposition", examples: ["My cat is next to my dog."] }),
+      at("A1", { id: "v-no-one", word: "no one", pos: "pronoun", examples: ["No one likes my cat."] }),
+      at("A1", { id: "v-o-clock", word: "o'clock", pos: "adverb", examples: ["My cat, o'clock."] }),
+      at("A1", { id: "v-bicycle", word: "bicycle", examples: ["My shirt."] }),
+    ] }, [lessonFile(1, ["v-i", "v-like", "v-my", "v-cat"], []), lessonFile(2, ["v-dog", "v-is"], [])], [vocabItem({ id: "v-is", word: "is" })]);
+    const out = checkBonusExamples(ctx);
+    expect(out.map((p) => `${p.id} ${p.message.match(/: (.*)\. Rewrite/)?.[1]}`)).toEqual(['v-bicycle "shirt"']);
+  });
+});
+
 describe("bank rules that also apply to bonus words", () => {
   it("gloss-unique: a bonus gloss must not repeat a taught word's gloss item (the Thai->English card)", () => {
     const ctx = ctxWith({ a1: [at("A1", { id: "v-bicycle", word: "bicycle", th: "แมว" })] });
-    const lessonsCat = { ...ctx };
-    lessonsCat.bank.get("v-cat")!.item.th = "แมว";
-    const out = checkGlossUniqueness(lessonsCat).filter((p) => p.severity !== "warning");
+    ctx.bank.get("v-cat")!.item.th = "แมว";
+    const out = checkGlossUniqueness(ctx).filter((p) => p.severity !== "warning");
     expect(out).toHaveLength(1);
     expect(out[0]).toMatchObject({ rule: GLOSS_RULE, id: "v-bicycle" });
   });
@@ -169,9 +188,50 @@ describe("bank rules that also apply to bonus words", () => {
     const ctx = ctxWith({ a1: [at("A1", { id: "v-bicycle", word: "bicycle", th: "จักรยาน" })], a2: [at("A2", { id: "v-among", word: "among", th: "จักรยาน" })] });
     expect(checkGlossUniqueness(ctx).filter((p) => p.severity !== "warning").map((p) => p.id)).toEqual(["v-among"]);
   });
-  it("gloss-no-headword applies to bonus entries", () => {
-    const ctx = ctxWith({ a1: [at("A1", { id: "v-bicycle", word: "bicycle", th: "จักรยาน (bicycle)" })] });
-    expect(checkGlossHeadword(ctx).map((p) => p.id)).toContain("v-bicycle"); // (the fixture glosses "คำv-i" of the taught words trip it too)
+  it("gloss-no-headword applies to bonus entries (the bank rules check the decks on their own: checkContentRules)", () => {
+    const d = data(course, [vocabFile(taught), vocabFile([at("A1", { id: "v-bicycle", word: "bicycle", th: "จักรยาน (bicycle)" })], bonusFile("a1"))]);
+    expect(checkContentRules(d).filter((p) => p.rule === "gloss-no-headword").map((p) => p.id)).toContain("v-bicycle");
+  });
+});
+
+describe("gloss-unique for bonus entries: a true synonym may share the main text when its bracket tells the two apart", () => {
+  const father = vocabItem({ id: "v-father", word: "father", th: "พ่อ" });
+  const lessons = [lessonFile(1, ["v-i", "v-like", "v-my", "v-cat", "v-father"], []), lessonFile(2, ["v-dog"], [])];
+  const gloss = (bonus: Record<string, VocabItem[]>, bank: VocabItem[] = [father]) => checkGlossUniqueness(ctxWith(bonus, lessons, bank));
+  it("dad \"พ่อ (คำเรียกแบบเป็นกันเอง)\" next to the taught father \"พ่อ\": no error, no warning", () => {
+    expect(gloss({ a1: [at("A1", { id: "v-dad", word: "dad", th: "พ่อ (คำเรียกแบบเป็นกันเอง)" })] })).toEqual([]);
+  });
+  it("also when the taught gloss has its own bracket, and between two bonus words", () => {
+    const film = vocabItem({ id: "v-father", word: "film", th: "หนัง (ภาพยนตร์)" });
+    expect(gloss({ a1: [at("A1", { id: "v-movie", word: "movie", th: "หนัง (คำแบบอเมริกัน)" })] }, [film])).toEqual([]);
+    const everyone = vocabItem({ id: "v-father", word: "everyone", th: "ทุกคน" }); // taught (day 1)
+    expect(gloss({ a1: [at("A1", { id: "v-everybody", word: "everybody", th: "ทุกคน (ลงท้าย -body)" })] }, [everyone])).toEqual([]);
+    expect(gloss({ a1: [at("A1", { id: "v-folks", word: "folks", th: "ทุกคน (ภาษาพูด)" }), at("A1", { id: "v-everybody", word: "everybody", th: "ทุกคน (ลงท้าย -body)" })] }, [everyone])).toEqual([]);
+  });
+  it("still an error: the identical full gloss item, or a shared main text without a bracket on the bonus side", () => {
+    const same = gloss({ a1: [at("A1", { id: "v-dad", word: "dad", th: "พ่อ" })] });
+    expect(same.map((p) => [p.id, p.severity])).toEqual([["v-dad", undefined]]);
+    const sameBracket = gloss({ a1: [at("A1", { id: "v-dad", word: "dad", th: "พ่อ (ผู้ชาย)" })] }, [vocabItem({ id: "v-father", word: "father", th: "พ่อ (ผู้ชาย)" })]);
+    expect(sameBracket.map((p) => [p.id, p.severity])).toEqual([["v-dad", undefined]]);
+    const bare = gloss({ a1: [at("A1", { id: "v-dad", word: "dad", th: "พ่อ" })] }, [vocabItem({ id: "v-father", word: "father", th: "พ่อ (ผู้ให้กำเนิด)" })]);
+    expect(bare.map((p) => [p.id, p.severity])).toEqual([["v-dad", undefined]]);
+    expect(bare[0].message).toContain("bracket");
+    // an earlier bonus entry without a bracket is the bonus side too
+    const first = gloss({ a1: [at("A1", { id: "v-movie", word: "movie", th: "หนัง" }), at("A1", { id: "v-film2", word: "flick", th: "หนัง (ภาษาพูด)" })] }, []);
+    expect(first.map((p) => [p.id, p.severity])).toEqual([["v-movie", undefined]]);
+  });
+  it("course entries keep today's behaviour: a near-clash between two taught words is a warning", () => {
+    const dog = vocabItem({ id: "v-dog", word: "dog", th: "พ่อ (ผู้ให้กำเนิด)" }); // taught on day 2, after father (day 1)
+    const both = checkGlossUniqueness(buildContext(data(lessons, [vocabFile([...taught.filter((t) => t.id !== "v-dog"), dog, father])])));
+    expect(both.map((p) => [p.id, p.severity])).toEqual([["v-dog", "warning"]]);
+  });
+});
+
+describe("the decks never change the course bank (buildContext)", () => {
+  it("ctx.bank holds the course entries only; the bonus entries are in ctx.bonus", () => {
+    const ctx = ctxWith({ a1: [at("A1", { id: "v-the", word: "the", pos: "definite article" }), at("A1", { id: "v-next-to", word: "next to", pos: "preposition" })] });
+    expect([...ctx.bank.keys()].sort()).toEqual(taught.map((t) => t.id).sort());
+    expect([...ctx.bonus.keys()]).toEqual(["v-the", "v-next-to"]);
   });
 });
 
