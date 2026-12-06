@@ -6,7 +6,7 @@ import { cardKey, endOfToday, isDueBefore, requeue, sessionCounter, type QueueCa
 import { RATINGS, applyRating, type Rating } from "@/lib/srs/scheduler";
 
 /** A card of the queue with what the screen shows (word, IPA, Thai, example). */
-export type ReviewItem = QueueCard & { word: string; ipa: string; th: string; example: { en: string; th: string } | null };
+export type ReviewItem = QueueCard & { word: string; ipa: string; th: string; example: { en: string; th: string } | null; pos?: string };
 
 export type SessionState = {
   /** The cards left, head first. A card that comes back is in here again, once. */

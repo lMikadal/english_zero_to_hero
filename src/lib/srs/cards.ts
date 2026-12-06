@@ -6,14 +6,16 @@ import { getProfile } from "@/db/queries/progress";
 import { listDoneDays } from "@/db/queries/practice";
 import { countDueCards, insertMissingCards, listCards, type CardRow, type NewCard } from "@/db/queries/srs";
 import type { Db, DbOrTx } from "@/db/types";
-import { getBonusDecks, getLesson, vocabReader } from "@/lib/content/repo";
+import { getBonusDecks, getLesson, vocabCardReader } from "@/lib/content/repo";
+import type { VocabItem } from "@/lib/content/schema";
 import { localDate, resolveTimeZone } from "@/lib/progress/dates";
 import { REVIEW_DIRECTIONS, toWire, type ReviewDirection, type ReviewQueue } from "./contract";
 import { initialDues, type CardOrigin } from "./initial";
 import { endOfToday, isDueBefore, orderQueue, type QueueCard } from "./queue";
 import type { CardState } from "./scheduler";
 
-export type VocabCardContent = { word: string; ipa: { us: string; uk: string }; th: string; example: { en: string; th: string } | null };
+/** `pos` is set only when another entry shares the headword (repo sharedHeadwordPos): the card then shows it in Thai. */
+export type VocabCardContent = { word: string; ipa: { us: string; uk: string }; th: string; example: { en: string; th: string } | null; pos?: string | null };
 /** Where lessons and words come from: the content files in production, a small fake in tests. */
 export type CardContent = {
   getLesson(day: number): { vocab: readonly string[] } | null;
@@ -24,8 +26,8 @@ export type CardContent = {
   bonusIds?(): readonly string[];
 };
 
-const toCard = (v: { word: string; ipa: { us: string; uk: string }; th: string; examples: readonly { en: string; th: string }[] }): VocabCardContent => ({
-  word: v.word, ipa: v.ipa, th: v.th, example: v.examples[0] ?? null,
+const toCard = (v: VocabItem, pos: string | null): VocabCardContent => ({
+  word: v.word, ipa: v.ipa, th: v.th, example: v.examples[0] ?? null, pos,
 });
 
 const repoBonusIds = () => getBonusDecks().flatMap((d) => d.ids);
@@ -34,18 +36,19 @@ export const repoContent: CardContent = {
   getLesson: (day) => getLesson(day),
   bonusIds: repoBonusIds,
   getVocab: (id) => {
-    const v = vocabReader()(id);
-    return v ? toCard(v) : null;
+    const { read, sharedPos } = vocabCardReader();
+    const v = read(id);
+    return v ? toCard(v, sharedPos(v)) : null;
   },
   // the vocabulary tree is read once for everything done with the snapshot
   snapshot: () => {
-    const read = vocabReader();
+    const { read, sharedPos: pos } = vocabCardReader();
     return {
       getLesson: (day) => getLesson(day),
       bonusIds: repoBonusIds,
       getVocab: (id) => {
         const v = read(id);
-        return v ? toCard(v) : null;
+        return v ? toCard(v, pos(v)) : null;
       },
     };
   },
@@ -176,7 +179,7 @@ export async function loadReviewQueue(db: Db, userId: string, now: Date, source:
   }
   const cards = orderQueue(due, teachOrder).flatMap((c) => {
     const v = content.getVocab(c.vocabId);
-    return v ? [{ vocabId: c.vocabId, direction: c.direction, state: toWire(c.state), word: v.word, ipa: v.ipa[profile.accent], th: v.th, example: v.example }] : [];
+    return v ? [{ vocabId: c.vocabId, direction: c.direction, state: toWire(c.state), word: v.word, ipa: v.ipa[profile.accent], th: v.th, example: v.example, ...(v.pos ? { pos: v.pos } : {}) }] : [];
   });
   return { today: localDate(now, tz), endOfToday: end.toISOString(), timeZone: tz, cards };
 }

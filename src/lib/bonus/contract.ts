@@ -29,4 +29,5 @@ export type LearnBonusResponse = { level: BonusLevel; created: number; learned: 
 export type LearnBonusError = "locked_deck" | "unknown_word" | "invalid_body";
 
 /** One word on the learn page (the accent's IPA only). */
-export type BonusLearnWord = { vocabId: string; word: string; ipa: string; th: string; example: { en: string; th: string } | null };
+/** `pos`: only when another entry shares the headword (the taught "address" noun next to this verb); shown in Thai. */
+export type BonusLearnWord = { vocabId: string; word: string; ipa: string; th: string; example: { en: string; th: string } | null; pos?: string };

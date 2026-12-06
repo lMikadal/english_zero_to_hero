@@ -107,6 +107,26 @@ export function vocabReader(root = defaultRoot()): (id: string) => VocabItem | n
   return (id) => index.get(id) ?? null;
 }
 
+/**
+ * The part of speech a card shows next to its word: the entry's `pos` when another entry of the bank or a bonus deck
+ * has the same headword (case-insensitive: "ring" verb / noun), null when the headword is the only one.
+ */
+function sharedPosOf(index: ReadonlyMap<string, VocabItem>): (v: Pick<VocabItem, "word" | "pos">) => string | null {
+  const count = new Map<string, number>();
+  for (const v of index.values()) count.set(v.word.toLowerCase(), (count.get(v.word.toLowerCase()) ?? 0) + 1);
+  return (v) => ((count.get(v.word.toLowerCase()) ?? 0) > 1 ? v.pos : null);
+}
+
+export function sharedHeadwordPos(root = defaultRoot()): (v: Pick<VocabItem, "word" | "pos">) => string | null {
+  return sharedPosOf(vocabIndex(root));
+}
+
+/** vocabReader and sharedHeadwordPos bound to ONE read of the vocabulary tree (a card needs both). */
+export function vocabCardReader(root = defaultRoot()): { read: (id: string) => VocabItem | null; sharedPos: (v: Pick<VocabItem, "word" | "pos">) => string | null } {
+  const index = vocabIndex(root);
+  return { read: (id) => index.get(id) ?? null, sharedPos: sharedPosOf(index) };
+}
+
 const taught = new Map<string, ReadonlyMap<string, string>>();
 
 /**

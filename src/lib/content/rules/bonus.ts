@@ -1,9 +1,11 @@
 // Rules for the bonus word decks ("ชุดคำเสริม", content/vocab/oxford-3000-bonus/<level>.json; docs/CONTENT_SCHEMA.md).
-//  "bonus-words"    (ERROR) the file is a1 / a2 / b1 / b2.json, every entry is Oxford list 3000 at the file's level, the
-//                           headword is not a headword anywhere else in the bank (any pos: a bonus word never repeats a
-//                           taught word) nor a listed `forms` value of a bank word, no `forms` value of a bonus entry is a
-//                           bank headword (all case-insensitive), and no lesson or checkpoint lists or uses a bonus id
-//                           (bonus words live outside the 365 lessons).
+//  "bonus-words"    (ERROR) the file is a1 / a2 / b1 / b2.json, every entry is Oxford list 3000 at the file's level,
+//                           headword + part of speech appears once in the bank and the decks together (the same headword
+//                           with ANOTHER part of speech is allowed: "address" verb next to the taught "address" noun, and
+//                           then the id must be v-<word>-<pos>), the headword is not a listed `forms` value of a bank word
+//                           (that word is already taught as a form), no `forms` value of a bonus entry is a bank headword
+//                           (all case-insensitive), and no lesson or checkpoint lists or uses a bonus id (bonus words live
+//                           outside the 365 lessons). The rule set lives in docs/CONTENT_SCHEMA.md "ชุดคำเสริม".
 //  "bonus-examples" (ERROR) an example sentence uses only words a learner knows when the deck opens: every word taught by
 //                           the deck's unlock day (BONUS_UNLOCK_AFTER_DAY: A1 60, A2 150, B1 270, B2 365), the entry's own
 //                           headword and forms, and the words of the bonus decks of the same or a lower level. The
@@ -23,6 +25,10 @@ export const BONUS_EXAMPLES_RULE = "bonus-examples";
 const NOT_FORMS = new Set(["pattern", "gradable"]);
 const formValues = (item: VocabItem): string[] =>
   Object.entries(item.forms ?? {}).filter(([k]) => !NOT_FORMS.has(k)).flatMap(([, v]) => v.split("/")).map((v) => v.trim().toLowerCase()).filter(Boolean);
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+/** headword + part of speech, case-insensitive: what must be unique across the bank and the decks. */
+const wordPos = (item: VocabItem) => `${item.word.trim().toLowerCase()}\u0000${item.pos.trim().toLowerCase()}`;
 
 export type BonusEntry = { id: string; item: VocabItem; file: string; level: BonusLevel | null };
 
@@ -50,11 +56,17 @@ export function checkBonusWords(ctx: RuleContext): Problem[] {
   const bonusIds = new Set(bonus.map((b) => b.id));
 
   const badFiles = new Set<string>();
-  const headwords = new Map<string, string>(); // lower-case headword -> first id (the bank first, then the decks in order)
-  for (const [id, { item }] of ctx.bank) if (!bonusIds.has(id) && !headwords.has(item.word.toLowerCase())) headwords.set(item.word.toLowerCase(), id);
-  const bankHeads = new Map(headwords); // bank (non-bonus) headwords only
+  const headPos = new Map<string, string>(); // headword + pos -> first id (the bank first, then the decks in order)
+  const bankHeads = new Map<string, string[]>(); // a bank (non-bonus) headword -> its ids
+  for (const [id, { item }] of ctx.bank) {
+    if (bonusIds.has(id)) continue;
+    if (!headPos.has(wordPos(item))) headPos.set(wordPos(item), id);
+    const w = item.word.toLowerCase();
+    bankHeads.set(w, [...(bankHeads.get(w) ?? []), id]);
+  }
   const bankForms = new Map<string, string>(); // a listed form of a bank word -> that word's id
-  for (const [id, { item }] of ctx.bank) if (!bonusIds.has(id)) for (const f of formValues(item)) if (!bankForms.has(f)) bankForms.set(f, id);
+  // a form equal to its own headword (run: past participle run) is that headword, handled by headword + pos above
+  for (const [id, { item }] of ctx.bank) if (!bonusIds.has(id)) for (const f of formValues(item)) if (f !== item.word.toLowerCase() && !bankForms.has(f)) bankForms.set(f, id);
 
   for (const { id, item, file, level } of bonus) {
     if (level === null) {
@@ -65,14 +77,17 @@ export function checkBonusWords(ctx: RuleContext): Problem[] {
     if (item.oxford.list !== "3000") add(file, id, `list is ${item.oxford.list}; bonus decks hold Oxford 3000 words only (list "3000")`);
     if (item.oxford.level !== level) add(file, id, `level ${item.oxford.level} does not match the deck file ${level.toLowerCase()}.json`);
     const key = item.word.toLowerCase();
-    const other = headwords.get(key);
+    const other = headPos.get(wordPos(item));
     if (other) {
-      add(file, id, `headword "${item.word}" is already in the bank as ${other}: a bonus word must be a word the course does not teach (and appears once in all the decks). Remove it, or pick another word.`);
-    } else headwords.set(key, id);
+      add(file, id, `"${item.word}" (${item.pos}) is already in the bank as ${other}: headword + part of speech may appear once in the bank and the decks. Remove it, or teach another part of speech of the word.`);
+    } else headPos.set(wordPos(item), id);
+    const sameHead = bankHeads.get(key);
+    const posId = `v-${slug(item.word)}-${slug(item.pos)}`;
+    if (sameHead && id !== posId) add(file, id, `the bank already has the headword "${item.word}" (${sameHead.join(", ")}): name this ${item.pos} ${posId} (v-<word>-<pos>) so the two entries cannot be confused.`);
     const asForm = bankForms.get(key);
     if (asForm) add(file, id, `headword "${item.word}" is a listed form of the bank word ${asForm}: the course already teaches it as a form of that word. Remove it, or pick another word.`);
     for (const f of formValues(item)) {
-      const head = bankHeads.get(f);
+      const head = bankHeads.get(f)?.[0];
       if (head) add(file, id, `forms value "${f}" is the headword of the bank word ${head}: a bonus entry cannot claim a word the course teaches. Fix the form.`);
     }
   }
