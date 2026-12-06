@@ -213,6 +213,19 @@ describe("useRecorder: permission", () => {
     expect(result.current.state.phase).toBe("recording");
   });
 
+  it("silence() while the prompt is open (the learner played the original instead): back to idle, a late grant records nothing", async () => {
+    media = installFakeMedia({ mic: "pending" });
+    const { result } = renderHook(() => useRecorder());
+    act(() => result.current.start());
+    act(() => result.current.silence());
+    expect(result.current.state).toEqual({ phase: "idle" });
+    let stream;
+    await act(async () => void (stream = media.answer("grant")));
+    expect(stream!.live).toBe(false);
+    expect(media.recorder).toBeUndefined();
+    expect(result.current.state).toEqual({ phase: "idle" });
+  });
+
   it("unmounted while the prompt is open: a late grant is released at once and starts nothing", async () => {
     media = installFakeMedia({ mic: "pending" });
     const view = renderHook(() => useRecorder());

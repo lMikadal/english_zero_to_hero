@@ -70,7 +70,9 @@ describe("RecordCompare", () => {
     await userEvent.click(button("อัดเสียง"));
     expect(source.stop).toHaveBeenCalled();
     expect(status()).toHaveTextContent("กำลังขอใช้ไมโครโฟน");
-    expect(button("อัดเสียง")).toBeDisabled();
+    // aria-disabled, not disabled: a disabled button drops the keyboard focus in real browsers
+    expect(button("อัดเสียง")).toHaveAttribute("aria-disabled", "true");
+    expect(button("อัดเสียง")).not.toBeDisabled();
     await act(async () => void media.answer("grant"));
     expect(status()).toHaveTextContent("กำลังอัดเสียง");
     expect(screen.getByRole("timer")).toHaveTextContent(`0:00 / 0:${MAX_RECORDING_SECONDS}`);
