@@ -69,4 +69,12 @@ describe("splitForSpeech", () => {
     const chunks = splitForSpeech(text);
     expect(chunks.some((c) => c.includes("desk... and your bag is open."))).toBe(true);
   });
+
+  it("\"No.\" in a dialogue ends a sentence, \"No. 5\" does not", () => {
+    const filler = "This is a long sentence that only makes the whole text longer than the limit for one piece.";
+    const chunks = splitForSpeech(`${filler} Kate: Did you swim? Tom: No. The sea was too rough. ${filler} We live at No. 5 Park Road.`);
+    expect(chunks.some((c) => c.includes("We live at No. 5 Park Road."))).toBe(true);
+    expect(chunks.some((c) => c.endsWith("at No."))).toBe(false);
+    expect(chunks.some((c) => c.endsWith("Tom: No.") || c.includes("Tom: No. The sea"))).toBe(true);
+  });
 });
