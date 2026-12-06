@@ -82,6 +82,9 @@ export function checkGlossUniqueness(ctx: RuleContext): Problem[] {
  * when the bonus item carries a bracketed hint (the card shows the whole gloss, bracket included). Errors: the identical
  * item (bracket included), or a shared main text with no bracket on the bonus item. No near-clash warnings.
  */
+/** "พ่อ ()": a bracket with nothing in it would pass as a hint and show as a blank bracket on the card. */
+const EMPTY_BRACKET = /[(（]\s*[)）]/;
+
 function bonusGlossProblems(ctx: RuleContext, taughtExact: ReadonlyMap<string, string>, entryOf: (id: string) => { item: { th: string } } | undefined): Problem[] {
   const problems: Problem[] = [];
   const ids = bonusEntries(ctx).filter((b) => !ctx.taughtIn.has(b.id)).map((b) => b.id);
@@ -93,6 +96,10 @@ function bonusGlossProblems(ctx: RuleContext, taughtExact: ReadonlyMap<string, s
   for (const id of ids) {
     const entry = ctx.bonus.get(id)!;
     for (const item of new Set(glossItems(entry.item.th))) {
+      if (EMPTY_BRACKET.test(item)) {
+        problems.push({ rule: GLOSS_RULE, file: entry.file, id, message: `th "${entry.item.th}": the gloss item "${item}" has an empty bracket. Write the hint that tells this card apart, or remove the bracket.` });
+        continue;
+      }
       const other = exact.get(item);
       if (other !== undefined && other !== id) {
         problems.push({

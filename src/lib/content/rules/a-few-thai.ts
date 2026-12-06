@@ -27,7 +27,8 @@ export function checkAFewThai(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
   const add = (file: string, id: string | undefined, en: string, th: string) => problems.push({ rule: A_FEW_THAI_RULE, file, ...(id ? { id } : {}), severity: "warning", message: `th "${th}" / "${en}": ${MESSAGE}` });
   for (const { file, sections, doc } of ctx.units) {
-    const { sections: _sections, ...head } = doc as unknown as Record<string, unknown>;
+    // everything of the file but its sections (those are read one by one below)
+    const head = Object.fromEntries(Object.entries(doc as unknown as Record<string, unknown>).filter(([key]) => key !== "sections"));
     for (const p of pairs(head)) if (clash(p.en, p.th)) add(file, undefined, p.en, p.th);
     for (const section of sections) {
       if (clash(section.title.en, section.title.th)) add(file, undefined, section.title.en, section.title.th);

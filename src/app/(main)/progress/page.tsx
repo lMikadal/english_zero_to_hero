@@ -172,7 +172,7 @@ function WeakPointsCard({ points }: { points: ProgressPageData["weakPoints"] }) 
                 {p.label.th}
                 {p.label.en ? <>{" "}<span lang="en">{p.label.en}</span></> : null}
               </span>
-              <span className="shrink-0 text-sm text-muted">ผิด {Math.round(p.errorRate * 100)}%</span>
+              <span className="shrink-0 text-sm text-muted">ผิด {percentShown(p.errorRate)}%</span>
             </li>
           ))}
         </ul>

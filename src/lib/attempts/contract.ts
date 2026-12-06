@@ -7,7 +7,7 @@ import type { Grade } from "@/lib/answers/grade";
 import { MAX_ROLEPLAY_REPLY_CHARS, ROLEPLAY_MAX_GOALS, ROLEPLAY_MAX_TURNS } from "@/lib/answers/roleplay";
 import { MAX_SENTENCE_CHARS } from "@/lib/answers/sentence-check";
 import { isCheckpointDay } from "@/lib/content/checkpoint-schema";
-import { EXERCISE_ID_PATTERN } from "@/lib/content/schema";
+import { CHECKLIST_MAX, EXERCISE_ID_PATTERN } from "@/lib/content/schema";
 import { GENERATED_ID_PATTERN } from "@/lib/drills/generated";
 import { MAX_DRILL_ROUND } from "@/lib/progress/config";
 
@@ -40,7 +40,7 @@ export const isoTimestamp = z.iso.datetime({ offset: true }).refine((s) => {
  * exercise's `checklist`, in order. Optional (items without a list and older clients send none); that the count matches the
  * lesson is the grader's job. Never scored.
  */
-const checklistTicks = z.array(z.boolean()).min(1).max(10).optional();
+const checklistTicks = z.array(z.boolean()).min(1).max(CHECKLIST_MAX).optional();
 
 export const attemptAnswerSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("choice"), selected: index }),
