@@ -214,6 +214,10 @@ describe("gloss-unique for bonus entries: a true synonym may share the main text
   it("dad \"พ่อ (คำเรียกแบบเป็นกันเอง)\" next to the taught father \"พ่อ\": no error, no warning", () => {
     expect(gloss({ a1: [at("A1", { id: "v-dad", word: "dad", th: "พ่อ (คำเรียกแบบเป็นกันเอง)" })] })).toEqual([]);
   });
+  it("an empty bracket tells nothing apart: \"พ่อ ()\" next to father \"พ่อ\" is an error", () => {
+    expect(gloss({ a1: [at("A1", { id: "v-dad", word: "dad", th: "พ่อ ()" })] }).map((p) => [p.id, p.severity ?? "error"])).toEqual([["v-dad", "error"]]);
+    expect(gloss({ a1: [at("A1", { id: "v-dad", word: "dad", th: "พ่อ ( )" })] }).map((p) => p.id)).toEqual(["v-dad"]);
+  });
   it("also when the taught gloss has its own bracket, and between two bonus words", () => {
     const film = vocabItem({ id: "v-father", word: "film", th: "หนัง (ภาพยนตร์)" });
     expect(gloss({ a1: [at("A1", { id: "v-movie", word: "movie", th: "หนัง (คำแบบอเมริกัน)" })] }, [film])).toEqual([]);

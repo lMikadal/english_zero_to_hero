@@ -227,7 +227,7 @@ describe("progress page", () => {
       };
       await show();
       const s = section("จุดอ่อนที่ต้องแก้");
-      expect(within(s).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["เสียง /ð/ผิด 42%", "คำว่า catผิด 34%"]);
+      expect(within(s).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["เสียง /ð/ผิด 42%", "คำว่า catผิด 33%"] /* 33.5% shows as 33, the same number /weak-points shows */);
       expect(within(s).getByText("cat")).toHaveAttribute("lang", "en");
       expect(within(s).getByText("2 จุด")).toBeInTheDocument();
     });

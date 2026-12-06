@@ -101,6 +101,14 @@ describe("SkillHistory (ทักษะ: 14 วันล่าสุดเที
     expect(within(s).queryByRole("img")).not.toBeInTheDocument();
   });
 
+  it("a real 0% has no fill (the text says 0%); a share just above zero still shows a sliver", () => {
+    const row = (share: number): SkillComparison => ({ skill: "listening", current: { share, graded: 6 }, previous: { share: 0.004, graded: 250 } });
+    render(<SkillHistory skills={[row(0)]} />);
+    const listening = within(region(title)).getAllByRole("listitem")[0];
+    expect(listening).toHaveTextContent("14 วันล่าสุด0%");
+    expect(listening.querySelectorAll("[data-bar]")).toHaveLength(1); // only the previous window's 0.4%
+  });
+
   it("two labelled bars per skill with the percentages as text; a thin window says ข้อมูลไม่พอ", () => {
     const skills: SkillComparison[] = skillComparison(
       [
