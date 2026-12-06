@@ -9,7 +9,8 @@ import type { WordDetail } from "@/lib/words/server";
 import { topicLabel } from "@/lib/words/topics";
 import { StatusMark } from "./WordBankList";
 import { WordListen } from "./WordListen";
-import { WORDS_SHELL, WordsHeader } from "./WordsHeader";
+import { BackToWords } from "./BackToWords";
+import { WORDS_SHELL } from "./WordsHeader";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const id = useId();
@@ -36,7 +37,7 @@ export function WordDetailView({ word: w, canOpenDay }: { word: WordDetail; canO
   const origin = w.origin;
   return (
     <main className={WORDS_SHELL}>
-      <WordsHeader title={null} backHref="/words" backLabel="กลับไปคลังคำ" back="arrow" />
+      <BackToWords />
       <div className="flex flex-col items-center gap-3 rounded-[20px] border border-line bg-card px-5 py-7 text-center">
         <h1 lang="en" className="break-words text-[34px] font-bold leading-snug">{w.word}</h1>
         <p className="text-sm text-muted">{posLabelTh(w.pos)}</p>

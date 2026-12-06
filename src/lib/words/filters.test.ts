@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { WordBankEntry } from "./bank";
-import { NO_FILTERS, filterWords, filtersQuery, parseWordFilters } from "./filters";
+import { NO_FILTERS, filterWords, filtersFromSearch, filtersQuery, parseWordFilters } from "./filters";
 
 const entry = (id: string, over: Partial<WordBankEntry> = {}): WordBankEntry => ({
   id, word: id.slice(2), pos: null, th: "คำ", list: "3000", level: "A1", topics: ["home"], status: "not_started", ...over,
@@ -52,4 +52,15 @@ describe("filterWords", () => {
     expect(ids({ q: "zzz" })).toEqual([]);
   });
   it("filters combine (all must hold)", () => expect(ids({ q: "rice", status: "known" })).toEqual(["v-rice"]));
+});
+
+describe("filtersFromSearch", () => {
+  it("reads the filters of a location.search string, and round-trips filtersQuery", () => {
+    const f = { level: "A1", topic: null, status: "known" as const, q: "ข้าว" };
+    expect(filtersFromSearch(filtersQuery(f))).toEqual(f);
+    expect(filtersFromSearch("")).toEqual(NO_FILTERS);
+  });
+  it("ignores a repeated key, like parseWordFilters", () => {
+    expect(filtersFromSearch("?level=A1&level=B1").level).toBeNull();
+  });
 });

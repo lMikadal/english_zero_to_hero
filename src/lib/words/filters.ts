@@ -26,6 +26,17 @@ export function parseWordFilters(query: Query): WordFilters {
   };
 }
 
+/** The filters of a location.search string ("?level=A1&q=bed"); the same rules as parseWordFilters. */
+export function filtersFromSearch(search: string): WordFilters {
+  const params = new URLSearchParams(search);
+  const query: Query = {};
+  for (const key of new Set(params.keys())) {
+    const all = params.getAll(key);
+    query[key] = all.length === 1 ? all[0] : all;
+  }
+  return parseWordFilters(query);
+}
+
 /** "?level=A1&topic=home&status=known&q=bed" with only the filters that are set; "" when none are. */
 export function filtersQuery(f: WordFilters): string {
   const p = new URLSearchParams();

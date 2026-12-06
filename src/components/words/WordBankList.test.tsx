@@ -5,6 +5,7 @@ import { smallTargets } from "@/components/exercises/touch-target-check";
 import type { WordBankEntry } from "@/lib/words/bank";
 import { NO_FILTERS } from "@/lib/words/filters";
 import { WORDS_PAGE_SIZE, WordBankList } from "./WordBankList";
+import { lastWordsQuery } from "./last-query";
 
 const entry = (id: string, over: Partial<WordBankEntry> = {}): WordBankEntry => ({
   id, word: id.slice(2), pos: null, th: "คำแปล", list: "3000", level: "A1", topics: ["home"], status: "not_started", ...over,
@@ -94,5 +95,25 @@ describe("WordBankList (/words)", () => {
   it("touch targets are at least 44px", () => {
     const { container } = render(<WordBankList entries={many(WORDS_PAGE_SIZE + 1)} levels={LEVELS} initial={NO_FILTERS} />);
     expect(smallTargets(container)).toEqual([]);
+  });
+});
+
+describe("WordBankList: the URL is the truth after a browser back", () => {
+  afterEach(() => {
+    window.sessionStorage.clear();
+    window.history.pushState(null, "", "/");
+  });
+
+  it("starts from the filters in the address bar, not from the props of the first load", () => {
+    window.history.pushState(null, "", "/words?level=A2");
+    render(<WordBankList entries={[entry("v-one"), entry("v-two", { level: "A2" })]} levels={LEVELS} initial={NO_FILTERS} />);
+    expect(rows()).toHaveLength(1);
+    expect(screen.getByRole("combobox", { name: "ระดับ" })).toHaveValue("A2");
+  });
+
+  it("remembers the last filters for the way back from a word", async () => {
+    render(<WordBankList entries={many(3)} levels={LEVELS} initial={NO_FILTERS} />);
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "ระดับ" }), "A1");
+    expect(lastWordsQuery()).toBe("?level=A1");
   });
 });

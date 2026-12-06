@@ -8,7 +8,8 @@ import { buttonClass } from "@/components/ui/button-styles";
 import { posLabelTh } from "@/lib/content/pos-label";
 import { TOPICS } from "@/lib/content/schema";
 import { OUTSIDE_LEVEL, STATUS_LABEL_TH, WORD_BANK_STATUSES, levelLabel, type WordBankEntry, type WordBankStatus } from "@/lib/words/bank";
-import { filterWords, filtersQuery, parseWordFilters, type WordFilters } from "@/lib/words/filters";
+import { filterWords, filtersFromSearch, filtersQuery, parseWordFilters, type WordFilters } from "@/lib/words/filters";
+import { rememberWordsQuery } from "./last-query";
 import { TOPIC_LABEL_TH } from "@/lib/words/topics";
 
 export const WORDS_PAGE_SIZE = 50;
@@ -51,7 +52,9 @@ const TOPIC_OPTIONS = TOPICS.map((t) => [t, TOPIC_LABEL_TH[t]] as const);
 const STATUS_OPTIONS = WORD_BANK_STATUSES.map((s) => [s, STATUS_LABEL_TH[s]] as const);
 
 export function WordBankList({ entries, levels, initial }: { entries: readonly WordBankEntry[]; levels: readonly string[]; initial: WordFilters }) {
-  const [filters, setFilters] = useState<WordFilters>(initial);
+  // After a browser "back" the page comes from the router cache with the props of its first load, so the URL (kept
+  // up to date below) is the truth; on a fresh load both say the same.
+  const [filters, setFilters] = useState<WordFilters>(() => (typeof window !== "undefined" && window.location.pathname === "/words" ? filtersFromSearch(window.location.search) : initial));
   const [shown, setShown] = useState(WORDS_PAGE_SIZE);
   const first = useRef(true);
 
@@ -60,7 +63,9 @@ export function WordBankList({ entries, levels, initial }: { entries: readonly W
       first.current = false; // the URL already says what the page started from
       return;
     }
-    window.history.replaceState(null, "", `/words${filtersQuery(filters)}`);
+    const query = filtersQuery(filters);
+    window.history.replaceState(null, "", `/words${query}`);
+    rememberWordsQuery(query);
   }, [filters]);
 
   const update = (patch: Partial<WordFilters>) => {

@@ -6,7 +6,7 @@ import Page from "./page";
 const getWordDetail = vi.hoisted(() => vi.fn());
 const getGate = vi.hoisted(() => vi.fn());
 const notFound = vi.hoisted(() => vi.fn(() => { throw new Error("NEXT_NOT_FOUND"); }));
-vi.mock("next/navigation", () => ({ notFound }));
+vi.mock("next/navigation", () => ({ notFound, useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("@/db/client", () => ({ getDb: () => ({ marker: "db" }) }));
 vi.mock("@/lib/server/current-user", () => ({ getCurrentUserId: async () => "local" }));
 vi.mock("@/lib/words/server", () => ({ getWordDetail }));
