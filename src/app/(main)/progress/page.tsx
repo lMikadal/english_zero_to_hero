@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useId, type ReactNode } from "react";
 import { checkpointNumber, percentShown } from "@/components/checkpoint/view";
 import { thaiDate } from "@/components/player/LessonSummary";
+import { ProgressHistory } from "@/components/progress/ProgressHistory";
 import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { getDb } from "@/db/client";
 import { getProgressPage, type ProgressPageData } from "@/db/queries/progress-page";
@@ -210,6 +211,7 @@ export default async function ProgressPage() {
       <WordsCard words={data.words} />
       <CheckpointsCard checkpoints={data.checkpoints} />
       <WeakPointsCard points={data.weakPoints} />
+      <ProgressHistory history={data.history} />
     </main>
   );
 }

@@ -39,6 +39,14 @@ describe("progress page", () => {
     expect(screen.getByRole("heading", { level: 1, name: "พัฒนาการ" })).toBeInTheDocument();
   });
 
+  it("ends with the four history sections; a new learner sees their empty states, not charts of zeros", async () => {
+    await show();
+    const h2 = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(h2.slice(-4)).toEqual(["วันที่เรียน 8 สัปดาห์ล่าสุด", "คะแนนบทเรียนรายสัปดาห์", "ทักษะ: 14 วันล่าสุดเทียบกับ 14 วันก่อนหน้า", "คำที่เรียนสะสม"]);
+    for (const name of h2.slice(-4)) expect(within(section(name ?? "")).getByText(/^ยังไม่มีข้อมูลพอ/)).toBeInTheDocument();
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  });
+
   it("names each region once, by its heading (aria-labelledby, not a second aria-label)", async () => {
     await show();
     const regions = screen.getAllByRole("region");

@@ -28,6 +28,7 @@ vi.mock("@/db/queries/progress-page", () => ({
     streak: { current: 0, longest: 0 },
     checkpoints: [],
     weakPoints: [],
+    history: { activity: { today: "2026-11-25", weeks: [], activeDays: 0, elapsedDays: 0 }, lessonScores: [], skills: [], words: { weeks: [], before: 0, total: 0 } },
   }),
 }));
 vi.mock("@/lib/content/repo", () => ({ getLesson: () => null }));
