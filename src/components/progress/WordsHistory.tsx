@@ -20,7 +20,8 @@ export function WordsHistory({ words }: { words: CumulativeWords }) {
   const weeks = words.weeks;
   const last = weeks.at(-1);
   const growth = (last?.total ?? 0) - words.before;
-  const top = niceCeil(Math.max(1, ...weeks.map((w) => w.total)));
+  // 10% headroom so the last point is never at the very top, where its label would sit on the line
+  const top = niceCeil(Math.max(1, ...weeks.map((w) => w.total)) * 1.1);
   const x = (i: number) => AXIS_W + (weeks.length > 1 ? (i / (weeks.length - 1)) * (W - AXIS_W - RIGHT) : 0);
   const y = (n: number) => BOTTOM - (n / top) * (BOTTOM - TOP);
   const label =
@@ -36,7 +37,7 @@ export function WordsHistory({ words }: { words: CumulativeWords }) {
         <p className="text-sm text-muted">เพิ่มขึ้น {count(growth)} คำใน {weeks.length} สัปดาห์</p>
       </div>
       <div className="flex flex-col gap-1">
-        <svg role="img" aria-label={label} viewBox={`0 0 ${W} ${H}`} width="100%" className="h-auto">
+        <svg role="img" aria-label={label} viewBox={`0 0 ${W} ${H}`} width="100%" className="h-auto overflow-visible">
           {[0, top].map((g) => (
             <g key={g}>
               <line x1={AXIS_W} x2={W - RIGHT} y1={y(g)} y2={y(g)} strokeWidth={1} className="stroke-line" />

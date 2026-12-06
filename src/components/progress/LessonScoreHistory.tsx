@@ -35,7 +35,7 @@ export function LessonScoreHistory({ weeks }: { weeks: readonly WeeklyScore[] })
             <p className="text-sm text-muted">มีบทเรียนที่จบ {scored.length} จาก {weeks.length} สัปดาห์</p>
           </div>
           <div className="flex flex-col gap-1">
-            <svg role="img" aria-label={label} viewBox={`0 0 ${W} ${H}`} width="100%" className="h-auto">
+            <svg role="img" aria-label={label} viewBox={`0 0 ${W} ${H}`} width="100%" className="h-auto overflow-visible">
               {[0, 0.5, 1].map((g) => (
                 <g key={g}>
                   <line x1={AXIS_W} x2={W} y1={y(g)} y2={y(g)} strokeWidth={1} className="stroke-line" />
