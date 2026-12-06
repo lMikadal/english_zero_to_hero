@@ -681,7 +681,7 @@
     "word": "instead of",
     "pos": "preposition",
     "oxford": { "list": "3000", "level": "A2" },
-    "ipa": { "us": "/ɪnˈsted əv/", "uk": "/ɪnˈsted ɒv/" },
+    "ipa": { "us": "/ɪnˈsted ʌv/", "uk": "/ɪnˈsted ɒv/" },
     "th": "แทนที่จะเป็น (ตามด้วยนาม เช่น tea ... coffee)",
     "topics": ["function_words"],
     "examples": [{ "en": "I drink tea instead of coffee.", "th": "ฉันดื่มชาแทนกาแฟ" }, { "en": "We took the train instead of the bus.", "th": "พวกเรานั่งรถไฟแทนรถเมล์" }],
@@ -781,8 +781,7 @@
     "th": "พันล้าน",
     "topics": ["numbers_money"],
     "examples": [{ "en": "More than eight billion people live in the world.", "th": "คนบนโลกมีมากกว่าแปดพันล้านคน" }, { "en": "The new airport will cost two billion dollars.", "th": "สนามบินแห่งใหม่จะใช้เงินสองพันล้านดอลลาร์" }],
-    "collocations": ["a billion", "billions of"],
-    "forms": { "plural": "billions" }
+    "collocations": ["a billion", "billions of"]
   },
   {
     "id": "v-column",
@@ -1287,7 +1286,7 @@
     "ipa": { "us": "/ɔːl/", "uk": "/ɔːl/" },
     "th": "ทั้งตัว, หมดเลย (ขยายคุณศัพท์ เช่น ... wet)",
     "topics": ["function_words"],
-    "examples": [{ "en": "After the rain, I was all wet.", "th": "หลังฝนตก ฉันเปียกไปทั้งตัว" }, { "en": "The cake is all gone.", "th": "เค้กหมดเกลี้ยงแล้ว" }],
+    "examples": [{ "en": "After the rain, I was all wet.", "th": "หลังฝนตก ฉันเปียกไปทั้งตัว" }, { "en": "After a day in the sun, his face was all red.", "th": "หลังตากแดดทั้งวัน หน้าของเขาแดงไปหมดเลย" }],
     "collocations": ["all wet", "all alone"]
   },
   {
