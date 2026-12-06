@@ -1,0 +1,1005 @@
+{
+  "afterDay": 360,
+  "cefr": "B1",
+  "title": {
+    "en": "Checkpoint 12: days 331–360",
+    "th": "แบบทดสอบประจำเดือน ครั้งที่ 12: วันที่ 331–360"
+  },
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Sounds",
+        "th": "เสียง"
+      },
+      "weight": 20,
+      "reviewDays": [
+        335,
+        342,
+        349,
+        356
+      ],
+      "exercises": [
+        {
+          "id": "c360-pron-01",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน (แบบทดสอบนี้ไม่บอกถูกผิดระหว่างทำ ทำทีละข้อ ย้อนกลับไม่ได้)"
+          },
+          "pairs": [
+            {
+              "a": "tick",
+              "b": "thick",
+              "answer": "b"
+            },
+            {
+              "a": "tank",
+              "b": "thank",
+              "answer": "b"
+            },
+            {
+              "a": "faith",
+              "b": "fate",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "th",
+            "t"
+          ]
+        },
+        {
+          "id": "c360-pron-02",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "share",
+              "b": "chair",
+              "answer": "a"
+            },
+            {
+              "a": "watch",
+              "b": "wash",
+              "answer": "b"
+            },
+            {
+              "a": "cheap",
+              "b": "sheep",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "sh",
+            "ch"
+          ]
+        },
+        {
+          "id": "c360-pron-03",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน /p/ มีลมพ่นออกมา /b/ ไม่มี"
+          },
+          "pairs": [
+            {
+              "a": "bear",
+              "b": "pear",
+              "answer": "b"
+            },
+            {
+              "a": "path",
+              "b": "bath",
+              "answer": "a"
+            },
+            {
+              "a": "pack",
+              "b": "back",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "p",
+            "b"
+          ]
+        },
+        {
+          "id": "c360-pron-04",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "vote",
+              "b": "boat",
+              "answer": "a"
+            },
+            {
+              "a": "berry",
+              "b": "very",
+              "answer": "b"
+            },
+            {
+              "a": "van",
+              "b": "ban",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "v",
+            "b"
+          ]
+        },
+        {
+          "id": "c360-pron-05",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "choke",
+              "b": "joke",
+              "answer": "b"
+            },
+            {
+              "a": "batch",
+              "b": "badge",
+              "answer": "a"
+            },
+            {
+              "a": "cheer",
+              "b": "jeer",
+              "answer": "a"
+            }
+          ],
+          "phonemes": [
+            "ch",
+            "jh"
+          ]
+        },
+        {
+          "id": "c360-pron-06",
+          "type": "minimal_pair",
+          "instruction": {
+            "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+          },
+          "pairs": [
+            {
+              "a": "think",
+              "b": "sink",
+              "answer": "a"
+            },
+            {
+              "a": "mouth",
+              "b": "mouse",
+              "answer": "b"
+            },
+            {
+              "a": "sum",
+              "b": "thumb",
+              "answer": "b"
+            }
+          ],
+          "phonemes": [
+            "th",
+            "s"
+          ]
+        },
+        {
+          "id": "c360-pron-07",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังคำนี้แล้วตอบว่าพยางค์ไหนออกเสียงแรงที่สุด"
+          },
+          "audioText": "ceremony.",
+          "question": {
+            "en": "Which part of the word is the strongest?",
+            "th": "พยางค์ไหนของคำนี้ออกเสียงแรงที่สุด"
+          },
+          "choices": [
+            "พยางค์แรก",
+            "พยางค์ที่สอง",
+            "พยางค์ที่สาม",
+            "พยางค์ที่สี่"
+          ],
+          "answer": 0,
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "c360-pron-08",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังคำนี้แล้วตอบว่าพยางค์ไหนออกเสียงแรงที่สุด"
+          },
+          "audioText": "conversation.",
+          "question": {
+            "en": "Which part of the word is the strongest?",
+            "th": "พยางค์ไหนของคำนี้ออกเสียงแรงที่สุด"
+          },
+          "choices": [
+            "พยางค์แรก",
+            "พยางค์ที่สอง",
+            "พยางค์ที่สาม",
+            "พยางค์ที่สี่"
+          ],
+          "answer": 2,
+          "phonemes": [
+            "stress"
+          ]
+        },
+        {
+          "id": "c360-pron-09",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังให้ดีว่าได้ยิน I'm used to หรือ I used to แล้วเลือกประโยคที่ได้ยิน"
+          },
+          "audioText": "I'm used to getting up early.",
+          "question": {
+            "en": "What did the speaker say?",
+            "th": "ผู้พูดพูดว่าอะไร"
+          },
+          "choices": [
+            "I used to get up early.",
+            "I'm used to getting up early."
+          ],
+          "answer": 1,
+          "phonemes": [
+            "used to"
+          ]
+        },
+        {
+          "id": "c360-pron-10",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังให้ดี have หลัง might ออกเสียงเบามาก แล้วเลือกประโยคที่ได้ยิน"
+          },
+          "audioText": "They might have missed the last bus.",
+          "question": {
+            "en": "What did the speaker say?",
+            "th": "ผู้พูดพูดว่าอะไร"
+          },
+          "choices": [
+            "They might have missed the last bus.",
+            "They might miss the last bus."
+          ],
+          "answer": 0,
+          "phonemes": [
+            "schwa"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listening",
+        "th": "ฟัง"
+      },
+      "weight": 25,
+      "reviewDays": [
+        335,
+        342,
+        349,
+        356
+      ],
+      "exercises": [
+        {
+          "id": "c360-listen-01",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังทอมกับเคทวางแผนวันเสาร์ แล้วตอบคำถาม"
+          },
+          "audioText": "Tom: Shall we go to the beach on Saturday? Kate: It's going to rain on Saturday, isn't it? Why don't we go to the museum instead? Tom: Good idea. How about having lunch in the museum cafe? Kate: Great. Let's meet at the station at ten.",
+          "question": {
+            "en": "Where are Tom and Kate going on Saturday?",
+            "th": "วันเสาร์ทอมกับเคทจะไปที่ไหน"
+          },
+          "choices": [
+            "To the beach",
+            "To the museum",
+            "To Kate's house"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c360-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเคทคุยกับทอมเรื่องประตูห้องทำงาน แล้วตอบคำถาม"
+          },
+          "audioText": "Kate: Tom, the office door was open this morning, and all the lights were on. Tom: The cleaner must have forgotten to lock it. Kate: It can't have been the cleaner. She has been on holiday all week. Tom: Then Sam might have left it open. He worked very late last night.",
+          "question": {
+            "en": "Why can't it have been the cleaner?",
+            "th": "ทำไมคนที่ลืมไม่น่าจะเป็นพนักงานทำความสะอาดได้เลย"
+          },
+          "choices": [
+            "She has been on holiday all week.",
+            "She worked late last night.",
+            "She always locks the door."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c360-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเบนเล่าเรื่องแฟลตใหม่ แล้วตอบคำถาม"
+          },
+          "audioText": "Ben: Last month I moved into a new flat next to a busy road. At first I couldn't sleep, but now I'm used to the noise. I'm still getting used to cooking for myself, because I used to eat at my parents' house every evening.",
+          "question": {
+            "en": "What is Ben still getting used to?",
+            "th": "เบนยังต้องปรับตัวกับเรื่องอะไรอยู่"
+          },
+          "choices": [
+            "The noise of the road",
+            "Cooking for himself",
+            "Eating at his parents' house"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "c360-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเคทเล่าเรื่องที่คุยกับแซม แล้วตอบคำถาม"
+          },
+          "audioText": "Kate: I met Sam at the market yesterday. He said that he had failed his driving test. He told me that he should have practised more. Now he wishes he had taken more lessons. I told him not to worry, and I asked him if he wanted to practise with my car on Sunday.",
+          "question": {
+            "en": "What did Sam say?",
+            "th": "แซมบอกว่าอะไร"
+          },
+          "choices": [
+            "He had failed his driving test.",
+            "He had passed his driving test.",
+            "He had bought a new car."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c360-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "Our neighbour, who is a nurse, often works at night."
+        },
+        {
+          "id": "c360-listen-06",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "We had our kitchen painted while we were on holiday."
+        },
+        {
+          "id": "c360-listen-07",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ประโยคที่ได้ยิน"
+          },
+          "audioText": "You haven't seen my keys, have you?"
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speaking (self-rated)",
+        "th": "พูด (ประเมินตัวเอง)"
+      },
+      "weight": 0,
+      "reviewDays": [
+        335,
+        342,
+        349,
+        356
+      ],
+      "exercises": [
+        {
+          "id": "c360-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละบรรทัด ประโยคที่ลงท้ายด้วย tag เป็นการขอให้อีกฝ่ายยืนยัน ให้เสียงตกตอนจบ (ส่วนพูดไม่นับคะแนน: เมื่อพูดเสร็จให้ประเมินตัวเอง)"
+          },
+          "lines": [
+            "It's a lovely day, isn't it?",
+            "You're coming to the party, aren't you?",
+            "Shall we sit by the window?",
+            "Why don't we order some tea?",
+            "How about walking home along the river?",
+            "Let's meet at the station at six."
+          ],
+          "phonemes": [
+            "intonation"
+          ]
+        },
+        {
+          "id": "c360-speak-02",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม must have ออกเสียงต่อกันเป็น /ˈmʌst əv/ have เบามาก (ไม่นับคะแนน)"
+          },
+          "text": "Someone must have taken my umbrella.",
+          "ipa": "/ˈsʌmwʌn ˈmʌst əv ˈteɪkən maɪ ʌmˈbrelə/",
+          "phonemes": [
+            "schwa"
+          ]
+        },
+        {
+          "id": "c360-speak-03",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม used to ทั้งสองที่ออกเสียงเหมือนกัน ไม่ออกเสียง d และ to เบามาก (ไม่นับคะแนน)"
+          },
+          "text": "I'm used to the noise now, but I used to hate it.",
+          "ipa": "/aɪm ˈjuːs tə ðə nɔɪz naʊ bət aɪ ˈjuːs tə heɪt ɪt/",
+          "phonemes": [
+            "schwa"
+          ]
+        },
+        {
+          "id": "c360-speak-04",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม หยุดสั้น ๆ ที่จุลภาคทั้งสองที่ และระวังเสียง /v/ ใน village และ November (ไม่นับคะแนน)"
+          },
+          "text": "My aunt, who lives in a village, visits us every November.",
+          "ipa": "/maɪ ænt huː lɪvz ɪn ə ˈvɪlɪdʒ ˈvɪzɪts ʌs ˈevri noʊˈvembər/",
+          "phonemes": [
+            "v",
+            "intonation"
+          ]
+        },
+        {
+          "id": "c360-speak-05",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ชวนเพื่อนสามแบบ (Shall we, Why don't we, How about) แล้วถามให้เพื่อนยืนยันหนึ่งเรื่องด้วย question tag (ไม่นับคะแนน)"
+          },
+          "prompt": "A friend wants to do something with you at the weekend. What do you suggest?",
+          "sampleAnswer": "Shall we go to the night market on Saturday evening? Why don't we take the train? It's quicker than the bus. Or how about cooking dinner at my house? You like spicy food, don't you?",
+          "keywords": [
+            "Shall we",
+            "How about"
+          ]
+        },
+        {
+          "id": "c360-speak-06",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ตอบคำถามด้วยเสียง ใช้ In my opinion, First, Also, For example, However และ In conclusion (ไม่นับคะแนน)"
+          },
+          "prompt": "Should young children have their own phone? What do you think?",
+          "sampleAnswer": "In my opinion, young children should not have their own phone. First, they need time to play outside. Also, screens can affect their sleep. For example, my nephew played games every night, and he was always tired at school. However, older children can use a phone for homework. In conclusion, parents should decide carefully.",
+          "keywords": [
+            "In my opinion",
+            "In conclusion"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Reading",
+        "th": "อ่าน"
+      },
+      "weight": 20,
+      "reviewDays": [
+        335,
+        342,
+        349,
+        356
+      ],
+      "exercises": [
+        {
+          "id": "c360-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องเค้กที่หายไป แล้วตอบคำถาม"
+          },
+          "text": "The missing cake. On Friday Kate brought a big chocolate cake to work for Sam, who was leaving the company. She put it in the kitchen, which is next to the meeting room. At eleven o'clock the cake was not there. \"Someone must have eaten it!\" said Tom. \"It can't have been Sam,\" said Kate, \"because he has been at the dentist all morning.\" Then they found the box in the meeting room, where the managers were having coffee. Only two pieces were left. The managers must have thought that the cake was for them! Everyone laughed, and that afternoon the managers bought another cake for Sam.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did Kate bring a cake to work?",
+                "th": "ทำไมเคทเอาเค้กมาที่ทำงาน"
+              },
+              "choices": [
+                "It was her birthday.",
+                "The managers asked for it.",
+                "Sam was leaving the company."
+              ],
+              "answer": 2
+            },
+            {
+              "question": {
+                "en": "Why can't it have been Sam?",
+                "th": "ทำไมคนที่กินเค้กไม่น่าจะเป็นแซมได้เลย"
+              },
+              "choices": [
+                "He has been at the dentist all morning.",
+                "He doesn't like chocolate.",
+                "He went home early."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Where did they find the box?",
+                "th": "พวกเขาพบกล่องเค้กที่ไหน"
+              },
+              "choices": [
+                "In the kitchen",
+                "In the meeting room",
+                "In Sam's office"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "c360-read-02",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านเรื่องบ้านใหม่ของทอม แล้วตอบคำถาม"
+          },
+          "text": "A new home in the north. Last spring Tom moved from Bangkok to a small town in the north for a new job. At first life there felt strange. He was used to the noise and the lights of the city, so the quiet nights kept him awake. In Bangkok he used to buy his dinner at a night market, but the town has no night market, so now he is getting used to cooking. The house that he rents is quite old, so he had the roof fixed and the walls painted. Next month he is going to have the fence repaired. His neighbour, who grows vegetables, often gives him a bag of beans and tomatoes. \"I'm getting used to the town,\" Tom says, \"and now I sleep well.\"",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Tom use to do in Bangkok?",
+                "th": "ตอนอยู่กรุงเทพฯ ทอมเคยทำอะไรเป็นประจำ"
+              },
+              "choices": [
+                "He used to cook every evening.",
+                "He used to buy his dinner at a night market.",
+                "He used to grow vegetables."
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What has Tom already had done to the house?",
+                "th": "ทอมจ้างให้คนทำอะไรกับบ้านไปแล้ว"
+              },
+              "choices": [
+                "He had the roof fixed and the walls painted.",
+                "He had the fence repaired.",
+                "He had a new kitchen built."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does his neighbour often give him?",
+                "th": "เพื่อนบ้านของทอมให้อะไรเขาบ่อย ๆ"
+              },
+              "choices": [
+                "Dinner from the night market",
+                "Some old furniture",
+                "Beans and tomatoes"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "c360-read-03",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านย่อหน้าแสดงความเห็นของเคท แล้วตอบคำถาม"
+          },
+          "text": "A four-day week. In my opinion, more companies should try a four-day week. First, people would have more time for their families and their health. Also, tired workers make more mistakes. For example, my friend's company tried a four-day week last year, and the staff were happier and did better work. However, a four-day week is not possible for every job, because hospitals need nurses and doctors every day. In conclusion, a four-day week is a good idea for many offices, but not for all.",
+          "questions": [
+            {
+              "question": {
+                "en": "What is Kate's opinion?",
+                "th": "เคทมีความเห็นอย่างไร"
+              },
+              "choices": [
+                "Everyone should work four days a week.",
+                "More companies should try a four-day week.",
+                "People should work more hours."
+              ],
+              "answer": 1
+            },
+            {
+              "question": {
+                "en": "What happened at her friend's company?",
+                "th": "เกิดอะไรขึ้นที่บริษัทของเพื่อนเคท"
+              },
+              "choices": [
+                "The staff were happier and did better work.",
+                "The staff made more mistakes.",
+                "The company closed on Fridays."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why is a four-day week not possible for every job?",
+                "th": "ทำไมการทำงานสี่วันต่อสัปดาห์จึงใช้กับทุกงานไม่ได้"
+              },
+              "choices": [
+                "Offices are too busy.",
+                "Workers don't want it.",
+                "Hospitals need nurses and doctors every day."
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Writing",
+        "th": "เขียน"
+      },
+      "weight": 35,
+      "reviewDays": [
+        335,
+        342,
+        349,
+        356
+      ],
+      "exercises": [
+        {
+          "id": "c360-write-01",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค: เรากินข้าวกลางวันกับเบน ซึ่งทำงานที่พิพิธภัณฑ์"
+          },
+          "words": [
+            "We",
+            "had",
+            "lunch",
+            "with",
+            "Ben,",
+            "who",
+            "works",
+            "at",
+            "the",
+            "museum"
+          ],
+          "answer": "We had lunch with Ben, who works at the museum",
+          "statementOnly": true
+        },
+        {
+          "id": "c360-write-02",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค: เคทเอารถไปให้คนล้างก่อนออกเดินทาง"
+          },
+          "words": [
+            "Kate",
+            "got",
+            "her",
+            "car",
+            "washed",
+            "before",
+            "the",
+            "trip"
+          ],
+          "answer": "Kate got her car washed before the trip",
+          "accept": [
+            "Before the trip Kate got her car washed"
+          ]
+        },
+        {
+          "id": "c360-write-03",
+          "type": "arrange_words",
+          "instruction": {
+            "th": "เรียงคำให้เป็นประโยค: เธอคงลืมเรื่องประชุมไปแน่ ๆ"
+          },
+          "words": [
+            "She",
+            "must",
+            "have",
+            "forgotten",
+            "about",
+            "the",
+            "meeting"
+          ],
+          "answer": "She must have forgotten about the meeting",
+          "statementOnly": true
+        },
+        {
+          "id": "c360-write-04",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติม must, might หรือ can't (ใช้คำละหนึ่งครั้ง ดูเบาะแสในแต่ละข้อ)"
+          },
+          "text": "The streets are all wet. I'm sure it ___ have rained in the night. Sam was in Japan all last week, so you ___ have seen him at the market on Tuesday. I'm not sure where my keys are. I ___ have left them at the office.",
+          "answer": [
+            "must",
+            "can't",
+            "might"
+          ],
+          "strict": false
+        },
+        {
+          "id": "c360-write-05",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมรูปที่ถูกของ sit, ride และ eat (ตามลำดับ)"
+          },
+          "text": "My father has worked in the city for thirty years, so he is used to ___ in traffic every morning. When he was young, he used to ___ a bike to work. My new colleague arrived from Japan last month, and she is getting used to ___ spicy food.",
+          "answer": [
+            "sitting",
+            "ride",
+            "eating"
+          ]
+        },
+        {
+          "id": "c360-write-06",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมกริยาช่วยของ question tag ให้ถูก (ช่องละหนึ่งคำ)"
+          },
+          "text": "The film starts at eight, ___ it? You haven't seen Tom today, ___ you? Your sister can drive, ___ she?",
+          "answer": [
+            "doesn't",
+            "have",
+            "can't"
+          ],
+          "strict": true
+        },
+        {
+          "id": "c360-write-07",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ใช้ have หรือ get + กริยาช่อง 3)"
+          },
+          "th": "เมื่อวานฉันเอาโทรศัพท์ไปซ่อมที่ร้านใกล้ตลาด",
+          "accept": [
+            "I had my phone repaired at a shop near the market yesterday",
+            "Yesterday I had my phone repaired at a shop near the market",
+            "I had my phone repaired yesterday at a shop near the market",
+            "I had my phone repaired at the shop near the market yesterday",
+            "Yesterday I had my phone repaired at the shop near the market",
+            "I had my phone repaired yesterday at the shop near the market",
+            "I had my phone repaired in a shop near the market yesterday",
+            "Yesterday I had my phone repaired in a shop near the market",
+            "I had my phone repaired yesterday in a shop near the market",
+            "I had my phone repaired in the shop near the market yesterday",
+            "Yesterday I had my phone repaired in the shop near the market",
+            "I had my phone repaired yesterday in the shop near the market",
+            "I had my phone fixed at a shop near the market yesterday",
+            "Yesterday I had my phone fixed at a shop near the market",
+            "I had my phone fixed yesterday at a shop near the market",
+            "I had my phone fixed at the shop near the market yesterday",
+            "Yesterday I had my phone fixed at the shop near the market",
+            "I had my phone fixed yesterday at the shop near the market",
+            "I had my phone fixed in a shop near the market yesterday",
+            "Yesterday I had my phone fixed in a shop near the market",
+            "I had my phone fixed yesterday in a shop near the market",
+            "I had my phone fixed in the shop near the market yesterday",
+            "Yesterday I had my phone fixed in the shop near the market",
+            "I had my phone fixed yesterday in the shop near the market",
+            "I got my phone repaired at a shop near the market yesterday",
+            "Yesterday I got my phone repaired at a shop near the market",
+            "I got my phone repaired yesterday at a shop near the market",
+            "I got my phone repaired at the shop near the market yesterday",
+            "Yesterday I got my phone repaired at the shop near the market",
+            "I got my phone repaired yesterday at the shop near the market",
+            "I got my phone repaired in a shop near the market yesterday",
+            "Yesterday I got my phone repaired in a shop near the market",
+            "I got my phone repaired yesterday in a shop near the market",
+            "I got my phone repaired in the shop near the market yesterday",
+            "Yesterday I got my phone repaired in the shop near the market",
+            "I got my phone repaired yesterday in the shop near the market",
+            "I got my phone fixed at a shop near the market yesterday",
+            "Yesterday I got my phone fixed at a shop near the market",
+            "I got my phone fixed yesterday at a shop near the market",
+            "I got my phone fixed at the shop near the market yesterday",
+            "Yesterday I got my phone fixed at the shop near the market",
+            "I got my phone fixed yesterday at the shop near the market",
+            "I got my phone fixed in a shop near the market yesterday",
+            "Yesterday I got my phone fixed in a shop near the market",
+            "I got my phone fixed yesterday in a shop near the market",
+            "I got my phone fixed in the shop near the market yesterday",
+            "Yesterday I got my phone fixed in the shop near the market",
+            "I got my phone fixed yesterday in the shop near the market",
+            "I had my phone repaired at a store near the market yesterday",
+            "Yesterday I had my phone repaired at a store near the market",
+            "I had my phone repaired yesterday at a store near the market",
+            "I had my phone repaired at the store near the market yesterday",
+            "Yesterday I had my phone repaired at the store near the market",
+            "I had my phone repaired yesterday at the store near the market",
+            "I had my phone repaired in a store near the market yesterday",
+            "Yesterday I had my phone repaired in a store near the market",
+            "I had my phone repaired yesterday in a store near the market",
+            "I had my phone repaired in the store near the market yesterday",
+            "Yesterday I had my phone repaired in the store near the market",
+            "I had my phone repaired yesterday in the store near the market",
+            "I had my phone fixed at a store near the market yesterday",
+            "Yesterday I had my phone fixed at a store near the market",
+            "I had my phone fixed yesterday at a store near the market",
+            "I had my phone fixed at the store near the market yesterday",
+            "Yesterday I had my phone fixed at the store near the market",
+            "I had my phone fixed yesterday at the store near the market",
+            "I had my phone fixed in a store near the market yesterday",
+            "Yesterday I had my phone fixed in a store near the market",
+            "I had my phone fixed yesterday in a store near the market",
+            "I had my phone fixed in the store near the market yesterday",
+            "Yesterday I had my phone fixed in the store near the market",
+            "I had my phone fixed yesterday in the store near the market",
+            "I got my phone repaired at a store near the market yesterday",
+            "Yesterday I got my phone repaired at a store near the market",
+            "I got my phone repaired yesterday at a store near the market",
+            "I got my phone repaired at the store near the market yesterday",
+            "Yesterday I got my phone repaired at the store near the market",
+            "I got my phone repaired yesterday at the store near the market",
+            "I got my phone repaired in a store near the market yesterday",
+            "Yesterday I got my phone repaired in a store near the market",
+            "I got my phone repaired yesterday in a store near the market",
+            "I got my phone repaired in the store near the market yesterday",
+            "Yesterday I got my phone repaired in the store near the market",
+            "I got my phone repaired yesterday in the store near the market",
+            "I got my phone fixed at a store near the market yesterday",
+            "Yesterday I got my phone fixed at a store near the market",
+            "I got my phone fixed yesterday at a store near the market",
+            "I got my phone fixed at the store near the market yesterday",
+            "Yesterday I got my phone fixed at the store near the market",
+            "I got my phone fixed yesterday at the store near the market",
+            "I got my phone fixed in a store near the market yesterday",
+            "Yesterday I got my phone fixed in a store near the market",
+            "I got my phone fixed yesterday in a store near the market",
+            "I got my phone fixed in the store near the market yesterday",
+            "Yesterday I got my phone fixed in the store near the market",
+            "I got my phone fixed yesterday in the store near the market"
+          ]
+        },
+        {
+          "id": "c360-write-08",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (ชวนอีกฝ่าย)"
+          },
+          "th": "พรุ่งนี้เราเดินไปทำงานกันดีไหม",
+          "accept": [
+            "Shall we walk to work tomorrow?",
+            "Let's walk to work tomorrow",
+            "Why don't we walk to work tomorrow?",
+            "How about walking to work tomorrow?",
+            "Shall we walk to the office tomorrow?",
+            "Let's walk to the office tomorrow",
+            "Why don't we walk to the office tomorrow?",
+            "How about walking to the office tomorrow?",
+            "Tomorrow, shall we walk to work?",
+            "Tomorrow, let's walk to work",
+            "Tomorrow, why don't we walk to work?",
+            "Tomorrow, how about walking to work?",
+            "Tomorrow, shall we walk to the office?",
+            "Tomorrow, let's walk to the office",
+            "Tomorrow, why don't we walk to the office?",
+            "Tomorrow, how about walking to the office?"
+          ]
+        },
+        {
+          "id": "c360-write-09",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ (เคทไม่ได้อ่านป้าย)"
+          },
+          "th": "ถ้าเคทอ่านป้าย เธอก็คงไม่ขึ้นรถเมล์ผิดสายแล้ว",
+          "accept": [
+            "If Kate had read the sign, she wouldn't have taken the wrong bus",
+            "If she had read the sign, Kate wouldn't have taken the wrong bus",
+            "Kate wouldn't have taken the wrong bus if she had read the sign",
+            "If she'd read the sign, Kate wouldn't have taken the wrong bus",
+            "Kate wouldn't have taken the wrong bus if she'd read the sign",
+            "If Kate had read the sign, she wouldn't have caught the wrong bus",
+            "If she had read the sign, Kate wouldn't have caught the wrong bus",
+            "Kate wouldn't have caught the wrong bus if she had read the sign",
+            "If she'd read the sign, Kate wouldn't have caught the wrong bus",
+            "Kate wouldn't have caught the wrong bus if she'd read the sign",
+            "If Kate had read the sign, she wouldn't have got on the wrong bus",
+            "If she had read the sign, Kate wouldn't have got on the wrong bus",
+            "Kate wouldn't have got on the wrong bus if she had read the sign",
+            "If she'd read the sign, Kate wouldn't have got on the wrong bus",
+            "Kate wouldn't have got on the wrong bus if she'd read the sign",
+            "If Kate had looked at the sign, she wouldn't have taken the wrong bus",
+            "If she had looked at the sign, Kate wouldn't have taken the wrong bus",
+            "Kate wouldn't have taken the wrong bus if she had looked at the sign",
+            "If she'd looked at the sign, Kate wouldn't have taken the wrong bus",
+            "Kate wouldn't have taken the wrong bus if she'd looked at the sign",
+            "If Kate had looked at the sign, she wouldn't have caught the wrong bus",
+            "If she had looked at the sign, Kate wouldn't have caught the wrong bus",
+            "Kate wouldn't have caught the wrong bus if she had looked at the sign",
+            "If she'd looked at the sign, Kate wouldn't have caught the wrong bus",
+            "Kate wouldn't have caught the wrong bus if she'd looked at the sign",
+            "If Kate had looked at the sign, she wouldn't have got on the wrong bus",
+            "If she had looked at the sign, Kate wouldn't have got on the wrong bus",
+            "Kate wouldn't have got on the wrong bus if she had looked at the sign",
+            "If she'd looked at the sign, Kate wouldn't have got on the wrong bus",
+            "Kate wouldn't have got on the wrong bus if she'd looked at the sign"
+          ]
+        },
+        {
+          "id": "c360-write-10",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ ลงท้ายด้วย question tag"
+          },
+          "th": "คุณเคยไปเชียงใหม่แล้วใช่ไหม",
+          "accept": [
+            "You have been to Chiang Mai, haven't you?",
+            "You've been to Chiang Mai, haven't you?",
+            "You have been to Chiang Mai before, haven't you?",
+            "You've been to Chiang Mai before, haven't you?",
+            "You have visited Chiang Mai, haven't you?",
+            "You've visited Chiang Mai, haven't you?",
+            "You have visited Chiang Mai before, haven't you?",
+            "You've visited Chiang Mai before, haven't you?",
+            "You've already been to Chiang Mai, haven't you?",
+            "You have already been to Chiang Mai, haven't you?",
+            "You've been to Chiang Mai already, haven't you?",
+            "You have been to Chiang Mai already, haven't you?",
+            "You've already visited Chiang Mai, haven't you?",
+            "You have already visited Chiang Mai, haven't you?",
+            "You've visited Chiang Mai already, haven't you?",
+            "You have visited Chiang Mai already, haven't you?"
+          ]
+        },
+        {
+          "id": "c360-write-11",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-ceremony"
+            },
+            {
+              "vocabId": "v-guarantee"
+            },
+            {
+              "vocabId": "v-accent"
+            },
+            {
+              "vocabId": "v-postpone"
+            },
+            {
+              "vocabId": "v-attitude"
+            }
+          ]
+        },
+        {
+          "id": "c360-write-12",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-elderly"
+            },
+            {
+              "vocabId": "v-estimate"
+            },
+            {
+              "vocabId": "v-proposal"
+            },
+            {
+              "vocabId": "v-influence"
+            },
+            {
+              "vocabId": "v-qualified"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
