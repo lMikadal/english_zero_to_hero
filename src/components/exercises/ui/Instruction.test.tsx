@@ -43,6 +43,8 @@ describe("Instruction", () => {
     it("lines that start with (n) form one real list, in order, text unchanged", () => {
       render(<Instruction th={TH} />);
       const list = screen.getByRole("list");
+      // Explicit role: Safari VoiceOver drops list semantics from an <ol> whose list-style is none (Tailwind preflight).
+      expect(list).toHaveAttribute("role", "list");
       const items = within(list).getAllByRole("listitem");
       expect(items.map((li) => li.textContent)).toEqual([
         "(1) ประโยคแรกขึ้นต้นด้วย In my opinion,",
