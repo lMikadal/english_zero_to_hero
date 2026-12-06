@@ -255,6 +255,25 @@ describe("checkContent: files and levels (S4)", () => {
   });
 });
 
+describe("checkContent: words outside the Oxford lists (list none, content/vocab/outside-oxford/<level>.json)", () => {
+  const at = (file: string, item: VocabItem) => text([], [vocabOf([item], file)]);
+  const none = (id: string, level: VocabItem["oxford"]["level"]): VocabItem => ({ ...word(id, level), oxford: { list: "none", level } });
+  it("accepts a list-none entry in outside-oxford/<its level>.json", () => {
+    expect(at("content/vocab/outside-oxford/a2.json", none("v-x", "A2"))).toEqual([]);
+  });
+  it("flags a list-none entry in the wrong level file, and a list-3000 entry under outside-oxford/", () => {
+    expect(at("content/vocab/outside-oxford/a1.json", none("v-x", "A2")).join("\n")).toContain("does not match file name a1.json");
+    expect(at("content/vocab/outside-oxford/a1.json", word("v-x", "A1")).join("\n")).toContain("list is 3000 but the file is under outside-oxford/");
+  });
+  it("flags a list-none entry under oxford-3000/", () => {
+    expect(at("content/vocab/oxford-3000/a1.json", none("v-x", "A1")).join("\n")).toContain("list is none but the file is under oxford-3000/");
+  });
+  it("still checks the level of a list-none word against the lesson (the course's own estimate)", () => {
+    const bank = vocabOf([none("v-x", "A2")], "content/vocab/outside-oxford/a2.json");
+    expect(text([lessonOf(20, { cefr: "A1", vocab: ["v-x"] })], [bank]).join("\n")).toContain("v-x is Oxford A2 but the lesson is A1");
+  });
+});
+
 describe("checkContent: b1.json and the phase-4 level (docs/CURRICULUM.md 7.5 item 1: phase-4 lessons are B1, words in oxford-3000/b1.json)", () => {
   const b1 = vocabOf([word("v-myself", "B1")], "content/vocab/oxford-3000/b1.json");
   it("accepts a B1 entry in b1.json taught in a B1 lesson of phase 4", () => {
