@@ -43,7 +43,7 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const POS_ALT = POS.map(([a]) => esc(a)).join("|");
 /** headword (lazy, at least one char) + optional (note) + a separated list of parts of speech to the end of the line. */
 const LINE = new RegExp(`^(.+?)(?:\\s+\\(([^)]*)\\))?\\s+((?:${POS_ALT})(?:\\s*[,/]\\s*(?:${POS_ALT}))*)$`);
-const FURNITURE = [/^© Oxford University Press$/, /^\d+ \/ \d+$/, /^The Oxford 3000™ by CEFR level$/];
+const FURNITURE = [/^© Oxford University Press$/, /^\d+ \/ \d+$/, /^The Oxford 3000 by CEFR level$/];
 
 function parsePos(list: string): string[] {
   return list.split(/\s*[,/]\s*/).map((t) => {
@@ -60,7 +60,7 @@ export function parseOxfordList(text: string): OxfordRow[] {
   const lines = text.split(/\r?\n/);
   lines.forEach((raw, i) => {
     // eslint-disable-next-line no-control-regex -- pdftotext leaves \f at page breaks and a stray \b after the footer
-    const line = raw.replace(/[\u0000-\u001f\u007f]/g, "").trim();
+    const line = raw.replace(/[\u0000-\u001f\u007f™]/g, "").replace(/[‘’]/g, "'").trim();
     if (OXFORD_LEVELS.includes(line as OxfordLevel)) {
       if (pending) throw new Error(`line ${pending.line}: "${pending.text}" is not finished before level ${line}`);
       level = line as OxfordLevel;
