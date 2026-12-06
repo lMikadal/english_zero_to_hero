@@ -21,6 +21,8 @@ describe("relative-form (error): the classic relative-clause mistakes of Thai le
     for (const w of ["bus", "book", "cat", "fan", "team"]) expect(PERSON_NOUNS.has(w), w).toBe(false);
     // the people nouns of week 36 (family and relationships): "a girlfriend who is a nurse" is right, "a girlfriend which" is not
     for (const w of ["girlfriend", "boyfriend", "partner", "relative", "relatives", "grandchild", "grandchildren", "nephew", "niece", "twin", "twins", "grandparent", "grandparents"]) expect(PERSON_NOUNS.has(w), w).toBe(true);
+    // day 364 draft: "my pupils who read every evening" was flagged as a thing; the school and job words of weeks 51-52 are people too
+    for (const w of ["pupil", "pupils", "candidate", "candidates", "leader", "leaders", "head teacher"]) expect(PERSON_NOUNS.has(w.split(" ").pop() ?? w), w).toBe(true);
   });
   it("flags which for people and who for things", () => {
     for (const t of ["The man which lives here is a doctor.", "I have a friend which likes chess.", "The teacher which we met is kind.", "People which are kind smile a lot.", "The bus who goes to the market is red.", "I like the book who Leo wrote.", "The cake who Rose made is good.", "The shop assistants which work here are kind."]) expect(run(t), t).toEqual(["relative-form:error"]);
