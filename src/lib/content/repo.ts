@@ -6,6 +6,8 @@ import fs from "node:fs";
 import path from "node:path";
 import type { VocabLookup } from "@/components/exercises/types";
 import { acceptedSpellings } from "@/lib/answers/spell-word";
+import { BONUS_DIR, BONUS_LEVELS } from "@/lib/bonus/config";
+import type { BonusDeck } from "@/lib/bonus/decks";
 import { loadCheckpoint, loadLesson } from "./loader";
 import { isCheckpointDay, type Checkpoint } from "./checkpoint-schema";
 import { vocabItemSchema, type Lesson, type VocabItem } from "./schema";
@@ -132,4 +134,27 @@ export function getTaughtWords(day: number, root = defaultRoot()): ReadonlyMap<s
   }
   if (cached()) taught.set(key, out);
   return out;
+}
+
+const bonusDecks = new Map<string, BonusDeck[]>();
+
+/**
+ * The bonus word decks (content/vocab/oxford-3000-bonus/<level>.json), one per level, lowest first, ids in file order.
+ * A missing or unreadable file is an empty deck; an entry that fails the schema is skipped (content:validate reports it).
+ */
+export function getBonusDecks(root = defaultRoot()): BonusDeck[] {
+  if (cached() && bonusDecks.has(root)) return bonusDecks.get(root)!;
+  const decks = BONUS_LEVELS.map((level): BonusDeck => {
+    const file = path.join(root, "vocab", BONUS_DIR, `${level.toLowerCase()}.json`);
+    let raw: unknown = [];
+    try {
+      if (fs.existsSync(file)) raw = JSON.parse(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
+    } catch {
+      raw = [];
+    }
+    const ids = Array.isArray(raw) ? raw.flatMap((e) => { const r = vocabItemSchema.safeParse(e); return r.success ? [r.data.id] : []; }) : [];
+    return { level, ids };
+  });
+  if (cached()) bonusDecks.set(root, decks);
+  return decks;
 }

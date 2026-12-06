@@ -14,11 +14,11 @@ const NOW = new Date("2026-11-25T10:00:00.000Z");
 const BKK = "Asia/Bangkok";
 let userId: string;
 
-const vocab = new Set(["a", "b", "x", "y", "z"]);
+const vocab = new Set(["v-a", "v-b", "v-x", "v-y", "v-z"]);
 const withBonus: CardContent = {
-  getLesson: (d) => (d === 1 ? { vocab: ["a", "b"] } : null),
+  getLesson: (d) => (d === 1 ? { vocab: ["v-a", "v-b"] } : null),
   getVocab: (id) => (vocab.has(id) ? { word: id, ipa: { us: `us-${id}`, uk: `uk-${id}` }, th: `th-${id}`, example: null } : null),
-  bonusIds: () => ["x", "y", "z"],
+  bonusIds: () => ["v-x", "v-y", "v-z"],
 };
 const withoutBonus: CardContent = { getLesson: withBonus.getLesson, getVocab: withBonus.getVocab };
 
@@ -43,39 +43,39 @@ describe("a learner who learned no bonus word sees exactly what they saw before"
     const b = await loadReviewQueue(db, userId, NOW, withBonus);
     expect(b).toEqual(a);
     expect(await getReviewSummary(db, userId, NOW, withBonus)).toEqual(await getReviewSummary(db, userId, NOW, withoutBonus));
-    expect((await listExpectedWords(db, userId, withBonus)).map((w) => w.vocabId)).toEqual(["a", "b"]);
-    expect((await cards()).map((c) => c.vocabId)).toEqual(["a", "a", "b", "b"]); // no card was created for a bonus word
+    expect((await listExpectedWords(db, userId, withBonus)).map((w) => w.vocabId)).toEqual(["v-a", "v-b"]);
+    expect((await cards()).map((c) => c.vocabId)).toEqual(["v-a", "v-a", "v-b", "v-b"]); // no card was created for a bonus word
   });
 });
 
 describe("a learned bonus word (it has a card) is reviewed like a lesson word", () => {
   it("expected = lesson words in teaching order, then learned bonus words in deck order", async () => {
-    await addCard("z", "en_th");
-    await addCard("x", "en_th");
-    await addCard("x", "th_en");
-    expect((await listExpectedWords(db, userId, withBonus)).map((w) => [w.vocabId, w.day])).toEqual([["a", 1], ["b", 1], ["x", null], ["z", null]]);
+    await addCard("v-z", "en_th");
+    await addCard("v-x", "en_th");
+    await addCard("v-x", "th_en");
+    expect((await listExpectedWords(db, userId, withBonus)).map((w) => [w.vocabId, w.day])).toEqual([["v-a", 1], ["v-b", 1], ["v-x", null], ["v-z", null]]);
   });
 
   it("reconcile adds a missing direction of a learned bonus word and never creates a card for an unlearned one", async () => {
-    await addCard("y", "en_th");
+    await addCard("v-y", "en_th");
     await reconcileCards(db, userId, NOW, BKK, { content: withBonus });
-    expect((await cards()).map((c) => `${c.vocabId}|${c.direction}`)).toEqual(["a|en_th", "a|th_en", "b|en_th", "b|th_en", "y|en_th", "y|th_en"]);
+    expect((await cards()).map((c) => `${c.vocabId}|${c.direction}`)).toEqual(["v-a|en_th", "v-a|th_en", "v-b|en_th", "v-b|th_en", "v-y|en_th", "v-y|th_en"]);
   });
 
   it("its due cards are in the queue (after the lesson words' new cards) and counted on /practice", async () => {
-    await addCard("x", "en_th");
-    await addCard("x", "th_en", new Date(NOW.getTime() + 3 * 86_400_000));
+    await addCard("v-x", "en_th");
+    await addCard("v-x", "th_en", new Date(NOW.getTime() + 3 * 86_400_000));
     const queue = await loadReviewQueue(db, userId, NOW, withBonus);
-    expect(queue.cards.map((c) => `${c.vocabId}|${c.direction}`)).toContain("x|en_th");
-    expect(queue.cards.map((c) => `${c.vocabId}|${c.direction}`)).not.toContain("x|th_en");
-    expect(queue.cards.find((c) => c.vocabId === "x")).toMatchObject({ word: "x", th: "th-x", ipa: "us-x" });
+    expect(queue.cards.map((c) => `${c.vocabId}|${c.direction}`)).toContain("v-x|en_th");
+    expect(queue.cards.map((c) => `${c.vocabId}|${c.direction}`)).not.toContain("v-x|th_en");
+    expect(queue.cards.find((c) => c.vocabId === "v-x")).toMatchObject({ word: "v-x", th: "th-v-x", ipa: "us-v-x" });
     expect(await getReviewSummary(db, userId, NOW, withBonus)).toEqual({ due: 2 + 1, withCard: 3 }); // a and b en_th (backfill: due now), x en_th
   });
 
   it("POST /api/reviews accepts its reviews; an unlearned bonus word is not_taught", async () => {
-    await addCard("x", "en_th");
-    await addCard("x", "th_en");
-    const r = await handlePostReviews({ reviews: [reviewItem("x", "en_th", 3, NOW), reviewItem("y", "en_th", 3, NOW)] }, { db, userId, now: NOW, content: withBonus });
+    await addCard("v-x", "en_th");
+    await addCard("v-x", "th_en");
+    const r = await handlePostReviews({ reviews: [reviewItem("v-x", "en_th", 3, NOW), reviewItem("v-y", "en_th", 3, NOW)] }, { db, userId, now: NOW, content: withBonus });
     expect(r.status).toBe(200);
     const results = (r.body as { results: { status: string; reason?: string }[] }).results;
     expect(results.map((x) => x.status)).toEqual(["created", "rejected"]);
@@ -84,10 +84,10 @@ describe("a learned bonus word (it has a card) is reviewed like a lesson word", 
 
   it("POST /api/reviews/complete counts its due cards: the day is not 'done' while one is left", async () => {
     await reconcileCards(db, userId, NOW, BKK, { content: withBonus });
-    await addCard("x", "en_th");
-    await addCard("x", "th_en", new Date(NOW.getTime() + 3 * 86_400_000));
+    await addCard("v-x", "en_th");
+    await addCard("v-x", "th_en", new Date(NOW.getTime() + 3 * 86_400_000));
     // review only the lesson words' due cards
-    await handlePostReviews({ reviews: ["a", "b"].map((w) => reviewItem(w, "en_th", 4, NOW)) }, { db, userId, now: NOW, content: withBonus });
+    await handlePostReviews({ reviews: ["v-a", "v-b"].map((w) => reviewItem(w, "en_th", 4, NOW)) }, { db, userId, now: NOW, content: withBonus });
     const r = await handleCompleteReview({ sessionId: REVIEW_SESSION, startedAt: past.toISOString(), completedAt: NOW.toISOString() }, { db, userId, now: NOW, content: withBonus });
     expect(r.body).toMatchObject({ remainingDue: 1, countedForStreak: false });
   });

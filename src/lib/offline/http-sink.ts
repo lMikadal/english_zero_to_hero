@@ -23,6 +23,7 @@ import {
   type CompletePracticeResponse,
 } from "@/lib/attempts/contract";
 import { API_SRS, type CompleteReviewRequest, type CompleteReviewResponse, type ReviewInput, type ReviewResult, type WireCardState } from "@/lib/srs/contract";
+import { API_BONUS, type LearnBonusRequest, type LearnBonusResponse } from "@/lib/bonus/contract";
 import type { CompleteResult, SyncSink } from "./sink";
 
 /** The part of `Response` the sink reads, so tests can fake it. */
@@ -52,6 +53,8 @@ export type SinkState = {
   pendingReviews: number;
   /** Completions of a vocabulary review session still queued (the UI names what is unsaved from the counts alone). */
   pendingReviewCompletions: number;
+  /** Bonus-word batches (POST /api/bonus/learn) still queued. */
+  pendingBonus: number;
   status: SinkStatus;
 };
 
@@ -66,6 +69,11 @@ export type HttpSink = SyncSink & {
    * Returns the unsubscribe function. A listener that throws is logged and does not affect the others or the queue.
    */
   onReviewResult(cb: (r: ReviewResult) => void): () => void;
+  /**
+   * The cards of a batch of bonus words (docs/VOCABULARY.md 8): same FIFO rules as a completion, deduplicated in the queue
+   * by the request id. Not part of SyncSink: only the bonus page uses it.
+   */
+  learnBonus(r: LearnBonusRequest): Promise<CompleteResult<LearnBonusResponse>>;
   /** Removes the `online` listener and clears timers. */
   dispose(): void;
 };
@@ -76,7 +84,7 @@ type CompleteEntry = {
   kind: "complete";
   url: string;
   key: string;
-  req: CompleteLessonRequest | CompletePracticeRequest | CompleteCheckpointRequest | CompleteReviewRequest;
+  req: CompleteLessonRequest | CompletePracticeRequest | CompleteCheckpointRequest | CompleteReviewRequest | LearnBonusRequest;
   isResponse: (v: unknown) => boolean;
   settle: (r: CompleteResult<never>) => void;
   promise: Promise<CompleteResult<never>>;
@@ -105,6 +113,9 @@ const isPracticeResponse = (v: unknown): v is CompletePracticeResponse =>
 
 const isCheckpointResponse = (v: unknown): v is CompleteCheckpointResponse =>
   isObject(v) && isObject(v.result) && Array.isArray(v.result.skills) && isObject(v.streak) && !("progress" in v) && !("session" in v);
+
+const isBonusResponse = (v: unknown): v is LearnBonusResponse =>
+  isObject(v) && typeof v.level === "string" && typeof v.created === "number" && typeof v.learned === "number" && typeof v.total === "number";
 
 const isReviewResponse = (v: unknown): v is CompleteReviewResponse =>
   isObject(v) && typeof v.sessionDate === "string" && typeof v.reviewed === "number" && typeof v.remainingDue === "number" && isObject(v.streak) && typeof v.countedForStreak === "boolean";
@@ -332,7 +343,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   function enqueueComplete(
     url: string,
     key: string,
-    req: CompleteLessonRequest | CompletePracticeRequest | CompleteCheckpointRequest | CompleteReviewRequest,
+    req: CompleteLessonRequest | CompletePracticeRequest | CompleteCheckpointRequest | CompleteReviewRequest | LearnBonusRequest,
     isResponse: (v: unknown) => boolean,
   ): Promise<CompleteResult<never>> {
     const existing = queue.find((e): e is CompleteEntry => e.kind === "complete" && e.key === key);
@@ -387,6 +398,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       enqueueComplete(API.completeCheckpoint, `${API.completeCheckpoint}|${c.afterDay}|${c.sessionId}`, c, isCheckpointResponse) as Promise<
         CompleteResult<CompleteCheckpointResponse>
       >,
+    learnBonus: (r) => enqueueComplete(API_BONUS.learn, `${API_BONUS.learn}|${r.id}`, r, isBonusResponse) as Promise<CompleteResult<LearnBonusResponse>>,
     /** Attempts plus completions still queued. */
     pendingCount: () => queue.length,
     getState: () => ({
@@ -394,6 +406,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       pendingAttempts: queue.filter((e) => e.kind === "attempt").length,
       pendingReviews: queue.filter((e) => e.kind === "review").length,
       pendingReviewCompletions: queue.filter((e) => e.kind === "complete" && e.url === API_SRS.completeReview).length,
+      pendingBonus: queue.filter((e) => e.kind === "complete" && e.url === API_BONUS.learn).length,
       status: status(),
     }),
     onReviewResult(cb) {
