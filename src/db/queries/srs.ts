@@ -35,6 +35,24 @@ export async function listReviews(db: DbOrTx, userId: string) {
 }
 
 /**
+ * Only the latest review of each card (every row sharing that card's latest timestamp), optionally of one word: what
+ * wordStatus needs to say "last recalled". Bounded by the number of cards, not by how long the learner has studied.
+ */
+export async function listLatestReviews(db: DbOrTx, userId: string, vocabId?: string) {
+  return db
+    .select({ vocabId: srsReviews.vocabId, direction: srsReviews.direction, rating: srsReviews.rating, reviewedAt: srsReviews.reviewedAt, stateBefore: srsReviews.stateBefore })
+    .from(srsReviews)
+    .where(
+      and(
+        eq(srsReviews.userId, userId),
+        vocabId === undefined ? undefined : eq(srsReviews.vocabId, vocabId),
+        sql`${srsReviews.reviewedAt} = (select max(x.reviewed_at) from srs_reviews x where x.user_id = ${srsReviews.userId} and x.vocab_id = ${srsReviews.vocabId} and x.direction = ${srsReviews.direction})`,
+      ),
+    )
+    .orderBy(srsReviews.vocabId, srsReviews.direction, srsReviews.id);
+}
+
+/**
  * Inserts New cards (state 0, no reviews) that do not exist yet; a card that exists is never touched
  * (ON CONFLICT DO NOTHING on the primary key), so it is safe to call again and under concurrency.
  * `now` is stored as created_at and updated_at. Returns how many rows were really inserted.

@@ -249,7 +249,7 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
     ]);
     await show();
     const h2s = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(h2s).toEqual(["ทวนคำศัพท์", "บทพัฒนาจุดอ่อน", "แบบทดสอบประจำเดือน", "เล่นบทที่เรียนแล้วซ้ำ"]);
+    expect(h2s).toEqual(["ทวนคำศัพท์", "บทพัฒนาจุดอ่อน", "คลังคำ", "แบบทดสอบประจำเดือน", "เล่นบทที่เรียนแล้วซ้ำ"]);
     const links = within(screen.getByRole("list", { name: "แบบทดสอบประจำเดือน" })).getAllByRole("link");
     expect(links.map((a) => a.getAttribute("href"))).toEqual(["/checkpoint/30", "/checkpoint/60", "/checkpoint/90"]);
     expect(links[0]).toHaveTextContent("ผ่าน · ดีที่สุด 80%");
@@ -261,7 +261,7 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
     getCheckpointOverview.mockResolvedValue([]);
     await show();
     expect(screen.queryByText("แบบทดสอบประจำเดือน")).toBeNull();
-    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["ทวนคำศัพท์", "บทพัฒนาจุดอ่อน", "เล่นบทที่เรียนแล้วซ้ำ"]);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["ทวนคำศัพท์", "บทพัฒนาจุดอ่อน", "คลังคำ", "เล่นบทที่เรียนแล้วซ้ำ"]);
     expect(screen.getAllByRole("list")).toHaveLength(1);
   });
 
@@ -321,5 +321,15 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
     expect(screen.queryByRole("region", { name: "บทพัฒนาจุดอ่อน" })).toBeNull();
     expect(screen.getByRole("heading", { level: 1, name: "ฝึกเพิ่ม" })).toBeInTheDocument();
     err.mockRestore();
+  });
+
+  it("links the word bank (คลังคำ) right after the bonus decks card, with no database read of its own", async () => {
+    getCheckpointOverview.mockResolvedValue([]);
+    getBonusOverview.mockResolvedValue({ decks: [{ level: "A1", total: 3, learned: 0, unlocked: false, unlockAfterDay: 60 }], next: null });
+    await show();
+    const region = screen.getByRole("region", { name: "คลังคำ" });
+    expect(within(region).getByRole("link", { name: "เปิดคลังคำ" })).toHaveAttribute("href", "/words");
+    const bonus = screen.getByRole("region", { name: "ชุดคำเสริม" });
+    expect(bonus.nextElementSibling).toBe(region);
   });
 });

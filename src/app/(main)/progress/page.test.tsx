@@ -99,6 +99,11 @@ describe("progress page", () => {
       expect(within(s).queryByRole("table")).not.toBeInTheDocument();
     });
 
+    it("links the word bank (/words) from the words card", async () => {
+      await show();
+      expect(within(section("คำศัพท์")).getByRole("link", { name: "ดูคำทั้งหมดในคลังคำ" })).toHaveAttribute("href", "/words");
+    });
+
     it("shows the totals with thousands separators and a row per Oxford level", async () => {
       query.result = {
         ...fresh,
@@ -218,13 +223,12 @@ describe("progress page", () => {
     });
   });
 
-  it("has no buttons or inputs; its one link leads from the weak points to their drills", async () => {
+  it("has no buttons or inputs; its two links lead to the word bank and from the weak points to their drills", async () => {
     query.result = { ...fresh, weakPoints: [{ angle: "skill", key: "listening", label: { th: "ทักษะการฟัง", en: null }, errorRate: 0.5 }] };
     await show();
     expect(screen.queryAllByRole("button")).toEqual([]);
     expect(screen.queryAllByRole("textbox")).toEqual([]);
-    const links = screen.getAllByRole("link");
-    expect(links).toHaveLength(1);
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href")).sort()).toEqual(["/weak-points", "/words"]);
     expect(within(section("จุดอ่อนที่ต้องแก้")).getByRole("link", { name: "ดูทั้งหมดและฝึก" })).toHaveAttribute("href", "/weak-points");
   });
 

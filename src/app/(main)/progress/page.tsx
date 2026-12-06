@@ -127,6 +127,7 @@ function WordsCard({ words }: { words: ProgressPageData["words"] }) {
         </table>
       ) : null}
       <p className="text-xs text-muted">รู้จริง = นึกออกทั้งอังกฤษเป็นไทยและไทยเป็นอังกฤษ และระบบคาดว่าจำได้เกิน 3 สัปดาห์</p>
+      <Link href="/words" className="inline-flex min-h-11 items-center self-start text-[15px] font-medium text-accent underline underline-offset-4">ดูคำทั้งหมดในคลังคำ</Link>
     </Section>
   );
 }

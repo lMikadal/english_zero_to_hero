@@ -46,6 +46,14 @@ const CLIENT_SAFE = [
   // the checkpoint screens run in the browser: the queries and the content loader must not reach them
   "components/checkpoint/CheckpointApp.tsx",
   "components/checkpoint/view.ts",
+  // the word bank is filtered in the browser: its list and logic must not pull in the loader
+  "components/words/WordBankList.tsx",
+  "components/words/WordListen.tsx",
+  "lib/words/bank.ts",
+  "lib/words/filters.ts",
+  "lib/words/topics.ts",
+  "lib/words/forms.ts",
+  "lib/words/next-review.ts",
   // the weakness drills: the player and its end screens (the retest verdict uses the same pass rule as the server)
   "components/drill/DrillApp.tsx",
   "components/drill/view.ts",

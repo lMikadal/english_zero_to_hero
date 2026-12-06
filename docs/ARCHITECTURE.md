@@ -53,7 +53,7 @@ english_zero_to_hero/
 │   │   ├── (learn)/day/[day]/   # Lesson Player (ไม่มีแถบเมนู)
 │   │   ├── (learn)/review/      # ทวนคำศัพท์ (SRS) ไม่มีแถบเมนู อยู่ใต้ (learn) ร่วมกับตัวเล่นบทเรียน
 │   │   ├── (learn)/weak-points/ # บทพัฒนาจุดอ่อน: รายการ + drill/ + retest/ (?w=<weakness tag>) ไม่มีแถบเมนู
-│   │   ├── words/               # Word Bank + หน้ารายละเอียดคำ
+│   │   ├── (learn)/words/       # Word Bank + หน้ารายละเอียดคำ (ไม่มีแถบเมนู ทางเข้าอยู่ใน /practice และ /progress; โค้ด: components/words, lib/words)
 │   │   ├── pronunciation/       # Pronunciation Lab
 │   │   └── api/                 # AI, scoring, STT
 │   ├── components/

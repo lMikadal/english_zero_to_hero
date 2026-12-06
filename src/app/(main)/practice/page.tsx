@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BonusDecksCard } from "@/components/bonus/BonusDecksCard";
+import { WordBankCard } from "@/components/words/WordBankCard";
 import { PracticeCheckpointSection } from "@/components/checkpoint/CheckpointEntry";
 import { getDb } from "@/db/client";
 import { getCheckpointOverview, type CheckpointOverviewEntry } from "@/db/queries/checkpoints";
@@ -76,6 +77,7 @@ export default async function PracticePage() {
       <PracticeReviewCard summary={summary} />
       {weak ? <WeakPointsPracticeCard points={weak.points} /> : null}
       <BonusDecksCard overview={bonus} />
+      <WordBankCard />
       <PracticeCheckpointSection entries={checkpoints} />
       <h2 className="text-base font-medium text-muted">เล่นบทที่เรียนแล้วซ้ำ</h2>
       {rows.length === 0 ? (
