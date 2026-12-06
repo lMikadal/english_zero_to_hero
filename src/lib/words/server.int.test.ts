@@ -45,8 +45,8 @@ describe("getWordBank", () => {
     expect(bank.entries.map((e) => [e.id, e.pos, e.status])).toEqual([
       ["v-afraid", null, "not_started"],
       ["v-hello", null, "not_started"],
-      ["v-ring-noun", "noun", "not_started"],
       ["v-ring", "verb", "not_started"],
+      ["v-ring-noun", "noun", "not_started"],
       ["v-wake-up", null, "not_started"],
     ]);
     expect(bank.entries[1]).toEqual({ id: "v-hello", word: "hello", pos: null, th: WORDS[0].th, list: "3000", level: "A1", topics: ["greetings"], status: "not_started" });
@@ -67,7 +67,7 @@ describe("getWordBank", () => {
     await db.insert(srsReviews).values([review("en_th"), review("th_en")]);
     const bank = await getWordBank(db, userId, source);
     const status = Object.fromEntries(bank.entries.map((e) => [e.id, e.status]));
-    expect(status).toEqual({ "v-afraid": "not_started", "v-hello": "known", "v-ring-noun": "not_started", "v-ring": "learning", "v-wake-up": "not_started" });
+    expect(status).toEqual({ "v-afraid": "not_started", "v-hello": "known", "v-ring": "learning", "v-ring-noun": "not_started", "v-wake-up": "not_started" });
     expect(bank.summary.met).toBe(2);
     expect(bank.summary.byLevel).toEqual([{ level: "A1", met: 1, total: 2 }, { level: "A2", met: 1, total: 2 }]);
   });
