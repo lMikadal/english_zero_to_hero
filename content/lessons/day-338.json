@@ -62,7 +62,10 @@
             "th": "ฟังแล้วพูดตาม (used ออกเสียง s ไม่ใช่ z)"
           },
           "text": "I'm used to living in Bangkok.",
-          "ipa": "/aɪm juːs tə ˈlɪvɪŋ ɪn ˈbæŋkɑːk/"
+          "ipa": "/aɪm juːs tə ˈlɪvɪŋ ɪn ˈbæŋkɑːk/",
+          "phonemes": [
+            "used to"
+          ]
         }
       ]
     },

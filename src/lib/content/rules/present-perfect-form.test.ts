@@ -6,7 +6,7 @@ import { checkPresentPerfectForm } from "./present-perfect-form";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const v = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
-const bank = [v("visit"), v("see", { past: "saw", pastParticiple: "seen" }), v("eat", { past: "ate", pastParticiple: "eaten" }), v("go", { past: "went", pastParticiple: "gone" }), v("be", { past: "was / were", pastParticiple: "been" }), v("buy", { past: "bought", pastParticiple: "bought" }), v("take", { past: "took", pastParticiple: "taken" })];
+const bank = [v("visit"), v("see", { past: "saw", pastParticiple: "seen" }), v("eat", { past: "ate", pastParticiple: "eaten" }), v("go", { past: "went", pastParticiple: "gone" }), v("be", { past: "was / were", pastParticiple: "been" }), v("buy", { past: "bought", pastParticiple: "bought" }), v("take", { past: "took", pastParticiple: "taken" }), v("say", { past: "said", pastParticiple: "said" }), v("tell", { past: "told", pastParticiple: "told" })];
 const say = (text: string): Exercise => ({ id: exId(151, "speak"), type: "repeat_after_me", instruction, text });
 const run = (text: string) => checkPresentPerfectForm(buildContext(data([lessonFile(151, [], [say(text)])], [vocabFile(bank)])));
 const rules = (t: string) => run(t).map((p) => `${p.rule}:${p.severity ?? "error"}`);
@@ -15,6 +15,11 @@ describe("present-perfect-form: the classic mistakes of Thai learners", () => {
   it("a finished-time word with the present perfect is an error", () => {
     for (const t of ["I have seen him yesterday.", "She has visited Mali last week.", "We have been to Japan in 2020.", "I have eaten rice two days ago.", "Leo has taken the bus last year.", "When have you visited Mali?"]) expect(rules(t), t).toContain("present-perfect-time:error");
     for (const t of ["I have seen him today.", "She has visited Mali this week.", "I saw him yesterday.", "I have never been to Japan.", "We have been here for a week."]) expect(rules(t).filter((r) => r.startsWith("present-perfect-time")), t).toEqual([]);
+  });
+  it("a finished time of the reporting verb is not the time of a present perfect in the reported clause (d363-write-04)", () => {
+    for (const t of ["Yesterday my students asked me what I have seen this year.", "My pupils asked me yesterday what I have seen this year.", "Last week she told me that she has visited Mali.", "Two days ago Leo asked me if I have seen it."]) expect(rules(t).filter((r) => r.startsWith("present-perfect-time")), t).toEqual([]);
+    // the finished time inside the reported clause is still the mistake; "that" as a pronoun (not followed by a subject) starts no clause
+    for (const t of ["My students asked me what I have seen yesterday.", "She told me that she has visited Mali last week.", "She said that she has seen it yesterday.", "I have said that last week.", "I have told him that two days ago."]) expect(rules(t), t).toContain("present-perfect-time:error");
   });
   it("the past form instead of the participle, and has / have agreement, are errors", () => {
     for (const t of ["I have went to Japan.", "She has saw the temple.", "We have ate rice.", "They have took a bus.", "I has been to Japan.", "She have visited Mali.", "Leo have seen it.", "They has eaten."]) expect(rules(t), t).toContain("present-perfect-form:error");

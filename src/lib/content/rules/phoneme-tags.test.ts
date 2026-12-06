@@ -85,6 +85,20 @@ describe("phoneme-tag-sounds: an item's IPA must contain at least one of the sou
     expect(run([introY(), mp], [bankWord("big", "/bɪɡ/"), bankWord("bag", "/bæɡ/")])).toHaveLength(1);
     expect(run([introY(), mp], [bankWord("big", "/jɪɡ/"), bankWord("bag", "/bæɡ/")])).toEqual([]);
   });
+  it("finds a chunk of several sounds (used to, /ˈjuːstə/) when the item writes it in two IPA words (juːs tə), but not a single phoneme across words", () => {
+    const introUsed = (): Exercise => ({ id: exId(1, "pron", 1), type: "phoneme_intro", instruction, phoneme: "used to", ipa: "/ˈjuːstə/", tipTh: "ทิป", examples: ["used to"] });
+    expect(run([introUsed(), rep(2, "I'm used to living in Bangkok.", "/aɪm juːs tə ˈlɪvɪŋ ɪn ˈbæŋkɑːk/", ["used to"])])).toEqual([]);
+    expect(run([introUsed(), rep(2, "I'm used to the noise.", "/aɪm ˈjuːs tə ðə nɔɪz/", ["used to"])])).toEqual([]);
+    expect(run([introUsed(), rep(2, "Now I'm used to it.", "/naʊ aɪm juːs tu ɪt/", ["used to"])])).toHaveLength(1);
+    // /j/ is one sound: "cat yes" still has it, but a word-final /s/ plus a word-initial /t/ is no /st/ chunk for a one-symbol tag
+    const introSt: Exercise = { id: exId(1, "pron", 6), type: "phoneme_intro", instruction, phoneme: "st", ipa: "/st/", tipTh: "ทิป", examples: ["stop"] };
+    expect(run([introSt, rep(2, "Yes, ten.", "/jes ten/", ["st"])])).toHaveLength(1);
+  });
+  it("joins IPA words only for the item's own ipa, never for the bank IPA of its words (/ʃən/ is not in 'fish an')", () => {
+    const introShun: Exercise = { id: exId(1, "pron", 1), type: "phoneme_intro", instruction, phoneme: "tion", ipa: "/ʃən/", tipTh: "ทิป", examples: ["nation"] };
+    expect(run([introShun, rep(2, "Fish an", undefined, ["tion"])], [bankWord("fish", "/fɪʃ/"), bankWord("an", "/ən/")])).toHaveLength(1);
+    expect(run([introShun, rep(2, "Fish an", "/fɪʃ ən/", ["tion"])])).toEqual([]);
+  });
   it("skips a tag no phoneme_intro defines (nothing to compare with) and untagged items", () => {
     expect(run([rep(2, "A big cat.", "/ə bɪɡ kæt/", ["zz"])])).toEqual([]);
     expect(run([introY(), { id: exId(1, "pron", 5), type: "repeat_after_me", instruction, text: "A cat.", ipa: "/ə kæt/" } as Exercise])).toEqual([]);

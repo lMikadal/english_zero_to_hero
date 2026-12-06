@@ -35,7 +35,10 @@
             "th": "ฟังแล้วพูดตาม (used ออกเสียง s ไม่ใช่ z)"
           },
           "text": "I'm getting used to the traffic.",
-          "ipa": "/aɪm ˈɡetɪŋ juːs tə ðə ˈtræfɪk/"
+          "ipa": "/aɪm ˈɡetɪŋ juːs tə ðə ˈtræfɪk/",
+          "phonemes": [
+            "used to"
+          ]
         }
       ]
     },

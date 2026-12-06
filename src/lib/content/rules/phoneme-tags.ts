@@ -9,7 +9,7 @@
 // ERROR: the fix is always adding the array. Items of other sections (speaking) are not checked.
 import type { Problem } from "../loader";
 import type { RuleContext } from "./context";
-import { ipaContains, namedIpaSymbols } from "./pronunciation";
+import { ipaContains, ipaTokens, namedIpaSymbols } from "./pronunciation";
 
 export const PHONEME_TAGS_RULE = "phoneme-tags";
 
@@ -77,7 +77,10 @@ export function checkPhonemeTagSounds(ctx: RuleContext): Problem[] {
         const { ipa, complete } = ex.type === "repeat_after_me" ? ipaOf(wordsOf(ex.text), ex.ipa) : ipaOf(ex.pairs.flatMap((p) => [p.a.toLowerCase(), p.b.toLowerCase()]));
         if (!complete) continue;
         const wanted = [...new Set(known.flatMap((c) => [...symbols.get(c)!]))];
-        if (wanted.some((sym) => ipaContains(ipa, sym))) continue;
+        // a chunk of three or more sounds (used to /ˈjuːstə/) may be written across two IPA words in the item's OWN ipa ("juːs tə"); one or two sounds must sit
+        // in one word, and the bank IPA of separate words is never joined (/ʃən/ is not in "fish an")
+        const ownIpa = ex.type === "repeat_after_me" && ex.ipa ? ex.ipa : null;
+        if (wanted.some((sym) => ipaContains(ipa, sym) || (ownIpa !== null && ipaTokens(sym).length >= 3 && ipaContains(ownIpa.replace(/\s+/g, ""), sym)))) continue;
         problems.push({
           rule: PHONEME_TAGS_RULE, file, id: ex.id,
           message: `phonemes ${JSON.stringify(ex.phonemes)} stand for ${wanted.map((s) => `/${s}/`).join(" ")} (from the phoneme_intro of that code), but the ${ex.type === "repeat_after_me" && ex.ipa ? `ipa "${ex.ipa}"` : "IPA of its words"} contains none of them. Change "phonemes" to the sound(s) this item practises, or change the text.`,

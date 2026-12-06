@@ -42,7 +42,8 @@ export const STRUCTURE_DETECTORS: readonly StructureDetector[] = [
   // the third conditional (316, would have + participle) and its spoken forms (317, would've, I'd have) are ERROR gates of grammar-not-yet since week 46
   // should have (323) and the perfect modals of deduction (330) are ERROR gates of grammar-not-yet since weeks 47-48 (should-have, perfect-modals-deduction)
   { id: "contracted-perfect", day: 151, what: "'s / 've before a past participle (He's been, I've seen)", test: (s) => /\b(?:he|she|it|there|that|who|what|where|i|you|we|they)'(?:s|ve)\s+(?:never\s+|already\s+|just\s+|not\s+|also\s+)?(?:been|gone|seen|eaten|written|taken|given|driven|ridden|spoken|swum|sung|drawn|forgotten|flown|done)\b/.test(s) },
-  { id: "have-got", day: NEVER_DAY, what: "have got / has got", test: (s) => /\b(?:have|has|haven't|hasn't)\s+(?:not\s+)?got\b|\b(?:i|you|we|they|he|she|it)'(?:ve|s)\s+(?:not\s+)?got\b/.test(s) },
+  // after a modal, have + got is the perfect of get (= become / receive): "she wouldn't have got wet", "I'd have got lost" (FINDINGS 2026-12-06)
+  { id: "have-got", day: NEVER_DAY, what: "have got / has got", test: (s) => /(?<!\b(?:would|could|should|might|must|may|will|can|wouldn't|couldn't|shouldn't|mightn't|mustn't|won't|can't|\w+'d)(?:\s+not)?\s+)\b(?:have|has|haven't|hasn't)\s+(?:not\s+)?got\b|\b(?:i|you|we|they|he|she|it)'(?:ve|s)\s+(?:not\s+)?got\b/.test(s) },
   // It is + adjective + to (310) is an ERROR gate of grammar-not-yet since week 45 (it-adj-to)
 ];
 
