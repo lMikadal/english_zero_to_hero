@@ -229,7 +229,12 @@
             "First, it helps save time",
             "First, it helps us save time",
             "First, it helps to save time",
-            "First, it helps us to save time"
+            "First, it helps us to save time",
+            "First, it will save time",
+            "First, it'll save time",
+            "First, it can save time",
+            "First, it will save us time",
+            "First, it can save us time"
           ],
           "strict": true
         },
