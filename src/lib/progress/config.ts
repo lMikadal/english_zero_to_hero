@@ -30,13 +30,13 @@ export const DETECTION_SOURCES: readonly AttemptSourceLike[] = sourcesWith("dete
 export const RETEST_PASS_RATE = 0.8;
 export const RETEST_PASSES_TO_FIX = 2;
 export const MAX_DRILLS_PER_DAY = 2;
-/** A retest session needs at least this many graded (score not null) attempts to be able to pass. */
-export const MIN_RETEST_GRADED_ATTEMPTS = 5;
 /** A drill (บทฝึก) has 8 to 12 items, easy to hard. */
 export const DRILL_MIN_ITEMS = 8;
 export const DRILL_MAX_ITEMS = 12;
 /** A retest (บททดสอบ) has exactly this many graded items, none of them in today's drills of the same weakness. */
 export const RETEST_ITEMS = 8;
+/** A retest session can pass only when every item was answered and graded (owner's decision 2026-12-06: 5 right answers and then leaving is not a pass). */
+export const MIN_RETEST_GRADED_ATTEMPTS = RETEST_ITEMS;
 /** A skill drill mixes that skill's exercises from the learner's last 14 finished lesson days. */
 export const SKILL_DRILL_LESSON_DAYS = 14;
 /** A vocab drill uses the weak word plus the learner's other weak and often forgotten words, at most this many. */

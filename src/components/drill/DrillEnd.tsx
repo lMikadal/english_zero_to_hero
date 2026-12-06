@@ -48,7 +48,7 @@ export function DrillEnd({ tag, answered, sink }: { tag: string; answered: EndAn
         </>
       }
     >
-      {graded.length > 0 ? <p className="text-lg font-semibold text-fg">ตอบถูก {amount(right)} จาก {graded.length} ข้อที่ตรวจได้</p> : null}
+      {graded.length > 0 ? <p className="text-lg font-semibold text-fg">ตอบถูก {percentShown(right / graded.length)}% ของ {graded.length} ข้อที่ตรวจได้</p> : null}
       <p className={TEXT}>บททดสอบมี 8 ข้อที่ไม่ซ้ำกับบทฝึก ไม่มีเฉลยระหว่างทำ ผ่านเมื่อตอบถูกอย่างน้อย 7 ข้อ</p>
       {waiting ? <p className={TEXT}>{WAIT_NOTE}</p> : null}
       <UnsavedNote sink={sink} />

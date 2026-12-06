@@ -14,7 +14,7 @@ describe("DrillEnd", () => {
   it("shows the drill score and offers the retest", () => {
     render(<DrillEnd tag={TAG} answered={[{ score: 1, state: "stored" }, { score: 0, state: "stored" }, { score: null, state: "stored" }]} sink={sink} />);
     expect(screen.getByRole("heading", { name: "จบบทฝึกแล้ว" })).toBeInTheDocument();
-    expect(screen.getByText("ตอบถูก 1 จาก 2 ข้อที่ตรวจได้")).toBeInTheDocument();
+    expect(screen.getByText("ตอบถูก 50% ของ 2 ข้อที่ตรวจได้")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "ทำบททดสอบ" })).toHaveAttribute("href", "/weak-points/retest?w=weakness%3Askill%3Alistening");
     expect(screen.getByRole("link", { name: "กลับไปหน้าจุดอ่อน" })).toHaveAttribute("href", "/weak-points");
   });
