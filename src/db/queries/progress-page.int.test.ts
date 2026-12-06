@@ -34,7 +34,7 @@ async function card(vocabId: string, direction: "en_th" | "th_en", stability: nu
 }
 async function review(vocabId: string, direction: "en_th" | "th_en", rating: number, at: Date) {
   await sql`INSERT INTO srs_reviews (user_id, vocab_id, direction, rating, reviewed_at, state_before, state_after)
-            VALUES (${userId}, ${vocabId}, ${direction}, ${rating}, ${at}, ${sql.json({ state: 2 })}, ${sql.json({ state: 2 })})`;
+            VALUES (${userId}, ${vocabId}, ${direction}, ${rating}, ${at.toISOString()}, '{"state":2}'::jsonb, '{"state":2}'::jsonb)`;
 }
 
 describe("getProgressPage", () => {
