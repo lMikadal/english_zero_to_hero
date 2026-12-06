@@ -6,6 +6,7 @@ import { getDb } from "@/db/client";
 import { getProgressPage, type ProgressPageData } from "@/db/queries/progress-page";
 import { CHECKPOINT_PASS_SCORE } from "@/lib/progress/config";
 import { cefrLabel } from "@/lib/progress/labels";
+import { OUTSIDE_OXFORD } from "@/lib/progress/vocab";
 import { getCurrentUserId } from "@/lib/server/current-user";
 
 // Every number depends on the learner and the clock: never cache.
@@ -115,7 +116,7 @@ function WordsCard({ words }: { words: ProgressPageData["words"] }) {
           <tbody className="divide-y divide-line border-t border-line">
             {words.byLevel.map((l) => (
               <tr key={l.level}>
-                <th scope="row" className="py-1.5 text-left font-semibold">{l.level}</th>
+                <th scope="row" className="py-1.5 text-left font-semibold">{l.level === OUTSIDE_OXFORD ? "นอก Oxford 3000" : l.level}</th>
                 <td className="py-1.5 text-right">{count(l.known)}</td>
                 <td className="py-1.5 text-right">{count(l.learned)}</td>
               </tr>

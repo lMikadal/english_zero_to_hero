@@ -85,11 +85,15 @@ function answerProblems(ex: Exercise): string[] {
 
 const expectedPhase = (day: number) => (day <= 60 ? 1 : day <= 150 ? 2 : day <= 270 ? 3 : 4);
 
+/** Bank folders whose files are named by level: oxford-3000/<level>.json holds list 3000, outside-oxford/<level>.json list none. */
+const LEVEL_FOLDERS = { "oxford-3000": "3000", "outside-oxford": "none" } as const;
+
 function bankFileProblem(file: string, item: VocabItem): string | undefined {
-  const m3 = /oxford-3000\/([^/]+)\.json$/.exec(file);
-  if (m3) {
-    if (item.oxford.list !== "3000") return `list is ${item.oxford.list} but the file is under oxford-3000/`;
-    if (item.oxford.level.toLowerCase() !== m3[1]) return `level ${item.oxford.level} does not match file name ${m3[1]}.json`;
+  const m = /(oxford-3000|outside-oxford)\/([^/]+)\.json$/.exec(file);
+  if (m) {
+    const folder = m[1] as keyof typeof LEVEL_FOLDERS;
+    if (item.oxford.list !== LEVEL_FOLDERS[folder]) return `list is ${item.oxford.list} but the file is under ${folder}/`;
+    if (item.oxford.level.toLowerCase() !== m[2]) return `level ${item.oxford.level} does not match file name ${m[2]}.json`;
   } else if (/oxford-5000\//.test(file) && item.oxford.list !== "5000") {
     return `list is ${item.oxford.list} but the file is under oxford-5000/`;
   }
