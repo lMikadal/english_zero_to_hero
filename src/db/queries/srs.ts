@@ -13,6 +13,15 @@ export async function listCards(db: DbOrTx, userId: string): Promise<CardRow[]> 
   return db.select().from(srsCards).where(eq(srsCards.userId, userId)).orderBy(srsCards.vocabId, srsCards.direction);
 }
 
+/** Every review of the user (the fields the progress formulas read: docs/PROGRESS.md section 2), oldest first. Read only. */
+export async function listReviews(db: DbOrTx, userId: string) {
+  return db
+    .select({ vocabId: srsReviews.vocabId, direction: srsReviews.direction, rating: srsReviews.rating, reviewedAt: srsReviews.reviewedAt, stateBefore: srsReviews.stateBefore })
+    .from(srsReviews)
+    .where(eq(srsReviews.userId, userId))
+    .orderBy(srsReviews.reviewedAt, srsReviews.id);
+}
+
 /**
  * Inserts New cards (state 0, no reviews) that do not exist yet; a card that exists is never touched
  * (ON CONFLICT DO NOTHING on the primary key), so it is safe to call again and under concurrency.

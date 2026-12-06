@@ -72,8 +72,8 @@ describe("progress page", () => {
     it("a new learner sees 0 known and 0 learned and no level split", async () => {
       await show();
       const s = section("คำศัพท์");
-      expect(within(s).getByText("รู้จริง").nextSibling).toHaveTextContent("0 คำ");
-      expect(within(s).getByText("เรียนแล้ว").nextSibling).toHaveTextContent("0 คำ");
+      expect(within(s).getByText("รู้จริง", { selector: "dt" }).nextSibling).toHaveTextContent("0 คำ");
+      expect(within(s).getByText("เรียนแล้ว", { selector: "dt" }).nextSibling).toHaveTextContent("0 คำ");
       expect(within(s).queryByRole("table")).not.toBeInTheDocument();
     });
 
@@ -84,8 +84,8 @@ describe("progress page", () => {
       };
       await show();
       const s = section("คำศัพท์");
-      expect(within(s).getByText("รู้จริง").nextSibling).toHaveTextContent("1,240 คำ");
-      expect(within(s).getByText("เรียนแล้ว").nextSibling).toHaveTextContent("1,553 คำ");
+      expect(within(s).getByText("รู้จริง", { selector: "dt" }).nextSibling).toHaveTextContent("1,240 คำ");
+      expect(within(s).getByText("เรียนแล้ว", { selector: "dt" }).nextSibling).toHaveTextContent("1,553 คำ");
       const rows = within(s).getAllByRole("row").map((r) => r.textContent);
       expect(rows).toEqual(["ระดับ Oxfordรู้จริงเรียนแล้ว", "A1800900", "A2440653"]);
     });
