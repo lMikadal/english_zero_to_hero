@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { canPlay } from "@/components/exercises/registry";
 import { isRetryable } from "@/lib/answers/grade";
 import { getLesson } from "@/lib/content/repo";
+import { matchItem, spellItem, useItem } from "./generated";
 
 describe("retest items are always playable", () => {
   it("every graded exercise of the real lessons has a component and can be played", () => {
@@ -20,5 +21,10 @@ describe("retest items are always playable", () => {
     }
     expect(graded).toBeGreaterThan(1000);
     expect(stuck).toEqual([]);
+  });
+
+  it("the items a vocabulary drill builds itself are playable too", () => {
+    const items = [spellItem("v-hello", 1), useItem("v-hello", "hello", 1), matchItem([{ id: "v-hello", day: 1 }, { id: "v-name", day: 1 }, { id: "v-cat", day: 2 }])];
+    expect(items.filter((i) => !canPlay(i.exercise)).map((i) => i.exercise.type)).toEqual([]);
   });
 });

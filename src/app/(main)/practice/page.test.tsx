@@ -30,7 +30,7 @@ describe("practice page", () => {
     lessons.throwFor.clear();
     lessons.missing.clear();
     lessons.override = null;
-    listDoneDays.mockResolvedValue([done(2, 0.8), done(1, 0.94)]);
+    listDoneDays.mockResolvedValue([done(2, 0.8), done(1, 0.949)]); // shown rounded down: 94%
     getReviewSummary.mockReset();
     getReviewSummary.mockResolvedValue({ due: 12, withCard: 6 });
     getCheckpointOverview.mockReset();
