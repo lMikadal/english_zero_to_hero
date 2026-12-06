@@ -38,7 +38,7 @@ function setup(mode: DrillMode) {
 
 const type = async (text: string) => {
   await userEvent.type(screen.getByRole("textbox"), text);
-  await userEvent.click(screen.getByRole("button", { name: "ตรวจคำตอบ" }));
+  await userEvent.click(screen.getByRole("button", { name: /^(ตรวจคำตอบ|ยืนยันคำตอบ)$/ }));
 };
 const next = () => userEvent.click(screen.getByRole("button", { name: "ถัดไป" }));
 
@@ -70,6 +70,7 @@ describe("DrillPlayer", () => {
     expect(screen.queryByText("✗ ยังไม่ถูก")).not.toBeInTheDocument();
     expect(screen.queryByText("Sentence 1 1")).not.toBeInTheDocument();
     expect(screen.getByText("บันทึกคำตอบแล้ว")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "ตรวจคำตอบ" })).not.toBeInTheDocument(); // the checkpoint's wording: ยืนยันคำตอบ
     await next();
     await type("Sentence 1 2");
     expect(screen.queryByText("✓ ถูกต้อง")).not.toBeInTheDocument();

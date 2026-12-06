@@ -23,7 +23,7 @@ describe("RetestEnd", () => {
     render(<RetestEnd {...base} answered={answered(7)} />);
     expect(screen.getByRole("heading", { name: "ผ่านบททดสอบ" })).toBeInTheDocument();
     expect(screen.getByText("ตอบถูก 7 จาก 8 ข้อ (87%)")).toBeInTheDocument();
-    expect(screen.getByText(/ก่อนฝึก/)).toHaveTextContent("60%");
+    expect(screen.getByText(/ก่อนฝึก/).closest("div")).toHaveTextContent("60%");
     expect(screen.getByText(/ทดสอบซ้ำอีกครั้งในวันอื่น/)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "ฝึกอีกรอบ" })).not.toBeInTheDocument();
   });
@@ -36,7 +36,7 @@ describe("RetestEnd", () => {
   it("a fail: practise again with a new set", () => {
     render(<RetestEnd {...base} answered={answered(6)} earlier={[0.5]} />);
     expect(screen.getByRole("heading", { name: "ยังไม่ผ่าน" })).toBeInTheDocument();
-    expect(screen.getByText(/ครั้งก่อน/)).toHaveTextContent("50%");
+    expect(screen.getByText(/ครั้งก่อน/).closest("div")).toHaveTextContent("50%");
     expect(screen.getByRole("link", { name: "ฝึกอีกรอบ" })).toHaveAttribute("href", "/weak-points/drill?w=weakness%3Askill%3Alistening");
   });
 });
