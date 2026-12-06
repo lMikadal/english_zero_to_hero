@@ -694,4 +694,5 @@ Rules added: `arrange-question`, `sound-words`, `phoneme-tags`, `cast-consistenc
 - เทสต์ที่ยังไม่มี: คิวออฟไลน์ระบายแล้วปุ่มกลับมา, headword มีช่องว่างไม่ยกเว้นคำเดี่ยว, id คำเสริมซ้ำกับคลัง
 - คำที่เว้นไว้เพราะตัวคำคือไวยากรณ์ที่สอนหลังวันเปิดชุด: have (auxiliary, A2), used to (A2)
 - ประโยคตัวอย่างของชุด A1/A2 บางประโยคแข็งเพราะคำพื้นฐานสอนช้า (for วัน 162, its 225, still 234, know 246) เช่น v-check-noun, v-further, v-method
+- ชุด B1 (2026-12-07): เว้น though (สอนวัน 302) และ used to ความหมาย "ชิน" (วัน 338 และมี v-used แล้ว); v-annoy / v-experience-verb / v-frighten / v-qualify ไม่มี `forms` เพราะรูปอดีตเป็น headword ที่สอนแล้ว; v-need-modal-verb ใช้ key `negative: "needn't"` (ตัวตัดคำไม่ขยาย needn't); v-organized / v-organizer สะกด -ize ต่างจากคลัง (ตารางตัวสะกดไม่รับ organiser)
 
