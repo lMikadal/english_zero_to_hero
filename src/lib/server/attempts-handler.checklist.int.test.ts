@@ -8,6 +8,7 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { computeLessonScore } from "@/db/queries/progress";
 import { attempts } from "@/db/schema";
 import { cleanDatabase, connectTestDb } from "@/db/test-utils";
+import type { AttemptAnswer } from "@/lib/attempts/contract";
 import { getCheckpoint, getLesson, getTaughtWords, getVocabEntry } from "@/lib/content/repo";
 import type { Exercise, Lesson } from "@/lib/content/schema";
 import { detectionAttempts, detectWeaknesses } from "@/lib/progress/weakness";
@@ -41,8 +42,8 @@ afterAll(async () => {
 
 describe("POST /api/attempts: checklist ticks", () => {
   it("stores the ticks inside the answer (one boolean per item), score null; free_write correct = enough words, speak_answer = the rating", async () => {
-    const w = { kind: "text", text: enough, checklist: [true, false, true] } as const;
-    const s = { kind: "self", rating: "unsure", checklist: [true, true] } as const;
+    const w: AttemptAnswer = { kind: "text", text: enough, checklist: [true, false, true] };
+    const s: AttemptAnswer = { kind: "self", rating: "unsure", checklist: [true, true] };
     const r = await post(attemptItem(WRITE.id, w), attemptItem(SPEAK.id, s));
     expect(r.body).toMatchObject({ results: [{ status: "created", correct: true, score: null }, { status: "created", correct: false, score: null }] });
     const stored = (await rows()).sort((a, b) => a.exerciseId.localeCompare(b.exerciseId)); // same createdAt: order by id is random
