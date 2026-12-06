@@ -80,6 +80,8 @@ export function bonusTodo(missing: MissingList, bank: readonly TodoSource[], dec
       if (deck) {
         result.inDecks.push({ word: row.word, level, id: deck.id });
         count.inDecks++;
+        // the written entry also covers its variants: a later row "an" repeats `v-a` and is not work left
+        for (const h of heads) for (const p of row.pos) if (!listed.has(`${h}\u0000${p}`)) listed.set(`${h}\u0000${p}`, deck.id);
         continue;
       }
       const same = bankHeads.get(key) ?? [];

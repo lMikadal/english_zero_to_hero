@@ -75,6 +75,13 @@ describe("bonusTodo (the work list for the bonus decks)", () => {
     expect(r.duplicates).toEqual([{ word: "an", level: "A1", of: "v-a" }]);
   });
 
+  it("the same holds once the first row is written: a deck entry `a` also covers the later row `an`", () => {
+    const deck = [{ id: "v-a", word: "a", pos: "indefinite article" }] as unknown as Parameters<typeof bonusTodo>[2];
+    const r = bonusTodo({ byLevel: { A1: [{ word: "a", variants: ["an"], pos: ["indefinite article"] }, { word: "an", pos: ["indefinite article"] }] } }, [], deck);
+    expect(r.todo.A1).toEqual([]);
+    expect(r.duplicates).toEqual([{ word: "an", level: "A1", of: "v-a" }]);
+  });
+
   it("two homographs (tear¹ verb, noun / tear² noun) are two entries: tear¹ takes its first pos, tear² the noun", () => {
     const r = bonusTodo({ byLevel: { B2: [{ word: "tear", pos: ["verb", "noun"] }, { word: "tear", pos: ["noun"] }] } }, [], []);
     expect(r.todo.B2.map((t) => `${t.id}/${t.pos}`)).toEqual(["v-tear/verb", "v-tear-noun/noun"]);
