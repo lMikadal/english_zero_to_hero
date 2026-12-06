@@ -20,11 +20,20 @@ describe("parseOxfordList", () => {
     expect(rows.map((r) => r.word)).toEqual(["apple", "bread"]);
   });
 
+  it("drops the control characters pdftotext leaves in (form feed at a page break, a stray backspace)", () => {
+    const rows = parseOxfordList(sample("A1", "apple n.", "© Oxford University Press\b", "\fbread n."));
+    expect(rows.map((r) => r.word)).toEqual(["apple", "bread"]);
+  });
+
   it("reads every part of speech of a line, split by comma and slash, as full names", () => {
     const rows = parseOxfordList(sample("A1", "each det./pron./adv.", "few det./adj., pron.", "OK exclam., adj./adv."));
     expect(rows[0].pos).toEqual(["determiner", "pronoun", "adverb"]);
     expect(rows[1].pos).toEqual(["determiner", "adjective", "pronoun"]);
     expect(rows[2]).toEqual({ word: "OK", pos: ["exclamation", "adjective", "adverb"], level: "A1" });
+  });
+
+  it('reads the one spelled-out "noun." of the real list like "n."', () => {
+    expect(parseOxfordList(sample("A2", "per cent noun., adj./adv."))).toEqual([{ word: "per cent", pos: ["noun", "adjective", "adverb"], level: "A2" }]);
   });
 
   it("knows the multi-word parts of speech", () => {
