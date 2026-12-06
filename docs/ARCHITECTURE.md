@@ -52,7 +52,7 @@ english_zero_to_hero/
 │   │   ├── (main)/              # หน้าที่มีแถบเมนูหลัก: / , practice, progress, settings (layout.tsx ใส่ MainNav)
 │   │   ├── (learn)/day/[day]/   # Lesson Player (ไม่มีแถบเมนู)
 │   │   ├── (learn)/review/      # ทวนคำศัพท์ (SRS) ไม่มีแถบเมนู อยู่ใต้ (learn) ร่วมกับตัวเล่นบทเรียน
-│   │   ├── words/               # Word Bank + หน้ารายละเอียดคำ
+│   │   ├── (learn)/words/       # Word Bank + หน้ารายละเอียดคำ (ไม่มีแถบเมนู ทางเข้าอยู่ใน /practice และ /progress; โค้ด: components/words, lib/words)
 │   │   ├── pronunciation/       # Pronunciation Lab
 │   │   └── api/                 # AI, scoring, STT
 │   ├── components/
