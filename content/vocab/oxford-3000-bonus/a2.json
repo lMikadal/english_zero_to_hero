@@ -1877,7 +1877,7 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈmoʊstli/", "uk": "/ˈməʊstli/" },
-    "th": "โดยมาก, เป็นส่วนใหญ่ (กริยาวิเศษณ์)",
+    "th": "โดยมาก, เป็นส่วนใหญ่ (กริยาวิเศษณ์ เช่น ... students = ส่วนใหญ่เป็นนักเรียน)",
     "topics": ["function_words"],
     "examples": [{ "en": "The people at the party were mostly students.", "th": "คนที่งานเลี้ยงส่วนใหญ่เป็นนักเรียน" }, { "en": "I mostly walk to work.", "th": "ฉันเดินไปทำงานเป็นส่วนใหญ่" }],
     "collocations": ["mostly students", "mostly at night"]
@@ -1976,7 +1976,7 @@
     "ipa": { "us": "/ˈlɪtl/", "uk": "/ˈlɪtl/" },
     "th": "นิดเดียว, แทบไม่ ... เลย (กริยาวิเศษณ์ มักใช้ very ...)",
     "topics": ["function_words"],
-    "examples": [{ "en": "I eat very little in the evening.", "th": "ตอนเย็นฉันกินนิดเดียว" }, { "en": "The baby sleeps very little at night.", "th": "ตอนกลางคืนเจ้าตัวเล็กแทบไม่นอนเลย" }],
+    "examples": [{ "en": "The baby sleeps very little at night.", "th": "ตอนกลางคืนเจ้าตัวเล็กแทบไม่นอนเลย" }, { "en": "I eat very little in the evening.", "th": "ตอนเย็นฉันกินนิดเดียว" }],
     "collocations": ["very little"]
   },
   {
@@ -2022,9 +2022,9 @@
     "pos": "determiner",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/liːst/", "uk": "/liːst/" },
-    "th": "น้อยที่สุด (the ...)",
+    "th": "น้อยที่สุด (the ...; at ... = อย่างน้อย)",
     "topics": ["function_words", "numbers_money"],
-    "examples": [{ "en": "This phone costs the least.", "th": "โทรศัพท์เครื่องนี้ราคาถูกที่สุด" }, { "en": "Who has the least money?", "th": "ใครมีเงินน้อยที่สุด" }],
+    "examples": [{ "en": "Who has the least money?", "th": "ใครมีเงินน้อยที่สุด" }, { "en": "This phone costs the least.", "th": "โทรศัพท์เครื่องนี้ราคาถูกที่สุด" }],
     "collocations": ["the least", "at least"]
   },
   {
@@ -2046,7 +2046,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈlektʃər/", "uk": "/ˈlektʃə/" },
-    "th": "การบรรยาย (ในมหาวิทยาลัย)",
+    "th": "การบรรยาย (เช่น ในมหาวิทยาลัย)",
     "topics": ["work_study"],
     "examples": [{ "en": "The lecture starts at nine.", "th": "การบรรยายเริ่มตอนเก้าโมง" }, { "en": "I went to a lecture at the museum.", "th": "ฉันไปฟังบรรยายที่พิพิธภัณฑ์" }],
     "collocations": ["give a lecture", "go to a lecture"],
@@ -2172,7 +2172,7 @@
     "ipa": { "us": "/pɜːr/", "uk": "/pɜː/" },
     "th": "ต่อ (ต่อคืน ต่อคน ต่อชั่วโมง)",
     "topics": ["numbers_money", "function_words"],
-    "examples": [{ "en": "The room costs 800 baht per night.", "th": "ห้องราคาคืนละ 800 บาท" }, { "en": "Do not drive faster than 60 kilometres per hour in the city.", "th": "ในเมืองอย่าขับเร็วเกินหกสิบกิโลเมตรต่อชั่วโมง" }],
+    "examples": [{ "en": "There are thirty students per class.", "th": "มีนักเรียนห้องละสามสิบคน" }, { "en": "Do not drive faster than 30 kilometres per hour near the school.", "th": "ใกล้โรงเรียนอย่าขับเร็วเกินสามสิบกิโลเมตรต่อชั่วโมง" }],
     "collocations": ["per night", "per person", "per hour"]
   },
   {
@@ -2252,7 +2252,7 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ˈnɔːrməli/", "uk": "/ˈnɔːməli/" },
-    "th": "โดยปกติแล้ว, ตามธรรมดา",
+    "th": "โดยปกติแล้ว, ตามธรรมดา (ใช้คล้าย usually)",
     "topics": ["daily_routine"],
     "examples": [{ "en": "I normally wake up at six.", "th": "โดยปกติแล้วฉันตื่นตอนหกโมง" }, { "en": "Normally, the bus comes every ten minutes.", "th": "ตามปกติรถเมล์มาทุกสิบนาที" }],
     "collocations": ["normally get up"]
@@ -2325,7 +2325,7 @@
     "ipa": { "us": "/pæst/", "uk": "/pɑːst/" },
     "th": "ผ่านไป (กริยาวิเศษณ์ วางหลังกริยา เช่น walk ...)",
     "topics": ["travel_transport", "function_words"],
-    "examples": [{ "en": "A bus went past, but it didn't stop.", "th": "รถเมล์คันหนึ่งแล่นผ่านไป แต่ไม่จอด" }, { "en": "Every morning, Leo walks past the bakery.", "th": "ทุกเช้าลีโอเดินผ่านร้านขนมปัง" }],
+    "examples": [{ "en": "A bus went past, but it didn't stop.", "th": "รถเมล์คันหนึ่งแล่นผ่านไป แต่ไม่จอด" }, { "en": "Every morning, a train goes past at seven.", "th": "ทุกเช้ามีรถไฟแล่นผ่านไปตอนเจ็ดโมง" }],
     "collocations": ["go past", "walk past"]
   },
   {
@@ -2371,8 +2371,9 @@
     "ipa": { "us": "/pænts/", "uk": "/pænts/" },
     "th": "กางเกงขายาว (คำแบบอเมริกันของ trousers)",
     "topics": ["clothes"],
-    "examples": [{ "en": "I need new pants. These are too small.", "th": "ฉันต้องซื้อกางเกงขายาวใหม่ ตัวนี้เล็กเกินไปแล้ว" }, { "en": "Leo wears black pants to school.", "th": "ลีโอใส่กางเกงขายาวสีดำไปโรงเรียน" }],
-    "collocations": ["a pair of pants", "black pants"]
+    "examples": [{ "en": "I need new pants. These are too small.", "th": "ฉันต้องซื้อกางเกงขายาวใหม่ ตัวนี้เล็กเกินไปแล้ว" }, { "en": "Dan wears black pants to work.", "th": "แดนใส่กางเกงขายาวสีดำไปทำงาน" }],
+    "collocations": ["a pair of pants", "black pants"],
+    "forms": { "plural": "pants" }
   },
   {
     "id": "v-please-verb",
@@ -2394,7 +2395,7 @@
     "ipa": { "us": "/ˈpeni/", "uk": "/ˈpeni/" },
     "th": "เพนนี (เหรียญอังกฤษ หนึ่งร้อยเพนนีเท่ากับหนึ่งปอนด์)",
     "topics": ["numbers_money"],
-    "examples": [{ "en": "This pen costs ninety pence.", "th": "ปากกาด้ามนี้ราคาเก้าสิบเพนนี" }, { "en": "I don't have a penny in my wallet.", "th": "ในกระเป๋าสตางค์ฉันไม่มีเงินสักแดง" }],
+    "examples": [{ "en": "I found a penny in my bag.", "th": "ฉันเจอเหรียญเพนนีในกระเป๋า" }, { "en": "I don't have a penny in my wallet.", "th": "ในกระเป๋าสตางค์ฉันไม่มีเงินสักแดง" }],
     "collocations": ["ten pence", "a penny"],
     "countability": "countable",
     "forms": { "plural": "pence / pennies" }
@@ -2417,7 +2418,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/pərˈtɪkjələr/", "uk": "/pəˈtɪkjələ/" },
-    "th": "เฉพาะ, เจาะจง (อันนี้ ไม่ใช่อันอื่น)",
+    "th": "อันนี้โดยเฉพาะ (ไม่ใช่อันอื่น; in ... = โดยเฉพาะ)",
     "topics": ["function_words", "communication"],
     "examples": [{ "en": "Is there a particular book you want?", "th": "มีหนังสือเล่มไหนที่คุณอยากได้เป็นพิเศษไหม" }, { "en": "I don't like this particular colour.", "th": "ฉันไม่ชอบสีนี้โดยเฉพาะ" }],
     "collocations": ["in particular", "a particular day"],
@@ -2543,7 +2544,7 @@
     "topics": ["time_dates"],
     "examples": [{ "en": "This is a recent photo of my family.", "th": "นี่คือรูปครอบครัวของฉันที่ถ่ายเมื่อเร็ว ๆ นี้" }, { "en": "Is this phone a recent model?", "th": "โทรศัพท์เครื่องนี้เป็นรุ่นใหม่หรือเปล่า" }],
     "collocations": ["a recent photo", "in recent years"],
-    "forms": { "gradable": "no" }
+    "forms": { "comparative": "more recent", "superlative": "most recent" }
   },
   {
     "id": "v-pub",
@@ -2653,7 +2654,7 @@
     "ipa": { "us": "/reɪt/", "uk": "/reɪt/" },
     "th": "อัตรา (ราคาต่อหน่วย หรือความเร็ว)",
     "topics": ["numbers_money"],
-    "examples": [{ "en": "The hotel rate is 1,000 baht a night.", "th": "ราคาห้องของโรงแรมคืนละ 1,000 บาท" }, { "en": "Prices go up at a fast rate.", "th": "ราคาขึ้นเร็วมาก" }],
+    "examples": [{ "en": "This hotel has a cheap rate in June.", "th": "โรงแรมนี้มีราคาห้องถูกในเดือนมิถุนายน" }, { "en": "Prices go up at a fast rate.", "th": "ราคาขึ้นเร็วมาก" }],
     "collocations": ["a hotel rate", "at a fast rate"],
     "countability": "countable",
     "forms": { "plural": "rates" }
@@ -2716,7 +2717,7 @@
     "th": "ภูมิภาค, ภาค (ของประเทศ)",
     "topics": ["places_city", "weather_nature"],
     "examples": [{ "en": "Many tourists visit this region in winter.", "th": "นักท่องเที่ยวจำนวนมากมาเที่ยวภูมิภาคนี้ในหน้าหนาว" }, { "en": "It rains a lot in this region.", "th": "ภูมิภาคนี้ฝนตกบ่อย" }],
-    "collocations": ["the north region", "a cold region"],
+    "collocations": ["the northern region", "a cold region"],
     "countability": "countable",
     "forms": { "plural": "regions" }
   },
@@ -2836,7 +2837,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/skerd/", "uk": "/skeəd/" },
-    "th": "กลัว (ภาษาพูด ใช้บ่อยกว่า frightened)",
+    "th": "กลัว (ภาษาพูด ใช้บ่อยกว่า afraid)",
     "topics": ["feelings"],
     "examples": [{ "en": "I am scared of the dark.", "th": "ฉันกลัวความมืด" }, { "en": "The children were scared of the storm.", "th": "เด็ก ๆ กลัวพายุ" }],
     "collocations": ["scared of", "feel scared"],
@@ -3021,10 +3022,10 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/rʌn/", "uk": "/rʌn/" },
-    "th": "รอบวิ่ง, การออกไปวิ่ง (คำนาม เช่น a short ...)",
+    "th": "การออกไปวิ่ง (คำนาม เช่น a short ...)",
     "topics": ["hobbies_sport"],
     "examples": [{ "en": "I have a short run every morning.", "th": "ฉันออกไปวิ่งระยะสั้น ๆ ทุกเช้า" }, { "en": "After a long run, I am always hungry.", "th": "หลังวิ่งไกล ๆ ฉันหิวทุกครั้ง" }],
-    "collocations": ["a short run", "a long run"],
+    "collocations": ["go for a run", "a short run", "a long run"],
     "countability": "countable",
     "forms": { "plural": "runs" }
   },
@@ -3086,7 +3087,7 @@
     "ipa": { "us": "/θiːf/", "uk": "/θiːf/" },
     "th": "หัวขโมย, คนขโมยของ",
     "topics": ["places_city"],
-    "examples": [{ "en": "A thief took my bag on the bus.", "th": "หัวขโมยเอากระเป๋าของฉันไปบนรถเมล์" }, { "en": "The police found the thieves at the station.", "th": "ตำรวจเจอพวกหัวขโมยที่สถานี" }],
+    "examples": [{ "en": "A thief took my bag on the bus.", "th": "มีขโมยเอากระเป๋าของฉันไปตอนอยู่บนรถเมล์" }, { "en": "The police found the thieves at the station.", "th": "ตำรวจเจอพวกหัวขโมยที่สถานี" }],
     "collocations": ["a car thief"],
     "countability": "countable",
     "forms": { "plural": "thieves" }
@@ -3133,7 +3134,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/taɪ/", "uk": "/taɪ/" },
-    "th": "ผูก (เชือก ผม)",
+    "th": "ผูก, มัด (เชือก ผม)",
     "topics": ["clothes", "daily_routine"],
     "examples": [{ "en": "Leo can tie his shoes.", "th": "ลีโอผูกเชือกรองเท้าเองได้" }, { "en": "My mother ties my hair every morning.", "th": "แม่ของฉันมัดผมให้ฉันทุกเช้า" }],
     "collocations": ["tie your shoes", "tie your hair"],
@@ -3198,7 +3199,7 @@
     "th": "ลำโพง, ผู้พูด (บนเวที)",
     "topics": ["technology", "communication"],
     "examples": [{ "en": "My phone has a small speaker.", "th": "โทรศัพท์ของฉันมีลำโพงเล็ก ๆ" }, { "en": "The speaker at the meeting was very interesting.", "th": "ผู้พูดในที่ประชุมน่าสนใจมาก" }],
-    "collocations": ["a loud speaker", "the next speaker"],
+    "collocations": ["a small speaker", "the next speaker"],
     "countability": "countable",
     "forms": { "plural": "speakers" }
   },
@@ -3220,9 +3221,9 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/ʃʊr/", "uk": "/ʃʊə/" },
-    "th": "แน่ ๆ, จริงเชียว (ภาษาพูดแบบอเมริกัน เช่น It ... is hot)",
+    "th": "จริง ๆ เลย, จริงเชียว (เน้นความรู้สึก ภาษาพูดแบบอเมริกัน เช่น It ... is hot)",
     "topics": ["communication", "feelings"],
-    "examples": [{ "en": "It sure is hot today!", "th": "วันนี้ร้อนจริง ๆ" }, { "en": "Your mum sure can cook!", "th": "แม่ของคุณทำอาหารเก่งจริง ๆ" }],
+    "examples": [{ "en": "It sure is hot today!", "th": "วันนี้ร้อนจริง ๆ" }, { "en": "Leo sure can run!", "th": "ลีโอวิ่งเร็วจริง ๆ" }],
     "collocations": ["sure is", "sure can"]
   },
   {
@@ -3270,7 +3271,7 @@
     "ipa": { "us": "/ˈθɪŋkɪŋ/", "uk": "/ˈθɪŋkɪŋ/" },
     "th": "การคิด, วิธีคิด",
     "topics": ["work_study", "communication"],
-    "examples": [{ "en": "Take an umbrella? Good thinking!", "th": "เอาร่มไปด้วยเหรอ คิดได้ดีนี่" }, { "en": "I like your thinking.", "th": "ฉันชอบวิธีคิดของคุณ" }],
+    "examples": [{ "en": "You have an umbrella? Good thinking!", "th": "เธอพกร่มมาด้วยเหรอ คิดได้ดีนี่" }, { "en": "I like your thinking.", "th": "ฉันชอบวิธีคิดของคุณ" }],
     "collocations": ["good thinking"],
     "countability": "uncountable"
   },
@@ -3280,7 +3281,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/spəˈsɪfɪk/", "uk": "/spəˈsɪfɪk/" },
-    "th": "เฉพาะเจาะจง, ระบุชัด",
+    "th": "เฉพาะเจาะจง, ระบุชัด (บอกรายละเอียดชัด เช่น be more ...)",
     "topics": ["communication"],
     "examples": [{ "en": "Can you be more specific?", "th": "คุณช่วยบอกให้เจาะจงกว่านี้ได้ไหม" }, { "en": "Do you want a specific time?", "th": "คุณอยากได้เวลาที่เจาะจงไหม" }],
     "collocations": ["a specific time", "be more specific"],
@@ -3316,9 +3317,9 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/steɪt/", "uk": "/steɪt/" },
-    "th": "รัฐ (ส่วนหนึ่งของบางประเทศ), สภาพ (in a bad ... = สภาพแย่)",
+    "th": "สภาพ (in a bad ... = สภาพแย่), รัฐ (ส่วนหนึ่งของบางประเทศ)",
     "topics": ["places_city", "communication"],
-    "examples": [{ "en": "Some big countries have many states.", "th": "บางประเทศใหญ่ ๆ มีหลายรัฐ" }, { "en": "The old house is in a bad state.", "th": "บ้านเก่าหลังนั้นอยู่ในสภาพแย่" }],
+    "examples": [{ "en": "The old house is in a bad state.", "th": "บ้านเก่าหลังนั้นอยู่ในสภาพแย่" }, { "en": "Some big countries have many states.", "th": "บางประเทศใหญ่ ๆ มีหลายรัฐ" }],
     "collocations": ["in a bad state", "a state school"],
     "countability": "countable",
     "forms": { "plural": "states" }
@@ -3497,8 +3498,7 @@
     "topics": ["communication", "work_study"],
     "examples": [{ "en": "My understanding of English is better now.", "th": "ตอนนี้ฉันเข้าใจภาษาอังกฤษดีขึ้นแล้ว" }, { "en": "Reading helps your understanding.", "th": "การอ่านช่วยให้คุณเข้าใจมากขึ้น" }],
     "collocations": ["a good understanding of"],
-    "countability": "both",
-    "forms": { "plural": "understandings" }
+    "countability": "both"
   },
   {
     "id": "v-upstairs-adjective",
@@ -3546,7 +3546,7 @@
     "ipa": { "us": "/ˈtrænspɔːrt/", "uk": "/ˈtrænspɔːt/" },
     "th": "ระบบขนส่ง, การเดินทาง (public ... = ขนส่งสาธารณะ)",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "What transport do you use to go to work?", "th": "คุณไปทำงานด้วยยานพาหนะอะไร" }, { "en": "The city has cheap and fast transport.", "th": "เมืองนี้มีระบบขนส่งที่ถูกและเร็ว" }],
+    "examples": [{ "en": "There is no transport to the village at night.", "th": "ตอนกลางคืนไม่มีรถไปหมู่บ้านนั้น" }, { "en": "The city has cheap and fast transport.", "th": "เมืองนี้มีระบบขนส่งที่ถูกและเร็ว" }],
     "collocations": ["public transport", "a means of transport"],
     "countability": "uncountable"
   },
@@ -3585,8 +3585,7 @@
     "topics": ["technology"],
     "examples": [{ "en": "I found the recipe on the web.", "th": "ฉันเจอสูตรอาหารในเว็บ" }, { "en": "Is this information on the web?", "th": "ข้อมูลนี้มีในเว็บไหม" }],
     "collocations": ["on the web", "search the web"],
-    "countability": "countable",
-    "forms": { "plural": "webs" }
+    "countability": "uncountable"
   },
   {
     "id": "v-trainer",
@@ -3596,7 +3595,7 @@
     "ipa": { "us": "/ˈtreɪnər/", "uk": "/ˈtreɪnə/" },
     "th": "รองเท้าผ้าใบ (คำแบบอังกฤษ; มักใช้พหูพจน์), ผู้ฝึกสอน",
     "topics": ["clothes", "hobbies_sport"],
-    "examples": [{ "en": "These trainers are very comfortable.", "th": "รองเท้าผ้าใบคู่นี้ใส่สบายมาก" }, { "en": "Leo wears white trainers to school.", "th": "ลีโอใส่รองเท้าผ้าใบสีขาวไปโรงเรียน" }],
+    "examples": [{ "en": "These trainers are very comfortable.", "th": "รองเท้าผ้าใบคู่นี้ใส่สบายมาก" }, { "en": "Leo wears his trainers to play football.", "th": "ลีโอใส่รองเท้าผ้าใบไปเล่นฟุตบอล" }],
     "collocations": ["a pair of trainers", "running trainers"],
     "countability": "countable",
     "forms": { "plural": "trainers" }
@@ -3642,9 +3641,9 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "A2" },
     "ipa": { "us": "/juːs/", "uk": "/juːs/" },
-    "th": "การใช้งาน (คำนาม; It is no ... = เปล่าประโยชน์)",
+    "th": "การใช้งาน, การนำไปใช้ (คำนาม; It is no ... = เปล่าประโยชน์)",
     "topics": ["function_words"],
-    "examples": [{ "en": "It is no use. I can't find my key.", "th": "เปล่าประโยชน์ ฉันหากุญแจไม่เจอ" }, { "en": "Water has many uses.", "th": "น้ำใช้ประโยชน์ได้หลายอย่าง" }],
+    "examples": [{ "en": "Water has many uses.", "th": "น้ำใช้ประโยชน์ได้หลายอย่าง" }, { "en": "It is no use. I can't find my key.", "th": "เปล่าประโยชน์ ฉันหากุญแจไม่เจอ" }],
     "collocations": ["no use", "a good use of"],
     "countability": "both",
     "forms": { "plural": "uses" }
