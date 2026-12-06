@@ -1,13 +1,15 @@
 "use client";
 import { useState } from "react";
 import { AudioFallback, PlayButtons, useExerciseAudio } from "@/components/audio/AudioControls";
+import { RecordCompare } from "@/components/recording/RecordCompare";
+import { PlaybackScope } from "@/lib/recording/playback-scope";
 import type { ExerciseProps } from "./types";
 import { CardList } from "./ui/Card";
 import { ExerciseShell } from "./ui/ExerciseShell";
 import { Instruction } from "./ui/Instruction";
 import { SelfRating } from "./ui/SelfRating";
 
-export function Shadowing({ exercise, onAnswer, onContinue, result }: ExerciseProps<"shadowing">) {
+export function Shadowing({ exercise, onAnswer, onContinue, result, reveal = true }: ExerciseProps<"shadowing">) {
   const audio = useExerciseAudio(exercise.lines[0]);
   const [chosen, setChosen] = useState<"ok" | "unsure" | null>(null);
   const locked = result !== undefined || chosen !== null;
@@ -19,6 +21,7 @@ export function Shadowing({ exercise, onAnswer, onContinue, result }: ExercisePr
   };
 
   return (
+    <PlaybackScope>
     <ExerciseShell>
       <Instruction th={exercise.instruction.th} en={exercise.instruction.en} />
       <AudioFallback audio={audio} onSkip={onContinue} />
@@ -31,7 +34,10 @@ export function Shadowing({ exercise, onAnswer, onContinue, result }: ExercisePr
           </li>
         ))}
       </CardList>
+      {/* hidden when answers are concealed (monthly checkpoint, retest): a test screen stays as it was */}
+      {reveal ? <RecordCompare resetKey={exercise.id} compare={!audio.unavailable} /> : null}
       <SelfRating chosen={chosen} locked={locked} onRate={rate} />
     </ExerciseShell>
+    </PlaybackScope>
   );
 }

@@ -24,8 +24,9 @@ function show(ex: Exercise, reveal?: boolean) {
   return { onAnswer, source, ...view };
 }
 
+const REPEAT = exercise("d001-pron-03", "repeat_after_me");
 const SPEAKING = [
-  exercise("d001-pron-03", "repeat_after_me"),
+  REPEAT,
   exercise("d001-speak-01", "shadowing"),
   exercise("d001-speak-02", "speak_answer"),
 ];
@@ -51,7 +52,7 @@ describe("the record block in the speaking exercises", () => {
   });
 
   it("repeat_after_me: record, listen to mine, then the original stops mine; the rating is still the only answer", async () => {
-    const ex = SPEAKING[0];
+    const ex = REPEAT;
     const { onAnswer, source } = show(ex);
     const block = screen.getByRole("region", BLOCK);
     await userEvent.click(within(block).getByRole("button", { name: "อัดเสียง" }));
@@ -69,7 +70,7 @@ describe("the record block in the speaking exercises", () => {
   });
 
   it("repeat_after_me: a retry-round remount (new key) discards the recording", async () => {
-    const ex = SPEAKING[0];
+    const ex = REPEAT;
     const source = fakeAudio();
     const el = (k: string) => <div key={k}>{renderExercise(ex, { vocab: {}, onAnswer: vi.fn(), onContinue: vi.fn() })}</div>;
     const view = renderWithAudio(el("a"), source);
