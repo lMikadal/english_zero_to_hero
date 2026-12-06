@@ -100,22 +100,20 @@ const BONUS_AWARE: readonly ((ctx: RuleContext) => Problem[])[] = [checkGlossUni
 
 /**
  * Every rule, run so that the bonus decks (content/vocab/oxford-3000-bonus/) can never change a course result:
- * 1. the course rules run on the bank WITHOUT the bonus entries: a bonus "record" verb cannot lend its IPA, forms or part
- *    of speech to the taught "record" noun (several rules build word -> entry tables from the bank);
+ * 1. the course rules run on the context as built: `ctx.bank` is the course bank (buildContext keeps the decks in
+ *    `ctx.bonus`), so a bonus "record" verb cannot lend its IPA, forms or part of speech to the taught "record" noun;
  * 2. the same rules run once more on the bonus entries alone (no lessons, no checkpoints, nothing taught), and only the
  *    problems inside the bonus files are kept: the entry checks (vocab-forms, word-blocklist, bath-vowel ...) still apply;
- * 3. BONUS_AWARE rules read everything; they put the bonus entries last, so their problems land on the bonus side.
+ * 3. BONUS_AWARE rules read `ctx.bonus` as well; their problems land on the bonus side.
  * Problems keep the order of the rule list.
  */
 export function checkContentRules(data: ContentData): Problem[] {
   const ctx = buildContext(data);
-  const bonusFree = (bank: RuleContext["bank"]) => new Map([...bank].filter(([, { file }]) => !isBonusFile(file)));
-  const course: RuleContext = { ...ctx, bank: bonusFree(ctx.bank) };
-  const entriesOnly: RuleContext = { lessons: [], checkpoints: [], units: [], taughtIn: new Map(), bank: new Map([...ctx.bank].filter(([, { file }]) => isBonusFile(file))) };
+  const entriesOnly: RuleContext = { lessons: [], checkpoints: [], units: [], taughtIn: new Map(), bank: ctx.bonus, bonus: new Map() };
   return allRules().flatMap((rule) =>
     BONUS_AWARE.includes(rule)
       ? rule(ctx)
-      : [...rule(course), ...(entriesOnly.bank.size ? rule(entriesOnly).filter((p) => isBonusFile(p.file)) : [])],
+      : [...rule(ctx), ...(entriesOnly.bank.size ? rule(entriesOnly).filter((p) => isBonusFile(p.file)) : [])],
   );
 }
 

@@ -43,12 +43,10 @@ export function checkGlossUniqueness(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
   const exact = new Map<string, string>(); // gloss item as shown -> first taught entry id
   const base = new Map<string, string>(); // item without qualifier -> first entry id
-  // taught words in teaching order, then the bonus decks (they share the review queue, so their cards must differ too)
-  const ids = [
-    ...[...ctx.taughtIn.entries()].sort((a, b) => a[1].day - b[1].day || a[0].localeCompare(b[0])).map(([id]) => id),
-    ...bonusEntries(ctx).filter((b) => !ctx.taughtIn.has(b.id)).map((b) => b.id),
-  ];
-  for (const id of ids) {
+  const entryOf = (id: string) => ctx.bank.get(id) ?? ctx.bonus.get(id);
+  // taught words in teaching order (exactly as before the decks existed)
+  const taught = [...ctx.taughtIn.entries()].sort((a, b) => a[1].day - b[1].day || a[0].localeCompare(b[0])).map(([id]) => id);
+  for (const id of taught) {
     const entry = ctx.bank.get(id);
     if (!entry) continue;
     const seenBase = new Set<string>();
@@ -58,7 +56,7 @@ export function checkGlossUniqueness(ctx: RuleContext): Problem[] {
       else {
         problems.push({
           rule: GLOSS_RULE, file: entry.file, id,
-          message: `th "${entry.item.th}": the gloss item "${item}" is also a gloss item of ${other} ("${ctx.bank.get(other)?.item.th}"); the Thai->English flashcards cannot tell them apart. Rewrite one gloss to disambiguate it (e.g. add a qualifier in parentheses or a distinguishing word).`,
+          message: `th "${entry.item.th}": the gloss item "${item}" is also a gloss item of ${other} ("${entryOf(other)?.item.th}"); the Thai->English flashcards cannot tell them apart. Rewrite one gloss to disambiguate it (e.g. add a qualifier in parentheses or a distinguishing word).`,
         });
         continue;
       }
@@ -68,10 +66,51 @@ export function checkGlossUniqueness(ctx: RuleContext): Problem[] {
       else if (nearOther !== id && !seenBase.has(b)) {
         problems.push({
           rule: GLOSS_RULE, severity: "warning", file: entry.file, id,
-          message: `near-clash: the gloss item "${item}" matches "${b}" in ${nearOther} ("${ctx.bank.get(nearOther)?.item.th}") once the parenthetical qualifiers are removed. The cards differ only by their qualifier; check that a learner can still tell them apart.`,
+          message: `near-clash: the gloss item "${item}" matches "${b}" in ${nearOther} ("${entryOf(nearOther)?.item.th}") once the parenthetical qualifiers are removed. The cards differ only by their qualifier; check that a learner can still tell them apart.`,
         });
       }
       seenBase.add(b);
+    }
+  }
+  problems.push(...bonusGlossProblems(ctx, exact, entryOf));
+  return problems;
+}
+
+/**
+ * The bonus decks share the review queue with the taught words, so their Thai -> English cards must differ too. A bonus
+ * item may share its main text with another entry (a true synonym: dad "พ่อ (คำเรียกแบบเป็นกันเอง)" next to father "พ่อ")
+ * when the bonus item carries a bracketed hint (the card shows the whole gloss, bracket included). Errors: the identical
+ * item (bracket included), or a shared main text with no bracket on the bonus item. No near-clash warnings.
+ */
+function bonusGlossProblems(ctx: RuleContext, taughtExact: ReadonlyMap<string, string>, entryOf: (id: string) => { item: { th: string } } | undefined): Problem[] {
+  const problems: Problem[] = [];
+  const ids = bonusEntries(ctx).filter((b) => !ctx.taughtIn.has(b.id)).map((b) => b.id);
+  const exact = new Map(taughtExact);
+  const bases = new Map<string, { id: string; item: string }[]>(); // main text -> every taught or bonus item that has it
+  const addBase = (item: string, id: string) => bases.set(glossBase(item), [...(bases.get(glossBase(item)) ?? []), { id, item }]);
+  for (const [tid] of ctx.taughtIn) for (const item of glossItems(ctx.bank.get(tid)?.item.th ?? "")) addBase(item, tid);
+  for (const id of ids) for (const item of glossItems(ctx.bonus.get(id)!.item.th)) addBase(item, id);
+  for (const id of ids) {
+    const entry = ctx.bonus.get(id)!;
+    for (const item of new Set(glossItems(entry.item.th))) {
+      const other = exact.get(item);
+      if (other !== undefined && other !== id) {
+        problems.push({
+          rule: GLOSS_RULE, file: entry.file, id,
+          message: `th "${entry.item.th}": the gloss item "${item}" is also a gloss item of ${other} ("${entryOf(other)?.item.th}"); the Thai->English flashcards cannot tell them apart. Rewrite one gloss to disambiguate it (e.g. add a qualifier in parentheses or a distinguishing word).`,
+        });
+        continue;
+      }
+      exact.set(item, id);
+      const b = glossBase(item);
+      // another entry with the same main text but a different item (an identical item is the error above, on the later one)
+      const others = [...new Set((bases.get(b) ?? []).filter((o) => o.id !== id && o.item !== item).map((o) => o.id))];
+      if (others.length && b === item) {
+        problems.push({
+          rule: GLOSS_RULE, file: entry.file, id,
+          message: `th "${entry.item.th}": the gloss item "${item}" is also the main text of ${others.map((o) => `${o} ("${entryOf(o)?.item.th}")`).join(", ")}. A bonus word may share it only with a bracket that tells the two cards apart, e.g. "พ่อ (คำเรียกแบบเป็นกันเอง)" for dad next to father "พ่อ".`,
+        });
+      }
     }
   }
   return problems;
