@@ -1,0 +1,367 @@
+{
+  "day": 359,
+  "phase": 4,
+  "week": 52,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: what people said",
+    "th": "ทบทวน: เล่าว่าใครพูดอะไร"
+  },
+  "objectives": [
+    {
+      "en": "Report what people said: Nan said that she would lead the team",
+      "th": "เล่าคำพูดของคนอื่น: Nan said that she would lead the team"
+    },
+    {
+      "en": "Report questions and requests: Emma asked me if I liked my school. She told us to bring photos",
+      "th": "เล่าคำถามและคำขอ: Emma asked me if I liked my school. She told us to bring photos"
+    },
+    {
+      "en": "Use the words statement and conversation",
+      "th": "ใช้คำ statement และ conversation"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-statement",
+    "v-conversation"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d359-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม that พูดเบา /ðət/ เน้น said, lead และ team"
+          },
+          "text": "She said that she would lead the team.",
+          "ipa": "/ʃi sed ðət ʃi wʊd liːd ðə tiːm/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d359-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: เล่าคำพูดของคนอื่น",
+          "bodyTh": "บอกเล่า: กาลถอยหนึ่งขั้น am / is → was, will → would, can → could, have done → had done\nเวลาและที่: today → that day, tomorrow → the next day, here → there\nคำถาม: asked (me) if / where + ประธาน + กริยา (ไม่สลับ)\nขอให้ทำ: told / asked + คน + to (ไม่ทำ = not to)\nผิดบ่อย: She asked me where did I live ✗ → She asked me where I lived ✓",
+          "examples": [
+            {
+              "en": "Nan said that she was nervous.",
+              "th": "แนนบอกว่าเธอประหม่า"
+            },
+            {
+              "en": "Emma asked me if I liked my school.",
+              "th": "เอ็มม่าถามฉันว่าฉันชอบโรงเรียนไหม"
+            },
+            {
+              "en": "She told the pupils not to copy from the internet.",
+              "th": "เธอบอกนักเรียนว่าอย่าลอกจากอินเทอร์เน็ต"
+            }
+          ],
+          "structures": [
+            "reported-statements",
+            "reported-questions",
+            "reported-commands"
+          ]
+        },
+        {
+          "id": "d359-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-statement"
+            },
+            {
+              "vocabId": "v-conversation"
+            }
+          ]
+        },
+        {
+          "id": "d359-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเอ็มม่าเล่าเรื่องที่คุยกับแนน แล้วตอบคำถาม"
+          },
+          "audioText": "Emma: I had a long conversation with Nan today for the magazine. She said that she had been very nervous before the interview. She told me that the head teacher had asked her about a failure. And she said that she would lead a team of six teachers from next term.",
+          "question": {
+            "en": "How did Nan feel before the interview?",
+            "th": "แนนรู้สึกอย่างไรก่อนการสัมภาษณ์"
+          },
+          "choices": [
+            "Very nervous",
+            "Very bored",
+            "Very tired"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d359-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังลีโอเล่าว่าเอ็มม่าถามอะไร แล้วตอบคำถาม"
+          },
+          "audioText": "Leo: Emma asked me a lot of questions for the magazine. First she asked me if I liked my school. Then she asked me what my favourite food was, and I said pizza! At the end she asked me where I wanted to go next year.",
+          "question": {
+            "en": "What was Emma's first question?",
+            "th": "คำถามแรกของเอ็มม่าคืออะไร"
+          },
+          "choices": [
+            "If Leo liked his school",
+            "What Leo's favourite food was",
+            "Where Leo wanted to go"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d359-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังโรสเล่าว่าเอ็มม่าบอกนักเรียนอย่างไร แล้วตอบคำถาม"
+          },
+          "audioText": "Rose: On Monday Emma told the pupils to write their stories at home. She asked them not to copy from the internet, and she told them to bring a photo. She said that she would collect the stories the next day. And she did: on Tuesday every pupil brought a story!",
+          "question": {
+            "en": "What did Emma ask the pupils not to do?",
+            "th": "เอ็มม่าขอให้นักเรียนไม่ทำอะไร"
+          },
+          "choices": [
+            "Copy from the internet",
+            "Bring a photo",
+            "Write at home"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d359-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Nan said that she would lead the team from next term.",
+          "accept": [
+            "Nan said that she'd lead the team from next term."
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d359-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Nan said that she had been nervous.",
+            "She said that she would lead the team.",
+            "Emma asked me if I liked my school.",
+            "She asked me what my favourite food was.",
+            "She told the pupils to bring a photo.",
+            "She asked them not to copy from the internet.",
+            "She said that she would collect the stories the next day.",
+            "\"I am tired\" is a statement, not a question.",
+            "We had a long conversation."
+          ]
+        },
+        {
+          "id": "d359-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "เล่าบทสนทนาหนึ่งเรื่องในสัปดาห์นี้: ใครพูดอะไร ถามอะไร หรือขอให้คุณทำอะไร ใช้ said that, asked me if และ told me to"
+          },
+          "prompt": "Report a conversation from this week. What did the person say? What did they ask you? What did they tell you to do?",
+          "sampleAnswer": "Yesterday my sister called me. She said that she was tired. She asked me if I could help her on Saturday, and she told me to bring my car.",
+          "keywords": [
+            "said",
+            "asked"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: five minutes with Ray",
+        "th": "อ่าน: ห้านาทีกับเรย์"
+      },
+      "exercises": [
+        {
+          "id": "d359-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Five minutes with Ray. Last week I had a long conversation with Ray, Leo's grandfather. He told me that he had retired ten years before, and he said that he walked every morning. I asked him if he had any regrets. He said that he had never travelled far when he was young. \"Then travel while you are young!\" he told me. I wrote his statement in my notebook. At the end I asked him what his secret was. He laughed and said that it was a good conversation with his family every day. (Emma)",
+          "questions": [
+            {
+              "question": {
+                "en": "What did Ray tell Emma to do?",
+                "th": "เรย์บอกให้เอ็มม่าทำอะไร"
+              },
+              "choices": [
+                "Travel while she is young",
+                "Walk every morning",
+                "Call her family"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What regret did Ray talk about?",
+                "th": "เรย์พูดถึงเรื่องที่เสียดายเรื่องอะไร"
+              },
+              "choices": [
+                "He had never travelled far when he was young.",
+                "He had retired too early.",
+                "He had never had a family."
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What did Emma ask Ray at the end?",
+                "th": "ตอนท้ายเอ็มม่าถามเรย์ว่าอะไร"
+              },
+              "choices": [
+                "What his secret was",
+                "If he had any regrets",
+                "Where he walked"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d359-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ประโยคบอกเล่า; การพูดคุย)"
+          },
+          "text": "\"I am tired\" is a ___, not a question. Emma had a long ___ with Ray.",
+          "answer": [
+            "statement",
+            "conversation"
+          ]
+        },
+        {
+          "id": "d359-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานแนนบอกว่าเธอจะเป็นหัวหน้าทีมตั้งแต่เทอมหน้า",
+          "accept": [
+            "Yesterday Nan said that she would lead the team from next term",
+            "Yesterday, Nan said that she would lead the team from next term",
+            "Yesterday Nan said that she'd lead the team from next term",
+            "Yesterday, Nan said that she'd lead the team from next term",
+            "Yesterday Nan said that she was going to lead the team from next term",
+            "Yesterday, Nan said that she was going to lead the team from next term",
+            "Yesterday Nan said that she will lead the team from next term",
+            "Yesterday, Nan said that she will lead the team from next term",
+            "Yesterday Nan said she would lead the team from next term",
+            "Yesterday, Nan said she would lead the team from next term",
+            "Yesterday Nan said she'd lead the team from next term",
+            "Yesterday, Nan said she'd lead the team from next term",
+            "Yesterday Nan said she was going to lead the team from next term",
+            "Yesterday, Nan said she was going to lead the team from next term",
+            "Yesterday Nan said she will lead the team from next term",
+            "Yesterday, Nan said she will lead the team from next term"
+          ]
+        },
+        {
+          "id": "d359-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เมื่อวานเอ็มม่าถามลีโอว่าเขาชอบโรงเรียนไหม",
+          "accept": [
+            "Yesterday Emma asked Leo if he liked his school",
+            "Yesterday, Emma asked Leo if he liked his school",
+            "Yesterday Emma asked Leo if he liked the school",
+            "Yesterday, Emma asked Leo if he liked the school",
+            "Yesterday Emma asked Leo if he liked school",
+            "Yesterday, Emma asked Leo if he liked school",
+            "Yesterday Emma asked Leo whether he liked his school",
+            "Yesterday, Emma asked Leo whether he liked his school",
+            "Yesterday Emma asked Leo whether he liked the school",
+            "Yesterday, Emma asked Leo whether he liked the school",
+            "Yesterday Emma asked Leo whether he liked school",
+            "Yesterday, Emma asked Leo whether he liked school"
+          ]
+        },
+        {
+          "id": "d359-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "โรสบอกให้ลีโอเอาร่มไปด้วย",
+          "accept": [
+            "Rose told Leo to take an umbrella",
+            "Rose told Leo to take his umbrella",
+            "Rose told Leo to take the umbrella",
+            "Rose told Leo to bring an umbrella",
+            "Rose told Leo to bring his umbrella",
+            "Rose told Leo to bring the umbrella",
+            "Rose told Leo to take an umbrella with him",
+            "Rose told Leo to take his umbrella with him",
+            "Rose told Leo to take the umbrella with him"
+          ]
+        },
+        {
+          "id": "d359-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5 ประโยคเล่าบทสนทนาของคุณ: ใครพูดอะไร (He / She said that ...), ถามอะไร (asked me if / what ...) และขอให้ทำอะไร (told me to ...)"
+          },
+          "prompt": "Write five sentences about a conversation that you had this week. Use said that, asked me if and told me to.",
+          "minWords": 30
+        },
+        {
+          "id": "d359-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-conversation"
+        }
+      ]
+    }
+  ]
+}
