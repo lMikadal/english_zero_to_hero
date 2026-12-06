@@ -7,6 +7,7 @@ import { readContent } from "@/lib/content/loader";
 import { canonicalAnswer } from "./equivalents";
 import { matchesAny } from "./normalize";
 import { SPELLING_PAIRS, foldSpelling, isSenseDependent, otherSpelling } from "./spelling";
+import { isBonusFile } from "@/lib/bonus/config";
 
 describe("UK and US spellings fold in grading (both directions)", () => {
   it.each([
@@ -71,7 +72,7 @@ describe("the closed table", () => {
   });
   it("no table word on one side is a DIFFERENT word of the vocab bank (an entry may only hold its own pair)", () => {
     const { vocab } = readContent(path.resolve(import.meta.dirname, "../../../content"));
-    const heads = new Set(vocab.flatMap(({ items }) => items.map((i) => i.word.toLowerCase())));
+    const heads = new Set(vocab.filter(({ file }) => !isBonusFile(file)).flatMap(({ items }) => items.map((i) => i.word.toLowerCase()))); // the course bank: the decks change nothing the course grades
     const clashes = SPELLING_PAIRS.filter(([uk, us]) => heads.has(uk) && heads.has(us)).map(([uk, us]) => `${uk}/${us}`);
     expect(clashes).toEqual([]);
   });

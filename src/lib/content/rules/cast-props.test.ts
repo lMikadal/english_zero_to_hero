@@ -8,6 +8,7 @@ import path from "node:path";
 import { readContent } from "../loader";
 import { cpOf } from "./checkpoint-test-support";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
+import { isBonusFile } from "@/lib/bonus/config";
 
 const claims = (t: string) => propClaims(t).map((c) => [c.owner, c.noun, c.colour]);
 const read = (day: number, text: string, n = 1): Exercise => ({
@@ -85,7 +86,7 @@ describe("COLOUR_WORDS", () => {
 describe("COLOUR_WORDS and the real vocab bank", () => {
   it("every colour word except the US spelling is an entry of the bank", () => {
     const { vocab } = readContent(path.resolve(import.meta.dirname, "../../../../content"));
-    const heads = new Set(vocab.flatMap(({ items }) => items.map((i) => i.word.toLowerCase())));
+    const heads = new Set(vocab.filter(({ file }) => !isBonusFile(file)).flatMap(({ items }) => items.map((i) => i.word.toLowerCase()))); // course entries only
     expect(COLOUR_WORDS.filter((c) => c !== "gray" && !heads.has(c))).toEqual([]);
   });
 });
