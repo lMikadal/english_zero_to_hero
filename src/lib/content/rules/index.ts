@@ -78,6 +78,7 @@ import { checkAsAsForm, checkBothEitherForm, checkMakeDoForm, checkPassiveForm, 
 import { checkButComma, checkFirstDeterminer, checkPosSense, checkSampleCopiesModel, checkThaiSynonymAccept, checkUseInSentenceCopy } from "./sense-and-style";
 import { checkRelativeAccept, checkRelativeForm } from "./relative-form";
 import { checkCardPlanningNote, checkModelLength } from "./model-length";
+import { checkModelMeetsChecklist, checkOpenerNotLast, checkStudentAccept } from "./finale-checks";
 import { checkIfWhetherAccept, checkReportedCommandForm, checkReportedForm, checkReportedQuestionOrder, checkReportedSameDayShift, checkReportedThatAccept } from "./reported-form";
 import { checkItAdjToAccept, checkItAdjToForm } from "./it-adj-to-form";
 import { checkThirdConditionalForm, checkThirdConditionalMixed } from "./third-conditional-form";
@@ -165,6 +166,9 @@ export function checkContentRules(data: ContentData): Problem[] {
     ...checkIdiomOnce(ctx),
     ...checkModelLength(ctx),
     ...checkCardPlanningNote(ctx),
+    ...checkModelMeetsChecklist(ctx),
+    ...checkOpenerNotLast(ctx),
+    ...checkStudentAccept(ctx),
     ...checkStrictContraction(ctx),
     ...checkTenselessPastPrompt(ctx),
     ...checkBathVowel(ctx),
