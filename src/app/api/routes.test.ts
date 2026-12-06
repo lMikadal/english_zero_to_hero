@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { POST as postAttempts } from "./attempts/route";
+import { POST as postBonusLearn } from "./bonus/learn/route";
 import { POST as postCheckpoint } from "./checkpoints/complete/route";
 import { POST as postComplete } from "./lessons/complete/route";
 import { POST as postPractice } from "./practice/complete/route";
@@ -11,7 +12,7 @@ const post = (url: string, body: string, headers: Record<string, string> = { "co
   new Request(`http://localhost${url}`, { method: "POST", body, headers });
 
 describe("route handlers answer without touching the database", () => {
-  const routes = [[postAttempts, "/api/attempts"], [postComplete, "/api/lessons/complete"], [postPractice, "/api/practice/complete"], [postCheckpoint, "/api/checkpoints/complete"], [postReviews, "/api/reviews"], [postReviewComplete, "/api/reviews/complete"]] as const;
+  const routes = [[postAttempts, "/api/attempts"], [postComplete, "/api/lessons/complete"], [postPractice, "/api/practice/complete"], [postCheckpoint, "/api/checkpoints/complete"], [postReviews, "/api/reviews"], [postReviewComplete, "/api/reviews/complete"], [postBonusLearn, "/api/bonus/learn"]] as const;
   it("400 for unparseable JSON", async () => {
     for (const [route, url] of routes) {
       const res = await route(post(url, "{not json"));
@@ -23,6 +24,9 @@ describe("route handlers answer without touching the database", () => {
     for (const [route, url] of routes) expect((await route(post(url, "{}"))).status).toBe(400);
     expect((await postAttempts(post("/api/attempts", '{"attempts":[]}'))).status).toBe(400);
     expect((await postReviews(post("/api/reviews", '{"reviews":[]}'))).status).toBe(400);
+    const learn = { id: "7b0f6f4e-5c1b-4f55-9a43-0d1c2e3f4a5b", level: "A1", vocabIds: ["v-afraid"], learnedAt: "2026-11-28T10:00:00.000Z" };
+    expect((await postBonusLearn(post("/api/bonus/learn", JSON.stringify({ ...learn, vocabIds: [] })))).status).toBe(400);
+    expect((await postBonusLearn(post("/api/bonus/learn", JSON.stringify({ ...learn, level: "C1" })))).status).toBe(400);
   });
   it("415 for a non-JSON content type", async () => {
     for (const [route, url] of routes) expect((await route(post(url, "{}", { "content-type": "text/plain" }))).status).toBe(415);

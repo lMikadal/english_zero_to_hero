@@ -153,3 +153,27 @@ describe("topWeakPoints", () => {
 
   it("an empty list stays empty", () => expect(topWeakPoints([])).toEqual([]));
 });
+
+// Bonus word decks (docs/VOCABULARY.md 8): a learned bonus word is an ordinary carded word, so it counts as learned / known
+// and in its Oxford level's row (B2 included); the estimated level still never goes above B1.
+describe("bonus words in the overview", () => {
+  it("known bonus words of every level (B2 too) are counted, but the estimate stays capped at B1", () => {
+    const bank: Record<string, VocabBankItem> = {};
+    const levels = ["A1", "A2", "B1", "B2"] as const;
+    const ids = Array.from({ length: 3200 }, (_, i) => `v-w${i}`);
+    ids.forEach((id, i) => (bank[id] = { id, oxford: { list: "3000", level: levels[i % 4] } }));
+    const words = ids.map(knownWord);
+    const all = [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360].map((afterDay) => ({ afterDay, score: 1 }));
+    const out = buildProgressOverview({
+      ...fresh,
+      vocab: (id) => bank[id] ?? null,
+      cards: words.flatMap((w) => w.cards),
+      reviews: words.flatMap((w) => w.reviews),
+      progress: Array.from({ length: 365 }, (_, i) => done(i + 1)),
+      checkpoints: all,
+    });
+    expect(out.words.known).toBe(3200);
+    expect(out.words.byLevel.map((l) => [l.level, l.known])).toEqual([["A1", 800], ["A2", 800], ["B1", 800], ["B2", 800]]);
+    expect(out.cefr).toEqual({ level: "B1", next: null, percentToNext: null });
+  });
+});
