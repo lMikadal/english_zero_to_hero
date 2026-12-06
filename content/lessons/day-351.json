@@ -372,7 +372,8 @@
           "accept": [
             "For example, a short message can help a worried parent",
             "For example, a short message can help worried parents",
-            "For example, short messages can help worried parents"
+            "For example, short messages can help worried parents",
+            "For example, short messages can help a worried parent"
           ]
         },
         {
@@ -390,7 +391,7 @@
             },
             {
               "en": "Young children often cannot express their feelings in words.",
-              "th": "เด็กบางคนแสดงความรู้สึกออกมาเป็นคำพูดไม่ได้"
+              "th": "เด็กเล็กมักแสดงความรู้สึกออกมาเป็นคำพูดไม่ได้"
             }
           ]
         },

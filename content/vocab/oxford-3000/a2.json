@@ -8258,7 +8258,7 @@
     "ipa": { "us": "/ˈsoʊʃl/", "uk": "/ˈsəʊʃl/" },
     "th": "ทางสังคม, เกี่ยวกับการพบปะผู้คน",
     "topics": ["communication", "technology"],
-    "examples": [{ "en": "Ray has a busy social life.", "th": "เรย์พบปะผู้คนบ่อย" }, { "en": "Social media helps me stay in contact with friends.", "th": "โซเชียลมีเดียช่วยให้ฉันติดต่อกับเพื่อน ๆ ได้" }],
+    "examples": [{ "en": "Ray has a busy social life.", "th": "เรย์พบปะผู้คนบ่อย" }, { "en": "Social media helps me stay in touch with friends.", "th": "โซเชียลมีเดียช่วยให้ฉันติดต่อกับเพื่อน ๆ ได้" }],
     "collocations": ["social media", "a social life"],
     "forms": { "gradable": "no" }
   },

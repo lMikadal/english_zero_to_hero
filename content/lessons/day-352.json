@@ -144,7 +144,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Nan: Did you see the job advertisement? I'm not sure about it. I've never been a team leader. Rose: But you have the right background. You've taught for twelve years, and you're very patient. Nan: That's true. And I can work in an independent way. Rose: So apply! You're the best candidate.",
+          "audioText": "Nan: Did you see the job advertisement? I'm not sure about it. I've never been a team leader. Rose: But you have the right background. You've taught for twelve years, and you're very patient. Nan: That's true. And I am independent. I can work alone. Rose: So apply! You're the best candidate.",
           "question": {
             "en": "Why is Nan not sure about the job?",
             "th": "ทำไมแนนไม่แน่ใจเรื่องงานนี้"
@@ -189,7 +189,7 @@
             "I have a background in teaching.",
             "I am patient with children.",
             "Good communication is important in a team.",
-            "I can work in an independent way.",
+            "I am independent, and I can work alone.",
             "She is ambitious, but she is also kind.",
             "I think I am the right candidate."
           ]
@@ -201,7 +201,7 @@
             "th": "ตอบด้วยเสียง: บอกว่าคุณเหมาะกับงานในฝันหนึ่งงานเพราะอะไร ใช้ background และคำคุณศัพท์บอกนิสัยสองคำ"
           },
           "prompt": "Think of a job that you would like. Tell me about your background, and say why you are a good candidate. Use two words for your qualities, for example patient, independent, ambitious or reliable.",
-          "sampleAnswer": "I would like to work in a hotel. I have a background in sales, and I speak some English. I am patient with customers, and I can work in an independent way. I think I am a good candidate.",
+          "sampleAnswer": "I would like to work in a hotel. I have a background in sales, and I speak some English. I am patient with customers, and I am independent. I think I am a good candidate.",
           "keywords": [
             "background",
             "candidate"
@@ -222,7 +222,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Subject: The team leader job. Dear head teacher, I am writing to apply for the team leader job next term. I am a qualified teacher, and I have taught at this school for twelve years, so I know our pupils and their families well. My background is in teaching young children, and I am patient and calm in difficult situations. I believe that good communication is the key to a happy team. I can work in an independent way, but I also love to share ideas with my colleagues. I am ambitious for our pupils, and I would like to help our teachers to grow. I look forward to hearing from you. Kind regards, Nan",
+          "text": "Subject: The team leader job. Dear Head Teacher, I am writing to apply for the team leader job next term. I am a qualified teacher, and I have taught at this school for twelve years, so I know our pupils and their families well. My background is in teaching young children, and I am patient and calm in difficult situations. I believe that good communication is the key to a happy team. I am independent and can work alone, but I also love to share ideas with my colleagues. I am ambitious for our pupils, and I would like to help our teachers to grow. I look forward to hearing from you. Kind regards, Nan",
           "questions": [
             {
               "question": {
@@ -294,7 +294,11 @@
             "The school wants to hire a qualified teacher",
             "The school would like to hire a qualified teacher",
             "The school wants to employ a qualified teacher",
-            "The school would like to employ a qualified teacher"
+            "The school would like to employ a qualified teacher",
+            "The school wants to hire qualified teachers",
+            "The school would like to hire qualified teachers",
+            "The school wants to employ qualified teachers",
+            "The school would like to employ qualified teachers"
           ]
         },
         {
@@ -308,7 +312,8 @@
             "Good communication is important in a team",
             "Good communication is important in teams",
             "Good communication is important in a group",
-            "In a team, good communication is important"
+            "In a team, good communication is important",
+            "Good communication is important for a team"
           ]
         },
         {

@@ -287,7 +287,9 @@
           "th": "เอ็มม่า ซึ่งมาจากอังกฤษ สอนภาษาอังกฤษที่โรงเรียนของโรส",
           "accept": [
             "Emma, who comes from England, teaches English at Rose's school",
-            "Emma, who is from England, teaches English at Rose's school"
+            "Emma, who is from England, teaches English at Rose's school",
+            "Emma, who came from England, teaches English at Rose's school",
+            "Emma, who is English, teaches English at Rose's school"
           ]
         },
         {
@@ -307,7 +309,9 @@
             "Although it is hot, Emma walks to the station every morning",
             "Emma walks to the station every morning although it is hot",
             "Although it's hot, Emma walks to the station every morning",
-            "Emma walks to the station every morning although it's hot"
+            "Emma walks to the station every morning although it's hot",
+            "Although the weather is hot, Emma walks to the station every morning",
+            "Emma walks to the station every morning although the weather is hot"
           ]
         },
         {
@@ -321,7 +325,11 @@
             "Dan reads the news in English in order to learn new words",
             "Dan reads the news in English in order to learn new vocabulary",
             "Dan reads the news in English to learn new words",
-            "Dan reads the news in English to learn new vocabulary"
+            "Dan reads the news in English to learn new vocabulary",
+            "Dan reads English news in order to learn new words",
+            "Dan reads English news to learn new words",
+            "Dan reads English news in order to learn new vocabulary",
+            "Dan reads English news to learn new vocabulary"
           ]
         },
         {

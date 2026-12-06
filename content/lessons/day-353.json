@@ -228,7 +228,7 @@
               },
               "sample": {
                 "en": "I am currently working at a small hotel. I have a background in customer service.",
-                "th": "ตอนนี้ฉันทำงานที่โรงแรมเล็ก ๆ ฉันมีพื้นฐานด้านบริการลูกค้า"
+                "th": "ตอนนี้ผมทำงานที่โรงแรมเล็ก ๆ ผมมีพื้นฐานด้านบริการลูกค้าครับ"
               },
               "hint": {
                 "th": "ใช้ currently และ background"
@@ -241,7 +241,7 @@
               },
               "sample": {
                 "en": "I would like to lead a team, and I want to learn new skills in a bigger organisation.",
-                "th": "ฉันอยากเป็นหัวหน้าทีม และอยากเรียนทักษะใหม่ในองค์กรที่ใหญ่ขึ้น"
+                "th": "ผมอยากเป็นหัวหน้าทีม และอยากเรียนทักษะใหม่ในองค์กรที่ใหญ่ขึ้นครับ"
               },
               "hint": {
                 "th": "บอกเหตุผลหนึ่งหรือสองข้อ"
@@ -254,7 +254,7 @@
               },
               "sample": {
                 "en": "Last year I made a mistake with a booking. It was a failure, but now I check everything twice.",
-                "th": "ปีที่แล้วฉันทำการจองผิดพลาด เป็นความล้มเหลว แต่ตอนนี้ฉันตรวจทุกอย่างสองครั้ง"
+                "th": "ปีที่แล้วผมทำการจองผิดพลาด เป็นความล้มเหลว แต่ตอนนี้ผมตรวจทุกอย่างสองครั้งครับ"
               },
               "hint": {
                 "th": "เล่าเรื่องสั้น ๆ แล้วบอกสิ่งที่ได้เรียนรู้"
@@ -267,7 +267,7 @@
               },
               "sample": {
                 "en": "Yes. When does the job start?",
-                "th": "มีค่ะ งานเริ่มเมื่อไรคะ"
+                "th": "มีครับ งานเริ่มเมื่อไรครับ"
               },
               "hint": {
                 "th": "ถามคำถามหนึ่งข้อ"
@@ -290,7 +290,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "After the interview, Nan called Rose. \"How was it?\" Rose asked. \"I was nervous at first,\" Nan said, \"but the head teacher was kind. She asked me about a failure, so I told her the story of my reading club. Then she asked how I would persuade teachers who are not happy with new ideas. I said that I would listen first and then prove that the idea works.\" \"That's perfect,\" Rose said. \"What about your attitude?\" \"I told them that I want to lead a happy team, not a big organisation.\" The school will choose the best candidate on Friday.",
+          "text": "After the interview, Nan called Rose. \"How was it?\" Rose asked. \"I was nervous at first,\" Nan said, \"but the head teacher was kind. She asked me about a failure, so I told her the story of my reading club. Then she asked how I would persuade teachers who are not happy with new ideas. I said that I would listen first and then prove that the idea works.\" \"That's perfect,\" Rose said. \"What about your attitude?\" \"I told her that I want to lead a happy team, not a big organisation.\" The school will choose the best candidate on Friday.",
           "questions": [
             {
               "question": {
@@ -350,7 +350,7 @@
             ],
             [
               "think outside the box",
-              "คิดนอกกรอบ หาทางใหม่ที่ไม่มีใครเคยลอง"
+              "คิดนอกกรอบ หาวิธีใหม่ที่ไม่ธรรมดา"
             ]
           ],
           "examples": [

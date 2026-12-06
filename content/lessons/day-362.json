@@ -217,7 +217,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Dan's busy year. Dan is used to long days at the hospital. This year he has worked with a lot of children and their families, and his English has helped him to talk to families from other countries. His new suit is ready: he had it made for a colleague's wedding. \"Obviously, I can't wear my hospital clothes to a wedding!\" he laughed. Next spring Dan is going to England, so he will continue his English lessons. \"Shall I teach you some words?\" Emma asked him last week. \"Yes, please,\" he said. \"But not too fast. You speak very fast, don't you?\" Emma smiled. \"I must have forgotten that you are a doctor, not a pupil!\"",
+          "text": "Dan's busy year. Dan is used to long days at the hospital. This year he has worked with a lot of children and their families, and his English has helped him to talk to families from other countries. His new suit is ready: he had it made for a colleague's wedding. \"Obviously, I can't wear my hospital clothes to a wedding!\" he laughed. Next spring Dan is going to England, so he will continue his English lessons. \"Shall I teach you some words?\" Emma asked him last week. \"Yes, please,\" he said. \"But not too fast. You speak very fast, don't you?\" Emma smiled. \"My pupils say that too! I promise I'll take my time.\"",
           "questions": [
             {
               "question": {
@@ -293,7 +293,11 @@
             "You are used to the hot weather now, aren't you",
             "You are used to the hot weather, aren't you",
             "You are used to the hot weather here now, aren't you",
-            "You are used to the hot weather here, aren't you"
+            "You are used to the hot weather here, aren't you",
+            "You're used to hot weather now, aren't you",
+            "You're used to hot weather, aren't you",
+            "You are used to hot weather now, aren't you",
+            "You are used to hot weather, aren't you"
           ]
         },
         {

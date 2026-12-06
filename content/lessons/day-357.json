@@ -56,7 +56,7 @@
           "instruction": {
             "th": "ฟังย่อหน้าตัวอย่างของแดนทั้งหมดก่อน แล้วตอบว่าความเห็นของแดนคืออะไร"
           },
-          "audioText": "Technology at the hospital. In my opinion, technology makes our work at the hospital better. First, it saves time. We can check a patient's results on the computer in a few minutes, so families wait less. Also, it helps communication. Nurses and doctors can share notes, and nobody loses a paper. For example, last month a nurse saw a problem in a child's notes and called me immediately. However, technology is not perfect. When the computers stop, our work stops too, and some doctors look at the screen more than at the patient. In conclusion, technology is a useful tool, but people are still the most important thing in a hospital.",
+          "audioText": "Technology at the hospital. In my opinion, technology makes our work at the hospital better. First, it saves time. We can check a patient's results on the computer in a few minutes, so families wait less. Also, it helps communication. Nurses and doctors can share notes, and nobody loses a document. For example, last month a nurse saw a problem in a child's notes and called me immediately. However, technology is not perfect. When the computers stop, our work stops too, and some doctors look at the screen more than at the patient. In conclusion, technology is a useful tool, but people are still the most important thing in a hospital.",
           "question": {
             "en": "What is Dan's opinion?",
             "th": "ความเห็นของแดนคืออะไร"
@@ -74,7 +74,7 @@
           "instruction": {
             "th": "ฟังอีกครั้งแล้วตอบว่าแดนเขียนอะไรในส่วน However"
           },
-          "audioText": "Technology at the hospital. In my opinion, technology makes our work at the hospital better. First, it saves time. We can check a patient's results on the computer in a few minutes, so families wait less. Also, it helps communication. Nurses and doctors can share notes, and nobody loses a paper. For example, last month a nurse saw a problem in a child's notes and called me immediately. However, technology is not perfect. When the computers stop, our work stops too, and some doctors look at the screen more than at the patient. In conclusion, technology is a useful tool, but people are still the most important thing in a hospital.",
+          "audioText": "Technology at the hospital. In my opinion, technology makes our work at the hospital better. First, it saves time. We can check a patient's results on the computer in a few minutes, so families wait less. Also, it helps communication. Nurses and doctors can share notes, and nobody loses a document. For example, last month a nurse saw a problem in a child's notes and called me immediately. However, technology is not perfect. When the computers stop, our work stops too, and some doctors look at the screen more than at the patient. In conclusion, technology is a useful tool, but people are still the most important thing in a hospital.",
           "question": {
             "en": "What problem does Dan write about after However?",
             "th": "หลัง However แดนเขียนถึงปัญหาอะไร"
@@ -146,7 +146,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Technology at the hospital. In my opinion, technology makes our work at the hospital better. First, it saves time. We can check a patient's results on the computer in a few minutes, so families wait less. Also, it helps communication. Nurses and doctors can share notes, and nobody loses a paper. For example, last month a nurse saw a problem in a child's notes and called me immediately. However, technology is not perfect. When the computers stop, our work stops too, and some doctors look at the screen more than at the patient. In conclusion, technology is a useful tool, but people are still the most important thing in a hospital.",
+          "text": "Technology at the hospital. In my opinion, technology makes our work at the hospital better. First, it saves time. We can check a patient's results on the computer in a few minutes, so families wait less. Also, it helps communication. Nurses and doctors can share notes, and nobody loses a document. For example, last month a nurse saw a problem in a child's notes and called me immediately. However, technology is not perfect. When the computers stop, our work stops too, and some doctors look at the screen more than at the patient. In conclusion, technology is a useful tool, but people are still the most important thing in a hospital.",
           "questions": [
             {
               "question": {
@@ -225,7 +225,11 @@
           "th": "ข้อแรก ช่วยประหยัดเวลา",
           "accept": [
             "First, it saves time",
-            "First, it saves us time"
+            "First, it saves us time",
+            "First, it helps save time",
+            "First, it helps us save time",
+            "First, it helps to save time",
+            "First, it helps us to save time"
           ],
           "strict": true
         },

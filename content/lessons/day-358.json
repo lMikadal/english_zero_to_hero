@@ -194,7 +194,7 @@
             "th": "เล่าเรื่องสั้น ๆ จากปีนี้: วันที่มีบางอย่างผิดพลาดเพราะคุณลืมบางอย่างไว้ ใช้ When I got to ..., I realised that I had ..."
           },
           "prompt": "Tell a short story from your year. What went wrong? Use When I got to ..., I realised that I had ...",
-          "sampleAnswer": "When I got to work last Monday, I realised that I had left my lunch at home. I had been very busy that morning. So I bought some noodles near the office.",
+          "sampleAnswer": "When I got to work last Monday, I realised that I had left my lunch at home. I was very busy that morning. So I bought some noodles near the office.",
           "keywords": [
             "when",
             "had"
@@ -215,7 +215,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Stories from our year. Rose and Emma are making a magazine for the end of the year at their school, so they asked their families and friends for short stories. Here are three of them. Ray: \"I have been walking every morning since I retired. This year I also taught myself to stand on one leg. It's good for your balance!\" Dan: \"I have been preparing for my trip to England. I haven't been there yet, but my list has been written, and I'm going to apply for my visa soon. My English vocabulary has been growing too.\" Emma: \"When I arrived in Bangkok, I had never eaten food that was so spicy. At first I drank a lot of water at every meal! Now Thai lunch is my favourite meal of the day, and I have been studying Thai grammar twice a week.\"",
+          "text": "Stories from our year. Rose and Emma are making a magazine for the end of the year at their school, so they asked their families and friends for short stories. Here are three of them. Ray: \"I have been walking every morning since I retired. This year I also taught myself to stand on one leg. It's good for your balance!\" Dan: \"I have been preparing for my trip to England. I haven't been there yet, but a reservation has been made at a hotel, and I'm going to apply for my visa soon. My English vocabulary has been growing too.\" Emma: \"When I arrived in Bangkok, I had never eaten food that was so spicy. At first I drank a lot of water at every meal! Now Thai lunch is my favourite meal of the day, and I have been studying Thai grammar twice a week.\"",
           "questions": [
             {
               "question": {

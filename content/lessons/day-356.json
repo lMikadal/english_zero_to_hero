@@ -53,7 +53,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "ทบทวน: โครงย่อหน้าแสดงความเห็น",
-          "bodyTh": "ความเห็น: In my opinion, ...\nเหตุผล: First, ... Also, ...\nตัวอย่าง: For example, ...\nอีกด้านหนึ่ง: However, ...\nสรุป: In conclusion, ... (บอกความเห็นซ้ำด้วยคำใหม่)\nผิดบ่อย: In conclusion I think that phones are useful ✗ → In conclusion, phones are useful ✓",
+          "bodyTh": "ความเห็น: In my opinion, ...\nเหตุผล: First, ... Also, ...\nตัวอย่าง: For example, ...\nอีกด้านหนึ่ง: However, ...\nสรุป: In conclusion, ... (บอกความเห็นซ้ำด้วยคำใหม่)\nผิดบ่อย: In the conclusion, phones are useful ✗ → In conclusion, phones are useful ✓",
           "examples": [
             {
               "en": "In my opinion, every team needs good communication.",
@@ -96,7 +96,7 @@
           "instruction": {
             "th": "ฟังแล้วตอบคำถาม"
           },
-          "audioText": "Emma: Nan persuaded me! I'm going to try the reading app in my class next term. It's an effective way to practise, and the pupils can work in an independent way. But I'll be patient. Some pupils need more time.",
+          "audioText": "Emma: Nan persuaded me! I'm going to try the reading app in my class next term. It's an effective way to practise, and the pupils can work alone. But I'll be patient. Some pupils need more time.",
           "question": {
             "en": "Why does Emma want to try the reading app?",
             "th": "ทำไมเอ็มม่าอยากลองใช้แอปอ่านหนังสือ"
@@ -165,7 +165,8 @@
             "Social media has a big influence on society.",
             "Screens can affect your sleep.",
             "Technology develops very fast.",
-            "It is likely that more people will work from home."
+            "It is likely that more people will work from home.",
+            "Let's think outside the box."
           ]
         },
         {
@@ -273,9 +274,6 @@
             "tool"
           ],
           "answer": "In conclusion technology is a useful tool",
-          "accept": [
-            "Technology is a useful tool in conclusion"
-          ],
           "statementOnly": true
         },
         {
@@ -304,7 +302,8 @@
           "accept": [
             "Social media affects our society",
             "Social media has an effect on our society",
-            "Social media has an influence on our society"
+            "Social media has an influence on our society",
+            "Social media influences our society"
           ]
         },
         {

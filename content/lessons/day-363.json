@@ -163,7 +163,7 @@
           "instruction": {
             "th": "ฟังแดนคุยกับแนน แล้วตอบคำถาม"
           },
-          "audioText": "Dan: You've had a busy year, haven't you? Nan: Yes! Although I was nervous, I got the job. Dan: Shall we celebrate on Saturday? Nan: Good idea. In addition, it's Emma's last week before the holidays. Dan: Then she must be tired. Therefore, the party should be short!",
+          "audioText": "Dan: You've had a busy year, haven't you? Nan: Yes! Although I was nervous, I got the job. Dan: Shall we celebrate on Saturday? Nan: Good idea. And it's Emma's last week before the holidays. Dan: Then she must be tired, so the party should be short!",
           "question": {
             "en": "What does Dan suggest?",
             "th": "แดนเสนออะไร"
@@ -239,7 +239,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "The final interview: our teacher Emma. Emma, who comes from England, has been teaching at our school since she arrived in Bangkok. We asked her ten questions, and here are her answers. When she arrived, she had never eaten spicy food, but now she loves it. She told us that her first month had been hard, although everyone was kind. She is used to the hot weather now, but she said that she wasn't used to the traffic yet. Her favourite Thai statement means \"Don't worry, it's fine.\" If she hadn't come to Bangkok, she would never have met us! Her wish for next year? \"I wish I could talk to all your parents in Thai,\" she said. Therefore, she will continue her lessons.",
+          "text": "The final interview: our teacher Emma. Emma, who comes from England, has been teaching at our school since she arrived in Bangkok. We asked her ten questions, and here are her answers. When she arrived, she had never eaten spicy food, but now she loves it. She told us that her first month had been hard, although everyone was kind. She is used to the hot weather now, but she said that she wasn't used to the traffic yet. Her favourite Thai phrase means \"Don't worry, it's fine.\" If she hadn't come to Bangkok, she would never have met us! Her wish for next year? \"I wish I could talk to all your parents in Thai,\" she said. Therefore, she will continue her lessons.",
           "questions": [
             {
               "question": {
@@ -315,7 +315,11 @@
             "I've been learning English for a year",
             "I've been learning English for one year",
             "I've been studying English for a year",
-            "I've been studying English for one year"
+            "I've been studying English for one year",
+            "I have studied English for a year",
+            "I have studied English for one year",
+            "I've studied English for a year",
+            "I've studied English for one year"
           ]
         },
         {
@@ -349,7 +353,19 @@
             "Yesterday, the pupils asked me what I'd learned this year",
             "The pupils asked me yesterday what I learned this year",
             "The pupils asked me yesterday what I had learned this year",
-            "The pupils asked me yesterday what I'd learned this year"
+            "The pupils asked me yesterday what I'd learned this year",
+            "Yesterday the students asked me what I learned this year",
+            "Yesterday the students asked me what I had learned this year",
+            "Yesterday the students asked me what I'd learned this year",
+            "Yesterday my students asked me what I learned this year",
+            "Yesterday my students asked me what I had learned this year",
+            "Yesterday my pupils asked me what I learned this year",
+            "Yesterday my pupils asked me what I had learned this year",
+            "The students asked me yesterday what I learned this year",
+            "The students asked me yesterday what I had learned this year",
+            "Yesterday my students asked me what I'd learned this year",
+            "Yesterday my pupils asked me what I'd learned this year",
+            "The students asked me yesterday what I'd learned this year"
           ]
         },
         {

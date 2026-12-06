@@ -60,7 +60,7 @@
             "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
           },
           "titleTh": "ทบทวน: เล่าคำพูดของคนอื่น",
-          "bodyTh": "บอกเล่า: กาลถอยหนึ่งขั้น am / is → was, will → would, can → could, have done → had done\nเวลาและที่: today → that day, tomorrow → the next day, here → there\nคำถาม: asked (me) if / where + ประธาน + กริยา (ไม่สลับ)\nขอให้ทำ: told / asked + คน + to (ไม่ทำ = not to)\nผิดบ่อย: She asked me where did I live ✗ → She asked me where I lived ✓",
+          "bodyTh": "บอกเล่า: กาลถอยหนึ่งขั้น am / is → was, will → would (ถ้ายังเป็นจริงอยู่ ไม่ถอยกาลก็ได้), can → could, have done → had done\nเวลาและที่: today → that day, tomorrow → the next day, here → there\nคำถาม: asked (me) if / where + ประธาน + กริยา (ไม่สลับ)\nขอให้ทำ: told / asked + คน + to (ไม่ทำ = not to)\nผิดบ่อย: She asked me where did I live ✗ → She asked me where I lived ✓",
           "examples": [
             {
               "en": "Nan said that she was nervous.",
@@ -102,7 +102,7 @@
           "instruction": {
             "th": "ฟังเอ็มม่าเล่าเรื่องที่คุยกับแนน แล้วตอบคำถาม"
           },
-          "audioText": "Emma: I had a long conversation with Nan today for the magazine. She said that she had been very nervous before the interview. She told me that the head teacher had asked her about a failure. And she said that she would lead a team of six teachers from next term.",
+          "audioText": "Emma: I had a long conversation with Nan today for the magazine. I wrote down her statements in my notebook. She said that she had been very nervous before the interview. She told me that the head teacher had asked her about a failure. And she said that she would lead a team of six teachers from next term.",
           "question": {
             "en": "How did Nan feel before the interview?",
             "th": "แนนรู้สึกอย่างไรก่อนการสัมภาษณ์"
@@ -216,7 +216,7 @@
           "instruction": {
             "th": "อ่านแล้วตอบคำถาม"
           },
-          "text": "Five minutes with Ray. Last week I had a long conversation with Ray, Leo's grandfather. He told me that he had retired ten years before, and he said that he walked every morning. I asked him if he had any regrets. He said that he had never travelled far when he was young. \"Then travel while you are young!\" he told me. I wrote his statement in my notebook. At the end I asked him what his secret was. He laughed and said that it was a good conversation with his family every day. (Emma)",
+          "text": "Five minutes with Ray. Last week I had a long conversation with Ray, Leo's grandfather. He told me that he had retired ten years before, and he said that he walked every morning. I asked him if he had any regrets. He said that he had never travelled far when he was young. \"Then travel while you are young!\" he told me. I wrote his words in my notebook. At the end I asked him what his secret was. He laughed and said that it was a good conversation with his family every day. (Emma)",
           "questions": [
             {
               "question": {
@@ -300,7 +300,21 @@
             "Yesterday Nan said she was going to lead the team from next term",
             "Yesterday, Nan said she was going to lead the team from next term",
             "Yesterday Nan said she will lead the team from next term",
-            "Yesterday, Nan said she will lead the team from next term"
+            "Yesterday, Nan said she will lead the team from next term",
+            "Yesterday Nan said that she would be the team leader from next term",
+            "Yesterday, Nan said that she would be the team leader from next term",
+            "Yesterday Nan said she would be the team leader from next term",
+            "Yesterday, Nan said she would be the team leader from next term",
+            "Yesterday Nan said that she'd be the team leader from next term",
+            "Yesterday Nan said she'd be the team leader from next term",
+            "Yesterday Nan said that she will be the team leader from next term",
+            "Yesterday Nan said she will be the team leader from next term",
+            "Yesterday Nan said that she was going to be the team leader from next term",
+            "Yesterday Nan said she was going to be the team leader from next term",
+            "Nan said yesterday that she would lead the team from next term",
+            "Nan said yesterday that she would be the team leader from next term",
+            "Nan said yesterday that she'd lead the team from next term",
+            "Nan said yesterday that she'd be the team leader from next term"
           ]
         },
         {
@@ -322,7 +336,11 @@
             "Yesterday Emma asked Leo whether he liked the school",
             "Yesterday, Emma asked Leo whether he liked the school",
             "Yesterday Emma asked Leo whether he liked school",
-            "Yesterday, Emma asked Leo whether he liked school"
+            "Yesterday, Emma asked Leo whether he liked school",
+            "Emma asked Leo yesterday if he liked his school",
+            "Emma asked Leo if he liked his school yesterday",
+            "Emma asked Leo yesterday whether he liked his school",
+            "Emma asked Leo whether he liked his school yesterday"
           ]
         },
         {
@@ -350,7 +368,7 @@
           "instruction": {
             "th": "เขียน 5 ประโยคเล่าบทสนทนาของคุณ: ใครพูดอะไร (He / She said that ...), ถามอะไร (asked me if / what ...) และขอให้ทำอะไร (told me to ...)"
           },
-          "prompt": "Write five sentences about a conversation that you had this week. Use said that, asked me if and told me to.",
+          "prompt": "Write five sentences about a conversation that you had this week. Report one statement, one question and one request. Use said that, asked me if and told me to.",
           "minWords": 30
         },
         {

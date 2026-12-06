@@ -4055,7 +4055,7 @@
     "ipa": { "us": "/kəˌmjuːnɪˈkeɪʃn/", "uk": "/kəˌmjuːnɪˈkeɪʃn/" },
     "th": "การสื่อสาร",
     "topics": ["communication", "work_study"],
-    "examples": [{ "en": "Good communication is important in a team.", "th": "การสื่อสารที่ดีสำคัญในทีม" }, { "en": "Email is a quick way of communication.", "th": "อีเมลเป็นการสื่อสารที่รวดเร็ว" }],
+    "examples": [{ "en": "Good communication is important in a team.", "th": "การสื่อสารที่ดีสำคัญในทีม" }, { "en": "Email makes communication quick and easy.", "th": "อีเมลทำให้การสื่อสารรวดเร็วและง่าย" }],
     "collocations": ["good communication", "communication skills"],
     "countability": "uncountable"
   },
@@ -4067,7 +4067,7 @@
     "ipa": { "us": "/ˌɪndɪˈpendənt/", "uk": "/ˌɪndɪˈpendənt/" },
     "th": "ทำเองได้, พึ่งตัวเองได้",
     "topics": ["work_study", "feelings"],
-    "examples": [{ "en": "Leo is more independent now.", "th": "ตอนนี้ลีโอทำอะไรเองได้มากขึ้น" }, { "en": "I like to work in an independent way.", "th": "ฉันชอบทำงานแบบพึ่งตัวเอง" }],
+    "examples": [{ "en": "Leo is more independent now.", "th": "ตอนนี้ลีโอทำอะไรเองได้มากขึ้น" }, { "en": "She is independent and likes to work alone.", "th": "เธอพึ่งตัวเองได้และชอบทำงานคนเดียว" }],
     "collocations": ["independent work"],
     "forms": { "comparative": "more independent", "superlative": "most independent" }
   },

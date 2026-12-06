@@ -64,7 +64,7 @@
             "th": "ฟังแล้วพูดตาม (เน้น three และ sections ส่วน my และ has พูดเบา)"
           },
           "text": "My presentation has three sections.",
-          "ipa": "/maɪ ˌpriːzenˈteɪʃn həz θriː ˈsekʃnz/"
+          "ipa": "/maɪ ˌprezənˈteɪʃn hæz θriː ˈsekʃnz/"
         },
         {
           "id": "d354-pron-03",
@@ -207,8 +207,8 @@
             "th": "ฝึกสนทนา: ตอบคำถามหลังการนำเสนอ"
           },
           "scenario": {
-            "en": "You have just given a short presentation at work about a new app for customers. Now someone in the audience asks you questions.",
-            "th": "คุณเพิ่งนำเสนองานสั้น ๆ ที่ทำงาน เรื่องแอปใหม่สำหรับลูกค้า ตอนนี้คนฟังคนหนึ่งถามคำถามคุณ"
+            "en": "You have just given a short presentation at work about a new app for customers. Your slide had a graph. Now someone in the audience asks you questions.",
+            "th": "คุณเพิ่งนำเสนองานสั้น ๆ ที่ทำงาน เรื่องแอปใหม่สำหรับลูกค้า ในสไลด์มีกราฟหนึ่งรูป ตอนนี้คนฟังคนหนึ่งถามคำถามคุณ"
           },
           "aiRole": "a colleague in the audience who asks polite questions after a presentation",
           "goals": [

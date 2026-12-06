@@ -145,7 +145,7 @@
           "instruction": {
             "th": "ฟังครอบครัวคุยกันตอนมื้อเย็น แล้วตอบคำถาม"
           },
-          "audioText": "Leo: I wish I could stay up late on Saturdays. Dan: If you stayed up late, you would be tired on Sunday. Rose: And I wish I had more free time. If I had more time, I would read more books in English. Dan: I wish I saw my family more in the evenings.",
+          "audioText": "Leo: I wish I could stay up late on Saturdays. Dan: If you stayed up late, you would be tired on Sunday. Rose: And I wish I had more free time. If I had more time, I would read more books in English. Dan: I wish I could spend more evenings with my family.",
           "question": {
             "en": "What would Rose do if she had more time?",
             "th": "ถ้าโรสมีเวลามากกว่านี้ เธอจะทำอะไร"
@@ -163,7 +163,7 @@
           "instruction": {
             "th": "ฟังลีโอเล่าเรื่องที่เสียดาย แล้วตอบคำถาม"
           },
-          "audioText": "Leo: One night I played chess on my tablet until midnight. The next morning I didn't listen to my alarm, and I woke up at almost eight. I ran to school without breakfast. If I had gone to bed early, I would have had breakfast. Rose: You should have turned off my tablet after dinner. Leo: You're right.",
+          "audioText": "Leo: One night I played chess on my tablet until midnight. The next morning I didn't hear my alarm, and I woke up at almost eight. I ran to school without breakfast. If I had gone to bed early, I would have had breakfast. Rose: You should have turned off your tablet after dinner. Leo: You're right.",
           "question": {
             "en": "What does Leo regret?",
             "th": "ลีโอเสียดายเรื่องอะไร"
