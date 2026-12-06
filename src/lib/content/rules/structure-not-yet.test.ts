@@ -13,7 +13,7 @@ const POSITIVE: [string, string][] = [
   ["modal-passive", "The park will be opened by the mayor."], ["modal-passive", "The road is being repaired by the town."], ["modal-passive", "The work will be finished by the team."], 
   ["bare-quote-command", "The referee says stop."], ["bare-quote-command", "The teacher said wait."],
   ["contracted-perfect", "He's been to Japan."], ["contracted-perfect", "I've seen it."], ["contracted-perfect", "She's gone home."],
-  ["have-got", "I have got a cat."], ["have-got", "She's got a bag."], ["have-got", "I've got a pen."],
+  ["have-got", "I have got a cat."], ["have-got", "Have you got a pen? I have got two."], ["have-got", "She's got a bag."], ["have-got", "I've got a pen."],
 ];
 const NEGATIVE: string[] = [
   "He has been tired.", "She has been married for ten years.", "The shop is closed.", "He was born in May.", "I am married.", "She is lost.", "He has been to Japan.", "It has been a long day.", "We have been busy.", "No one is hurt.", "The bag is red.",
@@ -21,7 +21,7 @@ const NEGATIVE: string[] = [
   "I was in the park.", "The morning was nice.", "It was a good book.", "There is a cat.", "Is there a bank?", "There are two cats.",
   "The book is on the table.", "The house is big.", "He is tired.", "The shop is closed by six.", "Go by bus.",
   "Which bag is bigger?", "Who is that man?", "What is the book about?", "Where is the place?", "I know that Leo is ten.", "That is my bag.",
-  "I like it too.", "Me too.", "We have enough money.",
+  "She wouldn't have got wet.", "If she had taken an umbrella, she would have got home dry.", "You could have got hurt.", "He might not have got the message.", "I'd have got lost.", "I like it too.", "Me too.", "We have enough money.",
   "I would like tea.", "Would you like some tea?", "I'd like a cake.", "Could you help me, please?", "Could I have some water?", "I can swim.",
   "We go in May.", "It is next to the shop.", "It is close to the bank.", "May", "May is hot.", "Leo was born in May.", "My birthday is in May.", "Leo likes swimming.", "I like swimming and reading.", "Go swimming.", "I am enjoying the film.", "He is a quick swimmer.",
   "Leo is as happy.", "She is tall.", "I am reading now.", "It is raining.", "We are going to visit Mali.", "He is going home.", "We are sitting next to the bank.",
