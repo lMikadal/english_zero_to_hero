@@ -6,7 +6,7 @@ import { checkPresentPerfectForm } from "./present-perfect-form";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const v = (word: string, forms?: Record<string, string>) => vocabItem({ id: `v-${word}`, word, pos: "verb", forms });
-const bank = [v("visit"), v("see", { past: "saw", pastParticiple: "seen" }), v("eat", { past: "ate", pastParticiple: "eaten" }), v("go", { past: "went", pastParticiple: "gone" }), v("be", { past: "was / were", pastParticiple: "been" }), v("buy", { past: "bought", pastParticiple: "bought" }), v("take", { past: "took", pastParticiple: "taken" })];
+const bank = [v("visit"), v("see", { past: "saw", pastParticiple: "seen" }), v("eat", { past: "ate", pastParticiple: "eaten" }), v("go", { past: "went", pastParticiple: "gone" }), v("be", { past: "was / were", pastParticiple: "been" }), v("buy", { past: "bought", pastParticiple: "bought" }), v("take", { past: "took", pastParticiple: "taken" }), v("say", { past: "said", pastParticiple: "said" }), v("tell", { past: "told", pastParticiple: "told" })];
 const say = (text: string): Exercise => ({ id: exId(151, "speak"), type: "repeat_after_me", instruction, text });
 const run = (text: string) => checkPresentPerfectForm(buildContext(data([lessonFile(151, [], [say(text)])], [vocabFile(bank)])));
 const rules = (t: string) => run(t).map((p) => `${p.rule}:${p.severity ?? "error"}`);
