@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ProgressPageData } from "@/db/queries/progress-page";
+import { buildProgressHistory } from "@/lib/progress/history";
 import Page, { dynamic } from "./page";
 
 const query = vi.hoisted(() => ({ result: null as unknown as ProgressPageData | Error }));
@@ -20,6 +21,7 @@ const fresh: ProgressPageData = {
   streak: { current: 0, longest: 0 },
   checkpoints: [],
   weakPoints: [],
+  history: buildProgressHistory({ now: new Date("2026-12-09T05:00:00Z"), timeZone: null, activeDates: [], progress: [], attempts: [], cards: [], isWord: () => true }),
 };
 const show = async () => render(await Page());
 const section = (name: string) => screen.getByRole("region", { name });
