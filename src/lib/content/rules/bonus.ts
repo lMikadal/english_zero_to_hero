@@ -48,7 +48,7 @@ export function checkBonusWords(ctx: RuleContext): Problem[] {
 
   const badFiles = new Set<string>();
   const headwords = new Map<string, string>(); // lower-case headword -> first id (the bank first, then the decks in order)
-  for (const [id, { item, file }] of ctx.bank) if (!bonusIds.has(id) && !headwords.has(item.word.toLowerCase())) headwords.set(item.word.toLowerCase(), id);
+  for (const [id, { item }] of ctx.bank) if (!bonusIds.has(id) && !headwords.has(item.word.toLowerCase())) headwords.set(item.word.toLowerCase(), id);
 
   for (const { id, item, file, level } of bonus) {
     if (level === null) {

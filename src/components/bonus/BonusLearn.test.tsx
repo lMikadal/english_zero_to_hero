@@ -35,7 +35,7 @@ describe("BonusLearn (/bonus)", () => {
     const word = screen.getByText("afraid");
     expect(word).toHaveAttribute("lang", "en");
     expect(screen.getByText("/əˈfreɪd/")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /ฟัง/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "ฟัง" })).toBeInTheDocument();
     expect(screen.getByText("หวาดกลัว")).toBeInTheDocument();
     expect(screen.getByText("My little brother is afraid of big dogs.")).toHaveAttribute("lang", "en");
     expect(screen.getByText("น้องชายของฉันกลัวหมาตัวใหญ่")).toBeInTheDocument();

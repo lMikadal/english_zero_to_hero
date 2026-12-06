@@ -272,6 +272,7 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
   });
 
   it("shows the bonus decks card (ชุดคำเสริม) under the review card; a failure to read it leaves only that card out", async () => {
+    getCheckpointOverview.mockResolvedValue([]);
     getBonusOverview.mockResolvedValue({
       decks: [
         { level: "A1", total: 3, learned: 1, unlocked: true, unlockAfterDay: 60 },

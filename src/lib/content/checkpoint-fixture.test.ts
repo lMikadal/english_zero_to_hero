@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { allExercises, checkpointFixture } from "@/lib/answers/test-content";
 import { checkpointSchema, isCheckpointDay } from "./checkpoint-schema";
+import { isBonusFile } from "@/lib/bonus/config";
 import { readContent, type ContentData } from "./loader";
 import { instruction } from "./rules/test-support";
 import { cpId } from "./rules/checkpoint-test-support";
@@ -20,7 +21,8 @@ const SLOW = 30_000;
  */
 const world = (cp = checkpointFixture): ContentData => ({
   lessons: real.lessons.filter((l) => l.lesson.day <= 30),
-  vocab: real.vocab,
+  // the bonus decks are written for a learner who finished the whole course (rule bonus-examples): not part of a days 1-30 fixture
+  vocab: real.vocab.filter((v) => !isBonusFile(v.file)),
   checkpoints: [{ file: "content/checkpoints/checkpoint-030.json", checkpoint: cp }],
 });
 const problems = (d: ContentData) => [...checkContent(d), ...checkContentRules(d)];
