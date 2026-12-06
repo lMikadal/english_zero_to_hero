@@ -4,6 +4,7 @@ import { useExerciseAudio } from "@/components/audio/AudioControls";
 import type { ExerciseProps } from "./types";
 import { AudioCard } from "./ui/AudioCard";
 import { Card } from "./ui/Card";
+import { Checklist, noTicks, setTick } from "./ui/Checklist";
 import { ExerciseShell } from "./ui/ExerciseShell";
 import { Instruction } from "./ui/Instruction";
 import { SelfRating } from "./ui/SelfRating";
@@ -13,12 +14,13 @@ import { SelfRating } from "./ui/SelfRating";
 export function SpeakAnswer({ exercise, onAnswer, result, reveal = true }: ExerciseProps<"speak_answer">) {
   const audio = useExerciseAudio(exercise.prompt);
   const [rating, setRating] = useState<"ok" | "unsure" | null>(null);
+  const [ticks, setTicks] = useState(() => noTicks(exercise.checklist));
   const revealed = rating !== null || result !== undefined;
 
   function rate(r: "ok" | "unsure") {
     if (revealed) return;
     setRating(r);
-    onAnswer({ kind: "self", rating: r });
+    onAnswer(exercise.checklist ? { kind: "self", rating: r, checklist: ticks } : { kind: "self", rating: r });
   }
 
   return (
@@ -33,6 +35,9 @@ export function SpeakAnswer({ exercise, onAnswer, result, reveal = true }: Exerc
           <p className="text-[13px] text-muted">ตัวอย่างคำตอบ</p>
           <p lang="en" className="break-words text-lg text-fg">{exercise.sampleAnswer}</p>
         </Card>
+      ) : null}
+      {exercise.checklist ? (
+        <Checklist items={exercise.checklist} ticks={ticks} locked={revealed} onTick={(i, v) => setTicks((t) => setTick(t, i, v))} />
       ) : null}
       <SelfRating chosen={rating} locked={revealed} onRate={rate} />
     </ExerciseShell>
