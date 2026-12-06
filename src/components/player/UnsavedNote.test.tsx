@@ -95,3 +95,10 @@ describe("UnsavedGuard", () => {
     expect(fire().defaultPrevented).toBe(true);
   });
 });
+
+describe("UnsavedNote: a bonus-word batch waiting alone", () => {
+  it("is named as bonus words, not as a lesson", () => {
+    render(<UnsavedNote sink={fakeSink({ pending: 1, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 1 }).sink} />);
+    expect(screen.getByRole("status")).toHaveTextContent("มีคำเสริมที่เรียนแล้วยังไม่ได้บันทึก อย่าปิดหน้านี้");
+  });
+});

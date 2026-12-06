@@ -11,6 +11,8 @@ vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
 vi.mock("@/lib/server/current-user", () => ({ getCurrentUserId: async () => "local" }));
 vi.mock("@/db/queries/practice", () => ({ listDoneDays }));
 vi.mock("@/lib/srs/cards", () => ({ getReviewSummary }));
+const getBonusOverview = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/bonus/server", () => ({ getBonusOverview }));
 const lessons = vi.hoisted(() => ({ throwFor: new Set<number>(), missing: new Set<number>(), override: null as null | ((l: import("@/lib/content/schema").Lesson) => import("@/lib/content/schema").Lesson) }));
 vi.mock("@/lib/content/repo", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/lib/content/repo")>();
@@ -31,6 +33,8 @@ describe("practice page", () => {
     getReviewSummary.mockResolvedValue({ due: 12, withCard: 6 });
     getCheckpointOverview.mockReset();
     getCheckpointOverview.mockResolvedValue([]);
+    getBonusOverview.mockReset();
+    getBonusOverview.mockResolvedValue(null); // the bonus card is tested on its own (BonusDecksCard.test.tsx)
   });
 
   it("has the h1, a short true rule line and the h2", async () => {
@@ -265,5 +269,28 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
     expect(screen.getByRole("heading", { level: 2, name: "เล่นบทที่เรียนแล้วซ้ำ" })).toBeInTheDocument();
     expect(error).toHaveBeenCalled();
     error.mockRestore();
+  });
+
+  it("shows the bonus decks card (ชุดคำเสริม) under the review card; a failure to read it leaves only that card out", async () => {
+    getBonusOverview.mockResolvedValue({
+      decks: [
+        { level: "A1", total: 3, learned: 1, unlocked: true, unlockAfterDay: 60 },
+        { level: "A2", total: 3, learned: 0, unlocked: false, unlockAfterDay: 150 },
+        { level: "B1", total: 3, learned: 0, unlocked: false, unlockAfterDay: 270 },
+        { level: "B2", total: 3, learned: 0, unlocked: false, unlockAfterDay: 365 },
+      ],
+      next: { level: "A1", ids: ["v-become", "v-bicycle"] },
+    });
+    const { unmount } = await show();
+    const region = screen.getByRole("region", { name: "ชุดคำเสริม" });
+    expect(within(region).getByRole("link", { name: "เรียนคำใหม่ 2 คำ (ชุด A1)" })).toHaveAttribute("href", "/bonus");
+    expect(getBonusOverview).toHaveBeenCalledWith(expect.anything(), "local");
+    unmount();
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    getBonusOverview.mockRejectedValue(new Error("db down"));
+    await show();
+    expect(screen.queryByRole("region", { name: "ชุดคำเสริม" })).toBeNull();
+    expect(screen.getByRole("heading", { level: 1, name: "ฝึกเพิ่ม" })).toBeInTheDocument();
+    err.mockRestore();
   });
 });
