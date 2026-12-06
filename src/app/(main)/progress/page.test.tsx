@@ -37,6 +37,16 @@ describe("progress page", () => {
     expect(screen.getByRole("heading", { level: 1, name: "พัฒนาการ" })).toBeInTheDocument();
   });
 
+  it("names each region once, by its heading (aria-labelledby, not a second aria-label)", async () => {
+    await show();
+    const regions = screen.getAllByRole("region");
+    expect(regions.length).toBeGreaterThan(3);
+    for (const r of regions.filter((r) => r.querySelector("h2"))) {
+      expect(r).not.toHaveAttribute("aria-label");
+      expect(r).toHaveAttribute("aria-labelledby", r.querySelector("h2")?.id);
+    }
+  });
+
   describe("estimated level", () => {
     it("a new learner: Pre-A1, labelled as an estimate, 0% towards A1 and what A1 needs", async () => {
       await show();
@@ -47,6 +57,18 @@ describe("progress page", () => {
       expect(bar).toHaveAttribute("aria-valuenow", "0");
       expect(within(s).getByText("ไป A1 แล้ว 0%")).toBeInTheDocument();
       expect(within(s).getByText("A1 ต้องผ่านแบบทดสอบครั้งที่ 2 (หลังวันที่ 60) ได้ 70% ขึ้นไป และรู้จริง 310 คำ")).toBeInTheDocument();
+    });
+
+    it("draws no fill at exactly 0%, and a visible minimum above 0", async () => {
+      const { unmount } = await show();
+      const bar = within(section("ระดับโดยประมาณ")).getByRole("progressbar");
+      expect(bar.firstElementChild).toBeNull();
+      unmount();
+      query.result = { ...fresh, cefr: { ...fresh.cefr, percentToNext: 1 } };
+      await show();
+      const fill = within(section("ระดับโดยประมาณ")).getByRole("progressbar").firstElementChild as HTMLElement;
+      expect(fill).toHaveStyle({ width: "1%" });
+      expect(fill).toHaveClass("min-w-1.5");
     });
 
     it("A2+ on the way to B1 shows the B1 requirement", async () => {

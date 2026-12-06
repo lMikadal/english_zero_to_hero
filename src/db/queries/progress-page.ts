@@ -5,10 +5,11 @@ import { getCheckpoint, getLesson, vocabReader } from "@/lib/content/repo";
 import { weakPointLabel, type WeakPointLabel } from "@/lib/progress/labels";
 import { buildProgressOverview, type ProgressOverview } from "@/lib/progress/overview";
 import type { Angle } from "@/lib/progress/weakness";
+import { checkpointSummary } from "@/lib/checkpoints/score";
 import { COURSE_DAYS } from "@/lib/progress/config";
 import { attempts, streaks } from "../schema";
 import type { DbOrTx } from "../types";
-import { getCheckpointOverview, listCheckpointResults, type CheckpointContent } from "./checkpoints";
+import { listCheckpointResults, type CheckpointContent } from "./checkpoints";
 import { getProfile, listProgress } from "./progress";
 import { listCards, listReviews } from "./srs";
 
@@ -58,7 +59,7 @@ export function repoProgressContent(): ProgressPageContent {
 
 export async function getProgressPage(db: DbOrTx, userId: string, now: Date, content: ProgressPageContent = repoProgressContent()): Promise<ProgressPageData> {
   const profile = await getProfile(db, userId);
-  const [progressRows, cards, reviews, results, [streakRow], attemptRows, overview] = await Promise.all([
+  const [progressRows, cards, reviews, results, [streakRow], attemptRows] = await Promise.all([
     listProgress(db, userId),
     listCards(db, userId),
     listReviews(db, userId),
@@ -71,7 +72,6 @@ export async function getProgressPage(db: DbOrTx, userId: string, now: Date, con
       })
       .from(attempts)
       .where(eq(attempts.userId, userId)),
-    getCheckpointOverview(db, userId, content, now),
   ]);
 
   const result = buildProgressOverview({
@@ -93,9 +93,7 @@ export async function getProgressPage(db: DbOrTx, userId: string, now: Date, con
   const lookups = { word: (id: string) => content.vocab(id)?.word ?? null, ipa: (code: string) => content.phonemeIpa(code) };
   return {
     ...result,
-    checkpoints: overview
-      .filter((c) => c.sittings > 0 && c.best !== null)
-      .map((c) => ({ afterDay: c.afterDay, best: c.best ?? 0, passed: c.passed, sittings: c.sittings })),
+    checkpoints: checkpointSummary(results).map((c) => ({ afterDay: c.afterDay, best: c.best, passed: c.passed, sittings: c.sittings })),
     weakPoints: result.weakPoints.map((p) => ({ angle: p.angle, key: p.key, label: weakPointLabel(p, lookups), errorRate: p.errorRate })),
   };
 }

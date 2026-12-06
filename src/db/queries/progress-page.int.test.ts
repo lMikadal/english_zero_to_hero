@@ -87,6 +87,13 @@ describe("getProgressPage", () => {
     ]);
   });
 
+  it("a stored result whose checkpoint file is missing still appears in the list (list and level use the same rows)", async () => {
+    const at = new Date(NOW.getTime() - DAY);
+    await db.insert(checkpointResults).values({ id: randomUUID(), userId, afterDay: 60, score: 0.9, skills: [], startedAt: at, completedAt: at });
+    const page = await getProgressPage(db, userId, NOW, content); // content has a file for day 30 only
+    expect(page.checkpoints).toEqual([{ afterDay: 60, best: 0.9, passed: true, sittings: 1 }]);
+  });
+
   it("reads nothing of another learner", async () => {
     await db.insert(user).values({ id: "other", name: "O", email: "o@example.com" });
     await sql`INSERT INTO srs_cards (user_id, vocab_id, direction, stability, state) VALUES ('other', 'v-cat', 'en_th', 1, 2)`;

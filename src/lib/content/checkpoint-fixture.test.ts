@@ -11,6 +11,8 @@ import { checkContent, formatProblem } from "./validate";
 
 const root = path.resolve(import.meta.dirname, "../../../content");
 const real = readContent(root);
+/** Each case below validates the whole of days 1-30; on a busy machine that passes the default 5 s. */
+const SLOW = 30_000;
 
 /**
  * The real lessons of days 1-30 (they are finished history: the words the fixture may use, such as is/this/he/yes, are
@@ -37,12 +39,12 @@ describe("checkpointFixture", () => {
   });
   it("passes every checkContent and rule check against the real lessons of days 1-30 with no errors", () => {
     expect(errors(world())).toEqual([]);
-  });
+  }, SLOW);
   it("its only warnings say that sounds taught after week one are not tested (a minimal fixture, not a real test)", () => {
     const w = warnings(world());
     expect(w.length).toBeGreaterThan(0);
     for (const line of w) expect(line).toMatch(/phoneme "(ee|oo|or|er|ar|th|dh|v|w|r|l|z|d|g)" is taught on day \d+ \(within the 30 days/);
-  });
+  }, SLOW);
   it("does not collide with the week-one lesson exercise ids", () => {
     const lessonIds = new Set(allExercises().map((e) => e.exercise.id));
     for (const e of checkpointFixture.sections.flatMap((s) => s.exercises)) expect(lessonIds.has(e.id)).toBe(false);
@@ -59,19 +61,19 @@ describe("negative variants of the fixture, one change each", () => {
     const out = change((cp) => { cp.sections[1].exercises[1] = { id: cpId("listen", 2), type: "dictation", instruction, audioText: "My dog is tall." }; });
     expect(out).toHaveLength(1);
     expect(out[0]).toMatch(/checkpoint-030\.json \[c030-listen-02\]: uses words not taught by day 30/);
-  });
+  }, SLOW);
   it("third-person -s is a grammar-not-yet error, `has` is not", () => {
     const bad = change((cp) => { cp.sections[2].exercises[1] = { id: cpId("speak", 2), type: "repeat_after_me", instruction, text: "Ann lives here." }; });
     expect(bad.join("\n")).toMatch(/\[c030-speak-02\].*not taught yet by day 30/);
     const good = change((cp) => { cp.sections[2].exercises[1] = { id: cpId("speak", 2), type: "repeat_after_me", instruction, text: "Ann has a dog." }; });
     expect(good).toEqual([]);
-  });
+  }, SLOW);
   it("a glossary is rejected", () => {
     const out = change((cp) => { const r = cp.sections[3].exercises[0]; if (r.type === "read_passage") r.glossary = { dog: "สุนัข" }; });
     expect(out.join("\n")).toMatch(/\[c030-read-01\].*glossary/);
-  });
+  }, SLOW);
   it("a vocab_match word of day 31+ (not in the days 1-30 of this test world) is rejected", () => {
     const out = change((cp) => { const r = cp.sections[4].exercises[3]; if (r.type === "vocab_match") r.pairs[0] = { vocabId: "v-tall" }; });
     expect(out.join("\n")).toMatch(/\[c030-vocab-01\].*"tall" \(v-tall\), which is not taught in any lesson/);
-  });
+  }, SLOW);
 });

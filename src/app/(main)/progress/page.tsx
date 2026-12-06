@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { checkpointNumber, percentShown } from "@/components/checkpoint/view";
 import { thaiDate } from "@/components/player/LessonSummary";
 import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
@@ -14,10 +14,11 @@ export const dynamic = "force-dynamic";
 const count = (n: number) => n.toLocaleString("en-US");
 
 function Section({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
+  const id = useId();
   return (
-    <section aria-label={title} className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5">
+    <section aria-labelledby={id} className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-base font-semibold">{title}</h2>
+        <h2 id={id} className="text-base font-semibold">{title}</h2>
         {aside ? <span className="shrink-0 text-sm text-muted">{aside}</span> : null}
       </div>
       {children}
@@ -55,7 +56,7 @@ function LevelCard({ cefr }: { cefr: ProgressPageData["cefr"] }) {
             aria-valuenow={percent}
             className="h-1.5 w-full overflow-hidden rounded-full bg-surface"
           >
-            <div className="h-full min-w-1.5 rounded-full bg-accent" style={{ width: `${percent}%` }} />
+            {percent > 0 ? <div className="h-full min-w-1.5 rounded-full bg-accent" style={{ width: `${percent}%` }} /> : null}
           </div>
           <p className="text-sm text-muted">
             {next.level} ต้องผ่านแบบทดสอบครั้งที่ {checkpointNumber(next.checkpointDay)} (หลังวันที่ {next.checkpointDay}) ได้ {Math.round(CHECKPOINT_PASS_SCORE * 100)}% ขึ้นไป และรู้จริง {count(next.minKnownWords)} คำ
