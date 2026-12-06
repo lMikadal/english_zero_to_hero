@@ -41,11 +41,36 @@ function sentences(text: string): string[] {
   return out.filter(Boolean);
 }
 
-/** One piece for a short text (unchanged); for a long one, whole sentences joined up to {@link MAX_CHUNK_CHARS}. */
+/**
+ * A sentence longer than the limit, cut into pieces that fit: at the last `,` `;` or `:` before the limit, else at the
+ * last space. Never inside a word: a word longer than the limit stays whole. Joined with spaces, the pieces are the
+ * sentence again.
+ */
+function cutLong(sentence: string): string[] {
+  const out: string[] = [];
+  let rest = sentence;
+  while (rest.length > MAX_CHUNK_CHARS) {
+    const window = rest.slice(0, MAX_CHUNK_CHARS + 1); // a space right at the limit still counts
+    let cut = -1;
+    for (const m of window.matchAll(/[,;:](?= )/g)) cut = m.index + 1;
+    if (cut <= 0) cut = window.lastIndexOf(" ");
+    if (cut <= 0) cut = rest.indexOf(" ", MAX_CHUNK_CHARS); // one very long word: cut after it
+    if (cut <= 0) break;
+    out.push(rest.slice(0, cut).trimEnd());
+    rest = rest.slice(cut).trimStart();
+  }
+  out.push(rest);
+  return out;
+}
+
+/**
+ * One piece for a short text (unchanged); for a long one, whole sentences joined up to {@link MAX_CHUNK_CHARS}. A single
+ * sentence over the limit is cut at a comma, semicolon or colon, else at a space (see {@link cutLong}).
+ */
 export function splitForSpeech(text: string): string[] {
   if (text.length <= MAX_CHUNK_CHARS) return [text];
   const chunks: string[] = [];
-  for (const s of sentences(text)) {
+  for (const s of sentences(text).flatMap(cutLong)) {
     const last = chunks.length - 1;
     if (last >= 0 && chunks[last].length + 1 + s.length <= MAX_CHUNK_CHARS) chunks[last] += ` ${s}`;
     else chunks.push(s);
