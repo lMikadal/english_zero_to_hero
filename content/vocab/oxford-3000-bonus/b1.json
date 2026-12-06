@@ -3935,7 +3935,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈpeɪmənt/", "uk": "/ˈpeɪmənt/" },
-    "th": "การชำระเงิน, เงินที่จ่าย (คำนาม)",
+    "th": "การชำระเงิน, เงินที่จ่าย",
     "topics": ["numbers_money", "shopping"],
     "examples": [{ "en": "We accept payment by card.", "th": "เรารับชำระเงินด้วยบัตร" }, { "en": "You can make the payment online.", "th": "คุณชำระเงินทางออนไลน์ได้" }],
     "collocations": ["make a payment", "payment by card"],
@@ -3962,7 +3962,7 @@
     "ipa": { "us": "/prɪns/", "uk": "/prɪns/" },
     "th": "เจ้าชาย",
     "topics": ["people_family"],
-    "examples": [{ "en": "In the story, the prince falls in love with a poor girl.", "th": "ในนิทาน เจ้าชายตกหลุมรักหญิงสาวยากจนคนหนึ่ง" }, { "en": "The young prince lives in a big palace.", "th": "เจ้าชายหนุ่มอาศัยอยู่ในวังใหญ่" }],
+    "examples": [{ "en": "In the story, the prince falls in love with a poor girl.", "th": "ในนิทาน เจ้าชายตกหลุมรักหญิงสาวยากจนคนหนึ่ง" }, { "en": "In the film, the young prince lives in a big castle.", "th": "ในหนัง เจ้าชายหนุ่มอาศัยอยู่ในปราสาทใหญ่" }],
     "collocations": ["a young prince", "the prince and princess"],
     "countability": "countable",
     "forms": { "plural": "princes" }
@@ -4050,8 +4050,8 @@
     "ipa": { "us": "/ˈprɪznər/", "uk": "/ˈprɪznə/" },
     "th": "นักโทษ",
     "topics": ["places_city"],
-    "examples": [{ "en": "Two prisoners got out of the prison last night.", "th": "นักโทษสองคนหนีออกจากคุกเมื่อคืน" }, { "en": "The prisoner said he was innocent.", "th": "นักโทษคนนั้นบอกว่าเขาบริสุทธิ์" }],
-    "collocations": ["a prisoner of war", "free a prisoner"],
+    "examples": [{ "en": "Two prisoners ran away from the prison last night.", "th": "นักโทษสองคนหนีออกจากคุกเมื่อคืน" }, { "en": "The prisoner said he was innocent.", "th": "นักโทษคนนั้นบอกว่าเขาบริสุทธิ์" }],
+    "collocations": ["a prisoner of war", "release a prisoner"],
     "countability": "countable",
     "forms": { "plural": "prisoners" }
   },
@@ -4073,7 +4073,7 @@
     "word": "princess",
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
-    "ipa": { "us": "/ˌprɪnˈses/", "uk": "/ˌprɪnˈses/" },
+    "ipa": { "us": "/ˈprɪnses/", "uk": "/ˌprɪnˈses/" },
     "th": "เจ้าหญิง",
     "topics": ["people_family"],
     "examples": [{ "en": "My daughter wants a princess dress for her birthday.", "th": "ลูกสาวของฉันอยากได้ชุดเจ้าหญิงเป็นของขวัญวันเกิด" }, { "en": "The princess in the story lives in a tower.", "th": "เจ้าหญิงในนิทานอาศัยอยู่บนหอคอย" }],
@@ -4140,7 +4140,7 @@
     "ipa": { "us": "/ˈproʊtest/", "uk": "/ˈprəʊtest/" },
     "th": "การประท้วง",
     "topics": ["communication", "places_city"],
-    "examples": [{ "en": "Many people joined the protest.", "th": "มีคนจำนวนมากเข้าร่วมการประท้วง" }, { "en": "The students held a protest against the new rule.", "th": "นักศึกษาจัดการประท้วงต่อต้านกฎใหม่" }],
+    "examples": [{ "en": "Many people joined the protest.", "th": "มีคนจำนวนมากเข้าร่วมการประท้วง" }, { "en": "Local people held a protest against the new factory.", "th": "คนในพื้นที่รวมตัวประท้วงต่อต้านโรงงานใหม่" }],
     "collocations": ["a peaceful protest", "in protest"],
     "countability": "both",
     "forms": { "plural": "protests" }
@@ -4153,7 +4153,7 @@
     "ipa": { "us": "/reɪndʒ/", "uk": "/reɪndʒ/" },
     "th": "ความหลากหลาย (a ... of), ช่วง (อายุ ราคา ขนาด)",
     "topics": ["shopping", "numbers_money"],
-    "examples": [{ "en": "The shop sells a range of phones.", "th": "ร้านนี้ขายมือถือหลากหลายรุ่น" }, { "en": "This book is for children in the age range six to ten.", "th": "หนังสือเล่มนี้สำหรับเด็กช่วงอายุหกถึงสิบขวบ" }],
+    "examples": [{ "en": "The shop sells a range of phones.", "th": "ร้านนี้ขายมือถือหลากหลายรุ่น" }, { "en": "We have phones in every price range.", "th": "เรามีมือถือทุกช่วงราคา" }],
     "collocations": ["a range of", "the age range", "price range"],
     "countability": "countable",
     "forms": { "plural": "ranges" }
@@ -4164,7 +4164,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈkwɑːlɪfaɪ/", "uk": "/ˈkwɒlɪfaɪ/" },
-    "th": "ผ่านเกณฑ์, ได้สิทธิ์ (... for), เข้ารอบ",
+    "th": "ผ่านเข้ารอบ, มีสิทธิ์ (... for), เรียนจบได้วุฒิ (... as a nurse)",
     "topics": ["hobbies_sport", "work_study"],
     "examples": [{ "en": "Our team qualified for the final.", "th": "ทีมของเราผ่านเข้ารอบชิงชนะเลิศ" }, { "en": "Do you qualify for a student card?", "th": "คุณมีสิทธิ์ทำบัตรนักศึกษาไหม" }],
     "collocations": ["qualify for"]
@@ -4177,8 +4177,8 @@
     "ipa": { "us": "/ˈpʌnɪʃmənt/", "uk": "/ˈpʌnɪʃmənt/" },
     "th": "การลงโทษ, บทลงโทษ",
     "topics": ["work_study", "places_city"],
-    "examples": [{ "en": "As a punishment, he had to clean the classroom.", "th": "เขาต้องทำความสะอาดห้องเรียนเป็นการลงโทษ" }, { "en": "The punishment was too hard for such a small mistake.", "th": "บทลงโทษหนักเกินไปสำหรับความผิดเล็ก ๆ แค่นั้น" }],
-    "collocations": ["as a punishment", "a hard punishment"],
+    "examples": [{ "en": "As a punishment, he had to clean the classroom.", "th": "เขาต้องทำความสะอาดห้องเรียนเป็นการลงโทษ" }, { "en": "The punishment was unfair. It was only a small mistake.", "th": "บทลงโทษไม่ยุติธรรม มันเป็นแค่ความผิดเล็ก ๆ" }],
+    "collocations": ["as a punishment", "a fair punishment"],
     "countability": "both",
     "forms": { "plural": "punishments" }
   },
@@ -4203,7 +4203,7 @@
     "ipa": { "us": "/rɪˈleɪtɪd/", "uk": "/rɪˈleɪtɪd/" },
     "th": "เกี่ยวข้องกัน, เป็นญาติกัน",
     "topics": ["people_family", "communication"],
-    "examples": [{ "en": "Are you two related? You look the same.", "th": "พวกคุณสองคนเป็นญาติกันหรือเปล่า หน้าตาเหมือนกันเลย" }, { "en": "Many health problems are related to stress.", "th": "ปัญหาสุขภาพหลายอย่างเกี่ยวข้องกับความเครียด" }],
+    "examples": [{ "en": "Are you two related? You look so similar.", "th": "พวกคุณสองคนเป็นญาติกันหรือเปล่า หน้าตาเหมือนกันเลย" }, { "en": "Many health problems are related to stress.", "th": "ปัญหาสุขภาพหลายอย่างเกี่ยวข้องกับความเครียด" }],
     "collocations": ["related to", "closely related"],
     "forms": { "gradable": "no" }
   },
@@ -4424,9 +4424,9 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/rɪˈnuːəbl/", "uk": "/rɪˈnjuːəbl/" },
-    "th": "หมุนเวียนใช้ใหม่ได้ (พลังงาน)",
+    "th": "หมุนเวียน, ทดแทนได้ (พลังงาน)",
     "topics": ["weather_nature", "technology"],
-    "examples": [{ "en": "Sun and wind are renewable energy.", "th": "แสงแดดและลมเป็นพลังงานหมุนเวียน" }, { "en": "The country wants more renewable power.", "th": "ประเทศนี้ต้องการพลังงานหมุนเวียนมากขึ้น" }],
+    "examples": [{ "en": "Energy from the sun and wind is renewable.", "th": "พลังงานจากแสงแดดและลมเป็นพลังงานหมุนเวียน" }, { "en": "The country wants more renewable power.", "th": "ประเทศนี้ต้องการพลังงานหมุนเวียนมากขึ้น" }],
     "collocations": ["renewable energy", "renewable power"],
     "forms": { "gradable": "no" }
   },
@@ -4438,7 +4438,7 @@
     "ipa": { "us": "/rɪˈkwest/", "uk": "/rɪˈkwest/" },
     "th": "ร้องขอ (ทางการกว่า ask for; กริยา)",
     "topics": ["communication", "work_study"],
-    "examples": [{ "en": "I requested a room with a sea view.", "th": "ฉันขอห้องที่เห็นวิวทะเล" }, { "en": "Passengers are requested to stay in their seats.", "th": "ผู้โดยสารได้รับการร้องขอให้นั่งอยู่กับที่" }],
+    "examples": [{ "en": "I requested a room with a sea view.", "th": "ฉันขอห้องที่เห็นวิวทะเล" }, { "en": "Passengers are requested to stay in their seats.", "th": "ขอให้ผู้โดยสารนั่งอยู่กับที่" }],
     "collocations": ["request information", "request help"],
     "forms": { "past": "requested", "pastParticiple": "requested" }
   },
@@ -4501,7 +4501,7 @@
     "ipa": { "us": "/rɪˈzʌlt/", "uk": "/rɪˈzʌlt/" },
     "th": "ส่งผลให้ (... in), เป็นผลมาจาก (... from)",
     "topics": ["communication"],
-    "examples": [{ "en": "The heavy rain resulted in floods.", "th": "ฝนตกหนักส่งผลให้น้ำท่วม" }, { "en": "His bad back resulted from years of hard work.", "th": "ปวดหลังของเขาเป็นผลมาจากการทำงานหนักมาหลายปี" }],
+    "examples": [{ "en": "The heavy rain resulted in floods.", "th": "ฝนตกหนักส่งผลให้น้ำท่วม" }, { "en": "His bad back resulted from years of hard work.", "th": "อาการปวดหลังของเขาเป็นผลมาจากการทำงานหนักมาหลายปี" }],
     "collocations": ["result in", "result from"],
     "forms": { "past": "resulted", "pastParticiple": "resulted" }
   },
@@ -4551,7 +4551,7 @@
     "ipa": { "us": "/ˈrɔɪəl/", "uk": "/ˈrɔɪəl/" },
     "th": "ของราชวงศ์, เกี่ยวกับกษัตริย์",
     "topics": ["places_city", "people_family"],
-    "examples": [{ "en": "Many tourists visit the royal palace.", "th": "นักท่องเที่ยวจำนวนมากไปเที่ยวพระราชวัง" }, { "en": "People watched the royal wedding on TV.", "th": "ผู้คนดูงานอภิเษกสมรสทางทีวี" }],
+    "examples": [{ "en": "In the story, the royal family lives in a castle by the sea.", "th": "ในนิทาน ครอบครัวกษัตริย์อาศัยอยู่ในปราสาทริมทะเล" }, { "en": "In the school play, Leo wore a royal costume.", "th": "ในละครของโรงเรียน ลีโอใส่ชุดแบบกษัตริย์" }],
     "collocations": ["the royal family", "a royal palace"],
     "forms": { "gradable": "no" }
   },
@@ -4576,7 +4576,7 @@
     "ipa": { "us": "/ruːl/", "uk": "/ruːl/" },
     "th": "ปกครอง (ประเทศ; กริยา)",
     "topics": ["places_city", "communication"],
-    "examples": [{ "en": "The king ruled the country for forty years.", "th": "กษัตริย์องค์นั้นปกครองประเทศสี่สิบปี" }, { "en": "In the past, a big family ruled this town.", "th": "ในอดีต ตระกูลใหญ่ตระกูลหนึ่งปกครองเมืองนี้" }],
+    "examples": [{ "en": "In the story, a young queen rules a small island.", "th": "ในนิทาน ราชินีสาวองค์หนึ่งปกครองเกาะเล็ก ๆ" }, { "en": "In the past, a big family ruled this town.", "th": "ในอดีต ตระกูลใหญ่ตระกูลหนึ่งปกครองเมืองนี้" }],
     "collocations": ["rule a country", "rule over"],
     "forms": { "past": "ruled", "pastParticiple": "ruled" }
   },
@@ -4662,8 +4662,8 @@
     "ipa": { "us": "/ʃel/", "uk": "/ʃel/" },
     "th": "เปลือก (หอย ไข่ ถั่ว), เปลือกหอย",
     "topics": ["weather_nature", "food_drink"],
-    "examples": [{ "en": "The children collected shells on the beach.", "th": "เด็ก ๆ เก็บเปลือกหอยที่ชายหาด" }, { "en": "Don't eat the shell of the egg.", "th": "อย่ากินเปลือกไข่นะ" }],
-    "collocations": ["a sea shell", "an egg shell"],
+    "examples": [{ "en": "The children collected shells on the beach.", "th": "เด็ก ๆ เก็บเปลือกหอยที่ชายหาด" }, { "en": "Take the shell off the egg before you eat it.", "th": "แกะเปลือกไข่ออกก่อนกิน" }],
+    "collocations": ["seashells", "an eggshell"],
     "countability": "countable",
     "forms": { "plural": "shells" }
   },
@@ -4699,7 +4699,7 @@
     "th": "เพศ (ชายหรือหญิง)",
     "topics": ["people_family", "body_health"],
     "examples": [{ "en": "Please write your name, age and sex on the form.", "th": "กรุณาเขียนชื่อ อายุ และเพศลงในแบบฟอร์ม" }, { "en": "Do you know the sex of the baby yet?", "th": "รู้หรือยังว่าลูกเป็นผู้หญิงหรือผู้ชาย" }],
-    "collocations": ["male sex", "female sex"],
+    "collocations": ["both sexes", "the opposite sex"],
     "countability": "both",
     "forms": { "plural": "sexes" }
   },
@@ -4709,9 +4709,9 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/set/", "uk": "/set/" },
-    "th": "ตั้ง (นาฬิกาปลุก เวลา), วางไว้ (ทางการกว่า put)",
+    "th": "ตั้ง (นาฬิกาปลุก วันเวลา), จัด (... the table = จัดโต๊ะอาหาร)",
     "topics": ["home", "daily_routine"],
-    "examples": [{ "en": "I set my alarm for six o'clock.", "th": "ฉันตั้งนาฬิกาปลุกไว้หกโมงเช้า" }, { "en": "She set the plates on the table.", "th": "เธอวางจานไว้บนโต๊ะ" }],
+    "examples": [{ "en": "I set my alarm for six o'clock.", "th": "ฉันตั้งนาฬิกาปลุกไว้หกโมงเช้า" }, { "en": "Can you set the table for dinner?", "th": "ช่วยจัดโต๊ะกินข้าวเย็นหน่อยได้ไหม" }],
     "collocations": ["set an alarm", "set the table"],
     "forms": { "past": "set", "pastParticiple": "set" }
   },
@@ -4749,7 +4749,7 @@
     "ipa": { "us": "/ˈsaɪlənt/", "uk": "/ˈsaɪlənt/" },
     "th": "เงียบสนิท, ไม่พูดอะไรเลย",
     "topics": ["feelings", "places_city"],
-    "examples": [{ "en": "The room went silent when the teacher came in.", "th": "ห้องเงียบสนิทเมื่อครูเดินเข้ามา" }, { "en": "Please keep your phones on silent.", "th": "กรุณาเปิดมือถือเป็นโหมดเงียบ" }],
+    "examples": [{ "en": "The room went silent when the teacher came in.", "th": "ห้องเงียบสนิทเมื่อครูเดินเข้ามา" }, { "en": "Please keep your phones on silent.", "th": "กรุณาตั้งมือถือเป็นโหมดเงียบ" }],
     "collocations": ["go silent", "keep silent", "on silent"],
     "forms": { "gradable": "no" }
   },
@@ -4785,7 +4785,7 @@
     "ipa": { "us": "/ˈsɜːrvənt/", "uk": "/ˈsɜːvənt/" },
     "th": "คนรับใช้",
     "topics": ["people_family", "work_study"],
-    "examples": [{ "en": "In the story, the rich man has ten servants.", "th": "ในเรื่อง ชายร่ำรวยมีคนรับใช้สิบคน" }, { "en": "The servant brought tea to the king.", "th": "คนรับใช้ยกชามาถวายกษัตริย์" }],
+    "examples": [{ "en": "In the story, the rich man has ten servants.", "th": "ในเรื่อง ชายร่ำรวยมีคนรับใช้สิบคน" }, { "en": "In the film, the servant brought tea to the king.", "th": "ในหนัง คนรับใช้ยกน้ำชามาถวายพระราชา" }],
     "collocations": ["a loyal servant"],
     "countability": "countable",
     "forms": { "plural": "servants" }
@@ -4834,7 +4834,7 @@
     "ipa": { "us": "/ˈsɑːlɪd/", "uk": "/ˈsɒlɪd/" },
     "th": "แข็ง (ไม่ใช่ของเหลว), ตัน (ไม่กลวง)",
     "topics": ["home", "weather_nature"],
-    "examples": [{ "en": "Ice is water in solid form.", "th": "น้ำแข็งคือน้ำในสภาพของแข็ง" }, { "en": "The table is made of solid wood.", "th": "โต๊ะทำจากไม้เนื้อแข็งทั้งชิ้น" }],
+    "examples": [{ "en": "Ice is water in solid form.", "th": "น้ำแข็งคือน้ำในสภาพของแข็ง" }, { "en": "The table is made of solid wood.", "th": "โต๊ะทำจากไม้จริงทั้งตัว" }],
     "collocations": ["solid wood", "solid food"],
     "forms": { "comparative": "more solid", "superlative": "most solid" }
   },
@@ -4869,7 +4869,7 @@
     "ipa": { "us": "/ʃuːt/", "uk": "/ʃuːt/" },
     "th": "ยิง (ใส่คนหรือเป้า), ถ่ายหนัง (กริยา)",
     "topics": ["hobbies_sport", "technology"],
-    "examples": [{ "en": "The police shot the man in the leg.", "th": "ตำรวจยิงขาของชายคนนั้น" }, { "en": "They shot the film in Chiang Mai.", "th": "พวกเขาถ่ายทำหนังเรื่องนี้ที่เชียงใหม่" }],
+    "examples": [{ "en": "They shot the film in Chiang Mai.", "th": "พวกเขาถ่ายทำหนังเรื่องนี้ที่เชียงใหม่" }, { "en": "He shot at the goal but missed.", "th": "เขายิงประตูแต่พลาด" }],
     "collocations": ["shoot a film", "shoot at"],
     "forms": { "past": "shot", "pastParticiple": "shot" }
   },
@@ -4942,7 +4942,7 @@
     "ipa": { "us": "/ˈspɪrɪt/", "uk": "/ˈspɪrɪt/" },
     "th": "จิตวิญญาณ, กำลังใจ (in good ...s = อารมณ์ดี)",
     "topics": ["feelings", "communication"],
-    "examples": [{ "en": "Our team has a great team spirit.", "th": "ทีมของเรามีจิตวิญญาณของทีมที่ดีมาก" }, { "en": "Many Thai homes have a spirit house in the garden.", "th": "บ้านคนไทยหลายหลังมีศาลพระภูมิอยู่ในสวน" }],
+    "examples": [{ "en": "Our team has great team spirit.", "th": "ทีมของเรามีความสามัคคีในทีมดีมาก" }, { "en": "Many Thai homes have a spirit house in the garden.", "th": "บ้านคนไทยหลายหลังมีศาลพระภูมิอยู่ในสวน" }],
     "collocations": ["team spirit", "in good spirits"],
     "countability": "both",
     "forms": { "plural": "spirits" }
@@ -5053,7 +5053,7 @@
     "ipa": { "us": "/tæks/", "uk": "/tæks/" },
     "th": "ภาษี",
     "topics": ["numbers_money"],
-    "examples": [{ "en": "Everyone who works has to pay tax.", "th": "ทุกคนที่ทำงานต้องเสียภาษี" }, { "en": "Do I have to pay tax on this?", "th": "ฉันต้องเสียภาษีสำหรับสิ่งนี้ไหม" }],
+    "examples": [{ "en": "Most people who work have to pay tax.", "th": "คนทำงานส่วนใหญ่ต้องเสียภาษี" }, { "en": "Do I have to pay tax on this?", "th": "ฉันต้องเสียภาษีสำหรับสิ่งนี้ไหม" }],
     "collocations": ["pay tax", "tax included"],
     "countability": "both",
     "forms": { "plural": "taxes" }
@@ -5125,9 +5125,9 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈʃʊrli/", "uk": "/ˈʃʊəli/" },
-    "th": "คงจะ ... แน่ ๆ (ใช้เมื่อแปลกใจหรือคาดว่าต้องเป็นอย่างนั้น)",
+    "th": "...แน่ ๆ ใช่ไหม, ...ไม่ใช่เหรอ (ถามย้ำเพราะแปลกใจ)",
     "topics": ["communication", "feelings"],
-    "examples": [{ "en": "Surely you're not going out in this rain?", "th": "คุณคงไม่ออกไปข้างนอกตอนฝนตกแบบนี้หรอกใช่ไหม" }, { "en": "Surely the shop is open on Saturday.", "th": "ร้านคงจะเปิดวันเสาร์แน่ ๆ" }],
+    "examples": [{ "en": "Surely you're not going out in this rain?", "th": "คุณคงไม่ออกไปข้างนอกตอนฝนตกแบบนี้หรอกใช่ไหม" }, { "en": "Surely the shop is open on Saturday.", "th": "ร้านน่าจะเปิดวันเสาร์นะ ไม่ใช่เหรอ" }],
     "collocations": ["surely not"]
   },
   {
@@ -5325,7 +5325,7 @@
     "ipa": { "us": "/ˈʌɡli/", "uk": "/ˈʌɡli/" },
     "th": "น่าเกลียด, ไม่สวย",
     "topics": ["feelings", "home"],
-    "examples": [{ "en": "That old building is really ugly.", "th": "อาคารเก่าหลังนั้นน่าเกลียดมาก" }, { "en": "I think this shirt is uglier than the blue one.", "th": "ฉันว่าเสื้อตัวนี้ไม่สวยกว่าตัวสีน้ำเงิน" }],
+    "examples": [{ "en": "That old building is really ugly.", "th": "อาคารเก่าหลังนั้นน่าเกลียดมาก" }, { "en": "I think this shirt is uglier than the blue one.", "th": "ฉันว่าเสื้อตัวนี้น่าเกลียดกว่าตัวสีน้ำเงิน" }],
     "collocations": ["an ugly building", "really ugly"],
     "forms": { "comparative": "uglier", "superlative": "ugliest" }
   },
@@ -5386,7 +5386,7 @@
     "ipa": { "us": "/ˈtoʊtl/", "uk": "/ˈtəʊtl/" },
     "th": "รวมทั้งหมด (คุณศัพท์ เช่น the ... number)",
     "topics": ["numbers_money"],
-    "examples": [{ "en": "The total number of students is three hundred.", "th": "จำนวนนักเรียนรวมทั้งหมดคือสามร้อยคน" }, { "en": "It was a total surprise.", "th": "มันเป็นเรื่องที่น่าประหลาดใจโดยสิ้นเชิง" }],
+    "examples": [{ "en": "The total number of students is three hundred.", "th": "จำนวนนักเรียนรวมทั้งหมดคือสามร้อยคน" }, { "en": "It was a total surprise.", "th": "เรื่องนี้ทำให้ฉันประหลาดใจมาก" }],
     "collocations": ["the total number", "a total surprise"],
     "forms": { "gradable": "no" }
   },
@@ -5396,7 +5396,7 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈtoʊtəli/", "uk": "/ˈtəʊtəli/" },
-    "th": "เต็มที่, ทั้งหมดเลย (ภาษาพูดกว่า completely)",
+    "th": "เต็มที่, ...ไปเลย (ภาษาพูดกว่า completely)",
     "topics": ["function_words", "communication"],
     "examples": [{ "en": "I totally agree with you.", "th": "ฉันเห็นด้วยกับคุณเต็มที่" }, { "en": "I totally forgot about the meeting!", "th": "ฉันลืมเรื่องประชุมไปเลย" }],
     "collocations": ["totally agree", "totally different"]
@@ -5447,7 +5447,7 @@
     "ipa": { "us": "/triːt/", "uk": "/triːt/" },
     "th": "ปฏิบัติต่อ, รักษา (คนไข้ โรค), เลี้ยง (... someone to)",
     "topics": ["people_family", "body_health"],
-    "examples": [{ "en": "Please treat the new student kindly.", "th": "ช่วยปฏิบัติต่อนักเรียนใหม่ด้วยความใจดีนะ" }, { "en": "The doctor treated the cut on my leg.", "th": "หมอรักษาแผลที่ขาของฉัน" }],
+    "examples": [{ "en": "Please treat the new student kindly.", "th": "ช่วยดูแลนักเรียนใหม่ดี ๆ นะ" }, { "en": "The doctor treated the cut on my leg.", "th": "หมอรักษาแผลที่ขาของฉัน" }],
     "collocations": ["treat someone well", "treat a patient", "treat someone to"],
     "forms": { "past": "treated", "pastParticiple": "treated" }
   },
@@ -5482,9 +5482,9 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈtɪpɪkli/", "uk": "/ˈtɪpɪkli/" },
-    "th": "ตามปกติแล้ว, มักจะเป็นแบบนี้ (กริยาวิเศษณ์)",
+    "th": "อย่างที่เป็นกันทั่วไป, ส่วนมากแล้วมัก (กริยาวิเศษณ์ เช่น ... Thai = แบบไทยแท้ ๆ)",
     "topics": ["function_words"],
-    "examples": [{ "en": "A Thai breakfast typically has rice.", "th": "อาหารเช้าแบบไทยตามปกติแล้วมีข้าว" }, { "en": "The trip typically takes about two hours.", "th": "การเดินทางมักใช้เวลาประมาณสองชั่วโมง" }],
+    "examples": [{ "en": "A Thai breakfast typically has rice.", "th": "อาหารเช้าแบบไทยส่วนใหญ่มีข้าว" }, { "en": "The trip typically takes about two hours.", "th": "การเดินทางมักใช้เวลาประมาณสองชั่วโมง" }],
     "collocations": ["typically takes", "typically Thai"]
   },
   {
@@ -5614,7 +5614,7 @@
     "ipa": { "us": "/ʌnˈlaɪkli/", "uk": "/ʌnˈlaɪkli/" },
     "th": "ไม่น่าจะเกิดขึ้น, ไม่น่าเป็นไปได้",
     "topics": ["communication", "weather_nature"],
-    "examples": [{ "en": "It's unlikely to rain today. The sky is clear.", "th": "วันนี้ฝนไม่น่าจะตก ท้องฟ้าโปร่ง" }, { "en": "He is unlikely to come so late.", "th": "เขาไม่น่าจะมาดึกขนาดนี้" }],
+    "examples": [{ "en": "It's unlikely to rain today. The sky is clear.", "th": "วันนี้ฝนไม่น่าจะตก ท้องฟ้าโปร่ง" }, { "en": "She is unlikely to come. She is ill.", "th": "เธอไม่น่าจะมา เธอป่วยอยู่" }],
     "collocations": ["highly unlikely", "unlikely to"],
     "forms": { "comparative": "more unlikely", "superlative": "most unlikely" }
   },
@@ -5708,9 +5708,9 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ʌnˈpleznt/", "uk": "/ʌnˈpleznt/" },
-    "th": "ไม่น่าพอใจ, ไม่น่าอภิรมย์",
+    "th": "ไม่น่าพอใจ, ไม่ชวนให้สบายใจ",
     "topics": ["feelings"],
-    "examples": [{ "en": "There is an unpleasant smell in the kitchen.", "th": "ในครัวมีกลิ่นไม่พึงประสงค์" }, { "en": "The trip was long and unpleasant.", "th": "การเดินทางยาวนานและไม่น่าอภิรมย์" }],
+    "examples": [{ "en": "There is an unpleasant smell in the kitchen.", "th": "ในครัวมีกลิ่นไม่พึงประสงค์" }, { "en": "The trip was long and unpleasant.", "th": "การเดินทางทั้งนานและไม่สนุกเลย" }],
     "collocations": ["an unpleasant smell", "an unpleasant surprise"],
     "forms": { "comparative": "more unpleasant", "superlative": "most unpleasant" }
   },
@@ -5797,7 +5797,7 @@
     "ipa": { "us": "/hoʊl/", "uk": "/həʊl/" },
     "th": "ส่วนทั้งหมด (คำนาม: the ... of, on the ... = โดยรวม)",
     "topics": ["function_words", "communication"],
-    "examples": [{ "en": "The whole of my family came to the wedding.", "th": "ครอบครัวของฉันมาร่วมงานแต่งงานกันทั้งหมด" }, { "en": "On the whole, the trip was very good.", "th": "โดยรวมแล้ว การเดินทางครั้งนี้ดีมาก" }],
+    "examples": [{ "en": "On the whole, the trip was very good.", "th": "โดยรวมแล้ว การเดินทางครั้งนี้ดีมาก" }, { "en": "It rained for the whole of August.", "th": "ฝนตกตลอดทั้งเดือนสิงหาคม" }],
     "collocations": ["the whole of", "on the whole", "as a whole"]
   },
   {
@@ -5856,7 +5856,7 @@
     "ipa": { "us": "/ˌwɜːrldˈwaɪd/", "uk": "/ˌwɜːldˈwaɪd/" },
     "th": "ทั่วโลก (คุณศัพท์และกริยาวิเศษณ์)",
     "topics": ["places_city", "communication"],
-    "examples": [{ "en": "This company is a worldwide brand.", "th": "บริษัทนี้เป็นแบรนด์ที่รู้จักทั่วโลก" }, { "en": "The singer has fans worldwide.", "th": "นักร้องคนนี้มีแฟน ๆ ทั่วโลก" }],
+    "examples": [{ "en": "Plastic in the sea is a worldwide problem.", "th": "พลาสติกในทะเลเป็นปัญหาระดับโลก" }, { "en": "The singer has fans worldwide.", "th": "นักร้องคนนี้มีแฟน ๆ ทั่วโลก" }],
     "collocations": ["worldwide fame", "sell worldwide"],
     "forms": { "gradable": "no" }
   },
@@ -5866,7 +5866,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/jʌŋ/", "uk": "/jʌŋ/" },
-    "th": "ลูกสัตว์ (the ... = ลูกอ่อน)",
+    "th": "ลูกสัตว์ (its / their ...; ใช้เป็นพหูพจน์)",
     "topics": ["weather_nature"],
     "examples": [{ "en": "The mother bird feeds her young.", "th": "แม่นกป้อนอาหารลูกนก" }, { "en": "Some animals carry their young on their backs.", "th": "สัตว์บางชนิดแบกลูกไว้บนหลัง" }],
     "collocations": ["feed its young", "look after their young"],
