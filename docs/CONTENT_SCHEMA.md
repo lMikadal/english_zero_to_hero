@@ -511,7 +511,7 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 | `id` | string | `v-<word>` ถ้าคำเดียวกันมีหลายชนิดให้ต่อท้ายด้วย pos เช่น `v-book-verb` |
 | `word` | string | headword ตามรายการ Oxford |
 | `pos` | string | ชนิดของคำตามรายการ Oxford (noun, verb, adjective, ...) |
-| `oxford` | `{ list: "3000" \| "5000" \| "none", level: "A1" \| "A2" \| "B1" \| "B2" \| "C1" }` | `"none"` = ไม่อยู่ในรายการ Oxford (ตรวจกับรายการจริงด้วย `pnpm vocab:oxford`) และ `level` เป็นระดับที่หลักสูตรประเมินเอง; หน้า /progress นับคำเหล่านี้เป็นแถว "นอก Oxford 3000" แยกจากระดับ CEFR |
+| `oxford` | `{ list: "3000" \| "5000" \| "none", level: "A1" \| "A2" \| "B1" \| "B2" \| "C1" }` | `"none"` = ไม่อยู่ในรายการ Oxford (ตรวจกับรายการจริงด้วย `pnpm vocab:oxford`) และ `level` เป็นระดับที่หลักสูตรประเมินเอง; ระดับที่สูงกว่า `cefr` ของบทที่สอนเป็นแค่ตัวเลขในสรุปของตัวตรวจ ไม่ใช่ error (เจ้าของตัดสิน 2026-12-06, VOCABULARY.md 6 ข้อ 3); หน้า /progress นับคำเหล่านี้เป็นแถว "นอก Oxford 3000" แยกจากระดับ CEFR |
 | `ipa` | `{ us, uk }` | |
 | `th` | string | คำแปลไทย (เขียนเอง) |
 | `topics` | `string[]` | อย่างน้อย 1 หมวด ตามรายการใน VOCABULARY.md |
