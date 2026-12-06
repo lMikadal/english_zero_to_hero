@@ -18,7 +18,7 @@
     "ipa": { "us": "/əˈmʌŋ/", "uk": "/əˈmʌŋ/" },
     "th": "ท่ามกลาง, ในหมู่ (มากกว่าสองอย่าง)",
     "topics": ["function_words"],
-    "examples": [{ "en": "I found my key among the books on my desk.", "th": "ฉันเจอกุญแจอยู่ท่ามกลางหนังสือบนโต๊ะ" }, { "en": "This song is popular among young people.", "th": "เพลงนี้ดังในหมู่คนหนุ่มสาว" }],
+    "examples": [{ "en": "I found my key among the books on my desk.", "th": "ฉันเจอกุญแจอยู่ท่ามกลางหนังสือบนโต๊ะ" }, { "en": "This film is popular among young people.", "th": "หนังเรื่องนี้ดังในหมู่คนหนุ่มสาว" }],
     "collocations": ["among friends"]
   },
   {
@@ -29,7 +29,7 @@
     "ipa": { "us": "/ˈævərɪdʒ/", "uk": "/ˈævərɪdʒ/" },
     "th": "โดยเฉลี่ย, ระดับกลางๆ",
     "topics": ["numbers_money"],
-    "examples": [{ "en": "The average price of a room here is 900 baht.", "th": "ราคาห้องที่นี่เฉลี่ยคืนละ 900 บาท" }, { "en": "The average student in this class is twenty years old.", "th": "นักเรียนในห้องนี้อายุเฉลี่ยยี่สิบปี" }],
+    "examples": [{ "en": "The average price of a room in this hotel is 900 baht.", "th": "ห้องในโรงแรมนี้ราคาเฉลี่ยคืนละ 900 บาท" }, { "en": "The average student in this class is twenty years old.", "th": "นักเรียนในห้องนี้อายุเฉลี่ยยี่สิบปี" }],
     "collocations": ["the average price", "on average"],
     "forms": { "gradable": "no" }
   }

@@ -1,6 +1,6 @@
 // /practice: the bonus word decks ("ชุดคำเสริม", docs/VOCABULARY.md 8). Server component: it only shows what the page read.
 // `null` = the numbers could not be read: the card is left out (the rest of the page still works).
-import Link from "next/link";
+import { BonusLearnLink } from "./BonusLearnLink";
 import type { BonusOverview } from "@/lib/bonus/server";
 
 export function BonusDecksCard({ overview }: { overview: BonusOverview | null }) {
@@ -33,9 +33,7 @@ export function BonusDecksCard({ overview }: { overview: BonusOverview | null })
         ))}
       </ul>
       {next ? (
-        <Link href="/bonus" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-5 text-[15px] font-medium text-on-accent">
-          {`เรียนคำใหม่ ${next.ids.length} คำ (ชุด ${next.level})`}
-        </Link>
+        <BonusLearnLink label={`เรียนคำใหม่ ${next.ids.length} คำ (ชุด ${next.level})`} />
       ) : (
         <p className="text-sm text-muted">
           {anyOpen ? "เรียนครบทุกชุดที่เปิดแล้ว" : firstLocked ? `ชุด ${firstLocked.level} เปิดเมื่อเรียนจบวันที่ ${firstLocked.unlockAfterDay}` : ""}

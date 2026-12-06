@@ -44,10 +44,23 @@ function Header({ title, step }: { title: string; step?: string }) {
 
 const back = <Link href="/practice" className={buttonClass("secondary")}>กลับไปหน้าฝึกเพิ่ม</Link>;
 
-export function BonusLearn({ level, words, sink, now, newId }: { level: BonusLevel | null; words: BonusLearnWord[]; sink: BonusSink; now: () => Date; newId: () => string }) {
+/** `pendingSave`: a bonus batch is still waiting in the offline queue; its words would be offered again, so they are not shown. */
+export function BonusLearn({ level, words, sink, now, newId, pendingSave = false }: { level: BonusLevel | null; words: BonusLearnWord[]; sink: BonusSink; now: () => Date; newId: () => string; pendingSave?: boolean }) {
   const [index, setIndex] = useState(0);
   const [saved, setSaved] = useState<Saved | null>(null);
   const [request, setRequest] = useState<LearnBonusRequest | null>(null);
+
+  if (pendingSave && saved === null) {
+    return (
+      <main className={SHELL}>
+        <Header title="ชุดคำเสริม" />
+        <p className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-sm text-hint-fg">จะบันทึกเมื่อออนไลน์</p>
+        <p className="text-[15px]">คำชุดที่เรียนไปแล้วยังรอส่ง ส่งได้แล้วจึงเรียนชุดถัดไปได้</p>
+        <UnsavedNote />
+        <div className="mt-auto flex flex-col gap-2.5">{back}</div>
+      </main>
+    );
+  }
 
   if (level === null || words.length === 0) {
     return (

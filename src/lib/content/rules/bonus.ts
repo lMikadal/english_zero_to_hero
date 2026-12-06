@@ -1,15 +1,16 @@
 // Rules for the bonus word decks ("ชุดคำเสริม", content/vocab/oxford-3000-bonus/<level>.json; docs/CONTENT_SCHEMA.md).
 //  "bonus-words"    (ERROR) the file is a1 / a2 / b1 / b2.json, every entry is Oxford list 3000 at the file's level, the
 //                           headword is not a headword anywhere else in the bank (any pos: a bonus word never repeats a
-//                           taught word), and no lesson or checkpoint lists or uses a bonus id (bonus words live outside
-//                           the 365 lessons).
-//  "bonus-examples" (ERROR) an example sentence uses only words a learner knows when the deck opens: every word taught in
-//                           the course (by day 365), the entry's own headword and forms, and the words of the bonus decks
-//                           of the same or a lower level. The always-allowed list (names, numbers...) applies as in
-//                           taught-words.
+//                           taught word) nor a listed `forms` value of a bank word, no `forms` value of a bonus entry is a
+//                           bank headword (all case-insensitive), and no lesson or checkpoint lists or uses a bonus id
+//                           (bonus words live outside the 365 lessons).
+//  "bonus-examples" (ERROR) an example sentence uses only words a learner knows when the deck opens: every word taught by
+//                           the deck's unlock day (BONUS_UNLOCK_AFTER_DAY: A1 60, A2 150, B1 270, B2 365), the entry's own
+//                           headword and forms, and the words of the bonus decks of the same or a lower level. The
+//                           always-allowed list (names, numbers...) applies as in taught-words.
 // Bonus words are exempt from "must be introduced in a lesson". The other bank rules (gloss-no-headword, gloss-unique,
 // word-blocklist, vocab-forms, ...) apply to them as to any bank entry.
-import { BONUS_LEVELS, bonusFileLevel, isBonusFile, type BonusLevel } from "@/lib/bonus/config";
+import { BONUS_LEVELS, BONUS_UNLOCK_AFTER_DAY, bonusFileLevel, isBonusFile, type BonusLevel } from "@/lib/bonus/config";
 import type { Problem } from "../loader";
 import type { Exercise, VocabItem } from "../schema";
 import type { RuleContext } from "./context";
@@ -18,8 +19,10 @@ import { firstDayOfForms, unknown } from "./taught-words";
 
 export const BONUS_WORDS_RULE = "bonus-words";
 export const BONUS_EXAMPLES_RULE = "bonus-examples";
-/** The last lesson day: a bonus example is read by someone who may have finished the whole course. */
-const LAST_DAY = 365;
+/** The values of an entry's `forms` (each part of a "/" list), lower-case; the markers `pattern` / `gradable` are not forms. */
+const NOT_FORMS = new Set(["pattern", "gradable"]);
+const formValues = (item: VocabItem): string[] =>
+  Object.entries(item.forms ?? {}).filter(([k]) => !NOT_FORMS.has(k)).flatMap(([, v]) => v.split("/")).map((v) => v.trim().toLowerCase()).filter(Boolean);
 
 export type BonusEntry = { id: string; item: VocabItem; file: string; level: BonusLevel | null };
 
@@ -49,6 +52,9 @@ export function checkBonusWords(ctx: RuleContext): Problem[] {
   const badFiles = new Set<string>();
   const headwords = new Map<string, string>(); // lower-case headword -> first id (the bank first, then the decks in order)
   for (const [id, { item }] of ctx.bank) if (!bonusIds.has(id) && !headwords.has(item.word.toLowerCase())) headwords.set(item.word.toLowerCase(), id);
+  const bankHeads = new Map(headwords); // bank (non-bonus) headwords only
+  const bankForms = new Map<string, string>(); // a listed form of a bank word -> that word's id
+  for (const [id, { item }] of ctx.bank) if (!bonusIds.has(id)) for (const f of formValues(item)) if (!bankForms.has(f)) bankForms.set(f, id);
 
   for (const { id, item, file, level } of bonus) {
     if (level === null) {
@@ -63,6 +69,12 @@ export function checkBonusWords(ctx: RuleContext): Problem[] {
     if (other) {
       add(file, id, `headword "${item.word}" is already in the bank as ${other}: a bonus word must be a word the course does not teach (and appears once in all the decks). Remove it, or pick another word.`);
     } else headwords.set(key, id);
+    const asForm = bankForms.get(key);
+    if (asForm) add(file, id, `headword "${item.word}" is a listed form of the bank word ${asForm}: the course already teaches it as a form of that word. Remove it, or pick another word.`);
+    for (const f of formValues(item)) {
+      const head = bankHeads.get(f);
+      if (head) add(file, id, `forms value "${f}" is the headword of the bank word ${head}: a bonus entry cannot claim a word the course teaches. Fix the form.`);
+    }
   }
 
   for (const { file, lesson } of ctx.lessons) {
@@ -95,11 +107,12 @@ export function checkBonusExamples(ctx: RuleContext): Problem[] {
   for (const { id, item, file, level } of bonus) {
     const extra = upTo.get(level!)!;
     item.examples.forEach((ex, i) => {
-      const bad = unknown(ex.en, LAST_DAY, firstDay, extra);
+      const day = BONUS_UNLOCK_AFTER_DAY[level!];
+      const bad = unknown(ex.en, day, firstDay, extra);
       if (bad.length) {
         problems.push({
           rule: BONUS_EXAMPLES_RULE, file, id,
-          message: `examples[${i}] "${ex.en}" uses words that are neither taught in the course nor a bonus word of level ${level} or lower: ${bad.map((w) => `"${w}"`).join(", ")}. Rewrite the sentence with known words (a form like a plural or past tense must be listed in the entry's \`forms\`).`,
+          message: `examples[${i}] "${ex.en}" uses words that are neither taught by day ${BONUS_UNLOCK_AFTER_DAY[level!]} (when the ${level} deck opens) nor a bonus word of level ${level} or lower: ${bad.map((w) => `"${w}"`).join(", ")}. Rewrite the sentence with known words (a form like a plural or past tense must be listed in the entry's \`forms\`).`,
         });
       }
     });

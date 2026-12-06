@@ -7,7 +7,7 @@
     "ipa": { "us": "/əˈfreɪd/", "uk": "/əˈfreɪd/" },
     "th": "หวาดกลัว (ตามด้วย of + สิ่งที่กลัว)",
     "topics": ["feelings"],
-    "examples": [{ "en": "My little brother is afraid of big dogs.", "th": "น้องชายของฉันกลัวหมาตัวใหญ่" }, { "en": "Don't be afraid. The water is not deep.", "th": "ไม่ต้องกลัวนะ น้ำไม่ลึก" }],
+    "examples": [{ "en": "My little brother is afraid of big dogs.", "th": "น้องชายของฉันกลัวหมาตัวใหญ่" }, { "en": "Don't be afraid. The dog is very old.", "th": "ไม่ต้องกลัวนะ หมาตัวนี้แก่มากแล้ว" }],
     "collocations": ["be afraid of", "feel afraid"],
     "forms": { "comparative": "more afraid", "superlative": "most afraid" }
   },
@@ -31,7 +31,7 @@
     "ipa": { "us": "/ˈbaɪsɪkl/", "uk": "/ˈbaɪsɪkl/" },
     "th": "รถจักรยาน (คำเต็มของ bike)",
     "topics": ["travel_transport"],
-    "examples": [{ "en": "I go to the market by bicycle.", "th": "ฉันปั่นจักรยานไปตลาด" }, { "en": "Her bicycle is old but it is fast.", "th": "จักรยานของเธอเก่าแต่ไปได้เร็ว" }],
+    "examples": [{ "en": "I go to the market by bicycle.", "th": "ฉันปั่นจักรยานไปตลาด" }, { "en": "Her bicycle is old, but she likes it.", "th": "จักรยานของเธอเก่าแล้ว แต่เธอก็ชอบมัน" }],
     "collocations": ["ride a bicycle", "by bicycle"],
     "countability": "countable",
     "forms": { "plural": "bicycles" }
