@@ -16,17 +16,21 @@ const retest = (w: Weakness, sessionId: string, right: number, at: Date) =>
 
 describe("nextSteps", () => {
   it("offers the right next action per status", () => {
-    expect(nextSteps({ angle: "skill", status: "not_started", passedOn: null }, TODAY, true)).toEqual({ primary: "drill", secondary: null, note: null });
-    expect(nextSteps({ angle: "skill", status: "in_progress", passedOn: null }, TODAY, true)).toEqual({ primary: "retest", secondary: "drill", note: null });
-    expect(nextSteps({ angle: "skill", status: "awaiting_retest", passedOn: "2026-06-14" }, TODAY, true)).toEqual({ primary: "retest", secondary: "drill", note: null });
-    expect(nextSteps({ angle: "skill", status: "awaiting_retest", passedOn: TODAY }, TODAY, true)).toEqual({ primary: null, secondary: "drill", note: "tomorrow" });
+    expect(nextSteps({ angle: "skill", status: "not_started", passedOn: null }, TODAY, "ok")).toEqual({ primary: "drill", secondary: null, note: null });
+    expect(nextSteps({ angle: "skill", status: "in_progress", passedOn: null }, TODAY, "ok")).toEqual({ primary: "retest", secondary: "drill", note: null });
+    expect(nextSteps({ angle: "skill", status: "awaiting_retest", passedOn: "2026-06-14" }, TODAY, "ok")).toEqual({ primary: "retest", secondary: "drill", note: null });
+    expect(nextSteps({ angle: "skill", status: "awaiting_retest", passedOn: TODAY }, TODAY, "ok")).toEqual({ primary: null, secondary: "drill", note: "tomorrow" });
   });
 
   it("offers nothing to start for a sound, or when the content cannot fill a session", () => {
-    expect(nextSteps({ angle: "phoneme", status: "not_started", passedOn: null }, TODAY, true)).toEqual({ primary: null, secondary: null, note: "sound" });
-    expect(nextSteps({ angle: "vocab", status: "in_progress", passedOn: null }, TODAY, false)).toEqual({ primary: null, secondary: null, note: "not_enough" });
+    expect(nextSteps({ angle: "phoneme", status: "not_started", passedOn: null }, TODAY, "ok")).toEqual({ primary: null, secondary: null, note: "sound" });
+    expect(nextSteps({ angle: "vocab", status: "in_progress", passedOn: null }, TODAY, "not_enough")).toEqual({ primary: null, secondary: null, note: "not_enough" });
     // "tomorrow" still says tomorrow, whatever today's round can hold
-    expect(nextSteps({ angle: "vocab", status: "awaiting_retest", passedOn: TODAY }, TODAY, false)).toEqual({ primary: null, secondary: null, note: "tomorrow" });
+    expect(nextSteps({ angle: "vocab", status: "awaiting_retest", passedOn: TODAY }, TODAY, "not_enough")).toEqual({ primary: null, secondary: null, note: "tomorrow" });
+  });
+
+  it("a point found only today: its drill is ready tomorrow (sets are built from what happened before the day began)", () => {
+    expect(nextSteps({ angle: "skill", status: "not_started", passedOn: null }, TODAY, "new_today")).toEqual({ primary: null, secondary: null, note: "new_today" });
   });
 });
 
@@ -38,7 +42,7 @@ describe("weakPointEntries", () => {
       ...lessons(4, 5), // dictation + listening weak
       ...lessons(3, 5, { exerciseType: "arrange_words", skill: "writing" }), // arrange_words + writing weak
     ];
-    const { today, points } = weakPointEntries({ attempts, now: NOW, timeZone: TZ, available: () => true });
+    const { today, points } = weakPointEntries({ attempts, now: NOW, timeZone: TZ, available: () => "ok" });
     expect(today).toBe(TODAY);
     expect(points.map((p) => `${p.angle}:${p.key}`)).toEqual(["exerciseType:dictation", "exerciseType:arrange_words", "skill:listening", "skill:writing"]);
     expect(points.filter((p) => p.recommended)).toHaveLength(2);
@@ -47,14 +51,14 @@ describe("weakPointEntries", () => {
 
   it("shows the retest scores of a point, oldest first", () => {
     const attempts = [...lessons(4, 5), ...retest(dictation, "s1", 5, daysAgo(0.1))];
-    const p = weakPointEntries({ attempts, now: NOW, timeZone: TZ, available: () => true }).points.find((x) => x.key === "dictation")!;
+    const p = weakPointEntries({ attempts, now: NOW, timeZone: TZ, available: () => "ok" }).points.find((x) => x.key === "dictation")!;
     expect(p.status).toBe("in_progress");
     expect(p.retests.map((r) => r.score)).toEqual([5 / 8]);
   });
 
   it("lists fixed weak points separately", () => {
     const attempts = [...lessons(4, 5, {}, daysAgo(3)), ...retest(dictation, "s1", 8, daysAgo(2)), ...retest(dictation, "s2", 8, daysAgo(1))];
-    const r = weakPointEntries({ attempts, now: NOW, timeZone: TZ, available: () => true });
+    const r = weakPointEntries({ attempts, now: NOW, timeZone: TZ, available: () => "ok" });
     expect(r.points.some((p) => p.key === "dictation")).toBe(false);
     expect(r.fixed.map((f) => f.key)).toEqual(["dictation"]);
     expect(r.fixed[0].retests).toHaveLength(2);

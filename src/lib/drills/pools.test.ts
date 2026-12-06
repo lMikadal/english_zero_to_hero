@@ -98,6 +98,13 @@ describe("vocabDrillWords", () => {
   it("stops at the maximum", () => {
     expect(vocabDrillWords({ target: "v-cat", taughtDay, weakVocab: ["v-dog", "v-sun", "v-red"], forgotten: [], max: 2 })).toEqual(["v-cat", "v-dog"]);
   });
+
+  it("keeps one card per English word (the bank has v-switch and v-switch-verb): the first one, so the weak word wins", () => {
+    const t = new Map([["v-cat", 1], ["v-switch", 2], ["v-switch-verb", 3], ["v-dog", 4], ["v-dog-verb", 5]]);
+    const words: Record<string, string> = { "v-cat": "cat", "v-switch": "switch", "v-switch-verb": "Switch", "v-dog": "dog", "v-dog-verb": "dog" };
+    const word = (id: string) => words[id] ?? null;
+    expect(vocabDrillWords({ target: "v-switch-verb", taughtDay: t, weakVocab: ["v-cat", "v-switch"], forgotten: ["v-dog-verb", "v-dog"], word })).toEqual(["v-switch-verb", "v-cat", "v-dog-verb"]);
+  });
 });
 
 describe("vocabPool", () => {

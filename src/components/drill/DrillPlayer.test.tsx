@@ -6,7 +6,7 @@ import type { AttemptInput } from "@/lib/attempts/contract";
 import { dictation } from "@/lib/drills/test-fixtures";
 import type { DrillItem, DrillMode } from "@/lib/drills/types";
 import type { SyncSink } from "@/lib/offline/sink";
-import { DrillPlayer, type DrillAnswered } from "./DrillPlayer";
+import { DrillPlayer, type DrillAnswered, type DrillPlayerProps } from "./DrillPlayer";
 
 vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 
@@ -16,7 +16,7 @@ const items: DrillItem[] = [1, 2].map((n) => {
   return { id: exercise.id, exercise, section: { skill: "listening", title: { en: "Listening", th: "การฟัง" } }, day: 1, graded: true, difficulty: n };
 });
 
-function setup(mode: DrillMode) {
+function setup(mode: DrillMode, resume: DrillPlayerProps["resume"] = null) {
   const sent: AttemptInput[] = [];
   const sink = {
     sendAttempt: vi.fn((a: AttemptInput) => { sent.push(a); }),
@@ -30,7 +30,7 @@ function setup(mode: DrillMode) {
   } satisfies SyncSink;
   let finished: DrillAnswered[] | null = null;
   renderWithAudio(
-    <DrillPlayer mode={mode} items={items} vocab={{}} sink={sink} meta={META} label="เขียนตามคำบอก" end={(answered) => { finished = answered; return <p>END</p>; }} />,
+    <DrillPlayer mode={mode} items={items} vocab={{}} sink={sink} meta={META} label="เขียนตามคำบอก" resume={resume} end={(answered) => { finished = answered; return <p>END</p>; }} />,
     fakeAudio(),
   );
   return { sent, finished: () => finished };
@@ -77,5 +77,15 @@ describe("DrillPlayer", () => {
     await next();
     expect(sent.map((a) => a.source)).toEqual(["retest", "retest"]);
     expect(finished()?.map((a) => a.score)).toEqual([0, 1]);
+  });
+
+  it("resumes a set left midway: the same session, only the items not answered yet, and the stored answers counted at the end", async () => {
+    const SESSION = "77777777-7777-4777-8777-777777777777";
+    const { sent, finished } = setup("retest", { sessionId: SESSION, answered: [{ exerciseId: "d001-listen-01", score: 0 }] });
+    expect(screen.getByText("ข้อ 1 / 1")).toBeInTheDocument();
+    await type("Sentence 1 2");
+    await next();
+    expect(sent.map((a) => [a.exerciseId, a.sessionId])).toEqual([["d001-listen-02", SESSION]]);
+    expect(finished()).toEqual([{ attemptId: null, score: 0 }, { attemptId: sent[0].id, score: 1 }]);
   });
 });

@@ -38,7 +38,7 @@ describe("drill and retest pages", () => {
   it("asks for the drill or the retest of that weakness and plays it", async () => {
     query.result = {
       kind: "ready", mode: "drill", tag: TAG, label: { th: "เขียนตามคำบอก", en: null }, angle: "exerciseType", items: [], vocabIds: [],
-      meta: { weakness: TAG, date: "2026-06-15", round: 0 }, before: 0.4, earlier: [], priorPassOn: null,
+      meta: { weakness: TAG, date: "2026-06-15", round: 0 }, before: 0.4, earlier: [], priorPassOn: null, resume: null,
     };
     render(await DrillPage(params(TAG)));
     expect(screen.getByText("APP drill 0")).toBeInTheDocument();
@@ -54,6 +54,7 @@ describe("drill and retest pages", () => {
       ["tomorrow", /ทดสอบซ้ำได้พรุ่งนี้/],
       ["fixed", /แก้ได้แล้ว/],
       ["not_weak", /ตอนนี้ไม่ใช่จุดอ่อน/],
+      ["new_today", /พร้อมพรุ่งนี้/],
     ];
     for (const [reason, text] of cases) {
       query.result = blocked(reason);

@@ -81,7 +81,18 @@ beforeEach(async () => {
     { userId, day: 2, status: "done", startedAt: YESTERDAY, completedAt: YESTERDAY, score: 0.5 },
     { userId, day: 3, status: "in_progress", startedAt: NOW },
   ]);
+  // dictation (and v-cat) answered wrong often yesterday: weak points when today began
+  await lessonRows(6, 4, "dictation", []);
+  await lessonRows(5, 5, "listen_choose", ["vocab:v-cat"]);
 });
+
+/** `n` lesson answers of one exercise type yesterday, `wrong` of them wrong. */
+async function lessonRows(n: number, wrong: number, exerciseType: string, tags: string[]) {
+  await db.insert(attempts).values(Array.from({ length: n }, (_, i) => ({
+    id: randomUUID(), userId, exerciseId: "d001-listen-01", day: 1, skill: "listening" as const, exerciseType, correct: i >= wrong, score: i >= wrong ? 1 : 0,
+    tags, source: "lesson" as const, attemptNo: 1, createdAt: new Date(YESTERDAY.getTime() - i * 60_000),
+  })));
+}
 afterAll(async () => {
   await cleanDatabase(sql);
   await sql.end();
@@ -111,12 +122,10 @@ describe("drill and retest answers", () => {
     const s = await session(DICTATION);
     const asDrill = item(s.retest[0], "drill", DICTATION); // a retest item sent as a drill answer
     const asRetest = item(s.drill[0], "retest", DICTATION); // a drill item sent as a retest answer
-    const otherRound = item(s.drill[0], "drill", DICTATION, { drill: { weakness: weaknessTag(DICTATION), date: DATE, round: 1 } });
     const unfinished: AttemptInput = { ...item(s.drill[0], "drill", DICTATION), exerciseId: "d003-listen-01", answer: { kind: "text", text: "Sentence 3 1" } };
-    const otherWeakness = item(s.drill[0], "drill", { angle: "skill", key: "reading" });
-    const results = (await post([asDrill, asRetest, otherRound, unfinished, otherWeakness])).body;
+    const results = (await post([asDrill, asRetest, unfinished])).body;
     expect(results).toEqual({
-      results: [asDrill, asRetest, otherRound, unfinished, otherWeakness].map((a) => ({ id: a.id, status: "rejected", reason: "not_in_session" })),
+      results: [asDrill, asRetest, unfinished].map((a) => ({ id: a.id, status: "rejected", reason: "not_in_session" })),
     });
     expect(await rows()).toHaveLength(0);
   });
@@ -140,7 +149,7 @@ describe("drill and retest answers", () => {
   it("stores a generated vocab item with its word's day, the vocabulary skill and the word's tag", async () => {
     // the other words are often answered wrong in lessons (weak), so they fill the session
     await db.insert(attempts).values(
-      WORDS.slice(1).flatMap((w) => Array.from({ length: 5 }, (_, i) => ({
+      WORDS.flatMap((w) => Array.from({ length: 5 }, (_, i) => ({
         id: randomUUID(), userId, exerciseId: "d001-listen-01", day: 1, skill: "listening" as const, exerciseType: "dictation", correct: false, score: 0,
         tags: [`vocab:${w}`], source: "lesson" as const, attemptNo: 1, createdAt: new Date(YESTERDAY.getTime() - i * 60_000),
       }))),
@@ -165,9 +174,62 @@ describe("drill and retest answers", () => {
     const future = { ...base, id: randomUUID(), drill: { weakness: weaknessTag(DICTATION), date: "2026-11-26", round: 0 } };
     const badTag = { ...base, id: randomUUID(), drill: { weakness: "dictation", date: DATE, round: 0 } };
     const sound = { ...base, id: randomUUID(), drill: { weakness: "weakness:phoneme:ae", date: DATE, round: 0 } };
-    const res = await post([noMeta, metaOnLesson, generatedAsLesson, retry, future, badTag]);
-    expect(res.body).toEqual({ results: [noMeta, metaOnLesson, generatedAsLesson, retry, future, badTag].map((a) => ({ id: a.id, status: "rejected", reason: "invalid" })) });
+    const beforeStart = { ...base, id: randomUUID(), createdAt: "2026-10-20T05:00:00Z", drill: { weakness: weaknessTag(DICTATION), date: "2026-10-20", round: 0 } };
+    const all = [noMeta, metaOnLesson, generatedAsLesson, retry, future, badTag, beforeStart];
+    const res = await post(all);
+    expect(res.body).toEqual({ results: all.map((a) => ({ id: a.id, status: "rejected", reason: "invalid" })) });
     expect((await post([sound])).body).toEqual({ results: [{ id: sound.id, status: "rejected", reason: "not_in_session" }] });
     expect(await rows()).toHaveLength(0);
+  });
+
+  it("one answer per exercise per session: a second one (new id, same session) is refused, in one batch or later", async () => {
+    const s = await session(DICTATION);
+    const first = item(s.retest[0], "retest", DICTATION, { answer: { kind: "text", text: "wrong" } });
+    const again = item(s.retest[0], "retest", DICTATION);
+    expect((await post([first, again])).body).toEqual({ results: [
+      { id: first.id, status: "created", correct: false, score: 0 },
+      { id: again.id, status: "rejected", reason: "already_answered" },
+    ] });
+    const later = item(s.retest[0], "retest", DICTATION);
+    expect((await post([later])).body).toEqual({ results: [{ id: later.id, status: "rejected", reason: "already_answered" }] });
+    expect(await rows()).toHaveLength(1);
+  });
+
+  it("the answer must be dated on the set's local date (a pass cannot be dated on another day)", async () => {
+    const s = await session(DICTATION);
+    const backdated = item(s.retest[0], "retest", DICTATION, { createdAt: YESTERDAY.toISOString() });
+    expect((await post([backdated])).body).toEqual({ results: [{ id: backdated.id, status: "rejected", reason: "invalid" }] });
+    expect(await rows()).toHaveLength(0);
+  });
+
+  it("the round must be today's round: the number of retests of this weakness finished today", async () => {
+    const s0 = await session(DICTATION, 0);
+    const ahead = item(s0.drill[0], "drill", DICTATION, { drill: { weakness: weaknessTag(DICTATION), date: DATE, round: 1 } });
+    expect((await post([ahead])).body).toEqual({ results: [{ id: ahead.id, status: "rejected", reason: "wrong_round" }] });
+
+    // finish round 0's retest (8 answers in one session): today's round becomes 1
+    const sitting = s0.retest.map((it) => item(it, "retest", DICTATION));
+    await post(sitting);
+    const old = item(s0.drill[0], "drill", DICTATION, { sessionId: randomUUID() });
+    expect((await post([old])).body).toEqual({ results: [{ id: old.id, status: "rejected", reason: "wrong_round" }] });
+    // a resent answer of the finished sitting is still a duplicate, not refused
+    expect((await post([sitting[7]])).body).toEqual({ results: [{ id: sitting[7].id, status: "duplicate", correct: true, score: 1 }] });
+  });
+
+  it("refuses answers for a weakness that is not weak now, or already fixed", async () => {
+    const s = await session(DICTATION);
+    const reading = item(s.drill[0], "drill", { angle: "skill", key: "reading" });
+    expect((await post([reading])).body).toEqual({ results: [{ id: reading.id, status: "rejected", reason: "weakness_closed" }] });
+
+    // two passed retests on two earlier days: fixed
+    for (const daysAgo of [2, 1]) {
+      const sessionId = randomUUID();
+      await db.insert(attempts).values(Array.from({ length: 8 }, (_, i) => ({
+        id: randomUUID(), userId, exerciseId: `d002-listen-0${i + 1}`, day: 2, skill: "listening" as const, exerciseType: "dictation", correct: true, score: 1,
+        tags: [weaknessTag(DICTATION)], source: "retest" as const, sessionId, attemptNo: 1, createdAt: new Date(NOW.getTime() - daysAgo * 86_400_000 + i * 1000),
+      })));
+    }
+    const fixed = item(s.drill[0], "drill", DICTATION);
+    expect((await post([fixed])).body).toEqual({ results: [{ id: fixed.id, status: "rejected", reason: "weakness_closed" }] });
   });
 });

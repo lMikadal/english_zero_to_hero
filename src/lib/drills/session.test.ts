@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { attempt, review } from "@/lib/progress/test-utils";
 import { weaknessTag, type Weakness } from "@/lib/progress/weakness";
-import { buildDrillSession, findSessionItem, forgottenAsOf, retestRound, type DrillData } from "./session";
+import { buildDrillSession, drillGate, findSessionItem, forgottenAsOf, retestRound, unfinishedSession, type DrillData } from "./session";
 import { dictationLesson } from "./test-fixtures";
 import type { FinishedLesson } from "./pools";
 
@@ -97,19 +97,103 @@ describe("buildDrillSession", () => {
 
 describe("retestRound", () => {
   const tag = weaknessTag(DICTATION);
-  const retest = (sessionId: string, at: Date, t = tag) => attempt({ source: "retest", sessionId, tags: [t], createdAt: at });
+  /** A retest session of `n` stored answers (distinct exercises). */
+  const retest = (sessionId: string, at: Date, n: number, t = tag) =>
+    Array.from({ length: n }, (_, i) => ({ ...attempt({ source: "retest", sessionId, tags: [t], createdAt: at }), exerciseId: `d001-listen-${String(i + 1).padStart(2, "0")}` }));
 
-  it("counts today's retest sessions of this weakness only", () => {
+  it("counts today's retest sessions of this weakness that reached all 8 answers", () => {
     const attempts = [
-      retest("a", BEFORE), // yesterday in Bangkok
-      retest("b", TODAY),
-      retest("b", TODAY),
-      retest("c", TODAY),
-      retest("d", TODAY, weaknessTag({ angle: "skill", key: "listening" })),
-      attempt({ source: "drill", sessionId: "e", tags: [tag], createdAt: TODAY }),
+      ...retest("a", BEFORE, 8), // yesterday in Bangkok
+      ...retest("b", TODAY, 8),
+      ...retest("c", TODAY, 3), // left midway (reload, closed tab): resumed, never burns a round
+      ...retest("d", TODAY, 8, weaknessTag({ angle: "skill", key: "listening" })),
+      { ...attempt({ source: "drill", sessionId: "e", tags: [tag], createdAt: TODAY }), exerciseId: "d001-listen-01" },
     ];
-    expect(retestRound(attempts, DICTATION, TZ, DATE)).toBe(2);
+    expect(retestRound(attempts, DICTATION, TZ, DATE)).toBe(1);
     expect(retestRound([], DICTATION, TZ, DATE)).toBe(0);
+  });
+
+  it("counts an exercise answered twice in one session once", () => {
+    const twice = [...retest("b", TODAY, 7), ...retest("b", TODAY, 1)];
+    expect(retestRound(twice, DICTATION, TZ, DATE)).toBe(0);
+  });
+});
+
+describe("unfinishedSession", () => {
+  const lessons = [dictationLesson(1, 10), dictationLesson(2, 10)];
+  const done = [{ day: 1, completedAt: BEFORE }, { day: 2, completedAt: BEFORE }];
+  const s = buildDrillSession(data({ doneDays: done }), content(lessons), DICTATION, DATE, 0);
+  if (!s.ok) throw new Error("expected a session");
+  const row = (mode: "drill" | "retest", sessionId: string, exerciseId: string, at = TODAY, score: number | null = 1) =>
+    ({ ...attempt({ source: mode, sessionId, tags: [weaknessTag(DICTATION)], createdAt: at, correct: score === 1 }), score, exerciseId });
+
+  it("finds today's session of this set that is not finished, with what it already stored", () => {
+    const attempts = [row("retest", "r1", s.retest[0].id), row("retest", "r1", s.retest[3].id, TODAY, 0)];
+    expect(unfinishedSession(attempts, DICTATION, "retest", s.retest, TZ, DATE)).toEqual({
+      sessionId: "r1", answered: [{ exerciseId: s.retest[0].id, score: 1 }, { exerciseId: s.retest[3].id, score: 0 }],
+    });
+    expect(unfinishedSession(attempts, DICTATION, "drill", s.drill, TZ, DATE)).toBeNull();
+  });
+
+  it("ignores finished sessions, other days and sessions of another set", () => {
+    const finished = s.retest.map((it) => row("retest", "r1", it.id));
+    const yesterday = [row("retest", "r2", s.retest[0].id, BEFORE)];
+    const otherSet = [row("retest", "r3", "d009-listen-01")];
+    expect(unfinishedSession([...finished, ...yesterday, ...otherSet], DICTATION, "retest", s.retest, TZ, DATE)).toBeNull();
+  });
+});
+
+describe("drillGate", () => {
+  const tag = weaknessTag(DICTATION);
+  const lessonRows = (at: Date, wrong: number, total = 6) =>
+    Array.from({ length: total }, (_, i) => ({ ...attempt({ exerciseType: "dictation", skill: "listening", correct: i >= wrong, createdAt: new Date(at.getTime() - i * 60_000) }), exerciseId: `d001-listen-0${i + 1}` }));
+  const passed = (sessionId: string, at: Date) =>
+    Array.from({ length: 8 }, (_, i) => ({ ...attempt({ source: "retest", sessionId, tags: [tag], createdAt: at }), exerciseId: `d002-listen-0${i + 1}` }));
+
+  it("is open with today's round when the weakness was weak when the day began", () => {
+    expect(drillGate(data({ attempts: lessonRows(BEFORE, 4) }), DICTATION, DATE, TODAY)).toEqual({ open: true, round: 0 });
+  });
+
+  it("is closed when it is not weak, or became weak only today (the set is built from what happened before today)", () => {
+    expect(drillGate(data(), DICTATION, DATE, TODAY)).toEqual({ open: false, reason: "not_weak" });
+    expect(drillGate(data({ attempts: lessonRows(TODAY, 4) }), DICTATION, DATE, new Date(TODAY.getTime() + 60_000))).toEqual({ open: false, reason: "not_weak" });
+  });
+
+  it("is closed once fixed (two passes on two days), even when the second pass is today", () => {
+    const attempts = [...lessonRows(new Date(BEFORE.getTime() - 2 * 86_400_000), 4), ...passed("p1", new Date(BEFORE.getTime() - 86_400_000)), ...passed("p2", TODAY)];
+    expect(drillGate(data({ attempts }), DICTATION, DATE, new Date(TODAY.getTime() + 60_000))).toEqual({ open: false, reason: "fixed" });
+  });
+});
+
+describe("the cutoff in a zone with daylight saving time", () => {
+  // New York leaves summer time at 02:00 on 2026-11-01: that day begins at 00:00 EDT = 04:00Z
+  const NY = "America/New_York";
+  const lessons = [dictationLesson(1, 10), dictationLesson(2, 10)];
+  const day1 = { day: 1, completedAt: new Date("2026-10-31T12:00:00Z") };
+  it("uses the lessons finished before local midnight only", () => {
+    const at = (iso: string) => buildDrillSession(data({ timeZone: NY, doneDays: [day1, { day: 2, completedAt: new Date(iso) }] }), content(lessons), DICTATION, "2026-11-01", 0).ok;
+    expect(at("2026-11-01T03:59:00Z")).toBe(true); // 23:59 EDT on Oct 31
+    expect(at("2026-11-01T04:01:00Z")).toBe(false); // 00:01 EDT on Nov 1
+  });
+});
+
+describe("vocab sets with two bank entries for one word", () => {
+  it("never puts the same English word twice in a match item or the same spelling twice in a set", () => {
+    const vocab = ["v-cat", "v-switch", "v-switch-verb", "v-dog", "v-sun", "v-red", "v-big", "v-hat", "v-cup", "v-pen"];
+    const lesson: FinishedLesson = { day: 1, lesson: { vocab, sections: dictationLesson(1, 1).lesson.sections } };
+    const words = Object.fromEntries(vocab.map((v) => [v, v === "v-switch-verb" ? "switch" : v.slice(2)]));
+    const reviews = vocab.slice(1).flatMap((v) => [1, 2, 3].map((i) => review({ vocabId: v, rating: 1, stateBefore: { state: 2 }, reviewedAt: new Date(BEFORE.getTime() - i * 1000) })));
+    const s = buildDrillSession(data({ doneDays: [{ day: 1, completedAt: BEFORE }], reviews }), content([lesson], words), { angle: "vocab", key: "vocab:v-cat" }, DATE, 0);
+    if (!s.ok) throw new Error("expected a session");
+    for (const set of [s.drill, s.retest]) {
+      const spelled = set.flatMap((i) => (i.exercise.type === "spell_word" ? [words[i.exercise.vocabId]] : []));
+      expect(new Set(spelled).size).toBe(spelled.length);
+      for (const i of set) {
+        if (i.exercise.type !== "vocab_match") continue;
+        const ws = i.exercise.pairs.map((p) => words[p.vocabId]);
+        expect(new Set(ws).size).toBe(ws.length);
+      }
+    }
   });
 });
 

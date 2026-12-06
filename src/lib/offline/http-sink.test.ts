@@ -988,3 +988,43 @@ describe("learnBonus (POST /api/bonus/learn through the queue)", () => {
     expect(await t.sink.learnBonus(learnReq)).toEqual({ status: "queued" });
   });
 });
+
+// The retest end screen gives a verdict only for answers the server stored (weakness drills, docs/PROGRESS.md 3.1).
+describe("createHttpSink: onAttemptResult", () => {
+  const listen = (t: ReturnType<typeof setup>) => {
+    const got: unknown[] = [];
+    const off = t.sink.onAttemptResult((r) => got.push(r));
+    return { got, off };
+  };
+
+  it("delivers stored (with the server's score) or rejected (with the reason) per attempt that leaves the queue", async () => {
+    const t = setup([{ status: 200, body: { results: [created(1), { id: uuid(2), status: "duplicate", correct: false, score: 0 }, { id: uuid(3), status: "rejected", reason: "not_in_session" }] } }]);
+    const { got } = listen(t);
+    [1, 2, 3].forEach((n) => t.sink.sendAttempt(attempt(n)));
+    await settle();
+    expect(got).toEqual([
+      { id: uuid(1), status: "stored", score: 1 },
+      { id: uuid(2), status: "stored", score: 0 },
+      { id: uuid(3), status: "rejected", reason: "not_in_session" },
+    ]);
+  });
+
+  it("a duplicate the server answers without a grade is stored with an unknown score; a dropped batch is rejected", async () => {
+    const t = setup([{ status: 200, body: { results: [{ id: uuid(1), status: "duplicate" }] } }, { status: 400, body: { error: "invalid_body" } }]);
+    const { got, off } = listen(t);
+    t.sink.sendAttempt(attempt(1));
+    await settle();
+    t.sink.sendAttempt(attempt(2));
+    await settle();
+    expect(got).toEqual([{ id: uuid(1), status: "stored", score: null }, { id: uuid(2), status: "rejected", reason: "invalid" }]);
+    off();
+  });
+
+  it("delivers nothing for an attempt that stays queued", async () => {
+    const t = setup([{ status: 503, body: {} }]);
+    const { got } = listen(t);
+    t.sink.sendAttempt(attempt(1));
+    await settle();
+    expect(got).toEqual([]);
+  });
+});

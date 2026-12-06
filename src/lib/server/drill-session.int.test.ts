@@ -8,7 +8,7 @@ import { cleanDatabase, connectTestDb } from "@/db/test-utils";
 import type { Lesson } from "@/lib/content/schema";
 import { dictationLesson } from "@/lib/drills/test-fixtures";
 import { weaknessTag } from "@/lib/progress/weakness";
-import { getDrillPage, getWeakPointsPage, type DrillSessionContent } from "./drill-session";
+import { getDrillPage, getWeakPointsPage, getWeakPointsSummary, type DrillSessionContent } from "./drill-session";
 import { NOW, seedLocal } from "./test-helpers";
 
 const { sql, db } = connectTestDb();
@@ -99,5 +99,40 @@ describe("getDrillPage", () => {
     await lessonAnswers(6, 4, ["phoneme:th"]);
     expect(await getDrillPage(db, userId, NOW, { angle: "phoneme", key: "phoneme:th" }, "drill", content, lookups)).toMatchObject({ kind: "blocked", reason: "sound" });
     expect(await getDrillPage(db, userId, NOW, { angle: "skill", key: "reading" }, "drill", content, lookups)).toMatchObject({ kind: "blocked", reason: "not_weak" });
+  });
+
+  it("a retest left midway today is resumed: same round, same session, the stored answers counted and not asked again", async () => {
+    await lessonAnswers(6, 4);
+    const first = await getDrillPage(db, userId, NOW, DICTATION, "retest", content, lookups);
+    if (first.kind !== "ready") throw new Error("expected a ready page");
+    expect(first.resume).toBeNull();
+    const sessionId = randomUUID();
+    await db.insert(attempts).values(first.items.slice(0, 3).map((it, i) => ({
+      id: randomUUID(), userId, exerciseId: it.id, day: it.day, skill: "listening" as const, exerciseType: "dictation", correct: i > 0, score: i > 0 ? 1 : 0,
+      tags: [weaknessTag(DICTATION)], source: "retest" as const, sessionId, attemptNo: 1, createdAt: new Date(NOW.getTime() - 60_000),
+    })));
+    const again = await getDrillPage(db, userId, NOW, DICTATION, "retest", content, lookups);
+    if (again.kind !== "ready") throw new Error("expected a ready page");
+    expect(again.meta.round).toBe(0);
+    expect(again.items.map((i) => i.id)).toEqual(first.items.map((i) => i.id));
+    expect(again.resume).toEqual({ sessionId, answered: first.items.slice(0, 3).map((it, i) => ({ exerciseId: it.id, score: i > 0 ? 1 : 0 })) });
+  });
+
+  it("a point that became weak only today: its drill is ready tomorrow", async () => {
+    await db.insert(attempts).values(Array.from({ length: 6 }, (_, i) => ({
+      id: randomUUID(), userId, exerciseId: `d001-listen-0${i + 1}`, day: 1, skill: "listening" as const, exerciseType: "dictation",
+      correct: i >= 4, score: i >= 4 ? 1 : 0, tags: [], source: "lesson" as const, attemptNo: 1, createdAt: new Date(NOW.getTime() - (i + 1) * 60_000),
+    })));
+    expect(await getDrillPage(db, userId, NOW, DICTATION, "drill", content, lookups)).toMatchObject({ kind: "blocked", reason: "new_today" });
+    const list = await getWeakPointsPage(db, userId, NOW, content, lookups);
+    expect(list.points.find((p) => p.key === "dictation")).toMatchObject({ primary: null, note: "new_today" });
+  });
+});
+
+describe("getWeakPointsSummary (the /practice card)", () => {
+  it("lists the points, their status and today's recommendation without building any set", async () => {
+    await lessonAnswers(6, 4);
+    const summary = await getWeakPointsSummary(db, userId, NOW, lookups); // no content argument: it cannot build a set
+    expect(summary.points.find((p) => p.key === "dictation")).toMatchObject({ status: "not_started", recommended: true, label: { th: "เขียนตามคำบอก", en: null } });
   });
 });

@@ -13,8 +13,8 @@ vi.mock("@/db/queries/practice", () => ({ listDoneDays }));
 vi.mock("@/lib/srs/cards", () => ({ getReviewSummary }));
 const getBonusOverview = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/bonus/server", () => ({ getBonusOverview }));
-const getWeakPointsPage = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/server/drill-session", () => ({ getWeakPointsPage }));
+const getWeakPointsSummary = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/server/drill-session", () => ({ getWeakPointsSummary }));
 const lessons = vi.hoisted(() => ({ throwFor: new Set<number>(), missing: new Set<number>(), override: null as null | ((l: import("@/lib/content/schema").Lesson) => import("@/lib/content/schema").Lesson) }));
 vi.mock("@/lib/content/repo", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/lib/content/repo")>();
@@ -37,8 +37,8 @@ describe("practice page", () => {
     getCheckpointOverview.mockResolvedValue([]);
     getBonusOverview.mockReset();
     getBonusOverview.mockResolvedValue(null); // the bonus card is tested on its own (BonusDecksCard.test.tsx)
-    getWeakPointsPage.mockReset();
-    getWeakPointsPage.mockResolvedValue({ today: "2026-11-25", points: [], fixed: [] }); // the card is tested in WeakPointList.test.tsx
+    getWeakPointsSummary.mockReset();
+    getWeakPointsSummary.mockResolvedValue({ today: "2026-11-25", points: [], fixed: [] }); // the card is tested in WeakPointList.test.tsx
   });
 
   it("has the h1, a short true rule line and the h2", async () => {
@@ -301,7 +301,7 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
 
   it("shows the weakness drills card (บทพัฒนาจุดอ่อน) under the review card; a failure to read it leaves only that card out", async () => {
     getCheckpointOverview.mockResolvedValue([]);
-    getWeakPointsPage.mockResolvedValue({
+    getWeakPointsSummary.mockResolvedValue({
       today: "2026-11-25",
       fixed: [],
       points: [{
@@ -313,10 +313,10 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
     const region = screen.getByRole("region", { name: "บทพัฒนาจุดอ่อน" });
     expect(within(region).getByText("ทักษะการฟัง")).toBeInTheDocument();
     expect(within(region).getByRole("link", { name: /จุดอ่อนทั้งหมด/ })).toHaveAttribute("href", "/weak-points");
-    expect(getWeakPointsPage).toHaveBeenCalledWith(expect.anything(), "local", expect.any(Date));
+    expect(getWeakPointsSummary).toHaveBeenCalledWith(expect.anything(), "local", expect.any(Date));
     unmount();
     const err = vi.spyOn(console, "error").mockImplementation(() => {});
-    getWeakPointsPage.mockRejectedValue(new Error("db down"));
+    getWeakPointsSummary.mockRejectedValue(new Error("db down"));
     await show();
     expect(screen.queryByRole("region", { name: "บทพัฒนาจุดอ่อน" })).toBeNull();
     expect(screen.getByRole("heading", { level: 1, name: "ฝึกเพิ่ม" })).toBeInTheDocument();
