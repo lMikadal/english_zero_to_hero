@@ -55,9 +55,16 @@ export const dictationSchema = z.strictObject({
 export const shadowingSchema = z.strictObject({
   ...base, type: z.literal("shadowing"), lines: z.array(text).min(1),
 });
+/**
+ * What the learner ticks after a challenge task (free_write, speak_answer): short items, Thai required, English optional.
+ * The ticks are stored in the attempt's answer (`checklist: boolean[]`, one per item), never scored.
+ */
+export const CHECKLIST_MIN = 2;
+export const CHECKLIST_MAX = 10;
+const checklist = z.array(z.strictObject({ th: thai, en: text.optional() })).min(CHECKLIST_MIN).max(CHECKLIST_MAX).optional();
 export const speakAnswerSchema = z.strictObject({
   ...base, type: z.literal("speak_answer"),
-  prompt: text, sampleAnswer: text, keywords: z.array(text).min(1).optional(),
+  prompt: text, sampleAnswer: text, keywords: z.array(text).min(1).optional(), checklist,
 });
 /** One scripted turn: what the partner says (shown and voiced), a model reply shown after the learner's own, and an optional Thai hint for the reply. */
 export const roleplayTurnSchema = z.strictObject({
@@ -92,7 +99,7 @@ export const translateThEnSchema = z.strictObject({
 });
 export const freeWriteSchema = z.strictObject({
   ...base, type: z.literal("free_write"),
-  prompt: text, minWords: z.number().int().positive(), rubric: z.array(text).min(1).optional(),
+  prompt: text, minWords: z.number().int().positive(), rubric: z.array(text).min(1).optional(), checklist,
 });
 export const vocabMatchSchema = z.strictObject({
   ...base, type: z.literal("vocab_match"),

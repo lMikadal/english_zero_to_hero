@@ -12,6 +12,10 @@ export type LearnerField = {
   bilingual?: boolean;
 };
 
+/** The English of checklist items: shown under their Thai, so bilingual. */
+const checklistEnglish = (items: readonly { th: string; en?: string }[] | undefined): LearnerField[] =>
+  (items ?? []).flatMap((c, i) => (c.en ? [{ field: `checklist[${i}].en`, text: c.en, bilingual: true }] : []));
+
 export function learnerEnglish(ex: Exercise): LearnerField[] {
   const list = (name: string, xs: readonly string[], drill?: boolean): LearnerField[] => xs.map((text, i) => ({ field: `${name}[${i}]`, text, ...(drill ? { drill } : {}) }));
   const bi = (field: string, text: string): LearnerField => ({ field, text, bilingual: true });
@@ -23,7 +27,7 @@ export function learnerEnglish(ex: Exercise): LearnerField[] {
       return [{ field: "audioText", text: ex.audioText }, bi("question", ex.question.en), ...list("choices", ex.choices)];
     case "dictation": return [{ field: "audioText", text: ex.audioText }];
     case "shadowing": return list("lines", ex.lines);
-    case "speak_answer": return [{ field: "prompt", text: ex.prompt }, { field: "sampleAnswer", text: ex.sampleAnswer }];
+    case "speak_answer": return [{ field: "prompt", text: ex.prompt }, { field: "sampleAnswer", text: ex.sampleAnswer }, ...checklistEnglish(ex.checklist)];
     // The scripted turns are model text the learner hears, reads and is expected to produce: never "bilingual", even where a
     // Thai line stands next to them. A hint is Thai, but an English word inside it is learner-visible English too.
     case "roleplay":
@@ -43,7 +47,7 @@ export function learnerEnglish(ex: Exercise): LearnerField[] {
     case "fill_blank": return [{ field: "text", text: ex.text }, ...list("answer", ex.answer)];
     case "translate_th_en": return [{ field: "accept[0]", text: ex.accept[0] }];
     // the Thai instruction restates the task, so the English prompt is a bilingual task statement
-    case "free_write": return [{ field: "prompt", text: ex.prompt, bilingual: true }];
+    case "free_write": return [{ field: "prompt", text: ex.prompt, bilingual: true }, ...checklistEnglish(ex.checklist)];
     // the model sentences are learner-visible English like any other: every text rule reads them
     case "use_in_sentence": return [{ field: "prompt", text: ex.prompt, bilingual: true }, ...(ex.samples ?? []).map((s, i) => ({ field: `samples[${i}].en`, text: s.en }))];
     // the English of a grammar card: the examples, and every table cell that has no Thai letter
