@@ -27,7 +27,12 @@ describe("setOxford", () => {
     expect(setOxford(block("v-cat"), "none", "B1")).toBe(block("v-cat", "none", "B1"));
   });
 
-  it("throws when the entry has no oxford object in the expected one-line form", () => {
+  it("keeps the entry's own layout of the oxford object (compact or multi-line)", () => {
+    expect(setOxford('    "oxford": {"list": "3000", "level": "A1"},', "3000", "A2")).toBe('    "oxford": {"list": "3000", "level": "A2"},');
+    expect(setOxford('    "oxford": {\n      "list": "3000",\n      "level": "A1"\n    },', "none", "A1")).toBe('    "oxford": {\n      "list": "none",\n      "level": "A1"\n    },');
+  });
+
+  it("throws when the entry has no oxford object ", () => {
     expect(() => setOxford('  {\n    "id": "v-cat"\n  }', "3000", "A1")).toThrow(/v-cat|oxford/);
   });
 });
