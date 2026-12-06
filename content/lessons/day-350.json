@@ -248,7 +248,7 @@
           "instruction": {
             "th": "เขียนอีเมลตามรายการตรวจ แล้วอ่านทวนว่าครบทุกข้อ"
           },
-          "prompt": "Write a polite email to your manager or a colleague (75-85 words): ask for a day off, a new meeting time or some help. Check: 1) Dear + a name, 2) I am writing to ..., 3) one question with Could you ...?, 4) one more detail (I have attached ... or ... can deal with ...), 5) I look forward to hearing from you., 6) Kind regards + your name, 7) 75-85 words.",
+          "prompt": "Write a polite email to your manager or a colleague (75-85 words): ask for a day off, a new meeting time or some help. Check:\n1) Dear + a name,\n2) I am writing to ...,\n3) one question with Could you ...?,\n4) one more detail (I have attached ... or ... can deal with ...),\n5) I look forward to hearing from you.,\n6) Kind regards + your name,\n7) 75-85 words.",
           "minWords": 75
         }
       ]
