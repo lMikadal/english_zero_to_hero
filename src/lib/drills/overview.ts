@@ -4,6 +4,7 @@ import { localDate, resolveTimeZone } from "@/lib/progress/dates";
 import { evaluateWeakness, recommendDrills, weakPoints, type DrillStatus, type SessionResult, type WeakPoint } from "@/lib/progress/drills";
 import type { AttemptLike } from "@/lib/progress/types";
 import { parseWeaknessTag, weaknessTag, type Angle, type Weakness } from "@/lib/progress/weakness";
+import type { WeakPointLabel } from "@/lib/progress/labels";
 import { hasRole } from "@/lib/progress/sources";
 
 export type DrillStep = "drill" | "retest";
@@ -26,6 +27,9 @@ export function nextSteps(p: { angle: Angle; status: DrillStatus; passedOn: stri
 
 export type WeakPointEntry = WeakPoint & NextSteps & { tag: string; recommended: boolean; retests: SessionResult[] };
 export type FixedEntry = Weakness & { tag: string; retests: SessionResult[] };
+/** The same, with the Thai label the screens show (weakPointLabel). */
+export type LabelledEntry = WeakPointEntry & { label: WeakPointLabel };
+export type LabelledFixed = FixedEntry & { label: WeakPointLabel };
 
 /** The list: weakPoints() with their actions, today's recommendations (max 2) marked, and the fixed ones apart. */
 export function weakPointEntries(args: {

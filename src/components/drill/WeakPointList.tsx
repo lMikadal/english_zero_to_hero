@@ -2,12 +2,11 @@
 import Link from "next/link";
 import { percentShown } from "@/components/checkpoint/view";
 import { buttonClass } from "@/components/ui/button-styles";
-import type { DrillStep, FixedEntry, WeakPointEntry } from "@/lib/drills/overview";
+import type { DrillStep, LabelledEntry, LabelledFixed, WeakPointEntry } from "@/lib/drills/overview";
 import type { WeakPointLabel } from "@/lib/progress/labels";
 import { drillHref, NOTE_TH, STATUS_LABEL_TH, WEAK_POINTS_PATH } from "./view";
 
-export type LabelledEntry = WeakPointEntry & { label: WeakPointLabel };
-export type LabelledFixed = FixedEntry & { label: WeakPointLabel };
+export type { LabelledEntry, LabelledFixed };
 
 const STEP_TH: Record<DrillStep, string> = { drill: "ฝึก", retest: "ทดสอบ" };
 
