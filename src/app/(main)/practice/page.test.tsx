@@ -245,7 +245,7 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
     ]);
     await show();
     const h2s = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(h2s).toEqual(["ทวนคำศัพท์", "แบบทดสอบประจำเดือน", "เล่นบทที่เรียนแล้วซ้ำ"]);
+    expect(h2s).toEqual(["ทวนคำศัพท์", "คลังคำ", "แบบทดสอบประจำเดือน", "เล่นบทที่เรียนแล้วซ้ำ"]);
     const links = within(screen.getByRole("list", { name: "แบบทดสอบประจำเดือน" })).getAllByRole("link");
     expect(links.map((a) => a.getAttribute("href"))).toEqual(["/checkpoint/30", "/checkpoint/60", "/checkpoint/90"]);
     expect(links[0]).toHaveTextContent("ผ่าน · ดีที่สุด 80%");
@@ -257,7 +257,7 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
     getCheckpointOverview.mockResolvedValue([]);
     await show();
     expect(screen.queryByText("แบบทดสอบประจำเดือน")).toBeNull();
-    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["ทวนคำศัพท์", "เล่นบทที่เรียนแล้วซ้ำ"]);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["ทวนคำศัพท์", "คลังคำ", "เล่นบทที่เรียนแล้วซ้ำ"]);
     expect(screen.getAllByRole("list")).toHaveLength(1);
   });
 

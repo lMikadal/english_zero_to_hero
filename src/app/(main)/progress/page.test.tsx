@@ -223,11 +223,11 @@ describe("progress page", () => {
     });
   });
 
-  it("has no buttons, links or inputs (read only; drills do not exist yet)", async () => {
+  it("has no buttons or inputs and one link only, to the word bank (read only; drills do not exist yet)", async () => {
     query.result = { ...fresh, weakPoints: [{ angle: "skill", key: "listening", label: { th: "ทักษะการฟัง", en: null }, errorRate: 0.5 }] };
     await show();
     expect(screen.queryAllByRole("button")).toEqual([]);
-    expect(screen.queryAllByRole("link")).toEqual([]);
+    expect(screen.queryAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/words"]);
     expect(screen.queryAllByRole("textbox")).toEqual([]);
   });
 
