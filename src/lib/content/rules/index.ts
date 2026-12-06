@@ -89,6 +89,7 @@ import { checkAlthoughBut, checkDespiteAccept, checkDespiteForm, checkForTo, che
 import { checkPhrasalAccept, checkPhrasalBlank, checkPhrasalOrder } from "./phrasal-form";
 import { checkUseInSentence } from "./use-in-sentence";
 import { checkRoleplay } from "./roleplay";
+import { checkLearnerSampleVoice } from "./learner-voice";
 import { checkNewWordsPerDay, checkVocabMatch, checkWeekRecycle, checkWordExposure } from "./word-load";
 import { checkTaughtWords, checkVocabUsedOnItsDay } from "./taught-words";
 
@@ -98,6 +99,7 @@ export function checkContentRules(data: ContentData): Problem[] {
   return [
     ...checkSpellWord(ctx),
     ...checkRoleplay(ctx),
+    ...checkLearnerSampleVoice(ctx),
     ...checkUseInSentence(ctx),
     ...checkUseInSentenceCopy(ctx),
     ...checkSampleCopiesModel(ctx),

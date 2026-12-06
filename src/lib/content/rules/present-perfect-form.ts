@@ -21,6 +21,9 @@ const FINISHED_WORD = /\b(?:yesterday|ago|last\s+\w+|on\s+(?:monday|tuesday|wedn
 const ADVERBS = new Set(["not", "never", "already", "just", "ever", "also", "always", "still", "really", "yet"]);
 const SINGULAR = new Set(["he", "she", "it", ...PROPER_NAMES.map((n) => n.toLowerCase())]);
 const PLURAL = new Set(["i", "you", "we", "they"]);
+/** The start of a reported clause after a reporting verb (+ up to two words: an object, a time): "Yesterday my students asked me | what I have learned".
+ *  A finished time of the reporting verb is not the time of a present perfect in the reported clause (d363-write-04). */
+const REPORTED_CLAUSE = /(?<=\b(?:ask|asks|asked|tell|tells|told|say|says|said|wonder|wonders|wondered|know)\b(?:\s+(?!(?:what|where|when|why|how|who|whether|if|that)\b)[\w']+){0,2})\s+(?=(?:what|where|when|why|how|who|whether|if|that)\b)/i;
 const SUPERLATIVE_OR_FIRST = /\b(?:best|worst|biggest|most|first|only|\w+est|never|not|if)\b/i;
 
 export function checkPresentPerfectForm(ctx: RuleContext): Problem[] {
@@ -81,7 +84,7 @@ export function checkPresentPerfectForm(ctx: RuleContext): Problem[] {
             const whenQuestion = t[0] === "when" && (t[1] === "have" || t[1] === "has");
             if (perfect || whenQuestion) {
               // only the clause(s) with have / has count: "My cousin graduated two years ago and he has worked there since November" is fine
-              const perfectClauses = sentence.split(/,|;|\band\b|\bbut\b|\bthen\b/i).filter((c) => /\b(?:have|has)\b|'ve\b/i.test(c)).join(" . ") || sentence;
+              const perfectClauses = sentence.split(/,|;|\band\b|\bbut\b|\bthen\b/i).flatMap((c) => c.split(REPORTED_CLAUSE)).filter((c) => /\b(?:have|has)\b|'ve\b/i.test(c)).join(" . ") || sentence;
               const time = /\b(?:yesterday|ago)\b/i.test(perfectClauses) || /(?<!\bsince\s)\blast\s+(?:week|month|year|night|monday|tuesday|wednesday|thursday|friday|saturday|sunday|december|summer|time)\b/i.test(perfectClauses) || /\bin\s+(?:19|20)\d\d\b/.test(perfectClauses) || whenQuestion;
               if (time) add(PRESENT_PERFECT_TIME_RULE, `the present perfect does not go with a finished time ("yesterday", "last week", "in 2020", "two days ago", "When ...?"): use the past simple ("I saw him yesterday").`);
               if (!question && hv.some((i) => t[i + 1] === "ever") && !SUPERLATIVE_OR_FIRST.test(sentence)) add(PRESENT_PERFECT_FORM_RULE, `"ever" belongs in questions ("Have you ever ...?") and after a superlative ("the best food I have ever eaten"): in a statement say "never" ("I have never been").`);
