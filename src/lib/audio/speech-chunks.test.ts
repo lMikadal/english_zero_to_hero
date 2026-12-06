@@ -21,10 +21,39 @@ describe("splitForSpeech", () => {
     expect(splitForSpeech(atLimit)).toEqual([atLimit]);
   });
 
-  it("one long sentence with no sentence end inside is never cut", () => {
-    const long = Array.from({ length: 40 }, () => "word").join(" ") + ", and more words without a full stop until the end.";
-    expect(long.length).toBeGreaterThan(MAX_CHUNK_CHARS);
-    expect(splitForSpeech(long)).toEqual([long]);
+  // Review of PR #129: one sentence of 300 characters is about 20 s, past Chrome's cut-off, so it is cut too.
+  describe("a single sentence longer than the limit", () => {
+    const clause = (n: number) => Array.from({ length: n }, (_, i) => `word${i}`).join(" ");
+
+    it("is cut at the last , ; or : before the limit, and re-joins to the same text", () => {
+      const text = `${clause(12)}, ${clause(8)}; ${clause(10)}: ${clause(9)}, ${clause(12)}, ${clause(6)} and the end.`;
+      expect(text.length).toBeGreaterThan(2 * MAX_CHUNK_CHARS);
+      const chunks = splitForSpeech(text);
+      expect(chunks.length).toBeGreaterThan(2);
+      expect(chunks.join(" ")).toBe(text);
+      for (const c of chunks) expect(c.length).toBeLessThanOrEqual(MAX_CHUNK_CHARS);
+      for (const c of chunks.slice(0, -1)) expect(c).toMatch(/[,;:]$/);
+    });
+
+    it("without punctuation is cut at the last space before the limit", () => {
+      const text = `${clause(50)} end.`;
+      expect(text.length).toBeGreaterThan(2 * MAX_CHUNK_CHARS);
+      const chunks = splitForSpeech(text);
+      expect(chunks.length).toBeGreaterThan(2);
+      expect(chunks.join(" ")).toBe(text);
+      for (const c of chunks) expect(c.length).toBeLessThanOrEqual(MAX_CHUNK_CHARS);
+      // Each cut is at the LAST space: the next word would not have fitted.
+      for (let i = 0; i < chunks.length - 1; i++) expect(chunks[i].length + 1 + chunks[i + 1].split(" ")[0].length).toBeGreaterThan(MAX_CHUNK_CHARS);
+    });
+
+    it("a single 200-character word has nowhere to cut and stays whole", () => {
+      const word = "a".repeat(200);
+      expect(splitForSpeech(word)).toEqual([word]);
+      const text = `Short start. ${word} short end.`;
+      const chunks = splitForSpeech(text);
+      expect(chunks.join(" ")).toBe(text);
+      expect(chunks).toContain(word);
+    });
   });
 
   for (const [name, text] of [["d365-listen-01", D365], ["d336-listen-01", D336]] as const) {
@@ -34,10 +63,9 @@ describe("splitForSpeech", () => {
       expect(words(chunks.join(" "))).toEqual(words(text));
       for (const c of chunks) {
         expect(c).toBe(c.trim());
-        expect(endsSentence(c)).toBe(true);
+        expect(endsSentence(c) || /[,;:]$/.test(c)).toBe(true);
       }
-      // Sentences are joined up to the limit; only a single sentence may be longer.
-      for (const c of chunks) if (c.length > MAX_CHUNK_CHARS) expect(splitForSpeech(c)).toEqual([c]);
+      for (const c of chunks) expect(c.length).toBeLessThanOrEqual(MAX_CHUNK_CHARS);
     });
   }
 
