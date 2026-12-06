@@ -1,14 +1,12 @@
 // Test support only (uses node:fs): real week-1 exercises and vocab as fixtures, a fake audio source and a render
 // helper, shared by every exercise, audio and player test.
-import fs from "node:fs";
-import path from "node:path";
 import { render } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { vi } from "vitest";
 import { AudioProvider } from "@/lib/audio/context";
 import { createSilentAudioSource, type Accent, type AudioSource } from "@/lib/audio/source";
-import { get } from "@/lib/answers/test-content";
-import { vocabFileSchema, type ExerciseOf, type ExerciseType } from "@/lib/content/schema";
+import { bankItems, get } from "@/lib/answers/test-content";
+import type { ExerciseOf, ExerciseType } from "@/lib/content/schema";
 import type { VocabLookup } from "./types";
 
 export function exercise<T extends ExerciseType>(id: string, type: T): ExerciseOf<T> {
@@ -18,9 +16,7 @@ export function exercise<T extends ExerciseType>(id: string, type: T): ExerciseO
 }
 
 export function vocabLookup(): VocabLookup {
-  const file = path.resolve(import.meta.dirname, "../../../content/vocab/oxford-3000/a1.json");
-  const items = vocabFileSchema.parse(JSON.parse(fs.readFileSync(file, "utf8")));
-  return Object.fromEntries(items.map((v) => [v.id, { word: v.word, th: v.th, ipa: v.ipa }]));
+  return Object.fromEntries(bankItems().map((v) => [v.id, { word: v.word, th: v.th, ipa: v.ipa }]));
 }
 
 /** A source whose `canPlay` answers `available`; `play`/`stop` are spies and `played` lists the texts played. */
