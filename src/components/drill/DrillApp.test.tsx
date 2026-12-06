@@ -19,7 +19,7 @@ const sink = {
   completeCheckpoint: async () => ({ status: "queued" as const }), sendReview: () => {}, completeReview: async () => ({ status: "queued" as const }),
   pendingCount: () => 0, subscribe: () => () => {},
 } satisfies SyncSink;
-const view = { getState: () => ({ pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0 }), subscribe: () => () => {} };
+const view = { getState: () => ({ pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, status: "idle" as const }), subscribe: () => () => {} };
 
 function show(over: Partial<DrillAppProps> = {}) {
   const props: DrillAppProps = {

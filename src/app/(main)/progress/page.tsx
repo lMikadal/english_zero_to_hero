@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { useId, type ReactNode } from "react";
+import { buttonClass } from "@/components/ui/button-styles";
 import { checkpointNumber, percentShown } from "@/components/checkpoint/view";
 import { thaiDate } from "@/components/player/LessonSummary";
 import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
@@ -173,6 +175,7 @@ function WeakPointsCard({ points }: { points: ProgressPageData["weakPoints"] }) 
           ))}
         </ul>
       )}
+      <Link href="/weak-points" className={buttonClass("secondary")}>ดูทั้งหมดและฝึก</Link>
     </Section>
   );
 }

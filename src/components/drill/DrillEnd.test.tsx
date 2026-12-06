@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { DrillEnd, RetestEnd } from "./DrillEnd";
 
 const TAG = "weakness:skill:listening";
-const sink = { getState: () => ({ pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0 }), subscribe: () => () => {} };
+const sink = { getState: () => ({ pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, status: "idle" as const }), subscribe: () => () => {} };
 const answered = (right: number, total = 8) => Array.from({ length: total }, (_, i) => ({ score: i < right ? 1 : 0 }));
 
 describe("DrillEnd", () => {

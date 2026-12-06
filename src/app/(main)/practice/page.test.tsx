@@ -152,7 +152,7 @@ describe("practice page", () => {
 
   it("has no controls for features that do not exist yet", async () => {
     await show();
-    expect(document.body.textContent).not.toMatch(/จุดอ่อน|10 ข้อ|เร็วๆ นี้|ประมาณ \d+ นาที|แนะนำสำหรับคุณ/);
+    expect(document.body.textContent).not.toMatch(/10 ข้อ|เร็วๆ นี้|ประมาณ \d+ นาที|แนะนำสำหรับคุณ/);
   });
 
   it("every link and summary is at least 44px tall (min-h-11 or taller)", async () => {
@@ -249,7 +249,7 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
     ]);
     await show();
     const h2s = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(h2s).toEqual(["ทวนคำศัพท์", "แบบทดสอบประจำเดือน", "เล่นบทที่เรียนแล้วซ้ำ"]);
+    expect(h2s).toEqual(["ทวนคำศัพท์", "บทพัฒนาจุดอ่อน", "แบบทดสอบประจำเดือน", "เล่นบทที่เรียนแล้วซ้ำ"]);
     const links = within(screen.getByRole("list", { name: "แบบทดสอบประจำเดือน" })).getAllByRole("link");
     expect(links.map((a) => a.getAttribute("href"))).toEqual(["/checkpoint/30", "/checkpoint/60", "/checkpoint/90"]);
     expect(links[0]).toHaveTextContent("ผ่าน · ดีที่สุด 80%");
@@ -261,7 +261,7 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
     getCheckpointOverview.mockResolvedValue([]);
     await show();
     expect(screen.queryByText("แบบทดสอบประจำเดือน")).toBeNull();
-    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["ทวนคำศัพท์", "เล่นบทที่เรียนแล้วซ้ำ"]);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["ทวนคำศัพท์", "บทพัฒนาจุดอ่อน", "เล่นบทที่เรียนแล้วซ้ำ"]);
     expect(screen.getAllByRole("list")).toHaveLength(1);
   });
 
@@ -300,6 +300,7 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
   });
 
   it("shows the weakness drills card (บทพัฒนาจุดอ่อน) under the review card; a failure to read it leaves only that card out", async () => {
+    getCheckpointOverview.mockResolvedValue([]);
     getWeakPointsPage.mockResolvedValue({
       today: "2026-11-25",
       fixed: [],

@@ -46,13 +46,17 @@ const CLIENT_SAFE = [
   // the checkpoint screens run in the browser: the queries and the content loader must not reach them
   "components/checkpoint/CheckpointApp.tsx",
   "components/checkpoint/view.ts",
+  // the weakness drills: the player and its end screens (the retest verdict uses the same pass rule as the server)
+  "components/drill/DrillApp.tsx",
+  "components/drill/view.ts",
 ];
 
 const BUILTINS = new Set(builtinModules.filter((m) => !m.startsWith("_")).flatMap((m) => [m, m.replace(/\/.*$/, "")]));
 const FORBIDDEN_PACKAGES = new Set(["next/headers", "next/server", "server-only", "pg", "postgres", "drizzle-orm", "drizzle-kit"]);
 // lib/progress is server-side except its pure date and config helpers (dates.ts -> config.ts -> sources.ts -> types.ts),
-// which the review queue needs for "today" in the learner's time zone.
-const FORBIDDEN_SRC = [/^(lib\/)?db(\/|$)/, /^lib\/content\/(loader|repo|validate|cli)$/, /^lib\/server(\/|$)/, /^lib\/progress(\/(?!(dates|config|sources|types)$)|$)/];
+// which the review queue needs for "today" in the learner's time zone, and the pure weakness / retest rules
+// (drills.ts -> weakness.ts -> score.ts), which the retest end screen needs for its pass / fail verdict.
+const FORBIDDEN_SRC = [/^(lib\/)?db(\/|$)/, /^lib\/content\/(loader|repo|validate|cli)$/, /^lib\/server(\/|$)/, /^lib\/progress(\/(?!(dates|config|sources|types|drills|weakness|score)$)|$)/];
 
 /** Runtime import specifiers: static imports, re-exports and dynamic imports. Type-only ones are skipped. */
 function runtimeSpecifiers(code: string): string[] {
