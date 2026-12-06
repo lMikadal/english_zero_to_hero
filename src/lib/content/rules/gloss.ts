@@ -76,6 +76,9 @@ export function checkGlossUniqueness(ctx: RuleContext): Problem[] {
   return problems;
 }
 
+/** "พ่อ ()": a bracket with nothing in it would pass as a hint and show as a blank bracket on the card. */
+const EMPTY_BRACKET = /[(（]\s*[)）]/;
+
 /**
  * The bonus decks share the review queue with the taught words, so their Thai -> English cards must differ too. A bonus
  * item may share its main text with another entry (a true synonym: dad "พ่อ (คำเรียกแบบเป็นกันเอง)" next to father "พ่อ")
@@ -93,6 +96,10 @@ function bonusGlossProblems(ctx: RuleContext, taughtExact: ReadonlyMap<string, s
   for (const id of ids) {
     const entry = ctx.bonus.get(id)!;
     for (const item of new Set(glossItems(entry.item.th))) {
+      if (EMPTY_BRACKET.test(item)) {
+        problems.push({ rule: GLOSS_RULE, file: entry.file, id, message: `th "${entry.item.th}": the gloss item "${item}" has an empty bracket. Write the hint that tells this card apart, or remove the bracket.` });
+        continue;
+      }
       const other = exact.get(item);
       if (other !== undefined && other !== id) {
         problems.push({

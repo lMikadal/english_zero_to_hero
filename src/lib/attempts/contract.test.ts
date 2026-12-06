@@ -1,3 +1,4 @@
+import { CHECKLIST_MAX } from "@/lib/content/schema";
 import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest";
 import type { AttemptSource } from "@/db/schema"; // type-only: erased, no runtime import of src/db
 import type { Section } from "@/lib/content/schema";
@@ -97,6 +98,9 @@ describe("attemptAnswerSchema", () => {
     expect(ok({ kind: "text", text: "x" })).toBe(true); // older clients and items without a checklist send none
     expect(ok({ kind: "self", rating: "ok", checklist: [] })).toBe(false);
     expect(ok({ kind: "self", rating: "ok", checklist: Array(11).fill(true) })).toBe(false);
+    // the limit is the lesson schema's own, not a second copy
+    expect(ok({ kind: "self", rating: "ok", checklist: Array(CHECKLIST_MAX).fill(true) })).toBe(true);
+    expect(ok({ kind: "self", rating: "ok", checklist: Array(CHECKLIST_MAX + 1).fill(true) })).toBe(false);
     expect(ok({ kind: "self", rating: "ok", checklist: [1, 0] })).toBe(false);
     expect(ok({ kind: "self", rating: "ok", checklist: "yes" })).toBe(false);
     expect(ok({ kind: "texts", texts: ["a"], checklist: [true, true] })).toBe(false);

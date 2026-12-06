@@ -9,12 +9,12 @@ const WINDOWS = [
   { key: "previous", label: "14 วันก่อนหน้า", bar: "fill-muted" },
 ] as const;
 
-/** A 0-100% track with the share drawn on it; no fill at all when the window has too few answers. */
+/** A 0-100% track with the share drawn on it; no fill at all when the window has too few answers or the share is a real 0%. */
 function Bar({ share, className }: { share: number | null; className: string }) {
   return (
     <svg viewBox="0 0 100 10" preserveAspectRatio="none" width="100%" height={10} aria-hidden="true" className="block">
       <rect width={100} height={10} rx={2} className="fill-surface" />
-      {share === null ? null : <rect data-bar width={Math.max(share * 100, 1)} height={10} rx={2} className={className} />}
+      {share === null || share <= 0 ? null : <rect data-bar width={Math.max(share * 100, 1)} height={10} rx={2} className={className} />}
     </svg>
   );
 }
