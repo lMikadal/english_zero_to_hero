@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useExerciseAudio } from "@/components/audio/AudioControls";
+import { RecordCompare } from "@/components/recording/RecordCompare";
+import { PlaybackScope } from "@/lib/recording/playback-scope";
 import type { ExerciseProps } from "./types";
 import { AudioCard } from "./ui/AudioCard";
 import { Card } from "./ui/Card";
@@ -24,12 +26,15 @@ export function SpeakAnswer({ exercise, onAnswer, result, reveal = true }: Exerc
   }
 
   return (
+    <PlaybackScope>
     <ExerciseShell>
       <Instruction th={exercise.instruction.th} en={exercise.instruction.en} />
       <AudioCard audio={audio} text={exercise.prompt}>
         <p lang="en" className="whitespace-pre-line break-words text-xl font-bold leading-snug">{exercise.prompt}</p>
       </AudioCard>
       <p className="text-[13px] text-muted">ลองพูดตอบออกเสียงแล้วประเมินตัวเอง</p>
+      {/* there is no recorded model answer to compare with; hidden when answers are concealed (checkpoint, retest) */}
+      {reveal ? <RecordCompare resetKey={exercise.id} compare={false} /> : null}
       {revealed && reveal ? (
         <Card pad="p-3.5">
           <p className="text-[13px] text-muted">ตัวอย่างคำตอบ</p>
@@ -41,5 +46,6 @@ export function SpeakAnswer({ exercise, onAnswer, result, reveal = true }: Exerc
       ) : null}
       <SelfRating chosen={rating} locked={revealed} onRate={rate} />
     </ExerciseShell>
+    </PlaybackScope>
   );
 }

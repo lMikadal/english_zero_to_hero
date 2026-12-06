@@ -49,6 +49,12 @@ const CLIENT_SAFE = [
   // the word bank is filtered in the browser: its list and logic must not pull in the loader
   "components/words/WordBankList.tsx",
   "components/words/WordListen.tsx",
+  // Record & Compare runs only in the browser (the recording never leaves it)
+  "lib/recording/state.ts",
+  "lib/recording/mime.ts",
+  "lib/recording/use-recorder.ts",
+  "lib/recording/playback-scope.tsx",
+  "components/recording/RecordCompare.tsx",
   "lib/words/bank.ts",
   "lib/words/filters.ts",
   "lib/words/topics.ts",

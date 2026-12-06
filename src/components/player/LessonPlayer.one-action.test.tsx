@@ -11,7 +11,7 @@ import { getVocabLookup } from "@/lib/content/repo";
 import { vocabIdsFor } from "@/app/(learn)/day/[day]/vocab-ids";
 import type { Exercise, Lesson } from "@/lib/content/schema";
 import type { SyncSink } from "@/lib/offline/sink";
-import { LessonPlayer } from "./LessonPlayer";
+import { FEEDBACK_ID, LessonPlayer } from "./LessonPlayer";
 
 vi.spyOn(window, "scrollTo").mockImplementation(() => {}); // jsdom has no layout
 
@@ -122,7 +122,8 @@ describe("one primary action at a time (days 1-7, every exercise)", () => {
     expect(nextButtons()).toHaveLength(1);
     expect(nextButtons()[0]).toBeEnabled();
     expect(screen.getByTestId("action-bar")).toContainElement(nextButtons()[0]);
-    expect(screen.getByRole("status")).not.toBeEmptyDOMElement();
+    // the feedback region (a speaking exercise also has the record block's own status line)
+    expect(document.getElementById(FEEDBACK_ID)).not.toBeEmptyDOMElement();
     // focus moved to the button that replaced the checked one, not lost to <body>
     expect(document.activeElement).toBe(nextButtons()[0]);
   });
