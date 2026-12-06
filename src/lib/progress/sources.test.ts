@@ -28,7 +28,12 @@ describe("source classification", () => {
   it("keeps the existing roles of the other sources", () => {
     expect(sourcesWith("detection")).toEqual(["lesson", "checkpoint"]);
     expect(sourcesWith("drillActivity")).toEqual(["drill", "retest"]);
-    expect(sourcesWith("touchesProgress")).toEqual(["lesson", "drill", "retest"]);
+    expect(sourcesWith("touchesProgress")).toEqual(["lesson"]);
+  });
+
+  it("drill and retest answers are drill activity only: never evidence, never the lesson's progress", () => {
+    expect(SOURCE_ROLES.drill).toEqual({ detection: false, drillActivity: true, touchesProgress: false });
+    expect(SOURCE_ROLES.retest).toEqual({ detection: false, drillActivity: true, touchesProgress: false });
   });
 
   it("DETECTION_SOURCES is still lesson and checkpoint", () => {

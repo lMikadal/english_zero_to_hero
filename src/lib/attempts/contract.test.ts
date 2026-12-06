@@ -190,6 +190,19 @@ describe("attemptInputSchema", () => {
     expect(attemptInputSchema.safeParse({ ...valid, durationMs: 3_600_001 }).success).toBe(false);
     expect(attemptInputSchema.safeParse({ ...valid, createdAt: "yesterday" }).success).toBe(false);
   });
+  it("accepts a drill item: a generated vocab id and the drill it belongs to", () => {
+    const drill = { weakness: "weakness:vocab:v-cat", date: "2026-11-25", round: 0 };
+    expect(attemptInputSchema.parse({ ...valid, exerciseId: "g.spell.v-cat", source: "drill", drill })).toMatchObject({ exerciseId: "g.spell.v-cat", drill });
+    expect(attemptInputSchema.parse({ ...valid, exerciseId: "g.match.v-cat.v-dog", source: "retest", drill })).toMatchObject({ drill });
+  });
+  it("rejects a malformed drill (date, round, extra keys) and generated-looking ids that are not", () => {
+    const drill = { weakness: "weakness:vocab:v-cat", date: "2026-11-25", round: 0 };
+    expect(attemptInputSchema.safeParse({ ...valid, drill: { ...drill, date: "25/11/2026" } }).success).toBe(false);
+    expect(attemptInputSchema.safeParse({ ...valid, drill: { ...drill, round: -1 } }).success).toBe(false);
+    expect(attemptInputSchema.safeParse({ ...valid, drill: { ...drill, round: 51 } }).success).toBe(false);
+    expect(attemptInputSchema.safeParse({ ...valid, drill: { ...drill, extra: 1 } }).success).toBe(false);
+    expect(attemptInputSchema.safeParse({ ...valid, exerciseId: "g.spell.cat" }).success).toBe(false);
+  });
   it("AttemptInput carries the defaults as required fields", () => {
     expectTypeOf<AttemptInput["attemptNo"]>().toEqualTypeOf<1 | 2>();
     expectTypeOf<AttemptInput["source"]>().toEqualTypeOf<AttemptSource>();
