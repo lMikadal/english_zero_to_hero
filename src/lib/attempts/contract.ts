@@ -32,11 +32,18 @@ export const isoTimestamp = z.iso.datetime({ offset: true }).refine((s) => {
   return year >= 1900 && year <= 2100;
 }, "timestamp out of range");
 
+/**
+ * The learner's ticks on a challenge task's checklist (free_write `text`, speak_answer `self`): one boolean per item of the
+ * exercise's `checklist`, in order. Optional (items without a list and older clients send none); that the count matches the
+ * lesson is the grader's job. Never scored.
+ */
+const checklistTicks = z.array(z.boolean()).min(1).max(10).optional();
+
 export const attemptAnswerSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("choice"), selected: index }),
   z.strictObject({ kind: z.literal("choices"), selected: z.array(index).max(100) }),
   z.strictObject({ kind: z.literal("pairs"), selected: z.array(z.enum(["a", "b"])).max(100) }),
-  z.strictObject({ kind: z.literal("text"), text: storable(5000) }),
+  z.strictObject({ kind: z.literal("text"), text: storable(5000), checklist: checklistTicks }),
   z.strictObject({ kind: z.literal("texts"), texts: z.array(storable(1000)).max(100) }),
   z.strictObject({
     kind: z.literal("match"),
@@ -47,7 +54,7 @@ export const attemptAnswerSchema = z.discriminatedUnion("kind", [
   // The cap is the same NUMBER as the device's but not the same unit: the textarea's maxLength and checkSentence count UTF-16
   // units (an emoji is 2), zod's .max counts code points (an emoji is 1). So this contract is the looser of the two: a text
   // the device accepted is never refused here for its length; checkSentence on the server is what holds the 500-unit limit.
-  z.strictObject({ kind: z.literal("self"), rating: z.enum(["ok", "unsure"]), recordingId: z.uuid().optional(), text: storable(MAX_SENTENCE_CHARS).optional() }),
+  z.strictObject({ kind: z.literal("self"), rating: z.enum(["ok", "unsure"]), recordingId: z.uuid().optional(), text: storable(MAX_SENTENCE_CHARS).optional(), checklist: checklistTicks }),
   // roleplay: ONE answer for the whole scripted conversation, never one per turn. `turns[i]` = how the learner answered turn i
   // (aloud, or typed with the text); `goals[i]` = the learner's own tick for goal i. The contract only bounds the shape; that the
   // counts match the lesson is the grader's job (gradeExercise, on the device and on the server). Typed text is untrusted

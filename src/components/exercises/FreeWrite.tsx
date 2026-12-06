@@ -3,6 +3,7 @@ import { useState } from "react";
 import { countWords } from "@/lib/answers/grade";
 import type { ExerciseProps } from "./types";
 import { CheckButton } from "./ui/CheckButton";
+import { Checklist, noTicks, setTick } from "./ui/Checklist";
 import { ExerciseShell } from "./ui/ExerciseShell";
 import { Instruction, Prompt } from "./ui/Instruction";
 
@@ -10,6 +11,7 @@ import { Instruction, Prompt } from "./ui/Instruction";
 export function FreeWrite({ exercise, onAnswer, result }: ExerciseProps<"free_write">) {
   const [text, setText] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [ticks, setTicks] = useState(() => noTicks(exercise.checklist));
   const locked = submitted || result !== undefined;
   const words = countWords(text);
   const enough = words >= exercise.minWords;
@@ -17,7 +19,7 @@ export function FreeWrite({ exercise, onAnswer, result }: ExerciseProps<"free_wr
   function check() {
     if (locked || !enough) return;
     setSubmitted(true);
-    onAnswer({ kind: "text", text });
+    onAnswer(exercise.checklist ? { kind: "text", text, checklist: ticks } : { kind: "text", text });
   }
 
   return (
@@ -40,6 +42,9 @@ export function FreeWrite({ exercise, onAnswer, result }: ExerciseProps<"free_wr
       <p data-testid="word-count" className={`-mt-2 text-[13px] font-medium ${enough ? "text-good-fg" : "text-muted"}`}>
         {words} / {exercise.minWords} คำ
       </p>
+      {exercise.checklist ? (
+        <Checklist items={exercise.checklist} ticks={ticks} locked={locked} onTick={(i, v) => setTicks((t) => setTick(t, i, v))} />
+      ) : null}
       <CheckButton hidden={result !== undefined} disabled={locked || !enough} onClick={check} />
     </ExerciseShell>
   );

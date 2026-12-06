@@ -246,10 +246,40 @@
           "id": "d350-write-04",
           "type": "free_write",
           "instruction": {
-            "th": "เขียนอีเมลตามรายการตรวจ แล้วอ่านทวนว่าครบทุกข้อ"
+            "th": "เขียนอีเมลตามรายการตรวจด้านล่าง แล้วอ่านทวนและติ๊กข้อที่ครบ"
           },
-          "prompt": "Write a polite email to your manager or a colleague (75-85 words): ask for a day off, a new meeting time or some help. Check:\n1) Dear + a name,\n2) I am writing to ...,\n3) one question with Could you ...?,\n4) one more detail (I have attached ... or ... can deal with ...),\n5) I look forward to hearing from you.,\n6) Kind regards + your name,\n7) 75-85 words.",
-          "minWords": 75
+          "prompt": "Write a polite email to your manager or a colleague (75-85 words): ask for a day off, a new meeting time or some help.",
+          "minWords": 75,
+          "checklist": [
+            {
+              "th": "คำขึ้นต้นอีเมล",
+              "en": "Dear + a name,"
+            },
+            {
+              "th": "บอกว่าเขียนมาเรื่องอะไร",
+              "en": "I am writing to ..."
+            },
+            {
+              "th": "คำถามหนึ่งข้อ",
+              "en": "one question with Could you ...?"
+            },
+            {
+              "th": "รายละเอียดเพิ่มอีกหนึ่งข้อ",
+              "en": "one more detail (I have attached ... or ... can deal with ...)"
+            },
+            {
+              "th": "ประโยคปิดท้าย",
+              "en": "I look forward to hearing from you."
+            },
+            {
+              "th": "คำลงท้ายและชื่อ",
+              "en": "Kind regards + your name"
+            },
+            {
+              "th": "จำนวนคำ",
+              "en": "75-85 words"
+            }
+          ]
         }
       ]
     }
