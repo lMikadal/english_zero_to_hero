@@ -1985,7 +1985,7 @@
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ɪkˈsploʊʒn/", "uk": "/ɪkˈspləʊʒn/" },
     "th": "การระเบิด",
-    "topics": ["communication"],
+    "topics": ["places_city"],
     "examples": [{ "en": "The explosion was very loud.", "th": "เสียงระเบิดดังมาก" }, { "en": "Nobody was hurt in the explosion.", "th": "ไม่มีใครบาดเจ็บจากการระเบิด" }],
     "collocations": ["a loud explosion", "a big explosion"],
     "countability": "countable",
@@ -2071,7 +2071,7 @@
     "ipa": { "us": "/fərˈevər/", "uk": "/fərˈevə/" },
     "th": "ตลอดไป",
     "topics": ["time_dates"],
-    "examples": [{ "en": "I will remember this day forever.", "th": "ฉันจะจำวันนี้ไปตลอดไป" }, { "en": "Nothing lasts forever.", "th": "ไม่มีอะไรอยู่ได้ตลอดไป" }],
+    "examples": [{ "en": "I will remember this day forever.", "th": "ฉันจะจำวันนี้ไว้ตลอดไป" }, { "en": "Nothing lasts forever.", "th": "ไม่มีอะไรอยู่ได้ตลอดไป" }],
     "collocations": ["last forever", "stay forever"]
   },
   {
@@ -2117,7 +2117,7 @@
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈdʒaɪənt/", "uk": "/ˈdʒaɪənt/" },
     "th": "ยักษ์ (ใหญ่มากผิดปกติ; คุณศัพท์ วางหน้านาม)",
-    "topics": ["weather_nature", "shopping"],
+    "topics": ["weather_nature", "places_city"],
     "examples": [{ "en": "There is a giant TV screen in the shopping centre.", "th": "ในห้างมีจอทีวียักษ์" }, { "en": "We saw a giant tree in the forest.", "th": "เราเห็นต้นไม้ยักษ์ในป่า" }],
     "collocations": ["a giant screen", "a giant step"],
     "forms": { "gradable": "no" }
@@ -2178,7 +2178,7 @@
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈfaɪtɪŋ/", "uk": "/ˈfaɪtɪŋ/" },
     "th": "การต่อยตีกัน, การสู้รบ (ที่เกิดต่อเนื่อง)",
-    "topics": ["communication"],
+    "topics": ["people_family"],
     "examples": [{ "en": "The teacher stopped the fighting between the two boys.", "th": "ครูห้ามเด็กผู้ชายสองคนที่ต่อยตีกันอยู่" }, { "en": "The fighting stopped after three days.", "th": "การสู้รบหยุดลงหลังจากสามวัน" }],
     "collocations": ["stop the fighting", "heavy fighting"],
     "countability": "uncountable"
@@ -2189,9 +2189,9 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈdʒenrəli/", "uk": "/ˈdʒenrəli/" },
-    "th": "โดยทั่วไป, ส่วนใหญ่แล้ว",
+    "th": "โดยทั่วไป, โดยรวมแล้ว",
     "topics": ["function_words"],
-    "examples": [{ "en": "I generally go to bed at about eleven.", "th": "ปกติฉันเข้านอนประมาณห้าทุ่ม" }, { "en": "Thai people are generally very friendly.", "th": "โดยทั่วไปคนไทยเป็นมิตรมาก" }],
+    "examples": [{ "en": "I generally go to bed at about eleven.", "th": "ปกติฉันเข้านอนประมาณห้าทุ่ม" }, { "en": "Children generally like sweet food.", "th": "โดยทั่วไปเด็ก ๆ ชอบอาหารหวาน" }],
     "collocations": ["generally speaking", "generally good"]
   },
   {
@@ -2215,7 +2215,7 @@
     "th": "การเติบโต, การเพิ่มขึ้น",
     "topics": ["work_study", "weather_nature"],
     "examples": [{ "en": "Good food is important for a child's growth.", "th": "อาหารดีสำคัญต่อการเติบโตของเด็ก" }, { "en": "The city has seen fast growth in the last few years.", "th": "เมืองนี้เติบโตอย่างรวดเร็วในไม่กี่ปีที่ผ่านมา" }],
-    "collocations": ["fast growth", "economic growth"],
+    "collocations": ["rapid growth", "economic growth"],
     "countability": "uncountable"
   },
   {
@@ -2237,9 +2237,9 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈdʒenərəs/", "uk": "/ˈdʒenərəs/" },
-    "th": "ใจกว้าง, มีน้ำใจ (ชอบให้)",
+    "th": "ใจป้ำ, มีน้ำใจ (ชอบให้)",
     "topics": ["people_family", "feelings"],
-    "examples": [{ "en": "My boss is very generous. She often buys us lunch.", "th": "เจ้านายของฉันใจกว้างมาก เธอเลี้ยงข้าวกลางวันพวกเราบ่อย" }, { "en": "Thank you. That's very generous of you.", "th": "ขอบคุณนะคะ คุณมีน้ำใจมาก" }],
+    "examples": [{ "en": "My boss is very generous. She often buys us lunch.", "th": "เจ้านายของฉันใจป้ำมาก เธอเลี้ยงข้าวกลางวันพวกเราบ่อย" }, { "en": "Thank you. That's very generous of you.", "th": "ขอบคุณนะคะ คุณมีน้ำใจมาก" }],
     "collocations": ["very generous", "generous with"],
     "forms": { "comparative": "more generous", "superlative": "most generous" }
   },
@@ -2288,7 +2288,7 @@
     "ipa": { "us": "/ɡreɪd/", "uk": "/ɡreɪd/" },
     "th": "เกรด, ระดับคะแนน (ของงานหรือข้อสอบ)",
     "topics": ["work_study"],
-    "examples": [{ "en": "Nan got good grades at school.", "th": "แนนได้เกรดดีตอนเรียนหนังสือ" }, { "en": "What grade did you get in the test?", "th": "คุณได้เกรดอะไรในการสอบ" }],
+    "examples": [{ "en": "Nan got good grades at school.", "th": "แนนได้เกรดดีตอนเรียนหนังสือ" }, { "en": "What grade did you get on the test?", "th": "คุณได้เกรดอะไรในการสอบ" }],
     "collocations": ["good grades", "get a grade"],
     "countability": "countable",
     "forms": { "plural": "grades" }
@@ -2299,12 +2299,11 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/foʊk/", "uk": "/fəʊk/" },
-    "th": "ผู้คน (ภาษาพูด เช่น old ...), พื้นบ้าน (... music = เพลงพื้นบ้าน)",
+    "th": "พื้นบ้าน (... music = เพลงพื้นบ้าน), ผู้คน (ภาษาพูด เช่น old ...)",
     "topics": ["people_family", "hobbies_sport"],
     "examples": [{ "en": "My grandmother loves Thai folk music.", "th": "คุณยายของฉันชอบเพลงพื้นบ้านไทยมาก" }, { "en": "Old folk in the village go to bed early.", "th": "คนแก่ในหมู่บ้านเข้านอนเร็ว" }],
     "collocations": ["folk music", "old folk"],
-    "countability": "countable",
-    "forms": { "plural": "folks" }
+    "countability": "countable"
   },
   {
     "id": "v-feature-verb",
@@ -2312,7 +2311,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈfiːtʃər/", "uk": "/ˈfiːtʃə/" },
-    "th": "มี ... เป็นจุดเด่น, มีให้เห็น (ในหนัง นิตยสาร; กริยา)",
+    "th": "มี (สิ่งนั้น) เป็นจุดเด่น, มี (ใคร) ร่วมแสดง (หนัง นิตยสาร; กริยา)",
     "topics": ["hobbies_sport", "technology"],
     "examples": [{ "en": "The new phone features a bigger screen.", "th": "มือถือรุ่นใหม่มีจอใหญ่ขึ้นเป็นจุดเด่น" }, { "en": "The film features a famous Thai singer.", "th": "หนังเรื่องนี้มีนักร้องไทยชื่อดังร่วมแสดง" }],
     "collocations": ["feature in", "be featured"],
@@ -2327,7 +2326,7 @@
     "th": "แขวน",
     "topics": ["home", "clothes"],
     "examples": [{ "en": "You can hang your coat behind the door.", "th": "คุณแขวนเสื้อโค้ตไว้หลังประตูได้" }, { "en": "We hung a big picture in the living room.", "th": "เราแขวนรูปภาพใหญ่ไว้ในห้องนั่งเล่น" }],
-    "collocations": ["hang up", "hang on the wall"],
+    "collocations": ["hang a picture", "hang on the wall"],
     "forms": { "past": "hung", "pastParticiple": "hung" }
   },
   {
@@ -2384,7 +2383,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈhɔːrəbl/", "uk": "/ˈhɒrəbl/" },
-    "th": "น่ารังเกียจ, แย่มาก (ภาษาพูด เช่น รสชาติ กลิ่น นิสัย)",
+    "th": "แย่จนทนไม่ได้ (ภาษาพูด เช่น รสชาติ กลิ่น; be ... to = ใจร้ายกับ)",
     "topics": ["feelings"],
     "examples": [{ "en": "This medicine tastes horrible.", "th": "ยานี้รสชาติแย่สุด ๆ" }, { "en": "Don't be horrible to your brother.", "th": "อย่าใจร้ายกับน้องชายแบบนั้น" }],
     "collocations": ["a horrible smell", "feel horrible"],
@@ -2446,7 +2445,7 @@
     "ipa": { "us": "/hɪˈstɔːrɪkl/", "uk": "/hɪˈstɒrɪkl/" },
     "th": "เกี่ยวกับประวัติศาสตร์ (เรื่องในอดีต เช่น หนังย้อนยุค)",
     "topics": ["hobbies_sport", "work_study"],
-    "examples": [{ "en": "I love historical films about old kings.", "th": "ฉันชอบหนังอิงประวัติศาสตร์เกี่ยวกับกษัตริย์ในอดีตมาก" }, { "en": "The museum has many historical objects.", "th": "พิพิธภัณฑ์มีวัตถุทางประวัติศาสตร์มากมาย" }],
+    "examples": [{ "en": "I love historical films about life in the past.", "th": "ฉันชอบหนังอิงประวัติศาสตร์ที่เล่าชีวิตผู้คนในอดีตมาก" }, { "en": "The museum has many historical objects.", "th": "พิพิธภัณฑ์มีวัตถุทางประวัติศาสตร์มากมาย" }],
     "collocations": ["a historical film", "historical facts"],
     "forms": { "gradable": "no" }
   },
@@ -2458,7 +2457,7 @@
     "ipa": { "us": "/aɪˈdentəti/", "uk": "/aɪˈdentəti/" },
     "th": "ตัวตน, ข้อมูลที่บอกว่าเป็นใคร",
     "topics": ["communication", "people_family"],
-    "examples": [{ "en": "The police still don't know the identity of the man.", "th": "ตำรวจยังไม่รู้ว่าชายคนนั้นเป็นใคร" }, { "en": "Please bring something that shows your identity.", "th": "กรุณานำเอกสารที่แสดงตัวตนของคุณมาด้วย" }],
+    "examples": [{ "en": "The police still don't know the identity of the man.", "th": "ตำรวจยังไม่รู้ว่าชายคนนั้นเป็นใคร" }, { "en": "Please bring your identity card.", "th": "กรุณานำบัตรประจำตัวมาด้วย" }],
     "collocations": ["an identity card", "prove your identity"],
     "countability": "both",
     "forms": { "plural": "identities" }
@@ -2471,7 +2470,7 @@
     "ipa": { "us": "/ɪˈliːɡl/", "uk": "/ɪˈliːɡl/" },
     "th": "ผิดกฎหมาย",
     "topics": ["places_city"],
-    "examples": [{ "en": "Selling drugs is illegal.", "th": "การขายยาเสพติดผิดกฎหมาย" }, { "en": "The police stopped the illegal market.", "th": "ตำรวจปิดตลาดที่ผิดกฎหมาย" }],
+    "examples": [{ "en": "Selling drugs is illegal.", "th": "การขายยาเสพติดผิดกฎหมาย" }, { "en": "It is illegal to park in front of the school.", "th": "จอดรถหน้าโรงเรียนผิดกฎหมาย" }],
     "collocations": ["illegal drugs", "illegal parking"],
     "forms": { "gradable": "no" }
   },
@@ -2543,9 +2542,9 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈɪmɪɡrənt/", "uk": "/ˈɪmɪɡrənt/" },
-    "th": "ผู้อพยพ (ที่ย้ายเข้ามาอยู่ในประเทศ)",
+    "th": "ผู้ย้ายถิ่นฐาน (คนที่ย้ายมาอยู่ในอีกประเทศหนึ่ง)",
     "topics": ["people_family", "travel_transport"],
-    "examples": [{ "en": "Many immigrants work in this city.", "th": "ผู้อพยพจำนวนมากทำงานในเมืองนี้" }, { "en": "Her grandparents came to Thailand as immigrants.", "th": "ปู่ย่าตายายของเธอย้ายมาอยู่เมืองไทยในฐานะผู้อพยพ" }],
+    "examples": [{ "en": "Many immigrants work in this city.", "th": "คนที่ย้ายมาจากต่างประเทศจำนวนมากทำงานในเมืองนี้" }, { "en": "Her grandparents came to Thailand as immigrants.", "th": "ปู่ย่าตายายของเธอย้ายถิ่นฐานมาอยู่เมืองไทย" }],
     "collocations": ["an immigrant family"],
     "countability": "countable",
     "forms": { "plural": "immigrants" }
@@ -2617,7 +2616,7 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ɪnˈdiːd/", "uk": "/ɪnˈdiːd/" },
-    "th": "จริงแท้, ทีเดียว (ใช้เน้นแบบทางการ)",
+    "th": "จริง ๆ ทีเดียว (ใช้เน้นแบบทางการ เช่น Thank you very much ...)",
     "topics": ["communication", "function_words"],
     "examples": [{ "en": "Thank you very much indeed.", "th": "ขอบคุณมากจริง ๆ ค่ะ" }, { "en": "It was indeed a very good year for the company.", "th": "เป็นปีที่ดีมากจริง ๆ สำหรับบริษัท" }],
     "collocations": ["very much indeed", "yes, indeed"]
@@ -2630,7 +2629,7 @@
     "ipa": { "us": "/ˈhaɪli/", "uk": "/ˈhaɪli/" },
     "th": "อย่างมาก, อย่างสูง (ใช้กับคุณศัพท์บางคำ เช่น ... skilled)",
     "topics": ["function_words", "work_study"],
-    "examples": [{ "en": "She is a highly skilled nurse.", "th": "เธอเป็นพยาบาลที่มีฝีมือสูงมาก" }, { "en": "I highly recommend this little restaurant.", "th": "ฉันแนะนำร้านอาหารเล็ก ๆ ร้านนี้อย่างมาก" }],
+    "examples": [{ "en": "She is a highly skilled nurse.", "th": "เธอเป็นพยาบาลที่เก่งมาก" }, { "en": "I highly recommend this little restaurant.", "th": "ฉันแนะนำร้านอาหารเล็ก ๆ ร้านนี้อย่างมาก" }],
     "collocations": ["highly recommend", "highly skilled"]
   },
   {
@@ -2664,7 +2663,7 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˌɪnˈdɔːrz/", "uk": "/ˌɪnˈdɔːz/" },
-    "th": "ข้างในอาคาร, ในร่ม (กริยาวิเศษณ์ เช่น stay ...)",
+    "th": "ในร่ม (อยู่ในบ้านหรืออาคาร เช่น stay ...)",
     "topics": ["home", "weather_nature"],
     "examples": [{ "en": "It's raining, so we will stay indoors today.", "th": "ฝนตก วันนี้เราจะอยู่แต่ในบ้าน" }, { "en": "The children played indoors all afternoon.", "th": "เด็ก ๆ เล่นอยู่ในบ้านทั้งบ่าย" }],
     "collocations": ["stay indoors", "go indoors"]
@@ -2689,7 +2688,7 @@
     "ipa": { "us": "/ˈɪnəsnt/", "uk": "/ˈɪnəsnt/" },
     "th": "บริสุทธิ์ (ไม่ได้ทำผิด), ไร้เดียงสา",
     "topics": ["feelings", "places_city"],
-    "examples": [{ "en": "The police found that he was innocent.", "th": "ตำรวจพบว่าเขาบริสุทธิ์" }, { "en": "She has a sweet, innocent face.", "th": "เธอมีใบหน้าน่ารักไร้เดียงสา" }],
+    "examples": [{ "en": "The court decided that he was innocent.", "th": "ศาลตัดสินว่าเขาบริสุทธิ์" }, { "en": "She has a sweet, innocent face.", "th": "เธอมีใบหน้าน่ารักไร้เดียงสา" }],
     "collocations": ["innocent people", "an innocent face"],
     "forms": { "comparative": "more innocent", "superlative": "most innocent" }
   },
@@ -2750,8 +2749,8 @@
     "ipa": { "us": "/ˌɪndəˈrekt/", "uk": "/ˌɪndəˈrekt/" },
     "th": "ทางอ้อม, ไม่ตรง",
     "topics": ["communication", "travel_transport"],
-    "examples": [{ "en": "We took an indirect way home because of the traffic.", "th": "เรากลับบ้านทางอ้อมเพราะรถติด" }, { "en": "He gave me an indirect answer.", "th": "เขาตอบฉันแบบอ้อม ๆ ไม่ตรงคำถาม" }],
-    "collocations": ["an indirect way", "an indirect question"],
+    "examples": [{ "en": "He gave me an indirect answer.", "th": "เขาตอบฉันแบบอ้อม ๆ ไม่ตรงคำถาม" }, { "en": "Her answer was indirect, but I understood.", "th": "คำตอบของเธออ้อม ๆ แต่ฉันก็เข้าใจ" }],
+    "collocations": ["an indirect route", "an indirect question"],
     "forms": { "gradable": "no" }
   },
   {
@@ -2798,7 +2797,7 @@
     "ipa": { "us": "/nɑːk/", "uk": "/nɒk/" },
     "th": "เสียงเคาะ (คำนาม)",
     "topics": ["home"],
-    "examples": [{ "en": "Suddenly, a loud knock came from the door.", "th": "จู่ ๆ ก็มีเสียงเคาะประตูดังมา" }, { "en": "Give three knocks on the door, and I'll open it.", "th": "เคาะประตูสามครั้งแล้วฉันจะเปิดให้" }],
+    "examples": [{ "en": "A loud knock at the door woke me up.", "th": "เสียงเคาะประตูดัง ๆ ปลุกฉันตื่น" }, { "en": "Listen! Is that a knock at the door?", "th": "ฟังสิ นั่นเสียงเคาะประตูหรือเปล่า" }],
     "collocations": ["a knock on the door", "a loud knock"],
     "countability": "countable",
     "forms": { "plural": "knocks" }
@@ -2848,7 +2847,7 @@
     "ipa": { "us": "/ˈkɪlɪŋ/", "uk": "/ˈkɪlɪŋ/" },
     "th": "การฆ่า (คำทั่วไป ใช้กับคนหรือสัตว์)",
     "topics": ["places_city"],
-    "examples": [{ "en": "The police are investigating the killing.", "th": "ตำรวจกำลังสืบสวนการฆาตกรรมครั้งนี้" }, { "en": "The killing of elephants is against the law.", "th": "การฆ่าช้างผิดกฎหมาย" }],
+    "examples": [{ "en": "The police are investigating the killing.", "th": "ตำรวจกำลังสืบสวนคดีฆ่าคนครั้งนี้" }, { "en": "The killing of elephants is against the law.", "th": "การฆ่าช้างผิดกฎหมาย" }],
     "collocations": ["the killing of"],
     "countability": "both",
     "forms": { "plural": "killings" }
@@ -2946,7 +2945,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/laɪk/", "uk": "/laɪk/" },
-    "th": "สิ่งที่ชอบ (มักใช้คู่กับ dislikes)",
+    "th": "สิ่งที่ชอบ (คำนาม มักใช้พหูพจน์ คู่กับสิ่งที่ไม่ชอบ)",
     "topics": ["feelings", "communication"],
     "examples": [{ "en": "Tell me about your likes and dislikes.", "th": "เล่าให้ฟังหน่อยว่าคุณชอบและไม่ชอบอะไรบ้าง" }, { "en": "Everyone has their own likes and dislikes.", "th": "ทุกคนมีสิ่งที่ชอบและไม่ชอบเป็นของตัวเอง" }],
     "collocations": ["likes and dislikes"],
@@ -2996,9 +2995,9 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈmeɪnli/", "uk": "/ˈmeɪnli/" },
-    "th": "เป็นหลัก, โดยส่วนมาก",
+    "th": "เป็นหลัก (เหตุผลหรือจุดประสงค์หลัก เช่น ... for work)",
     "topics": ["function_words"],
-    "examples": [{ "en": "The people in our office are mainly young.", "th": "คนในออฟฟิศเราส่วนใหญ่อายุยังน้อย" }, { "en": "I use my phone mainly for work.", "th": "ฉันใช้มือถือเพื่อทำงานเป็นหลัก" }],
+    "examples": [{ "en": "I use my phone mainly for work.", "th": "ฉันใช้มือถือเพื่อทำงานเป็นหลัก" }, { "en": "The people in our office are mainly young.", "th": "คนในออฟฟิศเราส่วนใหญ่อายุยังน้อย" }],
     "collocations": ["mainly because", "mainly for"]
   },
   {
@@ -3059,8 +3058,8 @@
     "ipa": { "us": "/ˈmiːnwaɪl/", "uk": "/ˈmiːnwaɪl/" },
     "th": "ในระหว่างนั้น, ขณะเดียวกัน",
     "topics": ["time_dates", "function_words"],
-    "examples": [{ "en": "I'll cook dinner. Meanwhile, you can wash the dishes.", "th": "ฉันจะทำกับข้าว ระหว่างนั้นคุณล้างจานไปนะ" }, { "en": "My husband was at work. Meanwhile, I was at home with the children.", "th": "สามีของฉันอยู่ที่ทำงาน ขณะเดียวกันฉันก็อยู่บ้านกับลูก ๆ" }],
-    "collocations": ["in the meanwhile"]
+    "examples": [{ "en": "I'll cook dinner. Meanwhile, you can cut the vegetables.", "th": "ฉันจะทำกับข้าว ระหว่างนั้นคุณหั่นผักไปนะ" }, { "en": "My husband was at work. Meanwhile, I was at home with the children.", "th": "สามีของฉันอยู่ที่ทำงาน ขณะเดียวกันฉันก็อยู่บ้านกับลูก ๆ" }],
+    "collocations": ["meanwhile, at home"]
   },
   {
     "id": "v-located",
@@ -3156,7 +3155,7 @@
     "ipa": { "us": "/ˈmenʃn/", "uk": "/ˈmenʃn/" },
     "th": "การเอ่ยถึง (คำนาม)",
     "topics": ["communication"],
-    "examples": [{ "en": "The report makes no mention of the problem.", "th": "รายงานไม่ได้เอ่ยถึงปัญหานี้เลย" }, { "en": "Leo got a special mention for his drawing.", "th": "ลีโอได้รับคำชมเป็นพิเศษสำหรับภาพวาดของเขา" }],
+    "examples": [{ "en": "The report makes no mention of the problem.", "th": "รายงานไม่ได้เอ่ยถึงปัญหานี้เลย" }, { "en": "Leo got a special mention for his drawing.", "th": "ลีโอได้รางวัลชมเชยจากภาพวาดของเขา" }],
     "collocations": ["make no mention of", "a special mention"],
     "countability": "countable",
     "forms": { "plural": "mentions" }
@@ -3194,7 +3193,7 @@
     "ipa": { "us": "/muːv/", "uk": "/muːv/" },
     "th": "การย้าย (บ้าน งาน; คำนาม), การตัดสินใจทำ (a good ...)",
     "topics": ["home", "work_study"],
-    "examples": [{ "en": "Moving to Chiang Mai was a good move for our family.", "th": "การย้ายไปเชียงใหม่เป็นการตัดสินใจที่ดีของครอบครัวเรา" }, { "en": "The move to the new office took two days.", "th": "การย้ายไปออฟฟิศใหม่ใช้เวลาสองวัน" }],
+    "examples": [{ "en": "The move to the new office took two days.", "th": "การย้ายไปออฟฟิศใหม่ใช้เวลาสองวัน" }, { "en": "Moving to Chiang Mai was a good move for our family.", "th": "การย้ายไปเชียงใหม่เป็นการตัดสินใจที่ดีของครอบครัวเรา" }],
     "collocations": ["a good move", "make a move"],
     "countability": "countable",
     "forms": { "plural": "moves" }
@@ -3244,7 +3243,7 @@
     "ipa": { "us": "/ˈneɪʃn/", "uk": "/ˈneɪʃn/" },
     "th": "ชาติ (ประเทศและประชาชน ทางการกว่า country)",
     "topics": ["places_city", "communication"],
-    "examples": [{ "en": "Japan is an island nation.", "th": "ญี่ปุ่นเป็นชาติที่เป็นเกาะ" }, { "en": "Many nations came to the meeting.", "th": "หลายชาติมาร่วมประชุม" }],
+    "examples": [{ "en": "Japan is an island nation.", "th": "ญี่ปุ่นเป็นประเทศหมู่เกาะ" }, { "en": "Many nations came to the meeting.", "th": "หลายชาติมาร่วมประชุม" }],
     "collocations": ["an island nation", "a rich nation"],
     "countability": "countable",
     "forms": { "plural": "nations" }
@@ -3257,7 +3256,7 @@
     "ipa": { "us": "/ˈnærətɪv/", "uk": "/ˈnærətɪv/" },
     "th": "เรื่องเล่า, การเล่าเรื่อง",
     "topics": ["communication", "hobbies_sport"],
-    "examples": [{ "en": "The film has a simple narrative.", "th": "หนังเรื่องนี้มีโครงเรื่องเรียบง่าย" }, { "en": "Write a short narrative about your last holiday.", "th": "เขียนเรื่องเล่าสั้น ๆ เกี่ยวกับวันหยุดครั้งที่แล้วของคุณ" }],
+    "examples": [{ "en": "The film has a simple narrative.", "th": "หนังเรื่องนี้มีการเล่าเรื่องที่เรียบง่าย" }, { "en": "Write a short narrative about your last holiday.", "th": "เขียนเรื่องเล่าสั้น ๆ เกี่ยวกับวันหยุดครั้งที่แล้วของคุณ" }],
     "collocations": ["a short narrative", "a personal narrative"],
     "countability": "both",
     "forms": { "plural": "narratives" }
@@ -3327,9 +3326,9 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/nekst/", "uk": "/nekst/" },
-    "th": "คนถัดไป (เรียกคิว: ..., please!)",
+    "th": "คนต่อไป (เรียกคิว: ..., please!)",
     "topics": ["shopping", "communication"],
-    "examples": [{ "en": "\"Next, please!\" the doctor's nurse called.", "th": "พยาบาลของคุณหมอเรียกว่า \"คนต่อไปค่ะ\"" }, { "en": "Who's next? Is it you?", "th": "ใครเป็นคนต่อไป คุณใช่ไหม" }],
+    "examples": [{ "en": "\"Next, please!\" the doctor's nurse called.", "th": "พยาบาลเรียกว่า \"คนต่อไปค่ะ\"" }, { "en": "Who's next? Is it you?", "th": "ใครเป็นคนต่อไป คุณใช่ไหม" }],
     "collocations": ["next, please", "who's next"]
   },
   {
@@ -3397,7 +3396,7 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˌnesəˈserəli/", "uk": "/ˌnesəˈserəli/" },
-    "th": "เสมอไป (not ... = ไม่จำเป็นว่าจะเป็นอย่างนั้นทุกครั้ง)",
+    "th": "ไม่จำเป็นเสมอไป (ใช้ในรูป not ...)",
     "topics": ["communication", "function_words"],
     "examples": [{ "en": "Expensive food is not necessarily good food.", "th": "อาหารแพงไม่จำเป็นว่าจะเป็นอาหารดีเสมอไป" }, { "en": "Big shops don't necessarily have the best prices.", "th": "ร้านใหญ่ไม่ได้มีราคาดีที่สุดเสมอไป" }],
     "collocations": ["not necessarily"]
@@ -3410,8 +3409,8 @@
     "ipa": { "us": "/pæk/", "uk": "/pæk/" },
     "th": "แพ็ก, กล่อง (ชุดของที่ขายรวมกัน เช่น a ... of cards)",
     "topics": ["shopping"],
-    "examples": [{ "en": "I bought a pack of six bottles of water.", "th": "ฉันซื้อน้ำแพ็กละหกขวด" }, { "en": "Do you have a pack of cards?", "th": "คุณมีไพ่สักสำรับไหม" }],
-    "collocations": ["a pack of cards", "a six-pack"],
+    "examples": [{ "en": "I bought a pack of six bottles of water.", "th": "ฉันซื้อน้ำมาหนึ่งแพ็ก มีหกขวด" }, { "en": "Do you have a pack of cards?", "th": "คุณมีไพ่สักสำรับไหม" }],
+    "collocations": ["a pack of cards", "a pack of six"],
     "countability": "countable",
     "forms": { "plural": "packs" }
   },
@@ -3421,7 +3420,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/əˈfɪʃl/", "uk": "/əˈfɪʃl/" },
-    "th": "อย่างเป็นทางการ, ของทางราชการ (คุณศัพท์)",
+    "th": "ของทางราชการ, ที่ประกาศรับรองแล้ว (เช่น ... language = ภาษาราชการ)",
     "topics": ["communication", "work_study"],
     "examples": [{ "en": "English is an official language in many countries.", "th": "ภาษาอังกฤษเป็นภาษาราชการในหลายประเทศ" }, { "en": "We are waiting for the official results.", "th": "เรากำลังรอผลอย่างเป็นทางการ" }],
     "collocations": ["official language", "official results"],
@@ -3433,7 +3432,7 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˌaʊtˈdɔːrz/", "uk": "/ˌaʊtˈdɔːz/" },
-    "th": "ข้างนอกอาคาร (กริยาวิเศษณ์ เช่น play ...)",
+    "th": "กลางแจ้ง (นอกบ้านหรืออาคาร เช่น play ...)",
     "topics": ["hobbies_sport", "weather_nature"],
     "examples": [{ "en": "The children love playing outdoors.", "th": "เด็ก ๆ ชอบเล่นข้างนอกบ้าน" }, { "en": "When the weather is cool, we eat outdoors.", "th": "เวลาอากาศเย็นสบาย เรากินข้าวกันข้างนอก" }],
     "collocations": ["play outdoors", "eat outdoors"]
@@ -3444,9 +3443,9 @@
     "pos": "conjunction",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/naʊ/", "uk": "/naʊ/" },
-    "th": "เพราะตอนนี้ ... แล้ว (มักใช้ ... that + ประโยค)",
+    "th": "ในเมื่อตอนนี้ (ใช้ ... that + ประโยค)",
     "topics": ["function_words", "time_dates"],
-    "examples": [{ "en": "Now that I have a car, I can visit my parents more often.", "th": "เพราะตอนนี้ฉันมีรถแล้ว เลยไปเยี่ยมพ่อแม่ได้บ่อยขึ้น" }, { "en": "Now that the rain has stopped, we can go out.", "th": "ตอนนี้ฝนหยุดแล้ว เราออกไปข้างนอกได้" }],
+    "examples": [{ "en": "Now that I have a car, I can visit my parents more often.", "th": "ในเมื่อตอนนี้ฉันมีรถแล้ว ฉันก็ไปเยี่ยมพ่อแม่ได้บ่อยขึ้น" }, { "en": "Now that the rain has stopped, we can go out.", "th": "ตอนนี้ฝนหยุดแล้ว เราออกไปข้างนอกได้" }],
     "collocations": ["now that"]
   },
   {
@@ -3492,7 +3491,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ɑːd/", "uk": "/ɒd/" },
-    "th": "แปลกนิด ๆ (ภาษาพูด), คี่ (... number)",
+    "th": "แปลก ๆ (ผิดปกตินิดหน่อย), คี่ (... number)",
     "topics": ["communication", "numbers_money"],
     "examples": [{ "en": "That's odd. The door was open.", "th": "แปลกจัง ประตูเปิดอยู่" }, { "en": "One, three and five are odd numbers.", "th": "หนึ่ง สาม และห้าเป็นเลขคี่" }],
     "collocations": ["an odd number", "that's odd"],
@@ -3541,7 +3540,7 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/pərˈtɪkjələrli/", "uk": "/pəˈtɪkjələli/" },
-    "th": "อย่างยิ่ง (ใช้เน้น ทางการกว่า especially)",
+    "th": "โดยเฉพาะอย่างยิ่ง (ใกล้ especially; not ... = ไม่ค่อย)",
     "topics": ["function_words"],
     "examples": [{ "en": "I love Thai food, particularly green curry.", "th": "ฉันชอบอาหารไทย โดยเฉพาะแกงเขียวหวาน" }, { "en": "The test wasn't particularly difficult.", "th": "ข้อสอบไม่ได้ยากอะไรมากนัก" }],
     "collocations": ["particularly good", "not particularly"]
@@ -3568,7 +3567,7 @@
     "th": "ทันทีที่, เมื่อ ... แล้ว (ตามด้วยประโยค)",
     "topics": ["time_dates", "function_words"],
     "examples": [{ "en": "Once you finish your homework, you can watch TV.", "th": "เมื่อทำการบ้านเสร็จแล้ว ลูกดูทีวีได้" }, { "en": "Once the rain stops, we'll go out.", "th": "ทันทีที่ฝนหยุด เราจะออกไปข้างนอก" }],
-    "collocations": ["once you", "once again"]
+    "collocations": ["once you", "once you start"]
   },
   {
     "id": "v-old-fashioned",
@@ -3604,7 +3603,7 @@
     "th": "สงบ, สงบสุข",
     "topics": ["places_city", "feelings"],
     "examples": [{ "en": "The village is quiet and peaceful.", "th": "หมู่บ้านเงียบและสงบ" }, { "en": "We spent a peaceful morning by the lake.", "th": "เราใช้เวลาช่วงเช้าที่สงบสุขริมทะเลสาบ" }],
-    "collocations": ["a peaceful place", "peaceful and quiet"],
+    "collocations": ["a peaceful place", "a peaceful life"],
     "forms": { "comparative": "more peaceful", "superlative": "most peaceful" }
   },
   {
@@ -3640,7 +3639,7 @@
     "ipa": { "us": "/ˈpaʊdər/", "uk": "/ˈpaʊdə/" },
     "th": "ผง",
     "topics": ["food_drink", "home"],
-    "examples": [{ "en": "Add a spoon of chilli powder to the soup.", "th": "ใส่พริกป่นหนึ่งช้อนลงในซุป" }, { "en": "I need to buy some washing powder.", "th": "ฉันต้องซื้อผงซักฟอก" }],
+    "examples": [{ "en": "Add a little chilli powder to the soup.", "th": "ใส่พริกป่นลงในซุปนิดหน่อย" }, { "en": "I need to buy some washing powder.", "th": "ฉันต้องซื้อผงซักฟอก" }],
     "collocations": ["washing powder", "chilli powder"],
     "countability": "both",
     "forms": { "plural": "powders" }
@@ -3653,7 +3652,7 @@
     "ipa": { "us": "/ˌpɑːləˈtɪʃn/", "uk": "/ˌpɒləˈtɪʃn/" },
     "th": "นักการเมือง",
     "topics": ["communication", "work_study"],
-    "examples": [{ "en": "Many people don't trust politicians.", "th": "หลายคนไม่ไว้ใจนักการเมือง" }, { "en": "The politician visited our village before the election.", "th": "นักการเมืองคนนั้นมาเยี่ยมหมู่บ้านของเราก่อนการเลือกตั้ง" }],
+    "examples": [{ "en": "The politician visited our village before the election.", "th": "นักการเมืองคนนั้นมาเยี่ยมหมู่บ้านของเราก่อนการเลือกตั้ง" }, { "en": "My uncle wants to be a politician.", "th": "ลุงของฉันอยากเป็นนักการเมือง" }],
     "collocations": ["a local politician", "a famous politician"],
     "countability": "countable",
     "forms": { "plural": "politicians" }
@@ -3690,7 +3689,7 @@
     "ipa": { "us": "/ˈpriːviəsli/", "uk": "/ˈpriːviəsli/" },
     "th": "ก่อนหน้านี้, เมื่อก่อน (ทางการ)",
     "topics": ["time_dates"],
-    "examples": [{ "en": "I previously worked as a nurse.", "th": "ก่อนหน้านี้ฉันเคยทำงานเป็นพยาบาล" }, { "en": "We have met previously, but only once.", "th": "เราเคยพบกันมาก่อน แต่แค่ครั้งเดียว" }],
+    "examples": [{ "en": "I previously worked as a nurse.", "th": "ก่อนหน้านี้ฉันเคยทำงานเป็นพยาบาล" }, { "en": "I previously lived in Chiang Mai.", "th": "ก่อนหน้านี้ฉันเคยอยู่เชียงใหม่" }],
     "collocations": ["previously worked", "as previously planned"]
   },
   {
@@ -3736,9 +3735,9 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/pərˈsentɪdʒ/", "uk": "/pəˈsentɪdʒ/" },
-    "th": "สัดส่วน (คิดเป็นร้อยละ)",
+    "th": "อัตราร้อยละ, จำนวนเปอร์เซ็นต์ (ส่วนของทั้งหมด เช่น a high ... of)",
     "topics": ["numbers_money", "work_study"],
-    "examples": [{ "en": "A high percentage of the students passed the test.", "th": "นักเรียนสัดส่วนสูงสอบผ่าน" }, { "en": "What percentage of your time do you spend online?", "th": "คุณใช้เวลากี่เปอร์เซ็นต์ไปกับการออนไลน์" }],
+    "examples": [{ "en": "What percentage of your time do you spend online?", "th": "คุณใช้เวลากี่เปอร์เซ็นต์ไปกับการออนไลน์" }, { "en": "A high percentage of the students passed the test.", "th": "นักเรียนสอบผ่านเป็นสัดส่วนที่สูง" }],
     "collocations": ["a high percentage", "a small percentage"],
     "countability": "countable",
     "forms": { "plural": "percentages" }
@@ -3749,7 +3748,7 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/pleɪs/", "uk": "/pleɪs/" },
-    "th": "วางอย่างระมัดระวัง (ทางการกว่า put; กริยา)",
+    "th": "วางให้เข้าที่ (ทางการกว่า put; กริยา)",
     "topics": ["home", "work_study"],
     "examples": [{ "en": "Place the glasses carefully on the table.", "th": "วางแก้วบนโต๊ะอย่างระมัดระวัง" }, { "en": "She placed the letter in front of me.", "th": "เธอวางจดหมายไว้ตรงหน้าฉัน" }],
     "collocations": ["place something on", "carefully place"],
@@ -3763,7 +3762,7 @@
     "ipa": { "us": "/pəˈlɪtɪkl/", "uk": "/pəˈlɪtɪkl/" },
     "th": "ทางการเมือง",
     "topics": ["communication"],
-    "examples": [{ "en": "Thailand has many political parties.", "th": "ประเทศไทยมีพรรคการเมืองหลายพรรค" }, { "en": "We never talk about political problems at dinner.", "th": "เราไม่เคยคุยเรื่องปัญหาการเมืองตอนกินข้าวเย็น" }],
+    "examples": [{ "en": "Some people join a political party.", "th": "บางคนเข้าร่วมพรรคการเมือง" }, { "en": "We never talk about political problems at dinner.", "th": "เราไม่เคยคุยเรื่องปัญหาการเมืองตอนกินข้าวเย็น" }],
     "collocations": ["a political party", "political problems"],
     "forms": { "gradable": "no" }
   },
