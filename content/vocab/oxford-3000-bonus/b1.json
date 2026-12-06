@@ -4,7 +4,7 @@
     "word": "atmosphere",
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
-    "ipa": { "us": "/ˈætməsfɪr/", "uk": "/ˈætməsfɪə(r)/" },
+    "ipa": { "us": "/ˈætməsfɪr/", "uk": "/ˈætməsfɪə/" },
     "th": "บรรยากาศ (ความรู้สึกของสถานที่)",
     "topics": ["places_city"],
     "examples": [{ "en": "The cafe has a warm and friendly atmosphere.", "th": "ร้านกาแฟนี้มีบรรยากาศอบอุ่นและเป็นกันเอง" }, { "en": "There was a happy atmosphere at the party.", "th": "งานเลี้ยงมีบรรยากาศสนุกสนาน" }],
@@ -17,7 +17,7 @@
     "word": "border",
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
-    "ipa": { "us": "/ˈbɔːrdər/", "uk": "/ˈbɔːdə(r)/" },
+    "ipa": { "us": "/ˈbɔːrdər/", "uk": "/ˈbɔːdə/" },
     "th": "ชายแดน, พรมแดน",
     "topics": ["travel_transport"],
     "examples": [{ "en": "We crossed the border by bus.", "th": "เรานั่งรถบัสข้ามชายแดน" }, { "en": "The town is near the border.", "th": "เมืองนี้อยู่ใกล้ชายแดน" }],
@@ -127,7 +127,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/əˈbaʊt/", "uk": "/əˈbaʊt/" },
-    "th": "กำลังจะ (ทำในอีกไม่กี่วินาที; be ... to + กริยา)",
+    "th": "กำลังจะ (อีกเดี๋ยวเดียว; be ... to + กริยา)",
     "topics": ["time_dates", "function_words"],
     "examples": [{ "en": "Hurry up! The train is about to leave.", "th": "เร็วเข้า รถไฟกำลังจะออกแล้ว" }, { "en": "I was about to call you when you called me.", "th": "ฉันกำลังจะโทรหาคุณพอดีตอนที่คุณโทรมา" }],
     "collocations": ["be about to"],
@@ -249,7 +249,7 @@
     "pos": "adjective",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/eɪdʒd/", "uk": "/eɪdʒd/" },
-    "th": "อายุ (ตามด้วยตัวเลข เช่น เด็ก ... 6 ถึง 10 ปี)",
+    "th": "อายุ (คุณศัพท์ วางหลังนาม + ตัวเลข เช่น children ... 6 to 10)",
     "topics": ["people_family", "numbers_money"],
     "examples": [{ "en": "This class is for children aged six to ten.", "th": "คลาสนี้สำหรับเด็กอายุหกถึงสิบขวบ" }, { "en": "A woman aged about sixty answered the door.", "th": "ผู้หญิงอายุประมาณหกสิบปีมาเปิดประตู" }],
     "collocations": ["aged between", "children aged"],
@@ -263,7 +263,7 @@
     "ipa": { "us": "/əˈsɪst/", "uk": "/əˈsɪst/" },
     "th": "ช่วยเหลือ (ทางการกว่า help)",
     "topics": ["work_study"],
-    "examples": [{ "en": "Two nurses assisted the doctor during the operation.", "th": "พยาบาลสองคนช่วยหมอระหว่างผ่าตัด" }, { "en": "How can I assist you today?", "th": "วันนี้มีอะไรให้ดิฉันช่วยไหมคะ" }],
+    "examples": [{ "en": "Two nurses assisted the doctor during the operation.", "th": "พยาบาลสองคนช่วยหมอระหว่างผ่าตัด" }, { "en": "How can I assist you today?", "th": "วันนี้มีอะไรให้ช่วยไหมคะ" }],
     "collocations": ["assist someone", "assist with"],
     "forms": { "past": "assisted", "pastParticiple": "assisted" }
   },
@@ -298,10 +298,10 @@
     "pos": "verb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈævərɪdʒ/", "uk": "/ˈævərɪdʒ/" },
-    "th": "ได้เฉลี่ย (กริยา เช่น นอน ... 7 ชั่วโมงต่อคืน)",
+    "th": "ได้เฉลี่ย (กริยา เช่น ... seven hours a night)",
     "topics": ["numbers_money"],
     "examples": [{ "en": "I average seven hours of sleep a night.", "th": "ฉันนอนเฉลี่ยคืนละเจ็ดชั่วโมง" }, { "en": "The bus averages forty kilometres an hour in the city.", "th": "ในเมือง รถบัสวิ่งเฉลี่ยชั่วโมงละสี่สิบกิโลเมตร" }],
-    "collocations": ["average out"],
+    "collocations": ["average seven hours", "average forty kilometres an hour"],
     "forms": { "past": "averaged", "pastParticiple": "averaged" }
   },
   {
@@ -325,7 +325,7 @@
     "th": "ห่างกัน, แยกจากกัน",
     "topics": ["places_city", "people_family"],
     "examples": [{ "en": "The two houses are about fifty metres apart.", "th": "บ้านสองหลังอยู่ห่างกันประมาณห้าสิบเมตร" }, { "en": "My brother and I live far apart now.", "th": "ตอนนี้ฉันกับพี่ชายอยู่ห่างกันมาก" }],
-    "collocations": ["far apart", "live apart", "fall apart"]
+    "collocations": ["far apart", "live apart", "two metres apart"]
   },
   {
     "id": "v-award-verb",
@@ -422,7 +422,7 @@
     "ipa": { "us": "/braɪd/", "uk": "/braɪd/" },
     "th": "เจ้าสาว",
     "topics": ["people_family"],
-    "examples": [{ "en": "The bride wore a beautiful white dress.", "th": "เจ้าสาวใส่ชุดสีขาวที่สวยงาม" }, { "en": "The bride and her family arrived at the temple early.", "th": "เจ้าสาวกับครอบครัวมาถึงวัดแต่เช้า" }],
+    "examples": [{ "en": "The bride wore a beautiful white dress.", "th": "เจ้าสาวใส่ชุดสีขาวที่สวยงาม" }, { "en": "The bride and her family arrived at the hotel early.", "th": "เจ้าสาวกับครอบครัวมาถึงโรงแรมแต่เช้า" }],
     "collocations": ["the bride and groom", "a beautiful bride"],
     "countability": "countable",
     "forms": { "plural": "brides" }
@@ -435,7 +435,7 @@
     "ipa": { "us": "/kæp/", "uk": "/kæp/" },
     "th": "หมวกแก๊ป (มีปีกด้านหน้า), ฝา (ขวดหรือปากกา)",
     "topics": ["clothes"],
-    "examples": [{ "en": "Leo always wears a red baseball cap.", "th": "ลีโอใส่หมวกแก๊ปเบสบอลสีแดงเสมอ" }, { "en": "Put the cap back on the pen.", "th": "ปิดฝาปากกากลับคืนด้วย" }],
+    "examples": [{ "en": "My brother always wears a red baseball cap.", "th": "พี่ชายของฉันใส่หมวกแก๊ปเบสบอลสีแดงเสมอ" }, { "en": "Put the cap back on the pen.", "th": "ปิดฝาปากกากลับคืนด้วย" }],
     "collocations": ["a baseball cap", "wear a cap"],
     "countability": "countable",
     "forms": { "plural": "caps" }
@@ -446,7 +446,7 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/baɪ/", "uk": "/baɪ/" },
-    "th": "ผ่านไป (มักใช้กับเวลา เช่น วันเวลาผ่านไป)",
+    "th": "ผ่านไป (มักใช้กับเวลา เช่น time goes ...)",
     "topics": ["time_dates", "function_words"],
     "examples": [{ "en": "Time goes by so quickly when you are on holiday.", "th": "เวลาผ่านไปเร็วมากตอนที่ไปเที่ยวพักผ่อน" }, { "en": "A bus went by, but it didn't stop.", "th": "รถเมล์คันหนึ่งผ่านไป แต่ไม่จอด" }],
     "collocations": ["go by", "walk by", "drive by"]
@@ -459,7 +459,7 @@
     "ipa": { "us": "/ˈbriːðɪŋ/", "uk": "/ˈbriːðɪŋ/" },
     "th": "การหายใจ",
     "topics": ["body_health"],
-    "examples": [{ "en": "Slow breathing can help you relax.", "th": "การหายใจช้า ๆ ช่วยให้คุณผ่อนคลายได้" }, { "en": "The doctor listened to my breathing.", "th": "หมอฟังเสียงการหายใจของฉัน" }],
+    "examples": [{ "en": "Slow breathing can help you relax.", "th": "การหายใจช้า ๆ ช่วยให้คุณผ่อนคลายได้" }, { "en": "The doctor listened to my breathing.", "th": "หมอฟังเสียงหายใจของฉัน" }],
     "collocations": ["deep breathing", "heavy breathing"],
     "countability": "uncountable"
   },
@@ -534,7 +534,7 @@
     "ipa": { "us": "/ˈkæmpəs/", "uk": "/ˈkæmpəs/" },
     "th": "บริเวณมหาวิทยาลัย, วิทยาเขต",
     "topics": ["work_study", "places_city"],
-    "examples": [{ "en": "My cousin lives on campus in a small room.", "th": "ลูกพี่ลูกน้องของฉันอยู่หอในมหาวิทยาลัย ห้องเล็ก ๆ" }, { "en": "The university has a big green campus.", "th": "มหาวิทยาลัยนี้มีพื้นที่กว้างและเขียวขจี" }],
+    "examples": [{ "en": "Many students live on campus in small rooms.", "th": "นักศึกษาหลายคนอยู่หอพักในมหาวิทยาลัย ห้องเล็ก ๆ" }, { "en": "The university has a big green campus.", "th": "มหาวิทยาลัยนี้มีพื้นที่กว้างและเขียวขจี" }],
     "collocations": ["on campus", "the university campus"],
     "countability": "countable",
     "forms": { "plural": "campuses" }
@@ -559,8 +559,8 @@
     "ipa": { "us": "/bɪˈliːf/", "uk": "/bɪˈliːf/" },
     "th": "ความเชื่อ",
     "topics": ["communication", "feelings"],
-    "examples": [{ "en": "My grandmother has a strong belief in luck.", "th": "คุณยายของฉันเชื่อเรื่องโชคลางมาก" }, { "en": "Everyone has their own beliefs.", "th": "ทุกคนมีความเชื่อของตัวเอง" }],
-    "collocations": ["a strong belief", "religious beliefs"],
+    "examples": [{ "en": "My grandmother has a strong belief in luck.", "th": "คุณยายของฉันเชื่อเรื่องโชคมาก" }, { "en": "Everyone has their own beliefs.", "th": "ทุกคนมีความเชื่อของตัวเอง" }],
+    "collocations": ["a strong belief", "a common belief"],
     "countability": "both",
     "forms": { "plural": "beliefs" }
   },
@@ -572,7 +572,7 @@
     "ipa": { "us": "/ˈsentrəl/", "uk": "/ˈsentrəl/" },
     "th": "อยู่ตรงกลาง, ในย่านใจกลาง (คุณศัพท์)",
     "topics": ["places_city"],
-    "examples": [{ "en": "We stayed at a hotel in central Bangkok.", "th": "เราพักที่โรงแรมในย่านใจกลางกรุงเทพฯ" }, { "en": "The station is in a very central place.", "th": "สถานีอยู่ในที่ที่เป็นใจกลางมาก" }],
+    "examples": [{ "en": "We stayed at a hotel in central Bangkok.", "th": "เราพักที่โรงแรมในย่านใจกลางกรุงเทพฯ" }, { "en": "Our hotel is very central, so we can walk everywhere.", "th": "โรงแรมของเราอยู่ใจกลางเมืองมาก เราเลยเดินไปได้ทุกที่" }],
     "collocations": ["central Bangkok", "the central area"],
     "forms": { "comparative": "more central", "superlative": "most central" }
   },
@@ -594,7 +594,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈbeɪsɪs/", "uk": "/ˈbeɪsɪs/" },
-    "th": "หลักเกณฑ์, พื้นฐาน (on a daily ... = เป็นประจำทุกวัน)",
+    "th": "พื้นฐาน, รากฐาน (on a regular ... = เป็นประจำ)",
     "topics": ["work_study", "time_dates"],
     "examples": [{ "en": "I go swimming on a regular basis.", "th": "ฉันไปว่ายน้ำเป็นประจำ" }, { "en": "Trust is the basis of a good friendship.", "th": "ความไว้ใจเป็นพื้นฐานของมิตรภาพที่ดี" }],
     "collocations": ["on a daily basis", "on a regular basis", "the basis of"],
@@ -622,7 +622,7 @@
     "ipa": { "us": "/ˈbætl/", "uk": "/ˈbætl/" },
     "th": "การสู้รบ (ในสงคราม)",
     "topics": ["communication"],
-    "examples": [{ "en": "Many soldiers died in the battle.", "th": "ทหารหลายคนเสียชีวิตในการสู้รบครั้งนั้น" }, { "en": "The old battle took place near this river.", "th": "การสู้รบในอดีตเกิดขึ้นใกล้แม่น้ำสายนี้" }],
+    "examples": [{ "en": "Many soldiers died in the battle.", "th": "ทหารหลายคนเสียชีวิตในการสู้รบครั้งนั้น" }, { "en": "A big battle took place near this river long ago.", "th": "เมื่อนานมาแล้วเคยมีการสู้รบครั้งใหญ่ใกล้แม่น้ำสายนี้" }],
     "collocations": ["a long battle", "win a battle"],
     "countability": "countable",
     "forms": { "plural": "battles" }
@@ -674,7 +674,7 @@
     "ipa": { "us": "/ˈsentər/", "uk": "/ˈsentə/" },
     "th": "มีจุดศูนย์กลางอยู่ที่, เน้นที่ (... on / around)",
     "topics": ["communication"],
-    "examples": [{ "en": "The story centres on a young girl and her dog.", "th": "เรื่องนี้เน้นที่เด็กหญิงคนหนึ่งกับหมาของเธอ" }, { "en": "Life in the village centres around the market.", "th": "ชีวิตในหมู่บ้านมีตลาดเป็นศูนย์กลาง" }],
+    "examples": [{ "en": "The story centres on a young girl and her dog.", "th": "เรื่องนี้เล่าถึงเด็กหญิงคนหนึ่งกับหมาของเธอเป็นหลัก" }, { "en": "Life in the village centres around the market.", "th": "ชีวิตในหมู่บ้านมีตลาดเป็นศูนย์กลาง" }],
     "collocations": ["centre on", "centre around"],
     "forms": { "past": "centred", "pastParticiple": "centred", "usSpelling": "center" }
   },
@@ -774,7 +774,7 @@
     "ipa": { "us": "/koʊtʃ/", "uk": "/kəʊtʃ/" },
     "th": "เป็นโค้ชให้, สอนเทคนิค (กีฬา การร้องเพลง; กริยา)",
     "topics": ["hobbies_sport"],
-    "examples": [{ "en": "Dan coaches a children's football team on Saturdays.", "th": "แดนเป็นโค้ชให้ทีมฟุตบอลเด็กทุกวันเสาร์" }, { "en": "A famous player coached our team last year.", "th": "ปีที่แล้วนักกีฬาชื่อดังคนหนึ่งเป็นโค้ชให้ทีมเรา" }],
+    "examples": [{ "en": "My friend coaches a children's football team on Saturdays.", "th": "เพื่อนของฉันเป็นโค้ชให้ทีมฟุตบอลเด็กทุกวันเสาร์" }, { "en": "A famous player coached our team last year.", "th": "ปีที่แล้วนักกีฬาชื่อดังคนหนึ่งเป็นโค้ชให้ทีมเรา" }],
     "collocations": ["coach a team", "coach someone"],
     "forms": { "past": "coached", "pastParticiple": "coached" }
   },
@@ -857,7 +857,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/kəmˈpetɪtər/", "uk": "/kəmˈpetɪtə/" },
-    "th": "คู่แข่ง",
+    "th": "คู่แข่ง, ผู้เข้าแข่งขัน",
     "topics": ["work_study", "hobbies_sport"],
     "examples": [{ "en": "Our competitors have lower prices than us.", "th": "คู่แข่งของเราตั้งราคาต่ำกว่าเรา" }, { "en": "There are twenty competitors in the race.", "th": "มีผู้เข้าแข่งขันยี่สิบคนในการแข่งวิ่งครั้งนี้" }],
     "collocations": ["a main competitor", "a strong competitor"],
@@ -970,7 +970,7 @@
     "ipa": { "us": "/ˈkɑːnsəkwens/", "uk": "/ˈkɒnsɪkwəns/" },
     "th": "ผลที่ตามมา (มักเป็นผลไม่ดี)",
     "topics": ["communication"],
-    "examples": [{ "en": "If you don't sleep enough, you will feel the consequences.", "th": "ถ้าคุณนอนไม่พอ คุณจะได้รับผลที่ตามมา" }, { "en": "He didn't think about the consequences of his choice.", "th": "เขาไม่ได้คิดถึงผลที่จะตามมาของการตัดสินใจ" }],
+    "examples": [{ "en": "If you don't sleep enough, you will feel the consequences.", "th": "ถ้านอนไม่พอ คุณจะเจอผลเสียเอง" }, { "en": "He didn't think about the consequences of his choice.", "th": "เขาไม่ได้คิดถึงผลที่จะตามมาของการตัดสินใจ" }],
     "collocations": ["serious consequences", "as a consequence"],
     "countability": "countable",
     "forms": { "plural": "consequences" }
@@ -995,7 +995,7 @@
     "ipa": { "us": "/ˈkɑːntræst/", "uk": "/ˈkɒntrɑːst/" },
     "th": "ความต่างที่เห็นชัด (in ... = ในทางกลับกัน)",
     "topics": ["communication"],
-    "examples": [{ "en": "There is a big contrast between life in the city and life in the village.", "th": "ชีวิตในเมืองกับชีวิตในหมู่บ้านต่างกันชัดเจนมาก" }, { "en": "The north is cool. In contrast, the south is hot all year.", "th": "ภาคเหนืออากาศเย็น ในทางกลับกัน ภาคใต้ร้อนทั้งปี" }],
+    "examples": [{ "en": "There is a big contrast between life in the city and life in the village.", "th": "ชีวิตในเมืองกับชีวิตในหมู่บ้านต่างกันชัดเจนมาก" }, { "en": "In December the north is cool. In contrast, the south is hot.", "th": "เดือนธันวาคมภาคเหนืออากาศเย็น ในทางกลับกัน ภาคใต้อากาศร้อน" }],
     "collocations": ["in contrast", "a big contrast"],
     "countability": "both",
     "forms": { "plural": "contrasts" }
@@ -1019,7 +1019,7 @@
     "ipa": { "us": "/kənˈsɪst/", "uk": "/kənˈsɪst/" },
     "th": "ประกอบด้วย (... of)",
     "topics": ["function_words", "work_study"],
-    "examples": [{ "en": "The test consists of three parts.", "th": "ข้อสอบประกอบด้วยสามส่วน" }, { "en": "A Thai breakfast often consists of rice and soup.", "th": "อาหารเช้าแบบไทยมักประกอบด้วยข้าวกับต้มจืดหรือแกง" }],
+    "examples": [{ "en": "The test consists of three parts.", "th": "ข้อสอบประกอบด้วยสามส่วน" }, { "en": "A Thai breakfast often consists of rice and soup.", "th": "อาหารเช้าแบบไทยมักประกอบด้วยข้าวกับแกงจืด" }],
     "collocations": ["consist of"],
     "forms": { "past": "consisted", "pastParticiple": "consisted" }
   },
@@ -1153,7 +1153,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/kʌt/", "uk": "/kʌt/" },
-    "th": "แผลที่ถูกบาด, การตัดลด (คำนาม)",
+    "th": "แผลที่ถูกบาด, การลด (งบ ค่าใช้จ่าย; คำนาม)",
     "topics": ["body_health", "numbers_money"],
     "examples": [{ "en": "I have a small cut on my finger.", "th": "ฉันมีแผลบาดเล็ก ๆ ที่นิ้ว" }, { "en": "The company made big cuts this year.", "th": "ปีนี้บริษัทตัดลดค่าใช้จ่ายไปมาก" }],
     "collocations": ["a small cut", "a deep cut", "make cuts"],
@@ -1203,7 +1203,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈkɑːtɪdʒ/", "uk": "/ˈkɒtɪdʒ/" },
-    "th": "กระท่อม, บ้านหลังเล็กในชนบท",
+    "th": "บ้านหลังเล็กในชนบท, กระท่อม",
     "topics": ["home", "weather_nature"],
     "examples": [{ "en": "We stayed in a small cottage near the lake.", "th": "เราพักในบ้านหลังเล็กใกล้ทะเลสาบ" }, { "en": "My dream is to live in a cottage in the countryside.", "th": "ความฝันของฉันคืออยู่ในบ้านหลังเล็กในชนบท" }],
     "collocations": ["a small cottage", "a holiday cottage"],
@@ -1339,7 +1339,7 @@
     "word": "direct",
     "pos": "verb",
     "oxford": { "list": "3000", "level": "B1" },
-    "ipa": { "us": "/dəˈrekt/", "uk": "/dəˈrekt/" },
+    "ipa": { "us": "/dəˈrekt/", "uk": "/daɪˈrekt/" },
     "th": "กำกับ (หนัง ละคร), บอกทาง (ทางการ)",
     "topics": ["hobbies_sport", "travel_transport"],
     "examples": [{ "en": "Who directed this film?", "th": "ใครเป็นคนกำกับหนังเรื่องนี้" }, { "en": "Could you direct me to the station, please?", "th": "ช่วยบอกทางไปสถานีให้หน่อยได้ไหมคะ" }],
@@ -1388,7 +1388,7 @@
     "word": "directly",
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
-    "ipa": { "us": "/dəˈrektli/", "uk": "/dəˈrektli/" },
+    "ipa": { "us": "/dəˈrektli/", "uk": "/daɪˈrektli/" },
     "th": "โดยตรง, ตรงไปเลย (ไม่แวะหรือผ่านใคร)",
     "topics": ["travel_transport", "communication"],
     "examples": [{ "en": "This bus goes directly to the airport.", "th": "รถบัสคันนี้ไปสนามบินโดยตรง ไม่แวะที่ไหน" }, { "en": "If you have a problem, please talk to me directly.", "th": "ถ้ามีปัญหา คุยกับฉันโดยตรงได้เลยนะ" }],
@@ -1477,7 +1477,7 @@
     "th": "การเลือกตั้ง",
     "topics": ["communication", "places_city"],
     "examples": [{ "en": "Who will win the election?", "th": "ใครจะชนะการเลือกตั้ง" }, { "en": "The election is next Sunday.", "th": "การเลือกตั้งจัดวันอาทิตย์หน้า" }],
-    "collocations": ["an election", "win an election"],
+    "collocations": ["vote in an election", "win an election"],
     "countability": "countable",
     "forms": { "plural": "elections" }
   },
@@ -1601,7 +1601,7 @@
     "ipa": { "us": "/ˌiːkəˈnɑːmɪk/", "uk": "/ˌiːkəˈnɒmɪk/" },
     "th": "ทางเศรษฐกิจ",
     "topics": ["numbers_money", "work_study"],
-    "examples": [{ "en": "The country has serious economic problems.", "th": "ประเทศนี้มีปัญหาทางเศรษฐกิจร้ายแรง" }, { "en": "Tourism brings economic benefits to small towns.", "th": "การท่องเที่ยวนำผลประโยชน์ทางเศรษฐกิจมาสู่เมืองเล็ก ๆ" }],
+    "examples": [{ "en": "Many countries have economic problems.", "th": "หลายประเทศมีปัญหาทางเศรษฐกิจ" }, { "en": "Tourism brings economic benefits to small towns.", "th": "การท่องเที่ยวนำผลประโยชน์ทางเศรษฐกิจมาสู่เมืองเล็ก ๆ" }],
     "collocations": ["economic growth", "economic problems"],
     "forms": { "gradable": "no" }
   },
@@ -1622,7 +1622,7 @@
     "pos": "noun",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/dɜːrt/", "uk": "/dɜːt/" },
-    "th": "ดินโคลน, คราบสกปรก (ที่ติดเสื้อ รองเท้า)",
+    "th": "ดิน (ที่เปื้อนรองเท้า เสื้อผ้า หน้า), ความสกปรก",
     "topics": ["home"],
     "examples": [{ "en": "Please clean the dirt off your shoes before you come in.", "th": "ช่วยเช็ดดินออกจากรองเท้าก่อนเข้ามานะ" }, { "en": "The children came home with dirt on their faces.", "th": "เด็ก ๆ กลับบ้านมาหน้ามอมแมมไปด้วยดิน" }],
     "collocations": ["dirt on", "clean the dirt off"],
@@ -1684,10 +1684,10 @@
     "pos": "adverb",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ˈdʌbl/", "uk": "/ˈdʌbl/" },
-    "th": "สองเท่า (กริยาวิเศษณ์ เช่น กิน ...), เห็นภาพซ้อน (see ...)",
+    "th": "เห็นภาพซ้อน (see ...), เป็นสองเท่า (กริยาวิเศษณ์)",
     "topics": ["numbers_money"],
-    "examples": [{ "en": "My son is a teenager now, and he eats double.", "th": "ลูกชายฉันเป็นวัยรุ่นแล้ว กินเยอะเป็นสองเท่า" }, { "en": "I was so tired that I was seeing double.", "th": "ฉันเหนื่อยมากจนตาเห็นภาพซ้อน" }],
-    "collocations": ["see double", "eat double"]
+    "examples": [{ "en": "I was so tired that I was seeing double.", "th": "ฉันเหนื่อยมากจนตาเห็นภาพซ้อน" }, { "en": "When I don't wear my glasses, I sometimes see double.", "th": "เวลาไม่ใส่แว่น บางครั้งฉันก็เห็นภาพซ้อน" }],
+    "collocations": ["see double"]
   },
   {
     "id": "v-episode",
@@ -1736,8 +1736,7 @@
     "topics": ["feelings"],
     "examples": [{ "en": "The children were shouting with excitement.", "th": "เด็ก ๆ ตะโกนด้วยความตื่นเต้น" }, { "en": "I couldn't sleep because of the excitement.", "th": "ฉันนอนไม่หลับเพราะตื่นเต้น" }],
     "collocations": ["with excitement", "full of excitement"],
-    "countability": "both",
-    "forms": { "plural": "excitements" }
+    "countability": "uncountable"
   },
   {
     "id": "v-fasten",
@@ -1794,7 +1793,7 @@
     "ipa": { "us": "/ɪkˈsploʊd/", "uk": "/ɪkˈspləʊd/" },
     "th": "ระเบิด (กริยา: แตกออกอย่างแรง)",
     "topics": ["communication"],
-    "examples": [{ "en": "A bottle of water exploded in the hot car.", "th": "ขวดน้ำระเบิดอยู่ในรถที่ร้อนจัด" }, { "en": "Fireworks explode high in the sky.", "th": "ดอกไม้ไฟระเบิดอยู่สูงบนท้องฟ้า" }],
+    "examples": [{ "en": "Fireworks explode high in the sky.", "th": "ดอกไม้ไฟระเบิดอยู่สูงบนท้องฟ้า" }, { "en": "A bottle of water exploded in the hot car.", "th": "ขวดน้ำระเบิดอยู่ในรถที่ร้อนจัด" }],
     "collocations": ["explode suddenly"],
     "forms": { "past": "exploded", "pastParticiple": "exploded" }
   },
@@ -1865,7 +1864,7 @@
     "pos": "conjunction",
     "oxford": { "list": "3000", "level": "B1" },
     "ipa": { "us": "/ɪkˈsept/", "uk": "/ɪkˈsept/" },
-    "th": "ติดอยู่ที่ว่า, เพียงแต่ว่า (ตามด้วยประโยค)",
+    "th": "ยกเว้นว่า, ติดอยู่ที่ว่า (ตามด้วยประโยค มักมี that)",
     "topics": ["function_words"],
     "examples": [{ "en": "The hotel was great, except that the bed was too hard.", "th": "โรงแรมดีมาก ติดอยู่ที่ว่าเตียงแข็งเกินไป" }, { "en": "I would go with you, except I have to work.", "th": "ฉันอยากไปกับคุณนะ เพียงแต่ว่าต้องทำงาน" }],
     "collocations": ["except that"]
@@ -1878,7 +1877,7 @@
     "ipa": { "us": "/ˌendʒɪˈnɪrɪŋ/", "uk": "/ˌendʒɪˈnɪərɪŋ/" },
     "th": "วิศวกรรม",
     "topics": ["work_study"],
-    "examples": [{ "en": "My cousin studied engineering at university.", "th": "ลูกพี่ลูกน้องของฉันเรียนวิศวกรรมที่มหาวิทยาลัย" }, { "en": "This bridge is a great piece of engineering.", "th": "สะพานนี้เป็นผลงานวิศวกรรมที่ยอดเยี่ยม" }],
+    "examples": [{ "en": "My friend studied engineering at university.", "th": "เพื่อนของฉันเรียนวิศวกรรมที่มหาวิทยาลัย" }, { "en": "This bridge is a great piece of engineering.", "th": "สะพานนี้เป็นผลงานวิศวกรรมที่ยอดเยี่ยม" }],
     "collocations": ["study engineering", "an engineering student"],
     "countability": "uncountable"
   },
