@@ -165,7 +165,7 @@ describe("bonus-examples: no prices (docs/CAST.md: no real prices; found 5 times
     expect(prices(["My bicycle costs 900 baht."])[0].message).toContain("examples[0]");
   });
   it("does not flag money words without an amount, nor other numbers", () => {
-    expect(prices(["I like my dollars.", "I like my 3 dogs.", "I like ninety dogs."])).toEqual([]);
+    expect(prices(["I like my dollars.", "I found a penny in my bag.", "I don't have a cent.", "I like my 3 dogs.", "I like ninety dogs."])).toEqual([]);
   });
 });
 
