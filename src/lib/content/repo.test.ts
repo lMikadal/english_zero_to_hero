@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readContent } from "./loader";
-import { getCheckpoint, getLesson, getTaughtWords, getVocabEntry, getVocabLookup, sharedHeadwordPos, vocabReader } from "./repo";
+import { allVocabEntries, getCheckpoint, getLesson, getTaughtWords, getTeachingDays, getVocabEntry, getVocabLookup, sharedHeadwordPos, vocabReader } from "./repo";
 
 const tmp: string[] = [];
 afterEach(() => {
@@ -214,5 +214,37 @@ describe("sharedHeadwordPos (the part of speech a card shows when two entries sh
     const read = vocabReader(realRoot);
     expect(pos(read("v-ring-noun")!)).toBe("noun");
     expect(pos(read("v-country")!)).toBeNull();
+  });
+});
+
+describe("allVocabEntries (the word bank: every entry of every folder)", () => {
+  it("returns every entry once, course words, words outside Oxford and bonus words alike", () => {
+    const all = allVocabEntries();
+    const ids = all.map((v) => v.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toContain("v-hello"); // a course word
+    expect(ids).toContain("v-afraid"); // a bonus word
+    expect(all.some((v) => v.oxford.list === "none")).toBe(true);
+    expect(all.find((v) => v.id === "v-hello")).toEqual(getVocabEntry("v-hello"));
+  });
+});
+
+describe("getTeachingDays (vocab id -> the lesson day that teaches it)", () => {
+  it("maps each course word to its day and leaves bonus words out", () => {
+    const days = getTeachingDays();
+    expect(days.get("v-hello")).toBe(1);
+    expect(days.get("v-bed")).toBe(2);
+    expect(days.get("v-where")).toBe(3);
+    expect(days.has("v-afraid")).toBe(false);
+  });
+  it("a broken lesson file only loses its own words", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "repo-"));
+    tmp.push(root);
+    fs.cpSync(realRoot, root, { recursive: true });
+    fs.writeFileSync(path.join(root, "lessons", "day-002.json"), "not json");
+    const days = getTeachingDays(root);
+    expect(days.get("v-hello")).toBe(1);
+    expect(days.has("v-bed")).toBe(false);
+    expect(days.get("v-where")).toBe(3);
   });
 });
