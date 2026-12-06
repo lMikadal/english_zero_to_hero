@@ -93,7 +93,7 @@ const matchedRows = new Set<OxfordRow>(inList.flatMap((p) => (p.result.kind === 
 const missing = rows.filter((r) => !matchedRows.has(r));
 console.log("Oxford rows not taught, per level:", JSON.stringify(count(missing, (r) => r.level)));
 if (missingPath) {
-  const byLevel = Object.fromEntries(OXFORD_LEVELS.map((l) => [l, missing.filter((r) => r.level === l).map(({ level: _level, ...r }) => r)]));
+  const byLevel = Object.fromEntries(OXFORD_LEVELS.map((l) => [l, missing.filter((r) => r.level === l).map((r) => ({ word: r.word, ...(r.variants ? { variants: r.variants } : {}), ...(r.homograph ? { homograph: r.homograph } : {}), ...(r.note ? { note: r.note } : {}), pos: r.pos }))]));
   fs.writeFileSync(missingPath, `${JSON.stringify({ source: path.basename(listPath), note: "Oxford 3000 rows (headword, part of speech, level) that no bank word matches. Oxford's list: do not commit.", counts: count(missing, (r) => r.level), byLevel }, null, 1)}\n`);
   console.log(`Wrote ${missingPath}`);
 }

@@ -59,7 +59,7 @@ export function parseOxfordList(text: string): OxfordRow[] {
   let pending: { text: string; line: number } | undefined;
   const lines = text.split(/\r?\n/);
   lines.forEach((raw, i) => {
-    // eslint-disable-next-line no-control-regex -- pdftotext leaves \f at page breaks and a stray \b after the footer
+    // pdftotext leaves \f at page breaks and a stray \b after the footer
     const line = raw.replace(/[\u0000-\u001f\u007f™]/g, "").replace(/[‘’]/g, "'").trim();
     if (OXFORD_LEVELS.includes(line as OxfordLevel)) {
       if (pending) throw new Error(`line ${pending.line}: "${pending.text}" is not finished before level ${line}`);
