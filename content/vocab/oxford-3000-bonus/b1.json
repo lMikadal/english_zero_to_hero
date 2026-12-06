@@ -970,7 +970,7 @@
     "ipa": { "us": "/ˈkɑːnsəkwens/", "uk": "/ˈkɒnsɪkwəns/" },
     "th": "ผลที่ตามมา (มักเป็นผลไม่ดี)",
     "topics": ["communication"],
-    "examples": [{ "en": "If you don't sleep enough, there will be consequences.", "th": "ถ้าคุณนอนไม่พอ จะมีผลที่ตามมา" }, { "en": "He didn't think about the consequences of his choice.", "th": "เขาไม่ได้คิดถึงผลที่จะตามมาของการตัดสินใจ" }],
+    "examples": [{ "en": "If you don't sleep enough, you will feel the consequences.", "th": "ถ้าคุณนอนไม่พอ คุณจะได้รับผลที่ตามมา" }, { "en": "He didn't think about the consequences of his choice.", "th": "เขาไม่ได้คิดถึงผลที่จะตามมาของการตัดสินใจ" }],
     "collocations": ["serious consequences", "as a consequence"],
     "countability": "countable",
     "forms": { "plural": "consequences" }
@@ -4012,7 +4012,7 @@
     "ipa": { "us": "/riˈæləti/", "uk": "/riˈæləti/" },
     "th": "ความเป็นจริง (ต่างจากที่คิดหรือฝัน)",
     "topics": ["communication", "feelings"],
-    "examples": [{ "en": "In my dreams I'm rich, but in reality I'm not.", "th": "ในความฝันฉันรวย แต่ในความเป็นจริงไม่ใช่" }, { "en": "After the holiday, it was time to go back to reality.", "th": "หลังวันหยุด ก็ถึงเวลากลับสู่ความเป็นจริง" }],
+    "examples": [{ "en": "In my dreams I'm rich, but in reality I'm not.", "th": "ในความฝันฉันรวย แต่ในความเป็นจริงไม่ใช่" }, { "en": "After the holiday, we went back to reality.", "th": "หลังวันหยุด เราก็กลับสู่ความเป็นจริง" }],
     "collocations": ["in reality", "face reality"],
     "countability": "both",
     "forms": { "plural": "realities" }
@@ -5348,7 +5348,7 @@
     "ipa": { "us": "/tʌŋ/", "uk": "/tʌŋ/" },
     "th": "ลิ้น",
     "topics": ["body_health"],
-    "examples": [{ "en": "The doctor asked me to stick out my tongue.", "th": "หมอบอกให้ฉันแลบลิ้นออกมา" }, { "en": "Hot soup can hurt your tongue.", "th": "ซุปร้อน ๆ อาจลวกลิ้นได้" }],
+    "examples": [{ "en": "The doctor said, \"Stick out your tongue, please.\"", "th": "หมอพูดว่า \"แลบลิ้นออกมาหน่อยครับ\"" }, { "en": "Hot soup can hurt your tongue.", "th": "ซุปร้อน ๆ อาจลวกลิ้นได้" }],
     "collocations": ["stick out your tongue", "mother tongue"],
     "countability": "countable",
     "forms": { "plural": "tongues" }
