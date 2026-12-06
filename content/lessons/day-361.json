@@ -1,0 +1,347 @@
+{
+  "day": 361,
+  "phase": 4,
+  "week": 52,
+  "type": "review",
+  "cefr": "B1",
+  "title": {
+    "en": "Review: linking ideas",
+    "th": "ทบทวน: เชื่อมความคิด"
+  },
+  "objectives": [
+    {
+      "en": "Link ideas with although, however, despite, in order to, so that and therefore",
+      "th": "เชื่อมความคิดด้วย although, however, despite, in order to, so that และ therefore"
+    },
+    {
+      "en": "Add information with who and which: Emma, who comes from England, teaches at Rose's school",
+      "th": "เพิ่มข้อมูลด้วย who และ which: Emma, who comes from England, teaches at Rose's school"
+    },
+    {
+      "en": "Use the words therefore and addition",
+      "th": "ใช้คำ therefore และ addition"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "vocab": [
+    "v-therefore",
+    "v-addition"
+  ],
+  "sections": [
+    {
+      "skill": "pronunciation",
+      "title": {
+        "en": "Warm up",
+        "th": "อุ่นเครื่อง"
+      },
+      "exercises": [
+        {
+          "id": "d361-pron-01",
+          "type": "repeat_after_me",
+          "instruction": {
+            "th": "ฟังแล้วพูดตาม หยุดสั้น ๆ ที่จุลภาคทั้งสองที่ ส่วนที่อยู่ระหว่างจุลภาคพูดเบาและเร็วกว่าเล็กน้อย"
+          },
+          "text": "Emma, who comes from England, is learning Thai.",
+          "ipa": "/ˈemə huː kʌmz frəm ˈɪŋɡlənd ɪz ˈlɜːrnɪŋ taɪ/"
+        }
+      ]
+    },
+    {
+      "skill": "listening",
+      "title": {
+        "en": "Listen and review",
+        "th": "ฟังและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d361-listen-01",
+          "type": "grammar_note",
+          "instruction": {
+            "th": "อ่านการ์ดอธิบายก่อนฝึก แล้วกดถัดไป"
+          },
+          "titleTh": "ทบทวน: คำเชื่อมและ who / which",
+          "bodyTh": "ขัดแย้ง: Although + ประโยค / However, + ประโยคใหม่ / despite + คำนาม\nเพื่อ: in order to + กริยา, so that + ประโยค\nผล: so / Therefore, (ขึ้นประโยคใหม่ ทางการกว่า)\nเพิ่ม: Also, / In addition,\nข้อมูลเสริม: , who ..., / , which ..., (ใช้ that ไม่ได้)\nผิดบ่อย: Despite it rained, we went out ✗ → Despite the rain, we went out ✓",
+          "examples": [
+            {
+              "en": "Although Thai is difficult, Emma loves it.",
+              "th": "แม้ภาษาไทยจะยาก เอ็มม่าก็รักภาษานี้"
+            },
+            {
+              "en": "Emma takes the train in order to save time.",
+              "th": "เอ็มม่านั่งรถไฟเพื่อประหยัดเวลา"
+            },
+            {
+              "en": "The roads are full of cars. Therefore, the train is faster.",
+              "th": "ถนนเต็มไปด้วยรถ ด้วยเหตุนี้รถไฟจึงเร็วกว่า"
+            }
+          ],
+          "structures": [
+            "although-however",
+            "purpose",
+            "non-defining-relative"
+          ]
+        },
+        {
+          "id": "d361-vocab-01",
+          "type": "vocab_match",
+          "instruction": {
+            "th": "จับคู่คำกับความหมายภาษาไทย"
+          },
+          "pairs": [
+            {
+              "vocabId": "v-therefore"
+            },
+            {
+              "vocabId": "v-addition"
+            }
+          ]
+        },
+        {
+          "id": "d361-listen-02",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังโรสพูดเรื่องการเรียนภาษา แล้วตอบคำถาม"
+          },
+          "audioText": "Rose: Although I have taught English for years, I still learn new words every week. I read the news in English in order to learn new vocabulary. In addition, I watch English films so that I can hear conversations in English. It's important to hear how people speak every day.",
+          "question": {
+            "en": "Why does Rose read the news in English?",
+            "th": "ทำไมโรสอ่านข่าวภาษาอังกฤษ"
+          },
+          "choices": [
+            "To learn new vocabulary",
+            "To find a new job",
+            "To teach her pupils about the news"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d361-listen-03",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังเอ็มม่าเล่าเรื่องการเดินทาง แล้วตอบคำถาม"
+          },
+          "audioText": "Emma: Despite the hot weather, I walk to the station every morning. In England I drove to work. However, the roads here are always full of cars. Therefore, the train is much faster than a taxi, and it's cheaper too.",
+          "question": {
+            "en": "Why does Emma take the train?",
+            "th": "ทำไมเอ็มม่านั่งรถไฟ"
+          },
+          "choices": [
+            "It is faster than a taxi.",
+            "She doesn't like walking.",
+            "She sold her car in England."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d361-listen-04",
+          "type": "listen_choose",
+          "instruction": {
+            "th": "ฟังลีโอเล่าเรื่องเรื่องเล่าที่ดีที่สุด แล้วตอบคำถาม"
+          },
+          "audioText": "Leo: Ann, who sits next to me in class, wrote the best story for the magazine. It's about her family's trip to Japan, which was last winter. It was hard to choose the best story, but the teachers chose hers. I was sad at first, but now I'm happy for her.",
+          "question": {
+            "en": "What is Ann's story about?",
+            "th": "เรื่องของแอนเกี่ยวกับอะไร"
+          },
+          "choices": [
+            "Her family's trip to Japan",
+            "A football match",
+            "Her first day at school"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "d361-listen-05",
+          "type": "dictation",
+          "instruction": {
+            "th": "ฟังแล้วพิมพ์ตาม"
+          },
+          "audioText": "Although Thai is difficult, Emma practises every day.",
+          "accept": [
+            "Although Thai's difficult, Emma practises every day."
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "speaking",
+      "title": {
+        "en": "Speak and review",
+        "th": "พูดและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d361-speak-01",
+          "type": "shadowing",
+          "instruction": {
+            "th": "พูดตามทันทีทีละประโยค"
+          },
+          "lines": [
+            "Although Thai is difficult, Emma loves it.",
+            "I read the news in order to learn new words.",
+            "I watch films so that I can hear conversations in English.",
+            "Despite the hot weather, I walk to the station.",
+            "However, the roads are full of cars.",
+            "Therefore, the train is faster.",
+            "In addition, it's cheaper.",
+            "Ann, who sits next to me, wrote the best story.",
+            "Her trip to Japan, which was last winter, was great.",
+            "It's important to practise every day."
+          ]
+        },
+        {
+          "id": "d361-speak-02",
+          "type": "speak_answer",
+          "instruction": {
+            "th": "ทำไมคุณเรียนภาษาอังกฤษ บอกเหตุผลสองข้อและปัญหาหนึ่งข้อ ใช้ in order to, In addition, และ Although"
+          },
+          "prompt": "Why are you learning English? Give two reasons and one problem. Use in order to, In addition and Although.",
+          "sampleAnswer": "I am learning English in order to get a better job. In addition, I want to travel with my family. Although I don't have much time, I study for thirty minutes every day.",
+          "keywords": [
+            "in order to",
+            "although"
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "reading",
+      "title": {
+        "en": "Read: why learn a language?",
+        "th": "อ่าน: ทำไมต้องเรียนภาษา"
+      },
+      "exercises": [
+        {
+          "id": "d361-read-01",
+          "type": "read_passage",
+          "instruction": {
+            "th": "อ่านแล้วตอบคำถาม"
+          },
+          "text": "Why learn a language? (by Rose) Learning a language takes time. However, it opens many doors. Emma, who came to Bangkok from England, started Thai lessons in order to talk to people at the market. Her grammar is not perfect, but people understand her. Therefore, she feels more at home here. In addition, a new language helps you at work. My friend Nan, who has taught for twelve years, uses English apps in her class so that her pupils can practise at home. Despite her busy days, she reads a short English story every night. It is not easy to find the time. But a short conversation or a few new words every day can change a lot.",
+          "questions": [
+            {
+              "question": {
+                "en": "Why did Emma start Thai lessons?",
+                "th": "ทำไมเอ็มม่าเริ่มเรียนภาษาไทย"
+              },
+              "choices": [
+                "To talk to people at the market",
+                "To teach Thai in England",
+                "To find a job at a hospital"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "Why does Nan use English apps in her class?",
+                "th": "ทำไมแนนใช้แอปภาษาอังกฤษในห้องเรียน"
+              },
+              "choices": [
+                "So that her pupils can practise at home",
+                "Because she doesn't like books",
+                "In order to save money"
+              ],
+              "answer": 0
+            },
+            {
+              "question": {
+                "en": "What does Nan do despite her busy days?",
+                "th": "แม้จะยุ่ง แนนก็ทำอะไร"
+              },
+              "choices": [
+                "She reads a short English story every night.",
+                "She goes to the market every day.",
+                "She teaches English in the evening."
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "writing",
+      "title": {
+        "en": "Write and review",
+        "th": "เขียนและทบทวน"
+      },
+      "exercises": [
+        {
+          "id": "d361-write-01",
+          "type": "fill_blank",
+          "instruction": {
+            "th": "เติมคำ (ด้วยเหตุนี้ ขึ้นต้นด้วย T; นอกจากนี้ = In ...)"
+          },
+          "text": "The road was closed. ___, we took the train. In ___, the train was cheaper.",
+          "answer": [
+            "Therefore",
+            "addition"
+          ]
+        },
+        {
+          "id": "d361-write-02",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "เอ็มม่า ซึ่งมาจากอังกฤษ สอนภาษาอังกฤษที่โรงเรียนของโรส",
+          "accept": [
+            "Emma, who comes from England, teaches English at Rose's school",
+            "Emma, who is from England, teaches English at Rose's school"
+          ]
+        },
+        {
+          "id": "d361-write-03",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แม้อากาศจะร้อน เอ็มม่าก็เดินไปสถานีทุกเช้า",
+          "accept": [
+            "Despite the hot weather, Emma walks to the station every morning",
+            "Emma walks to the station every morning despite the hot weather",
+            "Every morning, Emma walks to the station despite the hot weather",
+            "In spite of the hot weather, Emma walks to the station every morning",
+            "Emma walks to the station every morning in spite of the hot weather",
+            "Every morning, Emma walks to the station in spite of the hot weather",
+            "Although it is hot, Emma walks to the station every morning",
+            "Emma walks to the station every morning although it is hot",
+            "Although it's hot, Emma walks to the station every morning",
+            "Emma walks to the station every morning although it's hot"
+          ]
+        },
+        {
+          "id": "d361-write-04",
+          "type": "translate_th_en",
+          "instruction": {
+            "th": "แปลเป็นภาษาอังกฤษ"
+          },
+          "th": "แดนอ่านข่าวภาษาอังกฤษเพื่อเรียนคำใหม่ ๆ",
+          "accept": [
+            "Dan reads the news in English in order to learn new words",
+            "Dan reads the news in English in order to learn new vocabulary",
+            "Dan reads the news in English to learn new words",
+            "Dan reads the news in English to learn new vocabulary"
+          ]
+        },
+        {
+          "id": "d361-write-05",
+          "type": "free_write",
+          "instruction": {
+            "th": "เขียน 5 ประโยคเรื่องการเรียนภาษาอังกฤษของคุณ ใช้ in order to, Although, In addition, และ Therefore"
+          },
+          "prompt": "Write five sentences about how you learn English. Use in order to, Although, In addition and Therefore.",
+          "minWords": 30
+        },
+        {
+          "id": "d361-vocab-02",
+          "type": "spell_word",
+          "instruction": {
+            "th": "ฟังแล้วสะกดคำ"
+          },
+          "vocabId": "v-therefore"
+        }
+      ]
+    }
+  ]
+}
