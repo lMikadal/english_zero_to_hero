@@ -1,0 +1,599 @@
+{
+  "phoneme": "dh",
+  "ipa": "/ð/",
+  "contrast": [
+    "/d/",
+    "/z/"
+  ],
+  "title": {
+    "en": "The sound /ð/",
+    "th": "เสียง /ð/"
+  },
+  "tipTh": "เสียง /ð/ ไม่มีในภาษาไทย ให้แตะปลายลิ้นเบา ๆ ระหว่างฟันบนกับฟันล่างเหมือนเสียง /θ/ แต่ปล่อยเสียงให้คอสั่น ลมเบา ไม่ต้องเป่าแรง (วางนิ้วที่คอจะรู้สึกสั่น) คนไทยมักออกเป็น ด (they กลายเป็น day, then กลายเป็น den) หรือ ซ (clothing กลายเป็น closing) th ไม่ได้เป็นเสียงนี้ทุกคำ: this, they, mother คอสั่น ส่วน think, three คอไม่สั่น ถ้าเสียงนี้อยู่ท้ายคำ เช่น breathe อย่าตัดทิ้งหรือออกเป็น ด ให้ค้างลิ้นไว้ที่ฟันแล้วสั่นคอสั้น ๆ",
+  "glossary": {
+    "dare": {
+      "ipa": {
+        "us": "/der/",
+        "uk": "/deə/"
+      },
+      "th": "กล้า, ท้า"
+    },
+    "den": {
+      "ipa": {
+        "us": "/den/",
+        "uk": "/den/"
+      },
+      "th": "ถ้ำของสัตว์, ห้องนั่งเล่นเล็ก ๆ"
+    },
+    "though": {
+      "ipa": {
+        "us": "/ðoʊ/",
+        "uk": "/ðəʊ/"
+      },
+      "th": "แม้ว่า"
+    },
+    "dough": {
+      "ipa": {
+        "us": "/doʊ/",
+        "uk": "/dəʊ/"
+      },
+      "th": "แป้งโด (แป้งนวดสำหรับทำขนมปัง)"
+    },
+    "breeze": {
+      "ipa": {
+        "us": "/briːz/",
+        "uk": "/briːz/"
+      },
+      "th": "ลมอ่อน ๆ"
+    },
+    "closing": {
+      "ipa": {
+        "us": "/ˈkloʊzɪŋ/",
+        "uk": "/ˈkləʊzɪŋ/"
+      },
+      "th": "การปิด (ร้าน, งาน)"
+    },
+    "their": {
+      "ipa": {
+        "us": "/ðer/",
+        "uk": "/ðeə/"
+      },
+      "th": "ของพวกเขา"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pdh-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงต้นคำให้ดี แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "day",
+          "b": "they",
+          "answer": "b"
+        },
+        {
+          "a": "den",
+          "b": "then",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pdh-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "there",
+          "b": "dare",
+          "answer": "a"
+        },
+        {
+          "a": "there",
+          "b": "air",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pdh-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "closing",
+          "b": "clothing",
+          "answer": "b"
+        },
+        {
+          "a": "breeze",
+          "b": "breathe",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pdh-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "dough",
+          "b": "though",
+          "answer": "a"
+        },
+        {
+          "a": "at",
+          "b": "that",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pdh-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Now say breathe.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "breathe",
+        "breeze"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pdh-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Is it a clothing sale?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "closing",
+        "clothing"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pdh-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "The word is day.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "day",
+        "they"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pdh-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Write the word den.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "then",
+        "den"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pdh-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Did you say though?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "dough",
+        "though"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pdh-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I wrote dare.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "dare",
+        "there"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pdh-listen-07",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
+      },
+      "audioText": "My father has three dogs.",
+      "question": {
+        "en": "Which word has the sound /ð/?",
+        "th": "คำไหนมีเสียง /ð/"
+      },
+      "choices": [
+        "three",
+        "father",
+        "My"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pdh-listen-08",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
+      },
+      "audioText": "I think my mother is tired.",
+      "question": {
+        "en": "Which word has the sound /ð/?",
+        "th": "คำไหนมีเสียง /ð/"
+      },
+      "choices": [
+        "think",
+        "mother",
+        "tired"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pdh-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
+      },
+      "audioText": "We do this every day.",
+      "question": {
+        "en": "Which word has the sound /ð/?",
+        "th": "คำไหนมีเสียง /ð/"
+      },
+      "choices": [
+        "do",
+        "day",
+        "this"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pdh-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
+      },
+      "audioText": "Thursday is their birthday.",
+      "question": {
+        "en": "Which word has the sound /ð/?",
+        "th": "คำไหนมีเสียง /ð/"
+      },
+      "choices": [
+        "Thursday",
+        "their",
+        "birthday"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pdh-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
+      },
+      "audioText": "Go north, then turn left.",
+      "question": {
+        "en": "Which word has the sound /ð/?",
+        "th": "คำไหนมีเสียง /ð/"
+      },
+      "choices": [
+        "north",
+        "turn",
+        "then"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pdh-listen-12",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
+      },
+      "audioText": "This is my bathroom.",
+      "question": {
+        "en": "Which word has the sound /ð/?",
+        "th": "คำไหนมีเสียง /ð/"
+      },
+      "choices": [
+        "This",
+        "bathroom",
+        "my"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pdh-listen-13",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
+      },
+      "audioText": "They both like tea.",
+      "question": {
+        "en": "Which word has the sound /ð/?",
+        "th": "คำไหนมีเสียง /ð/"
+      },
+      "choices": [
+        "both",
+        "They",
+        "like"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pdh-listen-14",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
+      },
+      "audioText": "Thanks for that.",
+      "question": {
+        "en": "Which word has the sound /ð/?",
+        "th": "คำไหนมีเสียง /ð/"
+      },
+      "choices": [
+        "Thanks",
+        "for",
+        "that"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pdh-listen-15",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
+      },
+      "audioText": "Other people think so.",
+      "question": {
+        "en": "Which word has the sound /ð/?",
+        "th": "คำไหนมีเสียง /ð/"
+      },
+      "choices": [
+        "Other",
+        "people",
+        "think"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pdh-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม แตะปลายลิ้นระหว่างฟันแล้วออกเสียงให้คอสั่น"
+      },
+      "text": "they",
+      "ipa": "/ðeɪ/"
+    },
+    {
+      "id": "pdh-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม แตะปลายลิ้นระหว่างฟันแล้วออกเสียงให้คอสั่น"
+      },
+      "text": "weather",
+      "ipa": "/ˈweðər/"
+    },
+    {
+      "id": "pdh-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม แตะปลายลิ้นระหว่างฟันแล้วออกเสียงให้คอสั่น"
+      },
+      "text": "breathe",
+      "ipa": "/briːð/"
+    },
+    {
+      "id": "pdh-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ð/ ต้องแตะลิ้นที่ฟันและคอสั่น"
+      },
+      "text": "this and that",
+      "ipa": "/ðɪs ən ðæt/"
+    },
+    {
+      "id": "pdh-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ð/ ต้องแตะลิ้นที่ฟันและคอสั่น"
+      },
+      "text": "my mother and father",
+      "ipa": "/maɪ ˈmʌðər ən ˈfɑːðər/"
+    },
+    {
+      "id": "pdh-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ð/ ต้องแตะลิ้นที่ฟันและคอสั่น"
+      },
+      "text": "over there",
+      "ipa": "/ˈoʊvər ðer/"
+    },
+    {
+      "id": "pdh-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ð/ ต้องแตะลิ้นที่ฟันและคอสั่น อย่าออกเป็น ด หรือ ซ"
+      },
+      "text": "They live together.",
+      "ipa": "/ðeɪ lɪv təˈɡeðər/"
+    },
+    {
+      "id": "pdh-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ð/ ต้องแตะลิ้นที่ฟันและคอสั่น อย่าออกเป็น ด หรือ ซ"
+      },
+      "text": "Is this your brother?",
+      "ipa": "/ɪz ðɪs jʊr ˈbrʌðər/"
+    },
+    {
+      "id": "pdh-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ð/ ต้องแตะลิ้นที่ฟันและคอสั่น อย่าออกเป็น ด หรือ ซ"
+      },
+      "text": "Breathe in, then breathe out.",
+      "ipa": "/briːð ɪn ðen briːð aʊt/"
+    }
+  ]
+}

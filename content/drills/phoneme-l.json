@@ -1,0 +1,561 @@
+{
+  "phoneme": "l",
+  "ipa": "/l/",
+  "contrast": [
+    "/r/",
+    "/n/"
+  ],
+  "title": {
+    "en": "The sound /l/",
+    "th": "เสียง /l/"
+  },
+  "tipTh": "ให้ปลายลิ้นแตะเหงือกด้านหลังฟันบน แล้วปล่อยเสียงให้ไหลออกทางสองข้างลิ้น คอสั่น คนไทยมักสลับกับเสียง /r/ ทำให้ long ฟังเป็น wrong และ glass ฟังเป็น grass หรือตัดเสียงนี้ทิ้งในคำควบกล้ำ ทำให้ black ฟังเป็น back และ flight ฟังเป็น fight ถ้าเสียงนี้อยู่ท้ายคำ คนไทยมักออกเป็น น หรือ ว หรือทิ้งไปเลย ทำให้ tell ฟังเป็น ten และ mile ฟังเป็น my ให้ค้างปลายลิ้นไว้ที่เหงือกตอนจบคำ",
+  "glossary": {
+    "flute": {
+      "ipa": {
+        "us": "/fluːt/",
+        "uk": "/fluːt/"
+      },
+      "th": "ขลุ่ย"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pl-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าเป็น /l/ (ลิ้นแตะเหงือก) หรือ /r/ (ลิ้นไม่แตะ) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "light",
+          "b": "right",
+          "answer": "b"
+        },
+        {
+          "a": "long",
+          "b": "wrong",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pl-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าเป็น /l/ (ลิ้นแตะเหงือก) หรือ /r/ (ลิ้นไม่แตะ) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "grass",
+          "b": "glass",
+          "answer": "b"
+        },
+        {
+          "a": "fry",
+          "b": "fly",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pl-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าหลังพยัญชนะตัวแรกมีเสียง /l/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "back",
+          "b": "black",
+          "answer": "b"
+        },
+        {
+          "a": "pay",
+          "b": "play",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pl-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าหลังพยัญชนะตัวแรกมีเสียง /l/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "plan",
+          "b": "pan",
+          "answer": "b"
+        },
+        {
+          "a": "flat",
+          "b": "fat",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pl-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "fight",
+          "b": "flight",
+          "answer": "b"
+        },
+        {
+          "a": "fruit",
+          "b": "flute",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pl-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /l/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "while",
+          "b": "why",
+          "answer": "b"
+        },
+        {
+          "a": "mile",
+          "b": "my",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pl-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดีว่าเป็น /l/ หรือ /n/ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "tell",
+          "b": "ten",
+          "answer": "b"
+        },
+        {
+          "a": "file",
+          "b": "fine",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pl-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /l/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "main",
+          "b": "mail",
+          "answer": "b"
+        },
+        {
+          "a": "go",
+          "b": "goal",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pl-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Is this the right one?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "right",
+        "light"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pl-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "It's long.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "long",
+        "wrong"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pl-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "The grass is wet.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "grass",
+        "glass"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pl-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Is it black?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "black",
+        "back"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pl-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I have a pan.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "plan",
+        "pan"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pl-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "We need a flat one.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "fat",
+        "flat"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pl-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /l/ (ระวังคำที่มีเสียง /r/ ซึ่งลิ้นไม่แตะอะไร)"
+      },
+      "audioText": "Can you help me?",
+      "question": {
+        "en": "Which word has the sound /l/?",
+        "th": "คำไหนมีเสียง /l/"
+      },
+      "choices": [
+        "you",
+        "help",
+        "me"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pl-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /l/ (ระวังคำที่มีเสียง /r/ ซึ่งลิ้นไม่แตะอะไร)"
+      },
+      "audioText": "Her room is very small.",
+      "question": {
+        "en": "Which word has the sound /l/?",
+        "th": "คำไหนมีเสียง /l/"
+      },
+      "choices": [
+        "room",
+        "very",
+        "small"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pl-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /l/ (ระวังคำที่มีเสียง /r/ ซึ่งลิ้นไม่แตะอะไร)"
+      },
+      "audioText": "The red apple is mine.",
+      "question": {
+        "en": "Which word has the sound /l/?",
+        "th": "คำไหนมีเสียง /l/"
+      },
+      "choices": [
+        "red",
+        "apple",
+        "mine"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pl-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /l/ (ระวังคำที่มีเสียง /r/ ซึ่งลิ้นไม่แตะอะไร)"
+      },
+      "audioText": "Read me a story, please.",
+      "question": {
+        "en": "Which word has the sound /l/?",
+        "th": "คำไหนมีเสียง /l/"
+      },
+      "choices": [
+        "Read",
+        "story",
+        "please"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pl-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /l/ (ระวังคำที่มีเสียง /r/ ซึ่งลิ้นไม่แตะอะไร)"
+      },
+      "audioText": "Our hotel is near the river.",
+      "question": {
+        "en": "Which word has the sound /l/?",
+        "th": "คำไหนมีเสียง /l/"
+      },
+      "choices": [
+        "hotel",
+        "near",
+        "river"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pl-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ให้ปลายลิ้นแตะเหงือกหลังฟันบน แล้วปล่อยเสียงออกข้างลิ้น"
+      },
+      "text": "lunch",
+      "ipa": "/lʌntʃ/"
+    },
+    {
+      "id": "pl-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ให้ปลายลิ้นแตะเหงือกหลังฟันบน แล้วปล่อยเสียงออกข้างลิ้น"
+      },
+      "text": "hello",
+      "ipa": "/həˈloʊ/"
+    },
+    {
+      "id": "pl-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ให้ปลายลิ้นแตะเหงือกหลังฟันบน แล้วปล่อยเสียงออกข้างลิ้น"
+      },
+      "text": "school",
+      "ipa": "/skuːl/"
+    },
+    {
+      "id": "pl-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /l/ ปลายลิ้นต้องแตะเหงือก รวมถึงท้ายคำ"
+      },
+      "text": "a little milk",
+      "ipa": "/ə ˈlɪtl mɪlk/"
+    },
+    {
+      "id": "pl-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /l/ ปลายลิ้นต้องแตะเหงือก รวมถึงท้ายคำ"
+      },
+      "text": "all the people",
+      "ipa": "/ɔːl ðə ˈpiːpl/"
+    },
+    {
+      "id": "pl-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /l/ ปลายลิ้นต้องแตะเหงือก รวมถึงท้ายคำ"
+      },
+      "text": "a long line",
+      "ipa": "/ə lɔːŋ laɪn/"
+    },
+    {
+      "id": "pl-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /l/ ปลายลิ้นแตะเหงือกทุกครั้ง ท้ายคำอย่าออกเป็น น หรือ ว"
+      },
+      "text": "I really like apples.",
+      "ipa": "/aɪ ˈriːəli laɪk ˈæplz/"
+    },
+    {
+      "id": "pl-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /l/ ปลายลิ้นแตะเหงือกทุกครั้ง ท้ายคำอย่าออกเป็น น หรือ ว"
+      },
+      "text": "Can I call you later?",
+      "ipa": "/kən aɪ kɔːl juː ˈleɪtər/"
+    },
+    {
+      "id": "pl-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "l"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /l/ ปลายลิ้นแตะเหงือกทุกครั้ง ท้ายคำอย่าออกเป็น น หรือ ว"
+      },
+      "text": "The hotel is full.",
+      "ipa": "/ðə hoʊˈtel ɪz fʊl/"
+    }
+  ]
+}
