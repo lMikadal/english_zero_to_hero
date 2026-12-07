@@ -1,0 +1,665 @@
+{
+  "phoneme": "aa",
+  "ipa": "/ɑː/",
+  "ipaUk": "/ɒ/",
+  "contrast": [
+    "/ʌ/",
+    "/æ/",
+    "/oʊ/",
+    "/əʊ/"
+  ],
+  "title": {
+    "en": "The vowel of hot: /ɑː/ (UK /ɒ/)",
+    "th": "เสียงสระของ hot (/ɑː/, UK /ɒ/)"
+  },
+  "tipTh": "สระของ hot, box และ stop ให้อ้าปากกว้าง ลิ้นวางต่ำและถอยไปข้างหลัง สำเนียงอเมริกันไม่ห่อปาก เสียงคล้าย อา (/ɑː/) ส่วนสำเนียงอังกฤษสั้นกว่าและห่อปากเล็กน้อย คล้าย เอาะ (/ɒ/) คนไทยมักฟังสระนี้ปนกับ อะ ทำให้ lock กับ luck หรือ cop กับ cup ฟังเหมือนกัน และบางครั้งออกเป็น โอ ทำให้ not ฟังเป็น note ให้อ้าปากกว้างกว่า อะ และค้างสระไว้ ไม่เลื่อนเป็น โอว ระวังคำที่สะกดด้วย o แต่เป็นสระ อะ เช่น son, come, money และคำที่สะกดด้วย a แต่เป็นสระนี้ เช่น watch, want",
+  "glossary": {
+    "collar": {
+      "ipa": {
+        "us": "/ˈkɑːlər/",
+        "uk": "/ˈkɒlə/"
+      },
+      "th": "ปกเสื้อ"
+    },
+    "cop": {
+      "ipa": {
+        "us": "/kɑːp/",
+        "uk": "/kɒp/"
+      },
+      "th": "ตำรวจ (ภาษาพูด)"
+    },
+    "hop": {
+      "ipa": {
+        "us": "/hɑːp/",
+        "uk": "/hɒp/"
+      },
+      "th": "กระโดดเหยงๆ"
+    },
+    "dock": {
+      "ipa": {
+        "us": "/dɑːk/",
+        "uk": "/dɒk/"
+      },
+      "th": "ท่าเทียบเรือ"
+    },
+    "got": {
+      "ipa": {
+        "us": "/ɡɑːt/",
+        "uk": "/ɡɒt/"
+      },
+      "th": "ได้ (รูปอดีตของ get)"
+    },
+    "goat": {
+      "ipa": {
+        "us": "/ɡoʊt/",
+        "uk": "/ɡəʊt/"
+      },
+      "th": "แพะ"
+    },
+    "wok": {
+      "ipa": {
+        "us": "/wɑːk/",
+        "uk": "/wɒk/"
+      },
+      "th": "กระทะจีน"
+    },
+    "woke": {
+      "ipa": {
+        "us": "/woʊk/",
+        "uk": "/wəʊk/"
+      },
+      "th": "ตื่น (รูปอดีตของ wake)"
+    },
+    "pup": {
+      "ipa": {
+        "us": "/pʌp/",
+        "uk": "/pʌp/"
+      },
+      "th": "ลูกหมา"
+    },
+    "sacks": {
+      "ipa": {
+        "us": "/sæks/",
+        "uk": "/sæks/"
+      },
+      "th": "กระสอบ (หลายใบ)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "paa-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "pocket",
+          "b": "packet",
+          "answer": "a"
+        },
+        {
+          "a": "cop",
+          "b": "cup",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "paa-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าเป็นสระอ้าปากกว้างของ hot หรือสระ อะ สั้นๆ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "lock",
+          "b": "luck",
+          "answer": "b"
+        },
+        {
+          "a": "top",
+          "b": "tap",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "paa-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าสระค้างไว้แบบ hot หรือเลื่อนเป็น โอว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "not",
+          "b": "note",
+          "answer": "b"
+        },
+        {
+          "a": "got",
+          "b": "goat",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "paa-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าเป็นสระอ้าปากกว้างของ hot หรือสระ อะ สั้นๆ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "colour",
+          "b": "collar",
+          "answer": "b"
+        },
+        {
+          "a": "shut",
+          "b": "shot",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "paa-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "odd",
+          "b": "add",
+          "answer": "a"
+        },
+        {
+          "a": "not",
+          "b": "nut",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "paa-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าสระค้างไว้แบบ hot หรือเลื่อนเป็น โอว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "woke",
+          "b": "wok",
+          "answer": "a"
+        },
+        {
+          "a": "lack",
+          "b": "lock",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "paa-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "cop",
+          "b": "cap",
+          "answer": "b"
+        },
+        {
+          "a": "dock",
+          "b": "duck",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "paa-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าสระค้างไว้แบบ hot หรือเลื่อนเป็น โอว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "hop",
+          "b": "hope",
+          "answer": "a"
+        },
+        {
+          "a": "pop",
+          "b": "pup",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "paa-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Clean the tap, please.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "top",
+        "tap"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "paa-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "What a nice collar!",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "collar",
+        "colour"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "paa-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "It's in the pocket.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "packet",
+        "pocket"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "paa-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Can you see the duck?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "duck",
+        "dock"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "paa-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "We need more socks.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "sacks",
+        "socks"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "paa-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I had no luck.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "luck",
+        "lock"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "paa-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "She saw a cop.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "cup",
+        "cop"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "paa-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีสระเดียวกับ hot (ระวังคำที่สะกดด้วย o แต่ออกเป็น อะ หรือ โอว และคำที่สะกดด้วย a แต่ออกเป็นสระนี้)"
+      },
+      "audioText": "Come and watch the bus.",
+      "question": {
+        "en": "Which word has the vowel /ɑː/ (UK /ɒ/), as in hot?",
+        "th": "คำไหนมีสระเดียวกับ hot (/ɑː/, UK /ɒ/)"
+      },
+      "choices": [
+        "Come",
+        "bus",
+        "watch"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "paa-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีสระเดียวกับ hot (ระวังคำที่สะกดด้วย o แต่ออกเป็น อะ หรือ โอว และคำที่สะกดด้วย a แต่ออกเป็นสระนี้)"
+      },
+      "audioText": "The box is at home.",
+      "question": {
+        "en": "Which word has the vowel /ɑː/ (UK /ɒ/), as in hot?",
+        "th": "คำไหนมีสระเดียวกับ hot (/ɑː/, UK /ɒ/)"
+      },
+      "choices": [
+        "box",
+        "home"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "paa-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีสระเดียวกับ hot (ระวังคำที่สะกดด้วย o แต่ออกเป็น อะ หรือ โอว และคำที่สะกดด้วย a แต่ออกเป็นสระนี้)"
+      },
+      "audioText": "My mother is a doctor.",
+      "question": {
+        "en": "Which word has the vowel /ɑː/ (UK /ɒ/), as in hot?",
+        "th": "คำไหนมีสระเดียวกับ hot (/ɑː/, UK /ɒ/)"
+      },
+      "choices": [
+        "mother",
+        "doctor"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "paa-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีสระเดียวกับ hot (ระวังคำที่สะกดด้วย o แต่ออกเป็น อะ หรือ โอว และคำที่สะกดด้วย a แต่ออกเป็นสระนี้)"
+      },
+      "audioText": "Wash the bowl.",
+      "question": {
+        "en": "Which word has the vowel /ɑː/ (UK /ɒ/), as in hot?",
+        "th": "คำไหนมีสระเดียวกับ hot (/ɑː/, UK /ɒ/)"
+      },
+      "choices": [
+        "Wash",
+        "bowl"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "paa-listen-12",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีสระเดียวกับ hot (ระวังคำที่สะกดด้วย o แต่ออกเป็น อะ หรือ โอว และคำที่สะกดด้วย a แต่ออกเป็นสระนี้)"
+      },
+      "audioText": "The money is in my pocket.",
+      "question": {
+        "en": "Which word has the vowel /ɑː/ (UK /ɒ/), as in hot?",
+        "th": "คำไหนมีสระเดียวกับ hot (/ɑː/, UK /ɒ/)"
+      },
+      "choices": [
+        "money",
+        "pocket"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "paa-listen-13",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีสระเดียวกับ hot (ระวังคำที่สะกดด้วย o แต่ออกเป็น อะ หรือ โอว และคำที่สะกดด้วย a แต่ออกเป็นสระนี้)"
+      },
+      "audioText": "Want some honey?",
+      "question": {
+        "en": "Which word has the vowel /ɑː/ (UK /ɒ/), as in hot?",
+        "th": "คำไหนมีสระเดียวกับ hot (/ɑː/, UK /ɒ/)"
+      },
+      "choices": [
+        "Want",
+        "honey"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "paa-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม อ้าปากกว้าง ลิ้นต่ำ ค้างสระไว้ อย่าออกเป็น อะ สั้นๆ"
+      },
+      "text": "doctor",
+      "ipa": "/ˈdɑːktər/"
+    },
+    {
+      "id": "paa-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม อ้าปากกว้าง ลิ้นต่ำ ค้างสระไว้ อย่าออกเป็น อะ สั้นๆ"
+      },
+      "text": "bottle",
+      "ipa": "/ˈbɑːtl/"
+    },
+    {
+      "id": "paa-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม อ้าปากกว้าง ลิ้นต่ำ ค้างสระไว้ อย่าออกเป็น อะ สั้นๆ"
+      },
+      "text": "problem",
+      "ipa": "/ˈprɑːbləm/"
+    },
+    {
+      "id": "paa-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีสระของ hot ต้องอ้าปากกว้าง"
+      },
+      "text": "a box of socks",
+      "ipa": "/ə bɑːks əv sɑːks/"
+    },
+    {
+      "id": "paa-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีสระของ hot ต้องอ้าปากกว้าง"
+      },
+      "text": "a lot of shops",
+      "ipa": "/ə lɑːt əv ʃɑːps/"
+    },
+    {
+      "id": "paa-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีสระของ hot ต้องอ้าปากกว้าง"
+      },
+      "text": "Stop the clock.",
+      "ipa": "/stɑːp ðə klɑːk/"
+    },
+    {
+      "id": "paa-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค สระของ hot อ้าปากกว้าง ไม่เลื่อนเป็น โอว และไม่สั้นเป็น อะ"
+      },
+      "text": "It's not my job.",
+      "ipa": "/ɪts nɑːt maɪ dʒɑːb/"
+    },
+    {
+      "id": "paa-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค สระของ hot อ้าปากกว้าง ไม่เลื่อนเป็น โอว และไม่สั้นเป็น อะ"
+      },
+      "text": "Wash the pot, please.",
+      "ipa": "/wɑːʃ ðə pɑːt pliːz/"
+    },
+    {
+      "id": "paa-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "aa"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค สระของ hot อ้าปากกว้าง ไม่เลื่อนเป็น โอว และไม่สั้นเป็น อะ"
+      },
+      "text": "Sorry, I'm on holiday.",
+      "ipa": "/ˈsɑːri aɪm ɑːn ˈhɑːlədeɪ/"
+    }
+  ]
+}
