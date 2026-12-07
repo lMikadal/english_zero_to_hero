@@ -9,7 +9,7 @@
     "en": "The sound /ʃ/",
     "th": "เสียง /ʃ/"
   },
-  "tipTh": "เสียง /ʃ/ ให้ห่อริมฝีปากยื่นออกมาเล็กน้อย ยกลิ้นขึ้นใกล้เพดานปากแต่ไม่แตะ แล้วปล่อยลมไหลต่อเนื่องเป็นเสียง ชชช ยาว ๆ คอไม่สั่น ภาษาไทยไม่มีเสียงนี้ คนไทยมักออกเป็น ซ (she ฟังเป็น see และ shell ฟังเป็น sell) หรือเป็น ช ที่ลิ้นแตะเพดานแล้วระเบิดออก (ship ฟังเป็น chip) เพราะ ช ภาษาไทยอยู่กลาง ๆ ระหว่างสองเสียงนี้ ท้ายคำต้องลากลมไว้ ไม่ให้ลิ้นแตะ เช่น wash ไม่ใช่ watch และ cash ไม่ใช่ catch",
+  "tipTh": "เสียง /ʃ/ ให้ห่อริมฝีปากยื่นออกมาเล็กน้อย ยกลิ้นขึ้นใกล้เพดานปากแต่ไม่แตะ แล้วปล่อยลมไหลต่อเนื่องเป็นเสียง ชู่ว ยาว ๆ แบบที่ทำเวลาบอกให้เงียบ คอไม่สั่น ภาษาไทยไม่มีเสียงนี้ คนไทยมักออกเป็น ซ (she ฟังเป็น see และ shell ฟังเป็น sell) หรือเป็น ช ที่ลิ้นแตะเพดานแล้วระเบิดออก (ship ฟังเป็น chip) เพราะ ช ของไทยฟังอยู่ระหว่าง /ʃ/ กับ /tʃ/ ท้ายคำต้องลากลมไว้ ไม่ให้ลิ้นแตะ เช่น wash ไม่ใช่ watch และ cash ไม่ใช่ catch",
   "glossary": {
     "chop": {
       "ipa": {
@@ -25,19 +25,33 @@
       },
       "th": "ถุงเท้า"
     },
-    "witch": {
+    "watching": {
       "ipa": {
-        "us": "/wɪtʃ/",
-        "uk": "/wɪtʃ/"
+        "us": "/ˈwɑːtʃɪŋ/",
+        "uk": "/ˈwɒtʃɪŋ/"
       },
-      "th": "แม่มด"
+      "th": "กำลังดู"
     },
-    "ditch": {
+    "shoes": {
       "ipa": {
-        "us": "/dɪtʃ/",
-        "uk": "/dɪtʃ/"
+        "us": "/ʃuːz/",
+        "uk": "/ʃuːz/"
       },
-      "th": "คูน้ำข้างทาง"
+      "th": "รองเท้า (พหูพจน์ของ shoe)"
+    },
+    "hands": {
+      "ipa": {
+        "us": "/hændz/",
+        "uk": "/hændz/"
+      },
+      "th": "มือ (ทั้งสองข้าง)"
+    },
+    "likes": {
+      "ipa": {
+        "us": "/laɪks/",
+        "uk": "/laɪks/"
+      },
+      "th": "ชอบ (ใช้กับ he, she, it)"
     }
   },
   "exercises": [
@@ -173,7 +187,7 @@
           "answer": "a"
         },
         {
-          "a": "witch",
+          "a": "which",
           "b": "wish",
           "answer": "b"
         }
@@ -219,8 +233,8 @@
           "answer": "b"
         },
         {
-          "a": "ditch",
-          "b": "dish",
+          "a": "watching",
+          "b": "washing",
           "answer": "a"
         }
       ]
@@ -256,14 +270,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "I want to watch.",
+      "audioText": "We wash it every day.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "wash",
-        "watch"
+        "watch",
+        "wash"
       ],
       "answer": 1
     },
@@ -277,28 +291,7 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "We wash it every day.",
-      "question": {
-        "en": "Which word do you hear?",
-        "th": "ได้ยินคำไหน"
-      },
-      "choices": [
-        "watch",
-        "wash"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "psh-listen-04",
-      "type": "listen_choose",
-      "difficulty": 2,
-      "phonemes": [
-        "sh"
-      ],
-      "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
-      },
-      "audioText": "I can save.",
+      "audioText": "Can you save it?",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
@@ -310,28 +303,7 @@
       "answer": 0
     },
     {
-      "id": "psh-listen-05",
-      "type": "listen_choose",
-      "difficulty": 2,
-      "phonemes": [
-        "sh"
-      ],
-      "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
-      },
-      "audioText": "Put it in the dish.",
-      "question": {
-        "en": "Which word do you hear?",
-        "th": "ได้ยินคำไหน"
-      },
-      "choices": [
-        "dish",
-        "ditch"
-      ],
-      "answer": 0
-    },
-    {
-      "id": "psh-listen-06",
+      "id": "psh-listen-04",
       "type": "listen_choose",
       "difficulty": 2,
       "phonemes": [
@@ -352,7 +324,7 @@
       "answer": 1
     },
     {
-      "id": "psh-listen-07",
+      "id": "psh-listen-05",
       "type": "listen_choose",
       "difficulty": 3,
       "phonemes": [
@@ -374,7 +346,7 @@
       "answer": 2
     },
     {
-      "id": "psh-listen-08",
+      "id": "psh-listen-06",
       "type": "listen_choose",
       "difficulty": 3,
       "phonemes": [
@@ -383,20 +355,20 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ʃ/ (ระวัง: บางคำเป็นเสียง ซ หรือ ช ที่ลิ้นแตะเพดาน และเสียงนี้สะกดได้หลายแบบ ไม่ใช่แค่ sh)"
       },
-      "audioText": "Is there sugar in the juice?",
+      "audioText": "Is there sugar in this juice?",
       "question": {
         "en": "Which word has the sound /ʃ/?",
         "th": "คำไหนมีเสียง /ʃ/"
       },
       "choices": [
         "sugar",
-        "juice",
-        "there"
+        "this",
+        "juice"
       ],
       "answer": 0
     },
     {
-      "id": "psh-listen-09",
+      "id": "psh-listen-07",
       "type": "listen_choose",
       "difficulty": 3,
       "phonemes": [
@@ -405,20 +377,20 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ʃ/ (ระวัง: บางคำเป็นเสียง ซ หรือ ช ที่ลิ้นแตะเพดาน และเสียงนี้สะกดได้หลายแบบ ไม่ใช่แค่ sh)"
       },
-      "audioText": "The machine is in the kitchen.",
+      "audioText": "This machine is in the kitchen.",
       "question": {
         "en": "Which word has the sound /ʃ/?",
         "th": "คำไหนมีเสียง /ʃ/"
       },
       "choices": [
+        "This",
         "machine",
-        "kitchen",
-        "The"
+        "kitchen"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
-      "id": "psh-listen-10",
+      "id": "psh-listen-08",
       "type": "listen_choose",
       "difficulty": 3,
       "phonemes": [
@@ -434,13 +406,13 @@
       },
       "choices": [
         "sister",
-        "My",
+        "likes",
         "ocean"
       ],
       "answer": 2
     },
     {
-      "id": "psh-listen-11",
+      "id": "psh-listen-09",
       "type": "listen_choose",
       "difficulty": 3,
       "phonemes": [
@@ -460,6 +432,50 @@
         "This"
       ],
       "answer": 1
+    },
+    {
+      "id": "psh-listen-10",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "sh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ʃ/ (ระวัง: บางคำเป็นเสียง ซ หรือ ช ที่ลิ้นแตะเพดาน และเสียงนี้สะกดได้หลายแบบ ไม่ใช่แค่ sh)"
+      },
+      "audioText": "Put your shoes by the chair.",
+      "question": {
+        "en": "Which word has the sound /ʃ/?",
+        "th": "คำไหนมีเสียง /ʃ/"
+      },
+      "choices": [
+        "shoes",
+        "Put",
+        "chair"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "psh-listen-11",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "sh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ʃ/ (ระวัง: บางคำเป็นเสียง ซ หรือ ช ที่ลิ้นแตะเพดาน และเสียงนี้สะกดได้หลายแบบ ไม่ใช่แค่ sh)"
+      },
+      "audioText": "Wash your hands, please.",
+      "question": {
+        "en": "Which word has the sound /ʃ/?",
+        "th": "คำไหนมีเสียง /ʃ/"
+      },
+      "choices": [
+        "Wash",
+        "hands",
+        "please"
+      ],
+      "answer": 0
     },
     {
       "id": "psh-say-01",
