@@ -8,7 +8,7 @@
     "en": "The sound /t/",
     "th": "เสียง /t/"
   },
-  "tipTh": "เสียง /t/ ให้ปลายลิ้นแตะเหงือกหลังฟันบน แล้วปล่อยออก คอไม่สั่น ต้นคำต้องมีลมพุ่งออกมาแบบ ท ถ้าออกเป็น ต แบบไทยซึ่งไม่มีลม คนฟังอาจได้ยินเป็น /d/ (town ฟังเป็น down) ท้ายคำคนไทยมักตัดเสียงทิ้ง เช่น eight เหลือแค่ เอ หรือ plate เป็น เพลย์ ให้หยุดเสียงสั้น ๆ ไว้ท้ายคำ สระก่อน /t/ จะสั้นกว่าสระก่อน /d/ (bright สั้นกว่า bride) ส่วน -ed หลังเสียงที่คอไม่สั่นก็ออกเป็น /t/ เช่น walked และ looked",
+  "tipTh": "เสียง /t/ ให้ปลายลิ้นแตะเหงือกหลังฟันบน แล้วปล่อยออก คอไม่สั่น ต้นคำต้องมีลมพุ่งออกมาแบบ ท ถ้าออกเป็น ต ที่ไม่มีลม คนฟังอาจได้ยินเป็น /d/ (tip ฟังเป็น dip) ท้ายคำคนไทยมักกลืนเสียงนี้หาย โดยเฉพาะ -ed และพยัญชนะซ้อน เช่น walked เหลือแค่ วอล์ก และ next เป็น เน็กซ์ ให้แตะลิ้นปิดท้ายคำให้ได้ยินชัด -ed ที่ตามหลังเสียงที่คอไม่สั่นออกเป็น /t/ เช่น walked, liked และ helped",
   "glossary": {
     "dip": {
       "ipa": {
@@ -17,26 +17,40 @@
       },
       "th": "ซอสสำหรับจิ้ม"
     },
+    "cooked": {
+      "ipa": {
+        "us": "/kʊkt/",
+        "uk": "/kʊkt/"
+      },
+      "th": "ทำอาหาร (รูปอดีตของ cook)"
+    },
+    "helped": {
+      "ipa": {
+        "us": "/helpt/",
+        "uk": "/helpt/"
+      },
+      "th": "ช่วย (รูปอดีตของ help)"
+    },
+    "liked": {
+      "ipa": {
+        "us": "/laɪkt/",
+        "uk": "/laɪkt/"
+      },
+      "th": "ชอบ (รูปอดีตของ like)"
+    },
+    "heard": {
+      "ipa": {
+        "us": "/hɜːrd/",
+        "uk": "/hɜːd/"
+      },
+      "th": "ได้ยิน (รูปอดีตของ hear)"
+    },
     "played": {
       "ipa": {
         "us": "/pleɪd/",
         "uk": "/pleɪd/"
       },
       "th": "เล่น (รูปอดีตของ play)"
-    },
-    "hid": {
-      "ipa": {
-        "us": "/hɪd/",
-        "uk": "/hɪd/"
-      },
-      "th": "ซ่อน (รูปอดีตของ hide)"
-    },
-    "mat": {
-      "ipa": {
-        "us": "/mæt/",
-        "uk": "/mæt/"
-      },
-      "th": "เสื่อ, พรมเช็ดเท้า"
     },
     "had": {
       "ipa": {
@@ -45,19 +59,12 @@
       },
       "th": "มี (รูปอดีตของ have)"
     },
-    "wed": {
+    "built": {
       "ipa": {
-        "us": "/wed/",
-        "uk": "/wed/"
+        "us": "/bɪlt/",
+        "uk": "/bɪlt/"
       },
-      "th": "แต่งงาน"
-    },
-    "kit": {
-      "ipa": {
-        "us": "/kɪt/",
-        "uk": "/kɪt/"
-      },
-      "th": "ชุดอุปกรณ์"
+      "th": "สร้าง (รูปอดีตของ build)"
     },
     "walked": {
       "ipa": {
@@ -72,6 +79,34 @@
         "uk": "/lʊkt/"
       },
       "th": "มอง (รูปอดีตของ look)"
+    },
+    "cleaned": {
+      "ipa": {
+        "us": "/kliːnd/",
+        "uk": "/kliːnd/"
+      },
+      "th": "ทำความสะอาด (รูปอดีตของ clean)"
+    },
+    "opened": {
+      "ipa": {
+        "us": "/ˈoʊpənd/",
+        "uk": "/ˈəʊpənd/"
+      },
+      "th": "เปิด (รูปอดีตของ open)"
+    },
+    "smiled": {
+      "ipa": {
+        "us": "/smaɪld/",
+        "uk": "/smaɪld/"
+      },
+      "th": "ยิ้ม (รูปอดีตของ smile)"
+    },
+    "laughed": {
+      "ipa": {
+        "us": "/læft/",
+        "uk": "/lɑːft/"
+      },
+      "th": "หัวเราะ (รูปอดีตของ laugh)"
     }
   },
   "exercises": [
@@ -87,13 +122,13 @@
       },
       "pairs": [
         {
-          "a": "town",
-          "b": "down",
+          "a": "tip",
+          "b": "dip",
           "answer": "a"
         },
         {
-          "a": "tip",
-          "b": "dip",
+          "a": "tie",
+          "b": "die",
           "answer": "b"
         }
       ]
@@ -110,13 +145,13 @@
       },
       "pairs": [
         {
-          "a": "dry",
-          "b": "try",
+          "a": "white",
+          "b": "why",
           "answer": "b"
         },
         {
-          "a": "die",
-          "b": "tie",
+          "a": "seat",
+          "b": "see",
           "answer": "a"
         }
       ]
@@ -129,18 +164,18 @@
         "t"
       ],
       "instruction": {
-        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังเสียงท้ายคำให้ดีว่ามีเสียง /t/ หรือเปล่า แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
-          "a": "bright",
-          "b": "bride",
-          "answer": "a"
+          "a": "like",
+          "b": "liked",
+          "answer": "b"
         },
         {
-          "a": "root",
-          "b": "rude",
-          "answer": "b"
+          "a": "lie",
+          "b": "light",
+          "answer": "a"
         }
       ]
     },
@@ -152,18 +187,18 @@
         "t"
       ],
       "instruction": {
-        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังเสียงท้ายคำให้ดีว่าเป็น /t/ เป็น /d/ หรือไม่มีเสียงท้าย แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
-          "a": "grade",
-          "b": "great",
-          "answer": "a"
+          "a": "cooked",
+          "b": "cook",
+          "answer": "b"
         },
         {
-          "a": "aid",
-          "b": "eight",
-          "answer": "b"
+          "a": "hurt",
+          "b": "heard",
+          "answer": "a"
         }
       ]
     },
@@ -175,18 +210,18 @@
         "t"
       ],
       "instruction": {
-        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังเสียงท้ายคำให้ดีว่าเป็น /t/ เป็น /d/ หรือไม่มีเสียงท้าย แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
-          "a": "plate",
-          "b": "played",
-          "answer": "a"
+          "a": "help",
+          "b": "helped",
+          "answer": "b"
         },
         {
-          "a": "hit",
-          "b": "hid",
-          "answer": "b"
+          "a": "played",
+          "b": "plate",
+          "answer": "a"
         }
       ]
     },
@@ -198,17 +233,17 @@
         "t"
       ],
       "instruction": {
-        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังเสียงท้ายคำให้ดีว่าเป็น /t/ เป็น /d/ หรือไม่มีเสียงท้าย แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
-          "a": "mad",
-          "b": "mat",
+          "a": "hat",
+          "b": "had",
           "answer": "b"
         },
         {
-          "a": "had",
-          "b": "hat",
+          "a": "wait",
+          "b": "way",
           "answer": "a"
         }
       ]
@@ -221,18 +256,18 @@
         "t"
       ],
       "instruction": {
-        "th": "ฟังให้ดีว่าท้ายคำเป็นเสียง /t/ หรือ /d/ (สระก่อน /t/ ฟังสั้นกว่า) แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังเสียงท้ายคำให้ดีว่าเป็น /t/ เป็น /d/ หรือไม่มีเสียงท้าย แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
-          "a": "sight",
-          "b": "side",
-          "answer": "a"
+          "a": "built",
+          "b": "build",
+          "answer": "b"
         },
         {
-          "a": "wet",
-          "b": "wed",
-          "answer": "b"
+          "a": "bright",
+          "b": "bride",
+          "answer": "a"
         }
       ]
     },
@@ -244,18 +279,18 @@
         "t"
       ],
       "instruction": {
-        "th": "ฟังให้ดีว่าท้ายคำเป็นเสียง /t/ หรือ /d/ (สระก่อน /t/ ฟังสั้นกว่า) แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังเสียงท้ายคำให้ดีว่าเป็น /t/ เป็น /d/ หรือไม่มีเสียงท้าย แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
-          "a": "hide",
-          "b": "height",
-          "answer": "a"
+          "a": "walk",
+          "b": "walked",
+          "answer": "b"
         },
         {
-          "a": "kid",
-          "b": "kit",
-          "answer": "b"
+          "a": "aid",
+          "b": "eight",
+          "answer": "a"
         }
       ]
     },
@@ -269,16 +304,16 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Where is the kit?",
+      "audioText": "We cooked it.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "kit",
-        "kid"
+        "cook",
+        "cooked"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "id": "pt-listen-02",
@@ -296,13 +331,76 @@
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "write",
-        "ride"
+        "ride",
+        "write"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pt-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Do you want to dry it?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "try",
+        "dry"
       ],
       "answer": 1
     },
     {
-      "id": "pt-listen-03",
+      "id": "pt-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "We walked a lot.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "walk",
+        "walked"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pt-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I liked it.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "liked",
+        "like"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pt-listen-06",
       "type": "listen_choose",
       "difficulty": 2,
       "phonemes": [
@@ -317,73 +415,10 @@
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "tip",
-        "dip"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "pt-listen-04",
-      "type": "listen_choose",
-      "difficulty": 2,
-      "phonemes": [
-        "t"
-      ],
-      "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
-      },
-      "audioText": "I want to try.",
-      "question": {
-        "en": "Which word do you hear?",
-        "th": "ได้ยินคำไหน"
-      },
-      "choices": [
-        "try",
-        "dry"
+        "dip",
+        "tip"
       ],
       "answer": 0
-    },
-    {
-      "id": "pt-listen-05",
-      "type": "listen_choose",
-      "difficulty": 2,
-      "phonemes": [
-        "t"
-      ],
-      "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
-      },
-      "audioText": "I need a coat.",
-      "question": {
-        "en": "Which word do you hear?",
-        "th": "ได้ยินคำไหน"
-      },
-      "choices": [
-        "code",
-        "coat"
-      ],
-      "answer": 1
-    },
-    {
-      "id": "pt-listen-06",
-      "type": "listen_choose",
-      "difficulty": 2,
-      "phonemes": [
-        "t"
-      ],
-      "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
-      },
-      "audioText": "It is very wide.",
-      "question": {
-        "en": "Which word do you hear?",
-        "th": "ได้ยินคำไหน"
-      },
-      "choices": [
-        "white",
-        "wide"
-      ],
-      "answer": 1
     },
     {
       "id": "pt-listen-07",
@@ -393,17 +428,17 @@
         "t"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (คำอื่นมีเสียง /d/ ที่คอสั่น หรือไม่มีทั้งสองเสียง)"
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (ระวัง: -ed บางคำออกเป็น /d/ และ gh บางคำก็ออกเป็นเสียงลม)"
       },
-      "audioText": "The food is hot.",
+      "audioText": "Take the red bag.",
       "question": {
         "en": "Which word has the sound /t/?",
         "th": "คำไหนมีเสียง /t/"
       },
       "choices": [
-        "hot",
-        "food",
-        "The"
+        "Take",
+        "red",
+        "bag"
       ],
       "answer": 0
     },
@@ -415,17 +450,17 @@
         "t"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (คำอื่นมีเสียง /d/ ที่คอสั่น หรือไม่มีทั้งสองเสียง)"
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (ระวัง: -ed บางคำออกเป็น /d/ และ gh บางคำก็ออกเป็นเสียงลม)"
       },
-      "audioText": "I need to sit down.",
+      "audioText": "She cleaned and cooked dinner.",
       "question": {
         "en": "Which word has the sound /t/?",
         "th": "คำไหนมีเสียง /t/"
       },
       "choices": [
-        "need",
-        "sit",
-        "down"
+        "cleaned",
+        "cooked",
+        "dinner"
       ],
       "answer": 1
     },
@@ -437,17 +472,17 @@
         "t"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (คำอื่นมีเสียง /d/ ที่คอสั่น หรือไม่มีทั้งสองเสียง)"
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (ระวัง: -ed บางคำออกเป็น /d/ และ gh บางคำก็ออกเป็นเสียงลม)"
       },
-      "audioText": "We played, then walked home.",
+      "audioText": "He opened the door and looked out.",
       "question": {
         "en": "Which word has the sound /t/?",
         "th": "คำไหนมีเสียง /t/"
       },
       "choices": [
-        "played",
-        "home",
-        "walked"
+        "opened",
+        "door",
+        "looked"
       ],
       "answer": 2
     },
@@ -459,19 +494,19 @@
         "t"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (คำอื่นมีเสียง /d/ ที่คอสั่น หรือไม่มีทั้งสองเสียง)"
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (ระวัง: -ed บางคำออกเป็น /d/ และ gh บางคำก็ออกเป็นเสียงลม)"
       },
-      "audioText": "My bed is white.",
+      "audioText": "Dad has a white bed.",
       "question": {
         "en": "Which word has the sound /t/?",
         "th": "คำไหนมีเสียง /t/"
       },
       "choices": [
-        "My",
-        "bed",
-        "white"
+        "Dad",
+        "white",
+        "bed"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "id": "pt-listen-11",
@@ -481,19 +516,19 @@
         "t"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (คำอื่นมีเสียง /d/ ที่คอสั่น หรือไม่มีทั้งสองเสียง)"
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (ระวัง: -ed บางคำออกเป็น /d/ และ gh บางคำก็ออกเป็นเสียงลม)"
       },
-      "audioText": "Dad can eat the bread.",
+      "audioText": "My friend smiled and laughed.",
       "question": {
         "en": "Which word has the sound /t/?",
         "th": "คำไหนมีเสียง /t/"
       },
       "choices": [
-        "eat",
-        "Dad",
-        "bread"
+        "friend",
+        "smiled",
+        "laughed"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "id": "pt-say-01",
@@ -578,7 +613,7 @@
         "t"
       ],
       "instruction": {
-        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /t/ ทุกตัวคอไม่สั่น ท้ายคำให้หยุดเสียงสั้น ๆ อย่าตัดทิ้ง และ -ed ที่ตามหลังเสียงที่คอไม่สั่นก็ออกเป็น /t/"
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /t/ ทุกตัวคอไม่สั่น ท้ายคำให้แตะลิ้นปิดเสียงให้ได้ยิน อย่ากลืนหาย และ -ed ที่ตามหลังเสียงที่คอไม่สั่นก็ออกเป็น /t/"
       },
       "text": "Turn left at the light.",
       "ipa": "/tɜːrn left ət ðə laɪt/"
@@ -591,7 +626,7 @@
         "t"
       ],
       "instruction": {
-        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /t/ ทุกตัวคอไม่สั่น ท้ายคำให้หยุดเสียงสั้น ๆ อย่าตัดทิ้ง และ -ed ที่ตามหลังเสียงที่คอไม่สั่นก็ออกเป็น /t/"
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /t/ ทุกตัวคอไม่สั่น ท้ายคำให้แตะลิ้นปิดเสียงให้ได้ยิน อย่ากลืนหาย และ -ed ที่ตามหลังเสียงที่คอไม่สั่นก็ออกเป็น /t/"
       },
       "text": "I looked at the time.",
       "ipa": "/aɪ lʊkt ət ðə taɪm/"
@@ -604,7 +639,7 @@
         "t"
       ],
       "instruction": {
-        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /t/ ทุกตัวคอไม่สั่น ท้ายคำให้หยุดเสียงสั้น ๆ อย่าตัดทิ้ง และ -ed ที่ตามหลังเสียงที่คอไม่สั่นก็ออกเป็น /t/"
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /t/ ทุกตัวคอไม่สั่น ท้ายคำให้แตะลิ้นปิดเสียงให้ได้ยิน อย่ากลืนหาย และ -ed ที่ตามหลังเสียงที่คอไม่สั่นก็ออกเป็น /t/"
       },
       "text": "We walked to town at night.",
       "ipa": "/wiː wɔːkt tə taʊn ət naɪt/"
