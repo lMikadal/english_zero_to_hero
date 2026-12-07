@@ -1,0 +1,597 @@
+{
+  "phoneme": "v",
+  "ipa": "/v/",
+  "contrast": [
+    "/w/",
+    "/b/",
+    "/f/"
+  ],
+  "title": {
+    "en": "The sound /v/",
+    "th": "เสียง /v/"
+  },
+  "tipTh": "วางฟันบนแตะริมฝีปากล่างเบา ๆ แล้วปล่อยลมผ่านช่องแคบนั้นพร้อมเปล่งเสียงให้คอสั่น (ถ้าคอไม่สั่นจะกลายเป็น /f/) คนไทยมักออกเป็น ว โดยห่อปาก ทำให้ vine ฟังเป็น wine หรือออกเป็น บ ทำให้ vote ฟังเป็น boat และบางครั้งออกเป็น ฟ ทำให้ van ฟังเป็น fan ถ้าเสียงนี้อยู่ท้ายคำ คนไทยมักตัดทิ้งหรือออกเป็น ฟ ทำให้ drive ฟังเป็น dry และ leave ฟังเป็น leaf ให้ค้างฟันไว้ที่ริมฝีปากล่างแล้วสั่นคอสั้น ๆ ก่อนจบคำ",
+  "glossary": {
+    "vest": {
+      "ipa": {
+        "us": "/vest/",
+        "uk": "/vest/"
+      },
+      "th": "เสื้อกั๊ก"
+    },
+    "best": {
+      "ipa": {
+        "us": "/best/",
+        "uk": "/best/"
+      },
+      "th": "ดีที่สุด"
+    },
+    "vine": {
+      "ipa": {
+        "us": "/vaɪn/",
+        "uk": "/vaɪn/"
+      },
+      "th": "เถาองุ่น, ไม้เลื้อย"
+    },
+    "vent": {
+      "ipa": {
+        "us": "/vent/",
+        "uk": "/vent/"
+      },
+      "th": "ช่องระบายอากาศ"
+    },
+    "went": {
+      "ipa": {
+        "us": "/went/",
+        "uk": "/went/"
+      },
+      "th": "ไป (รูปอดีตของ go)"
+    },
+    "vet": {
+      "ipa": {
+        "us": "/vet/",
+        "uk": "/vet/"
+      },
+      "th": "สัตวแพทย์"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pv-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "vote",
+          "b": "boat",
+          "answer": "b"
+        },
+        {
+          "a": "van",
+          "b": "fan",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pv-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "ferry",
+          "b": "very",
+          "answer": "b"
+        },
+        {
+          "a": "best",
+          "b": "vest",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pv-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "wine",
+          "b": "vine",
+          "answer": "a"
+        },
+        {
+          "a": "few",
+          "b": "view",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pv-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "van",
+          "b": "ban",
+          "answer": "b"
+        },
+        {
+          "a": "vent",
+          "b": "went",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pv-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /v/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "drive",
+          "b": "dry",
+          "answer": "a"
+        },
+        {
+          "a": "wave",
+          "b": "way",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pv-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "fast",
+          "b": "vast",
+          "answer": "a"
+        },
+        {
+          "a": "bet",
+          "b": "vet",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pv-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดีว่าเป็น /v/ (คอสั่น) หรือ /f/ (คอไม่สั่น) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "leaf",
+          "b": "leave",
+          "answer": "b"
+        },
+        {
+          "a": "safe",
+          "b": "save",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pv-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดีว่าเป็น /v/ (คอสั่น) หรือ /f/ (คอไม่สั่น) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "believe",
+          "b": "belief",
+          "answer": "a"
+        },
+        {
+          "a": "prove",
+          "b": "proof",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pv-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "We need a new van.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "van",
+        "fan"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pv-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "The vote is today.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "boat",
+        "vote"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pv-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I have a few.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "view",
+        "few"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pv-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Please dry it.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "dry",
+        "drive"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pv-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I like this wine.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "wine",
+        "vine"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pv-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "The vest is blue.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "best",
+        "vest"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pv-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /v/ (ระวังคำที่มีเสียง /w/, /f/ หรือ /b/)"
+      },
+      "audioText": "We want a new oven.",
+      "question": {
+        "en": "Which word has the sound /v/?",
+        "th": "คำไหนมีเสียง /v/"
+      },
+      "choices": [
+        "We",
+        "want",
+        "oven"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pv-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /v/ (ระวังคำที่มีเสียง /w/, /f/ หรือ /b/)"
+      },
+      "audioText": "My wife is very busy.",
+      "question": {
+        "en": "Which word has the sound /v/?",
+        "th": "คำไหนมีเสียง /v/"
+      },
+      "choices": [
+        "wife",
+        "very",
+        "busy"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pv-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /v/ (ระวังคำที่มีเสียง /w/, /f/ หรือ /b/)"
+      },
+      "audioText": "We drive to work.",
+      "question": {
+        "en": "Which word has the sound /v/?",
+        "th": "คำไหนมีเสียง /v/"
+      },
+      "choices": [
+        "We",
+        "drive",
+        "work"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pv-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /v/ (ระวังคำที่มีเสียง /w/, /f/ หรือ /b/)"
+      },
+      "audioText": "Breakfast is at seven.",
+      "question": {
+        "en": "Which word has the sound /v/?",
+        "th": "คำไหนมีเสียง /v/"
+      },
+      "choices": [
+        "seven",
+        "Breakfast",
+        "at"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pv-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /v/ (ระวังคำที่มีเสียง /w/, /f/ หรือ /b/)"
+      },
+      "audioText": "Our village is far away.",
+      "question": {
+        "en": "Which word has the sound /v/?",
+        "th": "คำไหนมีเสียง /v/"
+      },
+      "choices": [
+        "village",
+        "far",
+        "away"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pv-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม วางฟันบนแตะริมฝีปากล่าง แล้วออกเสียงให้คอสั่น"
+      },
+      "text": "visit",
+      "ipa": "/ˈvɪzɪt/"
+    },
+    {
+      "id": "pv-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม วางฟันบนแตะริมฝีปากล่าง แล้วออกเสียงให้คอสั่น"
+      },
+      "text": "seven",
+      "ipa": "/ˈsevn/"
+    },
+    {
+      "id": "pv-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม วางฟันบนแตะริมฝีปากล่าง แล้วออกเสียงให้คอสั่น"
+      },
+      "text": "five",
+      "ipa": "/faɪv/"
+    },
+    {
+      "id": "pv-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /v/ ต้องให้ฟันบนแตะริมฝีปากล่างและคอสั่น"
+      },
+      "text": "every evening",
+      "ipa": "/ˈevri ˈiːvnɪŋ/"
+    },
+    {
+      "id": "pv-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /v/ ต้องให้ฟันบนแตะริมฝีปากล่างและคอสั่น"
+      },
+      "text": "a very nice view",
+      "ipa": "/ə ˈveri naɪs vjuː/"
+    },
+    {
+      "id": "pv-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /v/ ต้องให้ฟันบนแตะริมฝีปากล่างและคอสั่น"
+      },
+      "text": "give me five",
+      "ipa": "/ɡɪv miː faɪv/"
+    },
+    {
+      "id": "pv-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /v/ ฟันบนแตะริมฝีปากล่างและคอสั่น ส่วนเสียง /w/ ห่อปาก ฟันไม่แตะริมฝีปาก"
+      },
+      "text": "I live five minutes away.",
+      "ipa": "/aɪ lɪv faɪv ˈmɪnɪts əˈweɪ/"
+    },
+    {
+      "id": "pv-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /v/ ฟันบนแตะริมฝีปากล่างและคอสั่น ส่วนเสียง /w/ ห่อปาก ฟันไม่แตะริมฝีปาก"
+      },
+      "text": "Have a very good weekend.",
+      "ipa": "/hæv ə ˈveri ɡʊd ˈwiːkend/"
+    },
+    {
+      "id": "pv-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "v"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /v/ ฟันบนแตะริมฝีปากล่างและคอสั่น ส่วนเสียง /w/ ห่อปาก ฟันไม่แตะริมฝีปาก"
+      },
+      "text": "We love the view from here.",
+      "ipa": "/wiː lʌv ðə vjuː frəm hɪr/"
+    }
+  ]
+}
