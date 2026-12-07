@@ -1,0 +1,613 @@
+{
+  "phoneme": "g",
+  "ipa": "/g/",
+  "contrast": [
+    "/k/"
+  ],
+  "title": {
+    "en": "The sound /g/",
+    "th": "เสียง /g/"
+  },
+  "tipTh": "เสียง /g/ ให้ยกโคนลิ้นขึ้นแตะเพดานปากด้านหลัง แล้วปล่อยออกพร้อมสั่นคอ ส่วน /k/ ทำท่าเดียวกันแต่คอไม่สั่น ต้นคำ /k/ ต้องมีลมพุ่งแบบ ค ถ้าออกเป็น ก ที่ไม่มีลม คนฟังอาจได้ยินเป็น /g/ (cold ฟังเป็น gold) ท้ายคำภาษาไทยมีแค่ตัวสะกด ก ที่คอไม่สั่น bag จึงฟังเป็น back และ pig ฟังเป็น pick ให้ลากสระก่อน /g/ ยาวขึ้นเล็กน้อยและสั่นคอไว้จนจบคำ แต่อย่าเติมสระท้ายเป็น แบ็กเกอะ",
+  "glossary": {
+    "came": {
+      "ipa": {
+        "us": "/keɪm/",
+        "uk": "/keɪm/"
+      },
+      "th": "มา (รูปอดีตของ come)"
+    },
+    "curl": {
+      "ipa": {
+        "us": "/kɜːrl/",
+        "uk": "/kɜːl/"
+      },
+      "th": "ม้วนผม, ขดเป็นวง"
+    },
+    "gum": {
+      "ipa": {
+        "us": "/ɡʌm/",
+        "uk": "/ɡʌm/"
+      },
+      "th": "หมากฝรั่ง"
+    },
+    "crow": {
+      "ipa": {
+        "us": "/kroʊ/",
+        "uk": "/krəʊ/"
+      },
+      "th": "อีกา"
+    },
+    "glue": {
+      "ipa": {
+        "us": "/ɡluː/",
+        "uk": "/ɡluː/"
+      },
+      "th": "กาว"
+    },
+    "crab": {
+      "ipa": {
+        "us": "/kræb/",
+        "uk": "/kræb/"
+      },
+      "th": "ปู"
+    },
+    "dug": {
+      "ipa": {
+        "us": "/dʌɡ/",
+        "uk": "/dʌɡ/"
+      },
+      "th": "ขุด (รูปอดีตของ dig)"
+    },
+    "leak": {
+      "ipa": {
+        "us": "/liːk/",
+        "uk": "/liːk/"
+      },
+      "th": "รั่ว"
+    },
+    "goat": {
+      "ipa": {
+        "us": "/ɡoʊt/",
+        "uk": "/ɡəʊt/"
+      },
+      "th": "แพะ"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pg-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "gold",
+          "b": "cold",
+          "answer": "a"
+        },
+        {
+          "a": "glass",
+          "b": "class",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pg-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "coal",
+          "b": "goal",
+          "answer": "a"
+        },
+        {
+          "a": "came",
+          "b": "game",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pg-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "girl",
+          "b": "curl",
+          "answer": "b"
+        },
+        {
+          "a": "gap",
+          "b": "cap",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pg-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "could",
+          "b": "good",
+          "answer": "a"
+        },
+        {
+          "a": "card",
+          "b": "guard",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pg-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "gum",
+          "b": "come",
+          "answer": "b"
+        },
+        {
+          "a": "grow",
+          "b": "crow",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pg-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "glue",
+          "b": "clue",
+          "answer": "a"
+        },
+        {
+          "a": "grab",
+          "b": "crab",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pg-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำเป็นเสียง /g/ หรือ /k/ (สระก่อน /g/ ฟังยาวกว่า) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "bag",
+          "b": "back",
+          "answer": "b"
+        },
+        {
+          "a": "pig",
+          "b": "pick",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pg-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำเป็นเสียง /g/ หรือ /k/ (สระก่อน /g/ ฟังยาวกว่า) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "duck",
+          "b": "dug",
+          "answer": "b"
+        },
+        {
+          "a": "leak",
+          "b": "league",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pg-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Where is the glass?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "class",
+        "glass"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pg-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Is it cold?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "gold",
+        "cold"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pg-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at the goat.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "goat",
+        "coat"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pg-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Put it in the back.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "back",
+        "bag"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pg-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Can you see the goal?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "goal",
+        "coal"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pg-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Show me the card.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "guard",
+        "card"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pg-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /g/ (ระวัง: ตัว g บางคำไม่ได้ออกเสียงนี้ และบางคำเป็นเสียง ค ที่คอไม่สั่น)"
+      },
+      "audioText": "Our black dog can sing.",
+      "question": {
+        "en": "Which word has the sound /g/?",
+        "th": "คำไหนมีเสียง /g/"
+      },
+      "choices": [
+        "black",
+        "dog",
+        "sing"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pg-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /g/ (ระวัง: ตัว g บางคำไม่ได้ออกเสียงนี้ และบางคำเป็นเสียง ค ที่คอไม่สั่น)"
+      },
+      "audioText": "Can you cook this egg?",
+      "question": {
+        "en": "Which word has the sound /g/?",
+        "th": "คำไหนมีเสียง /g/"
+      },
+      "choices": [
+        "Can",
+        "cook",
+        "egg"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pg-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /g/ (ระวัง: ตัว g บางคำไม่ได้ออกเสียงนี้ และบางคำเป็นเสียง ค ที่คอไม่สั่น)"
+      },
+      "audioText": "We speak English in class.",
+      "question": {
+        "en": "Which word has the sound /g/?",
+        "th": "คำไหนมีเสียง /g/"
+      },
+      "choices": [
+        "English",
+        "speak",
+        "class"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pg-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /g/ (ระวัง: ตัว g บางคำไม่ได้ออกเสียงนี้ และบางคำเป็นเสียง ค ที่คอไม่สั่น)"
+      },
+      "audioText": "My left leg is long.",
+      "question": {
+        "en": "Which word has the sound /g/?",
+        "th": "คำไหนมีเสียง /g/"
+      },
+      "choices": [
+        "leg",
+        "long",
+        "left"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pg-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /g/ (ระวัง: ตัว g บางคำไม่ได้ออกเสียงนี้ และบางคำเป็นเสียง ค ที่คอไม่สั่น)"
+      },
+      "audioText": "The kitchen is very big.",
+      "question": {
+        "en": "Which word has the sound /g/?",
+        "th": "คำไหนมีเสียง /g/"
+      },
+      "choices": [
+        "kitchen",
+        "very",
+        "big"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pg-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ยกโคนลิ้นแตะเพดานปากด้านหลัง แล้วปล่อยเสียงพร้อมสั่นคอ"
+      },
+      "text": "garden"
+    },
+    {
+      "id": "pg-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ยกโคนลิ้นแตะเพดานปากด้านหลัง แล้วปล่อยเสียงพร้อมสั่นคอ"
+      },
+      "text": "sugar"
+    },
+    {
+      "id": "pg-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ยกโคนลิ้นแตะเพดานปากด้านหลัง แล้วปล่อยเสียงพร้อมสั่นคอ"
+      },
+      "text": "egg"
+    },
+    {
+      "id": "pg-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /g/ ต้องสั่นคอ ถ้าอยู่ท้ายคำอย่าตัดเป็น ก แบบตัวสะกดไทย"
+      },
+      "text": "a big bag",
+      "ipa": "/ə bɪɡ bæɡ/"
+    },
+    {
+      "id": "pg-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /g/ ต้องสั่นคอ ถ้าอยู่ท้ายคำอย่าตัดเป็น ก แบบตัวสะกดไทย"
+      },
+      "text": "a good game",
+      "ipa": "/ə ɡʊd ɡeɪm/"
+    },
+    {
+      "id": "pg-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /g/ ต้องสั่นคอ ถ้าอยู่ท้ายคำอย่าตัดเป็น ก แบบตัวสะกดไทย"
+      },
+      "text": "a glass of milk",
+      "ipa": "/ə ɡlæs əv mɪlk/"
+    },
+    {
+      "id": "pg-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /g/ ทุกตัวต้องสั่นคอ ท้ายคำให้ลากสระก่อนหน้ายาวขึ้นเล็กน้อย แต่อย่าเติมสระท้าย"
+      },
+      "text": "Get your bag and go.",
+      "ipa": "/ɡet jʊr bæɡ ənd ɡoʊ/"
+    },
+    {
+      "id": "pg-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /g/ ทุกตัวต้องสั่นคอ ท้ายคำให้ลากสระก่อนหน้ายาวขึ้นเล็กน้อย แต่อย่าเติมสระท้าย"
+      },
+      "text": "The girl has a big dog.",
+      "ipa": "/ðə ɡɜːrl hæz ə bɪɡ dɔːɡ/"
+    },
+    {
+      "id": "pg-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "g"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /g/ ทุกตัวต้องสั่นคอ ท้ายคำให้ลากสระก่อนหน้ายาวขึ้นเล็กน้อย แต่อย่าเติมสระท้าย"
+      },
+      "text": "We grow green vegetables.",
+      "ipa": "/wiː ɡroʊ ɡriːn ˈvedʒtəblz/"
+    }
+  ]
+}
