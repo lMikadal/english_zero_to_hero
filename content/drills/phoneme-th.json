@@ -241,9 +241,9 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องฟังเสียงให้ออก)"
       },
-      "audioText": "I think so.",
+      "audioText": "They think.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
@@ -262,16 +262,16 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องฟังเสียงให้ออก)"
       },
-      "audioText": "It's a big tree.",
+      "audioText": "It's tin.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "three",
-        "tree"
+        "thin",
+        "tin"
       ],
       "answer": 1
     },
@@ -283,9 +283,9 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องฟังเสียงให้ออก)"
       },
-      "audioText": "Open your mouth.",
+      "audioText": "The mouth is small.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
@@ -304,9 +304,9 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องฟังเสียงให้ออก)"
       },
-      "audioText": "I feel sick.",
+      "audioText": "Is it thick?",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
@@ -315,7 +315,7 @@
         "thick",
         "sick"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "id": "pth-listen-05",
@@ -325,16 +325,16 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องฟังเสียงให้ออก)"
       },
-      "audioText": "We are both happy.",
+      "audioText": "Take the pass.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "boat",
-        "both"
+        "path",
+        "pass"
       ],
       "answer": 1
     },
@@ -346,18 +346,18 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องฟังเสียงให้ออก)"
       },
-      "audioText": "Walk through the park.",
+      "audioText": "I'm sixth.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "through",
-        "true"
+        "six",
+        "sixth"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "id": "pth-listen-07",
