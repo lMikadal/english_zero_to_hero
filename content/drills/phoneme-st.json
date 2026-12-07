@@ -18,20 +18,6 @@
       },
       "th": "หมุน"
     },
-    "spy": {
-      "ipa": {
-        "us": "/spaɪ/",
-        "uk": "/spaɪ/"
-      },
-      "th": "สายลับ"
-    },
-    "pie": {
-      "ipa": {
-        "us": "/paɪ/",
-        "uk": "/paɪ/"
-      },
-      "th": "พาย (ขนมอบ)"
-    },
     "best": {
       "ipa": {
         "us": "/best/",
@@ -97,7 +83,7 @@
     {
       "id": "pst-pair-03",
       "type": "minimal_pair",
-      "difficulty": 1,
+      "difficulty": 3,
       "phonemes": [
         "st"
       ],
@@ -134,8 +120,8 @@
           "answer": "a"
         },
         {
-          "a": "skill",
-          "b": "kill",
+          "a": "ski",
+          "b": "key",
           "answer": "b"
         }
       ]
@@ -175,8 +161,8 @@
       },
       "pairs": [
         {
-          "a": "spy",
-          "b": "pie",
+          "a": "spare",
+          "b": "pair",
           "answer": "b"
         },
         {
@@ -194,7 +180,7 @@
         "st"
       ],
       "instruction": {
-        "th": "ฟังให้ดีว่าเป็นคำเดียวที่ s ติดกับ p หรือมีสระคั่นกลาง แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังให้ดีว่า s ติดกับเสียงถัดไปโดยไม่มีสระคั่น และไม่มีเสียงหายไป แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
@@ -242,14 +228,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Is it wet?",
+      "audioText": "That's the bet.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "wet",
-        "west"
+        "bet",
+        "best"
       ],
       "answer": 0
     },
