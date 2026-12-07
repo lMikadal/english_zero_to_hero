@@ -1,0 +1,613 @@
+{
+  "phoneme": "p",
+  "ipa": "/p/",
+  "contrast": [
+    "/b/"
+  ],
+  "title": {
+    "en": "The sound /p/",
+    "th": "เสียง /p/"
+  },
+  "tipTh": "เสียง /p/ ให้ปิดริมฝีปากแล้วเปิดออกพร้อมลมพุ่ง คอไม่สั่น เหมือน พ ส่วน /b/ ปิดริมฝีปากเหมือนกันแต่คอสั่น เหมือน บ ต้นคำถ้าออก /p/ เป็น ป ที่ไม่มีลม คนฟังมักได้ยินเป็น /b/ (pack ฟังเป็น back) จึงต้องออกเป็น พ ท้ายคำ ตัวสะกด บ ป พ ในภาษาไทยออกเป็นเสียงเดียวกันหมด cab จึงฟังเป็น cap ให้จำว่าสระก่อน /p/ สั้นกว่าสระก่อน /b/ และ /b/ ท้ายคำต้องสั่นคอไว้จนจบ",
+  "glossary": {
+    "pear": {
+      "ipa": {
+        "us": "/per/",
+        "uk": "/peə/"
+      },
+      "th": "ลูกแพร์"
+    },
+    "pie": {
+      "ipa": {
+        "us": "/paɪ/",
+        "uk": "/paɪ/"
+      },
+      "th": "พาย (ขนมอบ)"
+    },
+    "peach": {
+      "ipa": {
+        "us": "/piːtʃ/",
+        "uk": "/piːtʃ/"
+      },
+      "th": "ลูกพีช"
+    },
+    "bark": {
+      "ipa": {
+        "us": "/bɑːrk/",
+        "uk": "/bɑːk/"
+      },
+      "th": "เห่า"
+    },
+    "cab": {
+      "ipa": {
+        "us": "/kæb/",
+        "uk": "/kæb/"
+      },
+      "th": "แท็กซี่"
+    },
+    "cub": {
+      "ipa": {
+        "us": "/kʌb/",
+        "uk": "/kʌb/"
+      },
+      "th": "ลูกสัตว์ (เช่น ลูกหมี ลูกสิงโต)"
+    },
+    "lap": {
+      "ipa": {
+        "us": "/læp/",
+        "uk": "/læp/"
+      },
+      "th": "ตัก"
+    },
+    "pole": {
+      "ipa": {
+        "us": "/poʊl/",
+        "uk": "/pəʊl/"
+      },
+      "th": "เสา"
+    },
+    "robe": {
+      "ipa": {
+        "us": "/roʊb/",
+        "uk": "/rəʊb/"
+      },
+      "th": "เสื้อคลุมยาว"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pp-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "pack",
+          "b": "back",
+          "answer": "a"
+        },
+        {
+          "a": "pig",
+          "b": "big",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pp-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "bin",
+          "b": "pin",
+          "answer": "a"
+        },
+        {
+          "a": "bear",
+          "b": "pear",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pp-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "path",
+          "b": "bath",
+          "answer": "a"
+        },
+        {
+          "a": "pet",
+          "b": "bet",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pp-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "buy",
+          "b": "pie",
+          "answer": "b"
+        },
+        {
+          "a": "bush",
+          "b": "push",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pp-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "peach",
+          "b": "beach",
+          "answer": "b"
+        },
+        {
+          "a": "pan",
+          "b": "ban",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pp-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "bowl",
+          "b": "pole",
+          "answer": "a"
+        },
+        {
+          "a": "bark",
+          "b": "park",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pp-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำเป็นเสียง /p/ หรือ /b/ (สระก่อน /b/ ฟังยาวกว่า) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "cap",
+          "b": "cab",
+          "answer": "b"
+        },
+        {
+          "a": "cup",
+          "b": "cub",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pp-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำเป็นเสียง /p/ หรือ /b/ (สระก่อน /b/ ฟังยาวกว่า) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "lab",
+          "b": "lap",
+          "answer": "a"
+        },
+        {
+          "a": "robe",
+          "b": "rope",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pp-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Where is the bin?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "pin",
+        "bin"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pp-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Where is the peach?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "beach",
+        "peach"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pp-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Is this the path?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "path",
+        "bath"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pp-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at that bear.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bear",
+        "pear"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pp-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "That is my pet.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "pet",
+        "bet"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pp-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at the cub.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "cup",
+        "cub"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pp-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /p/ (คำอื่นไม่มีเสียงนี้ บางคำเป็นเสียง /b/ ที่คอสั่น)"
+      },
+      "audioText": "My baby is happy.",
+      "question": {
+        "en": "Which word has the sound /p/?",
+        "th": "คำไหนมีเสียง /p/"
+      },
+      "choices": [
+        "My",
+        "baby",
+        "happy"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pp-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /p/ (คำอื่นไม่มีเสียงนี้ บางคำเป็นเสียง /b/ ที่คอสั่น)"
+      },
+      "audioText": "Open the blue box.",
+      "question": {
+        "en": "Which word has the sound /p/?",
+        "th": "คำไหนมีเสียง /p/"
+      },
+      "choices": [
+        "blue",
+        "Open",
+        "box"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pp-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /p/ (คำอื่นไม่มีเสียงนี้ บางคำเป็นเสียง /b/ ที่คอสั่น)"
+      },
+      "audioText": "We go to the park by bus.",
+      "question": {
+        "en": "Which word has the sound /p/?",
+        "th": "คำไหนมีเสียง /p/"
+      },
+      "choices": [
+        "park",
+        "by",
+        "bus"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pp-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /p/ (คำอื่นไม่มีเสียงนี้ บางคำเป็นเสียง /b/ ที่คอสั่น)"
+      },
+      "audioText": "This blue cup is big.",
+      "question": {
+        "en": "Which word has the sound /p/?",
+        "th": "คำไหนมีเสียง /p/"
+      },
+      "choices": [
+        "blue",
+        "cup",
+        "big"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pp-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /p/ (คำอื่นไม่มีเสียงนี้ บางคำเป็นเสียง /b/ ที่คอสั่น)"
+      },
+      "audioText": "Please buy some bread.",
+      "question": {
+        "en": "Which word has the sound /p/?",
+        "th": "คำไหนมีเสียง /p/"
+      },
+      "choices": [
+        "Please",
+        "buy",
+        "bread"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pp-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปิดริมฝีปากแล้วเปิดออกพร้อมลมพุ่ง คอไม่สั่น"
+      },
+      "text": "people"
+    },
+    {
+      "id": "pp-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปิดริมฝีปากแล้วเปิดออกพร้อมลมพุ่ง คอไม่สั่น"
+      },
+      "text": "happy"
+    },
+    {
+      "id": "pp-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปิดริมฝีปากแล้วเปิดออกพร้อมลมพุ่ง คอไม่สั่น"
+      },
+      "text": "shop"
+    },
+    {
+      "id": "pp-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ต้นคำ /p/ ต้องมีลมพุ่งแบบ พ ท้ายคำปิดริมฝีปากสั้น ๆ คอไม่สั่น"
+      },
+      "text": "a cup of tea",
+      "ipa": "/ə kʌp əv tiː/"
+    },
+    {
+      "id": "pp-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ต้นคำ /p/ ต้องมีลมพุ่งแบบ พ ท้ายคำปิดริมฝีปากสั้น ๆ คอไม่สั่น"
+      },
+      "text": "help me",
+      "ipa": "/help miː/"
+    },
+    {
+      "id": "pp-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ต้นคำ /p/ ต้องมีลมพุ่งแบบ พ ท้ายคำปิดริมฝีปากสั้น ๆ คอไม่สั่น"
+      },
+      "text": "a pink pencil",
+      "ipa": "/ə pɪŋk ˈpensl/"
+    },
+    {
+      "id": "pp-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค ทุกคำที่มีเสียง /p/ คอไม่สั่น ต้นคำมีลมพุ่งแบบ พ ไม่ใช่ ป"
+      },
+      "text": "Please put the paper here.",
+      "ipa": "/pliːz pʊt ðə ˈpeɪpər hɪr/"
+    },
+    {
+      "id": "pp-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค ทุกคำที่มีเสียง /p/ คอไม่สั่น ต้นคำมีลมพุ่งแบบ พ ไม่ใช่ ป"
+      },
+      "text": "Stop the bus, please.",
+      "ipa": "/stɑːp ðə bʌs pliːz/"
+    },
+    {
+      "id": "pp-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "p"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค ทุกคำที่มีเสียง /p/ คอไม่สั่น ต้นคำมีลมพุ่งแบบ พ ไม่ใช่ ป"
+      },
+      "text": "My pet likes apples.",
+      "ipa": "/maɪ pet laɪks ˈæplz/"
+    }
+  ]
+}
