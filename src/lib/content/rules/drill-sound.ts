@@ -96,6 +96,44 @@ function sequenceSides(seq: string[], aIpa: string, bIpa: string, sound: DrillSo
   return out;
 }
 
+/**
+ * The sounds a pair contrasts in one accent, for rule phoneme-drill-instruction; null when the pair is not a pair of this target.
+ * One phoneme: the other sound of a swap ([/z/] in price - prize), or the file's sound when it is put in or left out (four - force:
+ * [/s/]). A cluster: the dropped sound ([/l/] in wild - wide), the swapped-out sound and its contrast sound ([/t/, /d/]), or /ə/.
+ * An ending: the whole ending ([/ɪz/]), plus the one-sound ending it is swapped for ([/ɪz/, /t/] in watches - watched).
+ * An r-coloured vowel counts as the vowel (ɑːr is ɑː).
+ */
+export function contrastedSounds(sound: DrillSound, sym: string, x: string, y: string): string[] | null {
+  const plain = (t: string) => (t.length > 1 && t.endsWith("r") && VOWEL.test(t) ? t.slice(0, -1) : t);
+  if (!sound.sequence) {
+    const c = oneSoundChange(x, y);
+    if (!c || (!isSound(c.from, sym) && !isSound(c.to, sym))) return null;
+    const other = isSound(c.from, sym) ? c.to : c.from;
+    return [plain(other ?? sym)];
+  }
+  if (severalWords(x) || severalWords(y)) return null;
+  const seq = ipaTokens(sym);
+  const A = sounds(x);
+  const B = sounds(y);
+  for (const [W, V] of [[A, B], [B, A]] as const) {
+    for (let i = 0; i + seq.length <= W.length; i++) {
+      if (!same(W.slice(i, i + seq.length), seq) || (sound.ending && i + seq.length !== W.length)) continue;
+      const after = W.slice(i + seq.length);
+      if (V.length < i + after.length || !same(V.slice(0, i), W.slice(0, i)) || !same(V.slice(V.length - after.length), after)) continue;
+      const t = V.slice(i, V.length - after.length);
+      if (!fits(seq, t, sound)) continue;
+      if (sound.ending) return [sym, ...t];
+      if (t.length === seq.length - 1) return [seq.find((_, k) => same(t, [...seq.slice(0, k), ...seq.slice(k + 1)])) ?? sym];
+      if (t.length === seq.length) {
+        const k = seq.findIndex((s, j) => s !== t[j]);
+        return [seq[k], t[k]];
+      }
+      return ["ə"];
+    }
+  }
+  return null;
+}
+
 /** An IPA string of more than one word ("this is" /ðɪs ɪz/): a sequence file never matches across the word boundary. */
 export const severalWords = (ipa: string): boolean => /\s/.test(ipa.replace(/\//g, " ").trim());
 

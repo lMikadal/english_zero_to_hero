@@ -29,13 +29,13 @@ import { checkWordBlocklist } from "./word-blocklist";
 
 export const PHONEME_DRILL_RULE = "phoneme-drill";
 
-type Lexicon = { ipa: (word: string) => Ipa[] | null; known: (word: string) => boolean; headword: (word: string) => boolean };
+export type Lexicon = { ipa: (word: string) => Ipa[] | null; known: (word: string) => boolean; headword: (word: string) => boolean };
 
 const symbolOf = (d: PhonemeDrill) => namedIpaSymbols(d.ipa)[0] ?? d.ipa;
 const problem = (file: string, id: string | undefined, message: string): Problem => ({ rule: PHONEME_DRILL_RULE, file, id, message });
 const lower = (s: string) => s.trim().toLowerCase();
 /** Word tokens, lower-case, clitics ('s 're 've 'll 'd 'm) dropped. */
-const tokens = (text: string): string[] => (text.toLowerCase().replace(/’/g, "'").match(/[a-z]+(?:'[a-z]+)*/g) ?? []).map((t) => t.replace(/'(s|re|ve|ll|d|m)$/, ""));
+export const tokens = (text: string): string[] => (text.toLowerCase().replace(/’/g, "'").match(/[a-z]+(?:'[a-z]+)*/g) ?? []).map((t) => t.replace(/'(s|re|ve|ll|d|m)$/, ""));
 /** Tokens that are not names: a capitalised word that does not start a sentence is a name (Sam, Ann). */
 function sentenceWords(text: string): string[] {
   const out: string[] = [];
@@ -48,7 +48,7 @@ function sentenceWords(text: string): string[] {
   return out;
 }
 
-function lexicon(ctx: RuleContext, drill: PhonemeDrill): Lexicon {
+export function lexicon(ctx: RuleContext, drill: PhonemeDrill): Lexicon {
   const ipa = new Map<string, Ipa[]>();
   const forms = new Set<string>();
   for (const { item } of [...ctx.bank.values(), ...ctx.bonus.values()]) {

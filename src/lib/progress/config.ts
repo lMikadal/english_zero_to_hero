@@ -65,6 +65,17 @@ export const PHONEME_DRILL_MAX_SAME_INDEX = 0.5;
  */
 export const PHONEME_DRILL_IPAUK_MIN_WORDS = 2;
 export const PHONEME_DRILL_IPAUK_MAJORITY = 2 / 3;
+/**
+ * Rule phoneme-drill-hard-finals (sequence files): pairs that hang on a weak final consonant as a phone's voice says the word.
+ * B = a final voiceless t/k dropped after n, ŋ, s (when - went); C = a final d after l dropped, a final t/d swap, an l after an
+ * r-vowel or /oʊ/ dropped (hole - hold, send - sent, word - world). A retest of 8 needs 7 right, so the NUMBER of such graded
+ * items per file is limited; ld may keep 4 C items because the dropped final d is that file's core error.
+ */
+export const PHONEME_DRILL_HARD_B_MAX = 4;
+export const PHONEME_DRILL_HARD_C_MAX = 2;
+export const PHONEME_DRILL_HARD_C_MAX_BY_CODE: Readonly<Record<string, number>> = { ld: 4 };
+/** Rule phoneme-drill-instruction: "warning" while files written before the rule still break it, then "error". */
+export const PHONEME_DRILL_INSTRUCTION_SEVERITY: "error" | "warning" = "warning";
 /** Highest round number a drill or retest may name (rounds start at 0 each local day). */
 export const MAX_DRILL_ROUND = 50;
 
