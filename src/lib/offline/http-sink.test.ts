@@ -1032,7 +1032,7 @@ describe("createHttpSink: onAttemptResult", () => {
 describe("createHttpSink: a 200 whose body fails the response check has a ceiling", () => {
   const badAttempts: Reply = { status: 200, body: { results: [] } };
 
-  it("attempts: retried with the usual backoff, then dropped as rejected/invalid after 3 such answers in a row", async () => {
+  it("attempts: retried with the usual backoff, then dropped as rejected/invalid after 3 such answers for the same head", async () => {
     const err = vi.spyOn(console, "error").mockImplementation(() => {});
     const t = setup([badAttempts, badAttempts, badAttempts]);
     const got: unknown[] = [];
@@ -1075,7 +1075,7 @@ describe("createHttpSink: a 200 whose body fails the response check has a ceilin
     const t = setup(replies, () => okFor(1));
     t.sink.sendAttempt(attempt(1));
     await settle();
-    for (let i = 0; i < 9; i++) await t.runTimer();
+    for (let i = 0; i < 10; i++) await t.runTimer();
     expect(t.calls).toHaveLength(11);
     expect(t.sink.pendingCount()).toBe(0);
   });

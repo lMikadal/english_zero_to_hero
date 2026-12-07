@@ -8,7 +8,11 @@
 //
 // How answers are handled (attempts / completion):
 // - retry with exponential backoff: network error, timeout, 408, 429 (Retry-After seconds, capped), 5xx, a 200 whose
-//   body is unusable (not JSON, results that do not line up with the batch);
+//   body is not JSON (a captive portal page, for example);
+// - a 200 whose JSON fails the response check (results that do not line up with the batch, a completion body of the
+//   wrong shape): retried with the same backoff up to MAX_BAD_REPLIES times for that head, then handled like another
+//   4xx (attempts/reviews dropped as rejected/invalid, a completion settles rejected 400). A completion asked again after
+//   that is sent once more and settles rejected 400 at once if the answer is still unusable;
 // - 401 / 403: keep everything and pause (no timer) until an `online` event or a new enqueue;
 // - 413 on attempts: halve the batch; a single item that is still too large is dropped and logged;
 // - other 4xx on attempts: drop the batch and log; on a completion: settle `rejected` (409 stays 409, others 400).
@@ -100,6 +104,9 @@ type CompleteEntry = {
 };
 type Entry = { kind: "attempt"; item: AttemptInput } | { kind: "review"; item: ReviewInput } | CompleteEntry;
 
+/** How many 200 answers that fail the response check one head of the queue gets before it is given up. */
+const MAX_BAD_REPLIES = 3;
+
 type Outcome = { next: "continue" } | { next: "retry"; afterMs?: number } | { next: "pause" };
 
 /** The settled items of a 200 answer as ReviewResults, with the review's own id (the server answers id null for an unreadable item). */
@@ -187,6 +194,15 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   let failures = 0;
   let timer: unknown = null;
   let loggedMismatch = false;
+  // unusable 200 answers per head of the queue (completion key, or the first item's id); kept for a completion key
+  // after it is given up, so asking again does not start a new round of retries
+  const badReplies = new Map<string, number>();
+  /** Counts one unusable 200 for this head; true when it has reached the ceiling. */
+  const tooManyBad = (key: string): boolean => {
+    const n = (badReplies.get(key) ?? 0) + 1;
+    badReplies.set(key, n);
+    return n >= MAX_BAD_REPLIES;
+  };
   let lastStatus: SinkStatus = "idle";
 
   const status = (): SinkStatus => (running ? "sending" : paused ? "paused" : timer !== null ? "retrying" : "idle");
@@ -259,7 +275,14 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       const res = await request(head.url, head.req);
       if (res.status === 200) {
         const response = await res.json();
-        if (!head.isResponse(response)) return { next: "retry" };
+        if (!head.isResponse(response)) {
+          if (!tooManyBad(head.key)) return { next: "retry" };
+          console.error(`POST ${head.url} answered 200 with an unusable body ${MAX_BAD_REPLIES} times; giving up`);
+          dropHead(1);
+          head.settle({ status: "rejected", code: 400 });
+          return { next: "continue" };
+        }
+        badReplies.delete(head.key);
         dropHead(1);
         head.settle({ status: "done", response: response as never });
         return { next: "continue" };
@@ -302,8 +325,15 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
           loggedMismatch = true;
           console.error(`POST ${url} answered 200 but the results do not match the batch; keeping all items`);
         }
-        return { next: "retry" };
+        if (!tooManyBad(batch[0].id)) return { next: "retry" };
+        badReplies.delete(batch[0].id);
+        console.error(`POST ${url} answered 200 with unusable results ${MAX_BAD_REPLIES} times; dropping the batch`, batch.map((a) => a.id));
+        dropHead(batch.length);
+        if (kind === "review") deliver(rejectedAll(batch));
+        else deliverAttempts(attemptsRejected(batch));
+        return { next: "continue" };
       }
+      badReplies.delete(batch[0].id);
       const answered = (results as { status?: unknown }[]).map((r) => DROP_STATUSES.has(String(r.status)));
       const kept = queue.splice(0, batch.length).filter((_, i) => !answered[i]);
       queue.unshift(...kept);
