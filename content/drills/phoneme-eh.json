@@ -10,7 +10,7 @@
     "en": "The sound /e/",
     "th": "เสียง /e/"
   },
-  "tipTh": "เสียง /e/ ใกล้กับ 'เอะ' ของไทย ปากเปิดครึ่งเดียว มุมปากยิ้มเล็กน้อย ลิ้นสูงกว่า /æ/ และเสียงสั้น คนไทยมักอ้าปากกว้างเกินจนเป็น 'แอ' ทำให้ bed (เตียง) ฟังเป็น bad (ไม่ดี) ถ้าลากยาวเป็น 'เอ' แล้วเลื่อนไปทาง 'อิ' จะกลายเป็น /eɪ/ ทำให้ wet (เปียก) ฟังเป็น wait (รอ) ให้พูด 'เบ็ด' สั้น ๆ คางไม่ต้องลง แล้วปิดเสียงท้ายคำให้ชัด",
+  "tipTh": "เสียง /e/ ใกล้กับ 'เอะ' ของไทย ปากเปิดครึ่งเดียว มุมปากยิ้มเล็กน้อย ลิ้นสูงกว่า /æ/ และเสียงสั้น คนไทยมักอ้าปากกว้างเกินจนเป็น 'แอ' ทำให้ bed (เตียง) ฟังเป็น bad (ไม่ดี) ถ้าลากยาวเป็น 'เอ' แล้วเลื่อนไปทาง 'อิ' จะกลายเป็น /eɪ/ ทำให้ wet (เปียก) ฟังเป็น wait (รอ) ในทางกลับกัน wait และ late ต้องเลื่อนเสียงจาก 'เอ' ไป 'อิ' ถ้าออก 'เอ' เฉย ๆ คนฟังอาจได้ยินเป็น wet และ let ให้พูด 'เบ็ด' สั้น ๆ คางไม่ต้องลง แล้วปิดเสียงท้ายคำให้ชัด",
   "glossary": {
     "said": {
       "ipa": {
@@ -26,12 +26,19 @@
       },
       "th": "มี (รูปอดีตของ have)"
     },
-    "pat": {
+    "mat": {
       "ipa": {
-        "us": "/pæt/",
-        "uk": "/pæt/"
+        "us": "/mæt/",
+        "uk": "/mæt/"
       },
-      "th": "ตบเบา ๆ, ลูบ"
+      "th": "เสื่อ, พรมผืนเล็ก"
+    },
+    "met": {
+      "ipa": {
+        "us": "/met/",
+        "uk": "/met/"
+      },
+      "th": "พบ (รูปอดีตของ meet)"
     }
   },
   "exercises": [
@@ -52,8 +59,8 @@
           "answer": "a"
         },
         {
-          "a": "dead",
-          "b": "dad",
+          "a": "wet",
+          "b": "wait",
           "answer": "b"
         }
       ]
@@ -70,14 +77,14 @@
       },
       "pairs": [
         {
-          "a": "wet",
-          "b": "wait",
-          "answer": "b"
-        },
-        {
           "a": "test",
           "b": "taste",
           "answer": "a"
+        },
+        {
+          "a": "dead",
+          "b": "dad",
+          "answer": "b"
         }
       ]
     },
@@ -121,8 +128,8 @@
           "answer": "b"
         },
         {
-          "a": "had",
-          "b": "head",
+          "a": "later",
+          "b": "letter",
           "answer": "a"
         }
       ]
@@ -139,14 +146,14 @@
       },
       "pairs": [
         {
-          "a": "letter",
-          "b": "later",
-          "answer": "b"
-        },
-        {
           "a": "sell",
           "b": "sale",
           "answer": "a"
+        },
+        {
+          "a": "head",
+          "b": "had",
+          "answer": "b"
         }
       ]
     },
@@ -190,8 +197,8 @@
           "answer": "a"
         },
         {
-          "a": "bag",
-          "b": "beg",
+          "a": "shall",
+          "b": "shell",
           "answer": "b"
         }
       ]
@@ -213,8 +220,8 @@
           "answer": "a"
         },
         {
-          "a": "pet",
-          "b": "pat",
+          "a": "met",
+          "b": "mat",
           "answer": "b"
         }
       ]
@@ -229,7 +236,7 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "This is a test.",
+      "audioText": "I like the test.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
@@ -264,23 +271,23 @@
     {
       "id": "peh-listen-03",
       "type": "listen_choose",
-      "difficulty": 2,
+      "difficulty": 3,
       "phonemes": [
         "eh"
       ],
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "It's on the left.",
+      "audioText": "Pass me the pen.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "lift",
-        "left"
+        "pen",
+        "pan"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "id": "peh-listen-04",
@@ -292,16 +299,16 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "What a mess!",
+      "audioText": "I need a pin.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "mess",
-        "miss"
+        "pen",
+        "pin"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "id": "peh-listen-05",
@@ -313,7 +320,7 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Here's the bill.",
+      "audioText": "Where's the bill?",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
@@ -356,17 +363,17 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /e/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว e และ ea หลายคำไม่ใช่เสียงนี้ และบางคำสะกดด้วย a หรือ ai แต่เป็นเสียงนี้)"
       },
-      "audioText": "This bread is great.",
+      "audioText": "Have a break and eat some bread.",
       "question": {
         "en": "Which word has the sound /e/?",
         "th": "คำไหนมีเสียง /e/"
       },
       "choices": [
-        "This",
-        "bread",
-        "great"
+        "break",
+        "eat",
+        "bread"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "id": "peh-listen-08",
@@ -444,17 +451,17 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /e/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว e และ ea หลายคำไม่ใช่เสียงนี้ และบางคำสะกดด้วย a หรือ ai แต่เป็นเสียงนี้)"
       },
-      "audioText": "We like the weather.",
+      "audioText": "We like the weather and the sea.",
       "question": {
         "en": "Which word has the sound /e/?",
         "th": "คำไหนมีเสียง /e/"
       },
       "choices": [
-        "We",
-        "like",
-        "weather"
+        "weather",
+        "sea",
+        "like"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "id": "peh-say-01",
