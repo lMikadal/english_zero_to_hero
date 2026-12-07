@@ -7,17 +7,13 @@
     "/oʊ/",
     "/əʊ/",
     "/ɔː/",
-    "/ɜː/",
-    "/ɑː/",
-    "/ɒ/",
-    "/eɪ/",
-    "/ɪ/"
+    "/ɜː/"
   ],
   "title": {
     "en": "The sound /ʊ/",
     "th": "เสียง /ʊ/"
   },
-  "tipTh": "เสียง /ʊ/ เป็นเสียงสั้นและผ่อนคลาย อยู่ระหว่าง 'อุ' กับ 'โอะ' ของไทย ห่อริมฝีปากเพียงเล็กน้อย ลิ้นด้านหลังยกขึ้นแต่ไม่สูงและไม่เกร็งเท่า /uː/ คนไทยมักยืดเสียงจนเป็น 'อู' ยาว ทำให้ pull (ดึง) ฟังเป็น pool (สระว่ายน้ำ) และ full (เต็ม, อิ่ม) ฟังเป็น fool (คนโง่) ถ้าอ้าปากกว้างจนเป็น 'ออ' จะกลายเป็นอีกคำ เช่น took (เอาไป) ฟังเป็น talk (พูดคุย) เสียงนี้สะกดได้หลายแบบ เช่น oo ของ book, u ของ put และ ou ของ could ให้ออกสั้น ๆ แล้วปิดเสียงท้ายคำให้ชัด",
+  "tipTh": "เสียง /ʊ/ เป็นเสียงสั้นและผ่อนคลาย อยู่ระหว่าง 'อุ' กับ 'โอะ' ของไทย ห่อริมฝีปากเพียงเล็กน้อย ลิ้นด้านหลังยกขึ้นแต่ไม่สูงและไม่เกร็งเท่า /uː/ คนไทยมักยืดเสียงจนเป็น 'อู' ยาว ทำให้ pull (ดึง) ฟังเป็น pool (สระว่ายน้ำ) และ full (เต็ม, อิ่ม) ฟังเป็น fool (คนโง่) ถ้าไม่ห่อปากเลยจะเป็น 'อะ' ทำให้ look (มอง) ฟังเป็น luck (โชค) เสียงนี้สะกดได้หลายแบบ เช่น oo ของ book, u ของ put และ ou ของ could ให้ออกสั้น ๆ แล้วปิดเสียงท้ายคำให้ชัด",
   "glossary": {
     "fool": {
       "ipa": {
@@ -31,21 +27,7 @@
         "us": "/luːk/",
         "uk": "/luːk/"
       },
-      "th": "ลูก (ชื่อผู้ชาย)"
-    },
-    "showed": {
-      "ipa": {
-        "us": "/ʃoʊd/",
-        "uk": "/ʃəʊd/"
-      },
-      "th": "แสดง, ให้ดู (รูปอดีตของ show)"
-    },
-    "pole": {
-      "ipa": {
-        "us": "/poʊl/",
-        "uk": "/pəʊl/"
-      },
-      "th": "เสา"
+      "th": "ลุค (ชื่อผู้ชาย)"
     },
     "took": {
       "ipa": {
@@ -53,13 +35,6 @@
         "uk": "/tʊk/"
       },
       "th": "เอาไป, หยิบไป (รูปอดีตของ take)"
-    },
-    "fought": {
-      "ipa": {
-        "us": "/fɔːt/",
-        "uk": "/fɔːt/"
-      },
-      "th": "ต่อสู้ (รูปอดีตของ fight)"
     }
   },
   "exercises": [
@@ -89,7 +64,7 @@
     {
       "id": "pu-pair-02",
       "type": "minimal_pair",
-      "difficulty": 1,
+      "difficulty": 2,
       "phonemes": [
         "u"
       ],
@@ -98,21 +73,21 @@
       },
       "pairs": [
         {
-          "a": "wall",
-          "b": "wool",
-          "answer": "b"
-        },
-        {
           "a": "fall",
           "b": "full",
           "answer": "a"
+        },
+        {
+          "a": "luck",
+          "b": "look",
+          "answer": "b"
         }
       ]
     },
     {
       "id": "pu-pair-03",
       "type": "minimal_pair",
-      "difficulty": 1,
+      "difficulty": 2,
       "phonemes": [
         "u"
       ],
@@ -126,83 +101,14 @@
           "answer": "b"
         },
         {
-          "a": "showed",
-          "b": "should",
+          "a": "word",
+          "b": "would",
           "answer": "a"
         }
       ]
     },
     {
       "id": "pu-pair-04",
-      "type": "minimal_pair",
-      "difficulty": 2,
-      "phonemes": [
-        "u"
-      ],
-      "instruction": {
-        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
-      },
-      "pairs": [
-        {
-          "a": "look",
-          "b": "luck",
-          "answer": "b"
-        },
-        {
-          "a": "would",
-          "b": "word",
-          "answer": "a"
-        }
-      ]
-    },
-    {
-      "id": "pu-pair-05",
-      "type": "minimal_pair",
-      "difficulty": 2,
-      "phonemes": [
-        "u"
-      ],
-      "instruction": {
-        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
-      },
-      "pairs": [
-        {
-          "a": "port",
-          "b": "put",
-          "answer": "a"
-        },
-        {
-          "a": "talk",
-          "b": "took",
-          "answer": "b"
-        }
-      ]
-    },
-    {
-      "id": "pu-pair-06",
-      "type": "minimal_pair",
-      "difficulty": 2,
-      "phonemes": [
-        "u"
-      ],
-      "instruction": {
-        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
-      },
-      "pairs": [
-        {
-          "a": "pole",
-          "b": "pull",
-          "answer": "b"
-        },
-        {
-          "a": "fit",
-          "b": "foot",
-          "answer": "a"
-        }
-      ]
-    },
-    {
-      "id": "pu-pair-07",
       "type": "minimal_pair",
       "difficulty": 3,
       "phonemes": [
@@ -218,32 +124,9 @@
           "answer": "a"
         },
         {
-          "a": "pot",
-          "b": "put",
+          "a": "talk",
+          "b": "took",
           "answer": "b"
-        }
-      ]
-    },
-    {
-      "id": "pu-pair-08",
-      "type": "minimal_pair",
-      "difficulty": 3,
-      "phonemes": [
-        "u"
-      ],
-      "instruction": {
-        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
-      },
-      "pairs": [
-        {
-          "a": "took",
-          "b": "take",
-          "answer": "b"
-        },
-        {
-          "a": "foot",
-          "b": "fought",
-          "answer": "a"
         }
       ]
     },
@@ -278,14 +161,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Touch the wall.",
+      "audioText": "It's full.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "wool",
-        "wall"
+        "fall",
+        "full"
       ],
       "answer": 1
     },
@@ -299,7 +182,7 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Look, it's here.",
+      "audioText": "Luke, it's here.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
@@ -308,7 +191,7 @@
         "look",
         "Luke"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "id": "pu-listen-04",
@@ -320,16 +203,16 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "The cake is here.",
+      "audioText": "It's my luck.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "cook",
-        "cake"
+        "luck",
+        "look"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "id": "pu-listen-05",
@@ -376,6 +259,50 @@
     {
       "id": "pu-listen-07",
       "type": "listen_choose",
+      "difficulty": 1,
+      "phonemes": [
+        "u"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ʊ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: oo และ u บางคำเป็นเสียงอื่น)"
+      },
+      "audioText": "Push the blue door.",
+      "question": {
+        "en": "Which word has the sound /ʊ/?",
+        "th": "คำไหนมีเสียง /ʊ/"
+      },
+      "choices": [
+        "Push",
+        "blue",
+        "door"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pu-listen-08",
+      "type": "listen_choose",
+      "difficulty": 1,
+      "phonemes": [
+        "u"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ʊ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: oo และ u บางคำเป็นเสียงอื่น)"
+      },
+      "audioText": "My foot is in the pool.",
+      "question": {
+        "en": "Which word has the sound /ʊ/?",
+        "th": "คำไหนมีเสียง /ʊ/"
+      },
+      "choices": [
+        "foot",
+        "pool",
+        "My"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pu-listen-09",
+      "type": "listen_choose",
       "difficulty": 2,
       "phonemes": [
         "u"
@@ -396,7 +323,51 @@
       "answer": 2
     },
     {
-      "id": "pu-listen-08",
+      "id": "pu-listen-10",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "u"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ʊ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: oo และ u บางคำเป็นเสียงอื่น)"
+      },
+      "audioText": "Who took my cup?",
+      "question": {
+        "en": "Which word has the sound /ʊ/?",
+        "th": "คำไหนมีเสียง /ʊ/"
+      },
+      "choices": [
+        "Who",
+        "took",
+        "cup"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pu-listen-11",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "u"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ʊ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: oo และ u บางคำเป็นเสียงอื่น)"
+      },
+      "audioText": "You should eat soup.",
+      "question": {
+        "en": "Which word has the sound /ʊ/?",
+        "th": "คำไหนมีเสียง /ʊ/"
+      },
+      "choices": [
+        "You",
+        "should",
+        "soup"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pu-listen-12",
       "type": "listen_choose",
       "difficulty": 3,
       "phonemes": [
@@ -418,7 +389,7 @@
       "answer": 2
     },
     {
-      "id": "pu-listen-09",
+      "id": "pu-listen-13",
       "type": "listen_choose",
       "difficulty": 3,
       "phonemes": [
@@ -440,7 +411,7 @@
       "answer": 0
     },
     {
-      "id": "pu-listen-10",
+      "id": "pu-listen-14",
       "type": "listen_choose",
       "difficulty": 3,
       "phonemes": [
@@ -462,7 +433,7 @@
       "answer": 0
     },
     {
-      "id": "pu-listen-11",
+      "id": "pu-listen-15",
       "type": "listen_choose",
       "difficulty": 3,
       "phonemes": [
