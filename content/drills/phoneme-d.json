@@ -1,0 +1,585 @@
+{
+  "phoneme": "d",
+  "ipa": "/d/",
+  "contrast": [
+    "/t/"
+  ],
+  "title": {
+    "en": "The sound /d/",
+    "th": "เสียง /d/"
+  },
+  "tipTh": "เสียง /d/ ให้ปลายลิ้นแตะเหงือกหลังฟันบน แล้วปล่อยออกพร้อมสั่นคอ ส่วน /t/ ทำท่าเดียวกันแต่คอไม่สั่น ต้นคำคนไทยออก /d/ ได้ดีเพราะคล้าย ด แต่ท้ายคำ ตัวสะกด ด ต ท ในภาษาไทยออกเป็นเสียงเดียวกันหมด bed จึงฟังเป็น bet และ hard ฟังเป็น heart เวลาพูดคำที่ลงท้ายด้วย /d/ ให้ลากสระก่อนหน้ายาวขึ้นเล็กน้อยและสั่นคอค้างไว้จนจบคำ (bed ยาวกว่า bet) แต่อย่าเติมสระท้ายเป็น เบ็ดเดอะ",
+  "glossary": {
+    "sat": {
+      "ipa": {
+        "us": "/sæt/",
+        "uk": "/sæt/"
+      },
+      "th": "นั่ง (รูปอดีตของ sit)"
+    },
+    "feet": {
+      "ipa": {
+        "us": "/fiːt/",
+        "uk": "/fiːt/"
+      },
+      "th": "เท้า (หลายข้าง)"
+    },
+    "had": {
+      "ipa": {
+        "us": "/hæd/",
+        "uk": "/hæd/"
+      },
+      "th": "มี (รูปอดีตของ have)"
+    },
+    "cart": {
+      "ipa": {
+        "us": "/kɑːrt/",
+        "uk": "/kɑːt/"
+      },
+      "th": "รถเข็น"
+    },
+    "kit": {
+      "ipa": {
+        "us": "/kɪt/",
+        "uk": "/kɪt/"
+      },
+      "th": "ชุดอุปกรณ์"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pd-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "down",
+          "b": "town",
+          "answer": "a"
+        },
+        {
+          "a": "dry",
+          "b": "try",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pd-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "do",
+          "b": "two",
+          "answer": "b"
+        },
+        {
+          "a": "die",
+          "b": "tie",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pd-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "wide",
+          "b": "white",
+          "answer": "b"
+        },
+        {
+          "a": "hard",
+          "b": "heart",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pd-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "code",
+          "b": "coat",
+          "answer": "a"
+        },
+        {
+          "a": "hide",
+          "b": "height",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pd-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "ride",
+          "b": "write",
+          "answer": "b"
+        },
+        {
+          "a": "seed",
+          "b": "seat",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pd-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "neat",
+          "b": "need",
+          "answer": "a"
+        },
+        {
+          "a": "feet",
+          "b": "feed",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pd-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำเป็นเสียง /d/ หรือ /t/ (สระก่อน /d/ ฟังยาวกว่า) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "bed",
+          "b": "bet",
+          "answer": "b"
+        },
+        {
+          "a": "sad",
+          "b": "sat",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pd-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำเป็นเสียง /d/ หรือ /t/ (สระก่อน /d/ ฟังยาวกว่า) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "hat",
+          "b": "had",
+          "answer": "b"
+        },
+        {
+          "a": "at",
+          "b": "add",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pd-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Is it wide?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "white",
+        "wide"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pd-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I can write it.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "write",
+        "ride"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pd-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Where is the card?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "card",
+        "cart"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pd-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I'll try it.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "dry",
+        "try"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pd-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Is that your kid?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "kit",
+        "kid"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pd-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "My coat is new.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "coat",
+        "code"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pd-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (คำอื่นมีเสียง /t/ ที่คอไม่สั่น)"
+      },
+      "audioText": "That is a cold night.",
+      "question": {
+        "en": "Which word has the sound /d/?",
+        "th": "คำไหนมีเสียง /d/"
+      },
+      "choices": [
+        "cold",
+        "That",
+        "night"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pd-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (คำอื่นมีเสียง /t/ ที่คอไม่สั่น)"
+      },
+      "audioText": "Put your foot on the bed.",
+      "question": {
+        "en": "Which word has the sound /d/?",
+        "th": "คำไหนมีเสียง /d/"
+      },
+      "choices": [
+        "Put",
+        "foot",
+        "bed"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pd-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (คำอื่นมีเสียง /t/ ที่คอไม่สั่น)"
+      },
+      "audioText": "My dad has a white hat.",
+      "question": {
+        "en": "Which word has the sound /d/?",
+        "th": "คำไหนมีเสียง /d/"
+      },
+      "choices": [
+        "dad",
+        "white",
+        "hat"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pd-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (คำอื่นมีเสียง /t/ ที่คอไม่สั่น)"
+      },
+      "audioText": "It's a hot day.",
+      "question": {
+        "en": "Which word has the sound /d/?",
+        "th": "คำไหนมีเสียง /d/"
+      },
+      "choices": [
+        "It's",
+        "hot",
+        "day"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pd-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (คำอื่นมีเสียง /t/ ที่คอไม่สั่น)"
+      },
+      "audioText": "I eat bread at night.",
+      "question": {
+        "en": "Which word has the sound /d/?",
+        "th": "คำไหนมีเสียง /d/"
+      },
+      "choices": [
+        "eat",
+        "night",
+        "bread"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pd-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปลายลิ้นแตะเหงือกหลังฟันบน แล้วปล่อยเสียงพร้อมสั่นคอ"
+      },
+      "text": "door"
+    },
+    {
+      "id": "pd-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปลายลิ้นแตะเหงือกหลังฟันบน แล้วปล่อยเสียงพร้อมสั่นคอ"
+      },
+      "text": "today"
+    },
+    {
+      "id": "pd-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปลายลิ้นแตะเหงือกหลังฟันบน แล้วปล่อยเสียงพร้อมสั่นคอ"
+      },
+      "text": "bread"
+    },
+    {
+      "id": "pd-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /d/ ท้ายคำต้องสั่นคอไปจนจบ อย่าตัดเป็น ต แบบตัวสะกดไทย"
+      },
+      "text": "a red bed",
+      "ipa": "/ə red bed/"
+    },
+    {
+      "id": "pd-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /d/ ท้ายคำต้องสั่นคอไปจนจบ อย่าตัดเป็น ต แบบตัวสะกดไทย"
+      },
+      "text": "a cold drink",
+      "ipa": "/ə koʊld drɪŋk/"
+    },
+    {
+      "id": "pd-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /d/ ท้ายคำต้องสั่นคอไปจนจบ อย่าตัดเป็น ต แบบตัวสะกดไทย"
+      },
+      "text": "good food",
+      "ipa": "/ɡʊd fuːd/"
+    },
+    {
+      "id": "pd-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /d/ ทุกตัวต้องสั่นคอ ถ้าอยู่ท้ายคำให้ลากสระก่อนหน้ายาวขึ้นเล็กน้อย"
+      },
+      "text": "My dad had a good day.",
+      "ipa": "/maɪ dæd hæd ə ɡʊd deɪ/"
+    },
+    {
+      "id": "pd-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /d/ ทุกตัวต้องสั่นคอ ถ้าอยู่ท้ายคำให้ลากสระก่อนหน้ายาวขึ้นเล็กน้อย"
+      },
+      "text": "Did you send the card?",
+      "ipa": "/dɪd juː send ðə kɑːrd/"
+    },
+    {
+      "id": "pd-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "d"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /d/ ทุกตัวต้องสั่นคอ ถ้าอยู่ท้ายคำให้ลากสระก่อนหน้ายาวขึ้นเล็กน้อย"
+      },
+      "text": "The road is wide and hard.",
+      "ipa": "/ðə roʊd ɪz waɪd ənd hɑːrd/"
+    }
+  ]
+}
