@@ -75,7 +75,7 @@ export const PHONEME_DRILL_HARD_B_MAX = 4;
 export const PHONEME_DRILL_HARD_C_MAX = 2;
 export const PHONEME_DRILL_HARD_C_MAX_BY_CODE: Readonly<Record<string, number>> = { ld: 4 };
 /** Rule phoneme-drill-instruction: "warning" while files written before the rule still break it, then "error". */
-export const PHONEME_DRILL_INSTRUCTION_SEVERITY: "error" | "warning" = "warning";
+export const PHONEME_DRILL_INSTRUCTION_SEVERITY: "error" | "warning" = "error";
 /** Highest round number a drill or retest may name (rounds start at 0 each local day). */
 export const MAX_DRILL_ROUND = 50;
 
