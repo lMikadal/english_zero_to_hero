@@ -8,10 +8,13 @@ export type CardTone = "idle" | "right" | "wrong";
 const BORDER: Record<CardTone, string> = { idle: "border-line", right: "border-good/40", wrong: "border-bad/40" };
 
 export function Card({
-  tone = "idle", pad = "p-4", className = "", children, ref, ...rest
-}: { tone?: CardTone; pad?: string; className?: string; children?: ReactNode; ref?: Ref<HTMLDivElement> } & HTMLAttributes<HTMLDivElement>) {
+  tone = "idle", pad = "p-4", bg = "bg-card", className = "", children, ref, ...rest
+}: {
+  tone?: CardTone; pad?: string; /** Background token class; one only, so two never fight over the colour. */ bg?: "bg-card" | "bg-surface";
+  className?: string; children?: ReactNode; ref?: Ref<HTMLDivElement>;
+} & HTMLAttributes<HTMLDivElement>) {
   return (
-    <div ref={ref} data-state={tone} className={`rounded-[14px] border bg-card ${BORDER[tone]} ${pad} ${className}`} {...rest}>
+    <div ref={ref} data-state={tone} className={`rounded-[14px] border ${bg} ${BORDER[tone]} ${pad} ${className}`} {...rest}>
       {children}
     </div>
   );

@@ -18,7 +18,7 @@ export function BonusLearnLink({ label, sink }: { label: string; sink?: SinkView
     return <p className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-sm text-hint-fg">จะบันทึกเมื่อออนไลน์</p>;
   }
   return (
-    <Link href="/bonus" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-5 text-[15px] font-medium text-on-accent">
+    <Link href="/bonus" className="inline-flex min-h-12 min-w-11 items-center justify-center rounded-xl bg-accent px-5 text-[15px] font-medium text-on-accent">
       {label}
     </Link>
   );

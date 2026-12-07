@@ -110,7 +110,7 @@ function Shown({ checkpoint, display, practised }: { checkpoint: Checkpoint; dis
                           <Link
                             href={replayHref(day, s.skill)}
                             aria-label={`${name} · วันที่ ${day}${done ? " ฝึกแล้ว" : ""}`}
-                            className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-medium ${
+                            className={`inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-medium ${
                               done ? "border-good/40 bg-good-soft text-good-fg" : "border-line bg-surface text-fg"
                             }`}
                           >
