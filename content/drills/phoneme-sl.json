@@ -9,14 +9,14 @@
     "en": "The clusters /sl/, /sm/ and /sn/",
     "th": "เสียงควบ /sl/ /sm/ /sn/"
   },
-  "tipTh": "sl, sm และ sn ที่ต้นคำต้องออกสองเสียงติดกัน ไม่มีสระคั่น ลากเสียง ซ สั้นๆ แล้วต่อ l, m หรือ n ทันทีโดยไม่หยุดลม คนไทยมักแทรกสระ ทำให้ sleep กลายเป็น สะ-ลีป และ small กลายเป็น สะ-มอล หรือทิ้ง s ทำให้ slow ฟังเป็น low และ snack ฟังเป็น nack บางคนทิ้งเสียงที่สอง ทำให้ slide ฟังเป็น side และ smell ฟังเป็น sell",
+  "tipTh": "sl, sm และ sn ที่ต้นคำต้องออกสองเสียงติดกัน ไม่มีสระคั่น ลากเสียง ซ สั้นๆ แล้วต่อ l, m หรือ n ทันทีโดยไม่หยุดลม คนไทยมักแทรกสระ ทำให้ sleep กลายเป็น สะ-ลีป และ small กลายเป็น สะ-มอล หรือทิ้ง s ทำให้ slow ฟังเป็น low และ snow ฟังเป็น no บางคนทิ้งเสียงที่สอง ทำให้ slide ฟังเป็น side และ smell ฟังเป็น sell",
   "glossary": {
-    "sack": {
+    "sew": {
       "ipa": {
-        "us": "/sæk/",
-        "uk": "/sæk/"
+        "us": "/soʊ/",
+        "uk": "/səʊ/"
       },
-      "th": "กระสอบ"
+      "th": "เย็บ"
     },
     "knees": {
       "ipa": {
@@ -32,19 +32,19 @@
       },
       "th": "หอยทาก"
     },
-    "sip": {
+    "snowy": {
       "ipa": {
-        "us": "/sɪp/",
-        "uk": "/sɪp/"
+        "us": "/ˈsnoʊi/",
+        "uk": "/ˈsnəʊi/"
       },
-      "th": "จิบ"
+      "th": "มีหิมะตก"
     },
     "snap": {
       "ipa": {
         "us": "/snæp/",
         "uk": "/snæp/"
       },
-      "th": "หักดังเป๊าะ"
+      "th": "หักดังเป๊าะ; ภาพถ่าย (ภาษาพูด)"
     },
     "slowly": {
       "ipa": {
@@ -102,8 +102,8 @@
           "answer": "b"
         },
         {
-          "a": "sack",
-          "b": "snack",
+          "a": "sew",
+          "b": "slow",
           "answer": "a"
         }
       ]
@@ -171,8 +171,8 @@
           "answer": "b"
         },
         {
-          "a": "sip",
-          "b": "slip",
+          "a": "sight",
+          "b": "slight",
           "answer": "a"
         }
       ]
@@ -273,14 +273,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Can I have a snack?",
+      "audioText": "Look at the slide.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "snack",
-        "sack"
+        "slide",
+        "side"
       ],
       "answer": 0
     },
@@ -473,6 +473,27 @@
         "smells"
       ],
       "answer": 2
+    },
+    {
+      "id": "psl-listen-14",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ s ติดกับ l, m หรือ n โดยไม่มีสระคั่น (ระวังเสียงควบ s แบบอื่น และคำที่ s กับ l มีสระคั่น)"
+      },
+      "audioText": "It's sunny and snowy.",
+      "question": {
+        "en": "Which word has /sl/, /sm/ or /sn/ (two sounds together)?",
+        "th": "คำไหนมีเสียงควบ /sl/ /sm/ หรือ /sn/"
+      },
+      "choices": [
+        "sunny",
+        "snowy"
+      ],
+      "answer": 1
     },
     {
       "id": "psl-say-01",
