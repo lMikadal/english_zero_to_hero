@@ -18,9 +18,9 @@ function distance(a: string[], b: string[]): number {
   }
   return prev[b.length];
 }
-const VOWEL = /^[aeiouæɑɒɔəɛɜɪʊʌɐ]/;
+export const VOWEL = /^[aeiouæɑɒɔəɛɜɪʊʌɐ]/;
 /** Sounds of an IPA string: whole phonemes; an r that follows a vowel and is not followed by one makes an r-coloured vowel (US ɜːr, ɑːr), which is ONE sound. */
-function sounds(ipa: string): string[] {
+export function sounds(ipa: string): string[] {
   const t = ipaTokens(ipa.replace(/\(r\)/g, ""));
   const out: string[] = [];
   t.forEach((tok, i) => {

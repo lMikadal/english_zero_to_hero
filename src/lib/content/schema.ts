@@ -208,7 +208,12 @@ export const phonemeDrillExerciseSchema = z.discriminatedUnion("type", [
 ]);
 export const phonemeDrillSchema = z.strictObject({
   phoneme: z.string().regex(PHONEME_DRILL_CODE_PATTERN, "phoneme code must be lower-case letters (the code of phoneme_intro.phoneme)"),
+  /** The file's sound as the lessons write it (US): one phoneme (/θ/) or a sequence (/st/, /ɪz/); rule phoneme-drill reads it. */
   ipa: ipaSymbol,
+  /** The UK symbol of the same sound when the bank writes it differently (/ɑː/ US, /ɒ/ UK); checked against the lesson's example words. */
+  ipaUk: ipaSymbol.optional(),
+  /** More sequences the same lesson teaches with `ipa` (/st/ with /sk/ /sp/): a sequence file only. */
+  alsoIpa: z.array(ipaSymbol).min(1).optional(),
   /** The sounds Thai learners put in its place; a minimal pair that swaps the sound must swap it with one of these. */
   contrast: z.array(ipaSymbol).min(1).optional(),
   title: bilingual,
