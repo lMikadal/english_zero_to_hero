@@ -1,0 +1,519 @@
+{
+  "phoneme": "jh",
+  "ipa": "/dʒ/",
+  "contrast": [
+    "/j/",
+    "/tʃ/"
+  ],
+  "title": {
+    "en": "The sound /dʒ/",
+    "th": "เสียง /dʒ/"
+  },
+  "tipTh": "เสียง /dʒ/ ให้ใช้ลิ้นส่วนหน้าแตะหลังปุ่มเหงือกให้สนิท แล้วปล่อยออกพร้อมสั่นคอ ท่าเดียวกับ /tʃ/ แต่คอสั่นและลมเบากว่า ภาษาไทยไม่มีเสียงนี้ ถ้าออกเป็น ช ที่มีลม jeep จะฟังเป็น cheap ส่วน จ ใกล้กว่าแต่ต้องสั่นคอด้วย อีกแบบที่พบบ่อยคือออกเป็น ย แบบที่เราเรียก jam ว่า แยม (jam ฟังเป็น yam) ส่วน /j/ ใน yes ลิ้นไม่แตะเพดาน เหมือน ย ท้ายคำคนไทยมักหยุดเสียงแบบตัวสะกด ด หรือตัดทิ้ง ต้องสั่นคอและออกให้ครบ page ไม่ใช่ pay แต่อย่าเติมสระท้ายเป็น เพจเจอะ",
+  "glossary": {
+    "yam": {
+      "ipa": {
+        "us": "/jæm/",
+        "uk": "/jæm/"
+      },
+      "th": "มันเทศ"
+    },
+    "jet": {
+      "ipa": {
+        "us": "/dʒet/",
+        "uk": "/dʒet/"
+      },
+      "th": "เครื่องบินเจ็ต"
+    },
+    "gel": {
+      "ipa": {
+        "us": "/dʒel/",
+        "uk": "/dʒel/"
+      },
+      "th": "เจล"
+    },
+    "yell": {
+      "ipa": {
+        "us": "/jel/",
+        "uk": "/jel/"
+      },
+      "th": "ตะโกน"
+    },
+    "jeep": {
+      "ipa": {
+        "us": "/dʒiːp/",
+        "uk": "/dʒiːp/"
+      },
+      "th": "รถจี๊ป"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pjh-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "jam",
+          "b": "yam",
+          "answer": "a"
+        },
+        {
+          "a": "jet",
+          "b": "yet",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pjh-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "cheap",
+          "b": "jeep",
+          "answer": "b"
+        },
+        {
+          "a": "pay",
+          "b": "page",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pjh-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "yell",
+          "b": "gel",
+          "answer": "b"
+        },
+        {
+          "a": "chain",
+          "b": "change",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pjh-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /dʒ/ หรือเปล่า แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "stage",
+          "b": "stay",
+          "answer": "b"
+        },
+        {
+          "a": "wage",
+          "b": "way",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pjh-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I like jam.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "yam",
+        "jam"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pjh-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Is the pay good?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "page",
+        "pay"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pjh-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "We need a change.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "change",
+        "chain"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pjh-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /dʒ/ (ระวัง: บางคำเป็นเสียง /j/ แบบ ย หรือ /tʃ/ ที่คอไม่สั่น และตัว g บางคำไม่ได้ออกเสียงนี้)"
+      },
+      "audioText": "Yes, this is a yellow jacket.",
+      "question": {
+        "en": "Which word has the sound /dʒ/?",
+        "th": "คำไหนมีเสียง /dʒ/"
+      },
+      "choices": [
+        "Yes",
+        "yellow",
+        "jacket"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pjh-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /dʒ/ (ระวัง: บางคำเป็นเสียง /j/ แบบ ย หรือ /tʃ/ ที่คอไม่สั่น และตัว g บางคำไม่ได้ออกเสียงนี้)"
+      },
+      "audioText": "Your job is in the kitchen.",
+      "question": {
+        "en": "Which word has the sound /dʒ/?",
+        "th": "คำไหนมีเสียง /dʒ/"
+      },
+      "choices": [
+        "Your",
+        "job",
+        "kitchen"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pjh-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /dʒ/ (ระวัง: บางคำเป็นเสียง /j/ แบบ ย หรือ /tʃ/ ที่คอไม่สั่น และตัว g บางคำไม่ได้ออกเสียงนี้)"
+      },
+      "audioText": "We cross the bridge each year.",
+      "question": {
+        "en": "Which word has the sound /dʒ/?",
+        "th": "คำไหนมีเสียง /dʒ/"
+      },
+      "choices": [
+        "bridge",
+        "each",
+        "year"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pjh-listen-07",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /dʒ/ (ระวัง: บางคำเป็นเสียง /j/ แบบ ย หรือ /tʃ/ ที่คอไม่สั่น และตัว g บางคำไม่ได้ออกเสียงนี้)"
+      },
+      "audioText": "Our village has a big church.",
+      "question": {
+        "en": "Which word has the sound /dʒ/?",
+        "th": "คำไหนมีเสียง /dʒ/"
+      },
+      "choices": [
+        "village",
+        "big",
+        "church"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pjh-listen-08",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /dʒ/ (ระวัง: บางคำเป็นเสียง /j/ แบบ ย หรือ /tʃ/ ที่คอไม่สั่น และตัว g บางคำไม่ได้ออกเสียงนี้)"
+      },
+      "audioText": "Your birthday is in June.",
+      "question": {
+        "en": "Which word has the sound /dʒ/?",
+        "th": "คำไหนมีเสียง /dʒ/"
+      },
+      "choices": [
+        "Your",
+        "birthday",
+        "June"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pjh-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /dʒ/ (ระวัง: บางคำเป็นเสียง /j/ แบบ ย หรือ /tʃ/ ที่คอไม่สั่น และตัว g บางคำไม่ได้ออกเสียงนี้)"
+      },
+      "audioText": "The girl has a large bag.",
+      "question": {
+        "en": "Which word has the sound /dʒ/?",
+        "th": "คำไหนมีเสียง /dʒ/"
+      },
+      "choices": [
+        "girl",
+        "large",
+        "bag"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pjh-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /dʒ/ (ระวัง: บางคำเป็นเสียง /j/ แบบ ย หรือ /tʃ/ ที่คอไม่สั่น และตัว g บางคำไม่ได้ออกเสียงนี้)"
+      },
+      "audioText": "I go to the gym every year.",
+      "question": {
+        "en": "Which word has the sound /dʒ/?",
+        "th": "คำไหนมีเสียง /dʒ/"
+      },
+      "choices": [
+        "go",
+        "gym",
+        "year"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pjh-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /dʒ/ (ระวัง: บางคำเป็นเสียง /j/ แบบ ย หรือ /tʃ/ ที่คอไม่สั่น และตัว g บางคำไม่ได้ออกเสียงนี้)"
+      },
+      "audioText": "The cheap one is in the fridge.",
+      "question": {
+        "en": "Which word has the sound /dʒ/?",
+        "th": "คำไหนมีเสียง /dʒ/"
+      },
+      "choices": [
+        "cheap",
+        "one",
+        "fridge"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pjh-listen-12",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /dʒ/ (ระวัง: บางคำเป็นเสียง /j/ แบบ ย หรือ /tʃ/ ที่คอไม่สั่น และตัว g บางคำไม่ได้ออกเสียงนี้)"
+      },
+      "audioText": "Give the young boy some juice.",
+      "question": {
+        "en": "Which word has the sound /dʒ/?",
+        "th": "คำไหนมีเสียง /dʒ/"
+      },
+      "choices": [
+        "Give",
+        "young",
+        "juice"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pjh-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ใช้ลิ้นส่วนหน้าแตะหลังปุ่มเหงือก แล้วปล่อยออกพร้อมสั่นคอ"
+      },
+      "text": "jeans"
+    },
+    {
+      "id": "pjh-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ใช้ลิ้นส่วนหน้าแตะหลังปุ่มเหงือก แล้วปล่อยออกพร้อมสั่นคอ"
+      },
+      "text": "engine"
+    },
+    {
+      "id": "pjh-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ใช้ลิ้นส่วนหน้าแตะหลังปุ่มเหงือก แล้วปล่อยออกพร้อมสั่นคอ"
+      },
+      "text": "bridge"
+    },
+    {
+      "id": "pjh-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /dʒ/ ลิ้นต้องแตะก่อนและคอสั่น อย่าออกเป็น ย หรือ ช"
+      },
+      "text": "a large jar",
+      "ipa": "/ə lɑːrdʒ dʒɑːr/"
+    },
+    {
+      "id": "pjh-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /dʒ/ ลิ้นต้องแตะก่อนและคอสั่น อย่าออกเป็น ย หรือ ช"
+      },
+      "text": "orange juice",
+      "ipa": "/ˈɔːrɪndʒ dʒuːs/"
+    },
+    {
+      "id": "pjh-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /dʒ/ ลิ้นต้องแตะก่อนและคอสั่น อย่าออกเป็น ย หรือ ช"
+      },
+      "text": "a good job",
+      "ipa": "/ə ɡʊd dʒɑːb/"
+    },
+    {
+      "id": "pjh-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /dʒ/ ทุกตัวลิ้นแตะและคอสั่น ท้ายคำออกให้ครบ"
+      },
+      "text": "Yes, the jam is in the fridge.",
+      "ipa": "/jes ðə dʒæm ɪz ɪn ðə frɪdʒ/"
+    },
+    {
+      "id": "pjh-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /dʒ/ ทุกตัวลิ้นแตะและคอสั่น ท้ายคำออกให้ครบ"
+      },
+      "text": "The village is near the bridge.",
+      "ipa": "/ðə ˈvɪlɪdʒ ɪz nɪr ðə brɪdʒ/"
+    },
+    {
+      "id": "pjh-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "jh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /dʒ/ ทุกตัวลิ้นแตะและคอสั่น ท้ายคำออกให้ครบ"
+      },
+      "text": "I enjoy my job.",
+      "ipa": "/aɪ ɪnˈdʒɔɪ maɪ dʒɑːb/"
+    }
+  ]
+}
