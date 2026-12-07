@@ -8,9 +8,9 @@ import type { VocabLookup } from "@/components/exercises/types";
 import { acceptedSpellings } from "@/lib/answers/spell-word";
 import { BONUS_DIR, BONUS_LEVELS } from "@/lib/bonus/config";
 import type { BonusDeck } from "@/lib/bonus/decks";
-import { loadCheckpoint, loadLesson } from "./loader";
+import { loadCheckpoint, loadLesson, loadPhonemeDrill } from "./loader";
 import { isCheckpointDay, type Checkpoint } from "./checkpoint-schema";
-import { vocabItemSchema, type Lesson, type VocabItem } from "./schema";
+import { PHONEME_DRILL_CODE_PATTERN, vocabItemSchema, type Lesson, type PhonemeDrill, type VocabItem } from "./schema";
 
 const defaultRoot = () => path.resolve(process.cwd(), "content");
 const cached = () => process.env.NODE_ENV === "production";
@@ -40,6 +40,38 @@ export function getCheckpoint(afterDay: number, root = defaultRoot()): Checkpoin
   const checkpoint = fs.existsSync(file) ? loadCheckpoint(afterDay, root) : null; // an invalid file throws; a missing one is null
   if (cached()) checkpoints.set(key, checkpoint);
   return checkpoint;
+}
+
+const phonemeDrills = new Map<string, PhonemeDrill | null>();
+const phonemeDrillFailures = new Map<string, { error: unknown; until: number }>();
+/**
+ * How long (production) a drill file that failed to load is not read again. Pages read the file several times per request
+ * (each weak point, /weak-points and /practice): a broken file must not be re-read and re-parsed each time, but a failure
+ * caught mid-deploy (a half-written file, an I/O error) must not stay forever either: POST /api/attempts answers 503 while it
+ * lasts (the offline queue retries), so a short expiry turns a transient error back into a normal read within a minute.
+ */
+export const PHONEME_DRILL_FAILURE_TTL_MS = 60_000;
+
+/** The sound drill file of phoneme `code` (content/drills/phoneme-<code>.json), or null when there is none. An invalid file throws. */
+export function getPhonemeDrill(code: string, root = defaultRoot()): PhonemeDrill | null {
+  if (!PHONEME_DRILL_CODE_PATTERN.test(code)) return null;
+  const key = `${root}\0${code}`;
+  if (cached() && phonemeDrills.has(key)) return phonemeDrills.get(key)!;
+  const failed = cached() ? phonemeDrillFailures.get(key) : undefined;
+  if (failed && Date.now() < failed.until) throw failed.error;
+  const file = path.join(root, "drills", `phoneme-${code}.json`);
+  try {
+    const drill = fs.existsSync(file) ? loadPhonemeDrill(code, root) : null; // an invalid file throws; a missing one is null
+    if (cached()) {
+      phonemeDrills.set(key, drill);
+      phonemeDrillFailures.delete(key);
+    }
+    return drill;
+  } catch (error) {
+    console.error(`[content] the sound drill file for "${code}" failed to load:`, error); // once per expiry in production
+    if (cached()) phonemeDrillFailures.set(key, { error, until: Date.now() + PHONEME_DRILL_FAILURE_TTL_MS });
+    throw error;
+  }
 }
 
 function readVocabIndex(root: string): Map<string, VocabItem> {

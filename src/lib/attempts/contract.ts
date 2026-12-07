@@ -7,7 +7,7 @@ import type { Grade } from "@/lib/answers/grade";
 import { MAX_ROLEPLAY_REPLY_CHARS, ROLEPLAY_MAX_GOALS, ROLEPLAY_MAX_TURNS } from "@/lib/answers/roleplay";
 import { MAX_SENTENCE_CHARS } from "@/lib/answers/sentence-check";
 import { isCheckpointDay } from "@/lib/content/checkpoint-schema";
-import { CHECKLIST_MAX, EXERCISE_ID_PATTERN } from "@/lib/content/schema";
+import { CHECKLIST_MAX, EXERCISE_ID_PATTERN, PHONEME_DRILL_ID_PATTERN } from "@/lib/content/schema";
 import { GENERATED_ID_PATTERN } from "@/lib/drills/generated";
 import { MAX_DRILL_ROUND } from "@/lib/progress/config";
 
@@ -21,8 +21,9 @@ export const API = {
   completeCheckpoint: "/api/checkpoints/complete",
 } as const;
 
-// a lesson or checkpoint exercise, or a vocab drill item generated from the word bank (drill and retest only: the handler checks)
-const exerciseId = z.string().max(400).refine((s) => EXERCISE_ID_PATTERN.test(s) || GENERATED_ID_PATTERN.test(s), "unknown exercise id format");
+// a lesson or checkpoint exercise, a vocab drill item generated from the word bank, or a sound drill item (content/drills/);
+// the last two are drill and retest only: the handler checks
+const exerciseId = z.string().max(400).refine((s) => EXERCISE_ID_PATTERN.test(s) || GENERATED_ID_PATTERN.test(s) || PHONEME_DRILL_ID_PATTERN.test(s), "unknown exercise id format");
 const index = z.number().int().min(0).max(1000);
 
 // Postgres jsonb refuses U+0000 and unpaired surrogates (22P05); one such item must be `invalid`, not a 500.

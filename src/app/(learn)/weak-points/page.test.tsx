@@ -32,6 +32,21 @@ describe("weak-points page", () => {
     expect(screen.queryByRole("navigation")).toBeNull();
   });
 
+  it("a sound with a drill file offers its drill; a sound without one says there is no sound drill yet", async () => {
+    const point = (key: string, over: object) => ({
+      angle: "phoneme", key, errorRate: 0.6, attempts: 6, status: "not_started", passedOn: null, tag: `weakness:${key}`, recommended: false, retests: [],
+      label: { th: `เสียง ${key.slice(8)}`, en: null }, primary: null, secondary: null, note: null, ...over,
+    });
+    query.result = {
+      today: "2026-06-15", fixed: [],
+      points: [point("phoneme:th", { primary: "drill" }), point("phoneme:v", { note: "sound" })],
+    } as unknown as WeakPointsPage;
+    await show();
+    expect(screen.getAllByRole("link").some((a) => a.getAttribute("href") === "/weak-points/drill?w=weakness%3Aphoneme%3Ath")).toBe(true);
+    expect(screen.getAllByRole("link").some((a) => a.getAttribute("href")?.includes("phoneme%3Av"))).toBe(false);
+    expect(screen.getByText(/ยังไม่มีบทฝึกเรื่องเสียง/)).toBeInTheDocument();
+  });
+
   it("shows the database error screen when it cannot read", async () => {
     query.result = new Error("down");
     await show();

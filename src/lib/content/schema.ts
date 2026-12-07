@@ -178,6 +178,52 @@ export const vocabItemSchema = z.strictObject({
 });
 export const vocabFileSchema = z.array(vocabItemSchema);
 
+// --- sound drill files: content/drills/phoneme-<code>.json (docs/CONTENT_SCHEMA.md "คลังบทฝึกเสียง") -----------------------
+
+/** A sound drill file's phoneme code: the same code as `phoneme_intro.phoneme`, lower-case letters only (it is in the file name and the ids). */
+export const PHONEME_DRILL_CODE_PATTERN = /^[a-z]+$/;
+/** The kind segment of a drill id, one per allowed exercise type. */
+export const PHONEME_DRILL_KINDS = { minimal_pair: "pair", listen_choose: "listen", repeat_after_me: "say" } as const;
+/**
+ * `p<code>-<kind>-NN` (kind = pair | listen | say): never a lesson (`d…`), checkpoint (`c…`) or generated (`g.…`) id, and the
+ * second segment is never `vocab` (attemptSkill reads that as a vocabulary item). Also used by the attempts API contract.
+ */
+export const PHONEME_DRILL_ID_PATTERN = /^p([a-z]+)-(pair|listen|say)-\d{2}$/;
+export const isPhonemeDrillId = (id: string): boolean => PHONEME_DRILL_ID_PATTERN.test(id);
+export function phonemeDrillIdKind(id: string): { code: string; kind: string } | null {
+  const m = PHONEME_DRILL_ID_PATTERN.exec(id);
+  return m ? { code: m[1], kind: m[2] } : null;
+}
+const ipaSymbol = z.string().regex(/^\/[^\s/]+\/$/, "must be one IPA symbol between slashes, e.g. /θ/");
+const drillFields = {
+  id: z.string().regex(PHONEME_DRILL_ID_PATTERN, "drill exercise id must look like p<code>-<pair|listen|say>-NN, e.g. pth-pair-01"),
+  /** Required here (optional in lessons): it must name the file's sound (rule "phoneme-drill"), so every attempt gets its tag. */
+  phonemes: z.array(text).min(1),
+  /** 1 easy .. 3 hard: a drill and a retest are each shown easy to hard. */
+  difficulty: z.number().int().min(1).max(3),
+};
+/** The exercise types a sound drill may hold: existing types only (no new component). */
+export const phonemeDrillExerciseSchema = z.discriminatedUnion("type", [
+  minimalPairSchema.extend(drillFields), listenChooseSchema.extend(drillFields), repeatAfterMeSchema.extend(drillFields),
+]);
+export const phonemeDrillSchema = z.strictObject({
+  phoneme: z.string().regex(PHONEME_DRILL_CODE_PATTERN, "phoneme code must be lower-case letters (the code of phoneme_intro.phoneme)"),
+  ipa: ipaSymbol,
+  /** The sounds Thai learners put in its place; a minimal pair that swaps the sound must swap it with one of these. */
+  contrast: z.array(ipaSymbol).min(1).optional(),
+  title: bilingual,
+  /** How to make the sound and what Thai learners usually say instead: shown before the drill. */
+  tipTh: thai,
+  /** Words the items use that have no vocab entry: their IPA (checked like the bank's) and a Thai meaning. */
+  glossary: z.record(
+    z.string().regex(/^[a-z]+$/, "glossary key must be one lower-case word"),
+    z.strictObject({ ipa: z.strictObject({ us: text, uk: text }), th: thai }),
+  ).optional(),
+  exercises: z.array(phonemeDrillExerciseSchema).min(1),
+});
+export type PhonemeDrill = z.infer<typeof phonemeDrillSchema>;
+export type PhonemeDrillExercise = z.infer<typeof phonemeDrillExerciseSchema>;
+
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type ExerciseType = Exercise["type"];
 export type ExerciseOf<T extends ExerciseType> = Extract<Exercise, { type: T }>;

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { ZodType } from "zod";
 import { checkpointSchema, isCheckpointDay, type Checkpoint } from "./checkpoint-schema";
-import { lessonSchema, vocabItemSchema, type Lesson, type VocabItem } from "./schema";
+import { PHONEME_DRILL_CODE_PATTERN, lessonSchema, phonemeDrillSchema, vocabItemSchema, type Lesson, type PhonemeDrill, type VocabItem } from "./schema";
 
 /** `rule` names a content rule family (src/lib/content/rules/); the CLI groups problems by it. */
 export type Problem = { file: string; id?: string; message: string; rule?: string;
@@ -12,8 +12,9 @@ export type Problem = { file: string; id?: string; message: string; rule?: strin
 export type LoadedLesson = { file: string; lesson: Lesson };
 export type LoadedVocab = { file: string; items: VocabItem[] };
 export type LoadedCheckpoint = { file: string; checkpoint: Checkpoint };
-/** `checkpoints` is optional so content built without any (tests, fixtures) still compiles. */
-export type ContentData = { lessons: LoadedLesson[]; vocab: LoadedVocab[]; checkpoints?: LoadedCheckpoint[]; failedVocabIds?: string[] };
+export type LoadedPhonemeDrill = { file: string; drill: PhonemeDrill };
+/** `checkpoints` and `drills` are optional so content built without any (tests, fixtures) still compiles. */
+export type ContentData = { lessons: LoadedLesson[]; vocab: LoadedVocab[]; checkpoints?: LoadedCheckpoint[]; drills?: LoadedPhonemeDrill[]; failedVocabIds?: string[] };
 
 export class ContentError extends Error {
   constructor(readonly problems: Problem[]) {
@@ -164,8 +165,31 @@ export function readContent(root: string): ContentData & { problems: Problem[] }
       if (r.data) checkpoints.push({ file: display, checkpoint: r.data });
     }
   }
-  return { lessons, vocab, checkpoints, failedVocabIds, problems };
+
+  // drills/ is optional too: one sound drill file per phoneme code (docs/CONTENT_SCHEMA.md "คลังบทฝึกเสียง")
+  const drills: LoadedPhonemeDrill[] = [];
+  const drillDir = path.join(root, "drills");
+  if (isDir(drillDir)) {
+    for (const e of fs.readdirSync(/*turbopackIgnore: true*/ drillDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const abs = path.join(drillDir, e.name);
+      const display = displayName(root, abs);
+      const m = PHONEME_DRILL_FILE.exec(e.name);
+      if (!e.isFile() || !m) {
+        problems.push({ file: display, message: "unexpected entry in drills/ (only regular files named phoneme-<code>.json, code = lower-case letters, are allowed)" });
+        continue;
+      }
+      const r = parseFile(abs, display, phonemeDrillSchema);
+      problems.push(...r.problems);
+      if (!r.data) continue;
+      if (r.data.phoneme !== m[1]) problems.push({ file: display, message: codeMismatch(r.data.phoneme, m[1]) });
+      else drills.push({ file: display, drill: r.data });
+    }
+  }
+  return { lessons, vocab, checkpoints, drills, failedVocabIds, problems };
 }
+
+const PHONEME_DRILL_FILE = /^phoneme-([a-z]+)\.json$/;
+const codeMismatch = (inFile: string, inName: string) => `the file says phoneme "${inFile}" but its name is for "${inName}" (rename the file or fix phoneme)`;
 
 const defaultRoot = () => path.resolve(process.cwd(), "content");
 
@@ -187,6 +211,18 @@ export function loadCheckpoint(afterDay: number, root = defaultRoot()): Checkpoi
   const r = parseFile(abs, display, checkpointSchema);
   if (!r.data) throw new ContentError(r.problems);
   if (r.data.afterDay !== afterDay) throw new ContentError([{ file: display, message: `the file says afterDay ${r.data.afterDay} but checkpoint ${afterDay} was requested (rename the file or fix afterDay)` }]);
+  return r.data;
+}
+
+/** The sound drill file of phoneme `code`; throws ContentError when the code is not a file name, or the file is missing or invalid. */
+export function loadPhonemeDrill(code: string, root = defaultRoot()): PhonemeDrill {
+  if (!PHONEME_DRILL_CODE_PATTERN.test(code)) throw new ContentError([{ file: "drills", message: `"${code}" is not a phoneme code a drill file can have (lower-case letters)` }]);
+  const abs = path.join(root, "drills", `phoneme-${code}.json`);
+  const display = displayName(root, abs);
+  if (!fs.existsSync(abs)) throw new ContentError([{ file: display, message: "file not found" }]);
+  const r = parseFile(abs, display, phonemeDrillSchema);
+  if (!r.data) throw new ContentError(r.problems);
+  if (r.data.phoneme !== code) throw new ContentError([{ file: display, message: codeMismatch(r.data.phoneme, code) }]);
   return r.data;
 }
 

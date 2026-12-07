@@ -38,7 +38,7 @@ describe("drill and retest pages", () => {
   it("asks for the drill or the retest of that weakness and plays it", async () => {
     query.result = {
       kind: "ready", mode: "drill", tag: TAG, label: { th: "เขียนตามคำบอก", en: null }, angle: "exerciseType", items: [], vocabIds: [],
-      meta: { weakness: TAG, date: "2026-06-15", round: 0 }, before: 0.4, earlier: [], priorPassOn: null, resume: null,
+      meta: { weakness: TAG, date: "2026-06-15", round: 0 }, before: 0.4, earlier: [], priorPassOn: null, resume: null, explainTh: null,
     };
     render(await DrillPage(params(TAG)));
     expect(screen.getByText("APP drill 0")).toBeInTheDocument();

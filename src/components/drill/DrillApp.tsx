@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { VocabLookup } from "@/components/exercises/types";
+import { useExerciseAudio } from "@/components/audio/AudioControls";
 import { UnsavedGuard } from "@/components/player/UnsavedNote";
 import { buttonClass } from "@/components/ui/button-styles";
 import { StatusScreen } from "@/components/ui/StatusScreen";
@@ -34,6 +35,8 @@ export type DrillAppProps = {
   priorPassOn: string | null;
   /** A session of this set left midway today: continued, its stored answers counted at the end. */
   resume: SessionProgress | null;
+  /** A sound drill: how to make the sound (the drill file's tip), shown under the explanation. */
+  explainTh?: string | null;
   /** Tests pass fakes; the page uses the app-wide queue. */
   sink?: SyncSink;
   unsaved?: Pick<HttpSink, "getState" | "subscribe">;
@@ -43,7 +46,7 @@ export type DrillAppProps = {
 
 const TEXT = "text-[15px] leading-relaxed text-muted";
 
-export function DrillApp({ mode, items, vocab, meta, angle, label, before, earlier, priorPassOn, resume, sink: sinkProp, unsaved, results }: DrillAppProps) {
+export function DrillApp({ mode, items, vocab, meta, angle, label, before, earlier, priorPassOn, resume, explainTh = null, sink: sinkProp, unsaved, results }: DrillAppProps) {
   const [playing, setPlaying] = useState(false);
   const [sink] = useState<SyncSink>(() => sinkProp ?? getSyncSink());
   const view = unsaved ?? (sinkProp ? undefined : getSyncSink());
@@ -62,6 +65,9 @@ export function DrillApp({ mode, items, vocab, meta, angle, label, before, earli
   const done = resume?.answered.length ?? 0;
   const name = `${label.th}${label.en ? ` ${label.en}` : ""}`;
   const retest = mode === "retest";
+  // every item of a sound retest needs English speech: without it no answer can be given and the round never reaches 8
+  const speech = useExerciseAudio("Hello");
+  const noSpeech = retest && angle === "phoneme" && speech.unavailable;
 
   if (!playing) {
     return (
@@ -69,13 +75,16 @@ export function DrillApp({ mode, items, vocab, meta, angle, label, before, earli
         title={<>{retest ? "บททดสอบ" : "บทฝึก"}: {label.th}{label.en ? <>{" "}<span lang="en">{label.en}</span></> : null}</>}
         actions={
           <>
-            <button type="button" onClick={() => setPlaying(true)} className={buttonClass("primary")}>
-              {done > 0 ? (retest ? "ทำบททดสอบต่อ" : "ฝึกต่อ") : retest ? "เริ่มทดสอบ" : "เริ่มฝึก"}
-            </button>
+            {noSpeech ? null : (
+              <button type="button" onClick={() => setPlaying(true)} className={buttonClass("primary")}>
+                {done > 0 ? (retest ? "ทำบททดสอบต่อ" : "ฝึกต่อ") : retest ? "เริ่มทดสอบ" : "เริ่มฝึก"}
+              </button>
+            )}
             <Link href={WEAK_POINTS_PATH} className={buttonClass("secondary")}>กลับไปหน้าจุดอ่อน</Link>
           </>
         }
       >
+        {noSpeech ? <p role="status" className={TEXT}>อุปกรณ์นี้เล่นเสียงภาษาอังกฤษไม่ได้ ทุกข้อของบททดสอบเสียงต้องฟัง จึงทำบททดสอบนี้บนอุปกรณ์นี้ไม่ได้ ลองบนอุปกรณ์หรือเบราว์เซอร์ที่มีเสียงภาษาอังกฤษ</p> : null}
         {done > 0 ? <p className={TEXT}>ทำต่อจากครั้งก่อนของวันนี้: ตอบไปแล้ว {done} จาก {items.length} ข้อ (คำตอบที่บันทึกแล้วนับรวมตอนจบ)</p> : null}
         {retest ? (
           <>
@@ -86,6 +95,7 @@ export function DrillApp({ mode, items, vocab, meta, angle, label, before, earli
         ) : (
           <>
             <p className={TEXT}>{explanationTh(angle)}</p>
+            {explainTh ? <p className={TEXT}>{explainTh}</p> : null}
             <p className={TEXT}>{items.length} ข้อ เรียงจากง่ายไปยาก คำตอบที่ถูกขึ้นทันทีหลังตอบแต่ละข้อ</p>
           </>
         )}

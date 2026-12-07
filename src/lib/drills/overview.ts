@@ -9,12 +9,12 @@ import { hasRole } from "@/lib/progress/sources";
 
 export type DrillStep = "drill" | "retest";
 /**
- * `sound`: no sound drills yet; `not_enough`: today's round cannot be built; `tomorrow`: passed today, retest again from
+ * `sound`: the sound has no drill file (content/drills/); `not_enough`: today's round cannot be built; `tomorrow`: passed today, retest again from
  * tomorrow; `new_today`: found only today (sets are built from what happened before the day began), ready tomorrow.
  */
 export type WeakPointNote = "sound" | "not_enough" | "tomorrow" | "new_today" | null;
-/** Whether today's round of a weakness can be played: yes, the content cannot fill it, or it became weak only today. */
-export type Availability = "ok" | "not_enough" | "new_today";
+/** Whether today's round of a weakness can be played: yes, the content cannot fill it, it became weak only today, or it is a sound without a drill file. */
+export type Availability = "ok" | "not_enough" | "new_today" | "sound";
 export type NextSteps = { primary: DrillStep | null; secondary: DrillStep | null; note: WeakPointNote };
 
 /**
@@ -22,7 +22,7 @@ export type NextSteps = { primary: DrillStep | null; secondary: DrillStep | null
  * not started -> ฝึก; in progress -> ทดสอบ (+ ฝึกอีกรอบ); awaiting a retest -> ทดสอบ (+ ฝึก), or "พรุ่งนี้" when it passed today.
  */
 export function nextSteps(p: { angle: Angle; status: DrillStatus; passedOn: string | null }, today: string, available: Availability): NextSteps {
-  if (p.angle === "phoneme") return { primary: null, secondary: null, note: "sound" };
+  if (available === "sound") return { primary: null, secondary: null, note: "sound" };
   const tomorrow = p.status === "awaiting_retest" && p.passedOn === today;
   if (available !== "ok") return { primary: null, secondary: null, note: tomorrow ? "tomorrow" : available };
   if (tomorrow) return { primary: null, secondary: "drill", note: "tomorrow" };
@@ -51,7 +51,7 @@ export function weakPointEntries(args: {
   const entries = points.map((p): WeakPointEntry => {
     const w = { angle: p.angle, key: p.key };
     const ev = evaluateWeakness(args.attempts, w, args.now, tz);
-    return { ...p, ...nextSteps(p, today, p.angle === "phoneme" ? "ok" : args.available(w)), tag: weaknessTag(w), recommended: recommended.has(weaknessTag(w)), retests: ev.sessions };
+    return { ...p, ...nextSteps(p, today, args.available(w)), tag: weaknessTag(w), recommended: recommended.has(weaknessTag(w)), retests: ev.sessions };
   });
 
   // fixed weaknesses are not in weakPoints(): find them among the weaknesses that have drill activity

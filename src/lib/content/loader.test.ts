@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { ContentError, loadAllLessons, loadCheckpoint, loadLesson, loadVocabBank, readContent } from "./loader";
+import { ContentError, loadAllLessons, loadCheckpoint, loadLesson, loadPhonemeDrill, loadVocabBank, readContent } from "./loader";
 import { validateContentDir } from "./validate";
 
 const bi = { en: "Hello", th: "สวัสดี" };
@@ -266,5 +266,53 @@ describe("checkpoints/ folder", () => {
     expect(validateContentDir(root).problems.filter((p) => p.severity !== "warning")).toEqual([]);
     fs.mkdirSync(path.join(root, "checkpoints"));
     expect(validateContentDir(root).problems.filter((p) => p.severity !== "warning")).toEqual([]);
+  });
+});
+
+describe("drills/ folder (sound drill files phoneme-<code>.json)", () => {
+  const drill = (phoneme = "th") => ({
+    phoneme, ipa: "/θ/", title: { en: "The sound /θ/", th: "เสียง /θ/" }, tipTh: "แลบลิ้น",
+    exercises: [{ id: `p${phoneme}-pair-01`, type: "minimal_pair", instruction: { th: "ฟัง" }, phonemes: [phoneme], difficulty: 1, pairs: [{ a: "three", b: "tree", answer: "a" }] }],
+  });
+  const base = () => {
+    write("lessons/day-001.json", lesson(1));
+    write("vocab/oxford-3000/a1.json", [word]);
+  };
+
+  it("is optional: no folder gives no drills and no problem", () => {
+    base();
+    const r = readContent(root);
+    expect(r.problems).toEqual([]);
+    expect(r.drills ?? []).toEqual([]);
+  });
+  it("loads phoneme-<code>.json files sorted by name with the display path", () => {
+    base();
+    write("drills/phoneme-v.json", drill("v"));
+    write("drills/phoneme-th.json", drill("th"));
+    const r = readContent(root);
+    expect(r.problems).toEqual([]);
+    expect(r.drills?.map((d) => [d.file, d.drill.phoneme])).toEqual([["content/drills/phoneme-th.json", "th"], ["content/drills/phoneme-v.json", "v"]]);
+  });
+  it.each(["phoneme-TH.json", "th.json", "phoneme-th.json.bak", "phoneme-used-to.json", "notes.txt"])("reports a wrongly named entry %s", (name) => {
+    base();
+    write(`drills/${name}`, drill());
+    const r = readContent(root);
+    expect(r.problems).toEqual([{ file: `content/drills/${name}`, message: expect.stringContaining("phoneme-<code>.json") }]);
+  });
+  it("reports a file whose phoneme is not the code in its name, and schema errors with the path", () => {
+    base();
+    write("drills/phoneme-dh.json", drill("th"));
+    write("drills/phoneme-v.json", { ...drill("v"), tip: "x" });
+    const out = readContent(root).problems.map((p) => `${p.file}: ${p.message}`).join("\n");
+    expect(out).toMatch(/phoneme-dh\.json: .*phoneme "th".*dh/);
+    expect(out).toMatch(/phoneme-v\.json: .*tip/);
+  });
+  it("loadPhonemeDrill returns the file, throws for an invalid, a mismatched or a missing one", () => {
+    write("drills/phoneme-th.json", drill("th"));
+    write("drills/phoneme-v.json", drill("th"));
+    expect(loadPhonemeDrill("th", root).exercises).toHaveLength(1);
+    expect(() => loadPhonemeDrill("v", root)).toThrow(ContentError);
+    expect(() => loadPhonemeDrill("z", root)).toThrow(/phoneme-z\.json.*file not found/s);
+    expect(() => loadPhonemeDrill("../x", root)).toThrow(ContentError);
   });
 });

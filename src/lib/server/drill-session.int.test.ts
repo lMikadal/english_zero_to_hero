@@ -6,7 +6,7 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { attempts, progress } from "@/db/schema";
 import { cleanDatabase, connectTestDb } from "@/db/test-utils";
 import type { Lesson } from "@/lib/content/schema";
-import { dictationLesson } from "@/lib/drills/test-fixtures";
+import { dictationLesson, phonemeDrillFixture } from "@/lib/drills/test-fixtures";
 import { weaknessTag } from "@/lib/progress/weakness";
 import { getDrillPage, getWeakPointsPage, getWeakPointsSummary, type DrillSessionContent } from "./drill-session";
 import { NOW, seedLocal } from "./test-helpers";
@@ -20,7 +20,8 @@ const full = (day: number): Lesson => ({
   day, phase: 1, week: 1, type: "lesson", cefr: "A1", title: { en: "x", th: "ไทย" }, objectives: [{ en: "x", th: "ไทย" }], estimatedMinutes: 10,
   vocab: [], sections: dictationLesson(day, 20).lesson.sections,
 });
-const content: DrillSessionContent = { getLesson: (d) => (d <= 2 ? full(d) : null), getVocab: () => null };
+const TH_FILE = phonemeDrillFixture(16, 8);
+const content: DrillSessionContent = { getLesson: (d) => (d <= 2 ? full(d) : null), getVocab: () => null, getPhonemeDrill: (code) => (code === "th" ? TH_FILE : null) };
 const lookups = { word: () => null, ipa: () => "θ" };
 
 /** `n` lesson answers to dictations of day 1, `wrong` of them wrong, yesterday. */
@@ -59,8 +60,49 @@ describe("getWeakPointsPage", () => {
     expect(page.today).toBe("2026-11-25");
     const byKey = Object.fromEntries(page.points.map((p) => [p.key, p]));
     expect(byKey.dictation).toMatchObject({ status: "not_started", primary: "drill", note: null, label: { th: "เขียนตามคำบอก", en: null } });
-    expect(byKey["phoneme:th"]).toMatchObject({ primary: null, note: "sound", label: { th: "เสียง θ", en: null } });
+    expect(byKey["phoneme:th"]).toMatchObject({ primary: "drill", note: null, label: { th: "เสียง θ", en: null } });
     expect(byKey.listening).toMatchObject({ status: "not_started", primary: "drill", label: { th: "ทักษะการฟัง", en: null } });
+  });
+});
+
+describe("sound weak points (content/drills/phoneme-<code>.json)", () => {
+  it("the list offers the drill of a sound that has a file, and says there is no sound drill yet for one without", async () => {
+    await lessonAnswers(6, 4, ["phoneme:th", "phoneme:v"]);
+    const page = await getWeakPointsPage(db, userId, NOW, content, lookups);
+    const byKey = Object.fromEntries(page.points.map((p) => [p.key, p]));
+    expect(byKey["phoneme:th"]).toMatchObject({ primary: "drill", note: null });
+    expect(byKey["phoneme:v"]).toMatchObject({ primary: null, secondary: null, note: "sound" });
+  });
+
+  it("the drill and the retest pages play the file's items with its tip; a sound without a file is blocked as 'sound'", async () => {
+    await lessonAnswers(6, 4, ["phoneme:th", "phoneme:v"]);
+    const TH = { angle: "phoneme", key: "phoneme:th" } as const;
+    const drill = await getDrillPage(db, userId, NOW, TH, "drill", content, lookups);
+    const retest = await getDrillPage(db, userId, NOW, TH, "retest", content, lookups);
+    if (drill.kind !== "ready" || retest.kind !== "ready") throw new Error("expected ready pages");
+    const ids = new Set(TH_FILE.exercises.map((e) => e.id));
+    expect([...drill.items, ...retest.items].every((i) => ids.has(i.id))).toBe(true);
+    expect(retest.items).toHaveLength(8);
+    expect(drill.explainTh).toBe(TH_FILE.tipTh);
+    expect(drill.meta).toEqual({ weakness: "weakness:phoneme:th", date: "2026-11-25", round: 0 });
+    expect(await getDrillPage(db, userId, NOW, { angle: "phoneme", key: "phoneme:v" }, "drill", content, lookups)).toMatchObject({ kind: "blocked", reason: "sound" });
+  });
+});
+
+describe("a sound drill file that cannot be loaded", () => {
+  it("leaves the list, the /practice summary and the drill page working, reading the file once per request", async () => {
+    await lessonAnswers(6, 4, ["phoneme:th"]);
+    let reads = 0;
+    const broken: DrillSessionContent = { ...content, getPhonemeDrill: () => { reads += 1; throw new Error("broken file"); } };
+    const page = await getWeakPointsPage(db, userId, NOW, broken, lookups);
+    expect(page.points.find((p) => p.key === "phoneme:th")).toMatchObject({ primary: null, note: "sound" });
+    expect(page.points.find((p) => p.key === "dictation")).toMatchObject({ primary: "drill" });
+    expect(reads).toBe(1);
+    reads = 0;
+    const summary = await getWeakPointsSummary(db, userId, NOW, lookups, broken);
+    expect(summary.points.find((p) => p.key === "phoneme:th")).toMatchObject({ note: "sound" });
+    expect(reads).toBe(1);
+    expect(await getDrillPage(db, userId, NOW, { angle: "phoneme", key: "phoneme:th" }, "drill", broken, lookups)).toMatchObject({ kind: "blocked", reason: "sound" });
   });
 });
 
@@ -95,9 +137,9 @@ describe("getDrillPage", () => {
     expect(await getDrillPage(db, userId, NOW, DICTATION, "retest", content, lookups)).toMatchObject({ kind: "blocked", reason: "tomorrow" });
   });
 
-  it("a sound, or something that is not weak now, offers nothing", async () => {
-    await lessonAnswers(6, 4, ["phoneme:th"]);
-    expect(await getDrillPage(db, userId, NOW, { angle: "phoneme", key: "phoneme:th" }, "drill", content, lookups)).toMatchObject({ kind: "blocked", reason: "sound" });
+  it("a sound without a drill file, or something that is not weak now, offers nothing", async () => {
+    await lessonAnswers(6, 4, ["phoneme:ae"]);
+    expect(await getDrillPage(db, userId, NOW, { angle: "phoneme", key: "phoneme:ae" }, "drill", content, lookups)).toMatchObject({ kind: "blocked", reason: "sound" });
     expect(await getDrillPage(db, userId, NOW, { angle: "skill", key: "reading" }, "drill", content, lookups)).toMatchObject({ kind: "blocked", reason: "not_weak" });
   });
 

@@ -10,7 +10,8 @@ import type { AttemptLike, SrsReviewLike } from "@/lib/progress/types";
 import { oftenForgotten } from "@/lib/progress/vocab";
 import { compareRates, groupStats, type Weakness } from "@/lib/progress/weakness";
 import { planRound } from "./plan";
-import { exerciseTypePool, skillPool, vocabDrillWords, vocabPool, type FinishedLesson } from "./pools";
+import { exerciseTypePool, phonemeDrillDay, phonemePool, skillPool, vocabDrillWords, vocabPool, type FinishedLesson } from "./pools";
+import type { PhonemeDrill } from "@/lib/content/schema";
 import { drillSeed } from "./seed";
 import type { DrillItem, DrillMode } from "./types";
 
@@ -27,12 +28,18 @@ export type DrillContent = {
   lesson(day: number): FinishedLesson["lesson"] | null;
   /** The English word of a vocab id, or null when it is not in the bank. */
   word(vocabId: string): string | null;
+  /** The sound drill file of a phoneme code (content/drills/phoneme-<code>.json), or null. May throw for a broken file: no drill then. */
+  phonemeDrill?(code: string): PhonemeDrill | null;
 };
 
 export type DrillSession =
   | { ok: true; drill: DrillItem[]; retest: DrillItem[] }
-  /** `sound`: no drill library for sounds yet. `not_enough`: the content cannot fill a drill and a retest without repeats. */
-  | { ok: false; reason: "sound" | "not_enough" };
+  /**
+   * `sound`: the sound has no drill file. `unavailable`: its file exists but cannot be loaded now (pages show it as `sound`;
+   * POST /api/attempts answers 503 so queued answers are retried, not rejected). `not_enough`: the content cannot fill a
+   * drill and a retest without repeats.
+   */
+  | { ok: false; reason: "sound" | "unavailable" | "not_enough" };
 
 /** Words whose cards lapsed (Again on a card in Review) at least 3 times before `cutoff`, worst first: oftenForgotten as of then. */
 export function forgottenAsOf(reviews: readonly SrsReviewLike[], cutoff: Date): string[] {
@@ -68,8 +75,11 @@ function pool(data: DrillData, content: DrillContent, w: Weakness, cutoff: Date,
   const lessons = finishedLessons(data, content, cutoff);
   const before = data.attempts.filter((a) => a.createdAt.getTime() < cutoff.getTime());
   switch (w.angle) {
-    case "phoneme":
-      return [];
+    case "phoneme": {
+      const drill = phonemeDrillOf(content, w);
+      const day = phonemeDrillDay(w.key.slice("phoneme:".length), lessons);
+      return drill && day !== null ? phonemePool(drill, day, seed) : [];
+    }
     case "exerciseType":
       return exerciseTypePool(w.key, lessons, before, seed);
     case "skill":
@@ -84,9 +94,29 @@ function pool(data: DrillData, content: DrillContent, w: Weakness, cutoff: Date,
   }
 }
 
+/** The drill file of a sound weakness: none (no file, or not a sound), loaded, or present but failing to load. */
+export type PhonemeDrillLoad = { kind: "none" } | { kind: "ok"; drill: PhonemeDrill } | { kind: "error"; error: unknown };
+export function loadPhonemeDrillOf(content: DrillContent, w: Weakness): PhonemeDrillLoad {
+  if (w.angle !== "phoneme") return { kind: "none" };
+  try {
+    const drill = content.phonemeDrill?.(w.key.slice("phoneme:".length)) ?? null;
+    return drill ? { kind: "ok", drill } : { kind: "none" };
+  } catch (error) {
+    return { kind: "error", error };
+  }
+}
+/** The drill file of a sound weakness, or null (no file, a broken one, or not a sound): what the pages need. */
+export function phonemeDrillOf(content: DrillContent, w: Weakness): PhonemeDrill | null {
+  const load = loadPhonemeDrillOf(content, w);
+  return load.kind === "ok" ? load.drill : null;
+}
+
 /** The drill and retest of weakness `w` on local date `date` (YYYY-MM-DD, the learner's zone), round `round` (0 first). */
 export function buildDrillSession(data: DrillData, content: DrillContent, w: Weakness, date: string, round: number): DrillSession {
-  if (w.angle === "phoneme") return { ok: false, reason: "sound" };
+  if (w.angle === "phoneme") {
+    const load = loadPhonemeDrillOf(content, w);
+    if (load.kind !== "ok") return { ok: false, reason: load.kind === "none" ? "sound" : "unavailable" };
+  }
   const cutoff = localMidnight(date, resolveTimeZone(data.timeZone));
   const plan = planRound(pool(data, content, w, cutoff, drillSeed(data.userId, w, date)), round);
   return plan ? { ok: true, ...plan } : { ok: false, reason: "not_enough" };

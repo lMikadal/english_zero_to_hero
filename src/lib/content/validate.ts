@@ -206,6 +206,16 @@ export function checkContent(data: ContentData): Problem[] {
       }
     }
   }
+
+  // sound drill files (content/drills/): the same repo-wide id map and answer checks; the drill rules are rules/phoneme-drill.ts
+  for (const { file, drill } of data.drills ?? []) {
+    for (const ex of drill.exercises) {
+      const prev = exerciseIds.get(ex.id);
+      if (prev) add(file, `duplicate exercise id ${ex.id} (also in ${prev})`, ex.id);
+      else exerciseIds.set(ex.id, file);
+      for (const msg of answerProblems(ex)) add(file, msg, ex.id);
+    }
+  }
   return problems;
 }
 
