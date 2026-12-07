@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ThemePicker } from "./ThemePicker";
 
@@ -44,5 +44,31 @@ describe("ThemePicker", () => {
     expect(document.documentElement.dataset.theme).toBe("light");
     expect(document.cookie).toContain("ezh-theme=light");
     expect(screen.getByRole("radio", { name: "สว่าง" })).toBeChecked();
+  });
+
+  it("on mount it shows the choice stored in the cookie, not a stale initial value (a page restored by the router)", () => {
+    document.cookie = "ezh-theme=dark; path=/";
+    render(<ThemePicker initial="light" />);
+    expect(screen.getByRole("radio", { name: "มืด" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "สว่าง" })).not.toBeChecked();
+  });
+
+  it("re-reads the cookie when the browser shows the page from its back/forward cache (pageshow persisted)", () => {
+    document.cookie = "ezh-theme=light; path=/";
+    render(<ThemePicker initial="light" />);
+    expect(screen.getByRole("radio", { name: "สว่าง" })).toBeChecked();
+    document.cookie = "ezh-theme=system; path=/"; // chosen on another page meanwhile
+    act(() => {
+      const shown = new Event("pageshow");
+      Object.defineProperty(shown, "persisted", { value: true });
+      window.dispatchEvent(shown);
+    });
+    expect(screen.getByRole("radio", { name: "ตามเครื่อง" })).toBeChecked();
+  });
+
+  it("with no cookie it follows the theme on <html>", () => {
+    document.documentElement.dataset.theme = "dark";
+    render(<ThemePicker initial="system" />);
+    expect(screen.getByRole("radio", { name: "มืด" })).toBeChecked();
   });
 });
