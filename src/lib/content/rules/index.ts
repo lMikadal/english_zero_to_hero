@@ -24,6 +24,7 @@ import { checkGrammarNotYet } from "./grammar-not-yet";
 import { checkPhonemeTagSounds, checkPhonemeTags } from "./phoneme-tags";
 import { checkNoteExampleAccept } from "./note-example-accept";
 import { checkPhonemeIntroExamples } from "./phoneme-intro-examples";
+import { checkPhonemeDrillCopies, checkPhonemeDrillFiles, checkPhonemeDrillPairs, checkPhonemeDrillShared, checkPhonemeDrillWords } from "./phoneme-drill";
 import { checkPhraseLint } from "./phrase-lint";
 import { checkReviewDictation } from "./review-dictation";
 import { checkStativeContinuous } from "./stative-continuous";
@@ -109,7 +110,7 @@ const BONUS_AWARE: readonly ((ctx: RuleContext) => Problem[])[] = [checkGlossUni
  */
 export function checkContentRules(data: ContentData): Problem[] {
   const ctx = buildContext(data);
-  const entriesOnly: RuleContext = { lessons: [], checkpoints: [], units: [], taughtIn: new Map(), bank: ctx.bonus, bonus: new Map() };
+  const entriesOnly: RuleContext = { lessons: [], checkpoints: [], units: [], taughtIn: new Map(), bank: ctx.bonus, bonus: new Map(), drills: [] };
   return allRules().flatMap((rule) =>
     BONUS_AWARE.includes(rule)
       ? rule(ctx)
@@ -288,5 +289,10 @@ function allRules(): ((ctx: RuleContext) => Problem[])[] {
     checkVocabMatch,
     checkNewWordsPerDay,
     checkCheckpoints,
+    checkPhonemeDrillFiles,
+    checkPhonemeDrillWords,
+    checkPhonemeDrillPairs,
+    checkPhonemeDrillCopies,
+    checkPhonemeDrillShared,
   ];
 }

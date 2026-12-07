@@ -43,6 +43,15 @@ export const SKILL_DRILL_LESSON_DAYS = 14;
 export const VOCAB_DRILL_MAX_WORDS = 12;
 /** Words per generated vocab_match item (at most). */
 export const VOCAB_MATCH_SIZE = 4;
+/**
+ * A sound drill file (content/drills/phoneme-<code>.json) needs at least 24 items, at least 16 of them graded. Round 0 needs 8
+ * graded items for the retest and 8 items for the drill (graded ones only while 8 stay for the retest): 16 items with 8 graded
+ * would do. 16 graded means the retest draws its 8 from at least 16, so it changes from day to day (seeded) instead of being
+ * the same 8 items every day. It guarantees ONE round a day: a round uses up to 12 + 8 = 20 items, so a second round is
+ * guaranteed only from 36 items with 28 graded (docs/CONTENT_SCHEMA.md "คลังบทฝึกเสียง").
+ */
+export const PHONEME_DRILL_MIN_ITEMS = 24;
+export const PHONEME_DRILL_MIN_GRADED = 16;
 /** Highest round number a drill or retest may name (rounds start at 0 each local day). */
 export const MAX_DRILL_ROUND = 50;
 

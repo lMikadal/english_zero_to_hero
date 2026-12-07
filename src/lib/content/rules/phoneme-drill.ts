@@ -1,0 +1,256 @@
+// Rule "phoneme-drill" (ERROR): the sound drill files content/drills/phoneme-<code>.json (docs/CONTENT_SCHEMA.md "คลังบทฝึกเสียง").
+// - files: the code is declared by a lesson's phoneme_intro with the same sound; >= 24 items, >= 16 graded
+//   (PHONEME_DRILL_MIN_ITEMS / _GRADED, why in src/lib/progress/config.ts); every item names the code in `phonemes`; an id is
+//   p<code>-<kind of its type>-NN. Repo-wide id uniqueness and the answer checks are checkContent's (validate.ts).
+// - words: a pair word, a choice and a one-word repeat need IPA: a vocab entry (course bank or bonus deck) or the file's
+//   glossary; a word of a sentence (audioText, a longer repeat) is a headword or an inflected form (`forms`) of an entry, or a
+//   glossary word; a repeat of more than one word carries its own `ipa`. A glossary word is not a vocab headword and is used.
+// - pairs and listen items: a pair differs by exactly one sound in the US and in the UK IPA (oneSoundChange, the counting of
+//   minimal-pair-accents) and that sound is the file's (swapped with a `contrast` sound when the file lists them, or inserted /
+//   deleted); a listen item's answer is said in its audio, some choice has the sound, and when the question names the sound
+//   the answer has it in both accents and no other choice has it in either.
+// - copies: no word pair, audio or repeat text twice in a file; no item identical to a lesson or checkpoint exercise.
+// - shared: the lesson sound checks (pronunciation, phoneme-tags' tag sounds, sound-words, word-blocklist) run on the drill
+//   files through a view where the drill is one pronunciation section and the bank also holds the bonus decks and the
+//   glossary; only problems in drill files are kept, under those rules' own names.
+import { isRetryable } from "@/lib/answers/grade";
+import { PHONEME_DRILL_MIN_GRADED, PHONEME_DRILL_MIN_ITEMS } from "@/lib/progress/config";
+import type { LoadedPhonemeDrill, Problem } from "../loader";
+import { PHONEME_DRILL_KINDS, phonemeDrillIdKind, type Exercise, type PhonemeDrill, type PhonemeDrillExercise, type VocabItem } from "../schema";
+import type { RuleContext, Unit } from "./context";
+import { oneSoundChange } from "./minimal-pair-accents";
+import { checkPhonemeTagSounds } from "./phoneme-tags";
+import { checkPronunciation, ipaContains, ipaTokens, namedIpaSymbols } from "./pronunciation";
+import { checkSoundWords } from "./sound-words";
+import { checkWordBlocklist } from "./word-blocklist";
+
+export const PHONEME_DRILL_RULE = "phoneme-drill";
+
+type Ipa = { us: string; uk: string };
+type Lexicon = { ipa: (word: string) => Ipa[] | null; known: (word: string) => boolean; headword: (word: string) => boolean };
+
+const symbolOf = (d: PhonemeDrill) => namedIpaSymbols(d.ipa)[0] ?? d.ipa;
+const problem = (file: string, id: string | undefined, message: string): Problem => ({ rule: PHONEME_DRILL_RULE, file, id, message });
+const lower = (s: string) => s.trim().toLowerCase();
+/** Word tokens, lower-case, clitics ('s 're 've 'll 'd 'm) dropped. */
+const tokens = (text: string): string[] => (text.toLowerCase().replace(/’/g, "'").match(/[a-z]+(?:'[a-z]+)*/g) ?? []).map((t) => t.replace(/'(s|re|ve|ll|d|m)$/, ""));
+/** Tokens that are not names: a capitalised word that does not start a sentence is a name (Sam, Ann). */
+function sentenceWords(text: string): string[] {
+  const out: string[] = [];
+  for (const m of text.matchAll(/[A-Za-z]+(?:['’][A-Za-z]+)*/g)) {
+    const before = text.slice(0, m.index).trimEnd();
+    const starts = before === "" || /[.!?]$/.test(before);
+    if (/^[A-Z]/.test(m[0]) && !starts) continue;
+    out.push(...tokens(m[0]));
+  }
+  return out;
+}
+
+function lexicon(ctx: RuleContext, drill: PhonemeDrill): Lexicon {
+  const ipa = new Map<string, Ipa[]>();
+  const forms = new Set<string>();
+  for (const { item } of [...ctx.bank.values(), ...ctx.bonus.values()]) {
+    const k = lower(item.word);
+    ipa.set(k, [...(ipa.get(k) ?? []), item.ipa]);
+    for (const f of Object.values(item.forms ?? {})) for (const t of tokens(f)) forms.add(t);
+  }
+  const headword = (w: string) => ipa.has(lower(w));
+  const gloss = drill.glossary ?? {};
+  return {
+    headword,
+    ipa: (w) => ipa.get(lower(w)) ?? (gloss[lower(w)] ? [gloss[lower(w)].ipa] : null),
+    known: (w) => headword(w) || forms.has(lower(w)) || lower(w) in gloss,
+  };
+}
+
+/** Symbols of each phoneme code, from the phoneme_intro items of the lessons (the same source as phoneme-tags). */
+function codeSymbols(ctx: RuleContext): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>();
+  for (const { lesson } of ctx.lessons) {
+    for (const s of lesson.sections) {
+      for (const e of s.exercises) {
+        if (e.type !== "phoneme_intro") continue;
+        const set = out.get(e.phoneme) ?? new Set<string>();
+        for (const sym of namedIpaSymbols(e.ipa)) set.add(sym);
+        out.set(e.phoneme, set);
+      }
+    }
+  }
+  return out;
+}
+
+export function checkPhonemeDrillFiles(ctx: RuleContext): Problem[] {
+  const out: Problem[] = [];
+  const symbols = codeSymbols(ctx);
+  for (const { file, drill } of ctx.drills) {
+    const code = drill.phoneme;
+    const declared = symbols.get(code);
+    if (!declared) out.push(problem(file, undefined, `no lesson has a phoneme_intro with phoneme "${code}", so attempts are never tagged phoneme:${code} and this drill can never be offered. Use the code of the sound as the lessons write it.`));
+    else if (!declared.has(symbolOf(drill))) out.push(problem(file, undefined, `ipa ${drill.ipa} is not the sound of "${code}" in the lessons (${[...declared].map((s) => `/${s}/`).join(" ")}).`));
+    const graded = drill.exercises.filter((e) => isRetryable(e.type)).length;
+    if (drill.exercises.length < PHONEME_DRILL_MIN_ITEMS) out.push(problem(file, undefined, `${drill.exercises.length} items; a sound drill file needs at least ${PHONEME_DRILL_MIN_ITEMS} (a drill of 8-12 and a retest of 8 that never repeats it).`));
+    if (graded < PHONEME_DRILL_MIN_GRADED) out.push(problem(file, undefined, `${graded} graded items (minimal_pair, listen_choose); a sound drill file needs at least ${PHONEME_DRILL_MIN_GRADED} so the retest of 8 is drawn from at least 16 and changes from day to day.`));
+    for (const ex of drill.exercises) {
+      if (!ex.phonemes.includes(code)) out.push(problem(file, ex.id, `phonemes ${JSON.stringify(ex.phonemes)} must include "${code}", the file's sound: the attempt's phoneme tags come from it.`));
+      const id = phonemeDrillIdKind(ex.id);
+      const kind = PHONEME_DRILL_KINDS[ex.type];
+      if (id?.code !== code) out.push(problem(file, ex.id, `an id in this file starts with p${code}- (p<code>-<kind>-NN)`));
+      else if (id.kind !== kind) out.push(problem(file, ex.id, `a ${ex.type} id is p${code}-${kind}-NN`));
+    }
+  }
+  return out;
+}
+
+/** The words an item names on its buttons or as a one-word text: they need IPA. And the words of its sentences: they need to be known. */
+function wordsOf(ex: PhonemeDrillExercise): { needIpa: string[]; sentence: string[] } {
+  switch (ex.type) {
+    case "minimal_pair": return { needIpa: ex.pairs.flatMap((p) => [p.a, p.b]).flatMap(tokens), sentence: [] };
+    case "listen_choose": return { needIpa: ex.choices.flatMap(tokens), sentence: sentenceWords(ex.audioText) };
+    case "repeat_after_me": {
+      const ws = sentenceWords(ex.text);
+      return tokens(ex.text).length === 1 && !ex.ipa ? { needIpa: ws, sentence: [] } : { needIpa: [], sentence: ws };
+    }
+  }
+}
+
+export function checkPhonemeDrillWords(ctx: RuleContext): Problem[] {
+  const out: Problem[] = [];
+  for (const { file, drill } of ctx.drills) {
+    const lex = lexicon(ctx, drill);
+    const used = new Set<string>();
+    for (const ex of drill.exercises) {
+      const { needIpa, sentence } = wordsOf(ex);
+      for (const w of [...needIpa, ...sentence]) used.add(w);
+      const noIpa = [...new Set(needIpa.filter((w) => !lex.ipa(w)))];
+      const unknown = [...new Set(sentence.filter((w) => !lex.known(w)))];
+      if (noIpa.length) out.push(problem(file, ex.id, `${noIpa.map((w) => `"${w}"`).join(", ")} ${noIpa.length === 1 ? "has" : "have"} no vocab entry, so the sound cannot be checked: add the word to the file's glossary with its US and UK IPA and a Thai meaning, or use a word of the vocab bank.`));
+      if (unknown.length) out.push(problem(file, ex.id, `${unknown.map((w) => `"${w}"`).join(", ")} ${unknown.length === 1 ? "is" : "are"} neither a vocab entry nor one of its forms: add ${unknown.length === 1 ? "it" : "them"} to the glossary, or use known words.`));
+      if (ex.type === "repeat_after_me" && tokens(ex.text).length > 1 && !ex.ipa) out.push(problem(file, ex.id, `a repeat of more than one word needs its own ipa (the sound is checked against it).`));
+    }
+    for (const word of Object.keys(drill.glossary ?? {})) {
+      if (lex.headword(word)) out.push(problem(file, undefined, `glossary "${word}" has a vocab entry: remove it from the glossary (the entry's IPA is used).`));
+      else if (!used.has(word)) out.push(problem(file, undefined, `glossary "${word}" is not used by any item: remove it.`));
+    }
+  }
+  return out;
+}
+
+/** The token of a symbol, and whether an IPA token is it (an r-coloured US vowel "ɑːr" is the vowel "ɑː" too). */
+const isSound = (token: string | null, sym: string) => token !== null && (token === sym || token === `${sym}r`);
+
+export function checkPhonemeDrillPairs(ctx: RuleContext): Problem[] {
+  const out: Problem[] = [];
+  for (const { file, drill } of ctx.drills) {
+    const lex = lexicon(ctx, drill);
+    const sym = ipaTokens(symbolOf(drill)).join("");
+    const contrast = drill.contrast?.map((c) => ipaTokens(namedIpaSymbols(c)[0] ?? c).join(""));
+    for (const ex of drill.exercises) {
+      if (ex.type === "minimal_pair") {
+        ex.pairs.forEach((p, n) => {
+          const a = lex.ipa(p.a);
+          const b = lex.ipa(p.b);
+          if (!a || !b) return; // reported by the words check
+          const why: string[] = [];
+          for (const accent of ["us", "uk"] as const) {
+            const changes = a.flatMap((x) => b.map((y) => oneSoundChange(x[accent], y[accent])));
+            const ofSound = changes.filter((c) => c && (isSound(c.from, sym) || isSound(c.to, sym)));
+            const ok = ofSound.filter((c) => {
+              const other = isSound(c!.from, sym) ? c!.to : c!.from;
+              return other === null || !contrast || contrast.some((s) => isSound(other, s));
+            });
+            if (ok.length) continue;
+            if (ofSound.length) {
+              const c = ofSound[0]!;
+              const other = isSound(c.from, sym) ? c.to : c.from;
+              why.push(`in the ${accent.toUpperCase()} IPA it swaps /${sym}/ with /${other}/, which is not in contrast ${JSON.stringify(drill.contrast)}`);
+            } else if (changes.some(Boolean)) why.push(`the one sound they differ by in the ${accent.toUpperCase()} IPA (${a[0][accent]} vs ${b[0][accent]}) is not /${sym}/`);
+            else why.push(`they do not differ by exactly one sound in the ${accent.toUpperCase()} IPA (${a[0][accent]} vs ${b[0][accent]})`);
+          }
+          if (why.length) out.push(problem(file, ex.id, `pairs[${n}] "${p.a}" - "${p.b}": ${why.join("; ")}. A pair of this file must differ by exactly one sound, /${sym}/, in both accents.`));
+        });
+      }
+      if (ex.type === "listen_choose") {
+        const answer = ex.choices[ex.answer];
+        if (answer === undefined) continue; // reported by checkContent
+        const audio = ` ${tokens(ex.audioText).join(" ")} `;
+        if (!audio.includes(` ${tokens(answer).join(" ")} `)) {
+          out.push(problem(file, ex.id, `the answer "${answer}" is not said in audioText "${ex.audioText}".`));
+          continue;
+        }
+        const has = (choice: string, every: boolean) => {
+          const ipas = tokens(choice).map((t) => lex.ipa(t));
+          if (ipas.some((x) => !x)) return null; // unknown: reported by the words check
+          const inAccent = (accent: "us" | "uk") => ipas.some((list) => list!.some((i) => ipaContains(i[accent], sym)));
+          return every ? inAccent("us") && inAccent("uk") : inAccent("us") || inAccent("uk");
+        };
+        const named = namedIpaSymbols(`${ex.question.en} ${ex.question.th}`).some((s) => ipaTokens(s).join("") === sym);
+        if (named) {
+          const others = ex.choices.filter((c, i) => i !== ex.answer && has(c, false) === true);
+          if (has(answer, true) === false) out.push(problem(file, ex.id, `the question asks for /${sym}/ but the answer "${answer}" has no /${sym}/ (in the US and the UK IPA).`));
+          else if (others.length) out.push(problem(file, ex.id, `the question asks for /${sym}/ and ${others.map((c) => `"${c}"`).join(", ")} also has /${sym}/: only the answer may.`));
+        } else if (ex.choices.every((c) => has(c, false) === false)) {
+          out.push(problem(file, ex.id, `no choice has /${sym}/, so the item does not practise the file's sound.`));
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/** What an item asks, without its id, instruction, tags and difficulty: two items with the same key are the same question. */
+export function contentKey(ex: Exercise | PhonemeDrillExercise): string {
+  switch (ex.type) {
+    case "minimal_pair": return `minimal_pair|${ex.pairs.map((p) => `${lower(p.a)}/${lower(p.b)}/${p.answer}`).sort().join(",")}`;
+    case "listen_choose": return `listen_choose|${lower(ex.audioText)}|${lower(ex.question.en)}|${ex.choices.map(lower).join(",")}|${ex.answer}`;
+    case "repeat_after_me": return `repeat_after_me|${lower(ex.text)}`;
+    default: return `${ex.type}|${ex.id}`;
+  }
+}
+
+export function checkPhonemeDrillCopies(ctx: RuleContext): Problem[] {
+  const out: Problem[] = [];
+  const lessonKeys = new Map<string, string>();
+  for (const u of ctx.units) for (const s of u.sections) for (const e of s.exercises) if (!lessonKeys.has(contentKey(e))) lessonKeys.set(contentKey(e), e.id);
+  for (const { file, drill } of ctx.drills) {
+    const seen = new Map<string, string>(); // what the item asks -> first id
+    for (const ex of drill.exercises) {
+      const lesson = lessonKeys.get(contentKey(ex));
+      if (lesson) {
+        out.push(problem(file, ex.id, `the same item as lesson exercise ${lesson}: a drill must practise with new items (change a word or the answer).`));
+        continue;
+      }
+      const keys =
+        ex.type === "minimal_pair" ? ex.pairs.map((p) => `pair|${[lower(p.a), lower(p.b)].sort().join("/")}`)
+        : ex.type === "listen_choose" ? [`audio|${lower(ex.audioText)}`]
+        : [`say|${lower(ex.text).replace(/[.!?]+$/, "")}`];
+      const twice = keys.find((k) => seen.has(k));
+      if (twice) {
+        out.push(problem(file, ex.id, `repeats ${seen.get(twice)} (${twice.replace("|", " ")}): a drill and the retest of the same day must not ask the same thing twice.`));
+        continue;
+      }
+      for (const k of keys) seen.set(k, ex.id);
+    }
+  }
+  return out;
+}
+
+/** A vocab entry made from a glossary word, so the lesson rules that read `ctx.bank` see its IPA. */
+const glossEntry = (word: string, g: { ipa: Ipa; th: string }): VocabItem => ({
+  id: `v-${word}`, word, pos: "glossary", oxford: { list: "none", level: "A1" }, ipa: g.ipa, th: g.th, topics: ["communication"], examples: [{ en: word, th: g.th }],
+});
+
+/** The drill files as pronunciation units, the bank with the bonus decks and each file's glossary. */
+function drillView(ctx: RuleContext, d: LoadedPhonemeDrill): RuleContext {
+  const bank = new Map(ctx.bank);
+  for (const [id, e] of ctx.bonus) if (!bank.has(id)) bank.set(id, e);
+  for (const [word, g] of Object.entries(d.drill.glossary ?? {})) bank.set(`gloss:${word}`, { item: glossEntry(word, g), file: d.file });
+  const unit: Unit = { file: d.file, day: 0, kind: "drill", doc: d.drill, sections: [{ skill: "pronunciation", title: d.drill.title, exercises: d.drill.exercises }] };
+  return { lessons: ctx.lessons, checkpoints: [], units: [unit], bank, bonus: new Map(), taughtIn: new Map(), drills: [] };
+}
+
+export function checkPhonemeDrillShared(ctx: RuleContext): Problem[] {
+  return ctx.drills.flatMap((d) => {
+    const view = drillView(ctx, d);
+    return [checkPronunciation, checkPhonemeTagSounds, checkSoundWords, checkWordBlocklist].flatMap((rule) => rule(view)).filter((p) => p.file === d.file);
+  });
+}

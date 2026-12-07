@@ -30,6 +30,26 @@ function sounds(ipa: string): string[] {
   return out;
 }
 
+/**
+ * When two IPA strings differ by exactly one sound (the same counting as this rule), which one: `from` is the sound of `a`,
+ * `to` the sound of `b`, null on the side where the sound is inserted or deleted ("ten" -> "tenth": from null, to "θ").
+ * null when they differ by zero or two or more sounds. Rule phoneme-drill uses it to ask whether a pair swaps the drill's sound.
+ */
+export function oneSoundChange(aIpa: string, bIpa: string): { from: string | null; to: string | null } | null {
+  const a = sounds(aIpa);
+  const b = sounds(bIpa);
+  if (distance(a, b) !== 1) return null;
+  if (a.length === b.length) {
+    const i = a.findIndex((x, k) => x !== b[k]);
+    return { from: a[i], to: b[i] };
+  }
+  const long = a.length > b.length ? a : b;
+  const short = a.length > b.length ? b : a;
+  let i = 0;
+  while (i < short.length && long[i] === short[i]) i++;
+  return a.length > b.length ? { from: long[i], to: null } : { from: null, to: long[i] };
+}
+
 export function checkMinimalPairAccents(ctx: RuleContext): Problem[] {
   const problems: Problem[] = [];
   const byWord = new Map<string, { us: string; uk: string }[]>();
