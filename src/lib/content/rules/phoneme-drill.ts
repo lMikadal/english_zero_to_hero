@@ -20,7 +20,8 @@ import { PHONEME_DRILL_ANSWER_BAND, PHONEME_DRILL_BALANCE_MIN_ITEMS, PHONEME_DRI
 import type { LoadedPhonemeDrill, Problem } from "../loader";
 import { PHONEME_DRILL_KINDS, phonemeDrillIdKind, type Exercise, type PhonemeDrill, type PhonemeDrillExercise, type VocabItem } from "../schema";
 import type { RuleContext, Unit } from "./context";
-import { drillSound, hasSound, headerProblems, namesSound, pairProblems, soundLabel, type Ipa } from "./drill-sound";
+import { endingStatus, fakeEndingMessage, spellingRelated } from "./drill-ending";
+import { drillSound, hasSound, headerProblems, namesSound, pairProblems, soundLabel, type DrillSound, type Ipa } from "./drill-sound";
 import { checkPhonemeTagSounds } from "./phoneme-tags";
 import { checkPronunciation, namedIpaSymbols } from "./pronunciation";
 import { checkSoundWords } from "./sound-words";
@@ -178,7 +179,13 @@ export function checkPhonemeDrillPairs(ctx: RuleContext): Problem[] {
           const a = lex.ipa(p.a);
           const b = lex.ipa(p.b);
           if (!a || !b) return; // reported by the words check
-          const why = pairProblems(sound, a, b);
+          const fakes = sound.ending ? [p.a, p.b].filter((w) => endingStatus(w, sound, lex.ipa) === "fake") : [];
+          if (fakes.length) {
+            out.push(problem(file, ex.id, `pairs[${n}] "${p.a}" - "${p.b}": ${fakes.map((w) => fakeEndingMessage(w, sound.targets[0].us)).join(" ")}`));
+            return;
+          }
+          const why = pairProblems(sound, a, b, [p.a, p.b]);
+          if (why.length === 0 && sound.ending && !spellingRelated(p.a, p.b)) why.push(`by spelling they are not a stem and the stem + the ending (-s, -es, -d, -ed), nor two endings of one stem`);
           const rule = sound.sequence
             ? `A pair of this file must be the same word in both accents except for ${label}${sound.ending ? " at the end (there or not)" : " (one of its sounds dropped or swapped, or /ə/ put between two of them)"}.`
             : `A pair of this file must differ by exactly one sound, ${label}, in both accents.`;
@@ -193,11 +200,12 @@ export function checkPhonemeDrillPairs(ctx: RuleContext): Problem[] {
           out.push(problem(file, ex.id, `the answer "${answer}" is not said in audioText "${ex.audioText}".`));
           continue;
         }
-        const has = (choice: string, every: boolean) => {
-          const ipas = tokens(choice).map((t) => lex.ipa(t));
-          if (ipas.some((x) => !x)) return null; // unknown: reported by the words check
-          return hasSound(ipas.filter((x): x is Ipa[] => x !== null), sound, every);
-        };
+        const has = (choice: string, every: boolean) => hasChoice(lex, sound, choice, every);
+        const fakes = sound.ending ? ex.choices.filter((c) => tokens(c).some((t) => endingStatus(t, sound, lex.ipa) === "fake")) : [];
+        if (fakes.length) {
+          out.push(problem(file, ex.id, fakes.map((c) => fakeEndingMessage(c, sound.targets[0].us)).join(" ")));
+          continue;
+        }
         if (namesSound(`${ex.question.en} ${ex.question.th}`, sound)) {
           const others = ex.choices.filter((c, i) => i !== ex.answer && has(c, false) === true);
           if (has(answer, true) === false) out.push(problem(file, ex.id, `the question asks for ${label} but the answer "${answer}" has no ${label} (it must have it in the US and the UK IPA).`));
@@ -269,14 +277,22 @@ export function checkPhonemeDrillShared(ctx: RuleContext): Problem[] {
   });
 }
 
-/** Whether a word (one token) has the sound in its US or UK IPA (drill-sound hasSound); null when its IPA is unknown. */
+/**
+ * Whether a choice has the sound (`every`: as the answer of "which word has the sound"; otherwise as a distractor or in the
+ * balance count); null when the IPA of one of its words is unknown. An ending file asks for the ending itself (drill-ending.ts):
+ * watches has /ɪz/, his does not.
+ */
+function hasChoice(lex: Lexicon, sound: DrillSound, choice: string, every: boolean): boolean | null {
+  const words = tokens(choice);
+  const ipas = words.map((t) => lex.ipa(t));
+  if (ipas.length === 0 || ipas.some((x) => !x)) return null; // unknown: reported by the words check
+  if (sound.ending) return words.some((w) => endingStatus(w, sound, lex.ipa) === "ending");
+  return hasSound(ipas.filter((x): x is Ipa[] => x !== null), sound, every);
+}
+/** Whether a word has the sound in its US or UK IPA, for the balance count; null when its IPA is unknown. */
 function hasSoundOf(lex: Lexicon, drill: PhonemeDrill) {
   const sound = drillSound(drill);
-  return (word: string): boolean | null => {
-    const ipas = tokens(word).map((t) => lex.ipa(t));
-    if (ipas.length === 0 || ipas.some((x) => !x)) return null;
-    return hasSound(ipas.filter((x): x is Ipa[] => x !== null), sound, false);
-  };
+  return (word: string): boolean | null => hasChoice(lex, sound, word, false);
 }
 const pct = (n: number, of: number) => Math.round((n / of) * 100);
 const inBand = (n: number, of: number) => n >= of * PHONEME_DRILL_ANSWER_BAND[0] - 1e-9 && n <= of * PHONEME_DRILL_ANSWER_BAND[1] + 1e-9;

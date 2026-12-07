@@ -58,6 +58,13 @@ export const PHONEME_DRILL_ANSWER_BAND: readonly [number, number] = [0.35, 0.65]
 export const PHONEME_DRILL_BALANCE_MIN_ITEMS = 4;
 /** No listen_choose answer index may hold more than this share (the player does not shuffle choices). */
 export const PHONEME_DRILL_MAX_SAME_INDEX = 0.5;
+/**
+ * Sound drill files with `ipaUk` (docs/CONTENT_SCHEMA.md "คลังบทฝึกเสียง"): the UK symbol is checked against the lesson's example
+ * words with a vocab entry: at least this many must be checkable, and this share of them must agree (a clear majority, so one
+ * added example word cannot flip a file).
+ */
+export const PHONEME_DRILL_IPAUK_MIN_WORDS = 2;
+export const PHONEME_DRILL_IPAUK_MAJORITY = 2 / 3;
 /** Highest round number a drill or retest may name (rounds start at 0 each local day). */
 export const MAX_DRILL_ROUND = 50;
 

@@ -6,6 +6,7 @@
 // - pairs of a single-phoneme file: oneSoundChange, the sound swapped (with a contrast sound when the file lists them),
 //   inserted or deleted (unchanged). Pairs of a sequence file: see sequenceSides.
 import type { PhonemeDrill } from "../schema";
+import { PHONEME_DRILL_IPAUK_MAJORITY, PHONEME_DRILL_IPAUK_MIN_WORDS } from "@/lib/progress/config";
 import { oneSoundChange, sounds, VOWEL } from "./minimal-pair-accents";
 import { ipaContains, ipaTokens, namedIpaSymbols } from "./pronunciation";
 
@@ -56,8 +57,8 @@ const same = (x: string[], y: string[]) => x.length === y.length && x.every((t, 
 
 /**
  * What may stand in the place of the sequence `seq` in the other word of a pair:
- * - a cluster: the cluster with ONE of its sounds dropped (st -> t, s), with ONE swapped for a contrast sound (any sound when the
- *   file lists none), or with /ə/ put between two of its sounds (sp -> səp: sport - support);
+ * - a cluster: the cluster with ONE of its sounds dropped (st -> t, s), with ONE swapped for a sound of the contrast list (no
+ *   swap when the file lists none: stop - slop is not a /st/ pair), or with /ə/ put between two of its sounds (sp -> səp: sport - support);
  * - an ending: nothing (watches - watch), or a one-sound ending of the contrast list (watches - watched with /t/).
  */
 function fits(seq: string[], t: string[], sound: DrillSound): boolean {
@@ -66,7 +67,7 @@ function fits(seq: string[], t: string[], sound: DrillSound): boolean {
   if (t.length === n - 1) return seq.some((_, k) => same(t, [...seq.slice(0, k), ...seq.slice(k + 1)]));
   if (t.length === n) {
     const diff = seq.map((s, k) => (s === t[k] ? -1 : k)).filter((k) => k >= 0);
-    return diff.length === 1 && (sound.contrast === null || sound.contrast.includes(t[diff[0]]));
+    return diff.length === 1 && sound.contrast !== null && sound.contrast.includes(t[diff[0]]);
   }
   if (t.length === n + 1) return seq.slice(1).some((_, j) => same(t, [...seq.slice(0, j + 1), "ə", ...seq.slice(j + 1)]));
   return false;
@@ -95,6 +96,9 @@ function sequenceSides(seq: string[], aIpa: string, bIpa: string, sound: DrillSo
   return out;
 }
 
+/** An IPA string of more than one word ("this is" /ðɪs ɪz/): a sequence file never matches across the word boundary. */
+export const severalWords = (ipa: string): boolean => /\s/.test(ipa.replace(/\//g, " ").trim());
+
 /** One target, one accent: the side whose word has the sound, or why the pair is not about it. */
 function verdict(sound: DrillSound, sym: string, x: string, y: string, accent: Accent): { sides: Side[] } | { why: string } {
   const A = accent.toUpperCase();
@@ -103,7 +107,7 @@ function verdict(sound: DrillSound, sym: string, x: string, y: string, accent: A
     if (sides.length) return { sides };
     const how = sound.ending
       ? `the ending /${sym}/ at the end of one word and nothing${sound.contrast ? ` or a one-sound ending of contrast ${sound.contrastText}` : ""} in the other`
-      : `/${sym}/ in one word, and in the other one of its sounds dropped, swapped${sound.contrast ? ` with a contrast sound ${sound.contrastText}` : ""} or with /ə/ put between two of them`;
+      : `/${sym}/ in one word, and in the other one of its sounds dropped,${sound.contrast ? ` swapped with a contrast sound ${sound.contrastText},` : ""} or /ə/ put between two of them`;
     return { why: `in the ${A} IPA (${x} vs ${y}) they are not the same word except for ${how}` };
   }
   const c = oneSoundChange(x, y);
@@ -121,7 +125,11 @@ function verdict(sound: DrillSound, sym: string, x: string, y: string, accent: A
  * UK IPA (its UK symbol), and the word with the sound must be the same word in both accents. The reasons are those of the first
  * entries and the file's main sound.
  */
-export function pairProblems(sound: DrillSound, a: Ipa[], b: Ipa[]): string[] {
+export function pairProblems(sound: DrillSound, a: Ipa[], b: Ipa[], words: [string, string] = ["a", "b"]): string[] {
+  if (sound.sequence) {
+    const multi = ([[words[0], a], [words[1], b]] as const).filter(([w, list]) => /\s/.test(w.trim()) || list.some((i) => severalWords(i.us) || severalWords(i.uk)));
+    if (multi.length) return multi.map(([w, list]) => `"${w}" is several words (${list[0].us}): a sequence is judged inside one word, never across a word boundary`);
+  }
   let first: string[] | null = null;
   for (const x of a) {
     for (const y of b) {
@@ -141,13 +149,18 @@ export function pairProblems(sound: DrillSound, a: Ipa[], b: Ipa[]): string[] {
 }
 
 /**
- * Whether a choice (the IPA entries of each of its words) has the sound: `every` = one target in a row in the US IPA (its US
- * symbol) AND the UK IPA (its UK symbol), the answer of "which word has the sound"; otherwise in either accent, a choice that
- * may not be a distractor (car has /ɑː/ in the US: not a distractor of the hot vowel).
+ * Whether a choice (the IPA entries of each of its words) has the sound (not for ending files: see drill-ending.ts):
+ * - `every` (the answer of "which word has the sound"): ONE entry of ONE word has a target's US symbol in its US IPA AND the same
+ *   target's UK symbol in its UK IPA (no mixing of homograph entries or of words);
+ * - otherwise (a choice that may not be a distractor, and the balance count): any symbol of any target, US or UK, in any accent
+ *   of any entry (car has /ɑː/ in the US, bath has /ɑː/ in the UK: neither is a distractor of the hot vowel /ɑː/, UK /ɒ/).
+ * A sequence never matches across a word boundary (ipaContains reads word by word; an entry of several words never has it).
  */
 export function hasSound(ipas: Ipa[][], sound: DrillSound, every: boolean): boolean {
-  const inAccent = (accent: Accent, sym: string) => ipas.some((list) => list.some((i) => ipaContains(i[accent], sym)));
-  return sound.targets.some((t) => (every ? inAccent("us", t.us) && inAccent("uk", t.uk) : inAccent("us", t.us) || inAccent("uk", t.uk)));
+  const entries = ipas.flat().filter((i) => !sound.sequence || (!severalWords(i.us) && !severalWords(i.uk)));
+  if (every) return entries.some((i) => sound.targets.some((t) => ipaContains(i.us, t.us) && ipaContains(i.uk, t.uk)));
+  const symbols = [...new Set(sound.targets.flatMap((t) => [t.us, t.uk]))];
+  return entries.some((i) => symbols.some((sym) => ipaContains(i.us, sym) || ipaContains(i.uk, sym)));
 }
 
 /** Whether a text names one of the file's sounds (/ɑː/ or /ɒ/; /st/ or /sk/). */
@@ -156,9 +169,11 @@ export const namesSound = (text: string, sound: DrillSound): boolean =>
 
 /**
  * The header against the lessons and the bank (rule phoneme-drill, "files"):
- * - the example words of the code's phoneme_intro items that have `ipa`'s symbol in their US IPA must have the UK symbol (ipaUk, or
- *   ipa when there is none) in their UK IPA: the bank's /hɒt/ asks for "ipaUk": "/ɒ/", the bank's /kɑː/ forbids it; a declared
- *   ipaUk needs at least one such word, and differs from ipa;
+ * - ipaUk against the bank: the CHECKABLE example words of the code's own phoneme_intro items are those with a vocab entry whose US
+ *   IPA has `ipa`'s symbol (a word without an entry is ignored). With ipaUk: at least PHONEME_DRILL_IPAUK_MIN_WORDS (2) checkable
+ *   words, and at least PHONEME_DRILL_IPAUK_MAJORITY (2/3) of them have ipaUk in their UK IPA. Without ipaUk: when at least 2 are
+ *   checkable and 2/3 of them LACK ipa's symbol in their UK IPA (hot /hɒt/, box /bɒks/), the file is told to declare ipaUk. A clear
+ *   majority, not every word, so one later example (dance and bath under ae, father under aa) cannot flip a file. ipaUk differs from ipa;
  * - alsoIpa: only in a sequence file, each a sequence the code's lessons name.
  */
 export function headerProblems(d: PhonemeDrill, declared: Set<string>, examples: { word: string; ipa: Ipa }[]): string[] {
@@ -167,17 +182,25 @@ export function headerProblems(d: PhonemeDrill, declared: Set<string>, examples:
   const t = sound.targets[0];
   if (d.ipaUk && joined(d.ipaUk) === t.us) out.push(`ipaUk ${d.ipaUk} is the same as ipa: leave it out (it is only for a sound the bank writes with another symbol in the UK IPA).`);
   else {
-    const withUs = examples.filter((e) => ipaContains(e.ipa.us, t.us));
-    const bad = withUs.filter((e) => !ipaContains(e.ipa.uk, t.uk));
-    const list = bad.map((e) => `"${e.word}" (UK ${e.ipa.uk})`).join(", ");
-    if (bad.length && d.ipaUk) out.push(`the lesson examples of "${d.phoneme}" with /${t.us}/ in the US IPA, ${list}, do not have ipaUk ${d.ipaUk} in the UK IPA: write the UK symbol the bank has.`);
-    else if (bad.length) {
-      const us = sounds(bad[0].ipa.us);
-      const uk = sounds(bad[0].ipa.uk);
+    const words = [...new Set(examples.map((e) => e.word.toLowerCase()))];
+    const checkable = words.flatMap((w) => {
+      const withUs = examples.filter((e) => e.word.toLowerCase() === w && ipaContains(e.ipa.us, t.us));
+      return withUs.length ? [{ word: w, entries: withUs, ok: withUs.some((e) => ipaContains(e.ipa.uk, t.uk)) }] : [];
+    });
+    const bad = checkable.filter((c) => !c.ok);
+    const n = checkable.length;
+    const list = bad.map((c) => `"${c.word}" (UK ${c.entries[0].ipa.uk})`).join(", ");
+    if (d.ipaUk && n < PHONEME_DRILL_IPAUK_MIN_WORDS) {
+      out.push(`only ${n} lesson example word(s) of "${d.phoneme}" with a vocab entry have /${t.us}/ in the US IPA: ipaUk ${d.ipaUk} needs at least ${PHONEME_DRILL_IPAUK_MIN_WORDS} to be checked against the bank.`);
+    } else if (d.ipaUk && (n - bad.length) / n < PHONEME_DRILL_IPAUK_MAJORITY) {
+      out.push(`these lesson examples of "${d.phoneme}" with /${t.us}/ in the US IPA do not have the UK symbol: ${list}; only ${n - bad.length} of ${n} have ipaUk ${d.ipaUk} in their UK IPA (at least 2/3 must): write the UK symbol the bank has.`);
+    } else if (!d.ipaUk && n >= PHONEME_DRILL_IPAUK_MIN_WORDS && bad.length / n >= PHONEME_DRILL_IPAUK_MAJORITY) {
+      const us = sounds(bad[0].entries[0].ipa.us);
+      const uk = sounds(bad[0].entries[0].ipa.uk);
       const i = us.findIndex((x) => isSound(x, t.us));
       const hint = !sound.sequence && us.length === uk.length && i >= 0 ? `declare the UK symbol with "ipaUk": "/${uk[i]}/"` : `declare the UK symbol with "ipaUk"`;
-      out.push(`the lesson examples of "${d.phoneme}" have /${t.us}/ in the US IPA but not in the UK IPA: ${list}; ${hint}, so every check reads the UK IPA with it.`);
-    } else if (d.ipaUk && withUs.length === 0) out.push(`no lesson example word of "${d.phoneme}" with a vocab entry has /${t.us}/ in the US IPA, so ipaUk ${d.ipaUk} cannot be checked against the bank.`);
+      out.push(`the lesson examples of "${d.phoneme}" have /${t.us}/ in the US IPA but not in the UK IPA: ${list} (${bad.length} of ${n}); ${hint}, so every check reads the UK IPA with it.`);
+    }
   }
   if (d.alsoIpa && !sound.sequence) out.push(`alsoIpa is only for a file whose ipa is a sequence of sounds (${d.ipa} is one sound).`);
   else {
