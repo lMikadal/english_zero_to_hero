@@ -121,7 +121,8 @@ describe("completing a lesson", () => {
     // the stored state is reported unchanged; the lesson summary belongs to the first completion only
     expect(first.summary).toBeDefined();
     expect(second).not.toHaveProperty("summary");
-    expect(second).toEqual({ ...first, summary: undefined });
+    // the streak is the one the home page shows three days later (lapsed: 0), not the stored run
+    expect(second).toEqual({ ...first, summary: undefined, streak: { current: 0, longest: 1 } });
     expect({ p: await progressRow(1), s: await streak(), pr: await profile() }).toEqual(rowsBefore);
   });
 
@@ -272,13 +273,13 @@ describe("streak", () => {
 describe("touchStreak", () => {
   it("is order independent and idempotent", async () => {
     for (const d of ["2026-11-26", "2026-11-24", "2026-11-25", "2026-11-26"]) {
-      await db.transaction((tx) => touchStreak(tx, userId, d));
+      await db.transaction((tx) => touchStreak(tx, userId, d, "2026-11-26"));
     }
-    expect(await db.transaction((tx) => touchStreak(tx, userId, "2026-11-24"))).toEqual({ current: 3, longest: 3 });
+    expect(await db.transaction((tx) => touchStreak(tx, userId, "2026-11-24", "2026-11-26"))).toEqual({ current: 3, longest: 3 });
     expect(await streak()).toMatchObject({ current: 3, longest: 3, lastActiveDate: "2026-11-26" });
   });
   it("a gap keeps longest and starts a new run", async () => {
-    for (const d of ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-10"]) await db.transaction((tx) => touchStreak(tx, userId, d));
+    for (const d of ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-10"]) await db.transaction((tx) => touchStreak(tx, userId, d, "2026-11-26"));
     expect(await streak()).toMatchObject({ current: 1, longest: 3, lastActiveDate: "2026-11-10" });
   });
 });
