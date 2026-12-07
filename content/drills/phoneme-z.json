@@ -1,0 +1,616 @@
+{
+  "phoneme": "z",
+  "ipa": "/z/",
+  "contrast": [
+    "/s/"
+  ],
+  "title": {
+    "en": "The sound /z/",
+    "th": "เสียง /z/"
+  },
+  "tipTh": "ตั้งลิ้นและปากเหมือนเสียง ส (ปลายลิ้นอยู่ใกล้เหงือกหลังฟันบน ปล่อยลมผ่านช่องแคบ) แต่ให้คอสั่นเหมือนเสียงผึ้งบิน วางมือที่คอจะรู้สึกสั่น ภาษาไทยไม่มีเสียงนี้ คนไทยจึงมักออกเป็น ส ทำให้ zip ฟังเป็น sip และ eyes ฟังเป็น ice เสียงนี้อยู่ท้ายคำบ่อยมาก เช่น is, his, nose, please คนไทยมักทิ้งเสียงท้ายหรือออกเป็น ส ทำให้ nose ฟังเป็น know และ advise ฟังเป็น advice ให้ลากเสียงสั่นต่อท้ายสระสั้น ๆ ก่อนจบคำ",
+  "glossary": {
+    "tease": {
+      "ipa": {
+        "us": "/tiːz/",
+        "uk": "/tiːz/"
+      },
+      "th": "แซว, ล้อเล่น"
+    },
+    "sip": {
+      "ipa": {
+        "us": "/sɪp/",
+        "uk": "/sɪp/"
+      },
+      "th": "จิบ"
+    },
+    "her": {
+      "ipa": {
+        "us": "/hɜːr/",
+        "uk": "/hɜː/"
+      },
+      "th": "เธอ, ของเธอ (ผู้หญิง)"
+    },
+    "eyes": {
+      "ipa": {
+        "us": "/aɪz/",
+        "uk": "/aɪz/"
+      },
+      "th": "ดวงตา (สองข้าง)"
+    },
+    "buzz": {
+      "ipa": {
+        "us": "/bʌz/",
+        "uk": "/bʌz/"
+      },
+      "th": "เสียงหึ่ง ๆ (เช่น เสียงผึ้ง)"
+    },
+    "maze": {
+      "ipa": {
+        "us": "/meɪz/",
+        "uk": "/meɪz/"
+      },
+      "th": "เขาวงกต"
+    },
+    "boys": {
+      "ipa": {
+        "us": "/bɔɪz/",
+        "uk": "/bɔɪz/"
+      },
+      "th": "เด็กผู้ชาย (หลายคน)"
+    },
+    "plays": {
+      "ipa": {
+        "us": "/pleɪz/",
+        "uk": "/pleɪz/"
+      },
+      "th": "ละครเวที (หลายเรื่อง), เล่น (ใช้กับ he, she, it)"
+    },
+    "goes": {
+      "ipa": {
+        "us": "/ɡoʊz/",
+        "uk": "/ɡəʊz/"
+      },
+      "th": "ไป (ใช้กับ he, she, it)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pz-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /z/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "know",
+          "b": "nose",
+          "answer": "b"
+        },
+        {
+          "a": "who",
+          "b": "whose",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pz-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /z/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "freeze",
+          "b": "free",
+          "answer": "b"
+        },
+        {
+          "a": "tease",
+          "b": "tea",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pz-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "zip",
+          "b": "sip",
+          "answer": "a"
+        },
+        {
+          "a": "hers",
+          "b": "her",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pz-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดีว่าเป็น /z/ (คอสั่น) หรือ /s/ (คอไม่สั่น) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "ice",
+          "b": "eyes",
+          "answer": "b"
+        },
+        {
+          "a": "loose",
+          "b": "lose",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pz-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดีว่าเป็น /z/ (คอสั่น) หรือ /s/ (คอไม่สั่น) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "race",
+          "b": "raise",
+          "answer": "a"
+        },
+        {
+          "a": "bus",
+          "b": "buzz",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pz-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดีว่าเป็น /z/ (คอสั่น) หรือ /s/ (คอไม่สั่น) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "advice",
+          "b": "advise",
+          "answer": "b"
+        },
+        {
+          "a": "rice",
+          "b": "rise",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pz-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /z/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "maze",
+          "b": "may",
+          "answer": "a"
+        },
+        {
+          "a": "boys",
+          "b": "boy",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pz-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "place",
+          "b": "plays",
+          "answer": "b"
+        },
+        {
+          "a": "go",
+          "b": "goes",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pz-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Is it a race?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "race",
+        "raise"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pz-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I heard a buzz.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bus",
+        "buzz"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pz-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Is it hers?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "hers",
+        "her"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pz-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Who is it?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "who",
+        "whose"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pz-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I saw the boys.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "boys",
+        "boy"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pz-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I like the place.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "plays",
+        "place"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pz-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /z/ (ระวังคำที่มีเสียง /s/ ซึ่งคอไม่สั่น)"
+      },
+      "audioText": "The bus is so busy.",
+      "question": {
+        "en": "Which word has the sound /z/?",
+        "th": "คำไหนมีเสียง /z/"
+      },
+      "choices": [
+        "bus",
+        "so",
+        "busy"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pz-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /z/ (ระวังคำที่มีเสียง /s/ ซึ่งคอไม่สั่น)"
+      },
+      "audioText": "This music is nice.",
+      "question": {
+        "en": "Which word has the sound /z/?",
+        "th": "คำไหนมีเสียง /z/"
+      },
+      "choices": [
+        "This",
+        "music",
+        "nice"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pz-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /z/ (ระวังคำที่มีเสียง /s/ ซึ่งคอไม่สั่น)"
+      },
+      "audioText": "Please sit down.",
+      "question": {
+        "en": "Which word has the sound /z/?",
+        "th": "คำไหนมีเสียง /z/"
+      },
+      "choices": [
+        "sit",
+        "Please",
+        "down"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pz-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /z/ (ระวังคำที่มีเสียง /s/ ซึ่งคอไม่สั่น)"
+      },
+      "audioText": "The answer is easy.",
+      "question": {
+        "en": "Which word has the sound /z/?",
+        "th": "คำไหนมีเสียง /z/"
+      },
+      "choices": [
+        "easy",
+        "answer",
+        "The"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pz-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /z/ (ระวังคำที่มีเสียง /s/ ซึ่งคอไม่สั่น)"
+      },
+      "audioText": "We sell cheese.",
+      "question": {
+        "en": "Which word has the sound /z/?",
+        "th": "คำไหนมีเสียง /z/"
+      },
+      "choices": [
+        "sell",
+        "We",
+        "cheese"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pz-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ตั้งลิ้นเหมือนเสียง ส แต่ให้คอสั่นเหมือนเสียงผึ้ง"
+      },
+      "text": "zero",
+      "ipa": "/ˈzɪroʊ/"
+    },
+    {
+      "id": "pz-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ตั้งลิ้นเหมือนเสียง ส แต่ให้คอสั่นเหมือนเสียงผึ้ง"
+      },
+      "text": "busy",
+      "ipa": "/ˈbɪzi/"
+    },
+    {
+      "id": "pz-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ตั้งลิ้นเหมือนเสียง ส แต่ให้คอสั่นเหมือนเสียงผึ้ง"
+      },
+      "text": "because",
+      "ipa": "/bɪˈkɔːz/"
+    },
+    {
+      "id": "pz-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /z/ ต้องคอสั่น รวมถึงท้ายคำ"
+      },
+      "text": "his shoes",
+      "ipa": "/hɪz ʃuːz/"
+    },
+    {
+      "id": "pz-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /z/ ต้องคอสั่น รวมถึงท้ายคำ"
+      },
+      "text": "these days",
+      "ipa": "/ðiːz deɪz/"
+    },
+    {
+      "id": "pz-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /z/ ต้องคอสั่น รวมถึงท้ายคำ"
+      },
+      "text": "a dozen eggs",
+      "ipa": "/ə ˈdʌzn eɡz/"
+    },
+    {
+      "id": "pz-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /z/ คอสั่นเหมือนเสียงผึ้ง อย่าออกเป็น ส และอย่าทิ้งเสียงท้ายคำ"
+      },
+      "text": "Is this your size?",
+      "ipa": "/ɪz ðɪs jʊr saɪz/"
+    },
+    {
+      "id": "pz-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /z/ คอสั่นเหมือนเสียงผึ้ง อย่าออกเป็น ส และอย่าทิ้งเสียงท้ายคำ"
+      },
+      "text": "These are his jeans.",
+      "ipa": "/ðiːz ɑːr hɪz dʒiːnz/"
+    },
+    {
+      "id": "pz-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "z"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /z/ คอสั่นเหมือนเสียงผึ้ง อย่าออกเป็น ส และอย่าทิ้งเสียงท้ายคำ"
+      },
+      "text": "My cousin is always noisy.",
+      "ipa": "/maɪ ˈkʌzn ɪz ˈɔːlweɪz ˈnɔɪzi/"
+    }
+  ]
+}
