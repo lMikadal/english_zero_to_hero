@@ -1,5 +1,5 @@
 // Text inputs and textareas must use the `control` border token (3:1 against every surface, see tokens.test.ts),
-// not the subtle `line` token. Scans the source of every exercise component.
+// not the subtle `line` token. Scans the source of every exercise component, nested folders (ui/) included.
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -13,6 +13,10 @@ describe("text field borders use the control token", () => {
     const src = fs.readFileSync(path.join(dir, f), "utf8");
     // a checkbox is not a text field: the browser draws it (Roleplay's goals checklist)
     return [...src.matchAll(/<(input|textarea)\b[\s\S]*?\/>/g)].filter((m) => !/type="checkbox"/.test(m[0])).map((m) => ({ file: f, tag: m[0] }));
+  });
+
+  it("reads the components in nested folders too", () => {
+    expect(files).toContain(path.join("ui", "Checklist.tsx"));
   });
 
   it("finds the seven text fields (FillBlank, Dictation, TranslateThEn, FreeWrite, SpellWord, UseInSentence, Roleplay)", () => {

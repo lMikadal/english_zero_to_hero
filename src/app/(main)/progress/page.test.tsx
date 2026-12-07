@@ -1,3 +1,4 @@
+import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ProgressPageData } from "@/db/queries/progress-page";
@@ -33,6 +34,27 @@ describe("progress page", () => {
   });
 
   it("is rendered per request (learner data, never cached)", () => expect(dynamic).toBe("force-dynamic"));
+
+  it.each([
+    ["a new learner", fresh],
+    ["a learner with data in every card", {
+      ...fresh,
+      cefr: { level: "A2+", next: { level: "B1", checkpointDay: 360, minKnownWords: 1630 }, percentToNext: 61 },
+      words: { known: 3, learned: 5, byLevel: [{ level: "A1", known: 2, learned: 3 }, { level: "outside", known: 1, learned: 2 }] },
+      plan: { done: 40, total: 365, status: "behind", daysBehind: 6, projectedFinish: "2027-03-12", courseComplete: false },
+      streak: { current: 3, longest: 12 },
+      checkpoints: [{ afterDay: 30, best: 0.82, passed: true, sittings: 1 }],
+      weakPoints: [
+        { angle: "phoneme", key: "phoneme:dh", label: { th: "เสียง /ð/", en: null }, errorRate: 0.42 },
+        { angle: "vocab", key: "vocab:v-cat", label: { th: "คำว่า", en: "cat" }, errorRate: 0.335 },
+      ],
+    } satisfies ProgressPageData],
+  ] as const)("keeps Thai out of lang=en and every Latin text under lang=en (%s)", async (_name, data) => {
+    query.result = data;
+    const { container } = await show();
+    expect(missingLangEn(container)).toEqual([]);
+    expect(thaiUnderEn(container)).toEqual([]);
+  });
 
   it("has its Thai heading", async () => {
     await show();

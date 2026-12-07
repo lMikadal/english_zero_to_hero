@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
 import type { LearnerHome } from "@/db/queries/home";
 import Home, { dynamic } from "./page";
 
@@ -7,7 +8,7 @@ const lessonFor = vi.hoisted(() => ({ missing: false }));
 const query = vi.hoisted(() => ({ result: null as unknown as LearnerHome | Error }));
 const getReviewSummary = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/srs/cards", () => ({ getReviewSummary }));
-vi.mock("@/components/player/UnsavedNote", () => ({ UnsavedNote: () => <p>unsaved-note</p> }));
+vi.mock("@/components/player/UnsavedNote", () => ({ UnsavedNote: () => <p>โน้ตคำตอบที่ยังไม่บันทึก</p> }));
 vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
 vi.mock("@/lib/content/repo", () => ({
   getLesson: (day: number) => {
@@ -103,9 +104,23 @@ describe("Home page", () => {
     expect(screen.getByText("สตรีคต่อเนื่อง").closest("div")).toHaveTextContent("0 วัน");
   });
 
-  it("keeps Thai out of lang=en and English out of the Thai lang", async () => {
+  it.each([
+    ["today's lesson", fresh],
+    ["a checkpoint holds the next day back, today done", { ...fresh, currentDay: 31, activeToday: true, blockingCheckpoint: 30 }],
+    ["course complete", { ...fresh, currentDay: 365, activeToday: true, courseComplete: true }],
+  ] as const)("keeps Thai out of lang=en and every Latin text under lang=en (%s)", async (_name, state) => {
+    query.result = state;
+    getReviewSummary.mockResolvedValue({ due: 3, withCard: 5 });
+    const { container } = await show();
+    expect(missingLangEn(container)).toEqual([]);
+    expect(thaiUnderEn(container)).toEqual([]);
+  });
+
+  it("marks the app name and the CEFR level as English without changing what is shown", async () => {
     await show();
-    expect(document.querySelectorAll("[lang='en']")).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1, name: "English Zero to Hero" })).toHaveAttribute("lang", "en");
+    expect(screen.getByText("A1")).toHaveAttribute("lang", "en");
+    expect(screen.getByText(/เฟส 1 ·/)).toHaveTextContent("เฟส 1 · A1");
   });
 
   it("after day 365 is done shows a completion message instead of the start button", async () => {
@@ -126,7 +141,7 @@ describe("Home page", () => {
 
   it("includes the unsaved-answers note (it renders only while the in-memory queue has pending items)", async () => {
     await show();
-    expect(screen.getByText("unsaved-note")).toBeInTheDocument();
+    expect(screen.getByText("โน้ตคำตอบที่ยังไม่บันทึก")).toBeInTheDocument();
   });
 
   it("is rendered on every request", () => {

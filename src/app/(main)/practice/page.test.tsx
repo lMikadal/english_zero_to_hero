@@ -1,3 +1,4 @@
+import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { readLesson } from "@/lib/answers/test-content";
@@ -39,6 +40,13 @@ describe("practice page", () => {
     getBonusOverview.mockResolvedValue(null); // the bonus card is tested on its own (BonusDecksCard.test.tsx)
     getWeakPointsSummary.mockReset();
     getWeakPointsSummary.mockResolvedValue({ today: "2026-11-25", points: [], fixed: [] }); // the card is tested in WeakPointList.test.tsx
+  });
+
+  it("keeps Thai out of lang=en and every Latin text under lang=en", async () => {
+    getCheckpointOverview.mockResolvedValue([{ afterDay: 30, best: 0.82, passed: true, sittings: 1, unlocked: true }]);
+    const { container } = await show();
+    expect(missingLangEn(container)).toEqual([]);
+    expect(thaiUnderEn(container)).toEqual([]);
   });
 
   it("has the h1, a short true rule line and the h2", async () => {
