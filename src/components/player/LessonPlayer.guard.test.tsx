@@ -36,7 +36,7 @@ function setup(ids: string[]) {
     completeCheckpoint: async () => ({ status: "queued" as const }),
     sendReview: () => {},
     completeReview: async () => ({ status: "queued" as const }),
-    pendingCount: () => 0,
+    pendingCount: () => 1, // a queued completion stays in the queue
     subscribe: () => () => {},
   } satisfies SyncSink;
   const lesson: Lesson = { ...readLesson(1), sections: [{ skill: "listening", title: { en: "A", th: "ก" }, exercises: ids.map(get) as Exercise[] }] };

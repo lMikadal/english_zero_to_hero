@@ -40,7 +40,7 @@ function setup(mode: "lesson" | "practice" = "lesson", lesson = lessonOf(scripte
     completeCheckpoint: async () => ({ status: "queued" as const }),
     sendReview: () => {},
     completeReview: async () => ({ status: "queued" as const }),
-    pendingCount: () => 0,
+    pendingCount: () => 1, // a queued completion stays in the queue
     subscribe: () => () => {},
   } satisfies SyncSink;
   renderWithAudio(<LessonPlayer lesson={lesson} vocab={{}} sink={sink} mode={mode} skill={practice?.skill} onReplay={() => {}} />, fakeAudio(true));

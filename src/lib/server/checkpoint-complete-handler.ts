@@ -76,7 +76,7 @@ export async function handleCompleteCheckpoint(
     const position = sittings.findIndex((r) => r.id === stored.id);
     const upToThis = sittings.slice(0, position + 1);
     // every 200 counts as activity of the day the sitting was finished (D7); a day that has activity gets no second row
-    const streak = await touchStreak(tx, userId, localDate(stored.completedAt, tz), "checkpoint");
+    const streak = await touchStreak(tx, userId, localDate(stored.completedAt, tz), localDate(now, tz), "checkpoint");
 
     const next = afterDay + 1;
     let nextDay: number | null = null;

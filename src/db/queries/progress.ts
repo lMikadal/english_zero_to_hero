@@ -2,7 +2,7 @@
 import { and, asc, eq, lte, sql } from "drizzle-orm";
 import { lessonScore } from "@/lib/progress/lesson-score";
 import { COURSE_DAYS } from "@/lib/progress/config";
-import { computeStreak } from "@/lib/progress/streak";
+import { computeStreak, displayedStreak } from "@/lib/progress/streak";
 import { activityDays, type ActivitySource, attempts, profiles, progress, streaks } from "../schema";
 import type { DbOrTx } from "../types";
 
@@ -16,18 +16,26 @@ export async function getProfile(db: DbOrTx, userId: string, opts: { lock?: "upd
   return row;
 }
 
-export async function getStreak(db: DbOrTx, userId: string): Promise<StreakValue> {
-  const [row] = await db.select({ current: streaks.current, longest: streaks.longest }).from(streaks).where(eq(streaks.userId, userId));
-  return row ?? { current: 0, longest: 0 };
+/**
+ * The streak as a screen shows it on `today` (the learner's local date): `displayedStreak`, the same rule as the home
+ * page, so a response never carries a run that has already lapsed.
+ */
+export async function getStreak(db: DbOrTx, userId: string, today: string): Promise<StreakValue> {
+  const [row] = await db
+    .select({ current: streaks.current, longest: streaks.longest, lastActiveDate: streaks.lastActiveDate })
+    .from(streaks)
+    .where(eq(streaks.userId, userId));
+  return displayedStreak(row, today);
 }
 
 /**
  * Records activity on `localDate` (YYYY-MM-DD in the user's zone) and returns the streak. Shared by lesson completion
  * and, later, SRS reviews. The day goes into `activity_days` and the streak is recomputed from that set, so the result
  * does not depend on arrival order (a past day that syncs late joins its run). `current` is the run of consecutive
- * days ending at the latest active day. The streak row is locked, so concurrent calls serialise.
+ * days ending at the latest active day. The streak row is locked, so concurrent calls serialise. The value returned is
+ * what a screen shows on `today` (see getStreak): a late-synced past day does not revive a run that has lapsed.
  */
-export async function touchStreak(db: DbOrTx, userId: string, localDate: string, source: ActivitySource = "lesson"): Promise<StreakValue> {
+export async function touchStreak(db: DbOrTx, userId: string, localDate: string, today: string, source: ActivitySource = "lesson"): Promise<StreakValue> {
   await db.insert(streaks).values({ userId }).onConflictDoNothing();
   await db.select({ userId: streaks.userId }).from(streaks).where(eq(streaks.userId, userId)).for("update");
   await db.insert(activityDays).values({ userId, localDate, source }).onConflictDoNothing();
@@ -37,7 +45,7 @@ export async function touchStreak(db: DbOrTx, userId: string, localDate: string,
     .update(streaks)
     .set({ current: s.current, longest: s.longest, lastActiveDate: s.lastActiveDate, updatedAt: sql`now()` })
     .where(eq(streaks.userId, userId));
-  return { current: s.current, longest: s.longest };
+  return displayedStreak(s, today);
 }
 
 /**

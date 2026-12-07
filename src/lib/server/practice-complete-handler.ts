@@ -43,15 +43,16 @@ export async function handleCompletePractice(body: unknown, { db, userId, now, c
 
     // Whole lesson counts only with real activity: at least one stored practice attempt of this session.
     const counted = skill === null && (await hasSessionActivity(tx, userId, day, sessionId, exerciseIds));
+    const tz = resolveTimeZone(profile.timezone);
+    const today = localDate(now, tz);
     let streak;
     if (counted) {
-      const tz = resolveTimeZone(profile.timezone);
       // never earlier than the day's own completion: a replay can be completed many times, so it must not back-fill days
       const clamped = clampTimestamp(clientCompletedAt, now, timestampFloor(now, profile.startDate, tz));
       const at = clamped < row.completedAt ? row.completedAt : clamped;
-      streak = await touchStreak(tx, userId, localDate(at, tz), "practice");
+      streak = await touchStreak(tx, userId, localDate(at, tz), today, "practice");
     } else {
-      streak = await getStreak(tx, userId);
+      streak = await getStreak(tx, userId, today);
     }
     return { session: { sessionId, day, skill, score, graded }, lessonScore: row.score, streak, countedForStreak: counted };
   });

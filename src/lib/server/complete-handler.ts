@@ -45,6 +45,7 @@ export async function handleCompleteLesson(body: unknown, { db, userId, now, con
     if (!exists || !isDayUnlocked(day, gate.playableDay)) return null;
 
     const tz = resolveTimeZone(profile.timezone);
+    const today = localDate(now, tz);
     const clamped = clampTimestamp(clientCompletedAt, now, timestampFloor(now, profile.startDate, tz));
     const row = await lockProgress(tx, userId, day, clamped);
 
@@ -60,7 +61,7 @@ export async function handleCompleteLesson(body: unknown, { db, userId, now, con
       // (a second run through a finished lesson is a replay in spirit, and the client shows no summary block without it).
       return {
         progress: { day, status: "done", score: row.score, completedAt: row.completedAt!.toISOString() },
-        streak: await getStreak(tx, userId),
+        streak: await getStreak(tx, userId, today),
         currentDay: profile.currentDay,
         pendingCheckpoint: gate.blocking,
       };
@@ -70,7 +71,7 @@ export async function handleCompleteLesson(body: unknown, { db, userId, now, con
     const completedAt = row.startedAt && row.startedAt > clamped ? row.startedAt : clamped;
     const score = await computeLessonScore(tx, userId, day, completedAt);
     const done = await finishProgress(tx, userId, day, completedAt, score);
-    const streak = await touchStreak(tx, userId, localDate(completedAt, tz));
+    const streak = await touchStreak(tx, userId, localDate(completedAt, tz), today);
     const currentDay = await advanceCurrentDay(tx, userId, day);
     // the lesson's words become review cards in the same transaction (docs/plans/vocab-review-plan.md 2.1)
     const { expected } = await reconcileCards(tx, userId, now, tz, { completed: { day, completedAt }, content });

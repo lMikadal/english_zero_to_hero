@@ -36,7 +36,7 @@ export async function handleCompleteReview(body: unknown, { db, userId, now, con
     const reviewed = span.count;
 
     const counted = reviewedDue >= 1 && remainingDue === 0;
-    const streak = counted ? await touchStreak(tx, userId, sessionDate, "review") : await getStreak(tx, userId);
+    const streak = counted ? await touchStreak(tx, userId, sessionDate, localDate(now, tz), "review") : await getStreak(tx, userId, localDate(now, tz));
     return { sessionDate, reviewed, remainingDue, streak, countedForStreak: counted };
   });
 

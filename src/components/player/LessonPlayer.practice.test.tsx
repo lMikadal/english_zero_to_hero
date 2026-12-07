@@ -183,7 +183,7 @@ describe("LessonPlayer in lesson mode (unchanged)", () => {
       completeCheckpoint: async () => ({ status: "queued" as const }),
       sendReview: () => {},
       completeReview: async () => ({ status: "queued" as const }),
-      pendingCount: () => 0,
+      pendingCount: () => 1, // a queued completion stays in the queue
       subscribe: () => () => {},
     } satisfies SyncSink;
     renderWithAudio(<LessonPlayer lesson={listeningLesson(["d001-listen-01"])} vocab={{}} sink={sink} />, fakeAudio());

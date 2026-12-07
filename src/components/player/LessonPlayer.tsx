@@ -94,29 +94,38 @@ export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillPr
 
   // `queued` means the first answer took too long or the network was down; the sink keeps sending and the later
   // success cannot reach this promise. When nothing is pending any more, ask again (the server is idempotent and
-  // returns the stored result) so the screen can move on to `done`.
+  // returns the stored result) so the screen can move on to `done`. The queue may already be empty when this starts
+  // listening, so it checks once at once. Once an answer other than `queued` arrives it never asks again, whatever
+  // order the sink's notifications and the promise callbacks run in.
   const queued = (mode === "practice" ? practiceCompletion : completion)?.status === "queued";
   useEffect(() => {
     if (!queued) return;
     let asking = false;
-    return sink.subscribe(() => {
-      if (asking || sink.pendingCount() > 0) return;
-      if (mode === "practice") {
-        if (!practiceRequest.current) return;
-        asking = true;
-        sink.completePractice(practiceRequest.current).then(
-          (r) => { if (r.status !== "queued") setPracticeCompletion(r); },
-          () => {},
-        ).finally(() => { asking = false; });
-        return;
-      }
-      if (!request.current) return;
-      asking = true;
-      sink.completeLesson(request.current).then(
-        (r) => { if (r.status !== "queued") setCompletion(r); },
-        () => {},
-      ).finally(() => { asking = false; });
-    });
+    let settled = false;
+    const askAgain = () => {
+      if (asking || settled || sink.pendingCount() > 0) return;
+      const practice = practiceRequest.current;
+      const lesson = request.current;
+      if (mode === "practice" ? !practice : !lesson) return;
+      asking = true; // before the call: a sink may notify synchronously from inside it
+      const answer =
+        mode === "practice" && practice
+          ? sink.completePractice(practice).then((r) => {
+              if (r.status !== "queued" && !settled) { settled = true; setPracticeCompletion(r); }
+            })
+          : lesson
+            ? sink.completeLesson(lesson).then((r) => {
+                if (r.status !== "queued" && !settled) { settled = true; setCompletion(r); }
+              })
+            : Promise.resolve();
+      answer.catch(() => undefined).finally(() => { asking = false; });
+    };
+    const unsubscribe = sink.subscribe(askAgain);
+    askAgain();
+    return () => {
+      settled = true;
+      unsubscribe();
+    };
   }, [queued, sink, mode]);
 
   const done = (mode === "practice" ? practiceCompletion : completion)?.status === "done";
