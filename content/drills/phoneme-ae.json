@@ -326,7 +326,7 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Is it a cut?",
+      "audioText": "It's a small cut.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
