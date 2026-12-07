@@ -1,0 +1,560 @@
+{
+  "phoneme": "r",
+  "ipa": "/r/",
+  "contrast": [
+    "/l/"
+  ],
+  "title": {
+    "en": "The sound /r/",
+    "th": "เสียง /r/"
+  },
+  "tipTh": "ม้วนปลายลิ้นขึ้นเล็กน้อยไปทางเพดานแต่ไม่แตะ ริมฝีปากห่อนิดหน่อย แล้วออกเสียงต่อเนื่องให้คอสั่น ไม่รัวหรือสะบัดลิ้นแบบ ร ในภาษาไทย คนไทยมักออกเป็น ล ทำให้ rock ฟังเป็น lock และ crowd ฟังเป็น cloud อีกปัญหาคือตัดเสียงนี้ทิ้งในคำควบกล้ำ ทำให้ bread ฟังเป็น bed และ tree ฟังเป็น tea ให้เตรียมลิ้นไว้ก่อน แล้วไปจากพยัญชนะตัวแรกถึงเสียงนี้ทันทีโดยไม่มีสระแทรก ส่วน r ท้ายคำ เช่น car, door คนอังกฤษไม่ออกเสียง แต่คนอเมริกันม้วนลิ้นต่อท้ายสระ",
+  "glossary": {
+    "lane": {
+      "ipa": {
+        "us": "/leɪn/",
+        "uk": "/leɪn/"
+      },
+      "th": "ช่องทางเดินรถ, ซอยแคบ ๆ"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pr-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าเป็น /r/ (ลิ้นไม่แตะ) หรือ /l/ (ลิ้นแตะเหงือก) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "rate",
+          "b": "late",
+          "answer": "b"
+        },
+        {
+          "a": "rock",
+          "b": "lock",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pr-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าเป็น /r/ (ลิ้นไม่แตะ) หรือ /l/ (ลิ้นแตะเหงือก) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "lane",
+          "b": "rain",
+          "answer": "b"
+        },
+        {
+          "a": "cloud",
+          "b": "crowd",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pr-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าในคำมีเสียง /r/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "tree",
+          "b": "tea",
+          "answer": "b"
+        },
+        {
+          "a": "bread",
+          "b": "bed",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pr-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าเป็น /r/ (ลิ้นไม่แตะ) หรือ /l/ (ลิ้นแตะเหงือก) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "climb",
+          "b": "crime",
+          "answer": "b"
+        },
+        {
+          "a": "collect",
+          "b": "correct",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pr-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "alive",
+          "b": "arrive",
+          "answer": "b"
+        },
+        {
+          "a": "tie",
+          "b": "try",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pr-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าในคำมีเสียง /r/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "drive",
+          "b": "dive",
+          "answer": "b"
+        },
+        {
+          "a": "break",
+          "b": "bake",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pr-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าในคำมีเสียง /r/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "go",
+          "b": "grow",
+          "answer": "b"
+        },
+        {
+          "a": "ice",
+          "b": "rice",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pr-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าในคำมีเสียง /r/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "trip",
+          "b": "tip",
+          "answer": "b"
+        },
+        {
+          "a": "crash",
+          "b": "cash",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pr-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at the crowd.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "crowd",
+        "cloud"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pr-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "It's a big lock.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "lock",
+        "rock"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pr-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Can you tie it?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "tie",
+        "try"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pr-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Where is the bread?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bread",
+        "bed"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pr-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I like this tea.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "tree",
+        "tea"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pr-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I want to drive.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "dive",
+        "drive"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pr-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /r/ (ระวังคำที่มีเสียง /l/ ซึ่งปลายลิ้นแตะเหงือก)"
+      },
+      "audioText": "I like the red one.",
+      "question": {
+        "en": "Which word has the sound /r/?",
+        "th": "คำไหนมีเสียง /r/"
+      },
+      "choices": [
+        "like",
+        "red",
+        "one"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pr-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /r/ (ระวังคำที่มีเสียง /l/ ซึ่งปลายลิ้นแตะเหงือก)"
+      },
+      "audioText": "My brother is tall.",
+      "question": {
+        "en": "Which word has the sound /r/?",
+        "th": "คำไหนมีเสียง /r/"
+      },
+      "choices": [
+        "brother",
+        "tall",
+        "My"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pr-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /r/ (ระวังคำที่มีเสียง /l/ ซึ่งปลายลิ้นแตะเหงือก)"
+      },
+      "audioText": "Lunch is ready now.",
+      "question": {
+        "en": "Which word has the sound /r/?",
+        "th": "คำไหนมีเสียง /r/"
+      },
+      "choices": [
+        "Lunch",
+        "ready",
+        "now"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pr-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /r/ (ระวังคำที่มีเสียง /l/ ซึ่งปลายลิ้นแตะเหงือก)"
+      },
+      "audioText": "We play football on Friday.",
+      "question": {
+        "en": "Which word has the sound /r/?",
+        "th": "คำไหนมีเสียง /r/"
+      },
+      "choices": [
+        "play",
+        "football",
+        "Friday"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pr-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /r/ (ระวังคำที่มีเสียง /l/ ซึ่งปลายลิ้นแตะเหงือก)"
+      },
+      "audioText": "Please call me tomorrow.",
+      "question": {
+        "en": "Which word has the sound /r/?",
+        "th": "คำไหนมีเสียง /r/"
+      },
+      "choices": [
+        "Please",
+        "call",
+        "tomorrow"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pr-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ม้วนปลายลิ้นขึ้นเล็กน้อย ไม่แตะเพดาน ไม่รัวลิ้น"
+      },
+      "text": "room",
+      "ipa": "/ruːm/"
+    },
+    {
+      "id": "pr-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ม้วนปลายลิ้นขึ้นเล็กน้อย ไม่แตะเพดาน ไม่รัวลิ้น"
+      },
+      "text": "sorry",
+      "ipa": "/ˈsɑːri/"
+    },
+    {
+      "id": "pr-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ม้วนปลายลิ้นขึ้นเล็กน้อย ไม่แตะเพดาน ไม่รัวลิ้น"
+      },
+      "text": "train",
+      "ipa": "/treɪn/"
+    },
+    {
+      "id": "pr-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /r/ ต้องม้วนลิ้นขึ้น ไม่แตะเพดาน ไม่รัวลิ้น"
+      },
+      "text": "fried rice",
+      "ipa": "/fraɪd raɪs/"
+    },
+    {
+      "id": "pr-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /r/ ต้องม้วนลิ้นขึ้น ไม่แตะเพดาน ไม่รัวลิ้น"
+      },
+      "text": "right and left",
+      "ipa": "/raɪt ænd left/"
+    },
+    {
+      "id": "pr-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /r/ ต้องม้วนลิ้นขึ้น ไม่แตะเพดาน ไม่รัวลิ้น"
+      },
+      "text": "a great trip",
+      "ipa": "/ə ɡreɪt trɪp/"
+    },
+    {
+      "id": "pr-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /r/ ลิ้นลอย ไม่แตะเพดาน ส่วนเสียง /l/ ปลายลิ้นแตะเหงือกหลังฟันบน"
+      },
+      "text": "I'm sorry, I'm late.",
+      "ipa": "/aɪm ˈsɑːri aɪm leɪt/"
+    },
+    {
+      "id": "pr-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /r/ ลิ้นลอย ไม่แตะเพดาน ส่วนเสียง /l/ ปลายลิ้นแตะเหงือกหลังฟันบน"
+      },
+      "text": "Turn right, then left.",
+      "ipa": "/tɜːrn raɪt ðen left/"
+    },
+    {
+      "id": "pr-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "r"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /r/ ลิ้นลอย ไม่แตะเพดาน ส่วนเสียง /l/ ปลายลิ้นแตะเหงือกหลังฟันบน"
+      },
+      "text": "The bread is really good.",
+      "ipa": "/ðə bred ɪz ˈriːəli ɡʊd/"
+    }
+  ]
+}
