@@ -27,3 +27,12 @@ describe("RootLayout theme", () => {
     expect(await attr()).toBe("system");
   });
 });
+
+// Without viewport-fit=cover iOS reports env(safe-area-inset-bottom) as 0, so every bottom bar's
+// pb-[max(…,env(safe-area-inset-bottom))] never clears the home indicator (docs/PLAN.md follow-up).
+describe("RootLayout viewport", () => {
+  it("asks for viewport-fit=cover so the bottom safe area is reported", async () => {
+    const mod = (await import("./layout")) as { viewport?: Record<string, unknown> };
+    expect(mod.viewport).toMatchObject({ width: "device-width", initialScale: 1, viewportFit: "cover" });
+  });
+});
