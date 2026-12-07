@@ -118,10 +118,12 @@ const server: Net = (url) => {
   return html(`page ${p}`);
 };
 
+/** A worker installed and activated against `server`, then answering from `net`. */
 async function installed(version = "b1", net: Net = server) {
-  const w = boot(serviceWorkerScript({ version, enabled: true }), net);
+  const w = boot(serviceWorkerScript({ version, enabled: true }), server);
   await w.install();
   await w.activate();
+  w.setNet(net);
   return w;
 }
 const text = async (r: Response | "unhandled") => {

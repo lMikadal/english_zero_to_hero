@@ -11,9 +11,11 @@ describe("offline page", () => {
     expect(metadata.title).toBe("ออฟไลน์ · English Zero to Hero");
   });
 
-  it("offers 'ลองใหม่' (reload the address asked for, a plain link that works without JavaScript) and the home page", () => {
+  // "ลองใหม่" reloads the address that was asked for (the address bar keeps it): e2e/offline.spec.ts taps it once online again.
+  // Without JavaScript it is a plain link to the home page. React drops href="", so it cannot simply be a link to "here".
+  it("offers 'ลองใหม่' and the home page, both usable without JavaScript", () => {
     render(<OfflinePage />);
-    expect(screen.getByRole("link", { name: "ลองใหม่" })).toHaveAttribute("href", "");
+    expect(screen.getByRole("link", { name: "ลองใหม่" })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: "กลับหน้าแรก" })).toHaveAttribute("href", "/");
   });
 });
