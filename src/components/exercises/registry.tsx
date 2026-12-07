@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import type { Grade } from "@/lib/answers/grade";
 import type { AttemptAnswer } from "@/lib/attempts/contract";
 import { isPlayable } from "@/lib/answers/roleplay";
+import type { ConcealedExercise } from "@/lib/checkpoints/conceal";
 import type { Exercise, ExerciseType } from "@/lib/content/schema";
 import { ArrangeWords } from "./ArrangeWords";
 import { Dictation } from "./Dictation";
@@ -66,3 +67,31 @@ export function renderExercise(exercise: Exercise, h: ExerciseHandlers): ReactNo
     default: return null;
   }
 }
+
+/**
+ * The monthly checkpoint's exercises as the page sends them, without their answer key (src/lib/checkpoints/conceal.ts):
+ * always concealed (`reveal` false), since there is nothing to reveal with. Exhaustive over the concealed types.
+ */
+export function renderConcealed(exercise: ConcealedExercise, handlers: Omit<ExerciseHandlers, "reveal"> & { reveal?: false }): ReactNode {
+  const h = { ...handlers, reveal: false };
+  switch (exercise.type) {
+    case "minimal_pair": return <MinimalPair exercise={exercise} {...h} />;
+    case "listen_choose": return <ListenChoose exercise={exercise} {...h} />;
+    case "dictation": return <Dictation exercise={exercise} {...h} />;
+    case "repeat_after_me": return <RepeatAfterMe exercise={exercise} {...h} />;
+    case "shadowing": return <Shadowing exercise={exercise} {...h} />;
+    case "speak_answer": return <SpeakAnswer exercise={exercise} {...h} />;
+    case "read_passage": return <ReadPassage exercise={exercise} {...h} />;
+    case "arrange_words": return <ArrangeWords exercise={exercise} {...h} />;
+    case "fill_blank": return <FillBlank exercise={exercise} {...h} />;
+    case "translate_th_en": return <TranslateThEn exercise={exercise} {...h} />;
+    case "vocab_match": return <VocabMatch exercise={exercise} {...h} />;
+    default: {
+      const unhandled: never = exercise;
+      return unhandled;
+    }
+  }
+}
+
+/** `canPlay` for a concealed exercise (no concealed type has content that cannot be played, like a roleplay without turns). */
+export const canPlayConcealed = (exercise: ConcealedExercise): boolean => isRegistered(exercise.type);

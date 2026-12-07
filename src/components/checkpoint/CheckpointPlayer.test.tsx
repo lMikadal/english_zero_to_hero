@@ -8,7 +8,7 @@ import { checkpointFixture } from "@/lib/answers/test-content";
 import { attemptInputSchema } from "@/lib/attempts/contract";
 import type { Exercise } from "@/lib/content/schema";
 import { CheckpointPlayer } from "./CheckpointPlayer";
-import { confirm, DONE_RESPONSE, fakeCheckpointSink, fillIn, fixtureVocab, nextButton, SELF_RATED, SESSION } from "./test-support";
+import { concealedFixture, confirm, DONE_RESPONSE, fakeCheckpointSink, fillIn, nextButton, SELF_RATED, SESSION } from "./test-support";
 import { exerciseIds } from "./view";
 
 vi.spyOn(window, "scrollTo").mockImplementation(() => {}); // jsdom has no layout
@@ -23,7 +23,7 @@ const all: Exercise[] = checkpointFixture.sections.flatMap((s) => s.exercises);
 
 function setup(extra: Partial<React.ComponentProps<typeof CheckpointPlayer>> = {}, sinkResult?: Parameters<typeof fakeCheckpointSink>[0], audio = true) {
   const fake = fakeCheckpointSink(sinkResult);
-  const props = { checkpoint: checkpointFixture, vocab: fixtureVocab, sink: fake.sink, sessionId: SESSION, practised: new Set<string>(), onRestart: vi.fn(), onDone: vi.fn(), ...extra };
+  const props = { checkpoint: concealedFixture.checkpoint, vocab: concealedFixture.vocab, sink: fake.sink, sessionId: SESSION, practised: new Set<string>(), onRestart: vi.fn(), onDone: vi.fn(), ...extra };
   const view = renderWithAudio(<CheckpointPlayer {...props} />, fakeAudio(audio));
   return { ...fake, ...view, props };
 }

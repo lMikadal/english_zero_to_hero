@@ -129,6 +129,13 @@ test("one sitting: intro, every exercise with no right or wrong shown, reload an
   await expect(page).toHaveURL(CHECKPOINT_URL, SLOW);
   await expect(page.getByRole("heading", { level: 1, name: TITLE })).toBeVisible(SLOW);
   await expect(page.getByText(`บทเรียนวันที่ 1–${AFTER_DAY} · ${TOTAL} ข้อ · ประมาณ ${checkpoint.estimatedMinutes} นาที`)).toBeVisible();
+  // What the server really sends for this page (src/lib/checkpoints/conceal.ts): the exercises are there (their spoken texts),
+  // the answer-key fields are not. `answer` itself is not asserted: minimal_pair keeps it (the browser speaks that word).
+  const wire = await (await page.request.get(page.url())).text();
+  expect(wire, "the page carries the exercises").toMatch(/\\?"audioText\\?":/);
+  for (const key of ["accept", "sampleAnswer", "keywords", "spellings", "strict", "statementOnly", "words"]) {
+    expect(wire, `answer-key field "${key}" in the page`).not.toMatch(new RegExp(`\\\\?"${key}\\\\?":`));
+  }
   await expect(page.getByRole("list", { name: "กติกา" }).getByRole("listitem")).toHaveCount(4);
   await expect(page.getByRole("list", { name: "ส่วนของแบบทดสอบ" }).getByRole("listitem")).toHaveCount(checkpoint.sections.length);
   await expect(mainNav(page)).toHaveCount(0);

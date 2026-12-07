@@ -9,6 +9,7 @@ import { getDb } from "@/db/client";
 import { checkpointSavedAts, findOpenSitting, listCheckpointResults, practisedSince, type StoredCheckpointResult } from "@/db/queries/checkpoints";
 import { getStreak } from "@/db/queries/progress";
 import type { ReplaySkill } from "@/lib/attempts/contract";
+import { checkpointVocabIds, concealCheckpoint, type ConcealedPage } from "@/lib/checkpoints/conceal";
 import { sittingSavedToday } from "@/lib/checkpoints/retake";
 import { isCheckpointPass, weakSkills } from "@/lib/checkpoints/score";
 import { isCheckpointDay, type Checkpoint } from "@/lib/content/checkpoint-schema";
@@ -68,12 +69,16 @@ export default async function CheckpointPage({ params }: { params: Promise<{ n: 
   }
 
   let checkpoint: Checkpoint | null = null;
+  // What the browser gets: the checkpoint without its answer key (the sitting is graded on the server, from the content file).
+  let sent: ConcealedPage | null = null;
   try {
     checkpoint = getCheckpoint(afterDay);
+    if (checkpoint) sent = concealCheckpoint(checkpoint, getVocabLookup(checkpointVocabIds(checkpoint)));
   } catch (e) {
+    checkpoint = null;
     console.error(`Cannot load checkpoint ${afterDay}:`, e); // an invalid content file must not take the page down
   }
-  if (!checkpoint) {
+  if (!checkpoint || !sent) {
     return (
       <StatusScreen title="ยังไม่มีแบบทดสอบนี้" actions={<Link href="/" className={buttonClass("primary")}>กลับหน้าแรก</Link>}>
         <p className={TEXT}>แบบทดสอบหลังบทเรียนวันที่ {afterDay} ยังเขียนไม่เสร็จ กลับมาใหม่เร็วๆ นี้</p>
@@ -126,8 +131,8 @@ export default async function CheckpointPage({ params }: { params: Promise<{ n: 
 
   return (
     <CheckpointApp
-      checkpoint={checkpoint}
-      vocab={getVocabLookup(checkpoint.sections.flatMap((s) => s.exercises).flatMap((e) => (e.type === "vocab_match" ? e.pairs.map((p) => p.vocabId) : [])))}
+      checkpoint={sent.checkpoint}
+      vocab={sent.vocab}
       resume={open}
       last={latest ? { score: latest.score, passed: isCheckpointPass(latest.score) } : null}
       completedToday={completedToday}

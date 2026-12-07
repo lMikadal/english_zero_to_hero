@@ -1,6 +1,7 @@
 import { expect, expectTypeOf, it } from "vitest";
 import type { Grade } from "@/lib/answers/grade";
 import type { AttemptAnswer } from "@/lib/attempts/contract";
+import type { ConcealedOf } from "@/lib/checkpoints/conceal";
 import type { ExerciseOf, ExerciseType } from "@/lib/content/schema";
 import type { AnswerFor, ExerciseProps, VocabLookup } from "./types";
 
@@ -25,7 +26,9 @@ it("AnswerFor maps each graded type to the answer kind that gradeExercise expect
 });
 
 it("ExerciseProps carries the exercise, the vocab lookup, onAnswer and an optional result", () => {
-  expectTypeOf<ExerciseProps<"dictation">["exercise"]>().toEqualTypeOf<ExerciseOf<"dictation">>();
+  // the full exercise, or the checkpoint's one without its answer key (src/lib/checkpoints/conceal.ts)
+  expectTypeOf<ExerciseProps<"dictation">["exercise"]>().toEqualTypeOf<ExerciseOf<"dictation"> | ConcealedOf<"dictation">>();
+  expectTypeOf<ExerciseProps<"spell_word">["exercise"]>().toEqualTypeOf<ExerciseOf<"spell_word">>(); // never in a checkpoint
   expectTypeOf<ExerciseProps<"dictation">["vocab"]>().toEqualTypeOf<VocabLookup>();
   expectTypeOf<ExerciseProps<"dictation">["onAnswer"]>().toEqualTypeOf<(answer: Kind<"text">) => void>();
   expectTypeOf<ExerciseProps<"dictation">["onContinue"]>().toEqualTypeOf<() => void>();

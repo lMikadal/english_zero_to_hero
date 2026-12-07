@@ -7,7 +7,7 @@ import { fakeAudio, renderWithAudio } from "@/components/exercises/test-helpers"
 import { checkpointFixture } from "@/lib/answers/test-content";
 import { AudioProvider } from "@/lib/audio/context";
 import { CheckpointApp } from "./CheckpointApp";
-import { confirm, DONE_RESPONSE, fakeCheckpointSink, fillIn, fixtureVocab, nextButton } from "./test-support";
+import { concealedFixture, confirm, DONE_RESPONSE, fakeCheckpointSink, fillIn, nextButton } from "./test-support";
 import { displayFromResponse, exerciseIds } from "./view";
 
 const refresh = vi.hoisted(() => vi.fn());
@@ -17,7 +17,7 @@ vi.mock("@/lib/offline/http-sink", async (importOriginal) => ({ ...(await import
 vi.spyOn(window, "scrollTo").mockImplementation(() => {}); // jsdom has no layout
 
 const all = checkpointFixture.sections.flatMap((s) => s.exercises);
-const base = { checkpoint: checkpointFixture, vocab: fixtureVocab, resume: null, last: null, completedToday: false, latest: null, practised: [] as string[] };
+const base = { checkpoint: concealedFixture.checkpoint, vocab: concealedFixture.vocab, resume: null, last: null, completedToday: false, latest: null, practised: [] as string[] };
 const mount = (props: Partial<React.ComponentProps<typeof CheckpointApp>> = {}) => renderWithAudio(<CheckpointApp {...base} {...props} />, fakeAudio(true));
 
 beforeEach(() => { refresh.mockClear(); fake.current = fakeCheckpointSink(); localStorage.clear(); });

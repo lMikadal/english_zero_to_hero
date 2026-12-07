@@ -1,6 +1,9 @@
 import { render, screen } from "@testing-library/react";
+import { createElement, type ComponentProps } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { fixtureVocab } from "@/components/checkpoint/test-support";
 import { checkpointFixture } from "@/lib/answers/test-content";
+import { concealCheckpoint } from "@/lib/checkpoints/conceal";
 import type { Checkpoint } from "@/lib/content/checkpoint-schema";
 import type { StoredCheckpointResult } from "@/db/queries/checkpoints";
 import CheckpointPage from "./page";
@@ -30,10 +33,25 @@ vi.mock("@/db/queries/checkpoints", () => ({
   practisedSince: async (...args: unknown[]) => { q.asked.push(args); return q.practised; },
 }));
 vi.mock("@/db/queries/progress", () => ({ getStreak: async () => q.streak }));
+// The real CheckpointApp, with the props the page gave it recorded (what crosses to the browser).
+const app = vi.hoisted(() => ({ props: null as unknown }));
+vi.mock("@/components/checkpoint/CheckpointApp", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/components/checkpoint/CheckpointApp")>();
+  return { CheckpointApp: (p: ComponentProps<typeof real.CheckpointApp>) => { app.props = p; return createElement(real.CheckpointApp, p); } };
+});
+const vocabAsked = vi.hoisted(() => ({ ids: [] as string[] }));
 const file = vi.hoisted(() => ({ value: null as Checkpoint | null | "throw" }));
 vi.mock("@/lib/content/repo", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/lib/content/repo")>();
-  return { ...real, getCheckpoint: () => { if (file.value === "throw") throw new Error("bad file"); return file.value; } };
+  return {
+    ...real,
+    getCheckpoint: () => { if (file.value === "throw") throw new Error("bad file"); return file.value; },
+    // the fixture's own words (it is not tied to the real bank), with every field the real lookup sets
+    getVocabLookup: (ids: readonly string[]) => {
+      vocabAsked.ids = [...ids];
+      return Object.fromEntries(ids.map((id) => [id, { ...fixtureVocab[id], spellings: [fixtureVocab[id].word], pos: "noun", forms: {}, examples: [] }]));
+    },
+  };
 });
 
 const params = (n: string) => Promise.resolve({ n });
@@ -55,6 +73,20 @@ describe("checkpoint page (plan 3.2 item 17, in this order)", () => {
     file.value = checkpointFixture;
     dayStatus.mockResolvedValue("done");
     q.results = []; q.open = null; q.practised = new Set(); q.fail = false; q.asked = []; q.savedAt = new Map();
+    app.props = null;
+  });
+
+  it("sends the browser the concealed checkpoint and vocabulary, not the answer key (src/lib/checkpoints/conceal.ts)", async () => {
+    await show();
+    const props = app.props as ComponentProps<typeof import("@/components/checkpoint/CheckpointApp").CheckpointApp>;
+    expect(vocabAsked.ids).toEqual(["v-dog", "v-cat", "v-cup", "v-bus", "v-box"]); // the vocab_match words
+    expect(props.checkpoint).toEqual(concealCheckpoint(checkpointFixture, fixtureVocab).checkpoint);
+    expect(props.vocab).toEqual(concealCheckpoint(checkpointFixture, fixtureVocab).vocab);
+    const wire = JSON.stringify(props);
+    expect(wire).not.toMatch(/"(accept|sampleAnswer|keywords|spellings|forms|examples|strict|statementOnly)":/);
+    const listen = props.checkpoint.sections.flatMap((s) => s.exercises).filter((e) => e.type === "listen_choose" || e.type === "read_passage" || e.type === "fill_blank");
+    expect(listen.length).toBeGreaterThan(0);
+    for (const e of listen) expect(JSON.stringify(e)).not.toContain('"answer":');
   });
 
   it.each(["45", "030", "0", "abc", "1.5", "30.0", "-30", "390", "3000", "", " 30", "+30", "00030", "300x"])("calls notFound for /checkpoint/%j", async (n) => {

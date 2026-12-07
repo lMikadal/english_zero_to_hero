@@ -1,13 +1,19 @@
 // Player-level version of conceal-guard.test.tsx (plan D5): the whole checkpoint player plays the fixture twice with the SAME
 // learner inputs, once with the answer key set so they are right and once so they are wrong. Every screen before the result
 // (frame, live region, focus, buttons, progress bar) must be identical, and nothing may be graded on the device.
-import { screen } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { renderConcealed, renderExercise, type ExerciseHandlers } from "@/components/exercises/registry";
 import { fakeAudio, renderWithAudio } from "@/components/exercises/test-helpers";
+import { CheckLabelContext } from "@/components/exercises/ui/CheckButton";
 import { LessonPlayer } from "@/components/player/LessonPlayer";
+import type { Grade } from "@/lib/answers/grade";
 import { checkpointFixture, readLesson } from "@/lib/answers/test-content";
+import { checkpointVocabIds, concealCheckpoint } from "@/lib/checkpoints/conceal";
 import type { Checkpoint } from "@/lib/content/checkpoint-schema";
+import { getCheckpoint, getVocabLookup } from "@/lib/content/repo";
 import type { Exercise } from "@/lib/content/schema";
 import { CheckpointPlayer } from "./CheckpointPlayer";
 import { confirm, fakeCheckpointSink, fillIn, fixtureVocab, nextButton, SESSION } from "./test-support";
@@ -38,8 +44,9 @@ const describeFocus = () => {
 
 async function walk(cp: Checkpoint) {
   const fake = fakeCheckpointSink();
+  const page = concealCheckpoint(cp, fixtureVocab); // what the page sends
   const view = renderWithAudio(
-    <CheckpointPlayer checkpoint={cp} vocab={fixtureVocab} sink={fake.sink} sessionId={SESSION} practised={new Set()} onRestart={() => {}} />,
+    <CheckpointPlayer checkpoint={page.checkpoint} vocab={page.vocab} sink={fake.sink} sessionId={SESSION} practised={new Set()} onRestart={() => {}} />,
     fakeAudio(true),
   );
   const user = userEvent.setup();
@@ -80,5 +87,50 @@ describe("the checkpoint player shows nothing that depends on right or wrong", (
       return html;
     };
     expect(await run(true)).not.toBe(await run(false));
+  });
+});
+
+// The page sends the concealed checkpoint (src/lib/checkpoints/conceal.ts). For every exercise of the REAL checkpoint files the
+// concealed version must look the same and send the same answer as the full one played with reveal=false: on show, after
+// the learner's input, and locked once the SAVED result is given (the confirm button is gone). Nothing may throw.
+describe("the concealed checkpoint plays exactly like the full one (real content)", () => {
+  const SAVED: Grade = { correct: true, score: 1 };
+  const real = Array.from({ length: 12 }, (_, i) => getCheckpoint((i + 1) * 30)).filter((c): c is Checkpoint => c !== null);
+  const cases = real.flatMap((cp) => {
+    const vocab = getVocabLookup(checkpointVocabIds(cp));
+    const page = concealCheckpoint(cp, vocab);
+    return cp.sections.flatMap((s, si) => s.exercises.map((e, ei) => ({ id: e.id, e, c: page.checkpoint.sections[si].exercises[ei], vocab, cvocab: page.vocab })));
+  });
+  const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+
+  async function play(e: Exercise, draw: (h: Omit<ExerciseHandlers, "reveal">) => ReactNode) {
+    const onAnswer = vi.fn();
+    const ui = (result?: Grade) => (
+      <CheckLabelContext.Provider value="ยืนยันคำตอบ"><main>{draw({ vocab: {}, onAnswer, onContinue: () => {}, result })}</main></CheckLabelContext.Provider>
+    );
+    const view = renderWithAudio(ui(), fakeAudio(true));
+    const user = userEvent.setup();
+    await settle();
+    const frames = [view.container.innerHTML];
+    await fillIn(e, user);
+    await confirm(e, user);
+    frames.push(view.container.innerHTML);
+    view.rerender(ui(SAVED));
+    await settle();
+    frames.push(view.container.innerHTML);
+    const locked = screen.queryByRole("button", { name: "ยืนยันคำตอบ" }) === null;
+    view.unmount();
+    return { frames, answers: onAnswer.mock.calls, locked };
+  }
+
+  it("reads every checkpoint file", () => expect(real).toHaveLength(12));
+
+  it.each(cases)("$id", async ({ e, c, vocab, cvocab }) => {
+    const full = await play(e, (h) => renderExercise(e, { ...h, vocab, reveal: false }));
+    const concealed = await play(e, (h) => renderConcealed(c, { ...h, vocab: cvocab }));
+    expect(concealed.answers).toHaveLength(1);
+    expect(concealed.answers).toEqual(full.answers);
+    concealed.frames.forEach((f, i) => expect(f, `frame ${i}`).toBe(full.frames[i]));
+    expect(concealed.locked).toBe(true);
   });
 });

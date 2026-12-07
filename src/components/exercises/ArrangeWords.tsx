@@ -1,39 +1,32 @@
 "use client";
 import { useMemo, useState } from "react";
-import { comparableAnswer } from "@/lib/answers/normalize";
 import { shown, type ExerciseProps } from "./types";
+import { arrangeTiles } from "./ui/arrange-tiles";
 import { CheckButton } from "./ui/CheckButton";
 import { Instruction } from "./ui/Instruction";
-import { shuffleSeeded } from "./ui/shuffle";
 import { Mark } from "./ui/Mark";
 import { ExerciseShell } from "./ui/ExerciseShell";
 import { Tile } from "./ui/Tile";
-import { capitaliseFirst, tileLabel } from "./ui/tile-label";
+import { capitaliseFirst } from "./ui/tile-label";
 import { rightWrong, toneClass } from "./ui/tone";
 
 export function ArrangeWords({ exercise, onAnswer, result, reveal = true }: ExerciseProps<"arrange_words">) {
   const seen = shown(result, reveal);
-  const [placed, setPlaced] = useState<number[]>([]); // indexes into exercise.words, in tap order
+  const [placed, setPlaced] = useState<number[]>([]); // indexes into tiles, in tap order
   const [submitted, setSubmitted] = useState(false);
   const locked = submitted || result !== undefined;
 
-  // The pool order is a deterministic shuffle that is never a correct sentence (when another order exists).
-  const poolOrder = useMemo(() => {
-    const correct = new Set([exercise.answer, ...(exercise.accept ?? [])].map((a) => comparableAnswer(a)));
-    const indexes = exercise.words.map((_, i) => i);
-    return shuffleSeeded(indexes, exercise.id, (order) => correct.has(comparableAnswer(order.map((i) => exercise.words[i]).join(" "))));
-  }, [exercise]);
-
-  const sentences = [exercise.answer, ...(exercise.accept ?? [])];
-  const label = (i: number) => tileLabel(exercise.words[i], sentences);
-  const remaining = poolOrder.filter((i) => !placed.includes(i));
-  const complete = placed.length === exercise.words.length;
+  // The tiles in pool order: built here from the full exercise, or already built by the server (the concealed checkpoint).
+  const tiles = useMemo(() => ("tiles" in exercise ? exercise.tiles : arrangeTiles(exercise)), [exercise]);
+  const label = (i: number) => tiles[i].label;
+  const remaining = tiles.map((_, i) => i).filter((i) => !placed.includes(i));
+  const complete = placed.length === tiles.length;
   const answerTone = seen ? rightWrong(seen.correct) : "idle";
 
   function check() {
     if (locked || !complete) return;
     setSubmitted(true);
-    onAnswer({ kind: "text", text: placed.map((i) => exercise.words[i]).join(" ") });
+    onAnswer({ kind: "text", text: placed.map((i) => tiles[i].word).join(" ") });
   }
 
   return (
