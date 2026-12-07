@@ -8,7 +8,7 @@ import { checkpointFixture } from "@/lib/answers/test-content";
 import type { Checkpoint } from "@/lib/content/checkpoint-schema";
 import { getCheckpoint, getVocabLookup } from "@/lib/content/repo";
 import type { Exercise, ExerciseType } from "@/lib/content/schema";
-import { checkpointVocabIds, concealCheckpoint, concealExercise } from "./conceal";
+import { checkpointVocabIds, concealCheckpoint, concealExercise, type ConcealedCheckpoint } from "./conceal";
 
 const DAYS = Array.from({ length: 12 }, (_, i) => (i + 1) * 30);
 const real = DAYS.map((d) => getCheckpoint(d)).filter((c): c is Checkpoint => c !== null);
@@ -79,7 +79,7 @@ describe("what the checkpoint page sends holds no answer key (real content)", ()
     const tiles = c.tiles as { word: string; label: string }[];
     expect(tiles.map((t) => t.word).sort()).toEqual([...e.words].sort());
     const sentences = [e.answer, ...(e.accept ?? [])];
-    expect(sentences.map(comparableAnswer)).not.toContain(comparableAnswer(tiles.map((t) => t.word).join(" ")));
+    expect(sentences.map((x) => comparableAnswer(x))).not.toContain(comparableAnswer(tiles.map((t) => t.word).join(" ")));
     for (const t of tiles) expect(t.label).toBe(tileLabel(t.word, sentences));
   });
 
@@ -88,6 +88,16 @@ describe("what the checkpoint page sends holds no answer key (real content)", ()
       expect(Object.keys(sent).sort()).toEqual(["checkpoint", "vocab"]);
       for (const v of Object.values(sent.vocab)) expect(Object.keys(v).sort()).toEqual(["ipa", "th", "word"]);
     }
+  });
+});
+
+describe("the types keep the full content away from the checkpoint screens", () => {
+  it("a full checkpoint is not a ConcealedCheckpoint, and a concealed one is not a Checkpoint (checked by tsc)", () => {
+    // @ts-expect-error the full content carries the answer key (`answer` is declared absent in the concealed type)
+    const toScreens: ConcealedCheckpoint = checkpointFixture;
+    // @ts-expect-error the server's grading cannot be handed the concealed content
+    const toGrading: Checkpoint = concealCheckpoint(checkpointFixture, {}).checkpoint;
+    expect([toScreens, toGrading]).toHaveLength(2);
   });
 });
 
