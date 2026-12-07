@@ -1,0 +1,595 @@
+{
+  "phoneme": "sl",
+  "ipa": "/sl/",
+  "alsoIpa": [
+    "/sm/",
+    "/sn/"
+  ],
+  "title": {
+    "en": "The clusters /sl/, /sm/ and /sn/",
+    "th": "เสียงควบ /sl/ /sm/ /sn/"
+  },
+  "tipTh": "sl, sm และ sn ที่ต้นคำต้องออกสองเสียงติดกัน ไม่มีสระคั่น ลากเสียง ซ สั้นๆ แล้วต่อ l, m หรือ n ทันทีโดยไม่หยุดลม คนไทยมักแทรกสระ ทำให้ sleep กลายเป็น สะ-ลีป และ small กลายเป็น สะ-มอล หรือทิ้ง s ทำให้ slow ฟังเป็น low และ snack ฟังเป็น nack บางคนทิ้งเสียงที่สอง ทำให้ slide ฟังเป็น side และ smell ฟังเป็น sell",
+  "glossary": {
+    "sack": {
+      "ipa": {
+        "us": "/sæk/",
+        "uk": "/sæk/"
+      },
+      "th": "กระสอบ"
+    },
+    "knees": {
+      "ipa": {
+        "us": "/niːz/",
+        "uk": "/niːz/"
+      },
+      "th": "หัวเข่า (สองข้าง)"
+    },
+    "snail": {
+      "ipa": {
+        "us": "/sneɪl/",
+        "uk": "/sneɪl/"
+      },
+      "th": "หอยทาก"
+    },
+    "sip": {
+      "ipa": {
+        "us": "/sɪp/",
+        "uk": "/sɪp/"
+      },
+      "th": "จิบ"
+    },
+    "snap": {
+      "ipa": {
+        "us": "/snæp/",
+        "uk": "/snæp/"
+      },
+      "th": "หักดังเป๊าะ"
+    },
+    "slowly": {
+      "ipa": {
+        "us": "/ˈsloʊli/",
+        "uk": "/ˈsləʊli/"
+      },
+      "th": "อย่างช้าๆ"
+    },
+    "smells": {
+      "ipa": {
+        "us": "/smelz/",
+        "uk": "/smelz/"
+      },
+      "th": "มีกลิ่น (กริยาเอกพจน์)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "psl-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าต้นคำมีเสียงควบสองเสียง หรือเหลือเสียงเดียว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "slip",
+          "b": "lip",
+          "answer": "a"
+        },
+        {
+          "a": "slide",
+          "b": "side",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "psl-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าต้นคำมีเสียงควบสองเสียง หรือเหลือเสียงเดียว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "sell",
+          "b": "smell",
+          "answer": "b"
+        },
+        {
+          "a": "sack",
+          "b": "snack",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "psl-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าต้นคำมีเสียงควบสองเสียง หรือเหลือเสียงเดียว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "knees",
+          "b": "sneeze",
+          "answer": "b"
+        },
+        {
+          "a": "leave",
+          "b": "sleeve",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "psl-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าต้นคำมีเสียงควบสองเสียง หรือเหลือเสียงเดียว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "slow",
+          "b": "low",
+          "answer": "a"
+        },
+        {
+          "a": "small",
+          "b": "mall",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "psl-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าต้นคำมีเสียงควบสองเสียง หรือเหลือเสียงเดียว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "nail",
+          "b": "snail",
+          "answer": "b"
+        },
+        {
+          "a": "sip",
+          "b": "slip",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "psl-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าต้นคำมีเสียงควบสองเสียง หรือเหลือเสียงเดียว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "smile",
+          "b": "mile",
+          "answer": "a"
+        },
+        {
+          "a": "snap",
+          "b": "nap",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "psl-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "It's on the side.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "slide",
+        "side"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "psl-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at the snail.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "nail",
+        "snail"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "psl-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "The bus is slow.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "slow",
+        "low"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "psl-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Can I have a snack?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "snack",
+        "sack"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "psl-listen-05",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Take a nap.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "nap",
+        "snap"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "psl-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I can sell it.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "smell",
+        "sell"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "psl-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "What a smile!",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "smile",
+        "mile"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "psl-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ s ติดกับ l, m หรือ n โดยไม่มีสระคั่น (ระวังเสียงควบ s แบบอื่น และคำที่ s กับ l มีสระคั่น)"
+      },
+      "audioText": "Swim slowly.",
+      "question": {
+        "en": "Which word has /sl/, /sm/ or /sn/ (two sounds together)?",
+        "th": "คำไหนมีเสียงควบ /sl/ /sm/ หรือ /sn/"
+      },
+      "choices": [
+        "Swim",
+        "slowly"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "psl-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ s ติดกับ l, m หรือ n โดยไม่มีสระคั่น (ระวังเสียงควบ s แบบอื่น และคำที่ s กับ l มีสระคั่น)"
+      },
+      "audioText": "My son is small.",
+      "question": {
+        "en": "Which word has /sl/, /sm/ or /sn/ (two sounds together)?",
+        "th": "คำไหนมีเสียงควบ /sl/ /sm/ หรือ /sn/"
+      },
+      "choices": [
+        "son",
+        "small"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "psl-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ s ติดกับ l, m หรือ n โดยไม่มีสระคั่น (ระวังเสียงควบ s แบบอื่น และคำที่ s กับ l มีสระคั่น)"
+      },
+      "audioText": "The snake is in the sun.",
+      "question": {
+        "en": "Which word has /sl/, /sm/ or /sn/ (two sounds together)?",
+        "th": "คำไหนมีเสียงควบ /sl/ /sm/ หรือ /sn/"
+      },
+      "choices": [
+        "snake",
+        "sun"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "psl-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ s ติดกับ l, m หรือ n โดยไม่มีสระคั่น (ระวังเสียงควบ s แบบอื่น และคำที่ s กับ l มีสระคั่น)"
+      },
+      "audioText": "Sleep after school.",
+      "question": {
+        "en": "Which word has /sl/, /sm/ or /sn/ (two sounds together)?",
+        "th": "คำไหนมีเสียงควบ /sl/ /sm/ หรือ /sn/"
+      },
+      "choices": [
+        "Sleep",
+        "school"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "psl-listen-12",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ s ติดกับ l, m หรือ n โดยไม่มีสระคั่น (ระวังเสียงควบ s แบบอื่น และคำที่ s กับ l มีสระคั่น)"
+      },
+      "audioText": "Stop and smile.",
+      "question": {
+        "en": "Which word has /sl/, /sm/ or /sn/ (two sounds together)?",
+        "th": "คำไหนมีเสียงควบ /sl/ /sm/ หรือ /sn/"
+      },
+      "choices": [
+        "Stop",
+        "smile"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "psl-listen-13",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ s ติดกับ l, m หรือ n โดยไม่มีสระคั่น (ระวังเสียงควบ s แบบอื่น และคำที่ s กับ l มีสระคั่น)"
+      },
+      "audioText": "The salad smells nice.",
+      "question": {
+        "en": "Which word has /sl/, /sm/ or /sn/ (two sounds together)?",
+        "th": "คำไหนมีเสียงควบ /sl/ /sm/ หรือ /sn/"
+      },
+      "choices": [
+        "salad",
+        "nice",
+        "smells"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "psl-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม s กับเสียงถัดไปติดกัน ไม่มีสระคั่น"
+      },
+      "text": "small",
+      "ipa": "/smɔːl/"
+    },
+    {
+      "id": "psl-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม s กับเสียงถัดไปติดกัน ไม่มีสระคั่น"
+      },
+      "text": "sleep",
+      "ipa": "/sliːp/"
+    },
+    {
+      "id": "psl-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม s กับเสียงถัดไปติดกัน ไม่มีสระคั่น"
+      },
+      "text": "snow",
+      "ipa": "/snoʊ/"
+    },
+    {
+      "id": "psl-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่ขึ้นต้นด้วย sl, sm, sn ต้องไม่มีสระแทรก"
+      },
+      "text": "a slow snail",
+      "ipa": "/ə sloʊ sneɪl/"
+    },
+    {
+      "id": "psl-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่ขึ้นต้นด้วย sl, sm, sn ต้องไม่มีสระแทรก"
+      },
+      "text": "Sleep well.",
+      "ipa": "/sliːp wel/"
+    },
+    {
+      "id": "psl-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่ขึ้นต้นด้วย sl, sm, sn ต้องไม่มีสระแทรก"
+      },
+      "text": "a small snake",
+      "ipa": "/ə smɔːl sneɪk/"
+    },
+    {
+      "id": "psl-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค อย่าแทรกสระและอย่าทิ้ง s"
+      },
+      "text": "I smell smoke.",
+      "ipa": "/aɪ smel smoʊk/"
+    },
+    {
+      "id": "psl-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค อย่าแทรกสระและอย่าทิ้ง s"
+      },
+      "text": "Smile and say cheese.",
+      "ipa": "/smaɪl ən seɪ tʃiːz/"
+    },
+    {
+      "id": "psl-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "sl"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค อย่าแทรกสระและอย่าทิ้ง s"
+      },
+      "text": "Slow down, the snow is deep.",
+      "ipa": "/sloʊ daʊn ðə snoʊ ɪz diːp/"
+    }
+  ]
+}
