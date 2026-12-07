@@ -1,0 +1,616 @@
+{
+  "phoneme": "w",
+  "ipa": "/w/",
+  "contrast": [
+    "/v/"
+  ],
+  "title": {
+    "en": "The sound /w/",
+    "th": "เสียง /w/"
+  },
+  "tipTh": "ห่อริมฝีปากให้กลมเหมือนเสียง ว ในภาษาไทย ฟันไม่แตะริมฝีปาก แล้วคลายปากออกไปหาสระทันที คนไทยออกเสียงนี้ได้อยู่แล้ว ปัญหาคือใช้ ว แทนเสียง /v/ ด้วย จึงแยกไม่ออกว่าได้ยิน wet หรือ vet และ west หรือ vest ให้สังเกตปาก: /w/ ห่อปาก ฟันไม่แตะ ส่วน /v/ ฟันบนแตะริมฝีปากล่าง อีกจุดหนึ่งคือ w ที่ตามหลังพยัญชนะ เช่น quick, twin, swing อย่าตัด w ทิ้ง ไม่อย่างนั้น quick จะฟังเป็น kick และ twin จะฟังเป็น tin",
+  "glossary": {
+    "vet": {
+      "ipa": {
+        "us": "/vet/",
+        "uk": "/vet/"
+      },
+      "th": "สัตวแพทย์"
+    },
+    "vest": {
+      "ipa": {
+        "us": "/vest/",
+        "uk": "/vest/"
+      },
+      "th": "เสื้อกั๊ก"
+    },
+    "vine": {
+      "ipa": {
+        "us": "/vaɪn/",
+        "uk": "/vaɪn/"
+      },
+      "th": "เถาองุ่น, ไม้เลื้อย"
+    },
+    "veal": {
+      "ipa": {
+        "us": "/viːl/",
+        "uk": "/viːl/"
+      },
+      "th": "เนื้อลูกวัว"
+    },
+    "wheat": {
+      "ipa": {
+        "us": "/wiːt/",
+        "uk": "/wiːt/"
+      },
+      "th": "ข้าวสาลี"
+    },
+    "vile": {
+      "ipa": {
+        "us": "/vaɪl/",
+        "uk": "/vaɪl/"
+      },
+      "th": "น่ารังเกียจมาก"
+    },
+    "swing": {
+      "ipa": {
+        "us": "/swɪŋ/",
+        "uk": "/swɪŋ/"
+      },
+      "th": "แกว่ง, ชิงช้า"
+    },
+    "kite": {
+      "ipa": {
+        "us": "/kaɪt/",
+        "uk": "/kaɪt/"
+      },
+      "th": "ว่าว"
+    },
+    "women": {
+      "ipa": {
+        "us": "/ˈwɪmɪn/",
+        "uk": "/ˈwɪmɪn/"
+      },
+      "th": "ผู้หญิง (หลายคน)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pw-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังต้นคำให้ดีว่าเป็น /w/ (ห่อปาก) หรือ /v/ (ฟันแตะริมฝีปาก) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "vet",
+          "b": "wet",
+          "answer": "b"
+        },
+        {
+          "a": "vest",
+          "b": "west",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pw-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังต้นคำให้ดีว่าเป็น /w/ (ห่อปาก) หรือ /v/ (ฟันแตะริมฝีปาก) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "wine",
+          "b": "vine",
+          "answer": "b"
+        },
+        {
+          "a": "wheel",
+          "b": "veal",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pw-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "eight",
+          "b": "weight",
+          "answer": "a"
+        },
+        {
+          "a": "all",
+          "b": "wall",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pw-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "why",
+          "b": "eye",
+          "answer": "b"
+        },
+        {
+          "a": "wheat",
+          "b": "eat",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pw-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "air",
+          "b": "wear",
+          "answer": "b"
+        },
+        {
+          "a": "or",
+          "b": "war",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pw-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "while",
+          "b": "vile",
+          "answer": "b"
+        },
+        {
+          "a": "win",
+          "b": "in",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pw-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าหลังพยัญชนะตัวแรกมีเสียง /w/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "kick",
+          "b": "quick",
+          "answer": "b"
+        },
+        {
+          "a": "sing",
+          "b": "swing",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pw-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าหลังพยัญชนะตัวแรกมีเสียง /w/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "quite",
+          "b": "kite",
+          "answer": "b"
+        },
+        {
+          "a": "twin",
+          "b": "tin",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pw-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "The wheel is old.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "veal",
+        "wheel"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pw-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I like the vest.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "vest",
+        "west"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pw-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Did you sing?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "sing",
+        "swing"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pw-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I have a twin.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "twin",
+        "tin"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pw-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Can you spell weight?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "eight",
+        "weight"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pw-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Did you say eye?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "eye",
+        "why"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pw-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /w/ (ระวังคำที่มีเสียง /v/ ซึ่งฟันบนแตะริมฝีปากล่าง)"
+      },
+      "audioText": "We have a very big house.",
+      "question": {
+        "en": "Which word has the sound /w/?",
+        "th": "คำไหนมีเสียง /w/"
+      },
+      "choices": [
+        "have",
+        "We",
+        "very"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pw-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /w/ (ระวังคำที่มีเสียง /v/ ซึ่งฟันบนแตะริมฝีปากล่าง)"
+      },
+      "audioText": "My wife is a vet.",
+      "question": {
+        "en": "Which word has the sound /w/?",
+        "th": "คำไหนมีเสียง /w/"
+      },
+      "choices": [
+        "My",
+        "vet",
+        "wife"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pw-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /w/ (ระวังคำที่มีเสียง /v/ ซึ่งฟันบนแตะริมฝีปากล่าง)"
+      },
+      "audioText": "Five women live here.",
+      "question": {
+        "en": "Which word has the sound /w/?",
+        "th": "คำไหนมีเสียง /w/"
+      },
+      "choices": [
+        "Five",
+        "women",
+        "live"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pw-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /w/ (ระวังคำที่มีเสียง /v/ ซึ่งฟันบนแตะริมฝีปากล่าง)"
+      },
+      "audioText": "The window is very old.",
+      "question": {
+        "en": "Which word has the sound /w/?",
+        "th": "คำไหนมีเสียง /w/"
+      },
+      "choices": [
+        "window",
+        "very",
+        "old"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pw-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /w/ (ระวังคำที่มีเสียง /v/ ซึ่งฟันบนแตะริมฝีปากล่าง)"
+      },
+      "audioText": "I travel every week.",
+      "question": {
+        "en": "Which word has the sound /w/?",
+        "th": "คำไหนมีเสียง /w/"
+      },
+      "choices": [
+        "travel",
+        "every",
+        "week"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pw-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ห่อปากกลมแล้วคลายออกไปหาสระ ฟันไม่แตะริมฝีปาก"
+      },
+      "text": "water",
+      "ipa": "/ˈwɔːtər/"
+    },
+    {
+      "id": "pw-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ห่อปากกลมแล้วคลายออกไปหาสระ ฟันไม่แตะริมฝีปาก"
+      },
+      "text": "away",
+      "ipa": "/əˈweɪ/"
+    },
+    {
+      "id": "pw-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ห่อปากกลมแล้วคลายออกไปหาสระ ฟันไม่แตะริมฝีปาก"
+      },
+      "text": "twelve",
+      "ipa": "/twelv/"
+    },
+    {
+      "id": "pw-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /w/ ต้องห่อปาก ฟันไม่แตะริมฝีปาก"
+      },
+      "text": "one week",
+      "ipa": "/wʌn wiːk/"
+    },
+    {
+      "id": "pw-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /w/ ต้องห่อปาก ฟันไม่แตะริมฝีปาก"
+      },
+      "text": "white wine",
+      "ipa": "/waɪt waɪn/"
+    },
+    {
+      "id": "pw-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /w/ ต้องห่อปาก ฟันไม่แตะริมฝีปาก"
+      },
+      "text": "a quick walk",
+      "ipa": "/ə kwɪk wɔːk/"
+    },
+    {
+      "id": "pw-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /w/ ห่อปาก ฟันไม่แตะริมฝีปาก ส่วนเสียง /v/ ฟันบนแตะริมฝีปากล่างและคอสั่น"
+      },
+      "text": "We walk to work every day.",
+      "ipa": "/wiː wɔːk tə wɜːrk ˈevri deɪ/"
+    },
+    {
+      "id": "pw-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /w/ ห่อปาก ฟันไม่แตะริมฝีปาก ส่วนเสียง /v/ ฟันบนแตะริมฝีปากล่างและคอสั่น"
+      },
+      "text": "We live in a very quiet town.",
+      "ipa": "/wiː lɪv ɪn ə ˈveri ˈkwaɪət taʊn/"
+    },
+    {
+      "id": "pw-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "w"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /w/ ห่อปาก ฟันไม่แตะริมฝีปาก ส่วนเสียง /v/ ฟันบนแตะริมฝีปากล่างและคอสั่น"
+      },
+      "text": "Give me some water, please.",
+      "ipa": "/ɡɪv miː sʌm ˈwɔːtər pliːz/"
+    }
+  ]
+}
