@@ -8,11 +8,13 @@
 //
 // How answers are handled (attempts / completion):
 // - retry with exponential backoff: network error, timeout, 408, 429 (Retry-After seconds, capped), 5xx, a 200 whose
-//   body is not JSON (a captive portal page, for example);
-// - a 200 whose JSON fails the response check (results that do not line up with the batch, a completion body of the
-//   wrong shape): retried with the same backoff up to MAX_BAD_REPLIES times for that head, then handled like another
-//   4xx (attempts/reviews dropped as rejected/invalid, a completion settles rejected 400). A completion asked again after
-//   that is sent once more and settles rejected 400 at once if the answer is still unusable;
+//   body is unusable (not JSON, results that do not line up with the batch, a completion body of the wrong shape).
+//   Attempts and reviews are never dropped for an unusable 200: their data is safe here and the backoff is capped;
+// - a completion alone gives up on unusable 200s (its end screen would wait forever): only after MAX_BAD_REPLIES in a
+//   row for it (any other answer, a network error or a timeout starts the count again) AND at least BAD_REPLY_MIN_MS
+//   since the first of that run, so a server restart does not trip it. It then settles rejected 400 and leaves the
+//   queue. Asked again with the same key (the end screen does so once the queue is empty) it is sent once more and
+//   settles rejected 400 at once if the answer is still unusable; a good answer or another completion clears that;
 // - 401 / 403: keep everything and pause (no timer) until an `online` event or a new enqueue;
 // - 413 on attempts: halve the batch; a single item that is still too large is dropped and logged;
 // - other 4xx on attempts: drop the batch and log; on a completion: settle `rejected` (409 stays 409, others 400).
@@ -48,6 +50,8 @@ export type HttpSinkOptions = {
   maxBatch?: number;
   /** A request that has not answered after this long is aborted and treated as a network error. Default 15 s. */
   requestTimeoutMs?: number;
+  /** The clock (ms) for how long a completion has been answered with unusable 200s. Default Date.now. */
+  now?: () => number;
 };
 
 export type SinkStatus = "idle" | "sending" | "retrying" | "paused";
@@ -104,10 +108,12 @@ type CompleteEntry = {
 };
 type Entry = { kind: "attempt"; item: AttemptInput } | { kind: "review"; item: ReviewInput } | CompleteEntry;
 
-/** How many 200 answers that fail the response check one head of the queue gets before it is given up. */
+/** A completion gives up after this many unusable 200 answers in a row ... */
 const MAX_BAD_REPLIES = 3;
+/** ... spanning at least this long from the first of them. */
+const BAD_REPLY_MIN_MS = 2 * 60_000;
 
-type Outcome = { next: "continue" } | { next: "retry"; afterMs?: number } | { next: "pause" };
+type Outcome = { next: "continue" } | { next: "retry"; afterMs?: number; badShape?: true } | { next: "pause" };
 
 /** The settled items of a 200 answer as ReviewResults, with the review's own id (the server answers id null for an unreadable item). */
 function settledReviews(results: { status?: unknown; card?: unknown; reason?: unknown }[], batch: { id: string }[]): ReviewResult[] {
@@ -156,6 +162,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   const baseDelay = options.baseDelayMs ?? 1000;
   const maxDelay = options.maxDelayMs ?? 30_000;
   const requestTimeout = options.requestTimeoutMs ?? 15_000;
+  const clock = options.now ?? (() => Date.now());
   const configuredBatch = Math.max(1, Math.min(options.maxBatch ?? 50, 50));
 
   const queue: Entry[] = [];
@@ -194,15 +201,10 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   let failures = 0;
   let timer: unknown = null;
   let loggedMismatch = false;
-  // unusable 200 answers per head of the queue (completion key, or the first item's id); kept for a completion key
-  // after it is given up, so asking again does not start a new round of retries
-  const badReplies = new Map<string, number>();
-  /** Counts one unusable 200 for this head; true when it has reached the ceiling. */
-  const tooManyBad = (key: string): boolean => {
-    const n = (badReplies.get(key) ?? 0) + 1;
-    badReplies.set(key, n);
-    return n >= MAX_BAD_REPLIES;
-  };
+  // The current run of unusable 200s for the completion at the head (only the head is ever sent, so one run is enough;
+  // flush clears it on any other outcome). `gaveUpKey`: the one completion given up last, so asking again fails fast.
+  let badRun: { key: string; count: number; since: number } | null = null;
+  let gaveUpKey: string | null = null;
   let lastStatus: SinkStatus = "idle";
 
   const status = (): SinkStatus => (running ? "sending" : paused ? "paused" : timer !== null ? "retrying" : "idle");
@@ -276,13 +278,20 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       if (res.status === 200) {
         const response = await res.json();
         if (!head.isResponse(response)) {
-          if (!tooManyBad(head.key)) return { next: "retry" };
-          console.error(`POST ${head.url} answered 200 with an unusable body ${MAX_BAD_REPLIES} times; giving up`);
+          const at = clock();
+          const run = badRun?.key === head.key ? badRun : { key: head.key, count: 0, since: at };
+          run.count += 1;
+          badRun = run;
+          const giveUp = gaveUpKey === head.key || (run.count >= MAX_BAD_REPLIES && at - run.since >= BAD_REPLY_MIN_MS);
+          if (!giveUp) return { next: "retry", badShape: true };
+          console.error(`POST ${head.url} kept answering 200 with an unusable body; giving up this completion`);
+          badRun = null;
+          gaveUpKey = head.key;
           dropHead(1);
           head.settle({ status: "rejected", code: 400 });
           return { next: "continue" };
         }
-        badReplies.delete(head.key);
+        if (gaveUpKey === head.key) gaveUpKey = null;
         dropHead(1);
         head.settle({ status: "done", response: response as never });
         return { next: "continue" };
@@ -325,15 +334,8 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
           loggedMismatch = true;
           console.error(`POST ${url} answered 200 but the results do not match the batch; keeping all items`);
         }
-        if (!tooManyBad(batch[0].id)) return { next: "retry" };
-        badReplies.delete(batch[0].id);
-        console.error(`POST ${url} answered 200 with unusable results ${MAX_BAD_REPLIES} times; dropping the batch`, batch.map((a) => a.id));
-        dropHead(batch.length);
-        if (kind === "review") deliver(rejectedAll(batch));
-        else deliverAttempts(attemptsRejected(batch));
-        return { next: "continue" };
+        return { next: "retry" };
       }
-      badReplies.delete(batch[0].id);
       const answered = (results as { status?: unknown }[]).map((r) => DROP_STATUSES.has(String(r.status)));
       const kept = queue.splice(0, batch.length).filter((_, i) => !answered[i]);
       queue.unshift(...kept);
@@ -377,6 +379,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
         } catch {
           outcome = { next: "retry" }; // network error, timeout, unreadable body
         }
+        if (!(outcome.next === "retry" && outcome.badShape)) badRun = null;
         if (outcome.next === "continue") {
           failures = 0;
           continue;
@@ -414,6 +417,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   ): Promise<CompleteResult<never>> {
     const existing = queue.find((e): e is CompleteEntry => e.kind === "complete" && e.key === key);
     if (existing) return existing.promise;
+    if (gaveUpKey !== key) gaveUpKey = null;
     let settle!: (r: CompleteResult<never>) => void;
     const promise = new Promise<CompleteResult<never>>((resolve) => {
       settle = resolve;
