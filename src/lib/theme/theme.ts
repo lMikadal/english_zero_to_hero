@@ -15,3 +15,20 @@ export function applyTheme(theme: Theme): void {
   document.documentElement.dataset.theme = theme;
   document.cookie = themeCookie(theme);
 }
+
+const isTheme = (v: string | undefined): v is Theme => (THEMES as readonly string[]).includes(v ?? "");
+
+/**
+ * Browser only: the theme this device has now: the cookie, else `<html data-theme>`; null when neither holds a valid
+ * value. A page restored by the router or the back/forward cache reads this instead of its stale server value.
+ */
+export function storedTheme(): Theme | null {
+  const fromCookie = document.cookie
+    .split(";")
+    .map((part) => part.trim())
+    .find((part) => part.startsWith(`${THEME_COOKIE}=`))
+    ?.slice(THEME_COOKIE.length + 1);
+  if (isTheme(fromCookie)) return fromCookie;
+  const fromHtml = document.documentElement.dataset.theme;
+  return isTheme(fromHtml) ? fromHtml : null;
+}

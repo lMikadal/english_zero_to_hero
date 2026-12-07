@@ -1,17 +1,33 @@
 "use client";
 
-import { useId, useState } from "react";
-import { THEMES, applyTheme, type Theme } from "@/lib/theme/theme";
+import { useId, useSyncExternalStore } from "react";
+import { THEMES, applyTheme, storedTheme, type Theme } from "@/lib/theme/theme";
 
 const LABEL: Record<Theme, string> = { light: "สว่าง", dark: "มืด", system: "ตามเครื่อง" };
+
+// The cookie is the source of truth: the checked option is read from it on every render, and re-read when a choice is
+// made here or the browser shows the page again from its back/forward cache (a router-restored page renders afresh).
+const choiceListeners = new Set<() => void>();
+function subscribe(onChange: () => void): () => void {
+  const onPageShow = (e: PageTransitionEvent) => {
+    if (e.persisted) onChange();
+  };
+  choiceListeners.add(onChange);
+  window.addEventListener("pageshow", onPageShow);
+  return () => {
+    choiceListeners.delete(onChange);
+    window.removeEventListener("pageshow", onPageShow);
+  };
+}
+const noStoredThemeOnServer = () => null;
 
 /** Three-way theme choice. Applies at once (<html data-theme>) and remembers it per device in a cookie. */
 export function ThemePicker({ initial }: { initial: Theme }) {
   const labelId = useId();
-  const [theme, setTheme] = useState<Theme>(initial);
+  const theme = useSyncExternalStore(subscribe, storedTheme, noStoredThemeOnServer) ?? initial;
   const choose = (t: Theme) => {
-    setTheme(t);
     applyTheme(t);
+    for (const cb of [...choiceListeners]) cb();
   };
   return (
     <div className="min-w-0">
