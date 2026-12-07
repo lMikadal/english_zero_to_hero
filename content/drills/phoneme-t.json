@@ -1,0 +1,613 @@
+{
+  "phoneme": "t",
+  "ipa": "/t/",
+  "contrast": [
+    "/d/"
+  ],
+  "title": {
+    "en": "The sound /t/",
+    "th": "เสียง /t/"
+  },
+  "tipTh": "เสียง /t/ ให้ปลายลิ้นแตะเหงือกหลังฟันบน แล้วปล่อยออก คอไม่สั่น ต้นคำต้องมีลมพุ่งออกมาแบบ ท ถ้าออกเป็น ต แบบไทยซึ่งไม่มีลม คนฟังอาจได้ยินเป็น /d/ (town ฟังเป็น down) ท้ายคำคนไทยมักตัดเสียงทิ้ง เช่น eight เหลือแค่ เอ หรือ plate เป็น เพลย์ ให้หยุดเสียงสั้น ๆ ไว้ท้ายคำ สระก่อน /t/ จะสั้นกว่าสระก่อน /d/ (bright สั้นกว่า bride) ส่วน -ed หลังเสียงที่คอไม่สั่นก็ออกเป็น /t/ เช่น walked และ looked",
+  "glossary": {
+    "dip": {
+      "ipa": {
+        "us": "/dɪp/",
+        "uk": "/dɪp/"
+      },
+      "th": "ซอสสำหรับจิ้ม"
+    },
+    "played": {
+      "ipa": {
+        "us": "/pleɪd/",
+        "uk": "/pleɪd/"
+      },
+      "th": "เล่น (รูปอดีตของ play)"
+    },
+    "hid": {
+      "ipa": {
+        "us": "/hɪd/",
+        "uk": "/hɪd/"
+      },
+      "th": "ซ่อน (รูปอดีตของ hide)"
+    },
+    "mat": {
+      "ipa": {
+        "us": "/mæt/",
+        "uk": "/mæt/"
+      },
+      "th": "เสื่อ, พรมเช็ดเท้า"
+    },
+    "had": {
+      "ipa": {
+        "us": "/hæd/",
+        "uk": "/hæd/"
+      },
+      "th": "มี (รูปอดีตของ have)"
+    },
+    "wed": {
+      "ipa": {
+        "us": "/wed/",
+        "uk": "/wed/"
+      },
+      "th": "แต่งงาน"
+    },
+    "kit": {
+      "ipa": {
+        "us": "/kɪt/",
+        "uk": "/kɪt/"
+      },
+      "th": "ชุดอุปกรณ์"
+    },
+    "walked": {
+      "ipa": {
+        "us": "/wɔːkt/",
+        "uk": "/wɔːkt/"
+      },
+      "th": "เดิน (รูปอดีตของ walk)"
+    },
+    "looked": {
+      "ipa": {
+        "us": "/lʊkt/",
+        "uk": "/lʊkt/"
+      },
+      "th": "มอง (รูปอดีตของ look)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pt-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "town",
+          "b": "down",
+          "answer": "a"
+        },
+        {
+          "a": "tip",
+          "b": "dip",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pt-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "dry",
+          "b": "try",
+          "answer": "b"
+        },
+        {
+          "a": "die",
+          "b": "tie",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pt-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "bright",
+          "b": "bride",
+          "answer": "a"
+        },
+        {
+          "a": "root",
+          "b": "rude",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pt-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "grade",
+          "b": "great",
+          "answer": "a"
+        },
+        {
+          "a": "aid",
+          "b": "eight",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pt-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "plate",
+          "b": "played",
+          "answer": "a"
+        },
+        {
+          "a": "hit",
+          "b": "hid",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pt-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "mad",
+          "b": "mat",
+          "answer": "b"
+        },
+        {
+          "a": "had",
+          "b": "hat",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pt-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำเป็นเสียง /t/ หรือ /d/ (สระก่อน /t/ ฟังสั้นกว่า) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "sight",
+          "b": "side",
+          "answer": "a"
+        },
+        {
+          "a": "wet",
+          "b": "wed",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pt-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำเป็นเสียง /t/ หรือ /d/ (สระก่อน /t/ ฟังสั้นกว่า) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "hide",
+          "b": "height",
+          "answer": "a"
+        },
+        {
+          "a": "kid",
+          "b": "kit",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pt-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Where is the kit?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "kit",
+        "kid"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pt-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "We can ride.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "write",
+        "ride"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pt-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Where is the dip?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "tip",
+        "dip"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pt-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I want to try.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "try",
+        "dry"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pt-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I need a coat.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "code",
+        "coat"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pt-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "It is very wide.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "white",
+        "wide"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pt-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (คำอื่นมีเสียง /d/ ที่คอสั่น หรือไม่มีทั้งสองเสียง)"
+      },
+      "audioText": "The food is hot.",
+      "question": {
+        "en": "Which word has the sound /t/?",
+        "th": "คำไหนมีเสียง /t/"
+      },
+      "choices": [
+        "hot",
+        "food",
+        "The"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pt-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (คำอื่นมีเสียง /d/ ที่คอสั่น หรือไม่มีทั้งสองเสียง)"
+      },
+      "audioText": "I need to sit down.",
+      "question": {
+        "en": "Which word has the sound /t/?",
+        "th": "คำไหนมีเสียง /t/"
+      },
+      "choices": [
+        "need",
+        "sit",
+        "down"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pt-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (คำอื่นมีเสียง /d/ ที่คอสั่น หรือไม่มีทั้งสองเสียง)"
+      },
+      "audioText": "We played, then walked home.",
+      "question": {
+        "en": "Which word has the sound /t/?",
+        "th": "คำไหนมีเสียง /t/"
+      },
+      "choices": [
+        "played",
+        "home",
+        "walked"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pt-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (คำอื่นมีเสียง /d/ ที่คอสั่น หรือไม่มีทั้งสองเสียง)"
+      },
+      "audioText": "My bed is white.",
+      "question": {
+        "en": "Which word has the sound /t/?",
+        "th": "คำไหนมีเสียง /t/"
+      },
+      "choices": [
+        "My",
+        "bed",
+        "white"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pt-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /t/ (คำอื่นมีเสียง /d/ ที่คอสั่น หรือไม่มีทั้งสองเสียง)"
+      },
+      "audioText": "Dad can eat the bread.",
+      "question": {
+        "en": "Which word has the sound /t/?",
+        "th": "คำไหนมีเสียง /t/"
+      },
+      "choices": [
+        "eat",
+        "Dad",
+        "bread"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pt-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปลายลิ้นแตะเหงือกหลังฟันบน คอไม่สั่น ถ้าอยู่ต้นคำให้มีลมพุ่งออกมาแบบ ท"
+      },
+      "text": "table"
+    },
+    {
+      "id": "pt-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปลายลิ้นแตะเหงือกหลังฟันบน คอไม่สั่น ถ้าอยู่ต้นคำให้มีลมพุ่งออกมาแบบ ท"
+      },
+      "text": "hotel"
+    },
+    {
+      "id": "pt-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปลายลิ้นแตะเหงือกหลังฟันบน คอไม่สั่น ถ้าอยู่ต้นคำให้มีลมพุ่งออกมาแบบ ท"
+      },
+      "text": "night"
+    },
+    {
+      "id": "pt-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /t/ คอไม่สั่น และอย่าตัดเสียงท้ายคำทิ้ง"
+      },
+      "text": "two tickets",
+      "ipa": "/tuː ˈtɪkɪts/"
+    },
+    {
+      "id": "pt-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /t/ คอไม่สั่น และอย่าตัดเสียงท้ายคำทิ้ง"
+      },
+      "text": "ten to eight",
+      "ipa": "/ten tə eɪt/"
+    },
+    {
+      "id": "pt-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /t/ คอไม่สั่น และอย่าตัดเสียงท้ายคำทิ้ง"
+      },
+      "text": "next time",
+      "ipa": "/nekst taɪm/"
+    },
+    {
+      "id": "pt-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /t/ ทุกตัวคอไม่สั่น ท้ายคำให้หยุดเสียงสั้น ๆ อย่าตัดทิ้ง และ -ed ที่ตามหลังเสียงที่คอไม่สั่นก็ออกเป็น /t/"
+      },
+      "text": "Turn left at the light.",
+      "ipa": "/tɜːrn left ət ðə laɪt/"
+    },
+    {
+      "id": "pt-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /t/ ทุกตัวคอไม่สั่น ท้ายคำให้หยุดเสียงสั้น ๆ อย่าตัดทิ้ง และ -ed ที่ตามหลังเสียงที่คอไม่สั่นก็ออกเป็น /t/"
+      },
+      "text": "I looked at the time.",
+      "ipa": "/aɪ lʊkt ət ðə taɪm/"
+    },
+    {
+      "id": "pt-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "t"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /t/ ทุกตัวคอไม่สั่น ท้ายคำให้หยุดเสียงสั้น ๆ อย่าตัดทิ้ง และ -ed ที่ตามหลังเสียงที่คอไม่สั่นก็ออกเป็น /t/"
+      },
+      "text": "We walked to town at night.",
+      "ipa": "/wiː wɔːkt tə taʊn ət naɪt/"
+    }
+  ]
+}
