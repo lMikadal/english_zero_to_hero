@@ -64,7 +64,7 @@ describe("Home page", () => {
     await show();
     expect(screen.getByText("How are you?")).toHaveAttribute("lang", "en");
     expect(screen.getByText("ทักทายและถามสารทุกข์สุกดิบ")).toBeInTheDocument();
-    expect(screen.getByText("เฟส 1 · A1")).toBeInTheDocument();
+    expect(screen.getByText(/เฟส 1 ·/)).toHaveTextContent("เฟส 1 · A1");
   });
 
   it("still shows the day and the start button when the lesson file is missing, without inventing a title", async () => {

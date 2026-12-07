@@ -17,6 +17,7 @@ import { getReviewSummary } from "@/lib/srs/cards";
 import { getBonusOverview, type BonusOverview } from "@/lib/bonus/server";
 import { WeakPointsPracticeCard } from "@/components/drill/WeakPointList";
 import { getWeakPointsSummary, type WeakPointsPage } from "@/lib/server/drill-session";
+import { MixedText } from "@/components/exercises/ui/MixedText";
 
 // Which days are finished depends on the learner: never cache.
 export const dynamic = "force-dynamic";
@@ -97,7 +98,7 @@ export default async function PracticePage() {
                     <span className="min-w-0 flex-1">
                       <span className="block text-xs text-muted">วันที่ {day}</span>
                       <span lang="en" className="block break-words text-base font-semibold">{lesson.title.en}</span>
-                      <span className="block break-words text-sm text-muted">{lesson.title.th}</span>
+                      <span className="block break-words text-sm text-muted"><MixedText text={lesson.title.th} /></span>
                     </span>
                     {score !== null && <span className="shrink-0 text-sm text-muted">คะแนน {percentShown(score)}%</span>}
                     <svg data-chevron aria-hidden="true" viewBox="0 0 20 20" className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

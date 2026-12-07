@@ -26,6 +26,8 @@ const fresh: ProgressPageData = {
 };
 const show = async () => render(await Page());
 const section = (name: string) => screen.getByRole("region", { name });
+/** A paragraph by its whole text, when part of it is a lang="en" span. */
+const para = (text: string) => (_: string, el: Element | null) => el?.tagName === "P" && el.textContent === text;
 
 describe("progress page", () => {
   beforeEach(() => {
@@ -87,8 +89,8 @@ describe("progress page", () => {
       expect(within(s).getByText(/ประมาณจากผลในแอป/)).toBeInTheDocument();
       const bar = within(s).getByRole("progressbar", { name: "ความคืบหน้าไประดับ A1" });
       expect(bar).toHaveAttribute("aria-valuenow", "0");
-      expect(within(s).getByText("ไป A1 แล้ว 0%")).toBeInTheDocument();
-      expect(within(s).getByText("A1 ต้องผ่านแบบทดสอบครั้งที่ 2 (หลังวันที่ 60) ได้ 70% ขึ้นไป และรู้จริง 310 คำ")).toBeInTheDocument();
+      expect(within(s).getByText(para("ไป A1 แล้ว 0%"))).toBeInTheDocument();
+      expect(within(s).getByText(para("A1 ต้องผ่านแบบทดสอบครั้งที่ 2 (หลังวันที่ 60) ได้ 70% ขึ้นไป และรู้จริง 310 คำ"))).toBeInTheDocument();
     });
 
     it("draws no fill at exactly 0%, and a visible minimum above 0", async () => {
@@ -108,8 +110,8 @@ describe("progress page", () => {
       await show();
       const s = section("ระดับโดยประมาณ");
       expect(within(s).getByText("A2+")).toBeInTheDocument();
-      expect(within(s).getByText("ไป B1 แล้ว 61%")).toBeInTheDocument();
-      expect(within(s).getByText("B1 ต้องผ่านแบบทดสอบครั้งที่ 12 (หลังวันที่ 360) ได้ 70% ขึ้นไป และรู้จริง 1,630 คำ")).toBeInTheDocument();
+      expect(within(s).getByText(para("ไป B1 แล้ว 61%"))).toBeInTheDocument();
+      expect(within(s).getByText(para("B1 ต้องผ่านแบบทดสอบครั้งที่ 12 (หลังวันที่ 360) ได้ 70% ขึ้นไป และรู้จริง 1,630 คำ"))).toBeInTheDocument();
     });
 
     it("at B1 there is no next level and no bar", async () => {

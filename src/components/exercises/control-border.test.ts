@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { fieldToneClass, toneClass, type Tone } from "./ui/tone";
 
 const dir = path.join(process.cwd(), "src/components/exercises");
-const files = fs.readdirSync(dir).filter((f) => f.endsWith(".tsx") && !f.endsWith(".test.tsx"));
+const files = fs.readdirSync(dir, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx") && !f.endsWith(".test.tsx"));
 
 describe("text field borders use the control token", () => {
   const fields = files.flatMap((f) => {

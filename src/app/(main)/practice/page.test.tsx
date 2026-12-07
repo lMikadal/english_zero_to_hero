@@ -67,7 +67,8 @@ describe("practice page", () => {
     expect(second).toHaveTextContent("คะแนน 94%");
     const lesson = readLesson(1);
     expect(within(second).getByText(lesson.title.en)).toHaveAttribute("lang", "en");
-    expect(within(second).getByText(lesson.title.th)).not.toHaveAttribute("lang", "en");
+    const th = within(second).getByText((_, el) => el?.tagName === "SPAN" && !el.hasAttribute("lang") && el.textContent === lesson.title.th);
+    expect(th.closest("[lang]")).toBeNull(); // Thai, with any IPA inside marked on its own (MixedText)
   });
 
   it("each row is a details with a summary; expanded it links the whole lesson and each skill of the lesson", async () => {

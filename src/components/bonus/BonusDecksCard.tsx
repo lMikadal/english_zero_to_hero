@@ -12,7 +12,7 @@ export function BonusDecksCard({ overview }: { overview: BonusOverview | null })
     <section aria-labelledby="bonus-card-title" className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4">
       <div className="min-w-0">
         <h2 id="bonus-card-title" className="text-lg font-semibold">ชุดคำเสริม</h2>
-        <p className="break-words text-sm text-muted">คำจาก Oxford 3000 ที่ไม่ได้อยู่ในบทเรียน เรียนแล้วจะเข้าคิวทวนคำศัพท์ตั้งแต่พรุ่งนี้</p>
+        <p className="break-words text-sm text-muted">คำจาก <span lang="en">Oxford 3000</span> ที่ไม่ได้อยู่ในบทเรียน เรียนแล้วจะเข้าคิวทวนคำศัพท์ตั้งแต่พรุ่งนี้</p>
       </div>
       <ul className="divide-y divide-line border-y border-line">
         {decks.map((d) => (
