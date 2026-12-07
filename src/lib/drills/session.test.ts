@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { attempt, review } from "@/lib/progress/test-utils";
 import { weaknessTag, type Weakness } from "@/lib/progress/weakness";
 import { buildDrillSession, drillGate, findSessionItem, forgottenAsOf, retestRound, unfinishedSession, type DrillData } from "./session";
-import { dictationLesson } from "./test-fixtures";
+import { dictationLesson, phonemeDrillFixture, soundLesson } from "./test-fixtures";
+import type { PhonemeDrill } from "@/lib/content/schema";
 import type { FinishedLesson } from "./pools";
 
 const TZ = "Asia/Bangkok";
@@ -11,10 +12,11 @@ const BEFORE = new Date("2026-06-14T10:00:00Z");
 const TODAY = new Date("2026-06-15T03:00:00Z");
 const DICTATION: Weakness = { angle: "exerciseType", key: "dictation" };
 
-function content(lessons: FinishedLesson[], words: Record<string, string> = {}) {
+function content(lessons: FinishedLesson[], words: Record<string, string> = {}, drills: Record<string, PhonemeDrill> = {}) {
   return {
     lesson: (day: number) => lessons.find((l) => l.day === day)?.lesson ?? null,
     word: (id: string) => words[id] ?? null,
+    phonemeDrill: (code: string) => drills[code] ?? null,
   };
 }
 
@@ -26,7 +28,7 @@ describe("buildDrillSession", () => {
   const lessons = [dictationLesson(1, 10), dictationLesson(2, 10)];
   const done = [{ day: 1, completedAt: BEFORE }, { day: 2, completedAt: BEFORE }];
 
-  it("has no drill for a sound yet", () => {
+  it("has no drill for a sound without a drill file", () => {
     expect(buildDrillSession(data({ doneDays: done }), content(lessons), { angle: "phoneme", key: "phoneme:ae" }, DATE, 0)).toEqual({ ok: false, reason: "sound" });
   });
 
@@ -92,6 +94,79 @@ describe("buildDrillSession", () => {
     expect(findSessionItem(s, "retest", s.drill[0].id)).toBeNull();
     expect(findSessionItem(s, "retest", s.retest[0].id)?.id).toBe(s.retest[0].id);
     expect(findSessionItem(s, "drill", "d009-listen-01")).toBeNull();
+  });
+});
+
+describe("buildDrillSession for a sound (content/drills/phoneme-<code>.json)", () => {
+  const TH: Weakness = { angle: "phoneme", key: "phoneme:th" };
+  const lessons = [dictationLesson(1, 2), soundLesson(2, "th"), dictationLesson(3, 2)];
+  const done = [1, 2, 3].map((day) => ({ day, completedAt: BEFORE }));
+  const file = phonemeDrillFixture(16, 8); // the smallest file the validator accepts: 24 items, 16 graded
+  const build = (over: Partial<DrillData> = {}, f: PhonemeDrill | null = file, date = DATE, round = 0) =>
+    buildDrillSession(data({ doneDays: done, ...over }), content(lessons, {}, f ? { th: f } : {}), TH, date, round);
+  const ok = (s: ReturnType<typeof build>) => {
+    if (!s.ok) throw new Error(`expected a session, got ${s.reason}`);
+    return s;
+  };
+
+  it("is 'sound' when the sound has no file (the page keeps saying there is no sound drill yet)", () => {
+    expect(build({}, null)).toEqual({ ok: false, reason: "sound" });
+    expect(buildDrillSession(data({ doneDays: done }), { lesson: () => null, word: () => null }, TH, DATE, 0)).toEqual({ ok: false, reason: "sound" });
+    expect(buildDrillSession(data({ doneDays: done }), { ...content(lessons), phonemeDrill: () => { throw new Error("broken"); } }, TH, DATE, 0)).toEqual({ ok: false, reason: "sound" });
+  });
+
+  it("takes the drill and the retest from the file only: 8-12 drill items, 8 graded retest items, never the same item in both", () => {
+    const s = ok(build());
+    const ids = new Set(file.exercises.map((e) => e.id));
+    expect(s.drill.length).toBeGreaterThanOrEqual(8);
+    expect(s.drill.length).toBeLessThanOrEqual(12);
+    expect(s.retest).toHaveLength(8);
+    expect(s.retest.every((i) => i.graded)).toBe(true);
+    expect([...s.drill, ...s.retest].every((i) => ids.has(i.id))).toBe(true);
+    const drillIds = new Set(s.drill.map((i) => i.id));
+    expect(s.retest.some((i) => drillIds.has(i.id))).toBe(false);
+  });
+
+  it("each set is easy to hard, and each mixes the difficulties (the pool takes them in turn)", () => {
+    const s = ok(build());
+    for (const set of [s.drill, s.retest]) {
+      const d = set.map((i) => i.difficulty);
+      expect(d).toEqual([...d].sort((a, b) => a - b));
+      expect(new Set(d).size).toBe(3);
+    }
+  });
+
+  it("is the same for the same learner, sound and date, and changes with the date", () => {
+    expect(build()).toEqual(build());
+    const sets = ["2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18"].map((d) => ok(build({}, file, d)).retest.map((i) => i.id).sort().join());
+    expect(new Set(sets).size).toBeGreaterThan(1);
+  });
+
+  it("a 24-item file guarantees one round a day; a second round needs more items (36 with 28 graded always has one)", () => {
+    expect(build({}, file, DATE, 1)).toEqual({ ok: false, reason: "not_enough" });
+    const big = phonemeDrillFixture(28, 8);
+    for (const date of ["2026-06-15", "2026-06-16", "2026-06-17"]) {
+      const r0 = ok(build({}, big, date, 0));
+      const r1 = ok(build({}, big, date, 1));
+      const first = new Set([...r0.drill, ...r0.retest].map((i) => i.id));
+      expect([...r1.drill, ...r1.retest].some((i) => first.has(i.id))).toBe(false);
+    }
+  });
+
+  it("stores the day of the first finished lesson that teaches the sound, else the latest finished lesson", () => {
+    expect(ok(build()).drill.every((i) => i.day === 2)).toBe(true);
+    const noIntro = buildDrillSession(data({ doneDays: [done[0], done[2]] }), content(lessons, {}, { th: file }), TH, DATE, 0);
+    expect(ok(noIntro).retest.every((i) => i.day === 3)).toBe(true);
+  });
+
+  it("is 'not_enough' before any lesson is finished (an answer must belong to a finished day)", () => {
+    expect(build({ doneDays: [] })).toEqual({ ok: false, reason: "not_enough" });
+  });
+
+  it("puts the items in a pronunciation section titled like the file; repeat_after_me is never in a retest", () => {
+    const s = ok(build());
+    expect(s.drill[0].section).toEqual({ skill: "pronunciation", title: file.title });
+    expect(s.retest.some((i) => i.exercise.type === "repeat_after_me")).toBe(false);
   });
 });
 
