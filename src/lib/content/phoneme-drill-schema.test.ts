@@ -10,6 +10,8 @@ const listen = {
   question: { en: "Which word do you hear?", th: "ได้ยินคำไหน" }, choices: ["three", "tree", "free"], answer: 0,
 };
 const say = { id: "pth-say-01", type: "repeat_after_me", instruction: { th: "ฟังแล้วพูดตาม" }, phonemes: ["th"], difficulty: 1, text: "three", ipa: "/θriː/" };
+/** A copy of `o` without `key`. */
+const without = (o: Record<string, unknown>, key: string) => Object.fromEntries(Object.entries(o).filter(([k]) => k !== key));
 const validDrill = {
   phoneme: "th", ipa: "/θ/", contrast: ["/t/", "/s/"], title: { en: "The sound /θ/", th: "เสียง /θ/" },
   tipTh: "แลบปลายลิ้นออกมาระหว่างฟัน แล้วเป่าลม", glossary: { tenth: { ipa: { us: "/tenθ/", uk: "/tenθ/" }, th: "ที่สิบ" } },
@@ -23,8 +25,7 @@ describe("phonemeDrillSchema", () => {
   });
 
   it("glossary and contrast are optional", () => {
-    const { glossary: _g, contrast: _c, ...rest } = validDrill;
-    expect(phonemeDrillSchema.safeParse(rest).success).toBe(true);
+    expect(phonemeDrillSchema.safeParse(without(without(validDrill, "glossary"), "contrast")).success).toBe(true);
   });
 
   it("is strict at every level (a typo is an error)", () => {
@@ -55,10 +56,8 @@ describe("phonemeDrillExerciseSchema", () => {
     for (const bad of [{ ...pair, difficulty: 0 }, { ...pair, difficulty: 4 }, { ...pair, difficulty: 1.5 }]) {
       expect(phonemeDrillExerciseSchema.safeParse(bad).success).toBe(false);
     }
-    const { difficulty: _d, ...noDifficulty } = pair;
-    expect(phonemeDrillExerciseSchema.safeParse(noDifficulty).success).toBe(false);
-    const { phonemes: _p, ...noPhonemes } = pair;
-    expect(phonemeDrillExerciseSchema.safeParse(noPhonemes).success).toBe(false);
+    expect(phonemeDrillExerciseSchema.safeParse(without(pair, "difficulty")).success).toBe(false);
+    expect(phonemeDrillExerciseSchema.safeParse(without(pair, "phonemes")).success).toBe(false);
   });
 
   it("only takes the three sound types (no new exercise component)", () => {
