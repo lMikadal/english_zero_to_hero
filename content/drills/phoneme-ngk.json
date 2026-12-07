@@ -7,26 +7,12 @@
   },
   "tipTh": "คำอย่าง think, bank และ pink ลงท้ายด้วยสองเสียงติดกัน คือ ง แล้วตามด้วย k โคนลิ้นยกแตะเพดานอ่อนค้างไว้ตำแหน่งเดียว ออก ง ก่อน แล้วปล่อยลมสั้นๆ เป็น k โดยไม่ขยับลิ้น คนไทยมักออกแค่ ง ทำให้ think ฟังเป็น thing และ sink ฟังเป็น sing หรือออกแค่ ก ทำให้ think ฟังเป็น thick และ bank ฟังเป็น back คำที่สะกดด้วย n หน้า k ก็ออกเสียง ง เช่น uncle, monkey ส่วน sing, long ไม่มี k",
   "glossary": {
-    "bang": {
-      "ipa": {
-        "us": "/bæŋ/",
-        "uk": "/bæŋ/"
-      },
-      "th": "เสียงดังปัง"
-    },
-    "wink": {
-      "ipa": {
-        "us": "/wɪŋk/",
-        "uk": "/wɪŋk/"
-      },
-      "th": "ขยิบตา"
-    },
     "trunk": {
       "ipa": {
         "us": "/trʌŋk/",
         "uk": "/trʌŋk/"
       },
-      "th": "ลำต้นไม้"
+      "th": "ลำต้นไม้; ท้ายรถ (US); งวงช้าง"
     },
     "blank": {
       "ipa": {
@@ -56,31 +42,31 @@
       },
       "th": "เลีย"
     },
-    "ping": {
+    "stink": {
       "ipa": {
-        "us": "/pɪŋ/",
-        "uk": "/pɪŋ/"
+        "us": "/stɪŋk/",
+        "uk": "/stɪŋk/"
       },
-      "th": "เสียงดังติ๊ง"
+      "th": "เหม็น"
     },
-    "rang": {
+    "clink": {
       "ipa": {
-        "us": "/ræŋ/",
-        "uk": "/ræŋ/"
+        "us": "/klɪŋk/",
+        "uk": "/klɪŋk/"
       },
-      "th": "(โทรศัพท์) ดัง (รูปอดีตของ ring)"
+      "th": "(แก้ว) กระทบกันดังกริ๊ง"
     }
   },
   "exercises": [
     {
       "id": "pngk-pair-01",
       "type": "minimal_pair",
-      "difficulty": 1,
+      "difficulty": 2,
       "phonemes": [
         "ngk"
       ],
       "instruction": {
-        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังให้ดีว่าท้ายคำครบทั้ง ง และ k หรือหายไปเสียงหนึ่ง แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
@@ -98,12 +84,12 @@
     {
       "id": "pngk-pair-02",
       "type": "minimal_pair",
-      "difficulty": 1,
+      "difficulty": 2,
       "phonemes": [
         "ngk"
       ],
       "instruction": {
-        "th": "ฟังให้ดีว่าท้ายคำมี k ต่อจาก ง หรือไม่ แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังให้ดีว่าท้ายคำครบทั้ง ง และ k หรือหายไปเสียงหนึ่ง แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
@@ -121,12 +107,12 @@
     {
       "id": "pngk-pair-03",
       "type": "minimal_pair",
-      "difficulty": 2,
+      "difficulty": 1,
       "phonemes": [
         "ngk"
       ],
       "instruction": {
-        "th": "ฟังให้ดีว่าก่อน k มีเสียง ง หรือไม่ แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังให้ดีว่าท้ายคำครบทั้ง ง และ k หรือหายไปเสียงหนึ่ง แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
@@ -135,8 +121,8 @@
           "answer": "a"
         },
         {
-          "a": "bank",
-          "b": "bang",
+          "a": "pink",
+          "b": "pick",
           "answer": "b"
         }
       ]
@@ -144,22 +130,22 @@
     {
       "id": "pngk-pair-04",
       "type": "minimal_pair",
-      "difficulty": 2,
+      "difficulty": 1,
       "phonemes": [
         "ngk"
       ],
       "instruction": {
-        "th": "ฟังให้ดีว่าก่อน k มีเสียง ง หรือไม่ แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังให้ดีว่าท้ายคำครบทั้ง ง และ k หรือหายไปเสียงหนึ่ง แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
-          "a": "pick",
-          "b": "pink",
+          "a": "truck",
+          "b": "trunk",
           "answer": "b"
         },
         {
-          "a": "wing",
-          "b": "wink",
+          "a": "black",
+          "b": "blank",
           "answer": "a"
         }
       ]
@@ -167,35 +153,12 @@
     {
       "id": "pngk-pair-05",
       "type": "minimal_pair",
-      "difficulty": 2,
-      "phonemes": [
-        "ngk"
-      ],
-      "instruction": {
-        "th": "ฟังให้ดีว่าก่อน k มีเสียง ง หรือไม่ แล้วเลือกคำที่ได้ยิน"
-      },
-      "pairs": [
-        {
-          "a": "truck",
-          "b": "trunk",
-          "answer": "a"
-        },
-        {
-          "a": "black",
-          "b": "blank",
-          "answer": "b"
-        }
-      ]
-    },
-    {
-      "id": "pngk-pair-06",
-      "type": "minimal_pair",
       "difficulty": 3,
       "phonemes": [
         "ngk"
       ],
       "instruction": {
-        "th": "ฟังให้ดีว่าท้ายคำมี k ต่อจาก ง หรือไม่ แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังให้ดีว่าท้ายคำครบทั้ง ง และ k หรือหายไปเสียงหนึ่ง แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
@@ -204,21 +167,21 @@
           "answer": "b"
         },
         {
-          "a": "rang",
-          "b": "rank",
+          "a": "stick",
+          "b": "stink",
           "answer": "a"
         }
       ]
     },
     {
-      "id": "pngk-pair-07",
+      "id": "pngk-pair-06",
       "type": "minimal_pair",
-      "difficulty": 3,
+      "difficulty": 2,
       "phonemes": [
         "ngk"
       ],
       "instruction": {
-        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังให้ดีว่าท้ายคำครบทั้ง ง และ k หรือหายไปเสียงหนึ่ง แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
@@ -227,8 +190,8 @@
           "answer": "a"
         },
         {
-          "a": "pink",
-          "b": "ping",
+          "a": "clink",
+          "b": "click",
           "answer": "b"
         }
       ]
@@ -304,16 +267,16 @@
         "ngk"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน (ระวังคำที่เหลือแค่ ง หรือแค่ k)"
       },
-      "audioText": "It will sing.",
+      "audioText": "sick",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
         "sink",
-        "sing"
+        "sick"
       ],
       "answer": 1
     },
@@ -325,16 +288,16 @@
         "ngk"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน (ระวังคำที่เหลือแค่ ง หรือแค่ k)"
       },
-      "audioText": "He gave me a wink.",
+      "audioText": "stink",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "wink",
-        "wing"
+        "stink",
+        "stick"
       ],
       "answer": 0
     },
@@ -517,8 +480,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตาม ออก ง แล้วปิดด้วย k ทันที"
       },
-      "text": "pink",
-      "ipa": "/pɪŋk/"
+      "text": "think",
+      "ipa": "/θɪŋk/"
     },
     {
       "id": "pngk-say-02",
@@ -582,8 +545,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตาม ทุกคำที่มี nk ต้องได้ยินทั้ง ง และ k"
       },
-      "text": "a drink at the bank",
-      "ipa": "/ə drɪŋk ət ðə bæŋk/"
+      "text": "a cold drink",
+      "ipa": "/ə koʊld drɪŋk/"
     },
     {
       "id": "pngk-say-07",
