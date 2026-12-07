@@ -1,0 +1,590 @@
+{
+  "phoneme": "th",
+  "ipa": "/θ/",
+  "contrast": [
+    "/t/",
+    "/s/",
+    "/f/"
+  ],
+  "title": {
+    "en": "The sound /θ/",
+    "th": "เสียง /θ/"
+  },
+  "tipTh": "เสียง /θ/ ไม่มีในภาษาไทย ให้แลบปลายลิ้นออกมานิดเดียวระหว่างฟันบนกับฟันล่าง แล้วเป่าลมผ่านลิ้นเบา ๆ คอไม่สั่น คนไทยมักออกเป็น ท หรือ ต (three กลายเป็น tree), ส (think กลายเป็น sink) หรือ ฟ (three กลายเป็น free) เสียงนี้อยู่ท้ายคำก็ต้องออกให้ได้ยินลม เช่น mouth ไม่ใช่ mouse และ fourth ไม่ใช่ four",
+  "glossary": {
+    "sixth": {
+      "ipa": {
+        "us": "/sɪksθ/",
+        "uk": "/sɪksθ/"
+      },
+      "th": "ที่หก (ลำดับ)"
+    },
+    "tenth": {
+      "ipa": {
+        "us": "/tenθ/",
+        "uk": "/tenθ/"
+      },
+      "th": "ที่สิบ (ลำดับ)"
+    },
+    "eighth": {
+      "ipa": {
+        "us": "/eɪtθ/",
+        "uk": "/eɪtθ/"
+      },
+      "th": "ที่แปด (ลำดับ)"
+    },
+    "thought": {
+      "ipa": {
+        "us": "/θɔːt/",
+        "uk": "/θɔːt/"
+      },
+      "th": "คิดแล้ว (อดีตของ think)"
+    },
+    "taught": {
+      "ipa": {
+        "us": "/tɔːt/",
+        "uk": "/tɔːt/"
+      },
+      "th": "สอนแล้ว (อดีตของ teach)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pth-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "three",
+          "b": "tree",
+          "answer": "a"
+        },
+        {
+          "a": "tank",
+          "b": "thank",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pth-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "sink",
+          "b": "think",
+          "answer": "b"
+        },
+        {
+          "a": "thin",
+          "b": "tin",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pth-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "thing",
+          "b": "sing",
+          "answer": "a"
+        },
+        {
+          "a": "sick",
+          "b": "thick",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pth-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "mouse",
+          "b": "mouth",
+          "answer": "b"
+        },
+        {
+          "a": "both",
+          "b": "boat",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pth-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "pass",
+          "b": "path",
+          "answer": "b"
+        },
+        {
+          "a": "through",
+          "b": "true",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pth-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "free",
+          "b": "three",
+          "answer": "b"
+        },
+        {
+          "a": "thought",
+          "b": "taught",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pth-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /θ/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "four",
+          "b": "fourth",
+          "answer": "b"
+        },
+        {
+          "a": "sixth",
+          "b": "six",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pth-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /θ/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "tenth",
+          "b": "ten",
+          "answer": "a"
+        },
+        {
+          "a": "eight",
+          "b": "eighth",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pth-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน"
+      },
+      "audioText": "I think so.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "think",
+        "sink"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pth-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน"
+      },
+      "audioText": "It's a big tree.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "three",
+        "tree"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pth-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน"
+      },
+      "audioText": "Open your mouth.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "mouse",
+        "mouth"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pth-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน"
+      },
+      "audioText": "I feel sick.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "thick",
+        "sick"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pth-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน"
+      },
+      "audioText": "We are both happy.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "boat",
+        "both"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pth-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน"
+      },
+      "audioText": "Walk through the park.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "through",
+        "true"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pth-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /θ/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /ð/ ที่คอสั่น)"
+      },
+      "audioText": "This is my father's birthday.",
+      "question": {
+        "en": "Which word has the sound /θ/?",
+        "th": "คำไหนมีเสียง /θ/"
+      },
+      "choices": [
+        "This",
+        "father's",
+        "birthday"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pth-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /θ/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /ð/ ที่คอสั่น)"
+      },
+      "audioText": "They go to the north.",
+      "question": {
+        "en": "Which word has the sound /θ/?",
+        "th": "คำไหนมีเสียง /θ/"
+      },
+      "choices": [
+        "They",
+        "the",
+        "north"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pth-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /θ/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /ð/ ที่คอสั่น)"
+      },
+      "audioText": "My brother is healthy.",
+      "question": {
+        "en": "Which word has the sound /θ/?",
+        "th": "คำไหนมีเสียง /θ/"
+      },
+      "choices": [
+        "My",
+        "brother",
+        "healthy"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pth-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /θ/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /ð/ ที่คอสั่น)"
+      },
+      "audioText": "We think the weather is bad.",
+      "question": {
+        "en": "Which word has the sound /θ/?",
+        "th": "คำไหนมีเสียง /θ/"
+      },
+      "choices": [
+        "think",
+        "the",
+        "weather"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pth-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /θ/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /ð/ ที่คอสั่น)"
+      },
+      "audioText": "Is that the south?",
+      "question": {
+        "en": "Which word has the sound /θ/?",
+        "th": "คำไหนมีเสียง /θ/"
+      },
+      "choices": [
+        "that",
+        "the",
+        "south"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pth-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม แลบปลายลิ้นออกมาระหว่างฟันแล้วเป่าลม"
+      },
+      "text": "three",
+      "ipa": "/θriː/"
+    },
+    {
+      "id": "pth-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม แลบปลายลิ้นออกมาระหว่างฟันแล้วเป่าลม"
+      },
+      "text": "mouth",
+      "ipa": "/maʊθ/"
+    },
+    {
+      "id": "pth-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม แลบปลายลิ้นออกมาระหว่างฟันแล้วเป่าลม"
+      },
+      "text": "both",
+      "ipa": "/boʊθ/"
+    },
+    {
+      "id": "pth-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /θ/ ต้องแลบลิ้นและมีลม"
+      },
+      "text": "three thousand",
+      "ipa": "/θriː ˈθaʊznd/"
+    },
+    {
+      "id": "pth-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /θ/ ต้องแลบลิ้นและมีลม"
+      },
+      "text": "a healthy mouth",
+      "ipa": "/ə ˈhelθi maʊθ/"
+    },
+    {
+      "id": "pth-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /θ/ ต้องแลบลิ้นและมีลม"
+      },
+      "text": "Happy birthday!",
+      "ipa": "/ˈhæpi ˈbɜːrθdeɪ/"
+    },
+    {
+      "id": "pth-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค ระวังเสียง /θ/ อย่าออกเป็น ท หรือ ส"
+      },
+      "text": "I think it's Thursday.",
+      "ipa": "/aɪ θɪŋk ɪts ˈθɜːrzdeɪ/"
+    },
+    {
+      "id": "pth-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค ระวังเสียง /θ/ อย่าออกเป็น ท หรือ ส"
+      },
+      "text": "My brother is thirty-three.",
+      "ipa": "/maɪ ˈbrʌðər ɪz ˌθɜːrtiˈθriː/"
+    },
+    {
+      "id": "pth-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "th"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค ระวังเสียง /θ/ อย่าออกเป็น ท หรือ ส"
+      },
+      "text": "Thank you for the birthday cake.",
+      "ipa": "/θæŋk juː fər ðə ˈbɜːrθdeɪ keɪk/"
+    }
+  ]
+}
