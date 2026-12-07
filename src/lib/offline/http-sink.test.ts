@@ -1028,3 +1028,103 @@ describe("createHttpSink: onAttemptResult", () => {
     expect(got).toEqual([]);
   });
 });
+
+describe("createHttpSink: a 200 whose body fails the response check has a ceiling", () => {
+  const badAttempts: Reply = { status: 200, body: { results: [] } };
+
+  it("attempts: retried with the usual backoff, then dropped as rejected/invalid after 3 such answers in a row", async () => {
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    const t = setup([badAttempts, badAttempts, badAttempts]);
+    const got: unknown[] = [];
+    t.sink.onAttemptResult((r) => got.push(r));
+    [1, 2].forEach((n) => t.sink.sendAttempt(attempt(n)));
+    await settle();
+    expect(t.sink.pendingCount()).toBe(2);
+    expect(t.live().map((x) => x.ms)).toEqual([1000]);
+    await t.runTimer();
+    expect(t.sink.pendingCount()).toBe(2);
+    expect(t.live().map((x) => x.ms)).toEqual([2000]);
+    await t.runTimer();
+    expect(t.calls).toHaveLength(3);
+    expect(t.sink.pendingCount()).toBe(0);
+    expect(t.live()).toHaveLength(0);
+    expect(got).toEqual([1, 2].map((n) => ({ id: uuid(n), status: "rejected", reason: "invalid" })));
+    expect(err).toHaveBeenCalled();
+  });
+
+  it("attempts: a good answer between bad ones resets the count, and later items still go out", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const t = setup([badAttempts, badAttempts, okFor(1), badAttempts, badAttempts, okFor(2)]);
+    t.sink.sendAttempt(attempt(1));
+    await settle();
+    await t.runTimer();
+    await t.runTimer();
+    expect(t.sink.pendingCount()).toBe(0);
+    t.sink.sendAttempt(attempt(2));
+    await settle();
+    await t.runTimer();
+    await t.runTimer();
+    expect(t.calls).toHaveLength(6);
+    expect(t.sink.pendingCount()).toBe(0);
+  });
+
+  it("network errors and 5xx keep retrying without a ceiling, and do not add to the count", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const replies: Reply[] = [badAttempts, badAttempts];
+    for (let i = 0; i < 8; i++) replies.push(i % 2 ? new TypeError("Failed to fetch") : { status: 503 });
+    const t = setup(replies, () => okFor(1));
+    t.sink.sendAttempt(attempt(1));
+    await settle();
+    for (let i = 0; i < 9; i++) await t.runTimer();
+    expect(t.calls).toHaveLength(11);
+    expect(t.sink.pendingCount()).toBe(0);
+  });
+
+  it("reviews: dropped as rejected/invalid after 3 bad answers", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const t = setup([], () => ({ status: 200, body: { results: [] } }));
+    const got: unknown[] = [];
+    t.sink.onReviewResult((r) => got.push(r));
+    t.sink.sendReview({ id: uuid(1), sessionId: uuid(8888), vocabId: "v-hello", direction: "en_th", rating: 3, reviewedAt: "2026-11-26T10:00:00.000Z" });
+    await settle();
+    await t.runTimer();
+    await t.runTimer();
+    expect(t.calls).toHaveLength(3);
+    expect(t.sink.pendingCount()).toBe(0);
+    expect(got).toEqual([{ id: uuid(1), status: "rejected", reason: "invalid" }]);
+  });
+
+  it("a completion: after 3 bad answers it leaves the queue (its caller already has queued) and the backoff stops", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const t = setup([], () => ({ status: 200, body: { nope: true } }));
+    expect(await t.sink.completePractice(practiceReq)).toEqual({ status: "queued" });
+    await t.runTimer();
+    await t.runTimer();
+    expect(t.calls).toHaveLength(3);
+    expect(t.sink.pendingCount()).toBe(0);
+    expect(t.live()).toHaveLength(0);
+  });
+
+  it("a completion asked again after the ceiling (the end screen does this when the queue empties) is sent once and settles rejected 400 if still bad", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const t = setup([], () => ({ status: 200, body: { nope: true } }));
+    expect(await t.sink.completeLesson(completion)).toEqual({ status: "queued" });
+    await t.runTimer();
+    await t.runTimer();
+    expect(t.sink.pendingCount()).toBe(0);
+    expect(await t.sink.completeLesson(completion)).toEqual({ status: "rejected", code: 400 });
+    expect(t.calls).toHaveLength(4);
+    expect(t.sink.pendingCount()).toBe(0);
+    expect(t.live()).toHaveLength(0);
+  });
+
+  it("a completion asked again after the ceiling resolves done when the server now answers well", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const bad: Reply = { status: 200, body: { nope: true } };
+    const t = setup([bad, bad, bad, { status: 200, body: completeResponse }]);
+    await t.sink.completeLesson(completion);
+    await t.runTimer();
+    await t.runTimer();
+    expect(await t.sink.completeLesson(completion)).toEqual({ status: "done", response: completeResponse });
+  });
+});
