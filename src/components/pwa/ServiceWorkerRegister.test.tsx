@@ -48,6 +48,18 @@ describe("ServiceWorkerRegister", () => {
     expect(sw.register).not.toHaveBeenCalled();
   });
 
+  // Seen in a real browser (2026-12-07): the page unregistered the worker before the kill worker activated, so the
+  // worker's caches stayed on the device (unreachable, but taking space).
+  it("kill switch: also deletes the worker's own caches (ezh-*), and no other cache", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    fakeServiceWorker();
+    const deleted: string[] = [];
+    vi.stubGlobal("caches", { keys: async () => ["ezh-20261207-abc-pages", "ezh-20261207-abc-static", "someone-else"], delete: async (n: string) => { deleted.push(n); return true; } });
+    render(<ServiceWorkerRegister enabled={false} />);
+    await waitFor(() => expect(deleted).toEqual(["ezh-20261207-abc-pages", "ezh-20261207-abc-static"]));
+    vi.unstubAllGlobals();
+  });
+
   it("does nothing (and does not throw) in a browser without service workers, or when registering fails", async () => {
     vi.stubEnv("NODE_ENV", "production");
     expect(() => render(<ServiceWorkerRegister enabled />)).not.toThrow();
