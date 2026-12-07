@@ -1,7 +1,8 @@
+import Link from "next/link";
 import type { ReactNode, Ref } from "react";
 
 /**
- * The frame every player step sits in: the header (section title, "ข้อ x / n", progress bar), the step itself and the sticky
+ * The frame every player step sits in: the header (the way out, section title, "ข้อ x / n", progress bar), the step itself and the sticky
  * bottom bar. Shared by the lesson player and the checkpoint player so the two cannot drift apart. It holds no state and
  * knows nothing about answers: the player decides what the bar shows (`bar`) and whether it looks "answered" (`answered`).
  */
@@ -28,11 +29,18 @@ export function PlayerFrame({
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-4 px-5 pt-4">
       <header className="flex flex-col gap-2.5">
         {badge}
-        <h2 ref={headingRef} tabIndex={-1} className="flex items-center justify-between text-[13px] font-normal text-muted outline-none">
-          {modeLabel && <span className="sr-only">{modeLabel}, </span>}
-          <span className="font-medium">{title}</span>
-          <span>ข้อ {x} / {total}</span>
-        </h2>
+        {/* The way out: an installed home-screen app has no browser back button. Client-side navigation, so the shared
+            answer queue keeps sending what was answered. */}
+        <div className="flex items-center gap-2">
+          <Link href="/" aria-label="ออก กลับหน้าแรก" className="-ml-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-xl text-muted">
+            <span aria-hidden="true">×</span>
+          </Link>
+          <h2 ref={headingRef} tabIndex={-1} className="flex min-w-0 flex-1 items-center justify-between text-[13px] font-normal text-muted outline-none">
+            {modeLabel && <span className="sr-only">{modeLabel}, </span>}
+            <span className="font-medium">{title}</span>
+            <span>ข้อ {x} / {total}</span>
+          </h2>
+        </div>
         <div className="h-1 rounded-full bg-line" aria-hidden>
           <div className="h-1 rounded-full bg-accent" style={{ width: `${(x / total) * 100}%` }} />
         </div>
