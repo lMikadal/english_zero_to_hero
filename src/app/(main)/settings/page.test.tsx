@@ -1,3 +1,4 @@
+import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import SettingsPage from "./page";
@@ -17,6 +18,12 @@ describe("Settings page", () => {
     expect(screen.getByRole("heading", { level: 1, name: "ตั้งค่า" })).toBeInTheDocument();
     expect(screen.getByRole("radiogroup", { name: "ธีม" })).toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  });
+
+  it("keeps Thai out of lang=en and every Latin text under lang=en", async () => {
+    const { container } = render(await SettingsPage());
+    expect(missingLangEn(container)).toEqual([]);
+    expect(thaiUnderEn(container)).toEqual([]);
   });
 
   it("defaults to ตามเครื่อง without a cookie", async () => {

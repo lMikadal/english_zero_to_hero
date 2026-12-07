@@ -201,6 +201,7 @@ export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillPr
   const position = state.items.filter((i) => i.attemptNo === item.attemptNo);
   const x = position.indexOf(item) + 1;
   const total = position.length;
+  const modeLabel = mode !== "practice" ? undefined : skill === null ? "เล่นซ้ำ" : `เล่นซ้ำ · ${REPLAY_SKILL_LABEL_TH[skill]}`;
 
   return (
     <PlayerFrame
@@ -209,10 +210,11 @@ export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillPr
       x={x}
       total={total}
       answered={Boolean(record)}
+      modeLabel={modeLabel}
       badge={
-        mode === "practice" ? (
-          <p className="self-start rounded-full border border-hint/40 bg-hint-soft px-2.5 py-0.5 text-xs font-medium text-hint-fg">
-            {skill === null ? "เล่นซ้ำ" : `เล่นซ้ำ · ${REPLAY_SKILL_LABEL_TH[skill]}`}
+        modeLabel ? (
+          <p aria-hidden className="self-start rounded-full border border-hint/40 bg-hint-soft px-2.5 py-0.5 text-xs font-medium text-hint-fg">
+            {modeLabel}
           </p>
         ) : null
       }
@@ -243,7 +245,7 @@ export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillPr
           {renderExercise(exercise, { vocab, onAnswer, onContinue: skip, result: record?.grade })}
         </div>
       ) : (
-        <Card pad="p-4" className="flex flex-col gap-3 bg-surface">
+        <Card pad="p-4" bg="bg-surface" className="flex flex-col gap-3">
           <p className="text-lg font-bold">ยังไม่รองรับ</p>
           <p className="text-sm text-muted">แบบฝึกหัดชนิดนี้ยังเล่นไม่ได้ในเวอร์ชันนี้ ข้ามไปก่อนได้</p>
           <button type="button" onClick={skip} className={buttonClass("secondary")}>ข้าม</button>

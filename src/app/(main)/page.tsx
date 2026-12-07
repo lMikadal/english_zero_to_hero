@@ -45,7 +45,7 @@ export default async function Home() {
   return (
     <main className="mx-auto flex max-w-md flex-col gap-6 px-4 pt-14">
       <header className="flex flex-col gap-1.5">
-        <h1 className="text-2xl font-bold tracking-tight">English Zero to Hero</h1>
+        <h1 lang="en" className="text-2xl font-bold tracking-tight">English Zero to Hero</h1>
         <p className="text-sm text-muted">ฝึกภาษาอังกฤษทุกวัน จากศูนย์สู่มือโปร</p>
       </header>
       {home.courseComplete ? (
@@ -66,7 +66,7 @@ export default async function Home() {
             </div>
             {lesson && (
               <span className="shrink-0 rounded-full bg-surface px-2.5 py-1 text-xs font-medium text-fg">
-                เฟส {lesson.phase} · {lesson.cefr}
+                เฟส {lesson.phase} · <span lang="en">{lesson.cefr}</span>
               </span>
             )}
           </div>
