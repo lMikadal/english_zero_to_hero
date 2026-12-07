@@ -21,4 +21,12 @@ describe("build id", () => {
     expect((await import("./version")).SW_VERSION).toBe("dev");
     vi.unstubAllEnvs();
   });
+
+  it("refuses to load in a production build without an id (every build would otherwise serve the same /sw.js and no device would update)", async () => {
+    vi.resetModules();
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("EZH_BUILD_ID", "");
+    await expect(import("./version")).rejects.toThrow(/EZH_BUILD_ID/);
+    vi.unstubAllEnvs();
+  });
 });

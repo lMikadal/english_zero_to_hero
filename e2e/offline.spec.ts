@@ -32,6 +32,17 @@ test.beforeAll(async () => {
   }
 });
 
+// The production build's /sw.js: a real build id (a failed inlining would leave "dev", the same script for every build, so
+// no device would ever update) and nothing the bundler could have added that a worker scope does not have.
+test("/sw.js of this build carries a build id and stands alone", async ({ request }) => {
+  const res = await request.get("/sw.js");
+  expect(res.status()).toBe(200);
+  const body = await res.text();
+  expect(body.split("\n")[0]).toMatch(/version: "\d{14}-[0-9a-f]{8}"/);
+  expect(body).not.toContain('"dev"');
+  for (const leftover of ["_async_to_generator", "_ts_", "__turbopack", "__webpack", "require(", "import("]) expect(body, leftover).not.toContain(leftover);
+});
+
 test("offline: a page opened before still works, a new page shows the offline page, the API is not cached", async ({ page, context }, info) => {
   test.setTimeout(180_000);
   expect(upTo, "day 2 has a reading exercise").toBeGreaterThan(0);

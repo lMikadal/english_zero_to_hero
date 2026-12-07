@@ -1,8 +1,9 @@
 // @vitest-environment node
 // Runs the EXACT text /sw.js serves (serviceWorkerScript) against a fake service worker global: fake caches, a fake
 // network, and the install / activate / fetch events a browser would fire. docs/ARCHITECTURE.md 3.2 has the rules.
-import { describe, expect, it, vi } from "vitest";
-import { OFFLINE_URL, PAGE_LIMIT, RSC_LIMIT, serviceWorkerScript } from "./script";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { GET } from "@/app/sw.js/route";
+import { HARD_TIMEOUT_MS, OFFLINE_URL, PAGE_LIMIT, RSC_LIMIT, SOFT_TIMEOUT_MS, serviceWorkerScript } from "./script";
 
 const ORIGIN = "https://ezh.example.ts.net";
 const abs = (u: string) => new URL(u, ORIGIN).href;
@@ -95,19 +96,25 @@ function boot(script: string, net: Net) {
     listeners[type]?.({ waitUntil: (p: Promise<unknown>) => waits.push(p) });
     await Promise.all(waits);
   }
-  /** Fires a fetch event. "unhandled" = the worker left it to the browser (no respondWith). */
-  async function request(path: string, o: { method?: string; mode?: string; headers?: Record<string, string> } = {}): Promise<Response | "unhandled"> {
+  type Opts = { method?: string; mode?: string; headers?: Record<string, string> };
+  /** Fires a fetch event and hands back what the worker answered (null = no respondWith) and everything it asked to wait for. */
+  function fire(path: string, o: Opts = {}) {
     const r: FakeRequest = { method: o.method ?? "GET", url: abs(path), mode: o.mode ?? "cors", headers: new Headers(o.headers ?? {}) };
     let responded: Promise<Response> | null = null;
     const waits: Promise<unknown>[] = [];
     listeners.fetch?.({ request: r, respondWith: (p: Promise<Response>) => (responded = p), waitUntil: (p: Promise<unknown>) => waits.push(p) });
-    if (!responded) return "unhandled";
-    const out = await (responded as Promise<Response>);
-    await Promise.all(waits);
+    return { response: responded as Promise<Response> | null, background: () => Promise.all(waits) };
+  }
+  /** Fires a fetch event. "unhandled" = the worker left it to the browser (no respondWith). */
+  async function request(path: string, o: Opts = {}): Promise<Response | "unhandled"> {
+    const f = fire(path, o);
+    if (!f.response) return "unhandled";
+    const out = await f.response;
+    await f.background();
     return out;
   }
   const page = (path: string) => request(path, { mode: "navigate" });
-  return { self, caches, fetch, listeners, install: () => extendable("install"), activate: () => extendable("activate"), request, page, setNet: (n: Net) => (state.net = n) };
+  return { self, caches, fetch, fire, listeners, install: () => extendable("install"), activate: () => extendable("activate"), request, page, setNet: (n: Net) => (state.net = n) };
 }
 
 /** An online server: the offline page and its assets, and a page/asset per URL. */
@@ -326,5 +333,152 @@ describe("kill switch (enabled: false)", () => {
     expect(w.self.registration.unregister).toHaveBeenCalled();
     expect(w.listeners.fetch).toBeUndefined();
     expect(w.fetch).not.toHaveBeenCalled();
+  });
+});
+
+/** A network answer the test releases by hand. */
+function deferred() {
+  let resolve!: (r: Response) => void;
+  const promise = new Promise<Response>((r) => (resolve = r));
+  return { promise, resolve };
+}
+
+describe("a network that hangs (the home PC asleep): timeouts", () => {
+  afterEach(() => vi.useRealTimers());
+
+  it("a server that answers before the timeout always wins over a stored copy", async () => {
+    const w = await installed();
+    await w.page("/day/2");
+    vi.useFakeTimers();
+    const late = deferred();
+    w.setNet(() => late.promise);
+    const f = w.fire("/day/2", { mode: "navigate" });
+    await vi.advanceTimersByTimeAsync(SOFT_TIMEOUT_MS - 100);
+    late.resolve(html("fresh"));
+    expect(await (await f.response!).text()).toBe("fresh");
+  });
+
+  it(`page: no answer after ${SOFT_TIMEOUT_MS} ms + a stored copy -> the copy; the late answer is stored for next time`, async () => {
+    const w = await installed();
+    await w.page("/day/2");
+    vi.useFakeTimers();
+    const late = deferred();
+    w.setNet(() => late.promise);
+    const f = w.fire("/day/2", { mode: "navigate" });
+    await vi.advanceTimersByTimeAsync(SOFT_TIMEOUT_MS);
+    expect(await (await f.response!).text()).toBe("page /day/2");
+    late.resolve(html("late but newer"));
+    await f.background();
+    vi.useRealTimers();
+    w.setNet(offline);
+    expect(await text(await w.page("/day/2"))).toBe("late but newer");
+  });
+
+  it(`page: nothing stored -> keeps waiting past ${SOFT_TIMEOUT_MS} ms and takes a slow answer`, async () => {
+    const w = await installed();
+    vi.useFakeTimers();
+    const late = deferred();
+    w.setNet(() => late.promise);
+    const f = w.fire("/never", { mode: "navigate" });
+    let settled = false;
+    void f.response!.then(() => (settled = true));
+    await vi.advanceTimersByTimeAsync(SOFT_TIMEOUT_MS + 1000);
+    expect(settled).toBe(false);
+    late.resolve(html("slow but here"));
+    expect(await (await f.response!).text()).toBe("slow but here");
+  });
+
+  it(`page: nothing stored and still no answer after ${HARD_TIMEOUT_MS} ms -> the offline page`, async () => {
+    const w = await installed();
+    vi.useFakeTimers();
+    w.setNet(() => new Promise<Response>(() => {}));
+    const f = w.fire("/never", { mode: "navigate" });
+    let settled = false;
+    void f.response!.then(() => (settled = true));
+    await vi.advanceTimersByTimeAsync(HARD_TIMEOUT_MS - 100);
+    expect(settled).toBe(false);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(await (await f.response!).text()).toBe(OFFLINE_HTML);
+  });
+
+  it(`rsc: no answer after ${SOFT_TIMEOUT_MS} ms + the same request stored -> the stored payload; the late one is stored`, async () => {
+    const hdr = { RSC: "1", "Next-Router-State-Tree": "t" };
+    const w = await installed("b1", (url) => flight(`old ${new URL(url).pathname}`));
+    await w.request("/day/2?_rsc=a", { headers: hdr });
+    vi.useFakeTimers();
+    const late = deferred();
+    w.setNet(() => late.promise);
+    const f = w.fire("/day/2?_rsc=a", { headers: hdr });
+    await vi.advanceTimersByTimeAsync(SOFT_TIMEOUT_MS);
+    expect(await (await f.response!).text()).toBe("old /day/2");
+    late.resolve(flight("new"));
+    await f.background();
+    vi.useRealTimers();
+    w.setNet(offline);
+    expect(await text(await w.request("/day/2?_rsc=a", { headers: hdr }))).toBe("new");
+  });
+
+  it("rsc: nothing stored -> waits for the network however long it takes (no offline page for a payload)", async () => {
+    const w = await installed();
+    vi.useFakeTimers();
+    const late = deferred();
+    w.setNet(() => late.promise);
+    const f = w.fire("/x?_rsc=1", { headers: { RSC: "1" } });
+    let settled = false;
+    void f.response!.then(() => (settled = true));
+    await vi.advanceTimersByTimeAsync(HARD_TIMEOUT_MS * 3);
+    expect(settled).toBe(false);
+    late.resolve(flight("finally"));
+    expect(await (await f.response!).text()).toBe("finally");
+  });
+});
+
+describe("a failed network is tried once, not twice", () => {
+  it("page / rsc / cache-first with nothing stored: one fetch, then the request fails", async () => {
+    const w = await installed();
+    await w.caches.delete([...w.caches.map.keys()].find((n) => n.endsWith("-offline"))!); // no offline page either
+    w.setNet(offline);
+    for (const [path, o] of [["/never", { mode: "navigate" }], ["/x?_rsc=1", { headers: { RSC: "1" } }], ["/_next/static/chunks/new.js", {}]] as const) {
+      w.fetch.mockClear();
+      await expect(w.request(path, o)).rejects.toThrow();
+      expect(w.fetch, path).toHaveBeenCalledTimes(1);
+    }
+  });
+
+  it("but a fault in the worker's own code does fall back to the network", async () => {
+    const w = await installed();
+    w.self.caches.open = async () => {
+      throw new Error("cache storage broken");
+    };
+    w.fetch.mockClear();
+    expect(await text(await w.request("/_next/static/chunks/x.js"))).toBe("asset /_next/static/chunks/x.js");
+    expect(w.fetch).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("cache-first never keeps an HTML page", () => {
+  it("a 200 HTML answer for a build file, an icon or the manifest (e.g. during a restart) is passed on but not stored", async () => {
+    const w = await installed();
+    w.setNet(() => html("starting up"));
+    const paths = ["/_next/static/chunks/a.js", "/icons/icon-192.png", "/manifest.webmanifest"];
+    for (const p of paths) await w.request(p);
+    w.setNet(offline);
+    for (const p of paths) await expect(w.request(p), p).rejects.toThrow();
+  });
+});
+
+describe("kill switch as /sw.js serves it", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("the route's text with SERVICE_WORKER=off: skipWaiting, deletes every cache, unregisters, handles no request", async () => {
+    vi.stubEnv("SERVICE_WORKER", "off");
+    const w = boot(await GET().text(), server);
+    await w.caches.open("ezh-old-pages");
+    await w.install();
+    expect(w.self.skipWaiting).toHaveBeenCalled();
+    await w.activate();
+    expect(await w.caches.keys()).toEqual([]);
+    expect(w.self.registration.unregister).toHaveBeenCalled();
+    expect(w.listeners.fetch).toBeUndefined();
   });
 });
