@@ -17,6 +17,11 @@ export function ServiceWorkerRegister({ enabled }: { enabled: boolean }) {
     } else {
       sw.getRegistrations()
         .then((all) => Promise.all(all.map((r) => r.unregister())))
+        // the page may unregister before the kill worker activates, so the worker's caches are removed here too
+        .then(async () => {
+          if (typeof caches === "undefined") return;
+          for (const name of await caches.keys()) if (name.startsWith("ezh-")) await caches.delete(name);
+        })
         .catch((e: unknown) => console.warn("service worker not unregistered:", e));
     }
   }, [enabled]);
