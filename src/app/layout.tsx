@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
+import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
 import { DARK, LIGHT } from "@/lib/pwa/brand-colors";
+import { serviceWorkerEnabled } from "@/lib/sw/switch";
 import { THEME_COOKIE, parseTheme } from "@/lib/theme/theme";
 import "./fonts.css";
 import "./globals.css";
@@ -33,7 +35,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
   return (
     <html lang="th" data-theme={theme}>
-      <body className="min-h-screen bg-bg text-fg">{children}</body>
+      <body className="min-h-screen bg-bg text-fg">
+        {children}
+        {/* the offline cache (docs/ARCHITECTURE.md 3.2); SERVICE_WORKER=off, read per request, unregisters it instead */}
+        <ServiceWorkerRegister enabled={serviceWorkerEnabled(process.env)} />
+      </body>
     </html>
   );
 }
