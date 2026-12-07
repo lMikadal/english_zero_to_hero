@@ -3,7 +3,9 @@ import Link from "next/link";
 import { AudioFallback, useExerciseAudio } from "@/components/audio/AudioControls";
 import { Card } from "@/components/exercises/ui/Card";
 import { buttonClass } from "@/components/ui/button-styles";
+import type { ConcealedCheckpoint, ConcealedExercise } from "@/lib/checkpoints/conceal";
 import type { Checkpoint } from "@/lib/content/checkpoint-schema";
+import type { Exercise } from "@/lib/content/schema";
 import { CHECKPOINT_RESUME_HOURS } from "@/lib/progress/config";
 import { REPLAY_SKILL_LABEL_TH } from "@/lib/practice/replay";
 import { MonthlyTitle } from "./MonthlyTitle";
@@ -24,10 +26,11 @@ const NO_SOUND = "อุปกรณ์นี้ยังเล่นเสี�
  */
 export function CheckpointIntro({
   checkpoint, resume, last, onStart,
-}: { checkpoint: Checkpoint; resume: { answered: readonly string[] } | null; last: { score: number; passed: boolean } | null; onStart(): void }) {
+}: { checkpoint: Checkpoint | ConcealedCheckpoint; resume: { answered: readonly string[] } | null; last: { score: number; passed: boolean } | null; onStart(): void }) {
   const total = totalExercises(checkpoint);
   // The first listening exercise stands for "does this device have English sound?" (the same check the exercises make).
-  const sample = checkpoint.sections.flatMap((s) => s.exercises).map((e) => (e.type === "listen_choose" ? e.audioText : e.type === "dictation" ? e.audioText : null)).find((t) => t !== null) ?? "Hello";
+  const sections: readonly { exercises: readonly (Exercise | ConcealedExercise)[] }[] = checkpoint.sections;
+  const sample = sections.flatMap((s) => s.exercises).map((e) => (e.type === "listen_choose" ? e.audioText : e.type === "dictation" ? e.audioText : null)).find((t) => t !== null) ?? "Hello";
   const audio = useExerciseAudio(sample);
   // An open sitting with nothing left to ask (all answered or skipped, completion not confirmed yet): the button completes it
   // and shows the result, so it says so; a number above n is never shown.

@@ -1,14 +1,17 @@
 // Pure helpers of the checkpoint screens (client-safe): counts, the resume number, and what the result screen shows.
 import type { CompleteCheckpointResponse, ReplaySkill } from "@/lib/attempts/contract";
-import { CHECKPOINT_INTERVAL, type Checkpoint } from "@/lib/content/checkpoint-schema";
+import { CHECKPOINT_INTERVAL } from "@/lib/content/checkpoint-schema";
 import type { CompleteResult } from "@/lib/offline/sink";
 
+/** What these helpers read of a checkpoint: the full one or the concealed one the page sends (src/lib/checkpoints/conceal.ts). */
+type Exercises = { sections: readonly { exercises: readonly { id: string }[] }[] };
+
 /** Every exercise id of the checkpoint in play order. */
-export const exerciseIds = (cp: Checkpoint): string[] => cp.sections.flatMap((s) => s.exercises.map((e) => e.id));
-export const totalExercises = (cp: Checkpoint): number => exerciseIds(cp).length;
+export const exerciseIds = (cp: Exercises): string[] => cp.sections.flatMap((s) => s.exercises.map((e) => e.id));
+export const totalExercises = (cp: Exercises): number => exerciseIds(cp).length;
 
 /** 1-based number of the first exercise not in `answered` (stored answers + the ones skipped on this device), counted in the whole set (the label "ทำต่อ (ข้อ x / n)"). */
-export function resumeNumber(cp: Checkpoint, answered: readonly string[]): number {
+export function resumeNumber(cp: Exercises, answered: readonly string[]): number {
   const done = new Set(answered);
   const ids = exerciseIds(cp);
   const i = ids.findIndex((id) => !done.has(id));

@@ -5,10 +5,9 @@
 // because of them, so none of that state is a React key (the same risk as the replay player, plan R1).
 import { useRouter } from "next/navigation";
 import { useCallback, useState, useSyncExternalStore } from "react";
-import type { VocabLookup } from "@/components/exercises/types";
 import { UnsavedGuard } from "@/components/player/UnsavedNote";
 import { newId } from "@/lib/attempts/contract";
-import type { Checkpoint } from "@/lib/content/checkpoint-schema";
+import type { ConcealedCheckpoint, ConcealedVocab } from "@/lib/checkpoints/conceal";
 import { getSyncSink } from "@/lib/offline/http-sink";
 import { CheckpointIntro } from "./CheckpointIntro";
 import { CheckpointPlayer } from "./CheckpointPlayer";
@@ -17,8 +16,9 @@ import { parseSkipped, pruneSkipped, readSkippedRaw } from "./skipped-store";
 import { exerciseIds, type ResultDisplay } from "./view";
 
 export type CheckpointAppProps = {
-  checkpoint: Checkpoint;
-  vocab: VocabLookup;
+  /** Without its answer key (src/lib/checkpoints/conceal.ts): a full `Checkpoint` does not type-check here. */
+  checkpoint: ConcealedCheckpoint;
+  vocab: ConcealedVocab;
   /** A sitting left open (server answers of the last 24 hours), else null. */
   resume: { sessionId: string; answered: string[] } | null;
   /** The latest finished sitting (for "ครั้งล่าสุด"), else null. */

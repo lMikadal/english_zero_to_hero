@@ -2,13 +2,12 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { Card } from "@/components/exercises/ui/Card";
 import { CheckLabelContext } from "@/components/exercises/ui/CheckButton";
-import { canPlay, renderExercise } from "@/components/exercises/registry";
-import type { VocabLookup } from "@/components/exercises/types";
+import { canPlayConcealed, renderConcealed } from "@/components/exercises/registry";
 import { PlayerFrame } from "@/components/player/PlayerFrame";
 import { createPlayerState, currentItem, canAdvance, elapsedMs, playerReducer, recordsAttempt } from "@/components/player/player-state";
 import { buttonClass } from "@/components/ui/button-styles";
 import { newId, type AttemptAnswer, type CompleteCheckpointRequest } from "@/lib/attempts/contract";
-import type { Checkpoint } from "@/lib/content/checkpoint-schema";
+import type { ConcealedCheckpoint, ConcealedExercise, ConcealedVocab } from "@/lib/checkpoints/conceal";
 import type { SyncSink } from "@/lib/offline/sink";
 import { CheckpointResult } from "./CheckpointResult";
 import { forgetSkipped, rememberSkipped } from "./skipped-store";
@@ -22,8 +21,9 @@ const FEEDBACK_ID = "step-feedback";
 const SAVED = { correct: true, score: 1 } as const;
 
 export type CheckpointPlayerProps = {
-  checkpoint: Checkpoint;
-  vocab: VocabLookup;
+  /** Without its answer key (src/lib/checkpoints/conceal.ts): nothing here can grade, and nothing needs to. */
+  checkpoint: ConcealedCheckpoint;
+  vocab: ConcealedVocab;
   sink: SyncSink;
   /** One per sitting; a resumed sitting passes the stored one. */
   sessionId: string;
@@ -45,8 +45,8 @@ export type CheckpointPlayerProps = {
  * saved. After the last exercise it completes the sitting and shows the result.
  */
 export function CheckpointPlayer({ checkpoint, vocab, sink, sessionId, skipIds, practised, clock = () => performance.now(), onDone, onRestart }: CheckpointPlayerProps) {
-  const [state, dispatch] = useReducer(playerReducer, undefined, () =>
-    createPlayerState({ lesson: checkpoint, sessionId, now: clock(), isSupported: canPlay, retry: false, skipIds }),
+  const [state, dispatch] = useReducer(playerReducer<ConcealedExercise>, undefined, () =>
+    createPlayerState({ lesson: checkpoint, sessionId, now: clock(), isSupported: canPlayConcealed, retry: false, skipIds }),
   );
   const [result, setResult] = useState<Parameters<typeof completionOf>[0]>(null);
   const [sent] = useState(() => new Set<string>()); // step keys already sent: one answer per exercise per sitting
@@ -174,7 +174,7 @@ export function CheckpointPlayer({ checkpoint, vocab, sink, sessionId, skipIds, 
       >
         {item.step.supported ? (
           <div key={item.key} className="flex flex-1 flex-col">
-            {renderExercise(exercise, { vocab, onAnswer, onContinue: skip, result: record?.grade, reveal: false })}
+            {renderConcealed(exercise, { vocab, onAnswer, onContinue: skip, result: record?.grade, reveal: false })}
           </div>
         ) : (
           <Card pad="p-4" bg="bg-surface" className="flex flex-col gap-3">

@@ -3,24 +3,28 @@
 // m1-lesson-player-decisions.md item 2): every exercise answered wrong that is retryable comes back once.
 import { isRetryable, UNGRADED_TYPES, type Grade } from "@/lib/answers/grade";
 import { clampDurationMs, type AttemptAnswer } from "@/lib/attempts/contract";
-import type { Exercise, Lesson, Section } from "@/lib/content/schema";
+import type { Exercise, ExerciseType, Section } from "@/lib/content/schema";
 
-export type Step = {
-  exercise: Exercise;
+/** What the state machine reads of an exercise. `E` is the full `Exercise`, or the concealed one of the checkpoint (src/lib/checkpoints/conceal.ts). */
+export type StepExercise = { id: string; type: ExerciseType };
+type SectionOf<E> = Omit<Section, "exercises"> & { exercises: readonly E[] };
+
+export type Step<E extends StepExercise = Exercise> = {
+  exercise: E;
   sectionTitle: { en: string; th: string };
   /** False when no component is registered for the type, or this exercise cannot be played yet (a roleplay without turns): shown as "not supported", skippable, records nothing. */
   supported: boolean;
 };
-export type PlayItem = {
-  step: Step;
+export type PlayItem<E extends StepExercise = Exercise> = {
+  step: Step<E>;
   attemptNo: 1 | 2;
   /** Remount key for the exercise component: `${exercise.id}-${attemptNo}`. Also the key of `answers`. */
   key: string;
 };
 export type AnswerRecord = { answer: AttemptAnswer; grade: Grade };
 
-export type PlayerState = {
-  items: PlayItem[];
+export type PlayerState<E extends StepExercise = Exercise> = {
+  items: PlayItem<E>[];
   index: number;
   phase: "playing" | "complete";
   /** One per play of the lesson. */
@@ -42,28 +46,28 @@ export type PlayerAction =
   | { type: "broken"; key: string };
 
 const isUngraded = (type: string) => (UNGRADED_TYPES as readonly string[]).includes(type);
-const item = (step: Step, attemptNo: 1 | 2): PlayItem => ({ step, attemptNo, key: `${step.exercise.id}-${attemptNo}` });
+const item = <E extends StepExercise>(step: Step<E>, attemptNo: 1 | 2): PlayItem<E> => ({ step, attemptNo, key: `${step.exercise.id}-${attemptNo}` });
 
 /** `sections` (default: the lesson's own) lets a replay play one skill's sections. */
-export function buildSteps(lesson: Pick<Lesson, "sections">, isSupported: (exercise: Exercise) => boolean = () => true, sections: Section[] = lesson.sections): Step[] {
+export function buildSteps<E extends StepExercise = Exercise>(lesson: { sections: readonly SectionOf<E>[] }, isSupported: (exercise: E) => boolean = () => true, sections: readonly SectionOf<E>[] = lesson.sections): Step<E>[] {
   return sections.flatMap((section) =>
     section.exercises.map((exercise) => ({ exercise, sectionTitle: section.title, supported: isSupported(exercise) })),
   );
 }
 
-export function createPlayerState(args: {
+export function createPlayerState<E extends StepExercise = Exercise>(args: {
   /** Anything with sections: a lesson, or a checkpoint. */
-  lesson: Pick<Lesson, "sections">;
+  lesson: { sections: readonly SectionOf<E>[] };
   /** Only these sections are played (replay of one skill); default: all of the lesson's. */
-  sections?: Section[];
+  sections?: readonly SectionOf<E>[];
   sessionId: string;
   now: number;
-  isSupported?: (exercise: Exercise) => boolean;
+  isSupported?: (exercise: E) => boolean;
   /** Default true. false (the monthly checkpoint, D5): no retry round after a wrong answer; the pass ends after the last exercise. */
   retry?: boolean;
   /** Exercise ids to step over (a resumed checkpoint sitting): the player starts at the first exercise not in the set. */
   skipIds?: ReadonlySet<string>;
-}): PlayerState {
+}): PlayerState<E> {
   const items = buildSteps(args.lesson, args.isSupported, args.sections).map((s) => item(s, 1));
   const skipIds = args.skipIds ?? new Set<string>();
   const first = items.findIndex((i) => !skipIds.has(i.step.exercise.id));
@@ -74,32 +78,32 @@ export function createPlayerState(args: {
   };
 }
 
-export function currentItem(state: PlayerState): PlayItem {
+export function currentItem<E extends StepExercise>(state: PlayerState<E>): PlayItem<E> {
   return state.items[Math.min(state.index, state.items.length - 1)];
 }
 
-export const isAnswered = (state: PlayerState): boolean => currentItem(state).key in state.answers;
+export const isAnswered = (state: PlayerState<StepExercise>): boolean => currentItem(state).key in state.answers;
 
 /** True when the exercise records an attempt (supported and not an ungraded type like phoneme_intro). */
-export const recordsAttempt = (it: PlayItem): boolean => it.step.supported && !isUngraded(it.step.exercise.type);
+export const recordsAttempt = (it: PlayItem<StepExercise>): boolean => it.step.supported && !isUngraded(it.step.exercise.type);
 
 /** The next button is locked until the exercise is answered; ungraded steps are open at once. */
-export function canAdvance(state: PlayerState): boolean {
+export function canAdvance(state: PlayerState<StepExercise>): boolean {
   if (state.phase !== "playing") return false;
   const it = currentItem(state);
   if (!it.step.supported) return false;
   return isUngraded(it.step.exercise.type) || it.key in state.answers;
 }
 
-export const isRetryRound = (state: PlayerState): boolean => currentItem(state).attemptNo === 2;
+export const isRetryRound = (state: PlayerState<StepExercise>): boolean => currentItem(state).attemptNo === 2;
 
 /** Milliseconds since the current exercise was shown; never negative, within the contract's range. */
-export function elapsedMs(state: PlayerState, now: number): number {
+export function elapsedMs(state: PlayerState<StepExercise>, now: number): number {
   return clampDurationMs(now - state.startedAt);
 }
 
 /** Mean score of first attempts that have a score (self-rated and free_write have none); null if there is none. */
-export function firstAttemptScore(state: PlayerState): number | null {
+export function firstAttemptScore(state: PlayerState<StepExercise>): number | null {
   const scores = state.items
     .filter((i) => i.attemptNo === 1)
     .map((i) => state.answers[i.key]?.grade.score)
@@ -107,7 +111,7 @@ export function firstAttemptScore(state: PlayerState): number | null {
   return scores.length === 0 ? null : scores.reduce((a, b) => a + b, 0) / scores.length;
 }
 
-function advance(state: PlayerState, now: number): PlayerState {
+function advance<E extends StepExercise>(state: PlayerState<E>, now: number): PlayerState<E> {
   // the next exercise that was not answered in an earlier sitting (retry items are never in skipIds' first pass)
   let next = state.index + 1;
   while (next < state.items.length && state.items[next].attemptNo === 1 && state.skipIds.has(state.items[next].step.exercise.id)) next++;
@@ -121,7 +125,7 @@ function advance(state: PlayerState, now: number): PlayerState {
   return { ...state, items: [...state.items, ...retries], index: state.items.length, startedAt: now, retryBuilt: true };
 }
 
-export function playerReducer(state: PlayerState, action: PlayerAction): PlayerState {
+export function playerReducer<E extends StepExercise = Exercise>(state: PlayerState<E>, action: PlayerAction): PlayerState<E> {
   if (state.phase !== "playing") return state;
   const it = currentItem(state);
   if (action.key !== it.key) return state; // stale closure or double tap

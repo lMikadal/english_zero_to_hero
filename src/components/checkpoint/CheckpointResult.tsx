@@ -4,6 +4,7 @@ import { Card } from "@/components/exercises/ui/Card";
 import { UnsavedNote } from "@/components/player/UnsavedNote";
 import { buttonClass } from "@/components/ui/button-styles";
 import { type CheckpointSkillResult } from "@/lib/attempts/contract";
+import type { ConcealedCheckpoint } from "@/lib/checkpoints/conceal";
 import type { Checkpoint } from "@/lib/content/checkpoint-schema";
 import { isCheckpointPass, weakSkills } from "@/lib/checkpoints/score";
 import { CHECKPOINT_PASS_SCORE } from "@/lib/progress/config";
@@ -20,7 +21,7 @@ const TEXT = "text-sm leading-relaxed text-muted";
  */
 export function CheckpointResult({
   checkpoint, completion, practised, onRetry, onRestart,
-}: { checkpoint: Checkpoint; completion: Completion; practised: ReadonlySet<string>; onRetry(): void; onRestart(): void }) {
+}: { checkpoint: Checkpoint | ConcealedCheckpoint; completion: Completion; practised: ReadonlySet<string>; onRetry(): void; onRestart(): void }) {
   const k = checkpointNumber(checkpoint.afterDay);
   const shown = completion.kind === "shown" ? completion.display : null;
   const rejection = completion.kind === "rejected" ? rejectedMessage(completion.code, completion.error) : null;
@@ -58,7 +59,7 @@ export function CheckpointResult({
   );
 }
 
-function Shown({ checkpoint, display, practised }: { checkpoint: Checkpoint; display: ResultDisplay; practised: ReadonlySet<string> }) {
+function Shown({ checkpoint, display, practised }: { checkpoint: Checkpoint | ConcealedCheckpoint; display: ResultDisplay; practised: ReadonlySet<string> }) {
   const { result, streak } = display;
   const passed = isCheckpointPass(result.score);
   const weak = weakSkills(result.skills);

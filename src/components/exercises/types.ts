@@ -3,6 +3,7 @@
 // grades the answer (gradeExercise) and shows the feedback bar and the next button.
 import type { Grade } from "@/lib/answers/grade";
 import type { AttemptAnswer } from "@/lib/attempts/contract";
+import type { ConcealedOf } from "@/lib/checkpoints/conceal";
 import type { ExerciseOf, ExerciseType } from "@/lib/content/schema";
 
 /**
@@ -49,7 +50,11 @@ export type AnswerFor<T extends ExerciseType> = T extends keyof AnswerByType ? A
  *   variables, no refs that outlive the mount) so a remount starts clean.
  */
 export type ExerciseProps<T extends ExerciseType> = {
-  exercise: ExerciseOf<T>;
+  /**
+   * The full exercise, or (the monthly checkpoint, always with `reveal` false: registry `renderConcealed`) the exercise without
+   * its answer key (src/lib/checkpoints/conceal.ts). A removed field is typed `?: never`: read it only for what `shown` returns.
+   */
+  exercise: ExerciseOf<T> | ConcealedOf<T>;
   vocab: VocabLookup;
   onAnswer(answer: AnswerFor<T>): void;
   onContinue(): void;
