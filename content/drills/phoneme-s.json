@@ -1,0 +1,610 @@
+{
+  "phoneme": "s",
+  "ipa": "/s/",
+  "contrast": [
+    "/z/",
+    "/t/"
+  ],
+  "title": {
+    "en": "The sound /s/",
+    "th": "เสียง /s/"
+  },
+  "tipTh": "ยกปลายลิ้นไว้ใกล้เหงือกหลังฟันบน ไม่ต้องแตะ แล้วปล่อยลมผ่านช่องแคบให้เป็นเสียงซ่า คอไม่สั่น (ถ้าคอสั่นจะกลายเป็น /z/ ทำให้ price ฟังเป็น prize) ท้ายคำ คนไทยมักออก s เป็น ต แบบคำไทย (บัส) ทำให้ bus ฟังเป็น but และ nice ฟังเป็น night หรือทิ้งเสียงไปเลย ทำให้ cats ฟังเป็น cat ให้ปล่อยลมซ่าจนจบคำ เมื่อ s ควบกับพยัญชนะต้นคำ อย่าแทรกสระ (stop ไม่ใช่ สะต็อป) และอย่าตัด s ทิ้ง (smile ฟังเป็น mile)",
+  "glossary": {
+    "cats": {
+      "ipa": {
+        "us": "/kæts/",
+        "uk": "/kæts/"
+      },
+      "th": "แมว (หลายตัว)"
+    },
+    "pea": {
+      "ipa": {
+        "us": "/piː/",
+        "uk": "/piː/"
+      },
+      "th": "ถั่วลันเตา (หนึ่งเม็ด)"
+    },
+    "books": {
+      "ipa": {
+        "us": "/bʊks/",
+        "uk": "/bʊks/"
+      },
+      "th": "หนังสือ (หลายเล่ม)"
+    },
+    "knees": {
+      "ipa": {
+        "us": "/niːz/",
+        "uk": "/niːz/"
+      },
+      "th": "หัวเข่า (สองข้าง)"
+    },
+    "peas": {
+      "ipa": {
+        "us": "/piːz/",
+        "uk": "/piːz/"
+      },
+      "th": "ถั่วลันเตา (หลายเม็ด)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "ps-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "top",
+          "b": "stop",
+          "answer": "b"
+        },
+        {
+          "a": "but",
+          "b": "bus",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "ps-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "no",
+          "b": "snow",
+          "answer": "a"
+        },
+        {
+          "a": "night",
+          "b": "nice",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "ps-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /s/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "four",
+          "b": "force",
+          "answer": "b"
+        },
+        {
+          "a": "eye",
+          "b": "ice",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "ps-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /s/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "play",
+          "b": "place",
+          "answer": "a"
+        },
+        {
+          "a": "cat",
+          "b": "cats",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "ps-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /s/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "piece",
+          "b": "pea",
+          "answer": "a"
+        },
+        {
+          "a": "books",
+          "b": "book",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "ps-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าต้นคำมีเสียง /s/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "mile",
+          "b": "smile",
+          "answer": "b"
+        },
+        {
+          "a": "key",
+          "b": "ski",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "ps-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "prize",
+          "b": "price",
+          "answer": "a"
+        },
+        {
+          "a": "plate",
+          "b": "place",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "ps-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าเป็น /s/ (คอไม่สั่น) หรือ /z/ (คอสั่น) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "knees",
+          "b": "niece",
+          "answer": "b"
+        },
+        {
+          "a": "peas",
+          "b": "peace",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "ps-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "That's my eye.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "eye",
+        "ice"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ps-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "What is the prize?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "price",
+        "prize"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ps-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Did you say bus?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bus",
+        "but"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ps-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at my knees.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "niece",
+        "knees"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ps-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I want some peace.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "peas",
+        "peace"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ps-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Read the books.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "books",
+        "book"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ps-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Can you say sport?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "support",
+        "sport"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ps-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /s/ (ระวังคำที่สะกดด้วย s หรือ z แต่ออกเสียง /z/ ซึ่งคอสั่น)"
+      },
+      "audioText": "My cousin is six.",
+      "question": {
+        "en": "Which word has the sound /s/?",
+        "th": "คำไหนมีเสียง /s/"
+      },
+      "choices": [
+        "six",
+        "cousin",
+        "My"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ps-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /s/ (ระวังคำที่สะกดด้วย s หรือ z แต่ออกเสียง /z/ ซึ่งคอสั่น)"
+      },
+      "audioText": "Please sit here.",
+      "question": {
+        "en": "Which word has the sound /s/?",
+        "th": "คำไหนมีเสียง /s/"
+      },
+      "choices": [
+        "Please",
+        "sit",
+        "here"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ps-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /s/ (ระวังคำที่สะกดด้วย s หรือ z แต่ออกเสียง /z/ ซึ่งคอสั่น)"
+      },
+      "audioText": "The zoo is nice.",
+      "question": {
+        "en": "Which word has the sound /s/?",
+        "th": "คำไหนมีเสียง /s/"
+      },
+      "choices": [
+        "nice",
+        "zoo",
+        "The"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ps-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /s/ (ระวังคำที่สะกดด้วย s หรือ z แต่ออกเสียง /z/ ซึ่งคอสั่น)"
+      },
+      "audioText": "My nose is small.",
+      "question": {
+        "en": "Which word has the sound /s/?",
+        "th": "คำไหนมีเสียง /s/"
+      },
+      "choices": [
+        "nose",
+        "My",
+        "small"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ps-listen-12",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /s/ (ระวังคำที่สะกดด้วย s หรือ z แต่ออกเสียง /z/ ซึ่งคอสั่น)"
+      },
+      "audioText": "Please pass the cheese.",
+      "question": {
+        "en": "Which word has the sound /s/?",
+        "th": "คำไหนมีเสียง /s/"
+      },
+      "choices": [
+        "Please",
+        "cheese",
+        "pass"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ps-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปล่อยลมผ่านลิ้นกับเหงือกเป็นเสียง ซ คอไม่สั่น"
+      },
+      "text": "sister",
+      "ipa": "/ˈsɪstər/"
+    },
+    {
+      "id": "ps-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปล่อยลมผ่านลิ้นกับเหงือกเป็นเสียง ซ คอไม่สั่น"
+      },
+      "text": "street",
+      "ipa": "/striːt/"
+    },
+    {
+      "id": "ps-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปล่อยลมผ่านลิ้นกับเหงือกเป็นเสียง ซ คอไม่สั่น"
+      },
+      "text": "face",
+      "ipa": "/feɪs/"
+    },
+    {
+      "id": "ps-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /s/ ต้องได้ยินลม โดยเฉพาะท้ายคำ อย่าทิ้งเสียง"
+      },
+      "text": "six cats",
+      "ipa": "/sɪks kæts/"
+    },
+    {
+      "id": "ps-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /s/ ต้องได้ยินลม โดยเฉพาะท้ายคำ อย่าทิ้งเสียง"
+      },
+      "text": "some books",
+      "ipa": "/səm bʊks/"
+    },
+    {
+      "id": "ps-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /s/ ต้องได้ยินลม โดยเฉพาะท้ายคำ อย่าทิ้งเสียง"
+      },
+      "text": "a nice dress",
+      "ipa": "/ə naɪs dres/"
+    },
+    {
+      "id": "ps-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /s/ คอไม่สั่น ท้ายคำอย่าทิ้ง และอย่าแทรกสระในคำที่ขึ้นต้นด้วย s ควบ"
+      },
+      "text": "My sister likes ice cream.",
+      "ipa": "/maɪ ˈsɪstər laɪks aɪs kriːm/"
+    },
+    {
+      "id": "ps-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /s/ คอไม่สั่น ท้ายคำอย่าทิ้ง และอย่าแทรกสระในคำที่ขึ้นต้นด้วย s ควบ"
+      },
+      "text": "Stop at the bus station.",
+      "ipa": "/stɑːp ət ðə bʌs ˈsteɪʃn/"
+    },
+    {
+      "id": "ps-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "s"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /s/ คอไม่สั่น ท้ายคำอย่าทิ้ง และอย่าแทรกสระในคำที่ขึ้นต้นด้วย s ควบ"
+      },
+      "text": "I want some soup, please.",
+      "ipa": "/aɪ wɑːnt səm suːp pliːz/"
+    }
+  ]
+}
