@@ -59,6 +59,12 @@ describe("LessonPlayer in practice mode", () => {
     expect(screen.getByText("เล่นซ้ำ · ฟัง")).toBeInTheDocument();
   });
 
+  it("tells screen readers it is a replay in the heading that takes focus on every step (the pill itself is not read twice)", () => {
+    setup(["d001-listen-01"], { skill: "listening" });
+    expect(screen.getByRole("heading", { level: 2 })).toHaveAccessibleName(/^เล่นซ้ำ · ฟัง,\s*การทักทาย\s*ข้อ 1 \/ 1$/);
+    expect(screen.getByText("เล่นซ้ำ · ฟัง")).toHaveAttribute("aria-hidden", "true");
+  });
+
   it("sends every attempt as source practice, retry round included, and never completeLesson", async () => {
     const { sent, sink } = setup(["d001-listen-01"], { result: DONE });
     await answer01(false);

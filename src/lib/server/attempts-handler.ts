@@ -284,6 +284,7 @@ export async function handlePostAttempts(body: unknown, { db, userId, now, conte
           if (checkpoint) return { id: a.id, status: "duplicate" as const };
           return { id: a.id, status: "duplicate" as const, ...(await findStoredGrade(sp, userId, a.id)) };
         });
+        // only a progress source may rescore a done day (guard: practice-guard.int.test.ts, "never rescores a done day")
         if (out[w.index]!.status === "created" && hasRole(a.source, "touchesProgress")) {
           const prev = firstCreated.get(day);
           if (!prev || createdAt < prev) firstCreated.set(day, createdAt);

@@ -150,7 +150,7 @@ export function DrillPlayer({ mode, items, vocab, sink, meta, label, resume = nu
           {renderExercise(exercise, { vocab, onAnswer, onContinue: skip, result: retest && record ? SAVED : record?.grade, reveal: !retest })}
         </div>
       ) : (
-        <Card pad="p-4" className="flex flex-col gap-3 bg-surface">
+        <Card pad="p-4" bg="bg-surface" className="flex flex-col gap-3">
           <p className="text-lg font-bold">ยังไม่รองรับ</p>
           <p className="text-sm text-muted">แบบฝึกหัดชนิดนี้ยังเล่นไม่ได้ในเวอร์ชันนี้ ข้ามไปก่อนได้</p>
           <button type="button" onClick={skip} className={buttonClass("secondary")}>ข้าม</button>

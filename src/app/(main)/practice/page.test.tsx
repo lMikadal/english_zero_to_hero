@@ -1,3 +1,4 @@
+import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { readLesson } from "@/lib/answers/test-content";
@@ -41,6 +42,13 @@ describe("practice page", () => {
     getWeakPointsSummary.mockResolvedValue({ today: "2026-11-25", points: [], fixed: [] }); // the card is tested in WeakPointList.test.tsx
   });
 
+  it("keeps Thai out of lang=en and every Latin text under lang=en", async () => {
+    getCheckpointOverview.mockResolvedValue([{ afterDay: 30, best: 0.82, passed: true, sittings: 1, unlocked: true }]);
+    const { container } = await show();
+    expect(missingLangEn(container)).toEqual([]);
+    expect(thaiUnderEn(container)).toEqual([]);
+  });
+
   it("has the h1, a short true rule line and the h2", async () => {
     await show();
     expect(screen.getByRole("heading", { level: 1, name: "ฝึกเพิ่ม" })).toBeInTheDocument();
@@ -59,7 +67,8 @@ describe("practice page", () => {
     expect(second).toHaveTextContent("คะแนน 94%");
     const lesson = readLesson(1);
     expect(within(second).getByText(lesson.title.en)).toHaveAttribute("lang", "en");
-    expect(within(second).getByText(lesson.title.th)).not.toHaveAttribute("lang", "en");
+    const th = within(second).getByText((_, el) => el?.tagName === "SPAN" && !el.hasAttribute("lang") && el.textContent === lesson.title.th);
+    expect(th.closest("[lang]")).toBeNull(); // Thai, with any IPA inside marked on its own (MixedText)
   });
 
   it("each row is a details with a summary; expanded it links the whole lesson and each skill of the lesson", async () => {

@@ -47,8 +47,8 @@ function LevelCard({ cefr }: { cefr: ProgressPageData["cefr"] }) {
     <section aria-labelledby="progress-level" className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5">
       <h2 id="progress-level" className="text-sm font-medium text-muted">ระดับโดยประมาณ</h2>
       <div className="flex items-end justify-between gap-3">
-        <p className="text-4xl font-bold tracking-tight">{cefrLabel(cefr.level)}</p>
-        {next ? <p className="shrink-0 text-sm text-muted">ไป {next.level} แล้ว {percent}%</p> : null}
+        <p lang="en" className="text-4xl font-bold tracking-tight">{cefrLabel(cefr.level)}</p>
+        {next ? <p className="shrink-0 text-sm text-muted">ไป <span lang="en">{next.level}</span> แล้ว {percent}%</p> : null}
       </div>
       {next ? (
         <>
@@ -63,7 +63,7 @@ function LevelCard({ cefr }: { cefr: ProgressPageData["cefr"] }) {
             {percent > 0 ? <div className="h-full min-w-1.5 rounded-full bg-accent" style={{ width: `${percent}%` }} /> : null}
           </div>
           <p className="text-sm text-muted">
-            {next.level} ต้องผ่านแบบทดสอบครั้งที่ {checkpointNumber(next.checkpointDay)} (หลังวันที่ {next.checkpointDay}) ได้ {Math.round(CHECKPOINT_PASS_SCORE * 100)}% ขึ้นไป และรู้จริง {count(next.minKnownWords)} คำ
+            <span lang="en">{next.level}</span> ต้องผ่านแบบทดสอบครั้งที่ {checkpointNumber(next.checkpointDay)} (หลังวันที่ {next.checkpointDay}) ได้ {Math.round(CHECKPOINT_PASS_SCORE * 100)}% ขึ้นไป และรู้จริง {count(next.minKnownWords)} คำ
           </p>
         </>
       ) : (
@@ -111,7 +111,7 @@ function WordsCard({ words }: { words: ProgressPageData["words"] }) {
         <table className="w-full text-[15px]">
           <thead>
             <tr className="text-left text-xs text-muted">
-              <th scope="col" className="py-1 font-medium">ระดับ Oxford</th>
+              <th scope="col" className="py-1 font-medium">ระดับ <span lang="en">Oxford</span></th>
               <th scope="col" className="py-1 text-right font-medium">รู้จริง</th>
               <th scope="col" className="py-1 text-right font-medium">เรียนแล้ว</th>
             </tr>
@@ -119,7 +119,7 @@ function WordsCard({ words }: { words: ProgressPageData["words"] }) {
           <tbody className="divide-y divide-line border-t border-line">
             {words.byLevel.map((l) => (
               <tr key={l.level}>
-                <th scope="row" className="py-1.5 text-left font-semibold">{l.level === OUTSIDE_OXFORD ? "นอก Oxford 3000" : l.level}</th>
+                <th scope="row" className="py-1.5 text-left font-semibold">{l.level === OUTSIDE_OXFORD ? <>นอก <span lang="en">Oxford 3000</span></> : <span lang="en">{l.level}</span>}</th>
                 <td className="py-1.5 text-right">{count(l.known)}</td>
                 <td className="py-1.5 text-right">{count(l.learned)}</td>
               </tr>

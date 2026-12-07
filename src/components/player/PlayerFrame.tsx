@@ -6,15 +6,17 @@ import type { ReactNode, Ref } from "react";
  * knows nothing about answers: the player decides what the bar shows (`bar`) and whether it looks "answered" (`answered`).
  */
 export function PlayerFrame({
-  headingRef, title, x, total, badge, note, answered, bar, children,
+  headingRef, title, x, total, badge, modeLabel, note, answered, bar, children,
 }: {
   headingRef: Ref<HTMLHeadingElement>;
   /** Section title in Thai. */
   title: string;
   x: number;
   total: number;
-  /** Pill above the heading (the replay mode label). */
+  /** Pill above the heading (the replay mode label). Mark it aria-hidden and pass its text as `modeLabel`. */
   badge?: ReactNode;
+  /** Read out at the start of the heading, which takes focus on every step, so a screen reader hears the mode each time. */
+  modeLabel?: string;
   /** One line under the progress bar (the retry round label). */
   note?: ReactNode;
   /** The step has a recorded answer: the bar becomes a card-coloured panel with a top border. */
@@ -27,6 +29,7 @@ export function PlayerFrame({
       <header className="flex flex-col gap-2.5">
         {badge}
         <h2 ref={headingRef} tabIndex={-1} className="flex items-center justify-between text-[13px] font-normal text-muted outline-none">
+          {modeLabel && <span className="sr-only">{modeLabel}, </span>}
           <span className="font-medium">{title}</span>
           <span>ข้อ {x} / {total}</span>
         </h2>

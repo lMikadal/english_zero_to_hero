@@ -1,6 +1,6 @@
 // @vitest-environment node
 // The main guard of the replay feature: no kind of practice request may change `progress` or `profiles`.
-import { asc } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { profiles, progress } from "@/db/schema";
 import { cleanDatabase, connectTestDb } from "@/db/test-utils";
@@ -64,6 +64,19 @@ describe("practice requests leave progress and profiles byte-identical", () => {
     expect((await complete()).status).toBe(200);
     expect((await complete({ completedAt: later.toISOString() }, later)).status).toBe(200);
     expect((await complete({ day: 2 })).status).toBe(409); // day 2 is unlocked but not done
+    expect(await snapshot()).toEqual(before);
+  });
+
+  it("a practice attempt never rescores a done day, even when its stored score disagrees with a recomputation", async () => {
+    // The second hasRole(..., "touchesProgress") in attempts-handler.ts (adding to firstCreated) is what keeps a practice
+    // answer away from markInProgress + refreshDoneScore. A done day whose stored score differs from what its lesson
+    // attempts give today (set by hand here) shows it: without that check the replay rewrites the score.
+    await send([attemptItem("d001-listen-01", ANSWERS.listenChooseRight, { createdAt: new Date(NOW.getTime() - 120_000).toISOString() })]);
+    await finishDay(db, userId, 1, new Date(NOW.getTime() - 60_000));
+    await db.update(progress).set({ score: 0.5 }).where(and(eq(progress.userId, userId), eq(progress.day, 1)));
+    const before = await snapshot();
+    expect(before.progress[0]).toMatchObject({ status: "done", score: 0.5 });
+    expect(results(await send([practice("d001-write-01", ANSWERS.arrangeRight)]))[0].status).toBe("created");
     expect(await snapshot()).toEqual(before);
   });
 
