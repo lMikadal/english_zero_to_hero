@@ -39,3 +39,14 @@ describe("spec order", () => {
     expect(specs.at(-1)).toBe("zz-checkpoint.spec.ts");
   });
 });
+
+// A service worker serving stored pages could hide a regression from every spec, so specs run with workers blocked;
+// only e2e/offline.spec.ts (which tests the worker itself) lets them run.
+describe("service workers in the specs", () => {
+  it("are blocked by default and allowed only in offline.spec.ts", () => {
+    expect(read("playwright.config.ts")).toMatch(/serviceWorkers:\s*"block"/);
+    const specs = fs.readdirSync(path.join(process.cwd(), "e2e")).filter((f) => f.endsWith(".spec.ts"));
+    const allowing = specs.filter((f) => /serviceWorkers:\s*"allow"/.test(read(`e2e/${f}`)));
+    expect(allowing).toEqual(["offline.spec.ts"]);
+  });
+});

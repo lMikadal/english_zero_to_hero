@@ -1,0 +1,190 @@
+// The service worker itself (docs/ARCHITECTURE.md 3.2), handwritten and small on purpose: no Serwist/Workbox.
+//
+// These two functions are NOT run in the app. script.ts copies their source text into /sw.js (Function.prototype.toString),
+// so each must be self-contained: no imports, no module-level values, nothing but its parameters and standard globals
+// (URL, Set, Array, Promise, setTimeout). Types are fine (they are erased). script.test.ts runs the served text against a fake worker.
+//
+// The overriding rule: a bug here must never wedge the app on an old or broken version. Hence:
+// - pages and navigation payloads are network-first: whenever the server answers, its answer is what the learner gets;
+// - every handled request falls back to the plain network if this code throws (a failed network is not tried twice);
+// - a new build is a new worker (the version is in the script) that takes over at once and deletes older caches;
+// - SERVICE_WORKER=off serves killWorkerMain instead, which removes everything (docs/DEPLOYMENT.md).
+import type { RequestLike, Strategy } from "./strategy";
+
+type Extendable = { waitUntil(p: Promise<unknown>): void };
+type FetchEventLike = Extendable & { request: Request; respondWith(r: Promise<Response>): void };
+type CacheLike = {
+  match(key: RequestInfo, options?: { ignoreVary?: boolean }): Promise<Response | undefined>;
+  put(key: RequestInfo, res: Response): Promise<void>;
+  keys(): Promise<readonly Request[]>;
+  delete(key: RequestInfo): Promise<boolean>;
+};
+/** The parts of ServiceWorkerGlobalScope the worker uses (the project's TypeScript lib is dom, not webworker). */
+export type WorkerScope = {
+  location: { origin: string };
+  caches: { open(name: string): Promise<CacheLike>; keys(): Promise<string[]>; delete(name: string): Promise<boolean> };
+  fetch(input: RequestInfo, init?: RequestInit): Promise<Response>;
+  skipWaiting(): Promise<void>;
+  clients: { claim(): Promise<void> };
+  registration: { unregister(): Promise<boolean> };
+  addEventListener(type: "install" | "activate", fn: (e: Extendable) => void): void;
+  addEventListener(type: "fetch", fn: (e: FetchEventLike) => void): void;
+};
+export type WorkerConfig = { version: string; offlineUrl: string; pageLimit: number; rscLimit: number; softTimeoutMs: number; hardTimeoutMs: number };
+
+export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, origin: string) => Strategy, cfg: WorkerConfig): void {
+  const prefix = `ezh-${cfg.version}-`;
+  const STATIC = `${prefix}static`;
+  const PAGES = `${prefix}pages`;
+  const RSC = `${prefix}rsc`;
+  const OFFLINE = `${prefix}offline`;
+
+  // Only a plain 200 from this origin is ever stored: never an error, a 403 from the access guard, a redirect or an opaque answer.
+  const storable = (res: Response) => res.status === 200 && res.type === "basic" && !res.redirected;
+  const isType = (res: Response, type: string) => (res.headers.get("content-type") ?? "").includes(type);
+  const later = (ms: number) => new Promise<null>((resolve) => setTimeout(() => resolve(null), ms));
+  /** The network failed (as opposed to a fault in this code): the fetch listener must not try the network a second time. */
+  const networkFailed = (cause: unknown) => Object.assign(new Error("network failed"), { ezhNetwork: true, cause });
+  type Outcome = { res: Response } | { err: unknown };
+
+  /** Stores a copy and keeps only the newest `max` entries (Cache.put appends, so the oldest come first). Never throws. */
+  async function store(name: string, key: RequestInfo, res: Response, max: number) {
+    try {
+      const cache = await sw.caches.open(name);
+      await cache.put(key, res);
+      const keys = await cache.keys();
+      for (const old of keys.slice(0, Math.max(0, keys.length - max))) await cache.delete(old);
+    } catch {
+      // storage full or unavailable: the learner still gets the network answer
+    }
+  }
+  async function stored(name: string, key: RequestInfo) {
+    return (await sw.caches.open(name)).match(key);
+  }
+
+  /**
+   * Starts the fetch and, whenever it answers (in time or late), lets `keep` store a good answer for next time. Must be
+   * called synchronously inside the fetch event (waitUntil). `keep` runs before anyone reads the body: it stores a clone.
+   */
+  function fetchAndStore(event: FetchEventLike, req: Request, keep: (res: Response) => Promise<void>): Promise<Outcome> {
+    const outcome = sw.fetch(req).then(
+      (res): Outcome => ({ res }),
+      (err): Outcome => ({ err }),
+    );
+    event.waitUntil(outcome.then((o) => ("res" in o ? keep(o.res) : undefined)).catch(() => {}));
+    return outcome;
+  }
+
+  async function precache() {
+    const res = await sw.fetch(cfg.offlineUrl, { cache: "reload" });
+    if (!storable(res) || !isType(res, "text/html")) throw new Error(`offline page answered ${res.status}`);
+    const html = await res.clone().text();
+    // the build files the offline page uses (stylesheet, scripts, fonts named in its flight data); best effort
+    const assets = new Set(html.match(/\/_next\/static\/[\w\-.~/%]+/g) ?? []);
+    const statics = await sw.caches.open(STATIC);
+    await Promise.all(
+      [...assets].map(async (url) => {
+        try {
+          const a = await sw.fetch(url);
+          if (storable(a) && !isType(a, "text/html")) await statics.put(url, a);
+        } catch {
+          // one missing file must not stop the worker from installing
+        }
+      }),
+    );
+    await (await sw.caches.open(OFFLINE)).put(cfg.offlineUrl, res);
+  }
+
+  async function cacheFirst(req: Request) {
+    const hit = await (await sw.caches.open(STATIC)).match(req, { ignoreVary: true });
+    if (hit) return hit;
+    let res: Response;
+    try {
+      res = await sw.fetch(req);
+    } catch (err) {
+      throw networkFailed(err);
+    }
+    // never an HTML page (e.g. an error page while the server restarts): it would stay for the whole version
+    if (storable(res) && !isType(res, "text/html")) await store(STATIC, req, res.clone(), Number.MAX_SAFE_INTEGER);
+    return res;
+  }
+
+  // Network-first with two limits, for a network that hangs instead of failing (the home PC asleep behind Tailscale):
+  // an answer within softTimeoutMs always wins. After that a stored copy of this address is served (the late answer is
+  // still stored when it comes). With no copy the page waits up to hardTimeoutMs in all, then shows the offline page.
+  async function page(event: FetchEventLike, req: Request) {
+    const network = fetchAndStore(event, req, async (res) => {
+      if (storable(res) && isType(res, "text/html")) await store(PAGES, req.url, res.clone(), cfg.pageLimit);
+    });
+    let outcome = await Promise.race([network, later(cfg.softTimeoutMs)]);
+    if (outcome === null) {
+      const copy = await stored(PAGES, req.url);
+      if (copy) return copy;
+      outcome = await Promise.race([network, later(cfg.hardTimeoutMs - cfg.softTimeoutMs)]);
+      if (outcome === null) {
+        const off = await stored(OFFLINE, cfg.offlineUrl);
+        if (off) return off;
+        outcome = await network;
+      }
+    }
+    // the server answered: that answer goes to the page whatever it is (a 403 or 500 is not hidden by an older copy)
+    if ("res" in outcome) return outcome.res;
+    // no network at all: the stored copy of this address, else the offline page, else fail once
+    const fallback = (await stored(PAGES, req.url)) ?? (await stored(OFFLINE, cfg.offlineUrl));
+    if (fallback) return fallback;
+    throw networkFailed(outcome.err);
+  }
+
+  // Keyed by the full request (URL with ?_rsc= and the router headers named in Vary): only ever the same request. With no
+  // stored copy it waits for the network however long it takes, and a failure makes Next load the whole page (the `page` rule).
+  async function rsc(event: FetchEventLike, req: Request) {
+    const network = fetchAndStore(event, req, async (res) => {
+      if (storable(res) && isType(res, "text/x-component")) await store(RSC, req, res.clone(), cfg.rscLimit);
+    });
+    let outcome = await Promise.race([network, later(cfg.softTimeoutMs)]);
+    if (outcome === null) {
+      const copy = await stored(RSC, req);
+      if (copy) return copy;
+      outcome = await network;
+    }
+    if ("res" in outcome) return outcome.res;
+    const copy = await stored(RSC, req);
+    if (copy) return copy;
+    throw networkFailed(outcome.err);
+  }
+
+  sw.addEventListener("install", (event) => event.waitUntil(precache().then(() => sw.skipWaiting())));
+
+  sw.addEventListener("activate", (event) =>
+    event.waitUntil(
+      (async () => {
+        for (const name of await sw.caches.keys()) if (!name.startsWith(prefix)) await sw.caches.delete(name);
+        await sw.clients.claim();
+      })(),
+    ),
+  );
+
+  sw.addEventListener("fetch", (event) => {
+    const req = event.request;
+    const strategy = strategyFor(req, sw.location.origin);
+    if (strategy === "none") return;
+    const handled = strategy === "cache-first" ? cacheFirst(req) : strategy === "page" ? page(event, req) : rsc(event, req);
+    // A fault in this code: the plain network, as if there were no worker. The network itself failing: fail once, no second try.
+    event.respondWith(
+      handled.catch((e: unknown) => ((e as { ezhNetwork?: boolean } | null)?.ezhNetwork ? Promise.reject((e as { cause: unknown }).cause) : sw.fetch(req))),
+    );
+  });
+}
+
+/** SERVICE_WORKER=off: takes over at once, handles no request, deletes every cache and unregisters itself. */
+export function killWorkerMain(sw: WorkerScope): void {
+  sw.addEventListener("install", (event) => event.waitUntil(sw.skipWaiting()));
+  sw.addEventListener("activate", (event) =>
+    event.waitUntil(
+      (async () => {
+        for (const name of await sw.caches.keys()) await sw.caches.delete(name);
+        await sw.registration.unregister();
+      })(),
+    ),
+  );
+}

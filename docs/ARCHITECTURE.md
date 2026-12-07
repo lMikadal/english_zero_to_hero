@@ -23,7 +23,7 @@
 | Pronunciation scoring | Azure Speech Pronunciation Assessment |
 | STT | Whisper / Azure STT |
 | AI Tutor | Claude API (เรียกจาก server route เท่านั้น) |
-| PWA | Web App Manifest (`app/manifest.ts`) + Service Worker ด้วย Serwist (`@serwist/next`) |
+| PWA | Web App Manifest (`app/manifest.ts`) + Service Worker เขียนเอง (`src/lib/sw/`, เสิร์ฟที่ `/sw.js`) ไม่ใช้ Serwist/Workbox |
 | Offline storage | IndexedDB (ผ่าน `idb`) สำหรับบทเรียนที่ดาวน์โหลดไว้และคิวข้อมูลที่รอส่ง |
 | Push notification | Web Push (VAPID) + ไลบรารี `web-push` ฝั่ง server |
 | Test | Vitest + Testing Library + Playwright พัฒนาแบบ TDD (ดู [TESTING.md](TESTING.md)) |
@@ -48,8 +48,8 @@ english_zero_to_hero/
 │   │   ├── manifest.ts          # Web App Manifest
 │   │   ├── icons/[file]/        # ไอคอนใน manifest (192, 512, maskable) สร้างด้วย next/og; icon.tsx, apple-icon.tsx = favicon, apple-touch-icon (โค้ดรวม: lib/pwa)
 │   │   ├── install/             # หน้าวิธีติดตั้งลงหน้าจอโฮม (ไม่มีแถบเมนู ลิงก์จาก /settings)
-│   │   ├── sw.ts                # Service Worker (Serwist)
-│   │   ├── ~offline/            # หน้าที่แสดงเมื่อออฟไลน์และยังไม่มี cache
+│   │   ├── sw.js/route.ts       # เสิร์ฟ Service Worker (ข้อความสร้างจาก lib/sw/worker.ts + strategy.ts)
+│   │   ├── ~offline/            # หน้าที่แสดงเมื่อออฟไลน์และหน้านั้นยังไม่เคยเปิดในเครื่อง
 │   │   ├── (main)/              # หน้าที่มีแถบเมนูหลัก: / , practice, progress, settings (layout.tsx ใส่ MainNav)
 │   │   ├── (learn)/day/[day]/   # Lesson Player (ไม่มีแถบเมนู)
 │   │   ├── (learn)/review/      # ทวนคำศัพท์ (SRS) ไม่มีแถบเมนู อยู่ใต้ (learn) ร่วมกับตัวเล่นบทเรียน
@@ -91,7 +91,7 @@ english_zero_to_hero/
 - **Token:** สีทั้งหมดเป็นตัวแปร CSS ใน `src/app/globals.css` (`--bg`, `--card`, `--surface`, `--line`, `--fg`, `--muted`, `--accent`, `--on-accent`, `--good/--bad/--hint` พร้อม `-fg` และ `-soft`, `--ring`) แล้วเปิดเป็น utility ของ Tailwind ด้วย `@theme inline` (`bg-card`, `text-fg`, `border-line`, `text-good-fg`, `bg-bad-soft` ...) ชุดสีเดิมของ Tailwind ถูกลบ (`--color-*: initial`) ห้ามใส่สีดิบที่อื่น (`src/lib/theme/color-scan.test.ts`)
 - **เก็บธีม:** cookie `ezh-theme` = `light` | `dark` | `system` (ค่าเริ่มต้น) ต่ออุปกรณ์ ไม่เก็บใน DB ตั้งโดย `applyTheme()` ใน `src/lib/theme/theme.ts` (เรียกจาก `ThemePicker` ที่ `/settings`)
 - **ตัดสินธีม:** root layout (`src/app/layout.tsx`) อ่าน cookie บน server ใส่ `data-theme` ที่ `<html>` CSS: `:root` = สว่าง; `[data-theme="dark"]` = มืด; ค่า `system`/ไม่มี = มืดเมื่อ `prefers-color-scheme: dark` (media query) จึงไม่ต้องมี script และไม่กะพริบ `color-scheme` ตามธีมเพื่อให้ฟอร์มและ scrollbar เปลี่ยนตาม
-- **ฟอนต์ (self-host):** ไฟล์มาจากแพ็กเกจ `@fontsource-variable/noto-sans-thai`, `inter`, `noto-sans` ใน `package.json` (ไม่ใช้ `next/font/google` และไม่ดึงจากเครือข่ายตอน build/รัน แอปต้องใช้ออฟไลน์ได้) `src/app/fonts.css` ประกาศ `@font-face` เฉพาะ subset ที่ใช้ (ไทย / ละติน / ละตินขยายที่มี IPA) `layout.tsx` import ไฟล์นี้ Next คัดลอกไฟล์ woff2 ไปที่ `/_next/static/media/` ให้เอง (precache ของ service worker ในอนาคตต้องรวมโฟลเดอร์นี้) token ใน `globals.css`: `--font-sans` = Inter → Noto Sans Thai → ฟอนต์ระบบ (Inter ไม่มีอักษรไทย อักษรไทยจึงตกไปที่ Noto Sans Thai) และ `--font-ipa` ใช้กับ `:lang(en-fonipa)` ทุกฟอนต์เป็น variable (น้ำหนัก 100–900) **ไม่ต้องเพิ่มไฟล์เมื่อใช้น้ำหนักใหม่** (`font-semibold` ฯลฯ ใช้ได้เลย) ถ้าต้องการอักษรชุดใหม่ (เช่น เวียดนาม) ให้คัดลอกบล็อก `@font-face` ของ subset นั้นจาก `node_modules/@fontsource-variable/<แพ็กเกจ>/wght.css` ลง `fonts.css` โดยคง `font-display: swap` ตัวตรวจ `src/lib/theme/fonts.test.ts` บังคับ: ไม่มี host ฟอนต์ภายนอกใน `src/`, `src` ของทุก `@font-face` ชี้ไฟล์ woff2 ที่มีจริงในแพ็กเกจ, token ครบ, และห้าม `leading-*` ที่เตี้ยกว่า 1.375 (วรรณยุกต์ไทยซ้อนสูง)
+- **ฟอนต์ (self-host):** ไฟล์มาจากแพ็กเกจ `@fontsource-variable/noto-sans-thai`, `inter`, `noto-sans` ใน `package.json` (ไม่ใช้ `next/font/google` และไม่ดึงจากเครือข่ายตอน build/รัน แอปต้องใช้ออฟไลน์ได้) `src/app/fonts.css` ประกาศ `@font-face` เฉพาะ subset ที่ใช้ (ไทย / ละติน / ละตินขยายที่มี IPA) `layout.tsx` import ไฟล์นี้ Next คัดลอกไฟล์ woff2 ไปที่ `/_next/static/media/` ให้เอง (service worker เก็บไฟล์ในโฟลเดอร์นี้แบบ cache-first เมื่อหน้าใช้มัน) token ใน `globals.css`: `--font-sans` = Inter → Noto Sans Thai → ฟอนต์ระบบ (Inter ไม่มีอักษรไทย อักษรไทยจึงตกไปที่ Noto Sans Thai) และ `--font-ipa` ใช้กับ `:lang(en-fonipa)` ทุกฟอนต์เป็น variable (น้ำหนัก 100–900) **ไม่ต้องเพิ่มไฟล์เมื่อใช้น้ำหนักใหม่** (`font-semibold` ฯลฯ ใช้ได้เลย) ถ้าต้องการอักษรชุดใหม่ (เช่น เวียดนาม) ให้คัดลอกบล็อก `@font-face` ของ subset นั้นจาก `node_modules/@fontsource-variable/<แพ็กเกจ>/wght.css` ลง `fonts.css` โดยคง `font-display: swap` ตัวตรวจ `src/lib/theme/fonts.test.ts` บังคับ: ไม่มี host ฟอนต์ภายนอกใน `src/`, `src` ของทุก `@font-face` ชี้ไฟล์ woff2 ที่มีจริงในแพ็กเกจ, token ครบ, และห้าม `leading-*` ที่เตี้ยกว่า 1.375 (วรรณยุกต์ไทยซ้อนสูง)
 - **ขอบช่องกรอก:** token `--control` ใช้กับขอบ `<input>`/`<textarea>` เท่านั้น (ต้องได้ >= 3:1 กับ bg/card/surface ทั้งสองธีม) `--line` ละเอียดอ่อนกว่า ใช้กับเส้นแบ่งและการ์ด
 - **แถบเมนูหลัก:** `src/components/nav/MainNav.tsx` (client, อ่าน `usePathname`) วางไว้ที่เดียวใน `src/app/(main)/layout.tsx` **กฎ: หน้าที่ต้องมีแถบเมนูต้องอยู่ใต้ `src/app/(main)/` และต้องเพิ่มใน `NAV_ITEMS` (`src/components/nav/items.ts`); หน้าเล่นบทเรียน `/day/[day]` อยู่ใน `(learn)` เพื่อไม่มีแถบ** (`(main)/layout.test.tsx` ตรวจให้) route group ไม่เปลี่ยน URL แถบเว้ารอบวงกลมทำด้วย CSS mask (`.nav-notch` ใน `globals.css`, ตัวแปร `--cx` = กึ่งกลางคอลัมน์ของเมนูปัจจุบัน) ไม่ใช้สีดิบ layout เติม padding ล่าง `8rem + env(safe-area-inset-bottom)` กันเนื้อหาถูกบัง ดังนั้นหน้าใน `(main)` ไม่ต้องใส่ `min-h-dvh` เอง
 - ผลข้างเคียง: การอ่าน cookie ใน root layout ทำให้ทุกหน้าเป็น dynamic rendering
@@ -161,15 +161,28 @@ english_zero_to_hero/
 - `appleWebApp.statusBarStyle: "default"` (ห้าม `black-translucent`: หน้าไม่มี padding ด้านบนสำหรับ safe area)
 - `shortcuts`: "บทเรียนวันนี้" (`/today`) และ "ทบทวนคำศัพท์" (`/review`)
 
-**Service Worker cache strategy**
+**Service Worker** (`src/lib/sw/`, ตั้งแต่ 2026-12-07)
 
-| ทรัพยากร | Strategy | หมายเหตุ |
+เขียนเองทั้งหมด ไม่ใช้ Serwist/Workbox และไม่มี dependency เพิ่ม เพื่อให้สั้น อ่านเข้าใจได้ และตรวจได้ด้วยเทสต์ หลักข้อเดียวที่สำคัญกว่าทุกอย่าง: **บั๊กของ service worker ต้องไม่มีทางทำให้แอปค้างอยู่ที่เวอร์ชันเก่าหรือเวอร์ชันที่เสีย** จึงเลือกทางที่น่าเบื่อและปลอดภัยทุกจุด
+
+- **ไฟล์:** `strategy.ts` (ฟังก์ชันบริสุทธิ์ ตัดสินว่า request ไหนใช้วิธีไหน) และ `worker.ts` (`workerMain`, `killWorkerMain`) ไม่ถูกรันในแอป `script.ts` เอา source ของมัน (`Function.prototype.toString`) มาต่อเป็นข้อความ `/sw.js` จึงต้องไม่อ้างอะไรนอกตัวฟังก์ชัน (ไม่มี import, ไม่มีค่าระดับโมดูล) `script.test.ts` รันข้อความที่เสิร์ฟจริงกับ worker ปลอม (cache, เครือข่าย, event install/activate/fetch)
+- **เสิร์ฟ:** `src/app/sw.js/route.ts` (render ต่อ request) `Content-Type: text/javascript`, `Cache-Control: no-cache`, `Service-Worker-Allowed: /` ผ่าน access guard (`src/proxy.ts`) เหมือนทุก request
+- **เวอร์ชัน:** `next.config.ts` สร้าง id ใหม่ทุกครั้งที่ build (`EZH_BUILD_ID` = เวลา + เลขสุ่ม, ฝังตอน build; production build ที่ไม่มี id จะล้มตอน `next build` แทนที่จะใช้ "dev" เงียบๆ, `e2e/offline.spec.ts` ตรวจรูปแบบ id และว่า script ไม่มี helper ของ bundler ติดมา) อยู่ในข้อความ `/sw.js` build ใหม่ = script ใหม่ = เบราว์เซอร์ติดตั้ง worker ใหม่ ชื่อ cache ทุกอัน = `ezh-<version>-<ชนิด>`
+- **ลงทะเบียน:** `src/components/pwa/ServiceWorkerRegister.tsx` ใน root layout เฉพาะ production build (`next dev` ไม่ลงทะเบียน เพราะจะชนกับ Fast Refresh) `register("/sw.js", { scope: "/", updateViaCache: "none" })` ทุกครั้งที่โหลดหน้า (ทำให้เบราว์เซอร์เช็กเวอร์ชันใหม่ด้วย) ไม่มี UI
+- **วงจรชีวิต:** install = precache เฉพาะหน้า `/~offline` และไฟล์ `/_next/static/...` ที่หน้านั้นอ้างถึง (ไฟล์ไหนโหลดไม่ได้ก็ข้าม แต่ถ้าหน้า offline ไม่ได้ 200 การติดตั้งล้ม worker เดิมหรือ "ไม่มี worker" อยู่ต่อ) แล้ว `skipWaiting()`; activate = ลบทุก cache ที่ไม่ใช่ของเวอร์ชันนี้ แล้ว `clients.claim()`
+- **Kill switch:** `SERVICE_WORKER=off` (อ่านต่อ request ไม่ต้อง build ใหม่, `src/lib/sw/switch.ts`; ค่าอื่นนอกจากว่าง/`on` ถือว่าปิด) `/sw.js` จะเป็น worker ที่ไม่จับ request ใดเลย ลบทุก cache แล้ว unregister ตัวเอง และหน้าเว็บจะ unregister แทนการลงทะเบียน วิธีใช้ใน [DEPLOYMENT.md](DEPLOYMENT.md) หัวข้อ 7
+- **ข้อผิดพลาดภายใน worker:** ทุก request ที่ worker จับ ถ้าโค้ดของ worker เองโยน error จะตกไปใช้เครือข่ายตรงๆ เหมือนไม่มี worker แต่ถ้า**เครือข่าย**ล้มและไม่มีสำเนา จะล้มครั้งเดียว ไม่ลองเครือข่ายซ้ำ (ไม่ค้างสองรอบ)
+- **เครือข่ายค้าง (timeout):** ใช้กับ "เปิดหน้า" และ payload RSC (`SOFT_TIMEOUT_MS` 7 วินาที, `HARD_TIMEOUT_MS` 20 วินาที ใน `src/lib/sw/script.ts`) server ที่ตอบภายใน 7 วินาทีชนะเสมอ เกิน 7 วินาทีและมีสำเนาของ request นั้น = ส่งสำเนา แต่ fetch ยังทำงานต่อ และเก็บคำตอบที่มาช้าไว้ (`waitUntil`) ครั้งหน้าจึงได้ของใหม่ เกิน 7 วินาทีและไม่มีสำเนา: หน้าเว็บรอต่อจนครบ 20 วินาทีแล้วแสดง `/~offline`; payload RSC รอเครือข่ายต่อไม่จำกัด (เหมือนไม่มี worker)
+
+| Request | วิธี | หมายเหตุ |
 |---|---|---|
-| App shell (JS, CSS, fonts, icons) | Precache | Serwist สร้างรายการให้ตอน build |
-| หน้า HTML | Network-first, fallback cache → `/~offline` | |
-| บทเรียน JSON | Stale-while-revalidate | |
-| ไฟล์เสียง TTS `/audio/<hash>.mp3` | Cache-first | ชื่อไฟล์เป็น hash จึง cache ได้ถาวร |
-| API (`/api/*`) | Network-only | ถ้าออฟไลน์ ให้เข้าคิวใน IndexedDB |
+| ไม่ใช่ GET, `/api/*`, ต่าง origin, `/sw.js` | ไม่จับเลย | คิวของแอปเอง (`src/lib/offline/http-sink.ts`) ส่งคำตอบซ้ำให้ คำตอบ API ที่เก็บไว้จะเป็นข้อมูลเท็จ |
+| `/_next/static/*` (JS, CSS, ฟอนต์ ชื่อเป็น hash), `/manifest.webmanifest`, `/icon`, `/apple-icon`, `/icons/*` | Cache-first | ไม่เก็บคำตอบที่เป็น `text/html` (เช่น หน้า error ตอน server กำลังเริ่ม) เปลี่ยนเฉพาะเมื่อ build ใหม่ = worker ใหม่ที่ล้าง cache เดิม |
+| เปิดหน้า (`request.mode === "navigate"`) | Network-first | ได้ 200 HTML จาก origin เดียวกัน = เก็บสำเนา (key ของหน้า = URL เท่านั้น, เก็บใหม่สุด 50 หน้า) เครือข่ายล้มหรือเกิน 7 วินาที = สำเนาของ URL นั้น ไม่มีสำเนา = `/~offline` (เครือข่ายล้มทันที หรือค้างครบ 20 วินาที) ถ้า server ตอบ (403 ของ access guard, 500, redirect) ส่งคำตอบนั้นไปตามจริง ไม่เก็บ และไม่เอาสำเนาเก่ามาบัง |
+| payload ของการเปลี่ยนหน้าฝั่ง client (header `RSC: 1` หรือ `?_rsc=`) | Network-first | เก็บเฉพาะ 200 `text/x-component` key = request เต็ม (URL รวม `?_rsc=` และ header ของ router ที่อยู่ใน `Vary`) จึงคืนเฉพาะ request เดียวกันเท่านั้น (เก็บใหม่สุด 100) ไม่มีสำเนา = ปล่อยให้ล้ม แล้ว Next โหลดทั้งหน้าแทน (เข้ากฎ "เปิดหน้า") |
+| อื่นๆ ทั้งหมด | ไม่จับ | |
+
+ข้อจำกัดที่รู้: หน้าที่เปิดจากสำเนาขณะออฟไลน์แสดงตัวเลขความคืบหน้า (สตรีค วันที่ ฯลฯ) ณ ตอนที่เก็บ ไม่ใช่ล่าสุด (ยอมรับได้) หน้าที่ไม่เคยเปิดใช้ออฟไลน์ไม่ได้ (ยังไม่โหลดล่วงหน้า) เมื่อเครือข่ายค้าง (คอมที่บ้านหลับ) หน้าที่มีสำเนาเปิดได้หลังรอ 7 วินาที หน้าที่ไม่มีสำเนารอ 20 วินาที server ที่ช้ากว่า 7 วินาทีแต่ยังทำงาน (เช่น เพิ่งเริ่ม) จะได้สำเนาเก่าไปหนึ่งครั้ง iOS อาจลบ cache ของเว็บที่เปิดใน Safari (ไม่ได้ติดตั้งลงหน้าจอโฮม) เมื่อไม่ได้ใช้ราว 7 วัน หน้าที่เก็บไว้จึงหายได้ deploy ใหม่ล้าง cache ทั้งหมด หน้าที่เคยเก็บไว้ต้องเปิดออนไลน์อีกครั้งหลังอัปเดตจึงจะใช้ออฟไลน์ได้
 
 **ใช้งานออฟไลน์**
 - เมื่อออนไลน์ แอปจะ**ดาวน์โหลดบทเรียน 7 วันถัดไป** (JSON + เสียง) และคำศัพท์ที่ถึงกำหนดทบทวนเก็บไว้ล่วงหน้า

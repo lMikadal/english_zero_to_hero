@@ -19,6 +19,9 @@ export default defineConfig({
   use: {
     baseURL: process.env.BASE_URL ?? "http://localhost:3000",
     trace: "retain-on-failure",
+    // A service worker answering from its cache could hide a regression from every spec, so workers are blocked here.
+    // Only e2e/offline.spec.ts, which tests the worker itself, allows them (test.use). e2e/helpers/config.test.ts keeps it so.
+    serviceWorkers: "block",
   },
   projects: [
     {

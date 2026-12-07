@@ -52,6 +52,9 @@ services:
       # Who may use the app (docs/DEPLOYMENT.md): IPv4/IPv6 addresses and CIDR ranges, empty = every device on the tailnet.
       # Validated by scripts/prod/check-env.sh before anything starts (an invalid value would make every page answer 500).
       ALLOWED_IPS: ${ALLOWED_IPS:-}
+      # Kill switch for the service worker (docs/DEPLOYMENT.md): off = every device drops its worker and offline cache on
+      # its next visit. Read per request, so `make prod-up` is enough (no rebuild). Empty / on = the worker is used.
+      SERVICE_WORKER: ${SERVICE_WORKER:-}
       # Proxies whose X-Forwarded-For is believed: this machine (loopback) and the gateway of THIS project's own network, which
       # is where the published port arrives from (tailscale serve -> 127.0.0.1:3100 -> docker -> app). Deliberately NOT all of
       # the 172.16 range: any other container (postgres, ...) presenting a forged X-Forwarded-For is judged by its own address.
