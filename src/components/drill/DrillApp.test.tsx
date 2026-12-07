@@ -44,6 +44,12 @@ describe("DrillApp", () => {
     expect(screen.getByText("ข้อ 1 / 8")).toBeInTheDocument();
   });
 
+  it("a sound drill explains how to make the sound with the drill file's tip", () => {
+    show({ angle: "phoneme", label: { th: "เสียง θ", en: null }, explainTh: "แลบปลายลิ้นออกมาระหว่างฟัน แล้วเป่าลม" });
+    expect(screen.getByText("แลบปลายลิ้นออกมาระหว่างฟัน แล้วเป่าลม")).toBeInTheDocument();
+    expect(screen.queryByText(/เสียงนี้ออกผิดหรือฟังแยกไม่ออกบ่อย/)).toBeInTheDocument();
+  });
+
   it("retest: states the rules and the error rate before practice", async () => {
     show({ mode: "retest" });
     expect(screen.getByRole("heading", { level: 1, name: "บททดสอบ: เขียนตามคำบอก" })).toBeInTheDocument();

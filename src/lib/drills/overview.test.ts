@@ -22,8 +22,13 @@ describe("nextSteps", () => {
     expect(nextSteps({ angle: "skill", status: "awaiting_retest", passedOn: TODAY }, TODAY, "ok")).toEqual({ primary: null, secondary: "drill", note: "tomorrow" });
   });
 
-  it("offers nothing to start for a sound, or when the content cannot fill a session", () => {
-    expect(nextSteps({ angle: "phoneme", status: "not_started", passedOn: null }, TODAY, "ok")).toEqual({ primary: null, secondary: null, note: "sound" });
+  it("a sound with a drill file is played like any other point; one without a file says there is no sound drill yet", () => {
+    expect(nextSteps({ angle: "phoneme", status: "not_started", passedOn: null }, TODAY, "ok")).toEqual({ primary: "drill", secondary: null, note: null });
+    expect(nextSteps({ angle: "phoneme", status: "in_progress", passedOn: null }, TODAY, "ok")).toEqual({ primary: "retest", secondary: "drill", note: null });
+    expect(nextSteps({ angle: "phoneme", status: "not_started", passedOn: null }, TODAY, "sound")).toEqual({ primary: null, secondary: null, note: "sound" });
+  });
+
+  it("offers nothing to start when the content cannot fill a session", () => {
     expect(nextSteps({ angle: "vocab", status: "in_progress", passedOn: null }, TODAY, "not_enough")).toEqual({ primary: null, secondary: null, note: "not_enough" });
     // "tomorrow" still says tomorrow, whatever today's round can hold
     expect(nextSteps({ angle: "vocab", status: "awaiting_retest", passedOn: TODAY }, TODAY, "not_enough")).toEqual({ primary: null, secondary: null, note: "tomorrow" });
@@ -47,6 +52,14 @@ describe("weakPointEntries", () => {
     expect(points.map((p) => `${p.angle}:${p.key}`)).toEqual(["exerciseType:dictation", "exerciseType:arrange_words", "skill:listening", "skill:writing"]);
     expect(points.filter((p) => p.recommended)).toHaveLength(2);
     expect(points[0]).toMatchObject({ tag: weaknessTag(dictation), status: "not_started", primary: "drill", retests: [] });
+  });
+
+  it("asks whether today's round of a sound can be played, like any other point", () => {
+    const attempts = lessons(4, 5, { tags: ["phoneme:th"] });
+    const asked: string[] = [];
+    const { points } = weakPointEntries({ attempts, now: NOW, timeZone: TZ, available: (w) => (asked.push(w.key), w.angle === "phoneme" ? "sound" : "ok") });
+    expect(asked).toContain("phoneme:th");
+    expect(points.find((p) => p.key === "phoneme:th")).toMatchObject({ primary: null, note: "sound" });
   });
 
   it("shows the retest scores of a point, oldest first", () => {
