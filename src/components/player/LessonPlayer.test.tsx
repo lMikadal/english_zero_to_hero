@@ -308,6 +308,60 @@ describe("LessonPlayer", () => {
     expect(second[0]).toMatchObject({ day: first[0].day, sessionId: first[0].sessionId });
   });
 
+  it("queued with the queue already empty when the end screen subscribes: it checks pendingCount once and asks again", async () => {
+    const answers: CompleteResult[] = [{ status: "queued" }, DONE];
+    const sink = {
+      sendAttempt: vi.fn(),
+      completeLesson: vi.fn(async () => answers.shift() ?? DONE),
+      completePractice: async () => ({ status: "queued" as const }),
+      completeCheckpoint: async () => ({ status: "queued" as const }),
+      sendReview: () => {},
+      completeReview: async () => ({ status: "queued" as const }),
+      pendingCount: () => 0,
+      subscribe: () => () => {}, // never notifies: the queue emptied before the screen listened
+    } satisfies SyncSink;
+    renderWithAudio(<LessonPlayer lesson={lessonOf(["d001-listen-01"])} vocab={{}} sink={sink} />, fakeAudio());
+    await answerListen01(true);
+    await next();
+    await waitFor(() => expect(screen.getByText(/สตรีค 3 วัน/)).toBeInTheDocument());
+    expect(sink.completeLesson).toHaveBeenCalledTimes(2);
+  });
+
+  it("a sink that notifies synchronously (and again right after answering) gets exactly one repeated completion request", async () => {
+    const listeners = new Set<() => void>();
+    const notify = () => [...listeners].forEach((cb) => cb());
+    let calls = 0;
+    const sink = {
+      sendAttempt: vi.fn(),
+      completeLesson: vi.fn((): Promise<CompleteResult> => {
+        calls += 1;
+        if (calls === 1) return Promise.resolve({ status: "queued" });
+        if (calls > 5) return Promise.resolve(DONE); // keeps a looping player from hanging the test
+        notify(); // enqueue notifies at once, as the HTTP sink does
+        const done = Promise.resolve(DONE);
+        // and again a few microtasks later (the sink's status change after the pass), before React re-renders
+        void done.then(() => undefined).then(() => undefined).then(() => undefined).then(notify).then(notify);
+        return done;
+      }),
+      completePractice: async () => ({ status: "queued" as const }),
+      completeCheckpoint: async () => ({ status: "queued" as const }),
+      sendReview: () => {},
+      completeReview: async () => ({ status: "queued" as const }),
+      pendingCount: () => 0,
+      subscribe: (cb: () => void) => {
+        listeners.add(cb);
+        cb(); // a sink may call a new subscriber at once
+        return () => { listeners.delete(cb); };
+      },
+    } satisfies SyncSink;
+    renderWithAudio(<LessonPlayer lesson={lessonOf(["d001-listen-01"])} vocab={{}} sink={sink} />, fakeAudio());
+    await answerListen01(true);
+    await next();
+    await waitFor(() => expect(screen.getByText(/สตรีค 3 วัน/)).toBeInTheDocument());
+    await act(async () => notify());
+    expect(sink.completeLesson).toHaveBeenCalledTimes(2);
+  });
+
   it("stops listening to the sink when it unmounts while queued", async () => {
     const listeners = new Set<() => void>();
     const sink = {
