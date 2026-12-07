@@ -1,0 +1,568 @@
+{
+  "phoneme": "ih",
+  "ipa": "/ɪ/",
+  "contrast": [
+    "/iː/",
+    "/e/"
+  ],
+  "title": {
+    "en": "The sound /ɪ/",
+    "th": "เสียง /ɪ/"
+  },
+  "tipTh": "เสียง /ɪ/ เป็นเสียงสั้นและผ่อนคลาย ไม่ใช่ 'อิ' ของไทยที่แค่ออกให้สั้นลง ลิ้นต่ำกว่า 'อิ' เล็กน้อย เสียงจึงอยู่ระหว่าง 'อิ' กับ 'เอะ' ริมฝีปากไม่ยิ้มกว้างและไม่เกร็ง ถ้ายิ้มกว้างแล้วยืดเสียงจะกลายเป็น /iː/ (อี ยาว) และความหมายเปลี่ยน คนไทยมักออก ship (เรือ) กับ sheep (แกะ) เป็นเสียงเดียวกัน ให้ออก ship สั้น ๆ สบาย ๆ แล้วปิดเสียง p ท้ายคำ แต่ก็อย่าอ้าปากกว้างจนเป็น 'เอะ' เพราะ sit จะฟังเป็น set",
+  "glossary": {
+    "women": {
+      "ipa": {
+        "us": "/ˈwɪmɪn/",
+        "uk": "/ˈwɪmɪn/"
+      },
+      "th": "ผู้หญิง (พหูพจน์ของ woman)"
+    },
+    "did": {
+      "ipa": {
+        "us": "/dɪd/",
+        "uk": "/dɪd/"
+      },
+      "th": "ทำ (รูปอดีตของ do)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pih-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "ship",
+          "b": "sheep",
+          "answer": "a"
+        },
+        {
+          "a": "it",
+          "b": "eat",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pih-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "cheap",
+          "b": "chip",
+          "answer": "b"
+        },
+        {
+          "a": "feel",
+          "b": "fill",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pih-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "sit",
+          "b": "seat",
+          "answer": "a"
+        },
+        {
+          "a": "bin",
+          "b": "bean",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pih-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "hit",
+          "b": "heat",
+          "answer": "b"
+        },
+        {
+          "a": "rich",
+          "b": "reach",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pih-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "sleep",
+          "b": "slip",
+          "answer": "a"
+        },
+        {
+          "a": "seek",
+          "b": "sick",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pih-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าเป็นเสียง /ɪ/ หรือเสียง /e/ (เอะ) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "will",
+          "b": "well",
+          "answer": "a"
+        },
+        {
+          "a": "miss",
+          "b": "mess",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pih-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "list",
+          "b": "least",
+          "answer": "b"
+        },
+        {
+          "a": "still",
+          "b": "steal",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pih-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าเป็นเสียง /ɪ/ หรือเสียง /e/ (เอะ) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "left",
+          "b": "lift",
+          "answer": "b"
+        },
+        {
+          "a": "dead",
+          "b": "did",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pih-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I can see a ship.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "ship",
+        "sheep"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pih-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Try not to sleep.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "slip",
+        "sleep"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pih-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Can you feel it?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "feel",
+        "fill"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pih-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Did you hit it?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "hit",
+        "heat"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pih-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "My brother beat me.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bit",
+        "beat"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pih-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "The bin is green.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bean",
+        "bin"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pih-listen-07",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɪ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว i บางคำเป็นเสียงอื่น และบางคำสะกดด้วยตัวอื่นแต่ออกเสียง /ɪ/)"
+      },
+      "audioText": "The women need a key.",
+      "question": {
+        "en": "Which word has the sound /ɪ/?",
+        "th": "คำไหนมีเสียง /ɪ/"
+      },
+      "choices": [
+        "key",
+        "women",
+        "need"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pih-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɪ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว i บางคำเป็นเสียงอื่น และบางคำสะกดด้วยตัวอื่นแต่ออกเสียง /ɪ/)"
+      },
+      "audioText": "The police are very busy.",
+      "question": {
+        "en": "Which word has the sound /ɪ/?",
+        "th": "คำไหนมีเสียง /ɪ/"
+      },
+      "choices": [
+        "police",
+        "very",
+        "busy"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pih-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɪ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว i บางคำเป็นเสียงอื่น และบางคำสะกดด้วยตัวอื่นแต่ออกเสียง /ɪ/)"
+      },
+      "audioText": "We can build a machine.",
+      "question": {
+        "en": "Which word has the sound /ɪ/?",
+        "th": "คำไหนมีเสียง /ɪ/"
+      },
+      "choices": [
+        "build",
+        "We",
+        "machine"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pih-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɪ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว i บางคำเป็นเสียงอื่น และบางคำสะกดด้วยตัวอื่นแต่ออกเสียง /ɪ/)"
+      },
+      "audioText": "I like pizza and fish.",
+      "question": {
+        "en": "Which word has the sound /ɪ/?",
+        "th": "คำไหนมีเสียง /ɪ/"
+      },
+      "choices": [
+        "like",
+        "pizza",
+        "fish"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pih-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɪ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว i บางคำเป็นเสียงอื่น และบางคำสะกดด้วยตัวอื่นแต่ออกเสียง /ɪ/)"
+      },
+      "audioText": "Speak English, please.",
+      "question": {
+        "en": "Which word has the sound /ɪ/?",
+        "th": "คำไหนมีเสียง /ɪ/"
+      },
+      "choices": [
+        "Speak",
+        "English",
+        "please"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pih-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ɪ/ สั้นและผ่อนคลาย ไม่ยิ้มกว้าง"
+      },
+      "text": "busy",
+      "ipa": "/ˈbɪzi/"
+    },
+    {
+      "id": "pih-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ɪ/ สั้นและผ่อนคลาย ไม่ยิ้มกว้าง"
+      },
+      "text": "chicken",
+      "ipa": "/ˈtʃɪkɪn/"
+    },
+    {
+      "id": "pih-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ɪ/ สั้นและผ่อนคลาย ไม่ยิ้มกว้าง"
+      },
+      "text": "kitchen",
+      "ipa": "/ˈkɪtʃɪn/"
+    },
+    {
+      "id": "pih-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ɪ/ ให้ออกสั้น ๆ อย่ายืดเป็น อี"
+      },
+      "text": "a big fish",
+      "ipa": "/ə bɪɡ fɪʃ/"
+    },
+    {
+      "id": "pih-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ɪ/ ให้ออกสั้น ๆ อย่ายืดเป็น อี"
+      },
+      "text": "a little bit",
+      "ipa": "/ə ˈlɪtl bɪt/"
+    },
+    {
+      "id": "pih-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ɪ/ ให้ออกสั้น ๆ อย่ายืดเป็น อี"
+      },
+      "text": "in the city",
+      "ipa": "/ɪn ðə ˈsɪti/"
+    },
+    {
+      "id": "pih-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɪ/ สั้นและผ่อนคลาย อยู่ระหว่าง อิ กับ เอะ"
+      },
+      "text": "My sister lives in a village.",
+      "ipa": "/maɪ ˈsɪstər lɪvz ɪn ə ˈvɪlɪdʒ/"
+    },
+    {
+      "id": "pih-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɪ/ สั้นและผ่อนคลาย อยู่ระหว่าง อิ กับ เอะ"
+      },
+      "text": "Is this ticket cheap?",
+      "ipa": "/ɪz ðɪs ˈtɪkɪt tʃiːp/"
+    },
+    {
+      "id": "pih-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ih"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɪ/ สั้นและผ่อนคลาย อยู่ระหว่าง อิ กับ เอะ"
+      },
+      "text": "Sit still and listen.",
+      "ipa": "/sɪt stɪl ənd ˈlɪsn/"
+    }
+  ]
+}
