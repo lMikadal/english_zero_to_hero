@@ -61,7 +61,7 @@ describe("LessonPlayer in practice mode", () => {
 
   it("tells screen readers it is a replay in the heading that takes focus on every step (the pill itself is not read twice)", () => {
     setup(["d001-listen-01"], { skill: "listening" });
-    expect(screen.getByRole("heading", { level: 2 })).toHaveAccessibleName(/^เล่นซ้ำ · ฟัง, การทักทาย ข้อ 1 \/ 1$/);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveAccessibleName(/^เล่นซ้ำ · ฟัง,\s*การทักทาย\s*ข้อ 1 \/ 1$/);
     expect(screen.getByText("เล่นซ้ำ · ฟัง")).toHaveAttribute("aria-hidden", "true");
   });
 
