@@ -19,18 +19,17 @@ export const ICONS = {
 export type ManifestIconFile = "icon-192.png" | "icon-512.png" | "maskable-512.png";
 export const MANIFEST_ICON_FILES: ManifestIconFile[] = ["icon-192.png", "icon-512.png", "maskable-512.png"];
 
-// "EZ" in a 100 x 56 box, stroke 13. E: stem + three bars; Z: two bars + a diagonal.
+// "EZ" in a 100 x 56 box, stroke 13. Each letter is ONE polygon: shapes that only touch leave an anti-aliased seam.
 const T = 13;
 const H = 56;
+const M = (H - T) / 2;
+const E = [[0, 0], [42, 0], [42, T], [T, T], [T, M], [36, M], [36, M + T], [T, M + T], [T, H - T], [42, H - T], [42, H], [0, H]];
+const Z = [[56, 0], [100, 0], [100, T], [75, H - T], [100, H - T], [100, H], [56, H], [56, H - T], [81, T], [56, T]];
+const points = (p: number[][]) => p.map(([x, y]) => `${x},${y}`).join(" ");
 const MARK = (
   <>
-    <rect x={0} y={0} width={T} height={H} />
-    <rect x={0} y={0} width={42} height={T} />
-    <rect x={0} y={(H - T) / 2} width={36} height={T} />
-    <rect x={0} y={H - T} width={42} height={T} />
-    <rect x={56} y={0} width={44} height={T} />
-    <rect x={56} y={H - T} width={44} height={T} />
-    <polygon points={`${100 - 19},${T} 100,${T} ${56 + 19},${H - T} 56,${H - T}`} />
+    <polygon points={points(E)} />
+    <polygon points={points(Z)} />
   </>
 );
 

@@ -60,4 +60,5 @@ test("install guide is reachable from /settings at 360px", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "ติดตั้งแอปลงหน้าจอโฮม" })).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
+  await page.screenshot({ path: "e2e-artifacts/pwa-icons/install-page-360.png", fullPage: true });
 });
