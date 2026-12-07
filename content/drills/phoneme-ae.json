@@ -1,0 +1,603 @@
+{
+  "phoneme": "ae",
+  "ipa": "/æ/",
+  "contrast": [
+    "/e/",
+    "/ʌ/"
+  ],
+  "title": {
+    "en": "The sound /æ/",
+    "th": "เสียง /æ/"
+  },
+  "tipTh": "เสียง /æ/ คล้าย 'แอ' ของไทย แต่อ้าปากกว้างกว่า คางลง ลิ้นต่ำและแบนอยู่ด้านล่าง มุมปากดึงไปด้านข้างเล็กน้อย และมักลากยาวกว่า 'แอะ' ถ้าอ้าปากไม่พอจะกลายเป็น /e/ (เอะ) ทำให้ bad (ไม่ดี) ฟังเป็น bed (เตียง) ถ้าออกเป็น 'อะ' สั้น ๆ จะกลายเป็น /ʌ/ ทำให้ cap (หมวกแก๊ป) ฟังเป็น cup (ถ้วย) ฝึกโดยพูด 'แอ' แล้วค่อย ๆ อ้าปากให้กว้างขึ้นจนคางลง",
+  "glossary": {
+    "said": {
+      "ipa": {
+        "us": "/sed/",
+        "uk": "/sed/"
+      },
+      "th": "พูด (รูปอดีตของ say)"
+    },
+    "had": {
+      "ipa": {
+        "us": "/hæd/",
+        "uk": "/hæd/"
+      },
+      "th": "มี (รูปอดีตของ have)"
+    },
+    "sat": {
+      "ipa": {
+        "us": "/sæt/",
+        "uk": "/sæt/"
+      },
+      "th": "นั่ง (รูปอดีตของ sit)"
+    },
+    "ran": {
+      "ipa": {
+        "us": "/ræn/",
+        "uk": "/ræn/"
+      },
+      "th": "วิ่ง (รูปอดีตของ run)"
+    },
+    "hut": {
+      "ipa": {
+        "us": "/hʌt/",
+        "uk": "/hʌt/"
+      },
+      "th": "กระท่อม"
+    },
+    "bug": {
+      "ipa": {
+        "us": "/bʌɡ/",
+        "uk": "/bʌɡ/"
+      },
+      "th": "แมลงตัวเล็ก"
+    },
+    "pat": {
+      "ipa": {
+        "us": "/pæt/",
+        "uk": "/pæt/"
+      },
+      "th": "ตบเบา ๆ, ลูบ"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pae-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "cap",
+          "b": "cup",
+          "answer": "a"
+        },
+        {
+          "a": "lack",
+          "b": "luck",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pae-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "much",
+          "b": "match",
+          "answer": "b"
+        },
+        {
+          "a": "mud",
+          "b": "mad",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pae-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "bad",
+          "b": "bed",
+          "answer": "b"
+        },
+        {
+          "a": "dad",
+          "b": "dead",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pae-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "hut",
+          "b": "hat",
+          "answer": "b"
+        },
+        {
+          "a": "truck",
+          "b": "track",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pae-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "said",
+          "b": "sad",
+          "answer": "a"
+        },
+        {
+          "a": "head",
+          "b": "had",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pae-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "bag",
+          "b": "bug",
+          "answer": "b"
+        },
+        {
+          "a": "ran",
+          "b": "run",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pae-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "beg",
+          "b": "bag",
+          "answer": "b"
+        },
+        {
+          "a": "guess",
+          "b": "gas",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pae-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "sat",
+          "b": "set",
+          "answer": "a"
+        },
+        {
+          "a": "pat",
+          "b": "pet",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pae-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Where's my cap?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "cap",
+        "cup"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pae-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "There is a truck.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "track",
+        "truck"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pae-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at that bag.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bug",
+        "bag"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pae-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "They run fast.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "run",
+        "ran"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pae-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I like your hat.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "hat",
+        "hut"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pae-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "It's my uncle.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "ankle",
+        "uncle"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pae-listen-07",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /æ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว a หลายคำไม่ใช่เสียงนี้)"
+      },
+      "audioText": "My father has a black car.",
+      "question": {
+        "en": "Which word has the sound /æ/?",
+        "th": "คำไหนมีเสียง /æ/"
+      },
+      "choices": [
+        "father",
+        "black",
+        "car"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pae-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /æ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว a หลายคำไม่ใช่เสียงนี้)"
+      },
+      "audioText": "The apple cake is great.",
+      "question": {
+        "en": "Which word has the sound /æ/?",
+        "th": "คำไหนมีเสียง /æ/"
+      },
+      "choices": [
+        "apple",
+        "cake",
+        "great"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pae-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /æ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว a หลายคำไม่ใช่เสียงนี้)"
+      },
+      "audioText": "What a small lamp!",
+      "question": {
+        "en": "Which word has the sound /æ/?",
+        "th": "คำไหนมีเสียง /æ/"
+      },
+      "choices": [
+        "lamp",
+        "What",
+        "small"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pae-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /æ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว a หลายคำไม่ใช่เสียงนี้)"
+      },
+      "audioText": "I want to watch a match.",
+      "question": {
+        "en": "Which word has the sound /æ/?",
+        "th": "คำไหนมีเสียง /æ/"
+      },
+      "choices": [
+        "want",
+        "watch",
+        "match"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pae-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /æ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว a หลายคำไม่ใช่เสียงนี้)"
+      },
+      "audioText": "Call a taxi, please.",
+      "question": {
+        "en": "Which word has the sound /æ/?",
+        "th": "คำไหนมีเสียง /æ/"
+      },
+      "choices": [
+        "Call",
+        "taxi",
+        "please"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pae-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /æ/ อ้าปากกว้าง คางลง เหมือน แอ ที่อ้าปากกว้างขึ้น"
+      },
+      "text": "happy",
+      "ipa": "/ˈhæpi/"
+    },
+    {
+      "id": "pae-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /æ/ อ้าปากกว้าง คางลง เหมือน แอ ที่อ้าปากกว้างขึ้น"
+      },
+      "text": "family",
+      "ipa": "/ˈfæməli/"
+    },
+    {
+      "id": "pae-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /æ/ อ้าปากกว้าง คางลง เหมือน แอ ที่อ้าปากกว้างขึ้น"
+      },
+      "text": "Saturday",
+      "ipa": "/ˈsætərdeɪ/"
+    },
+    {
+      "id": "pae-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /æ/ ต้องอ้าปากกว้าง อย่าให้เป็น เอะ หรือ อะ"
+      },
+      "text": "a black cat",
+      "ipa": "/ə blæk kæt/"
+    },
+    {
+      "id": "pae-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /æ/ ต้องอ้าปากกว้าง อย่าให้เป็น เอะ หรือ อะ"
+      },
+      "text": "a jam sandwich",
+      "ipa": "/ə dʒæm ˈsænwɪtʃ/"
+    },
+    {
+      "id": "pae-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /æ/ ต้องอ้าปากกว้าง อย่าให้เป็น เอะ หรือ อะ"
+      },
+      "text": "at the back",
+      "ipa": "/æt ðə bæk/"
+    },
+    {
+      "id": "pae-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /æ/ อ้าปากกว้าง คางลง"
+      },
+      "text": "Dad has a bad back.",
+      "ipa": "/dæd hæz ə bæd bæk/"
+    },
+    {
+      "id": "pae-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /æ/ อ้าปากกว้าง คางลง"
+      },
+      "text": "That man is happy.",
+      "ipa": "/ðæt mæn ɪz ˈhæpi/"
+    },
+    {
+      "id": "pae-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ae"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /æ/ อ้าปากกว้าง คางลง"
+      },
+      "text": "I have a map of Bangkok.",
+      "ipa": "/aɪ hæv ə mæp əv ˈbæŋkɑːk/"
+    }
+  ]
+}
