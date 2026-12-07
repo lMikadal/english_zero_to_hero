@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readContent } from "./loader";
-import { allVocabEntries, getCheckpoint, getLesson, getPhonemeDrill, getTaughtWords, getTeachingDays, getVocabEntry, getVocabLookup, sharedHeadwordPos, vocabReader } from "./repo";
+import { allVocabEntries, getCheckpoint, getLesson, getPhonemeDrill, PHONEME_DRILL_FAILURE_TTL_MS, getTaughtWords, getTeachingDays, getVocabEntry, getVocabLookup, sharedHeadwordPos, vocabReader } from "./repo";
 
 const tmp: string[] = [];
 afterEach(() => {
@@ -282,5 +282,36 @@ describe("getPhonemeDrill (the sound drill file of a phoneme code)", () => {
     const root = mk();
     put(root, "phoneme-th.json", "{}");
     expect(() => getPhonemeDrill("th", root)).toThrow();
+  });
+});
+
+describe("getPhonemeDrill caches a broken file for a short time (production)", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.useRealTimers();
+  });
+  const broken = () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "repo-"));
+    tmp.push(root);
+    fs.mkdirSync(path.join(root, "drills"));
+    fs.writeFileSync(path.join(root, "drills", "phoneme-th.json"), "{ nope");
+    return root;
+  };
+  it("reads and logs a broken file once, keeps failing without re-reading, and reads it again after the TTL", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.useFakeTimers({ toFake: ["Date"] });
+    const root = broken();
+    const file = path.join(root, "drills", "phoneme-th.json");
+    const reads = vi.spyOn(fs, "readFileSync");
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const count = () => reads.mock.calls.filter(([p]) => String(p) === file).length;
+    for (let i = 0; i < 3; i++) expect(() => getPhonemeDrill("th", root)).toThrow();
+    expect(count()).toBe(1);
+    expect(log).toHaveBeenCalledTimes(1);
+    fs.writeFileSync(file, JSON.stringify({ phoneme: "th", ipa: "/θ/", title: { en: "x", th: "เสียง" }, tipTh: "ลิ้น", exercises: [{ id: "pth-pair-01", type: "minimal_pair", instruction: { th: "ฟัง" }, phonemes: ["th"], difficulty: 1, pairs: [{ a: "three", b: "tree", answer: "a" }] }] }));
+    expect(() => getPhonemeDrill("th", root)).toThrow(); // still inside the TTL
+    vi.setSystemTime(Date.now() + PHONEME_DRILL_FAILURE_TTL_MS + 1);
+    expect(getPhonemeDrill("th", root)?.phoneme).toBe("th");
+    expect(count()).toBe(2);
   });
 });

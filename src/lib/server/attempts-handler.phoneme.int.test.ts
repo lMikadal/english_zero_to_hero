@@ -4,7 +4,7 @@
 // retest counts towards closing the weak point by the same rule as every other angle.
 import { randomUUID } from "node:crypto";
 import { asc, sql as dsql } from "drizzle-orm";
-import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { loadDrillData } from "@/db/queries/drills";
 import { attempts, progress } from "@/db/schema";
 import { cleanDatabase, connectTestDb } from "@/db/test-utils";
@@ -134,6 +134,42 @@ describe("sound drill and retest answers", () => {
       { id: asLesson.id, status: "rejected", reason: "invalid" },
     ]);
     expect(await rows()).toHaveLength(0);
+  });
+
+  it("the same p… id twice in one session is already_answered; with source practice or checkpoint it is invalid", async () => {
+    const s = await session();
+    const sid = randomUUID();
+    const first = item(s.drill[0], "drill", sid);
+    const again = item(s.drill[0], "drill", sid);
+    expect((await results([first, again])).map((r) => r.status === "rejected" ? r.reason : r.status)).toEqual(["created", "already_answered"]);
+    const later = item(s.drill[0], "drill", sid);
+    expect(await results([later])).toEqual([{ id: later.id, status: "rejected", reason: "already_answered" }]);
+    const practice: AttemptInput = { ...item(s.drill[1], "drill", randomUUID()), source: "practice", drill: undefined };
+    const checkpoint: AttemptInput = { ...item(s.drill[1], "drill", randomUUID()), source: "checkpoint", drill: undefined };
+    expect(await results([practice, checkpoint])).toEqual([
+      { id: practice.id, status: "rejected", reason: "invalid" },
+      { id: checkpoint.id, status: "rejected", reason: "invalid" },
+    ]);
+  });
+
+  it("a drill file that exists but cannot be loaded answers 503 (the queue retries), stores nothing and rejects nothing", async () => {
+    const s = await session();
+    const broken: AttemptsContent = { ...content, getPhonemeDrill: () => { throw new Error("half-written file"); } };
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const a = item(s.drill.find((i) => i.exercise.type === "minimal_pair")!, "drill", randomUUID());
+    const res = await handlePostAttempts({ attempts: [a] }, { db, userId, now: NOW, content: broken });
+    expect(res.status).toBe(503);
+    expect(await rows()).toHaveLength(0);
+    // once the file loads again, the same queued answer is stored
+    expect(await results([a])).toEqual([{ id: a.id, status: "created", correct: true, score: 1, items: [true] }]);
+  });
+
+  it("a sound with no file at all is rejected as before (not_in_session), not retried", async () => {
+    const s = await session();
+    const none: AttemptsContent = { ...content, getPhonemeDrill: () => null };
+    const a = item(s.drill[0], "drill", randomUUID());
+    const res = await handlePostAttempts({ attempts: [a] }, { db, userId, now: NOW, content: none });
+    expect(res).toEqual({ status: 200, body: { results: [{ id: a.id, status: "rejected", reason: "not_in_session" }] } });
   });
 
   it("never touches lesson progress", async () => {

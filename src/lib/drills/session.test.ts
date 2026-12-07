@@ -112,7 +112,10 @@ describe("buildDrillSession for a sound (content/drills/phoneme-<code>.json)", (
   it("is 'sound' when the sound has no file (the page keeps saying there is no sound drill yet)", () => {
     expect(build({}, null)).toEqual({ ok: false, reason: "sound" });
     expect(buildDrillSession(data({ doneDays: done }), { lesson: () => null, word: () => null }, TH, DATE, 0)).toEqual({ ok: false, reason: "sound" });
-    expect(buildDrillSession(data({ doneDays: done }), { ...content(lessons), phonemeDrill: () => { throw new Error("broken"); } }, TH, DATE, 0)).toEqual({ ok: false, reason: "sound" });
+  });
+
+  it("is 'unavailable' (not 'sound') when the file exists but cannot be loaded: the server must not reject queued answers for it", () => {
+    expect(buildDrillSession(data({ doneDays: done }), { ...content(lessons), phonemeDrill: () => { throw new Error("broken"); } }, TH, DATE, 0)).toEqual({ ok: false, reason: "unavailable" });
   });
 
   it("takes the drill and the retest from the file only: 8-12 drill items, 8 graded retest items, never the same item in both", () => {

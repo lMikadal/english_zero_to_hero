@@ -26,12 +26,12 @@ const sink = {
 } satisfies SyncSink;
 const view = { getState: () => ({ pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, status: "idle" as const }), subscribe: () => () => {} };
 
-function show(over: Partial<DrillAppProps> = {}) {
+function show(over: Partial<DrillAppProps> = {}, audio = fakeAudio()) {
   const props: DrillAppProps = {
     mode: "drill", items, vocab: {}, meta: { weakness: "weakness:exerciseType:dictation", date: "2026-06-15", round: 0 }, angle: "exerciseType",
     label: { th: "เขียนตามคำบอก", en: null }, before: 0.45, earlier: [], priorPassOn: null, resume: null, sink, unsaved: view, results, ...over,
   };
-  renderWithAudio(<DrillApp {...props} />, fakeAudio());
+  renderWithAudio(<DrillApp {...props} />, audio);
 }
 
 describe("DrillApp", () => {
@@ -48,6 +48,18 @@ describe("DrillApp", () => {
     show({ angle: "phoneme", label: { th: "เสียง θ", en: null }, explainTh: "แลบปลายลิ้นออกมาระหว่างฟัน แล้วเป่าลม" });
     expect(screen.getByText("แลบปลายลิ้นออกมาระหว่างฟัน แล้วเป่าลม")).toBeInTheDocument();
     expect(screen.queryByText(/เสียงนี้ออกผิดหรือฟังแยกไม่ออกบ่อย/)).toBeInTheDocument();
+  });
+
+  it("a sound retest on a device without English speech says so and offers no start (every item needs audio)", async () => {
+    show({ mode: "retest", angle: "phoneme", label: { th: "เสียง /θ/", en: null } }, fakeAudio(false));
+    expect(await screen.findByText(/อุปกรณ์นี้เล่นเสียงภาษาอังกฤษไม่ได้/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "เริ่มทดสอบ" })).toBeNull();
+    expect(screen.getByRole("link", { name: "กลับไปหน้าจุดอ่อน" })).toBeInTheDocument();
+  });
+
+  it("a sound retest with speech, and a retest of another angle without it, can start", async () => {
+    show({ mode: "retest", angle: "phoneme", label: { th: "เสียง /θ/", en: null } });
+    expect(await screen.findByRole("button", { name: "เริ่มทดสอบ" })).toBeInTheDocument();
   });
 
   it("retest: states the rules and the error rate before practice", async () => {

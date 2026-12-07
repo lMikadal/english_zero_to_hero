@@ -89,6 +89,23 @@ describe("sound weak points (content/drills/phoneme-<code>.json)", () => {
   });
 });
 
+describe("a sound drill file that cannot be loaded", () => {
+  it("leaves the list, the /practice summary and the drill page working, reading the file once per request", async () => {
+    await lessonAnswers(6, 4, ["phoneme:th"]);
+    let reads = 0;
+    const broken: DrillSessionContent = { ...content, getPhonemeDrill: () => { reads += 1; throw new Error("broken file"); } };
+    const page = await getWeakPointsPage(db, userId, NOW, broken, lookups);
+    expect(page.points.find((p) => p.key === "phoneme:th")).toMatchObject({ primary: null, note: "sound" });
+    expect(page.points.find((p) => p.key === "dictation")).toMatchObject({ primary: "drill" });
+    expect(reads).toBe(1);
+    reads = 0;
+    const summary = await getWeakPointsSummary(db, userId, NOW, lookups, broken);
+    expect(summary.points.find((p) => p.key === "phoneme:th")).toMatchObject({ note: "sound" });
+    expect(reads).toBe(1);
+    expect(await getDrillPage(db, userId, NOW, { angle: "phoneme", key: "phoneme:th" }, "drill", broken, lookups)).toMatchObject({ kind: "blocked", reason: "sound" });
+  });
+});
+
 describe("getDrillPage", () => {
   it("a weak exercise type: today's drill (12 items) with the words it needs and the set it names", async () => {
     await lessonAnswers(6, 4);

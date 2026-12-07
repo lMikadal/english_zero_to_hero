@@ -4,10 +4,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { readContent } from "../loader";
 import { buildContext } from "./context";
-import { checkPhonemeDrillCopies, checkPhonemeDrillFiles, checkPhonemeDrillPairs, checkPhonemeDrillShared, checkPhonemeDrillWords } from "./phoneme-drill";
+import { checkPhonemeDrillBalance, checkPhonemeDrillCopies, checkPhonemeDrillFiles, checkPhonemeDrillPairs, checkPhonemeDrillShared, checkPhonemeDrillWords } from "./phoneme-drill";
 
 const content = readContent(path.resolve(import.meta.dirname, "../../../../content"));
-const rules = [checkPhonemeDrillFiles, checkPhonemeDrillWords, checkPhonemeDrillPairs, checkPhonemeDrillCopies, checkPhonemeDrillShared];
+const rules = [checkPhonemeDrillFiles, checkPhonemeDrillWords, checkPhonemeDrillPairs, checkPhonemeDrillBalance, checkPhonemeDrillCopies, checkPhonemeDrillShared];
 
 describe("content/drills/ (real files)", () => {
   it("phoneme-th.json loads and passes every drill rule", () => {

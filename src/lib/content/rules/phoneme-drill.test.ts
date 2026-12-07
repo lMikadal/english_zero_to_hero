@@ -6,7 +6,7 @@ import type { Exercise, PhonemeDrill, PhonemeDrillExercise, VocabItem } from "..
 import { checkContent } from "../validate";
 import { checkContentRules } from ".";
 import { buildContext } from "./context";
-import { PHONEME_DRILL_RULE, checkPhonemeDrillCopies, checkPhonemeDrillFiles, checkPhonemeDrillPairs, checkPhonemeDrillShared, checkPhonemeDrillWords } from "./phoneme-drill";
+import { PHONEME_DRILL_RULE, checkPhonemeDrillBalance, checkPhonemeDrillCopies, checkPhonemeDrillFiles, checkPhonemeDrillPairs, checkPhonemeDrillShared, checkPhonemeDrillWords } from "./phoneme-drill";
 import { data, exId, instruction, lessonFile, vocabFile, vocabItem } from "./test-support";
 
 const w = (word: string, us: string, uk = us, extra: Partial<VocabItem> = {}): VocabItem => ({ ...vocabItem({ id: `v-${word}`, word }), ipa: { us, uk }, ...extra });
@@ -33,7 +33,8 @@ function validDrill(): PhonemeDrill {
   return {
     phoneme: "th", ipa: "/θ/", contrast: ["/t/", "/s/"], title: { en: "The sound /θ/", th: "เสียง /θ/" }, tipTh: "แลบลิ้นแล้วเป่าลม",
     exercises: [
-      ...PAIRS.map(([a, b], i) => pairEx(i + 1, a, b)),
+      // half the answers are the /θ/ word (a), half the other word (b): rule "answer balance"
+      ...PAIRS.map(([a, b], i) => pairEx(i + 1, a, b, { pairs: [{ a, b, answer: i % 2 ? "b" : "a" }] } as Partial<PhonemeDrillExercise>)),
       ...PAIRS.map(([a, b], i) => listenEx(i + 1, i % 2 ? a : b, [a, b], i % 2 ? 0 : 1)),
       ...SAY.map((t, i) => sayEx(i + 1, t)),
     ],
@@ -46,7 +47,7 @@ const ctxOf = (drills: LoadedPhonemeDrill[], lessonExercises: Exercise[] = [intr
 const messages = (ps: { message: string }[]) => ps.map((p) => p.message).join("\n");
 const all = (drill: PhonemeDrill, lessonExercises?: Exercise[]) => {
   const ctx = ctxOf([drillFile(drill)], lessonExercises);
-  return [checkPhonemeDrillFiles, checkPhonemeDrillWords, checkPhonemeDrillPairs, checkPhonemeDrillCopies, checkPhonemeDrillShared].flatMap((r) => r(ctx));
+  return [checkPhonemeDrillFiles, checkPhonemeDrillWords, checkPhonemeDrillPairs, checkPhonemeDrillBalance, checkPhonemeDrillCopies, checkPhonemeDrillShared].flatMap((r) => r(ctx));
 };
 
 describe("phoneme-drill: a valid file", () => {
@@ -227,5 +228,82 @@ describe("phoneme-drill: the lesson sound checks run on drill files too (pronunc
     const bad = { ...w("hell", "/hel/") };
     const ctx = ctxOf([drillFile(validDrill())], [intro], [...BANK, bad]);
     expect(checkPhonemeDrillShared(ctx)).toEqual([]);
+  });
+});
+
+describe("phoneme-drill: every word the sound checks read is one known word", () => {
+  it("a pair word of two words, or with punctuation or a hyphen, is an error even when each part is known", () => {
+    const d = validDrill();
+    d.exercises[0] = pairEx(1, "thin tin", "tin");
+    d.exercises[1] = pairEx(2, "three!", "tree");
+    d.exercises[2] = pairEx(3, "thin-thick", "sick");
+    const out = checkPhonemeDrillWords(ctxOf([drillFile(d)]));
+    expect(out.map((p) => p.id)).toEqual(["pth-pair-01", "pth-pair-02", "pth-pair-03"]);
+    expect(out[0].message).toMatch(/one word/);
+  });
+
+  it("a listen choice is one word (a clitic like father's is fine)", () => {
+    const d = validDrill();
+    d.exercises[8] = listenEx(1, "My mother thinks.", ["my mother", "thinks"], 1);
+    expect(checkPhonemeDrillWords(ctxOf([drillFile(d)])).map((p) => p.id)).toEqual(["pth-listen-01"]);
+  });
+});
+
+describe("phoneme-drill: glossary words and the bank's forms", () => {
+  it("a past form with no IPA in the bank (thought, a form of think) may be in the glossary; one that is a bank or bonus headword may not", () => {
+    const d: PhonemeDrill = { ...validDrill(), glossary: { thought: { ipa: { us: "/θɔːt/", uk: "/θɔːt/" }, th: "คิด (รูปอดีตของ think)" } } };
+    d.exercises[0] = pairEx(1, "thought", "taught", { pairs: [{ a: "thought", b: "taught", answer: "a" }] } as Partial<PhonemeDrillExercise>);
+    const think = w("think", "/θɪŋk/", "/θɪŋk/", { forms: { past: "thought" } });
+    const bank = [...BANK.filter((x) => x.word !== "think"), think, w("taught", "/tɔːt/")];
+    expect(messages(checkPhonemeDrillWords(ctxOf([drillFile(d)], [intro], bank)))).toBe("");
+    const withHeadword = [...bank, w("thought", "/θɔːt/")];
+    expect(messages(checkPhonemeDrillWords(ctxOf([drillFile(d)], [intro], withHeadword)))).toMatch(/glossary "thought".*vocab entry/);
+  });
+});
+
+describe("phoneme-drill: homographs", () => {
+  it("the US and the UK check must pass on the SAME pair of entries", () => {
+    const bank = [...BANK, w("tha", "/θæ/", "/zæ/"), w("tha", "/zæ/", "/θæ/", { id: "v-tha-noun", pos: "noun" }), w("ta", "/tæ/")];
+    const d = validDrill();
+    d.exercises[0] = pairEx(1, "tha", "ta");
+    expect(checkPhonemeDrillPairs(ctxOf([drillFile(d)], [intro], bank)).map((p) => p.id)).toEqual(["pth-pair-01"]);
+  });
+});
+
+describe("phoneme-drill: answer balance (so 'always pick the th word' does not pass a retest)", () => {
+  it("between 35% and 65% of all pair answers are the word with the sound", () => {
+    const d = validDrill();
+    d.exercises = d.exercises.map((e) => (e.type === "minimal_pair" ? { ...e, pairs: e.pairs.map((p) => ({ ...p, answer: "a" as const })) } : e));
+    const out = checkPhonemeDrillBalance(ctxOf([drillFile(d)]));
+    expect(out).toHaveLength(1);
+    expect(out[0].message).toMatch(/8 of 8.*35%.*65%/);
+  });
+
+  it("an item with two or more pairs has answers on both sides and on both letters", () => {
+    const d = validDrill();
+    d.exercises[0] = pairEx(1, "three", "tree", { pairs: [{ a: "three", b: "tree", answer: "a" }, { a: "path", b: "pass", answer: "a" }] } as Partial<PhonemeDrillExercise>);
+    d.exercises[2] = pairEx(3, "tree", "three", { pairs: [{ a: "tree", b: "three", answer: "a" }, { a: "thin", b: "tin", answer: "b" }] } as Partial<PhonemeDrillExercise>);
+    const out = checkPhonemeDrillBalance(ctxOf([drillFile(d)]));
+    expect(out.map((p) => p.id)).toEqual(["pth-pair-01", "pth-pair-03"]);
+    expect(out[0].message).toMatch(/word with \/θ\//);
+    expect(out[1].message).toMatch(/without \/θ\//);
+  });
+
+  it("with 4+ listen items, no answer position holds more than 50% of the answers (the player does not shuffle choices)", () => {
+    const d = validDrill();
+    d.exercises = d.exercises.map((e) => (e.type === "listen_choose" ? { ...e, choices: [e.audioText, ...e.choices.filter((c) => c !== e.audioText)], answer: 0 } : e));
+    expect(messages(checkPhonemeDrillBalance(ctxOf([drillFile(d)])))).toMatch(/answer index 0.*8 of 8.*50%/);
+  });
+
+  it("with 4+ 'which word do you hear' items, between 35% and 65% of their answers are the word with the sound", () => {
+    const d = validDrill();
+    d.exercises = d.exercises.map((e, i) =>
+      e.type === "listen_choose" ? { ...e, audioText: PAIRS[i - 8][0], choices: i % 2 ? [PAIRS[i - 8][1], PAIRS[i - 8][0]] : [...PAIRS[i - 8]], answer: i % 2 ? 1 : 0 } : e,
+    );
+    expect(messages(checkPhonemeDrillBalance(ctxOf([drillFile(d)])))).toMatch(/hear.*8 of 8/);
+  });
+
+  it("the balanced fixture passes", () => {
+    expect(checkPhonemeDrillBalance(ctxOf([drillFile(validDrill())]))).toEqual([]);
   });
 });
