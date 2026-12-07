@@ -1,0 +1,584 @@
+{
+  "phoneme": "oo",
+  "ipa": "/uː/",
+  "contrast": [
+    "/ʊ/",
+    "/ʌ/",
+    "/oʊ/",
+    "/əʊ/"
+  ],
+  "title": {
+    "en": "The sound /uː/",
+    "th": "เสียง /uː/"
+  },
+  "tipTh": "เสียง /uː/ คือ 'อู' ยาว ห่อปากกลมและยื่นริมฝีปากออกมาเล็กน้อย ลิ้นด้านหลังยกสูง แล้วยืดเสียงให้นานประมาณสองจังหวะ ต่างจาก /ʊ/ ที่สั้น ผ่อนคลาย และห่อปากน้อยกว่า คนไทยมักตัดให้สั้น ทำให้ pool (สระว่ายน้ำ) ฟังเป็น pull (ดึง) บางคนเห็นตัว o แล้วออกเป็น 'โอ' ทำให้ shoe (รองเท้า) ฟังเป็น show (การแสดง) หลัง t, d, n เช่น too, two และ new เจ้าของภาษามักออกลิ้นค่อนมาข้างหน้า ฟังคล้าย 'อือ-อู' เล็กน้อย ระวังตัวสะกด oo ด้วย เพราะ food เป็นเสียงนี้ แต่ book, good และ foot เป็นเสียง /ʊ/ สั้น",
+  "glossary": {
+    "luke": {
+      "ipa": {
+        "us": "/luːk/",
+        "uk": "/luːk/"
+      },
+      "th": "ลุค (ชื่อผู้ชาย)"
+    },
+    "noon": {
+      "ipa": {
+        "us": "/nuːn/",
+        "uk": "/nuːn/"
+      },
+      "th": "เที่ยงวัน"
+    },
+    "grew": {
+      "ipa": {
+        "us": "/ɡruː/",
+        "uk": "/ɡruː/"
+      },
+      "th": "โต, ปลูก (รูปอดีตของ grow)"
+    },
+    "threw": {
+      "ipa": {
+        "us": "/θruː/",
+        "uk": "/θruː/"
+      },
+      "th": "โยน, ขว้าง (รูปอดีตของ throw)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "poo-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "shoe",
+          "b": "show",
+          "answer": "a"
+        },
+        {
+          "a": "two",
+          "b": "toe",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "poo-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "sun",
+          "b": "soon",
+          "answer": "b"
+        },
+        {
+          "a": "but",
+          "b": "boot",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "poo-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "soap",
+          "b": "soup",
+          "answer": "b"
+        },
+        {
+          "a": "blow",
+          "b": "blue",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "poo-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "shoot",
+          "b": "shut",
+          "answer": "b"
+        },
+        {
+          "a": "noon",
+          "b": "none",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "poo-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "rule",
+          "b": "role",
+          "answer": "b"
+        },
+        {
+          "a": "cool",
+          "b": "coal",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "poo-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "road",
+          "b": "rude",
+          "answer": "b"
+        },
+        {
+          "a": "boat",
+          "b": "boot",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "poo-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "pool",
+          "b": "pull",
+          "answer": "a"
+        },
+        {
+          "a": "Luke",
+          "b": "look",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "poo-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "grow",
+          "b": "grew",
+          "answer": "a"
+        },
+        {
+          "a": "throw",
+          "b": "through",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "poo-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I like the soup.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "soup",
+        "soap"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "poo-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Did you see the show?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "shoe",
+        "show"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "poo-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at the boot.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "boat",
+        "boot"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "poo-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "That's a new role.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "role",
+        "rule"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "poo-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "We grow rice.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "grew",
+        "grow"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "poo-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I threw the ball.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "threw",
+        "throw"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "poo-listen-07",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /uː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: oo บางคำเป็นเสียงสั้น และตัว o บางคำเป็นเสียงนี้)"
+      },
+      "audioText": "Put the food on the table.",
+      "question": {
+        "en": "Which word has the sound /uː/?",
+        "th": "คำไหนมีเสียง /uː/"
+      },
+      "choices": [
+        "Put",
+        "food",
+        "table"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "poo-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /uː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: oo บางคำเป็นเสียงสั้น และตัว o บางคำเป็นเสียงนี้)"
+      },
+      "audioText": "My school has a good cook.",
+      "question": {
+        "en": "Which word has the sound /uː/?",
+        "th": "คำไหนมีเสียง /uː/"
+      },
+      "choices": [
+        "school",
+        "good",
+        "cook"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "poo-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /uː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: oo บางคำเป็นเสียงสั้น และตัว o บางคำเป็นเสียงนี้)"
+      },
+      "audioText": "Move your foot.",
+      "question": {
+        "en": "Which word has the sound /uː/?",
+        "th": "คำไหนมีเสียง /uː/"
+      },
+      "choices": [
+        "foot",
+        "Move",
+        "your"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "poo-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /uː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: oo บางคำเป็นเสียงสั้น และตัว o บางคำเป็นเสียงนี้)"
+      },
+      "audioText": "Who would like some sugar?",
+      "question": {
+        "en": "Which word has the sound /uː/?",
+        "th": "คำไหนมีเสียง /uː/"
+      },
+      "choices": [
+        "some",
+        "sugar",
+        "Who"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "poo-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /uː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: oo บางคำเป็นเสียงสั้น และตัว o บางคำเป็นเสียงนี้)"
+      },
+      "audioText": "That woman could do it.",
+      "question": {
+        "en": "Which word has the sound /uː/?",
+        "th": "คำไหนมีเสียง /uː/"
+      },
+      "choices": [
+        "woman",
+        "could",
+        "do"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "poo-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /uː/ ห่อปากกลมแล้วยืดเสียงให้ยาว"
+      },
+      "text": "food",
+      "ipa": "/fuːd/"
+    },
+    {
+      "id": "poo-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /uː/ ห่อปากกลมแล้วยืดเสียงให้ยาว"
+      },
+      "text": "juice",
+      "ipa": "/dʒuːs/"
+    },
+    {
+      "id": "poo-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /uː/ ห่อปากกลมแล้วยืดเสียงให้ยาว"
+      },
+      "text": "Tuesday",
+      "ipa": "/ˈtuːzdeɪ/"
+    },
+    {
+      "id": "poo-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /uː/ ต้องห่อปากและยาวประมาณสองจังหวะ"
+      },
+      "text": "a blue spoon",
+      "ipa": "/ə bluː spuːn/"
+    },
+    {
+      "id": "poo-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /uː/ ต้องห่อปากและยาวประมาณสองจังหวะ"
+      },
+      "text": "new shoes",
+      "ipa": "/nuː ʃuːz/"
+    },
+    {
+      "id": "poo-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /uː/ ต้องห่อปากและยาวประมาณสองจังหวะ"
+      },
+      "text": "too soon",
+      "ipa": "/tuː suːn/"
+    },
+    {
+      "id": "poo-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /uː/ ห่อปากกลมและยาว อย่าตัดให้สั้น"
+      },
+      "text": "Do you like fruit juice?",
+      "ipa": "/duː juː laɪk fruːt dʒuːs/"
+    },
+    {
+      "id": "poo-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /uː/ ห่อปากกลมและยาว อย่าตัดให้สั้น"
+      },
+      "text": "Who is in the pool?",
+      "ipa": "/huː ɪz ɪn ðə puːl/"
+    },
+    {
+      "id": "poo-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "oo"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /uː/ ห่อปากกลมและยาว อย่าตัดให้สั้น"
+      },
+      "text": "I need a spoon for my soup.",
+      "ipa": "/aɪ niːd ə spuːn fər maɪ suːp/"
+    }
+  ]
+}

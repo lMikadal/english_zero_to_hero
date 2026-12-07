@@ -1,0 +1,579 @@
+{
+  "phoneme": "ah",
+  "ipa": "/ʌ/",
+  "contrast": [
+    "/æ/",
+    "/oʊ/",
+    "/əʊ/",
+    "/ɜː/",
+    "/ʊ/",
+    "/uː/"
+  ],
+  "title": {
+    "en": "The sound /ʌ/",
+    "th": "เสียง /ʌ/"
+  },
+  "tipTh": "เสียง /ʌ/ คล้าย 'อะ' ของไทย สั้นและออกจากกลางปาก ปากเปิดพอประมาณ ไม่ห่อกลมและไม่ยิ้ม ลิ้นวางสบาย ๆ อยู่กลางปาก คนไทยมักลากยาวเป็น 'อา' หรือห่อปากเป็น 'ออ' เช่น bus เป็น 'บอส' หรืออ้าปากกว้างจนเป็น 'แอ' ทำให้ cup (ถ้วย) ฟังเป็น cap (หมวกแก๊ป) หรือเห็นตัว o แล้วออกเป็น 'โอ' ทำให้ fun (สนุก) ฟังเป็น phone (โทรศัพท์) เสียงนี้มักสะกดด้วย u แต่ก็สะกดด้วย o ได้ เช่น come, love, mother และ money ส่วนตัว u ของ put และ push ไม่ใช่เสียงนี้",
+  "glossary": {
+    "hut": {
+      "ipa": {
+        "us": "/hʌt/",
+        "uk": "/hʌt/"
+      },
+      "th": "กระท่อม"
+    },
+    "ran": {
+      "ipa": {
+        "us": "/ræn/",
+        "uk": "/ræn/"
+      },
+      "th": "วิ่ง (รูปอดีตของ run)"
+    },
+    "bug": {
+      "ipa": {
+        "us": "/bʌɡ/",
+        "uk": "/bʌɡ/"
+      },
+      "th": "แมลงตัวเล็ก"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pah-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "cup",
+          "b": "cap",
+          "answer": "a"
+        },
+        {
+          "a": "but",
+          "b": "boat",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pah-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "match",
+          "b": "much",
+          "answer": "b"
+        },
+        {
+          "a": "hat",
+          "b": "hut",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pah-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "phone",
+          "b": "fun",
+          "answer": "b"
+        },
+        {
+          "a": "cat",
+          "b": "cut",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pah-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "truck",
+          "b": "track",
+          "answer": "b"
+        },
+        {
+          "a": "bug",
+          "b": "bag",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pah-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "cut",
+          "b": "coat",
+          "answer": "b"
+        },
+        {
+          "a": "nut",
+          "b": "note",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pah-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "sun",
+          "b": "soon",
+          "answer": "a"
+        },
+        {
+          "a": "luck",
+          "b": "look",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pah-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "shirt",
+          "b": "shut",
+          "answer": "a"
+        },
+        {
+          "a": "ran",
+          "b": "run",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pah-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "search",
+          "b": "such",
+          "answer": "b"
+        },
+        {
+          "a": "ankle",
+          "b": "uncle",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pah-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Can I have a cup?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "cup",
+        "cap"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pah-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I need a coat.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "cut",
+        "coat"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pah-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "It's a nut.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "note",
+        "nut"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pah-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "The track is long.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "track",
+        "truck"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pah-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at that hat.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "hat",
+        "hut"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pah-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "It's a bug.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bug",
+        "bag"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pah-listen-07",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ʌ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว o บางคำเป็นเสียงนี้ และตัว u บางคำไม่ใช่)"
+      },
+      "audioText": "Come home soon.",
+      "question": {
+        "en": "Which word has the sound /ʌ/?",
+        "th": "คำไหนมีเสียง /ʌ/"
+      },
+      "choices": [
+        "Come",
+        "home",
+        "soon"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pah-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ʌ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว o บางคำเป็นเสียงนี้ และตัว u บางคำไม่ใช่)"
+      },
+      "audioText": "Put the money on the table.",
+      "question": {
+        "en": "Which word has the sound /ʌ/?",
+        "th": "คำไหนมีเสียง /ʌ/"
+      },
+      "choices": [
+        "Put",
+        "money",
+        "table"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pah-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ʌ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว o บางคำเป็นเสียงนี้ และตัว u บางคำไม่ใช่)"
+      },
+      "audioText": "Do you love music?",
+      "question": {
+        "en": "Which word has the sound /ʌ/?",
+        "th": "คำไหนมีเสียง /ʌ/"
+      },
+      "choices": [
+        "Do",
+        "love",
+        "music"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pah-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ʌ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว o บางคำเป็นเสียงนี้ และตัว u บางคำไม่ใช่)"
+      },
+      "audioText": "Push the red button.",
+      "question": {
+        "en": "Which word has the sound /ʌ/?",
+        "th": "คำไหนมีเสียง /ʌ/"
+      },
+      "choices": [
+        "Push",
+        "red",
+        "button"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pah-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ʌ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว o บางคำเป็นเสียงนี้ และตัว u บางคำไม่ใช่)"
+      },
+      "audioText": "Who is your brother?",
+      "question": {
+        "en": "Which word has the sound /ʌ/?",
+        "th": "คำไหนมีเสียง /ʌ/"
+      },
+      "choices": [
+        "Who",
+        "your",
+        "brother"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pah-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ʌ/ สั้นเหมือน อะ ปากไม่กลม"
+      },
+      "text": "Monday",
+      "ipa": "/ˈmʌndeɪ/"
+    },
+    {
+      "id": "pah-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ʌ/ สั้นเหมือน อะ ปากไม่กลม"
+      },
+      "text": "lunch",
+      "ipa": "/lʌntʃ/"
+    },
+    {
+      "id": "pah-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ʌ/ สั้นเหมือน อะ ปากไม่กลม"
+      },
+      "text": "country",
+      "ipa": "/ˈkʌntri/"
+    },
+    {
+      "id": "pah-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ʌ/ ให้ออกสั้นเหมือน อะ อย่าให้เป็น แอ หรือ โอ"
+      },
+      "text": "a cup of coffee",
+      "ipa": "/ə kʌp əv ˈkɔːfi/"
+    },
+    {
+      "id": "pah-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ʌ/ ให้ออกสั้นเหมือน อะ อย่าให้เป็น แอ หรือ โอ"
+      },
+      "text": "my young cousin",
+      "ipa": "/maɪ jʌŋ ˈkʌzn/"
+    },
+    {
+      "id": "pah-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ʌ/ ให้ออกสั้นเหมือน อะ อย่าให้เป็น แอ หรือ โอ"
+      },
+      "text": "enough money",
+      "ipa": "/ɪˈnʌf ˈmʌni/"
+    },
+    {
+      "id": "pah-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ʌ/ สั้นเหมือน อะ แม้คำนั้นจะสะกดด้วย o"
+      },
+      "text": "The bus will come at one.",
+      "ipa": "/ðə bʌs wɪl kʌm ət wʌn/"
+    },
+    {
+      "id": "pah-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ʌ/ สั้นเหมือน อะ แม้คำนั้นจะสะกดด้วย o"
+      },
+      "text": "I love my mother.",
+      "ipa": "/aɪ lʌv maɪ ˈmʌðər/"
+    },
+    {
+      "id": "pah-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ah"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ʌ/ สั้นเหมือน อะ แม้คำนั้นจะสะกดด้วย o"
+      },
+      "text": "Come and have some fun.",
+      "ipa": "/kʌm ənd hæv səm fʌn/"
+    }
+  ]
+}

@@ -1,0 +1,584 @@
+{
+  "phoneme": "eh",
+  "ipa": "/e/",
+  "contrast": [
+    "/æ/",
+    "/eɪ/",
+    "/ɪ/"
+  ],
+  "title": {
+    "en": "The sound /e/",
+    "th": "เสียง /e/"
+  },
+  "tipTh": "เสียง /e/ ใกล้กับ 'เอะ' ของไทย ปากเปิดครึ่งเดียว มุมปากยิ้มเล็กน้อย ลิ้นสูงกว่า /æ/ และเสียงสั้น คนไทยมักอ้าปากกว้างเกินจนเป็น 'แอ' ทำให้ bed (เตียง) ฟังเป็น bad (ไม่ดี) ถ้าลากยาวเป็น 'เอ' แล้วเลื่อนไปทาง 'อิ' จะกลายเป็น /eɪ/ ทำให้ wet (เปียก) ฟังเป็น wait (รอ) ในทางกลับกัน wait และ late ต้องเลื่อนเสียงจาก 'เอ' ไป 'อิ' ถ้าออก 'เอ' เฉย ๆ คนฟังอาจได้ยินเป็น wet และ let ให้พูด 'เบ็ด' สั้น ๆ คางไม่ต้องลง แล้วปิดเสียงท้ายคำให้ชัด",
+  "glossary": {
+    "said": {
+      "ipa": {
+        "us": "/sed/",
+        "uk": "/sed/"
+      },
+      "th": "พูด (รูปอดีตของ say)"
+    },
+    "had": {
+      "ipa": {
+        "us": "/hæd/",
+        "uk": "/hæd/"
+      },
+      "th": "มี (รูปอดีตของ have)"
+    },
+    "mat": {
+      "ipa": {
+        "us": "/mæt/",
+        "uk": "/mæt/"
+      },
+      "th": "เสื่อ, พรมผืนเล็ก"
+    },
+    "met": {
+      "ipa": {
+        "us": "/met/",
+        "uk": "/met/"
+      },
+      "th": "พบ (รูปอดีตของ meet)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "peh-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "bed",
+          "b": "bad",
+          "answer": "a"
+        },
+        {
+          "a": "wet",
+          "b": "wait",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "peh-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "test",
+          "b": "taste",
+          "answer": "a"
+        },
+        {
+          "a": "dead",
+          "b": "dad",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "peh-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "well",
+          "b": "will",
+          "answer": "a"
+        },
+        {
+          "a": "bell",
+          "b": "bill",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "peh-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "sad",
+          "b": "said",
+          "answer": "b"
+        },
+        {
+          "a": "later",
+          "b": "letter",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "peh-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "sell",
+          "b": "sale",
+          "answer": "a"
+        },
+        {
+          "a": "head",
+          "b": "had",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "peh-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "lift",
+          "b": "left",
+          "answer": "b"
+        },
+        {
+          "a": "miss",
+          "b": "mess",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "peh-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "gas",
+          "b": "guess",
+          "answer": "a"
+        },
+        {
+          "a": "shall",
+          "b": "shell",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "peh-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "pepper",
+          "b": "paper",
+          "answer": "a"
+        },
+        {
+          "a": "met",
+          "b": "mat",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "peh-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I like the test.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "test",
+        "taste"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "peh-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Can I have the paper?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "pepper",
+        "paper"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "peh-listen-03",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Pass me the pen.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "pen",
+        "pan"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "peh-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I need a pin.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "pen",
+        "pin"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "peh-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Where's the bill?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bell",
+        "bill"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "peh-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /e/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว e และ ea หลายคำไม่ใช่เสียงนี้ และบางคำสะกดด้วย a หรือ ai แต่เป็นเสียงนี้)"
+      },
+      "audioText": "My friend has green tea.",
+      "question": {
+        "en": "Which word has the sound /e/?",
+        "th": "คำไหนมีเสียง /e/"
+      },
+      "choices": [
+        "friend",
+        "green",
+        "tea"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "peh-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /e/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว e และ ea หลายคำไม่ใช่เสียงนี้ และบางคำสะกดด้วย a หรือ ai แต่เป็นเสียงนี้)"
+      },
+      "audioText": "Have a break and eat some bread.",
+      "question": {
+        "en": "Which word has the sound /e/?",
+        "th": "คำไหนมีเสียง /e/"
+      },
+      "choices": [
+        "break",
+        "eat",
+        "bread"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "peh-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /e/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว e และ ea หลายคำไม่ใช่เสียงนี้ และบางคำสะกดด้วย a หรือ ai แต่เป็นเสียงนี้)"
+      },
+      "audioText": "Many people eat here.",
+      "question": {
+        "en": "Which word has the sound /e/?",
+        "th": "คำไหนมีเสียง /e/"
+      },
+      "choices": [
+        "Many",
+        "people",
+        "eat"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "peh-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /e/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว e และ ea หลายคำไม่ใช่เสียงนี้ และบางคำสะกดด้วย a หรือ ai แต่เป็นเสียงนี้)"
+      },
+      "audioText": "He said it was easy.",
+      "question": {
+        "en": "Which word has the sound /e/?",
+        "th": "คำไหนมีเสียง /e/"
+      },
+      "choices": [
+        "He",
+        "easy",
+        "said"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "peh-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /e/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว e และ ea หลายคำไม่ใช่เสียงนี้ และบางคำสะกดด้วย a หรือ ai แต่เป็นเสียงนี้)"
+      },
+      "audioText": "Please break the egg.",
+      "question": {
+        "en": "Which word has the sound /e/?",
+        "th": "คำไหนมีเสียง /e/"
+      },
+      "choices": [
+        "Please",
+        "break",
+        "egg"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "peh-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /e/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว e และ ea หลายคำไม่ใช่เสียงนี้ และบางคำสะกดด้วย a หรือ ai แต่เป็นเสียงนี้)"
+      },
+      "audioText": "We like the weather and the sea.",
+      "question": {
+        "en": "Which word has the sound /e/?",
+        "th": "คำไหนมีเสียง /e/"
+      },
+      "choices": [
+        "weather",
+        "sea",
+        "like"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "peh-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /e/ สั้นเหมือน เอะ ปากเปิดครึ่งเดียว"
+      },
+      "text": "seven",
+      "ipa": "/ˈsevn/"
+    },
+    {
+      "id": "peh-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /e/ สั้นเหมือน เอะ ปากเปิดครึ่งเดียว"
+      },
+      "text": "breakfast",
+      "ipa": "/ˈbrekfəst/"
+    },
+    {
+      "id": "peh-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /e/ สั้นเหมือน เอะ ปากเปิดครึ่งเดียว"
+      },
+      "text": "yellow",
+      "ipa": "/ˈjeloʊ/"
+    },
+    {
+      "id": "peh-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /e/ ให้ออกสั้น ๆ อย่าอ้าปากกว้างจนเป็น แอ"
+      },
+      "text": "ten eggs",
+      "ipa": "/ten eɡz/"
+    },
+    {
+      "id": "peh-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /e/ ให้ออกสั้น ๆ อย่าอ้าปากกว้างจนเป็น แอ"
+      },
+      "text": "very well",
+      "ipa": "/ˈveri wel/"
+    },
+    {
+      "id": "peh-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /e/ ให้ออกสั้น ๆ อย่าอ้าปากกว้างจนเป็น แอ"
+      },
+      "text": "the next lesson",
+      "ipa": "/ðə nekst ˈlesn/"
+    },
+    {
+      "id": "peh-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /e/ สั้นเหมือน เอะ และปิดเสียงท้ายคำให้ชัด"
+      },
+      "text": "My friend said yes.",
+      "ipa": "/maɪ frend sed jes/"
+    },
+    {
+      "id": "peh-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /e/ สั้นเหมือน เอะ และปิดเสียงท้ายคำให้ชัด"
+      },
+      "text": "Let's get ready.",
+      "ipa": "/lets ɡet ˈredi/"
+    },
+    {
+      "id": "peh-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "eh"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /e/ สั้นเหมือน เอะ และปิดเสียงท้ายคำให้ชัด"
+      },
+      "text": "Get the red pen.",
+      "ipa": "/ɡet ðə red pen/"
+    }
+  ]
+}

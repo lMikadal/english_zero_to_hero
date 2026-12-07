@@ -1,0 +1,598 @@
+{
+  "phoneme": "er",
+  "ipa": "/ɜː/",
+  "contrast": [
+    "/ɔː/",
+    "/e/",
+    "/ʌ/",
+    "/ɑː/"
+  ],
+  "title": {
+    "en": "The sound /ɜː/",
+    "th": "เสียง /ɜː/"
+  },
+  "tipTh": "เสียง /ɜː/ คล้าย 'เออ' ยาวของไทย ริมฝีปากผ่อนคลาย ไม่ห่อและไม่ยิ้ม ลิ้นวางอยู่กลางปาก แล้วยืดเสียงให้นาน สำเนียงอเมริกันม้วนปลายลิ้นขึ้นไปพร้อมกับสระตลอดเสียง ส่วนสำเนียงอังกฤษไม่ม้วนลิ้น คนไทยมักเห็น or ใน work, word และ world แล้วออกเป็น 'ออ' ทำให้ work (ทำงาน) ฟังเป็น walk (เดิน) ถ้าออกสั้นเป็น 'อะ' shirt (เสื้อเชิ้ต) จะฟังเป็น shut (ปิด)",
+  "glossary": {
+    "heard": {
+      "ipa": {
+        "us": "/hɜːrd/",
+        "uk": "/hɜːd/"
+      },
+      "th": "ได้ยิน (รูปอดีตของ hear)"
+    },
+    "hut": {
+      "ipa": {
+        "us": "/hʌt/",
+        "uk": "/hʌt/"
+      },
+      "th": "กระท่อม"
+    },
+    "worm": {
+      "ipa": {
+        "us": "/wɜːrm/",
+        "uk": "/wɜːm/"
+      },
+      "th": "หนอน"
+    },
+    "worst": {
+      "ipa": {
+        "us": "/wɜːrst/",
+        "uk": "/wɜːst/"
+      },
+      "th": "แย่ที่สุด (ขั้นสุดของ bad)"
+    },
+    "were": {
+      "ipa": {
+        "us": "/wɜːr/",
+        "uk": "/wɜː/"
+      },
+      "th": "เป็น, อยู่ (รูปอดีตของ are)"
+    },
+    "her": {
+      "ipa": {
+        "us": "/hɜːr/",
+        "uk": "/hɜː/"
+      },
+      "th": "เธอ, ของเธอ (รูปกรรมและรูปแสดงความเป็นเจ้าของของ she)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "per-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "work",
+          "b": "walk",
+          "answer": "a"
+        },
+        {
+          "a": "burn",
+          "b": "born",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "per-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "shut",
+          "b": "shirt",
+          "answer": "b"
+        },
+        {
+          "a": "such",
+          "b": "search",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "per-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "four",
+          "b": "fur",
+          "answer": "a"
+        },
+        {
+          "a": "board",
+          "b": "bird",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "per-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "turn",
+          "b": "ten",
+          "answer": "b"
+        },
+        {
+          "a": "heard",
+          "b": "head",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "per-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "hard",
+          "b": "heard",
+          "answer": "b"
+        },
+        {
+          "a": "heart",
+          "b": "hurt",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "per-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "hut",
+          "b": "hurt",
+          "answer": "a"
+        },
+        {
+          "a": "warm",
+          "b": "worm",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "per-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "short",
+          "b": "shirt",
+          "answer": "b"
+        },
+        {
+          "a": "war",
+          "b": "were",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "per-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "star",
+          "b": "stir",
+          "answer": "a"
+        },
+        {
+          "a": "far",
+          "b": "fur",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "per-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I walk here.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "work",
+        "walk"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "per-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at the bird.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bird",
+        "board"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "per-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "It's the worst.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "west",
+        "worst"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "per-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Where's the bed?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bed",
+        "bird"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "per-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "It's not far.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "far",
+        "fur"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "per-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "He was hurt.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "hot",
+        "hurt"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "per-listen-07",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɜː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: or, ear และ er บางคำเป็นเสียงนี้ บางคำไม่ใช่)"
+      },
+      "audioText": "My cousin is a nurse.",
+      "question": {
+        "en": "Which word has the sound /ɜː/?",
+        "th": "คำไหนมีเสียง /ɜː/"
+      },
+      "choices": [
+        "My",
+        "cousin",
+        "nurse"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "per-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɜː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: or, ear และ er บางคำเป็นเสียงนี้ บางคำไม่ใช่)"
+      },
+      "audioText": "The girl has a red bag.",
+      "question": {
+        "en": "Which word has the sound /ɜː/?",
+        "th": "คำไหนมีเสียง /ɜː/"
+      },
+      "choices": [
+        "girl",
+        "red",
+        "bag"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "per-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɜː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: or, ear และ er บางคำเป็นเสียงนี้ บางคำไม่ใช่)"
+      },
+      "audioText": "The early bus is at four.",
+      "question": {
+        "en": "Which word has the sound /ɜː/?",
+        "th": "คำไหนมีเสียง /ɜː/"
+      },
+      "choices": [
+        "bus",
+        "early",
+        "four"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "per-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɜː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: or, ear และ er บางคำเป็นเสียงนี้ บางคำไม่ใช่)"
+      },
+      "audioText": "I work every morning.",
+      "question": {
+        "en": "Which word has the sound /ɜː/?",
+        "th": "คำไหนมีเสียง /ɜː/"
+      },
+      "choices": [
+        "every",
+        "work",
+        "morning"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "per-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɜː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: or, ear และ er บางคำเป็นเสียงนี้ บางคำไม่ใช่)"
+      },
+      "audioText": "Learn it by heart.",
+      "question": {
+        "en": "Which word has the sound /ɜː/?",
+        "th": "คำไหนมีเสียง /ɜː/"
+      },
+      "choices": [
+        "Learn",
+        "it",
+        "heart"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "per-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ɜː/ เหมือน เออ ยาว ปากไม่ห่อ"
+      },
+      "text": "purple",
+      "ipa": "/ˈpɜːrpl/"
+    },
+    {
+      "id": "per-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ɜː/ เหมือน เออ ยาว ปากไม่ห่อ"
+      },
+      "text": "early",
+      "ipa": "/ˈɜːrli/"
+    },
+    {
+      "id": "per-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ɜː/ เหมือน เออ ยาว ปากไม่ห่อ"
+      },
+      "text": "world",
+      "ipa": "/wɜːrld/"
+    },
+    {
+      "id": "per-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ɜː/ ให้ออกเป็น เออ ยาว อย่าให้เป็น ออ"
+      },
+      "text": "the third girl",
+      "ipa": "/ðə θɜːrd ɡɜːrl/"
+    },
+    {
+      "id": "per-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ɜː/ ให้ออกเป็น เออ ยาว อย่าให้เป็น ออ"
+      },
+      "text": "her first word",
+      "ipa": "/hɜːr fɜːrst wɜːrd/"
+    },
+    {
+      "id": "per-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ɜː/ ให้ออกเป็น เออ ยาว อย่าให้เป็น ออ"
+      },
+      "text": "work and learn",
+      "ipa": "/wɜːrk ənd lɜːrn/"
+    },
+    {
+      "id": "per-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɜː/ เหมือน เออ ยาว (สำเนียงอเมริกันม้วนลิ้นไปพร้อมกัน)"
+      },
+      "text": "Turn left at the church.",
+      "ipa": "/tɜːrn left ət ðə tʃɜːrtʃ/"
+    },
+    {
+      "id": "per-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɜː/ เหมือน เออ ยาว (สำเนียงอเมริกันม้วนลิ้นไปพร้อมกัน)"
+      },
+      "text": "Her birthday is on Thursday.",
+      "ipa": "/hɜːr ˈbɜːrθdeɪ ɪz ɑːn ˈθɜːrzdeɪ/"
+    },
+    {
+      "id": "per-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "er"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɜː/ เหมือน เออ ยาว (สำเนียงอเมริกันม้วนลิ้นไปพร้อมกัน)"
+      },
+      "text": "The nurse is at work.",
+      "ipa": "/ðə nɜːrs ɪz ət wɜːrk/"
+    }
+  ]
+}
