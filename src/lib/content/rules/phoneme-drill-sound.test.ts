@@ -14,7 +14,8 @@ const BANK: VocabItem[] = [
   // the hot/box vowel: US /ɑː/, UK /ɒ/; father and car have /ɑː/ in both accents (the vowel of file "ar")
   w("hot", "/hɑːt/", "/hɒt/"), w("box", "/bɑːks/", "/bɒks/"), w("not", "/nɑːt/", "/nɒt/"), w("hat", "/hæt/"), w("hut", "/hʌt/"),
   w("cart", "/kɑːrt/", "/kɑːt/"), w("cat", "/kæt/"), w("father", "/ˈfɑːðər/", "/ˈfɑːðə/"), w("car", "/kɑːr/", "/kɑː/"), w("is", "/ɪz/"),
-  w("my", "/maɪ/"), w("cup", "/kʌp/"), w("nut", "/nʌt/"), w("go", "/ɡoʊ/", "/ɡəʊ/"),
+  w("my", "/maɪ/"), w("cup", "/kʌp/"), w("far", "/fɑːr/", "/fɑː/"), w("bath", "/bæθ/", "/bɑːθ/"), w("dance", "/dæns/", "/dɑːns/"),
+  w("bad", "/bæd/"), w("man", "/mæn/"), w("hox", "/hɑːks/", "/hæks/"), { ...w("hox", "/hæks/", "/hɒks/"), id: "v-hox-noun" }, w("nut", "/nʌt/"), w("go", "/ɡoʊ/", "/ɡəʊ/"),
   // the home vowel: US /oʊ/, UK /əʊ/
   w("home", "/hoʊm/", "/həʊm/"), w("note", "/noʊt/", "/nəʊt/"), w("coat", "/koʊt/", "/kəʊt/"), w("caught", "/kɔːt/"),
   // clusters and endings
@@ -25,19 +26,22 @@ const BANK: VocabItem[] = [
   w("three", "/θriː/"), w("tree", "/triː/"), w("free", "/friː/"), w("throw", "/θroʊ/", "/θrəʊ/"), w("row", "/roʊ/", "/rəʊ/"),
   w("watch", "/wɑːtʃ/", "/wɒtʃ/"), w("watches", "/ˈwɑːtʃɪz/", "/ˈwɒtʃɪz/"), w("watched", "/wɑːtʃt/", "/wɒtʃt/"), w("buses", "/ˈbʌsɪz/"), w("bus", "/bʌs/"),
   w("want", "/wɑːnt/", "/wɒnt/"), w("wanted", "/ˈwɑːntɪd/", "/ˈwɒntɪd/"), w("kid", "/kɪd/"), w("kit", "/kɪt/"), w("walked", "/wɔːkt/"),
+  w("rapid", "/ˈræpɪd/"), w("rap", "/ræp/"), w("his", "/hɪz/"), w("hit", "/hɪt/"), w("hi", "/haɪ/"), w("it", "/ɪt/"), w("this", "/ðɪs/"),
+  w("this is", "/ðɪs ɪz/"), w("bus top", "/bʌs tɑːp/", "/bʌs tɒp/"), w("bus op", "/bʌs ɑːp/", "/bʌs ɒp/"), w("middle", "/ˈmɪdl/"), w("mill", "/mɪl/"),
+  w("waited", "/ˈweɪtɪd/"), w("wait", "/weɪt/"), w("slop", "/slɑːp/", "/slɒp/"), w("stay", "/steɪ/"), w("slay", "/sleɪ/"), w("say", "/seɪ/"),
 ];
 const nn = (n: number) => String(n).padStart(2, "0");
 const intro = (day: number, phoneme: string, ipa: string, examples: string[]): Exercise => ({ id: exId(day, "pron", 1), type: "phoneme_intro", instruction, phoneme, ipa, tipTh: "ปาก", examples });
 const lessons = [
-  lessonFile(4, [], [intro(4, "aa", "/ɑː/", ["hot", "box"])]), lessonFile(12, [], [intro(12, "ar", "/ɑː/", ["car"])]),
+  lessonFile(4, [], [intro(4, "aa", "/ɑː/", ["hot", "box"])]), lessonFile(12, [], [intro(12, "ar", "/ɑː/", ["car", "far"])]),
   lessonFile(81, [], [intro(81, "ou", "/oʊ/", ["home"])]), lessonFile(43, [], [intro(43, "st", "/st/ /sk/ /sp/", ["start", "school", "speak"])]),
   lessonFile(44, [], [intro(44, "sl", "/sl/ /sm/ /sn/", ["sleep"])]), lessonFile(116, [], [intro(116, "thr", "/θr/", ["three"])]),
   lessonFile(51, [], [intro(51, "iz", "/ɪz/", ["watches"])]), lessonFile(53, [], [intro(53, "id", "/ɪd/", ["wanted"])]),
   lessonFile(15, [], [intro(15, "th", "/θ/", ["three"])]),
 ];
-const ctxOf = (drill: PhonemeDrill) => {
+const ctxOf = (drill: PhonemeDrill, lessonFiles = lessons) => {
   const file: LoadedPhonemeDrill = { file: `content/drills/phoneme-${drill.phoneme}.json`, drill };
-  return buildContext({ ...data(lessons, [vocabFile(BANK)]), drills: [file] });
+  return buildContext({ ...data(lessonFiles, [vocabFile(BANK)]), drills: [file] });
 };
 const drill = (phoneme: string, ipa: string, exercises: PhonemeDrillExercise[], over: Partial<PhonemeDrill> = {}): PhonemeDrill =>
   ({ phoneme, ipa, title: { en: "Sound", th: "เสียง" }, tipTh: "ปาก", exercises, ...over });
@@ -153,9 +157,12 @@ describe("phoneme-drill: a sound that is a sequence (cluster or ending)", () => 
     expect(checkPhonemeDrillPairs(ctxOf({ ...d, contrast: ["/t/"] }))).toEqual([]);
   });
 
-  it("an ending is not a cluster: kid - kit swaps a sound inside /ɪd/ but is not the -ed ending", () => {
-    const d = drill("id", "/ɪd/", pairs("id", [["kid", "kit", "a"]]), { contrast: ["/t/"] });
-    expect(ids(checkPhonemeDrillPairs(ctxOf(d)))).toEqual(["pid-pair-01"]);
+  it("an ending is not a cluster: kid - kit swaps a sound inside /ɪd/ but kid is not a word + the -ed ending", () => {
+    const d = drill("id", "/ɪd/", pairs("id", [["kid", "kit", "a"], ["rapid", "rap", "a"]]), { contrast: ["/t/"] });
+    const out = checkPhonemeDrillPairs(ctxOf(d));
+    expect(ids(out)).toEqual(["pid-pair-01", "pid-pair-02"]);
+    expect(out[0].message).toMatch(/"kid" ends in \/ɪd\/ but is not a word \+ the ending/);
+    expect(out[1].message).toMatch(/"rapid" ends in \/ɪd\/ but is not a word \+ the ending/);
   });
 
   it("'which word has /st/': the answer has the sequence in a row in both accents, no other choice has it", () => {
@@ -174,5 +181,71 @@ describe("phoneme-drill: a sound that is a sequence (cluster or ending)", () => 
   it("balance: the word with the sound is the word with the whole sequence", () => {
     const d = drill("st", "/st/", pairs("st", [["stop", "top", "b"], ["best", "bet", "b"]]));
     expect(text(checkPhonemeDrillBalance(ctxOf(d)))).toMatch(/0 of 2 minimal-pair answers.*\/st\//);
+  });
+});
+
+describe("phoneme-drill: review round 2 (holes in the sound rules)", () => {
+  it("ending files: a choice that ends in the ending's sounds but is not a word + the ending (his, kid) is neither an answer nor a distractor", () => {
+    const iz = drill("iz", "/ɪz/", [
+      which("iz", 1, "His watches are here.", ["His", "watches"], 1, "/ɪz/"),
+      which("iz", 2, "It is his.", ["It", "his"], 1, "/ɪz/"),
+    ]);
+    const out = checkPhonemeDrillPairs(ctxOf(iz));
+    expect(ids(out)).toEqual(["piz-listen-01", "piz-listen-02"]);
+    expect(out[0].message).toMatch(/"His" ends in \/ɪz\/ but is not a word \+ the ending/);
+    const id = drill("id", "/ɪd/", [which("id", 1, "The kid waited.", ["kid", "waited"], 1, "/ɪd/")]);
+    expect(text(checkPhonemeDrillPairs(ctxOf(id)))).toMatch(/"kid" ends in \/ɪd\/ but is not a word \+ the ending/);
+  });
+
+  it("ending files: the ending inside a word (middle) is not the ending: a fair distractor, and not a pair", () => {
+    const d = drill("id", "/ɪd/", [which("id", 1, "The middle one waited.", ["middle", "waited"], 1, "/ɪd/"), ...pairs("id", [["middle", "mill", "a"]])]);
+    expect(ids(checkPhonemeDrillPairs(ctxOf(d)))).toEqual(["pid-pair-01"]);
+  });
+
+  it("ending files: the balance counts only real endings (his is not the word with /ɪz/)", () => {
+    const d = drill("iz", "/ɪz/", pairs("iz", [["watch", "watches", "b"], ["his", "hit", "a"]]));
+    expect(checkPhonemeDrillBalance(ctxOf(d))).toEqual([]);
+  });
+
+  it("ending pairs are stem + ending by spelling too: wait - waited passes, rapid - rap does not", () => {
+    const d = drill("id", "/ɪd/", pairs("id", [["wait", "waited", "b"], ["rapid", "rap", "a"]]));
+    expect(ids(checkPhonemeDrillPairs(ctxOf(d)))).toEqual(["pid-pair-02"]);
+  });
+
+  it("sequence files: an entry of several words never matches (this is - this; no sequence across a word boundary)", () => {
+    const iz = drill("iz", "/ɪz/", pairs("iz", [["this is", "this", "a"]]));
+    expect(text(checkPhonemeDrillPairs(ctxOf(iz)))).toMatch(/several words/);
+    const st = drill("st", "/st/", pairs("st", [["bus top", "bus op", "a"]]));
+    expect(text(checkPhonemeDrillPairs(ctxOf(st)))).toMatch(/several words/);
+  });
+
+  it("files with ipaUk: a distractor with ANY of the target's symbols in EITHER accent is caught (bath has /ɑː/ in the UK)", () => {
+    const d = drill("aa", "/ɑː/", [which("aa", 1, "Have a hot bath.", ["hot", "bath"], 0, "/ɑː/")], { ipaUk: "/ɒ/" });
+    expect(text(checkPhonemeDrillPairs(ctxOf(d)))).toMatch(/"bath" also has/);
+  });
+
+  it("the answer's US and UK sound come from the same bank entry (no homograph mixing)", () => {
+    const d = drill("aa", "/ɑː/", [which("aa", 1, "Hox is here.", ["Hox", "is"], 0, "/ɑː/")], { ipaUk: "/ɒ/" });
+    expect(text(checkPhonemeDrillPairs(ctxOf(d)))).toMatch(/"Hox" has no/);
+  });
+
+  it("a cluster file swaps a sound only for a contrast sound (stop - slop, stay - slay fail without /l/ in contrast)", () => {
+    const d = drill("st", "/st/", pairs("st", [["stop", "slop", "a"], ["stay", "slay", "a"], ["stay", "say", "a"]]));
+    expect(ids(checkPhonemeDrillPairs(ctxOf(d)))).toEqual(["pst-pair-01", "pst-pair-02"]);
+    expect(checkPhonemeDrillPairs(ctxOf({ ...d, contrast: ["/l/"] }))).toEqual([]);
+  });
+
+  it("ipaUk header check: a clear majority (2/3) of at least 2 checkable example words; dance and bath in ae do not demand ipaUk", () => {
+    const ae = [lessonFile(1, [], [intro(1, "ae", "/æ/", ["cat", "bad", "man", "dance", "bath"])])];
+    expect(checkPhonemeDrillFiles(ctxOf(drill("ae", "/æ/", []), ae)).filter((p) => /ipaUk|UK IPA/.test(p.message))).toEqual([]);
+    const mixed = [lessonFile(4, [], [intro(4, "aa", "/ɑː/", ["hot", "father", "car"])])];
+    const out = text(checkPhonemeDrillFiles(ctxOf(drill("aa", "/ɑː/", [], { ipaUk: "/ɒ/" }), mixed)));
+    expect(out).toMatch(/1 of 3/);
+    expect(out).toMatch(/"father" \(UK \/ˈfɑːðə\/\), "car" \(UK \/kɑː\/\)/);
+    expect(text(checkPhonemeDrillFiles(ctxOf(drill("aa", "/ɑː/", []), mixed)))).not.toMatch(/ipaUk/);
+    const most = [lessonFile(4, [], [intro(4, "aa", "/ɑː/", ["hot", "box", "not", "father"])])];
+    expect(text(checkPhonemeDrillFiles(ctxOf(drill("aa", "/ɑː/", [], { ipaUk: "/ɒ/" }), most)))).not.toMatch(/ipaUk/);
+    const few = [lessonFile(4, [], [intro(4, "aa", "/ɑː/", ["hot", "zzz"])])];
+    expect(text(checkPhonemeDrillFiles(ctxOf(drill("aa", "/ɑː/", [], { ipaUk: "/ɒ/" }), few)))).toMatch(/at least 2/);
   });
 });
