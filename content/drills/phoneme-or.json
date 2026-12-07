@@ -1,0 +1,585 @@
+{
+  "phoneme": "or",
+  "ipa": "/ɔː/",
+  "contrast": [
+    "/oʊ/",
+    "/əʊ/",
+    "/ɜː/",
+    "/ɑː/",
+    "/e/"
+  ],
+  "title": {
+    "en": "The sound /ɔː/",
+    "th": "เสียง /ɔː/"
+  },
+  "tipTh": "เสียง /ɔː/ คือ 'ออ' ยาว ห่อริมฝีปากกลมเล็กน้อย ลิ้นด้านหลังยกขึ้นเล็กน้อย แล้วยืดเสียงให้นาน คำที่สะกดด้วย or หรือ oor สำเนียงอเมริกันม้วนลิ้นเป็น r ตามมา เช่น four และ door ส่วนสำเนียงอังกฤษไม่มี r คนไทยมักห่อปากมากเกินจนเป็น 'โอ' ทำให้ ball (ลูกบอล) ฟังเป็น bowl (ชาม) และ hall (ห้องโถง) ฟังเป็น hole (รู) ระวังตัวสะกดด้วย เพราะ walk, water และ daughter เป็นเสียงนี้ แต่ work และ word เป็นเสียง /ɜː/",
+  "glossary": {
+    "bought": {
+      "ipa": {
+        "us": "/bɔːt/",
+        "uk": "/bɔːt/"
+      },
+      "th": "ซื้อ (รูปอดีตของ buy)"
+    },
+    "caught": {
+      "ipa": {
+        "us": "/kɔːt/",
+        "uk": "/kɔːt/"
+      },
+      "th": "จับได้, รับได้ (รูปอดีตของ catch)"
+    },
+    "called": {
+      "ipa": {
+        "us": "/kɔːld/",
+        "uk": "/kɔːld/"
+      },
+      "th": "โทรหา, เรียก (รูปอดีตของ call)"
+    },
+    "worm": {
+      "ipa": {
+        "us": "/wɜːrm/",
+        "uk": "/wɜːm/"
+      },
+      "th": "หนอน"
+    }
+  },
+  "exercises": [
+    {
+      "id": "por-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "ball",
+          "b": "bowl",
+          "answer": "a"
+        },
+        {
+          "a": "law",
+          "b": "low",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "por-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "work",
+          "b": "walk",
+          "answer": "b"
+        },
+        {
+          "a": "fur",
+          "b": "four",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "por-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "hole",
+          "b": "hall",
+          "answer": "b"
+        },
+        {
+          "a": "bone",
+          "b": "born",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "por-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "part",
+          "b": "port",
+          "answer": "b"
+        },
+        {
+          "a": "star",
+          "b": "store",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "por-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "wall",
+          "b": "well",
+          "answer": "b"
+        },
+        {
+          "a": "ball",
+          "b": "bell",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "por-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "boat",
+          "b": "bought",
+          "answer": "b"
+        },
+        {
+          "a": "cold",
+          "b": "called",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "por-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "bird",
+          "b": "board",
+          "answer": "a"
+        },
+        {
+          "a": "farm",
+          "b": "form",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "por-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "caught",
+          "b": "coat",
+          "answer": "a"
+        },
+        {
+          "a": "warm",
+          "b": "worm",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "por-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "We work a lot.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "walk",
+        "work"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "por-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Is this the right port?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "port",
+        "part"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "por-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "It's a big hole.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "hall",
+        "hole"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "por-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "That store is big.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "star",
+        "store"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "por-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at the well.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "well",
+        "wall"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "por-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Can you see the board?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "board",
+        "bird"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "por-listen-07",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɔː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว o และ or บางคำไม่ใช่เสียงนี้ และบางคำสะกดด้วย a แต่เป็นเสียงนี้)"
+      },
+      "audioText": "The water is very cold.",
+      "question": {
+        "en": "Which word has the sound /ɔː/?",
+        "th": "คำไหนมีเสียง /ɔː/"
+      },
+      "choices": [
+        "water",
+        "very",
+        "cold"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "por-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɔː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว o และ or บางคำไม่ใช่เสียงนี้ และบางคำสะกดด้วย a แต่เป็นเสียงนี้)"
+      },
+      "audioText": "We walk to work.",
+      "question": {
+        "en": "Which word has the sound /ɔː/?",
+        "th": "คำไหนมีเสียง /ɔː/"
+      },
+      "choices": [
+        "We",
+        "walk",
+        "work"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "por-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɔː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว o และ or บางคำไม่ใช่เสียงนี้ และบางคำสะกดด้วย a แต่เป็นเสียงนี้)"
+      },
+      "audioText": "My daughter is a nurse.",
+      "question": {
+        "en": "Which word has the sound /ɔː/?",
+        "th": "คำไหนมีเสียง /ɔː/"
+      },
+      "choices": [
+        "My",
+        "daughter",
+        "nurse"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "por-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɔː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว o และ or บางคำไม่ใช่เสียงนี้ และบางคำสะกดด้วย a แต่เป็นเสียงนี้)"
+      },
+      "audioText": "Go home before four.",
+      "question": {
+        "en": "Which word has the sound /ɔː/?",
+        "th": "คำไหนมีเสียง /ɔː/"
+      },
+      "choices": [
+        "Go",
+        "home",
+        "four"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "por-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɔː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว o และ or บางคำไม่ใช่เสียงนี้ และบางคำสะกดด้วย a แต่เป็นเสียงนี้)"
+      },
+      "audioText": "That horse is old.",
+      "question": {
+        "en": "Which word has the sound /ɔː/?",
+        "th": "คำไหนมีเสียง /ɔː/"
+      },
+      "choices": [
+        "old",
+        "That",
+        "horse"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "por-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ɔː/ เหมือน ออ ยาว อย่าห่อปากจนเป็น โอ"
+      },
+      "text": "August",
+      "ipa": "/ˈɔːɡəst/"
+    },
+    {
+      "id": "por-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ɔː/ เหมือน ออ ยาว อย่าห่อปากจนเป็น โอ"
+      },
+      "text": "floor",
+      "ipa": "/flɔːr/"
+    },
+    {
+      "id": "por-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ɔː/ เหมือน ออ ยาว อย่าห่อปากจนเป็น โอ"
+      },
+      "text": "sport",
+      "ipa": "/spɔːrt/"
+    },
+    {
+      "id": "por-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ɔː/ ต้องยาวเหมือน ออ"
+      },
+      "text": "a short talk",
+      "ipa": "/ə ʃɔːrt tɔːk/"
+    },
+    {
+      "id": "por-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ɔː/ ต้องยาวเหมือน ออ"
+      },
+      "text": "a small horse",
+      "ipa": "/ə smɔːl hɔːrs/"
+    },
+    {
+      "id": "por-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ɔː/ ต้องยาวเหมือน ออ"
+      },
+      "text": "a warm morning",
+      "ipa": "/ə wɔːrm ˈmɔːrnɪŋ/"
+    },
+    {
+      "id": "por-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɔː/ เหมือน ออ ยาว (คำที่สะกดด้วย or สำเนียงอเมริกันมี r ตามมา)"
+      },
+      "text": "Your daughter is tall.",
+      "ipa": "/jʊr ˈdɔːtər ɪz tɔːl/"
+    },
+    {
+      "id": "por-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɔː/ เหมือน ออ ยาว (คำที่สะกดด้วย or สำเนียงอเมริกันมี r ตามมา)"
+      },
+      "text": "Pour more water.",
+      "ipa": "/pɔːr mɔːr ˈwɔːtər/"
+    },
+    {
+      "id": "por-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "or"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɔː/ เหมือน ออ ยาว (คำที่สะกดด้วย or สำเนียงอเมริกันมี r ตามมา)"
+      },
+      "text": "We talk every morning.",
+      "ipa": "/wiː tɔːk ˈevri ˈmɔːrnɪŋ/"
+    }
+  ]
+}
