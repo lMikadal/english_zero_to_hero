@@ -53,12 +53,19 @@
       },
       "th": "แมลงตัวเล็ก"
     },
-    "pat": {
+    "mat": {
       "ipa": {
-        "us": "/pæt/",
-        "uk": "/pæt/"
+        "us": "/mæt/",
+        "uk": "/mæt/"
       },
-      "th": "ตบเบา ๆ, ลูบ"
+      "th": "เสื่อ, พรมผืนเล็ก"
+    },
+    "met": {
+      "ipa": {
+        "us": "/met/",
+        "uk": "/met/"
+      },
+      "th": "พบ (รูปอดีตของ meet)"
     }
   },
   "exercises": [
@@ -79,8 +86,8 @@
           "answer": "a"
         },
         {
-          "a": "lack",
-          "b": "luck",
+          "a": "cat",
+          "b": "cut",
           "answer": "b"
         }
       ]
@@ -102,8 +109,8 @@
           "answer": "b"
         },
         {
-          "a": "mud",
-          "b": "mad",
+          "a": "bed",
+          "b": "bad",
           "answer": "a"
         }
       ]
@@ -120,13 +127,13 @@
       },
       "pairs": [
         {
-          "a": "bad",
-          "b": "bed",
+          "a": "hut",
+          "b": "hat",
           "answer": "b"
         },
         {
-          "a": "dad",
-          "b": "dead",
+          "a": "dead",
+          "b": "dad",
           "answer": "a"
         }
       ]
@@ -143,14 +150,14 @@
       },
       "pairs": [
         {
-          "a": "hut",
-          "b": "hat",
-          "answer": "b"
+          "a": "said",
+          "b": "sad",
+          "answer": "a"
         },
         {
           "a": "truck",
           "b": "track",
-          "answer": "a"
+          "answer": "b"
         }
       ]
     },
@@ -166,14 +173,14 @@
       },
       "pairs": [
         {
-          "a": "said",
-          "b": "sad",
-          "answer": "a"
-        },
-        {
           "a": "head",
           "b": "had",
           "answer": "b"
+        },
+        {
+          "a": "bug",
+          "b": "bag",
+          "answer": "a"
         }
       ]
     },
@@ -189,13 +196,13 @@
       },
       "pairs": [
         {
-          "a": "bag",
-          "b": "bug",
+          "a": "gas",
+          "b": "guess",
           "answer": "b"
         },
         {
-          "a": "ran",
-          "b": "run",
+          "a": "sat",
+          "b": "set",
           "answer": "a"
         }
       ]
@@ -212,14 +219,14 @@
       },
       "pairs": [
         {
-          "a": "beg",
-          "b": "bag",
-          "answer": "b"
+          "a": "ran",
+          "b": "run",
+          "answer": "a"
         },
         {
-          "a": "guess",
-          "b": "gas",
-          "answer": "a"
+          "a": "shall",
+          "b": "shell",
+          "answer": "b"
         }
       ]
     },
@@ -235,14 +242,14 @@
       },
       "pairs": [
         {
-          "a": "sat",
-          "b": "set",
-          "answer": "a"
+          "a": "fun",
+          "b": "fan",
+          "answer": "b"
         },
         {
-          "a": "pat",
-          "b": "pet",
-          "answer": "b"
+          "a": "met",
+          "b": "mat",
+          "answer": "a"
         }
       ]
     },
@@ -319,16 +326,16 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "They run fast.",
+      "audioText": "Is it a cut?",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "run",
-        "ran"
+        "cat",
+        "cut"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "id": "pae-listen-05",
@@ -361,16 +368,16 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "It's my uncle.",
+      "audioText": "I need a cup.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "ankle",
-        "uncle"
+        "cup",
+        "cap"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "id": "pae-listen-07",
@@ -470,17 +477,17 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /æ/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว a หลายคำไม่ใช่เสียงนี้)"
       },
-      "audioText": "Call a taxi, please.",
+      "audioText": "Call and wait for a taxi.",
       "question": {
         "en": "Which word has the sound /æ/?",
         "th": "คำไหนมีเสียง /æ/"
       },
       "choices": [
         "Call",
-        "taxi",
-        "please"
+        "wait",
+        "taxi"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "id": "pae-say-01",
@@ -557,8 +564,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /æ/ ต้องอ้าปากกว้าง อย่าให้เป็น เอะ หรือ อะ"
       },
-      "text": "at the back",
-      "ipa": "/æt ðə bæk/"
+      "text": "a bag of apples",
+      "ipa": "/ə bæɡ əv ˈæplz/"
     },
     {
       "id": "pae-say-07",
