@@ -1,0 +1,680 @@
+{
+  "phoneme": "ou",
+  "ipa": "/oʊ/",
+  "ipaUk": "/əʊ/",
+  "contrast": [
+    "/ɔː/",
+    "/ɑː/",
+    "/ɒ/",
+    "/ʌ/"
+  ],
+  "title": {
+    "en": "The vowel /oʊ/ (UK /əʊ/)",
+    "th": "เสียงสระ /oʊ/ (UK /əʊ/)"
+  },
+  "tipTh": "สระของ home, phone และ boat เป็นสระเลื่อน เริ่มที่ โอ แล้วห่อปากเลื่อนไปทาง อู สั้นๆ (โอว) สำเนียงอังกฤษเริ่มจากเสียงกลางปากคล้าย เออ แล้วเลื่อนไปทาง อู (เอิว) คนไทยมักออกเป็น โอ ยาวๆ ไม่เลื่อน หรือปนกับ ออ ทำให้ boat ฟังเป็น bought และ bowl ฟังเป็น ball ถ้าออกสั้นเป็น เอาะ หรือ อะ note จะฟังเป็น not และ phone ฟังเป็น fun ระวังคำที่สะกดด้วย ow แต่ออกเป็น อาว เช่น now, brown, town",
+  "glossary": {
+    "woke": {
+      "ipa": {
+        "us": "/woʊk/",
+        "uk": "/wəʊk/"
+      },
+      "th": "ตื่น (รูปอดีตของ wake)"
+    },
+    "bought": {
+      "ipa": {
+        "us": "/bɔːt/",
+        "uk": "/bɔːt/"
+      },
+      "th": "ซื้อ (รูปอดีตของ buy)"
+    },
+    "caught": {
+      "ipa": {
+        "us": "/kɔːt/",
+        "uk": "/kɔːt/"
+      },
+      "th": "จับได้ (รูปอดีตของ catch)"
+    },
+    "goat": {
+      "ipa": {
+        "us": "/ɡoʊt/",
+        "uk": "/ɡəʊt/"
+      },
+      "th": "แพะ"
+    },
+    "got": {
+      "ipa": {
+        "us": "/ɡɑːt/",
+        "uk": "/ɡɒt/"
+      },
+      "th": "ได้ (รูปอดีตของ get)"
+    },
+    "bun": {
+      "ipa": {
+        "us": "/bʌn/",
+        "uk": "/bʌn/"
+      },
+      "th": "ขนมปังก้อนกลม"
+    },
+    "comb": {
+      "ipa": {
+        "us": "/koʊm/",
+        "uk": "/kəʊm/"
+      },
+      "th": "หวี"
+    },
+    "sew": {
+      "ipa": {
+        "us": "/soʊ/",
+        "uk": "/səʊ/"
+      },
+      "th": "เย็บ"
+    },
+    "saw": {
+      "ipa": {
+        "us": "/sɔː/",
+        "uk": "/sɔː/"
+      },
+      "th": "เห็น (รูปอดีตของ see)"
+    },
+    "rod": {
+      "ipa": {
+        "us": "/rɑːd/",
+        "uk": "/rɒd/"
+      },
+      "th": "คันเบ็ด; แท่งยาว"
+    },
+    "cot": {
+      "ipa": {
+        "us": "/kɑːt/",
+        "uk": "/kɒt/"
+      },
+      "th": "เตียงเด็กอ่อน"
+    },
+    "wrote": {
+      "ipa": {
+        "us": "/roʊt/",
+        "uk": "/rəʊt/"
+      },
+      "th": "เขียน (รูปอดีตของ write)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pou-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าสระเลื่อนเป็น โอว หรือค้างเป็น ออ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "low",
+          "b": "law",
+          "answer": "a"
+        },
+        {
+          "a": "sew",
+          "b": "saw",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pou-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าสระเลื่อนเป็น โอว หรือค้างเป็น ออ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "hole",
+          "b": "hall",
+          "answer": "b"
+        },
+        {
+          "a": "woke",
+          "b": "walk",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pou-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าสระเลื่อนเป็น โอว หรือสั้นเป็น เอาะ/อะ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "note",
+          "b": "not",
+          "answer": "b"
+        },
+        {
+          "a": "goat",
+          "b": "got",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pou-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าสระเลื่อนเป็น โอว หรือค้างเป็น ออ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "boat",
+          "b": "bought",
+          "answer": "a"
+        },
+        {
+          "a": "coal",
+          "b": "call",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pou-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าสระเลื่อนเป็น โอว หรือเป็นสระที่ไม่เลื่อน (อะ, ออ, เอาะ) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "phone",
+          "b": "fun",
+          "answer": "b"
+        },
+        {
+          "a": "coast",
+          "b": "cost",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pou-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าสระเลื่อนเป็น โอว หรือเป็นสระที่ไม่เลื่อน (อะ, ออ, เอาะ) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "caught",
+          "b": "coat",
+          "answer": "a"
+        },
+        {
+          "a": "nut",
+          "b": "note",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pou-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าสระเลื่อนเป็น โอว หรือสั้นเป็น เอาะ/อะ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "bone",
+          "b": "bun",
+          "answer": "a"
+        },
+        {
+          "a": "comb",
+          "b": "come",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pou-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "road",
+          "b": "rod",
+          "answer": "b"
+        },
+        {
+          "a": "coat",
+          "b": "cut",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pou-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Pass me the bowl.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "ball",
+        "bowl"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pou-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at the hall.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "hall",
+        "hole"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pou-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I walk at six.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "walk",
+        "woke"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pou-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "That's a big bone.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bun",
+        "bone"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pou-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Where is the coat?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "coat",
+        "cot"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pou-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Where is the nut?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "nut",
+        "note"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pou-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีสระ โอว (ระวังคำที่สะกดด้วย o หรือ ow แต่ออกเป็นสระอื่น)"
+      },
+      "audioText": "The cow is in the snow.",
+      "question": {
+        "en": "Which word has the vowel /oʊ/ (UK /əʊ/)?",
+        "th": "คำไหนมีสระ /oʊ/ (UK /əʊ/)"
+      },
+      "choices": [
+        "cow",
+        "snow"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pou-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีสระ โอว (ระวังคำที่สะกดด้วย o หรือ ow แต่ออกเป็นสระอื่น)"
+      },
+      "audioText": "Show me your work.",
+      "question": {
+        "en": "Which word has the vowel /oʊ/ (UK /əʊ/)?",
+        "th": "คำไหนมีสระ /oʊ/ (UK /əʊ/)"
+      },
+      "choices": [
+        "Show",
+        "work"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pou-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีสระ โอว (ระวังคำที่สะกดด้วย o หรือ ow แต่ออกเป็นสระอื่น)"
+      },
+      "audioText": "Come home now.",
+      "question": {
+        "en": "Which word has the vowel /oʊ/ (UK /əʊ/)?",
+        "th": "คำไหนมีสระ /oʊ/ (UK /əʊ/)"
+      },
+      "choices": [
+        "Come",
+        "now",
+        "home"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pou-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีสระ โอว (ระวังคำที่สะกดด้วย o หรือ ow แต่ออกเป็นสระอื่น)"
+      },
+      "audioText": "The town is cold.",
+      "question": {
+        "en": "Which word has the vowel /oʊ/ (UK /əʊ/)?",
+        "th": "คำไหนมีสระ /oʊ/ (UK /əʊ/)"
+      },
+      "choices": [
+        "town",
+        "cold"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pou-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีสระ โอว (ระวังคำที่สะกดด้วย o หรือ ow แต่ออกเป็นสระอื่น)"
+      },
+      "audioText": "Both are hot.",
+      "question": {
+        "en": "Which word has the vowel /oʊ/ (UK /əʊ/)?",
+        "th": "คำไหนมีสระ /oʊ/ (UK /əʊ/)"
+      },
+      "choices": [
+        "hot",
+        "Both"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pou-listen-12",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีสระ โอว (ระวังคำที่สะกดด้วย o หรือ ow แต่ออกเป็นสระอื่น)"
+      },
+      "audioText": "Who wrote it?",
+      "question": {
+        "en": "Which word has the vowel /oʊ/ (UK /əʊ/)?",
+        "th": "คำไหนมีสระ /oʊ/ (UK /əʊ/)"
+      },
+      "choices": [
+        "Who",
+        "wrote"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pou-listen-13",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีสระ โอว (ระวังคำที่สะกดด้วย o หรือ ow แต่ออกเป็นสระอื่น)"
+      },
+      "audioText": "Open the brown box.",
+      "question": {
+        "en": "Which word has the vowel /oʊ/ (UK /əʊ/)?",
+        "th": "คำไหนมีสระ /oʊ/ (UK /əʊ/)"
+      },
+      "choices": [
+        "Open",
+        "brown",
+        "box"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pou-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เริ่มที่ โอ แล้วห่อปากเลื่อนไปทาง อู อย่าค้างเป็น โอ ยาวๆ"
+      },
+      "text": "yellow",
+      "ipa": "/ˈjeloʊ/"
+    },
+    {
+      "id": "pou-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เริ่มที่ โอ แล้วห่อปากเลื่อนไปทาง อู อย่าค้างเป็น โอ ยาวๆ"
+      },
+      "text": "window",
+      "ipa": "/ˈwɪndoʊ/"
+    },
+    {
+      "id": "pou-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เริ่มที่ โอ แล้วห่อปากเลื่อนไปทาง อู อย่าค้างเป็น โอ ยาวๆ"
+      },
+      "text": "photo",
+      "ipa": "/ˈfoʊtoʊ/"
+    },
+    {
+      "id": "pou-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีสระ โอว ต้องเลื่อนเสียงจนจบ"
+      },
+      "text": "my old phone",
+      "ipa": "/maɪ oʊld foʊn/"
+    },
+    {
+      "id": "pou-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีสระ โอว ต้องเลื่อนเสียงจนจบ"
+      },
+      "text": "a slow boat",
+      "ipa": "/ə sloʊ boʊt/"
+    },
+    {
+      "id": "pou-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีสระ โอว ต้องเลื่อนเสียงจนจบ"
+      },
+      "text": "Go home.",
+      "ipa": "/ɡoʊ hoʊm/"
+    },
+    {
+      "id": "pou-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค สระ โอว เลื่อนไปทาง อู ไม่ค้างเป็น ออ"
+      },
+      "text": "Open the window.",
+      "ipa": "/ˈoʊpən ðə ˈwɪndoʊ/"
+    },
+    {
+      "id": "pou-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค สระ โอว เลื่อนไปทาง อู ไม่ค้างเป็น ออ"
+      },
+      "text": "I know a good joke.",
+      "ipa": "/aɪ noʊ ə ɡʊd dʒoʊk/"
+    },
+    {
+      "id": "pou-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ou"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค สระ โอว เลื่อนไปทาง อู ไม่ค้างเป็น ออ"
+      },
+      "text": "My dad goes home by boat.",
+      "ipa": "/maɪ dæd ɡoʊz hoʊm baɪ boʊt/"
+    }
+  ]
+}

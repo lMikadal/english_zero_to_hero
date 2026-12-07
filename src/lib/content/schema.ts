@@ -1,6 +1,7 @@
 // Zod schemas for lesson and vocab files. Keep in sync with docs/CONTENT_SCHEMA.md.
 // Every object is strict: unknown keys are errors, so typos in content are caught.
 import { z } from "zod";
+import { ipaTokens } from "./rules/pronunciation";
 import { ROLEPLAY_MAX_GOALS, ROLEPLAY_MAX_TURNS, ROLEPLAY_MIN_TURNS } from "@/lib/answers/roleplay";
 
 export const CEFR_LEVELS = ["preA1", "A1", "A2", "B1", "B2", "C1"] as const;
@@ -194,7 +195,16 @@ export function phonemeDrillIdKind(id: string): { code: string; kind: string } |
   const m = PHONEME_DRILL_ID_PATTERN.exec(id);
   return m ? { code: m[1], kind: m[2] } : null;
 }
-const ipaSymbol = z.string().regex(/^\/[^\s/]+\/$/, "must be one IPA symbol between slashes, e.g. /θ/");
+const DRILL_VOWEL = /^[aeiouæɑɒɔəɛɜɪʊʌɐ]/;
+/**
+ * A sound of a drill file between slashes: phonemes as the bank writes them. No tie bar or combining mark (t͡ʃ, ɑ̃: the bank
+ * writes tʃ and has no nasal vowels, so such a symbol never matches) and no r after a vowel (/ɑːr/: the checks read the
+ * r-coloured US vowel as the vowel itself, so "r" would never match).
+ */
+const ipaSymbol = z.string().regex(/^\/[^\s/]+\/$/, "must be one IPA symbol between slashes, e.g. /θ/")
+  .refine((s) => !/\p{M}/u.test(s), "no tie bar or combining mark: write the phonemes as the bank does (tʃ, not t͡ʃ)")
+  .refine((s) => !ipaTokens(s).some((t, i, all) => t === "r" && i > 0 && DRILL_VOWEL.test(all[i - 1])), "no r after a vowel (/ɑːr/): the checks read an r-coloured vowel as the vowel, write /ɑː/");
+const hasVowel = (s: string) => ipaTokens(s).some((t) => DRILL_VOWEL.test(t));
 const drillFields = {
   id: z.string().regex(PHONEME_DRILL_ID_PATTERN, "drill exercise id must look like p<code>-<pair|listen|say>-NN, e.g. pth-pair-01"),
   /** Required here (optional in lessons): it must name the file's sound (rule "phoneme-drill"), so every attempt gets its tag. */
@@ -208,7 +218,12 @@ export const phonemeDrillExerciseSchema = z.discriminatedUnion("type", [
 ]);
 export const phonemeDrillSchema = z.strictObject({
   phoneme: z.string().regex(PHONEME_DRILL_CODE_PATTERN, "phoneme code must be lower-case letters (the code of phoneme_intro.phoneme)"),
+  /** The file's sound as the lessons write it (US): one phoneme (/θ/) or a sequence (/st/, /ɪz/); rule phoneme-drill reads it. */
   ipa: ipaSymbol,
+  /** The UK symbol of the same sound when the bank writes it differently (/ɑː/ US, /ɒ/ UK); checked against the lesson's example words. */
+  ipaUk: ipaSymbol.optional(),
+  /** More sequences the same lesson teaches with `ipa` (/st/ with /sk/ /sp/): a sequence file only. */
+  alsoIpa: z.array(ipaSymbol).min(1).optional(),
   /** The sounds Thai learners put in its place; a minimal pair that swaps the sound must swap it with one of these. */
   contrast: z.array(ipaSymbol).min(1).optional(),
   title: bilingual,
@@ -220,6 +235,13 @@ export const phonemeDrillSchema = z.strictObject({
     z.strictObject({ ipa: z.strictObject({ us: text, uk: text }), th: thai }),
   ).optional(),
   exercises: z.array(phonemeDrillExerciseSchema).min(1),
+}).superRefine((d, ctx) => {
+  if (d.ipaUk && ipaTokens(d.ipaUk).length !== ipaTokens(d.ipa).length) ctx.addIssue({ code: "custom", path: ["ipaUk"], message: `ipaUk ${d.ipaUk} must have as many phonemes as ipa ${d.ipa} (it is the same sound written for the UK)` });
+  const also = d.alsoIpa ?? [];
+  if (new Set(also).size !== also.length) ctx.addIssue({ code: "custom", path: ["alsoIpa"], message: "alsoIpa entries must be unique" });
+  for (const s of also) {
+    if (hasVowel(s) !== hasVowel(d.ipa)) ctx.addIssue({ code: "custom", path: ["alsoIpa"], message: `alsoIpa ${s} is not the same kind as ipa ${d.ipa} (a cluster has no vowel, an ending has one)` });
+  }
 });
 export type PhonemeDrill = z.infer<typeof phonemeDrillSchema>;
 export type PhonemeDrillExercise = z.infer<typeof phonemeDrillExerciseSchema>;

@@ -1,0 +1,730 @@
+{
+  "phoneme": "id",
+  "ipa": "/ɪd/",
+  "contrast": [
+    "/s/",
+    "/z/"
+  ],
+  "title": {
+    "en": "The ending /ɪd/ (wanted, needed)",
+    "th": "เสียงท้าย -ed /ɪd/"
+  },
+  "tipTh": "เมื่อกริยาลงท้ายด้วยเสียง t หรือ d รูปอดีต -ed จะเพิ่มพยางค์ /ɪd/ (อิด) เช่น want เป็น wanted (ว้อน-ทิด) และ need เป็น needed (นี-ดิด) คนไทยมักทิ้งพยางค์นี้ ทำให้ wanted ฟังเป็น want และ waited ฟังเป็น wait หรือทำกลับกัน คือเพิ่มพยางค์ให้ทุกคำที่สะกดด้วย ed ทำให้ walked (ว็อกท์) กลายเป็น ว็อก-คิด ซึ่งผิด กริยาที่ลงท้ายด้วยเสียงอื่น -ed เป็นแค่ t หรือ d ติดท้ายคำ ไม่เพิ่มพยางค์ หลังเสียงไม่ก้อง -ed เป็น t (walked, helped) หลังเสียงก้องเป็น d (played)",
+  "glossary": {
+    "wanted": {
+      "ipa": {
+        "us": "/ˈwɑːntɪd/",
+        "uk": "/ˈwɒntɪd/"
+      },
+      "th": "ต้องการ (รูปอดีตของ want)"
+    },
+    "wants": {
+      "ipa": {
+        "us": "/wɑːnts/",
+        "uk": "/wɒnts/"
+      },
+      "th": "ต้องการ (ใช้กับ he/she/it)"
+    },
+    "needed": {
+      "ipa": {
+        "us": "/ˈniːdɪd/",
+        "uk": "/ˈniːdɪd/"
+      },
+      "th": "ต้องการ, จำเป็น (รูปอดีตของ need)"
+    },
+    "needs": {
+      "ipa": {
+        "us": "/niːdz/",
+        "uk": "/niːdz/"
+      },
+      "th": "ต้องการ (ใช้กับ he/she/it)"
+    },
+    "started": {
+      "ipa": {
+        "us": "/ˈstɑːrtɪd/",
+        "uk": "/ˈstɑːtɪd/"
+      },
+      "th": "เริ่ม (รูปอดีตของ start)"
+    },
+    "starts": {
+      "ipa": {
+        "us": "/stɑːrts/",
+        "uk": "/stɑːts/"
+      },
+      "th": "เริ่ม (ใช้กับ he/she/it)"
+    },
+    "visited": {
+      "ipa": {
+        "us": "/ˈvɪzɪtɪd/",
+        "uk": "/ˈvɪzɪtɪd/"
+      },
+      "th": "ไปเยี่ยม (รูปอดีตของ visit)"
+    },
+    "waited": {
+      "ipa": {
+        "us": "/ˈweɪtɪd/",
+        "uk": "/ˈweɪtɪd/"
+      },
+      "th": "รอ (รูปอดีตของ wait)"
+    },
+    "waits": {
+      "ipa": {
+        "us": "/weɪts/",
+        "uk": "/weɪts/"
+      },
+      "th": "รอ (ใช้กับ he/she/it)"
+    },
+    "ended": {
+      "ipa": {
+        "us": "/ˈendɪd/",
+        "uk": "/ˈendɪd/"
+      },
+      "th": "จบ (รูปอดีตของ end)"
+    },
+    "ends": {
+      "ipa": {
+        "us": "/endz/",
+        "uk": "/endz/"
+      },
+      "th": "จบ (ใช้กับ he/she/it)"
+    },
+    "painted": {
+      "ipa": {
+        "us": "/ˈpeɪntɪd/",
+        "uk": "/ˈpeɪntɪd/"
+      },
+      "th": "ทาสี (รูปอดีตของ paint)"
+    },
+    "added": {
+      "ipa": {
+        "us": "/ˈædɪd/",
+        "uk": "/ˈædɪd/"
+      },
+      "th": "เพิ่ม (รูปอดีตของ add)"
+    },
+    "hated": {
+      "ipa": {
+        "us": "/ˈheɪtɪd/",
+        "uk": "/ˈheɪtɪd/"
+      },
+      "th": "เกลียด (รูปอดีตของ hate)"
+    },
+    "landed": {
+      "ipa": {
+        "us": "/ˈlændɪd/",
+        "uk": "/ˈlændɪd/"
+      },
+      "th": "(เครื่องบิน) ลงจอด (รูปอดีตของ land)"
+    },
+    "counted": {
+      "ipa": {
+        "us": "/ˈkaʊntɪd/",
+        "uk": "/ˈkaʊntɪd/"
+      },
+      "th": "นับ (รูปอดีตของ count)"
+    },
+    "walked": {
+      "ipa": {
+        "us": "/wɔːkt/",
+        "uk": "/wɔːkt/"
+      },
+      "th": "เดิน (รูปอดีตของ walk)"
+    },
+    "helped": {
+      "ipa": {
+        "us": "/helpt/",
+        "uk": "/helpt/"
+      },
+      "th": "ช่วย (รูปอดีตของ help)"
+    },
+    "stopped": {
+      "ipa": {
+        "us": "/stɑːpt/",
+        "uk": "/stɒpt/"
+      },
+      "th": "หยุด (รูปอดีตของ stop)"
+    },
+    "called": {
+      "ipa": {
+        "us": "/kɔːld/",
+        "uk": "/kɔːld/"
+      },
+      "th": "โทรหา (รูปอดีตของ call)"
+    },
+    "looked": {
+      "ipa": {
+        "us": "/lʊkt/",
+        "uk": "/lʊkt/"
+      },
+      "th": "มอง (รูปอดีตของ look)"
+    },
+    "decided": {
+      "ipa": {
+        "us": "/dɪˈsaɪdɪd/",
+        "uk": "/dɪˈsaɪdɪd/"
+      },
+      "th": "ตัดสินใจ (รูปอดีตของ decide)"
+    },
+    "rested": {
+      "ipa": {
+        "us": "/ˈrestɪd/",
+        "uk": "/ˈrestɪd/"
+      },
+      "th": "พัก (รูปอดีตของ rest)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pid-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีพยางค์ /ɪd/ เพิ่มหรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "want",
+          "b": "wanted",
+          "answer": "b"
+        },
+        {
+          "a": "need",
+          "b": "needed",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pid-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีพยางค์ /ɪd/ เพิ่มหรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "started",
+          "b": "start",
+          "answer": "a"
+        },
+        {
+          "a": "visited",
+          "b": "visit",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pid-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีพยางค์ /ɪd/ เพิ่มหรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "wait",
+          "b": "waited",
+          "answer": "b"
+        },
+        {
+          "a": "end",
+          "b": "ended",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pid-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีพยางค์ /ɪd/ เพิ่มหรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "painted",
+          "b": "paint",
+          "answer": "a"
+        },
+        {
+          "a": "added",
+          "b": "add",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pid-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำเป็นพยางค์ /ɪd/ (อดีต) หรือเสียง /s/ /z/ สั้นๆ (ปัจจุบัน) หรือไม่มีอะไรเพิ่ม แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "wanted",
+          "b": "wants",
+          "answer": "a"
+        },
+        {
+          "a": "needed",
+          "b": "needs",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pid-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีพยางค์ /ɪd/ เพิ่มหรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "hate",
+          "b": "hated",
+          "answer": "b"
+        },
+        {
+          "a": "land",
+          "b": "landed",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pid-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำเป็นพยางค์ /ɪd/ (อดีต) หรือเสียง /s/ /z/ สั้นๆ (ปัจจุบัน) หรือไม่มีอะไรเพิ่ม แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "started",
+          "b": "starts",
+          "answer": "a"
+        },
+        {
+          "a": "counted",
+          "b": "count",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pid-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "We wanted more.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "want",
+        "wanted"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pid-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "They need help.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "needed",
+        "need"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pid-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I started work.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "started",
+        "start"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pid-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "We paint the door.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "paint",
+        "painted"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pid-listen-05",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "They visited me.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "visit",
+        "visited"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pid-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "The class ends late.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "ended",
+        "ends"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pid-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "She waited there.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "waited",
+        "waits"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pid-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ -ed ออกเป็นพยางค์ /ɪd/ (ระวังคำที่สะกดด้วย ed แต่ออกเป็นแค่ t หรือ d)"
+      },
+      "audioText": "We walked and waited.",
+      "question": {
+        "en": "Which word ends in the extra syllable /ɪd/?",
+        "th": "คำไหนลงท้ายด้วยพยางค์ /ɪd/"
+      },
+      "choices": [
+        "walked",
+        "waited"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pid-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ -ed ออกเป็นพยางค์ /ɪd/ (ระวังคำที่สะกดด้วย ed แต่ออกเป็นแค่ t หรือ d)"
+      },
+      "audioText": "I looked at the painted wall.",
+      "question": {
+        "en": "Which word ends in the extra syllable /ɪd/?",
+        "th": "คำไหนลงท้ายด้วยพยางค์ /ɪd/"
+      },
+      "choices": [
+        "painted",
+        "looked"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pid-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ -ed ออกเป็นพยางค์ /ɪd/ (ระวังคำที่สะกดด้วย ed แต่ออกเป็นแค่ t หรือ d)"
+      },
+      "audioText": "They needed help, so I helped.",
+      "question": {
+        "en": "Which word ends in the extra syllable /ɪd/?",
+        "th": "คำไหนลงท้ายด้วยพยางค์ /ɪd/"
+      },
+      "choices": [
+        "needed",
+        "helped"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pid-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ -ed ออกเป็นพยางค์ /ɪd/ (ระวังคำที่สะกดด้วย ed แต่ออกเป็นแค่ t หรือ d)"
+      },
+      "audioText": "We stopped and started again.",
+      "question": {
+        "en": "Which word ends in the extra syllable /ɪd/?",
+        "th": "คำไหนลงท้ายด้วยพยางค์ /ɪd/"
+      },
+      "choices": [
+        "stopped",
+        "started"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pid-listen-12",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ -ed ออกเป็นพยางค์ /ɪd/ (ระวังคำที่สะกดด้วย ed แต่ออกเป็นแค่ t หรือ d)"
+      },
+      "audioText": "My dad called and visited me.",
+      "question": {
+        "en": "Which word ends in the extra syllable /ɪd/?",
+        "th": "คำไหนลงท้ายด้วยพยางค์ /ɪd/"
+      },
+      "choices": [
+        "called",
+        "dad",
+        "visited"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pid-listen-13",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ -ed ออกเป็นพยางค์ /ɪd/ (ระวังคำที่สะกดด้วย ed แต่ออกเป็นแค่ t หรือ d)"
+      },
+      "audioText": "The tired dog rested.",
+      "question": {
+        "en": "Which word ends in the extra syllable /ɪd/?",
+        "th": "คำไหนลงท้ายด้วยพยางค์ /ɪd/"
+      },
+      "choices": [
+        "rested",
+        "tired"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pid-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ท้ายคำมีพยางค์ อิด เพิ่ม อย่าทิ้ง"
+      },
+      "text": "visited",
+      "ipa": "/ˈvɪzɪtɪd/"
+    },
+    {
+      "id": "pid-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ท้ายคำมีพยางค์ อิด เพิ่ม อย่าทิ้ง"
+      },
+      "text": "needed",
+      "ipa": "/ˈniːdɪd/"
+    },
+    {
+      "id": "pid-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ท้ายคำมีพยางค์ อิด เพิ่ม อย่าทิ้ง"
+      },
+      "text": "decided",
+      "ipa": "/dɪˈsaɪdɪd/"
+    },
+    {
+      "id": "pid-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม กริยาที่ลงท้ายด้วย t หรือ d ต้องเพิ่มพยางค์ /ɪd/"
+      },
+      "text": "We started at eight.",
+      "ipa": "/wi ˈstɑːrtɪd ət eɪt/"
+    },
+    {
+      "id": "pid-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม กริยาที่ลงท้ายด้วย t หรือ d ต้องเพิ่มพยางค์ /ɪd/"
+      },
+      "text": "She needed a rest.",
+      "ipa": "/ʃi ˈniːdɪd ə rest/"
+    },
+    {
+      "id": "pid-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม กริยาที่ลงท้ายด้วย t หรือ d ต้องเพิ่มพยางค์ /ɪd/"
+      },
+      "text": "I painted it red.",
+      "ipa": "/aɪ ˈpeɪntɪd ɪt red/"
+    },
+    {
+      "id": "pid-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เพิ่มพยางค์ /ɪd/ เฉพาะหลังเสียง t และ d"
+      },
+      "text": "They wanted to play.",
+      "ipa": "/ðeɪ ˈwɑːntɪd tə pleɪ/"
+    },
+    {
+      "id": "pid-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เพิ่มพยางค์ /ɪd/ เฉพาะหลังเสียง t และ d"
+      },
+      "text": "I walked home and rested.",
+      "ipa": "/aɪ wɔːkt hoʊm ən ˈrestɪd/"
+    },
+    {
+      "id": "pid-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "id"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เพิ่มพยางค์ /ɪd/ เฉพาะหลังเสียง t และ d"
+      },
+      "text": "The film started and ended late.",
+      "ipa": "/ðə fɪlm ˈstɑːrtɪd ən ˈendɪd leɪt/"
+    }
+  ]
+}

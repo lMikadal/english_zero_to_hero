@@ -46,6 +46,26 @@ describe("phonemeDrillSchema", () => {
     expect(phonemeDrillSchema.safeParse({ ...validDrill, contrast: ["/t/ /s/"] }).success).toBe(false);
   });
 
+  it("takes an optional ipaUk (the UK symbol of a vowel that differs by accent) and alsoIpa (more sequences of the lesson)", () => {
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, phoneme: "aa", ipa: "/ɑː/", ipaUk: "/ɒ/" }).success).toBe(true);
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, phoneme: "st", ipa: "/st/", alsoIpa: ["/sk/", "/sp/"] }).success).toBe(true);
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, ipaUk: "ɒ" }).success).toBe(false);
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, alsoIpa: [] }).success).toBe(false);
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, alsoIpa: ["/sk/ /sp/"] }).success).toBe(false);
+  });
+
+  it("symbols: no tie bar, no combining mark, no r after a vowel; ipaUk as long as ipa; alsoIpa unique and the same kind as ipa", () => {
+    const st = { ...validDrill, phoneme: "st", ipa: "/st/" };
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, ipa: "/t͡ʃ/" }).success).toBe(false);
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, contrast: ["/ɑ̃/"] }).success).toBe(false);
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, contrast: ["/ɑːr/"] }).success).toBe(false);
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, phoneme: "ou", ipa: "/oʊ/", ipaUk: "/əʊə/" }).success).toBe(false);
+    expect(phonemeDrillSchema.safeParse({ ...st, alsoIpa: ["/sk/", "/sk/"] }).success).toBe(false);
+    expect(phonemeDrillSchema.safeParse({ ...st, alsoIpa: ["/ɪz/"] }).success).toBe(false);
+    expect(phonemeDrillSchema.safeParse({ ...st, alsoIpa: ["/sk/"] }).success).toBe(true);
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, ipa: "/tʃ/", contrast: ["/dʒ/", "/ʃ/"] }).success).toBe(true);
+  });
+
   it("glossary keys are lower-case words", () => {
     expect(phonemeDrillSchema.safeParse({ ...validDrill, glossary: { Tenth: validDrill.glossary.tenth } }).success).toBe(false);
   });

@@ -1,0 +1,613 @@
+{
+  "phoneme": "st",
+  "ipa": "/st/",
+  "alsoIpa": [
+    "/sk/",
+    "/sp/"
+  ],
+  "title": {
+    "en": "The clusters /st/, /sk/ and /sp/",
+    "th": "เสียงควบ /st/ /sk/ /sp/"
+  },
+  "tipTh": "st, sk และ sp ต้องออกสองเสียงติดกัน ไม่มีสระคั่น และไม่ทิ้งตัวใดตัวหนึ่ง ต้นคำ ให้ลากเสียง ซ สั้นๆ แล้วต่อ t, k หรือ p ทันที เสียงหลัง s ไม่มีลมพ่น จึงคล้าย ต ก ป ของไทย คนไทยมักทิ้ง s ทำให้ stop ฟังเป็น top และ school ฟังเป็น cool หรือแทรกสระ ทำให้ sport ฟังเป็น support ท้ายคำ เช่น best, east, coast ต้องได้ยินลม ซ ก่อนปิดด้วย t เบาๆ ถ้าทิ้ง s คำจะกลายเป็น bet, eat, coat ถ้าทิ้ง t คำจะกลายเป็นอีกคำ เช่น guest เป็น guess",
+  "glossary": {
+    "spin": {
+      "ipa": {
+        "us": "/spɪn/",
+        "uk": "/spɪn/"
+      },
+      "th": "หมุน"
+    },
+    "best": {
+      "ipa": {
+        "us": "/best/",
+        "uk": "/best/"
+      },
+      "th": "ดีที่สุด"
+    },
+    "slowly": {
+      "ipa": {
+        "us": "/ˈsloʊli/",
+        "uk": "/ˈsləʊli/"
+      },
+      "th": "อย่างช้าๆ"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pst-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าต้นคำมีเสียงควบสองเสียง (เช่น st, sp) หรือเหลือเสียงเดียว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "stay",
+          "b": "say",
+          "answer": "a"
+        },
+        {
+          "a": "stand",
+          "b": "sand",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pst-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมี st ครบ หรือเหลือเสียงเดียว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "eat",
+          "b": "east",
+          "answer": "a"
+        },
+        {
+          "a": "coat",
+          "b": "coast",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pst-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "guest",
+          "b": "guess",
+          "answer": "b"
+        },
+        {
+          "a": "stop",
+          "b": "top",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pst-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าต้นคำมีเสียงควบสองเสียง (เช่น st, sp) หรือเหลือเสียงเดียว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "school",
+          "b": "cool",
+          "answer": "a"
+        },
+        {
+          "a": "ski",
+          "b": "key",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pst-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าต้นคำมีเสียงควบสองเสียง (เช่น st, sp) หรือเหลือเสียงเดียว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "pot",
+          "b": "spot",
+          "answer": "b"
+        },
+        {
+          "a": "soon",
+          "b": "spoon",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pst-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าต้นคำมีเสียงควบสองเสียง (เช่น st, sp) หรือเหลือเสียงเดียว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "spare",
+          "b": "pair",
+          "answer": "b"
+        },
+        {
+          "a": "speed",
+          "b": "seed",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pst-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่า s ติดกับเสียงถัดไปโดยไม่มีสระคั่น และไม่มีเสียงหายไป แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "support",
+          "b": "sport",
+          "answer": "b"
+        },
+        {
+          "a": "sore",
+          "b": "store",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pst-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมี st ครบ หรือเหลือเสียงเดียว แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "best",
+          "b": "bet",
+          "answer": "a"
+        },
+        {
+          "a": "west",
+          "b": "wet",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pst-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "That's the bet.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bet",
+        "best"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pst-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "It's a nice coast.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "coast",
+        "coat"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pst-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Can you spin it?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "pin",
+        "spin"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pst-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "What a waste!",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "waste",
+        "wait"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pst-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Can you sell it?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "spell",
+        "sell"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pst-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I want to send it.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "send",
+        "spend"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pst-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at that pot.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "spot",
+        "pot"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pst-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง s ติดกับ t, k หรือ p โดยไม่มีสระคั่น (ระวังคำที่สะกดด้วย st แต่ไม่ออกเสียง t และคำที่ s กับ t มีสระคั่น)"
+      },
+      "audioText": "Listen to the story.",
+      "question": {
+        "en": "Which word has /st/, /sk/ or /sp/ (two sounds together)?",
+        "th": "คำไหนมีเสียงควบ /st/ /sk/ หรือ /sp/"
+      },
+      "choices": [
+        "Listen",
+        "story"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pst-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง s ติดกับ t, k หรือ p โดยไม่มีสระคั่น (ระวังคำที่สะกดด้วย st แต่ไม่ออกเสียง t และคำที่ s กับ t มีสระคั่น)"
+      },
+      "audioText": "My sister is in the city.",
+      "question": {
+        "en": "Which word has /st/, /sk/ or /sp/ (two sounds together)?",
+        "th": "คำไหนมีเสียงควบ /st/ /sk/ หรือ /sp/"
+      },
+      "choices": [
+        "sister",
+        "city"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pst-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง s ติดกับ t, k หรือ p โดยไม่มีสระคั่น (ระวังคำที่สะกดด้วย st แต่ไม่ออกเสียง t และคำที่ s กับ t มีสระคั่น)"
+      },
+      "audioText": "The castle is next to the sea.",
+      "question": {
+        "en": "Which word has /st/, /sk/ or /sp/ (two sounds together)?",
+        "th": "คำไหนมีเสียงควบ /st/ /sk/ หรือ /sp/"
+      },
+      "choices": [
+        "castle",
+        "next"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pst-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง s ติดกับ t, k หรือ p โดยไม่มีสระคั่น (ระวังคำที่สะกดด้วย st แต่ไม่ออกเสียง t และคำที่ s กับ t มีสระคั่น)"
+      },
+      "audioText": "Please speak slowly.",
+      "question": {
+        "en": "Which word has /st/, /sk/ or /sp/ (two sounds together)?",
+        "th": "คำไหนมีเสียงควบ /st/ /sk/ หรือ /sp/"
+      },
+      "choices": [
+        "Please",
+        "slowly",
+        "speak"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pst-listen-12",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง s ติดกับ t, k หรือ p โดยไม่มีสระคั่น (ระวังคำที่สะกดด้วย st แต่ไม่ออกเสียง t และคำที่ s กับ t มีสระคั่น)"
+      },
+      "audioText": "Sit at your desk.",
+      "question": {
+        "en": "Which word has /st/, /sk/ or /sp/ (two sounds together)?",
+        "th": "คำไหนมีเสียงควบ /st/ /sk/ หรือ /sp/"
+      },
+      "choices": [
+        "desk",
+        "Sit"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pst-listen-13",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง s ติดกับ t, k หรือ p โดยไม่มีสระคั่น (ระวังคำที่สะกดด้วย st แต่ไม่ออกเสียง t และคำที่ s กับ t มีสระคั่น)"
+      },
+      "audioText": "I set the table for breakfast.",
+      "question": {
+        "en": "Which word has /st/, /sk/ or /sp/ (two sounds together)?",
+        "th": "คำไหนมีเสียงควบ /st/ /sk/ หรือ /sp/"
+      },
+      "choices": [
+        "set",
+        "breakfast"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pst-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม s กับเสียงถัดไปติดกัน ไม่มีสระคั่น"
+      },
+      "text": "student",
+      "ipa": "/ˈstuːdnt/"
+    },
+    {
+      "id": "pst-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม s กับเสียงถัดไปติดกัน ไม่มีสระคั่น"
+      },
+      "text": "breakfast",
+      "ipa": "/ˈbrekfəst/"
+    },
+    {
+      "id": "pst-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม s กับเสียงถัดไปติดกัน ไม่มีสระคั่น"
+      },
+      "text": "sky",
+      "ipa": "/skaɪ/"
+    },
+    {
+      "id": "pst-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำต้องได้ยินเสียงควบครบทั้งสองเสียง ทั้งต้นคำและท้ายคำ"
+      },
+      "text": "the best story",
+      "ipa": "/ðə best ˈstɔːri/"
+    },
+    {
+      "id": "pst-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำต้องได้ยินเสียงควบครบทั้งสองเสียง ทั้งต้นคำและท้ายคำ"
+      },
+      "text": "east and west",
+      "ipa": "/iːst ən west/"
+    },
+    {
+      "id": "pst-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำต้องได้ยินเสียงควบครบทั้งสองเสียง ทั้งต้นคำและท้ายคำ"
+      },
+      "text": "a small space",
+      "ipa": "/ə smɔːl speɪs/"
+    },
+    {
+      "id": "pst-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค อย่าแทรกสระในเสียงควบ และอย่าทิ้ง s หรือ t ท้ายคำ"
+      },
+      "text": "Stop at the next street.",
+      "ipa": "/stɑːp ət ðə nekst striːt/"
+    },
+    {
+      "id": "pst-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค อย่าแทรกสระในเสียงควบ และอย่าทิ้ง s หรือ t ท้ายคำ"
+      },
+      "text": "I speak English at school.",
+      "ipa": "/aɪ spiːk ˈɪŋɡlɪʃ ət skuːl/"
+    },
+    {
+      "id": "pst-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "st"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค อย่าแทรกสระในเสียงควบ และอย่าทิ้ง s หรือ t ท้ายคำ"
+      },
+      "text": "My sister is a student.",
+      "ipa": "/maɪ ˈsɪstər ɪz ə ˈstuːdnt/"
+    }
+  ]
+}

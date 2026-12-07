@@ -1,0 +1,541 @@
+{
+  "phoneme": "ld",
+  "ipa": "/ld/",
+  "title": {
+    "en": "The final cluster /ld/",
+    "th": "เสียงควบท้ายคำ /ld/"
+  },
+  "tipTh": "ท้ายคำอย่าง cold, old และ child ต้องได้ยินทั้ง l และ d ติดกัน ให้ปลายลิ้นแตะเหงือกหลังฟันบนออกเสียง l ค้างไว้ แล้วกดลิ้นที่เดิมปล่อยเป็น d เบาๆ โดยไม่ยกลิ้นออกก่อน คนไทยมักทิ้ง d ทำให้ cold ฟังเป็น coal และ gold ฟังเป็น goal หรือทิ้ง l (บางคนออกเป็น ว) ทำให้ cold ฟังเป็น code และ wild ฟังเป็น wide ล ท้ายคำแบบไทยมักกลายเป็น น (bill ฟังเป็น บิน) ให้ค้างปลายลิ้นไว้เป็นเสียง l จริง ระวังคำที่สะกดด้วย l แต่ไม่ออกเสียง l เช่น could, would, should, walk, half",
+  "glossary": {
+    "held": {
+      "ipa": {
+        "us": "/held/",
+        "uk": "/held/"
+      },
+      "th": "ถือ (รูปอดีตของ hold)"
+    },
+    "called": {
+      "ipa": {
+        "us": "/kɔːld/",
+        "uk": "/kɔːld/"
+      },
+      "th": "โทรหา, เรียก (รูปอดีตของ call)"
+    },
+    "smiled": {
+      "ipa": {
+        "us": "/smaɪld/",
+        "uk": "/smaɪld/"
+      },
+      "th": "ยิ้ม (รูปอดีตของ smile)"
+    },
+    "filled": {
+      "ipa": {
+        "us": "/fɪld/",
+        "uk": "/fɪld/"
+      },
+      "th": "เติมจนเต็ม (รูปอดีตของ fill)"
+    },
+    "walked": {
+      "ipa": {
+        "us": "/wɔːkt/",
+        "uk": "/wɔːkt/"
+      },
+      "th": "เดิน (รูปอดีตของ walk)"
+    },
+    "made": {
+      "ipa": {
+        "us": "/meɪd/",
+        "uk": "/meɪd/"
+      },
+      "th": "ทำ (รูปอดีตของ make)"
+    },
+    "mailed": {
+      "ipa": {
+        "us": "/meɪld/",
+        "uk": "/meɪld/"
+      },
+      "th": "ส่งทางไปรษณีย์ (รูปอดีตของ mail)"
+    },
+    "fooled": {
+      "ipa": {
+        "us": "/fuːld/",
+        "uk": "/fuːld/"
+      },
+      "th": "หลอก (รูปอดีตของ fool)"
+    },
+    "ruled": {
+      "ipa": {
+        "us": "/ruːld/",
+        "uk": "/ruːld/"
+      },
+      "th": "ปกครอง (รูปอดีตของ rule)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pld-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำครบทั้ง l และ d หรือหายไปเสียงหนึ่ง แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "cold",
+          "b": "coal",
+          "answer": "a"
+        },
+        {
+          "a": "wild",
+          "b": "wide",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pld-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำครบทั้ง l และ d หรือหายไปเสียงหนึ่ง แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "goal",
+          "b": "gold",
+          "answer": "b"
+        },
+        {
+          "a": "feed",
+          "b": "field",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pld-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำครบทั้ง l และ d หรือหายไปเสียงหนึ่ง แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "hold",
+          "b": "hole",
+          "answer": "b"
+        },
+        {
+          "a": "held",
+          "b": "head",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pld-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำครบทั้ง l และ d หรือหายไปเสียงหนึ่ง แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "feel",
+          "b": "field",
+          "answer": "a"
+        },
+        {
+          "a": "made",
+          "b": "mailed",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pld-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำครบทั้ง l และ d หรือหายไปเสียงหนึ่ง แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "fooled",
+          "b": "food",
+          "answer": "a"
+        },
+        {
+          "a": "ruled",
+          "b": "rude",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pld-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "These shoes are wide.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "wide",
+        "wild"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pld-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "She mailed them.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "made",
+        "mailed"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pld-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "They called us.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "called",
+        "call"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pld-listen-04",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "They smile at me.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "smiled",
+        "smile"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pld-listen-05",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I filled it.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "fill",
+        "filled"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pld-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ท้ายคำมีเสียง l ต่อด้วย d (ระวังคำที่สะกดด้วย l แต่ไม่ออกเสียง l)"
+      },
+      "audioText": "I could hold the baby.",
+      "question": {
+        "en": "Which word has /ld/?",
+        "th": "คำไหนมีเสียง /ld/"
+      },
+      "choices": [
+        "could",
+        "hold"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pld-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ท้ายคำมีเสียง l ต่อด้วย d (ระวังคำที่สะกดด้วย l แต่ไม่ออกเสียง l)"
+      },
+      "audioText": "Half the milk is cold.",
+      "question": {
+        "en": "Which word has /ld/?",
+        "th": "คำไหนมีเสียง /ld/"
+      },
+      "choices": [
+        "Half",
+        "milk",
+        "cold"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pld-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ท้ายคำมีเสียง l ต่อด้วย d (ระวังคำที่สะกดด้วย l แต่ไม่ออกเสียง l)"
+      },
+      "audioText": "Would you build one?",
+      "question": {
+        "en": "Which word has /ld/?",
+        "th": "คำไหนมีเสียง /ld/"
+      },
+      "choices": [
+        "build",
+        "Would"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pld-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ท้ายคำมีเสียง l ต่อด้วย d (ระวังคำที่สะกดด้วย l แต่ไม่ออกเสียง l)"
+      },
+      "audioText": "We walked in the field.",
+      "question": {
+        "en": "Which word has /ld/?",
+        "th": "คำไหนมีเสียง /ld/"
+      },
+      "choices": [
+        "walked",
+        "field"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pld-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ท้ายคำมีเสียง l ต่อด้วย d (ระวังคำที่สะกดด้วย l แต่ไม่ออกเสียง l)"
+      },
+      "audioText": "My child should sleep.",
+      "question": {
+        "en": "Which word has /ld/?",
+        "th": "คำไหนมีเสียง /ld/"
+      },
+      "choices": [
+        "child",
+        "should",
+        "sleep"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pld-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ท้ายคำมีเสียง l ต่อด้วย d (ระวังคำที่สะกดด้วย l แต่ไม่ออกเสียง l)"
+      },
+      "audioText": "Talk to the old man.",
+      "question": {
+        "en": "Which word has /ld/?",
+        "th": "คำไหนมีเสียง /ld/"
+      },
+      "choices": [
+        "old",
+        "Talk"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pld-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ค้างเสียง l แล้วปิดด้วย d เบาๆ ไม่ทิ้งเสียงใด"
+      },
+      "text": "cold",
+      "ipa": "/koʊld/"
+    },
+    {
+      "id": "pld-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ค้างเสียง l แล้วปิดด้วย d เบาๆ ไม่ทิ้งเสียงใด"
+      },
+      "text": "world",
+      "ipa": "/wɜːrld/"
+    },
+    {
+      "id": "pld-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ค้างเสียง l แล้วปิดด้วย d เบาๆ ไม่ทิ้งเสียงใด"
+      },
+      "text": "child",
+      "ipa": "/tʃaɪld/"
+    },
+    {
+      "id": "pld-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่ลงท้ายด้วย ld ต้องได้ยินทั้ง l และ d"
+      },
+      "text": "a cold night",
+      "ipa": "/ə koʊld naɪt/"
+    },
+    {
+      "id": "pld-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่ลงท้ายด้วย ld ต้องได้ยินทั้ง l และ d"
+      },
+      "text": "hold my hand",
+      "ipa": "/hoʊld maɪ hænd/"
+    },
+    {
+      "id": "pld-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่ลงท้ายด้วย ld ต้องได้ยินทั้ง l และ d"
+      },
+      "text": "the whole world",
+      "ipa": "/ðə hoʊl wɜːrld/"
+    },
+    {
+      "id": "pld-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค ท้ายคำ ld อย่าออกเป็น ว หรือทิ้ง d"
+      },
+      "text": "My child is cold.",
+      "ipa": "/maɪ tʃaɪld ɪz koʊld/"
+    },
+    {
+      "id": "pld-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค ท้ายคำ ld อย่าออกเป็น ว หรือทิ้ง d"
+      },
+      "text": "Hold the cold bottle.",
+      "ipa": "/hoʊld ðə koʊld ˈbɑːtl/"
+    },
+    {
+      "id": "pld-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ld"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค ท้ายคำ ld อย่าออกเป็น ว หรือทิ้ง d"
+      },
+      "text": "The old man called his child.",
+      "ipa": "/ði oʊld mæn kɔːld hɪz tʃaɪld/"
+    }
+  ]
+}
