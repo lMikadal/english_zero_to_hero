@@ -40,13 +40,14 @@ english_zero_to_hero/
 │   └── checkpoints/        # แบบทดสอบประจำเดือน checkpoint-030.json … 360 (ว่างได้; ดู CONTENT_SCHEMA.md หัวข้อ Checkpoint)
 ├── public/
 │   ├── audio/              # ไฟล์ TTS ที่สร้างแล้ว (<hash>.mp3)
-│   └── icons/              # ไอคอน PWA (192, 512, maskable, apple-touch-icon)
 ├── scripts/
 │   ├── validate-content.ts # pnpm content:validate
 │   └── generate-audio.ts   # pnpm audio:generate
 ├── src/
 │   ├── app/                # Next.js routes
 │   │   ├── manifest.ts          # Web App Manifest
+│   │   ├── icons/[file]/        # ไอคอนใน manifest (192, 512, maskable) สร้างด้วย next/og; icon.tsx, apple-icon.tsx = favicon, apple-touch-icon (โค้ดรวม: lib/pwa)
+│   │   ├── install/             # หน้าวิธีติดตั้งลงหน้าจอโฮม (ไม่มีแถบเมนู ลิงก์จาก /settings)
 │   │   ├── sw.ts                # Service Worker (Serwist)
 │   │   ├── ~offline/            # หน้าที่แสดงเมื่อออฟไลน์และยังไม่มี cache
 │   │   ├── (main)/              # หน้าที่มีแถบเมนูหลัก: / , practice, progress, settings (layout.tsx ใส่ MainNav)
@@ -156,7 +157,8 @@ english_zero_to_hero/
 
 **Manifest** (`src/app/manifest.ts`)
 - `name: "English Zero to Hero"`, `short_name: "EZH"`, `display: "standalone"`, `start_url: "/today"`, `lang: "th"`
-- ไอคอน 192/512 px + maskable และ `apple-touch-icon` สำหรับ iOS
+- ไอคอน 192/512 px + maskable และ `apple-touch-icon` สำหรับ iOS: วาดในโค้ดด้วย `next/og` (`src/lib/pwa/icon.tsx`, ตัว "EZ" เป็นรูป SVG จึงไม่ต้องโหลดฟอนต์) ไม่มีไฟล์ภาพใน repo สีที่ CSS variable ใช้ไม่ได้ (manifest, theme-color, ไอคอน) อยู่ใน `src/lib/pwa/brand-colors.ts` ที่เดียว ซึ่งเทสต์เทียบกับ token ใน `globals.css`
+- `appleWebApp.statusBarStyle: "default"` (ห้าม `black-translucent`: หน้าไม่มี padding ด้านบนสำหรับ safe area)
 - `shortcuts`: "บทเรียนวันนี้" (`/today`) และ "ทบทวนคำศัพท์" (`/review`)
 
 **Service Worker cache strategy**

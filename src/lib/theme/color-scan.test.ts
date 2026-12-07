@@ -96,7 +96,9 @@ describe("colour guard self-test: real tokens and non-colour utilities are allow
 
 describe("no raw or invented colours in src/ (use the tokens in src/app/globals.css)", () => {
   // Token definitions and the guard itself (its self-tests contain deliberate violations). Migrations are SQL/JSON, not UI.
-  const EXEMPT = new Set(["src/app/globals.css", "src/lib/theme/color-scan.ts", "src/lib/theme/color-scan.test.ts", "src/lib/theme/tokens.test.ts"]);
+  // brand-colors.ts: literals for what cannot read CSS variables (manifest, theme-color, next/og icons); its test keeps
+  // them equal to the tokens.
+  const EXEMPT = new Set(["src/app/globals.css", "src/lib/theme/color-scan.ts", "src/lib/theme/color-scan.test.ts", "src/lib/theme/tokens.test.ts", "src/lib/pwa/brand-colors.ts"]);
   const BINARY = /\.(png|jpe?g|gif|webp|ico|woff2?|mp3|wav|ogg)$/i;
   function walk(dir: string): string[] {
     return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
