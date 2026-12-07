@@ -1,0 +1,621 @@
+{
+  "phoneme": "ch",
+  "ipa": "/tʃ/",
+  "contrast": [
+    "/dʒ/",
+    "/ʃ/"
+  ],
+  "title": {
+    "en": "The sound /tʃ/",
+    "th": "เสียง /tʃ/"
+  },
+  "tipTh": "เสียง /tʃ/ ให้ปลายลิ้นแตะเหงือกหลังฟันบนให้สนิท ห่อปากเล็กน้อย แล้วระเบิดลมออก คอไม่สั่น ใกล้กับ ช ในภาษาไทย ส่วน /dʒ/ ทำท่าเดียวกันแต่คอสั่น และ /ʃ/ ลิ้นไม่แตะ ปล่อยลมไหลต่อเนื่อง คนไทยมักใช้ ช เสียงเดียวแทนทั้ง /tʃ/ และ /ʃ/ จน chip กับ ship ฟังเหมือนกัน และใช้ จ หรือ ช แทน /dʒ/ จน jeep กับ cheap ฟังเหมือนกัน ท้ายคำต้องออกเสียงให้ครบ teach ไม่ใช่ tea แต่อย่าเติมสระท้ายเป็น ทีชเชอะ",
+  "glossary": {
+    "jeep": {
+      "ipa": {
+        "us": "/dʒiːp/",
+        "uk": "/dʒiːp/"
+      },
+      "th": "รถจี๊ป"
+    },
+    "choke": {
+      "ipa": {
+        "us": "/tʃoʊk/",
+        "uk": "/tʃəʊk/"
+      },
+      "th": "สำลัก"
+    },
+    "ridge": {
+      "ipa": {
+        "us": "/rɪdʒ/",
+        "uk": "/rɪdʒ/"
+      },
+      "th": "สันเขา"
+    },
+    "chin": {
+      "ipa": {
+        "us": "/tʃɪn/",
+        "uk": "/tʃɪn/"
+      },
+      "th": "คาง"
+    },
+    "gin": {
+      "ipa": {
+        "us": "/dʒɪn/",
+        "uk": "/dʒɪn/"
+      },
+      "th": "เหล้ายิน"
+    },
+    "chunk": {
+      "ipa": {
+        "us": "/tʃʌŋk/",
+        "uk": "/tʃʌŋk/"
+      },
+      "th": "ก้อนใหญ่, ชิ้นโต"
+    },
+    "junk": {
+      "ipa": {
+        "us": "/dʒʌŋk/",
+        "uk": "/dʒʌŋk/"
+      },
+      "th": "ของไร้ค่า"
+    },
+    "shoes": {
+      "ipa": {
+        "us": "/ʃuːz/",
+        "uk": "/ʃuːz/"
+      },
+      "th": "รองเท้า (หลายข้าง)"
+    },
+    "chew": {
+      "ipa": {
+        "us": "/tʃuː/",
+        "uk": "/tʃuː/"
+      },
+      "th": "เคี้ยว"
+    },
+    "mash": {
+      "ipa": {
+        "us": "/mæʃ/",
+        "uk": "/mæʃ/"
+      },
+      "th": "บดให้ละเอียด"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pch-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "chip",
+          "b": "ship",
+          "answer": "a"
+        },
+        {
+          "a": "chew",
+          "b": "shoe",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pch-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "jeep",
+          "b": "cheap",
+          "answer": "a"
+        },
+        {
+          "a": "share",
+          "b": "chair",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pch-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "choose",
+          "b": "shoes",
+          "answer": "b"
+        },
+        {
+          "a": "choke",
+          "b": "joke",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pch-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "cheat",
+          "b": "sheet",
+          "answer": "a"
+        },
+        {
+          "a": "chin",
+          "b": "gin",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pch-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "junk",
+          "b": "chunk",
+          "answer": "b"
+        },
+        {
+          "a": "cash",
+          "b": "catch",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pch-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "match",
+          "b": "mash",
+          "answer": "a"
+        },
+        {
+          "a": "rich",
+          "b": "ridge",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pch-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /tʃ/ หรือเปล่า แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "tea",
+          "b": "teach",
+          "answer": "b"
+        },
+        {
+          "a": "bee",
+          "b": "beach",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pch-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /tʃ/ หรือเปล่า แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "wash",
+          "b": "watch",
+          "answer": "a"
+        },
+        {
+          "a": "in",
+          "b": "inch",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pch-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Where is the chip?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "chip",
+        "ship"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pch-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at the beach.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bee",
+        "beach"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pch-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I said joke.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "choke",
+        "joke"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pch-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at the ship.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "chip",
+        "ship"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pch-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "There is a bee.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bee",
+        "beach"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pch-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Is this your chair?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "share",
+        "chair"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pch-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /tʃ/ (ระวัง: บางคำเป็นเสียง /dʒ/ ที่คอสั่น หรือ /ʃ/ ที่ลิ้นไม่แตะ)"
+      },
+      "audioText": "I want orange juice for lunch.",
+      "question": {
+        "en": "Which word has the sound /tʃ/?",
+        "th": "คำไหนมีเสียง /tʃ/"
+      },
+      "choices": [
+        "orange",
+        "juice",
+        "lunch"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pch-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /tʃ/ (ระวัง: บางคำเป็นเสียง /dʒ/ ที่คอสั่น หรือ /ʃ/ ที่ลิ้นไม่แตะ)"
+      },
+      "audioText": "Show me the picture.",
+      "question": {
+        "en": "Which word has the sound /tʃ/?",
+        "th": "คำไหนมีเสียง /tʃ/"
+      },
+      "choices": [
+        "picture",
+        "Show",
+        "the"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pch-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /tʃ/ (ระวัง: บางคำเป็นเสียง /dʒ/ ที่คอสั่น หรือ /ʃ/ ที่ลิ้นไม่แตะ)"
+      },
+      "audioText": "The jacket is very cheap.",
+      "question": {
+        "en": "Which word has the sound /tʃ/?",
+        "th": "คำไหนมีเสียง /tʃ/"
+      },
+      "choices": [
+        "jacket",
+        "very",
+        "cheap"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pch-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /tʃ/ (ระวัง: บางคำเป็นเสียง /dʒ/ ที่คอสั่น หรือ /ʃ/ ที่ลิ้นไม่แตะ)"
+      },
+      "audioText": "This is a large church.",
+      "question": {
+        "en": "Which word has the sound /tʃ/?",
+        "th": "คำไหนมีเสียง /tʃ/"
+      },
+      "choices": [
+        "This",
+        "large",
+        "church"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pch-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /tʃ/ (ระวัง: บางคำเป็นเสียง /dʒ/ ที่คอสั่น หรือ /ʃ/ ที่ลิ้นไม่แตะ)"
+      },
+      "audioText": "We catch fish.",
+      "question": {
+        "en": "Which word has the sound /tʃ/?",
+        "th": "คำไหนมีเสียง /tʃ/"
+      },
+      "choices": [
+        "We",
+        "catch",
+        "fish"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pch-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปลายลิ้นแตะเหงือกหลังฟันบน แล้วระเบิดลมออก คอไม่สั่น"
+      },
+      "text": "cheese"
+    },
+    {
+      "id": "pch-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปลายลิ้นแตะเหงือกหลังฟันบน แล้วระเบิดลมออก คอไม่สั่น"
+      },
+      "text": "picture"
+    },
+    {
+      "id": "pch-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ปลายลิ้นแตะเหงือกหลังฟันบน แล้วระเบิดลมออก คอไม่สั่น"
+      },
+      "text": "watch"
+    },
+    {
+      "id": "pch-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /tʃ/ ลิ้นต้องแตะก่อนแล้วระเบิดลม คอไม่สั่น"
+      },
+      "text": "a cheap chair",
+      "ipa": "/ə tʃiːp tʃer/"
+    },
+    {
+      "id": "pch-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /tʃ/ ลิ้นต้องแตะก่อนแล้วระเบิดลม คอไม่สั่น"
+      },
+      "text": "lunch at the beach",
+      "ipa": "/lʌntʃ æt ðə biːtʃ/"
+    },
+    {
+      "id": "pch-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /tʃ/ ลิ้นต้องแตะก่อนแล้วระเบิดลม คอไม่สั่น"
+      },
+      "text": "fish and chips",
+      "ipa": "/fɪʃ ənd tʃɪps/"
+    },
+    {
+      "id": "pch-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /tʃ/ ทุกตัวลิ้นแตะแล้วระเบิดลม คอไม่สั่น ท้ายคำอย่าตัดทิ้ง"
+      },
+      "text": "Which chair is mine?",
+      "ipa": "/wɪtʃ tʃer ɪz maɪn/"
+    },
+    {
+      "id": "pch-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /tʃ/ ทุกตัวลิ้นแตะแล้วระเบิดลม คอไม่สั่น ท้ายคำอย่าตัดทิ้ง"
+      },
+      "text": "Watch the children.",
+      "ipa": "/wɑːtʃ ðə ˈtʃɪldrən/"
+    },
+    {
+      "id": "pch-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ch"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /tʃ/ ทุกตัวลิ้นแตะแล้วระเบิดลม คอไม่สั่น ท้ายคำอย่าตัดทิ้ง"
+      },
+      "text": "The teacher has a question.",
+      "ipa": "/ðə ˈtiːtʃər hæz ə ˈkwestʃən/"
+    }
+  ]
+}
