@@ -15,7 +15,7 @@
         "us": "/ˈwɑːtʃɪz/",
         "uk": "/ˈwɒtʃɪz/"
       },
-      "th": "ดู (กริยาเอกพจน์); นาฬิกาข้อมือ (หลายเรือน)"
+      "th": "ดู (ใช้กับ he/she/it); นาฬิกาข้อมือ (หลายเรือน)"
     },
     "buses": {
       "ipa": {
@@ -36,7 +36,7 @@
         "us": "/ˈdænsɪz/",
         "uk": "/ˈdɑːnsɪz/"
       },
-      "th": "เต้นรำ (กริยาเอกพจน์)"
+      "th": "เต้นรำ (ใช้กับ he/she/it)"
     },
     "faces": {
       "ipa": {
@@ -57,14 +57,14 @@
         "us": "/ˈwɑːʃɪz/",
         "uk": "/ˈwɒʃɪz/"
       },
-      "th": "ล้าง (กริยาเอกพจน์)"
+      "th": "ล้าง (ใช้กับ he/she/it)"
     },
     "changes": {
       "ipa": {
         "us": "/ˈtʃeɪndʒɪz/",
         "uk": "/ˈtʃeɪndʒɪz/"
       },
-      "th": "เปลี่ยน (กริยาเอกพจน์)"
+      "th": "เปลี่ยน (ใช้กับ he/she/it)"
     },
     "watched": {
       "ipa": {
@@ -72,13 +72,6 @@
         "uk": "/wɒtʃt/"
       },
       "th": "ดู (รูปอดีตของ watch)"
-    },
-    "washed": {
-      "ipa": {
-        "us": "/wɑːʃt/",
-        "uk": "/wɒʃt/"
-      },
-      "th": "ล้าง (รูปอดีตของ wash)"
     },
     "noses": {
       "ipa": {
@@ -99,21 +92,7 @@
         "us": "/ˈfɪksɪz/",
         "uk": "/ˈfɪksɪz/"
       },
-      "th": "ซ่อม (กริยาเอกพจน์)"
-    },
-    "kisses": {
-      "ipa": {
-        "us": "/ˈkɪsɪz/",
-        "uk": "/ˈkɪsɪz/"
-      },
-      "th": "จูบ (กริยาเอกพจน์)"
-    },
-    "kissed": {
-      "ipa": {
-        "us": "/kɪst/",
-        "uk": "/kɪst/"
-      },
-      "th": "จูบ (รูปอดีตของ kiss)"
+      "th": "ซ่อม (ใช้กับ he/she/it)"
     },
     "dishes": {
       "ipa": {
@@ -162,28 +141,42 @@
         "us": "/ʃuːz/",
         "uk": "/ʃuːz/"
       },
-      "th": "รองเท้า (หลายข้าง)"
+      "th": "รองเท้า"
     },
     "likes": {
       "ipa": {
         "us": "/laɪks/",
         "uk": "/laɪks/"
       },
-      "th": "ชอบ (กริยาเอกพจน์)"
+      "th": "ชอบ (ใช้กับ he/she/it)"
     },
     "makes": {
       "ipa": {
         "us": "/meɪks/",
         "uk": "/meɪks/"
       },
-      "th": "ทำ (กริยาเอกพจน์)"
+      "th": "ทำ (ใช้กับ he/she/it)"
     },
     "goes": {
       "ipa": {
         "us": "/ɡoʊz/",
         "uk": "/ɡəʊz/"
       },
-      "th": "ไป (กริยาเอกพจน์)"
+      "th": "ไป (ใช้กับ he/she/it)"
+    },
+    "tables": {
+      "ipa": {
+        "us": "/ˈteɪblz/",
+        "uk": "/ˈteɪblz/"
+      },
+      "th": "โต๊ะ (หลายตัว)"
+    },
+    "cakes": {
+      "ipa": {
+        "us": "/keɪks/",
+        "uk": "/keɪks/"
+      },
+      "th": "เค้ก (หลายชิ้น)"
     },
     "cars": {
       "ipa": {
@@ -294,18 +287,18 @@
         "iz"
       ],
       "instruction": {
-        "th": "ฟังให้ดีว่าท้ายคำเป็นพยางค์ /ɪz/ หรือเป็นเสียง t สั้นๆ (รูปอดีต) แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังให้ดีว่าท้ายคำมีพยางค์ /ɪz/ เพิ่มหรือไม่ แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
-          "a": "watches",
-          "b": "watched",
-          "answer": "a"
+          "a": "dish",
+          "b": "dishes",
+          "answer": "b"
         },
         {
-          "a": "washes",
-          "b": "washed",
-          "answer": "b"
+          "a": "page",
+          "b": "pages",
+          "answer": "a"
         }
       ]
     },
@@ -340,7 +333,7 @@
         "iz"
       ],
       "instruction": {
-        "th": "ฟังให้ดีว่าท้ายคำเป็นพยางค์ /ɪz/ หรือเป็นเสียง t สั้นๆ (รูปอดีต) แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังให้ดีว่าท้ายคำเป็นพยางค์ /ɪz/ หรือเป็นเสียง /t/ สั้นๆ (รูปอดีต) หรือไม่มีอะไรเพิ่ม แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
@@ -349,8 +342,8 @@
           "answer": "a"
         },
         {
-          "a": "kisses",
-          "b": "kissed",
+          "a": "glasses",
+          "b": "glass",
           "answer": "b"
         }
       ]
@@ -470,14 +463,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "He fixes cars.",
+      "audioText": "I like the oranges.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "fixes",
-        "fixed"
+        "oranges",
+        "orange"
       ],
       "answer": 0
     },
@@ -575,14 +568,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ท้ายคำมีพยางค์ /ɪz/ เพิ่มขึ้นมา (ระวังคำที่สะกดด้วย es หรือ s แต่ไม่เพิ่มพยางค์)"
       },
-      "audioText": "Mum makes sandwiches.",
+      "audioText": "He makes cakes and sandwiches.",
       "question": {
         "en": "Which word ends in the extra syllable /ɪz/?",
         "th": "คำไหนลงท้ายด้วยพยางค์ /ɪz/"
       },
       "choices": [
-        "Mum",
         "makes",
+        "cakes",
         "sandwiches"
       ],
       "answer": 2
@@ -597,14 +590,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ท้ายคำมีพยางค์ /ɪz/ เพิ่มขึ้นมา (ระวังคำที่สะกดด้วย es หรือ s แต่ไม่เพิ่มพยางค์)"
       },
-      "audioText": "The boxes are in the cars.",
+      "audioText": "The boxes are on the tables.",
       "question": {
         "en": "Which word ends in the extra syllable /ɪz/?",
         "th": "คำไหนลงท้ายด้วยพยางค์ /ɪz/"
       },
       "choices": [
         "boxes",
-        "cars"
+        "tables"
       ],
       "answer": 0
     },
@@ -730,8 +723,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตามทั้งประโยค เพิ่มพยางค์ /ɪz/ เฉพาะหลังเสียงซ่า"
       },
-      "text": "She changes buses here.",
-      "ipa": "/ʃi ˈtʃeɪndʒɪz ˈbʌsɪz hɪr/"
+      "text": "He makes sandwiches and cakes.",
+      "ipa": "/hi meɪks ˈsænwɪtʃɪz ən keɪks/"
     },
     {
       "id": "piz-say-09",
