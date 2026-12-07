@@ -9,35 +9,14 @@
     "en": "The sound /f/",
     "th": "เสียง /f/"
   },
-  "tipTh": "เสียง /f/ ให้ริมฝีปากล่างแตะฟันบนเบา ๆ แล้วเป่าลมผ่านออกไป คอไม่สั่น ส่วน /v/ ทำท่าเดียวกันแต่คอสั่น ต้นคำคนไทยออก /f/ ได้ดีเพราะเหมือน ฟ แต่ท้ายคำ ฟ ในภาษาไทยกลายเป็นเสียง ป จึงมักออก wife เป็น wipe หรือตัดเสียงท้ายทิ้งจน life ฟังเป็น lie ให้ค้างริมฝีปากไว้ที่ฟันแล้วปล่อยลมจนได้ยินเสียงลม และอย่าสั่นคอ ไม่งั้น safe จะกลายเป็น save",
+  "tipTh": "เสียง /f/ ให้ริมฝีปากล่างแตะฟันบนเบา ๆ แล้วเป่าลมผ่านออกไป คอไม่สั่น ส่วน /v/ ทำท่าเดียวกันแต่คอสั่น ต้นคำคนไทยออก /f/ ได้ดีเพราะเหมือน ฟ แต่ท้ายคำ ฟ ในภาษาไทยกลายเป็นเสียง ป จึงมักออก wife เป็น wipe หรือตัดเสียงท้ายทิ้งจน life ฟังเป็น lie ให้ค้างริมฝีปากไว้ที่ฟันแล้วปล่อยลมจนได้ยินเสียงลม และอย่าสั่นคอ ไม่อย่างนั้น safe จะกลายเป็น save",
   "glossary": {
-    "vine": {
-      "ipa": {
-        "us": "/vaɪn/",
-        "uk": "/vaɪn/"
-      },
-      "th": "เถาองุ่น, ไม้เลื้อย"
-    },
-    "cuff": {
-      "ipa": {
-        "us": "/kʌf/",
-        "uk": "/kʌf/"
-      },
-      "th": "ข้อมือเสื้อ"
-    },
     "wipe": {
       "ipa": {
         "us": "/waɪp/",
         "uk": "/waɪp/"
       },
       "th": "เช็ด"
-    },
-    "leap": {
-      "ipa": {
-        "us": "/liːp/",
-        "uk": "/liːp/"
-      },
-      "th": "กระโดด"
     },
     "clip": {
       "ipa": {
@@ -113,13 +92,13 @@
       },
       "pairs": [
         {
-          "a": "fast",
-          "b": "vast",
+          "a": "proof",
+          "b": "prove",
           "answer": "b"
         },
         {
-          "a": "fine",
-          "b": "vine",
+          "a": "full",
+          "b": "pull",
           "answer": "a"
         }
       ]
@@ -132,12 +111,12 @@
         "f"
       ],
       "instruction": {
-        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
-          "a": "cup",
-          "b": "cuff",
+          "a": "pork",
+          "b": "fork",
           "answer": "b"
         },
         {
@@ -155,7 +134,7 @@
         "f"
       ],
       "instruction": {
-        "th": "ฟังเสียงท้ายคำให้ดี แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
@@ -164,8 +143,8 @@
           "answer": "b"
         },
         {
-          "a": "leaf",
-          "b": "leap",
+          "a": "fair",
+          "b": "pair",
           "answer": "a"
         }
       ]
@@ -312,14 +291,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Is that a cup?",
+      "audioText": "Put it in the file.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "cup",
-        "cuff"
+        "file",
+        "pile"
       ],
       "answer": 0
     },
@@ -333,40 +312,19 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Is it a fan?",
+      "audioText": "I want the pork.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "fan",
-        "van"
-      ],
-      "answer": 0
-    },
-    {
-      "id": "pf-listen-06",
-      "type": "listen_choose",
-      "difficulty": 2,
-      "phonemes": [
-        "f"
-      ],
-      "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
-      },
-      "audioText": "Look at the bee.",
-      "question": {
-        "en": "Which word do you hear?",
-        "th": "ได้ยินคำไหน"
-      },
-      "choices": [
-        "beef",
-        "bee"
+        "fork",
+        "pork"
       ],
       "answer": 1
     },
     {
-      "id": "pf-listen-07",
+      "id": "pf-listen-06",
       "type": "listen_choose",
       "difficulty": 3,
       "phonemes": [
@@ -382,13 +340,13 @@
       },
       "choices": [
         "have",
-        "cup",
+        "of",
         "coffee"
       ],
       "answer": 2
     },
     {
-      "id": "pf-listen-08",
+      "id": "pf-listen-07",
       "type": "listen_choose",
       "difficulty": 3,
       "phonemes": [
@@ -410,7 +368,7 @@
       "answer": 1
     },
     {
-      "id": "pf-listen-09",
+      "id": "pf-listen-08",
       "type": "listen_choose",
       "difficulty": 3,
       "phonemes": [
@@ -419,20 +377,20 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /f/ (ระวัง: บางคำเป็นเสียง /v/ ที่คอสั่น หรือเสียง ป และบางคำสะกดด้วย ph หรือ gh)"
       },
-      "audioText": "The elephant is happy.",
+      "audioText": "Have you seen a happy elephant?",
       "question": {
         "en": "Which word has the sound /f/?",
         "th": "คำไหนมีเสียง /f/"
       },
       "choices": [
-        "elephant",
+        "Have",
         "happy",
-        "The"
+        "elephant"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
-      "id": "pf-listen-10",
+      "id": "pf-listen-09",
       "type": "listen_choose",
       "difficulty": 3,
       "phonemes": [
@@ -454,7 +412,7 @@
       "answer": 0
     },
     {
-      "id": "pf-listen-11",
+      "id": "pf-listen-10",
       "type": "listen_choose",
       "difficulty": 3,
       "phonemes": [
@@ -573,8 +531,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /f/ ทุกตัวต้องเป่าลมและคอไม่สั่น ถ้าอยู่ท้ายคำให้ค้างลมไว้ อย่าปิดปากเป็น ป"
       },
-      "text": "Turn off the phone.",
-      "ipa": "/tɜːrn ɔːf ðə foʊn/"
+      "text": "Turn off your phone.",
+      "ipa": "/tɜːrn ɔːf jʊr foʊn/"
     },
     {
       "id": "pf-say-09",
@@ -586,8 +544,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /f/ ทุกตัวต้องเป่าลมและคอไม่สั่น ถ้าอยู่ท้ายคำให้ค้างลมไว้ อย่าปิดปากเป็น ป"
       },
-      "text": "Laugh with your friends.",
-      "ipa": "/læf wɪð jʊr frendz/"
+      "text": "My friends laugh a lot.",
+      "ipa": "/maɪ frendz læf ə lɑːt/"
     }
   ]
 }
