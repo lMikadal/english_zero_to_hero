@@ -7,7 +7,7 @@ import { comparableAnswer } from "@/lib/answers/normalize";
 import { checkpointFixture } from "@/lib/answers/test-content";
 import type { Checkpoint } from "@/lib/content/checkpoint-schema";
 import { getCheckpoint, getVocabLookup } from "@/lib/content/repo";
-import type { Exercise, ExerciseType } from "@/lib/content/schema";
+import { exerciseSchema, type Exercise, type ExerciseType } from "@/lib/content/schema";
 import { checkpointVocabIds, concealCheckpoint, concealExercise, type ConcealedCheckpoint } from "./conceal";
 
 const DAYS = Array.from({ length: 12 }, (_, i) => (i + 1) * 30);
@@ -88,6 +88,32 @@ describe("what the checkpoint page sends holds no answer key (real content)", ()
       expect(Object.keys(sent).sort()).toEqual(["checkpoint", "vocab"]);
       for (const v of Object.values(sent.vocab)) expect(Object.keys(v).sort()).toEqual(["ipa", "th", "word"]);
     }
+  });
+});
+
+/** Per type, the schema fields the concealment removes. With ALLOWED it must cover every field of the schema. */
+const REMOVED: Partial<Record<ExerciseType, readonly string[]>> = {
+  listen_choose: ["answer"],
+  dictation: ["accept", "strict"],
+  fill_blank: ["answer", "strict"],
+  translate_th_en: ["accept", "strict"],
+  arrange_words: ["words", "answer", "accept", "statementOnly"],
+  speak_answer: ["sampleAnswer", "keywords"],
+};
+
+// The guard above sees only fields the real files use. This one reads the SCHEMA: a field added to an exercise type later
+// passes through concealExercise's `...rest`, so it must be decided here (ALLOWED = sent, REMOVED = kept on the server) or fail.
+describe("every schema field of a checkpoint exercise type is decided: sent or removed", () => {
+  const shapes = exerciseSchema.options.map((o) => ({ type: o.shape.type.value as ExerciseType, shape: o.shape as Record<string, unknown> }));
+  it.each(shapes.filter(({ type }) => ALLOWED[type] !== "banned"))("$type", ({ type, shape }) => {
+    const decided = new Set([...(ALLOWED[type] as readonly string[]), ...(REMOVED[type] ?? [])]);
+    expect(Object.keys(shape).filter((k) => !decided.has(k))).toEqual([]);
+    // nothing is both sent and removed
+    expect((REMOVED[type] ?? []).filter((k) => (ALLOWED[type] as readonly string[]).includes(k))).toEqual([]);
+  });
+  it("read_passage: a question has exactly question, choices and the removed answer", () => {
+    const read = exerciseSchema.options.find((o) => o.shape.type.value === "read_passage") as unknown as { shape: { questions: { element: { shape: object } } } };
+    expect(Object.keys(read.shape.questions.element.shape).sort()).toEqual(["answer", "choices", "question"]);
   });
 });
 
