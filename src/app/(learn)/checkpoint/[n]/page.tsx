@@ -13,7 +13,7 @@ import { sittingSavedToday } from "@/lib/checkpoints/retake";
 import { isCheckpointPass, weakSkills } from "@/lib/checkpoints/score";
 import { isCheckpointDay, type Checkpoint } from "@/lib/content/checkpoint-schema";
 import { getCheckpoint, getLesson, getVocabLookup } from "@/lib/content/repo";
-import { resolveTimeZone } from "@/lib/progress/dates";
+import { localDate, resolveTimeZone } from "@/lib/progress/dates";
 import { getCurrentUserId } from "@/lib/server/current-user";
 import { getDayStatus, getLearnerProfile } from "../../access";
 
@@ -106,7 +106,7 @@ export default async function CheckpointPage({ params }: { params: Promise<{ n: 
     open = completedToday ? null : await findOpenSitting(getDb(), userId, afterDay, now);
     if (latest) {
       practised = await practisedLinks(userId, checkpoint, latest);
-      if (completedToday) streak = await getStreak(getDb(), userId);
+      if (completedToday) streak = await getStreak(getDb(), userId, localDate(now, zone));
     }
   } catch (e) {
     console.error(`Cannot read the sitting of checkpoint ${afterDay}:`, e);
