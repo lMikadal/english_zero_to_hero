@@ -24,7 +24,7 @@
 | STT | Whisper / Azure STT |
 | AI Tutor | Claude API (เรียกจาก server route เท่านั้น) |
 | PWA | Web App Manifest (`app/manifest.ts`) + Service Worker เขียนเอง (`src/lib/sw/`, เสิร์ฟที่ `/sw.js`) ไม่ใช้ Serwist/Workbox |
-| Offline storage | IndexedDB (ผ่าน `idb`) สำหรับบทเรียนที่ดาวน์โหลดไว้และคิวข้อมูลที่รอส่ง |
+| Offline storage | IndexedDB (เรียกตรงผ่าน adapter เล็กๆ `src/lib/offline/idb-store.ts` ไม่มี library) สำหรับคิวข้อมูลที่รอส่ง (และบทเรียนที่ดาวน์โหลดไว้ในอนาคต) |
 | Push notification | Web Push (VAPID) + ไลบรารี `web-push` ฝั่ง server |
 | Test | Vitest + Testing Library + Playwright พัฒนาแบบ TDD (ดู [TESTING.md](TESTING.md)) |
 | Package manager | pnpm |
@@ -186,7 +186,7 @@ english_zero_to_hero/
 
 **ใช้งานออฟไลน์**
 - เมื่อออนไลน์ แอปจะ**ดาวน์โหลดบทเรียน 7 วันถัดไป** (JSON + เสียง) และคำศัพท์ที่ถึงกำหนดทบทวนเก็บไว้ล่วงหน้า
-- ผลการทำแบบฝึก (attempts), การทบทวน SRS และไฟล์เสียงที่อัด จะเก็บไว้ในคิว IndexedDB แล้วส่งขึ้น server เมื่อกลับมาออนไลน์ (ใช้ Background Sync ถ้าเบราว์เซอร์รองรับ ถ้าไม่รองรับจะส่งตอนเปิดแอป)
+- ผลการทำแบบฝึก (attempts), การทบทวน SRS, ชุดคำเสริม และคำขอจบ (บทเรียน, เล่นซ้ำ, แบบทดสอบ, ทวนคำ) เก็บไว้ในคิวบนเครื่องนี้ (IndexedDB, ตั้งแต่ 2026-12-07) แล้วส่งขึ้น server เมื่อกลับมาออนไลน์ (event `online`) หรือ**ตอนเปิดแอปครั้งถัดไป ไม่ว่าจะเปิดหน้าไหน** ปิดแอปแล้วรายการไม่หาย กติกาอยู่ที่หัวข้อ 5.1 "กติกาของคิว offline" **ไม่มี Background Sync:** iOS ไม่รองรับ คิวจึงส่งเฉพาะตอนแอปเปิดอยู่ ไฟล์เสียงที่อัดยังไม่เก็บ (v1 อัดแล้วฟังในเบราว์เซอร์เท่านั้น)
 - ทุกรายการในคิวมี `client_id` (uuid) เพื่อให้ server ไม่บันทึกซ้ำ
 - ฟีเจอร์ที่ต้องใช้เน็ต (AI Tutor, ให้คะแนนการออกเสียง) จะแสดงว่า "ต้องใช้อินเทอร์เน็ต" และเก็บเสียงไว้ส่งตรวจทีหลังได้
 
@@ -293,7 +293,7 @@ reminder_settings   user_id PK, enabled bool, remind_at time, types text[], upda
 3. `LessonPlayer` เล่นทีละ exercise ผ่าน `registry.tsx` (13 ประเภท) component ตอบกลับด้วย `onAnswer`; player ตรวจด้วย `gradeExercise` (ฟังก์ชันล้วนเดียวกับ server) แสดงผลทันที แล้วส่ง attempt เข้าคิว (`getSyncSink()` = `http-sink`, id ฝั่ง client กันบันทึกซ้ำ) ข้อที่ตอบผิดและตรวจอัตโนมัติได้จะกลับมาอีกครั้งในรอบทวนท้ายบท (`attemptNo = 2`)
 4. จบบท (ดูข้อ 4a สำหรับกรณี `queued`): `completeLesson` ส่งต่อจาก attempts ทั้งหมดตามลำดับ server (`POST /api/lessons/complete`) ตัดสินใน transaction เดียว: คิดคะแนนจาก attempt แรก, ปิด `progress`, `touchStreak`, เลื่อน `current_day` หน้าจบบทแสดงผลจริงจาก server (`done`: streak + คะแนน และลิงก์ "ไปบทถัดไป" ไปที่ `currentDay` ของ server; `queued`: จะบันทึกเมื่อออนไลน์; `rejected`: บทถูกล็อก/ไม่ถูกต้อง)
 4a. `queued` กลายเป็น `done`: ถ้าคำขอจบบทครั้งแรกเกิน timeout 15 วินาทีของ sink (dev compile ครั้งแรก, สัญญาณหลุด) promise จะจบเป็น `queued` ขณะที่คิวยังส่งต่อเอง หน้าจบบทจึง subscribe sink และเมื่อไม่มีรายการค้าง (`pendingCount() === 0`) จะเรียก `completeLesson` อีกครั้งด้วย `day`/`sessionId`/`completedAt` เดิม (server เป็น idempotent คืนผลที่เก็บไว้) แล้วเปลี่ยนเป็น `done` เมื่อ `done` แล้ว `DayPlayer` เรียก `router.refresh()` ครั้งเดียว เพื่อไม่ให้หน้าแรก/หน้าบทที่แคชไว้ค้างเมื่อกด Back และ `LessonPlayer` ใช้ `key={day}` ไม่ให้สถานะข้ามวัน
-4b. คิวอยู่ในหน่วยความจำจนกว่าจะมี IndexedDB: รีโหลดหรือปิดแท็บขณะมีรายการค้างแล้วคำตอบหาย จึงลงทะเบียน `beforeunload` (มาตรฐาน ไม่ใช้ `alert`/`confirm`) ขณะ `getSyncSink().getState().pending > 0` และแสดงข้อความ "มีคำตอบ N ข้อที่ยังไม่ได้บันทึก อย่าปิดหน้านี้" บนหน้าจบบทและหน้าแรก (`UnsavedNote`)
+4b. คิวเก็บไว้ในเครื่องนี้ (IndexedDB, ดู 5.1) ปิดแอปแล้วไม่หาย `UnsavedNote` จึงแสดง "มีคำตอบ N ข้อที่ยังไม่ได้ส่ง เก็บไว้ในเครื่องนี้แล้ว จะส่งให้เองเมื่อกลับมาออนไลน์" บนหน้าจบบทและหน้าแรก และ**ไม่**ถามก่อนปิดหน้า เฉพาะเมื่อที่เก็บใช้ไม่ได้ (`getState().durable` ไม่ใช่ `true`: ไม่มี IndexedDB, โหมดส่วนตัวที่ปฏิเสธ, เขียนพลาด) จึงกลับไปใช้แบบเดิม: ลงทะเบียน `beforeunload` (มาตรฐาน ไม่ใช้ `alert`/`confirm`) ขณะ `pending > 0` และข้อความ "มีคำตอบ N ข้อที่ยังไม่ได้บันทึก อย่าปิดหน้านี้"
 4c. ปุ่มล่างของ player: feedback (live region เดียวที่ mount ตลอด) กับปุ่ม "ถัดไป" อยู่ใน action bar แบบ `sticky bottom-0` พื้นทึบ มีเส้นขอบบนและ `safe-area-inset-bottom` รายการ "คำตอบที่ถูกต้อง" ยาวจะเลื่อนในแถบ (`max-h-[30dvh]`) ไม่ดันปุ่มออกนอกจอ ส่วนปุ่ม "ตรวจคำตอบ" เป็นของ component อยู่ในเนื้อหา
 4d. `GET /api/health` ตอบ `{ "ok": true }` โดยไม่แตะฐานข้อมูลและไม่สร้างผู้เรียน ใช้เป็น healthcheck ของ compose (dev) และ `HEALTHCHECK` ใน Dockerfile (prod); `/` ไม่ใช้เป็น healthcheck เพราะทุกครั้งที่เรียกจะเขียน seed ผู้เรียน
 4e. หนึ่ง request อ่านโปรไฟล์ครั้งเดียว: layout (accent) และหน้า (current day) ใช้ `getLearnerProfile()` ที่ห่อด้วย React `cache()`
@@ -416,6 +416,14 @@ Response `200` (`CompleteCheckpointResponse`): `{ result: { sessionId, afterDay,
 - **ทิ้งจากคิว:** รายการที่ได้ `created`, `duplicate` หรือ `rejected` (ส่งซ้ำก็ได้ผลเดิม); `completeLesson` ที่ได้ `400` หรือ `409`; คำขอ `/api/attempts` ที่ได้ `400` (envelope ผิด ส่งซ้ำก็ผิดเหมือนเดิม)
 - **เก็บไว้ส่งใหม่:** network error, timeout และ `5xx` เท่านั้น
 - `attempts` เป็นแบบ append-only ไม่แก้ไขภายหลัง
+- **เก็บไว้ในเครื่อง (IndexedDB, ตั้งแต่ 2026-12-07):** `createHttpSink({ store })` รับ `QueueStore` (`src/lib/offline/queue-store.ts`) แบบ optional; `getSyncSink()` ใช้ `createIdbQueueStore()` (`idb-store.ts`, ฐานข้อมูล `ezh-offline-queue`, object store `queue`, keyPath `id`) เมื่อเบราว์เซอร์มี IndexedDB กติกาการส่งทั้งหมดข้างบนไม่เปลี่ยน
+  - **รูปของ record:** `{ id, at, seq, entry }` โดย `id` = `attempt|<id>`, `review|<id>` หรือ `complete|<คีย์ในคิว>` (รายการเดียวกันได้ id เดียวกันทุกแท็บ เขียนซ้ำคือเขียนทับ ลบซ้ำไม่ error), `at` = เวลาที่เข้าคิว (ms) และ `seq` = ตัวนับในรอบนั้น (ลำดับของรายการใน ms เดียวกัน), `entry` = `{ kind: "attempt", item }`, `{ kind: "review", item }` หรือ `{ kind: "complete", completion: "lesson" | "practice" | "checkpoint" | "review" | "bonus", key, req }` (เก็บเฉพาะข้อมูล ส่วน `isResponse`/`settle`/`promise` สร้างใหม่ตอนอ่านกลับ)
+  - **เขียน/ลบ:** เขียนเมื่อเข้าคิว ลบเมื่อออกจากคิวทุกทาง (`created`, `duplicate`, `rejected`, ทิ้งเพราะ 4xx/413, คำขอจบที่ได้ผลหรือยอมแพ้) รายการที่ยังรอส่งยังอยู่ในเครื่อง
+  - **อ่านกลับครั้งเดียวตอนเริ่ม:** sink อ่านทุก record ตอนสร้าง (ไม่ส่งอะไรจนกว่าจะอ่านเสร็จ, ล้มเหลว หรือเกิน 5 วินาที) เรียงตาม `at`, `seq` แล้ววางไว้หน้ารายการที่เข้าคิวระหว่างนั้น record ที่อ่านไม่ได้ (รูปผิด, ไม่ผ่าน schema ของ contract) ถูกข้ามและลบ ไม่ทำให้คิวพัง คำขอจบที่อ่านกลับมาไม่มีใครรอหน้าจบ ส่งแล้วผลก็จบไปเฉยๆ `OfflineQueue` (`src/components/pwa/OfflineQueue.tsx`) อยู่ใน root layout จึงสร้าง sink ทุกหน้า และเมื่อรายการที่อ่านกลับมาได้คำตอบจาก server ครบ (`onRestoredSent`) จะ `router.refresh()` **ครั้งเดียว** (หน้านั้น render ก่อน server รู้ เช่น จบบทแบบออฟไลน์เมื่อวาน หน้าแรกจะเปลี่ยนเป็นวันถัดไป) บนหน้าออฟไลน์ (`/~offline` ที่ service worker แสดงแทนหน้าที่ไม่เคยเปิด) การ refresh นี้โหลดหน้าจริงของที่อยู่นั้นมาแทนเอง
+  - **ที่เก็บพัง:** (ไม่มี IndexedDB, โหมดส่วนตัว, quota เต็ม, เปิดฐานข้อมูลไม่ได้) log ครั้งเดียว คิวทำงานต่อในหน่วยความจำ ไม่หยุดการส่งหรือการเล่น และ `getState().durable` เป็น `false` (`UnsavedNote` กลับไปเตือนก่อนปิดหน้า)
+  - **สองแท็บ (หรือรีโหลดที่แข่งกับหน้าเก่า):** ใช้ IndexedDB เดียวกัน แต่ละแท็บอ่านกลับครั้งเดียวตอนเริ่ม และลบเฉพาะ record ของรายการที่ตัวเองถืออยู่ ทั้งสองแท็บจึงอาจส่งรายการเดียวกัน (server กันซ้ำด้วย id: ได้ `duplicate` หรือผลเดิมของคำขอจบ) แต่ไม่มีแท็บไหนลบรายการที่อีกแท็บเพิ่งเข้าคิว
+  - **รายการเก่า:** ไม่มีวันหมดอายุฝั่ง client คำตอบที่ค้างหลายวันยังถูกส่ง server เป็นคนตัดสิน สิ่งที่ผู้เรียนเห็น: ถ้า server รับ หน้าจะ refresh หนึ่งครั้งแล้วตัวเลขเป็นปัจจุบัน; ถ้า server ปฏิเสธ (เช่น คำตอบบททดสอบจุดอ่อนของวันอื่น, จบบทของวันที่ถูกล็อก 409, สอบซ้ำวันเดียวกัน `retake_tomorrow`) รายการถูกทิ้งเงียบๆ ไม่มีข้อความแจ้ง ข้อความ "ยังไม่ได้ส่ง" หายไปและหน้า refresh หนึ่งครั้ง
+  - **ข้อจำกัดของ iOS:** ไม่มี Background Sync (ส่งเมื่อเปิดแอปเท่านั้น) และ Safari อาจลบข้อมูลของเว็บ (รวม IndexedDB) ที่ไม่ได้ติดตั้งลงหน้าจอโฮมเมื่อไม่ได้เปิดราว 7 วัน รายการที่ค้างนานกว่านั้นใน Safari แบบไม่ติดตั้งอาจหาย
 
 `SyncSink.completeLesson(c)` คืน `Promise<CompleteResult>` (`src/lib/offline/sink.ts`):
 - `{ status: "done", response }` เมื่อ server ตอบ 200
