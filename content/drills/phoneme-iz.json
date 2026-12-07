@@ -1,0 +1,750 @@
+{
+  "phoneme": "iz",
+  "ipa": "/ɪz/",
+  "contrast": [
+    "/t/"
+  ],
+  "title": {
+    "en": "The ending /ɪz/ (watches, buses)",
+    "th": "เสียงท้าย -es /ɪz/"
+  },
+  "tipTh": "เมื่อคำลงท้ายด้วยเสียงซ่าหรือเสียงฟู่ คือ s, z, ʃ (sh), tʃ (ch), dʒ (j) รูปพหูพจน์และรูปกริยาเอกพจน์บุรุษที่สามจะเพิ่มพยางค์ /ɪz/ (อิซ) เช่น bus เป็น buses (บัส-ซิซ) และ watch เป็น watches (วอ-ชิซ) คนไทยมักทิ้งพยางค์นี้ ทำให้ watches ฟังเป็น watch และ boxes ฟังเป็น box ส่วนคำที่ลงท้ายด้วยเสียงอื่น ไม่ต้องเพิ่มพยางค์ แม้จะสะกดด้วย es เช่น likes, makes, goes, shoes ออก อิ สั้นๆ แล้วจบด้วย z ที่คอสั่นเบาๆ",
+  "glossary": {
+    "watches": {
+      "ipa": {
+        "us": "/ˈwɑːtʃɪz/",
+        "uk": "/ˈwɒtʃɪz/"
+      },
+      "th": "ดู (กริยาเอกพจน์); นาฬิกาข้อมือ (หลายเรือน)"
+    },
+    "buses": {
+      "ipa": {
+        "us": "/ˈbʌsɪz/",
+        "uk": "/ˈbʌsɪz/"
+      },
+      "th": "รถเมล์ (หลายคัน)"
+    },
+    "boxes": {
+      "ipa": {
+        "us": "/ˈbɑːksɪz/",
+        "uk": "/ˈbɒksɪz/"
+      },
+      "th": "กล่อง (หลายใบ)"
+    },
+    "dances": {
+      "ipa": {
+        "us": "/ˈdænsɪz/",
+        "uk": "/ˈdɑːnsɪz/"
+      },
+      "th": "เต้นรำ (กริยาเอกพจน์)"
+    },
+    "faces": {
+      "ipa": {
+        "us": "/ˈfeɪsɪz/",
+        "uk": "/ˈfeɪsɪz/"
+      },
+      "th": "ใบหน้า (หลายหน้า)"
+    },
+    "pieces": {
+      "ipa": {
+        "us": "/ˈpiːsɪz/",
+        "uk": "/ˈpiːsɪz/"
+      },
+      "th": "ชิ้น (หลายชิ้น)"
+    },
+    "washes": {
+      "ipa": {
+        "us": "/ˈwɑːʃɪz/",
+        "uk": "/ˈwɒʃɪz/"
+      },
+      "th": "ล้าง (กริยาเอกพจน์)"
+    },
+    "changes": {
+      "ipa": {
+        "us": "/ˈtʃeɪndʒɪz/",
+        "uk": "/ˈtʃeɪndʒɪz/"
+      },
+      "th": "เปลี่ยน (กริยาเอกพจน์)"
+    },
+    "watched": {
+      "ipa": {
+        "us": "/wɑːtʃt/",
+        "uk": "/wɒtʃt/"
+      },
+      "th": "ดู (รูปอดีตของ watch)"
+    },
+    "washed": {
+      "ipa": {
+        "us": "/wɑːʃt/",
+        "uk": "/wɒʃt/"
+      },
+      "th": "ล้าง (รูปอดีตของ wash)"
+    },
+    "noses": {
+      "ipa": {
+        "us": "/ˈnoʊzɪz/",
+        "uk": "/ˈnəʊzɪz/"
+      },
+      "th": "จมูก (หลายอัน)"
+    },
+    "classes": {
+      "ipa": {
+        "us": "/ˈklæsɪz/",
+        "uk": "/ˈklɑːsɪz/"
+      },
+      "th": "ชั้นเรียน (หลายชั้น)"
+    },
+    "fixes": {
+      "ipa": {
+        "us": "/ˈfɪksɪz/",
+        "uk": "/ˈfɪksɪz/"
+      },
+      "th": "ซ่อม (กริยาเอกพจน์)"
+    },
+    "kisses": {
+      "ipa": {
+        "us": "/ˈkɪsɪz/",
+        "uk": "/ˈkɪsɪz/"
+      },
+      "th": "จูบ (กริยาเอกพจน์)"
+    },
+    "kissed": {
+      "ipa": {
+        "us": "/kɪst/",
+        "uk": "/kɪst/"
+      },
+      "th": "จูบ (รูปอดีตของ kiss)"
+    },
+    "dishes": {
+      "ipa": {
+        "us": "/ˈdɪʃɪz/",
+        "uk": "/ˈdɪʃɪz/"
+      },
+      "th": "จาน (หลายใบ)"
+    },
+    "dresses": {
+      "ipa": {
+        "us": "/ˈdresɪz/",
+        "uk": "/ˈdresɪz/"
+      },
+      "th": "ชุดกระโปรง (หลายชุด)"
+    },
+    "horses": {
+      "ipa": {
+        "us": "/ˈhɔːrsɪz/",
+        "uk": "/ˈhɔːsɪz/"
+      },
+      "th": "ม้า (หลายตัว)"
+    },
+    "pages": {
+      "ipa": {
+        "us": "/ˈpeɪdʒɪz/",
+        "uk": "/ˈpeɪdʒɪz/"
+      },
+      "th": "หน้า (หนังสือ, หลายหน้า)"
+    },
+    "oranges": {
+      "ipa": {
+        "us": "/ˈɔːrɪndʒɪz/",
+        "uk": "/ˈɒrɪndʒɪz/"
+      },
+      "th": "ส้ม (หลายลูก)"
+    },
+    "sandwiches": {
+      "ipa": {
+        "us": "/ˈsænwɪtʃɪz/",
+        "uk": "/ˈsænwɪtʃɪz/"
+      },
+      "th": "แซนด์วิช (หลายชิ้น)"
+    },
+    "shoes": {
+      "ipa": {
+        "us": "/ʃuːz/",
+        "uk": "/ʃuːz/"
+      },
+      "th": "รองเท้า (หลายข้าง)"
+    },
+    "likes": {
+      "ipa": {
+        "us": "/laɪks/",
+        "uk": "/laɪks/"
+      },
+      "th": "ชอบ (กริยาเอกพจน์)"
+    },
+    "makes": {
+      "ipa": {
+        "us": "/meɪks/",
+        "uk": "/meɪks/"
+      },
+      "th": "ทำ (กริยาเอกพจน์)"
+    },
+    "goes": {
+      "ipa": {
+        "us": "/ɡoʊz/",
+        "uk": "/ɡəʊz/"
+      },
+      "th": "ไป (กริยาเอกพจน์)"
+    },
+    "cars": {
+      "ipa": {
+        "us": "/kɑːrz/",
+        "uk": "/kɑːz/"
+      },
+      "th": "รถยนต์ (หลายคัน)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "piz-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีพยางค์ /ɪz/ เพิ่มหรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "watch",
+          "b": "watches",
+          "answer": "b"
+        },
+        {
+          "a": "bus",
+          "b": "buses",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "piz-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีพยางค์ /ɪz/ เพิ่มหรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "boxes",
+          "b": "box",
+          "answer": "a"
+        },
+        {
+          "a": "dances",
+          "b": "dance",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "piz-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีพยางค์ /ɪz/ เพิ่มหรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "face",
+          "b": "faces",
+          "answer": "b"
+        },
+        {
+          "a": "piece",
+          "b": "pieces",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "piz-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีพยางค์ /ɪz/ เพิ่มหรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "washes",
+          "b": "wash",
+          "answer": "a"
+        },
+        {
+          "a": "changes",
+          "b": "change",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "piz-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำเป็นพยางค์ /ɪz/ หรือเป็นเสียง t สั้นๆ (รูปอดีต) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "watches",
+          "b": "watched",
+          "answer": "a"
+        },
+        {
+          "a": "washes",
+          "b": "washed",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "piz-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมีพยางค์ /ɪz/ เพิ่มหรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "nose",
+          "b": "noses",
+          "answer": "b"
+        },
+        {
+          "a": "class",
+          "b": "classes",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "piz-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำเป็นพยางค์ /ɪz/ หรือเป็นเสียง t สั้นๆ (รูปอดีต) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "fixes",
+          "b": "fixed",
+          "answer": "a"
+        },
+        {
+          "a": "kisses",
+          "b": "kissed",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "piz-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Wash the dishes.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "dish",
+        "dishes"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "piz-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I love the dress.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "dresses",
+        "dress"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "piz-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Bring the glasses.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "glasses",
+        "glass"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "piz-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at the horse.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "horse",
+        "horses"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "piz-listen-05",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "She watched TV.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "watches",
+        "watched"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "piz-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "He fixes cars.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "fixes",
+        "fixed"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "piz-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Read the pages.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "page",
+        "pages"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "piz-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ท้ายคำมีพยางค์ /ɪz/ เพิ่มขึ้นมา (ระวังคำที่สะกดด้วย es หรือ s แต่ไม่เพิ่มพยางค์)"
+      },
+      "audioText": "The cars and buses are late.",
+      "question": {
+        "en": "Which word ends in the extra syllable /ɪz/?",
+        "th": "คำไหนลงท้ายด้วยพยางค์ /ɪz/"
+      },
+      "choices": [
+        "buses",
+        "cars"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "piz-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ท้ายคำมีพยางค์ /ɪz/ เพิ่มขึ้นมา (ระวังคำที่สะกดด้วย es หรือ s แต่ไม่เพิ่มพยางค์)"
+      },
+      "audioText": "He likes oranges.",
+      "question": {
+        "en": "Which word ends in the extra syllable /ɪz/?",
+        "th": "คำไหนลงท้ายด้วยพยางค์ /ɪz/"
+      },
+      "choices": [
+        "likes",
+        "oranges"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "piz-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ท้ายคำมีพยางค์ /ɪz/ เพิ่มขึ้นมา (ระวังคำที่สะกดด้วย es หรือ s แต่ไม่เพิ่มพยางค์)"
+      },
+      "audioText": "She washes her shoes.",
+      "question": {
+        "en": "Which word ends in the extra syllable /ɪz/?",
+        "th": "คำไหนลงท้ายด้วยพยางค์ /ɪz/"
+      },
+      "choices": [
+        "washes",
+        "shoes"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "piz-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ท้ายคำมีพยางค์ /ɪz/ เพิ่มขึ้นมา (ระวังคำที่สะกดด้วย es หรือ s แต่ไม่เพิ่มพยางค์)"
+      },
+      "audioText": "Mum makes sandwiches.",
+      "question": {
+        "en": "Which word ends in the extra syllable /ɪz/?",
+        "th": "คำไหนลงท้ายด้วยพยางค์ /ɪz/"
+      },
+      "choices": [
+        "Mum",
+        "makes",
+        "sandwiches"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "piz-listen-12",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ท้ายคำมีพยางค์ /ɪz/ เพิ่มขึ้นมา (ระวังคำที่สะกดด้วย es หรือ s แต่ไม่เพิ่มพยางค์)"
+      },
+      "audioText": "The boxes are in the cars.",
+      "question": {
+        "en": "Which word ends in the extra syllable /ɪz/?",
+        "th": "คำไหนลงท้ายด้วยพยางค์ /ɪz/"
+      },
+      "choices": [
+        "boxes",
+        "cars"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "piz-listen-13",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ท้ายคำมีพยางค์ /ɪz/ เพิ่มขึ้นมา (ระวังคำที่สะกดด้วย es หรือ s แต่ไม่เพิ่มพยางค์)"
+      },
+      "audioText": "My sister goes to classes.",
+      "question": {
+        "en": "Which word ends in the extra syllable /ɪz/?",
+        "th": "คำไหนลงท้ายด้วยพยางค์ /ɪz/"
+      },
+      "choices": [
+        "goes",
+        "classes"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "piz-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ท้ายคำมีพยางค์ อิซ เพิ่ม อย่าทิ้ง"
+      },
+      "text": "buses",
+      "ipa": "/ˈbʌsɪz/"
+    },
+    {
+      "id": "piz-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ท้ายคำมีพยางค์ อิซ เพิ่ม อย่าทิ้ง"
+      },
+      "text": "oranges",
+      "ipa": "/ˈɔːrɪndʒɪz/"
+    },
+    {
+      "id": "piz-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ท้ายคำมีพยางค์ อิซ เพิ่ม อย่าทิ้ง"
+      },
+      "text": "sandwiches",
+      "ipa": "/ˈsænwɪtʃɪz/"
+    },
+    {
+      "id": "piz-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม คำที่ลงท้ายด้วยเสียงซ่า ต้องเพิ่มพยางค์ /ɪz/"
+      },
+      "text": "two boxes",
+      "ipa": "/tuː ˈbɑːksɪz/"
+    },
+    {
+      "id": "piz-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม คำที่ลงท้ายด้วยเสียงซ่า ต้องเพิ่มพยางค์ /ɪz/"
+      },
+      "text": "three glasses",
+      "ipa": "/θriː ˈɡlæsɪz/"
+    },
+    {
+      "id": "piz-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม คำที่ลงท้ายด้วยเสียงซ่า ต้องเพิ่มพยางค์ /ɪz/"
+      },
+      "text": "five dishes",
+      "ipa": "/faɪv ˈdɪʃɪz/"
+    },
+    {
+      "id": "piz-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เพิ่มพยางค์ /ɪz/ เฉพาะหลังเสียงซ่า"
+      },
+      "text": "He washes the dishes.",
+      "ipa": "/hi ˈwɑːʃɪz ðə ˈdɪʃɪz/"
+    },
+    {
+      "id": "piz-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เพิ่มพยางค์ /ɪz/ เฉพาะหลังเสียงซ่า"
+      },
+      "text": "She changes buses here.",
+      "ipa": "/ʃi ˈtʃeɪndʒɪz ˈbʌsɪz hɪr/"
+    },
+    {
+      "id": "piz-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "iz"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เพิ่มพยางค์ /ɪz/ เฉพาะหลังเสียงซ่า"
+      },
+      "text": "My brother fixes old watches.",
+      "ipa": "/maɪ ˈbrʌðər ˈfɪksɪz oʊld ˈwɑːtʃɪz/"
+    }
+  ]
+}
