@@ -9,7 +9,9 @@
 // - a record this version cannot read is skipped and LEFT on the device (another build may read it); only discardAll
 //   (the learner's two-step discard on /settings) clears it;
 // - a failing store never stops sending: logged once, the queue carries on in memory; any later success makes it durable
-//   again (what was missed is written again);
+//   again (what was missed is written again, what it could not delete is deleted again);
+// - discardAll makes everything started before it stale: a start-up read still pending, an answer or a failure of a
+//   request in flight (no backoff is left behind);
 // - two tabs share one store: each restores once and deletes only the records of items it held, so both may send the
 //   same restored item (the server deduplicates) and neither deletes what the other queued later.
 //
@@ -311,6 +313,8 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   const writing = new Set<Entry>();
   /** Record ids of every item this session has queued: a late read of the store must not bring back one already sent. */
   const handled = new Set<string>();
+  /** Records of items that left the queue but whose delete failed: deleted again once the store works. */
+  const failedRemovals = new Set<string>();
   // Bumped by discardAll: an answer to a request sent before it must not touch the queue.
   let epoch = 0;
   // Entries read from the store, waiting to be put in front of the queue between two requests (a late read included).
@@ -336,6 +340,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
     if (storeOk) return;
     storeOk = true;
     for (const e of [...unsaved]) if (!writing.has(e)) persist(e); // rewrite what was missed while it failed
+    for (const key of [...failedRemovals]) removeRecord(key); // and delete what it could not delete
     touch();
   };
   /** Calls the store; never throws, never rejects. */
@@ -380,11 +385,17 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       },
     );
   };
+  function removeRecord(key: string) {
+    withStore(
+      (s) => s.remove(key),
+      (ok) => void (ok ? failedRemovals.delete(key) : failedRemovals.add(key)),
+    );
+  }
   /** Entries that left the queue: delete their records, and see whether the restored ones have all gone. */
   const forget = (gone: Entry[]) => {
     for (const e of gone) {
       unsaved.delete(e);
-      withStore((s) => s.remove(recordId(e)));
+      removeRecord(recordId(e));
       restoredWaiting.delete(e);
     }
   };
@@ -395,7 +406,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
     const entries = restoredPending.filter((e) => {
       const id = recordId(e);
       // queued (or already sent) in this session: that entry deletes the record when it leaves
-      if (held.has(id) || handled.has(id)) return false;
+      if (held.has(id) || handled.has(id) || failedRemovals.has(id)) return false;
       held.add(id);
       return true;
     });
@@ -602,10 +613,12 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
         applyRestored(true); // a late read of the store goes in between two requests
         if (queue.length === 0) break;
         let outcome: Outcome;
+        const gen = epoch;
         try {
           outcome = await step();
         } catch {
-          outcome = { next: "retry" }; // network error, timeout, unreadable body
+          // network error, timeout, unreadable body; for work discardAll dropped meanwhile, no backoff
+          outcome = gen !== epoch ? { next: "continue" } : { next: "retry" };
         }
         if (!(outcome.next === "retry" && outcome.badShape)) badRun = null;
         if (outcome.next === "continue") {
@@ -687,6 +700,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       handle = null;
       giveUp(new Error(`the store did not answer within ${storeTimeout} ms`));
     }, storeTimeout);
+    const loadEpoch = epoch; // a discard before the read answers makes its rows stale
     let loading: Promise<{ key: string; value: unknown }[]>;
     try {
       loading = store.load();
@@ -694,6 +708,12 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       loading = Promise.reject(e);
     }
     loading.then((rows) => {
+      if (epoch !== loadEpoch) {
+        // read before the learner discarded the queue: those items are gone, never bring them back
+        finish();
+        void flush();
+        return;
+      }
       // answered in time, or late (after giveUp): applied either way, ahead of what this session queued
       const read: { at: number; seq: number; entry: StoredEntry }[] = [];
       const unreadable: string[] = [];
@@ -783,6 +803,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       badRun = null;
       gaveUpKey = null;
       batchSize = configuredBatch;
+      failedRemovals.clear();
       withStore((st) => st.clear());
       notify();
       for (const e of gone) if (e.kind === "complete") e.settle({ status: "rejected", code: 400 });
