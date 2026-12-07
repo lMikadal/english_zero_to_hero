@@ -34,6 +34,14 @@ describe("Settings page", () => {
     expect(thaiUnderEn(container)).toEqual([]);
   });
 
+  it("has the waiting-queue card, absent while nothing waits", async () => {
+    const { PendingQueueCard } = await import("@/components/settings/PendingQueueCard");
+    const page = (await SettingsPage()) as unknown as { props: { children: { type: unknown }[] } };
+    expect(page.props.children.some((c) => c && c.type === PendingQueueCard)).toBe(true);
+    render(await SettingsPage());
+    expect(screen.queryByRole("region", { name: "รายการที่รอส่ง" })).toBeNull();
+  });
+
   it("defaults to ตามเครื่อง without a cookie", async () => {
     render(await SettingsPage());
     expect(screen.getByRole("radio", { name: "ตามเครื่อง" })).toBeChecked();

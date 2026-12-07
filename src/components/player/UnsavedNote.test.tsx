@@ -138,3 +138,30 @@ describe("UnsavedNote: the queue is kept on this device", () => {
     expect(fire().defaultPrevented).toBe(false);
   });
 });
+
+// Review item 1: with the real sink, "kept" is said (and the prompt dropped) only once the write has finished.
+describe("UnsavedNote with a real sink whose write is still pending", () => {
+  it("keeps the prompt and the old wording until the write has finished", async () => {
+    const { createHttpSink } = await import("@/lib/offline/http-sink");
+    const held: (() => void)[] = [];
+    const store = {
+      load: async () => [],
+      put: () => new Promise<void>((resolve) => held.push(resolve)),
+      remove: async () => {},
+      clear: async () => {},
+    };
+    const sink = createHttpSink({ store, fetch: () => Promise.reject(new TypeError("offline")), eventTarget: null });
+    await act(async () => {});
+    render(<UnsavedNote sink={sink} />);
+    act(() => sink.sendAttempt({
+      id: "00000000-0000-4000-8000-000000000001", exerciseId: "d001-read-01", sessionId: "00000000-0000-4000-8000-000000009999",
+      source: "lesson", attemptNo: 1, answer: { kind: "choices", selected: [0] }, createdAt: "2026-11-25T10:00:00.000Z",
+    }));
+    expect(screen.getByRole("status")).toHaveTextContent("มีคำตอบ 1 ข้อที่ยังไม่ได้บันทึก อย่าปิดหน้านี้");
+    expect(fire().defaultPrevented).toBe(true);
+    await act(async () => held.splice(0).forEach((r) => r()));
+    expect(screen.getByRole("status")).toHaveTextContent("มีคำตอบ 1 ข้อที่ยังไม่ได้ส่ง เก็บไว้ในเครื่องนี้แล้ว");
+    expect(fire().defaultPrevented).toBe(false);
+    sink.dispose();
+  });
+});

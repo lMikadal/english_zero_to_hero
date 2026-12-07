@@ -11,7 +11,7 @@
 // and nothing else (no completion, no progress row).
 import fs from "node:fs";
 import path from "node:path";
-import { expect, request, test } from "@playwright/test";
+import { expect, request, test, type Page } from "@playwright/test";
 import { SLOW, ensureDayOneFinished, expectNoHorizontalScroll, playStep, stepLabel } from "./helpers/day1";
 
 test.use({ serviceWorkers: "allow" });
@@ -84,20 +84,30 @@ test("offline: a page opened before still works, a new page shows the offline pa
   await expectNoHorizontalScroll(page, "offline page");
   await page.screenshot({ path: info.outputPath("offline-page.png"), fullPage: true });
 
-  // back online with the day-2 answers still queued on this device: the offline page's queue sends them, then refreshes
-  // the page ONCE (OfflineQueue), which brings the real page at this address without a tap
-  await context.setOffline(false);
-  await expect(page.getByRole("heading", { level: 1, name: "ติดตั้งแอปลงหน้าจอโฮม" })).toBeVisible(SLOW);
-  expect(await page.evaluate(() => fetch("/api/health").then((r) => r.status))).toBe(200);
-
-  // with nothing queued, the offline page stays until "ลองใหม่" loads the real page from the server
-  await context.setOffline(true);
-  await page.goto("/settings");
-  await expect(page.getByRole("heading", { level: 1, name: "ไม่มีการเชื่อมต่อ" })).toBeVisible(SLOW);
+  // back online: the offline page's queue sends the day-2 answers but does NOT refresh (it is not a menu page), so the
+  // offline page stays until "ลองใหม่" loads the real page from the server
   await context.setOffline(false);
   await page.getByRole("link", { name: "ลองใหม่" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "ตั้งค่า" })).toBeVisible(SLOW);
+  await expect(page.getByRole("heading", { level: 1, name: "ติดตั้งแอปลงหน้าจอโฮม" })).toBeVisible(SLOW);
+  expect(await page.evaluate(() => fetch("/api/health").then((r) => r.status))).toBe(200);
 });
+
+/** Every record of the offline queue on this device (IndexedDB `ezh-offline-queue` / `queue`, idb-store.ts). */
+const readQueue = (p: Page) =>
+  p.evaluate(
+    () =>
+      new Promise<{ id: string; entry: { kind: string; item?: { id: string } } }[]>((resolve, reject) => {
+        const open = indexedDB.open("ezh-offline-queue");
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          if (!db.objectStoreNames.contains("queue")) return (db.close(), resolve([]));
+          const all = db.transaction("queue", "readonly").objectStore("queue").getAll();
+          all.onsuccess = () => (db.close(), resolve(all.result));
+          all.onerror = () => reject(all.error);
+        };
+      }),
+  );
 
 // The queue survives closing the app (docs/ARCHITECTURE.md 5.1): answers given offline are written to IndexedDB, the page is
 // CLOSED, and the next page opened once online (the home page, not the lesson) restores and sends them. The proof is the
@@ -114,21 +124,6 @@ test("offline answers survive closing the page and are sent from the home page o
     await playStep(page, ex);
     await expect.poll(async () => stepLabel(page).innerText(), SLOW).not.toBe(before);
   }
-  const readQueue = (p: typeof page) =>
-    p.evaluate(
-      () =>
-        new Promise<{ id: string; entry: { kind: string; item?: { id: string } } }[]>((resolve, reject) => {
-          const open = indexedDB.open("ezh-offline-queue");
-          open.onerror = () => reject(open.error);
-          open.onsuccess = () => {
-            const db = open.result;
-            if (!db.objectStoreNames.contains("queue")) return (db.close(), resolve([]));
-            const all = db.transaction("queue", "readonly").objectStore("queue").getAll();
-            all.onsuccess = () => (db.close(), resolve(all.result));
-            all.onerror = () => reject(all.error);
-          };
-        }),
-    );
   // the queue's writes are asynchronous: wait until the graded reading answer is on disk
   let records: Awaited<ReturnType<typeof readQueue>> = [];
   await expect
@@ -154,4 +149,35 @@ test("offline answers survive closing the page and are sent from the home page o
   expect(again.status()).toBe(200);
   const results = ((await again.json()) as { results: { id: string; status: string }[] }).results;
   expect(results.map((r) => r.status)).toEqual(attempts.map(() => "duplicate"));
+});
+
+// A queue the server keeps refusing would block everything behind it, across restarts. /settings is the way out: a card
+// with how many items wait and since when, and a two-step discard (docs/ARCHITECTURE.md 5.1). Nothing reaches the server.
+test("a queue the server keeps refusing: /settings shows it and discards it in two steps", async ({ page, context }, info) => {
+  test.setTimeout(180_000);
+  await context.route("**/api/attempts", (route) => route.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
+  await page.goto("/day/2");
+  await expect(stepLabel(page)).toBeVisible(SLOW);
+  for (const ex of exercises.slice(0, upTo + 1)) {
+    await expect(page.getByRole("heading", { level: 3 }).first()).toHaveText(ex.instruction.th, SLOW);
+    const before = await stepLabel(page).innerText();
+    await playStep(page, ex);
+    await expect.poll(async () => stepLabel(page).innerText(), SLOW).not.toBe(before);
+  }
+  await expect.poll(async () => (await readQueue(page)).length, SLOW).toBeGreaterThan(0);
+
+  await page.goto("/settings"); // a new page: the queue is restored from the device and refused again
+  const card = page.getByRole("region", { name: "รายการที่รอส่ง" });
+  await expect(card).toBeVisible(SLOW);
+  await expect(card).toContainText(/มี \d+ รายการที่ยังไม่ได้ส่งขึ้นเซิร์ฟเวอร์/);
+  await expect(card).toContainText("ค้างตั้งแต่");
+  await expectNoHorizontalScroll(page, "/settings with a waiting queue");
+  await page.screenshot({ path: info.outputPath("settings-queue-card.png"), fullPage: true });
+
+  await page.getByRole("button", { name: "ทิ้งรายการที่ค้างส่ง" }).click();
+  await expect(card).toContainText("จะไม่ถูกบันทึก");
+  await page.screenshot({ path: info.outputPath("settings-queue-confirm.png"), fullPage: true });
+  await page.getByRole("button", { name: /^ยืนยัน ทิ้ง \d+ รายการ$/ }).click();
+  await expect(card).toHaveCount(0);
+  await expect.poll(async () => (await readQueue(page)).length, SLOW).toBe(0);
 });
