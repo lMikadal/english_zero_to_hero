@@ -11,9 +11,9 @@ import { parseAttemptBatch, type AttemptInput, type AttemptResult, type PostAtte
 import { attemptSkill, deriveTags, findExercise, type HasSections } from "@/lib/attempts/derive";
 import { isDayUnlocked } from "@/lib/attempts/unlock";
 import type { Checkpoint } from "@/lib/content/checkpoint-schema";
-import { getCheckpoint, getLesson, getTaughtWords, getVocabEntry } from "@/lib/content/repo";
+import { getCheckpoint, getLesson, getPhonemeDrill, getTaughtWords, getVocabEntry } from "@/lib/content/repo";
 import { hasRole } from "@/lib/progress/sources";
-import type { Lesson } from "@/lib/content/schema";
+import { isPhonemeDrillId, type Lesson, type PhonemeDrill } from "@/lib/content/schema";
 import { isGeneratedId } from "@/lib/drills/generated";
 import { buildDrillSession, drillGate, findSessionItem, type DrillGate, type DrillSession } from "@/lib/drills/session";
 import { isValidDate, localDate } from "@/lib/progress/dates";
@@ -39,9 +39,16 @@ export type AttemptsContent = {
   getTaughtWords(day: number): ReadonlyMap<string, string>;
   /** The bank entry of a word an exercise names by id (spell_word is graded against its spellings). Default: the content files. */
   getVocab?(vocabId: string): (SpellEntry & { pos?: string }) | null;
+  /** The sound drill file of a phoneme code (content/drills/), or null. Default: the content files. */
+  getPhonemeDrill?(code: string): PhonemeDrill | null;
 };
 // wrappers, not the functions themselves: each call goes through the module, so a test can spy on the repo
-const repoContent: AttemptsContent = { getLesson: (d) => getLesson(d), getCheckpoint: (d) => getCheckpoint(d), getTaughtWords: (d) => getTaughtWords(d), getVocab: (id) => getVocabEntry(id) };
+const repoContent: AttemptsContent = {
+  getLesson: (d) => getLesson(d), getCheckpoint: (d) => getCheckpoint(d), getTaughtWords: (d) => getTaughtWords(d), getVocab: (id) => getVocabEntry(id),
+  getPhonemeDrill: (code) => getPhonemeDrill(code),
+};
+/** An item that exists only inside a drill or retest set: a generated vocab item or a sound drill file item. */
+const isDrillOnlyId = (id: string) => isGeneratedId(id) || isPhonemeDrillId(id);
 
 export async function handlePostAttempts(body: unknown, { db, userId, now, content = repoContent }: HandlerDeps & { content?: AttemptsContent }): Promise<HandlerResult<PostAttemptsResponse>> {
   const parsed = parseAttemptBatch(body);
@@ -102,10 +109,10 @@ export async function handlePostAttempts(body: unknown, { db, userId, now, conte
       fixed[index] = { id: a.id, status: "rejected", reason: "invalid" };
       return;
     }
-    // A drill or retest answer names the set it belongs to (and only those answers may: a generated vocab item exists only
-    // inside a drill). Its exercise is looked up in that set, inside the transaction below. Drills have no retry round.
+    // A drill or retest answer names the set it belongs to (and only those answers may: a generated vocab item or a sound drill
+    // item exists only inside a drill). Its exercise is looked up in that set, inside the transaction below. Drills have no retry round.
     const drill = hasRole(a.source, "drillActivity");
-    if (drill !== (a.drill !== undefined) || (isGeneratedId(a.exerciseId) && !drill) || (drill && a.attemptNo !== 1)) {
+    if (drill !== (a.drill !== undefined) || (isDrillOnlyId(a.exerciseId) && !drill) || (drill && a.attemptNo !== 1)) {
       fixed[index] = { id: a.id, status: "rejected", reason: "invalid" };
       return;
     }
@@ -203,8 +210,9 @@ export async function handlePostAttempts(body: unknown, { db, userId, now, conte
           continue;
         }
         inBatch.add(once);
-        // a lesson exercise is tagged within its own lesson (sound exercises read the lesson's phoneme_intro); a generated one alone
-        const lesson = isGeneratedId(it.id) ? null : containerFor(false, it.day);
+        // a lesson exercise is tagged within its own lesson (sound exercises read the lesson's phoneme_intro); a generated or
+        // sound drill item alone (a sound drill item always carries `phonemes`, so it is tagged with its sound)
+        const lesson = isDrillOnlyId(it.id) ? null : containerFor(false, it.day);
         const found = lesson ? findExercise(lesson, it.id) : undefined;
         const section = found?.section ?? { ...it.section, exercises: [it.exercise] };
         const container = lesson ?? { sections: [section] };

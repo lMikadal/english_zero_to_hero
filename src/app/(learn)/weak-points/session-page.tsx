@@ -50,7 +50,7 @@ export async function sessionPage(mode: DrillMode, searchParams: SearchParams | 
   return (
     <DrillApp
       mode={page.mode} items={page.items} vocab={getVocabLookup(page.vocabIds)} meta={page.meta} angle={page.angle} label={page.label}
-      before={page.before} earlier={page.earlier} priorPassOn={page.priorPassOn} resume={page.resume}
+      before={page.before} earlier={page.earlier} priorPassOn={page.priorPassOn} resume={page.resume} explainTh={page.explainTh}
     />
   );
 }

@@ -47,6 +47,11 @@ const content: AttemptsContent = {
 };
 
 const post = (items: AttemptInput[]) => handlePostAttempts({ attempts: items }, { db, userId, now: NOW, content });
+const results = async (items: AttemptInput[]) => {
+  const res = await post(items);
+  if (!("results" in res.body)) throw new Error(`expected results, got ${JSON.stringify(res.body)}`);
+  return res.body.results;
+};
 const rows = () => db.select().from(attempts).where(dsql`${attempts.source} IN ('drill', 'retest')`).orderBy(asc(attempts.createdAt), asc(attempts.id));
 const progressRows = () => db.select().from(progress).orderBy(asc(progress.day));
 const session = async (round = 0) => {
@@ -106,8 +111,7 @@ describe("sound drill and retest answers", () => {
     const r = s.retest[0];
     const a = item(say, "drill", randomUUID());
     const b = item(r, "retest", randomUUID(), { answer: r.exercise.type === "listen_choose" ? { kind: "choice", selected: 1 } : { kind: "pairs", selected: ["b"] } });
-    const res = (await post([a, b])).body;
-    expect(res.results.map((x) => x.status)).toEqual(["created", "created"]);
+    expect((await results([a, b])).map((x) => x.status)).toEqual(["created", "created"]);
     const stored = await rows();
     expect(stored.find((x) => x.id === a.id)).toMatchObject({ source: "drill", score: null, tags: ["phoneme:th", TAG] });
     expect(stored.find((x) => x.id === b.id)).toMatchObject({ source: "retest", score: 0, tags: ["phoneme:th", TAG] });
@@ -122,8 +126,7 @@ describe("sound drill and retest answers", () => {
     const unknown = item({ id: "pth-pair-99", exercise: FILE.exercises[0] }, "retest", randomUUID());
     const otherSound = item(s.drill[0], "drill", randomUUID(), { drill: { weakness: "weakness:phoneme:v", date: DATE, round: 0 } });
     const asLesson: AttemptInput = { ...item(s.drill[0], "drill", randomUUID()), source: "lesson", drill: undefined };
-    const res = (await post([notInSet, retestAsDrill, unknown, otherSound, asLesson])).body;
-    expect(res.results).toEqual([
+    expect(await results([notInSet, retestAsDrill, unknown, otherSound, asLesson])).toEqual([
       { id: notInSet.id, status: "rejected", reason: "not_in_session" },
       { id: retestAsDrill.id, status: "rejected", reason: "not_in_session" },
       { id: unknown.id, status: "rejected", reason: "not_in_session" },
@@ -136,8 +139,8 @@ describe("sound drill and retest answers", () => {
   it("never touches lesson progress", async () => {
     const before = await progressRows();
     const s = await session();
-    const res = await post([...s.drill.map((it) => item(it, "drill", randomUUID())), ...s.retest.map((it) => item(it, "retest", randomUUID()))]);
-    expect(res.body.results.every((r) => r.status === "created")).toBe(true);
+    const res = await results([...s.drill.map((it) => item(it, "drill", randomUUID())), ...s.retest.map((it) => item(it, "retest", randomUUID()))]);
+    expect(res.every((r) => r.status === "created")).toBe(true);
     expect(await progressRows()).toEqual(before);
   });
 
@@ -149,8 +152,8 @@ describe("sound drill and retest answers", () => {
     })));
     const s = await session();
     const today = randomUUID();
-    const res = await post(s.retest.map((it) => item(it, "retest", today)));
-    expect(res.body.results.every((r) => r.status === "created")).toBe(true);
+    const res = await results(s.retest.map((it) => item(it, "retest", today)));
+    expect(res.every((r) => r.status === "created")).toBe(true);
     const data = await loadDrillData(db, userId, "Asia/Bangkok", {});
     const ev = evaluateWeakness(data.attempts, TH, new Date(NOW.getTime() + 1000), "Asia/Bangkok");
     expect(ev.sessions.map((x) => x.passed)).toEqual([true, true]);

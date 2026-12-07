@@ -27,7 +27,7 @@ export const NOTE_TH: Record<NonNullable<WeakPointNote>, string> = {
 export function explanationTh(angle: Angle): string {
   switch (angle) {
     case "phoneme":
-      return "เสียงนี้ออกผิดหรือฟังแยกไม่ออกบ่อยในบทเรียน";
+      return "เสียงนี้ออกผิดหรือฟังแยกไม่ออกบ่อยในบทเรียน บทฝึกนี้มีฟังคู่คำที่ต่างกันแค่เสียงนี้ ฟังแล้วเลือกคำ และพูดตาม";
     case "vocab":
       return "คำนี้ตอบผิดบ่อยในบทเรียน บทฝึกนี้ใช้คำนี้กับคำอื่นที่คุณลืมบ่อย: จับคู่ความหมาย ฟังแล้วสะกด และแต่งประโยค";
     case "exerciseType":

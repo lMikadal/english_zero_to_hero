@@ -6,10 +6,10 @@ import { repoProgressContent } from "@/db/queries/progress-page";
 import { getProfile } from "@/db/queries/progress";
 import type { DbOrTx } from "@/db/types";
 import type { DrillMeta } from "@/lib/attempts/contract";
-import { getLesson, getVocabEntry } from "@/lib/content/repo";
-import type { Lesson, VocabItem } from "@/lib/content/schema";
+import { getLesson, getPhonemeDrill, getVocabEntry } from "@/lib/content/repo";
+import type { Lesson, PhonemeDrill, VocabItem } from "@/lib/content/schema";
 import { weakPointEntries, type Availability, type FixedEntry, type LabelledEntry, type LabelledFixed, type WeakPointEntry } from "@/lib/drills/overview";
-import { buildDrillSession, drillGate, unfinishedSession, type DrillContent, type DrillData, type DrillSession, type SessionProgress } from "@/lib/drills/session";
+import { buildDrillSession, drillGate, phonemeDrillOf, unfinishedSession, type DrillContent, type DrillData, type DrillSession, type SessionProgress } from "@/lib/drills/session";
 import type { DrillItem, DrillMode } from "@/lib/drills/types";
 import { MAX_DRILL_ROUND } from "@/lib/progress/config";
 import { localDate, resolveTimeZone } from "@/lib/progress/dates";
@@ -17,18 +17,26 @@ import { evaluateWeakness, weakPoints } from "@/lib/progress/drills";
 import { weakPointLabel, type WeakPointLabel, type WeakPointLookups } from "@/lib/progress/labels";
 import { weaknessTag, type Angle, type Weakness } from "@/lib/progress/weakness";
 
-/** Where lessons and words come from: the content files by default (the attempts handler passes its own seam). */
+/** Where lessons, words and sound drill files come from: the content files by default (the attempts handler passes its own seam). */
 export type DrillSessionContent = {
   getLesson(day: number): Lesson | null;
   getVocab?(vocabId: string): Pick<VocabItem, "word"> | null;
+  /** The sound drill file of a phoneme code, or null. Default: content/drills/. */
+  getPhonemeDrill?(code: string): PhonemeDrill | null;
 };
-export const repoDrillContent: DrillSessionContent = { getLesson: (d) => getLesson(d), getVocab: (id) => getVocabEntry(id) };
+export const repoDrillContent: DrillSessionContent = { getLesson: (d) => getLesson(d), getVocab: (id) => getVocabEntry(id), getPhonemeDrill: (code) => getPhonemeDrill(code) };
 
 /** The content seam as the pure builder reads it. Each lesson is read once per call of this function (one request). */
 export function drillContent(content: DrillSessionContent): DrillContent {
   const read = content.getVocab ?? getVocabEntry;
+  const readDrill = content.getPhonemeDrill ?? getPhonemeDrill;
   const lessons = new Map<number, Lesson | null>();
+  const drills = new Map<string, PhonemeDrill | null>();
   return {
+    phonemeDrill: (code) => {
+      if (!drills.has(code)) drills.set(code, readDrill(code)); // a throw is not cached: the builder treats it as no file
+      return drills.get(code)!;
+    },
     lesson: (day) => {
       if (!lessons.has(day)) lessons.set(day, content.getLesson(day)); // a throw is not cached: the builder skips that lesson
       return lessons.get(day)!;
@@ -66,6 +74,7 @@ export type WeakPointsPage = { today: string; points: LabelledEntry[]; fixed: La
 
 /** Whether today's round of `w` can be played: open today (drillGate) and the content fills it. */
 function availability(data: DrillData, c: DrillContent, w: Weakness, today: string, now: Date): Availability {
+  if (w.angle === "phoneme" && !phonemeDrillOf(c, w)) return "sound";
   const gate = drillGate(data, w, today, now);
   if (!gate.open) return gate.reason === "not_weak" ? "new_today" : "not_enough";
   return gate.round <= MAX_DRILL_ROUND && buildDrillSession(data, c, w, today, gate.round).ok ? "ok" : "not_enough";
@@ -99,12 +108,15 @@ export async function getWeakPointsPage(
 
 /**
  * The /practice card: the points, their status and today's recommendation. No set is built and no review read (the card has
- * no start buttons; the list page says what can be played).
+ * no start buttons; the list page says what can be played). A sound without a drill file still says so.
  */
-export async function getWeakPointsSummary(db: DbOrTx, userId: string, now: Date, lookups: WeakPointLookups = repoLabelLookups()): Promise<WeakPointsPage> {
+export async function getWeakPointsSummary(
+  db: DbOrTx, userId: string, now: Date, lookups: WeakPointLookups = repoLabelLookups(), content: DrillSessionContent = repoDrillContent,
+): Promise<WeakPointsPage> {
   const profile = await getProfile(db, userId);
   const data = await loadDrillData(db, userId, profile.timezone);
-  return labelled(weakPointEntries({ attempts: data.attempts, now, timeZone: profile.timezone, available: () => "ok" }), lookups);
+  const c = drillContent(content);
+  return labelled(weakPointEntries({ attempts: data.attempts, now, timeZone: profile.timezone, available: (w) => (w.angle === "phoneme" && !phonemeDrillOf(c, w) ? "sound" : "ok") }), lookups);
 }
 
 export type DrillPageData =
@@ -126,9 +138,11 @@ export type DrillPageData =
       priorPassOn: string | null;
       /** A session of this set started today and left midway: resumed with its id, its stored answers not asked again. */
       resume: SessionProgress | null;
+      /** A sound drill: the file's tip (how to make the sound), shown before the drill. Null for the other angles. */
+      explainTh: string | null;
     }
   /**
-   * Nothing to start: `sound` (no sound drills yet), `not_enough` (the content cannot fill today's round), `tomorrow` (a retest
+   * Nothing to start: `sound` (the sound has no drill file), `not_enough` (the content cannot fill today's round), `tomorrow` (a retest
    * passed today: the next one counts only on another day), `fixed`, `not_weak` (not in the list now), `new_today` (weak now but
    * not when today began: its set is ready tomorrow).
    */
@@ -150,7 +164,9 @@ export async function getDrillPage(
   const tag = weaknessTag(w);
   const label = weakPointLabel(w, lookups);
   const blocked = (reason: Extract<DrillPageData, { kind: "blocked" }>["reason"]): DrillPageData => ({ kind: "blocked", reason, tag, label });
-  if (w.angle === "phoneme") return blocked("sound");
+  const c = drillContent(content);
+  const sound = phonemeDrillOf(c, w);
+  if (w.angle === "phoneme" && !sound) return blocked("sound");
   const data = await loadLearnerDrillData(db, userId, now, w.angle === "vocab");
   const tz = resolveTimeZone(data.timeZone);
   const today = localDate(now, tz);
@@ -162,12 +178,13 @@ export async function getDrillPage(
   }
   if (mode === "retest" && ev.status === "awaiting_retest" && ev.passedOn === today) return blocked("tomorrow");
   if (gate.round > MAX_DRILL_ROUND) return blocked("not_enough");
-  const session = buildDrillSession(data, drillContent(content), w, today, gate.round);
+  const session = buildDrillSession(data, c, w, today, gate.round);
   if (!session.ok) return blocked(session.reason === "sound" ? "sound" : "not_enough");
   const items = mode === "drill" ? session.drill : session.retest;
   const resume = unfinishedSession(data.attempts, w, mode, items, tz, today);
   return {
     kind: "ready", mode, tag, label, angle: w.angle, items, vocabIds: vocabIdsOf(items), meta: { weakness: tag, date: today, round: gate.round },
     before: ev.errorRate, earlier: ev.sessions.filter((x) => x.sessionId !== resume?.sessionId).map((x) => x.score), priorPassOn: ev.passedOn, resume,
+    explainTh: sound?.tipTh ?? null,
   };
 }

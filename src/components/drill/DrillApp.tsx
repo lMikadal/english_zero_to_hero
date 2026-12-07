@@ -34,6 +34,8 @@ export type DrillAppProps = {
   priorPassOn: string | null;
   /** A session of this set left midway today: continued, its stored answers counted at the end. */
   resume: SessionProgress | null;
+  /** A sound drill: how to make the sound (the drill file's tip), shown under the explanation. */
+  explainTh?: string | null;
   /** Tests pass fakes; the page uses the app-wide queue. */
   sink?: SyncSink;
   unsaved?: Pick<HttpSink, "getState" | "subscribe">;
@@ -43,7 +45,7 @@ export type DrillAppProps = {
 
 const TEXT = "text-[15px] leading-relaxed text-muted";
 
-export function DrillApp({ mode, items, vocab, meta, angle, label, before, earlier, priorPassOn, resume, sink: sinkProp, unsaved, results }: DrillAppProps) {
+export function DrillApp({ mode, items, vocab, meta, angle, label, before, earlier, priorPassOn, resume, explainTh = null, sink: sinkProp, unsaved, results }: DrillAppProps) {
   const [playing, setPlaying] = useState(false);
   const [sink] = useState<SyncSink>(() => sinkProp ?? getSyncSink());
   const view = unsaved ?? (sinkProp ? undefined : getSyncSink());
@@ -86,6 +88,7 @@ export function DrillApp({ mode, items, vocab, meta, angle, label, before, earli
         ) : (
           <>
             <p className={TEXT}>{explanationTh(angle)}</p>
+            {explainTh ? <p className={TEXT}>{explainTh}</p> : null}
             <p className={TEXT}>{items.length} ข้อ เรียงจากง่ายไปยาก คำตอบที่ถูกขึ้นทันทีหลังตอบแต่ละข้อ</p>
           </>
         )}

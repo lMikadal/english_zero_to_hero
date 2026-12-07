@@ -53,5 +53,8 @@ export function phonemeDrillFixture(graded: number, say: number): PhonemeDrill {
 /** A finished lesson of `day` that introduces sound `code` (phoneme_intro), plus one dictation. */
 export const soundLesson = (day: number, code: string): FinishedLesson => ({
   day,
-  lesson: { sections: [section("pronunciation", [{ ...intro(day, 1), phoneme: code }, dictation(day, 2)])], vocab: [] },
+  lesson: {
+    sections: [section("pronunciation", [{ id: `d${pad(day)}-pron-01`, type: "phoneme_intro", instruction: { th: "เสียง" }, phoneme: code, ipa: "/θ/", tipTh: "ลิ้น", examples: ["three"] }, dictation(day, 2)])],
+    vocab: [],
+  },
 });
