@@ -1,4 +1,5 @@
 "use client";
+import { percentShown } from "@/components/checkpoint/view";
 import Link from "next/link";
 import { Card } from "@/components/exercises/ui/Card";
 import { buttonClass } from "@/components/ui/button-styles";
@@ -34,7 +35,7 @@ export function CompletionScreen({
       </div>
       {(score !== null || result?.status === "done") && (
         <Card pad="px-4 py-1" className="divide-y divide-line">
-          {score !== null && <p className="py-3 text-lg font-bold">คะแนนบทเรียน {Math.round(score * 100)}%</p>}
+          {score !== null && <p className="py-3 text-lg font-bold">คะแนนบทเรียน {percentShown(score)}%</p>}
           {result?.status === "done" && (
             <p className="py-3 text-lg font-bold">สตรีค {result.response.streak.current} วัน (นานที่สุด {result.response.streak.longest} วัน)</p>
           )}

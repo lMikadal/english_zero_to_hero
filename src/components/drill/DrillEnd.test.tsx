@@ -67,6 +67,7 @@ describe("RetestEnd", () => {
     expect(screen.queryByRole("heading", { name: "ผ่านบททดสอบ" })).toBeNull();
     expect(screen.queryByText(/แก้ได้แล้ว/)).toBeNull();
     expect(screen.getByText(/ระบบไม่รับคำตอบ 1 ข้อ/)).toBeInTheDocument();
+    expect(screen.getByText(/ทำคร่อมเที่ยงคืน/)).toBeInTheDocument(); // the usual cause is named
   });
 
   it("a fail with answers still in the queue: ฝึกอีกรอบ waits until they are sent", () => {

@@ -79,7 +79,7 @@ export function RetestEnd({
   if (rejected > 0) {
     return (
       <StatusScreen icon="!" title="สรุปผลบททดสอบไม่ได้" actions={back}>
-        <p className={TEXT}>ระบบไม่รับคำตอบ {rejected} ข้อ (เช่น ชุดข้อของวันนี้เปลี่ยนไปแล้ว หรือส่งคำตอบซ้ำ) จึงไม่นับบททดสอบนี้ ลองทำบททดสอบอีกครั้งจากหน้าจุดอ่อน</p>
+        <p className={TEXT}>ระบบไม่รับคำตอบ {rejected} ข้อ (เช่น ทำคร่อมเที่ยงคืน ชุดข้อของวันใหม่จึงเปลี่ยนไป หรือส่งคำตอบซ้ำ) จึงไม่นับบททดสอบนี้ ลองทำบททดสอบอีกครั้งจากหน้าจุดอ่อน</p>
         <UnsavedNote sink={sink} />
       </StatusScreen>
     );
