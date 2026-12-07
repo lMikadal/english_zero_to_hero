@@ -1,0 +1,590 @@
+{
+  "phoneme": "ee",
+  "ipa": "/iː/",
+  "contrast": [
+    "/ɪ/",
+    "/e/"
+  ],
+  "title": {
+    "en": "The sound /iː/",
+    "th": "เสียง /iː/"
+  },
+  "tipTh": "เสียง /iː/ คือ 'อี' ยาวแบบไทย ยิ้มกว้างเล็กน้อย ลิ้นยกสูงไปด้านหน้าและเกร็งกว่า /ɪ/ แล้วยืดเสียงให้นานประมาณสองจังหวะ คนไทยมักออกให้สั้นเท่า /ɪ/ ทำให้ sheep (แกะ) ฟังเป็น ship (เรือ) และ seat (ที่นั่ง) ฟังเป็น sit (นั่ง) ยิ้มและเกร็งลิ้นให้ชัด แม้ใน seat และ sheep ที่มีเสียงท้ายคำทำให้สระไม่ยาวมาก เสียงนี้สะกดได้หลายแบบ เช่น ee, ea, ie, ey และ i ใน pizza แต่ ea ใน bread และ ie ใน friend ไม่ใช่เสียงนี้",
+  "glossary": {
+    "feet": {
+      "ipa": {
+        "us": "/fiːt/",
+        "uk": "/fiːt/"
+      },
+      "th": "เท้า (พหูพจน์ของ foot)"
+    },
+    "met": {
+      "ipa": {
+        "us": "/met/",
+        "uk": "/met/"
+      },
+      "th": "พบ (รูปอดีตของ meet)"
+    },
+    "men": {
+      "ipa": {
+        "us": "/men/",
+        "uk": "/men/"
+      },
+      "th": "ผู้ชาย (พหูพจน์ของ man)"
+    },
+    "fell": {
+      "ipa": {
+        "us": "/fel/",
+        "uk": "/fel/"
+      },
+      "th": "ล้ม, ตก (รูปอดีตของ fall)"
+    },
+    "said": {
+      "ipa": {
+        "us": "/sed/",
+        "uk": "/sed/"
+      },
+      "th": "พูด (รูปอดีตของ say)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pee-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "sheep",
+          "b": "ship",
+          "answer": "a"
+        },
+        {
+          "a": "feet",
+          "b": "fit",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pee-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "chip",
+          "b": "cheap",
+          "answer": "b"
+        },
+        {
+          "a": "hill",
+          "b": "heel",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pee-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "seat",
+          "b": "sit",
+          "answer": "b"
+        },
+        {
+          "a": "eat",
+          "b": "it",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pee-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "will",
+          "b": "wheel",
+          "answer": "b"
+        },
+        {
+          "a": "rich",
+          "b": "reach",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pee-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "steal",
+          "b": "still",
+          "answer": "a"
+        },
+        {
+          "a": "bean",
+          "b": "bin",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pee-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าเป็นเสียง /iː/ หรือเสียง /e/ (เอะ) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "mean",
+          "b": "men",
+          "answer": "b"
+        },
+        {
+          "a": "meat",
+          "b": "met",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pee-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "slip",
+          "b": "sleep",
+          "answer": "a"
+        },
+        {
+          "a": "list",
+          "b": "least",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pee-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าเป็นเสียง /iː/ หรือเสียง /e/ (เอะ) แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "set",
+          "b": "seat",
+          "answer": "b"
+        },
+        {
+          "a": "fell",
+          "b": "feel",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pee-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at that sheep.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "ship",
+        "sheep"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pee-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Please fill it.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "feel",
+        "fill"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pee-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Can you heat it?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "heat",
+        "hit"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pee-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Where did you slip?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "slip",
+        "sleep"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pee-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "The heel is high.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "hill",
+        "heel"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pee-listen-06",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /iː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ea และ ie บางคำไม่ใช่เสียงนี้ และบางคำสะกดด้วยตัวอื่นแต่เป็นเสียงนี้)"
+      },
+      "audioText": "I have bread and cheese for breakfast.",
+      "question": {
+        "en": "Which word has the sound /iː/?",
+        "th": "คำไหนมีเสียง /iː/"
+      },
+      "choices": [
+        "bread",
+        "cheese",
+        "breakfast"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pee-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /iː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ea และ ie บางคำไม่ใช่เสียงนี้ และบางคำสะกดด้วยตัวอื่นแต่เป็นเสียงนี้)"
+      },
+      "audioText": "This pizza is great.",
+      "question": {
+        "en": "Which word has the sound /iː/?",
+        "th": "คำไหนมีเสียง /iː/"
+      },
+      "choices": [
+        "pizza",
+        "This",
+        "great"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pee-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /iː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ea และ ie บางคำไม่ใช่เสียงนี้ และบางคำสะกดด้วยตัวอื่นแต่เป็นเสียงนี้)"
+      },
+      "audioText": "Give me my friend's key.",
+      "question": {
+        "en": "Which word has the sound /iː/?",
+        "th": "คำไหนมีเสียง /iː/"
+      },
+      "choices": [
+        "Give",
+        "friend's",
+        "key"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pee-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /iː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ea และ ie บางคำไม่ใช่เสียงนี้ และบางคำสะกดด้วยตัวอื่นแต่เป็นเสียงนี้)"
+      },
+      "audioText": "The police said hello.",
+      "question": {
+        "en": "Which word has the sound /iː/?",
+        "th": "คำไหนมีเสียง /iː/"
+      },
+      "choices": [
+        "police",
+        "said",
+        "hello"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pee-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /iː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ea และ ie บางคำไม่ใช่เสียงนี้ และบางคำสะกดด้วยตัวอื่นแต่เป็นเสียงนี้)"
+      },
+      "audioText": "My friend has a big field.",
+      "question": {
+        "en": "Which word has the sound /iː/?",
+        "th": "คำไหนมีเสียง /iː/"
+      },
+      "choices": [
+        "friend",
+        "big",
+        "field"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pee-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /iː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ea และ ie บางคำไม่ใช่เสียงนี้ และบางคำสะกดด้วยตัวอื่นแต่เป็นเสียงนี้)"
+      },
+      "audioText": "The weather is nice in the evening.",
+      "question": {
+        "en": "Which word has the sound /iː/?",
+        "th": "คำไหนมีเสียง /iː/"
+      },
+      "choices": [
+        "weather",
+        "nice",
+        "evening"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pee-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /iː/ ยิ้มเล็กน้อยแล้วยืดเสียงให้ยาว"
+      },
+      "text": "teacher",
+      "ipa": "/ˈtiːtʃər/"
+    },
+    {
+      "id": "pee-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /iː/ ยิ้มเล็กน้อยแล้วยืดเสียงให้ยาว"
+      },
+      "text": "people",
+      "ipa": "/ˈpiːpl/"
+    },
+    {
+      "id": "pee-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /iː/ ยิ้มเล็กน้อยแล้วยืดเสียงให้ยาว"
+      },
+      "text": "evening",
+      "ipa": "/ˈiːvnɪŋ/"
+    },
+    {
+      "id": "pee-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /iː/ ต้องยาวประมาณสองจังหวะ"
+      },
+      "text": "a cheap seat",
+      "ipa": "/ə tʃiːp siːt/"
+    },
+    {
+      "id": "pee-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /iː/ ต้องยาวประมาณสองจังหวะ"
+      },
+      "text": "sweet tea",
+      "ipa": "/swiːt tiː/"
+    },
+    {
+      "id": "pee-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /iː/ ต้องยาวประมาณสองจังหวะ"
+      },
+      "text": "a green tree",
+      "ipa": "/ə ɡriːn triː/"
+    },
+    {
+      "id": "pee-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /iː/ ยาวและยิ้ม อย่าตัดให้สั้น"
+      },
+      "text": "Please keep the seat clean.",
+      "ipa": "/pliːz kiːp ðə siːt kliːn/"
+    },
+    {
+      "id": "pee-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /iː/ ยาวและยิ้ม อย่าตัดให้สั้น"
+      },
+      "text": "We eat meat and cheese.",
+      "ipa": "/wiː iːt miːt ənd tʃiːz/"
+    },
+    {
+      "id": "pee-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ee"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /iː/ ยาวและยิ้ม อย่าตัดให้สั้น"
+      },
+      "text": "See you next week.",
+      "ipa": "/siː juː nekst wiːk/"
+    }
+  ]
+}

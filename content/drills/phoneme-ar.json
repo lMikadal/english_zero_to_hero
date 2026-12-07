@@ -1,0 +1,592 @@
+{
+  "phoneme": "ar",
+  "ipa": "/ɑː/",
+  "contrast": [
+    "/æ/",
+    "/ʌ/",
+    "/ɜː/",
+    "/ɔː/",
+    "/ʊ/"
+  ],
+  "title": {
+    "en": "The sound /ɑː/",
+    "th": "เสียง /ɑː/"
+  },
+  "tipTh": "เสียง /ɑː/ คือ 'อา' ยาว อ้าปากกว้าง คางลง ลิ้นต่ำและอยู่ค่อนไปด้านหลัง ไม่ยิ้มและไม่ห่อปาก แล้วยืดเสียงให้นาน สำเนียงอเมริกันมักมีเสียง r ตามมา เช่น car และ park ส่วนสำเนียงอังกฤษไม่มี r และสำเนียงอเมริกันใช้สระนี้ใน hot, not และ box ด้วย แต่สำเนียงอังกฤษไม่ใช่ ถ้าอ้าปากไม่พอและลิ้นเลื่อนมาด้านหน้า จะกลายเป็น /æ/ (แอ) ทำให้ park (จอดรถ) ฟังเป็น pack (เก็บของ) ถ้าออกสั้นเป็น 'อะ' heart (หัวใจ) จะฟังเป็น hut (กระท่อม) ตัวสะกด ar ส่วนใหญ่เป็นเสียงนี้ แต่ war และ warm ไม่ใช่ heart และ father ก็เป็นเสียงนี้ แต่ heard เป็นเสียง /ɜː/",
+  "glossary": {
+    "had": {
+      "ipa": {
+        "us": "/hæd/",
+        "uk": "/hæd/"
+      },
+      "th": "มี (รูปอดีตของ have)"
+    },
+    "am": {
+      "ipa": {
+        "us": "/æm/",
+        "uk": "/æm/"
+      },
+      "th": "เป็น, อยู่ (ใช้กับ I)"
+    },
+    "cart": {
+      "ipa": {
+        "us": "/kɑːrt/",
+        "uk": "/kɑːt/"
+      },
+      "th": "รถเข็น"
+    },
+    "heard": {
+      "ipa": {
+        "us": "/hɜːrd/",
+        "uk": "/hɜːd/"
+      },
+      "th": "ได้ยิน (รูปอดีตของ hear)"
+    },
+    "bark": {
+      "ipa": {
+        "us": "/bɑːrk/",
+        "uk": "/bɑːk/"
+      },
+      "th": "เห่า"
+    }
+  },
+  "exercises": [
+    {
+      "id": "par-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "park",
+          "b": "pack",
+          "answer": "a"
+        },
+        {
+          "a": "heart",
+          "b": "hat",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "par-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "match",
+          "b": "March",
+          "answer": "b"
+        },
+        {
+          "a": "had",
+          "b": "hard",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "par-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "cut",
+          "b": "cart",
+          "answer": "a"
+        },
+        {
+          "a": "back",
+          "b": "bark",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "par-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "art",
+          "b": "at",
+          "answer": "b"
+        },
+        {
+          "a": "arm",
+          "b": "am",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "par-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "hurt",
+          "b": "heart",
+          "answer": "b"
+        },
+        {
+          "a": "stir",
+          "b": "star",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "par-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "much",
+          "b": "March",
+          "answer": "a"
+        },
+        {
+          "a": "put",
+          "b": "part",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "par-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "store",
+          "b": "star",
+          "answer": "a"
+        },
+        {
+          "a": "form",
+          "b": "farm",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "par-pair-08",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "far",
+          "b": "fur",
+          "answer": "a"
+        },
+        {
+          "a": "hard",
+          "b": "heard",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "par-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Park the car.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "pack",
+        "park"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "par-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at that star.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "star",
+        "store"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "par-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Draw a hat.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "hat",
+        "heart"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "par-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Is it a cut?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "cart",
+        "cut"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "par-listen-05",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Is it far?",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "fur",
+        "far"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "par-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "It's four.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "far",
+        "four"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "par-listen-07",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɑː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว a และ ar บางคำไม่ใช่เสียงนี้)"
+      },
+      "audioText": "My father has a warm coat.",
+      "question": {
+        "en": "Which word has the sound /ɑː/?",
+        "th": "คำไหนมีเสียง /ɑː/"
+      },
+      "choices": [
+        "father",
+        "warm",
+        "coat"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "par-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɑː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว a และ ar บางคำไม่ใช่เสียงนี้)"
+      },
+      "audioText": "We have a cat in the garden.",
+      "question": {
+        "en": "Which word has the sound /ɑː/?",
+        "th": "คำไหนมีเสียง /ɑː/"
+      },
+      "choices": [
+        "have",
+        "cat",
+        "garden"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "par-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɑː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว a และ ar บางคำไม่ใช่เสียงนี้)"
+      },
+      "audioText": "Can we start at eight?",
+      "question": {
+        "en": "Which word has the sound /ɑː/?",
+        "th": "คำไหนมีเสียง /ɑː/"
+      },
+      "choices": [
+        "Can",
+        "start",
+        "eight"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "par-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɑː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว a และ ar บางคำไม่ใช่เสียงนี้)"
+      },
+      "audioText": "Can you play the guitar?",
+      "question": {
+        "en": "Which word has the sound /ɑː/?",
+        "th": "คำไหนมีเสียง /ɑː/"
+      },
+      "choices": [
+        "Can",
+        "play",
+        "guitar"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "par-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɑː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว a และ ar บางคำไม่ใช่เสียงนี้)"
+      },
+      "audioText": "We have a party on Saturday.",
+      "question": {
+        "en": "Which word has the sound /ɑː/?",
+        "th": "คำไหนมีเสียง /ɑː/"
+      },
+      "choices": [
+        "party",
+        "have",
+        "Saturday"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "par-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ɑː/ อ้าปากกว้างแล้วยืดเหมือน อา ยาว"
+      },
+      "text": "father",
+      "ipa": "/ˈfɑːðər/"
+    },
+    {
+      "id": "par-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ɑː/ อ้าปากกว้างแล้วยืดเหมือน อา ยาว"
+      },
+      "text": "dark",
+      "ipa": "/dɑːrk/"
+    },
+    {
+      "id": "par-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม เสียง /ɑː/ อ้าปากกว้างแล้วยืดเหมือน อา ยาว"
+      },
+      "text": "garden",
+      "ipa": "/ˈɡɑːrdn/"
+    },
+    {
+      "id": "par-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ɑː/ ต้องอ้าปากกว้างและยาว อย่าให้เป็น แอ"
+      },
+      "text": "a large car",
+      "ipa": "/ə lɑːrdʒ kɑːr/"
+    },
+    {
+      "id": "par-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ɑː/ ต้องอ้าปากกว้างและยาว อย่าให้เป็น แอ"
+      },
+      "text": "a smart card",
+      "ipa": "/ə smɑːrt kɑːrd/"
+    },
+    {
+      "id": "par-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ɑː/ ต้องอ้าปากกว้างและยาว อย่าให้เป็น แอ"
+      },
+      "text": "start the party",
+      "ipa": "/stɑːrt ðə ˈpɑːrti/"
+    },
+    {
+      "id": "par-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɑː/ อ้าปากกว้างและยาว (สำเนียงอเมริกันมี r ตามมาในคำที่สะกดด้วย ar)"
+      },
+      "text": "The park is very large.",
+      "ipa": "/ðə pɑːrk ɪz ˈveri lɑːrdʒ/"
+    },
+    {
+      "id": "par-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɑː/ อ้าปากกว้างและยาว (สำเนียงอเมริกันมี r ตามมาในคำที่สะกดด้วย ar)"
+      },
+      "text": "We start in March.",
+      "ipa": "/wiː stɑːrt ɪn mɑːrtʃ/"
+    },
+    {
+      "id": "par-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ar"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɑː/ อ้าปากกว้างและยาว (สำเนียงอเมริกันมี r ตามมาในคำที่สะกดด้วย ar)"
+      },
+      "text": "My father has a farm.",
+      "ipa": "/maɪ ˈfɑːðər hæz ə fɑːrm/"
+    }
+  ]
+}
