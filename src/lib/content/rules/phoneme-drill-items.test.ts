@@ -20,13 +20,13 @@ const BANK: VocabItem[] = [
   w("send", "/send/"), w("sent", "/sent/"), w("went", "/went/"), w("when", "/wen/"), w("wet", "/wet/"), w("tent", "/tent/"), w("ten", "/ten/"),
   w("paint", "/peɪnt/"), w("pain", "/peɪn/"), w("meant", "/ment/"), w("men", "/men/"), w("hint", "/hɪnt/"), w("hit", "/hɪt/"),
   w("think", "/θɪŋk/"), w("thing", "/θɪŋ/"), w("guest", "/ɡest/"), w("guess", "/ɡes/"), w("east", "/iːst/"), w("eat", "/iːt/"),
-  w("stop", "/stɑːp/", "/stɒp/"), w("top", "/tɑːp/", "/tɒp/"), w("they", "/ðeɪ/"), w("us", "/ʌs/"), w("me", "/miː/"),
+  w("school", "/skuːl/"), w("cool", "/kuːl/"), w("stop", "/stɑːp/", "/stɒp/"), w("top", "/tɑːp/", "/tɒp/"), w("they", "/ðeɪ/"), w("us", "/ʌs/"), w("me", "/miː/"),
 ];
 const nn = (n: number) => String(n).padStart(2, "0");
 const intro = (day: number, phoneme: string, ipa: string): Exercise => ({ id: exId(day, "pron", 1), type: "phoneme_intro", instruction, phoneme, ipa, tipTh: "ปาก", examples: [] });
 const lessons = [
   lessonFile(50, [], [intro(50, "s", "/s/")]), lessonFile(51, [], [intro(51, "iz", "/ɪz/")]), lessonFile(89, [], [intro(89, "ld", "/ld/")]),
-  lessonFile(73, [], [intro(73, "nt", "/nt/")]),
+  lessonFile(73, [], [intro(73, "nt", "/nt/")]), lessonFile(43, [], [intro(43, "st", "/st/ /sk/ /sp/")]),
 ];
 const drill = (phoneme: string, ipa: string, exercises: PhonemeDrillExercise[], over: Partial<PhonemeDrill> = {}): PhonemeDrill =>
   ({ phoneme, ipa, title: { en: "Sound", th: "เสียง" }, tipTh: "ปาก", exercises, ...over });
@@ -53,6 +53,22 @@ describe("phoneme-drill-instruction: an instruction that names sounds names ever
     expect(ids(out)).toEqual([d.exercises[0].id, d.exercises[2].id]);
     expect(out[0]).toMatchObject({ rule: PHONEME_DRILL_INSTRUCTION_RULE });
     expect(out[0].message).toMatch(/pairs\[1\] "but" - "bus".*\/t\//);
+  });
+
+  it("a single-sound file: an instruction that names only the file's own sound (has /s/ or not) fits any pair of the file", () => {
+    const d = drill("s", "/s/", [
+      item("s", "เลือกคำที่มีเสียง /s/ หรือไม่", ["price", "prize", "a"], ["but", "bus", "b"]),
+      item("s", "ฟังให้ดีว่าท้ายคำเป็นเสียง /s/ เป็น /t/ หรือไม่มีเสียงท้าย", ["but", "bus", "b"], ["four", "force", "a"]),
+    ], { contrast: ["/z/", "/t/"] });
+    expect(ids(checkPhonemeDrillInstructions(ctxOf(d)))).toEqual([]);
+  });
+
+  it("a cluster file with alsoIpa: naming the other cluster of the family (/sk/) covers a pair that drops one of its sounds", () => {
+    const d = drill("st", "/st/", [
+      item("st", "ฟังให้ดีว่าต้นคำเป็น /sk/ ครบสองเสียงหรือไม่", ["school", "cool", "a"]),
+      item("st", "ฟังให้ดีว่าต้นคำเป็น /st/ ครบสองเสียงหรือไม่", ["school", "cool", "a"]),
+    ], { alsoIpa: ["/sk/"] });
+    expect(ids(checkPhonemeDrillInstructions(ctxOf(d)))).toEqual([d.exercises[1].id]);
   });
 
   it("an ending file: naming /ɪz/ covers the ending there or not; a swap for /t/ must name /t/", () => {
