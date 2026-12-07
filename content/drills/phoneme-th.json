@@ -10,15 +10,8 @@
     "en": "The sound /θ/",
     "th": "เสียง /θ/"
   },
-  "tipTh": "เสียง /θ/ ไม่มีในภาษาไทย ให้แลบปลายลิ้นออกมานิดเดียวระหว่างฟันบนกับฟันล่าง แล้วเป่าลมผ่านลิ้นเบา ๆ คอไม่สั่น คนไทยมักออกเป็น ท หรือ ต (three กลายเป็น tree), ส (think กลายเป็น sink) หรือ ฟ (three กลายเป็น free) เสียงนี้อยู่ท้ายคำก็ต้องออกให้ได้ยินลม เช่น mouth ไม่ใช่ mouse และ fourth ไม่ใช่ four",
+  "tipTh": "เสียง /θ/ ไม่มีในภาษาไทย ให้แลบปลายลิ้นออกมาเล็กน้อยระหว่างฟันบนกับฟันล่าง แล้วปล่อยลมออกเบา ๆ ระหว่างลิ้นกับฟันบนให้ได้ยินเสียงลม คอไม่สั่น คนไทยมักออกเป็น ท หรือ ต (three กลายเป็น tree), ส (think กลายเป็น sink) หรือ ฟ (three กลายเป็น free) ถ้าเสียงนี้อยู่ท้ายคำ อย่าตัดเป็น ท หรือ ด แบบภาษาไทย ต้องค้างลิ้นไว้ให้ได้ยินลม เช่น mouth ไม่ใช่ mouse และ fourth ไม่ใช่ four",
   "glossary": {
-    "sixth": {
-      "ipa": {
-        "us": "/sɪksθ/",
-        "uk": "/sɪksθ/"
-      },
-      "th": "ที่หก (ลำดับ)"
-    },
     "tenth": {
       "ipa": {
         "us": "/tenθ/",
@@ -26,26 +19,33 @@
       },
       "th": "ที่สิบ (ลำดับ)"
     },
-    "eighth": {
+    "deaf": {
       "ipa": {
-        "us": "/eɪtθ/",
-        "uk": "/eɪtθ/"
+        "us": "/def/",
+        "uk": "/def/"
       },
-      "th": "ที่แปด (ลำดับ)"
+      "th": "หูหนวก"
+    },
+    "their": {
+      "ipa": {
+        "us": "/ðer/",
+        "uk": "/ðeə/"
+      },
+      "th": "ของพวกเขา"
     },
     "thought": {
       "ipa": {
         "us": "/θɔːt/",
         "uk": "/θɔːt/"
       },
-      "th": "คิดแล้ว (อดีตของ think)"
+      "th": "คิด (รูปอดีตของ think)"
     },
     "taught": {
       "ipa": {
         "us": "/tɔːt/",
         "uk": "/tɔːt/"
       },
-      "th": "สอนแล้ว (อดีตของ teach)"
+      "th": "สอน (รูปอดีตของ teach)"
     }
   },
   "exercises": [
@@ -63,12 +63,12 @@
         {
           "a": "three",
           "b": "tree",
-          "answer": "a"
+          "answer": "b"
         },
         {
-          "a": "tank",
-          "b": "thank",
-          "answer": "b"
+          "a": "thank",
+          "b": "tank",
+          "answer": "a"
         }
       ]
     },
@@ -86,12 +86,12 @@
         {
           "a": "sink",
           "b": "think",
-          "answer": "b"
+          "answer": "a"
         },
         {
-          "a": "thin",
-          "b": "tin",
-          "answer": "a"
+          "a": "tin",
+          "b": "thin",
+          "answer": "b"
         }
       ]
     },
@@ -109,12 +109,12 @@
         {
           "a": "thing",
           "b": "sing",
-          "answer": "a"
+          "answer": "b"
         },
         {
-          "a": "sick",
-          "b": "thick",
-          "answer": "b"
+          "a": "thick",
+          "b": "sick",
+          "answer": "a"
         }
       ]
     },
@@ -132,12 +132,12 @@
         {
           "a": "mouse",
           "b": "mouth",
-          "answer": "b"
+          "answer": "a"
         },
         {
-          "a": "both",
-          "b": "boat",
-          "answer": "a"
+          "a": "boat",
+          "b": "both",
+          "answer": "b"
         }
       ]
     },
@@ -153,13 +153,13 @@
       },
       "pairs": [
         {
-          "a": "pass",
-          "b": "path",
+          "a": "through",
+          "b": "true",
           "answer": "b"
         },
         {
-          "a": "through",
-          "b": "true",
+          "a": "path",
+          "b": "pass",
           "answer": "a"
         }
       ]
@@ -178,12 +178,12 @@
         {
           "a": "free",
           "b": "three",
-          "answer": "b"
+          "answer": "a"
         },
         {
-          "a": "thought",
-          "b": "taught",
-          "answer": "a"
+          "a": "taught",
+          "b": "thought",
+          "answer": "b"
         }
       ]
     },
@@ -201,12 +201,12 @@
         {
           "a": "four",
           "b": "fourth",
-          "answer": "b"
+          "answer": "a"
         },
         {
-          "a": "sixth",
-          "b": "six",
-          "answer": "a"
+          "a": "face",
+          "b": "faith",
+          "answer": "b"
         }
       ]
     },
@@ -222,13 +222,13 @@
       },
       "pairs": [
         {
-          "a": "tenth",
-          "b": "ten",
+          "a": "ten",
+          "b": "tenth",
           "answer": "a"
         },
         {
-          "a": "eight",
-          "b": "eighth",
+          "a": "deaf",
+          "b": "death",
           "answer": "b"
         }
       ]
@@ -241,9 +241,9 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องฟังเสียงให้ออก)"
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "They think.",
+      "audioText": "I said sink.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
@@ -252,7 +252,7 @@
         "think",
         "sink"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "id": "pth-listen-02",
@@ -262,9 +262,9 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องฟังเสียงให้ออก)"
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "It's tin.",
+      "audioText": "Is it thin?",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
@@ -273,7 +273,7 @@
         "thin",
         "tin"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "id": "pth-listen-03",
@@ -283,7 +283,7 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องฟังเสียงให้ออก)"
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
       "audioText": "The mouth is small.",
       "question": {
@@ -304,7 +304,7 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องฟังเสียงให้ออก)"
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
       "audioText": "Is it thick?",
       "question": {
@@ -325,18 +325,18 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องฟังเสียงให้ออก)"
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Take the pass.",
+      "audioText": "Where is the pass?",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "path",
-        "pass"
+        "pass",
+        "path"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "id": "pth-listen-06",
@@ -346,16 +346,16 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องฟังเสียงให้ออก)"
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "I'm sixth.",
+      "audioText": "I'm four.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "six",
-        "sixth"
+        "fourth",
+        "four"
       ],
       "answer": 1
     },
@@ -375,11 +375,11 @@
         "th": "คำไหนมีเสียง /θ/"
       },
       "choices": [
+        "birthday",
         "This",
-        "father's",
-        "birthday"
+        "father's"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "id": "pth-listen-08",
@@ -391,17 +391,17 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /θ/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /ð/ ที่คอสั่น)"
       },
-      "audioText": "They go to the north.",
+      "audioText": "They live in the north.",
       "question": {
         "en": "Which word has the sound /θ/?",
         "th": "คำไหนมีเสียง /θ/"
       },
       "choices": [
         "They",
-        "the",
-        "north"
+        "north",
+        "the"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "id": "pth-listen-09",
@@ -413,14 +413,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /θ/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /ð/ ที่คอสั่น)"
       },
-      "audioText": "My brother is healthy.",
+      "audioText": "Their mother is healthy.",
       "question": {
         "en": "Which word has the sound /θ/?",
         "th": "คำไหนมีเสียง /θ/"
       },
       "choices": [
-        "My",
-        "brother",
+        "Their",
+        "mother",
         "healthy"
       ],
       "answer": 2
@@ -441,11 +441,11 @@
         "th": "คำไหนมีเสียง /θ/"
       },
       "choices": [
+        "weather",
         "think",
-        "the",
-        "weather"
+        "the"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "id": "pth-listen-11",
@@ -457,13 +457,13 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /θ/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /ð/ ที่คอสั่น)"
       },
-      "audioText": "Is that the south?",
+      "audioText": "My mother lives in the south.",
       "question": {
         "en": "Which word has the sound /θ/?",
         "th": "คำไหนมีเสียง /θ/"
       },
       "choices": [
-        "that",
+        "mother",
         "the",
         "south"
       ],
@@ -479,8 +479,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตาม แลบปลายลิ้นออกมาระหว่างฟันแล้วเป่าลม"
       },
-      "text": "three",
-      "ipa": "/θriː/"
+      "text": "Thursday",
+      "ipa": "/ˈθɜːrzdeɪ/"
     },
     {
       "id": "pth-say-02",
@@ -492,8 +492,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตาม แลบปลายลิ้นออกมาระหว่างฟันแล้วเป่าลม"
       },
-      "text": "mouth",
-      "ipa": "/maʊθ/"
+      "text": "nothing",
+      "ipa": "/ˈnʌθɪŋ/"
     },
     {
       "id": "pth-say-03",
@@ -531,8 +531,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /θ/ ต้องแลบลิ้นและมีลม"
       },
-      "text": "a healthy mouth",
-      "ipa": "/ə ˈhelθi maʊθ/"
+      "text": "the bathroom",
+      "ipa": "/ðə ˈbæθruːm/"
     },
     {
       "id": "pth-say-06",
@@ -544,8 +544,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /θ/ ต้องแลบลิ้นและมีลม"
       },
-      "text": "Happy birthday!",
-      "ipa": "/ˈhæpi ˈbɜːrθdeɪ/"
+      "text": "Open your mouth, please.",
+      "ipa": "/ˈoʊpən jʊr maʊθ pliːz/"
     },
     {
       "id": "pth-say-07",
@@ -555,10 +555,10 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังแล้วพูดตามทั้งประโยค ระวังเสียง /θ/ อย่าออกเป็น ท หรือ ส"
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /θ/ ต้องแลบลิ้นและมีลม อย่าออกเป็น ท หรือ ส ส่วน th ใน the และ brother เป็นเสียงคอสั่น ลมเบา ไม่ต้องเป่าแรง"
       },
-      "text": "I think it's Thursday.",
-      "ipa": "/aɪ θɪŋk ɪts ˈθɜːrzdeɪ/"
+      "text": "It's nothing, thank you.",
+      "ipa": "/ɪts ˈnʌθɪŋ θæŋk juː/"
     },
     {
       "id": "pth-say-08",
@@ -568,10 +568,10 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังแล้วพูดตามทั้งประโยค ระวังเสียง /θ/ อย่าออกเป็น ท หรือ ส"
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /θ/ ต้องแลบลิ้นและมีลม อย่าออกเป็น ท หรือ ส ส่วน th ใน the และ brother เป็นเสียงคอสั่น ลมเบา ไม่ต้องเป่าแรง"
       },
-      "text": "My brother is thirty-three.",
-      "ipa": "/maɪ ˈbrʌðər ɪz ˌθɜːrtiˈθriː/"
+      "text": "My brother is thirty.",
+      "ipa": "/maɪ ˈbrʌðər ɪz ˈθɜːrti/"
     },
     {
       "id": "pth-say-09",
@@ -581,7 +581,7 @@
         "th"
       ],
       "instruction": {
-        "th": "ฟังแล้วพูดตามทั้งประโยค ระวังเสียง /θ/ อย่าออกเป็น ท หรือ ส"
+        "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /θ/ ต้องแลบลิ้นและมีลม อย่าออกเป็น ท หรือ ส ส่วน th ใน the และ brother เป็นเสียงคอสั่น ลมเบา ไม่ต้องเป่าแรง"
       },
       "text": "Thank you for the birthday cake.",
       "ipa": "/θæŋk juː fər ðə ˈbɜːrθdeɪ keɪk/"
