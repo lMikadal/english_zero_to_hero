@@ -29,14 +29,23 @@ export function checkPhonemeDrillInstructions(ctx: RuleContext): Problem[] {
       if (ex.type !== "minimal_pair") continue;
       const named = new Set(namedIpaSymbols(`${ex.instruction.th} ${ex.instruction.en ?? ""}`).map((s) => ipaTokens(s).join("")));
       if (named.size === 0) continue;
-      const covers = (s: string) => named.has(s) || (sound.sequence && named.has(main) && (ipaTokens(main).includes(s) || s === "ə" || s === main));
+      // A sequence file: naming one of the file's sequences (the main one or another cluster of the family) covers its own
+      // sounds and the inserted /ə/. A single-sound file: an instruction that names ONLY the file's sound ("has /θ/ or not")
+      // fits every pair of the file; once it names another sound, every pair's other sound must be named.
+      const onlyOwn = !sound.sequence && [...named].every((s) => s === main);
+      /** `seq`: the sequence of the file the pair is a pair of (the main one or another cluster of the family). */
+      const covers = (s: string, seq: string[]) =>
+        named.has(s) ||
+        (onlyOwn && named.has(main)) ||
+        (sound.sequence && named.has(seq.join("")) && (seq.includes(s) || s === "ə" || s === seq.join("")));
       ex.pairs.forEach((p, n) => {
         const a = lex.ipa(p.a);
         const b = lex.ipa(p.b);
         if (!a || !b || pairProblems(sound, a, b, [p.a, p.b]).length) return; // not a pair of this file: reported by phoneme-drill
-        const involved = sound.targets.map((t) => contrastedSounds(sound, t.us, a[0].us, b[0].us)).find((x) => x !== null);
-        if (!involved) return;
-        const missing = involved.filter((s) => !covers(s));
+        const hit = sound.targets.map((t) => ({ seq: ipaTokens(t.us), involved: contrastedSounds(sound, t.us, a[0].us, b[0].us) })).find((x) => x.involved !== null);
+        const involved = hit?.involved;
+        if (!hit || !involved) return;
+        const missing = involved.filter((s) => !covers(s, hit.seq));
         if (missing.length) {
           out.push({
             rule: PHONEME_DRILL_INSTRUCTION_RULE, file, id: ex.id, ...(PHONEME_DRILL_INSTRUCTION_SEVERITY === "warning" ? { severity: "warning" as const } : {}),

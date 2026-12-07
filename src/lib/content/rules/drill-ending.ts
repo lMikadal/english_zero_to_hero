@@ -28,7 +28,8 @@ const same = (x: string[], y: string[]) => x.length === y.length && x.every((t, 
 const endsWith = (ipa: string, seq: string[]) => {
   if (severalWords(ipa)) return false;
   const s = sounds(ipa);
-  return s.length > seq.length && same(s.slice(s.length - seq.length), seq);
+  // >=: a word that is nothing but the ending's sounds ("is" /ɪz/) is the target sound itself, never a neutral word
+  return s.length >= seq.length && same(s.slice(s.length - seq.length), seq);
 };
 
 export function endingStatus(word: string, sound: DrillSound, ipaOf: (w: string) => Ipa[] | null): EndingStatus {
