@@ -52,6 +52,12 @@ export const VOCAB_MATCH_SIZE = 4;
  */
 export const PHONEME_DRILL_MIN_ITEMS = 24;
 export const PHONEME_DRILL_MIN_GRADED = 16;
+/** Answer balance of a sound drill file (rule phoneme-drill): the share of answers that are the word WITH the sound. */
+export const PHONEME_DRILL_ANSWER_BAND: readonly [number, number] = [0.35, 0.65];
+/** The listen balance rules apply from this many items. */
+export const PHONEME_DRILL_BALANCE_MIN_ITEMS = 4;
+/** No listen_choose answer index may hold more than this share (the player does not shuffle choices). */
+export const PHONEME_DRILL_MAX_SAME_INDEX = 0.5;
 /** Highest round number a drill or retest may name (rounds start at 0 each local day). */
 export const MAX_DRILL_ROUND = 50;
 

@@ -14,7 +14,7 @@
 //   files through a view where the drill is one pronunciation section and the bank also holds the bonus decks and the
 //   glossary; only problems in drill files are kept, under those rules' own names.
 import { isRetryable } from "@/lib/answers/grade";
-import { PHONEME_DRILL_MIN_GRADED, PHONEME_DRILL_MIN_ITEMS } from "@/lib/progress/config";
+import { PHONEME_DRILL_ANSWER_BAND, PHONEME_DRILL_BALANCE_MIN_ITEMS, PHONEME_DRILL_MAX_SAME_INDEX, PHONEME_DRILL_MIN_GRADED, PHONEME_DRILL_MIN_ITEMS } from "@/lib/progress/config";
 import type { LoadedPhonemeDrill, Problem } from "../loader";
 import { PHONEME_DRILL_KINDS, phonemeDrillIdKind, type Exercise, type PhonemeDrill, type PhonemeDrillExercise, type VocabItem } from "../schema";
 import type { RuleContext, Unit } from "./context";
@@ -113,6 +113,14 @@ function wordsOf(ex: PhonemeDrillExercise): { needIpa: string[]; sentence: strin
   }
 }
 
+/** A pair word or a listen choice: one word, letters only (a choice may carry a clitic: father's). */
+const ONE_WORD = /^[A-Za-z]+(?:['’](?:s|re|ve|ll|d|m))?$/;
+function oneWordFields(ex: PhonemeDrillExercise): string[] {
+  if (ex.type === "minimal_pair") return ex.pairs.flatMap((p) => [p.a, p.b]).filter((w) => !/^[A-Za-z]+$/.test(w.trim()));
+  if (ex.type === "listen_choose") return ex.choices;
+  return [];
+}
+
 export function checkPhonemeDrillWords(ctx: RuleContext): Problem[] {
   const out: Problem[] = [];
   for (const { file, drill } of ctx.drills) {
@@ -120,6 +128,8 @@ export function checkPhonemeDrillWords(ctx: RuleContext): Problem[] {
     const used = new Set<string>();
     for (const ex of drill.exercises) {
       const { needIpa, sentence } = wordsOf(ex);
+      const notOne = oneWordFields(ex).filter((w) => !ONE_WORD.test(w.trim()));
+      if (notOne.length) out.push(problem(file, ex.id, `${notOne.map((w) => `"${w}"`).join(", ")} must be one word (letters only; a choice may end in 's): the sound checks read the IPA of exactly one word.`));
       for (const w of [...needIpa, ...sentence]) used.add(w);
       const noIpa = [...new Set(needIpa.filter((w) => !lex.ipa(w)))];
       const unknown = [...new Set(sentence.filter((w) => !lex.known(w)))];
@@ -150,22 +160,18 @@ export function checkPhonemeDrillPairs(ctx: RuleContext): Problem[] {
           const a = lex.ipa(p.a);
           const b = lex.ipa(p.b);
           if (!a || !b) return; // reported by the words check
-          const why: string[] = [];
-          for (const accent of ["us", "uk"] as const) {
-            const changes = a.flatMap((x) => b.map((y) => oneSoundChange(x[accent], y[accent])));
-            const ofSound = changes.filter((c) => c && (isSound(c.from, sym) || isSound(c.to, sym)));
-            const ok = ofSound.filter((c) => {
-              const other = isSound(c!.from, sym) ? c!.to : c!.from;
-              return other === null || !contrast || contrast.some((s) => isSound(other, s));
-            });
-            if (ok.length) continue;
-            if (ofSound.length) {
-              const c = ofSound[0]!;
-              const other = isSound(c.from, sym) ? c.to : c.from;
-              why.push(`in the ${accent.toUpperCase()} IPA it swaps /${sym}/ with /${other}/, which is not in contrast ${JSON.stringify(drill.contrast)}`);
-            } else if (changes.some(Boolean)) why.push(`the one sound they differ by in the ${accent.toUpperCase()} IPA (${a[0][accent]} vs ${b[0][accent]}) is not /${sym}/`);
-            else why.push(`they do not differ by exactly one sound in the ${accent.toUpperCase()} IPA (${a[0][accent]} vs ${b[0][accent]})`);
-          }
+          // one pair of entries (x of a, y of b) must pass in BOTH accents: homographs may not mix entries per accent
+          const verdict = (x: Ipa, y: Ipa, accent: "us" | "uk"): string | null => {
+            const c = oneSoundChange(x[accent], y[accent]);
+            const A = accent.toUpperCase();
+            if (!c) return `they do not differ by exactly one sound in the ${A} IPA (${x[accent]} vs ${y[accent]})`;
+            if (!isSound(c.from, sym) && !isSound(c.to, sym)) return `the one sound they differ by in the ${A} IPA (${x[accent]} vs ${y[accent]}) is not /${sym}/`;
+            const other = isSound(c.from, sym) ? c.to : c.from;
+            if (other !== null && contrast && !contrast.some((t) => isSound(other, t))) return `in the ${A} IPA it swaps /${sym}/ with /${other}/, which is not in contrast ${JSON.stringify(drill.contrast)}`;
+            return null;
+          };
+          const combos = a.flatMap((x) => b.map((y) => (["us", "uk"] as const).map((acc) => verdict(x, y, acc)).filter((v): v is string => v !== null)));
+          const why = combos.some((c) => c.length === 0) ? [] : combos[0];
           if (why.length) out.push(problem(file, ex.id, `pairs[${n}] "${p.a}" - "${p.b}": ${why.join("; ")}. A pair of this file must differ by exactly one sound, /${sym}/, in both accents.`));
         });
       }
@@ -253,4 +259,67 @@ export function checkPhonemeDrillShared(ctx: RuleContext): Problem[] {
     const view = drillView(ctx, d);
     return [checkPronunciation, checkPhonemeTagSounds, checkSoundWords, checkWordBlocklist].flatMap((rule) => rule(view)).filter((p) => p.file === d.file);
   });
+}
+
+/** Whether a word (one token) has the sound in its US or UK IPA; null when its IPA is unknown. */
+function hasSoundOf(lex: Lexicon, sym: string) {
+  return (word: string): boolean | null => {
+    const ipas = tokens(word).map((t) => lex.ipa(t));
+    if (ipas.length === 0 || ipas.some((x) => !x)) return null;
+    return ipas.some((list) => list!.some((i) => ipaContains(i.us, sym) || ipaContains(i.uk, sym)));
+  };
+}
+const pct = (n: number, of: number) => Math.round((n / of) * 100);
+const inBand = (n: number, of: number) => n >= of * PHONEME_DRILL_ANSWER_BAND[0] - 1e-9 && n <= of * PHONEME_DRILL_ANSWER_BAND[1] + 1e-9;
+
+/**
+ * Answer balance, so that a guessing strategy ("always tap the th word", "always the second choice") does not pass a retest:
+ * - pairs: of all minimal_pair answers in the file, 35%-65% are the word WITH the sound; an item of 2+ pairs has answers on
+ *   both sides (with and without the sound) and on both letters (a and b);
+ * - listen_choose (4+ items): no answer index holds more than 50% (the player shows choices in file order, no shuffle);
+ * - "which word do you hear" items (listen_choose whose question does not name the sound, 4+): 35%-65% of the answers are
+ *   the word with the sound.
+ */
+export function checkPhonemeDrillBalance(ctx: RuleContext): Problem[] {
+  const out: Problem[] = [];
+  const [lo, hi] = PHONEME_DRILL_ANSWER_BAND.map((x) => Math.round(x * 100));
+  for (const { file, drill } of ctx.drills) {
+    const lex = lexicon(ctx, drill);
+    const sym = ipaTokens(symbolOf(drill)).join("");
+    const has = hasSoundOf(lex, sym);
+    let pairs = 0;
+    let target = 0;
+    for (const ex of drill.exercises) {
+      if (ex.type !== "minimal_pair") continue;
+      const sides = ex.pairs.map((p) => has(p[p.answer]));
+      for (const side of sides) if (side !== null) {
+        pairs += 1;
+        if (side) target += 1;
+      }
+      if (ex.pairs.length < 2) continue;
+      const why: string[] = [];
+      if (sides.every((x) => x === true)) why.push(`all ${ex.pairs.length} answers are the word with /${sym}/`);
+      else if (sides.every((x) => x === false)) why.push(`all ${ex.pairs.length} answers are the word without /${sym}/`);
+      if (ex.pairs.every((p) => p.answer === ex.pairs[0].answer)) why.push(`all answers are on the same letter "${ex.pairs[0].answer}"`);
+      if (why.length) out.push(problem(file, ex.id, `${why.join(" and ")}: an item of several pairs mixes them, so a guess cannot pass it.`));
+    }
+    if (pairs > 0 && !inBand(target, pairs)) {
+      out.push(problem(file, undefined, `${target} of ${pairs} minimal-pair answers (${pct(target, pairs)}%) are the word with /${sym}/; keep it between ${lo}% and ${hi}% so "always pick the /${sym}/ word" does not pass a retest.`));
+    }
+    const listens = drill.exercises.filter((e) => e.type === "listen_choose");
+    if (listens.length >= PHONEME_DRILL_BALANCE_MIN_ITEMS) {
+      const byIndex = new Map<number, number>();
+      for (const e of listens) byIndex.set(e.answer, (byIndex.get(e.answer) ?? 0) + 1);
+      for (const [index, n] of [...byIndex].sort((x, y) => x[0] - y[0])) {
+        if (n > listens.length * PHONEME_DRILL_MAX_SAME_INDEX) out.push(problem(file, undefined, `answer index ${index} is the answer of ${n} of ${listens.length} listen_choose items (${pct(n, listens.length)}%); at most 50%, because the player shows the choices in file order.`));
+      }
+      const hear = listens.filter((e) => !namedIpaSymbols(`${e.question.en} ${e.question.th}`).some((x) => ipaTokens(x).join("") === sym));
+      const sides = hear.map((e) => has(e.choices[e.answer] ?? "")).filter((x): x is boolean => x !== null);
+      const withSound = sides.filter(Boolean).length;
+      if (sides.length >= PHONEME_DRILL_BALANCE_MIN_ITEMS && !inBand(withSound, sides.length)) {
+        out.push(problem(file, undefined, `${withSound} of ${sides.length} "which word do you hear" answers (${pct(withSound, sides.length)}%) are the word with /${sym}/; keep it between ${lo}% and ${hi}%.`));
+      }
+    }
+  }
+  return out;
 }

@@ -244,8 +244,11 @@ describe("phoneme-drill: every word the sound checks read is one known word", ()
 
   it("a listen choice is one word (a clitic like father's is fine)", () => {
     const d = validDrill();
-    d.exercises[8] = listenEx(1, "My mother thinks.", ["my mother", "thinks"], 1);
-    expect(checkPhonemeDrillWords(ctxOf([drillFile(d)])).map((p) => p.id)).toEqual(["pth-listen-01"]);
+    d.exercises[8] = listenEx(1, "My mouth.", ["my mouth", "this"], 0);
+    d.exercises[9] = listenEx(2, "My brother's mouth.", ["brother's", "mouth"], 1);
+    const out = checkPhonemeDrillWords(ctxOf([drillFile(d)]));
+    expect(out.map((p) => p.id)).toEqual(["pth-listen-01"]);
+    expect(out[0].message).toMatch(/"my mouth" must be one word/);
   });
 });
 
@@ -300,7 +303,7 @@ describe("phoneme-drill: answer balance (so 'always pick the th word' does not p
     d.exercises = d.exercises.map((e, i) =>
       e.type === "listen_choose" ? { ...e, audioText: PAIRS[i - 8][0], choices: i % 2 ? [PAIRS[i - 8][1], PAIRS[i - 8][0]] : [...PAIRS[i - 8]], answer: i % 2 ? 1 : 0 } : e,
     );
-    expect(messages(checkPhonemeDrillBalance(ctxOf([drillFile(d)])))).toMatch(/hear.*8 of 8/);
+    expect(messages(checkPhonemeDrillBalance(ctxOf([drillFile(d)])))).toMatch(/8 of 8 "which word do you hear"/);
   });
 
   it("the balanced fixture passes", () => {

@@ -24,7 +24,7 @@ import { checkGrammarNotYet } from "./grammar-not-yet";
 import { checkPhonemeTagSounds, checkPhonemeTags } from "./phoneme-tags";
 import { checkNoteExampleAccept } from "./note-example-accept";
 import { checkPhonemeIntroExamples } from "./phoneme-intro-examples";
-import { checkPhonemeDrillCopies, checkPhonemeDrillFiles, checkPhonemeDrillPairs, checkPhonemeDrillShared, checkPhonemeDrillWords } from "./phoneme-drill";
+import { checkPhonemeDrillBalance, checkPhonemeDrillCopies, checkPhonemeDrillFiles, checkPhonemeDrillPairs, checkPhonemeDrillShared, checkPhonemeDrillWords } from "./phoneme-drill";
 import { checkPhraseLint } from "./phrase-lint";
 import { checkReviewDictation } from "./review-dictation";
 import { checkStativeContinuous } from "./stative-continuous";
@@ -292,6 +292,7 @@ function allRules(): ((ctx: RuleContext) => Problem[])[] {
     checkPhonemeDrillFiles,
     checkPhonemeDrillWords,
     checkPhonemeDrillPairs,
+    checkPhonemeDrillBalance,
     checkPhonemeDrillCopies,
     checkPhonemeDrillShared,
   ];
