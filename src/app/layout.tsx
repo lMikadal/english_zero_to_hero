@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
+import { OfflineQueue } from "@/components/pwa/OfflineQueue";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
 import { DARK, LIGHT } from "@/lib/pwa/brand-colors";
 import { serviceWorkerEnabled } from "@/lib/sw/switch";
@@ -39,6 +40,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {children}
         {/* the offline cache (docs/ARCHITECTURE.md 3.2); SERVICE_WORKER=off, read per request, unregisters it instead */}
         <ServiceWorkerRegister enabled={serviceWorkerEnabled(process.env)} />
+        {/* the offline queue on this device (docs/ARCHITECTURE.md 5.1): restored and sent on whichever page opens first */}
+        <OfflineQueue />
       </body>
     </html>
   );

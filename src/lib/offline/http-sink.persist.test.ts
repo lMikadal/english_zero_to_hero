@@ -317,7 +317,7 @@ describe("createHttpSink with a store that does not work", () => {
   it("without a store the sink is not durable and sends at once (the old in-memory queue)", async () => {
     const t = setup(undefined);
     t.sink.sendAttempt(attempt(1));
-    expect(t.sink.getState().durable).toBe(false);
+    expect(t.sink.getState().durable ?? false).toBe(false);
     await settle();
     expect(t.calls).toHaveLength(1);
   });

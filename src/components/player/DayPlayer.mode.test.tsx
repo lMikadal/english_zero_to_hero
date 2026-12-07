@@ -33,6 +33,7 @@ function makeSink() {
     dispose: () => {},
     onReviewResult: () => () => {},
     onAttemptResult: () => () => {},
+    onRestoredSent: () => () => {},
     learnBonus: vi.fn(),
   } satisfies HttpSink;
 }

@@ -1,5 +1,12 @@
-// In-memory HTTP implementation of SyncSink (docs/ARCHITECTURE.md section 5.1, "offline queue rules").
-// IndexedDB persistence is added later behind the same interface.
+// HTTP implementation of SyncSink (docs/ARCHITECTURE.md section 5.1, "offline queue rules").
+//
+// Persistence (optional `store`, IndexedDB in the browser through getSyncSink): every item is written when it is queued and
+// deleted when it leaves the queue (stored, duplicate, rejected, dropped, settled). At start-up, ONCE, the sink reads what an
+// earlier session left and puts it in front of anything queued meanwhile, in the order it was queued; nothing is sent until
+// that read is done (or has failed or timed out). A completion is kept as data (kind, key, request); restored, nobody waits
+// for it, it is just sent. A store that fails never stops sending: logged once, the queue carries on in memory and
+// `getState().durable` turns false. Two tabs share one store: each restores once and deletes only the records of items it
+// held, so both may send the same restored item (the server deduplicates) and neither deletes what the other queued later.
 //
 // Scheduling: one request in flight at a time, each with a timeout. Entries are strictly first in, first out.
 // A pass takes the items of one kind (attempts, or vocabulary reviews) at the head of the queue (up to the batch size,
@@ -20,6 +27,10 @@
 // - other 4xx on attempts: drop the batch and log; on a completion: settle `rejected` (409 stays 409, others 400).
 import {
   API,
+  attemptInputSchema,
+  completeCheckpointRequestSchema,
+  completeLessonRequestSchema,
+  completePracticeRequestSchema,
   type AttemptInput,
   type CompleteCheckpointRequest,
   type CompleteCheckpointResponse,
@@ -28,8 +39,19 @@ import {
   type CompletePracticeRequest,
   type CompletePracticeResponse,
 } from "@/lib/attempts/contract";
-import { API_SRS, type CompleteReviewRequest, type CompleteReviewResponse, type ReviewInput, type ReviewResult, type WireCardState } from "@/lib/srs/contract";
-import { API_BONUS, type LearnBonusRequest, type LearnBonusResponse } from "@/lib/bonus/contract";
+import {
+  API_SRS,
+  completeReviewRequestSchema,
+  reviewInputSchema,
+  type CompleteReviewRequest,
+  type CompleteReviewResponse,
+  type ReviewInput,
+  type ReviewResult,
+  type WireCardState,
+} from "@/lib/srs/contract";
+import { API_BONUS, learnBonusRequestSchema, type LearnBonusRequest, type LearnBonusResponse } from "@/lib/bonus/contract";
+import { createIdbQueueStore } from "./idb-store";
+import type { CompletionKind, QueueRecord, QueueStore, StoredEntry } from "./queue-store";
 import type { CompleteResult, SyncSink } from "./sink";
 
 /** The part of `Response` the sink reads, so tests can fake it. */
@@ -50,8 +72,12 @@ export type HttpSinkOptions = {
   maxBatch?: number;
   /** A request that has not answered after this long is aborted and treated as a network error. Default 15 s. */
   requestTimeoutMs?: number;
-  /** The clock (ms) for how long a completion has been answered with unusable 200s. Default Date.now. */
+  /** The clock (ms) for how long a completion has been answered with unusable 200s, and the time a stored item was queued. Default Date.now. */
   now?: () => number;
+  /** Keeps the queue between sessions (see the top of this file). None: the queue lives in memory only. */
+  store?: QueueStore;
+  /** How long the start-up read of the store may take before the sink gives up on the store. Default 5 s. */
+  storeTimeoutMs?: number;
 };
 
 export type SinkStatus = "idle" | "sending" | "retrying" | "paused";
@@ -64,6 +90,11 @@ export type SinkState = {
   /** Bonus-word batches (POST /api/bonus/learn) still queued. */
   pendingBonus: number;
   status: SinkStatus;
+  /**
+   * True while the queue is kept on this device (a store is set and has not failed): closing the app loses nothing, so the
+   * UI does not warn before leaving. Missing or false: the queue is in memory only.
+   */
+  durable?: boolean;
 };
 
 /** What became of one attempt that left the queue (onAttemptResult). */
@@ -91,6 +122,12 @@ export type HttpSink = SyncSink & {
    * by the request id. Not part of SyncSink: only the bonus page uses it.
    */
   learnBonus(r: LearnBonusRequest): Promise<CompleteResult<LearnBonusResponse>>;
+  /**
+   * Called once, when every item restored from the store at start-up has left the queue (the server answered for each),
+   * so the page can re-read server-rendered data. Never called when nothing was restored. A listener added after that
+   * moment is called once (asynchronously). Returns the unsubscribe function.
+   */
+  onRestoredSent(cb: () => void): () => void;
   /** Removes the `online` listener and clears timers. */
   dispose(): void;
 };
@@ -99,6 +136,7 @@ export type HttpSink = SyncSink & {
 // `key` dedups inside the queue (the endpoint plus day and session).
 type CompleteEntry = {
   kind: "complete";
+  completion: CompletionKind;
   url: string;
   key: string;
   req: CompleteLessonRequest | CompletePracticeRequest | CompleteCheckpointRequest | CompleteReviewRequest | LearnBonusRequest;
@@ -107,6 +145,7 @@ type CompleteEntry = {
   promise: Promise<CompleteResult<never>>;
 };
 type Entry = { kind: "attempt"; item: AttemptInput } | { kind: "review"; item: ReviewInput } | CompleteEntry;
+type CompleteReq = CompleteEntry["req"];
 
 /** A completion gives up after this many unusable 200 answers in a row ... */
 const MAX_BAD_REPLIES = 3;
@@ -153,6 +192,42 @@ const isBonusResponse = (v: unknown): v is LearnBonusResponse =>
 const isReviewResponse = (v: unknown): v is CompleteReviewResponse =>
   isObject(v) && typeof v.sessionDate === "string" && typeof v.reviewed === "number" && typeof v.remainingDue === "number" && isObject(v.streak) && typeof v.countedForStreak === "boolean";
 
+/** Each completion endpoint: its URL, queue key, response check and request schema (to read a stored one back). */
+const COMPLETIONS: Record<CompletionKind, { url: string; key: (req: never) => string; isResponse: (v: unknown) => boolean; schema: { safeParse(v: unknown): { success: boolean } } }> = {
+  lesson: { url: API.completeLesson, key: (c: CompleteLessonRequest) => `${API.completeLesson}|${c.day}|${c.sessionId}`, isResponse: isCompleteResponse, schema: completeLessonRequestSchema },
+  practice: { url: API.completePractice, key: (c: CompletePracticeRequest) => `${API.completePractice}|${c.day}|${c.sessionId}`, isResponse: isPracticeResponse, schema: completePracticeRequestSchema },
+  checkpoint: {
+    url: API.completeCheckpoint, key: (c: CompleteCheckpointRequest) => `${API.completeCheckpoint}|${c.afterDay}|${c.sessionId}`,
+    isResponse: isCheckpointResponse, schema: completeCheckpointRequestSchema,
+  },
+  review: { url: API_SRS.completeReview, key: (c: CompleteReviewRequest) => `${API_SRS.completeReview}|${c.sessionId}`, isResponse: isReviewResponse, schema: completeReviewRequestSchema },
+  bonus: { url: API_BONUS.learn, key: (r: LearnBonusRequest) => `${API_BONUS.learn}|${r.id}`, isResponse: isBonusResponse, schema: learnBonusRequestSchema },
+};
+const isCompletionKind = (v: unknown): v is CompletionKind => typeof v === "string" && Object.hasOwn(COMPLETIONS, v);
+
+/** The store's key for an entry: the same item gets the same key in every tab. */
+const recordId = (e: Entry): string => (e.kind === "complete" ? `complete|${e.key}` : `${e.kind}|${e.item.id}`);
+
+/** A stored record read back, or null when it is not one this version can send (it is then deleted). */
+function readRecord(key: string, value: unknown): { at: number; seq: number; entry: StoredEntry } | null {
+  if (!isObject(value) || value.id !== key || typeof value.at !== "number" || typeof value.seq !== "number" || !isObject(value.entry)) return null;
+  const e = value.entry;
+  if (e.kind === "attempt" && attemptInputSchema.safeParse(e.item).success && key === `attempt|${(e.item as AttemptInput).id}`) {
+    return { at: value.at, seq: value.seq, entry: { kind: "attempt", item: e.item as AttemptInput } };
+  }
+  if (e.kind === "review" && reviewInputSchema.safeParse(e.item).success && key === `review|${(e.item as ReviewInput).id}`) {
+    return { at: value.at, seq: value.seq, entry: { kind: "review", item: e.item as ReviewInput } };
+  }
+  if (e.kind === "complete" && isCompletionKind(e.completion) && COMPLETIONS[e.completion].schema.safeParse(e.req).success) {
+    const c = COMPLETIONS[e.completion];
+    const req = e.req as CompleteReq;
+    const k = c.key(req as never);
+    if (key !== `complete|${k}`) return null;
+    return { at: value.at, seq: value.seq, entry: { kind: "complete", completion: e.completion, key: k, req } };
+  }
+  return null;
+}
+
 export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   const doFetch: SinkFetch = options.fetch ?? ((url, init) => globalThis.fetch(url, init));
   const timers: Timers = options.timers ?? {
@@ -164,6 +239,8 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   const requestTimeout = options.requestTimeoutMs ?? 15_000;
   const clock = options.now ?? (() => Date.now());
   const configuredBatch = Math.max(1, Math.min(options.maxBatch ?? 50, 50));
+  const store = options.store ?? null;
+  const storeTimeout = options.storeTimeoutMs ?? 5_000;
 
   const queue: Entry[] = [];
   const listeners = new Set<() => void>();
@@ -206,11 +283,50 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   let badRun: { key: string; count: number; since: number } | null = null;
   let gaveUpKey: string | null = null;
   let lastStatus: SinkStatus = "idle";
+  // Persistence. `ready`: the start-up read of the store is over (always true without a store); nothing is sent before.
+  let ready = store === null;
+  let storeFailed = false;
+  let seq = 0;
+  // Entries that came from the store at start-up and are still queued; when the last one leaves, restoredListeners run once.
+  const restoredWaiting = new Set<Entry>();
+  let restoredSent = false;
+  const restoredListeners = new Set<() => void>();
+  let lastDurable = store !== null;
+
+  const durable = () => store !== null && !storeFailed;
+  const storeFailure = (e: unknown) => {
+    if (storeFailed) return;
+    storeFailed = true;
+    console.error("offline queue: the store on this device does not work; keeping the queue in memory only", e);
+    notify();
+  };
+  /** Calls the store, never throws, never rejects. */
+  const withStore = (op: (s: QueueStore) => Promise<unknown>) => {
+    if (store === null) return;
+    try {
+      void op(store).catch(storeFailure);
+    } catch (e) {
+      storeFailure(e);
+    }
+  };
+  const persist = (e: Entry) => {
+    const entry: StoredEntry = e.kind === "complete" ? { kind: "complete", completion: e.completion, key: e.key, req: e.req } : e.kind === "attempt" ? { kind: "attempt", item: e.item } : { kind: "review", item: e.item };
+    const record: QueueRecord = { id: recordId(e), at: clock(), seq: seq++, entry };
+    withStore((s) => s.put(record));
+  };
+  /** Entries that left the queue: delete their records, and see whether the restored ones have all gone. */
+  const forget = (gone: Entry[]) => {
+    for (const e of gone) {
+      withStore((s) => s.remove(recordId(e)));
+      restoredWaiting.delete(e);
+    }
+  };
 
   const status = (): SinkStatus => (running ? "sending" : paused ? "paused" : timer !== null ? "retrying" : "idle");
 
   const notify = () => {
     lastStatus = status();
+    lastDurable = durable();
     for (const cb of [...listeners]) {
       try {
         cb();
@@ -221,8 +337,21 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   };
   /** Notifies when only the status changed. */
   const touch = () => {
-    if (status() !== lastStatus) notify();
+    if (status() !== lastStatus || durable() !== lastDurable) notify();
   };
+  /** Runs the restored-sent listeners once, after the last restored entry has left the queue. */
+  const checkRestored = () => {
+    if (restoredSent || !ready || restoredWaiting.size > 0 || !restoredAny) return;
+    restoredSent = true;
+    for (const cb of [...restoredListeners]) {
+      try {
+        cb();
+      } catch (e) {
+        console.error("restored-sent listener threw", e);
+      }
+    }
+  };
+  let restoredAny = false;
 
   async function request(url: string, body: unknown): Promise<FetchResponse> {
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -266,7 +395,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   };
 
   const dropHead = (n: number) => {
-    queue.splice(0, n);
+    forget(queue.splice(0, n));
     notify();
   };
 
@@ -337,7 +466,9 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
         return { next: "retry" };
       }
       const answered = (results as { status?: unknown }[]).map((r) => DROP_STATUSES.has(String(r.status)));
-      const kept = queue.splice(0, batch.length).filter((_, i) => !answered[i]);
+      const sent = queue.splice(0, batch.length);
+      const kept = sent.filter((_, i) => !answered[i]);
+      forget(sent.filter((_, i) => answered[i]));
       queue.unshift(...kept);
       notify();
       if (kind === "review") deliver(settledReviews(results as { status?: unknown; card?: unknown; reason?: unknown }[], batch));
@@ -368,7 +499,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   }
 
   async function flush(): Promise<void> {
-    if (running || disposed) return;
+    if (running || disposed || !ready) return;
     running = true;
     touch();
     try {
@@ -393,6 +524,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       // a completion that was not sent in this pass is queued; its caller stops waiting
       for (const e of queue) if (e.kind === "complete") e.settle({ status: "queued" });
       touch();
+      checkRestored();
     }
   }
 
@@ -409,28 +541,90 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   const target = options.eventTarget === undefined ? (typeof window !== "undefined" ? window : null) : options.eventTarget;
   target?.addEventListener("online", onOnline);
 
-  function enqueueComplete(
-    url: string,
-    key: string,
-    req: CompleteLessonRequest | CompletePracticeRequest | CompleteCheckpointRequest | CompleteReviewRequest | LearnBonusRequest,
-    isResponse: (v: unknown) => boolean,
-  ): Promise<CompleteResult<never>> {
-    const existing = queue.find((e): e is CompleteEntry => e.kind === "complete" && e.key === key);
-    if (existing) return existing.promise;
-    if (gaveUpKey !== key) gaveUpKey = null;
+  /** A completion entry with its promise; `settle` resolves it (a restored one has nobody waiting). */
+  function completeEntry(completion: CompletionKind, req: CompleteReq): CompleteEntry {
+    const c = COMPLETIONS[completion];
     let settle!: (r: CompleteResult<never>) => void;
     const promise = new Promise<CompleteResult<never>>((resolve) => {
       settle = resolve;
     });
+    return { kind: "complete", completion, url: c.url, key: c.key(req as never), req, isResponse: c.isResponse, settle, promise };
+  }
+
+  function enqueueComplete(completion: CompletionKind, req: CompleteReq): Promise<CompleteResult<never>> {
+    const key = COMPLETIONS[completion].key(req as never);
+    const existing = queue.find((e): e is CompleteEntry => e.kind === "complete" && e.key === key);
+    if (existing) return existing.promise;
+    if (gaveUpKey !== key) gaveUpKey = null;
+    const entry = completeEntry(completion, req);
     resume();
-    queue.push({ kind: "complete", url, key, req, isResponse, settle, promise });
+    queue.push(entry);
+    persist(entry);
     notify();
     // one flush attempt now, even if a backoff timer is waiting
     void Promise.resolve().then(() => {
       clearTimer();
       return flush();
     });
-    return promise;
+    return entry.promise;
+  }
+
+  // Start-up: read what an earlier session left, ONCE (see the top of this file).
+  if (store !== null) {
+    let done = false;
+    let handle: unknown = null;
+    const finish = (): boolean => {
+      if (done) return false;
+      done = true;
+      if (handle !== null) timers.clearTimeout(handle);
+      ready = true;
+      return true;
+    };
+    const giveUp = (e: unknown) => {
+      if (!finish()) return;
+      storeFailure(e);
+      void flush();
+    };
+    handle = timers.setTimeout(() => {
+      handle = null;
+      giveUp(new Error(`the store did not answer within ${storeTimeout} ms`));
+    }, storeTimeout);
+    let loading: Promise<{ key: string; value: unknown }[]>;
+    try {
+      loading = store.load();
+    } catch (e) {
+      loading = Promise.reject(e);
+    }
+    loading.then((rows) => {
+      if (done) return; // too late: those records stay for the next start
+      const read: { at: number; seq: number; entry: StoredEntry }[] = [];
+      const unreadable: string[] = [];
+      for (const row of Array.isArray(rows) ? rows : []) {
+        const r = isObject(row) && typeof row.key === "string" ? readRecord(row.key, row.value) : null;
+        if (r) read.push(r);
+        else if (isObject(row) && typeof row.key === "string") unreadable.push(row.key);
+      }
+      if (unreadable.length > 0) {
+        console.error(`offline queue: skipped and deleted ${unreadable.length} record(s) this version cannot read`, unreadable);
+        for (const key of unreadable) withStore((s) => s.remove(key));
+      }
+      read.sort((a, b) => a.at - b.at || a.seq - b.seq);
+      const held = new Set(queue.map(recordId));
+      const entries: Entry[] = [];
+      for (const { entry } of read) {
+        const e: Entry = entry.kind === "complete" ? completeEntry(entry.completion, entry.req) : entry;
+        const id = recordId(e);
+        if (held.has(id)) continue; // already queued again in this session: that entry deletes the record when it leaves
+        held.add(id);
+        entries.push(e);
+      }
+      finish();
+      for (const e of entries) restoredWaiting.add(e);
+      restoredAny = entries.length > 0;
+      queue.unshift(...entries);
+      notify();
+      void flush();
+    }, giveUp);
   }
 
   return {
@@ -438,7 +632,9 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       try {
         if (queue.some((e) => e.kind === "attempt" && e.item.id === a.id)) return;
         resume();
-        queue.push({ kind: "attempt", item: a });
+        const entry: Entry = { kind: "attempt", item: a };
+        queue.push(entry);
+        persist(entry);
         notify();
         start();
       } catch (e) {
@@ -449,26 +645,20 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       try {
         if (queue.some((e) => e.kind === "review" && e.item.id === r.id)) return;
         resume();
-        queue.push({ kind: "review", item: r });
+        const entry: Entry = { kind: "review", item: r };
+        queue.push(entry);
+        persist(entry);
         notify();
         start();
       } catch (e) {
         console.error("sendReview failed", e);
       }
     },
-    completeReview: (c) =>
-      enqueueComplete(API_SRS.completeReview, `${API_SRS.completeReview}|${c.sessionId}`, c, isReviewResponse) as Promise<CompleteResult<CompleteReviewResponse>>,
-    completeLesson: (c) =>
-      enqueueComplete(API.completeLesson, `${API.completeLesson}|${c.day}|${c.sessionId}`, c, isCompleteResponse) as Promise<CompleteResult>,
-    completePractice: (c) =>
-      enqueueComplete(API.completePractice, `${API.completePractice}|${c.day}|${c.sessionId}`, c, isPracticeResponse) as Promise<
-        CompleteResult<CompletePracticeResponse>
-      >,
-    completeCheckpoint: (c) =>
-      enqueueComplete(API.completeCheckpoint, `${API.completeCheckpoint}|${c.afterDay}|${c.sessionId}`, c, isCheckpointResponse) as Promise<
-        CompleteResult<CompleteCheckpointResponse>
-      >,
-    learnBonus: (r) => enqueueComplete(API_BONUS.learn, `${API_BONUS.learn}|${r.id}`, r, isBonusResponse) as Promise<CompleteResult<LearnBonusResponse>>,
+    completeReview: (c) => enqueueComplete("review", c) as Promise<CompleteResult<CompleteReviewResponse>>,
+    completeLesson: (c) => enqueueComplete("lesson", c) as Promise<CompleteResult>,
+    completePractice: (c) => enqueueComplete("practice", c) as Promise<CompleteResult<CompletePracticeResponse>>,
+    completeCheckpoint: (c) => enqueueComplete("checkpoint", c) as Promise<CompleteResult<CompleteCheckpointResponse>>,
+    learnBonus: (r) => enqueueComplete("bonus", r) as Promise<CompleteResult<LearnBonusResponse>>,
     /** Attempts plus completions still queued. */
     pendingCount: () => queue.length,
     getState: () => ({
@@ -478,7 +668,23 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       pendingReviewCompletions: queue.filter((e) => e.kind === "complete" && e.url === API_SRS.completeReview).length,
       pendingBonus: queue.filter((e) => e.kind === "complete" && e.url === API_BONUS.learn).length,
       status: status(),
+      // only with a store: a sink without one reports exactly what it always did (missing = not durable)
+      ...(store !== null ? { durable: durable() } : {}),
     }),
+    onRestoredSent(cb) {
+      restoredListeners.add(cb);
+      if (restoredSent) {
+        void Promise.resolve().then(() => {
+          if (!restoredListeners.has(cb)) return;
+          try {
+            cb();
+          } catch (e) {
+            console.error("restored-sent listener threw", e);
+          }
+        });
+      }
+      return () => void restoredListeners.delete(cb);
+    },
     onReviewResult(cb) {
       resultListeners.add(cb);
       return () => void resultListeners.delete(cb);
@@ -504,9 +710,19 @@ let shared: HttpSink | null = null;
 
 /**
  * The one queue the whole app shares, so FIFO holds across day pages. Created on first use, so importing this
- * module during SSR touches no `window`.
+ * module during SSR touches no `window`. In a browser with IndexedDB it is kept on the device (idb-store.ts); the root
+ * layout's OfflineQueue creates it on every page so a queue left by an earlier session is sent whichever page opens first.
  */
 export function getSyncSink(): HttpSink {
-  shared ??= createHttpSink();
+  shared ??= createHttpSink({ store: browserStore() });
   return shared;
+}
+
+/** IndexedDB when this browser has it; merely reading `indexedDB` can throw (SecurityError) in some contexts. */
+function browserStore(): QueueStore | undefined {
+  try {
+    return typeof indexedDB === "undefined" ? undefined : createIdbQueueStore(indexedDB);
+  } catch {
+    return undefined;
+  }
 }

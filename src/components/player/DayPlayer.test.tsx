@@ -36,6 +36,7 @@ describe("DayPlayer", () => {
       dispose: () => {},
       onReviewResult: () => () => {},
       onAttemptResult: () => () => {},
+      onRestoredSent: () => () => {},
       learnBonus: vi.fn(),
     };
     const day1 = readLesson(1);
