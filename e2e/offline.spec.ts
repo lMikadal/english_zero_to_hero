@@ -84,11 +84,19 @@ test("offline: a page opened before still works, a new page shows the offline pa
   await expectNoHorizontalScroll(page, "offline page");
   await page.screenshot({ path: info.outputPath("offline-page.png"), fullPage: true });
 
-  // back online: "ลองใหม่" loads the real page from the server
+  // back online with the day-2 answers still queued on this device: the offline page's queue sends them, then refreshes
+  // the page ONCE (OfflineQueue), which brings the real page at this address without a tap
   await context.setOffline(false);
-  await page.getByRole("link", { name: "ลองใหม่" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "ติดตั้งแอปลงหน้าจอโฮม" })).toBeVisible(SLOW);
   expect(await page.evaluate(() => fetch("/api/health").then((r) => r.status))).toBe(200);
+
+  // with nothing queued, the offline page stays until "ลองใหม่" loads the real page from the server
+  await context.setOffline(true);
+  await page.goto("/settings");
+  await expect(page.getByRole("heading", { level: 1, name: "ไม่มีการเชื่อมต่อ" })).toBeVisible(SLOW);
+  await context.setOffline(false);
+  await page.getByRole("link", { name: "ลองใหม่" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "ตั้งค่า" })).toBeVisible(SLOW);
 });
 
 // The queue survives closing the app (docs/ARCHITECTURE.md 5.1): answers given offline are written to IndexedDB, the page is
