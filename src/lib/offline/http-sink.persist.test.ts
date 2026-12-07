@@ -42,12 +42,13 @@ const offline = (): Reply => new TypeError("Failed to fetch");
  * start-up read; `manualLoad` answers it when `answerLoad()` is called; `holdPuts` keeps every write pending until
  * `releasePuts()`.
  */
-function memoryStore(opts: { fail?: boolean; sync?: boolean; hangLoad?: boolean; manualLoad?: boolean; holdPuts?: boolean } = {}) {
+function memoryStore(opts: { fail?: boolean; sync?: boolean; hangLoad?: boolean; manualLoad?: boolean; holdPuts?: boolean; failRemoves?: number } = {}) {
   const rows = new Map<string, unknown>();
   const ops: string[] = [];
   const held: (() => void)[] = [];
   let answerLoad: () => void = () => {};
   const state = { fail: !!opts.fail };
+  let failRemoves = opts.failRemoves ?? 0;
   const guard = () => {
     if (!state.fail) return;
     if (opts.sync) throw new Error("store broken");
@@ -58,7 +59,10 @@ function memoryStore(opts: { fail?: boolean; sync?: boolean; hangLoad?: boolean;
     load: () => {
       ops.push("load");
       if (opts.hangLoad) return new Promise(() => {});
-      if (opts.manualLoad) return new Promise((resolve) => (answerLoad = () => resolve(snapshot())));
+      if (opts.manualLoad) {
+        const read = snapshot(); // like IndexedDB: what was there when the read began
+        return new Promise((resolve) => (answerLoad = () => resolve(read)));
+      }
       return guard() ?? Promise.resolve(snapshot());
     },
     put: (r: QueueRecord) => {
@@ -71,6 +75,10 @@ function memoryStore(opts: { fail?: boolean; sync?: boolean; hangLoad?: boolean;
     },
     remove: (key: string) => {
       ops.push(`remove ${key}`);
+      if (failRemoves > 0) {
+        failRemoves -= 1;
+        return Promise.reject(new Error("remove failed"));
+      }
       return guard() ?? Promise.resolve(void rows.delete(key));
     },
     clear: () => {
@@ -548,6 +556,80 @@ describe("createHttpSink: discardAll and the oldest waiting item", () => {
     answer({ status: 200, body: { results: [created(uuid(1))] } });
     await settle(10);
     expect(t.calls.map(what)).toEqual(["attempts 1", "attempts 2"]);
+    expect(t.sink.getState().pending).toBe(0);
+  });
+});
+
+// Second review round.
+describe("createHttpSink: discardAll against work started before it", () => {
+  it("a start-up read that answers after the discard is ignored: nothing queued, nothing sent, store empty", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const m = memoryStore({ manualLoad: true });
+    m.rows.set(`attempt|${uuid(1)}`, { id: `attempt|${uuid(1)}`, at: 1, seq: 0, entry: { kind: "attempt", item: attempt(1) } });
+    const t = setup(m.store);
+    t.sink.discardAll();
+    await settle();
+    m.answerLoad();
+    await settle(10);
+    expect(t.sink.getState().pending).toBe(0);
+    expect(t.calls).toHaveLength(0);
+    expect(m.rows.size).toBe(0);
+  });
+
+  it("a request that fails after the discard leaves no backoff behind: the next answer is sent at once", async () => {
+    const t = setup(memoryStore().store);
+    let fail!: (e: Error) => void;
+    t.reply(() => new Promise<Reply>((_, reject) => (fail = reject)));
+    await settle();
+    t.sink.sendAttempt(attempt(1));
+    await settle();
+    t.sink.discardAll();
+    t.reply(allOk);
+    fail(new TypeError("Failed to fetch"));
+    await settle();
+    expect(t.timers.filter((x) => x.live && x.ms !== 15_000)).toHaveLength(0); // no retry timer
+    t.sink.sendAttempt(attempt(2));
+    await settle(10);
+    expect(t.calls.map(what)).toEqual(["attempts 1", "attempts 2"]);
+    expect(t.sink.getState()).toMatchObject({ pending: 0, status: "idle" });
+  });
+});
+
+describe("createHttpSink: a deletion that failed", () => {
+  it("is done again once the store works again, so the next start does not send the item twice", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const m = memoryStore({ failRemoves: 1 });
+    const t = setup(m.store);
+    await settle();
+    t.sink.sendAttempt(attempt(1));
+    await settle(10);
+    expect(t.sink.getState().pending).toBe(0);
+    expect([...m.rows.keys()]).toEqual([`attempt|${uuid(1)}`]); // the delete failed
+    t.reply(offline);
+    t.sink.sendAttempt(attempt(2)); // the next write works: the store has recovered
+    await settle(10);
+    expect([...m.rows.keys()]).toEqual([`attempt|${uuid(2)}`]);
+    t.sink.dispose();
+
+    const next = setup(m.store);
+    await settle(10);
+    expect(next.calls.map(what)).toEqual(["attempts 2"]);
+  });
+
+  it("a late start-up read never brings back an item whose deletion is still pending", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const m = memoryStore({ manualLoad: true, failRemoves: 1 });
+    m.rows.set(`attempt|${uuid(1)}`, { id: `attempt|${uuid(1)}`, at: 1, seq: 0, entry: { kind: "attempt", item: attempt(1) } });
+    const t = setup(m.store);
+    const timer = t.timers.find((x) => x.live && x.ms === 5_000)!;
+    timer.live = false;
+    timer.fn(); // gives up waiting for the read
+    await settle();
+    t.sink.sendAttempt(attempt(1)); // the same answer queued again in this session, sent, its delete fails
+    await settle(10);
+    m.answerLoad(); // the old read, which still has it
+    await settle(10);
+    expect(t.calls.map(what)).toEqual(["attempts 1"]);
     expect(t.sink.getState().pending).toBe(0);
   });
 });

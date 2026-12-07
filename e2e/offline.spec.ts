@@ -139,10 +139,17 @@ test("offline answers survive closing the page and are sent from the home page o
   home.on("request", (r) => {
     if (r.method() === "POST" && new URL(r.url()).pathname === "/api/attempts") sent.push(...(r.postDataJSON() as { attempts: { id: string }[] }).attempts.map((a) => a.id));
   });
+  // a menu page refreshes itself ONCE after the restored queue was answered (OfflineQueue): a router refresh of "/"
+  // (an RSC request that is not a prefetch), with no tap
+  const refreshed = home.waitForRequest(
+    (r) => r.headers()["rsc"] === "1" && !r.headers()["next-router-prefetch"] && new URL(r.url()).pathname === "/",
+    SLOW,
+  );
   await home.goto("/");
   await expect(home.getByRole("heading", { level: 1, name: "English Zero to Hero" })).toBeVisible(SLOW);
   // sent from the home page, then deleted from the device
   await expect.poll(async () => (await readQueue(home)).length, SLOW).toBe(0);
+  await refreshed;
   expect(sent).toEqual(expect.arrayContaining(attempts.map((a) => a.id)));
 
   const again = await api.post("/api/attempts", { data: { attempts } });
