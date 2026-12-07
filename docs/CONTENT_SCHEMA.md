@@ -502,6 +502,46 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 - ห้ามใส่ไฟล์จริงใน `content/checkpoints/` จนกว่าหน้าจอทำแบบทดสอบจะ merge แล้ว (แผน ข้อ 5 PR 7): มีไฟล์ = server ล็อกวัน A+1 จนกว่าจะสอบจบ
 - ตัวอย่างเล็กที่ผ่านกฎทั้งหมดอยู่ที่ `checkpointFixture` ใน `src/lib/answers/test-content.ts` (ใช้ในเทสต์เท่านั้น)
 
+## คลังบทฝึกเสียง: `content/drills/phoneme-<code>.json`
+
+บทพัฒนาจุดอ่อนมุม **เสียง** (docs/PROGRESS.md 3.1) ดึงข้อจากไฟล์นี้ หนึ่งไฟล์ต่อหนึ่งรหัสเสียง `<code>` = รหัสเดียวกับ `phoneme_intro.phoneme` ในบทเรียน (ตัวอักษรเล็กล้วน เช่น `th` สำหรับ /θ/) เพราะจุดอ่อนเสียงมาจาก tag `phoneme:<code>` ของ attempt ในบทเรียน schema อยู่ที่ `src/lib/content/schema.ts` (`phonemeDrillSchema`) loader คือ `loadPhonemeDrill` (`loader.ts`) และ `getPhonemeDrill` (`repo.ts`, คืน null เมื่อไม่มีไฟล์) โฟลเดอร์ไม่บังคับ: เสียงที่ไม่มีไฟล์แสดง "ยังไม่มีบทฝึกเรื่องเสียง" ใช้ exercise type เดิมเท่านั้น (ไม่มี component ใหม่)
+
+```json
+{
+  "phoneme": "th",
+  "ipa": "/θ/",
+  "contrast": ["/t/", "/s/", "/f/"],
+  "title": { "en": "The sound /θ/", "th": "เสียง /θ/" },
+  "tipTh": "แลบปลายลิ้นออกมาระหว่างฟันบนกับฟันล่าง แล้วเป่าลม ... คนไทยมักออกเป็น ท หรือ ส",
+  "glossary": { "tenth": { "ipa": { "us": "/tenθ/", "uk": "/tenθ/" }, "th": "ที่สิบ" } },
+  "exercises": [
+    { "id": "pth-pair-01", "type": "minimal_pair", "difficulty": 1, "phonemes": ["th"],
+      "instruction": { "th": "ฟังแล้วเลือกคำที่ได้ยิน" }, "pairs": [{ "a": "three", "b": "tree", "answer": "a" }] },
+    { "id": "pth-listen-01", "type": "listen_choose", "difficulty": 2, "phonemes": ["th"], "instruction": { "th": "..." },
+      "audioText": "tree", "question": { "en": "Which word do you hear?", "th": "ได้ยินคำไหน" }, "choices": ["three", "tree", "free"], "answer": 1 },
+    { "id": "pth-say-01", "type": "repeat_after_me", "difficulty": 1, "phonemes": ["th"], "instruction": { "th": "ฟังแล้วพูดตาม" },
+      "text": "three", "ipa": "/θriː/" }
+  ]
+}
+```
+
+| field | type | หมายเหตุ |
+|---|---|---|
+| `phoneme` | ตัวอักษรเล็ก | ต้องตรงกับชื่อไฟล์ |
+| `ipa` | สัญลักษณ์เดียวในทับ เช่น `/θ/` | |
+| `contrast` | สัญลักษณ์ในทับ อย่างน้อย 1 (ไม่บังคับ) | เสียงที่คนไทยมักใช้แทน คู่คำที่ **สลับ** เสียงนี้ต้องสลับกับเสียงในรายการนี้ |
+| `title` | `{ en, th }` | |
+| `tipTh` | ไทย | วิธีทำเสียงและเสียงไทยที่มักใช้แทน แสดงในหน้าก่อนเริ่มบทฝึก |
+| `glossary` | `{ [word]: { ipa: { us, uk }, th } }` (ไม่บังคับ) | คำที่ไม่มีในคลังคำศัพท์ (key = คำตัวเล็กคำเดียว) |
+| `exercises` | อย่างน้อย 1 | รายการแบน ไม่มี section |
+
+แต่ละข้อคือ exercise ปกติ ชนิด `minimal_pair`, `listen_choose` หรือ `repeat_after_me` เท่านั้น บวก:
+- `id` = `p<code>-<kind>-NN` โดย kind = `pair` (minimal_pair), `listen` (listen_choose), `say` (repeat_after_me) เช่น `pth-pair-01` (`PHONEME_DRILL_ID_PATTERN`) ไม่ชนกับ `dXXX-`/`cXXX-`/`g.` และส่วนที่สองไม่มีทางเป็น `vocab` API `POST /api/attempts` รับ ID แบบนี้ **เฉพาะ** source `drill`/`retest`
+- `difficulty` 1–3 (ง่าย → ยาก) บทฝึกและบททดสอบแต่ละชุดเรียงตามค่านี้
+- `phonemes` **บังคับ** (ในบทเรียนไม่บังคับ) จึงเป็นตัวกำหนด tag `phoneme:` ของ attempt
+
+ข้อตรวจได้ (มีคะแนน, ใช้ในบททดสอบได้) = `minimal_pair`, `listen_choose`; `repeat_after_me` ผู้เรียนประเมินตัวเอง จึงอยู่ในบทฝึกเท่านั้น
+
 ## VocabItem
 
 คลังคำศัพท์อยู่ที่ `content/vocab/oxford-3000/<level>.json`, `content/vocab/oxford-5000/b2-c1.json` และ `content/vocab/outside-oxford/<level>.json` (คำที่ไม่อยู่ในรายการ Oxford, list `"none"`) (ชุดคำเสริมนอกบทเรียน: `content/vocab/oxford-3000-bonus/<level>.json` รูปแบบเดียวกัน ดูหัวข้อ "ชุดคำเสริม" ข้างล่าง) แต่ละไฟล์เป็น array ของ VocabItem รายละเอียดแผนคำศัพท์ดูได้ที่ [VOCABULARY.md](VOCABULARY.md)
