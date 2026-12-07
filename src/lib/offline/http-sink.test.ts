@@ -57,8 +57,9 @@ function setup(replies: Reply[] = [], fallback?: (c: Call) => Reply) {
   });
   const timers: { fn: () => void; ms: number; id: number; live: boolean }[] = [];
   const target = new EventTarget();
+  const clock = { ms: 0 };
   const sink = createHttpSink({
-    fetch, eventTarget: target, baseDelayMs: 1000, maxDelayMs: 4000, requestTimeoutMs: 15_000,
+    fetch, eventTarget: target, baseDelayMs: 1000, maxDelayMs: 4000, requestTimeoutMs: 15_000, now: () => clock.ms,
     timers: {
       setTimeout: (fn, ms) => (timers.push({ fn, ms, id: timers.length + 1, live: true }), timers.length),
       clearTimeout: (id) => void (timers.find((t) => t.id === id)!.live = false),
@@ -71,7 +72,7 @@ function setup(replies: Reply[] = [], fallback?: (c: Call) => Reply) {
     t.fn();
     await settle();
   };
-  return { sink, calls, fetch, timers, live, runTimer, target };
+  return { sink, calls, fetch, timers, live, runTimer, target, clock };
 }
 const settle = () => new Promise<void>((r) => setTimeout(r, 0));
 const ids = (c: Call) => c.body.attempts!.map((a) => a.id);
@@ -1029,102 +1030,128 @@ describe("createHttpSink: onAttemptResult", () => {
   });
 });
 
-describe("createHttpSink: a 200 whose body fails the response check has a ceiling", () => {
+describe("createHttpSink: a 200 whose body fails the response check", () => {
+  const bad: Reply = { status: 200, body: { nope: true } };
   const badAttempts: Reply = { status: 200, body: { results: [] } };
+  const MIN = 60_000;
 
-  it("attempts: retried with the usual backoff, then dropped as rejected/invalid after 3 such answers for the same head", async () => {
-    const err = vi.spyOn(console, "error").mockImplementation(() => {});
-    const t = setup([badAttempts, badAttempts, badAttempts]);
+  it("attempts are never dropped for it: they survive many such answers and are saved when a good one comes", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const t = setup(Array.from({ length: 10 }, () => badAttempts), () => okFor(1, 2));
     const got: unknown[] = [];
     t.sink.onAttemptResult((r) => got.push(r));
     [1, 2].forEach((n) => t.sink.sendAttempt(attempt(n)));
     await settle();
-    expect(t.sink.pendingCount()).toBe(2);
-    expect(t.live().map((x) => x.ms)).toEqual([1000]);
+    for (let i = 0; i < 9; i++) {
+      t.clock.ms += 10 * MIN;
+      await t.runTimer();
+      expect(t.sink.pendingCount()).toBe(2);
+    }
+    expect(got).toEqual([]);
     await t.runTimer();
-    expect(t.sink.pendingCount()).toBe(2);
-    expect(t.live().map((x) => x.ms)).toEqual([2000]);
-    await t.runTimer();
-    expect(t.calls).toHaveLength(3);
-    expect(t.sink.pendingCount()).toBe(0);
-    expect(t.live()).toHaveLength(0);
-    expect(got).toEqual([1, 2].map((n) => ({ id: uuid(n), status: "rejected", reason: "invalid" })));
-    expect(err).toHaveBeenCalled();
-  });
-
-  it("attempts: a good answer between bad ones resets the count, and later items still go out", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    const t = setup([badAttempts, badAttempts, okFor(1), badAttempts, badAttempts, okFor(2)]);
-    t.sink.sendAttempt(attempt(1));
-    await settle();
-    await t.runTimer();
-    await t.runTimer();
-    expect(t.sink.pendingCount()).toBe(0);
-    t.sink.sendAttempt(attempt(2));
-    await settle();
-    await t.runTimer();
-    await t.runTimer();
-    expect(t.calls).toHaveLength(6);
-    expect(t.sink.pendingCount()).toBe(0);
-  });
-
-  it("network errors and 5xx keep retrying without a ceiling, and do not add to the count", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    const replies: Reply[] = [badAttempts, badAttempts];
-    for (let i = 0; i < 8; i++) replies.push(i % 2 ? new TypeError("Failed to fetch") : { status: 503 });
-    const t = setup(replies, () => okFor(1));
-    t.sink.sendAttempt(attempt(1));
-    await settle();
-    for (let i = 0; i < 10; i++) await t.runTimer();
     expect(t.calls).toHaveLength(11);
     expect(t.sink.pendingCount()).toBe(0);
+    expect(got).toEqual([1, 2].map((n) => ({ id: uuid(n), status: "stored", score: 1 })));
   });
 
-  it("reviews: dropped as rejected/invalid after 3 bad answers", async () => {
+  it("reviews are never dropped for it either", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    const t = setup([], () => ({ status: 200, body: { results: [] } }));
+    const r = { id: uuid(1), sessionId: uuid(8888), vocabId: "v-hello", direction: "en_th" as const, rating: 3 as const, reviewedAt: "2026-11-26T10:00:00.000Z" };
+    const t = setup(Array.from({ length: 6 }, () => badAttempts), () => ({ status: 200, body: { results: [{ id: uuid(1), status: "duplicate", card: {} }] } }));
     const got: unknown[] = [];
-    t.sink.onReviewResult((r) => got.push(r));
-    t.sink.sendReview({ id: uuid(1), sessionId: uuid(8888), vocabId: "v-hello", direction: "en_th", rating: 3, reviewedAt: "2026-11-26T10:00:00.000Z" });
+    t.sink.onReviewResult((x) => got.push(x));
+    t.sink.sendReview(r);
     await settle();
+    for (let i = 0; i < 5; i++) {
+      t.clock.ms += 10 * MIN;
+      await t.runTimer();
+    }
+    expect(t.sink.pendingCount()).toBe(1);
+    expect(got).toEqual([]);
     await t.runTimer();
-    await t.runTimer();
-    expect(t.calls).toHaveLength(3);
     expect(t.sink.pendingCount()).toBe(0);
-    expect(got).toEqual([{ id: uuid(1), status: "rejected", reason: "invalid" }]);
   });
 
-  it("a completion: after 3 bad answers it leaves the queue (its caller already has queued) and the backoff stops", async () => {
+  it("a completion is kept after 3 bad answers in quick succession (a server restart lasts longer than a few seconds)", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    const t = setup([], () => ({ status: 200, body: { nope: true } }));
-    expect(await t.sink.completePractice(practiceReq)).toEqual({ status: "queued" });
-    await t.runTimer();
-    await t.runTimer();
-    expect(t.calls).toHaveLength(3);
-    expect(t.sink.pendingCount()).toBe(0);
-    expect(t.live()).toHaveLength(0);
-  });
-
-  it("a completion asked again after the ceiling (the end screen does this when the queue empties) is sent once and settles rejected 400 if still bad", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    const t = setup([], () => ({ status: 200, body: { nope: true } }));
+    const t = setup([bad, bad, bad, bad], () => ({ status: 200, body: completeResponse }));
     expect(await t.sink.completeLesson(completion)).toEqual({ status: "queued" });
-    await t.runTimer();
+    for (let i = 0; i < 3; i++) {
+      t.clock.ms += 1000 * 2 ** i;
+      await t.runTimer();
+    }
+    expect(t.calls).toHaveLength(4);
+    expect(t.sink.pendingCount()).toBe(1);
+    expect(t.live()).toHaveLength(1);
     await t.runTimer();
     expect(t.sink.pendingCount()).toBe(0);
-    expect(await t.sink.completeLesson(completion)).toEqual({ status: "rejected", code: 400 });
+  });
+
+  it("a completion gives up (leaves the queue, the backoff stops) after 3 consecutive bad answers spanning at least 2 minutes", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const t = setup([], () => bad);
+    expect(await t.sink.completePractice(practiceReq)).toEqual({ status: "queued" });
+    t.clock.ms = 1 * MIN;
+    await t.runTimer();
+    t.clock.ms = 2 * MIN - 1;
+    await t.runTimer();
+    expect(t.sink.pendingCount()).toBe(1); // 3 answers but not 2 minutes yet
+    t.clock.ms = 2 * MIN;
+    await t.runTimer();
     expect(t.calls).toHaveLength(4);
     expect(t.sink.pendingCount()).toBe(0);
     expect(t.live()).toHaveLength(0);
   });
 
-  it("a completion asked again after the ceiling resolves done when the server now answers well", async () => {
+  it("any other answer for the completion (5xx, network error) starts the count again", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    const bad: Reply = { status: 200, body: { nope: true } };
-    const t = setup([bad, bad, bad, { status: 200, body: completeResponse }]);
+    const t = setup([bad, bad, { status: 503 }, bad, bad, new TypeError("Failed to fetch"), bad, bad], () => bad);
     await t.sink.completeLesson(completion);
-    await t.runTimer();
-    await t.runTimer();
+    for (let i = 0; i < 7; i++) {
+      t.clock.ms += 5 * MIN;
+      await t.runTimer();
+      expect(t.sink.pendingCount()).toBe(1);
+    }
+    t.clock.ms += 5 * MIN;
+    await t.runTimer(); // the third bad answer in a row, long after the first of the run
+    expect(t.calls).toHaveLength(9);
+    expect(t.sink.pendingCount()).toBe(0);
+  });
+
+  const giveUp = async (t: ReturnType<typeof setup>) => {
+    await t.sink.completeLesson(completion);
+    for (let i = 0; i < 2; i++) {
+      t.clock.ms += 2 * MIN;
+      await t.runTimer();
+    }
+    expect(t.sink.pendingCount()).toBe(0);
+  };
+
+  it("asked again after giving up (the end screen does this once the queue is empty): sent once, rejected 400 at once if still bad", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const t = setup([], () => bad);
+    await giveUp(t);
+    expect(await t.sink.completeLesson(completion)).toEqual({ status: "rejected", code: 400 });
+    expect(t.calls).toHaveLength(4);
+    expect(t.live()).toHaveLength(0);
+  });
+
+  it("asked again after giving up and the server now answers well: done, and the memory of the give-up is cleared", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const t = setup([bad, bad, bad, { status: 200, body: completeResponse }], () => bad);
+    await giveUp(t);
     expect(await t.sink.completeLesson(completion)).toEqual({ status: "done", response: completeResponse });
+    // a later bad answer for the same completion starts a fresh run instead of failing at once
+    expect(await t.sink.completeLesson(completion)).toEqual({ status: "queued" });
+    expect(t.sink.pendingCount()).toBe(1);
+  });
+
+  it("a different completion clears the memory of the give-up", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const t = setup([bad, bad, bad, { status: 200, body: practiceResponse }], () => bad);
+    await giveUp(t);
+    expect(await t.sink.completePractice(practiceReq)).toMatchObject({ status: "done" });
+    expect(await t.sink.completeLesson(completion)).toEqual({ status: "queued" });
+    expect(t.sink.pendingCount()).toBe(1);
   });
 });
