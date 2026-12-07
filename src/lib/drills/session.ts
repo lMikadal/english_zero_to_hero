@@ -34,8 +34,12 @@ export type DrillContent = {
 
 export type DrillSession =
   | { ok: true; drill: DrillItem[]; retest: DrillItem[] }
-  /** `sound`: the sound has no drill file. `not_enough`: the content cannot fill a drill and a retest without repeats. */
-  | { ok: false; reason: "sound" | "not_enough" };
+  /**
+   * `sound`: the sound has no drill file. `unavailable`: its file exists but cannot be loaded now (pages show it as `sound`;
+   * POST /api/attempts answers 503 so queued answers are retried, not rejected). `not_enough`: the content cannot fill a
+   * drill and a retest without repeats.
+   */
+  | { ok: false; reason: "sound" | "unavailable" | "not_enough" };
 
 /** Words whose cards lapsed (Again on a card in Review) at least 3 times before `cutoff`, worst first: oftenForgotten as of then. */
 export function forgottenAsOf(reviews: readonly SrsReviewLike[], cutoff: Date): string[] {
@@ -90,19 +94,29 @@ function pool(data: DrillData, content: DrillContent, w: Weakness, cutoff: Date,
   }
 }
 
-/** The drill file of a sound weakness, or null (no file, a broken one, or not a sound). */
-export function phonemeDrillOf(content: DrillContent, w: Weakness): PhonemeDrill | null {
-  if (w.angle !== "phoneme") return null;
+/** The drill file of a sound weakness: none (no file, or not a sound), loaded, or present but failing to load. */
+export type PhonemeDrillLoad = { kind: "none" } | { kind: "ok"; drill: PhonemeDrill } | { kind: "error"; error: unknown };
+export function loadPhonemeDrillOf(content: DrillContent, w: Weakness): PhonemeDrillLoad {
+  if (w.angle !== "phoneme") return { kind: "none" };
   try {
-    return content.phonemeDrill?.(w.key.slice("phoneme:".length)) ?? null;
-  } catch {
-    return null; // a broken file = no drill (content:validate reports it)
+    const drill = content.phonemeDrill?.(w.key.slice("phoneme:".length)) ?? null;
+    return drill ? { kind: "ok", drill } : { kind: "none" };
+  } catch (error) {
+    return { kind: "error", error };
   }
+}
+/** The drill file of a sound weakness, or null (no file, a broken one, or not a sound): what the pages need. */
+export function phonemeDrillOf(content: DrillContent, w: Weakness): PhonemeDrill | null {
+  const load = loadPhonemeDrillOf(content, w);
+  return load.kind === "ok" ? load.drill : null;
 }
 
 /** The drill and retest of weakness `w` on local date `date` (YYYY-MM-DD, the learner's zone), round `round` (0 first). */
 export function buildDrillSession(data: DrillData, content: DrillContent, w: Weakness, date: string, round: number): DrillSession {
-  if (w.angle === "phoneme" && !phonemeDrillOf(content, w)) return { ok: false, reason: "sound" };
+  if (w.angle === "phoneme") {
+    const load = loadPhonemeDrillOf(content, w);
+    if (load.kind !== "ok") return { ok: false, reason: load.kind === "none" ? "sound" : "unavailable" };
+  }
   const cutoff = localMidnight(date, resolveTimeZone(data.timeZone));
   const plan = planRound(pool(data, content, w, cutoff, drillSeed(data.userId, w, date)), round);
   return plan ? { ok: true, ...plan } : { ok: false, reason: "not_enough" };

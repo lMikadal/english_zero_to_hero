@@ -31,11 +31,20 @@ export function drillContent(content: DrillSessionContent): DrillContent {
   const read = content.getVocab ?? getVocabEntry;
   const readDrill = content.getPhonemeDrill ?? getPhonemeDrill;
   const lessons = new Map<number, Lesson | null>();
-  const drills = new Map<string, PhonemeDrill | null>();
+  const drills = new Map<string, { drill: PhonemeDrill | null } | { error: unknown }>();
   return {
     phonemeDrill: (code) => {
-      if (!drills.has(code)) drills.set(code, readDrill(code)); // a throw is not cached: the builder treats it as no file
-      return drills.get(code)!;
+      // read once per request, a failure too (the repo keeps a failure for a short time across requests)
+      if (!drills.has(code)) {
+        try {
+          drills.set(code, { drill: readDrill(code) });
+        } catch (error) {
+          drills.set(code, { error });
+        }
+      }
+      const r = drills.get(code)!;
+      if ("error" in r) throw r.error;
+      return r.drill;
     },
     lesson: (day) => {
       if (!lessons.has(day)) lessons.set(day, content.getLesson(day)); // a throw is not cached: the builder skips that lesson
@@ -179,7 +188,7 @@ export async function getDrillPage(
   if (mode === "retest" && ev.status === "awaiting_retest" && ev.passedOn === today) return blocked("tomorrow");
   if (gate.round > MAX_DRILL_ROUND) return blocked("not_enough");
   const session = buildDrillSession(data, c, w, today, gate.round);
-  if (!session.ok) return blocked(session.reason === "sound" ? "sound" : "not_enough");
+  if (!session.ok) return blocked(session.reason === "not_enough" ? "not_enough" : "sound");
   const items = mode === "drill" ? session.drill : session.retest;
   const resume = unfinishedSession(data.attempts, w, mode, items, tz, today);
   return {

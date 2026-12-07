@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { VocabLookup } from "@/components/exercises/types";
+import { useExerciseAudio } from "@/components/audio/AudioControls";
 import { UnsavedGuard } from "@/components/player/UnsavedNote";
 import { buttonClass } from "@/components/ui/button-styles";
 import { StatusScreen } from "@/components/ui/StatusScreen";
@@ -64,6 +65,9 @@ export function DrillApp({ mode, items, vocab, meta, angle, label, before, earli
   const done = resume?.answered.length ?? 0;
   const name = `${label.th}${label.en ? ` ${label.en}` : ""}`;
   const retest = mode === "retest";
+  // every item of a sound retest needs English speech: without it no answer can be given and the round never reaches 8
+  const speech = useExerciseAudio("Hello");
+  const noSpeech = retest && angle === "phoneme" && speech.unavailable;
 
   if (!playing) {
     return (
@@ -71,13 +75,16 @@ export function DrillApp({ mode, items, vocab, meta, angle, label, before, earli
         title={<>{retest ? "บททดสอบ" : "บทฝึก"}: {label.th}{label.en ? <>{" "}<span lang="en">{label.en}</span></> : null}</>}
         actions={
           <>
-            <button type="button" onClick={() => setPlaying(true)} className={buttonClass("primary")}>
-              {done > 0 ? (retest ? "ทำบททดสอบต่อ" : "ฝึกต่อ") : retest ? "เริ่มทดสอบ" : "เริ่มฝึก"}
-            </button>
+            {noSpeech ? null : (
+              <button type="button" onClick={() => setPlaying(true)} className={buttonClass("primary")}>
+                {done > 0 ? (retest ? "ทำบททดสอบต่อ" : "ฝึกต่อ") : retest ? "เริ่มทดสอบ" : "เริ่มฝึก"}
+              </button>
+            )}
             <Link href={WEAK_POINTS_PATH} className={buttonClass("secondary")}>กลับไปหน้าจุดอ่อน</Link>
           </>
         }
       >
+        {noSpeech ? <p role="status" className={TEXT}>อุปกรณ์นี้เล่นเสียงภาษาอังกฤษไม่ได้ ทุกข้อของบททดสอบเสียงต้องฟัง จึงทำบททดสอบนี้บนอุปกรณ์นี้ไม่ได้ ลองบนอุปกรณ์หรือเบราว์เซอร์ที่มีเสียงภาษาอังกฤษ</p> : null}
         {done > 0 ? <p className={TEXT}>ทำต่อจากครั้งก่อนของวันนี้: ตอบไปแล้ว {done} จาก {items.length} ข้อ (คำตอบที่บันทึกแล้วนับรวมตอนจบ)</p> : null}
         {retest ? (
           <>
