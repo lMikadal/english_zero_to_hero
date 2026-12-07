@@ -5,7 +5,9 @@ import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import type { VocabLookup } from "@/components/exercises/types";
 import type { AttemptInput, CompleteCheckpointRequest, CompleteCheckpointResponse } from "@/lib/attempts/contract";
-import type { Exercise } from "@/lib/content/schema";
+import { checkpointFixture } from "@/lib/answers/test-content";
+import { concealCheckpoint } from "@/lib/checkpoints/conceal";
+import type { ExerciseType } from "@/lib/content/schema";
 import type { CompleteResult, SyncSink } from "@/lib/offline/sink";
 
 export const SESSION = "5e2a6c1e-0b53-4a0e-9c43-7d6f1b8e0010";
@@ -14,6 +16,9 @@ const word = (w: string, th: string) => ({ word: w, th, ipa: { us: w, uk: w } })
 export const fixtureVocab: VocabLookup = {
   "v-dog": word("dog", "สุนัข"), "v-cat": word("cat", "แมว"), "v-cup": word("cup", "ถ้วย"), "v-bus": word("bus", "รถบัส"), "v-box": word("box", "กล่อง"),
 };
+
+/** The fixture as the page sends it (src/lib/checkpoints/conceal.ts): what CheckpointApp and CheckpointPlayer are given. */
+export const concealedFixture = concealCheckpoint(checkpointFixture, fixtureVocab);
 
 export const DONE_RESPONSE: CompleteCheckpointResponse = {
   result: {
@@ -54,7 +59,7 @@ const radios = (root: HTMLElement) => Array.from(root.querySelectorAll<HTMLEleme
  * Answers the exercise on screen like a learner who always picks the first option and types "zzz", WITHOUT pressing the
  * confirm button (see `confirm`). The same input every time, whatever the answer key says.
  */
-export async function fillIn(e: Exercise, user = userEvent.setup()) {
+export async function fillIn(e: { type: ExerciseType }, user = userEvent.setup()) {
   const main = document.querySelector("main") as HTMLElement;
   switch (e.type) {
     case "minimal_pair": case "listen_choose": case "read_passage":
@@ -91,7 +96,7 @@ export async function fillIn(e: Exercise, user = userEvent.setup()) {
 export const SELF_RATED = ["repeat_after_me", "shadowing", "speak_answer"];
 
 /** Presses the confirm button of a graded step (self-rated steps record on the first tap and have none). */
-export async function confirm(e: Exercise, user = userEvent.setup()) {
+export async function confirm(e: { type: ExerciseType }, user = userEvent.setup()) {
   if (SELF_RATED.includes(e.type)) return;
   await user.click(screen.getByRole("button", { name: "ยืนยันคำตอบ" }));
 }
