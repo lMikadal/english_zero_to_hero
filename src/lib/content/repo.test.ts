@@ -275,6 +275,9 @@ describe("getPhonemeDrill (the sound drill file of a phoneme code)", () => {
     put(root, "phoneme-th.json", drill);
     expect(getPhonemeDrill("th", root)?.exercises.map((e) => e.id)).toEqual(["pth-pair-01"]);
   });
+  it("the real content has the /θ/ file", () => {
+    expect(getPhonemeDrill("th")?.ipa).toBe("/θ/");
+  });
   it("throws for a file that exists but is invalid (never serves a broken drill)", () => {
     const root = mk();
     put(root, "phoneme-th.json", "{}");
