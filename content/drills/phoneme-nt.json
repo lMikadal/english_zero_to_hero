@@ -1,0 +1,655 @@
+{
+  "phoneme": "nt",
+  "ipa": "/nt/",
+  "contrast": [
+    "/d/"
+  ],
+  "title": {
+    "en": "The final cluster /nt/",
+    "th": "เสียงควบท้ายคำ /nt/"
+  },
+  "tipTh": "ท้ายคำอย่าง went, want และ paint ต้องได้ยินทั้ง n และ t ให้ปลายลิ้นแตะเหงือกหลังฟันบนออกเสียง น แล้วกักลมที่ตำแหน่งเดิมปิดเป็น t สั้นๆ ไม่ต้องยกลิ้นออกก่อน คนไทยมักทิ้ง t ทำให้ went ฟังเป็น when และ paint ฟังเป็น pain หรือทิ้ง n ทำให้ went ฟังเป็น wet และ meant ฟังเป็น met ถ้า t กลายเป็น d (คอสั่น) spent จะฟังเป็น spend",
+  "glossary": {
+    "went": {
+      "ipa": {
+        "us": "/went/",
+        "uk": "/went/"
+      },
+      "th": "ไป (รูปอดีตของ go)"
+    },
+    "sent": {
+      "ipa": {
+        "us": "/sent/",
+        "uk": "/sent/"
+      },
+      "th": "ส่ง (รูปอดีตของ send)"
+    },
+    "joint": {
+      "ipa": {
+        "us": "/dʒɔɪnt/",
+        "uk": "/dʒɔɪnt/"
+      },
+      "th": "ข้อต่อ"
+    },
+    "meant": {
+      "ipa": {
+        "us": "/ment/",
+        "uk": "/ment/"
+      },
+      "th": "หมายถึง (รูปอดีตของ mean)"
+    },
+    "men": {
+      "ipa": {
+        "us": "/men/",
+        "uk": "/men/"
+      },
+      "th": "ผู้ชาย (หลายคน)"
+    },
+    "met": {
+      "ipa": {
+        "us": "/met/",
+        "uk": "/met/"
+      },
+      "th": "พบ (รูปอดีตของ meet)"
+    },
+    "hut": {
+      "ipa": {
+        "us": "/hʌt/",
+        "uk": "/hʌt/"
+      },
+      "th": "กระท่อม"
+    },
+    "hint": {
+      "ipa": {
+        "us": "/hɪnt/",
+        "uk": "/hɪnt/"
+      },
+      "th": "คำใบ้"
+    },
+    "bent": {
+      "ipa": {
+        "us": "/bent/",
+        "uk": "/bent/"
+      },
+      "th": "งอ (รูปอดีตของ bend)"
+    },
+    "lent": {
+      "ipa": {
+        "us": "/lent/",
+        "uk": "/lent/"
+      },
+      "th": "ให้ยืม (รูปอดีตของ lend)"
+    },
+    "spent": {
+      "ipa": {
+        "us": "/spent/",
+        "uk": "/spent/"
+      },
+      "th": "ใช้ (เงิน, เวลา) (รูปอดีตของ spend)"
+    },
+    "paid": {
+      "ipa": {
+        "us": "/peɪd/",
+        "uk": "/peɪd/"
+      },
+      "th": "จ่าย (รูปอดีตของ pay)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pnt-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "went",
+          "b": "when",
+          "answer": "a"
+        },
+        {
+          "a": "went",
+          "b": "wet",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pnt-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมี t ต่อจาก n หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "ten",
+          "b": "tent",
+          "answer": "b"
+        },
+        {
+          "a": "set",
+          "b": "sent",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pnt-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมี t ต่อจาก n หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "paint",
+          "b": "pain",
+          "answer": "b"
+        },
+        {
+          "a": "joint",
+          "b": "join",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pnt-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าก่อน t มีเสียง n หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "men",
+          "b": "meant",
+          "answer": "a"
+        },
+        {
+          "a": "met",
+          "b": "meant",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pnt-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "hunt",
+          "b": "hut",
+          "answer": "a"
+        },
+        {
+          "a": "hint",
+          "b": "hit",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pnt-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าก่อน t มีเสียง n หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "bet",
+          "b": "bent",
+          "answer": "b"
+        },
+        {
+          "a": "send",
+          "b": "sent",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pnt-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำเป็น t (เสียงแข็ง) หรือ d (คอสั่น) หรือไม่มี n แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "spend",
+          "b": "spent",
+          "answer": "b"
+        },
+        {
+          "a": "let",
+          "b": "lent",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pnt-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน (ระวังคำที่ทิ้ง n หรือ t)"
+      },
+      "audioText": "wet",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "went",
+        "when",
+        "wet"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pnt-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน (ระวังคำที่ทิ้ง n หรือ t)"
+      },
+      "audioText": "paint",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "paint",
+        "pain",
+        "paid"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pnt-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน (ระวังคำที่ทิ้ง n หรือ t)"
+      },
+      "audioText": "men",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "meant",
+        "met",
+        "men"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pnt-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน (ระวังคำที่ทิ้ง n หรือ t)"
+      },
+      "audioText": "tent",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "ten",
+        "tent"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pnt-listen-05",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "I sent them.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "sent",
+        "set"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pnt-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน (ระวังคำที่ทิ้ง n หรือ t)"
+      },
+      "audioText": "join",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "joint",
+        "join"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pnt-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง n ต่อด้วย t (ระวังคำที่ลงท้ายด้วย nd หรือ n เฉยๆ)"
+      },
+      "audioText": "Find the restaurant.",
+      "question": {
+        "en": "Which word has /nt/?",
+        "th": "คำไหนมีเสียง /nt/"
+      },
+      "choices": [
+        "Find",
+        "restaurant"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pnt-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง n ต่อด้วย t (ระวังคำที่ลงท้ายด้วย nd หรือ n เฉยๆ)"
+      },
+      "audioText": "My aunt is kind.",
+      "question": {
+        "en": "Which word has /nt/?",
+        "th": "คำไหนมีเสียง /nt/"
+      },
+      "choices": [
+        "aunt",
+        "kind"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pnt-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง n ต่อด้วย t (ระวังคำที่ลงท้ายด้วย nd หรือ n เฉยๆ)"
+      },
+      "audioText": "Stand in front.",
+      "question": {
+        "en": "Which word has /nt/?",
+        "th": "คำไหนมีเสียง /nt/"
+      },
+      "choices": [
+        "Stand",
+        "front"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pnt-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง n ต่อด้วย t (ระวังคำที่ลงท้ายด้วย nd หรือ n เฉยๆ)"
+      },
+      "audioText": "I want this one.",
+      "question": {
+        "en": "Which word has /nt/?",
+        "th": "คำไหนมีเสียง /nt/"
+      },
+      "choices": [
+        "want",
+        "this",
+        "one"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pnt-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง n ต่อด้วย t (ระวังคำที่ลงท้ายด้วย nd หรือ n เฉยๆ)"
+      },
+      "audioText": "Count to ten.",
+      "question": {
+        "en": "Which word has /nt/?",
+        "th": "คำไหนมีเสียง /nt/"
+      },
+      "choices": [
+        "Count",
+        "ten"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pnt-listen-12",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง n ต่อด้วย t (ระวังคำที่ลงท้ายด้วย nd หรือ n เฉยๆ)"
+      },
+      "audioText": "Ask the student.",
+      "question": {
+        "en": "Which word has /nt/?",
+        "th": "คำไหนมีเสียง /nt/"
+      },
+      "choices": [
+        "Ask",
+        "student"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pnt-listen-13",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง n ต่อด้วย t (ระวังคำที่ลงท้ายด้วย nd หรือ n เฉยๆ)"
+      },
+      "audioText": "Paint the window.",
+      "question": {
+        "en": "Which word has /nt/?",
+        "th": "คำไหนมีเสียง /nt/"
+      },
+      "choices": [
+        "Paint",
+        "window"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pnt-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ท้ายคำออก น แล้วปิดด้วย t สั้นๆ ไม่ทิ้งเสียงใด"
+      },
+      "text": "parent",
+      "ipa": "/ˈperənt/"
+    },
+    {
+      "id": "pnt-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ท้ายคำออก น แล้วปิดด้วย t สั้นๆ ไม่ทิ้งเสียงใด"
+      },
+      "text": "front",
+      "ipa": "/frʌnt/"
+    },
+    {
+      "id": "pnt-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ท้ายคำออก น แล้วปิดด้วย t สั้นๆ ไม่ทิ้งเสียงใด"
+      },
+      "text": "restaurant",
+      "ipa": "/ˈrestrɑːnt/"
+    },
+    {
+      "id": "pnt-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่ลงท้ายด้วย nt ต้องได้ยินทั้ง n และ t"
+      },
+      "text": "in front of the restaurant",
+      "ipa": "/ɪn frʌnt əv ðə ˈrestrɑːnt/"
+    },
+    {
+      "id": "pnt-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่ลงท้ายด้วย nt ต้องได้ยินทั้ง n และ t"
+      },
+      "text": "paint the front door",
+      "ipa": "/peɪnt ðə frʌnt dɔːr/"
+    },
+    {
+      "id": "pnt-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่ลงท้ายด้วย nt ต้องได้ยินทั้ง n และ t"
+      },
+      "text": "We went to the centre.",
+      "ipa": "/wi went tə ðə ˈsentər/"
+    },
+    {
+      "id": "pnt-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค อย่าทิ้ง n หรือ t ในคำที่ลงท้ายด้วย nt"
+      },
+      "text": "I want to paint it.",
+      "ipa": "/aɪ wɑːnt tə peɪnt ɪt/"
+    },
+    {
+      "id": "pnt-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค อย่าทิ้ง n หรือ t ในคำที่ลงท้ายด้วย nt"
+      },
+      "text": "My aunt sent me a plant.",
+      "ipa": "/maɪ ænt sent mi ə plænt/"
+    },
+    {
+      "id": "pnt-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "nt"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค อย่าทิ้ง n หรือ t ในคำที่ลงท้ายด้วย nt"
+      },
+      "text": "The student went to the restaurant.",
+      "ipa": "/ðə ˈstuːdnt went tə ðə ˈrestrɑːnt/"
+    }
+  ]
+}
