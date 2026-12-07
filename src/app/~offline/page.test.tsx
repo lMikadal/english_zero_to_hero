@@ -4,10 +4,12 @@ import OfflinePage, { metadata } from "./page";
 
 // What the service worker shows for a page never opened on this device while there is no connection (docs/ARCHITECTURE.md 3.2).
 describe("offline page", () => {
-  it("says in Thai what happened and that answers already given wait in the open app", () => {
+  it("says in Thai what happened and that answers already given are kept on this device, even if the app is closed", () => {
     render(<OfflinePage />);
     expect(screen.getByRole("heading", { level: 1, name: "ไม่มีการเชื่อมต่อ" })).toBeInTheDocument();
-    expect(screen.getByText(/คำตอบที่ทำไปแล้วเก็บไว้ในแอป/)).toHaveTextContent("ส่งให้เองเมื่อกลับมาออนไลน์ ถ้ายังไม่ปิดแอป");
+    const note = screen.getByText(/คำตอบที่ทำไปแล้วเก็บไว้ในเครื่องนี้/);
+    expect(note).toHaveTextContent("ส่งให้เองเมื่อกลับมาออนไลน์");
+    expect(note).not.toHaveTextContent("ถ้ายังไม่ปิดแอป");
     expect(metadata.title).toBe("ออฟไลน์ · English Zero to Hero");
   });
 

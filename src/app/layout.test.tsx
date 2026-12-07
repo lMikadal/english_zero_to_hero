@@ -51,6 +51,18 @@ describe("RootLayout service worker", () => {
   });
 });
 
+// The offline queue (docs/ARCHITECTURE.md 5.1): every page mounts it, so a queue an earlier session left is restored and
+// sent whichever page the learner opens first.
+describe("RootLayout offline queue", () => {
+  it("mounts OfflineQueue in the body of every page", async () => {
+    type El = { type: unknown; props: { children?: unknown } };
+    const { OfflineQueue } = await import("@/components/pwa/OfflineQueue");
+    const html = (await RootLayout({ children: null })) as unknown as El;
+    const kids = ([] as unknown[]).concat((html.props.children as El).props.children) as El[];
+    expect(kids.some((k) => k && typeof k === "object" && k.type === OfflineQueue)).toBe(true);
+  });
+});
+
 // Without viewport-fit=cover iOS reports env(safe-area-inset-bottom) as 0, so every bottom bar's
 // pb-[max(…,env(safe-area-inset-bottom))] never clears the home indicator (docs/PLAN.md follow-up).
 describe("RootLayout viewport", () => {

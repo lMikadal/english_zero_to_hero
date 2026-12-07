@@ -6,11 +6,12 @@
 // this file alone allows them. Each test gets a new browser context, so the worker and its caches start empty here.
 //
 // Order: runs after lesson.spec.ts and nav.spec.ts, before replay/review/zz-checkpoint. It must leave the shared learner
-// as it found it (day 1 the only finished day): it plays a few steps of day 2 OFFLINE only, and those answers wait in the
-// page's in-memory queue, which is thrown away when the page navigates elsewhere while still offline. Nothing is sent.
+// with day 1 the only FINISHED day: it plays a few steps of day 2 OFFLINE only, never finishing it. Those answers are kept
+// in the queue on this device (IndexedDB) and are sent once the connection is back, so day 2 gains a few stored attempts
+// and nothing else (no completion, no progress row).
 import fs from "node:fs";
 import path from "node:path";
-import { expect, request, test } from "@playwright/test";
+import { expect, request, test, type Page } from "@playwright/test";
 import { SLOW, ensureDayOneFinished, expectNoHorizontalScroll, playStep, stepLabel } from "./helpers/day1";
 
 test.use({ serviceWorkers: "allow" });
@@ -83,9 +84,107 @@ test("offline: a page opened before still works, a new page shows the offline pa
   await expectNoHorizontalScroll(page, "offline page");
   await page.screenshot({ path: info.outputPath("offline-page.png"), fullPage: true });
 
-  // back online: "ลองใหม่" loads the real page from the server
+  // back online: the offline page's queue sends the day-2 answers but does NOT refresh (it is not a menu page), so the
+  // offline page stays until "ลองใหม่" loads the real page from the server
   await context.setOffline(false);
   await page.getByRole("link", { name: "ลองใหม่" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "ติดตั้งแอปลงหน้าจอโฮม" })).toBeVisible(SLOW);
   expect(await page.evaluate(() => fetch("/api/health").then((r) => r.status))).toBe(200);
+});
+
+/** Every record of the offline queue on this device (IndexedDB `ezh-offline-queue` / `queue`, idb-store.ts). */
+const readQueue = (p: Page) =>
+  p.evaluate(
+    () =>
+      new Promise<{ id: string; entry: { kind: string; item?: { id: string } } }[]>((resolve, reject) => {
+        const open = indexedDB.open("ezh-offline-queue");
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          if (!db.objectStoreNames.contains("queue")) return (db.close(), resolve([]));
+          const all = db.transaction("queue", "readonly").objectStore("queue").getAll();
+          all.onsuccess = () => (db.close(), resolve(all.result));
+          all.onerror = () => reject(all.error);
+        };
+      }),
+  );
+
+// The queue survives closing the app (docs/ARCHITECTURE.md 5.1): answers given offline are written to IndexedDB, the page is
+// CLOSED, and the next page opened once online (the home page, not the lesson) restores and sends them. The proof is the
+// app's own API: posting the same attempts again answers "duplicate" for every one, so the server stored them.
+test("offline answers survive closing the page and are sent from the home page once online", async ({ page, context, request: api }) => {
+  test.setTimeout(180_000);
+  await page.goto("/day/2");
+  await expect(stepLabel(page)).toBeVisible(SLOW);
+
+  await context.setOffline(true);
+  for (const ex of exercises.slice(0, upTo + 1)) {
+    await expect(page.getByRole("heading", { level: 3 }).first()).toHaveText(ex.instruction.th, SLOW);
+    const before = await stepLabel(page).innerText();
+    await playStep(page, ex);
+    await expect.poll(async () => stepLabel(page).innerText(), SLOW).not.toBe(before);
+  }
+  // the queue's writes are asynchronous: wait until the graded reading answer is on disk
+  let records: Awaited<ReturnType<typeof readQueue>> = [];
+  await expect
+    .poll(async () => (records = await readQueue(page)).filter((r) => r.entry.kind === "attempt").length, SLOW)
+    .toBeGreaterThan(0);
+  const attempts = records.filter((r) => r.entry.kind === "attempt").map((r) => r.entry.item as { id: string });
+  expect(records.every((r) => r.entry.kind === "attempt"), "only answers are queued (the lesson is not finished)").toBe(true);
+  await page.close(); // the app is closed with answers still waiting
+
+  await context.setOffline(false);
+  const home = await context.newPage();
+  const sent: string[] = [];
+  home.on("request", (r) => {
+    if (r.method() === "POST" && new URL(r.url()).pathname === "/api/attempts") sent.push(...(r.postDataJSON() as { attempts: { id: string }[] }).attempts.map((a) => a.id));
+  });
+  // a menu page refreshes itself ONCE after the restored queue was answered (OfflineQueue): a router refresh of "/"
+  // (an RSC request that is not a prefetch), with no tap
+  const refreshed = home.waitForRequest(
+    (r) => r.headers()["rsc"] === "1" && !r.headers()["next-router-prefetch"] && new URL(r.url()).pathname === "/",
+    SLOW,
+  );
+  await home.goto("/");
+  await expect(home.getByRole("heading", { level: 1, name: "English Zero to Hero" })).toBeVisible(SLOW);
+  // sent from the home page, then deleted from the device
+  await expect.poll(async () => (await readQueue(home)).length, SLOW).toBe(0);
+  await refreshed;
+  expect(sent).toEqual(expect.arrayContaining(attempts.map((a) => a.id)));
+
+  const again = await api.post("/api/attempts", { data: { attempts } });
+  expect(again.status()).toBe(200);
+  const results = ((await again.json()) as { results: { id: string; status: string }[] }).results;
+  expect(results.map((r) => r.status)).toEqual(attempts.map(() => "duplicate"));
+});
+
+// A queue the server keeps refusing would block everything behind it, across restarts. /settings is the way out: a card
+// with how many items wait and since when, and a two-step discard (docs/ARCHITECTURE.md 5.1). Nothing reaches the server.
+test("a queue the server keeps refusing: /settings shows it and discards it in two steps", async ({ page, context }, info) => {
+  test.setTimeout(180_000);
+  await context.route("**/api/attempts", (route) => route.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
+  await page.goto("/day/2");
+  await expect(stepLabel(page)).toBeVisible(SLOW);
+  for (const ex of exercises.slice(0, upTo + 1)) {
+    await expect(page.getByRole("heading", { level: 3 }).first()).toHaveText(ex.instruction.th, SLOW);
+    const before = await stepLabel(page).innerText();
+    await playStep(page, ex);
+    await expect.poll(async () => stepLabel(page).innerText(), SLOW).not.toBe(before);
+  }
+  await expect.poll(async () => (await readQueue(page)).length, SLOW).toBeGreaterThan(0);
+
+  await page.goto("/settings"); // a new page: the queue is restored from the device and refused again
+  const card = page.getByRole("region", { name: "รายการที่รอส่ง" });
+  await expect(card).toBeVisible(SLOW);
+  await expect(card).toContainText(/มี \d+ รายการที่ยังไม่ได้ส่งขึ้นเซิร์ฟเวอร์/);
+  await expect(card).toContainText("ค้างตั้งแต่");
+  await expectNoHorizontalScroll(page, "/settings with a waiting queue");
+  await page.screenshot({ path: info.outputPath("settings-queue-card.png"), fullPage: true });
+
+  await page.getByRole("button", { name: "ทิ้งรายการที่ค้างส่ง" }).click();
+  await expect(card).toContainText("จะไม่ถูกบันทึก");
+  await page.screenshot({ path: info.outputPath("settings-queue-confirm.png"), fullPage: true });
+  await page.getByRole("button", { name: /^ยืนยัน ทิ้ง \d+ รายการ$/ }).click();
+  await expect(card).toHaveCount(0);
+  await expect.poll(async () => (await readQueue(page)).length, SLOW).toBe(0);
 });

@@ -1,0 +1,84 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
+import type { HttpSink, SinkState } from "@/lib/offline/http-sink";
+import { PendingQueueCard, sinceText } from "./PendingQueueCard";
+
+function fakeSink(initial: Partial<SinkState> = {}) {
+  let state: SinkState = { pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, status: "idle", oldestAt: null, ...initial };
+  const listeners = new Set<() => void>();
+  const set = (next: Partial<SinkState>) => {
+    state = { ...state, ...next };
+    listeners.forEach((cb) => cb());
+  };
+  const discardAll = vi.fn(() => set({ pending: 0, pendingAttempts: 0, oldestAt: null }));
+  const sink = {
+    getState: () => state,
+    subscribe: (cb: () => void) => (listeners.add(cb), () => void listeners.delete(cb)),
+    discardAll,
+  } as Pick<HttpSink, "getState" | "subscribe" | "discardAll">;
+  return { sink, set, discardAll };
+}
+
+const at = Date.UTC(2026, 11, 5, 3, 30); // 5 Dec 2026 10:30 in Bangkok
+
+// /settings: the way out of a queue that never empties (docs/ARCHITECTURE.md 5.1). Absent while nothing waits.
+describe("PendingQueueCard", () => {
+  it("is absent when nothing is waiting", () => {
+    const { container } = render(<PendingQueueCard sink={fakeSink().sink} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("says how many items wait and since when, and offers the discard as a first step only", () => {
+    render(<PendingQueueCard sink={fakeSink({ pending: 3, pendingAttempts: 3, oldestAt: at }).sink} />);
+    const card = screen.getByRole("region", { name: "รายการที่รอส่ง" });
+    expect(card).toHaveTextContent("มี 3 รายการที่ยังไม่ได้ส่งขึ้นเซิร์ฟเวอร์");
+    expect(card).toHaveTextContent(`ค้างตั้งแต่ ${sinceText(at)}`);
+    expect(screen.getByRole("button", { name: "ทิ้งรายการที่ค้างส่ง" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /ยืนยัน/ })).toBeNull();
+  });
+
+  it("asks a second time, saying plainly the answers will not be saved, then discards; the card goes away", () => {
+    const f = fakeSink({ pending: 2, pendingAttempts: 2, oldestAt: at });
+    const confirm = vi.spyOn(window, "confirm");
+    render(<PendingQueueCard sink={f.sink} />);
+    fireEvent.click(screen.getByRole("button", { name: "ทิ้งรายการที่ค้างส่ง" }));
+    expect(f.discardAll).not.toHaveBeenCalled();
+    const warning = screen.getByText(/จะไม่ถูกบันทึก/);
+    expect(warning).toHaveTextContent("ทั้ง 2 รายการจะไม่ถูกบันทึก และเอากลับมาไม่ได้");
+    expect(warning).toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: "ยืนยัน ทิ้ง 2 รายการ" }));
+    expect(f.discardAll).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("region")).toBeNull();
+    expect(confirm).not.toHaveBeenCalled();
+  });
+
+  it("cancel goes back to the first step without discarding", () => {
+    const f = fakeSink({ pending: 1, pendingAttempts: 1, oldestAt: at });
+    render(<PendingQueueCard sink={f.sink} />);
+    fireEvent.click(screen.getByRole("button", { name: "ทิ้งรายการที่ค้างส่ง" }));
+    fireEvent.click(screen.getByRole("button", { name: "ยกเลิก" }));
+    expect(f.discardAll).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "ทิ้งรายการที่ค้างส่ง" })).toHaveFocus();
+  });
+
+  it("follows the sink: the card goes when the queue empties by itself", () => {
+    const f = fakeSink({ pending: 1, pendingAttempts: 1, oldestAt: at });
+    render(<PendingQueueCard sink={f.sink} />);
+    act(() => f.set({ pending: 0, pendingAttempts: 0, oldestAt: null }));
+    expect(screen.queryByRole("region")).toBeNull();
+  });
+
+  it("keeps Thai out of lang=en and every Latin text under lang=en, in both steps", () => {
+    const { container } = render(<PendingQueueCard sink={fakeSink({ pending: 4, pendingAttempts: 4, oldestAt: at }).sink} />);
+    expect(missingLangEn(container)).toEqual([]);
+    expect(thaiUnderEn(container)).toEqual([]);
+    fireEvent.click(screen.getByRole("button", { name: "ทิ้งรายการที่ค้างส่ง" }));
+    expect(missingLangEn(container)).toEqual([]);
+    expect(thaiUnderEn(container)).toEqual([]);
+  });
+
+  it("writes the time in Thai (Buddhist year)", () => {
+    expect(sinceText(at)).toMatch(/ธ\.ค\. 2569/);
+  });
+});
