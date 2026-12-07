@@ -46,6 +46,14 @@ describe("phonemeDrillSchema", () => {
     expect(phonemeDrillSchema.safeParse({ ...validDrill, contrast: ["/t/ /s/"] }).success).toBe(false);
   });
 
+  it("takes an optional ipaUk (the UK symbol of a vowel that differs by accent) and alsoIpa (more sequences of the lesson)", () => {
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, phoneme: "aa", ipa: "/ɑː/", ipaUk: "/ɒ/" }).success).toBe(true);
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, phoneme: "st", ipa: "/st/", alsoIpa: ["/sk/", "/sp/"] }).success).toBe(true);
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, ipaUk: "ɒ" }).success).toBe(false);
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, alsoIpa: [] }).success).toBe(false);
+    expect(phonemeDrillSchema.safeParse({ ...validDrill, alsoIpa: ["/sk/ /sp/"] }).success).toBe(false);
+  });
+
   it("glossary keys are lower-case words", () => {
     expect(phonemeDrillSchema.safeParse({ ...validDrill, glossary: { Tenth: validDrill.glossary.tenth } }).success).toBe(false);
   });
