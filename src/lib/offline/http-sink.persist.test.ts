@@ -333,7 +333,8 @@ describe("createHttpSink with a store that does not work", () => {
     timer.fn();
     await settle(10);
     expect(t.calls.map(what)).toEqual(["attempts 1"]);
-    expect(t.sink.getState().durable).toBe(false);
+    // its writes work, so what is queued is kept after all (a store that failed can recover: review item 6)
+    expect(t.sink.getState().durable).toBe(true);
     expect(err).toHaveBeenCalledTimes(1);
   });
 

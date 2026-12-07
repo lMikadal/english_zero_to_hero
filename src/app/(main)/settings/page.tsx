@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import Link from "next/link";
+import { PendingQueueCard } from "@/components/settings/PendingQueueCard";
 import { buttonClass } from "@/components/ui/button-styles";
 import { ThemePicker } from "@/components/ui/ThemePicker";
 import { THEME_COOKIE, parseTheme } from "@/lib/theme/theme";
@@ -14,6 +15,8 @@ export default async function SettingsPage() {
       <Link href="/install" className={buttonClass("secondary", "mt-2")}>
         วิธีติดตั้งแอปลงหน้าจอโฮม
       </Link>
+      {/* the offline queue on this device: only while something waits (docs/ARCHITECTURE.md 5.1) */}
+      <PendingQueueCard />
     </main>
   );
 }

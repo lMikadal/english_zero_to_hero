@@ -1,12 +1,17 @@
 // HTTP implementation of SyncSink (docs/ARCHITECTURE.md section 5.1, "offline queue rules").
 //
-// Persistence (optional `store`, IndexedDB in the browser through getSyncSink): every item is written when it is queued and
-// deleted when it leaves the queue (stored, duplicate, rejected, dropped, settled). At start-up, ONCE, the sink reads what an
-// earlier session left and puts it in front of anything queued meanwhile, in the order it was queued; nothing is sent until
-// that read is done (or has failed or timed out). A completion is kept as data (kind, key, request); restored, nobody waits
-// for it, it is just sent. A store that fails never stops sending: logged once, the queue carries on in memory and
-// `getState().durable` turns false. Two tabs share one store: each restores once and deletes only the records of items it
-// held, so both may send the same restored item (the server deduplicates) and neither deletes what the other queued later.
+// Persistence (optional `store`, IndexedDB in the browser through getSyncSink; docs/ARCHITECTURE.md 5.1):
+// - every item is written when it is queued and deleted when it leaves the queue (stored, duplicate, rejected, dropped,
+//   settled). `getState().durable` is true only while the store works AND every queued item's write has finished;
+// - at start-up the sink reads the store ONCE; nothing is sent until that read answers or 5 s pass. Rows that arrive later
+//   are still applied, between two requests, ahead of what this session queued, skipping items this session already holds
+//   or has sent. A completion is kept as data (kind, key, request); restored, nobody waits for it;
+// - a record this version cannot read is skipped and LEFT on the device (another build may read it); only discardAll
+//   (the learner's two-step discard on /settings) clears it;
+// - a failing store never stops sending: logged once, the queue carries on in memory; any later success makes it durable
+//   again (what was missed is written again);
+// - two tabs share one store: each restores once and deletes only the records of items it held, so both may send the
+//   same restored item (the server deduplicates) and neither deletes what the other queued later.
 //
 // Scheduling: one request in flight at a time, each with a timeout. Entries are strictly first in, first out.
 // A pass takes the items of one kind (attempts, or vocabulary reviews) at the head of the queue (up to the batch size,
@@ -95,6 +100,8 @@ export type SinkState = {
    * UI does not warn before leaving. Missing or false: the queue is in memory only.
    */
   durable?: boolean;
+  /** When the oldest item still waiting was first queued (ms; a restored item keeps its stored time). Null when empty. */
+  oldestAt?: number | null;
 };
 
 /** What became of one attempt that left the queue (onAttemptResult). */
@@ -128,6 +135,13 @@ export type HttpSink = SyncSink & {
    * moment is called once (asynchronously). Returns the unsubscribe function.
    */
   onRestoredSent(cb: () => void): () => void;
+  /**
+   * The learner's way out of a queue that never empties (/settings, after an explicit two-step confirm): drops every
+   * queued item and clears the store (records this version cannot read included). A completion still waiting settles
+   * `rejected` 400; attempts and reviews are delivered `rejected` / `invalid`. An answer to a request already in flight
+   * is ignored. Nothing discarded is ever sent.
+   */
+  discardAll(): void;
   /** Removes the `online` listener and clears timers. */
   dispose(): void;
 };
@@ -283,43 +297,117 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   let badRun: { key: string; count: number; since: number } | null = null;
   let gaveUpKey: string | null = null;
   let lastStatus: SinkStatus = "idle";
-  // Persistence. `ready`: the start-up read of the store is over (always true without a store); nothing is sent before.
+  // Persistence. `ready`: the start-up read of the store is over, answered or given up (always true without a store);
+  // nothing is sent before.
   let ready = store === null;
-  let storeFailed = false;
+  // The last store call worked. A failure turns it off (logged once per sink); any later success turns it on again.
+  let storeOk = store !== null;
+  let loggedStoreFailure = false;
   let seq = 0;
-  // Entries that came from the store at start-up and are still queued; when the last one leaves, restoredListeners run once.
+  /** When each entry was first queued (a restored one keeps its stored time): queue order on disk, and `oldestAt`. */
+  const queuedAt = new WeakMap<Entry, { at: number; seq: number }>();
+  /** Queued entries whose record is not known to be on disk yet (its write is pending, or failed). */
+  const unsaved = new Set<Entry>();
+  const writing = new Set<Entry>();
+  /** Record ids of every item this session has queued: a late read of the store must not bring back one already sent. */
+  const handled = new Set<string>();
+  // Bumped by discardAll: an answer to a request sent before it must not touch the queue.
+  let epoch = 0;
+  // Entries read from the store, waiting to be put in front of the queue between two requests (a late read included).
+  let restoredPending: Entry[] | null = null;
+  // Entries that came from the store and are still queued; when the last one leaves, restoredListeners run once.
   const restoredWaiting = new Set<Entry>();
+  let restoredAny = false;
   let restoredSent = false;
   const restoredListeners = new Set<() => void>();
   let lastDurable = store !== null;
 
-  const durable = () => store !== null && !storeFailed;
+  /** Kept on this device: the store works and every queued item's write has finished. */
+  const durable = () => store !== null && storeOk && unsaved.size === 0;
   const storeFailure = (e: unknown) => {
-    if (storeFailed) return;
-    storeFailed = true;
-    console.error("offline queue: the store on this device does not work; keeping the queue in memory only", e);
-    notify();
-  };
-  /** Calls the store, never throws, never rejects. */
-  const withStore = (op: (s: QueueStore) => Promise<unknown>) => {
-    if (store === null) return;
-    try {
-      void op(store).catch(storeFailure);
-    } catch (e) {
-      storeFailure(e);
+    storeOk = false;
+    if (!loggedStoreFailure) {
+      loggedStoreFailure = true;
+      console.error("offline queue: the store on this device does not work; keeping the queue in memory only", e);
     }
+    touch();
+  };
+  const storeSuccess = () => {
+    if (storeOk) return;
+    storeOk = true;
+    for (const e of [...unsaved]) if (!writing.has(e)) persist(e); // rewrite what was missed while it failed
+    touch();
+  };
+  /** Calls the store; never throws, never rejects. */
+  const withStore = (op: (s: QueueStore) => Promise<unknown>, done?: (ok: boolean) => void) => {
+    if (store === null) return;
+    let p: Promise<unknown>;
+    try {
+      p = op(store);
+    } catch (e) {
+      p = Promise.reject(e);
+    }
+    p.then(
+      () => {
+        done?.(true);
+        storeSuccess();
+        touch();
+      },
+      (e: unknown) => {
+        done?.(false);
+        storeFailure(e);
+      },
+    );
+  };
+  const meta = (e: Entry) => {
+    let m = queuedAt.get(e);
+    if (!m) queuedAt.set(e, (m = { at: clock(), seq: seq++ }));
+    return m;
   };
   const persist = (e: Entry) => {
+    const { at, seq: n } = meta(e);
+    if (store === null) return;
+    handled.add(recordId(e));
     const entry: StoredEntry = e.kind === "complete" ? { kind: "complete", completion: e.completion, key: e.key, req: e.req } : e.kind === "attempt" ? { kind: "attempt", item: e.item } : { kind: "review", item: e.item };
-    const record: QueueRecord = { id: recordId(e), at: clock(), seq: seq++, entry };
-    withStore((s) => s.put(record));
+    const record: QueueRecord = { id: recordId(e), at, seq: n, entry };
+    unsaved.add(e);
+    writing.add(e);
+    withStore(
+      (s) => s.put(record),
+      (ok) => {
+        writing.delete(e);
+        if (ok) unsaved.delete(e);
+      },
+    );
   };
   /** Entries that left the queue: delete their records, and see whether the restored ones have all gone. */
   const forget = (gone: Entry[]) => {
     for (const e of gone) {
+      unsaved.delete(e);
       withStore((s) => s.remove(recordId(e)));
       restoredWaiting.delete(e);
     }
+  };
+  /** Puts what was read from the store in front of the queue. Only between requests (never while one is in flight). */
+  const applyRestored = (betweenRequests = false): boolean => {
+    if (restoredPending === null || (running && !betweenRequests)) return false;
+    const held = new Set(queue.map(recordId));
+    const entries = restoredPending.filter((e) => {
+      const id = recordId(e);
+      // queued (or already sent) in this session: that entry deletes the record when it leaves
+      if (held.has(id) || handled.has(id)) return false;
+      held.add(id);
+      return true;
+    });
+    restoredPending = null;
+    for (const e of entries) {
+      restoredWaiting.add(e);
+      handled.add(recordId(e));
+    }
+    if (entries.length > 0) restoredAny = true;
+    queue.unshift(...entries);
+    notify();
+    return entries.length > 0;
   };
 
   const status = (): SinkStatus => (running ? "sending" : paused ? "paused" : timer !== null ? "retrying" : "idle");
@@ -351,7 +439,6 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       }
     }
   };
-  let restoredAny = false;
 
   async function request(url: string, body: unknown): Promise<FetchResponse> {
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -402,10 +489,15 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   /** One request for the head of the queue. */
   async function step(): Promise<Outcome> {
     const head = queue[0];
+    const gen = epoch;
+    // discardAll ran while this request was out: its answer no longer concerns the queue
+    const stale: Outcome = { next: "continue" };
     if (head.kind === "complete") {
       const res = await request(head.url, head.req);
+      if (gen !== epoch) return stale;
       if (res.status === 200) {
         const response = await res.json();
+        if (gen !== epoch) return stale;
         if (!head.isResponse(response)) {
           const at = clock();
           const run = badRun?.key === head.key ? badRun : { key: head.key, count: 0, since: at };
@@ -435,6 +527,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
         } catch {
           // no readable body: the status is enough
         }
+        if (gen !== epoch) return stale;
         dropHead(1);
         head.settle({ status: "rejected", code: res.status === 409 ? 409 : 400, ...(error ? { error } : {}) });
         return { next: "continue" };
@@ -450,9 +543,11 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       batch.push(e.item);
     }
     const res = await request(url, kind === "attempt" ? { attempts: batch } : { reviews: batch });
+    if (gen !== epoch) return stale;
 
     if (res.status === 200) {
       const body = await res.json();
+      if (gen !== epoch) return stale;
       const results = isObject(body) ? body.results : undefined;
       const aligned =
         Array.isArray(results) &&
@@ -503,7 +598,9 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
     running = true;
     touch();
     try {
-      while (queue.length > 0 && !disposed) {
+      while (!disposed) {
+        applyRestored(true); // a late read of the store goes in between two requests
+        if (queue.length === 0) break;
         let outcome: Outcome;
         try {
           outcome = await step();
@@ -521,6 +618,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       }
     } finally {
       running = false;
+      applyRestored(); // rows that arrived during the last request of a pass that stopped: sent with the retry
       // a completion that was not sent in this pass is queued; its caller stops waiting
       for (const e of queue) if (e.kind === "complete") e.settle({ status: "queued" });
       touch();
@@ -596,33 +694,28 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       loading = Promise.reject(e);
     }
     loading.then((rows) => {
-      if (done) return; // too late: those records stay for the next start
+      // answered in time, or late (after giveUp): applied either way, ahead of what this session queued
       const read: { at: number; seq: number; entry: StoredEntry }[] = [];
       const unreadable: string[] = [];
       for (const row of Array.isArray(rows) ? rows : []) {
         const r = isObject(row) && typeof row.key === "string" ? readRecord(row.key, row.value) : null;
         if (r) read.push(r);
-        else if (isObject(row) && typeof row.key === "string") unreadable.push(row.key);
+        else unreadable.push(isObject(row) && typeof row.key === "string" ? row.key : "?");
       }
       if (unreadable.length > 0) {
-        console.error(`offline queue: skipped and deleted ${unreadable.length} record(s) this version cannot read`, unreadable);
-        for (const key of unreadable) withStore((s) => s.remove(key));
+        // NOT deleted: a newer (or older) build may read them; only discardAll clears them
+        console.error(`offline queue: skipped ${unreadable.length} record(s) this version cannot read (kept on the device)`, unreadable);
       }
       read.sort((a, b) => a.at - b.at || a.seq - b.seq);
-      const held = new Set(queue.map(recordId));
-      const entries: Entry[] = [];
-      for (const { entry } of read) {
+      const entries = read.map(({ at, seq: n, entry }) => {
         const e: Entry = entry.kind === "complete" ? completeEntry(entry.completion, entry.req) : entry;
-        const id = recordId(e);
-        if (held.has(id)) continue; // already queued again in this session: that entry deletes the record when it leaves
-        held.add(id);
-        entries.push(e);
-      }
+        queuedAt.set(e, { at, seq: n });
+        return e;
+      });
+      restoredPending = [...(restoredPending ?? []), ...entries];
       finish();
-      for (const e of entries) restoredWaiting.add(e);
-      restoredAny = entries.length > 0;
-      queue.unshift(...entries);
-      notify();
+      storeSuccess(); // a store that timed out but answered after all works again
+      applyRestored();
       void flush();
     }, giveUp);
   }
@@ -668,9 +761,35 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       pendingReviewCompletions: queue.filter((e) => e.kind === "complete" && e.url === API_SRS.completeReview).length,
       pendingBonus: queue.filter((e) => e.kind === "complete" && e.url === API_BONUS.learn).length,
       status: status(),
+      oldestAt: queue.reduce<number | null>((min, e) => {
+        const at = queuedAt.get(e)?.at ?? null;
+        return at === null ? min : min === null ? at : Math.min(min, at);
+      }, null),
       // only with a store: a sink without one reports exactly what it always did (missing = not durable)
       ...(store !== null ? { durable: durable() } : {}),
     }),
+    discardAll() {
+      epoch += 1;
+      const gone = queue.splice(0);
+      for (const e of gone) {
+        unsaved.delete(e);
+        restoredWaiting.delete(e);
+      }
+      restoredPending = null;
+      restoredSent = true; // nothing restored will be answered now: no refresh for it
+      clearTimer();
+      failures = 0;
+      paused = false;
+      badRun = null;
+      gaveUpKey = null;
+      batchSize = configuredBatch;
+      withStore((st) => st.clear());
+      notify();
+      for (const e of gone) if (e.kind === "complete") e.settle({ status: "rejected", code: 400 });
+      const items = gone.flatMap((e) => (e.kind === "attempt" || e.kind === "review" ? [e] : []));
+      deliverAttempts(attemptsRejected(items.filter((e) => e.kind === "attempt").map((e) => e.item)));
+      deliver(rejectedAll(items.filter((e) => e.kind === "review").map((e) => e.item)));
+    },
     onRestoredSent(cb) {
       restoredListeners.add(cb);
       if (restoredSent) {

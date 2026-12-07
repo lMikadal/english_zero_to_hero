@@ -108,7 +108,7 @@ describe("createIdbQueueStore", () => {
     f.conns[1].dead = 1;
     const next = f.factory.open; // the reopened connection is dead too
     (f.factory as unknown as { open: () => unknown }).open = () => {
-      const r = next.call(f.factory, "", 1) as { result: FakeConn };
+      const r = next.call(f.factory, "", 1) as unknown as { result: FakeConn };
       r.result.dead = 1;
       return r;
     };

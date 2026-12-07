@@ -31,4 +31,6 @@ export interface QueueStore {
   put(record: QueueRecord): Promise<void>;
   /** Deleting a record that is not there is not an error. */
   remove(key: string): Promise<void>;
+  /** Deletes every record (the learner's explicit discard on /settings only). */
+  clear(): Promise<void>;
 }
