@@ -17,19 +17,26 @@
       },
       "th": "นั่ง (รูปอดีตของ sit)"
     },
-    "feet": {
+    "made": {
       "ipa": {
-        "us": "/fiːt/",
-        "uk": "/fiːt/"
+        "us": "/meɪd/",
+        "uk": "/meɪd/"
       },
-      "th": "เท้า (หลายข้าง)"
+      "th": "ทำ (รูปอดีตของ make)"
     },
-    "had": {
+    "played": {
       "ipa": {
-        "us": "/hæd/",
-        "uk": "/hæd/"
+        "us": "/pleɪd/",
+        "uk": "/pleɪd/"
       },
-      "th": "มี (รูปอดีตของ have)"
+      "th": "เล่น (รูปอดีตของ play)"
+    },
+    "walked": {
+      "ipa": {
+        "us": "/wɔːkt/",
+        "uk": "/wɔːkt/"
+      },
+      "th": "เดิน (รูปอดีตของ walk)"
     },
     "cart": {
       "ipa": {
@@ -37,13 +44,6 @@
         "uk": "/kɑːt/"
       },
       "th": "รถเข็น"
-    },
-    "kit": {
-      "ipa": {
-        "us": "/kɪt/",
-        "uk": "/kɪt/"
-      },
-      "th": "ชุดอุปกรณ์"
     }
   },
   "exercises": [
@@ -174,14 +174,14 @@
       },
       "pairs": [
         {
-          "a": "neat",
-          "b": "need",
-          "answer": "a"
+          "a": "car",
+          "b": "card",
+          "answer": "b"
         },
         {
-          "a": "feet",
-          "b": "feed",
-          "answer": "b"
+          "a": "play",
+          "b": "played",
+          "answer": "a"
         }
       ]
     },
@@ -193,7 +193,7 @@
         "d"
       ],
       "instruction": {
-        "th": "ฟังให้ดีว่าท้ายคำเป็นเสียง /d/ หรือ /t/ (สระก่อน /d/ ฟังยาวกว่า) แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังเสียงท้ายคำให้ดีว่าเป็น /d/ เป็น /t/ หรือไม่มีเสียงท้าย (สระก่อน /d/ ฟังยาวกว่า) แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
@@ -202,8 +202,8 @@
           "answer": "b"
         },
         {
-          "a": "sad",
-          "b": "sat",
+          "a": "made",
+          "b": "may",
           "answer": "a"
         }
       ]
@@ -216,17 +216,17 @@
         "d"
       ],
       "instruction": {
-        "th": "ฟังให้ดีว่าท้ายคำเป็นเสียง /d/ หรือ /t/ (สระก่อน /d/ ฟังยาวกว่า) แล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังเสียงท้ายคำให้ดีว่าเป็น /d/ เป็น /t/ หรือไม่มีเสียงท้าย (สระก่อน /d/ ฟังยาวกว่า) แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
-          "a": "hat",
-          "b": "had",
+          "a": "sad",
+          "b": "sat",
           "answer": "b"
         },
         {
-          "a": "at",
-          "b": "add",
+          "a": "need",
+          "b": "knee",
           "answer": "a"
         }
       ]
@@ -262,16 +262,16 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "I can write it.",
+      "audioText": "We played there.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "write",
-        "ride"
+        "play",
+        "played"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "id": "pd-listen-03",
@@ -304,7 +304,7 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "I'll try it.",
+      "audioText": "Please try it.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
@@ -325,14 +325,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Is that your kid?",
+      "audioText": "That's a big seat.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "kit",
-        "kid"
+        "seed",
+        "seat"
       ],
       "answer": 1
     },
@@ -346,7 +346,7 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "My coat is new.",
+      "audioText": "I lost my coat.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
@@ -365,19 +365,19 @@
         "d"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (คำอื่นมีเสียง /t/ ที่คอไม่สั่น)"
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (ระวัง: -ed บางคำออกเป็น /t/ และบางคำไม่มีเสียงนี้เลย)"
       },
-      "audioText": "That is a cold night.",
+      "audioText": "She walked home and played.",
       "question": {
         "en": "Which word has the sound /d/?",
         "th": "คำไหนมีเสียง /d/"
       },
       "choices": [
-        "cold",
-        "That",
-        "night"
+        "walked",
+        "home",
+        "played"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "id": "pd-listen-08",
@@ -387,17 +387,17 @@
         "d"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (คำอื่นมีเสียง /t/ ที่คอไม่สั่น)"
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (ระวัง: -ed บางคำออกเป็น /t/ และบางคำไม่มีเสียงนี้เลย)"
       },
-      "audioText": "Put your foot on the bed.",
+      "audioText": "Take a seat by the door.",
       "question": {
         "en": "Which word has the sound /d/?",
         "th": "คำไหนมีเสียง /d/"
       },
       "choices": [
-        "Put",
-        "foot",
-        "bed"
+        "Take",
+        "seat",
+        "door"
       ],
       "answer": 2
     },
@@ -409,7 +409,7 @@
         "d"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (คำอื่นมีเสียง /t/ ที่คอไม่สั่น)"
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (ระวัง: -ed บางคำออกเป็น /t/ และบางคำไม่มีเสียงนี้เลย)"
       },
       "audioText": "My dad has a white hat.",
       "question": {
@@ -431,7 +431,7 @@
         "d"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (คำอื่นมีเสียง /t/ ที่คอไม่สั่น)"
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (ระวัง: -ed บางคำออกเป็น /t/ และบางคำไม่มีเสียงนี้เลย)"
       },
       "audioText": "It's a hot day.",
       "question": {
@@ -453,16 +453,16 @@
         "d"
       ],
       "instruction": {
-        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (คำอื่นมีเสียง /t/ ที่คอไม่สั่น)"
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /d/ (ระวัง: -ed บางคำออกเป็น /t/ และบางคำไม่มีเสียงนี้เลย)"
       },
-      "audioText": "I eat bread at night.",
+      "audioText": "I eat hot bread.",
       "question": {
         "en": "Which word has the sound /d/?",
         "th": "คำไหนมีเสียง /d/"
       },
       "choices": [
         "eat",
-        "night",
+        "hot",
         "bread"
       ],
       "answer": 2
@@ -578,8 +578,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /d/ ทุกตัวต้องสั่นคอ ถ้าอยู่ท้ายคำให้ลากสระก่อนหน้ายาวขึ้นเล็กน้อย"
       },
-      "text": "The road is wide and hard.",
-      "ipa": "/ðə roʊd ɪz waɪd ənd hɑːrd/"
+      "text": "The road is wide and old.",
+      "ipa": "/ðə roʊd ɪz waɪd ənd oʊld/"
     }
   ]
 }
