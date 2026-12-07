@@ -148,19 +148,24 @@ export function phonemeDrillDay(code: string, lessons: readonly FinishedLesson[]
   return teaches?.day ?? sorted.at(-1)?.day ?? null;
 }
 
+/** Lists taken in turn: the first of each, then the second of each ... */
+function inTurn<T>(lists: readonly (readonly T[])[]): T[] {
+  const out: T[] = [];
+  for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length) out.push(l[i]);
+  return out;
+}
+
 /**
- * The items of a sound drill file, each difficulty shuffled by the seed, then taken in turn (1, 2, 3, 1, 2, 3 ...): every
- * round's drill and retest get easy and hard items, and planRound shows each set easy to hard.
+ * The items of a sound drill file. Within a difficulty the types are taken in turn (each type's items, and the order of the
+ * types, shuffled by the seed); then the difficulties are taken in turn (1, 2, 3, 1, 2, 3 ...). So every round's drill mixes
+ * listening and speaking items, easy and hard, and planRound shows each set easy to hard.
  */
 export function phonemePool(drill: PhonemeDrill, day: number, seed: string): DrillItem[] {
   const tie = bySeed(seed);
-  const levels = [1, 2, 3].map((d) => drill.exercises.filter((e) => e.difficulty === d).sort(tie));
-  const out: DrillItem[] = [];
-  for (let i = 0; levels.some((l) => i < l.length); i++) {
-    for (const l of levels) {
-      const ex = l[i];
-      if (ex) out.push({ id: ex.id, exercise: ex, section: { skill: "pronunciation", title: drill.title }, day, graded: isRetryable(ex.type), difficulty: ex.difficulty });
-    }
-  }
-  return out;
+  const levels = [1, 2, 3].map((d) => {
+    const byType = new Map<string, PhonemeDrill["exercises"]>();
+    for (const e of drill.exercises.filter((x) => x.difficulty === d).sort(tie)) byType.set(e.type, [...(byType.get(e.type) ?? []), e]);
+    return inTurn([...byType.values()]); // in order of each type's first item in seed order
+  });
+  return inTurn(levels).map((ex) => ({ id: ex.id, exercise: ex, section: { skill: "pronunciation", title: drill.title }, day, graded: isRetryable(ex.type), difficulty: ex.difficulty }));
 }
