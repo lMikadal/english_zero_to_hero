@@ -1,0 +1,628 @@
+{
+  "phoneme": "ngk",
+  "ipa": "/ŋk/",
+  "title": {
+    "en": "The cluster /ŋk/",
+    "th": "เสียงควบ /ŋk/"
+  },
+  "tipTh": "คำอย่าง think, bank และ pink ลงท้ายด้วยสองเสียงติดกัน คือ ง แล้วตามด้วย k โคนลิ้นยกแตะเพดานอ่อนค้างไว้ตำแหน่งเดียว ออก ง ก่อน แล้วปล่อยลมสั้นๆ เป็น k โดยไม่ขยับลิ้น คนไทยมักออกแค่ ง ทำให้ think ฟังเป็น thing และ sink ฟังเป็น sing หรือออกแค่ ก ทำให้ think ฟังเป็น thick และ bank ฟังเป็น back คำที่สะกดด้วย n หน้า k ก็ออกเสียง ง เช่น uncle, monkey ส่วน sing, long ไม่มี k",
+  "glossary": {
+    "bang": {
+      "ipa": {
+        "us": "/bæŋ/",
+        "uk": "/bæŋ/"
+      },
+      "th": "เสียงดังปัง"
+    },
+    "wink": {
+      "ipa": {
+        "us": "/wɪŋk/",
+        "uk": "/wɪŋk/"
+      },
+      "th": "ขยิบตา"
+    },
+    "trunk": {
+      "ipa": {
+        "us": "/trʌŋk/",
+        "uk": "/trʌŋk/"
+      },
+      "th": "ลำต้นไม้"
+    },
+    "blank": {
+      "ipa": {
+        "us": "/blæŋk/",
+        "uk": "/blæŋk/"
+      },
+      "th": "ว่างเปล่า"
+    },
+    "sank": {
+      "ipa": {
+        "us": "/sæŋk/",
+        "uk": "/sæŋk/"
+      },
+      "th": "จม (รูปอดีตของ sink)"
+    },
+    "sang": {
+      "ipa": {
+        "us": "/sæŋ/",
+        "uk": "/sæŋ/"
+      },
+      "th": "ร้องเพลง (รูปอดีตของ sing)"
+    },
+    "lick": {
+      "ipa": {
+        "us": "/lɪk/",
+        "uk": "/lɪk/"
+      },
+      "th": "เลีย"
+    },
+    "ping": {
+      "ipa": {
+        "us": "/pɪŋ/",
+        "uk": "/pɪŋ/"
+      },
+      "th": "เสียงดังติ๊ง"
+    },
+    "rang": {
+      "ipa": {
+        "us": "/ræŋ/",
+        "uk": "/ræŋ/"
+      },
+      "th": "(โทรศัพท์) ดัง (รูปอดีตของ ring)"
+    }
+  },
+  "exercises": [
+    {
+      "id": "pngk-pair-01",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "think",
+          "b": "thing",
+          "answer": "a"
+        },
+        {
+          "a": "think",
+          "b": "thick",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pngk-pair-02",
+      "type": "minimal_pair",
+      "difficulty": 1,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมี k ต่อจาก ง หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "sing",
+          "b": "sink",
+          "answer": "b"
+        },
+        {
+          "a": "sick",
+          "b": "sink",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pngk-pair-03",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าก่อน k มีเสียง ง หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "bank",
+          "b": "back",
+          "answer": "a"
+        },
+        {
+          "a": "bank",
+          "b": "bang",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pngk-pair-04",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าก่อน k มีเสียง ง หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "pick",
+          "b": "pink",
+          "answer": "b"
+        },
+        {
+          "a": "wing",
+          "b": "wink",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pngk-pair-05",
+      "type": "minimal_pair",
+      "difficulty": 2,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าก่อน k มีเสียง ง หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "truck",
+          "b": "trunk",
+          "answer": "a"
+        },
+        {
+          "a": "black",
+          "b": "blank",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pngk-pair-06",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังให้ดีว่าท้ายคำมี k ต่อจาก ง หรือไม่ แล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "sang",
+          "b": "sank",
+          "answer": "b"
+        },
+        {
+          "a": "rang",
+          "b": "rank",
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "pngk-pair-07",
+      "type": "minimal_pair",
+      "difficulty": 3,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+      },
+      "pairs": [
+        {
+          "a": "link",
+          "b": "lick",
+          "answer": "a"
+        },
+        {
+          "a": "pink",
+          "b": "ping",
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "pngk-listen-01",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Go to the back.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "bank",
+        "back"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pngk-listen-02",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "Look at the trunk.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "truck",
+        "trunk"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pngk-listen-03",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "The page is blank.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "blank",
+        "black"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pngk-listen-04",
+      "type": "listen_choose",
+      "difficulty": 2,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "It will sing.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "sink",
+        "sing"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pngk-listen-05",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
+      },
+      "audioText": "He gave me a wink.",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "wink",
+        "wing"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pngk-listen-06",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน (ระวังคำที่เหลือแค่ ง หรือแค่ k)"
+      },
+      "audioText": "thing",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "thick",
+        "think",
+        "thing"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pngk-listen-07",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วเลือกคำที่ได้ยิน (ระวังคำที่เหลือแค่ ง หรือแค่ k)"
+      },
+      "audioText": "pick",
+      "question": {
+        "en": "Which word do you hear?",
+        "th": "ได้ยินคำไหน"
+      },
+      "choices": [
+        "pick",
+        "pink"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pngk-listen-08",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง ง ต่อด้วย k (ระวังคำที่สะกดด้วย ng แต่ไม่มี k และคำที่สะกดด้วย n แต่ออก ง)"
+      },
+      "audioText": "My uncle can sing.",
+      "question": {
+        "en": "Which word has /ŋk/?",
+        "th": "คำไหนมีเสียง /ŋk/"
+      },
+      "choices": [
+        "uncle",
+        "sing"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pngk-listen-09",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง ง ต่อด้วย k (ระวังคำที่สะกดด้วย ng แต่ไม่มี k และคำที่สะกดด้วย n แต่ออก ง)"
+      },
+      "audioText": "The young monkey is happy.",
+      "question": {
+        "en": "Which word has /ŋk/?",
+        "th": "คำไหนมีเสียง /ŋk/"
+      },
+      "choices": [
+        "young",
+        "monkey"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pngk-listen-10",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง ง ต่อด้วย k (ระวังคำที่สะกดด้วย ng แต่ไม่มี k และคำที่สะกดด้วย n แต่ออก ง)"
+      },
+      "audioText": "Thank you for the song.",
+      "question": {
+        "en": "Which word has /ŋk/?",
+        "th": "คำไหนมีเสียง /ŋk/"
+      },
+      "choices": [
+        "Thank",
+        "song"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pngk-listen-11",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง ง ต่อด้วย k (ระวังคำที่สะกดด้วย ng แต่ไม่มี k และคำที่สะกดด้วย n แต่ออก ง)"
+      },
+      "audioText": "I hurt my ankle and my finger.",
+      "question": {
+        "en": "Which word has /ŋk/?",
+        "th": "คำไหนมีเสียง /ŋk/"
+      },
+      "choices": [
+        "ankle",
+        "finger"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pngk-listen-12",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง ง ต่อด้วย k (ระวังคำที่สะกดด้วย ng แต่ไม่มี k และคำที่สะกดด้วย n แต่ออก ง)"
+      },
+      "audioText": "Have a long drink.",
+      "question": {
+        "en": "Which word has /ŋk/?",
+        "th": "คำไหนมีเสียง /ŋk/"
+      },
+      "choices": [
+        "long",
+        "drink"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pngk-listen-13",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง ง ต่อด้วย k (ระวังคำที่สะกดด้วย ng แต่ไม่มี k และคำที่สะกดด้วย n แต่ออก ง)"
+      },
+      "audioText": "I think in English.",
+      "question": {
+        "en": "Which word has /ŋk/?",
+        "th": "คำไหนมีเสียง /ŋk/"
+      },
+      "choices": [
+        "English",
+        "think"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pngk-say-01",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ออก ง แล้วปิดด้วย k ทันที"
+      },
+      "text": "pink",
+      "ipa": "/pɪŋk/"
+    },
+    {
+      "id": "pngk-say-02",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ออก ง แล้วปิดด้วย k ทันที"
+      },
+      "text": "uncle",
+      "ipa": "/ˈʌŋkl/"
+    },
+    {
+      "id": "pngk-say-03",
+      "type": "repeat_after_me",
+      "difficulty": 1,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ออก ง แล้วปิดด้วย k ทันที"
+      },
+      "text": "thank you",
+      "ipa": "/θæŋk ju/"
+    },
+    {
+      "id": "pngk-say-04",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มี nk ต้องได้ยินทั้ง ง และ k"
+      },
+      "text": "a pink blanket",
+      "ipa": "/ə pɪŋk ˈblæŋkɪt/"
+    },
+    {
+      "id": "pngk-say-05",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มี nk ต้องได้ยินทั้ง ง และ k"
+      },
+      "text": "I think so.",
+      "ipa": "/aɪ θɪŋk soʊ/"
+    },
+    {
+      "id": "pngk-say-06",
+      "type": "repeat_after_me",
+      "difficulty": 2,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตาม ทุกคำที่มี nk ต้องได้ยินทั้ง ง และ k"
+      },
+      "text": "a drink at the bank",
+      "ipa": "/ə drɪŋk ət ðə bæŋk/"
+    },
+    {
+      "id": "pngk-say-07",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค อย่าทิ้ง k หลัง ง และอย่าทิ้ง ง หน้า k"
+      },
+      "text": "My uncle is at the bank.",
+      "ipa": "/maɪ ˈʌŋkl ɪz ət ðə bæŋk/"
+    },
+    {
+      "id": "pngk-say-08",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค อย่าทิ้ง k หลัง ง และอย่าทิ้ง ง หน้า k"
+      },
+      "text": "Think of a pink monkey.",
+      "ipa": "/θɪŋk əv ə pɪŋk ˈmʌŋki/"
+    },
+    {
+      "id": "pngk-say-09",
+      "type": "repeat_after_me",
+      "difficulty": 3,
+      "phonemes": [
+        "ngk"
+      ],
+      "instruction": {
+        "th": "ฟังแล้วพูดตามทั้งประโยค อย่าทิ้ง k หลัง ง และอย่าทิ้ง ง หน้า k"
+      },
+      "text": "Thank you for the drink.",
+      "ipa": "/θæŋk ju fər ðə drɪŋk/"
+    }
+  ]
+}
