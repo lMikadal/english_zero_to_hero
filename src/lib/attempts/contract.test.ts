@@ -199,6 +199,12 @@ describe("attemptInputSchema", () => {
     expect(attemptInputSchema.parse({ ...valid, exerciseId: "g.spell.v-cat", source: "drill", drill })).toMatchObject({ exerciseId: "g.spell.v-cat", drill });
     expect(attemptInputSchema.parse({ ...valid, exerciseId: "g.match.v-cat.v-dog", source: "retest", drill })).toMatchObject({ drill });
   });
+  it("accepts a sound drill item id (p<code>-<kind>-NN) and rejects look-alikes", () => {
+    const drill = { weakness: "weakness:phoneme:th", date: "2026-11-25", round: 0 };
+    expect(attemptInputSchema.parse({ ...valid, exerciseId: "pth-pair-01", source: "retest", drill })).toMatchObject({ exerciseId: "pth-pair-01" });
+    expect(attemptInputSchema.safeParse({ ...valid, exerciseId: "pth-pron-01", source: "drill", drill }).success).toBe(false);
+    expect(attemptInputSchema.safeParse({ ...valid, exerciseId: "p-pair-01", source: "drill", drill }).success).toBe(false);
+  });
   it("rejects a malformed drill (date, round, extra keys) and generated-looking ids that are not", () => {
     const drill = { weakness: "weakness:vocab:v-cat", date: "2026-11-25", round: 0 };
     expect(attemptInputSchema.safeParse({ ...valid, drill: { ...drill, date: "25/11/2026" } }).success).toBe(false);

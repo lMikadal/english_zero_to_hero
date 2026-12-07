@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readContent } from "./loader";
-import { allVocabEntries, getCheckpoint, getLesson, getTaughtWords, getTeachingDays, getVocabEntry, getVocabLookup, sharedHeadwordPos, vocabReader } from "./repo";
+import { allVocabEntries, getCheckpoint, getLesson, getPhonemeDrill, getTaughtWords, getTeachingDays, getVocabEntry, getVocabLookup, sharedHeadwordPos, vocabReader } from "./repo";
 
 const tmp: string[] = [];
 afterEach(() => {
@@ -246,5 +246,38 @@ describe("getTeachingDays (vocab id -> the lesson day that teaches it)", () => {
     expect(days.get("v-hello")).toBe(1);
     expect(days.has("v-bed")).toBe(false);
     expect(days.get("v-where")).toBe(3);
+  });
+});
+
+describe("getPhonemeDrill (the sound drill file of a phoneme code)", () => {
+  const mk = () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "repo-"));
+    tmp.push(root);
+    return root;
+  };
+  const drill = {
+    phoneme: "th", ipa: "/θ/", title: { en: "The sound /θ/", th: "เสียง /θ/" }, tipTh: "แลบลิ้น",
+    exercises: [{ id: "pth-pair-01", type: "minimal_pair", instruction: { th: "ฟัง" }, phonemes: ["th"], difficulty: 1, pairs: [{ a: "three", b: "tree", answer: "a" }] }],
+  };
+  const put = (root: string, name: string, data: unknown) => {
+    fs.mkdirSync(path.join(root, "drills"), { recursive: true });
+    fs.writeFileSync(path.join(root, "drills", name), typeof data === "string" ? data : JSON.stringify(data));
+  };
+  it("returns null when there is no file (folder missing or not), and for a code that cannot be a file name", () => {
+    const root = mk();
+    expect(getPhonemeDrill("th", root)).toBeNull();
+    put(root, "phoneme-v.json", { ...drill, phoneme: "v" });
+    expect(getPhonemeDrill("th", root)).toBeNull();
+    for (const code of ["", "used to", "-ed", "../lessons/day-001", "TH"]) expect(getPhonemeDrill(code, root)).toBeNull();
+  });
+  it("returns the parsed file", () => {
+    const root = mk();
+    put(root, "phoneme-th.json", drill);
+    expect(getPhonemeDrill("th", root)?.exercises.map((e) => e.id)).toEqual(["pth-pair-01"]);
+  });
+  it("throws for a file that exists but is invalid (never serves a broken drill)", () => {
+    const root = mk();
+    put(root, "phoneme-th.json", "{}");
+    expect(() => getPhonemeDrill("th", root)).toThrow();
   });
 });
