@@ -35,4 +35,22 @@ describe("RootLayout viewport", () => {
     const mod = await import("./layout");
     expect(mod.viewport).toMatchObject({ width: "device-width", initialScale: 1, viewportFit: "cover" });
   });
+
+  it("colours the browser UI with the page background of each theme", async () => {
+    const mod = await import("./layout");
+    const { DARK, LIGHT } = await import("@/lib/pwa/brand-colors");
+    expect(mod.viewport.themeColor).toEqual([
+      { media: "(prefers-color-scheme: light)", color: LIGHT.bg },
+      { media: "(prefers-color-scheme: dark)", color: DARK.bg },
+    ]);
+  });
+});
+
+// Installed from Safari on the home screen. Status bar "default" (NOT black-translucent): the pages have no top
+// safe-area padding, so a translucent bar would sit over the content.
+describe("RootLayout home-screen app metadata", () => {
+  it("is a capable web app with its short title and the default status bar", async () => {
+    const mod = await import("./layout");
+    expect(mod.metadata.appleWebApp).toEqual({ capable: true, title: "EZH", statusBarStyle: "default" });
+  });
 });

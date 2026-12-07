@@ -17,7 +17,15 @@ describe("Settings page", () => {
     render(await SettingsPage());
     expect(screen.getByRole("heading", { level: 1, name: "ตั้งค่า" })).toBeInTheDocument();
     expect(screen.getByRole("radiogroup", { name: "ธีม" })).toBeInTheDocument();
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /กลับ/ })).not.toBeInTheDocument();
+  });
+
+  it("links to the install guide (the only link on the page)", async () => {
+    render(await SettingsPage());
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute("href", "/install");
+    expect(links[0]).toHaveTextContent("วิธีติดตั้งแอปลงหน้าจอโฮม");
   });
 
   it("keeps Thai out of lang=en and every Latin text under lang=en", async () => {

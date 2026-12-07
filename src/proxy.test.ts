@@ -54,6 +54,15 @@ describe("proxy (the single enforcement point)", () => {
     expect((await proxy(req("/api/health", { "x-ezh-peer": "172.18.0.1" }))).status).toBe(200);
     expect((await proxy(req("/api/health", { "x-ezh-peer": "127.0.0.1" }))).status).toBe(200);
   });
+  it.each(["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/apple-icon", "/icon", "/install"])(
+    "on: the listed device gets %s (PWA files pass like any page; iOS fetches the icon from the same device)",
+    async (p) => {
+      vi.stubEnv("ALLOWED_IPS", "100.101.102.103");
+      const res = await proxy(req(p, { "x-ezh-peer": "172.18.0.1", "x-ezh-xff": "100.101.102.103" }));
+      expect(res.status).toBe(200);
+      expect(res.headers.get("x-middleware-next")).toBe("1");
+    },
+  );
   it("on: fails closed when the peer stamp is absent (e.g. the hook did not run)", async () => {
     vi.stubEnv("ALLOWED_IPS", "100.101.102.103");
     const res = await proxy(req("/", { "x-forwarded-for": "100.101.102.103" }));
