@@ -25,13 +25,6 @@
       },
       "th": "ถ้ำของสัตว์, ห้องนั่งเล่นเล็ก ๆ"
     },
-    "doze": {
-      "ipa": {
-        "us": "/doʊz/",
-        "uk": "/dəʊz/"
-      },
-      "th": "งีบหลับ"
-    },
     "though": {
       "ipa": {
         "us": "/ðoʊ/",
@@ -39,75 +32,26 @@
       },
       "th": "แม้ว่า"
     },
-    "ease": {
+    "dough": {
       "ipa": {
-        "us": "/iːz/",
-        "uk": "/iːz/"
+        "us": "/doʊ/",
+        "uk": "/dəʊ/"
       },
-      "th": "ความง่าย, ความสบาย"
+      "th": "แป้งโด (แป้งนวดสำหรับทำขนมปัง)"
     },
-    "breed": {
+    "breeze": {
       "ipa": {
-        "us": "/briːd/",
-        "uk": "/briːd/"
+        "us": "/briːz/",
+        "uk": "/briːz/"
       },
-      "th": "ออกลูก (สัตว์), พันธุ์สัตว์"
+      "th": "ลมอ่อน ๆ"
     },
     "closing": {
       "ipa": {
         "us": "/ˈkloʊzɪŋ/",
         "uk": "/ˈkləʊzɪŋ/"
       },
-      "th": "การปิด, ที่ปิดกิจการ"
-    },
-    "bathe": {
-      "ipa": {
-        "us": "/beɪð/",
-        "uk": "/beɪð/"
-      },
-      "th": "อาบน้ำ, แช่น้ำ"
-    },
-    "bay": {
-      "ipa": {
-        "us": "/beɪ/",
-        "uk": "/beɪ/"
-      },
-      "th": "อ่าว"
-    },
-    "soothe": {
-      "ipa": {
-        "us": "/suːð/",
-        "uk": "/suːð/"
-      },
-      "th": "ปลอบให้สงบ, บรรเทา"
-    },
-    "sued": {
-      "ipa": {
-        "us": "/suːd/",
-        "uk": "/suːd/"
-      },
-      "th": "ฟ้องร้อง (รูปอดีตของ sue)"
-    },
-    "an": {
-      "ipa": {
-        "us": "/æn/",
-        "uk": "/æn/"
-      },
-      "th": "หนึ่ง (ใช้หน้าคำที่ขึ้นต้นด้วยเสียงสระ)"
-    },
-    "us": {
-      "ipa": {
-        "us": "/ʌs/",
-        "uk": "/ʌs/"
-      },
-      "th": "พวกเรา (เมื่อเป็นกรรม)"
-    },
-    "udder": {
-      "ipa": {
-        "us": "/ˈʌdər/",
-        "uk": "/ˈʌdə/"
-      },
-      "th": "เต้านมของวัว"
+      "th": "การปิด (ร้าน, งาน)"
     },
     "their": {
       "ipa": {
@@ -115,13 +59,6 @@
         "uk": "/ðeə/"
       },
       "th": "ของพวกเขา"
-    },
-    "owes": {
-      "ipa": {
-        "us": "/oʊz/",
-        "uk": "/əʊz/"
-      },
-      "th": "ติดหนี้ (owe ที่ใช้กับ he, she, it)"
     }
   },
   "exercises": [
@@ -133,7 +70,7 @@
         "dh"
       ],
       "instruction": {
-        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
+        "th": "ฟังเสียงต้นคำให้ดี แล้วเลือกคำที่ได้ยิน"
       },
       "pairs": [
         {
@@ -142,8 +79,8 @@
           "answer": "b"
         },
         {
-          "a": "at",
-          "b": "that",
+          "a": "den",
+          "b": "then",
           "answer": "a"
         }
       ]
@@ -162,19 +99,19 @@
         {
           "a": "there",
           "b": "dare",
-          "answer": "b"
+          "answer": "a"
         },
         {
-          "a": "though",
-          "b": "oh",
-          "answer": "a"
+          "a": "there",
+          "b": "air",
+          "answer": "b"
         }
       ]
     },
     {
       "id": "pdh-pair-03",
       "type": "minimal_pair",
-      "difficulty": 1,
+      "difficulty": 2,
       "phonemes": [
         "dh"
       ],
@@ -183,112 +120,20 @@
       },
       "pairs": [
         {
-          "a": "den",
-          "b": "then",
-          "answer": "a"
+          "a": "closing",
+          "b": "clothing",
+          "answer": "b"
         },
         {
-          "a": "air",
-          "b": "there",
-          "answer": "b"
+          "a": "breeze",
+          "b": "breathe",
+          "answer": "a"
         }
       ]
     },
     {
       "id": "pdh-pair-04",
       "type": "minimal_pair",
-      "difficulty": 2,
-      "phonemes": [
-        "dh"
-      ],
-      "instruction": {
-        "th": "ฟังเสียงต้นคำให้ดี แล้วเลือกคำที่ได้ยิน"
-      },
-      "pairs": [
-        {
-          "a": "those",
-          "b": "doze",
-          "answer": "a"
-        },
-        {
-          "a": "these",
-          "b": "ease",
-          "answer": "b"
-        }
-      ]
-    },
-    {
-      "id": "pdh-pair-05",
-      "type": "minimal_pair",
-      "difficulty": 2,
-      "phonemes": [
-        "dh"
-      ],
-      "instruction": {
-        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
-      },
-      "pairs": [
-        {
-          "a": "breed",
-          "b": "breathe",
-          "answer": "b"
-        },
-        {
-          "a": "an",
-          "b": "than",
-          "answer": "a"
-        }
-      ]
-    },
-    {
-      "id": "pdh-pair-06",
-      "type": "minimal_pair",
-      "difficulty": 2,
-      "phonemes": [
-        "dh"
-      ],
-      "instruction": {
-        "th": "ฟังแล้วเลือกคำที่ได้ยิน"
-      },
-      "pairs": [
-        {
-          "a": "clothing",
-          "b": "closing",
-          "answer": "b"
-        },
-        {
-          "a": "thus",
-          "b": "us",
-          "answer": "a"
-        }
-      ]
-    },
-    {
-      "id": "pdh-pair-07",
-      "type": "minimal_pair",
-      "difficulty": 3,
-      "phonemes": [
-        "dh"
-      ],
-      "instruction": {
-        "th": "ฟังให้ดีว่าท้ายคำมีเสียง /ð/ หรือไม่ แล้วเลือกคำที่ได้ยิน"
-      },
-      "pairs": [
-        {
-          "a": "bay",
-          "b": "bathe",
-          "answer": "a"
-        },
-        {
-          "a": "sued",
-          "b": "soothe",
-          "answer": "b"
-        }
-      ]
-    },
-    {
-      "id": "pdh-pair-08",
-      "type": "minimal_pair",
       "difficulty": 3,
       "phonemes": [
         "dh"
@@ -298,13 +143,13 @@
       },
       "pairs": [
         {
-          "a": "other",
-          "b": "udder",
+          "a": "dough",
+          "b": "though",
           "answer": "a"
         },
         {
-          "a": "those",
-          "b": "owes",
+          "a": "at",
+          "b": "that",
           "answer": "b"
         }
       ]
@@ -319,14 +164,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Fish breathe in water.",
+      "audioText": "Now say breathe.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
         "breathe",
-        "breed"
+        "breeze"
       ],
       "answer": 0
     },
@@ -340,14 +185,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Is it a closing sale?",
+      "audioText": "Is it a clothing sale?",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "clothing",
-        "closing"
+        "closing",
+        "clothing"
       ],
       "answer": 1
     },
@@ -367,10 +212,10 @@
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "they",
-        "day"
+        "day",
+        "they"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "id": "pdh-listen-04",
@@ -382,14 +227,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "I said then.",
+      "audioText": "Write the word den.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "den",
-        "then"
+        "then",
+        "den"
       ],
       "answer": 1
     },
@@ -403,16 +248,16 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Did you say those?",
+      "audioText": "Did you say though?",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "those",
-        "doze"
+        "dough",
+        "though"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "id": "pdh-listen-06",
@@ -424,57 +269,57 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Can you spell dare?",
+      "audioText": "I wrote dare.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "there",
-        "dare"
+        "dare",
+        "there"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "id": "pdh-listen-07",
       "type": "listen_choose",
-      "difficulty": 3,
+      "difficulty": 2,
       "phonemes": [
         "dh"
       ],
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
       },
-      "audioText": "My brother is thirteen.",
+      "audioText": "My father has three dogs.",
       "question": {
         "en": "Which word has the sound /ð/?",
         "th": "คำไหนมีเสียง /ð/"
       },
       "choices": [
-        "brother",
-        "thirteen",
+        "three",
+        "father",
         "My"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "id": "pdh-listen-08",
       "type": "listen_choose",
-      "difficulty": 3,
+      "difficulty": 2,
       "phonemes": [
         "dh"
       ],
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
       },
-      "audioText": "I think they are tired.",
+      "audioText": "I think my mother is tired.",
       "question": {
         "en": "Which word has the sound /ð/?",
         "th": "คำไหนมีเสียง /ð/"
       },
       "choices": [
         "think",
-        "they",
+        "mother",
         "tired"
       ],
       "answer": 1
@@ -511,17 +356,17 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
       },
-      "audioText": "Their health is good.",
+      "audioText": "Thursday is their birthday.",
       "question": {
         "en": "Which word has the sound /ð/?",
         "th": "คำไหนมีเสียง /ð/"
       },
       "choices": [
-        "Their",
-        "health",
-        "good"
+        "Thursday",
+        "their",
+        "birthday"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "id": "pdh-listen-11",
@@ -544,6 +389,94 @@
         "then"
       ],
       "answer": 2
+    },
+    {
+      "id": "pdh-listen-12",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
+      },
+      "audioText": "This is my bathroom.",
+      "question": {
+        "en": "Which word has the sound /ð/?",
+        "th": "คำไหนมีเสียง /ð/"
+      },
+      "choices": [
+        "This",
+        "bathroom",
+        "my"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "pdh-listen-13",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
+      },
+      "audioText": "They both like tea.",
+      "question": {
+        "en": "Which word has the sound /ð/?",
+        "th": "คำไหนมีเสียง /ð/"
+      },
+      "choices": [
+        "both",
+        "They",
+        "like"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pdh-listen-14",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
+      },
+      "audioText": "Thanks for that.",
+      "question": {
+        "en": "Which word has the sound /ð/?",
+        "th": "คำไหนมีเสียง /ð/"
+      },
+      "choices": [
+        "Thanks",
+        "for",
+        "that"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "pdh-listen-15",
+      "type": "listen_choose",
+      "difficulty": 3,
+      "phonemes": [
+        "dh"
+      ],
+      "instruction": {
+        "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ð/ (th บางคำเป็นอีกเสียงหนึ่ง คือ /θ/ ที่คอไม่สั่น)"
+      },
+      "audioText": "Other people think so.",
+      "question": {
+        "en": "Which word has the sound /ð/?",
+        "th": "คำไหนมีเสียง /ð/"
+      },
+      "choices": [
+        "Other",
+        "people",
+        "think"
+      ],
+      "answer": 0
     },
     {
       "id": "pdh-say-01",
@@ -595,7 +528,7 @@
         "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ð/ ต้องแตะลิ้นที่ฟันและคอสั่น"
       },
       "text": "this and that",
-      "ipa": "/ðɪs ænd ðæt/"
+      "ipa": "/ðɪs ən ðæt/"
     },
     {
       "id": "pdh-say-05",
@@ -608,7 +541,7 @@
         "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ð/ ต้องแตะลิ้นที่ฟันและคอสั่น"
       },
       "text": "my mother and father",
-      "ipa": "/maɪ ˈmʌðər ænd ˈfɑːðər/"
+      "ipa": "/maɪ ˈmʌðər ən ˈfɑːðər/"
     },
     {
       "id": "pdh-say-06",
