@@ -5,13 +5,14 @@
     "/æ/",
     "/ʌ/",
     "/ɜː/",
-    "/ɔː/"
+    "/ɔː/",
+    "/ʊ/"
   ],
   "title": {
     "en": "The sound /ɑː/",
     "th": "เสียง /ɑː/"
   },
-  "tipTh": "เสียง /ɑː/ คือ 'อา' ยาว อ้าปากกว้าง คางลง ลิ้นต่ำและอยู่ค่อนไปด้านหลัง ไม่ยิ้มและไม่ห่อปาก แล้วยืดเสียงให้นาน สำเนียงอเมริกันมักมีเสียง r ตามมา เช่น car และ park ส่วนสำเนียงอังกฤษไม่มี r คนไทยมักออกสั้นจนเป็น 'แอ' ทำให้ park (จอดรถ) ฟังเป็น pack (เก็บของ) หรือห่อปากจนเป็น 'ออ' ทำให้ far (ไกล) ฟังเป็น four (สี่) ตัวสะกด ar ส่วนใหญ่เป็นเสียงนี้ แต่ war และ warm ไม่ใช่",
+  "tipTh": "เสียง /ɑː/ คือ 'อา' ยาว อ้าปากกว้าง คางลง ลิ้นต่ำและอยู่ค่อนไปด้านหลัง ไม่ยิ้มและไม่ห่อปาก แล้วยืดเสียงให้นาน สำเนียงอเมริกันมักมีเสียง r ตามมา เช่น car และ park ส่วนสำเนียงอังกฤษไม่มี r และสำเนียงอเมริกันใช้สระนี้ใน hot, not และ box ด้วย แต่สำเนียงอังกฤษไม่ใช่ ถ้าอ้าปากไม่พอและลิ้นเลื่อนมาด้านหน้า จะกลายเป็น /æ/ (แอ) ทำให้ park (จอดรถ) ฟังเป็น pack (เก็บของ) ถ้าออกสั้นเป็น 'อะ' heart (หัวใจ) จะฟังเป็น hut (กระท่อม) ตัวสะกด ar ส่วนใหญ่เป็นเสียงนี้ แต่ war และ warm ไม่ใช่ heart และ father ก็เป็นเสียงนี้ แต่ heard เป็นเสียง /ɜː/",
   "glossary": {
     "had": {
       "ipa": {
@@ -19,13 +20,6 @@
         "uk": "/hæd/"
       },
       "th": "มี (รูปอดีตของ have)"
-    },
-    "pat": {
-      "ipa": {
-        "us": "/pæt/",
-        "uk": "/pæt/"
-      },
-      "th": "ตบเบา ๆ, ลูบ"
     },
     "am": {
       "ipa": {
@@ -40,6 +34,20 @@
         "uk": "/kɑːt/"
       },
       "th": "รถเข็น"
+    },
+    "heard": {
+      "ipa": {
+        "us": "/hɜːrd/",
+        "uk": "/hɜːd/"
+      },
+      "th": "ได้ยิน (รูปอดีตของ hear)"
+    },
+    "bark": {
+      "ipa": {
+        "us": "/bɑːrk/",
+        "uk": "/bɑːk/"
+      },
+      "th": "เห่า"
     }
   },
   "exercises": [
@@ -79,7 +87,7 @@
       "pairs": [
         {
           "a": "match",
-          "b": "march",
+          "b": "March",
           "answer": "b"
         },
         {
@@ -101,14 +109,14 @@
       },
       "pairs": [
         {
-          "a": "come",
-          "b": "calm",
-          "answer": "b"
-        },
-        {
           "a": "cut",
           "b": "cart",
           "answer": "a"
+        },
+        {
+          "a": "back",
+          "b": "bark",
+          "answer": "b"
         }
       ]
     },
@@ -147,8 +155,8 @@
       },
       "pairs": [
         {
-          "a": "firm",
-          "b": "farm",
+          "a": "hurt",
+          "b": "heart",
           "answer": "b"
         },
         {
@@ -171,11 +179,11 @@
       "pairs": [
         {
           "a": "much",
-          "b": "march",
+          "b": "March",
           "answer": "a"
         },
         {
-          "a": "pat",
+          "a": "put",
           "b": "part",
           "answer": "b"
         }
@@ -193,13 +201,13 @@
       },
       "pairs": [
         {
-          "a": "four",
-          "b": "far",
+          "a": "store",
+          "b": "star",
           "answer": "a"
         },
         {
-          "a": "store",
-          "b": "star",
+          "a": "form",
+          "b": "farm",
           "answer": "b"
         }
       ]
@@ -221,8 +229,8 @@
           "answer": "a"
         },
         {
-          "a": "part",
-          "b": "port",
+          "a": "hard",
+          "b": "heard",
           "answer": "b"
         }
       ]
@@ -279,16 +287,16 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "It's a big firm.",
+      "audioText": "Draw a hat.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "farm",
-        "firm"
+        "hat",
+        "heart"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "id": "par-listen-04",
@@ -300,7 +308,7 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "We need a cut.",
+      "audioText": "Is it a cut?",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
@@ -342,16 +350,16 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "It's a match.",
+      "audioText": "It's four.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "match",
-        "march"
+        "far",
+        "four"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "id": "par-listen-07",
@@ -385,14 +393,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɑː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว a และ ar บางคำไม่ใช่เสียงนี้)"
       },
-      "audioText": "We have a big garden.",
+      "audioText": "We have a cat in the garden.",
       "question": {
         "en": "Which word has the sound /ɑː/?",
         "th": "คำไหนมีเสียง /ɑː/"
       },
       "choices": [
         "have",
-        "big",
+        "cat",
         "garden"
       ],
       "answer": 2
@@ -407,15 +415,15 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɑː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: ตัว a และ ar บางคำไม่ใช่เสียงนี้)"
       },
-      "audioText": "My heart is warm.",
+      "audioText": "Can we start at eight?",
       "question": {
         "en": "Which word has the sound /ɑː/?",
         "th": "คำไหนมีเสียง /ɑː/"
       },
       "choices": [
-        "My",
-        "heart",
-        "warm"
+        "Can",
+        "start",
+        "eight"
       ],
       "answer": 1
     },
@@ -473,8 +481,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตาม เสียง /ɑː/ อ้าปากกว้างแล้วยืดเหมือน อา ยาว"
       },
-      "text": "card",
-      "ipa": "/kɑːrd/"
+      "text": "father",
+      "ipa": "/ˈfɑːðər/"
     },
     {
       "id": "par-say-02",
@@ -525,8 +533,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตาม ทุกคำที่มีเสียง /ɑː/ ต้องอ้าปากกว้างและยาว อย่าให้เป็น แอ"
       },
-      "text": "my father's guitar",
-      "ipa": "/maɪ ˈfɑːðərz ɡɪˈtɑːr/"
+      "text": "a smart card",
+      "ipa": "/ə smɑːrt kɑːrd/"
     },
     {
       "id": "par-say-06",
@@ -551,8 +559,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɑː/ อ้าปากกว้างและยาว (สำเนียงอเมริกันมี r ตามมาในคำที่สะกดด้วย ar)"
       },
-      "text": "The park is not far.",
-      "ipa": "/ðə pɑːrk ɪz nɑːt fɑːr/"
+      "text": "The park is very large.",
+      "ipa": "/ðə pɑːrk ɪz ˈveri lɑːrdʒ/"
     },
     {
       "id": "par-say-08",
@@ -577,8 +585,8 @@
       "instruction": {
         "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɑː/ อ้าปากกว้างและยาว (สำเนียงอเมริกันมี r ตามมาในคำที่สะกดด้วย ar)"
       },
-      "text": "Is the farm large?",
-      "ipa": "/ɪz ðə fɑːrm lɑːrdʒ/"
+      "text": "My father has a farm.",
+      "ipa": "/maɪ ˈfɑːðər hæz ə fɑːrm/"
     }
   ]
 }
