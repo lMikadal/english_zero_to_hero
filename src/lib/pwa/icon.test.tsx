@@ -48,7 +48,7 @@ function decodePng(buf: Buffer): Png {
   return { width, height, px: (x, y) => { const o = y * stride + x * bpp; return [out[o], out[o + 1], out[o + 2], bpp === 4 ? out[o + 3] : 255]; } };
 }
 
-const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const near = (a: number[], b: number[]) => a.every((v, i) => Math.abs(v - b[i]) <= 2);
 
 async function render(name: keyof typeof ICONS): Promise<Png> {
@@ -77,11 +77,11 @@ describe("PWA icons", () => {
       for (let x = 0; x < size; x++) {
         const p = png.px(x, y);
         if (p[3] !== 255) throw new Error(`transparent pixel at ${x},${y}`);
-        if (near(p.slice(0, 3), rgb(LIGHT.onAccent))) onAccent++;
+        if (near(p.slice(0, 3), channels(LIGHT.onAccent))) onAccent++;
       }
     }
     for (const [x, y] of [[0, 0], [size - 1, 0], [0, size - 1], [size - 1, size - 1], [Math.floor(size / 2), 2]]) {
-      expect(near(png.px(x, y).slice(0, 3), rgb(LIGHT.accent))).toBe(true);
+      expect(near(png.px(x, y).slice(0, 3), channels(LIGHT.accent))).toBe(true);
     }
     // the mark is visible: a real share of the pixels, not a speck and not the whole square
     expect(onAccent / (size * size)).toBeGreaterThan(0.05);
@@ -94,7 +94,7 @@ describe("PWA icons", () => {
     for (let y = 0; y < png.height; y++) {
       for (let x = 0; x < png.width; x++) {
         if (Math.hypot(x + 0.5 - c, y + 0.5 - c) <= 0.4 * png.width) continue;
-        if (!near(png.px(x, y).slice(0, 3), rgb(LIGHT.accent))) throw new Error(`mark outside the safe zone at ${x},${y}`);
+        if (!near(png.px(x, y).slice(0, 3), channels(LIGHT.accent))) throw new Error(`mark outside the safe zone at ${x},${y}`);
       }
     }
   });
