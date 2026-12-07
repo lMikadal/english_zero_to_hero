@@ -1,0 +1,373 @@
+// The queue survives closing the app (docs/ARCHITECTURE.md 5.1 "offline queue rules"): createHttpSink with a QueueStore.
+// The store here is an in-memory fake with the same contract as the IndexedDB adapter (idb-store.ts, exercised by
+// e2e/offline.spec.ts): records keyed by `id`, read back in KEY order (as IndexedDB does), so the sink must sort them.
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { API, type AttemptInput, type CompleteLessonRequest, type CompleteLessonResponse } from "@/lib/attempts/contract";
+import { API_SRS, type ReviewInput } from "@/lib/srs/contract";
+import { API_BONUS, type LearnBonusRequest, type LearnBonusResponse } from "@/lib/bonus/contract";
+import { createHttpSink } from "./http-sink";
+import type { QueueRecord, QueueStore } from "./queue-store";
+
+type Reply = { status: number; body?: unknown } | Error;
+type Call = { url: string; body: Record<string, unknown> & { attempts?: AttemptInput[]; reviews?: ReviewInput[] } };
+
+const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+const attempt = (n: number): AttemptInput => ({
+  id: uuid(n), exerciseId: "d001-read-01", sessionId: uuid(9999), source: "lesson", attemptNo: 1,
+  answer: { kind: "choices", selected: [0] }, createdAt: "2026-11-25T10:00:00.000Z",
+});
+const review = (n: number): ReviewInput => ({
+  id: uuid(n), sessionId: uuid(8888), vocabId: "v-afraid", direction: "en_th", rating: 3, reviewedAt: "2026-11-25T10:01:00.000Z",
+});
+const lessonReq: CompleteLessonRequest = { day: 2, sessionId: uuid(9999), completedAt: "2026-11-25T10:05:00.000Z" };
+const lessonRes: CompleteLessonResponse = {
+  progress: { day: 2, status: "done", score: 1, completedAt: lessonReq.completedAt }, streak: { current: 1, longest: 1 }, currentDay: 3, pendingCheckpoint: null,
+};
+const bonusReq: LearnBonusRequest = { id: uuid(4242), level: "A1", vocabIds: ["v-afraid"], learnedAt: "2026-11-28T10:30:00.000Z" };
+const bonusRes: LearnBonusResponse = { level: "A1", created: 2, learned: 1, total: 100 };
+const created = (id: string) => ({ id, status: "created", correct: true, score: 1 });
+
+/** Answers every request: attempts / reviews created, completions with their good body. */
+const allOk = (c: Call): Reply => {
+  if (c.url === API.attempts) return { status: 200, body: { results: c.body.attempts!.map((a) => created(a.id)) } };
+  if (c.url === API_SRS.reviews) return { status: 200, body: { results: c.body.reviews!.map((r) => ({ id: r.id, status: "created", card: {} })) } };
+  if (c.url === API.completeLesson) return { status: 200, body: lessonRes };
+  if (c.url === API_BONUS.learn) return { status: 200, body: bonusRes };
+  return { status: 500 };
+};
+const offline = (): Reply => new TypeError("Failed to fetch");
+
+/** The in-memory store. `fail` makes every call reject (or throw at once with `sync`). */
+function memoryStore(opts: { fail?: boolean; sync?: boolean; hangLoad?: boolean } = {}) {
+  const rows = new Map<string, unknown>();
+  const ops: string[] = [];
+  const guard = () => {
+    if (!opts.fail) return;
+    if (opts.sync) throw new Error("store broken");
+    return Promise.reject(new Error("store broken"));
+  };
+  const store: QueueStore = {
+    load: () => {
+      ops.push("load");
+      if (opts.hangLoad) return new Promise(() => {});
+      return guard() ?? Promise.resolve([...rows.keys()].sort().map((key) => ({ key, value: structuredClone(rows.get(key)) })));
+    },
+    put: (r: QueueRecord) => {
+      ops.push(`put ${r.id}`);
+      return guard() ?? Promise.resolve(void rows.set(r.id, structuredClone(r))); // structuredClone throws on functions
+    },
+    remove: (key: string) => {
+      ops.push(`remove ${key}`);
+      return guard() ?? Promise.resolve(void rows.delete(key));
+    },
+  };
+  return { store, rows, ops };
+}
+
+function setup(store: QueueStore | undefined, reply: (c: Call) => Reply = allOk) {
+  const calls: Call[] = [];
+  let answer = reply;
+  const fetch = vi.fn(async (url: string, init: { body: string }) => {
+    const call: Call = { url, body: JSON.parse(init.body) };
+    calls.push(call);
+    const r = answer(call);
+    if (r instanceof Error) throw r;
+    return { status: r.status, headers: { get: () => null }, json: async () => r.body };
+  });
+  const timers: { fn: () => void; ms: number; id: number; live: boolean }[] = [];
+  const clock = { ms: 1_000 };
+  const target = new EventTarget();
+  const sink = createHttpSink({
+    fetch, eventTarget: target, store, now: () => clock.ms,
+    timers: {
+      setTimeout: (fn, ms) => (timers.push({ fn, ms, id: timers.length + 1, live: true }), timers.length),
+      clearTimeout: (id) => void (timers.find((t) => t.id === id)!.live = false),
+    },
+  });
+  return {
+    sink, calls, clock, timers,
+    reply: (r: (c: Call) => Reply) => void (answer = r),
+    online: () => target.dispatchEvent(new Event("online")),
+  };
+}
+const settle = async (n = 5) => {
+  for (let i = 0; i < n; i++) await new Promise<void>((r) => setTimeout(r, 0));
+};
+const what = (c: Call) =>
+  c.url === API.attempts ? `attempts ${c.body.attempts!.map((a) => a.id.slice(-1)).join("")}`
+  : c.url === API_SRS.reviews ? `reviews ${c.body.reviews!.map((r) => r.id.slice(-1)).join("")}`
+  : c.url;
+
+afterEach(() => vi.restoreAllMocks());
+
+describe("createHttpSink with a store: writing", () => {
+  it("writes every queued item when it is queued, a completion as data only (kind, key, request)", async () => {
+    const m = memoryStore();
+    const t = setup(m.store, offline);
+    await settle();
+    t.sink.sendAttempt(attempt(1));
+    t.sink.sendReview(review(2));
+    void t.sink.completeLesson(lessonReq);
+    void t.sink.learnBonus(bonusReq);
+    await settle();
+    expect(m.rows.size).toBe(4);
+    const complete = [...m.rows.values()].map((r) => (r as QueueRecord).entry).find((e) => e.kind === "complete" && e.completion === "lesson");
+    expect(complete).toEqual({ kind: "complete", completion: "lesson", key: `${API.completeLesson}|2|${uuid(9999)}`, req: lessonReq });
+    expect([...m.rows.values()].map((r) => (r as QueueRecord).entry.kind).sort()).toEqual(["attempt", "complete", "complete", "review"]);
+    expect(t.sink.getState().durable).toBe(true);
+  });
+
+  it("does not write an item that is already queued a second time", async () => {
+    const m = memoryStore();
+    const t = setup(m.store, offline);
+    await settle();
+    t.sink.sendAttempt(attempt(1));
+    t.sink.sendAttempt(attempt(1));
+    void t.sink.completeLesson(lessonReq);
+    void t.sink.completeLesson(lessonReq);
+    await settle();
+    expect(m.ops.filter((o) => o.startsWith("put"))).toHaveLength(2);
+  });
+});
+
+describe("createHttpSink with a store: every way of leaving the queue deletes the record", () => {
+  const leftRows = async (reply: (c: Call) => Reply, enqueue: (s: ReturnType<typeof setup>["sink"]) => void) => {
+    const m = memoryStore();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const t = setup(m.store, reply);
+    await settle();
+    enqueue(t.sink);
+    await settle(10);
+    return { rows: m.rows, sink: t.sink };
+  };
+
+  it("stored, duplicate and rejected attempts are deleted; one with no usable status stays", async () => {
+    const { rows } = await leftRows(
+      (c) => (c.url === API.attempts && c.body.attempts!.length === 4
+        ? { status: 200, body: { results: [created(uuid(1)), { id: uuid(2), status: "duplicate" }, { id: uuid(3), status: "rejected", reason: "invalid" }, { id: uuid(4), status: "weird" }] } }
+        : { status: 500 }),
+      (s) => [1, 2, 3, 4].forEach((n) => s.sendAttempt(attempt(n))),
+    );
+    expect([...rows.keys()]).toEqual([`attempt|${uuid(4)}`]);
+  });
+
+  it("a batch dropped on a 4xx, and a single item dropped on 413, are deleted", async () => {
+    expect((await leftRows(() => ({ status: 400 }), (s) => [1, 2].forEach((n) => s.sendAttempt(attempt(n))))).rows.size).toBe(0);
+    expect((await leftRows(() => ({ status: 413 }), (s) => s.sendReview(review(1)))).rows.size).toBe(0);
+  });
+
+  it("settled reviews are deleted", async () => {
+    expect((await leftRows(allOk, (s) => [1, 2].forEach((n) => s.sendReview(review(n))))).rows.size).toBe(0);
+  });
+
+  it("a completion is deleted when it is done and when it is rejected", async () => {
+    expect((await leftRows(allOk, (s) => void s.completeLesson(lessonReq))).rows.size).toBe(0);
+    expect((await leftRows(() => ({ status: 409 }), (s) => void s.completeLesson(lessonReq))).rows.size).toBe(0);
+  });
+
+  it("a completion given up after unusable 200s is deleted", async () => {
+    const m = memoryStore();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const t = setup(m.store, () => ({ status: 200, body: { nope: true } }));
+    await settle();
+    void t.sink.completeLesson(lessonReq);
+    await settle();
+    for (let i = 0; i < 2; i++) {
+      t.clock.ms += 60_000;
+      const timer = t.timers.find((x) => x.live)!;
+      timer.live = false;
+      timer.fn();
+      await settle();
+    }
+    expect(t.calls).toHaveLength(3);
+    expect(t.sink.getState().pending).toBe(0);
+    expect(m.rows.size).toBe(0);
+  });
+
+  it("an item still waiting (offline) stays written", async () => {
+    expect((await leftRows(offline, (s) => s.sendAttempt(attempt(1)))).rows.size).toBe(1);
+  });
+});
+
+describe("createHttpSink with a store: restoring at start-up", () => {
+  it("sends what an earlier session left, in the order it was queued (not the store's key order)", async () => {
+    const m = memoryStore();
+    const first = setup(m.store, offline);
+    await settle();
+    first.sink.sendAttempt(attempt(9));
+    first.clock.ms += 1;
+    first.sink.sendReview(review(1));
+    first.clock.ms += 1;
+    void first.sink.completeLesson(lessonReq);
+    first.sink.sendAttempt(attempt(3)); // same ms as the completion: the per-sink counter keeps the order
+    await settle();
+    first.sink.dispose(); // the app is closed
+
+    const next = setup(m.store);
+    expect(next.calls).toHaveLength(0);
+    await settle(10);
+    expect(next.calls.map(what)).toEqual(["attempts 9", "reviews 1", API.completeLesson, "attempts 3"]);
+    expect(m.rows.size).toBe(0);
+    expect(next.sink.getState().pending).toBe(0);
+  });
+
+  it("a restored completion is sent with its request and settles into nothing; the end-of-restore callback fires once", async () => {
+    const m = memoryStore();
+    const first = setup(m.store, offline);
+    await settle();
+    void first.sink.learnBonus(bonusReq);
+    await settle();
+    first.sink.dispose();
+
+    const next = setup(m.store, () => ({ status: 503 }));
+    const sent = vi.fn();
+    next.sink.onRestoredSent(sent);
+    await settle(10);
+    expect(next.sink.getState()).toMatchObject({ pending: 1, pendingBonus: 1 });
+    expect(sent).not.toHaveBeenCalled();
+    next.reply(allOk);
+    next.online();
+    await settle(10);
+    expect(next.calls.at(-1)).toEqual({ url: API_BONUS.learn, body: bonusReq });
+    expect(next.sink.getState().pending).toBe(0);
+    expect(m.rows.size).toBe(0);
+    expect(sent).toHaveBeenCalledTimes(1);
+    // new items later never fire it again
+    next.sink.sendAttempt(attempt(5));
+    await settle(10);
+    expect(sent).toHaveBeenCalledTimes(1);
+    // a late listener hears that it already happened, once
+    const late = vi.fn();
+    next.sink.onRestoredSent(late);
+    await settle();
+    expect(late).toHaveBeenCalledTimes(1);
+  });
+
+  it("never fires the end-of-restore callback when nothing was restored", async () => {
+    const t = setup(memoryStore().store);
+    const sent = vi.fn();
+    t.sink.onRestoredSent(sent);
+    t.sink.sendAttempt(attempt(1));
+    await settle(10);
+    expect(t.calls).toHaveLength(1);
+    expect(sent).not.toHaveBeenCalled();
+  });
+
+  it("items queued before the restore finished go after the restored ones", async () => {
+    const m = memoryStore();
+    const first = setup(m.store, offline);
+    await settle();
+    first.sink.sendAttempt(attempt(1));
+    await settle();
+    first.sink.dispose();
+
+    const next = setup(m.store);
+    next.sink.sendAttempt(attempt(2)); // synchronously, before the store answered
+    await settle(10);
+    expect(next.calls.map(what)).toEqual(["attempts 12"]);
+  });
+
+  it("skips and deletes a record that cannot be read back, and sends the rest", async () => {
+    const m = memoryStore();
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    m.rows.set("junk", 42);
+    m.rows.set("attempt|bad", { id: "attempt|bad", at: 1, seq: 0, entry: { kind: "attempt", item: { id: "not-a-uuid" } } });
+    m.rows.set("complete|bad", { id: "complete|bad", at: 1, seq: 1, entry: { kind: "complete", completion: "teleport", key: "x", req: {} } });
+    m.rows.set(`attempt|${uuid(1)}`, { id: `attempt|${uuid(1)}`, at: 2, seq: 0, entry: { kind: "attempt", item: attempt(1) } });
+    const t = setup(m.store);
+    await settle(10);
+    expect(t.calls.map(what)).toEqual(["attempts 1"]);
+    expect(m.rows.size).toBe(0);
+    expect(err).toHaveBeenCalled();
+    expect(t.sink.getState().durable).toBe(true);
+  });
+});
+
+describe("createHttpSink with a store that does not work", () => {
+  for (const [name, opts] of [["rejects", { fail: true }], ["throws", { fail: true, sync: true }]] as const) {
+    it(`a store that ${name}: logs once, keeps sending from memory, reports it is not durable`, async () => {
+      const err = vi.spyOn(console, "error").mockImplementation(() => {});
+      const m = memoryStore(opts);
+      const t = setup(m.store);
+      t.sink.sendAttempt(attempt(1));
+      void t.sink.completeLesson(lessonReq);
+      t.sink.sendAttempt(attempt(2));
+      await settle(10);
+      expect(t.calls.map(what)).toEqual(["attempts 1", API.completeLesson, "attempts 2"]);
+      expect(t.sink.getState()).toMatchObject({ pending: 0, durable: false });
+      expect(err).toHaveBeenCalledTimes(1);
+    });
+  }
+
+  it("a store whose load never answers: after a while the sink gives up on it and sends from memory", async () => {
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    const t = setup(memoryStore({ hangLoad: true }).store);
+    t.sink.sendAttempt(attempt(1));
+    await settle();
+    expect(t.calls).toHaveLength(0);
+    const timer = t.timers.find((x) => x.live)!;
+    timer.live = false;
+    timer.fn();
+    await settle(10);
+    expect(t.calls.map(what)).toEqual(["attempts 1"]);
+    expect(t.sink.getState().durable).toBe(false);
+    expect(err).toHaveBeenCalledTimes(1);
+  });
+
+  it("without a store the sink is not durable and sends at once (the old in-memory queue)", async () => {
+    const t = setup(undefined);
+    t.sink.sendAttempt(attempt(1));
+    expect(t.sink.getState().durable).toBe(false);
+    await settle();
+    expect(t.calls).toHaveLength(1);
+  });
+});
+
+// Two tabs (or a reload racing the old page) share one IndexedDB. Decision: a sink restores ONCE, at start-up, and only
+// ever deletes the records of items it held itself. Both tabs may send the same restored item (the server deduplicates);
+// a record deleted by the other tab is deleted again without error; an item a tab queued later is never deleted by the other.
+describe("createHttpSink: two sinks over one store", () => {
+  it("both send the restored items, deleting twice is harmless, and neither deletes what the other queued later", async () => {
+    const m = memoryStore();
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    const old = setup(m.store, offline);
+    await settle();
+    old.sink.sendAttempt(attempt(1));
+    void old.sink.completeLesson(lessonReq);
+    await settle();
+    old.sink.dispose();
+
+    const a = setup(m.store, offline);
+    const b = setup(m.store, offline);
+    await settle(10);
+    expect(a.sink.getState().pending).toBe(2);
+    expect(b.sink.getState().pending).toBe(2);
+
+    b.sink.sendAttempt(attempt(7)); // B's own new answer, written while A still holds the old items
+    await settle();
+    a.reply(allOk);
+    a.online();
+    await settle(10);
+    expect(a.calls.map(what).slice(-2)).toEqual(["attempts 1", API.completeLesson]);
+    expect([...m.rows.keys()]).toEqual([`attempt|${uuid(7)}`]);
+
+    b.reply(allOk);
+    b.online();
+    await settle(10);
+    expect(b.calls.map(what).slice(-3)).toEqual(["attempts 1", API.completeLesson, "attempts 7"]);
+    expect(m.rows.size).toBe(0);
+    expect(b.sink.getState().pending).toBe(0);
+    expect(err).not.toHaveBeenCalled();
+
+    // and had B closed before sending, its own answer would still be there for the next start
+    const m2 = memoryStore();
+    const x = setup(m2.store, offline);
+    const y = setup(m2.store, offline);
+    await settle();
+    y.sink.sendAttempt(attempt(8));
+    x.reply(allOk);
+    x.online();
+    await settle(10);
+    expect([...m2.rows.keys()]).toEqual([`attempt|${uuid(8)}`]);
+  });
+});

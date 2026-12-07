@@ -102,3 +102,39 @@ describe("UnsavedNote: a bonus-word batch waiting alone", () => {
     expect(screen.getByRole("status")).toHaveTextContent("มีคำเสริมที่เรียนแล้วยังไม่ได้บันทึก อย่าปิดหน้านี้");
   });
 });
+
+// With a working store (IndexedDB) the queue survives closing the app (docs/ARCHITECTURE.md 5.1): nothing is lost, so
+// there is no leave prompt and the note says the answers are kept on this device. The "lost" wording and the prompt stay
+// only for a sink whose store does not work (`durable` false or missing).
+describe("UnsavedNote: the queue is kept on this device", () => {
+  const kept = "เก็บไว้ในเครื่องนี้แล้ว จะส่งให้เองเมื่อกลับมาออนไลน์";
+  const cases: [string, Partial<SinkState>, string][] = [
+    ["answers", { pending: 3, pendingAttempts: 3 }, `มีคำตอบ 3 ข้อที่ยังไม่ได้ส่ง ${kept}`],
+    ["reviews", { pending: 2, pendingReviews: 2 }, `มีผลการทวนคำศัพท์ 2 ใบที่ยังไม่ได้ส่ง ${kept}`],
+    ["a review completion", { pending: 1, pendingReviewCompletions: 1 }, `มีผลการทวนคำศัพท์ที่ยังไม่ได้ส่ง ${kept}`],
+    ["a bonus batch", { pending: 1, pendingBonus: 1 }, `มีคำเสริมที่เรียนแล้วยังไม่ได้ส่ง ${kept}`],
+    ["a lesson completion", { pending: 1 }, `มีผลบทเรียนที่ยังไม่ได้ส่ง ${kept}`],
+  ];
+  for (const [name, state, text] of cases) {
+    it(`${name}: says it is kept and will be sent, never "do not close"`, () => {
+      render(<UnsavedNote sink={fakeSink({ ...state, durable: true }).sink} />);
+      const note = screen.getByRole("status");
+      expect(note).toHaveTextContent(text);
+      expect(note).not.toHaveTextContent("อย่าปิดหน้านี้");
+    });
+  }
+
+  it("does not ask to confirm leaving while the store works, and asks again once it stops working", () => {
+    const f = fakeSink({ pending: 2, pendingAttempts: 2, durable: true });
+    render(<UnsavedNote sink={f.sink} />);
+    expect(fire().defaultPrevented).toBe(false);
+    act(() => f.set({ durable: false }));
+    expect(fire().defaultPrevented).toBe(true);
+    expect(screen.getByRole("status")).toHaveTextContent("มีคำตอบ 2 ข้อที่ยังไม่ได้บันทึก อย่าปิดหน้านี้");
+  });
+
+  it("UnsavedGuard does not prompt either while the store works", () => {
+    render(<UnsavedGuard sink={fakeSink({ pending: 1, pendingAttempts: 1, durable: true }).sink} />);
+    expect(fire().defaultPrevented).toBe(false);
+  });
+});
