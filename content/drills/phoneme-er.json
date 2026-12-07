@@ -11,7 +11,7 @@
     "en": "The sound /ɜː/",
     "th": "เสียง /ɜː/"
   },
-  "tipTh": "เสียง /ɜː/ คล้าย 'เออ' ยาวของไทย ริมฝีปากผ่อนคลาย ไม่ห่อและไม่ยิ้ม ลิ้นวางอยู่กลางปาก แล้วยืดเสียงให้นาน สำเนียงอเมริกันม้วนปลายลิ้นขึ้นไปพร้อมกับสระตลอดเสียง ส่วนสำเนียงอังกฤษไม่ม้วนลิ้น คนไทยมักเห็นตัว or หรือ ur แล้วออกเป็น 'ออ' ทำให้ work (ทำงาน) ฟังเป็น walk (เดิน) และ burn (ไหม้) ฟังเป็น born (เกิด) ถ้าออกสั้นเป็น 'อะ' shirt (เสื้อเชิ้ต) จะฟังเป็น shut (ปิด)",
+  "tipTh": "เสียง /ɜː/ คล้าย 'เออ' ยาวของไทย ริมฝีปากผ่อนคลาย ไม่ห่อและไม่ยิ้ม ลิ้นวางอยู่กลางปาก แล้วยืดเสียงให้นาน สำเนียงอเมริกันม้วนปลายลิ้นขึ้นไปพร้อมกับสระตลอดเสียง ส่วนสำเนียงอังกฤษไม่ม้วนลิ้น คนไทยมักเห็น or ใน work, word และ world แล้วออกเป็น 'ออ' ทำให้ work (ทำงาน) ฟังเป็น walk (เดิน) ถ้าออกสั้นเป็น 'อะ' shirt (เสื้อเชิ้ต) จะฟังเป็น shut (ปิด)",
   "glossary": {
     "heard": {
       "ipa": {
@@ -27,12 +27,19 @@
       },
       "th": "กระท่อม"
     },
-    "bun": {
+    "worm": {
       "ipa": {
-        "us": "/bʌn/",
-        "uk": "/bʌn/"
+        "us": "/wɜːrm/",
+        "uk": "/wɜːm/"
       },
-      "th": "ขนมปังก้อนกลม"
+      "th": "หนอน"
+    },
+    "worst": {
+      "ipa": {
+        "us": "/wɜːrst/",
+        "uk": "/wɜːst/"
+      },
+      "th": "แย่ที่สุด (ขั้นสุดของ bad)"
     },
     "were": {
       "ipa": {
@@ -46,7 +53,7 @@
         "us": "/hɜːr/",
         "uk": "/hɜː/"
       },
-      "th": "ของเธอ, เธอ (รูปกรรมของ she)"
+      "th": "เธอ, ของเธอ (รูปกรรมและรูปแสดงความเป็นเจ้าของของ she)"
     }
   },
   "exercises": [
@@ -154,8 +161,8 @@
       },
       "pairs": [
         {
-          "a": "farm",
-          "b": "firm",
+          "a": "hard",
+          "b": "heard",
           "answer": "b"
         },
         {
@@ -182,8 +189,8 @@
           "answer": "a"
         },
         {
-          "a": "bun",
-          "b": "burn",
+          "a": "warm",
+          "b": "worm",
           "answer": "b"
         }
       ]
@@ -200,14 +207,14 @@
       },
       "pairs": [
         {
-          "a": "firm",
-          "b": "form",
-          "answer": "a"
+          "a": "short",
+          "b": "shirt",
+          "answer": "b"
         },
         {
-          "a": "were",
-          "b": "war",
-          "answer": "b"
+          "a": "war",
+          "b": "were",
+          "answer": "a"
         }
       ]
     },
@@ -286,16 +293,16 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Turn left.",
+      "audioText": "It's the worst.",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "turn",
-        "ten"
+        "west",
+        "worst"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "id": "per-listen-04",
@@ -307,16 +314,16 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่ได้ยิน (ทั้งสองคำเข้ากับประโยคได้ ต้องแยกเสียงให้ได้)"
       },
-      "audioText": "Is it a farm?",
+      "audioText": "Where's the bed?",
       "question": {
         "en": "Which word do you hear?",
         "th": "ได้ยินคำไหน"
       },
       "choices": [
-        "firm",
-        "farm"
+        "bed",
+        "bird"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "id": "per-listen-05",
@@ -370,14 +377,14 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɜː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: or, ear และ er บางคำเป็นเสียงนี้ บางคำไม่ใช่)"
       },
-      "audioText": "My sister is a nurse.",
+      "audioText": "My cousin is a nurse.",
       "question": {
         "en": "Which word has the sound /ɜː/?",
         "th": "คำไหนมีเสียง /ɜː/"
       },
       "choices": [
         "My",
-        "sister",
+        "cousin",
         "nurse"
       ],
       "answer": 2
@@ -392,17 +399,17 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɜː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: or, ear และ er บางคำเป็นเสียงนี้ บางคำไม่ใช่)"
       },
-      "audioText": "I can hear a bird.",
+      "audioText": "The girl has a red bag.",
       "question": {
         "en": "Which word has the sound /ɜː/?",
         "th": "คำไหนมีเสียง /ɜː/"
       },
       "choices": [
-        "can",
-        "hear",
-        "bird"
+        "girl",
+        "red",
+        "bag"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "id": "per-listen-09",
@@ -458,15 +465,15 @@
       "instruction": {
         "th": "ฟังประโยค แล้วเลือกคำที่มีเสียง /ɜː/ (ฟังที่เสียง อย่าดูแค่ตัวสะกด: or, ear และ er บางคำเป็นเสียงนี้ บางคำไม่ใช่)"
       },
-      "audioText": "Her heart is strong.",
+      "audioText": "Learn it by heart.",
       "question": {
         "en": "Which word has the sound /ɜː/?",
         "th": "คำไหนมีเสียง /ɜː/"
       },
       "choices": [
-        "Her",
-        "heart",
-        "strong"
+        "Learn",
+        "it",
+        "heart"
       ],
       "answer": 0
     },
@@ -559,7 +566,7 @@
         "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɜː/ เหมือน เออ ยาว (สำเนียงอเมริกันม้วนลิ้นไปพร้อมกัน)"
       },
       "text": "Turn left at the church.",
-      "ipa": "/tɜːrn left æt ðə tʃɜːrtʃ/"
+      "ipa": "/tɜːrn left ət ðə tʃɜːrtʃ/"
     },
     {
       "id": "per-say-08",
@@ -585,7 +592,7 @@
         "th": "ฟังแล้วพูดตามทั้งประโยค เสียง /ɜː/ เหมือน เออ ยาว (สำเนียงอเมริกันม้วนลิ้นไปพร้อมกัน)"
       },
       "text": "The nurse is at work.",
-      "ipa": "/ðə nɜːrs ɪz æt wɜːrk/"
+      "ipa": "/ðə nɜːrs ɪz ət wɜːrk/"
     }
   ]
 }
