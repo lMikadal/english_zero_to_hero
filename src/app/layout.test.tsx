@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import RootLayout from "./layout";
 
 const jar = vi.hoisted(() => ({ value: undefined as string | undefined }));
@@ -25,6 +25,29 @@ describe("RootLayout theme", () => {
     expect(await attr()).toBe("system");
     jar.value = "bogus";
     expect(await attr()).toBe("system");
+  });
+});
+
+// The service worker (docs/ARCHITECTURE.md 3.2): every page carries the registration; SERVICE_WORKER=off (read per request)
+// tells it to unregister instead.
+describe("RootLayout service worker", () => {
+  type El = { type: unknown; props: { children?: unknown; enabled?: boolean } };
+  const register = async () => {
+    const { ServiceWorkerRegister } = await import("@/components/pwa/ServiceWorkerRegister");
+    const html = (await RootLayout({ children: null })) as unknown as El;
+    const body = html.props.children as El;
+    const kids = ([] as unknown[]).concat(body.props.children) as El[];
+    return kids.find((k) => k && typeof k === "object" && k.type === ServiceWorkerRegister);
+  };
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("registers it on every page by default", async () => {
+    expect((await register())?.props.enabled).toBe(true);
+  });
+
+  it("passes the kill switch down when SERVICE_WORKER=off", async () => {
+    vi.stubEnv("SERVICE_WORKER", "off");
+    expect((await register())?.props.enabled).toBe(false);
   });
 });
 
