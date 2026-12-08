@@ -28,8 +28,6 @@ test.beforeAll(async () => {
   const api = await request.newContext({ baseURL });
   try {
     await ensureDayOneFinished(api, API_TIMEOUT);
-    // warm the replay completion route (dev server) so compile time cannot push the result past the sink's timeout
-    await api.post("/api/practice/complete", { data: {}, timeout: API_TIMEOUT }).catch(() => {});
   } finally {
     await api.dispose();
   }

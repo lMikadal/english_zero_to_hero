@@ -7,16 +7,8 @@
 //
 // It does not depend on audio: headless Chromium usually has no English voice, in which case the sound exercises
 // show "ข้าม" and the test skips them; when audio does work it answers them instead.
-import { expect, request, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { SLOW, done, expectNoHorizontalScroll, playToEnd } from "./helpers/day1";
-
-// The first request to an API route compiles it (dev server); warm both so that compile time cannot push the
-// completion past the sink's 15 s request timeout. Any status will do.
-test.beforeAll(async () => {
-  const api = await request.newContext({ baseURL: process.env.BASE_URL ?? "http://localhost:3000" });
-  for (const url of ["/api/attempts", "/api/lessons/complete"]) await api.post(url, { data: {}, timeout: 90_000 }).catch(() => {});
-  await api.dispose();
-});
 
 test("a learner plays day 1 to the end, day 2 opens, day 3 stays locked", async ({ page }) => {
   test.setTimeout(240_000);
