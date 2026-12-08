@@ -28,7 +28,7 @@ export default async function SettingsPage() {
       <h1 className="text-2xl font-bold">ตั้งค่า</h1>
       <ThemePicker initial={theme} />
       <p className="text-sm text-muted">ธีมจำไว้ในอุปกรณ์นี้ แต่ละเครื่องตั้งต่างกันได้ ตามเครื่อง: เปลี่ยนสว่างหรือมืดตามการตั้งค่าของมือถือหรือคอมโดยอัตโนมัติ</p>
-      {accent ? <AccentPicker key={accent} initial={accent} /> : <p className="text-sm text-muted">อ่านค่าสำเนียงไม่ได้ในตอนนี้ ลองเปิดหน้านี้ใหม่</p>}
+      {accent ? <AccentPicker initial={accent} /> : <p className="text-sm text-muted">อ่านค่าสำเนียงไม่ได้ในตอนนี้ ลองเปิดหน้านี้ใหม่</p>}
       <SpeedPicker initial={speed} />
       <Link href="/install" className={buttonClass("secondary", "mt-2")}>
         วิธีติดตั้งแอปลงหน้าจอโฮม
