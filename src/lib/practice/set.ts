@@ -60,7 +60,7 @@ const seedOf = (skill: ReplaySkill, date: string, n: number) => `practice-set|${
  * seededRank with a murmur3 finaliser on top: FNV-1a alone keeps ids that differ only in their last characters (d001-listen-01,
  * d001-listen-02) close together, which would keep one lesson's items next to each other in the shown order.
  */
-function rank(seed: string, id: string): number {
+function hashRank(seed: string, id: string): number {
   let h = seededRank(seed, id);
   h ^= h >>> 16;
   h = Math.imul(h, 0x85ebca6b);
@@ -77,6 +77,13 @@ function rank(seed: string, id: string): number {
  * The result is shown in seed order, so days are mixed.
  */
 function pickSet(all: readonly SetItem[], used: ReadonlyMap<string, number>, seed: string): SetItem[] {
+  // each rank is computed once: the sorts below ask for the same ones many times
+  const ranks = new Map<string, number>();
+  const rank = (_seed: string, id: string): number => {
+    let r = ranks.get(id);
+    if (r === undefined) ranks.set(id, (r = hashRank(seed, id)));
+    return r;
+  };
   const usedOf = (it: SetItem) => used.get(it.exercise.id) ?? 0;
   const byDay = new Map<number, SetItem[]>();
   for (const it of all) byDay.set(it.day, [...(byDay.get(it.day) ?? []), it]);
