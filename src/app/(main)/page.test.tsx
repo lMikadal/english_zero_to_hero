@@ -4,7 +4,7 @@ import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
 import type { LearnerHome } from "@/db/queries/home";
 import Home, { dynamic } from "./page";
 
-const lessonFor = vi.hoisted(() => ({ missing: false }));
+const lessonFor = vi.hoisted(() => ({ missing: false, cefr: "A1" }));
 const query = vi.hoisted(() => ({ result: null as unknown as LearnerHome | Error }));
 const getReviewSummary = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/srs/cards", () => ({ getReviewSummary }));
@@ -17,7 +17,7 @@ vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
 vi.mock("@/lib/content/repo", () => ({
   getLesson: (day: number) => {
     if (lessonFor.missing || day > 7) return null;
-    return { day, phase: 1, cefr: "A1", title: { en: "How are you?", th: "ทักทายและถามสารทุกข์สุกดิบ" } };
+    return { day, phase: 1, cefr: lessonFor.cefr, title: { en: "How are you?", th: "ทักทายและถามสารทุกข์สุกดิบ" } };
   },
 }));
 vi.mock("@/lib/server/current-user", () => ({ getCurrentUserId: async () => "local" }));
@@ -144,6 +144,14 @@ describe("Home page", () => {
     expect(screen.queryByRole("link", { name: /ควรฝึกเพิ่ม/ })).not.toBeInTheDocument();
     expect(levelLink()).toBeInTheDocument();
     error.mockRestore();
+  });
+
+  it("writes the lesson's level the way the level row does (Pre-A1, not the file's preA1)", async () => {
+    lessonFor.cefr = "preA1";
+    await show();
+    expect(screen.getByText("Pre-A1", { selector: "section span" })).toBeInTheDocument();
+    expect(screen.queryByText("preA1")).not.toBeInTheDocument();
+    lessonFor.cefr = "A1";
   });
 
   it("still shows no number the app does not have (words known for real)", async () => {
