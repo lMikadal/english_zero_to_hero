@@ -214,6 +214,7 @@ export default async function ProgressPage() {
       <CheckpointsCard checkpoints={data.checkpoints} />
       <WeakPointsCard points={data.weakPoints} />
       <ProgressHistory history={data.history} />
+      <Link href="/progress/summary" className={buttonClass("secondary")}>สรุปผลการเรียนทั้งหลักสูตร</Link>
     </main>
   );
 }
