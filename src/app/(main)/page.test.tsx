@@ -37,6 +37,7 @@ describe("Home page", () => {
   beforeEach(() => {
     query.result = fresh;
     lessonFor.missing = false;
+    lessonFor.cefr = "A1";
     getReviewSummary.mockReset();
     getReviewSummary.mockResolvedValue({ due: 0, withCard: 0 });
     getHomeExtras.mockReset();
@@ -151,7 +152,6 @@ describe("Home page", () => {
     await show();
     expect(screen.getByText("Pre-A1", { selector: "section span" })).toBeInTheDocument();
     expect(screen.queryByText("preA1")).not.toBeInTheDocument();
-    lessonFor.cefr = "A1";
   });
 
   it("still shows no number the app does not have (words known for real)", async () => {

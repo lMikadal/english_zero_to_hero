@@ -103,7 +103,7 @@ export default async function Home() {
             </div>
             {lesson && (
               <span className="shrink-0 rounded-full bg-surface px-2.5 py-1 text-xs font-medium text-fg">
-                เฟส {lesson.phase} · <span lang="en">{lesson.cefr}</span>
+                เฟส {lesson.phase} · <span lang="en">{lesson.cefr === "preA1" ? "Pre-A1" : lesson.cefr}</span>
               </span>
             )}
           </div>
