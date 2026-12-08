@@ -49,16 +49,25 @@ describe("AccentPicker", () => {
     expect(refresh).not.toHaveBeenCalled();
   });
 
-  it("only the last of two quick choices decides what is shown", async () => {
-    let first!: (r: Response) => void;
-    fetchMock.mockImplementationOnce(() => new Promise<Response>((r) => { first = r; })).mockResolvedValueOnce(new Response(JSON.stringify({ accent: "us" }), { status: 200 }));
+  it("takes one choice at a time: while one is being saved the group is disabled, so two requests can never cross", async () => {
+    let answer!: (r: Response) => void;
+    fetchMock.mockImplementationOnce(() => new Promise<Response>((r) => { answer = r; }));
     render(<AccentPicker initial="us" />);
     fireEvent.click(screen.getByRole("radio", { name: "อังกฤษ" }));
+    for (const r of screen.getAllByRole("radio")) expect(r).toBeDisabled();
     fireEvent.click(screen.getByRole("radio", { name: "อเมริกัน" }));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    answer(ok());
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("บันทึกแล้ว"));
-    first(new Response("{}", { status: 500 })); // the late failure of the older choice changes nothing
-    await Promise.resolve();
-    expect(screen.getByRole("radio", { name: "อเมริกัน" })).toBeChecked();
-    expect(screen.queryByRole("alert")).toBeNull();
+    for (const r of screen.getAllByRole("radio")) expect(r).toBeEnabled();
+    expect(screen.getByRole("radio", { name: "อังกฤษ" })).toBeChecked();
+  });
+
+  it("gives up on a request that never answers (a time limit travels with it)", async () => {
+    fetchMock.mockResolvedValue(ok());
+    render(<AccentPicker initial="us" />);
+    fireEvent.click(screen.getByRole("radio", { name: "อังกฤษ" }));
+    expect((fetchMock.mock.calls[0] as [string, RequestInit])[1].signal).toBeInstanceOf(AbortSignal);
+    await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
   });
 });
