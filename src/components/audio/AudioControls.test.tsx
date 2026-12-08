@@ -1,4 +1,5 @@
-import { screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
+import { AudioProvider } from "@/lib/audio/context";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { AudioUnavailableError } from "@/lib/audio/source";
@@ -24,6 +25,20 @@ describe("PlayButtons", () => {
     expect(source.play).toHaveBeenLastCalledWith("Hello there", expect.objectContaining({ rate: 1, accent: "uk" }));
     await userEvent.click(screen.getByRole("button", { name: /ฟังช้า/ }));
     expect(source.play).toHaveBeenLastCalledWith("Hello there", expect.objectContaining({ rate: 0.75, accent: "uk" }));
+  });
+
+  it("the ฟัง button plays at the device's listening speed; ฟังช้า stays 0.75", async () => {
+    const source = fakeAudio();
+    render(
+      <AudioProvider source={source} accent="us" rate={0.85}>
+        <Harness />
+      </AudioProvider>,
+    );
+    await waitFor(() => expect(screen.getByRole("button", { name: "ฟัง" })).toBeEnabled());
+    await userEvent.click(screen.getByRole("button", { name: "ฟัง" }));
+    expect(source.play).toHaveBeenLastCalledWith("Hello there", expect.objectContaining({ rate: 0.85 }));
+    await userEvent.click(screen.getByRole("button", { name: /ฟังช้า/ }));
+    expect(source.play).toHaveBeenLastCalledWith("Hello there", expect.objectContaining({ rate: 0.75 }));
   });
 
   it("shows the fallback when playing fails with AudioUnavailableError", async () => {
