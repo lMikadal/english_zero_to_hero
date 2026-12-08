@@ -108,9 +108,9 @@ export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, orig
     const url = new URL(path, sw.location.origin).href;
     const res = await sw.fetch(url);
     if (!storable(res) || !isType(res, "text/html")) return;
-    const html = await res.clone().text();
+    // the build files first: the page appears in the cache only once what it needs to run is stored
+    await keepAssets(await res.clone().text());
     await store(PAGES, url, res, cfg.pageLimit);
-    await keepAssets(html);
   }
 
   async function cacheFirst(req: Request) {
