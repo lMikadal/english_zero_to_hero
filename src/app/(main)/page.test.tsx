@@ -214,6 +214,12 @@ describe("Home page", () => {
     await show();
     expect(screen.getByText(/เรียนครบ 365 วันแล้ว/)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /เริ่มบทเรียน/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "ดูสรุปผลการเรียน" })).toHaveAttribute("href", "/progress/summary");
+  });
+
+  it("has no summary row while the course is not complete (it is reached from the progress page)", async () => {
+    await show();
+    expect(screen.queryByRole("link", { name: "ดูสรุปผลการเรียน" })).toBeNull();
   });
 
   it("shows the Thai database-error screen when the database is down", async () => {
