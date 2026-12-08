@@ -82,9 +82,6 @@ test.beforeAll(async () => {
   const api = await request.newContext({ baseURL });
   try {
     await ensureDayOneFinished(api, API_TIMEOUT);
-    // warm the pages and routes of the review (dev server compiles on first use) so compile time cannot reload a page mid-session
-    for (const path of ["/", "/practice", "/review"]) await api.get(path, { timeout: API_TIMEOUT });
-    for (const path of ["/api/reviews", "/api/reviews/complete"]) await api.post(path, { data: {}, timeout: API_TIMEOUT }).catch(() => {});
   } finally {
     await api.dispose();
   }
