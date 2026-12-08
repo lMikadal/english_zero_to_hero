@@ -45,17 +45,20 @@ export default async function Home() {
     } catch (e) {
       console.error("Cannot read the review summary:", e); // the tile and the link are left out, nothing is invented
     }
-    try {
-      extras = await getHomeExtras(getDb(), userId, new Date());
-    } catch (e) {
-      console.error("Cannot read the level and the latest score:", e); // the row and the tile are left out
-    }
-    try {
+    // independent reads, side by side; each one fails alone and only leaves its own row or tile out
+    [extras, weakToday] = await Promise.all([
+      getHomeExtras(getDb(), userId, new Date()).catch((e: unknown) => {
+        console.error("Cannot read the level and the latest score:", e);
+        return null;
+      }),
       // the same "แนะนำวันนี้" marks as the card on /practice and the list on /weak-points
-      weakToday = (await getWeakPointsSummary(getDb(), userId, new Date())).points.filter((p) => p.recommended).length;
-    } catch (e) {
-      console.error("Cannot read the weak points:", e); // the row is left out
-    }
+      getWeakPointsSummary(getDb(), userId, new Date())
+        .then((w) => w.points.filter((p) => p.recommended).length)
+        .catch((e: unknown) => {
+          console.error("Cannot read the weak points:", e);
+          return 0;
+        }),
+    ]);
   } catch (e) {
     console.error("Cannot read the learner's home data:", e);
     return <DbErrorScreen retryHref="/" underNav />;
