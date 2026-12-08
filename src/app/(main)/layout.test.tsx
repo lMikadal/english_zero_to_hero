@@ -35,6 +35,7 @@ vi.mock("@/lib/content/repo", () => ({ getLesson: () => null }));
 vi.mock("@/lib/srs/cards", () => ({ getReviewSummary: async () => ({ due: 3, withCard: 5 }) }));
 vi.mock("@/app/(learn)/access", () => ({ getAccent: async () => "us" }));
 vi.mock("@/lib/server/drill-session", () => ({ getWeakPointsSummary: async () => ({ today: "2026-11-25", points: [], fixed: [] }) }));
+vi.mock("@/db/queries/home-extras", () => ({ getHomeExtras: async () => ({ level: "preA1", latestScore: null }) }));
 
 const pages = import.meta.glob<{ default: () => Promise<ReactNode> | ReactNode }>("./**/page.tsx");
 const routeOf = (file: string) => file.replace(/^\./, "").replace(/\/?page\.tsx$/, "") || "/";

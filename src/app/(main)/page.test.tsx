@@ -4,16 +4,20 @@ import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
 import type { LearnerHome } from "@/db/queries/home";
 import Home, { dynamic } from "./page";
 
-const lessonFor = vi.hoisted(() => ({ missing: false }));
+const lessonFor = vi.hoisted(() => ({ missing: false, cefr: "A1" }));
 const query = vi.hoisted(() => ({ result: null as unknown as LearnerHome | Error }));
 const getReviewSummary = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/srs/cards", () => ({ getReviewSummary }));
+const getHomeExtras = vi.hoisted(() => vi.fn());
+vi.mock("@/db/queries/home-extras", () => ({ getHomeExtras }));
+const getWeakPointsSummary = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/server/drill-session", () => ({ getWeakPointsSummary }));
 vi.mock("@/components/player/UnsavedNote", () => ({ UnsavedNote: () => <p>โน้ตคำตอบที่ยังไม่บันทึก</p> }));
 vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
 vi.mock("@/lib/content/repo", () => ({
   getLesson: (day: number) => {
     if (lessonFor.missing || day > 7) return null;
-    return { day, phase: 1, cefr: "A1", title: { en: "How are you?", th: "ทักทายและถามสารทุกข์สุกดิบ" } };
+    return { day, phase: 1, cefr: lessonFor.cefr, title: { en: "How are you?", th: "ทักทายและถามสารทุกข์สุกดิบ" } };
   },
 }));
 vi.mock("@/lib/server/current-user", () => ({ getCurrentUserId: async () => "local" }));
@@ -26,13 +30,20 @@ vi.mock("@/db/queries/home", () => ({
 
 const fresh: LearnerHome = { currentDay: 1, streak: { current: 0, longest: 0 }, activeToday: false, courseComplete: false, blockingCheckpoint: null, checkpointNote: null };
 const show = async () => render(await Home());
+/** The quiet row to /progress: on every page whose extras could be read. */
+const levelLink = () => screen.getByRole("link", { name: /ระดับโดยประมาณ/ });
 
 describe("Home page", () => {
   beforeEach(() => {
     query.result = fresh;
     lessonFor.missing = false;
+    lessonFor.cefr = "A1";
     getReviewSummary.mockReset();
     getReviewSummary.mockResolvedValue({ due: 0, withCard: 0 });
+    getHomeExtras.mockReset();
+    getHomeExtras.mockResolvedValue({ level: "preA1", latestScore: null });
+    getWeakPointsSummary.mockReset();
+    getWeakPointsSummary.mockResolvedValue({ today: "2026-12-08", points: [], fixed: [] });
   });
 
   it("renders the app name as the h1", async () => {
@@ -51,8 +62,8 @@ describe("Home page", () => {
     expect(screen.getByRole("heading", { level: 2, name: "วันที่ 4 / 365" })).toBeInTheDocument();
     const start = screen.getByRole("link", { name: "เริ่มบทเรียนวันที่ 4" });
     expect(start).toHaveAttribute("href", "/day/4");
-    // the start button is the only link on the page: settings is reached through the main nav (layout)
-    expect(screen.getAllByRole("link")).toEqual([start]);
+    // the start button and the quiet level row are the only links: settings is reached through the main nav (layout)
+    expect(screen.getAllByRole("link")).toEqual([start, levelLink()]);
   });
 
   it("has no settings gear (the main nav in the layout reaches ตั้งค่า)", async () => {
@@ -84,10 +95,68 @@ describe("Home page", () => {
     expect(bar).toHaveAttribute("aria-valuemax", "365");
   });
 
-  it("shows no data the app does not have (last score, weak spots, level, words known for real)", async () => {
-    getReviewSummary.mockResolvedValue({ due: 4, withCard: 5 });
+  it("shows the score of the lesson finished last as a fourth tile, rounded down like the lesson's own screen", async () => {
+    getReviewSummary.mockResolvedValue({ due: 0, withCard: 5 });
+    getHomeExtras.mockResolvedValue({ level: "preA1", latestScore: { day: 3, score: 0.949 } });
     await show();
-    for (const t of [/คะแนน/, /ควรฝึก/, /ระดับโดยประมาณ/, /รู้จริง/]) expect(screen.queryByText(t)).not.toBeInTheDocument();
+    expect(screen.getByText("คะแนนบทล่าสุด").closest("div")).toHaveTextContent("94%");
+    expect(screen.getAllByRole("term").map((t) => t.textContent)).toEqual(["สตรีคต่อเนื่อง", "สตรีคนานที่สุด", "คำที่เรียนแล้ว", "คะแนนบทล่าสุด"]);
+  });
+
+  it("has no score tile before a lesson has a score, and none when the extras cannot be read", async () => {
+    await show();
+    expect(screen.queryByText("คะแนนบทล่าสุด")).not.toBeInTheDocument();
+  });
+
+  it("shows the estimated level (the label of the progress page) as a row to /progress", async () => {
+    getHomeExtras.mockResolvedValue({ level: "A2+", latestScore: null });
+    await show();
+    expect(levelLink()).toHaveAttribute("href", "/progress");
+    expect(levelLink()).toHaveTextContent("A2+");
+    getHomeExtras.mockResolvedValue({ level: "preA1", latestScore: null });
+    await show();
+    expect(screen.getAllByRole("link", { name: /ระดับโดยประมาณ/ })[1]).toHaveTextContent("Pre-A1");
+  });
+
+  it("a failed extras read only leaves the level row and the score tile out", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    getHomeExtras.mockRejectedValue(new Error("boom"));
+    await show();
+    expect(screen.queryByRole("link", { name: /ระดับโดยประมาณ/ })).not.toBeInTheDocument();
+    expect(screen.queryByText("คะแนนบทล่าสุด")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "เริ่มบทเรียนวันที่ 1" })).toBeInTheDocument();
+    error.mockRestore();
+  });
+
+  it("links to the weak points only when some are recommended today, with their number", async () => {
+    await show();
+    expect(screen.queryByRole("link", { name: /ควรฝึกเพิ่ม/ })).not.toBeInTheDocument();
+    getWeakPointsSummary.mockResolvedValue({ today: "2026-12-08", points: [{ recommended: true }, { recommended: false }, { recommended: true }], fixed: [] });
+    await show();
+    const row = screen.getByRole("link", { name: "ควรฝึกเพิ่ม · แนะนำวันนี้ 2 จุด" });
+    expect(row).toHaveAttribute("href", "/weak-points");
+    expect(row.className).not.toMatch(/bg-accent/); // the lesson button stays the one primary action
+  });
+
+  it("a failed weak-points read only leaves that row out", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    getWeakPointsSummary.mockRejectedValue(new Error("boom"));
+    await show();
+    expect(screen.queryByRole("link", { name: /ควรฝึกเพิ่ม/ })).not.toBeInTheDocument();
+    expect(levelLink()).toBeInTheDocument();
+    error.mockRestore();
+  });
+
+  it("writes the lesson's level the way the level row does (Pre-A1, not the file's preA1)", async () => {
+    lessonFor.cefr = "preA1";
+    await show();
+    expect(screen.getByText("Pre-A1", { selector: "section span" })).toBeInTheDocument();
+    expect(screen.queryByText("preA1")).not.toBeInTheDocument();
+  });
+
+  it("still shows no number the app does not have (words known for real)", async () => {
+    await show();
+    expect(screen.queryByText(/รู้จริง/)).not.toBeInTheDocument();
   });
 
   it("shows the current streak", async () => {
@@ -111,6 +180,8 @@ describe("Home page", () => {
   ] as const)("keeps Thai out of lang=en and every Latin text under lang=en (%s)", async (_name, state) => {
     query.result = state;
     getReviewSummary.mockResolvedValue({ due: 3, withCard: 5 });
+    getHomeExtras.mockResolvedValue({ level: "A2+", latestScore: { day: 3, score: 0.8 } });
+    getWeakPointsSummary.mockResolvedValue({ today: "2026-12-08", points: [{ recommended: true }], fixed: [] });
     const { container } = await show();
     expect(missingLangEn(container)).toEqual([]);
     expect(thaiUnderEn(container)).toEqual([]);
@@ -181,7 +252,7 @@ describe("Home page: vocabulary review entry points (plan 2.6 rule 27, item 7.6)
     const start = screen.getByRole("link", { name: "เริ่มบทเรียนวันที่ 2" });
     expect(start.className).toMatch(/\bbg-accent\b/);
     expect(start.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getAllByRole("link")).toHaveLength(2);
+    expect(screen.getAllByRole("link")).toHaveLength(3);
   });
 
   it("nothing due: no review link at all", async () => {
@@ -235,7 +306,7 @@ describe("Home page: monthly checkpoint (plan PR 6, D10, D15)", () => {
     expect(start.className).toMatch(/bg-accent/);
     expect(screen.queryByRole("link", { name: /เริ่มบทเรียนวันที่/ })).toBeNull();
     expect(screen.queryByRole("heading", { level: 2, name: /วันที่ 31/ })).toBeNull();
-    expect(screen.getAllByRole("link")).toEqual([start]); // not also the quiet row: the blocking one is not repeated
+    expect(screen.getAllByRole("link")).toEqual([start, levelLink()]); // not also the quiet row: the blocking one is not repeated
   });
 
   it("the vocabulary review row still shows while blocked, as a secondary link", async () => {
@@ -266,7 +337,7 @@ describe("Home page: monthly checkpoint (plan PR 6, D10, D15)", () => {
   it("no checkpoint (no file, a broken file, or passed): the page is exactly the old one, with no checkpoint text or link at all", async () => {
     query.result = { ...fresh, currentDay: 31, blockingCheckpoint: null, checkpointNote: null };
     const { container } = await show();
-    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/day/31"]);
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/day/31", "/progress"]);
     expect(container).not.toHaveTextContent("แบบทดสอบ");
   });
 
