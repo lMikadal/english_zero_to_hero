@@ -16,7 +16,7 @@ export type PlaybackScopeValue = {
 const ScopeContext = createContext<PlaybackScopeValue | null>(null);
 
 export function PlaybackScope({ children }: { children: ReactNode }) {
-  const { source, accent } = useAudio();
+  const { source, accent, rate } = useAudio();
   const [listeners] = useState(() => new Set<() => void>());
   const wrapped = useMemo<AudioSource>(
     () => ({
@@ -42,7 +42,7 @@ export function PlaybackScope({ children }: { children: ReactNode }) {
   );
   return (
     <ScopeContext.Provider value={scope}>
-      <AudioProvider source={wrapped} accent={accent}>{children}</AudioProvider>
+      <AudioProvider source={wrapped} accent={accent} rate={rate}>{children}</AudioProvider>
     </ScopeContext.Provider>
   );
 }

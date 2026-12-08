@@ -29,7 +29,7 @@ describe("AudioSource contract", () => {
   });
   it("has the documented option types", () => {
     expectTypeOf<Accent>().toEqualTypeOf<"us" | "uk">();
-    expectTypeOf<PlayOptions["rate"]>().toEqualTypeOf<0.75 | 1 | undefined>();
+    expectTypeOf<PlayOptions["rate"]>().toEqualTypeOf<number | undefined>();
     expectTypeOf<AudioSource["kind"]>().toEqualTypeOf<"file" | "speech" | "none">();
   });
 });

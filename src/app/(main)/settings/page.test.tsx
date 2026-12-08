@@ -3,14 +3,52 @@ import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import SettingsPage from "./page";
 
-const jar = vi.hoisted(() => ({ value: undefined as string | undefined }));
+const jar = vi.hoisted(() => ({ value: undefined as string | undefined, speed: undefined as string | undefined }));
 vi.mock("next/headers", () => ({
-  cookies: async () => ({ get: (n: string) => (n === "ezh-theme" && jar.value ? { name: n, value: jar.value } : undefined) }),
+  cookies: async () => ({
+    get: (n: string) => {
+      const value = n === "ezh-theme" ? jar.value : n === "ezh-speed" ? jar.speed : undefined;
+      return value ? { name: n, value } : undefined;
+    },
+  }),
+}));
+const profile = vi.hoisted(() => ({ accent: "us" as "us" | "uk" | Error }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: () => {} }) }));
+vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
+vi.mock("@/lib/server/current-user", () => ({ getCurrentUserId: async () => "local" }));
+vi.mock("@/db/queries/progress", () => ({
+  getProfile: async () => {
+    if (profile.accent instanceof Error) throw profile.accent;
+    return { accent: profile.accent };
+  },
 }));
 
 describe("Settings page", () => {
   beforeEach(() => {
     jar.value = undefined;
+    jar.speed = undefined;
+    profile.accent = "us";
+  });
+
+  it("has the accent of the learner's profile and the listening speed of this device", async () => {
+    profile.accent = "uk";
+    jar.speed = "slow";
+    render(await SettingsPage());
+    expect(screen.getByRole("radiogroup", { name: "สำเนียงเสียงอ่าน" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "อังกฤษ" })).toBeChecked();
+    expect(screen.getByRole("radiogroup", { name: "ความเร็วของปุ่มฟัง" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "ช้าลงเล็กน้อย" })).toBeChecked();
+  });
+
+  it("when the profile cannot be read, only the accent choice is left out", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    profile.accent = new Error("db down");
+    render(await SettingsPage());
+    expect(screen.queryByRole("radiogroup", { name: "สำเนียงเสียงอ่าน" })).toBeNull();
+    expect(screen.getByText(/อ่านค่าสำเนียงไม่ได้/)).toBeInTheDocument();
+    expect(screen.getByRole("radiogroup", { name: "ธีม" })).toBeInTheDocument();
+    expect(screen.getByRole("radiogroup", { name: "ความเร็วของปุ่มฟัง" })).toBeInTheDocument();
+    error.mockRestore();
   });
 
   it("has the title as h1, the theme picker, and no redundant back link (the main nav is in the layout)", async () => {

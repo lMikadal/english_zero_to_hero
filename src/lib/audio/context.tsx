@@ -3,12 +3,13 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { createSilentAudioSource, type Accent, type AudioSource } from "./source";
 
-export type AudioValue = { source: AudioSource; accent: Accent };
+/** `rate`: the speed of the "ฟัง" button on this device (src/lib/audio/speed.ts); "ฟังช้า" is always 0.75. */
+export type AudioValue = { source: AudioSource; accent: Accent; rate: number };
 
-export const AudioContext = createContext<AudioValue>({ source: createSilentAudioSource(), accent: "us" });
+export const AudioContext = createContext<AudioValue>({ source: createSilentAudioSource(), accent: "us", rate: 1 });
 
-export function AudioProvider({ source, accent = "us", children }: { source: AudioSource; accent?: Accent; children: ReactNode }) {
-  const value = useMemo(() => ({ source, accent }), [source, accent]);
+export function AudioProvider({ source, accent = "us", rate = 1, children }: { source: AudioSource; accent?: Accent; rate?: number; children: ReactNode }) {
+  const value = useMemo(() => ({ source, accent, rate }), [source, accent, rate]);
   return <AudioContext.Provider value={value}>{children}</AudioContext.Provider>;
 }
 
