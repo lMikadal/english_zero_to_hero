@@ -6,6 +6,7 @@ import { getHomeExtras, type HomeExtras } from "@/db/queries/home-extras";
 import { percentShown } from "@/components/checkpoint/view";
 import { HomeCheckpointCard, HomeCheckpointLink } from "@/components/checkpoint/CheckpointEntry";
 import { UnsavedNote } from "@/components/player/UnsavedNote";
+import { WarmLesson } from "@/components/pwa/WarmLesson";
 import { HomeReviewLink, type ReviewNumbers } from "@/components/review/ReviewEntry";
 import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { getCurrentUserId } from "@/lib/server/current-user";
@@ -159,6 +160,8 @@ export default async function Home() {
           {home.blockingCheckpoint !== null ? "วันนี้เรียนแล้ว ทำแบบทดสอบประจำเดือนต่อได้เลย" : "วันนี้เรียนแล้ว เรียนบทถัดไปต่อได้เลย"}
         </p>
       )}
+      {/* today's lesson is stored on the device now, so it opens even if the connection is gone when it is tapped */}
+      {!home.courseComplete && home.blockingCheckpoint === null && <WarmLesson day={home.currentDay} />}
       <UnsavedNote />
     </main>
   );

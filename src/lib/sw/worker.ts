@@ -29,6 +29,7 @@ export type WorkerScope = {
   registration: { unregister(): Promise<boolean> };
   addEventListener(type: "install" | "activate", fn: (e: Extendable) => void): void;
   addEventListener(type: "fetch", fn: (e: FetchEventLike) => void): void;
+  addEventListener(type: "message", fn: (e: Extendable & { data: unknown }) => void): void;
 };
 export type WorkerConfig = { version: string; offlineUrl: string; pageLimit: number; rscLimit: number; softTimeoutMs: number; hardTimeoutMs: number };
 
@@ -78,21 +79,38 @@ export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, orig
   async function precache() {
     const res = await sw.fetch(cfg.offlineUrl, { cache: "reload" });
     if (!storable(res) || !isType(res, "text/html")) throw new Error(`offline page answered ${res.status}`);
-    const html = await res.clone().text();
-    // the build files the offline page uses (stylesheet, scripts, fonts named in its flight data); best effort
+    await keepAssets(await res.clone().text());
+    await (await sw.caches.open(OFFLINE)).put(cfg.offlineUrl, res);
+  }
+
+  /** Stores the build files a page names (stylesheet, scripts, fonts in its flight data) that are not stored yet. Best effort. */
+  async function keepAssets(html: string) {
     const assets = new Set(html.match(/\/_next\/static\/[\w\-.~/%]+/g) ?? []);
     const statics = await sw.caches.open(STATIC);
     await Promise.all(
       [...assets].map(async (url) => {
         try {
+          if (await statics.match(url, { ignoreVary: true })) return;
           const a = await sw.fetch(url);
           if (storable(a) && !isType(a, "text/html")) await statics.put(url, a);
         } catch {
-          // one missing file must not stop the worker from installing
+          // one missing file must not stop the worker from installing, or a warm-up from storing the page
         }
       }),
     );
-    await (await sw.caches.open(OFFLINE)).put(cfg.offlineUrl, res);
+  }
+
+  // The home page asks for today's lesson to be stored before the learner opens it ({ type: "ezh-warm", url: "/day/N" }),
+  // so the lesson still opens when the connection is gone by then. Only a lesson address of this origin, and only a plain
+  // 200 page (a locked day redirects: not stored). An older copy stays when this fails.
+  async function warm(path: string) {
+    if (!/^\/day\/\d{1,3}$/.test(path)) return;
+    const url = new URL(path, sw.location.origin).href;
+    const res = await sw.fetch(url);
+    if (!storable(res) || !isType(res, "text/html")) return;
+    // the build files first: the page appears in the cache only once what it needs to run is stored
+    await keepAssets(await res.clone().text());
+    await store(PAGES, url, res, cfg.pageLimit);
   }
 
   async function cacheFirst(req: Request) {
@@ -163,6 +181,12 @@ export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, orig
       })(),
     ),
   );
+
+  sw.addEventListener("message", (event) => {
+    const data = event.data as { type?: unknown; url?: unknown } | null;
+    if (!data || typeof data !== "object" || data.type !== "ezh-warm" || typeof data.url !== "string") return;
+    event.waitUntil(warm(data.url).catch(() => {}));
+  });
 
   sw.addEventListener("fetch", (event) => {
     const req = event.request;

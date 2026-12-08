@@ -12,6 +12,7 @@ const getHomeExtras = vi.hoisted(() => vi.fn());
 vi.mock("@/db/queries/home-extras", () => ({ getHomeExtras }));
 const getWeakPointsSummary = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/server/drill-session", () => ({ getWeakPointsSummary }));
+vi.mock("@/components/pwa/WarmLesson", () => ({ WarmLesson: ({ day }: { day: number }) => <i data-testid="warm">{day}</i> }));
 vi.mock("@/components/player/UnsavedNote", () => ({ UnsavedNote: () => <p>โน้ตคำตอบที่ยังไม่บันทึก</p> }));
 vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
 vi.mock("@/lib/content/repo", () => ({
@@ -152,6 +153,20 @@ describe("Home page", () => {
     await show();
     expect(screen.getByText("Pre-A1", { selector: "section span" })).toBeInTheDocument();
     expect(screen.queryByText("preA1")).not.toBeInTheDocument();
+  });
+
+  it("has today's lesson stored for offline use only when the lesson is what the page offers", async () => {
+    query.result = { ...fresh, currentDay: 4 };
+    const first = await show();
+    expect(screen.getByTestId("warm")).toHaveTextContent("4");
+    first.unmount();
+    query.result = { ...fresh, currentDay: 31, blockingCheckpoint: 30 };
+    const second = await show();
+    expect(screen.queryByTestId("warm")).toBeNull();
+    second.unmount();
+    query.result = { ...fresh, currentDay: 365, courseComplete: true };
+    await show();
+    expect(screen.queryByTestId("warm")).toBeNull();
   });
 
   it("still shows no number the app does not have (words known for real)", async () => {
