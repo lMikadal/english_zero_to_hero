@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { readLesson } from "@/lib/answers/test-content";
 import type { Lesson } from "@/lib/content/schema";
 import { buildPracticeSet, type SetItem } from "@/lib/practice/set";
+import { vocabIdsFor } from "../../day/[day]/vocab-ids";
 import SetPage from "./page";
 
 const load = vi.hoisted(() => ({ result: null as unknown, calls: [] as unknown[][] }));
@@ -51,10 +52,12 @@ describe("practice set page", () => {
   });
 
   it("looks up the words of the set's lessons only", async () => {
-    load.result = ready(buildPracticeSet(lessons.slice(0, 1), "writing", "2026-12-08", 1));
+    vocabIds.last = [];
+    // writing from days 1-2 only (5 exercises, both days in the set); day 3 is finished but gives nothing to this set
+    load.result = { ...ready(buildPracticeSet(lessons.slice(0, 2), "writing", "2026-12-08", 1)), lessons };
     await show({ skill: "writing" });
-    expect(vocabIds.last).toEqual(expect.arrayContaining(readLesson(1).vocab));
-    expect(vocabIds.last.some((id) => readLesson(3).vocab.includes(id) && !readLesson(1).vocab.includes(id))).toBe(false);
+    expect(screen.getByText(/^PLAYER writing/)).toBeInTheDocument();
+    expect([...vocabIds.last].sort()).toEqual([...new Set([...vocabIdsFor(readLesson(1)), ...vocabIdsFor(readLesson(2))])].sort());
   });
 
   it("says there is not enough yet when the set has fewer than 3 exercises, and links back to /practice", async () => {

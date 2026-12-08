@@ -199,16 +199,32 @@ export function newId(): string {
 export const REPLAY_SKILLS = ["pronunciation", "listening", "speaking", "reading", "writing"] as const;
 export type ReplaySkill = (typeof REPLAY_SKILLS)[number];
 
-export const completePracticeRequestSchema = z.strictObject({
-  kind: z.literal("replay"), // the future 10-question set will be another kind of this union
-  day: z.number().int().min(1).max(365),
-  skill: z.enum(REPLAY_SKILLS).nullable(), // null = the whole lesson
-  sessionId: z.uuid(),
-  completedAt: isoTimestamp,
-});
+/** The highest `n` of a practice set ("ฝึกอีกชุด" on the same day): the page and the request refuse anything above it. */
+export const PRACTICE_SET_MAX_N = 99;
+
+export const completePracticeRequestSchema = z.discriminatedUnion("kind", [
+  z.strictObject({
+    kind: z.literal("replay"),
+    day: z.number().int().min(1).max(365),
+    skill: z.enum(REPLAY_SKILLS).nullable(), // null = the whole lesson
+    sessionId: z.uuid(),
+    completedAt: isoTimestamp,
+  }),
+  // a practice set (เลือกฝึกเอง): up to 10 exercises of one skill from the finished lessons, the n-th set of the learner's
+  // local `date` (src/lib/practice/set.ts). The server rebuilds the same set from these three values.
+  z.strictObject({
+    kind: z.literal("set"),
+    skill: z.enum(REPLAY_SKILLS),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    n: z.number().int().min(1).max(PRACTICE_SET_MAX_N),
+    sessionId: z.uuid(),
+    completedAt: isoTimestamp,
+  }),
+]);
 export type CompletePracticeRequest = z.infer<typeof completePracticeRequestSchema>;
 export type CompletePracticeResponse = {
-  session: { sessionId: string; day: number; skill: ReplaySkill | null; score: number | null; graded: number };
+  /** `day` is null for a practice set (its exercises come from several days); `lessonScore` is then null too. */
+  session: { sessionId: string; day: number | null; skill: ReplaySkill | null; score: number | null; graded: number };
   /** The stored `progress.score` of the lesson (read only), for display. */
   lessonScore: number | null;
   streak: { current: number; longest: number };

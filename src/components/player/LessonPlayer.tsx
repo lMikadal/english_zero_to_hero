@@ -7,7 +7,7 @@ import { correctAnswerText, gradeExercise, isRetryable, type Grade } from "@/lib
 import {
   newId, type AttemptAnswer, type AttemptInput, type CompleteLessonRequest, type CompletePracticeRequest, type ReplaySkill,
 } from "@/lib/attempts/contract";
-import type { ExerciseType, Lesson } from "@/lib/content/schema";
+import type { ExerciseType, Lesson, Section } from "@/lib/content/schema";
 import type { SyncSink } from "@/lib/offline/sink";
 import { REPLAY_SKILL_LABEL_TH, replaySections } from "@/lib/practice/replay";
 import { canPlay, renderExercise } from "@/components/exercises/registry";
@@ -25,15 +25,25 @@ export type PlayerMode = "lesson" | "practice";
 /** The one place that turns the mode into the `source` every attempt carries. */
 export const attemptSourceFor = (mode: PlayerMode): AttemptInput["source"] => (mode === "practice" ? "practice" : "lesson");
 
-export type LessonPlayerProps = {
-  lesson: Lesson;
-  /**
-   * Read once, when the player mounts, and never again: after the first completion the day page re-renders (router.refresh)
-   * with the day now done, and the first-time completion screen must stay. So never put the mode in a React `key`.
-   */
-  mode?: PlayerMode;
-  /** Practice only: the one skill whose sections are played (null/absent = the whole lesson). Remembered at mount like `mode`. */
-  skill?: ReplaySkill | null;
+/** A practice set (เลือกฝึกเอง): exercises of one skill from several finished days, as one section per exercise (src/lib/practice/set.ts). */
+export type PracticeSetPlay = { skill: ReplaySkill; date: string; n: number; sections: Section[] };
+
+type PlayTarget =
+  | {
+      lesson: Lesson;
+      set?: undefined;
+      /**
+       * Read once, when the player mounts, and never again: after the first completion the day page re-renders (router.refresh)
+       * with the day now done, and the first-time completion screen must stay. So never put the mode in a React `key`.
+       */
+      mode?: PlayerMode;
+      /** Practice only: the one skill whose sections are played (null/absent = the whole lesson). Remembered at mount like `mode`. */
+      skill?: ReplaySkill | null;
+    }
+  /** A practice set: always practice mode, completed with `{ kind: "set" }`. Remembered at mount like `mode`. */
+  | { set: PracticeSetPlay; lesson?: undefined; mode?: undefined; skill?: undefined };
+
+export type LessonPlayerProps = PlayTarget & {
   /** Practice only: the learner chose "เล่นอีกครั้ง"; the parent remounts the player for a fresh session. */
   onReplay?(): void;
   vocab: VocabLookup;
@@ -44,14 +54,18 @@ export type LessonPlayerProps = {
   onDone?(): void;
 };
 
-export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillProp = null, vocab, sink, clock = () => performance.now(), onDone, onReplay }: LessonPlayerProps) {
-  const [mode] = useState(modeProp);
-  const [skill] = useState(mode === "practice" ? skillProp : null);
+export function LessonPlayer({ lesson, set: setProp, mode: modeProp = "lesson", skill: skillProp = null, vocab, sink, clock = () => performance.now(), onDone, onReplay }: LessonPlayerProps) {
+  const [set] = useState(setProp ?? null);
+  const [mode] = useState<PlayerMode>(set ? "practice" : modeProp);
+  const [skill] = useState(set ? set.skill : mode === "practice" ? skillProp : null);
   const [state, dispatch] = useReducer(playerReducer, undefined, () =>
     createPlayerState({
-      lesson, sections: mode === "practice" ? replaySections(lesson, skill) : undefined, sessionId: newId(), now: clock(), isSupported: canPlay,
+      lesson: set ? { sections: set.sections } : lesson!,
+      sections: set ? set.sections : mode === "practice" ? replaySections(lesson!, skill) : undefined,
+      sessionId: newId(), now: clock(), isSupported: canPlay,
     }),
   );
+  const day = lesson?.day ?? 0; // a set has no day (only ever read when `set` is null)
   const [completion, setCompletion] = useState<Completion | null>(null);
   const [practiceCompletion, setPracticeCompletion] = useState<PracticeCompletion | null>(null);
   const [answered] = useState(() => new Set<string>()); // step keys already sent: one attempt per presentation
@@ -67,7 +81,9 @@ export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillPr
   const complete = useCallback(() => {
     if (mode === "practice") {
       setPracticeCompletion(null);
-      practiceRequest.current ??= { kind: "replay", day: lesson.day, skill, sessionId, completedAt: new Date().toISOString() };
+      practiceRequest.current ??= set
+        ? { kind: "set", skill: set.skill, date: set.date, n: set.n, sessionId, completedAt: new Date().toISOString() }
+        : { kind: "replay", day, skill, sessionId, completedAt: new Date().toISOString() };
       const fail = () => setPracticeCompletion({ status: "error" });
       try {
         sink.completePractice(practiceRequest.current).then(setPracticeCompletion, fail);
@@ -77,14 +93,14 @@ export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillPr
       return;
     }
     setCompletion(null);
-    request.current ??= { day: lesson.day, sessionId, completedAt: new Date().toISOString() };
+    request.current ??= { day, sessionId, completedAt: new Date().toISOString() };
     const fail = () => setCompletion({ status: "error" });
     try {
       sink.completeLesson(request.current).then(setCompletion, fail);
     } catch {
       fail();
     }
-  }, [sink, lesson.day, sessionId, mode, skill]);
+  }, [sink, day, sessionId, mode, skill, set]);
 
   useEffect(() => {
     if (state.phase !== "complete" || completing.current) return;
@@ -154,17 +170,24 @@ export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillPr
   }, [hasRecord, stepKey]);
 
   if (state.phase === "complete") {
+    if (set) {
+      return (
+        <PracticeCompletionScreen
+          set={{ skill: set.skill, n: set.n }} result={practiceCompletion} localScore={firstAttemptScore(state)} onRetry={complete}
+        />
+      );
+    }
     if (mode === "practice") {
       return (
         <PracticeCompletionScreen
-          day={lesson.day} skill={skill} result={practiceCompletion} localScore={firstAttemptScore(state)}
+          day={day} skill={skill} result={practiceCompletion} localScore={firstAttemptScore(state)}
           selfRated={Object.values(state.answers).some((r) => r.answer.kind === "self" || r.answer.kind === "roleplay")} onRetry={complete} onReplay={onReplay}
         />
       );
     }
     // the lesson's own words in lesson order; a word the lookup lacks is left out
-    const newWords = lesson.vocab.flatMap((id) => (vocab[id] ? [{ id, word: vocab[id].word, th: vocab[id].th }] : []));
-    return <CompletionScreen day={lesson.day} result={completion} localScore={firstAttemptScore(state)} onRetry={complete} newWords={newWords} />;
+    const newWords = (lesson?.vocab ?? []).flatMap((id) => (vocab[id] ? [{ id, word: vocab[id].word, th: vocab[id].th }] : []));
+    return <CompletionScreen day={day} result={completion} localScore={firstAttemptScore(state)} onRetry={complete} newWords={newWords} />;
   }
 
   const item = currentItem(state);
@@ -201,7 +224,9 @@ export function LessonPlayer({ lesson, mode: modeProp = "lesson", skill: skillPr
   const position = state.items.filter((i) => i.attemptNo === item.attemptNo);
   const x = position.indexOf(item) + 1;
   const total = position.length;
-  const modeLabel = mode !== "practice" ? undefined : skill === null ? "เล่นซ้ำ" : `เล่นซ้ำ · ${REPLAY_SKILL_LABEL_TH[skill]}`;
+  const modeLabel = set
+    ? `ชุดฝึก · ${REPLAY_SKILL_LABEL_TH[set.skill]}`
+    : mode !== "practice" ? undefined : skill === null ? "เล่นซ้ำ" : `เล่นซ้ำ · ${REPLAY_SKILL_LABEL_TH[skill]}`;
 
   return (
     <PlayerFrame

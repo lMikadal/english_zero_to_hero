@@ -1,4 +1,5 @@
-// POST /api/practice/complete: ends a replay session (docs/plans/replay-plan.md 3.4). It reads progress and writes
+// POST /api/practice/complete: ends a replay session (docs/plans/replay-plan.md 3.4), or a practice set (kind "set",
+// section 9: ./practice-set.ts). It reads progress and writes
 // nothing of progress / profiles / attempts; the only writes are the streak (activity_days + streaks) of a whole-lesson
 // replay. The eslint rule no-restricted-imports bans the progress writers from every practice-* file.
 import { getProfile, getStreak, touchStreak } from "@/db/queries/progress";
@@ -12,11 +13,13 @@ import { localDate, resolveTimeZone } from "@/lib/progress/dates";
 import { lessonScore } from "@/lib/progress/lesson-score";
 import type { HandlerDeps, HandlerResult } from "./attempts-handler";
 import { clampTimestamp, timestampFloor } from "./clamp";
+import { completePracticeSet } from "./practice-set";
 
 /** `content` is a test seam: where the lesson comes from (default: the content files). */
 export async function handleCompletePractice(body: unknown, { db, userId, now, content = { getLesson } }: HandlerDeps & { content?: { getLesson(day: number): Lesson | null } }): Promise<HandlerResult<CompletePracticeResponse>> {
   const parsed = completePracticeRequestSchema.safeParse(body);
   if (!parsed.success) return { status: 400, body: { error: "invalid_body" } };
+  if (parsed.data.kind === "set") return completePracticeSet(parsed.data, { db, userId, now, content });
   const { day, skill, sessionId, completedAt: clientCompletedAt } = parsed.data;
 
   let lesson;
