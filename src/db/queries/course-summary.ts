@@ -1,6 +1,6 @@
 // What the course summary page (/progress/summary) shows: the whole course in a few numbers. Read only. Words, level, streak
 // and checkpoints come from the same function as /progress (getProgressPage), so the two pages cannot disagree.
-import { and, count, eq } from "drizzle-orm";
+import { count, eq } from "drizzle-orm";
 import { CHECKPOINT_INTERVAL } from "@/lib/content/checkpoint-schema";
 import type { EstimatedLevel } from "@/lib/progress/cefr";
 import { COURSE_DAYS } from "@/lib/progress/config";
@@ -34,7 +34,7 @@ export async function getCourseSummary(db: DbOrTx, userId: string, now: Date, co
     getProfile(db, userId),
     getProgressPage(db, userId, now, content),
     listProgress(db, userId),
-    db.select({ n: count() }).from(activityDays).where(and(eq(activityDays.userId, userId))),
+    db.select({ n: count() }).from(activityDays).where(eq(activityDays.userId, userId)),
   ]);
   const done = rows.filter((r) => r.status === "done");
   const scores = done.flatMap((r) => (r.score === null ? [] : [r.score]));
