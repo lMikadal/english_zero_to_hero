@@ -92,6 +92,34 @@ test("offline: a page opened before still works, a new page shows the offline pa
   expect(await page.evaluate(() => fetch("/api/health").then((r) => r.status))).toBe(200);
 });
 
+// Today's lesson is stored from the home page (WarmLesson -> the worker's "ezh-warm"), so a lesson that was NEVER opened on
+// this device still opens when the connection is gone by the time "เริ่มบทเรียน" is tapped. Nothing is answered here.
+test("today's lesson is stored from the home page and opens offline without having been opened before", async ({ page, context }, info) => {
+  test.setTimeout(120_000);
+  await page.goto("/");
+  const start = page.getByRole("link", { name: "เริ่มบทเรียนวันที่ 2" });
+  await expect(start).toBeVisible(SLOW);
+  await page.waitForFunction(() => navigator.serviceWorker?.controller != null, null, SLOW);
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          for (const name of await caches.keys()) if (name.endsWith("-pages") && (await (await caches.open(name)).match("/day/2"))) return true;
+          return false;
+        }),
+      SLOW,
+    )
+    .toBe(true);
+
+  await context.setOffline(true);
+  await start.click();
+  await expect(stepLabel(page)).toBeVisible(SLOW);
+  expect(new URL(page.url()).pathname).toBe("/day/2");
+  await expect(page.getByRole("heading", { level: 3 }).first()).toHaveText(exercises[0].instruction.th, SLOW);
+  await page.screenshot({ path: info.outputPath("day2-warmed-offline.png"), fullPage: true });
+  await context.setOffline(false);
+});
+
 /** Every record of the offline queue on this device (IndexedDB `ezh-offline-queue` / `queue`, idb-store.ts). */
 const readQueue = (p: Page) =>
   p.evaluate(
