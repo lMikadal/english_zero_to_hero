@@ -28,7 +28,7 @@ function fakeSink(result: CompleteResult = { status: "queued" }) {
   return { sink, sent };
 }
 
-function setup(ids: string[], result?: CompleteResult, extra: Partial<React.ComponentProps<typeof LessonPlayer>> = {}) {
+function setup(ids: string[], result?: CompleteResult, extra: Partial<Extract<React.ComponentProps<typeof LessonPlayer>, { lesson: unknown }>> = {}) {
   const { sink, sent } = fakeSink(result);
   const view = renderWithAudio(<LessonPlayer lesson={lessonOf(ids)} vocab={{}} sink={sink} {...extra} />, fakeAudio());
   return { sink, sent, ...view };

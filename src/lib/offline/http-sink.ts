@@ -211,7 +211,7 @@ const isReviewResponse = (v: unknown): v is CompleteReviewResponse =>
 /** Each completion endpoint: its URL, queue key, response check and request schema (to read a stored one back). */
 const COMPLETIONS: Record<CompletionKind, { url: string; key: (req: never) => string; isResponse: (v: unknown) => boolean; schema: { safeParse(v: unknown): { success: boolean } } }> = {
   lesson: { url: API.completeLesson, key: (c: CompleteLessonRequest) => `${API.completeLesson}|${c.day}|${c.sessionId}`, isResponse: isCompleteResponse, schema: completeLessonRequestSchema },
-  practice: { url: API.completePractice, key: (c: CompletePracticeRequest) => `${API.completePractice}|${c.day}|${c.sessionId}`, isResponse: isPracticeResponse, schema: completePracticeRequestSchema },
+  practice: { url: API.completePractice, key: (c: CompletePracticeRequest) => `${API.completePractice}|${c.kind === "set" ? "set" : c.day}|${c.sessionId}`, isResponse: isPracticeResponse, schema: completePracticeRequestSchema },
   checkpoint: {
     url: API.completeCheckpoint, key: (c: CompleteCheckpointRequest) => `${API.completeCheckpoint}|${c.afterDay}|${c.sessionId}`,
     isResponse: isCheckpointResponse, schema: completeCheckpointRequestSchema,

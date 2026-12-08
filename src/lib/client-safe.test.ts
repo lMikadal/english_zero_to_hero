@@ -18,6 +18,8 @@ const CLIENT_SAFE = [
   "lib/offline/sink.ts",
   "lib/offline/http-sink.ts",
   "lib/practice/replay.ts",
+  "lib/practice/set.ts",
+  "components/player/PracticeSetPlayer.tsx",
   // the checkpoint gate and scorer are pure: the player and the pages share them with the server
   "lib/checkpoints/gate.ts",
   "lib/checkpoints/score.ts",

@@ -160,3 +160,53 @@ describe("PracticeCompletionScreen score and streak lines (skill/whole x score x
   });
 });
 
+
+describe("PracticeCompletionScreen for a practice set (เลือกฝึกเอง)", () => {
+  const setResponse = (over: Partial<CompletePracticeResponse> = {}): CompleteResult<CompletePracticeResponse> => ({
+    status: "done",
+    response: { session: { sessionId: "s", day: null, skill: "reading", score: 0.5, graded: 3 }, lessonScore: null, streak: { current: 4, longest: 6 }, countedForStreak: true, ...over },
+  });
+  const showSet = (result: PracticeCompletion | null, n = 2, localScore: number | null = null) =>
+    render(<PracticeCompletionScreen set={{ skill: "reading", n }} result={result} localScore={localScore} onRetry={() => {}} />);
+
+  it("shows the session score and the streak, and no lesson score", () => {
+    showSet(setResponse());
+    expect(screen.getByRole("heading", { level: 1, name: "จบชุดฝึกแล้ว" })).toBeInTheDocument();
+    expect(screen.getByText("คะแนนรอบนี้ 50%")).toBeInTheDocument();
+    expect(screen.getByText("สตรีค 4 วัน (นานที่สุด 6 วัน)")).toBeInTheDocument();
+    expect(screen.queryByText(/คะแนนเดิมของบท/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/ฝึกแยกส่วนไม่นับสตรีค/)).not.toBeInTheDocument();
+  });
+
+  it("offers another set of the same skill and the way back to the practice page, no replay of a day", () => {
+    showSet(setResponse());
+    expect(screen.getByRole("link", { name: "ฝึกอีกชุด" })).toHaveAttribute("href", "/practice/set?skill=reading&n=3");
+    expect(screen.getByRole("link", { name: "กลับไปหน้าฝึกเพิ่ม" })).toHaveAttribute("href", "/practice");
+    expect(screen.queryByRole("link", { name: "เล่นอีกครั้ง" })).not.toBeInTheDocument();
+  });
+
+  it("has no next set after the last n", () => {
+    showSet(setResponse(), 99);
+    expect(screen.queryByRole("link", { name: "ฝึกอีกชุด" })).not.toBeInTheDocument();
+  });
+
+  it("no scored item: the existing wording; nothing stored: says it did not count", () => {
+    const { unmount } = showSet(setResponse({ session: { sessionId: "s", day: null, skill: "reading", score: null, graded: 0 } }));
+    expect(screen.getByText("รอบนี้ไม่มีข้อที่ให้คะแนน")).toBeInTheDocument();
+    expect(screen.getByText(/^สตรีค 4 วัน/)).toBeInTheDocument();
+    unmount();
+    showSet(setResponse({ session: { sessionId: "s", day: null, skill: "reading", score: null, graded: 0 }, countedForStreak: false }));
+    expect(screen.getByText("ไม่มีคำตอบที่บันทึกในรอบนี้ จึงไม่นับสตรีค")).toBeInTheDocument();
+  });
+
+  it("a 409 says the set cannot be saved", () => {
+    showSet({ status: "rejected", code: 409 });
+    expect(screen.getByRole("alert")).toHaveTextContent("ชุดนี้บันทึกไม่ได้ ข้อในชุดไม่ตรงกับบทที่เรียนจบแล้ว");
+  });
+
+  it("falls back to the local score while saving", () => {
+    showSet(null, 1, 0.75);
+    expect(screen.getByText("คะแนนรอบนี้ 75%")).toBeInTheDocument();
+    expect(screen.getByText("กำลังบันทึก…")).toBeInTheDocument();
+  });
+});

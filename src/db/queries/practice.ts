@@ -29,8 +29,8 @@ export async function getDayProgress(db: DbOrTx, userId: string, day: number) {
   return row;
 }
 
-/** First graded practice attempts of one session for the given exercises (the rows `lessonScore` takes). */
-export async function sessionFirstAttempts(db: DbOrTx, userId: string, day: number, sessionId: string, exerciseIds: readonly string[]) {
+/** First graded practice attempts of one session for the given exercises (the rows `lessonScore` takes). `day` null = any day (a practice set). */
+export async function sessionFirstAttempts(db: DbOrTx, userId: string, day: number | null, sessionId: string, exerciseIds: readonly string[]) {
   if (exerciseIds.length === 0) return [];
   return db
     .select({ id: attempts.id, exerciseId: attempts.exerciseId, score: attempts.score, createdAt: attempts.createdAt })
@@ -38,7 +38,7 @@ export async function sessionFirstAttempts(db: DbOrTx, userId: string, day: numb
     .where(
       and(
         eq(attempts.userId, userId),
-        eq(attempts.day, day),
+        day === null ? undefined : eq(attempts.day, day),
         eq(attempts.sessionId, sessionId),
         eq(attempts.source, "practice"),
         eq(attempts.attemptNo, 1),
@@ -49,13 +49,13 @@ export async function sessionFirstAttempts(db: DbOrTx, userId: string, day: numb
     .orderBy(asc(attempts.createdAt), asc(attempts.id));
 }
 
-/** Whether the session has any stored practice attempt (any attempt_no, score may be null) for these exercises. */
-export async function hasSessionActivity(db: DbOrTx, userId: string, day: number, sessionId: string, exerciseIds: readonly string[]): Promise<boolean> {
+/** Whether the session has any stored practice attempt (any attempt_no, score may be null) for these exercises. `day` null = any day. */
+export async function hasSessionActivity(db: DbOrTx, userId: string, day: number | null, sessionId: string, exerciseIds: readonly string[]): Promise<boolean> {
   if (exerciseIds.length === 0) return false;
   const rows = await db
     .select({ id: attempts.id })
     .from(attempts)
-    .where(and(eq(attempts.userId, userId), eq(attempts.day, day), eq(attempts.sessionId, sessionId), eq(attempts.source, "practice"), inArray(attempts.exerciseId, exerciseIds)))
+    .where(and(eq(attempts.userId, userId), day === null ? undefined : eq(attempts.day, day), eq(attempts.sessionId, sessionId), eq(attempts.source, "practice"), inArray(attempts.exerciseId, exerciseIds)))
     .limit(1);
   return rows.length > 0;
 }

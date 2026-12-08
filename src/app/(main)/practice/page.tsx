@@ -18,6 +18,9 @@ import { getBonusOverview, type BonusOverview } from "@/lib/bonus/server";
 import { WeakPointsPracticeCard } from "@/components/drill/WeakPointList";
 import { getWeakPointsSummary, type WeakPointsPage } from "@/lib/server/drill-session";
 import { MixedText } from "@/components/exercises/ui/MixedText";
+import { PracticeSetCard } from "@/components/practice/PracticeSetCard";
+import type { PracticeSetOverview } from "@/lib/practice/set";
+import { getPracticeSetOverview } from "@/lib/server/practice-set";
 
 // Which days are finished depends on the learner: never cache.
 export const dynamic = "force-dynamic";
@@ -30,6 +33,7 @@ export default async function PracticePage() {
   let checkpoints: CheckpointOverviewEntry[] = [];
   let bonus: BonusOverview | null = null;
   let weak: WeakPointsPage | null = null;
+  let sets: PracticeSetOverview | null = null;
   try {
     const userId = await getCurrentUserId();
     days = await listDoneDays(getDb(), userId);
@@ -54,6 +58,14 @@ export default async function PracticePage() {
       weak = await getWeakPointsSummary(getDb(), userId, new Date());
     } catch (e) {
       console.error("Cannot read the weak points:", e); // the card is left out
+    }
+    if (days.length > 0) {
+      try {
+        // the server's clock decides "today" in the learner's zone: the sets draw from lessons finished before it began
+        sets = await getPracticeSetOverview(getDb(), userId, new Date());
+      } catch (e) {
+        console.error("Cannot read the practice sets:", e); // the card is left out
+      }
     }
   } catch (e) {
     console.error("Cannot read the finished days:", e);
@@ -81,6 +93,7 @@ export default async function PracticePage() {
       <BonusDecksCard overview={bonus} />
       <WordBankCard />
       <PracticeCheckpointSection entries={checkpoints} />
+      {sets ? <PracticeSetCard overview={sets} /> : null}
       <h2 className="text-base font-medium text-muted">เล่นบทที่เรียนแล้วซ้ำ</h2>
       {rows.length === 0 ? (
         <div className="flex flex-col gap-4 rounded-2xl border border-line bg-card p-5">
