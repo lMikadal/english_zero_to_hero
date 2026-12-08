@@ -1,7 +1,8 @@
 // Where exercise audio comes from. Client-safe. A speechSynthesis-backed source and a file-backed source
 // (with the speech one as fallback) implement this in later PRs.
 export type Accent = "us" | "uk";
-export type PlayOptions = { rate?: 0.75 | 1; accent?: Accent; signal?: AbortSignal };
+export type PlayOptions = { /** 1 = the voice's own speed */
+  rate?: number; accent?: Accent; signal?: AbortSignal };
 
 export class AudioUnavailableError extends Error {
   constructor(message = "audio is not available") {

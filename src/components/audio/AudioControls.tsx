@@ -42,14 +42,14 @@ export function useExerciseAudio(sampleText: string): ExerciseAudio {
  * "ฟัง" ten times tells a screen-reader user nothing. The visible label stays the start of the name (label in name).
  */
 export function PlayButtons({ audio, text, label = "ฟัง", named = false }: { audio: ExerciseAudio; text: string; label?: string; named?: boolean }) {
-  const { source, accent } = useAudio();
+  const { source, accent, rate: normalRate } = useAudio();
   const abort = useRef<AbortController | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => () => abort.current?.abort(), []);
   if (audio.unavailable) return null;
 
-  const play = (rate: 0.75 | 1) => {
+  const play = (rate: number) => {
     abort.current?.abort();
     const ac = new AbortController();
     abort.current = ac;
@@ -63,7 +63,7 @@ export function PlayButtons({ audio, text, label = "ฟัง", named = false }:
   return (
     <span className="inline-flex flex-col items-center gap-1">
       <span className="inline-flex flex-wrap justify-center gap-2">
-        <button type="button" disabled={audio.checking} className={CHIP} aria-label={named ? `${label} ${text}` : undefined} onClick={() => play(1)}><span aria-hidden="true" className="text-[11px]">{"\u25B6\uFE0E"}</span>{label}</button>
+        <button type="button" disabled={audio.checking} className={CHIP} aria-label={named ? `${label} ${text}` : undefined} onClick={() => play(normalRate)}><span aria-hidden="true" className="text-[11px]">{"\u25B6\uFE0E"}</span>{label}</button>
         <button type="button" disabled={audio.checking} className={CHIP} aria-label={named ? `${label}ช้า 0.75× ${text}` : undefined} onClick={() => play(0.75)}>{label}ช้า 0.75×</button>
       </span>
       {failed && <span role="status" className="text-sm text-bad-fg">เล่นเสียงไม่สำเร็จ ลองอีกครั้ง</span>}
