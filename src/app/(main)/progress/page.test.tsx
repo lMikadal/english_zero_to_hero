@@ -257,12 +257,13 @@ describe("progress page", () => {
     });
   });
 
-  it("has no buttons or inputs; its two links lead to the word bank and from the weak points to their drills", async () => {
+  it("has no buttons or inputs; its links lead to the word bank, from the weak points to their drills, and to the course summary", async () => {
     query.result = { ...fresh, weakPoints: [{ angle: "skill", key: "listening", label: { th: "ทักษะการฟัง", en: null }, errorRate: 0.5 }] };
     await show();
     expect(screen.queryAllByRole("button")).toEqual([]);
     expect(screen.queryAllByRole("textbox")).toEqual([]);
-    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href")).sort()).toEqual(["/weak-points", "/words"]);
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href")).sort()).toEqual(["/progress/summary", "/weak-points", "/words"]);
+    expect(screen.getByRole("link", { name: "สรุปผลการเรียนทั้งหลักสูตร" })).toHaveAttribute("href", "/progress/summary");
     expect(within(section("จุดอ่อนที่ต้องแก้")).getByRole("link", { name: "ดูทั้งหมดและฝึก" })).toHaveAttribute("href", "/weak-points");
   });
 

@@ -136,6 +136,7 @@ export default async function Home() {
           </Link>
         </section>
       )}
+      {home.courseComplete && <HomeRow href="/progress/summary">ดูสรุปผลการเรียน</HomeRow>}
       {home.blockingCheckpoint === null && <HomeCheckpointLink note={home.checkpointNote} />}
       <HomeReviewLink summary={review} />
       {weakToday > 0 && <HomeRow href="/weak-points">{`ควรฝึกเพิ่ม · แนะนำวันนี้ ${weakToday} จุด`}</HomeRow>}
