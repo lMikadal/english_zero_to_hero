@@ -16,12 +16,15 @@ const getBonusOverview = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/bonus/server", () => ({ getBonusOverview }));
 const getWeakPointsSummary = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/server/drill-session", () => ({ getWeakPointsSummary }));
+const getPracticeSetOverview = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/server/practice-set", () => ({ getPracticeSetOverview }));
 const lessons = vi.hoisted(() => ({ throwFor: new Set<number>(), missing: new Set<number>(), override: null as null | ((l: import("@/lib/content/schema").Lesson) => import("@/lib/content/schema").Lesson) }));
 vi.mock("@/lib/content/repo", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/lib/content/repo")>();
   return { ...real, getLesson: (day: number) => { if (lessons.throwFor.has(day)) throw new Error("bad file"); if (lessons.missing.has(day)) return null; const l = real.getLesson(day); return l && lessons.override ? lessons.override(l) : l; } };
 });
 
+const SET_OVERVIEW = { counts: { pronunciation: 6, listening: 12, speaking: 2, reading: 3, writing: 9 }, laterToday: false };
 const done = (day: number, score: number | null) => ({ day, score, completedAt: new Date("2026-11-25T10:00:00Z") });
 const show = async () => render(await Page());
 const rows = () => within(screen.getByRole("list")).getAllByRole("listitem");
@@ -40,6 +43,8 @@ describe("practice page", () => {
     getBonusOverview.mockResolvedValue(null); // the bonus card is tested on its own (BonusDecksCard.test.tsx)
     getWeakPointsSummary.mockReset();
     getWeakPointsSummary.mockResolvedValue({ today: "2026-11-25", points: [], fixed: [] }); // the card is tested in WeakPointList.test.tsx
+    getPracticeSetOverview.mockReset();
+    getPracticeSetOverview.mockResolvedValue(SET_OVERVIEW);
   });
 
   it("keeps Thai out of lang=en and every Latin text under lang=en", async () => {
@@ -161,7 +166,7 @@ describe("practice page", () => {
 
   it("has no controls for features that do not exist yet", async () => {
     await show();
-    expect(document.body.textContent).not.toMatch(/10 ข้อ|เร็วๆ นี้|ประมาณ \d+ นาที|แนะนำสำหรับคุณ/);
+    expect(document.body.textContent).not.toMatch(/เร็วๆ นี้|ประมาณ \d+ นาที|แนะนำสำหรับคุณ|จากบทวันที่/);
   });
 
   it("every link and summary is at least 44px tall (min-h-11 or taller)", async () => {
@@ -258,7 +263,7 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
     ]);
     await show();
     const h2s = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(h2s).toEqual(["ทวนคำศัพท์", "บทพัฒนาจุดอ่อน", "คลังคำ", "แบบทดสอบประจำเดือน", "เล่นบทที่เรียนแล้วซ้ำ"]);
+    expect(h2s).toEqual(["ทวนคำศัพท์", "บทพัฒนาจุดอ่อน", "คลังคำ", "แบบทดสอบประจำเดือน", "เลือกฝึกเอง", "เล่นบทที่เรียนแล้วซ้ำ"]);
     const links = within(screen.getByRole("list", { name: "แบบทดสอบประจำเดือน" })).getAllByRole("link");
     expect(links.map((a) => a.getAttribute("href"))).toEqual(["/checkpoint/30", "/checkpoint/60", "/checkpoint/90"]);
     expect(links[0]).toHaveTextContent("ผ่าน · ดีที่สุด 80%");
@@ -270,7 +275,7 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
     getCheckpointOverview.mockResolvedValue([]);
     await show();
     expect(screen.queryByText("แบบทดสอบประจำเดือน")).toBeNull();
-    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["ทวนคำศัพท์", "บทพัฒนาจุดอ่อน", "คลังคำ", "เล่นบทที่เรียนแล้วซ้ำ"]);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["ทวนคำศัพท์", "บทพัฒนาจุดอ่อน", "คลังคำ", "เลือกฝึกเอง", "เล่นบทที่เรียนแล้วซ้ำ"]);
     expect(screen.getAllByRole("list")).toHaveLength(1);
   });
 
@@ -340,5 +345,66 @@ describe("practice page: monthly checkpoints (plan PR 6, D10)", () => {
     expect(within(region).getByRole("link", { name: "เปิดคลังคำ" })).toHaveAttribute("href", "/words");
     const bonus = screen.getByRole("region", { name: "ชุดคำเสริม" });
     expect(bonus.nextElementSibling).toBe(region);
+  });
+});
+
+describe("practice page: เลือกฝึกเอง (a 10-question set of one skill, docs/plans/replay-plan.md section 9)", () => {
+  const card = () => screen.getByRole("region", { name: "เลือกฝึกเอง" });
+
+  it("sits right above the replay list", async () => {
+    await show();
+    const h2s = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(h2s.indexOf("เลือกฝึกเอง")).toBe(h2s.indexOf("เล่นบทที่เรียนแล้วซ้ำ") - 1);
+  });
+
+  it("links one set per skill that has at least 3 exercises, in skill order, with the set size (at most 10)", async () => {
+    await show();
+    const links = within(card()).getAllByRole("link");
+    expect(links.map((a) => a.getAttribute("href"))).toEqual([
+      "/practice/set?skill=pronunciation&n=1", "/practice/set?skill=listening&n=1", "/practice/set?skill=reading&n=1", "/practice/set?skill=writing&n=1",
+    ]);
+    expect(links[0]).toHaveAccessibleName("ฝึกออกเสียง 6 ข้อ");
+    expect(links[1]).toHaveAccessibleName("ฝึกฟัง 10 ข้อ"); // 12 candidates, a set holds 10
+    expect(links[2]).toHaveAccessibleName("ฝึกอ่าน 3 ข้อ");
+  });
+
+  it("shows a skill with too few exercises as a row without a link that says why", async () => {
+    await show();
+    const row = within(card()).getByText("ฝึกพูด").parentElement!;
+    expect(row.tagName).not.toBe("A");
+    expect(row).toHaveTextContent("ข้อยังไม่พอ");
+  });
+
+  it("states what a set is and that finishing one counts for the streak", async () => {
+    await show();
+    expect(within(card()).getByText(/คละจากบทที่เรียนจบแล้ว/)).toBeInTheDocument();
+    expect(within(card()).getByText(/ทำจบชุด.*นับสตรีค/)).toBeInTheDocument();
+  });
+
+  it("says when lessons finished today join the sets", async () => {
+    getPracticeSetOverview.mockResolvedValue({ ...SET_OVERVIEW, laterToday: true });
+    await show();
+    expect(within(card()).getByText("บทที่เรียนจบวันนี้จะเข้าชุดฝึกได้ตั้งแต่พรุ่งนี้")).toBeInTheDocument();
+  });
+
+  it("asks the overview with the learner and the server's clock", async () => {
+    await show();
+    expect(getPracticeSetOverview).toHaveBeenCalledWith(expect.anything(), "local", expect.any(Date));
+  });
+
+  it("is not shown when no lesson is finished (the empty state covers it)", async () => {
+    listDoneDays.mockResolvedValue([]);
+    await show();
+    expect(screen.queryByRole("region", { name: "เลือกฝึกเอง" })).toBeNull();
+  });
+
+  it("a failure to read it leaves only this card out", async () => {
+    getPracticeSetOverview.mockRejectedValue(new Error("db"));
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    await show();
+    expect(screen.queryByRole("region", { name: "เลือกฝึกเอง" })).toBeNull();
+    expect(screen.getByRole("heading", { level: 2, name: "เล่นบทที่เรียนแล้วซ้ำ" })).toBeInTheDocument();
+    expect(error).toHaveBeenCalled();
+    error.mockRestore();
   });
 });

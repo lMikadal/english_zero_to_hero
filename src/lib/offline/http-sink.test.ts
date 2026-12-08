@@ -569,6 +569,16 @@ describe("createHttpSink: completePractice", () => {
     expect(t.calls.filter((c) => c.url === API.completePractice)).toHaveLength(1);
   });
 
+  it("a practice set (kind set, no day) is posted to the same endpoint and sent once per session", async () => {
+    const setReq: CompletePracticeRequest = { kind: "set", skill: "reading", date: "2026-12-08", n: 2, sessionId: uuid(8888), completedAt: "2026-12-08T10:05:00.000Z" };
+    const setResponse: CompletePracticeResponse = { ...practiceResponse, session: { sessionId: setReq.sessionId, day: null, skill: "reading", score: 1, graded: 3 }, lessonScore: null };
+    const t = setup([{ status: 200, body: setResponse }]);
+    const p1 = t.sink.completePractice(setReq);
+    expect(t.sink.completePractice({ ...setReq })).toBe(p1);
+    expect(await p1).toEqual({ status: "done", response: setResponse });
+    expect(t.calls.map((c) => [c.url, c.body])).toEqual([[API.completePractice, setReq]]);
+  });
+
   it("a lesson completion and a practice completion with the same sessionId are different entries", async () => {
     const t = setup([{ status: 200, body: completeResponse }, { status: 200, body: practiceResponse }]);
     const shared = practiceReq.sessionId;

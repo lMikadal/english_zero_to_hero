@@ -14,6 +14,7 @@ import {
   completePracticeRequestSchema,
   newId,
   parseAttemptBatch,
+  PRACTICE_SET_MAX_N,
   type AttemptInput,
   type AttemptResult,
   type CheckpointSkillResult,
@@ -419,9 +420,20 @@ describe("completePracticeRequestSchema", () => {
     expect(completePracticeRequestSchema.safeParse({ ...ok, completedAt: "yesterday" }).success).toBe(false);
     expect(completePracticeRequestSchema.safeParse({ ...ok, completedAt: "1800-01-01T00:00:00Z" }).success).toBe(false);
   });
+  it("accepts a practice set (kind set): one skill, a real-looking date, n 1..PRACTICE_SET_MAX_N", () => {
+    const set = { kind: "set", skill: "listening", date: "2026-12-08", n: 1, sessionId: uuid, completedAt: "2026-12-08T10:00:00.000Z" };
+    expect(completePracticeRequestSchema.safeParse(set).success).toBe(true);
+    expect(completePracticeRequestSchema.safeParse({ ...set, n: PRACTICE_SET_MAX_N }).success).toBe(true);
+    for (const n of [0, PRACTICE_SET_MAX_N + 1, 1.5, "1"]) expect(completePracticeRequestSchema.safeParse({ ...set, n }).success).toBe(false);
+    for (const skill of [null, "vocabulary", undefined]) expect(completePracticeRequestSchema.safeParse({ ...set, skill }).success).toBe(false);
+    for (const date of ["2026-12-8", "yesterday", undefined]) expect(completePracticeRequestSchema.safeParse({ ...set, date }).success).toBe(false);
+    expect(completePracticeRequestSchema.safeParse({ ...set, day: 1 }).success).toBe(false); // a set has no day
+    expect(completePracticeRequestSchema.safeParse({ ...ok, date: "2026-12-08", n: 1 }).success).toBe(false); // a replay has no date or n
+  });
   it("the response type carries the session score, the stored lesson score and the streak", () => {
     expectTypeOf<CompletePracticeResponse>().toEqualTypeOf<{
-      session: { sessionId: string; day: number; skill: ReplaySkill | null; score: number | null; graded: number };
+      // day null: a practice set, drawn from several days
+      session: { sessionId: string; day: number | null; skill: ReplaySkill | null; score: number | null; graded: number };
       lessonScore: number | null;
       streak: { current: number; longest: number };
       countedForStreak: boolean;
