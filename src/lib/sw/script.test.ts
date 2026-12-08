@@ -114,7 +114,13 @@ function boot(script: string, net: Net) {
     return out;
   }
   const page = (path: string) => request(path, { mode: "navigate" });
-  return { self, caches, fetch, fire, listeners, install: () => extendable("install"), activate: () => extendable("activate"), request, page, setNet: (n: Net) => (state.net = n) };
+  /** Fires a message event (a page's postMessage) and waits for everything the worker asked to wait for. */
+  async function message(data: unknown) {
+    const waits: Promise<unknown>[] = [];
+    listeners.message?.({ data, waitUntil: (p: Promise<unknown>) => waits.push(p) });
+    await Promise.all(waits);
+  }
+  return { self, caches, fetch, fire, listeners, message, install: () => extendable("install"), activate: () => extendable("activate"), request, page, setNet: (n: Net) => (state.net = n) };
 }
 
 /** An online server: the offline page and its assets, and a page/asset per URL. */
@@ -480,5 +486,49 @@ describe("kill switch as /sw.js serves it", () => {
     expect(await w.caches.keys()).toEqual([]);
     expect(w.self.registration.unregister).toHaveBeenCalled();
     expect(w.listeners.fetch).toBeUndefined();
+  });
+});
+
+describe("warming a lesson (the home page asks for today's lesson to be stored before it is opened)", () => {
+  const lesson = `<!DOCTYPE html><html><head><script src="/_next/static/chunks/player.js" async=""></script></head><body>lesson 7</body></html>`;
+  const withLesson: Net = (url, req) => (new URL(url).pathname === "/day/7" ? html(lesson) : server(url, req));
+  const paths = (w: Awaited<ReturnType<typeof installed>>) => [...w.caches.map.values()].flatMap((c) => c.entries.map((e) => new URL(e.url).pathname));
+
+  it("stores the lesson page and the build files it names, so it opens with no connection", async () => {
+    const w = await installed("b1", withLesson);
+    await w.message({ type: "ezh-warm", url: "/day/7" });
+    expect(paths(w)).toEqual(expect.arrayContaining(["/day/7", "/_next/static/chunks/player.js"]));
+    w.setNet(offline);
+    expect(await text(await w.page("/day/7"))).toContain("lesson 7");
+    expect(await text(await w.request("/_next/static/chunks/player.js"))).toBe("asset /_next/static/chunks/player.js");
+  });
+
+  it("stores nothing that is not a plain 200 page (a locked day's redirect, an error, the access guard)", async () => {
+    for (const answer of [html("forbidden", 403), html("boom", 500), res("moved", { redirected: true, headers: { "content-type": "text/html" } }), res("{}", { headers: { "content-type": "application/json" } })]) {
+      const w = await installed("b1", (url, req) => (new URL(url).pathname === "/day/7" ? answer.clone() : server(url, req)));
+      await w.message({ type: "ezh-warm", url: "/day/7" });
+      expect(paths(w)).not.toContain("/day/7");
+    }
+  });
+
+  it("only ever warms a lesson address of this origin: anything else is ignored without a request", async () => {
+    const w = await installed("b1", withLesson);
+    w.fetch.mockClear();
+    for (const data of [null, "x", {}, { type: "other", url: "/day/7" }, { type: "ezh-warm" }, { type: "ezh-warm", url: 7 }, { type: "ezh-warm", url: "/api/health" }, { type: "ezh-warm", url: "/settings" }, { type: "ezh-warm", url: "/day/7?x=1" }, { type: "ezh-warm", url: "/day/7/extra" }, { type: "ezh-warm", url: "https://evil.example/day/7" }, { type: "ezh-warm", url: "//evil.example/day/7" }]) {
+      await w.message(data);
+    }
+    expect(w.fetch).not.toHaveBeenCalled();
+  });
+
+  it("a failed warm-up is silent and leaves an older copy alone", async () => {
+    const w = await installed("b1", withLesson);
+    await w.message({ type: "ezh-warm", url: "/day/7" });
+    w.setNet(offline);
+    await expect(w.message({ type: "ezh-warm", url: "/day/7" })).resolves.toBeUndefined();
+    expect(await text(await w.page("/day/7"))).toContain("lesson 7");
+  });
+
+  it("the kill-switch worker has no message handler", () => {
+    expect(boot(serviceWorkerScript({ version: "x", enabled: false }), server).listeners.message).toBeUndefined();
   });
 });
