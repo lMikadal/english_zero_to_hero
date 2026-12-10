@@ -7,6 +7,8 @@ import { SpeedPicker } from "@/components/settings/SpeedPicker";
 import { ThemePicker } from "@/components/ui/ThemePicker";
 import { getDb } from "@/db/client";
 import { getProfile } from "@/db/queries/progress";
+import { readAiConfig } from "@/lib/ai/config";
+import { aiStatusThai } from "@/lib/ai/status";
 import type { Accent } from "@/lib/audio/source";
 import { SPEED_COOKIE, parseSpeed } from "@/lib/audio/speed";
 import { getCurrentUserId } from "@/lib/server/current-user";
@@ -23,6 +25,8 @@ export default async function SettingsPage() {
   } catch (e) {
     console.error("Cannot read the learner's accent:", e);
   }
+  // server-side only: the page gets booleans and reasons, never the key (docs/plans/ai-plan.md)
+  const ai = readAiConfig(process.env);
   return (
     <main className="mx-auto flex max-w-md flex-col gap-4 px-4 pt-10">
       <h1 className="text-2xl font-bold">ตั้งค่า</h1>
@@ -35,6 +39,9 @@ export default async function SettingsPage() {
       </Link>
       {/* the offline queue on this device: only while something waits (docs/ARCHITECTURE.md 5.1) */}
       <PendingQueueCard />
+      <p className="text-sm text-muted">
+        <span lang="en">AI</span>: {aiStatusThai(ai)}
+      </p>
     </main>
   );
 }
