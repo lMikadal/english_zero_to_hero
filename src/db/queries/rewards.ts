@@ -10,6 +10,11 @@ import { checkIns, jigsawPieces, progress } from "../schema";
 import type { DbOrTx } from "../types";
 import { getProfile } from "./progress";
 
+/**
+ * Everything the screens show. A DISPLAY read: it takes no lock, so two requests can read the same balance. A write that
+ * depends on the balance (buying a piece) must lock the profile row FOR UPDATE first and call this with that transaction
+ * (src/lib/server/rewards-handler.ts); never decide a purchase from a read made outside it.
+ */
 export async function getRewards(db: DbOrTx, userId: string, now: Date): Promise<RewardsState> {
   const profile = await getProfile(db, userId);
   const today = localDate(now, resolveTimeZone(profile.timezone));
@@ -46,4 +51,28 @@ export async function getRewards(db: DbOrTx, userId: string, now: Date): Promise
     completeWeeks: Object.keys(piecesByWeek).map(Number).filter((w) => isPictureComplete(piecesByWeek, w)).sort((a, b) => a - b),
     currentPicture: currentPicture(piecesByWeek, profile.currentDay),
   };
+}
+
+/** The check-in stored under a request id (any learner's: ids are unique across the table), or null. */
+export async function findCheckInById(db: DbOrTx, id: string): Promise<{ userId: string; localDate: string } | null> {
+  const [row] = await db.select({ userId: checkIns.userId, localDate: checkIns.localDate }).from(checkIns).where(eq(checkIns.id, id));
+  return row ?? null;
+}
+
+/** Inserts a button check-in; false when nothing was written (that local date already has one, or the id is taken). */
+export async function insertCheckIn(db: DbOrTx, row: { userId: string; id: string; localDate: string; checkedInAt: Date }): Promise<boolean> {
+  const inserted = await db.insert(checkIns).values({ ...row, source: "button" }).onConflictDoNothing().returning({ id: checkIns.id });
+  return inserted.length > 0;
+}
+
+/** The piece stored under a request id (any learner's), or null. */
+export async function findPieceById(db: DbOrTx, id: string): Promise<{ userId: string; week: number; piece: number } | null> {
+  const [row] = await db.select({ userId: jigsawPieces.userId, week: jigsawPieces.week, piece: jigsawPieces.piece }).from(jigsawPieces).where(eq(jigsawPieces.id, id));
+  return row ?? null;
+}
+
+/** Inserts a bought piece with its price frozen; false when nothing was written (already owned, or the id is taken). */
+export async function insertPiece(db: DbOrTx, row: { userId: string; id: string; week: number; piece: number; cost: number; boughtAt: Date }): Promise<boolean> {
+  const inserted = await db.insert(jigsawPieces).values(row).onConflictDoNothing().returning({ id: jigsawPieces.id });
+  return inserted.length > 0;
 }

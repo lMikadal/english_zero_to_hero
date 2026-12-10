@@ -57,6 +57,15 @@ import {
   type WireCardState,
 } from "@/lib/srs/contract";
 import { API_BONUS, learnBonusRequestSchema, type LearnBonusRequest, type LearnBonusResponse } from "@/lib/bonus/contract";
+import {
+  API_REWARDS,
+  checkInRequestSchema,
+  pieceRequestSchema,
+  type CheckInRequest,
+  type CheckInResponse,
+  type PieceRequest,
+  type PieceResponse,
+} from "@/lib/rewards/contract";
 import { createIdbQueueStore } from "./idb-store";
 import type { CompletionKind, QueueRecord, QueueStore, StoredEntry } from "./queue-store";
 import type { CompleteResult, SyncSink } from "./sink";
@@ -131,6 +140,10 @@ export type HttpSink = SyncSink & {
    * by the request id. Not part of SyncSink: only the bonus page uses it.
    */
   learnBonus(r: LearnBonusRequest): Promise<CompleteResult<LearnBonusResponse>>;
+  /** The day's check-in (POST /api/rewards/check-in): same FIFO rules as a completion, deduplicated by the request id. */
+  checkIn(r: CheckInRequest): Promise<CompleteResult<CheckInResponse>>;
+  /** Buying one jigsaw piece (POST /api/rewards/pieces): same rules; a 409 (no points, locked, no picture) settles rejected. */
+  buyPiece(r: PieceRequest): Promise<CompleteResult<PieceResponse>>;
   /**
    * Called once, when every item restored from the store at start-up has left the queue (the server answered for each),
    * so the page can re-read server-rendered data. Never called when nothing was restored. A listener added after that
@@ -155,7 +168,7 @@ type CompleteEntry = {
   completion: CompletionKind;
   url: string;
   key: string;
-  req: CompleteLessonRequest | CompletePracticeRequest | CompleteCheckpointRequest | CompleteReviewRequest | LearnBonusRequest;
+  req: CompleteLessonRequest | CompletePracticeRequest | CompleteCheckpointRequest | CompleteReviewRequest | LearnBonusRequest | CheckInRequest | PieceRequest;
   isResponse: (v: unknown) => boolean;
   settle: (r: CompleteResult<never>) => void;
   promise: Promise<CompleteResult<never>>;
@@ -205,6 +218,13 @@ const isCheckpointResponse = (v: unknown): v is CompleteCheckpointResponse =>
 const isBonusResponse = (v: unknown): v is LearnBonusResponse =>
   isObject(v) && typeof v.level === "string" && typeof v.created === "number" && typeof v.learned === "number" && typeof v.total === "number";
 
+const isTotals = (v: unknown) => isObject(v) && typeof v.balance === "number" && typeof v.lifetime === "number" && typeof v.level === "number";
+const isCheckInResponse = (v: unknown): v is CheckInResponse =>
+  isObject(v) && typeof v.localDate === "string" && typeof v.created === "boolean" && isTotals(v.rewards);
+const isPieceResponse = (v: unknown): v is PieceResponse =>
+  isObject(v) && (v.status === "created" || v.status === "duplicate") && typeof v.week === "number" && typeof v.piece === "number" &&
+  typeof v.pictureComplete === "boolean" && isTotals(v.rewards);
+
 const isReviewResponse = (v: unknown): v is CompleteReviewResponse =>
   isObject(v) && typeof v.sessionDate === "string" && typeof v.reviewed === "number" && typeof v.remainingDue === "number" && isObject(v.streak) && typeof v.countedForStreak === "boolean";
 
@@ -218,6 +238,8 @@ const COMPLETIONS: Record<CompletionKind, { url: string; key: (req: never) => st
   },
   review: { url: API_SRS.completeReview, key: (c: CompleteReviewRequest) => `${API_SRS.completeReview}|${c.sessionId}`, isResponse: isReviewResponse, schema: completeReviewRequestSchema },
   bonus: { url: API_BONUS.learn, key: (r: LearnBonusRequest) => `${API_BONUS.learn}|${r.id}`, isResponse: isBonusResponse, schema: learnBonusRequestSchema },
+  checkin: { url: API_REWARDS.checkIn, key: (r: CheckInRequest) => `${API_REWARDS.checkIn}|${r.id}`, isResponse: isCheckInResponse, schema: checkInRequestSchema },
+  piece: { url: API_REWARDS.pieces, key: (r: PieceRequest) => `${API_REWARDS.pieces}|${r.id}`, isResponse: isPieceResponse, schema: pieceRequestSchema },
 };
 const isCompletionKind = (v: unknown): v is CompletionKind => typeof v === "string" && Object.hasOwn(COMPLETIONS, v);
 
@@ -772,6 +794,8 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
     completePractice: (c) => enqueueComplete("practice", c) as Promise<CompleteResult<CompletePracticeResponse>>,
     completeCheckpoint: (c) => enqueueComplete("checkpoint", c) as Promise<CompleteResult<CompleteCheckpointResponse>>,
     learnBonus: (r) => enqueueComplete("bonus", r) as Promise<CompleteResult<LearnBonusResponse>>,
+    checkIn: (r) => enqueueComplete("checkin", r) as Promise<CompleteResult<CheckInResponse>>,
+    buyPiece: (r) => enqueueComplete("piece", r) as Promise<CompleteResult<PieceResponse>>,
     /** Attempts plus completions still queued. */
     pendingCount: () => queue.length,
     getState: () => ({

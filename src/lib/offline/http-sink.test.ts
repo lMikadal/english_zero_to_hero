@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { API, type AttemptInput, type CompleteCheckpointRequest, type CompleteCheckpointResponse, type CompleteLessonRequest, type CompleteLessonResponse, type CompletePracticeRequest, type CompletePracticeResponse } from "@/lib/attempts/contract";
 import { API_SRS, type CompleteReviewRequest, type CompleteReviewResponse, type ReviewInput } from "@/lib/srs/contract";
 import { API_BONUS, type LearnBonusRequest, type LearnBonusResponse } from "@/lib/bonus/contract";
+import { API_REWARDS, type CheckInRequest, type CheckInResponse, type PieceRequest, type PieceResponse } from "@/lib/rewards/contract";
 import { createHttpSink, getSyncSink } from "./http-sink";
 
 type Reply = { status: number; body?: unknown; retryAfter?: string; notJson?: boolean } | Error | "hang";
@@ -997,6 +998,54 @@ describe("learnBonus (POST /api/bonus/learn through the queue)", () => {
   it("a body of another shape is not accepted as the answer", async () => {
     const t = setup([{ status: 200, body: completeResponse }]);
     expect(await t.sink.learnBonus(learnReq)).toEqual({ status: "queued" });
+  });
+});
+
+describe("rewards (POST /api/rewards/check-in and /api/rewards/pieces through the queue)", () => {
+  const checkInReq: CheckInRequest = { id: uuid(6161), checkedInAt: "2026-12-10T01:00:00.000Z" };
+  const checkInRes: CheckInResponse = { localDate: "2026-12-10", created: true, rewards: { balance: 1, lifetime: 1, level: 1 } };
+  const pieceReq: PieceRequest = { id: uuid(6262), week: 1, piece: 4 };
+  const pieceRes: PieceResponse = { status: "created", week: 1, piece: 4, pictureComplete: false, rewards: { balance: 0, lifetime: 4, level: 1 } };
+
+  it("a check-in waits for earlier items, posts to API_REWARDS.checkIn and resolves done", async () => {
+    const t = setup([okFor(1), { status: 200, body: checkInRes }]);
+    t.sink.sendAttempt(attempt(1));
+    expect(await t.sink.checkIn(checkInReq)).toEqual({ status: "done", response: checkInRes });
+    expect(t.calls.map((c) => c.url)).toEqual([API.attempts, API_REWARDS.checkIn]);
+    expect(t.calls[1].body).toEqual(checkInReq);
+  });
+  it("a piece posts to API_REWARDS.pieces and resolves done; a duplicate answer is done too", async () => {
+    const t = setup([{ status: 200, body: pieceRes }, { status: 200, body: { ...pieceRes, status: "duplicate" } }]);
+    expect(await t.sink.buyPiece(pieceReq)).toEqual({ status: "done", response: pieceRes });
+    expect(await t.sink.buyPiece({ ...pieceReq, id: uuid(6263) })).toEqual({ status: "done", response: { ...pieceRes, status: "duplicate" } });
+    expect(t.calls.map((c) => c.url)).toEqual([API_REWARDS.pieces, API_REWARDS.pieces]);
+    expect(t.calls[0].body).toEqual(pieceReq);
+  });
+  it("the same request id is queued once (keyed url|id); offline it resolves queued and is sent later", async () => {
+    const t = setup([new Error("offline"), { status: 200, body: checkInRes }, { status: 200, body: pieceRes }]);
+    const p1 = t.sink.checkIn(checkInReq);
+    expect(t.sink.checkIn(checkInReq)).toBe(p1);
+    const q1 = t.sink.buyPiece(pieceReq);
+    expect(t.sink.buyPiece(pieceReq)).toBe(q1);
+    // a check-in and a piece with the same id are different items (the key starts with the url)
+    void t.sink.buyPiece({ ...pieceReq, id: checkInReq.id });
+    expect(await p1).toEqual({ status: "queued" });
+    expect(t.sink.pendingCount()).toBe(3);
+    await t.runTimer();
+    expect(t.calls.slice(1).map((c) => c.url)).toEqual([API_REWARDS.checkIn, API_REWARDS.pieces, API_REWARDS.pieces]);
+  });
+  it("a 409 settles rejected with the server's code", async () => {
+    const t = setup([{ status: 409, body: { error: "insufficient_points" } }, { status: 409, body: { error: "id_conflict" } }]);
+    expect(await t.sink.buyPiece(pieceReq)).toEqual({ status: "rejected", code: 409, error: "insufficient_points" });
+    expect(await t.sink.checkIn(checkInReq)).toEqual({ status: "rejected", code: 409, error: "id_conflict" });
+  });
+  it("a body of another shape is not accepted as the answer (a check-in answer is not a piece answer, and back)", async () => {
+    const t = setup([{ status: 200, body: pieceRes }]);
+    expect(await t.sink.checkIn(checkInReq)).toEqual({ status: "queued" });
+    const u = setup([{ status: 200, body: checkInRes }]);
+    expect(await u.sink.buyPiece(pieceReq)).toEqual({ status: "queued" });
+    const v = setup([{ status: 200, body: completeResponse }]);
+    expect(await v.sink.buyPiece(pieceReq)).toEqual({ status: "queued" });
   });
 });
 

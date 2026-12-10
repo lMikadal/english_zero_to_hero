@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readContent } from "./loader";
-import { allVocabEntries, getCheckpoint, getLesson, getPhonemeDrill, PHONEME_DRILL_FAILURE_TTL_MS, getTaughtWords, getTeachingDays, getVocabEntry, getVocabLookup, sharedHeadwordPos, vocabReader } from "./repo";
+import { allVocabEntries, getCheckpoint, getLesson, getPhonemeDrill, hasJigsawPicture, PHONEME_DRILL_FAILURE_TTL_MS, getTaughtWords, getTeachingDays, getVocabEntry, getVocabLookup, sharedHeadwordPos, vocabReader } from "./repo";
 
 const tmp: string[] = [];
 afterEach(() => {
@@ -313,5 +313,35 @@ describe("getPhonemeDrill caches a broken file for a short time (production)", (
     vi.setSystemTime(Date.now() + PHONEME_DRILL_FAILURE_TTL_MS + 1);
     expect(getPhonemeDrill("th", root)?.phoneme).toBe("th");
     expect(count()).toBe(2);
+  });
+});
+
+describe("hasJigsawPicture", () => {
+  const rootWith = (files: Record<string, string>) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "repo-"));
+    tmp.push(root);
+    fs.mkdirSync(path.join(root, "jigsaw"));
+    for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(root, "jigsaw", name), text);
+    return root;
+  };
+  it("is true when content/jigsaw/week-NN.json exists and names its own week", () => {
+    const root = rootWith({ "week-01.json": JSON.stringify({ week: 1, title: { en: "x", th: "x" }, shapes: [] }), "week-12.json": '{"week":12}' });
+    expect(hasJigsawPicture(1, root)).toBe(true);
+    expect(hasJigsawPicture(12, root)).toBe(true);
+  });
+  it("is false when the file is missing, and when the folder itself is missing", () => {
+    expect(hasJigsawPicture(2, rootWith({ "week-01.json": '{"week":1}' }))).toBe(false);
+    const bare = fs.mkdtempSync(path.join(os.tmpdir(), "repo-"));
+    tmp.push(bare);
+    expect(hasJigsawPicture(1, bare)).toBe(false);
+  });
+  it.each([0, 54, 1.5, Number.NaN])("is false for a week that cannot exist (%s)", (week) => {
+    expect(hasJigsawPicture(week, rootWith({ "week-01.json": '{"week":1}' }))).toBe(false);
+  });
+  it("throws for a file that exists but is not JSON or names another week (never serves broken content)", () => {
+    const root = rootWith({ "week-01.json": "{not json", "week-02.json": '{"week":3}', "week-03.json": "[3]" });
+    expect(() => hasJigsawPicture(1, root)).toThrow();
+    expect(() => hasJigsawPicture(2, root)).toThrow();
+    expect(() => hasJigsawPicture(3, root)).toThrow();
   });
 });

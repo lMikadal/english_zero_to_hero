@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { API, type AttemptInput, type CompleteLessonRequest, type CompleteLessonResponse } from "@/lib/attempts/contract";
 import { API_SRS, type ReviewInput } from "@/lib/srs/contract";
 import { API_BONUS, type LearnBonusRequest, type LearnBonusResponse } from "@/lib/bonus/contract";
+import { API_REWARDS, type CheckInRequest, type CheckInResponse, type PieceRequest, type PieceResponse } from "@/lib/rewards/contract";
 import { createHttpSink } from "./http-sink";
 import type { QueueRecord, QueueStore } from "./queue-store";
 
@@ -33,6 +34,8 @@ const allOk = (c: Call): Reply => {
   if (c.url === API_SRS.reviews) return { status: 200, body: { results: c.body.reviews!.map((r) => ({ id: r.id, status: "created", card: {} })) } };
   if (c.url === API.completeLesson) return { status: 200, body: lessonRes };
   if (c.url === API_BONUS.learn) return { status: 200, body: bonusRes };
+  if (c.url === API_REWARDS.checkIn) return { status: 200, body: { localDate: "2026-12-10", created: true, rewards: { balance: 1, lifetime: 1, level: 1 } } satisfies CheckInResponse };
+  if (c.url === API_REWARDS.pieces) return { status: 200, body: { status: "created", week: 1, piece: 4, pictureComplete: false, rewards: { balance: 0, lifetime: 4, level: 1 } } satisfies PieceResponse };
   return { status: 500 };
 };
 const offline = (): Reply => new TypeError("Failed to fetch");
@@ -270,6 +273,27 @@ describe("createHttpSink with a store: restoring at start-up", () => {
     next.sink.onRestoredSent(late);
     await settle();
     expect(late).toHaveBeenCalledTimes(1);
+  });
+
+  it("a check-in and a piece are stored keyed by url|id and sent again by the next session", async () => {
+    const checkInReq: CheckInRequest = { id: uuid(6161), checkedInAt: "2026-12-10T01:00:00.000Z" };
+    const pieceReq: PieceRequest = { id: uuid(6262), week: 1, piece: 4 };
+    const m = memoryStore();
+    const first = setup(m.store, offline);
+    await settle();
+    void first.sink.checkIn(checkInReq);
+    void first.sink.buyPiece(pieceReq);
+    await settle();
+    expect([...m.rows.values()].map((r) => (r as QueueRecord).entry)).toEqual([
+      { kind: "complete", completion: "checkin", key: `${API_REWARDS.checkIn}|${checkInReq.id}`, req: checkInReq },
+      { kind: "complete", completion: "piece", key: `${API_REWARDS.pieces}|${pieceReq.id}`, req: pieceReq },
+    ]);
+    first.sink.dispose();
+
+    const next = setup(m.store, allOk);
+    await settle(10);
+    expect(next.calls).toEqual([{ url: API_REWARDS.checkIn, body: checkInReq }, { url: API_REWARDS.pieces, body: pieceReq }]);
+    expect(m.rows.size).toBe(0);
   });
 
   it("never fires the end-of-restore callback when nothing was restored", async () => {
