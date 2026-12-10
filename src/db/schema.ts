@@ -40,12 +40,15 @@ export const SKILLS = ["pronunciation", "listening", "speaking", "reading", "wri
 // (a second sitting, or a sitting that was dropped and started again). Which of the two is stored is decided by the server.
 export const ATTEMPT_SOURCES = ["lesson", "drill", "retest", "checkpoint", "practice", "checkpoint_retake"] as const;
 export const ACTIVITY_SOURCES = ["lesson", "practice", "review", "checkpoint"] as const;
+// button = the home page check-in; backfill = a past activity_days date granted by migration (docs/PROGRESS.md)
+export const CHECK_IN_SOURCES = ["button", "backfill"] as const;
 export type Accent = (typeof ACCENTS)[number];
 export type ProgressStatus = (typeof PROGRESS_STATUSES)[number];
 export type SrsDirection = (typeof SRS_DIRECTIONS)[number];
 export type Skill = (typeof SKILLS)[number];
 export type AttemptSource = (typeof ATTEMPT_SOURCES)[number];
 export type ActivitySource = (typeof ACTIVITY_SOURCES)[number];
+export type CheckInSource = (typeof CHECK_IN_SOURCES)[number];
 
 const inList = (column: unknown, values: readonly string[]) =>
   sql`${column} IN (${sql.raw(values.map((v) => `'${v}'`).join(", "))})`;
@@ -269,6 +272,45 @@ export const activityDays = pgTable(
     source: text("source").$type<ActivitySource>().notNull().default("lesson"),
   },
   (t) => [primaryKey({ columns: [t.userId, t.localDate] }), check("activity_days_source_valid", inList(t.source, ACTIVITY_SOURCES))],
+);
+
+// Rewards (docs/PROGRESS.md "แต้ม เลเวล และจิ๊กซอว์"). Points are never stored as a total: lifetime = 5 x done lessons
+// (progress) + check-in rows, spent = sum of piece costs. These two tables are the only new ledger rows.
+
+// One row per user and local date the learner checked in. Never touches the streak (activity_days is separate).
+export const checkIns = pgTable(
+  "check_ins",
+  {
+    userId: userId(),
+    localDate: date("local_date").notNull(),
+    // the client's request id (the offline queue may resend it)
+    id: uuid("id").notNull().unique(),
+    checkedInAt: tstz("checked_in_at").notNull(),
+    source: text("source").$type<CheckInSource>().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.localDate] }), check("check_ins_source_valid", inList(t.source, CHECK_IN_SOURCES))],
+);
+
+// One row per jigsaw piece bought: picture `week` (1..53), piece 0..8 of its 3x3 board. `cost` is frozen at purchase,
+// so changing the price later never changes what was spent.
+export const jigsawPieces = pgTable(
+  "jigsaw_pieces",
+  {
+    userId: userId(),
+    week: smallint("week").notNull(),
+    piece: smallint("piece").notNull(),
+    // the client's request id
+    id: uuid("id").notNull().unique(),
+    cost: smallint("cost").notNull(),
+    boughtAt: tstz("bought_at").notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.week, t.piece] }),
+    check("jigsaw_pieces_week_range", sql`${t.week} BETWEEN 1 AND 53`),
+    check("jigsaw_pieces_piece_range", sql`${t.piece} BETWEEN 0 AND 8`),
+    check("jigsaw_pieces_cost_positive", sql`${t.cost} > 0`),
+  ],
 );
 
 export const pushSubscriptions = pgTable("push_subscriptions", {

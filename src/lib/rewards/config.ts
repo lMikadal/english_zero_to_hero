@@ -14,6 +14,3 @@ export const PICTURE_WEEKS = 53;
 /** Days in one course week (picture N opens on day 7(N-1)+1). */
 export const DAYS_PER_WEEK = 7;
 
-/** Where a check-in row came from. Kept equal to the CHECK on `check_ins.source`. */
-export const CHECK_IN_SOURCES = ["button", "backfill"] as const;
-export type CheckInSource = (typeof CHECK_IN_SOURCES)[number];
