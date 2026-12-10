@@ -79,6 +79,19 @@ describe("MainNav", () => {
       expect((container.querySelector(".nav-track") as HTMLElement).style.getPropertyValue("--ci")).toBe("3");
     });
 
+    it("the current link keeps the circle's area as its tap target, and is drawn over the circle so its focus ring shows", () => {
+      const { container } = show("/progress");
+      const link = screen.getByRole("link", { current: "page" });
+      const area = link.querySelector("span[aria-hidden='true']") as HTMLElement;
+      const dot = container.querySelector(".nav-dot") as HTMLElement;
+      // same box as the circle: raised 23px, 54px wide, centred
+      for (const cls of ["absolute", "-top-[23px]", "size-[54px]", "left-1/2", "-translate-x-1/2", "rounded-full"]) {
+        expect(area.className.split(" ")).toContain(cls);
+        if (cls !== "left-1/2") expect(dot.className.split(" ")).toContain(cls);
+      }
+      expect(dot.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy(); // the link comes later: it paints on top
+    });
+
     it("shows the current menu's icon and is not drawn when no menu is current", () => {
       const { container } = show("/practice");
       expect(container.querySelector(".nav-dot svg[aria-hidden='true']")).not.toBeNull();
