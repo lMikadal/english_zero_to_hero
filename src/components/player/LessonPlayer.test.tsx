@@ -554,17 +554,16 @@ describe("LessonPlayer completion screen with a checkpoint pending (plan PR 6)",
 });
 
 // ui-v3 step 1 (design/ui-v3/mockups/lesson-correct.html, lesson-wrong.html): the mark sits in a ring and the words are
-// larger; what a screen reader hears is unchanged ("✓ ถูกต้อง" / "✗ ยังไม่ถูก" then the correct answer).
+// larger; the region's text, which a screen reader hears, is unchanged ("✓ ถูกต้อง" / "✗ ยังไม่ถูก" then the correct answer).
 describe("LessonPlayer feedback marks", () => {
   it("right: a ✓ in a ring that pops, ถูกต้อง in large type, and the same spoken text as before", async () => {
     setup(["d001-listen-01"]);
     await answerListen01(true);
     const status = screen.getByRole("status");
     const mark = within(status).getByText("✓");
-    expect(mark).toHaveAttribute("aria-hidden", "true");
     expect(mark).toHaveClass("feedback-pop", "rounded-full", "border-2", "size-10");
     expect(within(status).getByText("ถูกต้อง")).toHaveClass("text-xl", "font-bold");
-    expect(within(status).getByText("✓ ถูกต้อง")).toHaveClass("sr-only");
+    expect(status.textContent).toBe("✓ ถูกต้อง");
     expect(status).toHaveClass("text-good-fg");
     expect(screen.getByRole("button", { name: "ถัดไป" })).toHaveAccessibleDescription("✓ ถูกต้อง");
   });
@@ -574,17 +573,16 @@ describe("LessonPlayer feedback marks", () => {
     await answerListen01(false);
     const status = screen.getByRole("status");
     const mark = within(status).getByText("✗");
-    expect(mark).toHaveAttribute("aria-hidden", "true");
     expect(mark).toHaveClass("rounded-full", "border-2", "size-10");
     expect(mark).not.toHaveClass("feedback-pop");
     expect(within(status).getByText("ยังไม่ถูก")).toHaveClass("text-xl", "font-bold");
-    expect(within(status).getByText("✗ ยังไม่ถูก")).toHaveClass("sr-only");
+    expect(status.textContent).toBe("✗ ยังไม่ถูกคำตอบที่ถูกต้องSam");
     expect(within(status).getByText("คำตอบที่ถูกต้อง")).toBeInTheDocument();
     expect(within(status).getByText("Sam")).toHaveAttribute("lang", "en");
     expect(status).toHaveClass("text-bad-fg");
     const described = screen.getByRole("button", { name: "ถัดไป" });
     expect(described).toHaveAccessibleDescription(/^✗ ยังไม่ถูก.*Sam$/);
-    expect(described).not.toHaveAccessibleDescription(/ยังไม่ถูก.*ยังไม่ถูก/); // the large visible words are not read twice
+    expect(described).not.toHaveAccessibleDescription(/ยังไม่ถูก.*ยังไม่ถูก/); // read once
   });
 });
 
