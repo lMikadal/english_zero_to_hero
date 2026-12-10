@@ -257,6 +257,10 @@ streaks        user_id PK, current int, longest int, last_active_date date, free
 activity_days  user_id FK cascade, local_date date, source text default 'lesson' CHECK(lesson|practice|review|checkpoint), PK(user_id, local_date)  -- หนึ่งแถวต่อวันปฏิทินท้องถิ่นที่มีกิจกรรม (จบบท, เล่นบทเดิมซ้ำทั้งบทจนจบ = practice; ทวนคำศัพท์ครบ = review; สอบแบบทดสอบประจำเดือนจบหนึ่งรอบ = checkpoint) source เป็นของกิจกรรมแรกของวัน
 checkpoint_results  id uuid PK (= sessionId ของรอบสอบ สร้างที่ client กันบันทึกซ้ำ), user_id FK cascade, after_day int (30,60..360), score double 0..1 (ตรึงตอนจบ), skills jsonb (CheckpointSkillResult[]), started_at, completed_at timestamptz, created_at
                INDEX(user_id, after_day, completed_at), CHECK(after_day 30..360 และหาร 30 ลงตัว), CHECK(score 0..1), CHECK(completed_at >= started_at)  -- หนึ่งแถวต่อรอบสอบที่จบ (docs/plans/checkpoint-plan.md); `passed` ไม่เก็บ คำนวณจาก score ด้วย `isCheckpointPass()`
+check_ins      user_id FK cascade, local_date date, id uuid UNIQUE (request id จาก client), checked_in_at timestamptz, source text CHECK(button|backfill), created_at
+               PK(user_id, local_date)  -- เช็คอินวันละครั้งตามวันท้องถิ่น = 1 แต้ม; ไม่เกี่ยวกับ streak; backfill = วันใน activity_days ที่ migration 0009 เติมให้
+jigsaw_pieces  user_id FK cascade, week smallint CHECK(1..53), piece smallint CHECK(0..8), id uuid UNIQUE (request id จาก client), cost smallint CHECK(> 0) (ราคาตอนซื้อ), bought_at timestamptz
+               PK(user_id, week, piece)  -- หนึ่งแถวต่อชิ้นจิ๊กซอว์ที่ซื้อ; แต้มไม่มีตารางยอดรวม: คำนวณใน getRewards (docs/PROGRESS.md หัวข้อ 8)
 push_subscriptions  id uuid PK, user_id, endpoint text UNIQUE, p256dh text, auth text, created_at timestamptz
 reminder_settings   user_id PK, enabled bool, remind_at time, types text[], updated_at
 ```
@@ -281,6 +285,8 @@ reminder_settings   user_id PK, enabled bool, remind_at time, types text[], upda
 - `streaks`: `current`/`longest`/`freezes_left` NOT NULL default 0 + CHECK >= 0; `last_active_date` nullable
 - `push_subscriptions`: `id` default `gen_random_uuid()`; `p256dh`, `auth` NOT NULL
 - `reminder_settings`: `enabled` default false, `remind_at` NOT NULL default `20:00`, `types` NOT NULL default `{}`
+
+**แต้มและจิ๊กซอว์ (Milestone 4, docs/PROGRESS.md หัวข้อ 8):** แต้มไม่ถูกเก็บเป็นยอด แต้มจากบทเรียนคำนวณจาก `progress` (5 × บทที่ `done`) ธุรกรรมจบบทจึงไม่เปลี่ยน แต้มจากเช็คอินนับแถว `check_ins` และแต้มที่ใช้คือผลรวม `jigsaw_pieces.cost` ทั้งหมดอ่านด้วย `getRewards(db, userId, now)` (`src/db/queries/rewards.ts`) กฎที่ไม่ใช้ฐานข้อมูล (ตัวเลข, เลเวล, การปลดล็อกภาพ, zod contract ของ `POST /api/rewards/check-in` และ `POST /api/rewards/pieces`) อยู่ใน `src/lib/rewards/` ซึ่งเป็น client-safe (อยู่ในรายการของ `src/lib/client-safe.test.ts`) **ยังไม่มี route:** รูปแบบคำขอ/คำตอบที่ตกลงไว้อยู่ใน `src/lib/rewards/contract.ts` และจะเขียนรายละเอียดในหัวข้อ 5.1 เมื่อทำ route
 
 **คะแนนทุกค่าเป็นเศษส่วน 0..1** (`attempts.score`, `progress.score`, คะแนน checkpoint) ไม่ใช่เปอร์เซ็นต์ ข้อที่ไม่ให้คะแนน (พูดแล้วประเมินตัวเอง, `free_write`) เก็บ `score = NULL` และถูกตัดออกจากคะแนนบท การหาจุดอ่อน และความแม่นยำรายทักษะ `attempts` จะมีคอลัมน์ `attempt_no` (1 = ตอบครั้งแรก, 2 = รอบทวนท้ายบท); คะแนนและจุดอ่อนใช้เฉพาะ `attempt_no = 1`
 
