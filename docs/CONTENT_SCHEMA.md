@@ -94,6 +94,7 @@
 - exercise `vocab_match` / `spell_word` / `use_in_sentence` อ้างได้เฉพาะคำที่ถูกสอนเป็นคำใหม่ (อยู่ใน `vocab`) ในบทเดียวกันหรือวันก่อนหน้า
 - ไฟล์ใน `content/lessons/` ต้องเป็นไฟล์ปกติชื่อ `day-XXX.json` เท่านั้น (ไม่มีโฟลเดอร์ย่อย ไฟล์ `.bak` หรือไฟล์อื่น), ไฟล์ใน `content/vocab/` ต้องเป็น `.json` เท่านั้น, ต้องมีโฟลเดอร์ `lessons/` และ `vocab/` และมีบทเรียนกับคำศัพท์อย่างน้อยอย่างละ 1
 - ไฟล์ใน `content/checkpoints/` (ไม่มีโฟลเดอร์นี้หรือโฟลเดอร์ว่างได้ ไม่ใช่ error) ต้องเป็นไฟล์ปกติชื่อ `checkpoint-XXX.json` เท่านั้น และผ่านกฎกลุ่ม `checkpoint` ด้านล่าง
+- ไฟล์ใน `content/jigsaw/` (ไม่มีโฟลเดอร์นี้ได้) ต้องเป็นไฟล์ปกติชื่อ `week-NN.json` (NN = 01–53) เท่านั้น ผ่าน schema ภาพ และ `week` ในไฟล์ตรงกับชื่อไฟล์ (ดูหัวข้อ "ภาพจิ๊กซอว์")
 - ไฟล์คำศัพท์ตรวจทีละคำ: คำที่ผิดจะถูกรายงานด้วยชื่อไฟล์ ลำดับ และ id ส่วนคำอื่นในไฟล์ยังถูกใช้ตรวจต่อ
 - รันกับสำเนาอื่นได้ด้วย `pnpm content:validate <dir>` (ค่าเริ่มต้น `./content`)
 - กฎเรื่องคำศัพท์ทั้งหมดอยู่ที่ [VOCABULARY.md หัวข้อ 6](VOCABULARY.md#6-กฎการตรวจ-pnpm-contentvalidate)
@@ -940,3 +941,24 @@ ERROR content/vocab/oxford-3000/a1.json [v-tall]: adjective "tall" has no forms.
 - **`present-perfect-time`:** ตัดประโยคตรงจุดเริ่มอนุประโยครายงาน (asked / told / said / wondered / know + ไม่เกิน 2 คำ แล้วตามด้วย what / where / when / why / how / who / whether หรือ that / if ที่ตามด้วยประธาน: สรรพนาม, ชื่อ, หรือ determiner + คำนาม; that ที่เป็นสรรพนาม "I have said that last week" ไม่ตัด จึงยัง error) เวลาที่จบแล้วของกริยารายงานจึงไม่ใช่เวลาของ present perfect ในอนุประโยค: "Yesterday my students asked me what I have learned this year" และ "... asked me yesterday what I have learned ..." ผ่าน ส่วน "asked me what I have seen yesterday" ยัง error
 - **`structure-not-yet` (have-got):** ไม่นับ have got หลัง modal (would / could / should / might / must / may / will / can, รูปปฏิเสธ และ 'd) เพราะเป็น perfect ของ get (= กลายเป็น / ได้รับ): "she wouldn't have got wet", "I'd have got lost"
 - **`phoneme-tags` (เสียงของแท็ก):** เสียงที่เป็นก้อนตั้งแต่ 3 หน่วยเสียงขึ้นไป (used to = /ˈjuːstə/) นับว่าอยู่ในข้อแม้ `ipa` ของข้อเอง (repeat_after_me ที่มี `ipa`) เขียนแยกสองคำ ("juːs tə") แต่ไม่ต่อ IPA ของคำในคลังที่แยกกัน (/ʃən/ ไม่อยู่ใน "fish an"); เสียงเดียวหรือสองหน่วยเสียงต้องอยู่ในคำเดียวเหมือนเดิม ข้อที่ติดแท็ก `used to` แล้ว: d338-pron-02, d342-pron-01, c360-speak-03 (`["schwa", "used to"]`) **ไม่ติด:** d343-pron-01 เพราะ IPA เป็น "juːs tu ɪt" (to หน้าสระออก /tu/ ถูกต้อง แต่ไม่ตรงกับ /ˈjuːstə/ ของ intro)
+
+## ภาพจิ๊กซอว์: `content/jigsaw/week-NN.json`
+
+ภาพละสัปดาห์ของหลักสูตร (สัปดาห์ 1–53, กติกาการซื้อชิ้นอยู่ที่ [PROGRESS.md หัวข้อ 8](PROGRESS.md)) เป็นภาพลายเส้นที่วาดด้วย SVG path บน viewBox 300×300 schema: `src/lib/content/jigsaw-schema.ts` (strict ทุกชั้น) ไวยากรณ์ path: `src/lib/jigsaw/svg-path.ts`
+
+| field | type | หมายเหตุ |
+|---|---|---|
+| `week` | 1–53 | ต้องตรงกับชื่อไฟล์ (`week-01.json` = 1) |
+| `title` | `{ en, th }` | สั้น ไม่เกิน 40 ตัวอักษรต่อภาษา |
+| `shapes` | `{ d, stroke, fill, width }[]` | 1–120 รูป วาดตามลำดับ (รูปหลังทับรูปก่อน: ใช้ `fill` ทึบเพื่อบังของข้างหลัง) |
+
+- `d`: SVG path ไม่เกิน 4,000 ตัวอักษร ใช้ได้เฉพาะคำสั่งตัวพิมพ์ใหญ่ (absolute) `M L H V C S Q T A Z` กับตัวเลขธรรมดา (ไม่มี exponent ไม่มีหน่วย) ต้องขึ้นต้นด้วย `M` และทุกพิกัด (รวมจุดควบคุม) อยู่ใน 0–300; ส่วน `A` รัศมี 0 < r ≤ 300 และ flag เป็น 0/1 (ส่วนโค้งของ `A` ที่โป่งออกนอกกรอบไม่ถูกตรวจ: วงกลมให้ใช้ `C` 4 เส้น)
+- `stroke` / `fill`: **ชื่อ token** เท่านั้น จากรายการ `PICTURE_TOKENS`: `none`, `fg`, `muted`, `line`, `accent`, `hint`, `hint-soft`, `surface`, `card` (มีครบในธีมสว่างและมืด เทสต์ตรวจกับ `globals.css`) ห้ามใส่สีจริง (`#hex`, `rgb()`, ชื่อสี) และไม่มี `good*`/`bad*` เพราะเขียว/แดงในแอปหมายถึงถูก/ผิดเท่านั้น ห้าม `none` ทั้งสองช่อง
+- `width`: ความหนาเส้น 0.5–12 หน่วย viewBox (ตัวแสดงผลใช้ปลายมนและมุมมน)
+- **ทุกชิ้นต้องมีภาพ:** ทั้ง 9 ช่องของตาราง 3×3 (ชิ้น 0–8 เรียงแถวจากซ้ายบน) ต้องมีเส้นของรูปใดรูปหนึ่งผ่าน (ตรวจจากจุดที่สุ่มตามเส้น ไม่ใช่เรขาคณิตเต็ม)
+- อ่านใน server ด้วย `getJigsawPicture(week)` (`src/lib/content/repo.ts`, ไม่มีไฟล์ = `null`, ไฟล์ผิด = throw) และ `hasJigsawPicture(week)` ใช้ schema เดียวกัน ("มีภาพ" = "ภาพถูกต้อง")
+- รูปร่างชิ้น: `piecePath(i)` / `PIECE_PATHS` ใน `src/lib/jigsaw/mask.ts` (ขอบนอกตรง ขอบในมีปุ่ม/รอยเว้าแบบจิ๊กซอว์ ใช้เป็น `clipPath` ตัดภาพเป็นชิ้น)
+
+**เพิ่มภาพสัปดาห์ N:** อ่านบทของวัน 7(N−1)+1 ถึง 7N (field `week` ของบท) เลือกสิ่งที่ผู้เรียนเรียนในสัปดาห์นั้น วาดเองเป็นลายเส้นเรียบๆ ไม่มีตัวการ์ตูน (ห้ามดาวน์โหลด คัดลอก หรือลอกภาพ ไอคอน หรือฟอนต์ที่มีอยู่) บันทึกเป็น `content/jigsaw/week-NN.json` แล้ว:
+1. `make validate` (หรือ `make worktree-check` ซึ่งมีเทสต์ของ content จริง) ต้องผ่าน
+2. `docker compose run --rm --no-deps app pnpm jigsaw:preview` เขียน `jigsaw-preview/week-NN.svg` และ `week-NN-pieces.svg` (ภาพพร้อมเส้นแบ่ง 9 ชิ้น สีของธีมมืดอ่านจาก `globals.css`; โฟลเดอร์นี้อยู่ใน `.gitignore`) เปิดดูด้วยตาว่าทุกชิ้นมีอะไรให้เห็นและภาพสงบเรียบร้อย
