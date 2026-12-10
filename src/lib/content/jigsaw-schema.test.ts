@@ -8,7 +8,7 @@ import { JIGSAW_SHAPE_LIMITS, PICTURE_TOKENS, jigsawPictureSchema, uncoveredCell
 const RAW_RED = ["#", "ff0000"].join("");
 
 /** A frame touching all nine cells of the 3x3 grid, plus a cross through the middle. */
-const frame = { d: "M 10 10 H 290 V 290 H 10 Z M 150 10 V 290 M 10 150 H 290", stroke: "fg", fill: "none", width: 3 };
+const frame = { d: "M 10 10 H 290 V 290 H 10 Z M 150 10 V 290 M 10 150 H 290", stroke: "fg", fill: "none", width: 3 } as const;
 const picture = (over: Record<string, unknown> = {}) => ({ week: 1, title: { en: "Good morning", th: "อรุณสวัสดิ์" }, shapes: [frame], ...over });
 const messages = (v: unknown) => {
   const r = jigsawPictureSchema.safeParse(v);

@@ -38,7 +38,7 @@ describe("pictureSvg", () => {
   });
 
   it("throws on a token it has no colour for (never draws it as nothing)", () => {
-    const { accent: _, ...noAccent } = colors;
+    const noAccent = Object.fromEntries(Object.entries(colors).filter(([t]) => t !== "accent"));
     expect(() => pictureSvg(picture, noAccent)).toThrow(/accent/);
   });
 });

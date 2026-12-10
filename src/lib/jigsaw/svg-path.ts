@@ -1,64 +1,88 @@
 // The safe SVG path grammar of a jigsaw picture shape (content/jigsaw/, docs/CONTENT_SCHEMA.md "ภาพจิ๊กซอว์").
-// Client-safe and pure. Only absolute commands and plain numbers: no relative commands (so every coordinate can be checked
-// against the viewBox without tracking a current point), no exponents, no units, nothing that is not a path.
+// Client-safe and pure. Only the absolute commands M L H V C Q Z and plain numbers: no relative commands (so every
+// coordinate can be checked against the viewBox without tracking a current point), no exponents, no units.
+//
+// Why the bound is real: lines stay between their ends, and a C or Q curve stays inside the convex hull of its end and
+// control points. With every one of those numbers inside 0..300, the whole outline stays inside the box. S and T are left
+// out because they use a reflected control point the file does not hold, and A because an arc bulges past its ends.
+// (A stroke still spreads width/2 past the outline; the renderer clips to the viewBox.)
 
 /** Pictures and piece masks are drawn on a square viewBox "0 0 300 300". */
 export const VIEWBOX = 300;
 /** The longest `d` a shape may have (characters). */
 export const MAX_PATH_LENGTH = 4000;
 
-export type PathCommandName = "M" | "L" | "H" | "V" | "C" | "S" | "Q" | "T" | "A" | "Z";
+export type PathCommandName = "M" | "L" | "H" | "V" | "C" | "Q" | "Z";
 export type PathCommand = { cmd: PathCommandName; args: number[] };
 export type Point = [number, number];
 
 /** Numbers per command (a command may repeat its group: "L 1 2 3 4" is two lines; extra pairs after M are lines). */
-const ARITY: Record<PathCommandName, number> = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, A: 7, Z: 0 };
-const TOKEN = /\s*(?:([MLHVCSQTAZ])|(-?(?:\d+(?:\.\d+)?|\.\d+)))\s*,?/y;
+const ARITY: Record<PathCommandName, number> = { M: 2, L: 2, H: 1, V: 1, C: 6, Q: 4, Z: 0 };
+const isCommand = (ch: string): ch is PathCommandName => ch in ARITY;
+/** SVG's own whitespace: space, tab, CR, LF (not NBSP, form feed or other Unicode spaces). */
+const isSpace = (ch: string) => ch === " " || ch === "\t" || ch === "\r" || ch === "\n";
+const isDigit = (ch: string) => ch >= "0" && ch <= "9";
 
 const inside = (v: number) => v >= 0 && v <= VIEWBOX;
 
-/** Which numbers of one group of `cmd` are coordinates: "x", "y" or null (an arc's radii, rotation and flags). */
-function coordKinds(cmd: PathCommandName): ("x" | "y" | null)[] {
-  switch (cmd) {
-    case "H": return ["x"];
-    case "V": return ["y"];
-    case "A": return [null, null, null, null, null, "x", "y"];
-    default: return Array.from({ length: ARITY[cmd] }, (_, i) => (i % 2 === 0 ? "x" : "y"));
-  }
-}
+type Token = PathCommandName | number;
 
-function groupProblem(cmd: PathCommandName, g: number[]): string | null {
-  const kinds = coordKinds(cmd);
-  for (let i = 0; i < g.length; i++) if (kinds[i] && !inside(g[i])) return `${cmd} ${g.join(" ")}: a coordinate is outside the viewBox 0..${VIEWBOX}`;
-  if (cmd === "A") {
-    const [rx, ry, rot, large, sweep] = g;
-    if (!(rx > 0 && ry > 0)) return `A ${g.join(" ")}: a radius must be greater than 0`;
-    if (rx > VIEWBOX || ry > VIEWBOX) return `A ${g.join(" ")}: a radius is outside the viewBox 0..${VIEWBOX}`;
-    if (rot < -360 || rot > 360) return `A ${g.join(" ")}: the rotation must be -360..360`;
-    if ((large !== 0 && large !== 1) || (sweep !== 0 && sweep !== 1)) return `A ${g.join(" ")}: an arc flag must be 0 or 1`;
+/**
+ * One left-to-right pass (linear in the length): commands, numbers (-?digits[.digits] or -?.digits) and separators.
+ * A comma is allowed only between two numbers, with optional whitespace around it.
+ */
+function tokenize(d: string): { tokens: Token[] } | { error: string } {
+  const tokens: Token[] = [];
+  const near = (i: number) => JSON.stringify(d.slice(i, i + 12));
+  let i = 0;
+  let commaPending = false;
+  while (i < d.length) {
+    const ch = d[i];
+    if (isSpace(ch)) { i++; continue; }
+    if (ch === ",") {
+      if (commaPending || typeof tokens.at(-1) !== "number") return { error: `a comma may only stand between two numbers (near ${near(i)})` };
+      commaPending = true;
+      i++;
+      continue;
+    }
+    if (isCommand(ch)) {
+      if (commaPending) return { error: `a comma may only stand between two numbers (before ${ch})` };
+      tokens.push(ch);
+      i++;
+      continue;
+    }
+    if (ch === "-" || ch === "." || isDigit(ch)) {
+      const start = i;
+      if (d[i] === "-") i++;
+      let digits = 0;
+      while (i < d.length && isDigit(d[i])) { i++; digits++; }
+      if (d[i] === ".") {
+        i++;
+        let frac = 0;
+        while (i < d.length && isDigit(d[i])) { i++; frac++; }
+        if (frac === 0) return { error: `bad number near ${near(start)}` };
+        digits += frac;
+      }
+      if (digits === 0) return { error: `bad number near ${near(start)}` };
+      if (d[i] === "e" || d[i] === "E") return { error: `bad number near ${near(start)}: exponents are not allowed` };
+      tokens.push(Number(d.slice(start, i)));
+      commaPending = false;
+      continue;
+    }
+    if ("mlhvcqz".includes(ch)) return { error: `relative (lower-case) commands are not allowed: use absolute ones (near ${near(i)})` };
+    return { error: `unknown command or character near ${near(i)} (allowed: M L H V C Q Z, numbers, spaces and commas between numbers)` };
   }
-  return null;
+  if (commaPending) return { error: "a comma may only stand between two numbers (the path ends with one)" };
+  return { tokens };
 }
 
 /** Parses `d`, or says what is wrong with it (grammar, size or a coordinate outside the viewBox). */
-export function parsePath(input: string): { ok: true; commands: PathCommand[] } | { ok: false; error: string } {
-  let d = input;
+export function parsePath(d: string): { ok: true; commands: PathCommand[] } | { ok: false; error: string } {
   if (d.length > MAX_PATH_LENGTH) return { ok: false, error: `the path is too long (${d.length} characters, at most ${MAX_PATH_LENGTH})` };
-  if (d.trim() === "") return { ok: false, error: "the path is empty" };
-  if (/^[MLHVCSQTAZmlhvcsqtaz\d.,\s-]*$/.test(d) && /[mlhvcsqtaz]/.test(d)) return { ok: false, error: "relative (lower-case) commands are not allowed: use absolute ones" };
-  if (/\d[eE]/.test(d)) return { ok: false, error: "bad number: exponents are not allowed" };
-  d = d.trim();
-  const tokens: (PathCommandName | number)[] = [];
-  TOKEN.lastIndex = 0;
-  while (TOKEN.lastIndex < d.length) {
-    const at = TOKEN.lastIndex;
-    const m = TOKEN.exec(d);
-    if (!m || TOKEN.lastIndex === at) {
-      const near = d.slice(at, at + 12);
-      return { ok: false, error: /^\s*-?[\d.]/.test(near) ? `bad number near "${near}"` : `unknown command or character near "${near}"` };
-    }
-    tokens.push(m[1] ? (m[1] as PathCommandName) : Number(m[2]));
-  }
+  const t = tokenize(d);
+  if ("error" in t) return { ok: false, error: t.error };
+  const { tokens } = t;
+  if (tokens.length === 0) return { ok: false, error: "the path is empty" };
   if (tokens[0] !== "M") return { ok: false, error: "a path must start with M" };
   const commands: PathCommand[] = [];
   for (let i = 0; i < tokens.length; ) {
@@ -69,14 +93,15 @@ export function parsePath(input: string): { ok: true; commands: PathCommand[] } 
     if (n === 0 ? args.length > 0 : args.length === 0 || args.length % n !== 0) {
       return { ok: false, error: `${cmd} takes ${n === 0 ? "no number" : `${n} numbers (or a multiple)`}, got ${args.length}` };
     }
-    for (let k = 0; k < args.length; k += Math.max(n, 1)) {
-      const g = args.slice(k, k + n);
-      const problem = groupProblem(cmd, g);
-      if (problem) return { ok: false, error: problem };
-      // after M, further pairs are lines (SVG rule); split them so the commands list is unambiguous
-      commands.push({ cmd: cmd === "M" && k > 0 ? "L" : cmd, args: g });
+    if (n === 0) {
+      commands.push({ cmd, args: [] });
+      continue;
     }
-    if (n === 0) commands.push({ cmd, args: [] });
+    // every number of every command is a coordinate (H: x, V: y, the rest x y pairs)
+    const bad = args.find((v) => !inside(v));
+    if (bad !== undefined) return { ok: false, error: `${cmd} ${args.join(" ")}: ${bad} is outside the viewBox 0..${VIEWBOX}` };
+    // after M, further pairs are lines (SVG rule); split them so the commands list is unambiguous
+    for (let k = 0; k < args.length; k += n) commands.push({ cmd: cmd === "M" && k > 0 ? "L" : cmd, args: args.slice(k, k + n) });
   }
   return { ok: true, commands };
 }
@@ -95,63 +120,40 @@ const quad = (p0: Point, p1: Point, p2: Point, t: number): Point => {
 };
 
 /**
- * Points on the outline a path draws: the ends of every command plus a few points along each line and curve (arcs: ends
- * only). Used by the "every piece has some drawing" rule; it is a cheap sample, not exact geometry.
+ * Points on the outline a path draws: the start of every subpath plus a few points along each line and curve. Used by the
+ * "every piece has some drawing" rule. A cheap sample of the OUTLINE, not exact geometry: the inside of a fill is not
+ * sampled, and a stroke that only grazes a cell between two samples is missed.
  */
 export function samplePath(commands: readonly PathCommand[]): Point[] {
   const out: Point[] = [];
   let at: Point = [0, 0];
   let start: Point = [0, 0];
-  let lastCtrl: Point | null = null; // for S (cubic) and T (quadratic) reflections
-  let lastKind: "C" | "Q" | null = null;
   const along = (f: (t: number) => Point) => {
     for (let s = 1; s <= STEPS; s++) out.push(f(s / STEPS));
   };
-  const reflect = (kind: "C" | "Q"): Point => (lastCtrl && lastKind === kind ? [2 * at[0] - lastCtrl[0], 2 * at[1] - lastCtrl[1]] : at);
   for (const { cmd, args: a } of commands) {
-    let to: Point = at;
-    let ctrl: Point | null = null;
-    let kind: "C" | "Q" | null = null;
     const from = at;
+    let to: Point = at;
     switch (cmd) {
       case "M": to = [a[0], a[1]]; start = to; out.push(to); break;
       case "L": to = [a[0], a[1]]; along((t) => lerp(from, to, t)); break;
       case "H": to = [a[0], at[1]]; along((t) => lerp(from, to, t)); break;
       case "V": to = [at[0], a[0]]; along((t) => lerp(from, to, t)); break;
       case "Z": to = start; along((t) => lerp(from, to, t)); break;
-      case "A": to = [a[5], a[6]]; out.push(to); break;
       case "C": {
         const c1: Point = [a[0], a[1]], c2: Point = [a[2], a[3]];
         to = [a[4], a[5]];
         along((t) => cubic(from, c1, c2, to, t));
-        ctrl = c2; kind = "C";
-        break;
-      }
-      case "S": {
-        const c1 = reflect("C"), c2: Point = [a[0], a[1]];
-        to = [a[2], a[3]];
-        along((t) => cubic(from, c1, c2, to, t));
-        ctrl = c2; kind = "C";
         break;
       }
       case "Q": {
         const c: Point = [a[0], a[1]];
         to = [a[2], a[3]];
         along((t) => quad(from, c, to, t));
-        ctrl = c; kind = "Q";
-        break;
-      }
-      case "T": {
-        const c = reflect("Q");
-        to = [a[0], a[1]];
-        along((t) => quad(from, c, to, t));
-        ctrl = c; kind = "Q";
         break;
       }
     }
     at = to;
-    lastCtrl = ctrl;
-    lastKind = kind;
   }
   return out;
 }

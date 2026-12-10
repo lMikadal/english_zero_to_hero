@@ -36,13 +36,22 @@ export const jigsawShapeSchema = z
 
 const CELL = VIEWBOX / 3;
 
-/** The cells of the 3x3 grid (= piece numbers 0..8, row by row) that no shape's outline reaches. Unparseable paths are skipped. */
-export function uncoveredCells(shapes: readonly { d: string }[]): number[] {
+/**
+ * The cells of the 3x3 grid (= piece numbers 0..8, row by row) that no VISIBLE shape's outline reaches. A cheap sampling
+ * check of outlines (samplePath), not exact geometry. Skipped: unparseable paths, zero-length paths (every sample on one
+ * point), and shapes that paint nothing (no fill and no stroke, or a zero width). Not yet skipped: a stroke-only shape in
+ * the board's own background colour, because the screen that sets that background does not exist yet (decide it there).
+ */
+export function uncoveredCells(shapes: readonly { d: string; stroke?: PictureToken; fill?: PictureToken; width?: number }[]): number[] {
   const hit = new Set<number>();
-  for (const { d } of shapes) {
+  for (const { d, stroke = "fg", fill = "none", width = 1 } of shapes) {
+    const strokes = stroke !== "none" && width > 0;
+    if (!strokes && fill === "none") continue;
     const r = parsePath(d);
     if (!r.ok) continue;
-    for (const [x, y] of samplePath(r.commands)) {
+    const points = samplePath(r.commands);
+    if (points.every(([x, y]) => x === points[0][0] && y === points[0][1])) continue;
+    for (const [x, y] of points) {
       const col = Math.min(Math.floor(x / CELL), 2), row = Math.min(Math.floor(y / CELL), 2);
       if (col >= 0 && row >= 0) hit.add(row * 3 + col);
     }

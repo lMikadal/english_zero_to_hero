@@ -15,7 +15,12 @@ export function darkThemeColors(css: string): TokenColors {
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const paint = (token: string, colors: TokenColors) => (token === "none" ? "none" : esc(colors[token] ?? "none"));
+function paint(token: string, colors: TokenColors): string {
+  if (token === "none") return "none";
+  const value = colors[token];
+  if (value === undefined) throw new Error(`no colour for the token "${token}" (is it in the dark block of globals.css?)`);
+  return esc(value);
+}
 
 function shapes(picture: JigsawPicture, colors: TokenColors): string {
   return picture.shapes
