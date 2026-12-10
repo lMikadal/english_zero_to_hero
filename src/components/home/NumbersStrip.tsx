@@ -28,7 +28,7 @@ export function NumbersStrip({ finished, cells, longestStreak, links }: { finish
       {/* a line between the cells of one row of numbers (the "rows of one list" border) */}
       <dl className={`grid ${cols}`}>
         {cells.map((c) => (
-          <div key={c.label} className="flex flex-col-reverse px-2 first:pl-0 [&+&]:border-l [&+&]:border-line">
+          <div key={c.label} className="flex flex-col-reverse justify-end px-2 first:pl-0 [&+&]:border-l [&+&]:border-line">
             <dt className="text-sm leading-[1.6] text-muted">{c.label}</dt>
             <dd className="m-0 text-lg leading-normal font-bold">{c.value}</dd>
           </div>

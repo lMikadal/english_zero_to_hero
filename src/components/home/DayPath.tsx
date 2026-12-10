@@ -32,9 +32,10 @@ function curve(points: readonly (readonly [number, number])[]): string {
 export function DayPath({ focus, finishedThrough }: { focus: number; finishedThrough: number }) {
   const stops = walkDays(focus, finishedThrough);
   const points = POINTS.slice(0, stops.length);
-  // it gives way (shrinks) before a long day number does: "วันที่ 365" must fit at 360px wide
+  // It gives way before the day heading does: no width attribute and min-w-0, so it shrinks below 120px and
+  // "วันที่ 365 / 365" stays on one line at 360px wide (the heading does not shrink or wrap; TodayBlock).
   return (
-    <svg aria-hidden="true" viewBox="0 0 120 56" width="120" height="56" fill="none" className="h-auto w-[120px] shrink">
+    <svg aria-hidden="true" viewBox="0 0 120 56" fill="none" className="h-auto w-full max-w-[120px] min-w-0 flex-1">
       <path d={curve(points)} className="stroke-line" strokeWidth="2" strokeDasharray="1 6" strokeLinecap="round" />
       {stops.map((s, i) => {
         const [cx, cy] = points[i];

@@ -12,7 +12,7 @@ const LABEL = "บทเรียนวันนี้";
 
 function DayHeading({ day }: { day: number }) {
   return (
-    <h2 className="text-[30px] leading-[1.4] font-bold">
+    <h2 className="text-[30px] leading-[1.4] font-bold whitespace-nowrap">
       วันที่ {day} <span className="text-base font-normal text-muted">/ {COURSE_DAYS}</span>
     </h2>
   );
@@ -58,7 +58,7 @@ export function LessonToDoBlock({ day, lesson, rows }: { day: number; lesson: Le
   return (
     <Block label={LABEL}>
       <div className="flex items-start justify-between gap-3">
-        <div>
+        <div className="shrink-0">
           <p className="text-sm leading-[1.6] text-muted">บทเรียนวันนี้</p>
           <DayHeading day={day} />
         </div>
@@ -92,7 +92,7 @@ export function LessonDoneBlock({
   return (
     <Block label={LABEL}>
       <div className="flex items-start justify-between gap-3">
-        <div className="flex flex-col gap-2">
+        <div className="flex shrink-0 flex-col gap-2">
           <DoneMark>วันนี้เรียนแล้ว</DoneMark>
           <h2 className="text-[22px] leading-[1.4] font-bold">เจอกันพรุ่งนี้</h2>
         </div>
@@ -119,7 +119,7 @@ export function FirstLessonBlock({ lesson, rows }: { lesson: Lesson | null; rows
   return (
     <Block label={LABEL}>
       <div className="flex items-start justify-between gap-3">
-        <div>
+        <div className="shrink-0">
           <p className="text-sm leading-[1.6] text-muted">บทเรียนแรกของคุณ</p>
           <DayHeading day={1} />
         </div>
