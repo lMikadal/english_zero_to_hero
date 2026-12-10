@@ -8,10 +8,21 @@ import type { Checkpoint } from "@/lib/content/checkpoint-schema";
 import { getLesson, getTaughtWords } from "@/lib/content/repo";
 import type { ReviewInput } from "@/lib/srs/contract";
 import { ensureLocalUser } from "./current-user";
+import type { PictureSource } from "./rewards-handler";
 
 /** A content source with no lessons and no words: pass it as `content` to get "this day has no lesson file" without
  * depending on which files exist in content/ (that folder grows to 365 days, so no day number is safe to call missing). */
 export const NO_LESSONS = { getLesson: () => null, getVocab: () => null } as const;
+
+/** Word pictures 1 (cat) and 2 (dog, also "dogs") from day 1, picture 3 (fish) from day 3: the rewards tests never read
+ * the real content/jigsaw/. */
+export const TEST_PICTURES: PictureSource = {
+  list: () => [
+    { n: 1, word: "cat", meaningTh: "แมว", fromDay: 1 },
+    { n: 2, word: "dog", accept: ["dogs"], meaningTh: "หมา", fromDay: 1 },
+    { n: 3, word: "fish", meaningTh: "ปลา", fromDay: 3 },
+  ],
+};
 
 export const NOW = new Date("2026-11-25T10:00:00.000Z");
 export const SESSION = "11111111-1111-4111-8111-111111111111";

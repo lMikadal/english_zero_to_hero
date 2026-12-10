@@ -9,7 +9,7 @@ const RAW_RED = ["#", "ff0000"].join("");
 
 /** A frame touching all nine cells of the 3x3 grid, plus a cross through the middle. */
 const frame = { d: "M 10 10 H 290 V 290 H 10 Z M 150 10 V 290 M 10 150 H 290", stroke: "fg", fill: "none", width: 3 } as const;
-const picture = (over: Record<string, unknown> = {}) => ({ week: 1, title: { en: "Good morning", th: "อรุณสวัสดิ์" }, shapes: [frame], ...over });
+const picture = (over: Record<string, unknown> = {}) => ({ n: 1, word: "cat", meaningTh: "แมว", fromDay: 1, shapes: [frame], ...over });
 const messages = (v: unknown) => {
   const r = jigsawPictureSchema.safeParse(v);
   return r.success ? [] : r.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);
@@ -21,18 +21,45 @@ describe("jigsawPictureSchema", () => {
     expect(messages(picture())).toEqual([]);
     expect(jigsawPictureSchema.parse(picture()).shapes[0].stroke).toBe("fg");
   });
-  it.each([0, 54, 1.5, "1"])("rejects week %j", (week) => {
-    expect(messages(picture({ week }))).not.toEqual([]);
+  it.each([0, 1000, 1.5, "1"])("rejects n %j", (n) => {
+    expect(messages(picture({ n }))).not.toEqual([]);
+  });
+  it.each([1, 999])("accepts n %j", (n) => {
+    expect(messages(picture({ n }))).toEqual([]);
+  });
+  it.each([0, 366, 2.5, "1"])("rejects fromDay %j", (fromDay) => {
+    expect(messages(picture({ fromDay }))).not.toEqual([]);
+  });
+  it("needs word, meaningTh and fromDay; there is no title (it would give the answer away)", () => {
+    for (const k of ["word", "meaningTh", "fromDay", "n"]) {
+      const p: Record<string, unknown> = picture();
+      delete p[k];
+      expect(messages(p), k).not.toEqual([]);
+    }
+    expect(messages(picture({ title: { en: "Cat", th: "แมว" } }))).not.toEqual([]);
+  });
+  it.each(["cat", "ice cream", "t-shirt"])("accepts the word %j (lower-case letters, single spaces or hyphens)", (word) => {
+    expect(messages(picture({ word }))).toEqual([]);
+  });
+  it.each(["Cat", " cat", "cat ", "ice  cream", "cat1", "", "café", "cat.", "x".repeat(31)])("rejects the word %j", (word) => {
+    expect(messages(picture({ word }))).not.toEqual([]);
+  });
+  it("accept: other spellings, same pattern, at most 5, no repeats, never the word itself", () => {
+    expect(messages(picture({ accept: ["cats"] }))).toEqual([]);
+    expect(messages(picture({ accept: ["cats", "kitty"] }))).toEqual([]);
+    expect(messages(picture({ accept: [] }))).not.toEqual([]);
+    expect(messages(picture({ accept: ["Cats"] }))).not.toEqual([]);
+    expect(messages(picture({ accept: ["cats", "cats"] }))).not.toEqual([]);
+    expect(messages(picture({ accept: ["cat"] }))).not.toEqual([]);
+    expect(messages(picture({ accept: ["a", "b", "c", "d", "e", "f"] }))).not.toEqual([]);
+  });
+  it("meaningTh is short Thai text", () => {
+    expect(messages(picture({ meaningTh: "" }))).not.toEqual([]);
+    expect(messages(picture({ meaningTh: "ก".repeat(41) }))).not.toEqual([]);
   });
   it("is strict at every level", () => {
     expect(messages(picture({ extra: 1 }))).not.toEqual([]);
-    expect(messages(picture({ title: { en: "a", th: "ก", fr: "b" } }))).not.toEqual([]);
     expect(messages(shape({ opacity: 0.5 }))).not.toEqual([]);
-  });
-  it("needs a Thai and an English title, both short", () => {
-    expect(messages(picture({ title: { en: "Morning" } }))).not.toEqual([]);
-    expect(messages(picture({ title: { en: "x".repeat(41), th: "ก" } }))).not.toEqual([]);
-    expect(messages(picture({ title: { en: "x", th: "ก".repeat(41) } }))).not.toEqual([]);
   });
   it.each([RAW_RED, "red", ["rgb", "(1,2,3)"].join(""), "var(--fg)", "currentColor", "good", "bad", "text-fg", ""])("rejects the colour %j (only token names)", (c) => {
     expect(messages(shape({ stroke: c }))).not.toEqual([]);

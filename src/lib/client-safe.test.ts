@@ -68,7 +68,8 @@ const CLIENT_SAFE = [
   // points, level and jigsaw rules: the home page, the rewards page and the offline queue share them with the server
   "lib/rewards/config.ts",
   "lib/rewards/level.ts",
-  "lib/rewards/unlock.ts",
+  "lib/rewards/pictures.ts",
+  "lib/rewards/guess.ts",
   "lib/rewards/contract.ts",
 ];
 

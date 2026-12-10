@@ -4,10 +4,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { PICTURE_TOKENS, type JigsawPicture } from "@/lib/content/jigsaw-schema";
 import { PIECE_PATHS } from "./mask";
-import { darkThemeColors, piecesSvg, pictureSvg } from "./preview";
+import { darkThemeColors, piecesSvg, pictureSvg, previewName } from "./preview";
 
 const picture: JigsawPicture = {
-  week: 1, title: { en: "Hello & <bye>", th: "สวัสดี" },
+  n: 1, word: "cat", meaningTh: "แมว & <ตัว>", fromDay: 1,
   shapes: [
     { d: "M 10 10 H 290 V 290 H 10 Z", stroke: "fg", fill: "hint-soft", width: 3 },
     { d: "M 150 10 V 290", stroke: "accent", fill: "none", width: 2 },
@@ -34,7 +34,7 @@ describe("pictureSvg", () => {
     expect(svg).toContain('stroke="C-accent" fill="none"');
     expect(svg).toContain('stroke-linecap="round"');
     expect(svg).toContain('fill="C-card"');
-    expect(svg).toContain("Hello &amp; &lt;bye&gt;");
+    expect(svg).toContain("<title>picture 1: cat / แมว &amp; &lt;ตัว&gt; (day 1)</title>");
   });
 
   it("throws on a token it has no colour for (never draws it as nothing)", () => {
@@ -48,5 +48,12 @@ describe("piecesSvg", () => {
     const svg = piecesSvg(picture, colors);
     for (const d of PIECE_PATHS) expect(svg).toContain(`d="${d}"`);
     expect(svg).toContain('stroke="C-fg" fill="C-hint-soft"');
+  });
+});
+
+describe("previewName", () => {
+  it("is the content file name without .json (NNN-word, spaces as hyphens)", () => {
+    expect(previewName(picture)).toBe("001-cat");
+    expect(previewName({ ...picture, n: 12, word: "ice cream" })).toBe("012-ice-cream");
   });
 });
