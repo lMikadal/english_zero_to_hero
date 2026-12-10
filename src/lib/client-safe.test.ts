@@ -65,6 +65,11 @@ const CLIENT_SAFE = [
   // the weakness drills: the player and its end screens (the retest verdict uses the same pass rule as the server)
   "components/drill/DrillApp.tsx",
   "components/drill/view.ts",
+  // points, level and jigsaw rules: the home page, the rewards page and the offline queue share them with the server
+  "lib/rewards/config.ts",
+  "lib/rewards/level.ts",
+  "lib/rewards/unlock.ts",
+  "lib/rewards/contract.ts",
 ];
 
 const BUILTINS = new Set(builtinModules.filter((m) => !m.startsWith("_")).flatMap((m) => [m, m.replace(/\/.*$/, "")]));
