@@ -11,7 +11,8 @@ import { Card } from "@/components/exercises/ui/Card";
 import { CheckLabelContext } from "@/components/exercises/ui/CheckButton";
 import { canPlay, renderExercise } from "@/components/exercises/registry";
 import type { VocabLookup } from "@/components/exercises/types";
-import { FEEDBACK_ID, Feedback } from "@/components/player/LessonPlayer";
+import { FEEDBACK_ID, Feedback, feedbackTone } from "@/components/player/LessonPlayer";
+import { LEAVE_DRILL, LEAVE_RETEST } from "@/components/player/leave";
 import { PlayerFrame } from "@/components/player/PlayerFrame";
 import { canAdvance, createPlayerState, currentItem, elapsedMs, playerReducer, recordsAttempt } from "@/components/player/player-state";
 import { buttonClass } from "@/components/ui/button-styles";
@@ -116,6 +117,10 @@ export function DrillPlayer({ mode, items, vocab, sink, meta, label, resume = nu
       x={state.index + 1}
       total={state.items.length}
       answered={Boolean(record)}
+      // a retest shows no right or wrong, so its bar is never tinted
+      tone={record && !retest ? feedbackTone(exercise.type, record.grade) : undefined}
+      // a set left midway is resumed today: once something was answered here, × says so before leaving
+      leave={sent.size > 0 ? (retest ? LEAVE_RETEST : LEAVE_DRILL) : undefined}
       badge={
         <p className="self-start rounded-full border border-hint/40 bg-hint-soft px-2.5 py-0.5 text-xs font-medium text-hint-fg">
           {retest ? "บททดสอบ" : "บทฝึก"} · {label}

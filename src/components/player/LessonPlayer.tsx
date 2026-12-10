@@ -13,7 +13,8 @@ import { REPLAY_SKILL_LABEL_TH, replaySections } from "@/lib/practice/replay";
 import { canPlay, renderExercise } from "@/components/exercises/registry";
 import type { VocabLookup } from "@/components/exercises/types";
 import { CompletionScreen, type Completion } from "./CompletionScreen";
-import { PlayerFrame } from "./PlayerFrame";
+import { LEAVE_LESSON, LEAVE_SET } from "./leave";
+import { PlayerFrame, type BarTone } from "./PlayerFrame";
 import { PracticeCompletionScreen, type PracticeCompletion } from "./PracticeCompletionScreen";
 import {
   createPlayerState, currentItem, elapsedMs, canAdvance, firstAttemptScore, isRetryRound, playerReducer, recordsAttempt,
@@ -235,6 +236,9 @@ export function LessonPlayer({ lesson, set: setProp, mode: modeProp = "lesson", 
       x={x}
       total={total}
       answered={Boolean(record)}
+      tone={record ? feedbackTone(exercise.type, record.grade) : undefined}
+      // a session is not resumed: once something was answered, × asks first (src/components/player/leave.ts)
+      leave={answered.size > 0 ? (set ? LEAVE_SET : LEAVE_LESSON) : undefined}
       modeLabel={modeLabel}
       badge={
         modeLabel ? (
@@ -282,7 +286,20 @@ export function LessonPlayer({ lesson, set: setProp, mode: modeProp = "lesson", 
 
 export const FEEDBACK_ID = "step-feedback";
 
-/** One live region, always mounted, so screen readers announce the text when it changes. Shared with the drill player. */
+/** The bar's tone for a recorded answer: right or wrong, or none when the type has no right or wrong (self-rated, saved). */
+export function feedbackTone(type: ExerciseType, grade: Grade | undefined): BarTone | undefined {
+  if (!grade || !isRetryable(type)) return undefined;
+  return grade.correct ? "good" : "bad";
+}
+
+/** The ✓ / ✗ in a ring (ui-v3). */
+const MARK = "grid size-10 shrink-0 place-items-center rounded-full border-2 border-current text-xl font-bold";
+
+/**
+ * One live region, always mounted, so screen readers announce the text when it changes. Shared with the drill player.
+ * Its text is the same as before ui-v3 ("✓ ถูกต้อง" / "✗ ยังไม่ถูก", then the correct answer), so screen readers hear the
+ * same: the ring and the words are separate flex items joined by a space (a whitespace-only flex item is not drawn).
+ */
 export function Feedback({ type, grade, lines }: { type: ExerciseType; grade: Grade | undefined; lines: string[] }) {
   let body: ReactNode = null;
   let tone = "";
@@ -290,19 +307,28 @@ export function Feedback({ type, grade, lines }: { type: ExerciseType; grade: Gr
     body = "บันทึกแล้ว";
     tone = "text-sm text-muted";
   } else if (grade?.correct) {
-    body = <span className="text-[15px] font-bold">✓ ถูกต้อง</span>;
+    body = (
+      <span className="flex items-center gap-3">
+        {/* only the ✓ pops: a wrong answer is acknowledged, not celebrated (.feedback-pop, globals.css) */}
+        <span className={`feedback-pop ${MARK}`}>✓</span>{" "}
+        <span className="text-xl font-bold">ถูกต้อง</span>
+      </span>
+    );
     tone = "text-good-fg";
   } else if (grade) {
     body = (
-      <>
-        <span className="block text-[15px] font-bold">✗ ยังไม่ถูก</span>
-        {lines.length > 0 && (
-          <>
-            <span className="mt-1 block text-[13px] text-muted">คำตอบที่ถูกต้อง</span>
-            {lines.map((l, i) => <span key={i} lang="en" className="block break-words text-sm font-medium text-fg">{l}</span>)}
-          </>
-        )}
-      </>
+      <span className="flex items-start gap-3">
+        <span className={MARK}>✗</span>{" "}
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-xl font-bold">ยังไม่ถูก</span>
+          {lines.length > 0 && (
+            <>
+              <span className="mt-1 block text-sm text-muted">คำตอบที่ถูกต้อง</span>
+              {lines.map((l, i) => <span key={i} lang="en" className="block break-words text-base font-semibold text-fg">{l}</span>)}
+            </>
+          )}
+        </span>
+      </span>
     );
     tone = "text-bad-fg";
   }
