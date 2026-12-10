@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { CheckButton, CheckLabelContext } from "./CheckButton";
+import { CheckButton, CheckLabelContext, CheckSlotContext } from "./CheckButton";
 import { ExerciseShell } from "./ExerciseShell";
 
 describe("CheckButton", () => {
@@ -38,6 +38,24 @@ describe("CheckButton", () => {
     expect(container.querySelector("form")).toContainElement(screen.getByRole("button", { name: "ตรวจคำตอบ" }));
   });
 
+  it("in a player whose bar is not on the page yet (the server's HTML, before hydration) draws nothing: no button that jumps into the bar", () => {
+    const { container } = render(
+      <CheckSlotContext.Provider value={null}>
+        <CheckButton disabled={false} />
+      </CheckSlotContext.Provider>,
+    );
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("an inPlace button does not wait for the bar", () => {
+    render(
+      <CheckSlotContext.Provider value={null}>
+        <CheckButton disabled={false} inPlace />
+      </CheckSlotContext.Provider>,
+    );
+    expect(screen.getByRole("button", { name: "ตรวจคำตอบ" })).toBeInTheDocument();
+  });
+
   it("every exercise whose answer is typed in a <textarea> keeps its check button in place (guard for new exercises)", async () => {
     const fs = await import("node:fs");
     const path = await import("node:path");
@@ -49,9 +67,12 @@ describe("CheckButton", () => {
     });
     expect(multiLine.sort()).toEqual(["FreeWrite.tsx", "UseInSentence.tsx"]);
     for (const f of multiLine) {
-      const uses = fs.readFileSync(path.join(dir, f), "utf8").match(/<CheckButton\b[^>]*>/g) ?? [];
+      const uses = fs.readFileSync(path.join(dir, f), "utf8").match(/<CheckButton\b[\s\S]*?\/>/g) ?? [];
       expect(uses.length, f).toBeGreaterThan(0);
-      for (const u of uses) expect(u, f).toMatch(/\binPlace\b/);
+      for (const u of uses) {
+        expect(u, f).toMatch(/\binPlace\b/);
+        expect(u, f).not.toMatch(/inPlace=\{false\}/);
+      }
     }
   });
 });
