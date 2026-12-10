@@ -481,8 +481,24 @@ describe("LessonPlayer action bar", () => {
     await check();
     expect(bar()).toContainElement(screen.getByRole("button", { name: "ถัดไป" }));
     expect(bar()).toHaveTextContent("ถูกต้อง");
-    expect(bar().className).toMatch(/\bborder-t\b/); // feedback panel: card colour with a top border (design 03)
-    expect(bar().className).toMatch(/\bbg-card\b/);
+    // a right answer: good-soft panel with a good top border (ui-v3 lesson-correct; was the card colour of design 03)
+    expect(bar()).toHaveClass("border-t-2", "border-good", "bg-good-soft");
+    expect(bar()).not.toHaveClass("bg-card");
+  });
+
+  it("a wrong answer tints the bar bad-soft with a bad top border", async () => {
+    setup(["d001-listen-01"]);
+    await answerListen01(false);
+    expect(bar()).toHaveClass("border-t-2", "border-bad", "bg-bad-soft", "feedback-bar-in");
+  });
+
+  it("an answer with no right or wrong (free_write) keeps the card panel and does not slide", async () => {
+    setup(["d007-write-01"]);
+    await userEvent.type(screen.getByRole("textbox"), Array.from({ length: 60 }, () => "word").join(" "));
+    await check();
+    expect(bar()).toHaveClass("bg-card", "border-line");
+    for (const c of ["bg-good-soft", "bg-bad-soft", "feedback-bar-in"]) expect(bar()).not.toHaveClass(c);
+    expect(within(screen.getByRole("status")).queryByText(/[✓✗]/)).toBeNull();
   });
 
   it("lets a long correct-answer list scroll inside the bar instead of pushing the button away", async () => {
@@ -534,5 +550,70 @@ describe("LessonPlayer completion screen with a checkpoint pending (plan PR 6)",
     await next();
     expect(await screen.findByRole("link", { name: "ไปบทถัดไป" })).toHaveAttribute("href", "/day/2");
     expect(screen.queryByRole("link", { name: "ไปทำแบบทดสอบ" })).toBeNull();
+  });
+});
+
+// ui-v3 step 1 (design/ui-v3/mockups/lesson-correct.html, lesson-wrong.html): the mark sits in a ring and the words are
+// larger; what a screen reader hears is unchanged ("✓ ถูกต้อง" / "✗ ยังไม่ถูก" then the correct answer).
+describe("LessonPlayer feedback marks", () => {
+  it("right: a ✓ in a ring that pops, ถูกต้อง in large type, and the same spoken text as before", async () => {
+    setup(["d001-listen-01"]);
+    await answerListen01(true);
+    const status = screen.getByRole("status");
+    const mark = within(status).getByText("✓");
+    expect(mark).toHaveAttribute("aria-hidden", "true");
+    expect(mark).toHaveClass("feedback-pop", "rounded-full", "border-2", "size-10");
+    expect(within(status).getByText("ถูกต้อง")).toHaveClass("text-xl", "font-bold");
+    expect(within(status).getByText("✓ ถูกต้อง")).toHaveClass("sr-only");
+    expect(status).toHaveClass("text-good-fg");
+    expect(screen.getByRole("button", { name: "ถัดไป" })).toHaveAccessibleDescription("✓ ถูกต้อง");
+  });
+
+  it("wrong: a ✗ in a ring that does NOT pop, ยังไม่ถูก in large type, the correct answer under it", async () => {
+    setup(["d001-listen-01"]);
+    await answerListen01(false);
+    const status = screen.getByRole("status");
+    const mark = within(status).getByText("✗");
+    expect(mark).toHaveAttribute("aria-hidden", "true");
+    expect(mark).toHaveClass("rounded-full", "border-2", "size-10");
+    expect(mark).not.toHaveClass("feedback-pop");
+    expect(within(status).getByText("ยังไม่ถูก")).toHaveClass("text-xl", "font-bold");
+    expect(within(status).getByText("✗ ยังไม่ถูก")).toHaveClass("sr-only");
+    expect(within(status).getByText("คำตอบที่ถูกต้อง")).toBeInTheDocument();
+    expect(within(status).getByText("Sam")).toHaveAttribute("lang", "en");
+    expect(status).toHaveClass("text-bad-fg");
+    const described = screen.getByRole("button", { name: "ถัดไป" });
+    expect(described).toHaveAccessibleDescription(/^✗ ยังไม่ถูก.*Sam$/);
+    expect(described).not.toHaveAccessibleDescription(/ยังไม่ถูก.*ยังไม่ถูก/); // the large visible words are not read twice
+  });
+});
+
+// audit #4: × asks before leaving once an item was answered in this session. A lesson or a replay is not resumed: the player
+// starts a new session from the first item when the day is opened again (LessonPlayer state lives only in this mount).
+describe("LessonPlayer exit", () => {
+  const exit = () => screen.getByRole("link", { name: "ออก กลับหน้าแรก" });
+
+  it("before any answer, × leaves at once (no sheet)", async () => {
+    setup(["d001-listen-01", "d001-listen-02"]);
+    await userEvent.click(exit());
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it.each(["lesson", "practice"] as const)("%s: after an answer, × asks first and says the lesson starts again from the first item", async (mode) => {
+    setup(["d001-listen-01", "d001-listen-02"], undefined, { mode });
+    await answerListen01(true);
+    await userEvent.click(exit());
+    const dialog = screen.getByRole("dialog", { name: "ออกจากบทเรียนนี้?" });
+    expect(dialog).toHaveAccessibleDescription("ถ้าออกตอนนี้ ครั้งหน้าจะเริ่มบทนี้ใหม่ตั้งแต่ข้อแรก");
+    expect(within(dialog).getByRole("button", { name: "เรียนต่อ" })).toHaveFocus();
+    expect(within(dialog).getByRole("link", { name: "ออกจากบทเรียน" })).toHaveAttribute("href", "/");
+  });
+
+  it("still asks on the next item, before it is answered", async () => {
+    setup(["d001-listen-01", "d001-listen-02"]);
+    await answerListen01(true);
+    await next();
+    await userEvent.click(exit());
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 });
