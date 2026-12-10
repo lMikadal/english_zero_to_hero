@@ -16,8 +16,8 @@ import { SelfRating } from "./ui/SelfRating";
 const WRITING_LABELS = { ok: "เขียนได้", unsure: "ยังไม่มั่นใจ" } as const;
 /**
  * With the keyboard up (about 440px left at 360px) the word card, the prompt, the box and the button do not all fit. While the
- * box has focus, keep the bottom of `target` (the check button) inside the visible area: on focus and whenever the visible
- * area changes (the keyboard opening resizes `visualViewport`, not always the layout viewport).
+ * box has focus, keep the bottom of `target` (the check button, which stays here: `inPlace`) inside the visible area: on focus
+ * and whenever the visible area changes (the keyboard opening resizes `visualViewport`, not always the layout viewport).
  */
 function keepAboveKeyboard(target: HTMLElement | null, field: HTMLElement | null) {
   if (document.activeElement === field) keepInView(target);
@@ -135,7 +135,7 @@ export function UseInSentence({ exercise, vocab, onAnswer, onContinue, result }:
             {need(state.hasWord, "มีคำที่กำหนด (รูปใดก็ได้ของคำนี้)")}
             {need(state.enoughWords, `อย่างน้อย ${MIN_SENTENCE_WORDS} คำ (ตอนนี้ ${state.words})`)}
           </ul>
-          <CheckButton type="submit" disabled={!state.ok} />
+          <CheckButton inPlace type="submit" disabled={!state.ok} />
         </div>
       )}
     </ExerciseShell>

@@ -36,6 +36,16 @@ const check = () => userEvent.click(screen.getByRole("button", { name: "ตร�
 const next = () => userEvent.click(screen.getByRole("button", { name: "ถัดไป" }));
 
 describe("LessonPlayer: use_in_sentence", () => {
+  it("keeps ตรวจคำตอบ under the sentence box, not in the bar: the bar is behind the iPhone keyboard and Return makes a new line", async () => {
+    setup();
+    const button = screen.getByRole("button", { name: "ตรวจคำตอบ" });
+    expect(screen.getAllByRole("button", { name: "ตรวจคำตอบ" })).toHaveLength(1);
+    expect(screen.getByTestId("action-bar")).not.toContainElement(button);
+    expect(box().closest("form")).toContainElement(button);
+    // the bar holds no button before the answer (no empty gap, no second action)
+    expect(screen.getByTestId("action-bar").querySelector("button")).toBeNull();
+  });
+
   it("is played, not shown as unsupported; no ถัดไป until the learner has rated the sentence", async () => {
     setup();
     expect(screen.queryByText("ยังไม่รองรับ")).toBeNull();

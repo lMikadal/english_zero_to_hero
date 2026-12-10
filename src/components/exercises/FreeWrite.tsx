@@ -45,7 +45,7 @@ export function FreeWrite({ exercise, onAnswer, result }: ExerciseProps<"free_wr
       {exercise.checklist ? (
         <Checklist items={exercise.checklist} ticks={ticks} locked={locked} onTick={(i, v) => setTicks((t) => setTick(t, i, v))} />
       ) : null}
-      <CheckButton hidden={result !== undefined} disabled={locked || !enough} onClick={check} />
+      <CheckButton inPlace hidden={result !== undefined} disabled={locked || !enough} onClick={check} />
     </ExerciseShell>
   );
 }

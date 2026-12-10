@@ -474,10 +474,10 @@ describe("LessonPlayer action bar", () => {
     expect(bar().className).toMatch(/safe-area-inset-bottom/);
   });
 
-  it("holds the feedback and ถัดไป together, and the component's ตรวจคำตอบ stays in the content", async () => {
+  it("holds ตรวจคำตอบ before the answer (ui-v3 audit #3), then the feedback and ถัดไป in the same place", async () => {
     setup(["d001-listen-01"]);
     await choose("Sam");
-    expect(bar()).not.toContainElement(screen.getByRole("button", { name: "ตรวจคำตอบ" }));
+    expect(bar()).toContainElement(screen.getByRole("button", { name: "ตรวจคำตอบ" }));
     await check();
     expect(bar()).toContainElement(screen.getByRole("button", { name: "ถัดไป" }));
     expect(bar()).toHaveTextContent("ถูกต้อง");
