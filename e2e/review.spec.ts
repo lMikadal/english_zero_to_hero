@@ -25,7 +25,7 @@ const RATINGS = ["จำไม่ได้", "ยาก", "ได้", "ง่�
 
 const practiceHeading = (page: Page) => page.getByRole("heading", { level: 1, name: "ฝึกเพิ่ม" });
 const startLink = (page: Page) => page.getByRole("link", { name: "เริ่มทวน", exact: true });
-const homeRow = (page: Page) => page.getByRole("link", { name: /^ทวนคำศัพท์ · ถึงกำหนด \d+ ใบ$/ });
+const homeRow = (page: Page) => page.getByRole("link", { name: /^ทวนคำศัพท์\s*ถึงกำหนด \d+ ใบ$/ });
 const counter = (page: Page) => page.getByText(/^\d+ \/ \d+$/);
 const rating = (page: Page, label: string) => page.getByRole("button", { name: new RegExp(`^${label}(\\s|$)`) });
 const completionHeading = (page: Page) => page.getByRole("heading", { level: 1, name: "ทวนครบแล้ว" });
@@ -105,7 +105,7 @@ test("en_th cards: from the entry points through one whole session to the comple
   // the cards of day 1 become due (one SQL update, see the header)
   expect(await makeCardsDue("en_th"), "en_th cards of day 1 that were made due").toBeGreaterThanOrEqual(5);
 
-  // home: the quiet row under the lesson card
+  // home: the row at the foot of the lesson block
   await page.goto("/");
   await expect(homeRow(page)).toBeVisible(SLOW);
   const n = Number((await homeRow(page).innerText()).match(/\d+/)?.[0]);

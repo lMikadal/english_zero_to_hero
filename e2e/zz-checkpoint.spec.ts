@@ -216,10 +216,10 @@ test("after the sitting: day 31 is today's lesson, the result is kept, a second 
   expect(shown, "the result screen of the sitting was read").not.toBeNull();
   const { passed, percent } = shown!;
 
-  // home: back to a lesson card; the quiet checkpoint row only while it is not passed
+  // home: back to a lesson block (day 30 was finished today, so it is the "done today" block with day 31 as the next
+  // lesson; the start link is the same in both); the quiet checkpoint row only while it is not passed
   await page.goto("/");
-  await expect(page.getByText(`วันที่ ${NEXT_DAY} / 365`)).toBeVisible(SLOW);
-  await expect(page.getByRole("link", { name: `เริ่มบทเรียนวันที่ ${NEXT_DAY}` })).toHaveAttribute("href", `/day/${NEXT_DAY}`);
+  await expect(page.getByRole("link", { name: `เริ่มบทเรียนวันที่ ${NEXT_DAY}` })).toHaveAttribute("href", `/day/${NEXT_DAY}`, SLOW);
   await expect(page.getByRole("link", { name: "เริ่มแบบทดสอบ", exact: true })).toHaveCount(0);
   const quiet = page.getByRole("link", { name: new RegExp(`^แบบทดสอบครั้งที่ ${K} · `) });
   if (passed) await expect(quiet).toHaveCount(0);
