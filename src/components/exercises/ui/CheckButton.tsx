@@ -19,20 +19,29 @@ export const EXERCISE_FORM_ID = "exercise-form";
  * In a player it is drawn in the bar's slot (a portal; the bar comes after the step in the DOM, so Tab reaches it after the
  * exercise's own controls); a submit button joins its form by id (EXERCISE_FORM_ID, set by ExerciseShell). Elsewhere
  * (review, previews, tests of one exercise) it stays in place, where mt-auto keeps it at the bottom of a short step.
+ *
+ * `inPlace`: stay in the step even in a player. For an answer typed in a multi-line <textarea> (free_write, use_in_sentence):
+ * on an iPhone the sticky bar is behind the open keyboard and Return makes a new line instead of submitting, so a button in
+ * the bar could not be reached while typing. Under the box it scrolls with the field (use_in_sentence keeps it above the
+ * keyboard). Single-line answers stay in the bar: Return submits them. Guard: CheckButton.test.tsx.
  */
 export function CheckButton({
   disabled,
   onClick,
   type = "button",
   hidden = false,
+  inPlace = false,
 }: {
   disabled: boolean;
   onClick?: () => void;
   type?: "button" | "submit";
   hidden?: boolean;
+  /** Render here even when a player offers a slot in its bar (multi-line answers; see above). */
+  inPlace?: boolean;
 }) {
   const label = useContext(CheckLabelContext);
-  const slot = useContext(CheckSlotContext);
+  const offered = useContext(CheckSlotContext);
+  const slot = inPlace ? null : offered;
   if (hidden) return null;
   const button = (
     <button
