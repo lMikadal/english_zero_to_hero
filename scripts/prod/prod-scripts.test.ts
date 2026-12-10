@@ -7,6 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { AI_MODELS } from "../../src/lib/ai/config";
 
 const dir = path.resolve(import.meta.dirname);
 const script = (name: string) => path.join(dir, name);
@@ -108,6 +109,99 @@ describe("check-env.sh", () => {
     const f = envFile(`# POSTGRES_PASSWORD=short\n${GOOD}touch ${marker}\n`);
     expect(run("check-env.sh", [f]).code).toBe(0);
     expect(fs.existsSync(marker)).toBe(false);
+  });
+});
+
+describe("check-env.sh: the optional AI settings (docs/plans/ai-plan.md)", () => {
+  // a stand-in, deliberately not shaped like a real key (src/lib/ai/secret-scan.test.ts)
+  const KEY = "ANTHROPIC_API_KEY=test-key-not-real\n";
+  const AI_ON = KEY + "AI_WRITING_ENABLED=true\nAI_WRITING_MODEL=claude-haiku-5-5\nAI_CONVERSATION_ENABLED=false\nAI_CONVERSATION_MODEL=claude-sonnet-5-5\nAI_MONTHLY_CAP_USD=2.50\n";
+
+  it("accepts the AI entries of .env.prod.example as shipped (all empty) once the password is real", () => {
+    const example = fs.readFileSync(path.join(repoRoot, ".env.prod.example"), "utf8").replace(/^POSTGRES_PASSWORD=.*$/m, "POSTGRES_PASSWORD=abcdEFGH1234ijklMNOP5678");
+    const r = run("check-env.sh", [envFile(example)]);
+    expect(r.err).toBe("");
+    expect(r.code).toBe(0);
+  });
+
+  it("accepts a complete, valid AI setup without a warning", () => {
+    const r = run("check-env.sh", [envFile(GOOD + AI_ON)]);
+    expect(r.code).toBe(0);
+    expect(r.err).toBe("");
+  });
+
+  it.each(AI_MODELS)("accepts the model id %s", (model) => {
+    expect(run("check-env.sh", [envFile(GOOD + KEY + `AI_CONVERSATION_MODEL=${model}\n`)]).code).toBe(0);
+  });
+
+  it("knows exactly the model ids of src/lib/ai/config.ts", () => {
+    const sh = fs.readFileSync(script("check-env.sh"), "utf8");
+    const line = sh.split("\n").find((l) => /^ai_models=/.test(l)) ?? "";
+    expect(line.replace(/^ai_models=["']?|["']$/g, "").split(/\s+/)).toEqual([...AI_MODELS]);
+  });
+
+  it.each([
+    ["a flag that is not true/false", "AI_WRITING_ENABLED=yes\n", "AI_WRITING_ENABLED"],
+    ["a flag written 1", "AI_CONVERSATION_ENABLED=1\n", "AI_CONVERSATION_ENABLED"],
+    ["a flag in capitals", "AI_WRITING_ENABLED=TRUE\n", "AI_WRITING_ENABLED"],
+    ["an unknown model id", "AI_WRITING_MODEL=claude-3-haiku\n", "AI_WRITING_MODEL"],
+    ["another provider's model", "AI_CONVERSATION_MODEL=gpt-4o\n", "AI_CONVERSATION_MODEL"],
+    ["a cap that is not a number", "AI_MONTHLY_CAP_USD=5$\n", "AI_MONTHLY_CAP_USD"],
+    ["a zero cap", "AI_MONTHLY_CAP_USD=0\n", "AI_MONTHLY_CAP_USD"],
+    ["a zero cap with decimals", "AI_MONTHLY_CAP_USD=0.00\n", "AI_MONTHLY_CAP_USD"],
+    ["a negative cap", "AI_MONTHLY_CAP_USD=-1\n", "AI_MONTHLY_CAP_USD"],
+    ["AI_CLIENT=fake (tests only, never production)", "AI_CLIENT=fake\n", "AI_CLIENT"],
+    ["any AI_CLIENT at all", "AI_CLIENT=real\n", "AI_CLIENT"],
+  ])("refuses %s, naming the variable and never printing the key", (_name, line, name) => {
+    const r = run("check-env.sh", [envFile(GOOD + AI_ON + line)]);
+    expect(r.code).not.toBe(0);
+    expect(r.err).toContain(name);
+    expect(r.out + r.err).not.toContain("test-key-not-real");
+  });
+
+  it("warns (and still starts) when a feature is switched on without a key: it stays off", () => {
+    const r = run("check-env.sh", [envFile(GOOD + "AI_WRITING_ENABLED=true\nAI_WRITING_MODEL=claude-haiku-5-5\n")]);
+    expect(r.code).toBe(0);
+    expect(r.err).toMatch(/WARNING/);
+    expect(r.err).toContain("ANTHROPIC_API_KEY");
+  });
+
+  it("warns (and still starts) when a feature is switched on without a model: it stays off", () => {
+    const r = run("check-env.sh", [envFile(GOOD + KEY + "AI_CONVERSATION_ENABLED=true\n")]);
+    expect(r.code).toBe(0);
+    expect(r.err).toMatch(/WARNING/);
+    expect(r.err).toContain("AI_CONVERSATION_MODEL");
+    expect(r.err).not.toContain("test-key-not-real");
+  });
+});
+
+describe("production compose: the AI settings", () => {
+  const compose = fs.readFileSync(path.join(repoRoot, "docker-compose.prod.yml"), "utf8");
+  const app = compose.slice(compose.indexOf("\n  app:"), compose.indexOf("\nnetworks:"));
+
+  it.each(["ANTHROPIC_API_KEY", "AI_WRITING_ENABLED", "AI_CONVERSATION_ENABLED", "AI_WRITING_MODEL", "AI_CONVERSATION_MODEL", "AI_MONTHLY_CAP_USD"])(
+    "passes %s to the app, empty when unset (never a compose error, never a default)",
+    (name) => {
+      expect(app).toMatch(new RegExp(`^\\s+${name}: \\$\\{${name}:-\\}$`, "m"));
+    },
+  );
+
+  it("gives the AI settings to the app only (not to postgres or the migrate job)", () => {
+    expect(compose.slice(0, compose.indexOf("\n  app:"))).not.toMatch(/ANTHROPIC|AI_/);
+  });
+
+  it("no production compose file sets AI_CLIENT (the fake Claude client is for tests only)", () => {
+    const files = fs.readdirSync(repoRoot).filter((f) => /^docker-compose.*prod.*\.ya?ml$/.test(f));
+    expect(files).toContain("docker-compose.prod.yml");
+    for (const f of files) expect(fs.readFileSync(path.join(repoRoot, f), "utf8"), f).not.toContain("AI_CLIENT");
+  });
+
+  it.each([".env.example", ".env.prod.example"])("%s lists every AI setting, empty", (file) => {
+    const text = fs.readFileSync(path.join(repoRoot, file), "utf8");
+    for (const name of ["ANTHROPIC_API_KEY", "AI_WRITING_ENABLED", "AI_CONVERSATION_ENABLED", "AI_WRITING_MODEL", "AI_CONVERSATION_MODEL", "AI_MONTHLY_CAP_USD"]) {
+      expect(text, name).toMatch(new RegExp(`^${name}=$`, "m"));
+    }
+    expect(text).not.toMatch(/^AI_CLIENT=/m);
   });
 });
 

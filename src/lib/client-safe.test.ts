@@ -77,7 +77,9 @@ const FORBIDDEN_PACKAGES = new Set(["next/headers", "next/server", "server-only"
 // lib/progress is server-side except its pure date and config helpers (dates.ts -> config.ts -> sources.ts -> types.ts),
 // which the review queue needs for "today" in the learner's time zone, and the pure weakness / retest rules
 // (drills.ts -> weakness.ts -> score.ts), which the retest end screen needs for its pass / fail verdict.
-const FORBIDDEN_SRC = [/^(lib\/)?db(\/|$)/, /^lib\/content\/(loader|repo|validate|cli)$/, /^lib\/server(\/|$)/, /^lib\/progress(\/(?!(dates|config|sources|types|drills|weakness|score)$)|$)/];
+// lib/ai/config.ts reads the API key from the environment and lib/ai/client.ts (later) is the only caller of the Claude API:
+// both stay on the server (docs/plans/ai-plan.md)
+const FORBIDDEN_SRC = [/^lib\/ai\/(config|client)$/, /^(lib\/)?db(\/|$)/, /^lib\/content\/(loader|repo|validate|cli)$/, /^lib\/server(\/|$)/, /^lib\/progress(\/(?!(dates|config|sources|types|drills|weakness|score)$)|$)/];
 
 /** Runtime import specifiers: static imports, re-exports and dynamic imports. Type-only ones are skipped. */
 function runtimeSpecifiers(code: string): string[] {
@@ -206,6 +208,13 @@ describe("the checker itself", () => {
     expect(findViolations(root, ["a.ts"]).map((v) => v.split(" -> ")[1])).toEqual([
       "@/lib/progress/vocab", "@/lib/progress/streak", "@/lib/progress", "@/lib/progress/index",
     ]);
+  });
+  it("flags the AI config and the AI client (they hold the API key)", () => {
+    const root = project({
+      "lib/ai/config.ts": "export const a = 1;", "lib/ai/client.ts": "export const a = 1;", "lib/ai/status.ts": "export const a = 1;",
+      "a.ts": ['import "@/lib/ai/config";', 'import "./lib/ai/client";', 'import "@/lib/ai/status";'].join("\n"),
+    });
+    expect(findViolations(root, ["a.ts"]).map((v) => v.split(" -> ")[1])).toEqual(["@/lib/ai/config", "./lib/ai/client"]);
   });
   it("keeps repo.ts out of the client-safe list", () => {
     expect(CLIENT_SAFE).not.toContain("lib/content/repo.ts");
