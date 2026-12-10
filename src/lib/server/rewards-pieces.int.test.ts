@@ -129,10 +129,11 @@ describe("POST /api/rewards/pieces", () => {
     expect(await owned()).toEqual([]);
   });
 
-  it("a picture file that cannot be read is no_picture, not a 500", async () => {
+  it("a picture file that cannot be read is an error (a 500 the queue retries), never no_picture: the purchase must not be dropped", async () => {
     await givePoints(4);
     const broken: PictureSource = { hasPicture: () => { throw new Error("bad json"); } };
-    expect(await buy(body(1, 0), broken)).toEqual({ status: 409, body: { error: "no_picture" } });
+    await expect(buy(body(1, 0), broken)).rejects.toThrow("bad json");
+    expect(await owned()).toEqual([]);
   });
 
   it("409 locked_picture: picture 2 needs picture 1 complete", async () => {
@@ -192,6 +193,22 @@ describe("POST /api/rewards/pieces", () => {
       await c1.end();
       await c2.end();
     }
+  });
+
+  it("the same id sent twice at once: one created, one duplicate, one charge", async () => {
+    await givePoints(8);
+    const b = body(1, 0);
+    const results = (await Promise.all([buy(b), buy(b)])).map((r) => ok(r).status).sort();
+    expect(results).toEqual(["created", "duplicate"]);
+    expect(await owned()).toHaveLength(1);
+  });
+
+  it("the same id sent for another week answers for the stored week and charges nothing", async () => {
+    await givePoints(8);
+    const id = randomUUID();
+    ok(await buy(body(1, 0, id)));
+    expect(ok(await buy(body(2, 3, id)))).toMatchObject({ status: "duplicate", week: 1, piece: 0, rewards: { balance: 4 } });
+    expect(await owned()).toHaveLength(1);
   });
 
   it("five buys at once of different pieces with points for two: exactly two succeed, the balance never goes below 0", async () => {
