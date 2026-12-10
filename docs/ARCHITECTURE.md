@@ -68,7 +68,7 @@ english_zero_to_hero/
 │   │   ├── drills/         # สร้างชุดบทฝึก/บททดสอบจุดอ่อน (pure; server สร้างซ้ำเพื่อตรวจ)
 │   │   ├── audio/
 │   │   ├── recording/      # Record & Compare: state machine (state.ts), useRecorder (MediaRecorder), PlaybackScope (ไม่เล่นสองเสียงพร้อมกัน)
-│   │   ├── ai/
+│   │   ├── ai/             # Claude (server เท่านั้น): config.ts อ่าน env, status.ts บรรทัดในหน้าตั้งค่า; แผน docs/plans/ai-plan.md
 │   │   ├── storage/        # เก็บไฟล์เสียงที่อัดลงดิสก์ (data/recordings)
 │   │   ├── offline/        # IndexedDB, คิว sync, ดาวน์โหลดบทล่วงหน้า
 │   │   └── push/           # สมัครและส่ง Web Push
