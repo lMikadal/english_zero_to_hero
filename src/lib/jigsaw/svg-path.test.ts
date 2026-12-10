@@ -12,9 +12,10 @@ describe("parsePath: the safe path grammar of a picture shape", () => {
     "M 10 10 L 290 290",
     "M10,10L290,290Z",
     "M 0 0 H 300 V 300 H 0 Z",
-    "M 10 20 C 30 40 50 60 70 80 S 90 100 110 120",
-    "M 10 20 Q 30 40 50 60 T 90 100",
-    "M 150 150 A 40 40 0 1 0 190 150",
+    "M 10 20 C 30 40 50 60 70 80",
+    "M 10 20 Q 30 40 50 60",
+    "M\t10\r\n10 L 20 20",
+    "M 10,10 L 20 , 20",
     "M 1.5 .5 L 2.25 299.75",
     "M 10 10 L 20 20 30 30 40 40", // implicit repeat of L
     "M 10 10 20 20", // after M the pairs are lines
@@ -32,8 +33,18 @@ describe("parsePath: the safe path grammar of a picture shape", () => {
     ["M 10 10 L 1e2 5", "number"],
     ["M 10 10 L 5px 5", "unknown"],
     ["M 10 10 Z 5", "number"],
-    ["M 10 10 A 40 40 0 2 0 50 50", "flag"],
-    ["M 10 10 A 0 40 0 1 0 50 50", "radius"],
+    // S and T reflect a control point the file does not hold, and an arc bulges past its ends: neither can be bounded cheaply
+    ["M 0 0 C 0 0 10 10 300 300 S 0 300 0 300", "unknown"],
+    ["M 10 20 Q 30 40 50 60 T 90 100", "unknown"],
+    ["M 0 0 A 300 300 0 1 1 300 0", "unknown"],
+    // separators are what SVG accepts: space, tab, CR, LF, and a comma only between two numbers
+    ["M 10\u00a010 L 20 20", "unknown"],
+    ["M 10\u202810 L 20 20", "unknown"],
+    ["M 10\f10 L 20 20", "unknown"],
+    ["M,10 10 L 20 20", "comma"],
+    ["M 10 10,L 20 20", "comma"],
+    ["M 1 2 L 3 4,", "comma"],
+    ["M 1,,2 L 3 4", "comma"],
     ['M 10 10" onload="x', "unknown"],
     ["M 10 10 L url(#a) 5", "unknown"],
   ])("rejects %j (%s)", (d, word) => {
@@ -47,7 +58,6 @@ describe("parsePath: the safe path grammar of a picture shape", () => {
     "M 10 10 V -0.5",
     "M 10 10 C 400 0 20 20 30 30",
     "M 10 10 Q 20 20 30 310",
-    "M 10 10 A 500 40 0 0 1 20 20",
   ])("rejects coordinates outside the viewBox: %s", (d) => {
     expect(err(d)).toMatch(/outside/);
   });
@@ -61,6 +71,13 @@ describe("parsePath: the safe path grammar of a picture shape", () => {
   it("returns the commands with their numbers", () => {
     const r = parsePath("M 1 2 L 3 4 Z");
     expect(r).toEqual({ ok: true, commands: [{ cmd: "M", args: [1, 2] }, { cmd: "L", args: [3, 4] }, { cmd: "Z", args: [] }] });
+  });
+
+  it("rejects a long path quickly (the scan is linear)", () => {
+    const d = `M 1 1${" 1,".repeat(1300)}`.slice(0, 4000);
+    const t = performance.now();
+    expect(parsePath(d).ok).toBe(false);
+    expect(performance.now() - t).toBeLessThan(200);
   });
 
   it("uses a 300 viewBox", () => {

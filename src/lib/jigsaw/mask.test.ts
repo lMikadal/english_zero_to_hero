@@ -26,6 +26,54 @@ function segmentsOf(d: string): Segment[] {
   return out;
 }
 
+/** Signed area of a closed outline (curves flattened into 64 chords each, shoelace formula). */
+function signedArea(segs: Segment[]): number {
+  const pts: [number, number][] = [];
+  for (const s of segs) {
+    if (s.kind === "L") pts.push(s.to);
+    else {
+      for (let k = 1; k <= 64; k++) {
+        const t = k / 64, u = 1 - t;
+        const f = (j: 0 | 1) => u * u * u * s.from[j] + 3 * u * u * t * s.c1[j] + 3 * u * t * t * s.c2[j] + t * t * t * s.to[j];
+        pts.push([f(0), f(1)]);
+      }
+    }
+  }
+  let a = 0;
+  for (let k = 0; k < pts.length; k++) {
+    const [x1, y1] = pts[k], [x2, y2] = pts[(k + 1) % pts.length];
+    a += x1 * y2 - x2 * y1;
+  }
+  return a / 2;
+}
+
+type Kind = "tab" | "blank" | "straight";
+/**
+ * For each side of piece i, read from its path string alone: split the outline at the cell's corners, then see whether
+ * that side's points go more than 10 units out of the cell (a knob, "tab"), into it (a cut-in, "blank"), or neither.
+ */
+function sideKinds(i: number): { top: Kind; right: Kind; bottom: Kind; left: Kind } {
+  const [r, c] = [Math.floor(i / 3), i % 3];
+  const [x0, y0, x1, y1] = [c * CELL, r * CELL, (c + 1) * CELL, (r + 1) * CELL];
+  const corners = [[x1, y0], [x1, y1], [x0, y1], [x0, y0]];
+  const sides: [number, number][][] = [[], [], [], []];
+  let side = 0;
+  for (const s of segmentsOf(piecePath(i))) {
+    sides[side].push(...(s.kind === "C" ? [s.c1, s.c2, s.to] : [s.to]));
+    if (s.to[0] === corners[side][0] && s.to[1] === corners[side][1]) side++;
+  }
+  expect(side).toBe(4);
+  // outward distance of a point from each side's line
+  const out = [(p: number[]) => y0 - p[1], (p: number[]) => p[0] - x1, (p: number[]) => p[1] - y1, (p: number[]) => x0 - p[0]];
+  const kind = (k: number): Kind => {
+    const d = sides[k].map(out[k]);
+    const tab = Math.max(...d) > 10, blank = Math.min(...d) < -10;
+    expect(tab && blank, `piece ${i} side ${k} both sticks out and cuts in`).toBe(false);
+    return tab ? "tab" : blank ? "blank" : "straight";
+  };
+  return { top: kind(0), right: kind(1), bottom: kind(2), left: kind(3) };
+}
+
 const edgesOf = (i: number) => pieceEdges(i);
 const sideCount = (i: number) => {
   const e = edgesOf(i);
@@ -99,15 +147,47 @@ describe("piecePath", () => {
     }
   });
 
-  it("tabs alternate: some inner edges stick out of a piece and some cut in", () => {
-    // the middle piece has four inner edges; a board of only tabs or only blanks would not be a jigsaw
-    const centre = segmentsOf(piecePath(4));
-    const xs = centre.flatMap((s) => (s.kind === "C" ? [s.c1[0], s.c2[0], s.to[0]] : [s.to[0]]));
-    const ys = centre.flatMap((s) => (s.kind === "C" ? [s.c1[1], s.c2[1], s.to[1]] : [s.to[1]]));
-    const out = xs.some((x) => x < CELL || x > 2 * CELL) || ys.some((y) => y < CELL || y > 2 * CELL);
-    const inside = (v: number) => v > CELL + 10 && v < 2 * CELL - 10;
-    expect(out).toBe(true);
-    expect(centre.some((s) => s.kind === "C" && (inside(s.to[0]) && inside(s.to[1])))).toBe(true);
+  it("knobs stay within 28 units of their edge and within the edge's own 100-unit span (never into a corner)", () => {
+    for (const i of pieces) {
+      const [r, c] = [Math.floor(i / 3), i % 3];
+      const nums = (piecePath(i).match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+      expect(nums.length % 2).toBe(0);
+      for (let k = 0; k < nums.length; k += 2) {
+        const [x, y] = [nums[k], nums[k + 1]];
+        expect(x >= 0 && x <= VIEWBOX && y >= 0 && y <= VIEWBOX, `${x},${y}`).toBe(true);
+        const outX = Math.max(c * CELL - x, x - (c + 1) * CELL, 0);
+        const outY = Math.max(r * CELL - y, y - (r + 1) * CELL, 0);
+        expect(outX, `piece ${i} at ${x},${y}`).toBeLessThanOrEqual(28);
+        expect(outY, `piece ${i} at ${x},${y}`).toBeLessThanOrEqual(28);
+        expect(outX > 0 && outY > 0, `piece ${i} reaches a diagonal neighbour at ${x},${y}`).toBe(false);
+      }
+    }
+  });
+
+  it("the nine pieces have the same winding and their areas add up to the whole board", () => {
+    const areas = pieces.map((i) => signedArea(segmentsOf(piecePath(i))));
+    const sign = Math.sign(areas[0]);
+    expect(sign).not.toBe(0);
+    for (const a of areas) expect(Math.sign(a)).toBe(sign);
+    expect(Math.abs(areas.reduce((s, a) => s + a, 0))).toBeCloseTo(VIEWBOX * VIEWBOX, 0);
+  });
+
+  it("every inner edge is a knob on one side and the matching cut-in on the other; each adds or removes the same area", () => {
+    const kinds = pieces.map((i) => sideKinds(i));
+    // the two pieces of each inner edge see it the opposite way
+    for (const i of pieces) {
+      const [r, c] = [Math.floor(i / 3), i % 3];
+      if (c < 2) expect([kinds[i].right, kinds[i + 1].left].sort()).toEqual(["blank", "tab"]);
+      if (r < 2) expect([kinds[i].bottom, kinds[i + 3].top].sort()).toEqual(["blank", "tab"]);
+    }
+    // area = cell + K x (knobs - cut-ins), with one K > 0 for the whole board
+    const net = pieces.map((i) => Object.values(kinds[i]).filter((k) => k === "tab").length - Object.values(kinds[i]).filter((k) => k === "blank").length);
+    const areas = pieces.map((i) => Math.abs(signedArea(segmentsOf(piecePath(i)))));
+    const ks = pieces.filter((i) => net[i] !== 0).map((i) => (areas[i] - CELL * CELL) / net[i]);
+    expect(ks.length).toBeGreaterThan(0); // some piece has more knobs than cut-ins (or fewer)
+    for (const k of ks) expect(k).toBeCloseTo(ks[0], 1);
+    expect(ks[0]).toBeGreaterThan(100);
+    for (const i of pieces) if (net[i] === 0) expect(areas[i]).toBeCloseTo(CELL * CELL, 1);
   });
 
   it("reverseEdge undoes itself and swaps the control points", () => {

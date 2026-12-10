@@ -36,6 +36,11 @@ describe("pictureSvg", () => {
     expect(svg).toContain('fill="C-card"');
     expect(svg).toContain("Hello &amp; &lt;bye&gt;");
   });
+
+  it("throws on a token it has no colour for (never draws it as nothing)", () => {
+    const { accent: _, ...noAccent } = colors;
+    expect(() => pictureSvg(picture, noAccent)).toThrow(/accent/);
+  });
 });
 
 describe("piecesSvg", () => {

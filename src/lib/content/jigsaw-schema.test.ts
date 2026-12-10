@@ -76,13 +76,24 @@ describe("uncoveredCells", () => {
     expect(uncoveredCells([{ d: "M 10 10 L 290 10" }])).toEqual([3, 4, 5, 6, 7, 8]);
     expect(uncoveredCells([{ d: "M 150 150 L 160 160" }])).toEqual([0, 1, 2, 3, 5, 6, 7, 8]);
   });
+  it("counts only what can be seen: no zero-length paths, no shape without stroke and fill, no zero-width stroke without fill", () => {
+    const all = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    expect(uncoveredCells([{ d: "M 150 150" }])).toEqual(all);
+    expect(uncoveredCells([{ d: "M 10 10 L 10 10" }])).toEqual(all);
+    expect(uncoveredCells([{ d: "M 10 10 L 10 10 L 10 10 Z" }])).toEqual(all);
+    const cross = "M 10 10 H 290 V 290 H 10 Z M 150 10 V 290 M 10 150 H 290";
+    expect(uncoveredCells([{ d: cross, stroke: "none", fill: "none", width: 3 }])).toEqual(all);
+    expect(uncoveredCells([{ d: cross, stroke: "fg", fill: "none", width: 0 }])).toEqual(all);
+    expect(uncoveredCells([{ d: cross, stroke: "none", fill: "surface", width: 1 }])).toEqual([]);
+    expect(uncoveredCells([{ d: cross, stroke: "fg", fill: "none", width: 1 }])).toEqual([]);
+  });
 });
 
 describe("PICTURE_TOKENS", () => {
   const css = fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
   const blocks = [/:root \{([^}]*)\}/, /:root:not\(\[data-theme="light"\]\) \{([^}]*)\}/, /:root\[data-theme="dark"\] \{([^}]*)\}/].map((re) => re.exec(css)?.[1] ?? "");
   it.each(PICTURE_TOKENS.filter((t) => t !== "none"))("%s is a colour token of the light theme and of both dark blocks", (t) => {
-    for (const b of blocks) expect(b).toMatch(new RegExp(`--${t}:`));
+    for (const b of blocks) expect(b).toMatch(new RegExp(`(^|[\\s;{])--${t}:`));
   });
   it("keeps green and red out of pictures (they mean correct and wrong only)", () => {
     expect(PICTURE_TOKENS.some((t) => /^(good|bad)/.test(t))).toBe(false);
