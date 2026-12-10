@@ -17,9 +17,13 @@ export type RewardsTotals = { balance: number; lifetime: number; level: number }
  */
 export const checkInRequestSchema = z.strictObject({ id: z.uuid(), checkedInAt: isoTimestamp });
 export type CheckInRequest = z.infer<typeof checkInRequestSchema>;
-/** `created`: false when that local date already had a check-in (nothing written, no point given). */
+/**
+ * `created`: false when that local date already had a check-in (nothing written, no point given), and for a resend of an
+ * id already stored for this learner: then `localDate` is the date that id was stored for.
+ */
 export type CheckInResponse = { localDate: string; created: boolean; rewards: RewardsTotals };
-export type CheckInError = "invalid_body";
+/** 400 `invalid_body`; 409 `id_conflict` (the id is already used by another learner's row: never expected with uuids). */
+export type CheckInError = "invalid_body" | "id_conflict";
 
 /** "Open this piece": the client never sends a price; the server charges PIECE_COST and freezes it on the row. */
 export const pieceRequestSchema = z.strictObject({
@@ -28,10 +32,13 @@ export const pieceRequestSchema = z.strictObject({
   piece: z.number().int().min(0).max(PIECES_PER_PICTURE - 1),
 });
 export type PieceRequest = z.infer<typeof pieceRequestSchema>;
-/** `duplicate`: that piece was already owned (no charge). */
+/** `duplicate`: that piece was already owned (no charge), or the id was already stored (then week/piece are the stored ones). */
 export type PieceResponse = { status: "created" | "duplicate"; week: number; piece: number; pictureComplete: boolean; rewards: RewardsTotals };
-/** 409 `insufficient_points` | `locked_picture` | `no_picture` (no picture file for that week yet); 400 `invalid_body`. */
-export type PieceError = "insufficient_points" | "locked_picture" | "no_picture" | "invalid_body";
+/**
+ * 409 `insufficient_points` | `locked_picture` | `no_picture` (no picture file for that week yet) | `id_conflict` (the id is
+ * already used by another learner's row); 400 `invalid_body`.
+ */
+export type PieceError = "insufficient_points" | "locked_picture" | "no_picture" | "id_conflict" | "invalid_body";
 
 /** Everything the screens show (getRewards in src/db/queries/rewards.ts). All derived from rows; nothing is a stored total. */
 export type RewardsState = RewardsTotals & {

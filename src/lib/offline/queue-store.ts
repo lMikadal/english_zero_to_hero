@@ -3,9 +3,10 @@
 import type { AttemptInput, CompleteCheckpointRequest, CompleteLessonRequest, CompletePracticeRequest } from "@/lib/attempts/contract";
 import type { CompleteReviewRequest, ReviewInput } from "@/lib/srs/contract";
 import type { LearnBonusRequest } from "@/lib/bonus/contract";
+import type { CheckInRequest, PieceRequest } from "@/lib/rewards/contract";
 
 /** Which completion endpoint a queued completion goes to; the sink rebuilds its URL and response check from this. */
-export type CompletionKind = "lesson" | "practice" | "checkpoint" | "review" | "bonus";
+export type CompletionKind = "lesson" | "practice" | "checkpoint" | "review" | "bonus" | "checkin" | "piece";
 
 /** A queue entry as data only: a completion's promise and callbacks are rebuilt when it is restored. */
 export type StoredEntry =
@@ -15,7 +16,7 @@ export type StoredEntry =
       kind: "complete";
       completion: CompletionKind;
       key: string;
-      req: CompleteLessonRequest | CompletePracticeRequest | CompleteCheckpointRequest | CompleteReviewRequest | LearnBonusRequest;
+      req: CompleteLessonRequest | CompletePracticeRequest | CompleteCheckpointRequest | CompleteReviewRequest | LearnBonusRequest | CheckInRequest | PieceRequest;
     };
 
 /**
