@@ -21,3 +21,4 @@ backups-ci/
 backups-e2e/
 e2e-server.log
 .content-validate-summary.md
+jigsaw-preview/

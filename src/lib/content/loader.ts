@@ -2,7 +2,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { ZodType } from "zod";
+import { PICTURE_WEEKS } from "@/lib/rewards/config";
 import { checkpointSchema, isCheckpointDay, type Checkpoint } from "./checkpoint-schema";
+import { jigsawPictureSchema, type JigsawPicture } from "./jigsaw-schema";
 import { PHONEME_DRILL_CODE_PATTERN, lessonSchema, phonemeDrillSchema, vocabItemSchema, type Lesson, type PhonemeDrill, type VocabItem } from "./schema";
 
 /** `rule` names a content rule family (src/lib/content/rules/); the CLI groups problems by it. */
@@ -13,8 +15,9 @@ export type LoadedLesson = { file: string; lesson: Lesson };
 export type LoadedVocab = { file: string; items: VocabItem[] };
 export type LoadedCheckpoint = { file: string; checkpoint: Checkpoint };
 export type LoadedPhonemeDrill = { file: string; drill: PhonemeDrill };
-/** `checkpoints` and `drills` are optional so content built without any (tests, fixtures) still compiles. */
-export type ContentData = { lessons: LoadedLesson[]; vocab: LoadedVocab[]; checkpoints?: LoadedCheckpoint[]; drills?: LoadedPhonemeDrill[]; failedVocabIds?: string[] };
+export type LoadedPicture = { file: string; picture: JigsawPicture };
+/** `checkpoints`, `drills` and `pictures` are optional so content built without any (tests, fixtures) still compiles. */
+export type ContentData = { lessons: LoadedLesson[]; vocab: LoadedVocab[]; checkpoints?: LoadedCheckpoint[]; drills?: LoadedPhonemeDrill[]; pictures?: LoadedPicture[]; failedVocabIds?: string[] };
 
 export class ContentError extends Error {
   constructor(readonly problems: Problem[]) {
@@ -185,8 +188,37 @@ export function readContent(root: string): ContentData & { problems: Problem[] }
       else drills.push({ file: display, drill: r.data });
     }
   }
-  return { lessons, vocab, checkpoints, drills, failedVocabIds, problems };
+
+  // jigsaw/ is optional: one picture per course week (docs/CONTENT_SCHEMA.md "ภาพจิ๊กซอว์"); the whole check is the schema
+  // plus "the week in the body is the week in the file name"
+  const pictures: LoadedPicture[] = [];
+  const jigsawDir = path.join(root, "jigsaw");
+  if (isDir(jigsawDir)) {
+    for (const e of fs.readdirSync(/*turbopackIgnore: true*/ jigsawDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const abs = path.join(jigsawDir, e.name);
+      const display = displayName(root, abs);
+      const week = pictureWeekOf(e.name);
+      if (!e.isFile() || week === null) {
+        problems.push({ file: display, message: "unexpected entry in jigsaw/ (only regular files named week-NN.json, NN = 01..53, are allowed)" });
+        continue;
+      }
+      const r = parseFile(abs, display, jigsawPictureSchema);
+      problems.push(...r.problems);
+      if (!r.data) continue;
+      if (r.data.week !== week) problems.push({ file: display, message: weekMismatch(r.data.week, week) });
+      else pictures.push({ file: display, picture: r.data });
+    }
+  }
+  return { lessons, vocab, checkpoints, drills, pictures, failedVocabIds, problems };
 }
+
+/** The week of a picture file name week-NN.json (01..53), or null. */
+function pictureWeekOf(name: string): number | null {
+  const m = /^week-(\d{2})\.json$/.exec(name);
+  const week = m ? Number(m[1]) : 0;
+  return week >= 1 && week <= PICTURE_WEEKS ? week : null;
+}
+const weekMismatch = (inFile: number, inName: number) => `the file says week ${inFile} but its name is for week ${inName} (rename the file or fix week)`;
 
 const PHONEME_DRILL_FILE = /^phoneme-([a-z]+)\.json$/;
 const codeMismatch = (inFile: string, inName: string) => `the file says phoneme "${inFile}" but its name is for "${inName}" (rename the file or fix phoneme)`;
@@ -223,6 +255,18 @@ export function loadPhonemeDrill(code: string, root = defaultRoot()): PhonemeDri
   const r = parseFile(abs, display, phonemeDrillSchema);
   if (!r.data) throw new ContentError(r.problems);
   if (r.data.phoneme !== code) throw new ContentError([{ file: display, message: codeMismatch(r.data.phoneme, code) }]);
+  return r.data;
+}
+
+/** The picture of course week `week` (content/jigsaw/week-NN.json); throws ContentError when the week cannot have one, or the file is missing or invalid. */
+export function loadJigsawPicture(week: number, root = defaultRoot()): JigsawPicture {
+  if (!Number.isInteger(week) || week < 1 || week > PICTURE_WEEKS) throw new ContentError([{ file: "jigsaw", message: `${week} is not a course week (1..${PICTURE_WEEKS})` }]);
+  const abs = path.join(root, "jigsaw", `week-${String(week).padStart(2, "0")}.json`);
+  const display = displayName(root, abs);
+  if (!fs.existsSync(abs)) throw new ContentError([{ file: display, message: "file not found" }]);
+  const r = parseFile(abs, display, jigsawPictureSchema);
+  if (!r.data) throw new ContentError(r.problems);
+  if (r.data.week !== week) throw new ContentError([{ file: display, message: weekMismatch(r.data.week, week) }]);
   return r.data;
 }
 
