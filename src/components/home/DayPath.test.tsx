@@ -48,4 +48,14 @@ describe("DayPath", () => {
     const { container } = render(<DayPath focus={1} finishedThrough={0} />);
     expect(container.innerHTML).not.toMatch(/#[0-9a-f]{3,6}\b|rgb\(|var\(--/i);
   });
+
+  it("gives way to the day heading at 360px: it may shrink (no fixed or minimum width), up to 120px", () => {
+    const { container } = render(<DayPath focus={120} finishedThrough={119} />);
+    const svg = container.querySelector("svg")!;
+    expect(svg).not.toHaveAttribute("width");
+    const cls = svg.getAttribute("class")!;
+    expect(cls).toMatch(/\bmin-w-0\b/);
+    expect(cls).toMatch(/\bmax-w-\[120px\]/);
+    expect(cls).not.toMatch(/(^|\s)w-\[120px\]/);
+  });
 });
