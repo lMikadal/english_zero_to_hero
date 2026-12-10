@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readContent } from "./loader";
-import { allVocabEntries, getCheckpoint, getLesson, getPhonemeDrill, hasJigsawPicture, PHONEME_DRILL_FAILURE_TTL_MS, getTaughtWords, getTeachingDays, getVocabEntry, getVocabLookup, sharedHeadwordPos, vocabReader } from "./repo";
+import { allVocabEntries, getCheckpoint, getLesson, getJigsawPicture, getPhonemeDrill, hasJigsawPicture, PHONEME_DRILL_FAILURE_TTL_MS, getTaughtWords, getTeachingDays, getVocabEntry, getVocabLookup, sharedHeadwordPos, vocabReader } from "./repo";
 
 const tmp: string[] = [];
 afterEach(() => {
@@ -316,7 +316,9 @@ describe("getPhonemeDrill caches a broken file for a short time (production)", (
   });
 });
 
-describe("hasJigsawPicture", () => {
+describe("getJigsawPicture and hasJigsawPicture", () => {
+  const frame = { d: "M 10 10 H 290 V 290 H 10 Z M 150 10 V 290 M 10 150 H 290", stroke: "fg", fill: "none", width: 3 };
+  const valid = (week: number) => JSON.stringify({ week, title: { en: "Hello", th: "สวัสดี" }, shapes: [frame] });
   const rootWith = (files: Record<string, string>) => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "repo-"));
     tmp.push(root);
@@ -324,24 +326,60 @@ describe("hasJigsawPicture", () => {
     for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(root, "jigsaw", name), text);
     return root;
   };
-  it("is true when content/jigsaw/week-NN.json exists and names its own week", () => {
-    const root = rootWith({ "week-01.json": JSON.stringify({ week: 1, title: { en: "x", th: "x" }, shapes: [] }), "week-12.json": '{"week":12}' });
+  it("is true / the parsed picture when content/jigsaw/week-NN.json is a valid picture of its own week", () => {
+    const root = rootWith({ "week-01.json": valid(1), "week-12.json": valid(12) });
     expect(hasJigsawPicture(1, root)).toBe(true);
     expect(hasJigsawPicture(12, root)).toBe(true);
+    expect(getJigsawPicture(12, root)).toEqual(JSON.parse(valid(12)));
   });
-  it("is false when the file is missing, and when the folder itself is missing", () => {
-    expect(hasJigsawPicture(2, rootWith({ "week-01.json": '{"week":1}' }))).toBe(false);
+  it("is false / null when the file is missing, and when the folder itself is missing", () => {
+    expect(hasJigsawPicture(2, rootWith({ "week-01.json": valid(1) }))).toBe(false);
+    expect(getJigsawPicture(2, rootWith({ "week-01.json": valid(1) }))).toBeNull();
     const bare = fs.mkdtempSync(path.join(os.tmpdir(), "repo-"));
     tmp.push(bare);
     expect(hasJigsawPicture(1, bare)).toBe(false);
+    expect(getJigsawPicture(1, bare)).toBeNull();
   });
-  it.each([0, 54, 1.5, Number.NaN])("is false for a week that cannot exist (%s)", (week) => {
-    expect(hasJigsawPicture(week, rootWith({ "week-01.json": '{"week":1}' }))).toBe(false);
+  it.each([0, 54, 1.5, Number.NaN])("is false / null for a week that cannot exist (%s)", (week) => {
+    expect(hasJigsawPicture(week, rootWith({ "week-01.json": valid(1) }))).toBe(false);
+    expect(getJigsawPicture(week, rootWith({ "week-01.json": valid(1) }))).toBeNull();
   });
-  it("throws for a file that exists but is not JSON or names another week (never serves broken content)", () => {
-    const root = rootWith({ "week-01.json": "{not json", "week-02.json": '{"week":3}', "week-03.json": "[3]" });
-    expect(() => hasJigsawPicture(1, root)).toThrow();
-    expect(() => hasJigsawPicture(2, root)).toThrow();
-    expect(() => hasJigsawPicture(3, root)).toThrow();
+  it("throws for a file that exists but is not a valid picture of that week (never serves broken content)", () => {
+    const root = rootWith({
+      "week-01.json": "{not json",
+      "week-02.json": valid(3),
+      "week-03.json": "[3]",
+      "week-04.json": '{"week":4}', // the old minimal check passed this; "exists" now means "valid"
+      "week-05.json": JSON.stringify({ week: 5, title: { en: "a", th: "ก" }, shapes: [{ ...frame, stroke: "#ff0000" }] }),
+      "week-06.json": JSON.stringify({ week: 6, title: { en: "a", th: "ก" }, shapes: [{ ...frame, d: "M 10 10 L 400 10" }] }),
+    });
+    for (const week of [1, 2, 3, 4, 5, 6]) {
+      expect(() => hasJigsawPicture(week, root), `week ${week}`).toThrow();
+      expect(() => getJigsawPicture(week, root), `week ${week}`).toThrow();
+    }
+  });
+  it("in production reads each file once (cached), the missing ones too", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    try {
+      const root = rootWith({ "week-01.json": valid(1) });
+      const reads = vi.spyOn(fs, "readFileSync");
+      const exists = vi.spyOn(fs, "existsSync");
+      for (let k = 0; k < 3; k++) {
+        expect(hasJigsawPicture(1, root)).toBe(true);
+        expect(getJigsawPicture(1, root)?.week).toBe(1);
+        expect(hasJigsawPicture(2, root)).toBe(false);
+      }
+      expect(reads.mock.calls.filter(([p]) => String(p).includes(path.join("jigsaw", "week-01.json")))).toHaveLength(1);
+      expect(exists.mock.calls.filter(([p]) => String(p).includes(path.join("jigsaw", "week-02.json")))).toHaveLength(1);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+});
+
+describe("the real content/jigsaw/ pictures", () => {
+  it("weeks 1 and 2 have a valid picture", () => {
+    expect(getJigsawPicture(1, realRoot)?.week).toBe(1);
+    expect(getJigsawPicture(2, realRoot)?.week).toBe(2);
   });
 });
