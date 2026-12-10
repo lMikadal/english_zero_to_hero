@@ -159,6 +159,7 @@ export function ReviewSession({ queue, sink, now, serverCards, onContinue }: Rev
           always mounted so screen readers announce what the last rating did (guard: ReviewSession.test.tsx). */}
       <div
         data-testid="action-bar"
+          data-action-bar=""
         className={`sticky bottom-0 mt-auto -mx-5 flex flex-col gap-3 px-5 ${back ? "border-t border-line bg-card pt-3.5" : "bg-bg"} pb-[max(1.5rem,env(safe-area-inset-bottom))]`}
       >
         <div

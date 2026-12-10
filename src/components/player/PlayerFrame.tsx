@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref } from "react";
+import { CheckSlotContext } from "@/components/exercises/ui/CheckButton";
 import type { LeaveAsk } from "./leave";
 import { LeaveSheet } from "./LeaveSheet";
 
@@ -45,6 +46,8 @@ export function PlayerFrame({
   children: ReactNode;
 }) {
   const [asking, setAsking] = useState(false);
+  // The bar's place for the exercise's check button (CheckSlotContext). Set when the bar mounts, before the first paint.
+  const [checkSlot, setCheckSlot] = useState<HTMLDivElement | null>(null);
   const exit = useRef<HTMLAnchorElement>(null);
   const refocus = useRef(false);
   const onExit = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -89,15 +92,19 @@ export function PlayerFrame({
           {note}
         </header>
 
-        {children}
+        <CheckSlotContext.Provider value={checkSlot}>{children}</CheckSlotContext.Provider>
 
-        {/* Sticky bottom bar: the feedback and ถัดไป stay on screen however long the exercise is. mt-auto keeps it at
-            the bottom of a short page. Only one primary action is shown at a time (guard: LessonPlayer.one-action.test.tsx). */}
+        {/* Sticky bottom bar: ตรวจคำตอบ before the answer, then the feedback and ถัดไป, stay on screen however long the
+            exercise is. It is in the flow after the step, so the end of the step is never under it. mt-auto keeps it at the
+            bottom of a short page. Only one primary action is shown at a time (guard: LessonPlayer.one-action.test.tsx). */}
         <div
           data-testid="action-bar"
+          data-action-bar=""
           className={`sticky bottom-0 mt-auto -mx-5 flex flex-col gap-3 px-5 ${BAR[look]} pb-[max(1.5rem,env(safe-area-inset-bottom))]`}
         >
           {bar}
+          {/* the exercise's check button is drawn here (CheckButton portal); `contents`: no box, so no gap while it is empty */}
+          <div ref={setCheckSlot} className="contents" />
         </div>
       </main>
       {asking && leave && <LeaveSheet ask={leave} onClose={close} />}
