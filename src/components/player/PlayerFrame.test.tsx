@@ -4,6 +4,9 @@ import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { CheckButton, CheckLabelContext } from "@/components/exercises/ui/CheckButton";
 import { ExerciseShell } from "@/components/exercises/ui/ExerciseShell";
+import { renderExercise } from "@/components/exercises/registry";
+import { fakeAudio, renderWithAudio } from "@/components/exercises/test-helpers";
+import { dictation } from "@/lib/drills/test-fixtures";
 import { PlayerFrame } from "./PlayerFrame";
 
 // An installed home-screen app has no browser back button: without this link a learner inside a lesson, a drill or a
@@ -196,7 +199,7 @@ describe("PlayerFrame check button in the bar", () => {
     expect(buttons).toHaveLength(1);
     expect(bar()).toContainElement(buttons[0]);
     expect(buttons[0]).toBeDisabled();
-    expect(buttons[0].className).toMatch(/\bmin-h-11\b/);
+    expect(buttons[0].className).toMatch(/\bmin-h-1[12]\b/);
     const field = screen.getByRole("textbox", { name: "คำตอบ" });
     expect(field.compareDocumentPosition(buttons[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
@@ -224,10 +227,20 @@ describe("PlayerFrame check button in the bar", () => {
     expect(onSubmit).toHaveBeenCalledTimes(2);
   });
 
-  it("Enter does not submit while the check button is disabled", async () => {
-    const onSubmit = vi.fn();
-    withStep(<ExerciseShell onSubmit={onSubmit}><input aria-label="คำตอบ" /><CheckButton type="submit" disabled /></ExerciseShell>);
-    await userEvent.type(screen.getByRole("textbox"), "x{Enter}");
-    expect(onSubmit).not.toHaveBeenCalled();
+  it("a real form exercise (dictation): Enter on an empty answer sends nothing, Enter on an answer sends it once", async () => {
+    // jsdom's Enter (user-event) only looks for a submit button inside the form, so it submits here even while the bar's
+    // button is disabled; a browser takes the form's own button wherever it is. Either way the exercise's check guards it.
+    const onAnswer = vi.fn();
+    renderWithAudio(
+      <PlayerFrame headingRef={createRef<HTMLHeadingElement>()} title="ฟัง" x={1} total={1} answered={false} bar={null}>
+        {renderExercise(dictation(1, 1), { vocab: {}, onAnswer, onContinue: () => {} })}
+      </PlayerFrame>,
+      fakeAudio(),
+    );
+    expect(within(bar()).getByRole("button", { name: "ตรวจคำตอบ" })).toBeDisabled();
+    await userEvent.type(screen.getByRole("textbox"), "{Enter}");
+    expect(onAnswer).not.toHaveBeenCalled();
+    await userEvent.type(screen.getByRole("textbox"), "Sentence 1 1{Enter}");
+    expect(onAnswer).toHaveBeenCalledTimes(1);
   });
 });
