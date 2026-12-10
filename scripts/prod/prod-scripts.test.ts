@@ -177,7 +177,7 @@ describe("check-env.sh: the optional AI settings (docs/plans/ai-plan.md)", () =>
   it("no AI message of the script prints a value (only names and what is allowed)", () => {
     const sh = fs.readFileSync(script("check-env.sh"), "utf8");
     const ai = sh.slice(sh.indexOf("# Claude-backed features"));
-    const messages = ai.split("\n").filter((l) => /\b(fail|warn) "/.test(l));
+    const messages = [...ai.matchAll(/\b(?:fail|warn) "([^"]*)"/g)].map((m) => m[1]);
     expect(messages.length).toBeGreaterThan(0);
     for (const m of messages) expect(m, m).not.toMatch(/\$(enabled|model|cap|ai_key|\{?[a-z_]+\}?=)|=\$/);
   });

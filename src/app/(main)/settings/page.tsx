@@ -14,6 +14,9 @@ import { SPEED_COOKIE, parseSpeed } from "@/lib/audio/speed";
 import { getCurrentUserId } from "@/lib/server/current-user";
 import { THEME_COOKIE, parseTheme } from "@/lib/theme/theme";
 
+// The AI status line reads the server's environment: render per request, never bake it in at build time.
+export const dynamic = "force-dynamic";
+
 export default async function SettingsPage() {
   const jar = await cookies();
   const theme = parseTheme(jar.get(THEME_COOKIE)?.value);

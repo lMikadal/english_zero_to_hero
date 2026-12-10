@@ -70,18 +70,19 @@ if [ -n "$(printf '%s' "$(get ALLOWED_IPS)" | tr -d ' ,')" ] && [ "$bind" != "12
 fi
 
 # Claude-backed features (docs/plans/ai-plan.md, docs/DEPLOYMENT.md): all optional, empty = off. Checked here so a typo is
-# caught before anything starts; the app itself would only turn the feature off. The key is never printed.
+# caught before anything starts; the app itself would only turn the feature off. No AI message prints a value (a key pasted
+# after the wrong '=' would otherwise end up on screen and in logs): only the variable name and what is allowed.
 # The model list must equal AI_MODELS in src/lib/ai/config.ts (scripts/prod/prod-scripts.test.ts checks it).
 ai_models="claude-haiku-5-5 claude-sonnet-5-5 claude-opus-5-5"
 ai_key=$(get ANTHROPIC_API_KEY)
 for feature in WRITING CONVERSATION; do
   enabled=$(get "AI_${feature}_ENABLED")
-  case "$enabled" in ''|true|false) ;; *) fail "AI_${feature}_ENABLED=$enabled in $file must be true or false (or empty = off) (ต้องเป็น true หรือ false)" ;; esac
+  case "$enabled" in ''|true|false) ;; *) fail "AI_${feature}_ENABLED in $file must be true or false (or empty = off). The value is not shown in case it is the key (ต้องเป็น true หรือ false)" ;; esac
   model=$(get "AI_${feature}_MODEL")
   if [ -n "$model" ]; then
     case " $ai_models " in
       *" $model "*) ;;
-      *) fail "AI_${feature}_MODEL=$model in $file is not a known model id. Use one of: $ai_models (ชื่อโมเดลไม่ถูกต้อง)" ;;
+      *) fail "AI_${feature}_MODEL in $file is not a known model id. Use one of: $ai_models. The value is not shown in case it is the key (ชื่อโมเดลไม่ถูกต้อง)" ;;
     esac
   fi
   if [ "$enabled" = true ] && [ -z "$ai_key" ]; then
@@ -94,6 +95,6 @@ done
 cap=$(get AI_MONTHLY_CAP_USD)
 if [ -n "$cap" ]; then
   printf %s "$cap" | grep -Eq '^[0-9]+(\.[0-9]+)?$' && printf %s "$cap" | grep -Eq '[1-9]' ||
-    fail "AI_MONTHLY_CAP_USD=$cap in $file must be a number above 0 such as 2 or 2.50 (or empty = no cap of the app's own) (ต้องเป็นตัวเลขมากกว่า 0)"
+    fail "AI_MONTHLY_CAP_USD in $file must be a number above 0 such as 2 or 2.50 (or empty = no cap of the app's own). The value is not shown in case it is the key (ต้องเป็นตัวเลขมากกว่า 0)"
 fi
 [ -z "$(get AI_CLIENT)" ] || fail "AI_CLIENT must not be set in $file: the fake Claude client is for tests only (ห้ามตั้ง AI_CLIENT ในเครื่องจริง)"
