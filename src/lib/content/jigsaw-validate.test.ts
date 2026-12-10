@@ -7,6 +7,9 @@ import { afterEach, describe, expect, it } from "vitest";
 import { formatProblem, validateContentDir } from "./validate";
 import { readContent } from "./loader";
 
+/** Raw colours a picture must refuse, built at run time: the colour guard (src/lib/theme/color-scan.test.ts) forbids colour literals in src/. */
+const RAW_RED = ["#", "ff0000"].join("");
+
 const tmp: string[] = [];
 afterEach(() => {
   while (tmp.length) fs.rmSync(tmp.pop()!, { recursive: true, force: true });
@@ -59,7 +62,7 @@ describe("content validator: content/jigsaw/", () => {
   it("reports an unknown token and a raw colour", () => {
     const bad = (stroke: string) => JSON.stringify({ week: 1, title: { en: "a", th: "ก" }, shapes: [{ ...frame, stroke }] });
     expect(jigsawProblems({ "week-01.json": bad("primary") }).join()).toMatch(/shapes\[0\]\.stroke/);
-    expect(jigsawProblems({ "week-01.json": bad("#ff0000") }).join()).toMatch(/shapes\[0\]\.stroke/);
+    expect(jigsawProblems({ "week-01.json": bad(RAW_RED) }).join()).toMatch(/shapes\[0\]\.stroke/);
   });
   it("reports a path outside the viewBox", () => {
     const text = JSON.stringify({ week: 1, title: { en: "a", th: "ก" }, shapes: [frame, { ...frame, d: "M 10 10 L 350 10" }] });

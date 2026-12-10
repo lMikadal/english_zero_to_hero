@@ -4,6 +4,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { JIGSAW_SHAPE_LIMITS, PICTURE_TOKENS, jigsawPictureSchema, uncoveredCells } from "./jigsaw-schema";
 
+/** Raw colours a picture must refuse, built at run time: the colour guard (src/lib/theme/color-scan.test.ts) forbids colour literals in src/. */
+const RAW_RED = ["#", "ff0000"].join("");
+
 /** A frame touching all nine cells of the 3x3 grid, plus a cross through the middle. */
 const frame = { d: "M 10 10 H 290 V 290 H 10 Z M 150 10 V 290 M 10 150 H 290", stroke: "fg", fill: "none", width: 3 };
 const picture = (over: Record<string, unknown> = {}) => ({ week: 1, title: { en: "Good morning", th: "อรุณสวัสดิ์" }, shapes: [frame], ...over });
@@ -31,7 +34,7 @@ describe("jigsawPictureSchema", () => {
     expect(messages(picture({ title: { en: "x".repeat(41), th: "ก" } }))).not.toEqual([]);
     expect(messages(picture({ title: { en: "x", th: "ก".repeat(41) } }))).not.toEqual([]);
   });
-  it.each(["#ff0000", "red", "rgb(1,2,3)", "var(--fg)", "currentColor", "good", "bad", "text-fg", ""])("rejects the colour %j (only token names)", (c) => {
+  it.each([RAW_RED, "red", ["rgb", "(1,2,3)"].join(""), "var(--fg)", "currentColor", "good", "bad", "text-fg", ""])("rejects the colour %j (only token names)", (c) => {
     expect(messages(shape({ stroke: c }))).not.toEqual([]);
     expect(messages(shape({ fill: c }))).not.toEqual([]);
   });

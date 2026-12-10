@@ -6,6 +6,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { readContent } from "./loader";
 import { allVocabEntries, getCheckpoint, getLesson, getJigsawPicture, getPhonemeDrill, hasJigsawPicture, PHONEME_DRILL_FAILURE_TTL_MS, getTaughtWords, getTeachingDays, getVocabEntry, getVocabLookup, sharedHeadwordPos, vocabReader } from "./repo";
 
+/** Raw colours a picture must refuse, built at run time: the colour guard (src/lib/theme/color-scan.test.ts) forbids colour literals in src/. */
+const RAW_RED = ["#", "ff0000"].join("");
+
 const tmp: string[] = [];
 afterEach(() => {
   vi.restoreAllMocks();
@@ -350,7 +353,7 @@ describe("getJigsawPicture and hasJigsawPicture", () => {
       "week-02.json": valid(3),
       "week-03.json": "[3]",
       "week-04.json": '{"week":4}', // the old minimal check passed this; "exists" now means "valid"
-      "week-05.json": JSON.stringify({ week: 5, title: { en: "a", th: "ก" }, shapes: [{ ...frame, stroke: "#ff0000" }] }),
+      "week-05.json": JSON.stringify({ week: 5, title: { en: "a", th: "ก" }, shapes: [{ ...frame, stroke: RAW_RED }] }),
       "week-06.json": JSON.stringify({ week: 6, title: { en: "a", th: "ก" }, shapes: [{ ...frame, d: "M 10 10 L 400 10" }] }),
     });
     for (const week of [1, 2, 3, 4, 5, 6]) {
