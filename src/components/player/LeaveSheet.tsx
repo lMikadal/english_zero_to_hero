@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useId, useRef, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef } from "react";
 import { buttonClass } from "@/components/ui/button-styles";
 import type { LeaveAsk } from "./leave";
 
 /**
  * The "leave?" sheet of the player's × (design/ui-v3/mockups/lesson-exit.html): a modal dialog at the bottom of the screen.
  * Staying is the main action and takes focus; leaving is a link home (client-side, so the answer queue keeps sending).
- * Escape and a tap on the backdrop close it; Tab stays inside. The caller puts focus back on × when it closes.
+ * Escape and a tap on the backdrop close it; Tab stays inside; the page behind does not scroll. The caller puts focus back on ×.
  */
 export function LeaveSheet({ ask, onClose }: { ask: LeaveAsk; onClose(): void }) {
   const id = useId();
@@ -18,29 +18,44 @@ export function LeaveSheet({ ask, onClose }: { ask: LeaveAsk; onClose(): void })
     stay.current?.focus();
   }, []);
 
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "Escape") {
-      e.preventDefault();
-      onClose();
-      return;
-    }
-    if (e.key !== "Tab") return;
-    const items = Array.from(panel.current?.querySelectorAll<HTMLElement>("button, a[href]") ?? []);
-    if (items.length === 0) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  };
+  // Keys are heard on the document: a tap on the sheet's text moves focus to the page, and Escape and Tab must still work.
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = Array.from(panel.current?.querySelectorAll<HTMLElement>("button, a[href]") ?? []);
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const inside = panel.current?.contains(document.activeElement) ?? false;
+      if (!inside || (!e.shiftKey && document.activeElement === last)) {
+        e.preventDefault();
+        (e.shiftKey && !inside ? last : first).focus();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
+  // `inert` on the page stops taps and focus, not scrolling: hold the page still while the sheet is open.
+  useEffect(() => {
+    const before = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = before;
+    };
+  }, []);
 
   return (
-    <div className="fixed inset-0 z-50" onKeyDown={onKeyDown}>
-      <div data-testid="leave-backdrop" aria-hidden="true" className="absolute inset-0 bg-bg/70" onClick={onClose} />
+    <div className="fixed inset-0 z-50">
+      <div data-testid="leave-backdrop" aria-hidden="true" className="absolute inset-0 touch-none bg-bg/70" onClick={onClose} />
       <div
         ref={panel}
         role="dialog"

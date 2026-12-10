@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState, type MouseEvent, type ReactNode, type Ref } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref } from "react";
 import type { LeaveAsk } from "./leave";
 import { LeaveSheet } from "./LeaveSheet";
 
@@ -46,15 +46,23 @@ export function PlayerFrame({
 }) {
   const [asking, setAsking] = useState(false);
   const exit = useRef<HTMLAnchorElement>(null);
+  const refocus = useRef(false);
   const onExit = (e: MouseEvent<HTMLAnchorElement>) => {
     if (!leave) return; // nothing to lose: leave at once
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // a new tab or window: the browser's business
     e.preventDefault();
     setAsking(true);
   };
-  const close = () => {
+  const close = useCallback(() => {
+    refocus.current = true;
     setAsking(false);
+  }, []);
+  // After the render that takes `inert` off the page: while it is on, × cannot take focus.
+  useEffect(() => {
+    if (asking || !refocus.current) return;
+    refocus.current = false;
     exit.current?.focus();
-  };
+  }, [asking]);
   const look = !answered ? "none" : tone ?? "plain";
 
   return (

@@ -332,5 +332,5 @@ export function Feedback({ type, grade, lines }: { type: ExerciseType; grade: Gr
     );
     tone = "text-bad-fg";
   }
-  return <div id={FEEDBACK_ID} role="status" className={`max-h-[30dvh] overflow-y-auto ${body ? tone : ""}`}>{body}</div>;
+  return <div id={FEEDBACK_ID} role="status" className={`-mx-1 max-h-[30dvh] overflow-y-auto px-1 ${body ? tone : ""}`}>{body}</div>;
 }
