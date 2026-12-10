@@ -5,7 +5,9 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import {
   activityDays,
   attempts,
+  checkIns,
   checkpointResults,
+  jigsawPieces,
   profiles,
   progress,
   pushSubscriptions,
@@ -512,5 +514,49 @@ describe("activity_days", () => {
     expect(await pgErrorCode(db.insert(activityDays).values({ userId: "nobody", localDate: "2026-11-25" }))).toBe(FK);
     await db.delete(user).where(eq(user.id, id));
     expect(await db.select().from(activityDays)).toHaveLength(0);
+  });
+});
+
+describe("check_ins", () => {
+  it("one row per user and local date; id unique; source button|backfill; cascades with the user", async () => {
+    const id = await newUser();
+    await newUser("other");
+    const at = new Date("2026-12-10T01:00:00Z");
+    await db.insert(checkIns).values({ userId: id, localDate: "2026-12-10", id: randomUUID(), checkedInAt: at, source: "button" });
+    expect(await pgErrorCode(db.insert(checkIns).values({ userId: id, localDate: "2026-12-10", id: randomUUID(), checkedInAt: at, source: "button" }))).toBe(UNIQUE);
+    // the same date for another user is fine; the same request id is not
+    const shared = randomUUID();
+    await db.insert(checkIns).values({ userId: "other", localDate: "2026-12-10", id: shared, checkedInAt: at, source: "button" });
+    expect(await pgErrorCode(db.insert(checkIns).values({ userId: id, localDate: "2026-12-11", id: shared, checkedInAt: at, source: "button" }))).toBe(UNIQUE);
+    expect(await pgErrorCode(db.execute(dsql`INSERT INTO check_ins (user_id, local_date, id, checked_in_at, source) VALUES (${id}, '2026-12-12', ${randomUUID()}, now(), 'gift')`))).toBe(CHECK);
+    expect(await pgErrorCode(db.execute(dsql`INSERT INTO check_ins (user_id, local_date, id, checked_in_at) VALUES (${id}, '2026-12-12', ${randomUUID()}, now())`))).toBe(NOT_NULL);
+    expect(await pgErrorCode(db.insert(checkIns).values({ userId: "nobody", localDate: "2026-12-10", id: randomUUID(), checkedInAt: at, source: "button" }))).toBe(FK);
+    const [row] = await db.select().from(checkIns).where(eq(checkIns.userId, id));
+    expect(row.createdAt).toBeInstanceOf(Date);
+    await db.delete(user).where(eq(user.id, id));
+    expect((await db.select().from(checkIns)).map((r) => r.userId)).toEqual(["other"]);
+  });
+});
+
+describe("jigsaw_pieces", () => {
+  const piece = (userId: string, over: Partial<typeof jigsawPieces.$inferInsert> = {}): typeof jigsawPieces.$inferInsert => ({
+    userId, week: 1, piece: 0, id: randomUUID(), cost: 4, ...over,
+  });
+  it("one row per user, week and piece; week 1..53, piece 0..8, cost > 0; id unique; cascades with the user", async () => {
+    const id = await newUser();
+    await db.insert(jigsawPieces).values(piece(id));
+    expect(await pgErrorCode(db.insert(jigsawPieces).values(piece(id)))).toBe(UNIQUE);
+    await db.insert(jigsawPieces).values(piece(id, { week: 53, piece: 8 }));
+    for (const bad of [{ week: 0 }, { week: 54 }, { piece: -1 }, { piece: 9 }, { cost: 0 }, { cost: -4 }]) {
+      expect(await pgErrorCode(db.insert(jigsawPieces).values(piece(id, { week: 2, piece: 1, ...bad }))), JSON.stringify(bad)).toBe(CHECK);
+    }
+    const shared = randomUUID();
+    await db.insert(jigsawPieces).values(piece(id, { week: 2, id: shared }));
+    expect(await pgErrorCode(db.insert(jigsawPieces).values(piece(id, { week: 3, id: shared })))).toBe(UNIQUE);
+    expect(await pgErrorCode(db.insert(jigsawPieces).values(piece("nobody")))).toBe(FK);
+    const [row] = await db.select().from(jigsawPieces).where(eq(jigsawPieces.week, 53));
+    expect(row.boughtAt).toBeInstanceOf(Date);
+    await db.delete(user).where(eq(user.id, id));
+    expect(await db.select().from(jigsawPieces)).toHaveLength(0);
   });
 });
