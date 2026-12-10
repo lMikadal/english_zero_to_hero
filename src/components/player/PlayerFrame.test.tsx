@@ -123,6 +123,43 @@ describe("PlayerFrame exit", () => {
     expect(exit()).toHaveFocus();
   });
 
+  it("Escape still closes it after focus was lost (a tap on the sheet's text moves focus to the page)", async () => {
+    frame({ leave: LEAVE });
+    await userEvent.click(exit());
+    (document.activeElement as HTMLElement).blur();
+    expect(document.body).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("Tab from outside the sheet goes into it", async () => {
+    frame({ leave: LEAVE });
+    await userEvent.click(exit());
+    (document.activeElement as HTMLElement).blur();
+    await userEvent.tab();
+    expect(screen.getByRole("button", { name: "เรียนต่อ" })).toHaveFocus();
+  });
+
+  it("the page behind does not scroll while the sheet is open, and scrolls again after", async () => {
+    document.body.style.overflow = "auto";
+    frame({ leave: LEAVE });
+    await userEvent.click(exit());
+    expect(document.body.style.overflow).toBe("hidden");
+    expect(screen.getByTestId("leave-backdrop").className).toMatch(/\btouch-none\b/);
+    await userEvent.keyboard("{Escape}");
+    expect(document.body.style.overflow).toBe("auto");
+    document.body.style.overflow = "";
+  });
+
+  it("a click meant for a new tab (Ctrl, Cmd, Shift or the middle button) is left to the browser", () => {
+    frame({ leave: LEAVE });
+    for (const init of [{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { button: 1 }]) {
+      const click = new MouseEvent("click", { bubbles: true, cancelable: true, ...init });
+      act(() => { exit().dispatchEvent(click); });
+      expect(screen.queryByRole("dialog")).toBeNull();
+    }
+  });
+
   it("keeps Tab inside the sheet in both directions", async () => {
     frame({ leave: LEAVE });
     await userEvent.click(exit());
