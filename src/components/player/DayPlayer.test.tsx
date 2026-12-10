@@ -39,6 +39,8 @@ describe("DayPlayer", () => {
       onRestoredSent: () => () => {},
       discardAll: () => {},
       learnBonus: vi.fn(),
+      checkIn: vi.fn(),
+      buyPiece: vi.fn(),
     };
     const day1 = readLesson(1);
     // one phoneme_intro only: no answer needed, just "ถัดไป"

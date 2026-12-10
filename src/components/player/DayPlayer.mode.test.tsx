@@ -36,6 +36,8 @@ function makeSink() {
     onRestoredSent: () => () => {},
     discardAll: () => {},
     learnBonus: vi.fn(),
+    checkIn: vi.fn(),
+    buyPiece: vi.fn(),
   } satisfies HttpSink;
 }
 
