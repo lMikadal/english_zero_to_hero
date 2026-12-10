@@ -1,7 +1,7 @@
 import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import SettingsPage from "./page";
+import SettingsPage, { dynamic } from "./page";
 
 const jar = vi.hoisted(() => ({ value: undefined as string | undefined, speed: undefined as string | undefined }));
 vi.mock("next/headers", () => ({
@@ -103,6 +103,10 @@ describe("Settings page", () => {
     expect(page.props.children.some((c) => c && c.type === PendingQueueCard)).toBe(true);
     render(await SettingsPage());
     expect(screen.queryByRole("region", { name: "รายการที่รอส่ง" })).toBeNull();
+  });
+
+  it("is rendered on every request (the AI status comes from the server's environment, never baked in at build time)", () => {
+    expect(dynamic).toBe("force-dynamic");
   });
 
   it("defaults to ตามเครื่อง without a cookie", async () => {

@@ -141,6 +141,33 @@ describe("client-safe files (and everything they import)", () => {
   });
 });
 
+/** Every source file under `root` whose first statement is "use client" (tests excluded), relative to `root`. */
+function useClientFiles(root: string): string[] {
+  const out: string[] = [];
+  const visit = (rel: string) => {
+    for (const e of fs.readdirSync(path.join(root, rel), { withFileTypes: true })) {
+      const r = rel ? `${rel}/${e.name}` : e.name;
+      if (e.isDirectory()) visit(r);
+      else if (/\.tsx?$/.test(e.name) && !/\.test\.tsx?$/.test(e.name) && FIRST_USE_CLIENT.test(fs.readFileSync(path.join(root, r), "utf8"))) out.push(r);
+    }
+  };
+  visit("");
+  return out.sort();
+}
+// "use client" as the first statement: only comments and blank lines may come before it
+const FIRST_USE_CLIENT = /^(?:\s|\/\/[^\n]*\n|\/\*[\s\S]*?\*\/)*["']use client["']/;
+
+describe("every \"use client\" file (found by scanning, no list to keep up to date)", () => {
+  const files = useClientFiles(src);
+  it("finds the client components", () => {
+    expect(files.length).toBeGreaterThan(20);
+    expect(files).toContain("components/player/DayPlayer.tsx");
+  });
+  it.each(files)("%s reaches nothing server-only", (file) => {
+    expect(findViolations(src, [file])).toEqual([]);
+  });
+});
+
 describe("the checker itself", () => {
   const dirs: string[] = [];
   afterEach(() => {
@@ -215,6 +242,17 @@ describe("the checker itself", () => {
       "a.ts": ['import "@/lib/ai/config";', 'import "./lib/ai/client";', 'import "@/lib/ai/status";'].join("\n"),
     });
     expect(findViolations(root, ["a.ts"]).map((v) => v.split(" -> ")[1])).toEqual(["@/lib/ai/config", "./lib/ai/client"]);
+  });
+  it("finds \"use client\" files on its own, so a new one importing the AI config is caught without a list", () => {
+    const root = project({
+      "lib/ai/config.ts": "export const a = 1;",
+      "components/New.tsx": '// a comment first\n"use client";\nimport { a } from "@/lib/ai/config";\nexport const N = a;',
+      "components/Server.tsx": 'import { a } from "@/lib/ai/config";\nexport const S = a;',
+      "components/Late.tsx": 'const x = 1;\n"use client";\nexport const L = x;',
+      "components/New.test.tsx": '"use client";\nimport "@/lib/ai/config";',
+    });
+    expect(useClientFiles(root)).toEqual(["components/New.tsx"]);
+    expect(findViolations(root, useClientFiles(root))).toEqual(["components/New.tsx -> @/lib/ai/config"]);
   });
   it("keeps repo.ts out of the client-safe list", () => {
     expect(CLIENT_SAFE).not.toContain("lib/content/repo.ts");

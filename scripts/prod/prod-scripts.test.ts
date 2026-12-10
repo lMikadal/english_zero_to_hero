@@ -159,6 +159,29 @@ describe("check-env.sh: the optional AI settings (docs/plans/ai-plan.md)", () =>
     expect(r.out + r.err).not.toContain("test-key-not-real");
   });
 
+  // built at run time so this file itself never holds a key-shaped string (src/lib/ai/secret-scan.test.ts)
+  const PASTED = ["sk", "ant", "api03", "Zz9".repeat(12)].join("-");
+  it.each([
+    ["AI_WRITING_MODEL", GOOD + KEY + `AI_WRITING_ENABLED=true\nAI_WRITING_MODEL=${PASTED}\n`],
+    ["AI_WRITING_ENABLED", GOOD + KEY + `AI_WRITING_ENABLED=${PASTED}\n`],
+    ["AI_MONTHLY_CAP_USD", GOOD + KEY + `AI_MONTHLY_CAP_USD=${PASTED}\n`],
+    ["AI_CLIENT", GOOD + KEY + `AI_CLIENT=${PASTED}\n`],
+  ])("a key pasted after %s= is refused and never printed", (name, content) => {
+    const r = run("check-env.sh", [envFile(content)]);
+    expect(r.code).not.toBe(0);
+    expect(r.err).toContain(name);
+    expect(r.out + r.err).not.toContain(PASTED);
+    expect(r.out + r.err).not.toContain("Zz9Zz9");
+  });
+
+  it("no AI message of the script prints a value (only names and what is allowed)", () => {
+    const sh = fs.readFileSync(script("check-env.sh"), "utf8");
+    const ai = sh.slice(sh.indexOf("# Claude-backed features"));
+    const messages = ai.split("\n").filter((l) => /\b(fail|warn) "/.test(l));
+    expect(messages.length).toBeGreaterThan(0);
+    for (const m of messages) expect(m, m).not.toMatch(/\$(enabled|model|cap|ai_key|\{?[a-z_]+\}?=)|=\$/);
+  });
+
   it("warns (and still starts) when a feature is switched on without a key: it stays off", () => {
     const r = run("check-env.sh", [envFile(GOOD + "AI_WRITING_ENABLED=true\nAI_WRITING_MODEL=claude-haiku-5-5\n")]);
     expect(r.code).toBe(0);

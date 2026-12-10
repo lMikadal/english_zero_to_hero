@@ -2,6 +2,7 @@
 // No Anthropic API key may ever be written into the repo: not in code, docs, the .env examples or test snapshots.
 // The owner puts the real key in .env / .env.prod themself (git-ignored; this test never opens them).
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -38,6 +39,25 @@ describe("no API key in the repo", () => {
     expect(files).toContain(".env.example");
     expect(files).toContain(".env.prod.example");
     expect(files.filter((f) => /^\.env/.test(f) && !f.endsWith(".example"))).toEqual([]);
+  });
+
+  it("also covers the root files a dump could be pasted into, and .github/", () => {
+    const files = scannedFiles().map((f) => path.relative(root, f));
+    for (const f of ["Makefile", "Dockerfile", "docker-compose.yml", "docker-compose.prod.yml", ".github/workflows/ci.yml"]) expect(files).toContain(f);
+  });
+
+  it("skips ignored folders only at the repo root: a folder named data or backups inside src/ is scanned", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "scan-"));
+    try {
+      for (const f of ["data/x.txt", "backups/x.txt", "node_modules/p/x.js", "src/data/x.ts", "src/backups/x.ts", "docs/data/x.md", "Makefile", ".env", ".env.prod"]) {
+        fs.mkdirSync(path.dirname(path.join(tmp, f)), { recursive: true });
+        fs.writeFileSync(path.join(tmp, f), "x");
+      }
+      const files = scannedFiles(tmp).map((f) => path.relative(tmp, f)).sort();
+      expect(files).toEqual(["Makefile", "docs/data/x.md", "src/backups/x.ts", "src/data/x.ts"]);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
   });
 
   it("the pattern catches a key-like string and lets a bare prefix through", () => {
