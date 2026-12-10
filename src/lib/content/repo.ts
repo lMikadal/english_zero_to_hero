@@ -9,7 +9,8 @@ import { acceptedSpellings } from "@/lib/answers/spell-word";
 import { BONUS_DIR, BONUS_LEVELS } from "@/lib/bonus/config";
 import { PICTURE_WEEKS } from "@/lib/rewards/config";
 import type { BonusDeck } from "@/lib/bonus/decks";
-import { loadCheckpoint, loadLesson, loadPhonemeDrill } from "./loader";
+import { loadCheckpoint, loadJigsawPicture, loadLesson, loadPhonemeDrill } from "./loader";
+import type { JigsawPicture } from "./jigsaw-schema";
 import { isCheckpointDay, type Checkpoint } from "./checkpoint-schema";
 import { PHONEME_DRILL_CODE_PATTERN, vocabItemSchema, type Lesson, type PhonemeDrill, type VocabItem } from "./schema";
 
@@ -239,25 +240,24 @@ export function getBonusDecks(root = defaultRoot()): BonusDeck[] {
   return decks;
 }
 
-const jigsawPictures = new Map<string, boolean>();
+const jigsawPictures = new Map<string, JigsawPicture | null>();
 
 /**
- * Whether the jigsaw picture of course week `week` exists (content/jigsaw/week-NN.json). Only "the file exists and is JSON
- * naming its own week" is checked here; the full picture schema and validator come with the pictures. A missing file (or
- * folder) is false; a file that exists but is not JSON or names another week throws (never serves broken content).
+ * The jigsaw picture of course week `week` (content/jigsaw/week-NN.json), parsed with the full picture schema, or null
+ * when the week cannot have one or has no file (or no folder). A file that exists but is not a valid picture of that week
+ * throws (never serves broken content); `content:validate` reports the same problems.
  */
-export function hasJigsawPicture(week: number, root = defaultRoot()): boolean {
-  if (!Number.isInteger(week) || week < 1 || week > PICTURE_WEEKS) return false;
+export function getJigsawPicture(week: number, root = defaultRoot()): JigsawPicture | null {
+  if (!Number.isInteger(week) || week < 1 || week > PICTURE_WEEKS) return null;
   const key = `${root}\0${week}`;
   if (cached() && jigsawPictures.has(key)) return jigsawPictures.get(key)!;
   const file = path.join(root, "jigsaw", `week-${String(week).padStart(2, "0")}.json`);
-  let exists = false;
-  if (fs.existsSync(file)) {
-    const raw: unknown = JSON.parse(fs.readFileSync(file, "utf8").replace(/^﻿/, ""));
-    const named = typeof raw === "object" && raw !== null && !Array.isArray(raw) ? (raw as { week?: unknown }).week : undefined;
-    if (named !== week) throw new Error(`${file}: "week" must be ${week}, got ${JSON.stringify(named)}`);
-    exists = true;
-  }
-  if (cached()) jigsawPictures.set(key, exists);
-  return exists;
+  const picture = fs.existsSync(file) ? loadJigsawPicture(week, root) : null; // an invalid file throws; a missing one is null
+  if (cached()) jigsawPictures.set(key, picture);
+  return picture;
+}
+
+/** Whether week `week` has a picture: "exists" means "valid" (the same schema as getJigsawPicture). Missing = false; broken = throws. */
+export function hasJigsawPicture(week: number, root = defaultRoot()): boolean {
+  return getJigsawPicture(week, root) !== null;
 }

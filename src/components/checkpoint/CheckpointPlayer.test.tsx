@@ -44,6 +44,8 @@ describe("CheckpointPlayer", () => {
     expect(screen.getByText("ออกเสียง")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "ยืนยันคำตอบ" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "ตรวจคำตอบ" })).toBeNull();
+    // ui-v3 audit #3: in the fixed bottom bar, not in the scrolling content
+    expect(screen.getByTestId("action-bar")).toContainElement(screen.getByRole("button", { name: "ยืนยันคำตอบ" }));
   });
 
   it("sends every first answer as a valid checkpoint attempt of one session, and nothing for the others", async () => {
