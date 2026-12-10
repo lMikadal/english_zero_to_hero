@@ -204,6 +204,14 @@ describe("PlayerFrame check button in the bar", () => {
     expect(field.compareDocumentPosition(buttons[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
+  it("inPlace keeps it in the step (multi-line answers: the bar is behind the iPhone keyboard)", () => {
+    withStep(<ExerciseShell><textarea aria-label="คำตอบ" /><CheckButton inPlace disabled /></ExerciseShell>);
+    const buttons = screen.getAllByRole("button", { name: "ตรวจคำตอบ" });
+    expect(buttons).toHaveLength(1);
+    expect(bar()).not.toContainElement(buttons[0]);
+    expect(buttons[0].className).toMatch(/\bmt-auto\b/);
+  });
+
   it("a hidden check button (after a result) leaves nothing in the bar", () => {
     withStep(<ExerciseShell><CheckButton disabled={false} hidden /></ExerciseShell>);
     expect(screen.queryByRole("button")).toBeNull();

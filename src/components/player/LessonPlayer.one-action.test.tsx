@@ -37,6 +37,7 @@ function render(day: number, exercises: Exercise[], audio = true) {
 
 const SELF_RATED = ["repeat_after_me", "shadowing", "speak_answer"];
 const FORM_TYPES = ["dictation", "translate_th_en", "fill_blank"];
+const MULTI_LINE = ["free_write", "use_in_sentence"];
 const checkButtons = () => screen.queryAllByRole("button", { name: "ตรวจคำตอบ" });
 const nextButtons = () => screen.queryAllByRole("button", { name: "ถัดไป" });
 const radio = (scope: HTMLElement | typeof screen, name: string) => within(scope as HTMLElement).getByRole("radio", { name });
@@ -108,8 +109,15 @@ describe("one primary action at a time (days 1-7, every exercise)", () => {
       // before an answer: ตรวจคำตอบ only, and disabled
       const check = await waitForCheck();
       expect(check).toBeDisabled();
-      // ui-v3 audit #3: in the fixed bottom bar, where ถัดไป will be, not in the scrolling content
-      expect(screen.getByTestId("action-bar")).toContainElement(check);
+      if (MULTI_LINE.includes(e.type)) {
+        // a multi-line answer: Return makes a new line and the bar is behind the iPhone keyboard, so the button stays in the
+        // content under the box, and the bar holds no button before the answer
+        expect(screen.getByTestId("action-bar")).not.toContainElement(check);
+        expect(screen.getByTestId("action-bar").querySelector("button")).toBeNull();
+      } else {
+        // ui-v3 audit #3: in the fixed bottom bar, where ถัดไป will be, not in the scrolling content
+        expect(screen.getByTestId("action-bar")).toContainElement(check);
+      }
       expect(nextButtons()).toHaveLength(0);
       await fillIn(e, vocab);
       // answered but not yet checked: still only ตรวจคำตอบ, now enabled

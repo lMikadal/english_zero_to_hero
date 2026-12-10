@@ -37,4 +37,21 @@ describe("CheckButton", () => {
     const { container } = render(<ExerciseShell onSubmit={() => {}}><CheckButton type="submit" disabled={false} /></ExerciseShell>);
     expect(container.querySelector("form")).toContainElement(screen.getByRole("button", { name: "ตรวจคำตอบ" }));
   });
+
+  it("every exercise whose answer is typed in a <textarea> keeps its check button in place (guard for new exercises)", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const dir = path.join(process.cwd(), "src/components/exercises");
+    const files = fs.readdirSync(dir).filter((f) => f.endsWith(".tsx") && !f.includes(".test."));
+    const multiLine = files.filter((f) => {
+      const src = fs.readFileSync(path.join(dir, f), "utf8");
+      return src.includes("<textarea") && src.includes("<CheckButton");
+    });
+    expect(multiLine.sort()).toEqual(["FreeWrite.tsx", "UseInSentence.tsx"]);
+    for (const f of multiLine) {
+      const uses = fs.readFileSync(path.join(dir, f), "utf8").match(/<CheckButton\b[^>]*>/g) ?? [];
+      expect(uses.length, f).toBeGreaterThan(0);
+      for (const u of uses) expect(u, f).toMatch(/\binPlace\b/);
+    }
+  });
 });
