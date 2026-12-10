@@ -32,21 +32,27 @@ function Icon({ name, className }: { name: NavIcon; className: string }) {
 /**
  * Floating capsule bar. The current menu is a raised accent circle with no visible label (its name stays for screen
  * readers) and the bar's top edge dips around it: `.nav-notch` (globals.css) masks the bar background with a circle
- * centred at --cx, the middle of the current menu's column. Cells are equal width, so --cx follows from the index.
- * The mask also removes the bar's 1px border there, so `.nav-ring` (a second layer with the same --cx) paints the
- * outline back as a thin circular band that follows the notch and meets the bar's top border at both ends.
+ * centred at --cx, the middle of the current menu's column. The mask also removes the bar's 1px border there, so
+ * `.nav-ring` paints the outline back as a thin circular band that follows the notch.
+ * The track holds --ci (index of the current menu) and --cn (number of menus); globals.css derives --cx from them for
+ * the notch, the ring and the circle (`.nav-dot`) and moves --ci with a transition, so a tap on another menu slides
+ * all three there together. The bar lives in the (main) layout, so it stays mounted between the four menu pages.
  */
 export function MainNav() {
   const pathname = usePathname();
   const active = NAV_ITEMS.findIndex((i) => isCurrent(i.href, pathname));
-  const n = NAV_ITEMS.length;
-  const cx = `calc(0.5rem + (100% - 1rem) * ${(Math.max(active, 0) + 0.5) / n})`;
-  const style = { ["--cx" as string]: cx };
+  const style = { ["--ci" as string]: Math.max(active, 0), ["--cn" as string]: NAV_ITEMS.length };
   return (
     <nav aria-label="เมนูหลัก" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-      <div className="relative mx-auto h-16 max-w-md">
-        <div aria-hidden="true" className={`absolute inset-0 rounded-3xl border border-line bg-surface ${active >= 0 ? "nav-notch" : ""}`} style={style} />
-        {active >= 0 && <div aria-hidden="true" className="nav-ring pointer-events-none absolute inset-0 rounded-3xl" style={style} />}
+      <div className="nav-track relative mx-auto h-16 max-w-md" style={style}>
+        <div aria-hidden="true" className={`absolute inset-0 rounded-3xl border border-line bg-surface ${active >= 0 ? "nav-notch" : ""}`} />
+        {active >= 0 && <div aria-hidden="true" className="nav-ring pointer-events-none absolute inset-0 rounded-3xl" />}
+        {/* before the links: the current link is drawn over the circle, so its focus ring is not covered */}
+        {active >= 0 && (
+          <span aria-hidden="true" className="nav-dot pointer-events-none absolute -top-[23px] flex size-[54px] -translate-x-1/2 items-center justify-center rounded-full bg-accent text-on-accent">
+            <Icon name={NAV_ITEMS[active].icon} className="size-6" />
+          </span>
+        )}
         <ul className="pointer-events-auto relative m-0 grid h-full list-none grid-cols-4 p-0 px-2">
           {NAV_ITEMS.map((item, i) => {
             const current = i === active;
@@ -59,9 +65,8 @@ export function MainNav() {
                 >
                   {current ? (
                     <>
-                      <span aria-hidden="true" className="absolute -top-[23px] left-1/2 flex size-[54px] -translate-x-1/2 items-center justify-center rounded-full bg-accent text-on-accent">
-                        <Icon name={item.icon} className="size-6" />
-                      </span>
+                      {/* the circle is drawn by .nav-dot; this keeps its raised area part of the link's tap target */}
+                      <span aria-hidden="true" className="absolute -top-[23px] left-1/2 size-[54px] -translate-x-1/2 rounded-full" />
                       <span className="sr-only">{item.label}</span>
                     </>
                   ) : (
