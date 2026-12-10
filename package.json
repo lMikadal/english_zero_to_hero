@@ -23,7 +23,8 @@
     "db:studio": "drizzle-kit studio --host 0.0.0.0",
     "content:validate": "tsx scripts/validate-content.ts",
     "vocab:oxford": "tsx scripts/oxford-levels.ts",
-    "vocab:bonus-todo": "tsx scripts/bonus-todo.ts"
+    "vocab:bonus-todo": "tsx scripts/bonus-todo.ts",
+    "jigsaw:preview": "tsx scripts/jigsaw-preview.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

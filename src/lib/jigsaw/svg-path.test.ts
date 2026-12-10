@@ -24,7 +24,7 @@ describe("parsePath: the safe path grammar of a picture shape", () => {
 
   it.each([
     ["", "empty"],
-    ["L 10 10", "must start with M"],
+    ["L 10 10", "must start with m"],
     ["m 10 10 l 5 5", "relative"],
     ["M 10 10 X 5 5", "unknown"],
     ["M 10 10 L 5", "number"],
