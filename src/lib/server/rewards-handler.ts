@@ -59,15 +59,6 @@ export async function handleCheckIn(body: unknown, { db, userId, now }: HandlerD
 export type PictureSource = { hasPicture(week: number): boolean };
 const repoPictures: PictureSource = { hasPicture: (week) => hasJigsawPicture(week) };
 
-function pictureExists(week: number, pictures: PictureSource): boolean {
-  try {
-    return pictures.hasPicture(week);
-  } catch (err) {
-    console.error(`[rewards] the picture of week ${week} failed to load:`, err);
-    return false;
-  }
-}
-
 /**
  * Buys one piece in ONE transaction: the profile row is locked FOR UPDATE first (the lock order of lesson completion), so
  * two purchases of the same learner run one after the other and the balance is read inside the lock (getRewards with the
@@ -78,7 +69,9 @@ export async function handleBuyPiece(body: unknown, { db, userId, now, pictures 
   const parsed = pieceRequestSchema.safeParse(body);
   if (!parsed.success) return { status: 400, body: { error: "invalid_body" } };
   const { id, week, piece } = parsed.data;
-  const exists = pictureExists(week, pictures); // file I/O outside the transaction: no lock is held while reading it
+  // File I/O outside the transaction: no lock is held while reading it. A file that is there but broken throws: a 500, which
+  // the offline queue retries, where a 409 no_picture would make it drop the purchase for a content bug.
+  const exists = pictures.hasPicture(week);
 
   return withTransactionRetry(db, async (tx): Promise<HandlerResult<PieceResponse>> => {
     const profile = await getProfile(tx, userId, { lock: "update" });
