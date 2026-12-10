@@ -223,3 +223,22 @@ describe("CheckpointPlayer", () => {
     expect(code).toMatch(/reveal:\s*false/);
   });
 });
+
+// audit #4: a checkpoint sitting IS resumed (findOpenSitting: answers that reached the server, within 24 hours of the first),
+// so the sheet says the answers are kept instead of "starts again".
+describe("CheckpointPlayer exit", () => {
+  const exit = () => screen.getByRole("link", { name: "ออก กลับหน้าแรก" });
+  it("leaves at once before any answer, and asks after one, saying the sitting can be continued", async () => {
+    setup();
+    await userEvent.click(exit());
+    expect(screen.queryByRole("dialog")).toBeNull();
+    const user = userEvent.setup();
+    await fillIn(all[0], user);
+    await confirm(all[0], user);
+    await userEvent.click(exit());
+    const dialog = screen.getByRole("dialog", { name: "ออกจากแบบทดสอบนี้?" });
+    expect(dialog).toHaveAccessibleDescription("คำตอบที่ตอบไปแล้วเก็บไว้ กลับมาทำต่อจากข้อที่ค้างไว้ได้ภายใน 24 ชั่วโมงหลังตอบข้อแรก");
+    expect(screen.getByRole("button", { name: "ทำต่อ" })).toHaveFocus();
+    expect(screen.getByRole("link", { name: "ออกจากแบบทดสอบ" })).toHaveAttribute("href", "/");
+  });
+});

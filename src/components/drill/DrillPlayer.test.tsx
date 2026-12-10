@@ -48,11 +48,11 @@ describe("DrillPlayer", () => {
     expect(screen.getByText("บทฝึก · เขียนตามคำบอก")).toBeInTheDocument();
     expect(screen.getByText("ข้อ 1 / 2")).toBeInTheDocument();
     await type("wrong words");
-    expect(screen.getByText("✗ ยังไม่ถูก")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("✗ ยังไม่ถูก");
     expect(screen.getByText("Sentence 1 1")).toBeInTheDocument(); // the right answer
     await next();
     await type("Sentence 1 2");
-    expect(screen.getByText("✓ ถูกต้อง")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("✓ ถูกต้อง");
     await next();
     expect(screen.getByText("END")).toBeInTheDocument(); // no retry round in a drill
     expect(sent.map((a) => [a.exerciseId, a.source, a.attemptNo, a.drill])).toEqual([
@@ -67,13 +67,13 @@ describe("DrillPlayer", () => {
     const { sent, finished } = setup("retest");
     expect(screen.getByText("บททดสอบ · เขียนตามคำบอก")).toBeInTheDocument();
     await type("wrong words");
-    expect(screen.queryByText("✗ ยังไม่ถูก")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).not.toHaveTextContent(/✗|ยังไม่ถูก/);
     expect(screen.queryByText("Sentence 1 1")).not.toBeInTheDocument();
     expect(screen.getByText("บันทึกคำตอบแล้ว")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "ตรวจคำตอบ" })).not.toBeInTheDocument(); // the checkpoint's wording: ยืนยันคำตอบ
     await next();
     await type("Sentence 1 2");
-    expect(screen.queryByText("✓ ถูกต้อง")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).not.toHaveTextContent(/✓|ถูกต้อง/);
     await next();
     expect(sent.map((a) => a.source)).toEqual(["retest", "retest"]);
     expect(finished()?.map((a) => a.score)).toEqual([0, 1]);
@@ -87,5 +87,43 @@ describe("DrillPlayer", () => {
     await next();
     expect(sent.map((a) => [a.exerciseId, a.sessionId])).toEqual([["d001-listen-02", SESSION]]);
     expect(finished()).toEqual([{ attemptId: null, score: 0 }, { attemptId: sent[0].id, score: 1 }]);
+  });
+});
+
+// ui-v3 step 1: the drill shares the lesson's feedback bar; a retest shows no right or wrong, so its bar is not tinted.
+describe("DrillPlayer answer bar", () => {
+  const bar = () => screen.getByTestId("action-bar");
+  it("drill: wrong tints the bar bad-soft, right tints it good-soft", async () => {
+    setup("drill");
+    await type("wrong words");
+    expect(bar()).toHaveClass("bg-bad-soft", "border-bad");
+    await next();
+    await type("Sentence 1 2");
+    expect(bar()).toHaveClass("bg-good-soft", "border-good");
+  });
+  it("retest: the bar stays the neutral card panel whatever the answer", async () => {
+    setup("retest");
+    await type("Sentence 1 1");
+    expect(bar()).toHaveClass("bg-card");
+    for (const c of ["bg-good-soft", "bg-bad-soft", "feedback-bar-in"]) expect(bar()).not.toHaveClass(c);
+  });
+});
+
+// audit #4: a drill or retest left midway is resumed the same day (drill-session.ts `resume`), so the sheet says so.
+describe("DrillPlayer exit", () => {
+  const exit = () => screen.getByRole("link", { name: "ออก กลับหน้าแรก" });
+  it.each([
+    ["drill", "ออกจากบทฝึกนี้?", "ฝึกต่อ", "ออกจากบทฝึก"],
+    ["retest", "ออกจากบททดสอบนี้?", "ทำต่อ", "ออกจากบททดสอบ"],
+  ] as const)("%s: leaves at once before any answer, asks after one", async (mode, title, stay, leave) => {
+    setup(mode);
+    await userEvent.click(exit());
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await type("wrong words");
+    await userEvent.click(exit());
+    const dialog = screen.getByRole("dialog", { name: title });
+    expect(dialog).toHaveAccessibleDescription("คำตอบที่ตอบไปแล้วเก็บไว้ กลับมาทำต่อจากข้อที่ค้างไว้ได้ภายในวันนี้");
+    expect(screen.getByRole("button", { name: stay })).toHaveFocus();
+    expect(screen.getByRole("link", { name: leave })).toHaveAttribute("href", "/");
   });
 });
