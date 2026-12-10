@@ -90,7 +90,7 @@ describe("MainNav", () => {
       expect(/\.nav-track\s*\{([^}]*)\}/.exec(css())?.[1]).toMatch(/transition:\s*--ci\s+\d+ms/);
       const derived = /\.nav-notch,\s*\.nav-ring,\s*\.nav-dot\s*\{([^}]*)\}/.exec(css())?.[1] ?? "";
       expect(derived).toMatch(/--cx:\s*calc\([^;]*var\(--ci\)[^;]*var\(--cn\)/);
-      expect(/\.nav-dot\s*\{([^}]*)\}/.exec(css().slice(css().indexOf("\n.nav-dot {")))?.[1]).toMatch(/left:\s*var\(--cx\)/);
+      expect(/[^,]\n\.nav-dot\s*\{([^}]*)\}/.exec(css())?.[1]).toMatch(/left:\s*var\(--cx\)/);
     });
 
     it("does not move when the device asks for reduced motion", () => {

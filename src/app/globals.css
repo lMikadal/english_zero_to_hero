@@ -131,6 +131,37 @@
   --notch-r: 33px;
 }
 
+/*
+ * Sliding between menus (MainNav.tsx): --ci is the index of the current menu, registered as a number so that it can be
+ * animated; the notch, the ring and the circle all take their centre --cx from it, so they move as one.
+ * (0.5rem is the bar's side padding: the centre of column i of --cn equal columns.)
+ */
+@property --ci {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.nav-track {
+  transition: --ci 280ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-track {
+    transition: none;
+  }
+}
+
+.nav-notch,
+.nav-ring,
+.nav-dot {
+  --cx: calc(0.5rem + (100% - 1rem) * (var(--ci) + 0.5) / var(--cn));
+}
+
+.nav-dot {
+  left: var(--cx);
+}
+
 /* The mask only uses alpha, so the colour here is not a theme colour. */
 .nav-notch {
   -webkit-mask-image: radial-gradient(circle var(--notch-r) at var(--cx) var(--notch-y), transparent calc(var(--notch-r) - 1px), #000 var(--notch-r));
