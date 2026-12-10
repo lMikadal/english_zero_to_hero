@@ -19,7 +19,7 @@ describe("keepInView", () => {
   it("keeps the target above the action bar when the bar is taller than the fixed allowance", () => {
     vi.spyOn(window, "innerHeight", "get").mockReturnValue(800);
     const bar = box(716, 800); // 84px: the check button and the safe-area padding
-    bar.dataset.testid = "action-bar";
+    bar.dataset.actionBar = "";
     document.body.append(bar);
     const scroll = vi.spyOn(window, "scrollBy").mockImplementation(() => {});
     keepInView(box(700, 740));
@@ -30,7 +30,7 @@ describe("keepInView", () => {
     vi.spyOn(window, "innerHeight", "get").mockReturnValue(800);
     Object.defineProperty(window, "visualViewport", { configurable: true, value: { offsetTop: 0, height: 400 } });
     const bar = box(716, 800);
-    bar.dataset.testid = "action-bar";
+    bar.dataset.actionBar = "";
     document.body.append(bar);
     const scroll = vi.spyOn(window, "scrollBy").mockImplementation(() => {});
     keepInView(box(300, 380));

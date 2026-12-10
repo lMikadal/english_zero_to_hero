@@ -8,7 +8,7 @@ import { CheckSlotContext, EXERCISE_FORM_ID } from "./CheckButton";
  * stays inside and the form needs no id.
  */
 export function ExerciseShell({ children, onSubmit }: { children: ReactNode; onSubmit?: () => void }) {
-  const inPlayer = useContext(CheckSlotContext) !== null;
+  const inPlayer = useContext(CheckSlotContext) !== undefined;
   const cls = "flex flex-1 flex-col gap-4";
   if (!onSubmit) return <section className={cls}>{children}</section>;
   return (

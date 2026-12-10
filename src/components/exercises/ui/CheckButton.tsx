@@ -7,9 +7,10 @@ export const CheckLabelContext = createContext("ตรวจคำตอบ");
 
 /**
  * Where a player wants the check button drawn: an element in its fixed bottom bar (PlayerFrame), so the main action stays
- * at the same spot on every step however long the exercise is (ui-v3 audit #3). Null outside a player.
+ * at the same spot on every step however long the exercise is (ui-v3 audit #3). Undefined outside a player; null in a player
+ * whose bar is not on the page yet (the server's HTML and the first client render).
  */
-export const CheckSlotContext = createContext<HTMLElement | null>(null);
+export const CheckSlotContext = createContext<HTMLElement | null | undefined>(undefined);
 
 /** The id ExerciseShell gives its form inside a player, so the submit button in the bar still belongs to it. */
 export const EXERCISE_FORM_ID = "exercise-form";
@@ -41,8 +42,9 @@ export function CheckButton({
 }) {
   const label = useContext(CheckLabelContext);
   const offered = useContext(CheckSlotContext);
-  const slot = inPlace ? null : offered;
-  if (hidden) return null;
+  const slot = inPlace ? undefined : offered;
+  // In a player before its bar exists: nothing, not a button in the step that would jump into the bar at hydration.
+  if (hidden || slot === null) return null;
   const button = (
     <button
       type={type}

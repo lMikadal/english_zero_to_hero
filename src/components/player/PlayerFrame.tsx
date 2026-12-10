@@ -99,6 +99,7 @@ export function PlayerFrame({
             bottom of a short page. Only one primary action is shown at a time (guard: LessonPlayer.one-action.test.tsx). */}
         <div
           data-testid="action-bar"
+          data-action-bar=""
           className={`sticky bottom-0 mt-auto -mx-5 flex flex-col gap-3 px-5 ${BAR[look]} pb-[max(1.5rem,env(safe-area-inset-bottom))]`}
         >
           {bar}
