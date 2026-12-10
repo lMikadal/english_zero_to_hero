@@ -1,12 +1,24 @@
 import { createContext, useContext } from "react";
+import { createPortal } from "react-dom";
 import { buttonClass } from "@/components/ui/button-styles";
 
 /** The label of every exercise's own check button. The checkpoint player provides "ยืนยันคำตอบ" (no right/wrong is shown there). */
 export const CheckLabelContext = createContext("ตรวจคำตอบ");
 
 /**
+ * Where a player wants the check button drawn: an element in its fixed bottom bar (PlayerFrame), so the main action stays
+ * at the same spot on every step however long the exercise is (ui-v3 audit #3). Null outside a player.
+ */
+export const CheckSlotContext = createContext<HTMLElement | null>(null);
+
+/** The id ExerciseShell gives its form inside a player, so the submit button in the bar still belongs to it. */
+export const EXERCISE_FORM_ID = "exercise-form";
+
+/**
  * The "ตรวจคำตอบ" button every exercise owns. `hidden` renders nothing (after a result the player shows feedback).
- * mt-auto: on a short screen it sits at the bottom of the step (the exercise root is a flex column that fills it).
+ * In a player it is drawn in the bar's slot (a portal; the bar comes after the step in the DOM, so Tab reaches it after the
+ * exercise's own controls); a submit button joins its form by id (EXERCISE_FORM_ID, set by ExerciseShell). Elsewhere
+ * (review, previews, tests of one exercise) it stays in place, where mt-auto keeps it at the bottom of a short step.
  */
 export function CheckButton({
   disabled,
@@ -20,10 +32,18 @@ export function CheckButton({
   hidden?: boolean;
 }) {
   const label = useContext(CheckLabelContext);
+  const slot = useContext(CheckSlotContext);
   if (hidden) return null;
-  return (
-    <button type={type} disabled={disabled} onClick={onClick} className={buttonClass("primary", "mt-auto")}>
+  const button = (
+    <button
+      type={type}
+      form={slot && type === "submit" ? EXERCISE_FORM_ID : undefined}
+      disabled={disabled}
+      onClick={onClick}
+      className={buttonClass("primary", slot ? "" : "mt-auto")}
+    >
       {label}
     </button>
   );
+  return slot ? createPortal(button, slot) : button;
 }

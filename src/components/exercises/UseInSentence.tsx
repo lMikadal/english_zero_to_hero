@@ -16,8 +16,9 @@ import { SelfRating } from "./ui/SelfRating";
 const WRITING_LABELS = { ok: "เขียนได้", unsure: "ยังไม่มั่นใจ" } as const;
 /**
  * With the keyboard up (about 440px left at 360px) the word card, the prompt, the box and the button do not all fit. While the
- * box has focus, keep the bottom of `target` (the check button) inside the visible area: on focus and whenever the visible
- * area changes (the keyboard opening resizes `visualViewport`, not always the layout viewport).
+ * box has focus, keep the bottom of `target` (what the sentence needs, and the check button when it is not in the player's bar)
+ * inside the visible area: on focus and whenever the visible area changes (the keyboard opening resizes `visualViewport`, not
+ * always the layout viewport).
  */
 function keepAboveKeyboard(target: HTMLElement | null, field: HTMLElement | null) {
   if (document.activeElement === field) keepInView(target);
