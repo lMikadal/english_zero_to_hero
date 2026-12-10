@@ -55,11 +55,47 @@ describe("MainNav", () => {
     expect(nav.className).toMatch(/safe-area-inset-bottom/);
   });
 
-  it("the bar background carries the notch class and the notch centre is set per current menu", () => {
+  it("the bar background carries the notch class and the track holds the index of the current menu", () => {
     const { container } = show("/progress");
-    const bar = container.querySelector(".nav-notch") as HTMLElement;
-    expect(bar).not.toBeNull();
-    expect(bar.getAttribute("style")).toMatch(/--cx:\s*calc\(/);
+    expect(container.querySelector(".nav-notch")).not.toBeNull();
+    const track = container.querySelector(".nav-track") as HTMLElement;
+    expect(track.style.getPropertyValue("--ci")).toBe("2");
+    expect(track.style.getPropertyValue("--cn")).toBe("4");
+  });
+
+  describe("the current-menu circle slides to the menu that was tapped", () => {
+    const css = () => fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
+
+    it("is one element outside the links, so it can move instead of being drawn again", () => {
+      const { container, rerender } = show("/");
+      const dot = container.querySelector(".nav-dot") as HTMLElement;
+      expect(container.querySelectorAll(".nav-dot")).toHaveLength(1);
+      expect(dot.closest("a")).toBeNull();
+      expect(dot).toHaveAttribute("aria-hidden", "true");
+      expect(dot.className).toMatch(/\bpointer-events-none\b/);
+      path_.value = "/settings";
+      rerender(<MainNav />);
+      expect(container.querySelector(".nav-dot")).toBe(dot); // the same node: only --ci changed
+      expect((container.querySelector(".nav-track") as HTMLElement).style.getPropertyValue("--ci")).toBe("3");
+    });
+
+    it("shows the current menu's icon and is not drawn when no menu is current", () => {
+      const { container } = show("/practice");
+      expect(container.querySelector(".nav-dot svg[aria-hidden='true']")).not.toBeNull();
+      expect(show("/somewhere-else").container.querySelector(".nav-dot")).toBeNull();
+    });
+
+    it("globals.css registers --ci as a number, moves it with a transition, and derives --cx for the notch, the ring and the circle from it", () => {
+      expect(css()).toMatch(/@property --ci\s*\{[^}]*syntax:\s*"<number>"[^}]*inherits:\s*true/);
+      expect(/\.nav-track\s*\{([^}]*)\}/.exec(css())?.[1]).toMatch(/transition:\s*--ci\s+\d+ms/);
+      const derived = /\.nav-notch,\s*\.nav-ring,\s*\.nav-dot\s*\{([^}]*)\}/.exec(css())?.[1] ?? "";
+      expect(derived).toMatch(/--cx:\s*calc\([^;]*var\(--ci\)[^;]*var\(--cn\)/);
+      expect(/\.nav-dot\s*\{([^}]*)\}/.exec(css().slice(css().indexOf("\n.nav-dot {")))?.[1]).toMatch(/left:\s*var\(--cx\)/);
+    });
+
+    it("does not move when the device asks for reduced motion", () => {
+      expect(css()).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.nav-track\s*\{\s*transition:\s*none/);
+    });
   });
 
   it("globals.css cuts the notch with a mask using the --cx variable, no raw colour hidden in a class", () => {
@@ -78,8 +114,9 @@ describe("MainNav", () => {
       expect(container.querySelectorAll(".nav-ring")).toHaveLength(1);
       expect(layer).toHaveAttribute("aria-hidden", "true");
       expect(layer!.textContent).toBe("");
-      const notch = container.querySelector(".nav-notch") as HTMLElement;
-      expect(layer!.getAttribute("style")).toBe(notch.getAttribute("style")); // same --cx, so the two always line up
+      // the ring and the notch take --cx from the same rule and the same --ci on the track, so the two always line up
+      expect(layer!.closest(".nav-track")).toBe(container.querySelector(".nav-notch")!.closest(".nav-track"));
+      expect(layer!.getAttribute("style")).toBeNull();
     });
 
     it("is not drawn when no menu is current (there is no notch either)", () => {
