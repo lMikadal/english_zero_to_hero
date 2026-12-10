@@ -64,3 +64,19 @@ describe("LessonPlayer playing a practice set", () => {
     expect(screen.getByRole("link", { name: "ฝึกอีกชุด" })).toHaveAttribute("href", "/practice/set?skill=reading&n=3");
   });
 });
+
+// audit #4: a practice set is not resumed either (a new player, a new session, from the first item).
+describe("LessonPlayer practice set exit", () => {
+  it("asks before leaving once an item was answered, in the set's own words", async () => {
+    setup();
+    const exit = () => screen.getByRole("link", { name: "ออก กลับหน้าแรก" });
+    await userEvent.click(exit());
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await answerShown();
+    await userEvent.click(exit());
+    const dialog = screen.getByRole("dialog", { name: "ออกจากชุดฝึกนี้?" });
+    expect(dialog).toHaveAccessibleDescription("ถ้าออกตอนนี้ ครั้งหน้าจะเริ่มชุดนี้ใหม่ตั้งแต่ข้อแรก");
+    expect(screen.getByRole("button", { name: "ฝึกต่อ" })).toHaveFocus();
+    expect(screen.getByRole("link", { name: "ออกจากชุดฝึก" })).toHaveAttribute("href", "/");
+  });
+});

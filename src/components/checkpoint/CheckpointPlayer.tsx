@@ -3,6 +3,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { Card } from "@/components/exercises/ui/Card";
 import { CheckLabelContext } from "@/components/exercises/ui/CheckButton";
 import { canPlayConcealed, renderConcealed } from "@/components/exercises/registry";
+import { LEAVE_CHECKPOINT } from "@/components/player/leave";
 import { PlayerFrame } from "@/components/player/PlayerFrame";
 import { createPlayerState, currentItem, canAdvance, elapsedMs, playerReducer, recordsAttempt } from "@/components/player/player-state";
 import { buttonClass } from "@/components/ui/button-styles";
@@ -151,6 +152,8 @@ export function CheckpointPlayer({ checkpoint, vocab, sink, sessionId, skipIds, 
         x={state.index + 1}
         total={state.items.length}
         answered={Boolean(record)}
+        // a sitting is resumed from the server's answers: once one was given here, × says so before leaving
+        leave={sent.size > 0 ? LEAVE_CHECKPOINT : undefined}
         badge={<p className="self-start rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-medium text-muted">แบบทดสอบประจำเดือน</p>}
         bar={
           <>
