@@ -47,6 +47,12 @@ export function MainNav() {
       <div className="nav-track relative mx-auto h-16 max-w-md" style={style}>
         <div aria-hidden="true" className={`absolute inset-0 rounded-3xl border border-line bg-surface ${active >= 0 ? "nav-notch" : ""}`} />
         {active >= 0 && <div aria-hidden="true" className="nav-ring pointer-events-none absolute inset-0 rounded-3xl" />}
+        {/* before the links: the current link is drawn over the circle, so its focus ring is not covered */}
+        {active >= 0 && (
+          <span aria-hidden="true" className="nav-dot pointer-events-none absolute -top-[23px] flex size-[54px] -translate-x-1/2 items-center justify-center rounded-full bg-accent text-on-accent">
+            <Icon name={NAV_ITEMS[active].icon} className="size-6" />
+          </span>
+        )}
         <ul className="pointer-events-auto relative m-0 grid h-full list-none grid-cols-4 p-0 px-2">
           {NAV_ITEMS.map((item, i) => {
             const current = i === active;
@@ -58,7 +64,11 @@ export function MainNav() {
                   className="relative flex min-h-11 min-w-11 flex-1 flex-col items-center justify-center gap-0.5 text-muted"
                 >
                   {current ? (
-                    <span className="sr-only">{item.label}</span>
+                    <>
+                      {/* the circle is drawn by .nav-dot; this keeps its raised area part of the link's tap target */}
+                      <span aria-hidden="true" className="absolute -top-[23px] left-1/2 size-[54px] -translate-x-1/2 rounded-full" />
+                      <span className="sr-only">{item.label}</span>
+                    </>
                   ) : (
                     <>
                       <Icon name={item.icon} className="size-5" />
@@ -70,11 +80,6 @@ export function MainNav() {
             );
           })}
         </ul>
-        {active >= 0 && (
-          <span aria-hidden="true" className="nav-dot pointer-events-none absolute -top-[23px] flex size-[54px] -translate-x-1/2 items-center justify-center rounded-full bg-accent text-on-accent">
-            <Icon name={NAV_ITEMS[active].icon} className="size-6" />
-          </span>
-        )}
       </div>
     </nav>
   );
