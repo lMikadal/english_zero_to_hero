@@ -101,6 +101,14 @@ describe("DrillPlayer answer bar", () => {
     await type("Sentence 1 2");
     expect(bar()).toHaveClass("bg-good-soft", "border-good");
   });
+  it("the check button sits in the bar (ui-v3 audit #3)", () => {
+    setup("drill");
+    expect(bar()).toContainElement(screen.getByRole("button", { name: "ตรวจคำตอบ" }));
+  });
+  it("retest: ยืนยันคำตอบ sits in the bar", () => {
+    setup("retest");
+    expect(bar()).toContainElement(screen.getByRole("button", { name: "ยืนยันคำตอบ" }));
+  });
   it("retest: the bar stays the neutral card panel whatever the answer", async () => {
     setup("retest");
     await type("Sentence 1 1");

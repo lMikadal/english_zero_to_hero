@@ -108,6 +108,8 @@ describe("one primary action at a time (days 1-7, every exercise)", () => {
       // before an answer: ตรวจคำตอบ only, and disabled
       const check = await waitForCheck();
       expect(check).toBeDisabled();
+      // ui-v3 audit #3: in the fixed bottom bar, where ถัดไป will be, not in the scrolling content
+      expect(screen.getByTestId("action-bar")).toContainElement(check);
       expect(nextButtons()).toHaveLength(0);
       await fillIn(e, vocab);
       // answered but not yet checked: still only ตรวจคำตอบ, now enabled

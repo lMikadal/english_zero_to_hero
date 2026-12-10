@@ -1,7 +1,9 @@
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { CheckButton, CheckLabelContext } from "@/components/exercises/ui/CheckButton";
+import { ExerciseShell } from "@/components/exercises/ui/ExerciseShell";
 import { PlayerFrame } from "./PlayerFrame";
 
 // An installed home-screen app has no browser back button: without this link a learner inside a lesson, a drill or a
@@ -178,5 +180,54 @@ describe("PlayerFrame exit", () => {
     await userEvent.click(exit());
     expect(screen.getByRole("dialog").closest("[lang='en']")).toBeNull();
     expect(screen.getByRole("dialog").querySelector("[lang='en']")).toBeNull();
+  });
+});
+
+// ui-v3 audit #3 (design/ui-v3/mockups/lesson-before.html): the exercise's check button sits in the fixed bottom bar, the
+// same place as ถัดไป, instead of scrolling away with a long exercise. Every exercise keeps rendering its own CheckButton;
+// the frame gives it a place in the bar (a portal), so the 25 exercises did not change.
+describe("PlayerFrame check button in the bar", () => {
+  const withStep = (step: React.ReactNode, wrap: (n: React.ReactNode) => React.ReactNode = (n) => n) =>
+    render(wrap(<PlayerFrame headingRef={createRef<HTMLHeadingElement>()} title="ฟัง" x={1} total={2} answered={false} bar={null}>{step}</PlayerFrame>));
+
+  it("puts it in the bar, once, after the exercise's own controls (tab order), disabled until there is an answer", () => {
+    withStep(<ExerciseShell><input aria-label="คำตอบ" /><CheckButton disabled /></ExerciseShell>);
+    const buttons = screen.getAllByRole("button", { name: "ตรวจคำตอบ" });
+    expect(buttons).toHaveLength(1);
+    expect(bar()).toContainElement(buttons[0]);
+    expect(buttons[0]).toBeDisabled();
+    expect(buttons[0].className).toMatch(/\bmin-h-11\b/);
+    const field = screen.getByRole("textbox", { name: "คำตอบ" });
+    expect(field.compareDocumentPosition(buttons[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("a hidden check button (after a result) leaves nothing in the bar", () => {
+    withStep(<ExerciseShell><CheckButton disabled={false} hidden /></ExerciseShell>);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("keeps the checkpoint's label ยืนยันคำตอบ", () => {
+    withStep(<ExerciseShell><CheckButton disabled={false} /></ExerciseShell>, (n) => <CheckLabelContext.Provider value="ยืนยันคำตอบ">{n}</CheckLabelContext.Provider>);
+    expect(within(bar()).getByRole("button", { name: "ยืนยันคำตอบ" })).toBeInTheDocument();
+  });
+
+  it("a submit button outside its form still belongs to it: a tap and Enter in a field submit it", async () => {
+    const onSubmit = vi.fn();
+    withStep(<ExerciseShell onSubmit={onSubmit}><input aria-label="คำตอบ" /><CheckButton type="submit" disabled={false} /></ExerciseShell>);
+    const button = within(bar()).getByRole("button", { name: "ตรวจคำตอบ" });
+    const form = screen.getByRole("textbox").closest("form")!;
+    expect(form.id).not.toBe("");
+    expect(button).toHaveAttribute("form", form.id);
+    await userEvent.click(button);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    await userEvent.type(screen.getByRole("textbox"), "x{Enter}");
+    expect(onSubmit).toHaveBeenCalledTimes(2);
+  });
+
+  it("Enter does not submit while the check button is disabled", async () => {
+    const onSubmit = vi.fn();
+    withStep(<ExerciseShell onSubmit={onSubmit}><input aria-label="คำตอบ" /><CheckButton type="submit" disabled /></ExerciseShell>);
+    await userEvent.type(screen.getByRole("textbox"), "x{Enter}");
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 });

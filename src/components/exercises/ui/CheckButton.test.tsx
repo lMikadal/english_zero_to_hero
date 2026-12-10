@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { CheckButton, CheckLabelContext } from "./CheckButton";
+import { ExerciseShell } from "./ExerciseShell";
 
 describe("CheckButton", () => {
   it("is a plain button by default and a submit button on request", () => {
@@ -30,5 +31,10 @@ describe("CheckButton", () => {
     const e = weekOne.flatMap((l) => l.sections.flatMap((s) => s.exercises)).find((x) => x.type === "translate_th_en")!;
     renderWithAudio(<CheckLabelContext.Provider value="ยืนยันคำตอบ">{renderExercise(e, { vocab: {}, onAnswer: () => {}, onContinue: () => {} })}</CheckLabelContext.Provider>);
     expect(screen.getByRole("button", { name: "ยืนยันคำตอบ" })).toBeInTheDocument();
+  });
+
+  it("outside a player (review, previews, single-exercise tests) it stays in place, inside its form", () => {
+    const { container } = render(<ExerciseShell onSubmit={() => {}}><CheckButton type="submit" disabled={false} /></ExerciseShell>);
+    expect(container.querySelector("form")).toContainElement(screen.getByRole("button", { name: "ตรวจคำตอบ" }));
   });
 });
