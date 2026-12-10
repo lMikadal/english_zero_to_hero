@@ -1,6 +1,8 @@
 // The doors to /checkpoint/A from the main screens (docs/plans/checkpoint-plan.md PR 6, D10). Server components: they only show
 // what the page read from the database. Percentages are rounded down (percentShown), like on the result screen.
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { Block, BlockRows, PRIMARY_BUTTON, QuietLink } from "@/components/home/parts";
 import { MonthlyTitle } from "./MonthlyTitle";
 import { checkpointNumber, percentShown } from "./view";
 
@@ -10,37 +12,40 @@ const CHEVRON = (
   </svg>
 );
 
-/** Home, while checkpoint A blocks day A+1: it takes the place of the lesson card, with one primary link and no lesson start. */
-export function HomeCheckpointCard({ afterDay }: { afterDay: number }) {
+/**
+ * Home, while checkpoint A blocks day A+1: it takes the place of the lesson block, with one primary link and no lesson
+ * start. `rows` are the block's foot rows (the vocabulary review), as in the lesson block.
+ */
+export function HomeCheckpointCard({ afterDay, rows = [] }: { afterDay: number; rows?: ReactNode[] }) {
   const k = checkpointNumber(afterDay);
   return (
-    <section aria-label="แบบทดสอบประจำเดือน" className="flex flex-col gap-4 rounded-2xl border border-line bg-card p-5">
+    <Block label="แบบทดสอบประจำเดือน">
       <div>
-        <p className="text-sm font-medium text-muted">วันที่ 1–{afterDay}</p>
-        <h2 className="text-2xl font-bold leading-snug"><MonthlyTitle k={k} /></h2>
+        <p className="text-sm leading-[1.6] text-muted">วันที่ 1–{afterDay}</p>
+        <h2 className="text-[22px] leading-[1.4] font-bold"><MonthlyTitle k={k} /></h2>
       </div>
-      <p className="text-pretty text-sm leading-relaxed text-muted">ทำแบบทดสอบให้จบ ได้กี่คะแนนก็ได้ แล้ว<span className="whitespace-nowrap">บทเรียนวันที่ {afterDay + 1}</span> จะเปิดให้</p>
-      <Link href={`/checkpoint/${afterDay}`} className="flex min-h-12 w-full items-center justify-center rounded-xl bg-accent px-4 text-lg font-semibold text-on-accent">
+      <p className="text-pretty text-base leading-[1.6] text-muted">ทำแบบทดสอบให้จบ ได้กี่คะแนนก็ได้ แล้ว<span className="whitespace-nowrap">บทเรียนวันที่ {afterDay + 1}</span> จะเปิดให้</p>
+      <Link href={`/checkpoint/${afterDay}`} className={PRIMARY_BUTTON}>
         เริ่มแบบทดสอบ
       </Link>
-    </section>
+      <BlockRows>{rows}</BlockRows>
+    </Block>
   );
 }
 
-/** Home, when nothing is blocked but a checkpoint is still open: a quiet row under the lesson card (same look as HomeReviewLink). */
+/** Home, when nothing is blocked but a checkpoint is still open: a quiet row in the numbers strip (no box). */
 export function HomeCheckpointLink({ note }: { note: { afterDay: number; status: "not_taken" | "not_passed" } | null }) {
   if (note === null) return null;
   const k = checkpointNumber(note.afterDay);
   // "ดูผลและฝึกซ่อม" stays on one line so Thai never breaks it into an orphan "ซ่อม" at 360px
   const text = note.status === "not_taken" ? `แบบทดสอบครั้งที่ ${k} · ยังไม่ได้สอบ` : `แบบทดสอบครั้งที่ ${k} · ยังไม่ผ่าน `;
   return (
-    <Link href={`/checkpoint/${note.afterDay}`} className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-line bg-card px-4 text-[15px] font-medium text-fg">
-      <span>
+    <QuietLink href={`/checkpoint/${note.afterDay}`}>
+      <span className="font-semibold text-fg">
         {text}
         {note.status === "not_passed" ? <span className="whitespace-nowrap">ดูผลและฝึกซ่อม</span> : null}
       </span>
-      {CHEVRON}
-    </Link>
+    </QuietLink>
   );
 }
 

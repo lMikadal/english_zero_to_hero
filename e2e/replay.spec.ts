@@ -11,7 +11,8 @@ const baseURL = process.env.BASE_URL ?? "http://localhost:3000";
 const API_TIMEOUT = 90_000; // the dev server compiles each route on its first request
 
 const replayDone = (page: Page) => page.getByRole("heading", { level: 1, name: "จบการเล่นซ้ำแล้ว" });
-const currentDayText = async (page: Page) => (await page.locator("h2").filter({ hasText: /วันที่ \d+ \/ 365/ }).first().innerText()).replace(/\s+/g, " ").trim();
+/** The day the home page offers (its start button: the primary one, or the secondary one once today's lesson is done). */
+const currentDayText = async (page: Page) => (await page.getByRole("link", { name: /^เริ่มบทเรียนวันที่ \d+$/ }).innerText()).replace(/\s+/g, " ").trim();
 /** The expandable row of day 1 on /practice. */
 const dayOneRow = (page: Page) => page.locator("details").filter({ has: page.locator("summary", { hasText: /วันที่ 1(?!\d)/ }) });
 
