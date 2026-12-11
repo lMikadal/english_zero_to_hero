@@ -7,6 +7,9 @@
 // overshoot the cap by at most their own cost (each bounded by its maxTokens). No lock is held during the call (it can
 // take 20 s). The app rate limit of the feature handlers (1 request at a time, PR 5) keeps this to one call.
 //
+// Failures: an error that carries usage (truncated, refused, bad JSON: a message came back) is priced like an answer;
+// one without (HTTP error, network, timeout, cap) is recorded at cost 0.
+//
 // Ledger write failure: the learner still gets the model's answer (or the port's error): the money is already spent and
 // hiding the answer would only make them pay again. The failure goes to the server log as one line with feature, model,
 // outcome, cost and the database error code, never any request or answer text. The month sum then misses that call.
@@ -20,7 +23,7 @@ import { costMicroUsd } from "./pricing";
 export type CallRecord = {
   userId: string;
   feature: AiFeature;
-  /** the model that answered (ok), or the one asked for (error) */
+  /** the model that answered (reported with ok and billed errors), else the one asked for */
   model: string;
   usage: AiUsage;
   costMicroUsd: number;
@@ -50,8 +53,10 @@ const NO_USAGE: AiUsage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
 function rowFor(result: CompleteResult, base: { userId: string; feature: AiFeature; request: CompleteRequest; now: Date }): CallRecord {
   const common = { userId: base.userId, feature: base.feature, createdAt: base.now };
   if (result.kind === "ok") return { ...common, model: result.model, usage: result.usage, costMicroUsd: costMicroUsd(result.model, result.usage), outcome: "ok" };
-  // the port reports no usage for a failure: recorded at cost 0
-  return { ...common, model: base.request.model, usage: NO_USAGE, costMicroUsd: 0, outcome: result.code };
+  // a failure that came with a message carries what the API billed; without it (no message came back) cost 0
+  const model = result.model ?? base.request.model;
+  const usage = result.usage ?? NO_USAGE;
+  return { ...common, model, usage, costMicroUsd: result.usage ? costMicroUsd(model, usage) : 0, outcome: result.code };
 }
 
 /** Writes the row; a failure is logged (no text) and swallowed so it never hides the result from the learner. */

@@ -336,7 +336,7 @@ export const jigsawSolved = pgTable(
 
 // One row per Claude call, whatever the outcome (docs/plans/ai-plan.md 3.7). NO learner text and NO model output: counts,
 // cost and outcome only. `model` = the model that answered (a server-side fallback may differ from the one asked for).
-// Money is an integer of micro-USD (src/lib/ai/pricing.ts), never a float. Failed calls are rows with cost 0.
+// Money is an integer of micro-USD (src/lib/ai/pricing.ts), never a float. A failure that came with a message (truncated, refused) is priced from its usage; one without costs 0.
 // The copies of the value sets are checked against src/lib/ai/port.ts by src/lib/ai/ledger.test.ts.
 export const AI_FEATURES = ["writing", "conversation", "eval"] as const;
 export const AI_CALL_OUTCOMES = ["ok", "ai_refused", "ai_truncated", "ai_not_configured", "ai_busy", "ai_billing", "ai_timeout", "ai_unavailable", "ai_cap_reached"] as const;

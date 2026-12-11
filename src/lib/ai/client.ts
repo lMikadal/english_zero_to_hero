@@ -61,21 +61,23 @@ function usageOf(m: AnyMessage): AiUsage {
 }
 
 /** stop_reason first, then the text blocks (thinking and fallback blocks are skipped), then JSON if asked for. */
+// A message came back, so its tokens are billed even when it is a failure: the error carries them for the ledger.
 function readMessage(m: AnyMessage, wantJson: boolean): CompleteResult {
+  const fail = (code: AiErrorCode): CompleteResult => ({ kind: "error", code, usage: usageOf(m), model: m.model });
   const stop = m.stop_reason;
-  if (stop === "refusal") return { kind: "error", code: "ai_refused" };
-  if (stop === "max_tokens" || stop === "model_context_window_exceeded") return { kind: "error", code: "ai_truncated" };
-  if (stop !== "end_turn" && stop !== "stop_sequence") return { kind: "error", code: "ai_unavailable" };
+  if (stop === "refusal") return fail("ai_refused");
+  if (stop === "max_tokens" || stop === "model_context_window_exceeded") return fail("ai_truncated");
+  if (stop !== "end_turn" && stop !== "stop_sequence") return fail("ai_unavailable");
   const texts: string[] = [];
   for (const block of m.content) if (block.type === "text") texts.push(block.text);
-  if (texts.length === 0) return { kind: "error", code: "ai_unavailable" };
+  if (texts.length === 0) return fail("ai_unavailable");
   const text = texts.join("");
   const ok = { kind: "ok" as const, text, usage: usageOf(m), model: m.model, stopReason: stop };
   if (!wantJson) return ok;
   try {
     return { ...ok, parsed: JSON.parse(text) as unknown };
   } catch {
-    return { kind: "error", code: "ai_unavailable" };
+    return fail("ai_unavailable");
   }
 }
 

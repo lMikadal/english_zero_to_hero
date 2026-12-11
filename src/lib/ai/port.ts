@@ -49,7 +49,12 @@ export type CompleteOk = {
   model: string;
   stopReason: "end_turn" | "stop_sequence";
 };
-export type CompleteError = { kind: "error"; code: AiErrorCode };
+/**
+ * `usage` and `model` are present when the API answered with a message that is still a failure (refusal, truncation,
+ * an unexpected stop reason, no text, bad JSON): those tokens are billed, so the ledger prices them. Absent when no
+ * message came back (an HTTP error, a network failure, a timeout) or the call never reached the API.
+ */
+export type CompleteError = { kind: "error"; code: AiErrorCode; usage?: AiUsage; model?: string };
 export type CompleteResult = CompleteOk | CompleteError;
 
 export interface ClaudePort {
