@@ -53,7 +53,7 @@ export function UnsavedNote({ sink }: { sink?: SinkView }) {
     : `มีผลบทเรียนที่${not}`;
   const text = `${what} ${durable ? "เก็บไว้ในเครื่องนี้แล้ว จะส่งให้เองเมื่อกลับมาออนไลน์" : "อย่าปิดหน้านี้"}`;
   return (
-    <p role="status" className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-[13px] text-hint-fg">
+    <p role="status" className="rounded-[20px] bg-hint-soft px-4 py-3 text-sm leading-[1.6] text-hint-fg">
       {text}
     </p>
   );

@@ -1,4 +1,3 @@
-import { Card } from "@/components/exercises/ui/Card";
 import type { LessonSummary as Summary } from "@/lib/attempts/contract";
 import type { LessonPlan } from "@/lib/progress/lesson-plan";
 
@@ -30,37 +29,40 @@ export function LessonSummary({ words, summary }: { words: readonly SummaryWord[
   if (words.length === 0 && !summary) return null;
   const shown = words.slice(0, MAX_WORDS);
   return (
-    <Card pad="px-4 py-1" className="divide-y divide-line">
-      <h2 className="py-3 text-[13px] font-medium text-muted">สรุปวันนี้</h2>
+    // a ui-v3 block (design/ui-v3/README.md): card colour, 20px radius, no frame; rows split by a line
+    <div className="flex flex-col divide-y divide-line rounded-[20px] bg-card px-5 py-1">
+      <h2 className="py-3 text-sm leading-[1.6] font-medium text-muted">สรุปวันนี้</h2>
       {summary ? (
-        <p className="flex items-baseline justify-between gap-3 py-3 text-[15px]">
+        <p className="flex items-baseline justify-between gap-3 py-3 text-base leading-normal">
           <span className="text-muted">คำที่เรียนแล้ว</span>
-          <span className="font-bold text-fg">{summary.wordsLearned} คำ</span>
+          <span className="font-bold whitespace-nowrap text-fg">{summary.wordsLearned} คำ</span>
         </p>
       ) : null}
       {summary?.plan ? (
-        <p className="flex items-baseline justify-between gap-3 py-3 text-[15px]">
+        <p className="flex items-baseline justify-between gap-3 py-3 text-base leading-normal">
           <span className="shrink-0 text-muted">แผน 365 วัน</span>
           <span className="text-pretty text-right font-bold text-fg">{planText(summary.plan)}</span>
         </p>
       ) : null}
       {words.length > 0 ? (
         <details className="group">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2 text-[15px] font-bold text-fg [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2 text-base leading-normal font-bold text-fg [&::-webkit-details-marker]:hidden">
             <span>คำใหม่วันนี้ ({words.length})</span>
-            <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-180">▾</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0 text-muted group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m6 9.5 6 6 6-6" />
+            </svg>
           </summary>
           <ul aria-label="คำใหม่วันนี้" className="flex flex-col divide-y divide-line">
             {shown.map((w) => (
               <li key={w.id} className="flex items-baseline justify-between gap-3 py-2">
-                <span lang="en" className="truncate text-[15px] font-medium text-fg">{w.word}</span>
+                <span lang="en" className="truncate text-base leading-normal font-medium text-fg">{w.word}</span>
                 <span className="truncate text-sm leading-relaxed text-muted">{w.th}</span>
               </li>
             ))}
           </ul>
-          {words.length > shown.length ? <p className="pb-3 pt-1 text-sm text-muted">และอีก {words.length - shown.length} คำ</p> : null}
+          {words.length > shown.length ? <p className="pt-1 pb-3 text-sm leading-[1.6] text-muted">และอีก {words.length - shown.length} คำ</p> : null}
         </details>
       ) : null}
-    </Card>
+    </div>
   );
 }

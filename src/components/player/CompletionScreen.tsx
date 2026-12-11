@@ -1,9 +1,9 @@
 "use client";
 import { percentShown } from "@/components/checkpoint/view";
 import Link from "next/link";
-import { Card } from "@/components/exercises/ui/Card";
 import { buttonClass } from "@/components/ui/button-styles";
 import type { CompleteResult } from "@/lib/offline/sink";
+import { DoneTick, FinishHead, NOTE_BAD, NOTE_HINT, ScoreRing, StreakLine } from "./finish";
 import { LessonSummary, type SummaryWord } from "./LessonSummary";
 import { UnsavedNote } from "./UnsavedNote";
 
@@ -27,38 +27,30 @@ export function CompletionScreen({
   const summary = result?.status === "done" ? result.response.summary ?? null : null;
   const showSummary = result?.status === "done" ? summary !== null : result?.status !== "rejected";
   const nextDay = result?.status === "done" && result.response.currentDay > day && checkpoint === null ? result.response.currentDay : null;
+  // ui-v3 variant B (design/ui-v3/mockups/complete-b.html): the score is the ring at the top; no score yet, the quiet ✓
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-5 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-16">
-      <div className="flex flex-col gap-3">
-        <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-full border border-good/40 bg-good-soft text-xl font-bold text-good-fg">✓</span>
-        <h1 className="text-2xl font-bold leading-snug">จบบทเรียนแล้ว</h1>
-      </div>
-      {(score !== null || result?.status === "done") && (
-        <Card pad="px-4 py-1" className="divide-y divide-line">
-          {score !== null && <p className="py-3 text-lg font-bold">คะแนนบทเรียน {percentShown(score)}%</p>}
-          {result?.status === "done" && (
-            <p className="py-3 text-lg font-bold">สตรีค {result.response.streak.current} วัน (นานที่สุด {result.response.streak.longest} วัน)</p>
-          )}
-        </Card>
-      )}
-      {result === null && <p className="text-sm text-muted">กำลังบันทึก…</p>}
-      {result?.status === "queued" && <p className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-sm text-hint-fg">จะบันทึกเมื่อออนไลน์</p>}
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-10">
+      <FinishHead ring={score !== null ? <ScoreRing percent={percentShown(score)} label="คะแนนบทเรียน" /> : <DoneTick />} title="จบบทเรียนแล้ว">
+        {result?.status === "done" && <StreakLine current={result.response.streak.current} longest={result.response.streak.longest} />}
+      </FinishHead>
+      {result === null && <p className="text-center text-sm leading-[1.6] text-muted">กำลังบันทึก…</p>}
+      {result?.status === "queued" && <p className={NOTE_HINT}>จะบันทึกเมื่อออนไลน์</p>}
       {result?.status === "rejected" && (
-        <p role="alert" className="rounded-xl border border-bad/40 bg-bad-soft p-3.5 text-sm text-bad-fg">
+        <p role="alert" className={NOTE_BAD}>
           {result.code === 409
             ? "บทเรียนนี้ยังถูกล็อกอยู่ จึงบันทึกผลไม่ได้ ให้เรียนบทก่อนหน้าให้จบก่อน"
             : "บันทึกไม่สำเร็จ กรุณาลองเรียนบทนี้ใหม่อีกครั้งภายหลัง"}
         </p>
       )}
       {result?.status === "error" && (
-        <div role="alert" className="flex flex-col gap-3 rounded-xl border border-bad/40 bg-bad-soft p-3.5 text-sm text-bad-fg">
+        <div role="alert" className={`flex flex-col gap-3 ${NOTE_BAD}`}>
           <p>บันทึกไม่สำเร็จ ลองอีกครั้งได้</p>
           <button type="button" onClick={onRetry} className={buttonClass("quiet")}>ลองอีกครั้ง</button>
         </div>
       )}
       {showSummary && <LessonSummary words={newWords} summary={summary} />}
       <UnsavedNote />
-      <div className="mt-auto flex flex-col gap-2.5 pt-3">
+      <div className="mt-auto flex flex-col gap-3 pt-3">
         {checkpoint !== null && <Link href={`/checkpoint/${checkpoint}`} className={buttonClass("primary")}>ไปทำแบบทดสอบ</Link>}
         {nextDay !== null && <Link href={`/day/${nextDay}`} className={buttonClass("primary")}>ไปบทถัดไป</Link>}
         <Link href="/" className={buttonClass("secondary")}>กลับหน้าแรก</Link>
