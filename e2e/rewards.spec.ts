@@ -64,6 +64,12 @@ test("check in, open a piece, guess wrong, guess right, go on to the next pictur
   await expect(page.getByRole("group", { name: /เปิดแล้ว 1 จาก 9 ชิ้น/ })).toBeVisible(SLOW);
   await expect.poll(() => balanceOf(page), SLOW).toBe(before - 4);
 
+  // with a piece open, the document the server sends (HTML and the RSC payload in it) still has no answer
+  const raw = await (await page.request.get("/rewards")).text();
+  expect(raw).toContain("จิ๊กซอว์คำศัพท์");
+  expect(raw).not.toMatch(new RegExp(`\\b${cat.word}\\b`));
+  expect(raw).not.toContain(cat.meaningTh);
+
   // a wrong guess: a calm line, the text stays
   const box = page.getByRole("textbox", { name: "ภาพนี้คือคำว่าอะไร" });
   await box.fill("dog");

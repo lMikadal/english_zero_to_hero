@@ -96,3 +96,42 @@ describe("CheckInButton", () => {
     expect(screen.getByRole("button", { name: "กำลังเช็คอิน…" })).toBeDisabled();
   });
 });
+
+describe("CheckInButton: when the queue sends a waiting check-in", () => {
+  function settable(initial: number) {
+    let pending = initial;
+    const listeners = new Set<() => void>();
+    const s = {
+      checkIn: vi.fn<(r: CheckInRequest) => Promise<CompleteResult<CheckInResponse>>>(),
+      getState: (): SinkState => ({ pending, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, pendingCheckIns: pending, pendingPieces: 0, status: "idle" }),
+      subscribe: (cb: () => void) => (listeners.add(cb), () => void listeners.delete(cb)),
+      set(n: number) {
+        pending = n;
+        listeners.forEach((l) => l());
+      },
+    };
+    return s;
+  }
+
+  it("queued in this visit, then sent: the page is read again and the done line shows", async () => {
+    const s = settable(0);
+    s.checkIn.mockImplementation(async () => (s.set(1), { status: "queued" }));
+    render(<CheckInButton checkedInToday={false} sink={s} now={() => NOW} newId={() => ID1} />);
+    await act(async () => fireEvent.click(button()));
+    expect(screen.getByText("เช็คอินแล้ว จะส่งเมื่อกลับมาออนไลน์")).toBeInTheDocument();
+    act(() => s.set(0));
+    expect(refresh).toHaveBeenCalled();
+    expect(screen.getByText("เช็คอินวันนี้แล้ว")).toBeInTheDocument();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("waiting since an earlier visit (after a reload), then sent: no button in between, the page is read again", () => {
+    const s = settable(1);
+    render(<CheckInButton checkedInToday={false} sink={s} now={() => NOW} newId={() => ID1} />);
+    expect(screen.queryByRole("button")).toBeNull();
+    act(() => s.set(0));
+    expect(refresh).toHaveBeenCalled();
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.getByText("เช็คอินวันนี้แล้ว")).toBeInTheDocument();
+  });
+});

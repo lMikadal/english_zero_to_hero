@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { smallTargets } from "@/components/exercises/touch-target-check";
+import { PIECE_PATHS } from "@/lib/jigsaw/mask";
 import type { SinkState } from "@/lib/offline/http-sink";
 import type { CompleteResult } from "@/lib/offline/sink";
 import type { GuessRequest, PieceRequest, PieceResponse } from "@/lib/rewards/contract";
@@ -349,5 +350,78 @@ describe("RewardsScreen: ui-v3 rules", () => {
   it("the live region is polite and always in the page", () => {
     show();
     expect(live()).toHaveAttribute("aria-live", "polite");
+  });
+});
+
+describe("RewardsScreen: review fixes", () => {
+  it("A: the announcer is for screen readers only; a wrong guess is shown under the field and linked to it", async () => {
+    sendGuess.mockResolvedValue({ status: "ok", body: { correct: false } });
+    show();
+    expect(live().className).toMatch(/\bsr-only\b/);
+    fireEvent.change(guessBox(), { target: { value: "dog" } });
+    await act(async () => fireEvent.click(guessButton()));
+    const visible = screen.getByTestId("guess-wrong");
+    expect(visible).toHaveTextContent("ยังไม่ใช่ ลองคำอื่นได้ ทายผิดไม่เสียแต้ม");
+    expect(visible.className).not.toMatch(/\bsr-only\b/);
+    expect(guessBox().getAttribute("aria-describedby")?.split(" ")).toContain(visible.id);
+    // inside the picture card, right after the field's row
+    expect(screen.getByRole("region", { name: "ภาพที่ 1" })).toContainElement(visible);
+  });
+
+  it("A: the visible wrong-guess line goes away once a new guess is sent", async () => {
+    sendGuess.mockResolvedValueOnce({ status: "ok", body: { correct: false } }).mockReturnValueOnce(new Promise(() => {}));
+    show();
+    fireEvent.change(guessBox(), { target: { value: "dog" } });
+    await act(async () => fireEvent.click(guessButton()));
+    fireEvent.change(guessBox(), { target: { value: "cow" } });
+    await act(async () => fireEvent.click(guessButton()));
+    expect(screen.queryByTestId("guess-wrong")).toBeNull();
+  });
+
+  it("B: headings and the board that take focus by script draw no outline; the piece buttons keep theirs", async () => {
+    sendGuess.mockResolvedValue({ status: "ok", body: { correct: true, picture: 1, word: "cat", meaningTh: "แมว", nextPicture: 2, rewards: { balance: 11, lifetime: 15, level: 2 } } });
+    show();
+    const board = screen.getByRole("group", { name: /จิ๊กซอว์ 3×3/ });
+    expect(board.className).toMatch(/\boutline-none\b/);
+    expect(screen.getByRole("heading", { level: 2, name: "ภาพที่ 1" }).className).toMatch(/\boutline-none\b/);
+    expect(pieceButton(1).className).not.toMatch(/\boutline-none\b/);
+    fireEvent.change(guessBox(), { target: { value: "cat" } });
+    await act(async () => fireEvent.click(guessButton()));
+    expect(screen.getByRole("heading", { level: 2, name: "ถูกต้อง" }).className).toMatch(/\boutline-none\b/);
+  });
+
+  it("C: a purchase being sent already holds its points: a second tap cannot overspend", async () => {
+    sink.buyPiece.mockReturnValue(new Promise(() => {}));
+    show(data({ balance: 5 }));
+    await act(async () => fireEvent.click(pieceButton(1)));
+    expect(screen.getByRole("region", { name: "แต้มและเลเวล" })).toHaveTextContent("1 แต้ม");
+    expect(pieceButton(2)).toBeDisabled();
+  });
+
+  it("C: a purchase the server confirmed holds its points until the page is read again", async () => {
+    sink.buyPiece.mockResolvedValue(pieceDone(0));
+    show(data({ balance: 5 }));
+    await act(async () => fireEvent.click(pieceButton(1)));
+    expect(pieceButton(2)).toBeDisabled();
+  });
+
+  it("E: over the buttons, each OPEN piece's outline takes the taps, so its knob never buys a neighbour", () => {
+    show(data({ board: { n: 1, pieces: [{ piece: 4, shapes: [shape] }, { piece: 0, shapes: [shape] }] } }));
+    const board = screen.getByRole("group", { name: /จิ๊กซอว์ 3×3/ });
+    const layer = within(board).getByTestId("open-pieces-hit");
+    // later in the DOM than the buttons' grid, so it is on top
+    const grid = pieceButton(2).parentElement!;
+    expect(grid.compareDocumentPosition(layer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(layer).toHaveAttribute("aria-hidden", "true");
+    expect(layer.getAttribute("class")).toMatch(/\bpointer-events-none\b/);
+    const paths = [...layer.querySelectorAll("path")];
+    expect(paths.map((p) => p.getAttribute("data-piece"))).toEqual(["0", "4"]);
+    for (const p of paths) {
+      expect(p).toHaveAttribute("pointer-events", "fill");
+      expect(p.getAttribute("d")).toBe(PIECE_PATHS[Number(p.getAttribute("data-piece"))]);
+    }
+    // a tap on an open piece buys nothing
+    fireEvent.click(paths[1]);
+    expect(sink.buyPiece).not.toHaveBeenCalled();
   });
 });
