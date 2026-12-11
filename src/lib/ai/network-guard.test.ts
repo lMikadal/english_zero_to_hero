@@ -3,6 +3,8 @@
 // to an anthropic.com host throw before it leaves the machine, and removes any key the container's .env passed in.
 // The last test goes through the real adapter and the SDK's own fetch, so a future SDK that captured fetch
 // before the guard was installed would fail here.
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { blockedRequests, isAnthropicHost } from "../../../vitest.network-guard";
 import { createClaudeClient } from "./client";
@@ -21,6 +23,13 @@ describe("network guard (no test can spend money)", () => {
     await expect(fetch("https://api.anthropic.com/v1/messages", { method: "POST" })).rejects.toThrow(/must not call the Anthropic API/);
     await expect(fetch(new URL("https://api.anthropic.com/v1/models"))).rejects.toThrow(/must not call the Anthropic API/);
     await expect(fetch(new Request("https://console.anthropic.com/"))).rejects.toThrow(/must not call the Anthropic API/);
+  });
+
+  it("both vitest projects (unit and integration) load the guard", () => {
+    const config = fs.readFileSync(path.resolve(import.meta.dirname, "../../../vitest.config.mts"), "utf8");
+    const setupLines = config.split("\n").filter((l) => /setupFiles:/.test(l));
+    expect(setupLines).toHaveLength(2);
+    for (const l of setupLines) expect(l).toMatch(/setupFiles: \["\.\/vitest\.network-guard\.ts"/);
   });
 
   it("no API key or auth token is visible to tests (the container's .env could carry the owner's key)", () => {

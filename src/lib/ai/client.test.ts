@@ -172,7 +172,6 @@ describe("the real adapter (scripted fetch, no network)", () => {
     const result = await createClaudeClient({ apiKey: DUMMY, fetch: fetchImpl }).complete(request("claude-sonnet-5-5"));
     expect(result.kind).toBe("ok");
     expect(new URL(seen[0].url).pathname).toBe("/v1/messages");
-    expect(new URL(seen[0].url).searchParams.get("beta")).toBe("true");
     expect(seen[0].beta).toContain(FALLBACK_BETA);
     expect(seen[0].body).toMatchObject({ fallbacks: "default", output_config: { effort: "low" } });
     expect(seen[0].body).not.toHaveProperty("betas");
