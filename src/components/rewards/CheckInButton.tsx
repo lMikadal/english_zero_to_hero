@@ -3,7 +3,7 @@
 // (a request id the queue and the server both deduplicate). A secondary button: the accent stays on today's lesson. Once
 // checked in, a quiet line (a check-in is not a result, so no green).
 import { useRouter } from "next/navigation";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { SECONDARY_BUTTON } from "@/components/home/parts";
 import { newId as realNewId } from "@/lib/attempts/contract";
 import { getSyncSink, type HttpSink } from "@/lib/offline/http-sink";
@@ -30,6 +30,20 @@ export function CheckInButton({ checkedInToday, sink: given, now = () => new Dat
   const [state, setState] = useState<State>("idle");
   const [req, setReq] = useState<CheckInRequest | null>(null);
 
+  // a check-in waiting in the queue was sent: it is done; read the page again for the server's numbers
+  useEffect(() => {
+    let last = sink.getState().pendingCheckIns ?? 0;
+    return sink.subscribe(() => {
+      const now = sink.getState().pendingCheckIns ?? 0;
+      if (last > 0 && now === 0) {
+        setState("done");
+        router.refresh();
+      }
+      last = now;
+    });
+  }, [sink, router]);
+
+  // done from the server (today's row) or from this page; waiting from the queue (also after a reload), never the button then
   if (checkedInToday || state === "done") {
     return (
       <p role="status" className={QUIET}>
@@ -38,7 +52,7 @@ export function CheckInButton({ checkedInToday, sink: given, now = () => new Dat
       </p>
     );
   }
-  if (state === "queued" || (waiting && state === "idle")) {
+  if (state === "queued" || waiting) {
     return (
       <p role="status" className={QUIET}>
         <CheckIcon />

@@ -27,6 +27,7 @@ type Solved = { n: number; word: string; meaningTh: string; next: number | null 
 
 const SECTION = "flex flex-col gap-4 rounded-[20px] bg-card p-5";
 const MUTED = "text-sm leading-[1.6] text-muted";
+const WRONG = "ยังไม่ใช่ ลองคำอื่นได้ ทายผิดไม่เสียแต้ม";
 const label = (piece: number) => piece + 1; // pieces are 0..8 in data, 1..9 on screen
 
 function CloseIcon() {
@@ -44,7 +45,7 @@ function Numbers({ data, held }: { data: RewardsPageData; held: number }) {
       <div>
         <p className={MUTED}>แต้มคงเหลือ</p>
         <p data-testid="balance" className="text-[30px] leading-[1.4] font-bold">{data.balance - held} แต้ม</p>
-        {held > 0 && <p className={MUTED}>หักชิ้นที่รอส่งแล้ว</p>}
+        {held > 0 && <p className={MUTED}>หักชิ้นที่กำลังเปิดหรือรอส่งแล้ว</p>}
       </div>
       <div className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between gap-3">
@@ -84,7 +85,7 @@ function Board({ board, buys, canBuy, shortId, onBuy, boardRef }: {
   const fresh = (piece: number) => seen.n === board.n && !seen.open.has(piece);
   const all = Array.from({ length: PIECES_PER_PICTURE }, (_, i) => i);
   return (
-    <div ref={boardRef} tabIndex={-1} role="group" aria-label={`จิ๊กซอว์ 3×3 เปิดแล้ว ${open.size} จาก ${PIECES_PER_PICTURE} ชิ้น`} className="relative mx-auto aspect-square w-full max-w-80 outline-offset-4">
+    <div ref={boardRef} tabIndex={-1} role="group" aria-label={`จิ๊กซอว์ 3×3 เปิดแล้ว ${open.size} จาก ${PIECES_PER_PICTURE} ชิ้น`} className="relative mx-auto aspect-square w-full max-w-80 outline-none">
       <svg aria-hidden="true" viewBox={`0 0 ${VIEWBOX} ${VIEWBOX}`} className="absolute inset-0 size-full overflow-visible">
         <defs>
           {all.filter((i) => open.has(i)).map((i) => (
@@ -123,6 +124,13 @@ function Board({ board, buys, canBuy, shortId, onBuy, boardRef }: {
           );
         })}
       </div>
+      {/* on top of the buttons: an OPEN piece's outline (its knobs reach into the neighbouring cells) takes the tap, so a tap
+          on a drawn knob never lands on the neighbour's button and buys it */}
+      <svg data-testid="open-pieces-hit" aria-hidden="true" viewBox={`0 0 ${VIEWBOX} ${VIEWBOX}`} className="pointer-events-none absolute inset-0 size-full">
+        {all.filter((i) => open.has(i)).map((i) => (
+          <path key={i} data-piece={i} d={PIECE_PATHS[i]} fill="none" pointerEvents="fill" />
+        ))}
+      </svg>
     </div>
   );
 }
@@ -132,6 +140,7 @@ export function RewardsScreen({ data, sink, sendGuess, newId, online }: Props) {
   const [buys, setBuys] = useState<Record<number, Buy>>({});
   const [problem, setProblem] = useState<Problem | null>(null);
   const [live, setLive] = useState("");
+  const [wrong, setWrong] = useState(false);
   const [text, setText] = useState("");
   const [guessing, setGuessing] = useState(false);
   const [solved, setSolved] = useState<Solved | null>(null);
@@ -142,12 +151,14 @@ export function RewardsScreen({ data, sink, sendGuess, newId, online }: Props) {
   const shortId = useId();
   const inputId = useId();
   const hintId = useId();
+  const wrongId = useId();
 
   const board = data.picture.status === "open" && data.board?.n === data.picture.n ? data.board : null;
   const openPieces = new Set(board?.pieces.map((p) => p.piece) ?? []);
   // purchases of THIS picture still in play (a piece that is open now is done)
   const active = Object.fromEntries(Object.entries(buys).filter(([piece, b]) => board && b.req.picture === board.n && !openPieces.has(Number(piece)))) as Record<number, Buy>;
-  const held = Object.values(active).filter((b) => b.status === "queued").length * PIECE_COST;
+  // every purchase not yet in the page's numbers holds its points: sending, waiting in the queue, or sent and not read back yet
+  const held = Object.values(active).length * PIECE_COST;
   const balance = data.balance - held;
   const canBuy = balance >= PIECE_COST;
 
@@ -214,6 +225,7 @@ export function RewardsScreen({ data, sink, sendGuess, newId, online }: Props) {
     pendingGuess.current = req;
     setProblem(null);
     setLive("");
+    setWrong(false);
     setGuessing(true);
     const outcome = await sendGuess(req);
     setGuessing(false);
@@ -229,7 +241,8 @@ export function RewardsScreen({ data, sink, sendGuess, newId, online }: Props) {
     }
     const body = outcome.body;
     if (!body.correct) {
-      setLive("ยังไม่ใช่ ลองคำอื่นได้ ทายผิดไม่เสียแต้ม");
+      setLive(WRONG);
+      setWrong(true);
       return;
     }
     setSolved({ n: body.picture, word: body.word, meaningTh: body.meaningTh, next: body.nextPicture });
@@ -250,7 +263,7 @@ export function RewardsScreen({ data, sink, sendGuess, newId, online }: Props) {
   if (solved) {
     picture = (
       <section aria-label={`ภาพที่ ${solved.n}`} className={SECTION}>
-        <h2 ref={resultHeading} tabIndex={-1} className="text-[22px] leading-[1.4] font-bold outline-offset-4">ถูกต้อง</h2>
+        <h2 ref={resultHeading} tabIndex={-1} className="text-[22px] leading-[1.4] font-bold outline-none">ถูกต้อง</h2>
         {/* the whole drawing comes with the page read again after the right guess (it is in the solved list then) */}
         {solvedView && <WholePicture shapes={solvedView.shapes} reveal className="mx-auto aspect-square w-full max-w-80" />}
         <div className="text-center">
@@ -263,7 +276,7 @@ export function RewardsScreen({ data, sink, sendGuess, newId, online }: Props) {
   } else if (board) {
     picture = (
       <section aria-labelledby={`${inputId}-h`} className={SECTION}>
-        <h2 id={`${inputId}-h`} ref={pictureHeading} tabIndex={-1} className="text-lg leading-normal font-semibold outline-offset-4">ภาพที่ {board.n}</h2>
+        <h2 id={`${inputId}-h`} ref={pictureHeading} tabIndex={-1} className="text-lg leading-normal font-semibold outline-none">ภาพที่ {board.n}</h2>
         <Board board={board} buys={active} canBuy={canBuy} shortId={shortId} onBuy={onBuy} boardRef={boardRef} />
         {canBuy ? (
           <p className={MUTED}>ชิ้นละ {PIECE_COST} แต้ม เลือกชิ้นที่อยากเปิดเองได้</p>
@@ -289,7 +302,7 @@ export function RewardsScreen({ data, sink, sendGuess, newId, online }: Props) {
               inputMode="text"
               enterKeyHint="send"
               maxLength={GUESS_MAX_CHARS}
-              aria-describedby={hintId}
+              aria-describedby={wrong ? `${hintId} ${wrongId}` : hintId}
               className="min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-bg px-3 text-base leading-normal text-fg"
             />
             <button
@@ -300,6 +313,8 @@ export function RewardsScreen({ data, sink, sendGuess, newId, online }: Props) {
               {guessing ? "กำลังตรวจ…" : "ทาย"}
             </button>
           </div>
+          {/* visible right under the field: with the phone's keyboard open, anything below the card is off-screen */}
+          {wrong && <p id={wrongId} data-testid="guess-wrong" className="text-base leading-[1.6] text-fg">{WRONG}</p>}
           {!online && <p className={MUTED}>ทายคำต้องต่ออินเทอร์เน็ต ตอนนี้ออฟไลน์อยู่</p>}
         </form>
       </section>
@@ -308,7 +323,7 @@ export function RewardsScreen({ data, sink, sendGuess, newId, online }: Props) {
     const why = data.picture.status === "finish_day" ? `ภาพถัดไปจะมาเมื่อเรียนวันที่ ${data.picture.day} จบ` : "ทายครบทุกภาพที่มีตอนนี้แล้ว ภาพใหม่จะเพิ่มเข้ามาภายหลัง";
     picture = (
       <section aria-labelledby={`${inputId}-h`} className={SECTION}>
-        <h2 id={`${inputId}-h`} ref={pictureHeading} tabIndex={-1} className="text-lg leading-normal font-semibold outline-offset-4">
+        <h2 id={`${inputId}-h`} ref={pictureHeading} tabIndex={-1} className="text-lg leading-normal font-semibold outline-none">
           {data.picture.status === "all_solved" ? "ทายครบแล้ว" : "ภาพถัดไป"}
         </h2>
         <p className="text-base leading-[1.6]">{why}</p>
@@ -336,7 +351,7 @@ export function RewardsScreen({ data, sink, sendGuess, newId, online }: Props) {
           )}
         </div>
       )}
-      <p data-testid="rewards-live" role="status" aria-live="polite" className="text-base leading-[1.6] empty:hidden">{live}</p>
+      <p data-testid="rewards-live" role="status" aria-live="polite" className="sr-only">{live}</p>
       {data.solved.length > 0 && (
         <section aria-label="ภาพที่ทายถูกแล้ว" className={SECTION}>
           <h2 className="text-lg leading-normal font-semibold">ภาพที่ทายถูกแล้ว</h2>

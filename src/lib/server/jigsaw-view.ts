@@ -2,8 +2,9 @@
 // picture. Server-only: it reads the full picture, answer included, and strips the answer (word, accept, meaningTh,
 // fromDay) until the learner has solved it.
 // getPictureView sends the drawing whole (for a solved picture, and for callers that need it). The rewards page does NOT use
-// it for the current picture: toBoardView cuts the drawing on the server to the OPEN pieces only (src/lib/jigsaw/clip.ts),
-// so neither the answer nor a closed piece's drawing reaches the page before a right guess.
+// it for the current picture: toBoardView cuts the drawing on the server to the BOXES of the open pieces
+// (src/lib/jigsaw/clip.ts: a band of a neighbouring closed piece still comes along, see there), and the answer never reaches
+// the page before a right guess.
 import { getRewards, isSolved } from "@/db/queries/rewards";
 import type { DbOrTx } from "@/db/types";
 import type { JigsawPicture } from "@/lib/content/jigsaw-schema";

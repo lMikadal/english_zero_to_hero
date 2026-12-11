@@ -5,8 +5,11 @@
 // its outline with its knobs (src/lib/jigsaw/mask.ts), plus half the widest stroke. Fills are clipped as polygons
 // (Sutherland-Hodgman against the box, which is convex); strokes as polylines (each segment cut to the box), so a filled
 // and stroked shape becomes two shapes and the cut edge of a fill is never stroked. The screen then clips each piece's
-// drawing to the exact piece outline. What the page can hold beyond the piece itself is therefore only the corners of that
-// box outside the knobs: up to 34 units (of 100) into a neighbour next to its edge, never the middle of a closed piece.
+// drawing to the exact piece outline (that clip is only visual: what was sent is still in the page).
+// WHAT REACHES THE CLIENT beyond the open pieces: for every edge a closed piece shares with an open one, a band up to 34
+// units (of 100: knob depth 28 + pad 6) deep along that edge, the full length of the box. Several open neighbours therefore
+// reveal much of a closed piece; only its middle (35..65 on both axes) is never sent, which is no real guarantee about the
+// drawing. The WORD is never sent (that is the rule). Known limit, docs/PLAN.md: clip to the piece outline polygon instead.
 import { JIGSAW_SHAPE_LIMITS, type JigsawShape } from "@/lib/content/jigsaw-schema";
 import type { DrawnShape } from "@/lib/rewards/view";
 import { pieceEdges } from "./mask";
