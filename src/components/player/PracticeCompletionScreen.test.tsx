@@ -280,7 +280,7 @@ describe("PracticeCompletionScreen: ui-v3 variant B (design/ui-v3/mockups/practi
     expect(classes).not.toMatch(/\bleading-(none|tight|snug)\b/);
     const bordered = [...container.querySelectorAll("[class]")].filter((e) => /(^|\s)border(-[trbl2])?(\s|$)/.test(e.getAttribute("class")!));
     // allowed: tappables without a fill, and a result (the ✓ ring in the good colour, README place 2)
-    const allowed = (e: Element) => ["a", "button"].includes(e.tagName.toLowerCase()) || /\bborder-good\b/.test(e.getAttribute("class")!);
+    const allowed = (e: Element) => ["a", "button"].includes(e.tagName.toLowerCase()) || (e.tagName.toLowerCase() === "span" && /(^|\s)border-good(\s|$)/.test(e.getAttribute("class")!) && /(^|\s)rounded-full(\s|$)/.test(e.getAttribute("class")!));
     expect(bordered.filter((e) => !allowed(e)).map((e) => e.outerHTML.slice(0, 80))).toEqual([]);
     expect(smallTargets(container)).toEqual([]);
   });

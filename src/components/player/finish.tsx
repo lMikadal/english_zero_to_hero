@@ -14,7 +14,7 @@ export const RING_LENGTH = Number((2 * Math.PI * R).toFixed(2));
  * prefers-reduced-motion: no-preference) draws it in once from empty. `percent` is already rounded down (percentShown).
  */
 export function ScoreRing({ percent, label }: { percent: number; label: string }) {
-  const offset = RING_LENGTH * (1 - percent / 100);
+  const offset = RING_LENGTH * (1 - Math.min(100, Math.max(0, percent)) / 100);
   return (
     <div className="relative grid size-[136px] shrink-0 place-items-center">
       <svg aria-hidden="true" viewBox="0 0 136 136" fill="none" className="absolute inset-0 size-full -rotate-90">
