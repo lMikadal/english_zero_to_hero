@@ -1,7 +1,7 @@
 import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
 import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import SettingsPage from "./page";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import SettingsPage, { dynamic } from "./page";
 
 const jar = vi.hoisted(() => ({ value: undefined as string | undefined, speed: undefined as string | undefined }));
 vi.mock("next/headers", () => ({
@@ -28,6 +28,31 @@ describe("Settings page", () => {
     jar.value = undefined;
     jar.speed = undefined;
     profile.accent = "us";
+    for (const name of ["ANTHROPIC_API_KEY", "AI_WRITING_ENABLED", "AI_CONVERSATION_ENABLED", "AI_WRITING_MODEL", "AI_CONVERSATION_MODEL", "AI_MONTHLY_CAP_USD", "AI_CLIENT"]) {
+      vi.stubEnv(name, "");
+    }
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("one quiet line says the AI features are not set up when there is no key (no button, no key field)", async () => {
+    const { container } = render(await SettingsPage());
+    const line = screen.getByText(/ยังไม่ได้ตั้งค่า/).closest("p")!;
+    expect(line).toHaveTextContent("AI: ยังไม่ได้ตั้งค่า");
+    expect(line.querySelector('[lang="en"]')).toHaveTextContent("AI");
+    expect(container.querySelectorAll("input:not([type=radio])")).toHaveLength(0);
+    expect(screen.queryByRole("button", { name: /AI|คีย์/ })).toBeNull();
+  });
+
+  it("says which feature is on, from the server's settings, and never shows the key or the model", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "test-key-not-real");
+    vi.stubEnv("AI_WRITING_ENABLED", "true");
+    vi.stubEnv("AI_WRITING_MODEL", "claude-haiku-5-5");
+    const { container } = render(await SettingsPage());
+    expect(screen.getByText(/ตรวจงานเขียนเปิดอยู่/).closest("p")).toHaveTextContent("AI: ตรวจงานเขียนเปิดอยู่ ฝึกสนทนาปิดอยู่");
+    expect(container.textContent).not.toContain("test-key-not-real");
+    expect(container.textContent).not.toContain("claude-haiku");
   });
 
   it("has the accent of the learner's profile and the listening speed of this device", async () => {
@@ -78,6 +103,10 @@ describe("Settings page", () => {
     expect(page.props.children.some((c) => c && c.type === PendingQueueCard)).toBe(true);
     render(await SettingsPage());
     expect(screen.queryByRole("region", { name: "รายการที่รอส่ง" })).toBeNull();
+  });
+
+  it("is rendered on every request (the AI status comes from the server's environment, never baked in at build time)", () => {
+    expect(dynamic).toBe("force-dynamic");
   });
 
   it("defaults to ตามเครื่อง without a cookie", async () => {

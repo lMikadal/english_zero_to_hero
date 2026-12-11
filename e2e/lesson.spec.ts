@@ -44,11 +44,13 @@ test("a learner plays day 1 to the end, day 2 opens, day 3 stays locked", async 
   await expect(page.locator("main h2").first()).toContainText("ข้อ 1 /", SLOW);
   await expectNoHorizontalScroll(page, "day 2 first step");
 
-  // home: now day 2, streak 1
+  // home: day 1 was finished today, so the block says so and day 2 is the next lesson (a secondary button); streak 1
+  // (a run that crosses midnight in the learner's zone between the lesson and here sees day 2 as today's lesson instead)
   await page.goto("/");
-  await expect(page.getByText("วันที่ 2 / 365")).toBeVisible(SLOW);
-  await expect(page.getByText("สตรีคต่อเนื่อง").locator("..")).toContainText("1 วัน");
-  await expect(page.getByText("คำที่เรียนแล้ว").locator(".."), "the same number as the lesson summary").toContainText("5");
+  await expect(page.getByRole("heading", { level: 2, name: "เจอกันพรุ่งนี้" })).toBeVisible(SLOW);
+  await expect(page.getByRole("link", { name: "เริ่มบทเรียนวันที่ 2" })).toHaveAttribute("href", "/day/2");
+  await expect(page.getByText("สตรีค", { exact: true }).locator("..")).toContainText("1 วัน");
+  await expect(page.getByText("คำที่เรียนแล้ว", { exact: true }).locator(".."), "the same number as the lesson summary").toContainText("5 คำ");
   await expectNoHorizontalScroll(page, "home after day 1");
 
   // day 3 is locked until day 2 is done

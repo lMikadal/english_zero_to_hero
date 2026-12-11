@@ -55,6 +55,15 @@ services:
       # Kill switch for the service worker (docs/DEPLOYMENT.md): off = every device drops its worker and offline cache on
       # its next visit. Read per request, so `make prod-up` is enough (no rebuild). Empty / on = the worker is used.
       SERVICE_WORKER: ${SERVICE_WORKER:-}
+      # Claude-backed features (docs/plans/ai-plan.md, docs/DEPLOYMENT.md): all optional, empty when unset = the feature is off.
+      # The owner puts the key in .env.prod. Malformed values are refused by scripts/prod/check-env.sh before anything
+      # starts; the app itself only turns the feature off. The fake Claude client switch is for tests and is never set here (tested).
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_WRITING_ENABLED: ${AI_WRITING_ENABLED:-}
+      AI_CONVERSATION_ENABLED: ${AI_CONVERSATION_ENABLED:-}
+      AI_WRITING_MODEL: ${AI_WRITING_MODEL:-}
+      AI_CONVERSATION_MODEL: ${AI_CONVERSATION_MODEL:-}
+      AI_MONTHLY_CAP_USD: ${AI_MONTHLY_CAP_USD:-}
       # Proxies whose X-Forwarded-For is believed: this machine (loopback) and the gateway of THIS project's own network, which
       # is where the published port arrives from (tailscale serve -> 127.0.0.1:3100 -> docker -> app). Deliberately NOT all of
       # the 172.16 range: any other container (postgres, ...) presenting a forged X-Forwarded-For is judged by its own address.

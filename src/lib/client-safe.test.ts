@@ -78,7 +78,9 @@ const FORBIDDEN_PACKAGES = new Set(["next/headers", "next/server", "server-only"
 // lib/progress is server-side except its pure date and config helpers (dates.ts -> config.ts -> sources.ts -> types.ts),
 // which the review queue needs for "today" in the learner's time zone, and the pure weakness / retest rules
 // (drills.ts -> weakness.ts -> score.ts), which the retest end screen needs for its pass / fail verdict.
-const FORBIDDEN_SRC = [/^(lib\/)?db(\/|$)/, /^lib\/content\/(loader|repo|validate|cli)$/, /^lib\/server(\/|$)/, /^lib\/progress(\/(?!(dates|config|sources|types|drills|weakness|score)$)|$)/];
+// lib/ai/config.ts reads the API key from the environment and lib/ai/client.ts (later) is the only caller of the Claude API:
+// both stay on the server (docs/plans/ai-plan.md)
+const FORBIDDEN_SRC = [/^lib\/ai\/(config|client)$/, /^(lib\/)?db(\/|$)/, /^lib\/content\/(loader|repo|validate|cli)$/, /^lib\/server(\/|$)/, /^lib\/progress(\/(?!(dates|config|sources|types|drills|weakness|score)$)|$)/];
 
 /** Runtime import specifiers: static imports, re-exports and dynamic imports. Type-only ones are skipped. */
 function runtimeSpecifiers(code: string): string[] {
@@ -136,6 +138,33 @@ function findViolations(root: string, entries: readonly string[]): string[] {
 
 describe("client-safe files (and everything they import)", () => {
   it.each(CLIENT_SAFE)("%s reaches nothing server-only", (file) => {
+    expect(findViolations(src, [file])).toEqual([]);
+  });
+});
+
+/** Every source file under `root` whose first statement is "use client" (tests excluded), relative to `root`. */
+function useClientFiles(root: string): string[] {
+  const out: string[] = [];
+  const visit = (rel: string) => {
+    for (const e of fs.readdirSync(path.join(root, rel), { withFileTypes: true })) {
+      const r = rel ? `${rel}/${e.name}` : e.name;
+      if (e.isDirectory()) visit(r);
+      else if (/\.tsx?$/.test(e.name) && !/\.test\.tsx?$/.test(e.name) && FIRST_USE_CLIENT.test(fs.readFileSync(path.join(root, r), "utf8"))) out.push(r);
+    }
+  };
+  visit("");
+  return out.sort();
+}
+// "use client" as the first statement: only comments and blank lines may come before it
+const FIRST_USE_CLIENT = /^(?:\s|\/\/[^\n]*\n|\/\*[\s\S]*?\*\/)*["']use client["']/;
+
+describe("every \"use client\" file (found by scanning, no list to keep up to date)", () => {
+  const files = useClientFiles(src);
+  it("finds the client components", () => {
+    expect(files.length).toBeGreaterThan(20);
+    expect(files).toContain("components/player/DayPlayer.tsx");
+  });
+  it.each(files)("%s reaches nothing server-only", (file) => {
     expect(findViolations(src, [file])).toEqual([]);
   });
 });
@@ -207,6 +236,24 @@ describe("the checker itself", () => {
     expect(findViolations(root, ["a.ts"]).map((v) => v.split(" -> ")[1])).toEqual([
       "@/lib/progress/vocab", "@/lib/progress/streak", "@/lib/progress", "@/lib/progress/index",
     ]);
+  });
+  it("flags the AI config and the AI client (they hold the API key)", () => {
+    const root = project({
+      "lib/ai/config.ts": "export const a = 1;", "lib/ai/client.ts": "export const a = 1;", "lib/ai/status.ts": "export const a = 1;",
+      "a.ts": ['import "@/lib/ai/config";', 'import "./lib/ai/client";', 'import "@/lib/ai/status";'].join("\n"),
+    });
+    expect(findViolations(root, ["a.ts"]).map((v) => v.split(" -> ")[1])).toEqual(["@/lib/ai/config", "./lib/ai/client"]);
+  });
+  it("finds \"use client\" files on its own, so a new one importing the AI config is caught without a list", () => {
+    const root = project({
+      "lib/ai/config.ts": "export const a = 1;",
+      "components/New.tsx": '// a comment first\n"use client";\nimport { a } from "@/lib/ai/config";\nexport const N = a;',
+      "components/Server.tsx": 'import { a } from "@/lib/ai/config";\nexport const S = a;',
+      "components/Late.tsx": 'const x = 1;\n"use client";\nexport const L = x;',
+      "components/New.test.tsx": '"use client";\nimport "@/lib/ai/config";',
+    });
+    expect(useClientFiles(root)).toEqual(["components/New.tsx"]);
+    expect(findViolations(root, useClientFiles(root))).toEqual(["components/New.tsx -> @/lib/ai/config"]);
   });
   it("keeps repo.ts out of the client-safe list", () => {
     expect(CLIENT_SAFE).not.toContain("lib/content/repo.ts");

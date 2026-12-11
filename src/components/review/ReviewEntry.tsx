@@ -1,6 +1,7 @@
 // The two doors to /review from the main menus (docs/plans/vocab-review-plan.md 2.6 rules 26 and 27). Server components:
 // they only show numbers the page read from the database. `null` = the numbers could not be read (never invent one).
 import Link from "next/link";
+import { BlockRow, CardsIcon } from "@/components/home/parts";
 
 export type ReviewNumbers = { due: number; withCard: number } | null;
 
@@ -27,15 +28,12 @@ export function PracticeReviewCard({ summary }: { summary: ReviewNumbers }) {
   );
 }
 
-/** Home: a quiet row under the lesson card, only when something is due. Secondary to the lesson button on purpose. */
+/** Home: a row at the foot of today's block (design/ui-v3 home-*), only when something is due. Secondary to the lesson button. */
 export function HomeReviewLink({ summary }: { summary: ReviewNumbers }) {
   if (summary === null || summary.due === 0) return null;
   return (
-    <Link href="/review" className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-line bg-card px-4 text-[15px] font-medium text-fg">
-      <span>{`ทวนคำศัพท์ · ถึงกำหนด ${summary.due} ใบ`}</span>
-      <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5 shrink-0 text-muted" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="m7.5 5 5 5-5 5" />
-      </svg>
-    </Link>
+    <BlockRow href="/review" icon={<CardsIcon />} end={`ถึงกำหนด ${summary.due} ใบ`}>
+      ทวนคำศัพท์
+    </BlockRow>
   );
 }
