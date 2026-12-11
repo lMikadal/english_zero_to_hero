@@ -2,6 +2,8 @@
 // No AI_MONTHLY_CAP_USD = no app cap: the limit of the owner's Claude Console account is the cap. With a cap, a call is
 // refused when this month's RECORDED spend (ai_calls) is already at or above it. "This month" is the calendar month in
 // the learner's profile zone, the same zone that decides the learner's "today" (src/lib/progress/dates.ts).
+// Every feature counts, `eval` included: it is the same account and the same money. A refused call still writes a
+// cost-0 `ai_cap_reached` row, so the rate limit of the feature routes (plan PR 5) must also bound those rows.
 import { and, eq, gte, lt, sql } from "drizzle-orm";
 import { aiCalls, profiles } from "@/db/schema";
 import type { DbOrTx } from "@/db/types";

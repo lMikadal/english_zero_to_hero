@@ -52,9 +52,12 @@ const NO_USAGE: AiUsage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
 
 function rowFor(result: CompleteResult, base: { userId: string; feature: AiFeature; request: CompleteRequest; now: Date }): CallRecord {
   const common = { userId: base.userId, feature: base.feature, createdAt: base.now };
-  if (result.kind === "ok") return { ...common, model: result.model, usage: result.usage, costMicroUsd: costMicroUsd(result.model, result.usage), outcome: "ok" };
+  if (result.kind === "ok") {
+    const model = result.model || base.request.model; // the table refuses an empty model; never lose a billed row over it
+    return { ...common, model, usage: result.usage, costMicroUsd: costMicroUsd(model, result.usage), outcome: "ok" };
+  }
   // a failure that came with a message carries what the API billed; without it (no message came back) cost 0
-  const model = result.model ?? base.request.model;
+  const model = result.model || base.request.model;
   const usage = result.usage ?? NO_USAGE;
   return { ...common, model, usage, costMicroUsd: result.usage ? costMicroUsd(model, usage) : 0, outcome: result.code };
 }
