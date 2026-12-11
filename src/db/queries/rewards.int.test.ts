@@ -5,10 +5,15 @@ import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { activityDays, checkIns, jigsawPieces, progress, user } from "@/db/schema";
+import { activityDays, checkIns, jigsawPieces, jigsawSolved, progress, user } from "@/db/schema";
 import { cleanDatabase, connectTestDb } from "@/db/test-utils";
+import type { PictureMeta } from "@/lib/rewards/pictures";
 import { finishDay, NOW, seedLocal } from "@/lib/server/test-helpers";
-import { getRewards } from "./rewards";
+import { getRewards as getRewardsWith } from "./rewards";
+
+/** Pictures 1 and 2 taught on day 1, picture 3 on day 3 (the real content/jigsaw/ is never read here). */
+const PICTURES: PictureMeta[] = [{ n: 1, fromDay: 1 }, { n: 2, fromDay: 1 }, { n: 3, fromDay: 3 }];
+const getRewards = (d: typeof db, who: string, now: Date, pictures: readonly PictureMeta[] = PICTURES) => getRewardsWith(d, who, now, pictures);
 
 const { sql, db } = connectTestDb();
 let userId: string;
@@ -24,13 +29,14 @@ afterAll(async () => {
 
 const checkIn = (localDate: string, source: "button" | "backfill" = "button", who = userId) =>
   db.insert(checkIns).values({ userId: who, localDate, id: randomUUID(), checkedInAt: new Date(`${localDate}T01:00:00Z`), source });
-const buy = (week: number, pieces: number[], cost = 4, who = userId) =>
-  db.insert(jigsawPieces).values(pieces.map((piece) => ({ userId: who, week, piece, id: randomUUID(), cost })));
+const buy = (picture: number, pieces: number[], cost = 4, who = userId) =>
+  db.insert(jigsawPieces).values(pieces.map((piece) => ({ userId: who, picture, piece, id: randomUUID(), cost })));
+const solve = (picture: number, piecesOpen: number, at = NOW, who = userId) =>
+  db.insert(jigsawSolved).values({ userId: who, picture, id: randomUUID(), piecesOpen, solvedAt: at });
 const done = (day: number) => db.insert(progress).values({ userId, day, status: "done", startedAt: NOW, completedAt: NOW });
-const ALL = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 
 describe("getRewards", () => {
-  it("a new learner: no points, level 1, not checked in, working on picture 1", async () => {
+  it("a new learner: no points, level 1, not checked in, no picture until day 1 is done", async () => {
     expect(await getRewards(db, userId, NOW)).toEqual({
       lifetime: 0,
       lessonPoints: 0,
@@ -41,9 +47,9 @@ describe("getRewards", () => {
       progress: { level: 1, levelStart: 0, nextLevelAt: 10, intoLevel: 0, toNext: 10 },
       today: "2026-11-25",
       checkedInToday: false,
-      piecesByWeek: {},
-      completeWeeks: [],
-      currentPicture: { week: 1, unlocked: true },
+      picture: { status: "finish_day", day: 1 },
+      piecesOpen: [],
+      solved: [],
     });
   });
 
@@ -109,16 +115,48 @@ describe("getRewards", () => {
     expect((await getRewards(db, userId, NOW)).checkedInToday).toBe(true);
   });
 
-  it("pieces owned by week, complete pictures, and the current picture per the unlock rule", async () => {
-    await buy(1, [8, 0, 4, 2, 6, 1, 3, 5, 7]);
-    await buy(2, [4, 0]);
-    let r = await getRewards(db, userId, NOW); // current day 1: picture 2 is not open yet
-    expect(r.piecesByWeek).toEqual({ 1: ALL, 2: [0, 4] });
-    expect(r.completeWeeks).toEqual([1]);
-    expect(r.currentPicture).toEqual({ week: 2, unlocked: false });
-    await seedLocal(db, 8);
+  it("the current picture opens when its fromDay lesson is done; pieces open on it, in piece order", async () => {
+    await done(1);
+    await buy(1, [8, 0, 4]);
+    const r = await getRewards(db, userId, NOW);
+    expect(r.picture).toEqual({ status: "open", n: 1 });
+    expect(r.piecesOpen).toEqual([0, 4, 8]);
+    expect(r.solved).toEqual([]);
+  });
+
+  it("a solved picture is listed with when and how many pieces were open; the next one becomes current with no pieces", async () => {
+    await done(1);
+    await buy(1, [0, 1]);
+    await solve(1, 2, new Date("2026-11-24T08:00:00Z"));
+    const r = await getRewards(db, userId, NOW);
+    expect(r.picture).toEqual({ status: "open", n: 2 });
+    expect(r.piecesOpen).toEqual([]);
+    expect(r.solved).toEqual([{ n: 1, piecesOpen: 2, solvedAt: "2026-11-24T08:00:00.000Z" }]);
+    // spending on a solved picture still counts (balance means lifetime - every piece ever bought)
+    expect([r.lifetime, r.spent, r.balance]).toEqual([5, 8, -3]);
+  });
+
+  it("no picture: finish_day names the lesson the next picture waits for; all_solved when every picture is solved", async () => {
+    await done(1);
+    await solve(1, 0);
+    await solve(2, 9);
+    let r = await getRewards(db, userId, NOW);
+    expect([r.picture, r.piecesOpen]).toEqual([{ status: "finish_day", day: 3 }, []]);
+    await done(3);
+    await solve(3, 4);
     r = await getRewards(db, userId, NOW);
-    expect(r.currentPicture).toEqual({ week: 2, unlocked: true });
+    expect(r.picture).toEqual({ status: "all_solved" });
+    expect(r.solved.map((s) => s.n)).toEqual([1, 2, 3]);
+  });
+
+  it("only lessons that are done open a picture (in_progress does not)", async () => {
+    await db.insert(progress).values({ userId, day: 1, status: "in_progress", startedAt: NOW });
+    expect((await getRewards(db, userId, NOW)).picture).toEqual({ status: "finish_day", day: 1 });
+  });
+
+  it("an empty collection is all solved for now", async () => {
+    await done(1);
+    expect((await getRewards(db, userId, NOW, [])).picture).toEqual({ status: "all_solved" });
   });
 
   it("never counts another learner's rows", async () => {
@@ -126,8 +164,10 @@ describe("getRewards", () => {
     await db.insert(progress).values({ userId: "other", day: 1, status: "done", startedAt: NOW, completedAt: NOW });
     await checkIn("2026-11-25", "button", "other");
     await buy(1, [0], 4, "other");
+    await solve(1, 1, NOW, "other");
+    await done(1);
     const r = await getRewards(db, userId, NOW);
-    expect([r.lifetime, r.spent, r.checkedInToday, r.piecesByWeek]).toEqual([0, 0, false, {}]);
+    expect([r.lifetime, r.spent, r.checkedInToday, r.piecesOpen, r.solved, r.picture]).toEqual([5, 0, false, [], [], { status: "open", n: 1 }]);
   });
 });
 

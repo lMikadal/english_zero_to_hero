@@ -35,7 +35,7 @@ const allOk = (c: Call): Reply => {
   if (c.url === API.completeLesson) return { status: 200, body: lessonRes };
   if (c.url === API_BONUS.learn) return { status: 200, body: bonusRes };
   if (c.url === API_REWARDS.checkIn) return { status: 200, body: { localDate: "2026-12-10", created: true, rewards: { balance: 1, lifetime: 1, level: 1 } } satisfies CheckInResponse };
-  if (c.url === API_REWARDS.pieces) return { status: 200, body: { status: "created", week: 1, piece: 4, pictureComplete: false, rewards: { balance: 0, lifetime: 4, level: 1 } } satisfies PieceResponse };
+  if (c.url === API_REWARDS.pieces) return { status: 200, body: { status: "created", picture: 1, piece: 4, piecesOpen: [4], rewards: { balance: 0, lifetime: 4, level: 1 } } satisfies PieceResponse };
   return { status: 500 };
 };
 const offline = (): Reply => new TypeError("Failed to fetch");
@@ -277,7 +277,7 @@ describe("createHttpSink with a store: restoring at start-up", () => {
 
   it("a check-in and a piece are stored keyed by url|id and sent again by the next session", async () => {
     const checkInReq: CheckInRequest = { id: uuid(6161), checkedInAt: "2026-12-10T01:00:00.000Z" };
-    const pieceReq: PieceRequest = { id: uuid(6262), week: 1, piece: 4 };
+    const pieceReq: PieceRequest = { id: uuid(6262), picture: 1, piece: 4 };
     const m = memoryStore();
     const first = setup(m.store, offline);
     await settle();
@@ -294,6 +294,19 @@ describe("createHttpSink with a store: restoring at start-up", () => {
     await settle(10);
     expect(next.calls).toEqual([{ url: API_REWARDS.checkIn, body: checkInReq }, { url: API_REWARDS.pieces, body: pieceReq }]);
     expect(m.rows.size).toBe(0);
+  });
+
+  it("a piece stored in the old shape {id, week, piece} is never sent: skipped as unreadable and kept (no screen ever queued one)", async () => {
+    const m = memoryStore();
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const id = uuid(6363);
+    const key = `complete|${API_REWARDS.pieces}|${id}`;
+    m.rows.set(key, { id: key, at: 1, seq: 1, entry: { kind: "complete", completion: "piece", key: `${API_REWARDS.pieces}|${id}`, req: { id, week: 1, piece: 4 } } });
+    const t = setup(m.store, allOk);
+    await settle(10);
+    expect(t.calls).toEqual([]);
+    expect([...m.rows.keys()]).toEqual([key]);
+    expect(error).toHaveBeenCalledWith(expect.stringMatching(/cannot read/), [key]);
   });
 
   it("never fires the end-of-restore callback when nothing was restored", async () => {

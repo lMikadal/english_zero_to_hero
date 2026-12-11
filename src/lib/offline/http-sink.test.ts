@@ -1004,8 +1004,8 @@ describe("learnBonus (POST /api/bonus/learn through the queue)", () => {
 describe("rewards (POST /api/rewards/check-in and /api/rewards/pieces through the queue)", () => {
   const checkInReq: CheckInRequest = { id: uuid(6161), checkedInAt: "2026-12-10T01:00:00.000Z" };
   const checkInRes: CheckInResponse = { localDate: "2026-12-10", created: true, rewards: { balance: 1, lifetime: 1, level: 1 } };
-  const pieceReq: PieceRequest = { id: uuid(6262), week: 1, piece: 4 };
-  const pieceRes: PieceResponse = { status: "created", week: 1, piece: 4, pictureComplete: false, rewards: { balance: 0, lifetime: 4, level: 1 } };
+  const pieceReq: PieceRequest = { id: uuid(6262), picture: 1, piece: 4 };
+  const pieceRes: PieceResponse = { status: "created", picture: 1, piece: 4, piecesOpen: [4], rewards: { balance: 0, lifetime: 4, level: 1 } };
 
   it("a check-in waits for earlier items, posts to API_REWARDS.checkIn and resolves done", async () => {
     const t = setup([okFor(1), { status: 200, body: checkInRes }]);
@@ -1046,6 +1046,9 @@ describe("rewards (POST /api/rewards/check-in and /api/rewards/pieces through th
     expect(await u.sink.buyPiece(pieceReq)).toEqual({ status: "queued" });
     const v = setup([{ status: 200, body: completeResponse }]);
     expect(await v.sink.buyPiece(pieceReq)).toEqual({ status: "queued" });
+    // the answer of the old week pictures is not a piece answer any more
+    const w = setup([{ status: 200, body: { status: "created", week: 1, piece: 4, pictureComplete: false, rewards: pieceRes.rewards } }]);
+    expect(await w.sink.buyPiece(pieceReq)).toEqual({ status: "queued" });
   });
 });
 

@@ -9,8 +9,7 @@ export const POINTS_PER_LESSON = 5;
 export const PIECE_COST = 4;
 /** One picture = a 3x3 board. Pieces are numbered 0..8. */
 export const PIECES_PER_PICTURE = 9;
-/** One picture per course week: days 1..365 are weeks 1..53 (week 53 holds day 365 only). */
-export const PICTURE_WEEKS = 53;
-/** Days in one course week (picture N opens on day 7(N-1)+1). */
-export const DAYS_PER_WEEK = 7;
-
+/** Word pictures are numbered 1..MAX_PICTURES (`n` in content/jigsaw/NNN-<word>.json, a 3-digit file name). */
+export const MAX_PICTURES = 999;
+/** The longest guess the server reads (the longest word or phrase a picture can have is shorter). */
+export const GUESS_MAX_CHARS = 40;

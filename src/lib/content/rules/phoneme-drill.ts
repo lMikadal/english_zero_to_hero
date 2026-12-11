@@ -267,7 +267,7 @@ function drillView(ctx: RuleContext, d: LoadedPhonemeDrill): RuleContext {
   for (const [id, e] of ctx.bonus) if (!bank.has(id)) bank.set(id, e);
   for (const [word, g] of Object.entries(d.drill.glossary ?? {})) bank.set(`gloss:${word}`, { item: glossEntry(word, g), file: d.file });
   const unit: Unit = { file: d.file, day: 0, kind: "drill", doc: d.drill, sections: [{ skill: "pronunciation", title: d.drill.title, exercises: d.drill.exercises }] };
-  return { lessons: ctx.lessons, checkpoints: [], units: [unit], bank, bonus: new Map(), taughtIn: new Map(), drills: [] };
+  return { lessons: ctx.lessons, checkpoints: [], units: [unit], bank, bonus: new Map(), taughtIn: new Map(), drills: [], pictures: [] };
 }
 
 export function checkPhonemeDrillShared(ctx: RuleContext): Problem[] {

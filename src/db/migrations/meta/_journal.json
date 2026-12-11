@@ -71,6 +71,20 @@
       "when": 1796913776564,
       "tag": "0009_rewards_backfill",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796999899881,
+      "tag": "0010_jigsaw_pieces_picture",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796999938444,
+      "tag": "0011_jigsaw_solved",
+      "breakpoints": true
     }
   ]
 }

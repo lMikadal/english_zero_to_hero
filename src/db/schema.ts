@@ -292,13 +292,14 @@ export const checkIns = pgTable(
   (t) => [primaryKey({ columns: [t.userId, t.localDate] }), check("check_ins_source_valid", inList(t.source, CHECK_IN_SOURCES))],
 );
 
-// One row per jigsaw piece bought: picture `week` (1..53), piece 0..8 of its 3x3 board. `cost` is frozen at purchase,
-// so changing the price later never changes what was spent.
+// One row per jigsaw piece bought: word picture `picture` (n of content/jigsaw/NNN-<word>.json, 1..999), piece 0..8 of its
+// 3x3 board. `cost` is frozen at purchase, so changing the price later never changes what was spent. The column was `week`
+// (one picture per course week) until the word pictures; migration 0010 renamed it in place, keeping every row.
 export const jigsawPieces = pgTable(
   "jigsaw_pieces",
   {
     userId: userId(),
-    week: smallint("week").notNull(),
+    picture: smallint("picture").notNull(),
     piece: smallint("piece").notNull(),
     // the client's request id
     id: uuid("id").notNull().unique(),
@@ -306,10 +307,29 @@ export const jigsawPieces = pgTable(
     boughtAt: tstz("bought_at").notNull().defaultNow(),
   },
   (t) => [
-    primaryKey({ columns: [t.userId, t.week, t.piece] }),
-    check("jigsaw_pieces_week_range", sql`${t.week} BETWEEN 1 AND 53`),
+    primaryKey({ columns: [t.userId, t.picture, t.piece] }),
+    check("jigsaw_pieces_picture_range", sql`${t.picture} BETWEEN 1 AND 999`),
     check("jigsaw_pieces_piece_range", sql`${t.piece} BETWEEN 0 AND 8`),
     check("jigsaw_pieces_cost_positive", sql`${t.cost} > 0`),
+  ],
+);
+
+// One row per word picture the learner solved with a right guess (docs/PROGRESS.md section 8). `id` is the guess request id
+// (the same id again answers the same right guess); `pieces_open` = how many pieces were open then (fewer = fewer points
+// spent). Wrong guesses are never stored.
+export const jigsawSolved = pgTable(
+  "jigsaw_solved",
+  {
+    userId: userId(),
+    picture: smallint("picture").notNull(),
+    id: uuid("id").notNull().unique(),
+    piecesOpen: smallint("pieces_open").notNull(),
+    solvedAt: tstz("solved_at").notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.picture] }),
+    check("jigsaw_solved_picture_range", sql`${t.picture} BETWEEN 1 AND 999`),
+    check("jigsaw_solved_pieces_open_range", sql`${t.piecesOpen} BETWEEN 0 AND 9`),
   ],
 );
 

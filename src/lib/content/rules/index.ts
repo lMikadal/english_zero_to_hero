@@ -96,6 +96,7 @@ import { checkRoleplay } from "./roleplay";
 import { checkLearnerSampleVoice } from "./learner-voice";
 import { checkNewWordsPerDay, checkVocabMatch, checkWeekRecycle, checkWordExposure } from "./word-load";
 import { checkTaughtWords, checkVocabUsedOnItsDay } from "./taught-words";
+import { checkJigsawCollection, checkJigsawLessons } from "./jigsaw";
 
 /** Rules that compare bonus entries with the course (they read the whole bank and report the bonus side). */
 const BONUS_AWARE: readonly ((ctx: RuleContext) => Problem[])[] = [checkGlossUniqueness, checkBonusWords, checkBonusExamples];
@@ -111,7 +112,7 @@ const BONUS_AWARE: readonly ((ctx: RuleContext) => Problem[])[] = [checkGlossUni
  */
 export function checkContentRules(data: ContentData): Problem[] {
   const ctx = buildContext(data);
-  const entriesOnly: RuleContext = { lessons: [], checkpoints: [], units: [], taughtIn: new Map(), bank: ctx.bonus, bonus: new Map(), drills: [] };
+  const entriesOnly: RuleContext = { lessons: [], checkpoints: [], units: [], taughtIn: new Map(), bank: ctx.bonus, bonus: new Map(), drills: [], pictures: [] };
   return allRules().flatMap((rule) =>
     BONUS_AWARE.includes(rule)
       ? rule(ctx)
@@ -122,6 +123,8 @@ export function checkContentRules(data: ContentData): Problem[] {
 function allRules(): ((ctx: RuleContext) => Problem[])[] {
   // One rule per line, so two branches that each add a rule merge without a conflict.
   return [
+    checkJigsawCollection,
+    checkJigsawLessons,
     checkSpellWord,
     checkRoleplay,
     checkLearnerSampleVoice,

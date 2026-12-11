@@ -1,7 +1,7 @@
 // What every rule needs, computed once: lessons in day order, the vocab bank, and the lesson that first teaches each word.
 import { isBonusFile } from "@/lib/bonus/config";
 import type { Checkpoint } from "../checkpoint-schema";
-import type { ContentData, LoadedCheckpoint, LoadedLesson, LoadedPhonemeDrill } from "../loader";
+import type { ContentData, LoadedCheckpoint, LoadedLesson, LoadedPhonemeDrill, LoadedPicture } from "../loader";
 import type { Lesson, PhonemeDrill, Section, VocabItem } from "../schema";
 
 /**
@@ -27,6 +27,8 @@ export type RuleContext = {
   taughtIn: Map<string, { day: number; file: string }>;
   /** Sound drill files (content/drills/), sorted by file name: only rule phoneme-drill reads them. */
   drills: LoadedPhonemeDrill[];
+  /** Word pictures (content/jigsaw/), as loaded: only rule jigsaw reads them. */
+  pictures: LoadedPicture[];
 };
 
 export function buildContext(data: ContentData): RuleContext {
@@ -44,5 +46,5 @@ export function buildContext(data: ContentData): RuleContext {
   const taughtIn = new Map<string, { day: number; file: string }>();
   for (const { file, lesson } of lessons) for (const id of lesson.vocab) if (!taughtIn.has(id)) taughtIn.set(id, { day: lesson.day, file });
   const drills = [...(data.drills ?? [])].sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
-  return { lessons, checkpoints, units, bank, bonus, taughtIn, drills };
+  return { lessons, checkpoints, units, bank, bonus, taughtIn, drills, pictures: [...(data.pictures ?? [])] };
 }

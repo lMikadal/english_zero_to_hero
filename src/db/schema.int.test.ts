@@ -8,6 +8,7 @@ import {
   checkIns,
   checkpointResults,
   jigsawPieces,
+  jigsawSolved,
   profiles,
   progress,
   pushSubscriptions,
@@ -540,23 +541,45 @@ describe("check_ins", () => {
 
 describe("jigsaw_pieces", () => {
   const piece = (userId: string, over: Partial<typeof jigsawPieces.$inferInsert> = {}): typeof jigsawPieces.$inferInsert => ({
-    userId, week: 1, piece: 0, id: randomUUID(), cost: 4, ...over,
+    userId, picture: 1, piece: 0, id: randomUUID(), cost: 4, ...over,
   });
-  it("one row per user, week and piece; week 1..53, piece 0..8, cost > 0; id unique; cascades with the user", async () => {
+  it("one row per user, picture and piece; picture 1..999, piece 0..8, cost > 0; id unique; cascades with the user", async () => {
     const id = await newUser();
     await db.insert(jigsawPieces).values(piece(id));
     expect(await pgErrorCode(db.insert(jigsawPieces).values(piece(id)))).toBe(UNIQUE);
-    await db.insert(jigsawPieces).values(piece(id, { week: 53, piece: 8 }));
-    for (const bad of [{ week: 0 }, { week: 54 }, { piece: -1 }, { piece: 9 }, { cost: 0 }, { cost: -4 }]) {
-      expect(await pgErrorCode(db.insert(jigsawPieces).values(piece(id, { week: 2, piece: 1, ...bad }))), JSON.stringify(bad)).toBe(CHECK);
+    await db.insert(jigsawPieces).values(piece(id, { picture: 999, piece: 8 }));
+    for (const bad of [{ picture: 0 }, { picture: 1000 }, { piece: -1 }, { piece: 9 }, { cost: 0 }, { cost: -4 }]) {
+      expect(await pgErrorCode(db.insert(jigsawPieces).values(piece(id, { picture: 2, piece: 1, ...bad }))), JSON.stringify(bad)).toBe(CHECK);
     }
     const shared = randomUUID();
-    await db.insert(jigsawPieces).values(piece(id, { week: 2, id: shared }));
-    expect(await pgErrorCode(db.insert(jigsawPieces).values(piece(id, { week: 3, id: shared })))).toBe(UNIQUE);
+    await db.insert(jigsawPieces).values(piece(id, { picture: 2, id: shared }));
+    expect(await pgErrorCode(db.insert(jigsawPieces).values(piece(id, { picture: 3, id: shared })))).toBe(UNIQUE);
     expect(await pgErrorCode(db.insert(jigsawPieces).values(piece("nobody")))).toBe(FK);
-    const [row] = await db.select().from(jigsawPieces).where(eq(jigsawPieces.week, 53));
+    const [row] = await db.select().from(jigsawPieces).where(eq(jigsawPieces.picture, 999));
     expect(row.boughtAt).toBeInstanceOf(Date);
     await db.delete(user).where(eq(user.id, id));
     expect(await db.select().from(jigsawPieces)).toHaveLength(0);
+  });
+});
+
+describe("jigsaw_solved", () => {
+  const solved = (userId: string, over: Partial<typeof jigsawSolved.$inferInsert> = {}): typeof jigsawSolved.$inferInsert => ({
+    userId, picture: 1, id: randomUUID(), piecesOpen: 0, solvedAt: new Date("2026-12-10T08:00:00Z"), ...over,
+  });
+  it("one row per user and picture; picture 1..999, pieces_open 0..9; id unique; solved_at required; cascades with the user", async () => {
+    const id = await newUser();
+    await db.insert(jigsawSolved).values(solved(id));
+    expect(await pgErrorCode(db.insert(jigsawSolved).values(solved(id)))).toBe(UNIQUE);
+    await db.insert(jigsawSolved).values(solved(id, { picture: 999, piecesOpen: 9 }));
+    for (const bad of [{ picture: 0 }, { picture: 1000 }, { piecesOpen: -1 }, { piecesOpen: 10 }]) {
+      expect(await pgErrorCode(db.insert(jigsawSolved).values(solved(id, { picture: 2, ...bad }))), JSON.stringify(bad)).toBe(CHECK);
+    }
+    const shared = randomUUID();
+    await db.insert(jigsawSolved).values(solved(id, { picture: 2, id: shared }));
+    expect(await pgErrorCode(db.insert(jigsawSolved).values(solved(id, { picture: 3, id: shared })))).toBe(UNIQUE);
+    expect(await pgErrorCode(db.execute(dsql`INSERT INTO jigsaw_solved (user_id, picture, id, pieces_open) VALUES (${id}, 4, ${randomUUID()}, 0)`))).toBe(NOT_NULL);
+    expect(await pgErrorCode(db.insert(jigsawSolved).values(solved("nobody")))).toBe(FK);
+    await db.delete(user).where(eq(user.id, id));
+    expect(await db.select().from(jigsawSolved)).toHaveLength(0);
   });
 });

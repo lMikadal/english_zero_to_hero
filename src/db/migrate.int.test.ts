@@ -13,6 +13,7 @@ const EXPECTED_TABLES = [
   "check_ins",
   "checkpoint_results",
   "jigsaw_pieces",
+  "jigsaw_solved",
   "profiles",
   "progress",
   "push_subscriptions",

@@ -1,8 +1,9 @@
-// Zod schema for the jigsaw pictures content/jigsaw/week-NN.json (docs/CONTENT_SCHEMA.md "ภาพจิ๊กซอว์").
-// Client-safe: only zod, the rewards constants and the path grammar. One picture per course week, drawn as line art on the
+// Zod schema for the word pictures content/jigsaw/NNN-<word>.json (docs/CONTENT_SCHEMA.md "ภาพจิ๊กซอว์").
+// Client-safe: only zod, the rewards constants and the path grammar. One cartoon picture per vocabulary word, drawn on the
 // 300x300 viewBox; colours are token NAMES of src/app/globals.css, never raw colours, so a picture follows the theme.
+// The answer (word, accept, meaningTh) lives in the same file: only the server reads it (src/lib/server/jigsaw-view.ts).
 import { z } from "zod";
-import { PICTURE_WEEKS } from "@/lib/rewards/config";
+import { MAX_PICTURES } from "@/lib/rewards/config";
 import { VIEWBOX, parsePath, samplePath } from "@/lib/jigsaw/svg-path";
 
 /**
@@ -14,7 +15,13 @@ export const PICTURE_TOKENS = ["none", "fg", "muted", "line", "accent", "hint", 
 export type PictureToken = (typeof PICTURE_TOKENS)[number];
 
 export const JIGSAW_SHAPE_LIMITS = { maxShapes: 120, minWidth: 0.5, maxWidth: 12 } as const;
-const TITLE_MAX = 40;
+const MEANING_MAX = 40;
+const WORD_MAX = 30;
+const ACCEPT_MAX = 5;
+/** A word or short phrase in lower-case letters, single spaces or hyphens between parts (ice cream, t-shirt). */
+export const PICTURE_WORD_PATTERN = /^[a-z]+(?:[ -][a-z]+)*$/;
+/** The file name part of a word: spaces become hyphens ("ice cream" -> 001-ice-cream.json). */
+export const pictureWordSlug = (word: string): string => word.replace(/ /g, "-");
 
 const token = z.enum(PICTURE_TOKENS, { error: `a colour must be one of the token names ${PICTURE_TOKENS.join(", ")} (no raw colours)` });
 
@@ -59,12 +66,28 @@ export function uncoveredCells(shapes: readonly { d: string; stroke?: PictureTok
   return Array.from({ length: 9 }, (_, i) => i).filter((i) => !hit.has(i));
 }
 
+const word = z.string().max(WORD_MAX).regex(PICTURE_WORD_PATTERN, { message: "lower-case letters, with single spaces or hyphens between parts" });
+
 export const jigsawPictureSchema = z
   .strictObject({
-    week: z.number().int().min(1).max(PICTURE_WEEKS),
-    title: z.strictObject({ en: z.string().trim().min(1).max(TITLE_MAX), th: z.string().trim().min(1).max(TITLE_MAX) }),
+    /** The order in the collection: 1, 2, 3 ... with no gaps (a collection rule, src/lib/content/jigsaw-collection.ts). */
+    n: z.number().int().min(1).max(MAX_PICTURES),
+    /** The English answer, lower case; also the file name. */
+    word,
+    /** Other spellings that are right too (a plural, the UK/US spelling). Never the word itself, no repeats. */
+    accept: z
+      .array(word)
+      .min(1)
+      .max(ACCEPT_MAX)
+      .refine((a) => new Set(a).size === a.length, { message: "accept has the same spelling twice" })
+      .optional(),
+    /** The Thai meaning shown after a right guess. */
+    meaningTh: z.string().trim().min(1).max(MEANING_MAX),
+    /** The lesson day that teaches the word as a new word (rule jigsaw-lesson checks it against that lesson's vocab). */
+    fromDay: z.number().int().min(1).max(365),
     shapes: z.array(jigsawShapeSchema).min(1).max(JIGSAW_SHAPE_LIMITS.maxShapes),
   })
+  .refine((p) => !p.accept?.includes(p.word), { message: "accept must not repeat the word itself", path: ["accept"] })
   .superRefine((p, ctx) => {
     const empty = uncoveredCells(p.shapes);
     if (empty.length) {

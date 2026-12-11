@@ -7,9 +7,9 @@ import path from "node:path";
 import type { VocabLookup } from "@/components/exercises/types";
 import { acceptedSpellings } from "@/lib/answers/spell-word";
 import { BONUS_DIR, BONUS_LEVELS } from "@/lib/bonus/config";
-import { PICTURE_WEEKS } from "@/lib/rewards/config";
 import type { BonusDeck } from "@/lib/bonus/decks";
-import { loadCheckpoint, loadJigsawPicture, loadLesson, loadPhonemeDrill } from "./loader";
+import { ContentError, loadCheckpoint, loadLesson, loadPhonemeDrill, readPictureFile, type LoadedPicture, type Problem } from "./loader";
+import { collectionProblems } from "./jigsaw-collection";
 import type { JigsawPicture } from "./jigsaw-schema";
 import { isCheckpointDay, type Checkpoint } from "./checkpoint-schema";
 import { PHONEME_DRILL_CODE_PATTERN, vocabItemSchema, type Lesson, type PhonemeDrill, type VocabItem } from "./schema";
@@ -240,24 +240,35 @@ export function getBonusDecks(root = defaultRoot()): BonusDeck[] {
   return decks;
 }
 
-const jigsawPictures = new Map<string, JigsawPicture | null>();
+const jigsawCollections = new Map<string, readonly JigsawPicture[]>();
 
 /**
- * The jigsaw picture of course week `week` (content/jigsaw/week-NN.json), parsed with the full picture schema, or null
- * when the week cannot have one or has no file (or no folder). A file that exists but is not a valid picture of that week
- * throws (never serves broken content); `content:validate` reports the same problems.
+ * Every word picture of content/jigsaw/ (NNN-<word>.json), parsed with the full picture schema and ordered by n; [] when the
+ * folder is missing. Any problem (a stray entry, a file that is not a valid picture, n or word not matching the name, a gap
+ * or repeat in n, fromDay going down) throws: a broken collection is never served (the buy and guess handlers answer 500,
+ * which the offline queue retries). `content:validate` reports the same problems, and also checks each word against its
+ * fromDay lesson (rule jigsaw-lesson), which needs the lessons and is not repeated here.
  */
-export function getJigsawPicture(week: number, root = defaultRoot()): JigsawPicture | null {
-  if (!Number.isInteger(week) || week < 1 || week > PICTURE_WEEKS) return null;
-  const key = `${root}\0${week}`;
-  if (cached() && jigsawPictures.has(key)) return jigsawPictures.get(key)!;
-  const file = path.join(root, "jigsaw", `week-${String(week).padStart(2, "0")}.json`);
-  const picture = fs.existsSync(file) ? loadJigsawPicture(week, root) : null; // an invalid file throws; a missing one is null
-  if (cached()) jigsawPictures.set(key, picture);
-  return picture;
+export function getJigsawCollection(root = defaultRoot()): readonly JigsawPicture[] {
+  if (cached() && jigsawCollections.has(root)) return jigsawCollections.get(root)!;
+  const dir = path.join(root, "jigsaw");
+  const loaded: LoadedPicture[] = [];
+  const problems: Problem[] = [];
+  if (fs.existsSync(dir)) {
+    for (const e of fs.readdirSync(/*turbopackIgnore: true*/ dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const r = readPictureFile(root, dir, e);
+      problems.push(...r.problems);
+      if (r.loaded) loaded.push(r.loaded);
+    }
+  }
+  problems.push(...collectionProblems(loaded, path.join(path.basename(root), "jigsaw")));
+  if (problems.length) throw new ContentError(problems);
+  const collection = loaded.map((l) => l.picture).sort((a, b) => a.n - b.n);
+  if (cached()) jigsawCollections.set(root, collection);
+  return collection;
 }
 
-/** Whether week `week` has a picture: "exists" means "valid" (the same schema as getJigsawPicture). Missing = false; broken = throws. */
-export function hasJigsawPicture(week: number, root = defaultRoot()): boolean {
-  return getJigsawPicture(week, root) !== null;
+/** Word picture `n`, or null when the collection has none with that number. A broken collection throws (getJigsawCollection). */
+export function getJigsawPicture(n: number, root = defaultRoot()): JigsawPicture | null {
+  return getJigsawCollection(root).find((p) => p.n === n) ?? null;
 }
