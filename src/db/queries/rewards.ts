@@ -2,7 +2,6 @@
 // lesson points from `progress` (5 x done), check-in points from `check_ins` (1 each), spent from `jigsaw_pieces.cost`, the
 // current picture from `jigsaw_solved` + the done lessons + the picture collection (content/jigsaw/).
 import { and, asc, count, eq } from "drizzle-orm";
-import { getJigsawCollection } from "@/lib/content/repo";
 import { localDate, resolveTimeZone } from "@/lib/progress/dates";
 import { POINTS_PER_CHECK_IN, POINTS_PER_LESSON } from "@/lib/rewards/config";
 import type { RewardsState } from "@/lib/rewards/contract";
@@ -16,9 +15,10 @@ import { getProfile } from "./progress";
  * Everything the screens show. A DISPLAY read: it takes no lock, so two requests can read the same balance. A write that
  * depends on the balance or the current picture (buying a piece, a right guess) must lock the profile row FOR UPDATE first and
  * call this with that transaction (src/lib/server/rewards-handler.ts); never decide a write from a read made outside it.
- * `pictures`: the collection's numbers and days (default: content/jigsaw/; a broken collection throws).
+ * `pictures`: the collection's numbers and days, REQUIRED: the caller chooses (a page passes getJigsawCollection() and decides
+ * what a broken picture file means for it; the check-in passes [] because its totals never need pictures).
  */
-export async function getRewards(db: DbOrTx, userId: string, now: Date, pictures: readonly PictureMeta[] = getJigsawCollection()): Promise<RewardsState> {
+export async function getRewards(db: DbOrTx, userId: string, now: Date, pictures: readonly PictureMeta[]): Promise<RewardsState> {
   const profile = await getProfile(db, userId);
   const today = localDate(now, resolveTimeZone(profile.timezone));
   const [doneDays, [checks], [todayRow], pieces, solvedRows] = await Promise.all([
