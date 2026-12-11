@@ -12,6 +12,10 @@ describe("normalizeGuess", () => {
     ["Ice\tCream.", "ice cream"],
     ["ｃａｔ", "cat"], // fullwidth letters (some phone keyboards)
     ["c​at", "cat"], // a zero-width space pasted in
+    ["c\u00adat", "cat"], // a soft hyphen
+    ["c\u2060at", "cat"], // a word joiner
+    ["ice-cream", "ice cream"], // a hyphen is a space
+    ["T - shirt", "t shirt"],
     ["", ""],
     [" . ", ""],
   ])("%j -> %j", (raw, want) => {
@@ -37,6 +41,15 @@ describe("isRightGuess", () => {
   it("an empty guess is never right, even against an empty word", () => {
     expect(isRightGuess("  ", "cat")).toBe(false);
     expect(isRightGuess("", "")).toBe(false);
+  });
+  it("a hyphen and a space are the same, on both sides; nothing else is folded", () => {
+    expect(isRightGuess("ice-cream", "ice cream")).toBe(true);
+    expect(isRightGuess("ice cream", "ice-cream")).toBe(true);
+    expect(isRightGuess("T-shirt", "t-shirt")).toBe(true);
+    expect(isRightGuess("t shirt", "t-shirt")).toBe(true);
+    expect(isRightGuess("tshirt", "t-shirt")).toBe(false);
+    expect(isRightGuess("tshirt", "t-shirt", ["tshirt"])).toBe(true);
+    expect(isRightGuess("icecream", "ice cream")).toBe(false);
   });
   it("does not fold one letter away (spelling counts)", () => {
     expect(isRightGuess("ct", "cat")).toBe(false);

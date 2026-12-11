@@ -47,6 +47,33 @@ async function twoConnections<T>(run: (a: typeof db, b: typeof db) => Promise<T>
   }
 }
 
+/** Holds this learner's profile row lock (FOR UPDATE) in its own transaction until release(). */
+async function holdProfileLock(): Promise<{ release: () => Promise<void> }> {
+  const c = postgres(testDatabaseUrl(), { max: 1, onnotice: () => {} });
+  let release: () => void = () => {};
+  const released = new Promise<void>((r) => (release = r));
+  let locked: () => void = () => {};
+  const isLocked = new Promise<void>((r) => (locked = r));
+  const tx = c.begin(async (t) => {
+    await t`SELECT 1 FROM profiles WHERE user_id = ${userId} FOR UPDATE`;
+    locked();
+    await released;
+  });
+  await isLocked;
+  let ended: Promise<void> | null = null;
+  return { release: () => (ended ??= (async () => { release(); await tx; await c.end(); })()) };
+}
+
+/** Waits (up to 3 s) until at least `n` sessions of the test database wait on a lock. */
+async function waitForLockWaiters(n: number): Promise<void> {
+  for (let i = 0; i < 300; i++) {
+    const [r] = await sql`SELECT count(*)::int AS n FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock'`;
+    if ((r.n as number) >= n) return;
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  throw new Error(`expected ${n} request(s) waiting on the profile lock; none waits (is the lock taken?)`);
+}
+
 beforeEach(async () => {
   await cleanDatabase(sql);
   userId = await seedLocal(db, 1);
@@ -150,33 +177,46 @@ describe("POST /api/rewards/guess", () => {
   });
 
   describe("at the same moment, on two connections (the profile lock orders them)", () => {
-    it("a right guess and a piece purchase: the piece is either counted in pieces_open or refused as not_current_picture", async () => {
-      // run several rounds: one round can be ordered either way, every round must be consistent
-      for (let round = 0; round < 10; round++) {
-        await cleanDatabase(sql);
-        userId = await seedLocal(db, 1);
-        await done(1);
+    // Deterministic: a separate transaction holds the profile row lock; the first request is started and seen waiting on it,
+    // then the second; Postgres grants a row lock to waiters in arrival order, so releasing it runs them in that order. With
+    // the handlers' lock removed nothing waits, and waitForLockWaiters fails.
+    for (const first of ["guess", "buy"] as const) {
+      it(`a right guess and a piece purchase, ${first} queued first: both wait for the lock, then run in that order`, async () => {
         await givePoints(4); // 9 points: one piece owned (4), enough for one more
         await own(1, [0]);
-        const [g, b] = await twoConnections((a, c) =>
-          Promise.all([
-            handleGuess(body(1, "cat"), { db: a, userId, now: NOW, pictures }),
-            handleBuyPiece({ id: randomUUID(), picture: 1, piece: 5 }, { db: c, userId, now: NOW, pictures }),
-          ]),
-        );
-        expect(g.status, `round ${round}`).toBe(200);
-        const pieces = await db.select().from(jigsawPieces).where(eq(jigsawPieces.picture, 1));
-        const [row] = await solvedRows();
-        if (b.status === 200) {
-          expect(b.body.status, `round ${round}`).toBe("created");
-          expect(row.piecesOpen, `round ${round}: bought first, so the solve counts 2 pieces`).toBe(2);
-        } else {
-          expect(b, `round ${round}`).toEqual({ status: 409, body: { error: "not_current_picture" } });
-          expect(row.piecesOpen, `round ${round}`).toBe(1);
+        const lock = await holdProfileLock();
+        const finished = { guess: false, buy: false };
+        const url = testDatabaseUrl();
+        const c1 = postgres(url, { max: 1, onnotice: () => {} });
+        const c2 = postgres(url, { max: 1, onnotice: () => {} });
+        try {
+          const startGuess = () => handleGuess(body(1, "cat"), { db: drizzle(c1, { schema }) as unknown as typeof db, userId, now: NOW, pictures }).then((r) => ((finished.guess = true), r));
+          const startBuy = () => handleBuyPiece({ id: randomUUID(), picture: 1, piece: 5 }, { db: drizzle(c2, { schema }) as unknown as typeof db, userId, now: NOW, pictures }).then((r) => ((finished.buy = true), r));
+          const g = first === "guess" ? startGuess() : startBuy();
+          await waitForLockWaiters(1);
+          const h = first === "guess" ? startBuy() : startGuess();
+          await waitForLockWaiters(2);
+          expect(finished).toEqual({ guess: false, buy: false });
+          await lock.release();
+          const [guessed, bought] = first === "guess" ? [await g, await h] : [await h, await g];
+
+          expect(ok(guessed as Awaited<ReturnType<typeof guess>>)).toMatchObject({ correct: true, nextPicture: 2 });
+          const pieces = await db.select().from(jigsawPieces).where(eq(jigsawPieces.picture, 1));
+          const [row] = await solvedRows();
+          if (first === "guess") {
+            expect(bought).toEqual({ status: 409, body: { error: "not_current_picture" } });
+            expect([row.piecesOpen, pieces.length]).toEqual([1, 1]);
+          } else {
+            expect(bought).toMatchObject({ status: 200, body: { status: "created", picture: 1, piece: 5 } });
+            expect([row.piecesOpen, pieces.length]).toEqual([2, 2]);
+          }
+        } finally {
+          await lock.release();
+          await c1.end();
+          await c2.end();
         }
-        expect(row.piecesOpen, `round ${round}: pieces_open = pieces of that picture`).toBe(pieces.length);
-      }
-    });
+      });
+    }
 
     it("the same guess id twice: both answer correct with the same body, one row", async () => {
       const b = body(1, "cat");
