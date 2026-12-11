@@ -236,6 +236,15 @@ describe("the checker itself", () => {
       "@/lib/progress/vocab", "@/lib/progress/streak", "@/lib/progress", "@/lib/progress/index",
     ]);
   });
+  it("the real src/lib/ai/client.ts is caught when a \"use client\" file imports it", () => {
+    expect(fs.existsSync(path.join(src, "lib/ai/client.ts"))).toBe(true);
+    const root = project({
+      "components/Bad.tsx": '"use client";\nimport { getClaudePort } from "@/lib/ai/client";\nexport const B = getClaudePort;',
+    });
+    fs.mkdirSync(path.join(root, "lib/ai"), { recursive: true });
+    fs.copyFileSync(path.join(src, "lib/ai/client.ts"), path.join(root, "lib/ai/client.ts"));
+    expect(findViolations(root, useClientFiles(root))).toContain("components/Bad.tsx -> @/lib/ai/client");
+  });
   it("flags the AI config and the AI client (they hold the API key)", () => {
     const root = project({
       "lib/ai/config.ts": "export const a = 1;", "lib/ai/client.ts": "export const a = 1;", "lib/ai/status.ts": "export const a = 1;",

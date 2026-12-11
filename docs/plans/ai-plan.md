@@ -1,6 +1,6 @@
 # แผน: AI ตรวจงานเขียน และฝึกสนทนากับ AI (Claude)
 
-สถานะ: PR 1 (แผนนี้ + การตั้งค่า, branch `feat/ai-config`, 2026-12-10) ฟีเจอร์ยังปิดอยู่ทั้งหมดและยังไม่มีการเรียก API ใดๆ แผนของ architect (2026-12-10) ปรับตามการตัดสินใจของเจ้าของวันที่ 2026-12-10 อ่านคู่กับ `docs/ARCHITECTURE.md` (Claude เรียกจาก server route เท่านั้น, โฟลเดอร์ `src/lib/ai/`), `docs/PROGRESS.md` §1, `docs/TESTING.md` และ `docs/DEPLOYMENT.md` หัวข้อ 5.1
+สถานะ: PR 1 (แผนนี้ + การตั้งค่า, branch `feat/ai-config`, 2026-12-10) และ PR 3 (Claude port, adapter จริง, fake, ตัวกันเครือข่ายของเทสต์, branch `feat/ai-client`, 2026-12-11) ฟีเจอร์ยังปิดอยู่ทั้งหมดและยังไม่มีการเรียก API ใดๆ (ยังไม่มีฟีเจอร์ไหนใช้ port) แผนของ architect (2026-12-10) ปรับตามการตัดสินใจของเจ้าของวันที่ 2026-12-10 อ่านคู่กับ `docs/ARCHITECTURE.md` (Claude เรียกจาก server route เท่านั้น, โฟลเดอร์ `src/lib/ai/`), `docs/PROGRESS.md` §1, `docs/TESTING.md` และ `docs/DEPLOYMENT.md` หัวข้อ 5.1
 
 ทั้งสองฟีเจอร์มีค่าใช้จ่ายจริงต่อการใช้งาน (เรียก Claude API ด้วยบัญชีของเจ้าของ) จึงเคยอยู่ในรายการ "ไม่สร้างจนกว่าจะสั่ง" ของ `docs/PLAN.md` เจ้าของสั่งแล้ว (2026-12-10)
 
@@ -49,7 +49,7 @@
 ## 3. สถาปัตยกรรม
 
 ### 3.1 โฟลเดอร์
-- `src/lib/ai/`: `config.ts` (PR 1), `status.ts` (PR 1, บรรทัดในหน้าตั้งค่า), `client.ts` (ไฟล์เดียวที่ import `@anthropic-ai/sdk`), `fake-client.ts`, `pricing.ts`, `budget.ts`, `errors.ts`
+- `src/lib/ai/`: `config.ts` (PR 1), `status.ts` (PR 1, บรรทัดในหน้าตั้งค่า), `port.ts` (PR 3, interface `ClaudePort` และ code ของ error), `client.ts` (PR 3, ไฟล์เดียวที่โหลด `@anthropic-ai/sdk` ตอนรัน: adapter จริง, `buildRequest`, `mapSdkError`, `getClaudePort`), `fake-client.ts` (PR 3), `pricing.ts`, `budget.ts` (การแปลง error อยู่ใน `client.ts` จึงไม่มี `errors.ts` แยก)
 - `src/lib/writing-feedback/`: `contract.ts`, `prompt.ts`, `schema.ts`
 - `src/lib/conversation/`: `contract.ts`, `prompt.ts`
 - Handler: `src/lib/server/writing-feedback-handler.ts`, `conversation-handler.ts`
@@ -70,13 +70,15 @@
 
 client ไม่เคยเห็นคีย์: ได้แค่ boolean ผ่าน props ของ server component (`aiWriting`, `aiConversation`) ไม่มีตัวแปร `NEXT_PUBLIC_`
 
-### 3.3 Claude port
-`ClaudePort.complete({model, system, messages, format?, maxTokens, effort}) → {text | parsed, usage, stopReason, model}`
-- adapter จริง: `new Anthropic({timeout: 20_000, maxRetries: 1})`
-- Haiku ผ่าน `client.messages.create`; Sonnet และ Opus ผ่าน `client.beta.messages.create` พร้อม server-side fallback **(ต้องตรวจกับเอกสาร SDK ใน PR 3 ก่อนใช้)**
-- ตั้ง `output_config: {effort: "low"}` เสมอ ไม่ใช้ `temperature`, prefill หรือ `thinking`
-- ดู `stop_reason` ก่อนอ่านเนื้อหา: `refusal` → `ai_refused`, `max_tokens` → `ai_truncated` ไม่ parse JSON ที่ขาด
-- error ของ SDK แปลงเป็น code ของแอป (หัวข้อ 3.6)
+### 3.3 Claude port (สร้างแล้วใน PR 3)
+`ClaudePort.complete({model, system, messages, format?, maxTokens, effort, signal?})` → `{kind: "ok", text, parsed?, usage: {input, output, cacheRead, cacheWrite}, model, stopReason}` หรือ `{kind: "error", code}` ไม่ throw เมื่อ API ล้ม ไม่คืนหรือ log ข้อความของคำขอหรือคีย์ `messages` และ `format` ใช้ type ของ SDK เอง (`Anthropic.MessageParam`, `Anthropic.JSONOutputFormat`)
+- adapter จริง (`createClaudeClient`): `new Anthropic({apiKey, timeout: 20_000, maxRetries: 1})` คีย์มาจาก `aiApiKey()` ของ `config.ts` ผ่าน `getClaudePort(env)` เท่านั้น (ไม่มีคีย์ = `null`, `AI_CLIENT=fake` = `FakeClaudePort`)
+- **ตรวจกับเอกสาร SDK และ type ที่ติดตั้ง (`@anthropic-ai/sdk` 1.19.0) แล้ว:** Haiku 5.5 ผ่าน `client.messages.create` ไม่มีช่อง fallback (Haiku 5.5 ไม่มี server-side fallback และ `fallbacks` แบบ list เป็น 400); Sonnet 5.5 และ Opus 5.5 ผ่าน `client.beta.messages.create` พร้อม `fallbacks: "default"` (type `BetaFallbacksParam = Array<BetaFallbackParam> | "default"`) และ `betas: ["server-side-fallback-2026-07-01"]` (มีใน union `AnthropicBeta`; SDK ส่งเป็น header `anthropic-beta` ไม่ใส่ใน body และใช้ path `/v1/messages` เดียวกัน) fallback ทำงานเฉพาะเมื่อถูกปฏิเสธด้วยเหตุผลด้านนโยบาย rate limit/overload ไม่ fallback
+- **structured output บน beta endpoint:** `BetaOutputConfig` มี `format?: BetaJSONOutputFormat` และ `effort` เหมือนฝั่งปกติ จึงส่ง `output_config: {effort, format}` ได้ทั้งสองทาง adapter parse JSON เองจาก text block (ไม่ใช้ `messages.parse()`) แล้วคืนเป็น `parsed` ส่วน zod ตรวจซ้ำที่ผู้เรียก เอกสารไม่ได้บอกว่า structured output รองรับข้อจำกัดความยาว จึงยังคง zod ไว้ตามแผน
+- `output_config.effort` ใส่เสมอ (ค่าเริ่มต้นต่างกัน: Haiku/Opus 5.5 = medium, Sonnet 5.5 = high) ไม่ส่ง `temperature`/`top_p`/`top_k`/`thinking` (adaptive เป็นค่าเริ่มต้น `disabled` เป็น 400 บน Opus/Sonnet 5.5) และไม่มี prefill: `buildRequest` ปฏิเสธบทสนทนาที่ว่างหรือจบด้วย assistant
+- ดู `stop_reason` ก่อนอ่านเนื้อหา: `refusal` → `ai_refused`, `max_tokens` และ `model_context_window_exceeded` → `ai_truncated` (ไม่ parse JSON ที่ขาด), `end_turn`/`stop_sequence` = ปกติ, อื่นๆ (`tool_use`, `pause_turn`) → `ai_unavailable`; อ่านเฉพาะ block `text` (ข้าม `thinking` และ `fallback`) ไม่มี text หรือ JSON parse ไม่ได้ → `ai_unavailable` `model` ในผลคือโมเดลที่ตอบจริง (fallback อาจตอบแทน)
+- `usage` คือของรอบที่ตอบ (top-level) เมื่อมี fallback รอบที่ถูกปฏิเสธอยู่ใน `usage.iterations` ซึ่ง port ยังไม่รวม: `pricing.ts` ต้องตัดสินว่าจะนับอย่างไร
+- error ของ SDK แปลงเป็น code ของแอปด้วย class ของ SDK (หัวข้อ 3.6) ไม่ดูข้อความ
 
 ### 3.4 ตรวจงานเขียน
 - คำขอ: `{id: uuid, exerciseId, text (≤1500)}` server โหลดโจทย์ ระดับ CEFR คำเป้าหมาย และ rubric จาก `content/` เอง client ไม่ส่งบริบท
@@ -98,7 +100,12 @@ client ไม่เคยเห็นคีย์: ได้แค่ boolean �
 | API ล่ม/หมดเวลา | `ai_unavailable` | 502 | "ติดต่อ AI ไม่ได้ ลองใหม่อีกครั้ง" |
 | AI ปฏิเสธ/คำตอบขาด | `ai_refused` / `ai_truncated` | 502 | "ตรวจข้อนี้ไม่ได้ ลองใหม่" |
 
-การแยก `ai_billing` ออกจาก error อื่น: ดูจาก status และชนิด error ใน body ของ API (เช่น ข้อความเรื่อง credit balance / spend limit) **รูปแบบจริงของ error เรื่องเครดิตและวงเงินยังไม่ได้ตรวจ** ต้องยืนยันกับเอกสาร API ใน PR 3 แล้วเขียน contract test จากตัวอย่างที่บันทึกไว้ ถ้าแยกไม่ได้แน่ชัดให้ตกไปที่ `ai_unavailable` (ไม่เดา) ทุกกรณีบทเรียนยังบันทึกตามปกติ ไม่มีอะไรเข้าคิว
+การแยก `ai_billing` (ตรวจใน PR 3 กับเอกสาร error ของ API และ class ใน SDK 1.19.0, `mapSdkError` ใน `client.ts`):
+- **ระบุได้:** 402 `billing_error` (class `PaymentRequiredError` รวม `LinkedOrganization*` ที่เป็นลูกของมัน) และ 429 ที่มี `error.details.error_code` เป็น `enforced_spend_limit_reached` (วงเงินรายเดือนของ tier, class `EnforcedSpendLimitReachedError`) หรือ `contract_spend_limit_reached` (`ContractSpendLimitReachedError`) SDK เลือก class จาก status + `error_code` เอง (`ERROR_CODE_CLASSES`) contract test ป้อน HTTP response จำลองผ่าน `fetch` ของ SDK แล้วตรวจว่าได้ code ถูก
+- **ยังไม่รู้ (ไม่เดา):** (1) เครดิตหมดจริงตอบเป็น 402 `billing_error` หรือไม่: เอกสารบอกเพียงว่า 402 คือ "billing or payment problem" ถ้า API ตอบเป็น 400 `invalid_request_error` จะตกไปที่ `ai_unavailable` เพราะห้ามแยกด้วยข้อความ (2) spend limit ที่เจ้าของตั้งเองใน Console มี `error_code` ของตัวเองหรือไม่: เอกสารและ SDK ไม่มี code สำหรับกรณีนี้ ถ้าเป็น 429 ไม่มี code จะเป็น `ai_busy` ต้องยืนยันเมื่อเกิดจริง (port ยังไม่ log อะไร: handler ใน PR 5 ควร log status, `type` และ `errorCode` ของ error แต่ไม่ log ข้อความ)
+- `ramp_limit_exceeded` (429) เป็น `ai_busy` เพราะลองใหม่ได้ ทุกกรณีบทเรียนยังบันทึกตามปกติ ไม่มีอะไรเข้าคิว
+
+ตาราง code ของ port (PR 3): 401/403 → `ai_not_configured`; 402, spend limit 429 → `ai_billing`; 429, 529 → `ai_busy`; timeout ฝั่ง client, 504, 408, signal ถูกยกเลิก → `ai_timeout`; เครือข่าย, 5xx อื่น, 400, 404 และอื่นๆ → `ai_unavailable`
 
 ### 3.7 บันทึกการใช้ (D6, D7)
 - ตารางใหม่ `ai_calls` (Drizzle migration): `id` (uuid ของคำขอ กันซ้ำ), `userId`, `feature`, `exerciseId`, `conversationId`, `model`, token เข้า/ออก/cache, `costMicroUsd`, `status`, `latencyMs`, `createdAt` ไม่มีข้อความ
@@ -114,9 +121,9 @@ client ไม่เคยเห็นคีย์: ได้แค่ boolean �
 ## 4. การตรวจสอบ
 
 ### 4.1 โดยไม่เสียเงิน (ทุก PR, อยู่ใน `make check`)
-- **เทสต์ไม่เรียก API จริงเด็ดขาด:** `vitest.setup.ts` ทำให้ fetch ไป `api.anthropic.com` throw (PR 3); CI ไม่มีคีย์
+- **เทสต์ไม่เรียก API จริงเด็ดขาด (PR 3):** `vitest.network-guard.ts` เป็น setup file ของทั้ง project `unit` และ `integration`: fetch ไปโดเมน `anthropic.com` ทุกโดเมนย่อย throw และลบ `ANTHROPIC_API_KEY`/`ANTHROPIC_AUTH_TOKEN` ออกจาก env ของเทสต์ (`docker compose run app` โหลด `.env` ซึ่งอาจมีคีย์จริง) `src/lib/ai/network-guard.test.ts` พิสูจน์ผ่าน adapter จริงและ fetch ของ SDK; CI ไม่มีคีย์
 - unit: การอ่าน config (PR 1: `src/lib/ai/config.test.ts`), prompt builder, ตรวจ schema, ราคา, คณิตของวงเงิน
-- contract test ของคำขอที่สร้างต่อโมเดล: มี effort, ไม่มี `temperature`, ช่อง fallback เฉพาะ Sonnet/Opus, ข้อความผู้เรียนอยู่ในฟิลด์ JSON เท่านั้น
+- contract test ของคำขอที่สร้างต่อโมเดล (PR 3, `src/lib/ai/client.test.ts`): model id, มี effort, ไม่มี `temperature`/`top_p`/`top_k`/`thinking`, ไม่จบด้วย assistant, ช่อง fallback เฉพาะ Sonnet/Opus, `max_tokens`, system, format ใน `output_config`; การแปลง error ทุก class และทุก stop reason; ข้อความผู้เรียนอยู่ในฟิลด์ JSON เท่านั้น (PR 5) `src/lib/ai/sdk-boundary.test.ts` บังคับว่ามีแค่ `client.ts` ที่โหลด SDK ตอนรัน
 - integration: handler กับ `fake-client.ts` ที่ฉีดผ่าน deps (แบบ `PictureSource` ใน `rewards-handler.ts`): ส่งซ้ำ, ถึงวงเงิน, ปฏิเสธ, ขาด, 401, 402/เครดิตหมด, 429, แถว ledger ไม่มีข้อความ
 - ตัวกันคีย์ (PR 1): `src/lib/client-safe.test.ts` ห้าม client import `lib/ai/config` / `lib/ai/client`; `src/lib/ai/secret-scan.test.ts` หาสตริงรูปแบบคีย์ใน `src/`, `docs/`, `scripts/`, `e2e/`, `.env*.example` และ snapshot; `scripts/prod/prod-scripts.test.ts` ห้ามไฟล์ compose ของ production ตั้ง `AI_CLIENT`
 - e2e: ดูข้อ 9 ของหัวข้อ 1
@@ -136,7 +143,7 @@ client ไม่เคยเห็นคีย์: ได้แค่ boolean �
 |---|---|---|---|---|
 | 1 | แผนนี้ + การตั้งค่าและ env | `src/lib/ai/config.ts`, `status.ts`, env examples, prod compose, `check-env.sh`, docs | config unit, prod-scripts, client-safe, secret scan, หน้าตั้งค่า | บรรทัด "AI: ยังไม่ได้ตั้งค่า" ในหน้าตั้งค่า |
 | 2 | บันทึกการใช้, ราคา, วงเงินที่เลือกได้ | `src/db/schema.ts` + migration, `pricing.ts`, `budget.ts` | unit, integration | ไม่มี |
-| 3 | Claude port, adapter จริง, fake, การแปลง error (รวม `ai_billing`) | `client.ts`, `fake-client.ts`, `errors.ts`, `package.json` (SDK) | contract, network guard | ไม่มี |
+| 3 | Claude port, adapter จริง, fake, การแปลง error (รวม `ai_billing`) **ทำแล้ว (branch `feat/ai-client`)** | `port.ts`, `client.ts`, `fake-client.ts`, `vitest.network-guard.ts`, `package.json` (SDK 1.19.0) | contract, network guard, sdk boundary | ไม่มี |
 | 4 | eval harness และชุดข้อมูล | `scripts/ai-eval.ts`, `evals/`, `Makefile` | scorer unit กับ fake | ประมาณค่าใช้จ่าย แล้วถูกถามว่าอนุมัติไหม |
 | 5 | API ตรวจงานเขียน | `src/lib/writing-feedback/*`, handler, route | integration | ไม่มี |
 | 6 | หน้าจอตรวจงานเขียน | `FreeWrite.tsx`, `UseInSentence.tsx`, `ui/AiFeedback.tsx` | component, e2e | ภาพหน้าจอ 360px |
@@ -147,8 +154,8 @@ client ไม่เคยเห็นคีย์: ได้แค่ boolean �
 ## 6. ความเสี่ยงและคำถามที่ยังเปิด
 - **Haiku อาจแก้เกินหรือเขียนไทยไม่ดี** eval ตัดสิน ถ้ามีแค่ Sonnet ผ่าน ค่าตรวจต่อครั้งสูงขึ้นราว 20 เท่า (ยังหลักเซนต์ต่อเดือน)
 - **ไม่มีวงเงินของแอปโดยค่าเริ่มต้น (D6):** ถ้าบัญชีของเจ้าของไม่ได้ตั้งวงเงิน การใช้ผิดปกติ (บั๊กวนเรียก, อุปกรณ์ที่ไม่ควรเข้าถึง) จำกัดได้แค่ด้วย rate limit ของแอป แนะนำให้เจ้าของตั้ง spend limit ในบัญชี
-- **รูปแบบ error เรื่องเครดิตหมด/ถึงวงเงิน** ยังไม่ได้ตรวจกับ API จริง (หัวข้อ 3.6) ทดสอบด้วยตัวอย่างที่บันทึกไว้ ไม่ใช่การทำให้บัญชีหมดเครดิตจริง
-- **structured output อาจไม่รองรับข้อจำกัดความยาว** จึงมี zod ตรวจซ้ำ ยืนยันกับเอกสารใน PR 3 พร้อม structured output บน beta endpoint ที่ใช้ fallback
+- **รูปแบบ error เรื่องเครดิตหมด/ถึงวงเงิน** ตรวจกับเอกสารและ SDK แล้วใน PR 3 (หัวข้อ 3.6) เหลือสองเรื่องที่ยังไม่รู้: เครดิตหมดเป็น 402 จริงไหม และ spend limit ที่เจ้าของตั้งเองมี code ไหม ยังไม่ได้ตรวจกับ API จริง (ไม่ทำให้บัญชีหมดเครดิตจริง)
+- **structured output อาจไม่รองรับข้อจำกัดความยาว** จึงมี zod ตรวจซ้ำ (PR 3: `output_config.format` มีใน type ของ beta endpoint ด้วย แต่การทำงานคู่กับ fallback ยังไม่ได้ลองกับ API จริง: fallback model ต้องรับคำขอเดิมได้ทั้งหมด)
 - **Haiku ปฏิเสธแล้วไม่มี fallback ฝั่ง server** ผู้เรียนเห็น "ตรวจข้อนี้ไม่ได้ ลองใหม่"
 - **iOS PWA อาจพักคำขอเมื่ออยู่เบื้องหลัง** `id` ทำให้ลองใหม่ได้ปลอดภัยและไม่เสียเงินซ้ำเมื่อเก็บผลไว้ (D7)
 - **ใครเขียนและติดป้ายชุดข้อมูล eval** (ต้องเขียนเองตามกฎของ repo) ยังไม่ได้ถาม
