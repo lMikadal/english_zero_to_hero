@@ -1,7 +1,7 @@
 // Static SVG previews of a jigsaw picture, to judge it by eye without the app (scripts/jigsaw-preview.ts).
 // Pure string building. Colours come in as a token -> value map read from src/app/globals.css at run time, so no colour
 // value is written here; the app's own renderer will use the CSS variables instead.
-import type { JigsawPicture } from "@/lib/content/jigsaw-schema";
+import { pictureWordSlug, type JigsawPicture } from "@/lib/content/jigsaw-schema";
 import { PIECE_PATHS } from "./mask";
 import { VIEWBOX } from "./svg-path";
 
@@ -31,13 +31,16 @@ function shapes(picture: JigsawPicture, colors: TokenColors): string {
 function svg(picture: JigsawPicture, colors: TokenColors, body: string): string {
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VIEWBOX} ${VIEWBOX}" width="600" height="600">`,
-    `  <title>${esc(`week ${picture.week}: ${picture.title.en} / ${picture.title.th}`)}</title>`,
+    `  <title>${esc(`picture ${picture.n}: ${picture.word} / ${picture.meaningTh} (day ${picture.fromDay})`)}</title>`,
     `  <rect x="0" y="0" width="${VIEWBOX}" height="${VIEWBOX}" fill="${paint("card", colors)}"/>`,
     `  ${body}`,
     "</svg>",
     "",
   ].join("\n");
 }
+
+/** The preview file name of a picture: its content file name without .json (NNN-word). */
+export const previewName = (picture: Pick<JigsawPicture, "n" | "word">): string => `${String(picture.n).padStart(3, "0")}-${pictureWordSlug(picture.word)}`;
 
 /** The picture alone, on the card colour. */
 export function pictureSvg(picture: JigsawPicture, colors: TokenColors): string {

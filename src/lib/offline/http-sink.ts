@@ -142,7 +142,7 @@ export type HttpSink = SyncSink & {
   learnBonus(r: LearnBonusRequest): Promise<CompleteResult<LearnBonusResponse>>;
   /** The day's check-in (POST /api/rewards/check-in): same FIFO rules as a completion, deduplicated by the request id. */
   checkIn(r: CheckInRequest): Promise<CompleteResult<CheckInResponse>>;
-  /** Buying one jigsaw piece (POST /api/rewards/pieces): same rules; a 409 (no points, locked, no picture) settles rejected. */
+  /** Buying one piece of the current word picture (POST /api/rewards/pieces): same rules; a 409 (no points, not the current picture, no picture) settles rejected. A piece stored in the old week shape fails the schema on load: skipped as unreadable (kept, never sent; no screen ever queued one). */
   buyPiece(r: PieceRequest): Promise<CompleteResult<PieceResponse>>;
   /**
    * Called once, when every item restored from the store at start-up has left the queue (the server answered for each),
@@ -222,8 +222,8 @@ const isTotals = (v: unknown) => isObject(v) && typeof v.balance === "number" &&
 const isCheckInResponse = (v: unknown): v is CheckInResponse =>
   isObject(v) && typeof v.localDate === "string" && typeof v.created === "boolean" && isTotals(v.rewards);
 const isPieceResponse = (v: unknown): v is PieceResponse =>
-  isObject(v) && (v.status === "created" || v.status === "duplicate") && typeof v.week === "number" && typeof v.piece === "number" &&
-  typeof v.pictureComplete === "boolean" && isTotals(v.rewards);
+  isObject(v) && (v.status === "created" || v.status === "duplicate") && typeof v.picture === "number" && typeof v.piece === "number" &&
+  Array.isArray(v.piecesOpen) && isTotals(v.rewards);
 
 const isReviewResponse = (v: unknown): v is CompleteReviewResponse =>
   isObject(v) && typeof v.sessionDate === "string" && typeof v.reviewed === "number" && typeof v.remainingDue === "number" && isObject(v.streak) && typeof v.countedForStreak === "boolean";
@@ -246,7 +246,7 @@ const isCompletionKind = (v: unknown): v is CompletionKind => typeof v === "stri
 /** The store's key for an entry: the same item gets the same key in every tab. */
 const recordId = (e: Entry): string => (e.kind === "complete" ? `complete|${e.key}` : `${e.kind}|${e.item.id}`);
 
-/** A stored record read back, or null when it is not one this version can send (it is then deleted). */
+/** A stored record read back, or null when it is not one this version can send (it is then skipped and kept: see the restore). */
 function readRecord(key: string, value: unknown): { at: number; seq: number; entry: StoredEntry } | null {
   if (!isObject(value) || value.id !== key || typeof value.at !== "number" || typeof value.seq !== "number" || !isObject(value.entry)) return null;
   const e = value.entry;

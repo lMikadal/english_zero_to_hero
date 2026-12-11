@@ -34,7 +34,6 @@ const buy = (picture: number, pieces: number[], cost = 4, who = userId) =>
 const solve = (picture: number, piecesOpen: number, at = NOW, who = userId) =>
   db.insert(jigsawSolved).values({ userId: who, picture, id: randomUUID(), piecesOpen, solvedAt: at });
 const done = (day: number) => db.insert(progress).values({ userId, day, status: "done", startedAt: NOW, completedAt: NOW });
-const ALL = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 
 describe("getRewards", () => {
   it("a new learner: no points, level 1, not checked in, no picture until day 1 is done", async () => {

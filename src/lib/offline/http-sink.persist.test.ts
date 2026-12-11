@@ -296,15 +296,17 @@ describe("createHttpSink with a store: restoring at start-up", () => {
     expect(m.rows.size).toBe(0);
   });
 
-  it("a piece stored in the old shape {id, week, piece} is deleted on load and never sent (no screen ever queued one)", async () => {
+  it("a piece stored in the old shape {id, week, piece} is never sent: skipped as unreadable and kept (no screen ever queued one)", async () => {
     const m = memoryStore();
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const id = uuid(6363);
     const key = `complete|${API_REWARDS.pieces}|${id}`;
     m.rows.set(key, { id: key, at: 1, seq: 1, entry: { kind: "complete", completion: "piece", key: `${API_REWARDS.pieces}|${id}`, req: { id, week: 1, piece: 4 } } });
     const t = setup(m.store, allOk);
     await settle(10);
     expect(t.calls).toEqual([]);
-    expect(m.rows.size).toBe(0);
+    expect([...m.rows.keys()]).toEqual([key]);
+    expect(error).toHaveBeenCalledWith(expect.stringMatching(/cannot read/), [key]);
   });
 
   it("never fires the end-of-restore callback when nothing was restored", async () => {

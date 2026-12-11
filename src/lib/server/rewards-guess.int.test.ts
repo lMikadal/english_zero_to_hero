@@ -156,6 +156,7 @@ describe("POST /api/rewards/guess", () => {
         await cleanDatabase(sql);
         userId = await seedLocal(db, 1);
         await done(1);
+        await givePoints(4); // 9 points: one piece owned (4), enough for one more
         await own(1, [0]);
         const [g, b] = await twoConnections((a, c) =>
           Promise.all([
