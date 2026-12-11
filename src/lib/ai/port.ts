@@ -1,7 +1,8 @@
 // The one interface the AI features depend on (docs/plans/ai-plan.md 3.3). The real adapter is client.ts (the only file
 // that loads the SDK at runtime, src/lib/ai/sdk-boundary.test.ts); fake-client.ts is the scriptable stand-in for tests.
 // Message and format types are the SDK's own (type-only imports, erased at build time).
-// The port never throws for API failures: every failure is one of the codes below. It never returns or logs the
+// The port never throws for API failures: every failure is one of the codes below. (A malformed request from our own
+// code, e.g. a conversation ending on an assistant turn, is a TypeError: a bug to fix, not a failure to show.) It never returns or logs the
 // request text or the key.
 import type Anthropic from "@anthropic-ai/sdk";
 import type { AiModel } from "./config";

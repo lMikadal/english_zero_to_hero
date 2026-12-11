@@ -2,7 +2,7 @@
 // 1. Any fetch to anthropic.com or a subdomain throws before it leaves the machine. The SDK uses the global fetch
 //    (read when a client is constructed, which is always after this file runs), so its requests are blocked too;
 //    src/lib/ai/network-guard.test.ts proves it through the real adapter.
-// 2. The key and auth token are removed from the environment: `docker compose run app` loads .env, which may hold
+// 2. Every ANTHROPIC_* variable is removed from the environment (a base URL would send requests past the host check): `docker compose run app` loads .env, which may hold
 //    the owner's real key, and nothing in a test may pick it up.
 // Only the host name of a blocked request is recorded (never the path, headers or body).
 
@@ -12,7 +12,7 @@ export const blockedRequests: string[] = [];
 export function isAnthropicHost(url: string): boolean {
   let host: string;
   try {
-    host = new URL(url).hostname.toLowerCase();
+    host = new URL(url).hostname.toLowerCase().replace(/\.+$/, ""); // "api.anthropic.com." is the same host
   } catch {
     return false;
   }
@@ -43,5 +43,5 @@ if (typeof globalThis.fetch === "function" && !(globalThis.fetch as Guarded)[GUA
   globalThis.fetch = guarded;
 }
 
-delete process.env.ANTHROPIC_API_KEY;
-delete process.env.ANTHROPIC_AUTH_TOKEN;
+// every variable the SDK reads (key, auth token, base URL, custom headers, log level, ...), not only the key
+for (const key of Object.keys(process.env)) if (key.startsWith("ANTHROPIC_")) delete process.env[key];

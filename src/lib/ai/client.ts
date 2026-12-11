@@ -14,6 +14,8 @@ import type { AiErrorCode, AiUsage, ClaudePort, CompleteRequest, CompleteResult 
 
 export const CLAUDE_TIMEOUT_MS = 20_000;
 export const CLAUDE_MAX_RETRIES = 1;
+/** Fixed here so ANTHROPIC_BASE_URL in the environment can never redirect learner text to another host. */
+export const CLAUDE_BASE_URL = "https://api.anthropic.com";
 export const FALLBACK_BETA = "server-side-fallback-2026-07-01" satisfies Anthropic.Beta.AnthropicBeta;
 
 type MessagesParams = Anthropic.MessageCreateParamsNonStreaming;
@@ -84,7 +86,15 @@ export type ClaudeClientOptions = {
 };
 
 export function createClaudeClient({ apiKey, fetch }: ClaudeClientOptions): ClaudePort {
-  const sdk = new Anthropic({ apiKey, timeout: CLAUDE_TIMEOUT_MS, maxRetries: CLAUDE_MAX_RETRIES, ...(fetch ? { fetch } : {}) });
+  // logLevel "off": the SDK's debug log (ANTHROPIC_LOG) prints request bodies, which hold learner text
+  const sdk = new Anthropic({
+    apiKey,
+    baseURL: CLAUDE_BASE_URL,
+    logLevel: "off",
+    timeout: CLAUDE_TIMEOUT_MS,
+    maxRetries: CLAUDE_MAX_RETRIES,
+    ...(fetch ? { fetch } : {}),
+  });
   return {
     async complete(request) {
       const { signal, ...rest } = request;
