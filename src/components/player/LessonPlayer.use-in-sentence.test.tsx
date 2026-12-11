@@ -78,7 +78,7 @@ describe("LessonPlayer: use_in_sentence", () => {
     await next();
     expect(screen.queryByText("ทบทวนข้อที่ตอบผิด")).toBeNull();
     expect(await screen.findByRole("heading", { level: 1, name: "จบบทเรียนแล้ว" })).toBeInTheDocument();
-    expect(screen.getByText("คะแนนบทเรียน 100%")).toBeInTheDocument(); // only the graded listening item counts
+    expect(screen.getByTestId("score")).toHaveTextContent(/^คะแนนบทเรียน 100%$/); // only the graded listening item counts
     expect(sent.map((a) => [a.exerciseId, a.attemptNo])).toEqual([["d001-write-09", 1], ["d001-listen-01", 1]]);
     expect(sink.completeLesson).toHaveBeenCalledTimes(1);
   });
