@@ -1,0 +1,46 @@
+// @vitest-environment node
+// Tests never reach the Claude API: vitest.network-guard.ts (a setup file of both vitest projects) makes every fetch
+// to an anthropic.com host throw before it leaves the machine, and removes any key the container's .env passed in.
+// The last test goes through the real adapter and the SDK's own fetch, so a future SDK that captured fetch
+// before the guard was installed would fail here.
+import { describe, expect, it } from "vitest";
+import { blockedRequests, isAnthropicHost } from "../../../vitest.network-guard";
+import { createClaudeClient } from "./client";
+
+describe("network guard (no test can spend money)", () => {
+  it("recognises anthropic.com and every subdomain, and nothing else", () => {
+    for (const u of ["https://api.anthropic.com/v1/messages", "https://anthropic.com", "http://console.anthropic.com/x", "https://API.Anthropic.com:443/"]) {
+      expect(isAnthropicHost(u), u).toBe(true);
+    }
+    for (const u of ["https://example.com", "https://notanthropic.com", "https://anthropic.com.evil.test", "http://localhost:3000/api/ai", "/api/ai/writing-feedback"]) {
+      expect(isAnthropicHost(u), u).toBe(false);
+    }
+  });
+
+  it("a direct fetch to the API throws, whatever form the URL takes", async () => {
+    await expect(fetch("https://api.anthropic.com/v1/messages", { method: "POST" })).rejects.toThrow(/must not call the Anthropic API/);
+    await expect(fetch(new URL("https://api.anthropic.com/v1/models"))).rejects.toThrow(/must not call the Anthropic API/);
+    await expect(fetch(new Request("https://console.anthropic.com/"))).rejects.toThrow(/must not call the Anthropic API/);
+  });
+
+  it("no API key or auth token is visible to tests (the container's .env could carry the owner's key)", () => {
+    expect(process.env.ANTHROPIC_API_KEY).toBeUndefined();
+    expect(process.env.ANTHROPIC_AUTH_TOKEN).toBeUndefined();
+  });
+
+  it("the real adapter's request (through the SDK's own fetch) is blocked and comes back as an error code", async () => {
+    const before = blockedRequests.length;
+    const port = createClaudeClient({ apiKey: "dummy-value-for-the-guard-test" });
+    const result = await port.complete({
+      model: "claude-haiku-5-5",
+      system: "test",
+      messages: [{ role: "user", content: "hello" }],
+      maxTokens: 16,
+      effort: "low",
+    });
+    expect(result).toEqual({ kind: "error", code: "ai_unavailable" });
+    const hits = blockedRequests.slice(before);
+    expect(hits.length).toBeGreaterThanOrEqual(1);
+    expect(hits.every((h) => h === "api.anthropic.com")).toBe(true);
+  }, 15_000);
+});
