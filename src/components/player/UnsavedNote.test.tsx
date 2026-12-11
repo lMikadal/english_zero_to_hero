@@ -165,3 +165,18 @@ describe("UnsavedNote with a real sink whose write is still pending", () => {
     sink.dispose();
   });
 });
+
+describe("UnsavedNote: a check-in or jigsaw pieces waiting", () => {
+  it("a check-in alone is named as a check-in", () => {
+    render(<UnsavedNote sink={fakeSink({ pending: 1, pendingCheckIns: 1, pendingPieces: 0, durable: true }).sink} />);
+    expect(screen.getByRole("status")).toHaveTextContent("มีการเช็คอินที่ยังไม่ได้ส่ง เก็บไว้ในเครื่องนี้แล้ว จะส่งให้เองเมื่อกลับมาออนไลน์");
+  });
+  it("pieces alone are counted", () => {
+    render(<UnsavedNote sink={fakeSink({ pending: 2, pendingCheckIns: 0, pendingPieces: 2, durable: true }).sink} />);
+    expect(screen.getByRole("status")).toHaveTextContent("มีชิ้นจิ๊กซอว์ 2 ชิ้นที่ยังไม่ได้ส่ง");
+  });
+  it("both together", () => {
+    render(<UnsavedNote sink={fakeSink({ pending: 2, pendingCheckIns: 1, pendingPieces: 1, durable: true }).sink} />);
+    expect(screen.getByRole("status")).toHaveTextContent("มีการเช็คอินและชิ้นจิ๊กซอว์ที่ยังไม่ได้ส่ง");
+  });
+});

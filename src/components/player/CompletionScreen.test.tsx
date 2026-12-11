@@ -88,3 +88,22 @@ describe("CompletionScreen: the lesson summary", () => {
     expect(before(screen.getByRole("heading", { level: 2, name: "สรุปวันนี้" }), screen.getByRole("link", { name: "ไปทำแบบทดสอบ" }))).toBe(true);
   });
 });
+
+// docs/PROGRESS.md section 8: 5 points for a finished lesson, counted from the `progress` row that the FIRST completion of the
+// day writes. The server says it was the first completion by sending `summary`; only then is the line shown.
+describe("CompletionScreen: +5 แต้ม", () => {
+  it("the first completion of the day (the answer carries a summary): one line +5 แต้ม", () => {
+    show({ status: "done", response });
+    expect(screen.getByText("+5 แต้ม")).toBeInTheDocument();
+  });
+
+  it("not shown for a day finished before, while saving, queued offline, refused or failed", () => {
+    const { summary: _, ...again } = response;
+    void _;
+    for (const r of [{ status: "done", response: again }, null, { status: "queued" }, { status: "rejected", code: 409 }, { status: "error" }] as (Completion | null)[]) {
+      const { unmount } = show(r);
+      expect(screen.queryByText(/แต้ม/)).toBeNull();
+      unmount();
+    }
+  });
+});

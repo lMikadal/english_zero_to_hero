@@ -39,6 +39,8 @@ describe("player motion in globals.css", () => {
     ["feedback-pop", /animation:\s*feedback-pop\s+320ms\b.*\b120ms\b/],
     ["progress-fill", /transition:\s*width\s+320ms\b/],
     ["leave-sheet-in", /animation:\s*feedback-bar-in\s+220ms\b/],
+    // the jigsaw (src/components/rewards): one small reveal when a piece opens or a picture is solved
+    ["jigsaw-reveal", /animation:\s*jigsaw-reveal\s+240ms\b/],
   ])(".%s moves only when motion is allowed", (selector, declaration) => {
     const body = rule(inside, selector);
     expect(body, `.${selector} inside the media block`).not.toBeNull();
