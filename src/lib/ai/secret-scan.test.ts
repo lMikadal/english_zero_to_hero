@@ -12,7 +12,7 @@ const KEY_LIKE = /sk-ant-[A-Za-z0-9_-]{8,}/;
 // git-ignored folders at the repo root (dependencies, build output, backups, local data); never skipped deeper down
 const ROOT_SKIP = new Set(["node_modules", ".next", ".git", ".pnpm-store", "test-results", "playwright-report", "backups", "backups-stage", "data", "e2e-artifacts"]);
 // root files a pasted dump could end up in
-const ROOT_FILES = /^(Makefile|Dockerfile|docker-compose.*\.ya?ml|package\.json|README\.md|CLAUDE\.md|.*\.config\.(ts|mts|mjs|js)|\.env.*\.example)$/;
+const ROOT_FILES = /^(Makefile|Dockerfile|docker-compose.*\.ya?ml|package\.json|README\.md|CLAUDE\.md|.*\.config\.(ts|mts|mjs|js)|vitest\.[a-z-]+\.ts|\.env.*\.example)$/;
 
 function walk(dir: string, out: string[] = []): string[] {
   if (!fs.existsSync(dir)) return out;
@@ -49,7 +49,7 @@ describe("no API key in the repo", () => {
 
   it("also covers the root files a dump could be pasted into, and .github/", () => {
     const files = scannedFiles().map((f) => path.relative(root, f));
-    for (const f of ["Makefile", "Dockerfile", "docker-compose.yml", "docker-compose.prod.yml", ".github/workflows/ci.yml"]) expect(files).toContain(f);
+    for (const f of ["Makefile", "Dockerfile", "docker-compose.yml", "docker-compose.prod.yml", ".github/workflows/ci.yml", "vitest.config.mts", "vitest.setup.ts", "vitest.network-guard.ts"]) expect(files).toContain(f);
   });
 
   it("skips ignored folders only at the repo root: a folder named data or backups inside src/ is scanned", () => {

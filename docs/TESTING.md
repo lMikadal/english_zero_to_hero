@@ -44,6 +44,14 @@
 - เทสต์ต้องไม่ขึ้นกับว่า `content/` มีบทเรียนวันไหนบ้างหรือมีกี่บท: ถ้าต้องการ "วันที่ไม่มีบทเรียน" ให้ฉีด content ที่ว่าง (`NO_LESSONS` ใน `src/lib/server/test-helpers.ts`, ส่งเป็น `content` ของ handler) หรือใช้โฟลเดอร์ชั่วคราว และถ้าต้องการบทจริงให้ใช้ fixture สัปดาห์ที่ 1 (`weekOne` ใน `src/lib/answers/test-content.ts`, วัน 1–7) เท่านั้น เหตุผล: เนื้อหาเพิ่มขึ้นไปถึง 365 วัน เลขวันที่ "ยังไม่มี" ใดๆ จะกลายเป็นมีในสักวัน แล้ว CI ของ PR เนื้อหาจะพัง (เคยเกิดตอนเพิ่มวัน 8–14)
 - เนื้อหาบทเรียนไม่ใช้ TDD แต่ต้องผ่าน `content:validate` และ `content-reviewer`
 
+### 3.1 เทสต์ไม่เรียก Claude API จริงเด็ดขาด
+
+- `vitest.network-guard.ts` เป็น setup file แรกของทั้ง project `unit` และ `integration` (`vitest.config.mts`): ห่อ `globalThis.fetch` ให้คำขอไป `anthropic.com` หรือโดเมนย่อยใดๆ throw ก่อนออกจากเครื่อง (จดแค่ชื่อ host ไว้ใน `blockedRequests`) และลบตัวแปร `ANTHROPIC_*` ทุกตัวออกจาก env (คีย์, auth token, base URL, log level) เพราะ `docker compose run app` โหลด `.env` ที่อาจมีคีย์จริงของเจ้าของ
+- SDK อ่าน fetch ตอนสร้าง client ซึ่งเกิดหลัง setup file เสมอ คำขอของ SDK จึงโดนกันด้วย `src/lib/ai/network-guard.test.ts` พิสูจน์ผ่าน adapter จริง (ค่า dummy ที่ไม่ใช่รูปแบบคีย์) ว่าคำขอถูกกันและได้ `ai_unavailable` และตรวจว่าทั้งสอง project โหลด guard
+- เทสต์ adapter จริงป้อน HTTP response จำลองผ่านตัวเลือก `fetch` ของ `createClaudeClient` (ดู `src/lib/ai/client.test.ts`) ส่วนเทสต์ของ handler ใช้ `FakeClaudePort` (`src/lib/ai/fake-client.ts`) ฉีดผ่าน deps
+- ค่าในเทสต์ต้องไม่หน้าตาเหมือนคีย์ (`sk-ant-...`) `src/lib/ai/secret-scan.test.ts` ตรวจ ถ้าต้องการรูปแบบคีย์ให้ประกอบสตริงตอนรัน
+- มีเพียง `src/lib/ai/client.ts` ที่โหลด `@anthropic-ai/sdk` ตอนรัน (`src/lib/ai/sdk-boundary.test.ts`; `import type` ใช้ที่ไหนก็ได้)
+
 ## 4. ใครทำอะไร
 
 | บทบาท | หน้าที่ด้านเทสต์ |

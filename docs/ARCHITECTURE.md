@@ -22,7 +22,7 @@
 | TTS | Azure TTS หรือ OpenAI TTS (ใช้ผ่านสคริปต์เท่านั้น) |
 | Pronunciation scoring | Azure Speech Pronunciation Assessment |
 | STT | Whisper / Azure STT |
-| AI Tutor | Claude API (เรียกจาก server route เท่านั้น) |
+| AI Tutor | Claude API ผ่าน `@anthropic-ai/sdk` (pin 1.19.0) เรียกจาก server route เท่านั้น ฟีเจอร์พึ่ง interface `ClaudePort` (`src/lib/ai/port.ts`) ไม่ใช่ SDK ตรงๆ: adapter จริงใน `client.ts` (Haiku → `messages.create`, Sonnet/Opus → `beta.messages.create` พร้อม server-side fallback, timeout 20 วินาที, retry 1 ครั้ง, error ของ SDK แปลงเป็น code ของแอป) และ fake ใน `fake-client.ts` รายละเอียดใน `docs/plans/ai-plan.md` 3.3, 3.6 |
 | PWA | Web App Manifest (`app/manifest.ts`) + Service Worker เขียนเอง (`src/lib/sw/`, เสิร์ฟที่ `/sw.js`) ไม่ใช้ Serwist/Workbox |
 | Offline storage | IndexedDB (เรียกตรงผ่าน adapter เล็กๆ `src/lib/offline/idb-store.ts` ไม่มี library) สำหรับคิวข้อมูลที่รอส่ง (และบทเรียนที่ดาวน์โหลดไว้ในอนาคต) |
 | Push notification | Web Push (VAPID) + ไลบรารี `web-push` ฝั่ง server |
@@ -70,7 +70,7 @@ english_zero_to_hero/
 │   │   ├── drills/         # สร้างชุดบทฝึก/บททดสอบจุดอ่อน (pure; server สร้างซ้ำเพื่อตรวจ)
 │   │   ├── audio/
 │   │   ├── recording/      # Record & Compare: state machine (state.ts), useRecorder (MediaRecorder), PlaybackScope (ไม่เล่นสองเสียงพร้อมกัน)
-│   │   ├── ai/             # Claude (server เท่านั้น): config.ts อ่าน env, status.ts บรรทัดในหน้าตั้งค่า; แผน docs/plans/ai-plan.md
+│   │   ├── ai/             # Claude (server เท่านั้น): config.ts อ่าน env, status.ts บรรทัดในหน้าตั้งค่า, port.ts (ClaudePort), client.ts (ไฟล์เดียวที่โหลด @anthropic-ai/sdk), fake-client.ts; แผน docs/plans/ai-plan.md
 │   │   ├── storage/        # เก็บไฟล์เสียงที่อัดลงดิสก์ (data/recordings)
 │   │   ├── offline/        # IndexedDB, คิว sync, ดาวน์โหลดบทล่วงหน้า
 │   │   └── push/           # สมัครและส่ง Web Push
