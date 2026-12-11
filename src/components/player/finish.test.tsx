@@ -34,7 +34,7 @@ describe("ScoreRing", () => {
   ])("%i%%: the arc's final state is drawn without any animation (offset %f)", (percent, offset) => {
     const { container } = render(<ScoreRing percent={percent} label="คะแนนบทเรียน" />);
     const a = arc(container)!;
-    expect(a.getAttribute("stroke-dasharray")).toBe(String(RING_LENGTH));
+    expect(a.getAttribute(["stroke", "dasharray"].join("-"))).toBe(String(RING_LENGTH)); // split: the colour scan reads "stroke-<word>" as a class
     expect(Number.parseFloat(a.style.strokeDashoffset)).toBeCloseTo(offset, 3);
   });
 

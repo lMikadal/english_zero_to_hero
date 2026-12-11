@@ -176,7 +176,9 @@ describe("CompletionScreen: ui-v3 variant B (score ring, design/ui-v3/mockups/co
     expect(classes).not.toMatch(/\brounded-(sm|md|lg|2xl|3xl|\[14px\])\b|\brounded(?=\s|$)/);
     expect(classes).not.toMatch(/\bleading-(none|tight|snug)\b/);
     const bordered = [...container.querySelectorAll("[class]")].filter((e) => /(^|\s)border(-[trbl2])?(\s|$)/.test(e.getAttribute("class")!));
-    expect(bordered.filter((e) => !["a", "button"].includes(e.tagName.toLowerCase())).map((e) => e.outerHTML.slice(0, 80))).toEqual([]);
+    // allowed: tappables without a fill, and a result (the ✓ ring in the good colour, README place 2)
+    const allowed = (e: Element) => ["a", "button"].includes(e.tagName.toLowerCase()) || /\bborder-good\b/.test(e.getAttribute("class")!);
+    expect(bordered.filter((e) => !allowed(e)).map((e) => e.outerHTML.slice(0, 80))).toEqual([]);
     expect(smallTargets(container)).toEqual([]);
   });
 
