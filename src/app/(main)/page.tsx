@@ -2,20 +2,25 @@ import type { ReactNode } from "react";
 import { getDb } from "@/db/client";
 import { getLearnerHome, type LearnerHome } from "@/db/queries/home";
 import { getHomeExtras, type HomeExtras } from "@/db/queries/home-extras";
+import { getRewards } from "@/db/queries/rewards";
 import { percentShown } from "@/components/checkpoint/view";
 import { HomeCheckpointCard, HomeCheckpointLink } from "@/components/checkpoint/CheckpointEntry";
 import { NumbersStrip, type StripCell } from "@/components/home/NumbersStrip";
 import { BlockRow, CalendarIcon, DoneMark, QuietLink, SummaryIcon } from "@/components/home/parts";
 import { CourseDoneBlock, FirstLessonBlock, LessonDoneBlock, LessonToDoBlock } from "@/components/home/TodayBlock";
 import { UnsavedNote } from "@/components/player/UnsavedNote";
+import { CheckInButton } from "@/components/rewards/CheckInButton";
 import { WarmLesson } from "@/components/pwa/WarmLesson";
 import { HomeReviewLink, type ReviewNumbers } from "@/components/review/ReviewEntry";
 import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { getCurrentUserId } from "@/lib/server/current-user";
-import { getLesson } from "@/lib/content/repo";
+import { getJigsawCollection, getLesson } from "@/lib/content/repo";
 import type { Lesson } from "@/lib/content/schema";
 import { COURSE_DAYS } from "@/lib/progress/config";
 import { cefrLabel } from "@/lib/progress/labels";
+import { PIECES_PER_PICTURE } from "@/lib/rewards/config";
+import type { RewardsState } from "@/lib/rewards/contract";
+import type { PictureMeta } from "@/lib/rewards/pictures";
 import { getWeakPointsSummary } from "@/lib/server/drill-session";
 import { getReviewSummary } from "@/lib/srs/cards";
 
@@ -32,12 +37,40 @@ function lessonOf(day: number): Lesson | null {
   }
 }
 
+/** The pictures' numbers and days, or none when the collection is broken (then only the jigsaw count is left out). */
+function pictureMetas(): { metas: readonly PictureMeta[]; ok: boolean } {
+  try {
+    return { metas: getJigsawCollection().map(({ n, fromDay }) => ({ n, fromDay })), ok: true };
+  } catch (e) {
+    console.error("Cannot load the jigsaw pictures:", e);
+    return { metas: [], ok: false };
+  }
+}
+
+/** "แต้ม 6 · เลเวล 2 · จิ๊กซอว์ 1/9": each number stays with its label (360px). The count only when a picture is current. */
+function RewardsRow({ rewards, withCount }: { rewards: RewardsState; withCount: boolean }) {
+  const count = withCount && rewards.picture.status === "open" ? `${rewards.piecesOpen.length}/${PIECES_PER_PICTURE}` : "";
+  return (
+    <>
+      <span className="whitespace-nowrap">แต้ม <b className="font-semibold text-fg">{rewards.balance}</b></span>
+      {" · "}
+      <span className="whitespace-nowrap">เลเวล <b className="font-semibold text-fg">{rewards.level}</b></span>
+      {" · "}
+      <span className="whitespace-nowrap">
+        จิ๊กซอว์{count && <> <b className="font-semibold text-fg">{count}</b></>}
+      </span>
+    </>
+  );
+}
+
 // The home page as ui-v3 design A (design/ui-v3/mockups/home-todo.html, home-done.html, home-new.html).
 export default async function Home() {
   let home: LearnerHome;
   let review: ReviewNumbers = null;
   let extras: HomeExtras | null = null;
   let weakToday = 0;
+  let rewards: RewardsState | null = null;
+  const pictures = pictureMetas();
   try {
     const userId = await getCurrentUserId();
     home = await getLearnerHome(getDb(), userId);
@@ -48,7 +81,7 @@ export default async function Home() {
       console.error("Cannot read the review summary:", e); // the cell and the row are left out, nothing is invented
     }
     // independent reads, side by side; each one fails alone and only leaves its own row or cell out
-    [extras, weakToday] = await Promise.all([
+    [extras, weakToday, rewards] = await Promise.all([
       getHomeExtras(getDb(), userId, new Date()).catch((e: unknown) => {
         console.error("Cannot read the level and the latest score:", e);
         return null;
@@ -60,6 +93,11 @@ export default async function Home() {
           console.error("Cannot read the weak points:", e);
           return 0;
         }),
+      // points, level, today's check-in and the current picture (docs/PROGRESS.md section 8)
+      getRewards(getDb(), userId, new Date(), pictures.metas).catch((e: unknown) => {
+        console.error("Cannot read the rewards:", e);
+        return null;
+      }),
     ]);
   } catch (e) {
     console.error("Cannot read the learner's home data:", e);
@@ -124,7 +162,15 @@ export default async function Home() {
       {block}
       {/* the block above says the next lesson is locked: keep the reward, point it at the checkpoint */}
       {blocked && home.activeToday && <DoneMark>วันนี้เรียนแล้ว ทำแบบทดสอบประจำเดือนต่อได้เลย</DoneMark>}
-      {/* the check-in row (a later PR) goes here, right under the block */}
+      {/* today's check-in and the one row of points, level and jigsaw, right under the block */}
+      {rewards && (
+        <div className="-mt-2 flex flex-col">
+          <CheckInButton checkedInToday={rewards.checkedInToday} />
+          <QuietLink href="/rewards">
+            <RewardsRow rewards={rewards} withCount={pictures.ok} />
+          </QuietLink>
+        </div>
+      )}
       {isNew ? (
         <>
           <p className="flex items-center gap-3 px-1 text-sm leading-[1.6] text-muted">

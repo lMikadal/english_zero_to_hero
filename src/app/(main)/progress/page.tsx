@@ -7,9 +7,11 @@ import { ProgressHistory } from "@/components/progress/ProgressHistory";
 import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { getDb } from "@/db/client";
 import { getProgressPage, type ProgressPageData } from "@/db/queries/progress-page";
+import { getRewards } from "@/db/queries/rewards";
 import { CHECKPOINT_PASS_SCORE } from "@/lib/progress/config";
 import { cefrLabel } from "@/lib/progress/labels";
 import { OUTSIDE_OXFORD } from "@/lib/progress/vocab";
+import type { RewardsState } from "@/lib/rewards/contract";
 import { getCurrentUserId } from "@/lib/server/current-user";
 
 // Every number depends on the learner and the clock: never cache.
@@ -70,6 +72,31 @@ function LevelCard({ cefr }: { cefr: ProgressPageData["cefr"] }) {
         <p className="text-sm text-muted">ระดับสูงสุดของหลักสูตรนี้</p>
       )}
       <p className="text-xs text-muted">ประมาณจากผลในแอป ไม่ใช่ผลสอบมาตรฐาน</p>
+    </section>
+  );
+}
+
+/** The points level (docs/PROGRESS.md section 8), not the CEFR estimate above it. A ui-v3 block. */
+function PointsLevelCard({ rewards }: { rewards: Pick<RewardsState, "lifetime" | "progress"> }) {
+  const { level, levelStart, nextLevelAt, intoLevel, toNext } = rewards.progress;
+  return (
+    <section aria-labelledby="progress-points-level" className="flex flex-col gap-3 rounded-[20px] bg-card p-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 id="progress-points-level" className="text-lg leading-normal font-semibold whitespace-nowrap">เลเวล {level}</h2>
+        <p className="text-right text-sm leading-[1.6] text-muted">อีก {toNext} แต้มถึงเลเวล {level + 1}</p>
+      </div>
+      <div
+        role="progressbar"
+        aria-label={`ไปเลเวล ${level + 1}`}
+        aria-valuemin={0}
+        aria-valuemax={nextLevelAt - levelStart}
+        aria-valuenow={intoLevel}
+        className="h-2 w-full overflow-hidden rounded-full bg-surface"
+      >
+        {intoLevel > 0 ? <div className="h-full min-w-1.5 rounded-full bg-accent" style={{ width: `${(intoLevel / (nextLevelAt - levelStart)) * 100}%` }} /> : null}
+      </div>
+      <p className="text-sm leading-[1.6] text-muted">แต้มสะสมทั้งหมด {count(rewards.lifetime)} แต้ม (จากบทเรียนและการเช็คอิน)</p>
+      <Link href="/rewards" className="inline-flex min-h-11 items-center self-start text-base leading-normal font-medium text-accent underline underline-offset-4">ดูแต้มและจิ๊กซอว์</Link>
     </section>
   );
 }
@@ -184,9 +211,17 @@ function WeakPointsCard({ points }: { points: ProgressPageData["weakPoints"] }) 
 
 export default async function ProgressPage() {
   let data: ProgressPageData;
+  let rewards: RewardsState | null;
   try {
     const userId = await getCurrentUserId();
-    data = await getProgressPage(getDb(), userId, new Date());
+    [data, rewards] = await Promise.all([
+      getProgressPage(getDb(), userId, new Date()),
+      // the totals only: they never need the pictures; a failed read only leaves the card out
+      getRewards(getDb(), userId, new Date(), []).catch((e: unknown) => {
+        console.error("Cannot read the rewards:", e);
+        return null;
+      }),
+    ]);
   } catch (e) {
     console.error("Cannot read the learner's progress:", e);
     return <DbErrorScreen retryHref="/progress" underNav />;
@@ -196,6 +231,7 @@ export default async function ProgressPage() {
     <main className="mx-auto flex max-w-md flex-col gap-4 px-4 pb-6 pt-14">
       <h1 className="text-2xl font-bold tracking-tight">พัฒนาการ</h1>
       <LevelCard cefr={data.cefr} />
+      {rewards ? <PointsLevelCard rewards={rewards} /> : null}
       {data.plan ? <PlanCard plan={data.plan} /> : null}
       <section aria-label="สตรีค">
         <dl className="grid grid-cols-2 gap-3">

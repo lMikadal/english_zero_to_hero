@@ -336,7 +336,7 @@ describe("RewardsScreen: ui-v3 rules", () => {
     for (const el of container.querySelectorAll("[fill], [stroke]")) {
       for (const attr of ["fill", "stroke"]) {
         const v = el.getAttribute(attr);
-        if (v !== null) expect(v, `${attr}="${v}"`).toMatch(/^(none|var\(--[a-z-]+\)|url\(#.+\))$/);
+        if (v !== null) expect(v, `${attr}="${v}"`).toMatch(/^(none|currentColor|var\(--[a-z-]+\))$/);
       }
     }
   });

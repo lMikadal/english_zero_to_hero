@@ -105,6 +105,10 @@ export type SinkState = {
   pendingReviewCompletions: number;
   /** Bonus-word batches (POST /api/bonus/learn) still queued. */
   pendingBonus: number;
+  /** Check-ins (POST /api/rewards/check-in) still queued. Optional: a fake sink in a test may leave it out (= 0). */
+  pendingCheckIns?: number;
+  /** Jigsaw pieces (POST /api/rewards/pieces) still queued. Optional as above. */
+  pendingPieces?: number;
   status: SinkStatus;
   /**
    * True while the queue is kept on this device (a store is set and has not failed): closing the app loses nothing, so the
@@ -804,6 +808,8 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       pendingReviews: queue.filter((e) => e.kind === "review").length,
       pendingReviewCompletions: queue.filter((e) => e.kind === "complete" && e.url === API_SRS.completeReview).length,
       pendingBonus: queue.filter((e) => e.kind === "complete" && e.url === API_BONUS.learn).length,
+      pendingCheckIns: queue.filter((e) => e.kind === "complete" && e.url === API_REWARDS.checkIn).length,
+      pendingPieces: queue.filter((e) => e.kind === "complete" && e.url === API_REWARDS.pieces).length,
       status: status(),
       oldestAt: queue.reduce<number | null>((min, e) => {
         const at = queuedAt.get(e)?.at ?? null;

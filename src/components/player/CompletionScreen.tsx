@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Card } from "@/components/exercises/ui/Card";
 import { buttonClass } from "@/components/ui/button-styles";
 import type { CompleteResult } from "@/lib/offline/sink";
+import { POINTS_PER_LESSON } from "@/lib/rewards/config";
 import { LessonSummary, type SummaryWord } from "./LessonSummary";
 import { UnsavedNote } from "./UnsavedNote";
 
@@ -39,6 +40,9 @@ export function CompletionScreen({
           {result?.status === "done" && (
             <p className="py-3 text-lg font-bold">สตรีค {result.response.streak.current} วัน (นานที่สุด {result.response.streak.longest} วัน)</p>
           )}
+          {/* 5 points come from the progress row the FIRST completion of the day writes; the server marks that answer with
+              `summary` (docs/PROGRESS.md section 8). A day finished before, or an answer not here yet, shows nothing. */}
+          {summary !== null && <p className="py-3 text-lg leading-normal font-bold">+{POINTS_PER_LESSON} แต้ม</p>}
         </Card>
       )}
       {result === null && <p className="text-sm text-muted">กำลังบันทึก…</p>}
