@@ -147,6 +147,27 @@ describe("meteredComplete", () => {
     for (const r of all) expect(r).toMatchObject({ model: "claude-opus-5-5", costMicroUsd: 0, inputTokens: 0, outputTokens: 0 });
   });
 
+  it("an error that carries usage (truncated, refused) is priced and recorded like an answer: what the API billed", async () => {
+    const usage = { input: 1_000, output: 2_000, cacheRead: 0, cacheWrite: 0 };
+    const truncated = fakeError("ai_truncated", { usage, model: "claude-sonnet-5-5" });
+    expect(await run(new FakeClaudePort([truncated]), { req: request({ model: "claude-opus-5-5" }) })).toEqual(truncated);
+    // no model reported: the requested one is recorded and priced
+    expect(await run(new FakeClaudePort([fakeError("ai_refused", { usage })]), { req: request({ model: "claude-opus-5-5" }) })).toEqual({ kind: "error", code: "ai_refused", usage });
+    const [a, b] = await rows();
+    expect(a).toMatchObject({ outcome: "ai_truncated", model: "claude-sonnet-5-5", inputTokens: 1_000, outputTokens: 2_000, costMicroUsd: 22_000 });
+    expect(b).toMatchObject({ outcome: "ai_refused", model: "claude-opus-5-5", costMicroUsd: 44_000 });
+  });
+
+  it("the cap counts billed errors: a truncated call that reaches the cap refuses the next call", async () => {
+    await recordCall(db, row({ costMicroUsd: 990_000 }));
+    const usage = { input: 0, output: 1_000, cacheRead: 0, cacheWrite: 0 }; // sonnet: 10_000 micro-USD
+    await run(new FakeClaudePort([fakeError("ai_truncated", { usage, model: "claude-sonnet-5-5" })]), { config: { monthlyCapUsd: 1 } });
+    expect(await monthSpendMicroUsd(db, userId, NOW)).toBe(1_000_000);
+    const next = new FakeClaudePort([fakeOk("never")]);
+    expect(await run(next, { config: { monthlyCapUsd: 1 } })).toEqual({ kind: "error", code: "ai_cap_reached" });
+    expect(next.calls).toHaveLength(0);
+  });
+
   it("no cap: never refuses, whatever was spent", async () => {
     await recordCall(db, row({ costMicroUsd: 10 ** 12 }));
     const port = new FakeClaudePort([fakeOk("ok")]);

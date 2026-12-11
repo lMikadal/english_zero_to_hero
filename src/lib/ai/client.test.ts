@@ -148,6 +148,8 @@ function message(over: Record<string, unknown> = {}) {
 }
 
 const DUMMY = "dummy-value-not-a-key";
+/** What message() reports: an error that came with a message carries it, so the ledger can price what the API billed. */
+const BILLED = { usage: { input: 120, output: 30, cacheRead: 5, cacheWrite: 7 }, model: "claude-haiku-5-5" };
 
 describe("the real adapter (scripted fetch, no network)", () => {
   it("Haiku: posts to /v1/messages without a beta header and returns text, usage, model and stop reason", async () => {
@@ -206,7 +208,7 @@ describe("the real adapter (scripted fetch, no network)", () => {
     const result = await createClaudeClient({ apiKey: DUMMY, fetch: fetchImpl }).complete(
       request("claude-haiku-5-5", { format: { type: "json_schema", schema: SCHEMA } }),
     );
-    expect(result).toEqual({ kind: "error", code: "ai_unavailable" });
+    expect(result).toEqual({ kind: "error", code: "ai_unavailable", ...BILLED });
   });
 
   const stopCases: [string, string][] = [
@@ -216,24 +218,36 @@ describe("the real adapter (scripted fetch, no network)", () => {
     ["pause_turn", "ai_unavailable"],
     ["tool_use", "ai_unavailable"],
   ];
-  it.each(stopCases)("stop_reason %s -> %s, and the (partial) JSON is never parsed", async (stopReason, code) => {
+  it.each(stopCases)("stop_reason %s -> %s with the reported usage and model, and the (partial) JSON is never parsed", async (stopReason, code) => {
     const { fetchImpl } = scriptedFetch([{ status: 200, json: message({ stop_reason: stopReason, content: [{ type: "text", text: '{"verdict":"corr' }] }) }]);
     const result = await createClaudeClient({ apiKey: DUMMY, fetch: fetchImpl }).complete(
       request("claude-sonnet-5-5", { format: { type: "json_schema", schema: SCHEMA } }),
     );
-    expect(result).toEqual({ kind: "error", code });
+    expect(result).toEqual({ kind: "error", code, ...BILLED });
+  });
+
+  it("a truncated answer reports what the API billed (usage and the answering model)", async () => {
+    const { fetchImpl } = scriptedFetch([
+      { status: 200, json: message({ model: "claude-sonnet-5-5", stop_reason: "max_tokens", usage: { input_tokens: 900, output_tokens: 2000, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 } }) },
+    ]);
+    expect(await createClaudeClient({ apiKey: DUMMY, fetch: fetchImpl }).complete(request("claude-sonnet-5-5"))).toEqual({
+      kind: "error",
+      code: "ai_truncated",
+      usage: { input: 900, output: 2000, cacheRead: 0, cacheWrite: 0 },
+      model: "claude-sonnet-5-5",
+    });
   });
 
   it("a refusal before any output (empty content) is ai_refused", async () => {
     const { fetchImpl } = scriptedFetch([{ status: 200, json: message({ stop_reason: "refusal", content: [], stop_details: { type: "refusal", category: null } }) }]);
-    expect(await createClaudeClient({ apiKey: DUMMY, fetch: fetchImpl }).complete(request("claude-haiku-5-5"))).toEqual({ kind: "error", code: "ai_refused" });
+    expect(await createClaudeClient({ apiKey: DUMMY, fetch: fetchImpl }).complete(request("claude-haiku-5-5"))).toEqual({ kind: "error", code: "ai_refused", ...BILLED });
   });
 
   it("stop_sequence is a normal end; an answer with no text block is ai_unavailable", async () => {
     const a = scriptedFetch([{ status: 200, json: message({ stop_reason: "stop_sequence" }) }]);
     expect(await createClaudeClient({ apiKey: DUMMY, fetch: a.fetchImpl }).complete(request("claude-haiku-5-5"))).toMatchObject({ kind: "ok", stopReason: "stop_sequence" });
     const b = scriptedFetch([{ status: 200, json: message({ content: [] }) }]);
-    expect(await createClaudeClient({ apiKey: DUMMY, fetch: b.fetchImpl }).complete(request("claude-haiku-5-5"))).toEqual({ kind: "error", code: "ai_unavailable" });
+    expect(await createClaudeClient({ apiKey: DUMMY, fetch: b.fetchImpl }).complete(request("claude-haiku-5-5"))).toEqual({ kind: "error", code: "ai_unavailable", ...BILLED });
   });
 
   const httpCases: [number, unknown, string][] = [
@@ -244,7 +258,7 @@ describe("the real adapter (scripted fetch, no network)", () => {
     [529, body("overloaded_error"), "ai_busy"],
     [500, body("api_error"), "ai_unavailable"],
   ];
-  it.each(httpCases)("HTTP %i from the API -> the SDK's class -> %s (never a throw)", async (status, json, code) => {
+  it.each(httpCases)("HTTP %i from the API -> the SDK's class -> %s (never a throw; no usage or model: no message came back)", async (status, json, code) => {
     const { fetchImpl } = scriptedFetch([{ status, json }]);
     expect(await createClaudeClient({ apiKey: DUMMY, fetch: fetchImpl }).complete(request("claude-haiku-5-5"))).toEqual({ kind: "error", code });
   });
