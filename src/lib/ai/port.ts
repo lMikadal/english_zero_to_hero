@@ -16,8 +16,10 @@ import type { AiModel } from "./config";
  *   `contract_spend_limit_reached`)
  * - `ai_timeout`: no answer in time (client timeout, 504, or the caller's signal)
  * - `ai_unavailable`: everything else (network, 5xx, 400/404, an answer without text, JSON that does not parse)
+ * - `ai_cap_reached`: never returned by a port; `meteredComplete` (ledger.ts) answers it without calling the port when
+ *   this month's recorded spend has reached `AI_MONTHLY_CAP_USD` (docs/plans/ai-plan.md 3.6)
  */
-export const AI_ERROR_CODES = ["ai_refused", "ai_truncated", "ai_not_configured", "ai_busy", "ai_billing", "ai_timeout", "ai_unavailable"] as const;
+export const AI_ERROR_CODES = ["ai_refused", "ai_truncated", "ai_not_configured", "ai_busy", "ai_billing", "ai_timeout", "ai_unavailable", "ai_cap_reached"] as const;
 export type AiErrorCode = (typeof AI_ERROR_CODES)[number];
 
 export type AiEffort = NonNullable<Anthropic.OutputConfig["effort"]>;

@@ -1,0 +1,102 @@
+// The usage ledger (docs/plans/ai-plan.md 3.7). SERVER ONLY (writes the database). Every Claude call of a feature goes
+// through meteredComplete: budget check, the call, one ai_calls row whatever the outcome. Rows hold counts, cost and
+// outcome only: never the request text or the answer.
+//
+// Concurrency guarantee (with AI_MONTHLY_CAP_USD set): a call is refused when the spend RECORDED this month is at or
+// above the cap when its check runs. Calls still in flight are not counted, so calls that start together can all pass and
+// overshoot the cap by at most their own cost (each bounded by its maxTokens). No lock is held during the call (it can
+// take 20 s). The app rate limit of the feature handlers (1 request at a time, PR 5) keeps this to one call.
+//
+// Ledger write failure: the learner still gets the model's answer (or the port's error): the money is already spent and
+// hiding the answer would only make them pay again. The failure goes to the server log as one line with feature, model,
+// outcome, cost and the database error code, never any request or answer text. The month sum then misses that call.
+import type { DbOrTx } from "@/db/types";
+import { aiCalls, type AiCallOutcome, type AiFeature } from "@/db/schema";
+import { checkBudget, monthSpendMicroUsd } from "./budget";
+import type { AiConfig } from "./config";
+import type { AiUsage, ClaudePort, CompleteRequest, CompleteResult } from "./port";
+import { costMicroUsd } from "./pricing";
+
+export type CallRecord = {
+  userId: string;
+  feature: AiFeature;
+  /** the model that answered (ok), or the one asked for (error) */
+  model: string;
+  usage: AiUsage;
+  costMicroUsd: number;
+  outcome: AiCallOutcome;
+  createdAt: Date;
+};
+
+const count = (n: number) => (Number.isFinite(n) && n > 0 ? Math.ceil(n) : 0);
+
+export async function recordCall(db: DbOrTx, r: CallRecord): Promise<void> {
+  await db.insert(aiCalls).values({
+    userId: r.userId,
+    feature: r.feature,
+    model: r.model,
+    inputTokens: count(r.usage.input),
+    outputTokens: count(r.usage.output),
+    cacheReadTokens: count(r.usage.cacheRead),
+    cacheWriteTokens: count(r.usage.cacheWrite),
+    costMicroUsd: r.costMicroUsd,
+    outcome: r.outcome,
+    createdAt: r.createdAt,
+  });
+}
+
+const NO_USAGE: AiUsage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
+
+function rowFor(result: CompleteResult, base: { userId: string; feature: AiFeature; request: CompleteRequest; now: Date }): CallRecord {
+  const common = { userId: base.userId, feature: base.feature, createdAt: base.now };
+  if (result.kind === "ok") return { ...common, model: result.model, usage: result.usage, costMicroUsd: costMicroUsd(result.model, result.usage), outcome: "ok" };
+  // the port reports no usage for a failure: recorded at cost 0
+  return { ...common, model: base.request.model, usage: NO_USAGE, costMicroUsd: 0, outcome: result.code };
+}
+
+/** Writes the row; a failure is logged (no text) and swallowed so it never hides the result from the learner. */
+async function recordQuietly(db: DbOrTx, row: CallRecord): Promise<void> {
+  try {
+    await recordCall(db, row);
+  } catch (e) {
+    const err = e as { code?: string; cause?: { code?: string }; name?: string };
+    console.error("ai ledger write failed", {
+      feature: row.feature,
+      model: row.model,
+      outcome: row.outcome,
+      costMicroUsd: row.costMicroUsd,
+      error: err.cause?.code ?? err.code ?? err.name ?? "unknown",
+    });
+  }
+}
+
+export type MeteredInput = {
+  userId: string;
+  feature: AiFeature;
+  config: Pick<AiConfig, "monthlyCapUsd">;
+  request: CompleteRequest;
+  now: Date;
+};
+
+/**
+ * Budget check (only when a cap is set), then the call, then the ledger row. Returns the port's result unchanged, or
+ * `ai_cap_reached` without calling the port. A port that throws (a bug, not an API failure) is recorded as
+ * `ai_unavailable` at cost 0 and the error is rethrown.
+ */
+export async function meteredComplete(db: DbOrTx, port: ClaudePort, input: MeteredInput): Promise<CompleteResult> {
+  const { userId, feature, config, request, now } = input;
+  if (config.monthlyCapUsd !== null && checkBudget(config, await monthSpendMicroUsd(db, userId, now)) === "cap_reached") {
+    const refused: CompleteResult = { kind: "error", code: "ai_cap_reached" };
+    await recordQuietly(db, rowFor(refused, { userId, feature, request, now }));
+    return refused;
+  }
+  let result: CompleteResult;
+  try {
+    result = await port.complete(request);
+  } catch (e) {
+    await recordQuietly(db, rowFor({ kind: "error", code: "ai_unavailable" }, { userId, feature, request, now }));
+    throw e;
+  }
+  await recordQuietly(db, rowFor(result, { userId, feature, request, now }));
+  return result;
+}

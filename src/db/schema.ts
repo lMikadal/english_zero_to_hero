@@ -1,6 +1,7 @@
 // User data model: docs/ARCHITECTURE.md section 4. Change this file, then `make db-generate`.
 import { sql } from "drizzle-orm";
 import {
+  bigint,
   boolean,
   check,
   date,
@@ -330,6 +331,41 @@ export const jigsawSolved = pgTable(
     primaryKey({ columns: [t.userId, t.picture] }),
     check("jigsaw_solved_picture_range", sql`${t.picture} BETWEEN 1 AND 999`),
     check("jigsaw_solved_pieces_open_range", sql`${t.piecesOpen} BETWEEN 0 AND 9`),
+  ],
+);
+
+// One row per Claude call, whatever the outcome (docs/plans/ai-plan.md 3.7). NO learner text and NO model output: counts,
+// cost and outcome only. `model` = the model that answered (a server-side fallback may differ from the one asked for).
+// Money is an integer of micro-USD (src/lib/ai/pricing.ts), never a float. Failed calls are rows with cost 0.
+// The copies of the value sets are checked against src/lib/ai/port.ts by src/lib/ai/ledger.test.ts.
+export const AI_FEATURES = ["writing", "conversation", "eval"] as const;
+export const AI_CALL_OUTCOMES = ["ok", "ai_refused", "ai_truncated", "ai_not_configured", "ai_busy", "ai_billing", "ai_timeout", "ai_unavailable", "ai_cap_reached"] as const;
+export type AiFeature = (typeof AI_FEATURES)[number];
+export type AiCallOutcome = (typeof AI_CALL_OUTCOMES)[number];
+
+export const aiCalls = pgTable(
+  "ai_calls",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: userId(),
+    feature: text("feature").$type<AiFeature>().notNull(),
+    model: text("model").notNull(),
+    inputTokens: integer("input_tokens").notNull(),
+    outputTokens: integer("output_tokens").notNull(),
+    cacheReadTokens: integer("cache_read_tokens").notNull(),
+    cacheWriteTokens: integer("cache_write_tokens").notNull(),
+    costMicroUsd: bigint("cost_micro_usd", { mode: "number" }).notNull(),
+    outcome: text("outcome").$type<AiCallOutcome>().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    // "sum of cost this month" for one learner
+    index("ai_calls_user_id_created_at_idx").on(t.userId, t.createdAt),
+    check("ai_calls_feature_valid", inList(t.feature, AI_FEATURES)),
+    check("ai_calls_outcome_valid", inList(t.outcome, AI_CALL_OUTCOMES)),
+    check("ai_calls_model_not_empty", sql`${t.model} <> ''`),
+    check("ai_calls_tokens_nonneg", sql`${t.inputTokens} >= 0 AND ${t.outputTokens} >= 0 AND ${t.cacheReadTokens} >= 0 AND ${t.cacheWriteTokens} >= 0`),
+    check("ai_calls_cost_nonneg", sql`${t.costMicroUsd} >= 0`),
   ],
 );
 
