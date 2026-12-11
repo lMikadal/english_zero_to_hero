@@ -5,13 +5,13 @@
 // before the guard was installed would fail here.
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { blockedRequests, isAnthropicHost } from "../../../vitest.network-guard";
 import { createClaudeClient } from "./client";
 
 describe("network guard (no test can spend money)", () => {
   it("recognises anthropic.com and every subdomain, and nothing else", () => {
-    for (const u of ["https://api.anthropic.com/v1/messages", "https://anthropic.com", "http://console.anthropic.com/x", "https://API.Anthropic.com:443/"]) {
+    for (const u of ["https://api.anthropic.com/v1/messages", "https://anthropic.com", "http://console.anthropic.com/x", "https://API.Anthropic.com:443/", "https://api.anthropic.com./v1/messages", "https://anthropic.com../"]) {
       expect(isAnthropicHost(u), u).toBe(true);
     }
     for (const u of ["https://example.com", "https://notanthropic.com", "https://anthropic.com.evil.test", "http://localhost:3000/api/ai", "/api/ai/writing-feedback"]) {
@@ -36,6 +36,36 @@ describe("network guard (no test can spend money)", () => {
     expect(process.env.ANTHROPIC_API_KEY).toBeUndefined();
     expect(process.env.ANTHROPIC_AUTH_TOKEN).toBeUndefined();
   });
+
+  it("no ANTHROPIC_* variable at all reaches tests (a base URL from .env would send requests past the host check)", () => {
+    const src = fs.readFileSync(path.resolve(import.meta.dirname, "../../../vitest.network-guard.ts"), "utf8");
+    expect(src).toMatch(/startsWith\("ANTHROPIC_"\)/);
+    expect(Object.keys(process.env).filter((k) => k.startsWith("ANTHROPIC_"))).toEqual([]);
+  });
+
+  it("the real adapter ignores ANTHROPIC_BASE_URL and ANTHROPIC_LOG: the host is fixed and the SDK logs nothing", async () => {
+    process.env.ANTHROPIC_BASE_URL = "http://127.0.0.1:9/proxy";
+    process.env.ANTHROPIC_LOG = "debug";
+    const logged: unknown[] = [];
+    const spies = (["debug", "info", "log", "warn", "error"] as const).map((m) => vi.spyOn(console, m).mockImplementation((...a) => void logged.push(a)));
+    try {
+      const before = blockedRequests.length;
+      const result = await createClaudeClient({ apiKey: "dummy-value-for-the-guard-test" }).complete({
+        model: "claude-haiku-5-5",
+        system: "test",
+        messages: [{ role: "user", content: "hello" }],
+        maxTokens: 16,
+        effort: "low",
+      });
+      expect(result).toEqual({ kind: "error", code: "ai_unavailable" });
+      expect(blockedRequests.slice(before).length).toBeGreaterThanOrEqual(1);
+      expect(logged).toEqual([]);
+    } finally {
+      for (const s of spies) s.mockRestore();
+      delete process.env.ANTHROPIC_BASE_URL;
+      delete process.env.ANTHROPIC_LOG;
+    }
+  }, 15_000);
 
   it("the real adapter's request (through the SDK's own fetch) is blocked and comes back as an error code", async () => {
     const before = blockedRequests.length;
