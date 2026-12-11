@@ -92,7 +92,7 @@ describe("LessonPlayer in practice mode", () => {
     setup(["d001-listen-01"], { result: DONE });
     await answer01(true);
     await next();
-    expect(await screen.findByText("คะแนนรอบนี้ 50%")).toBeInTheDocument();
+    expect(await screen.findByTestId("score")).toHaveTextContent(/^คะแนนรอบนี้ 50%$/);
     expect(screen.getByText(/คะแนนเดิมของบท 80%/)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /บทถัดไป/ })).not.toBeInTheDocument();
     expect(screen.queryByText("จบบทเรียนแล้ว")).not.toBeInTheDocument();
@@ -106,7 +106,7 @@ describe("LessonPlayer in practice mode", () => {
     await answer01(true);
     await next();
     expect(await screen.findByText("จะบันทึกเมื่อออนไลน์")).toBeInTheDocument();
-    expect(screen.getByText("คะแนนรอบนี้ 100%")).toBeInTheDocument();
+    expect(screen.getByTestId("score")).toHaveTextContent(/^คะแนนรอบนี้ 100%$/);
   });
 
   it("asks again when the queue drains and moves on to the real result", async () => {
