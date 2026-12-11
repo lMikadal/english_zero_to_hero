@@ -1,6 +1,6 @@
 # แผน: AI ตรวจงานเขียน และฝึกสนทนากับ AI (Claude)
 
-สถานะ: PR 1 (แผนนี้ + การตั้งค่า, branch `feat/ai-config`, 2026-12-10) และ PR 3 (Claude port, adapter จริง, fake, ตัวกันเครือข่ายของเทสต์, branch `feat/ai-client`, 2026-12-11) ฟีเจอร์ยังปิดอยู่ทั้งหมดและยังไม่มีการเรียก API ใดๆ (ยังไม่มีฟีเจอร์ไหนใช้ port) แผนของ architect (2026-12-10) ปรับตามการตัดสินใจของเจ้าของวันที่ 2026-12-10 อ่านคู่กับ `docs/ARCHITECTURE.md` (Claude เรียกจาก server route เท่านั้น, โฟลเดอร์ `src/lib/ai/`), `docs/PROGRESS.md` §1, `docs/TESTING.md` และ `docs/DEPLOYMENT.md` หัวข้อ 5.1
+สถานะ: PR 1 (แผนนี้ + การตั้งค่า, branch `feat/ai-config`, 2026-12-10), PR 2 (บันทึกการใช้ ราคา วงเงิน, branch `feat/ai-ledger`, 2026-12-11) และ PR 3 (Claude port, adapter จริง, fake, ตัวกันเครือข่ายของเทสต์, branch `feat/ai-client`, 2026-12-11) ฟีเจอร์ยังปิดอยู่ทั้งหมดและยังไม่มีการเรียก API ใดๆ (ยังไม่มีฟีเจอร์ไหนใช้ port) แผนของ architect (2026-12-10) ปรับตามการตัดสินใจของเจ้าของวันที่ 2026-12-10 อ่านคู่กับ `docs/ARCHITECTURE.md` (Claude เรียกจาก server route เท่านั้น, โฟลเดอร์ `src/lib/ai/`), `docs/PROGRESS.md` §1, `docs/TESTING.md` และ `docs/DEPLOYMENT.md` หัวข้อ 5.1
 
 ทั้งสองฟีเจอร์มีค่าใช้จ่ายจริงต่อการใช้งาน (เรียก Claude API ด้วยบัญชีของเจ้าของ) จึงเคยอยู่ในรายการ "ไม่สร้างจนกว่าจะสั่ง" ของ `docs/PLAN.md` เจ้าของสั่งแล้ว (2026-12-10)
 
@@ -49,7 +49,7 @@
 ## 3. สถาปัตยกรรม
 
 ### 3.1 โฟลเดอร์
-- `src/lib/ai/`: `config.ts` (PR 1), `status.ts` (PR 1, บรรทัดในหน้าตั้งค่า), `port.ts` (PR 3, interface `ClaudePort` และ code ของ error), `client.ts` (PR 3, ไฟล์เดียวที่โหลด `@anthropic-ai/sdk` ตอนรัน: adapter จริง, `buildRequest`, `mapSdkError`, `getClaudePort`), `fake-client.ts` (PR 3), `pricing.ts`, `budget.ts` (การแปลง error อยู่ใน `client.ts` จึงไม่มี `errors.ts` แยก)
+- `src/lib/ai/`: `config.ts` (PR 1), `status.ts` (PR 1, บรรทัดในหน้าตั้งค่า), `port.ts` (PR 3, interface `ClaudePort` และ code ของ error), `client.ts` (PR 3, ไฟล์เดียวที่โหลด `@anthropic-ai/sdk` ตอนรัน: adapter จริง, `buildRequest`, `mapSdkError`, `getClaudePort`), `fake-client.ts` (PR 3), `pricing.ts`, `budget.ts`, `ledger.ts` (PR 2) (การแปลง error อยู่ใน `client.ts` จึงไม่มี `errors.ts` แยก)
 - `src/lib/writing-feedback/`: `contract.ts`, `prompt.ts`, `schema.ts`
 - `src/lib/conversation/`: `contract.ts`, `prompt.ts`
 - Handler: `src/lib/server/writing-feedback-handler.ts`, `conversation-handler.ts`
@@ -77,7 +77,7 @@ client ไม่เคยเห็นคีย์: ได้แค่ boolean �
 - **structured output บน beta endpoint:** `BetaOutputConfig` มี `format?: BetaJSONOutputFormat` และ `effort` เหมือนฝั่งปกติ จึงส่ง `output_config: {effort, format}` ได้ทั้งสองทาง adapter parse JSON เองจาก text block (ไม่ใช้ `messages.parse()`) แล้วคืนเป็น `parsed` ส่วน zod ตรวจซ้ำที่ผู้เรียก เอกสารไม่ได้บอกว่า structured output รองรับข้อจำกัดความยาว จึงยังคง zod ไว้ตามแผน
 - `output_config.effort` ใส่เสมอ (ค่าเริ่มต้นต่างกัน: Haiku/Opus 5.5 = medium, Sonnet 5.5 = high) ไม่ส่ง `temperature`/`top_p`/`top_k`/`thinking` (adaptive เป็นค่าเริ่มต้น `disabled` เป็น 400 บน Opus/Sonnet 5.5) และไม่มี prefill: `buildRequest` ปฏิเสธบทสนทนาที่ว่างหรือจบด้วย assistant
 - ดู `stop_reason` ก่อนอ่านเนื้อหา: `refusal` → `ai_refused`, `max_tokens` และ `model_context_window_exceeded` → `ai_truncated` (ไม่ parse JSON ที่ขาด), `end_turn`/`stop_sequence` = ปกติ, อื่นๆ (`tool_use`, `pause_turn`) → `ai_unavailable`; อ่านเฉพาะ block `text` (ข้าม `thinking` และ `fallback`) ไม่มี text หรือ JSON parse ไม่ได้ → `ai_unavailable` `model` ในผลคือโมเดลที่ตอบจริง (fallback อาจตอบแทน)
-- `usage` คือของรอบที่ตอบ (top-level) เมื่อมี fallback รอบที่ถูกปฏิเสธอยู่ใน `usage.iterations` ซึ่ง port ยังไม่รวม: `pricing.ts` ต้องตัดสินว่าจะนับอย่างไร
+- `usage` คือของรอบที่ตอบ (top-level) เมื่อมี fallback รอบที่ถูกปฏิเสธอยู่ใน `usage.iterations` ซึ่ง port ยังไม่รวม **(PR 2: ยังไม่นับ)** `pricing.ts` คิดเฉพาะ `usage` ที่ port ส่งมา ค่าของรอบที่ถูกปฏิเสธก่อน fallback จึงยังไม่อยู่ในยอด และ error (`ai_truncated`, `ai_refused`) ไม่มี `usage` จึงบันทึกเป็น 0 ทั้งที่ API อาจคิดเงิน token ที่สร้างไปแล้ว: ยอดของแอปจึงอาจต่ำกว่าจริงในสองกรณีนี้ ถ้าต้องการนับ ให้ port คืน `usage` (รวม iterations) ทั้งตอน ok และ error ใน PR 5
 - error ของ SDK แปลงเป็น code ของแอปด้วย class ของ SDK (หัวข้อ 3.6) ไม่ดูข้อความ
 
 ### 3.4 ตรวจงานเขียน
@@ -95,7 +95,7 @@ client ไม่เคยเห็นคีย์: ได้แค่ boolean �
 |---|---|---|---|
 | ฟีเจอร์ปิด/ไม่มีคีย์/คีย์ใช้ไม่ได้ (401/403 จาก API) | `ai_not_configured` | 503 | "ตอนนี้ยังใช้ AI ตรวจไม่ได้ (ยังไม่ได้ตั้งค่า)" |
 | บัญชีเครดิตหมด หรือถึงวงเงินที่ตั้งใน Claude Console | `ai_billing` | 402 | "เครดิต AI ของบัญชีหมดหรือถึงวงเงินที่ตั้งไว้แล้ว ให้เจ้าของเติมเครดิตหรือปรับวงเงินที่ platform.claude.com คำตอบของคุณบันทึกไว้แล้ว" |
-| ถึง `AI_MONTHLY_CAP_USD` (ถ้าตั้ง) | `ai_cap_reached` | 429 | "งบ AI ของเดือนนี้ที่ตั้งไว้ในแอปหมดแล้ว" |
+| ถึง `AI_MONTHLY_CAP_USD` (ถ้าตั้ง; PR 2: อยู่ใน `AI_ERROR_CODES` ของ port แต่ port ไม่คืนเอง `meteredComplete` คืนโดยไม่เรียก port) | `ai_cap_reached` | 429 | "งบ AI ของเดือนนี้ที่ตั้งไว้ในแอปหมดแล้ว" |
 | ถูกจำกัดอัตรา (429 จาก API หรือ rate limit ของแอป) | `ai_busy` | 429 | "AI ไม่ว่างตอนนี้ ลองใหม่ในอีกสักครู่" |
 | API ล่ม/หมดเวลา | `ai_unavailable` | 502 | "ติดต่อ AI ไม่ได้ ลองใหม่อีกครั้ง" |
 | AI ปฏิเสธ/คำตอบขาด | `ai_refused` / `ai_truncated` | 502 | "ตรวจข้อนี้ไม่ได้ ลองใหม่" |
@@ -108,9 +108,13 @@ client ไม่เคยเห็นคีย์: ได้แค่ boolean �
 ตาราง code ของ port (PR 3): 401/403 → `ai_not_configured`; 402, spend limit 429 → `ai_billing`; 429, 529 → `ai_busy`; timeout ฝั่ง client, 504, 408, signal ถูกยกเลิก → `ai_timeout`; เครือข่าย, 5xx อื่น, 400, 404 และอื่นๆ → `ai_unavailable`
 
 ### 3.7 บันทึกการใช้ (D6, D7)
-- ตารางใหม่ `ai_calls` (Drizzle migration): `id` (uuid ของคำขอ กันซ้ำ), `userId`, `feature`, `exerciseId`, `conversationId`, `model`, token เข้า/ออก/cache, `costMicroUsd`, `status`, `latencyMs`, `createdAt` ไม่มีข้อความ
+- **สร้างแล้วใน PR 2:** ตาราง `ai_calls` (migration 0012): `id` (uuid สุ่ม), `user_id`, `feature` (`writing` | `conversation` | `eval`), `model` (ที่ตอบจริง; error = ที่ขอ), token เข้า/ออก/cache read/cache write, `cost_micro_usd` (bigint), `outcome` (`ok` หรือ code ของ port), `created_at` ไม่มีข้อความ CHECK ค่าใน enum และไม่ติดลบ INDEX(user_id, created_at) สำหรับยอดเดือน **ยังไม่มี** `exerciseId`, `conversationId` (PR 7 ต้องเพิ่มเพื่อนับรอบ), `latencyMs` และ id ของคำขอสำหรับกันจ่ายซ้ำ (PR 5 เพิ่มพร้อม `ai_results`)
+- **ราคา (PR 2, `pricing.ts`):** micro-USD จำนวนเต็ม คำนวณด้วย BigInt ปัดขึ้น ตารางครบทุกโมเดลบังคับด้วย type (`satisfies Record<AiModel, …>`) โมเดลที่ไม่รู้จัก (fallback) = ราคาสูงสุดที่รู้จักทุกช่อง ไม่ throw ไม่เป็น 0 ราคา input/output จากตารางที่ให้มา; Haiku 5.5 เกิน 100K token ของ prompt (input + cache) ใช้ 0.50/2.50 ทั้งการเรียก; cache read 0.05× (Sonnet/Opus 5.5) และ 0.1× (Haiku 5.5); cache write คิด 2× เสมอ (ราคา TTL 1 ชั่วโมง เพราะ usage ไม่บอก TTL) แหล่งที่มาอยู่ในหัวไฟล์ ราคาเปลี่ยนต้องแก้ที่นี่
+- **วงเงิน (PR 2, `budget.ts` + `ledger.ts`):** `monthSpendMicroUsd(db, userId, now)` = ผลรวมของเดือนปฏิทินในเขตเวลาของ profile (เขตเดียวกับที่ใช้หา "วันนี้" ของผู้เรียน, `src/lib/progress/dates.ts`; ไม่มี profile = Asia/Bangkok) `checkBudget(config, spend)` = `cap_reached` เมื่อยอด ≥ วงเงิน ไม่ตั้งวงเงิน = `ok` เสมอและไม่อ่าน DB `meteredComplete(db, port, {userId, feature, config, request, now})` เทียบวงเงิน → เรียก port → บันทึกทุกผลลัพธ์ (รวม `ai_cap_reached` และ port ที่ throw = `ai_unavailable`) แล้วคืนผลของ port ตามเดิม
+- **การเรียกพร้อมกัน (PR 2 ตัดสินแทนข้อเสนอ "จองค่าใช้จ่ายภายใต้ lock" เดิม):** ไม่ถือ lock ระหว่างเรียก API (นานถึง 20 วินาที) การรับประกันคือ การเรียกถูกปฏิเสธเมื่อยอดที่บันทึกแล้วถึงวงเงิน ณ ตอนตรวจ การเรียกที่ยังไม่จบไม่ถูกนับ จึงเกินวงเงินได้ไม่เกินค่าของการเรียกที่เริ่มพร้อมกัน (แต่ละครั้งจำกัดด้วย `maxTokens`) rate limit 1 คำขอพร้อมกันของ PR 5 ทำให้เหลือหนึ่งครั้ง เทสต์: `src/lib/ai/ledger.int.test.ts`
+- **เขียน ledger ไม่สำเร็จ (PR 2):** ผู้เรียนยังได้คำตอบ (เงินจ่ายไปแล้ว ซ่อนคำตอบมีแต่ทำให้จ่ายซ้ำ) และ `console.error` หนึ่งบรรทัด `ai ledger write failed` พร้อม feature, model, outcome, cost และ code ของ error ไม่มีข้อความของคำขอหรือคำตอบ ยอดเดือนจะขาดการเรียกนั้น
 - `ai_results` (`callId`, `result` jsonb) เก็บผลตรวจและบทสนทนา (D7) และใช้ตอบคำขอซ้ำโดยไม่เรียก API อีก
-- **ถ้าตั้ง `AI_MONTHLY_CAP_USD`:** ก่อนเรียก เทียบยอดเดือนนี้ + ค่าใช้จ่ายสูงสุดที่จองไว้กับวงเงิน ภายใต้ lock ของแถว profile (แบบ `handleBuyPiece`) **ถ้าไม่ตั้ง:** ไม่เทียบ แต่ยังบันทึกทุกครั้งเพื่อแสดงยอดในหน้าตั้งค่า (PR 9)
+- **ถ้าตั้ง `AI_MONTHLY_CAP_USD`:** ก่อนเรียก เทียบยอดเดือนนี้กับวงเงิน (ดูข้อ "การเรียกพร้อมกัน" ด้านบน) **ถ้าไม่ตั้ง:** ไม่เทียบ แต่ยังบันทึกทุกครั้งเพื่อแสดงยอดในหน้าตั้งค่า (PR 9)
 - rate limit: 1 คำขอพร้อมกัน และ 20 ครั้งต่อชั่วโมง
 
 ### 3.8 ความเป็นส่วนตัวและ log
@@ -142,7 +146,7 @@ client ไม่เคยเห็นคีย์: ได้แค่ boolean �
 | # | เป้าหมาย | ไฟล์หลัก | เทสต์ | เจ้าของเห็น |
 |---|---|---|---|---|
 | 1 | แผนนี้ + การตั้งค่าและ env | `src/lib/ai/config.ts`, `status.ts`, env examples, prod compose, `check-env.sh`, docs | config unit, prod-scripts, client-safe, secret scan, หน้าตั้งค่า | บรรทัด "AI: ยังไม่ได้ตั้งค่า" ในหน้าตั้งค่า |
-| 2 | บันทึกการใช้, ราคา, วงเงินที่เลือกได้ | `src/db/schema.ts` + migration, `pricing.ts`, `budget.ts` | unit, integration | ไม่มี |
+| 2 | บันทึกการใช้, ราคา, วงเงินที่เลือกได้ **ทำแล้ว (branch `feat/ai-ledger`)** | `src/db/schema.ts` + migration 0012, `pricing.ts`, `budget.ts`, `ledger.ts` | unit (`pricing`, `budget`, `ledger`), integration (`ledger.int`) | ไม่มี |
 | 3 | Claude port, adapter จริง, fake, การแปลง error (รวม `ai_billing`) **ทำแล้ว (branch `feat/ai-client`)** | `port.ts`, `client.ts`, `fake-client.ts`, `vitest.network-guard.ts`, `package.json` (SDK 1.19.0) | contract, network guard, sdk boundary | ไม่มี |
 | 4 | eval harness และชุดข้อมูล | `scripts/ai-eval.ts`, `evals/`, `Makefile` | scorer unit กับ fake | ประมาณค่าใช้จ่าย แล้วถูกถามว่าอนุมัติไหม |
 | 5 | API ตรวจงานเขียน | `src/lib/writing-feedback/*`, handler, route | integration | ไม่มี |
