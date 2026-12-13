@@ -56,9 +56,9 @@ describe("clipShapesToPiece", () => {
   // the 4000-character cap on a hand-written content path (MAX_PATH_LENGTH): the real pictures give up to ~19k. The cap is
   // for authoring; the cut output only has to be the safe grammar inside the viewBox.
   it("reads the points of a cut path longer than the content cap (no silent empty list)", () => {
-    const long = `M0,0${Array.from({ length: MAX_PATH_LENGTH / 8 }, (_, i) => `L${(i % 300) / 10 + 1},5`).join("")}Z`;
+    const long = `M0,0${Array.from({ length: MAX_PATH_LENGTH / 4 }, (_, i) => `L${(i % 300) / 10 + 1},5`).join("")}Z`;
     expect(long.length).toBeGreaterThan(MAX_PATH_LENGTH);
-    expect(pointsOf(long)).toHaveLength(MAX_PATH_LENGTH / 8 + 1);
+    expect(pointsOf(long)).toHaveLength(MAX_PATH_LENGTH / 4 + 1);
     expect(cutPathOk(long)).toBe(true);
   });
 

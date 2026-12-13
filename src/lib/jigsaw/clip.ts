@@ -158,10 +158,13 @@ const num = (v: number) => String(Math.round(v * 10) / 10 + 0);
 const pt = (p: Point) => `${num(p[0])},${num(p[1])}`;
 const polyD = (pts: readonly Point[], close: boolean) => `M${pt(pts[0])}${pts.slice(1).map((p) => `L${pt(p)}`).join("")}${close ? "Z" : ""}`;
 
-/** Every coordinate pair of a path (H and V resolved against the current point). For tests and checks. */
+/**
+ * Every coordinate pair of a path (H and V resolved against the current point). For tests and checks: it reads cut paths
+ * longer than the content cap, and throws on a path it cannot read, so a check over its points never passes on an empty list.
+ */
 export function pointsOf(d: string): Point[] {
-  const r = parsePath(d);
-  if (!r.ok) return [];
+  const r = parsePath(d, { maxLength: Infinity });
+  if (!r.ok) throw new Error(`pointsOf: ${r.error}`);
   const out: Point[] = [];
   let at: Point = [0, 0];
   let start: Point = [0, 0];
