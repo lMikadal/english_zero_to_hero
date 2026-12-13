@@ -357,6 +357,9 @@ export const aiCalls = pgTable(
     costMicroUsd: bigint("cost_micro_usd", { mode: "number" }).notNull(),
     outcome: text("outcome").$type<AiCallOutcome>().notNull(),
     createdAt: createdAt(),
+    // NULL = in flight: the writing-feedback route inserts the row before the call and fills it in after (the app rate
+    // limit, src/lib/ai/rate-limit.ts). Rows written after the fact (recordCall) are finished when created.
+    finishedAt: tstz("finished_at"),
   },
   (t) => [
     // "sum of cost this month" for one learner

@@ -13,6 +13,7 @@
 // Ledger write failure: the learner still gets the model's answer (or the port's error): the money is already spent and
 // hiding the answer would only make them pay again. The failure goes to the server log as one line with feature, model,
 // outcome, cost and the database error code, never any request or answer text. The month sum then misses that call.
+import { eq } from "drizzle-orm";
 import type { DbOrTx } from "@/db/types";
 import { aiCalls, type AiCallOutcome, type AiFeature } from "@/db/schema";
 import { checkBudget, monthSpendMicroUsd } from "./budget";
@@ -45,12 +46,52 @@ export async function recordCall(db: DbOrTx, r: CallRecord): Promise<void> {
     costMicroUsd: r.costMicroUsd,
     outcome: r.outcome,
     createdAt: r.createdAt,
+    finishedAt: r.createdAt,
   });
+}
+
+/**
+ * The in-flight marker of a feature route (src/lib/ai/rate-limit.ts): a row inserted BEFORE the call, unfinished
+ * (finished_at NULL), cost 0 and outcome `ai_unavailable`, so a call that never comes back (the server crashed) stays
+ * an honest cost-0 failure. finishCall fills it in. Returns the row id.
+ */
+export async function startCall(db: DbOrTx, s: { userId: string; feature: AiFeature; model: string; createdAt: Date }): Promise<string> {
+  const [row] = await db
+    .insert(aiCalls)
+    .values({ userId: s.userId, feature: s.feature, model: s.model, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, costMicroUsd: 0, outcome: "ai_unavailable", createdAt: s.createdAt, finishedAt: null })
+    .returning({ id: aiCalls.id });
+  return row.id;
+}
+
+/**
+ * Fills in the row of startCall with what happened (its created_at stays the start). A failure is logged like a ledger
+ * write failure (no text) and swallowed: the learner still gets the answer; the row then stays a cost-0 marker that stops
+ * blocking after AI_IN_FLIGHT_STALE_MS.
+ */
+export async function finishCall(db: DbOrTx, id: string, r: CallRecord, finishedAt: Date): Promise<void> {
+  try {
+    await db
+      .update(aiCalls)
+      .set({
+        model: r.model,
+        inputTokens: count(r.usage.input),
+        outputTokens: count(r.usage.output),
+        cacheReadTokens: count(r.usage.cacheRead),
+        cacheWriteTokens: count(r.usage.cacheWrite),
+        costMicroUsd: r.costMicroUsd,
+        outcome: r.outcome,
+        finishedAt,
+      })
+      .where(eq(aiCalls.id, id));
+  } catch (e) {
+    logWriteFailure(r, e);
+  }
 }
 
 const NO_USAGE: AiUsage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
 
-function rowFor(result: CompleteResult, base: { userId: string; feature: AiFeature; request: CompleteRequest; now: Date }): CallRecord {
+/** The ledger row of a port result: priced from the usage a billed result reports, cost 0 without one. */
+export function callRecordFor(result: CompleteResult, base: { userId: string; feature: AiFeature; request: Pick<CompleteRequest, "model">; now: Date }): CallRecord {
   const common = { userId: base.userId, feature: base.feature, createdAt: base.now };
   if (result.kind === "ok") {
     const model = result.model || base.request.model; // the table refuses an empty model; never lose a billed row over it
@@ -67,15 +108,19 @@ async function recordQuietly(db: DbOrTx, row: CallRecord): Promise<void> {
   try {
     await recordCall(db, row);
   } catch (e) {
-    const err = e as { code?: string; cause?: { code?: string }; name?: string };
-    console.error("ai ledger write failed", {
-      feature: row.feature,
-      model: row.model,
-      outcome: row.outcome,
-      costMicroUsd: row.costMicroUsd,
-      error: err.cause?.code ?? err.code ?? err.name ?? "unknown",
-    });
+    logWriteFailure(row, e);
   }
+}
+
+function logWriteFailure(row: CallRecord, e: unknown): void {
+  const err = e as { code?: string; cause?: { code?: string }; name?: string };
+  console.error("ai ledger write failed", {
+    feature: row.feature,
+    model: row.model,
+    outcome: row.outcome,
+    costMicroUsd: row.costMicroUsd,
+    error: err.cause?.code ?? err.code ?? err.name ?? "unknown",
+  });
 }
 
 export type MeteredInput = {
@@ -95,16 +140,16 @@ export async function meteredComplete(db: DbOrTx, port: ClaudePort, input: Meter
   const { userId, feature, config, request, now } = input;
   if (config.monthlyCapUsd !== null && checkBudget(config, await monthSpendMicroUsd(db, userId, now)) === "cap_reached") {
     const refused: CompleteResult = { kind: "error", code: "ai_cap_reached" };
-    await recordQuietly(db, rowFor(refused, { userId, feature, request, now }));
+    await recordQuietly(db, callRecordFor(refused, { userId, feature, request, now }));
     return refused;
   }
   let result: CompleteResult;
   try {
     result = await port.complete(request);
   } catch (e) {
-    await recordQuietly(db, rowFor({ kind: "error", code: "ai_unavailable" }, { userId, feature, request, now }));
+    await recordQuietly(db, callRecordFor({ kind: "error", code: "ai_unavailable" }, { userId, feature, request, now }));
     throw e;
   }
-  await recordQuietly(db, rowFor(result, { userId, feature, request, now }));
+  await recordQuietly(db, callRecordFor(result, { userId, feature, request, now }));
   return result;
 }

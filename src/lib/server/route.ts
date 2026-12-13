@@ -9,15 +9,22 @@ import type { HandlerResult } from "./attempts-handler";
 
 export const MAX_BODY_BYTES = 1024 * 1024;
 
+/** A handler result with extra response headers (e.g. Retry-After). Cache-Control is always no-store whatever it says. */
+export type RouteResult = { status: number; body: unknown; headers?: Record<string, string> };
+
 export type RouteSpec<T> = {
   /** Cheap, database-free check of the parsed body; false answers 400 without touching the database. */
   validate: (body: unknown) => boolean;
-  handler: (body: unknown, deps: { db: Db; userId: string; now: Date }) => Promise<HandlerResult<T>>;
+  handler: (body: unknown, deps: { db: Db; userId: string; now: Date }) => Promise<HandlerResult<T> | RouteResult>;
 };
 export type RouteDeps = { getUserId: () => Promise<string>; getDb: () => Db; now: () => Date };
 const defaultDeps: RouteDeps = { getUserId: getCurrentUserId, getDb, now: () => new Date() };
 
-const json = (body: unknown, status: number) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+const json = (body: unknown, status: number, extra?: Record<string, string>) => {
+  const headers = new Headers(extra);
+  headers.set("Cache-Control", "no-store");
+  return Response.json(body, { status, headers });
+};
 
 /** Reads the body as text, giving up as soon as it passes the cap (Content-Length can be missing or wrong). */
 async function readCapped(req: Request): Promise<string | null> {
@@ -56,7 +63,7 @@ export async function runJsonRoute<T>(req: Request, spec: RouteSpec<T>, deps: Ro
 
     const userId = await deps.getUserId();
     const result = await spec.handler(body, { db: deps.getDb(), userId, now: deps.now() });
-    return json(result.body, result.status);
+    return json(result.body, result.status, "headers" in result ? result.headers : undefined);
   } catch (err) {
     console.error("[api] request failed:", err);
     return isUnreachable(err) ? json({ error: "database_unavailable" }, 503) : json({ error: "internal" }, 500);
