@@ -2,7 +2,9 @@
   "n": 102,
   "word": "turtle",
   "accept": [
-    "turtles"
+    "turtles",
+    "tortoise",
+    "tortoises"
   ],
   "meaningTh": "เต่า",
   "fromDay": 145,

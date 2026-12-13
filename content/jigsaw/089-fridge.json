@@ -2,7 +2,9 @@
   "n": 89,
   "word": "fridge",
   "accept": [
-    "fridges"
+    "fridges",
+    "refrigerator",
+    "refrigerators"
   ],
   "meaningTh": "ตู้เย็น",
   "fromDay": 120,
