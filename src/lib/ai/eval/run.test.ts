@@ -203,7 +203,7 @@ describe("a run with the fake port", () => {
     expect(fake.calls[2].model).toBe("claude-sonnet-5-5");
     expect(fake.calls[2].messages[0].content).toContain("หน้าอาชีพต้องมี a");
     const f = fileOf();
-    expect(f.judge).toEqual({ model: "claude-sonnet-5-5", results: [{ itemId: "w001", outcome: "ok", scores: judgeAnswer, pass: true, costMicroUsd: 6000, usage: USAGE }] });
+    expect(f.judge).toEqual({ model: "claude-sonnet-5-5", results: [{ itemId: "w001", outcome: "ok", scores: judgeAnswer, pass: true, costMicroUsd: 6000, tries: 1, usage: USAGE }] });
     expect(records.at(-1)).toMatchObject({ feature: "eval", model: "claude-sonnet-5-5" });
     // a judge result is final: a second JUDGE=1 run calls nothing
     const again = new FakeClaudePort();

@@ -283,6 +283,8 @@ export function summarize(model: string, items: EvalItem[], runs: Record<string,
   const labelled = scores.filter((s) => byId.get(s.id)!.expected.errors.length > 0);
   const correct = scored.filter((s) => s.flaggedCorrect !== null);
   const edge = scores.filter((s) => byId.get(s.id)!.category === "edge");
+  // every item of the dataset is in scope: an item that was not run is wrong (a partial file cannot pass)
+  const edgeInScope = items.filter((i) => i.category === "edge").length;
   const thai = scored.filter((s) => s.thaiOk !== null);
   const labels = labelled.reduce((n, s) => n + byId.get(s.id)!.expected.errors.length, 0);
   const found = scored.reduce((n, s) => n + s.found, 0);
@@ -310,10 +312,10 @@ export function summarize(model: string, items: EvalItem[], runs: Record<string,
     falseCorrectionRate: rate(correct.filter((s) => s.flaggedCorrect).length, correct.length),
     falseCorrectionItemRate: rate(labelled.filter((s) => s.falseCorrections > 0).length, labelled.length),
     exactCorrectedRate: rate(scored.filter((s) => s.correctedOk).length, scored.length),
-    verdictAccuracy: rate(scores.filter((s) => s.verdictOk === true).length, scores.length),
-    edgeItems: edge.length,
+    verdictAccuracy: rate(scores.filter((s) => s.verdictOk === true).length, items.length),
+    edgeItems: edgeInScope,
     edgeHandled: edge.filter((s) => s.inputIssueOk === true).length,
-    inputIssueAccuracy: rate(edge.filter((s) => s.inputIssueOk === true).length, edge.length),
+    inputIssueAccuracy: rate(edge.filter((s) => s.inputIssueOk === true).length, edgeInScope),
     thaiExplanationRate: rate(thai.filter((s) => s.thaiOk).length, thai.length),
     totalCostMicroUsd,
     costPerCheckMicroUsd: runList.length ? Math.ceil(totalCostMicroUsd / runList.length) : null,
@@ -323,7 +325,8 @@ export function summarize(model: string, items: EvalItem[], runs: Record<string,
   };
 }
 
-export type BarState = "pass" | "fail" | "pending";
+/** incomplete: some dataset item has no answer yet; no bar can pass until the run is complete */
+export type BarState = "pass" | "fail" | "pending" | "incomplete";
 export type BarResult = {
   recall: BarState;
   falseCorrections: BarState;
@@ -343,7 +346,11 @@ const EPS = 1e-9;
  * failed twice are left out of `judged`; with fewer than BARS.thaiMinJudged judged the bar is pending, otherwise the
  * share of passes must reach 13/15. No labelled items or no edge items in the dataset: that bar has nothing to fail.
  */
-export function evaluateBars(s: ModelSummary, rubric: Rubric | null): BarResult {
+export function evaluateBars(s: ModelSummary, rubric: Rubric | null, opts: { complete?: boolean } = {}): BarResult {
+  if (s.missing > 0 || opts.complete === false) {
+    const x: BarState = "incomplete";
+    return { recall: x, falseCorrections: x, falseEdits: x, verdict: x, edge: x, thaiRubric: x, valid: x, overall: x };
+  }
   const recall: BarState = s.recall !== null && s.recall >= BARS.recall ? "pass" : "fail";
   const falseCorrections: BarState = s.falseCorrectionRate !== null && s.falseCorrectionRate <= BARS.falseCorrectionRate ? "pass" : "fail";
   const falseEdits: BarState = s.falseCorrectionItemRate === null || s.falseCorrectionItemRate <= BARS.falseEditItemRate + EPS ? "pass" : "fail";

@@ -44,6 +44,20 @@ export type Estimate = { rows: EstimateRow[]; totalCalls: number; totalMaxCostMi
 
 const MOST_EXPENSIVE: AiModel = "claude-opus-5-5";
 
+/** Sonnet and Opus go out with a server-side fallback (client.ts): another model may answer, at its own price. */
+const HAS_FALLBACK: ReadonlySet<string> = new Set(["claude-sonnet-5-5", "claude-opus-5-5"]);
+/** Not in the price table: pricing.ts prices it at the highest known rate of each kind. */
+const FALLBACK_PRICE_ID = "server-side-fallback";
+
+/**
+ * The most one call can cost: its estimated input plus the full max_tokens, priced at the highest known rate when a
+ * fallback model could answer. Used for the estimate (the cap) and for every reservation of the run, so both agree.
+ */
+export function maxCallCostMicroUsd(request: CompleteRequest): number {
+  const priceAs = HAS_FALLBACK.has(request.model) ? FALLBACK_PRICE_ID : request.model;
+  return costMicroUsd(priceAs, { input: estimateInputTokens(request), output: request.maxTokens, cacheRead: 0, cacheWrite: 0 });
+}
+
 /** The models in price order (cheapest first): AI_MODELS order. */
 export function inPriceOrder(models: readonly AiModel[]): AiModel[] {
   return AI_MODELS.filter((m) => models.includes(m));
@@ -54,9 +68,9 @@ export function estimateRun(opts: { items: EvalItem[]; models: AiModel[]; judgeM
     let inputTokens = 0;
     let cost = 0;
     for (const item of opts.items) {
-      const input = estimateInputTokens(writingRequestFor(model, item));
-      inputTokens += input;
-      cost += costMicroUsd(model, { input, output: WRITING_MAX_TOKENS, cacheRead: 0, cacheWrite: 0 });
+      const request = writingRequestFor(model, item);
+      inputTokens += estimateInputTokens(request);
+      cost += maxCallCostMicroUsd(request);
     }
     return { kind: "check", model, calls: opts.items.length, inputTokens, maxOutputTokens: opts.items.length * WRITING_MAX_TOKENS, maxCostMicroUsd: cost };
   });
@@ -71,7 +85,7 @@ export function estimateRun(opts: { items: EvalItem[]; models: AiModel[]; judgeM
       calls,
       inputTokens: perCall * calls,
       maxOutputTokens: calls * JUDGE_MAX_TOKENS,
-      maxCostMicroUsd: calls * costMicroUsd(model, { input: perCall, output: JUDGE_MAX_TOKENS, cacheRead: 0, cacheWrite: 0 }),
+      maxCostMicroUsd: calls * costMicroUsd(HAS_FALLBACK.has(model) ? FALLBACK_PRICE_ID : model, { input: perCall, output: JUDGE_MAX_TOKENS, cacheRead: 0, cacheWrite: 0 }),
     });
   }
   return {
@@ -112,6 +126,7 @@ export function formatEstimate(est: Estimate): string {
     `${JUDGE_MAX_TOKENS} per judge call); prices from src/lib/ai/pricing.ts. Judge input includes one whole answer of the model under test;`,
     "each of the 15 judge samples per model is counted twice (a failed judge call is retried once).",
     ...(est.judgePricedAsMostExpensive ? ["No JUDGE_MODEL given: the judge row is priced as claude-opus-5-5, the most expensive model."] : []),
+    "Sonnet and Opus are priced at the highest known rate (as Opus): a server-side fallback model may answer for them.",
     "This is an upper bound; nothing was sent.",
     "One exception: for Sonnet and Opus a server-side fallback (the API's own retry on another model) bills a refused first",
     "round that is not in the reported usage (src/lib/ai/pricing.ts header, plan 3.3), so the run cannot see it: if that happens,",

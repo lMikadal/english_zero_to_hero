@@ -25,7 +25,7 @@ import type { AiErrorCode, AiUsage, ClaudePort, CompleteRequest } from "../port"
 import { costMicroUsd } from "../pricing";
 import { WRITING_EFFORT, WRITING_MAX_TOKENS } from "../writing/prompt";
 import type { EvalItem } from "./dataset";
-import { estimateInputTokens, estimateRun, formatEstimate, parseModels, writingRequestFor } from "./estimate";
+import { maxCallCostMicroUsd, estimateRun, formatEstimate, parseModels, writingRequestFor } from "./estimate";
 import { JUDGE_SEED, JUDGE_TRIES, THAI_SAMPLE_SIZE, buildJudgeRequest, judgeScoresSchema, sampleExplanations, samplePasses, type JudgeResult } from "./judge";
 import { renderEvalDoc } from "./report";
 import { acquireLock, promptHash, readResultFiles, resultFileName, writeResultFile, type ResultFile } from "./results";
@@ -113,7 +113,8 @@ function freeDate(dir: string, day: string, model: string): string {
 /** A run with a final answer: ok, a failure the API billed, or two calls that timed out. Other errors are retried by the next run. */
 const isFinal = (r: ItemRun) => r.outcome === "ok" || r.usage !== undefined || (r.timeouts ?? 0) >= MAX_TIMEOUTS;
 const charged = (r: { costMicroUsd: number; unbilledChargeMicroUsd?: number }) => r.costMicroUsd + (r.unbilledChargeMicroUsd ?? 0);
-const fileCost = (f: ResultFile) => Object.values(f.runs).reduce((n, r) => n + charged(r), 0) + (f.judge?.results ?? []).reduce((n, r) => n + charged(r), 0);
+const fileCost = (f: ResultFile) =>
+  Object.values(f.runs).reduce((n, r) => n + charged(r), 0) + (f.judge?.results ?? []).reduce((n, r) => n + charged(r), 0) + (f.judgePriorSpendMicroUsd ?? 0);
 
 /** Runs `tasks` with at most `limit` at once; a task returning false stops new ones from starting. */
 async function pool<T>(tasks: T[], limit: number, run: (t: T) => Promise<boolean>): Promise<void> {
@@ -172,7 +173,8 @@ async function runLocked(deps: RunDeps, { models, judgeModel, concurrency, maxCa
     else if (spent + reserved + maxCost > cap) stopReason = "spend_cap";
     return stopReason === undefined;
   };
-  const maxCostOf = (request: CompleteRequest) => costMicroUsd(request.model, { input: estimateInputTokens(request), output: request.maxTokens, cacheRead: 0, cacheWrite: 0 });
+  // priced at the highest known rate when a fallback model could answer (the same price as the estimate)
+  const maxCostOf = maxCallCostMicroUsd;
 
   type Called = { result: Awaited<ReturnType<ClaudePort["complete"]>>; latencyMs: number; cost: number; unbilledCharge: number; uncertain: boolean };
   async function call(request: CompleteRequest): Promise<Called> {
@@ -264,30 +266,40 @@ async function runLocked(deps: RunDeps, { models, judgeModel, concurrency, maxCa
     if (Object.keys(file.runs).length > 0) save();
 
     if (judgeModel && file.status === "complete" && !stopReason) {
-      if (file.judge && file.judge.model !== judgeModel) log(`${model}: judge results of ${file.judge.model} are replaced by ${judgeModel}`);
+      if (file.judge && file.judge.model !== judgeModel) {
+        // the earlier judge was paid for: its spend stays in the file and in the cap
+        const old = file.judge.results.reduce((n, r) => n + charged(r), 0);
+        file.judgePriorSpendMicroUsd = (file.judgePriorSpendMicroUsd ?? 0) + old;
+        log(`${model}: judge results of ${file.judge.model} are replaced by ${judgeModel} (their cost is kept in the file)`);
+      }
       const judge = file.judge && file.judge.model === judgeModel ? file.judge : { model: judgeModel, results: [] as JudgeResult[] };
       file.judge = judge;
-      // every stored judge result is final: ok, or failed twice (left out of the rubric as "not judged")
-      const pending = file.thaiSample.filter((s) => !judge.results.some((r) => r.itemId === s.itemId));
+      // final: ok, or JUDGE_TRIES tries without scores (left out of the rubric). "pending" = tried, billed, not final.
+      const isJudgeFinal = (r: JudgeResult) => r.outcome !== "pending";
+      const pending = file.thaiSample.filter((s) => !judge.results.some((r) => r.itemId === s.itemId && isJudgeFinal(r)));
       await pool(pending, concurrency, async (sample) => {
         const request = buildJudgeRequest(judgeModel, sample);
-        let cost = 0;
-        let unbilled = 0;
-        let entry: JudgeResult | null = null;
-        for (let attempt = 1; attempt <= JUDGE_TRIES && entry === null; attempt++) {
+        const before = judge.results.find((r) => r.itemId === sample.itemId);
+        let cost = before?.costMicroUsd ?? 0;
+        let unbilled = before?.unbilledChargeMicroUsd ?? 0;
+        for (let tries = (before?.tries ?? 0) + 1; tries <= JUDGE_TRIES; tries++) {
           if (!gate(maxCostOf(request))) return false;
           const c = await call(request);
           cost += c.cost;
           unbilled += c.unbilledCharge;
-          const charges = { costMicroUsd: cost, ...(unbilled ? { unbilledChargeMicroUsd: unbilled } : {}) };
+          const charges = { costMicroUsd: cost, ...(unbilled ? { unbilledChargeMicroUsd: unbilled } : {}), tries };
           const scores = c.result.kind === "ok" ? judgeScoresSchema.safeParse(c.result.parsed) : null;
-          if (c.result.kind === "ok" && scores?.success) entry = { itemId: sample.itemId, outcome: "ok", scores: scores.data, pass: samplePasses(scores.data), ...charges, usage: c.result.usage };
-          else if (stopReason) return false; // billing, key or errors in a row: no retry, the sample stays pending
-          else if (attempt === JUDGE_TRIES)
-            entry = { itemId: sample.itemId, outcome: c.result.kind === "ok" ? "invalid" : c.result.code, pass: false, ...charges, ...(c.result.usage ? { usage: c.result.usage } : {}) };
+          const usage = c.result.usage ? { usage: c.result.usage } : {};
+          let entry: JudgeResult;
+          if (c.result.kind === "ok" && scores?.success) entry = { itemId: sample.itemId, outcome: "ok", scores: scores.data, pass: samplePasses(scores.data), ...charges, ...usage };
+          else if (tries === JUDGE_TRIES) entry = { itemId: sample.itemId, outcome: c.result.kind === "ok" ? "invalid" : c.result.code, pass: false, ...charges, ...usage };
+          // saved at once with its cost, so a stop before the retry never loses a billed try (resume continues it)
+          else entry = { itemId: sample.itemId, outcome: "pending", pass: false, ...charges, ...usage };
+          judge.results = [...judge.results.filter((r) => r.itemId !== sample.itemId), entry];
+          save();
+          if (stopReason) return false;
+          if (entry.outcome !== "pending") break;
         }
-        judge.results = [...judge.results.filter((r) => r.itemId !== sample.itemId), entry!];
-        save();
         return !stopReason;
       });
       save();

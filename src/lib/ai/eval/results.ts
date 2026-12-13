@@ -28,6 +28,8 @@ export type ResultFile = {
   /** the Thai explanations sampled for the rubric (seeded), for the owner to read */
   thaiSample: ThaiSample[];
   judge: { model: AiModel; results: JudgeResult[] } | null;
+  /** what earlier judges (another JUDGE_MODEL) cost in this file: still counted in the spend cap */
+  judgePriorSpendMicroUsd?: number;
   /** why the last run that wrote this file stopped early (absent when it ran to the end) */
   stopReason?: string;
 };

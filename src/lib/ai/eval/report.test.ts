@@ -106,7 +106,7 @@ describe("docs/AI_EVAL.md generator", () => {
       results: [result("claude-haiku-5-5", right, 100, { datasetHash: "000000000000" }), result("claude-sonnet-5-5", { w001: right.w001 }, 100, { status: "partial" })],
     });
     expect(doc).not.toMatch(/### claude-haiku-5-5/);
-    expect(doc).toMatch(/### claude-sonnet-5-5 \(partial/);
+    expect(doc).toMatch(/### claude-sonnet-5-5 \(incomplete/);
   });
 });
 

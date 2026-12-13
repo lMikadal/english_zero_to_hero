@@ -28,7 +28,7 @@ function modelSection({ file, summary: s, bars, costWithJudge }: Row): string {
   const rubric = file.judge ? rubricOf(file.judge.results) : null;
   const done = Object.keys(file.runs).length;
   const unbilled = Object.values(file.runs).reduce((n, r) => n + (r.unbilledChargeMicroUsd ?? 0), 0);
-  const title = file.status === "complete" ? file.model : `${file.model} (partial: ${done}/${s.items} items)`;
+  const title = file.status === "complete" && s.missing === 0 ? file.model : `${file.model} (incomplete: ${done} of ${s.items} items; no bar can pass yet)`;
   const out = [
     `### ${title}`,
     "",
@@ -70,7 +70,7 @@ export function renderEvalDoc(input: DocInput): string {
   const files = latest(input.results, input.datasetHash);
   const rows: Row[] = files.map((file) => {
     const summary = summarize(file.model, input.items, file.runs);
-    const bars = evaluateBars(summary, file.judge ? rubricOf(file.judge.results) : null);
+    const bars = evaluateBars(summary, file.judge ? rubricOf(file.judge.results) : null, { complete: file.status === "complete" });
     const costWithJudge = summary.totalCostMicroUsd + (file.judge?.results ?? []).reduce((n, r) => n + r.costMicroUsd, 0);
     return { file, summary, bars, costWithJudge };
   });

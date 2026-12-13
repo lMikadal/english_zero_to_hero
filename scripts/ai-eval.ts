@@ -82,9 +82,9 @@ async function main(): Promise<number> {
   // the eval's own client: no SDK retry, 60 s timeout (src/lib/ai/eval/eval-client.ts); the app's client is unchanged
   const port = mayRun ? (await import("../src/lib/ai/eval/eval-client")).createEvalPort(process.env) : null;
   const ledger = mayRun && port ? await openLedger() : null;
-  // Ctrl-C or kill: remove our lock (only ours) so the next run is not refused as "another run"
+  // Ctrl-C, kill or a closed terminal: remove our lock (only ours) so the next run is not refused as "another run"
   const lockOwner = `pid ${process.pid} at ${new Date().toISOString()}`;
-  for (const signal of ["SIGINT", "SIGTERM"] as const)
+  for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const)
     process.on(signal, () => {
       releaseLockIfMine(path.join(root, RESULTS_DIR), lockOwner);
       process.exit(130);

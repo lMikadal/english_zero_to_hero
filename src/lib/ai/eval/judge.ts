@@ -109,8 +109,11 @@ export const JUDGE_TRIES = 2;
 /** One sample's judgement; costs add up both tries (a failed call is retried once, then stored as failed and left out). */
 export type JudgeResult = {
   itemId: string;
-  outcome: "ok" | "invalid" | AiErrorCode;
+  /** "pending": a try without scores, saved with its cost; the next try (now or on resume) continues it */
+  outcome: "ok" | "invalid" | "pending" | AiErrorCode;
   scores?: JudgeScores;
+  /** tries made so far (at most JUDGE_TRIES) */
+  tries?: number;
   pass: boolean;
   costMicroUsd: number;
   usage?: AiUsage;
