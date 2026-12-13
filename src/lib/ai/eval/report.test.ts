@@ -109,3 +109,12 @@ describe("docs/AI_EVAL.md generator", () => {
     expect(doc).toMatch(/### claude-sonnet-5-5 \(partial/);
   });
 });
+
+describe("an incomplete run in the doc (second review)", () => {
+  it("says incomplete: n of N, and no bar passes", () => {
+    const doc = renderEvalDoc({ datasetHash: "abc123abc123", items: ITEMS, results: [result("claude-sonnet-5-5", { w001: right.w001 }, 2000, { status: "partial" })] });
+    expect(doc).toMatch(/incomplete: 1 of 2/);
+    expect(doc).not.toMatch(/\| pass \|/);
+    expect(doc).toMatch(/no model passes every bar yet/i);
+  });
+});

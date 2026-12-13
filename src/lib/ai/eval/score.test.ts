@@ -304,3 +304,15 @@ describe("wider labels: per-edit alternatives, optional spans, contractions, acc
     expect(scoreItem(mixed, run(normal), MODEL)).toMatchObject({ status: "handled", inputIssueOk: true });
   });
 });
+
+describe("an incomplete run cannot pass (second review)", () => {
+  it("verdict and edge accuracy divide by every dataset item; a missing item is wrong, and every bar is incomplete", () => {
+    const runs = Object.fromEntries(dataset.slice(0, 40).map((i) => [i.id, run(oracle(i), { id: i.id })]));
+    const s = summarize(MODEL, dataset, runs);
+    expect(s.missing).toBe(dataset.length - 40);
+    expect(s.verdictAccuracy).toBeCloseTo(40 / dataset.length);
+    expect(s.edgeItems).toBe(dataset.filter((i) => i.category === "edge").length);
+    const bars = evaluateBars(s, { passed: 15, judged: 15, size: 15 });
+    expect(Object.values(bars).every((b) => b === "incomplete")).toBe(true);
+  });
+});

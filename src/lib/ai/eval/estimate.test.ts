@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { costMicroUsd } from "../pricing";
 import { WRITING_MAX_TOKENS, buildWritingRequest } from "../writing/prompt";
 import type { EvalItem } from "./dataset";
-import { estimateFromEnv, estimateInputTokens, estimateRun, estimateTokens, formatEstimate, formatUsd, writingRequestFor } from "./estimate";
+import { maxCallCostMicroUsd, estimateFromEnv, estimateInputTokens, estimateRun, estimateTokens, formatEstimate, formatUsd, writingRequestFor } from "./estimate";
 import { JUDGE_MAX_TOKENS } from "./judge";
 import { BARS } from "./score";
 
@@ -102,5 +102,24 @@ describe("estimateFromEnv (what `make ai-eval-estimate` prints)", () => {
       ["judge", "claude-haiku-5-5"],
     ]);
     expect(estimateFromEnv(items, { MODELS: "gpt-9" })).toEqual({ ok: false, reason: expect.stringMatching(/gpt-9/) });
+  });
+});
+
+describe("models with a server-side fallback are reserved at the highest known rate (second review)", () => {
+  const usage = (req: ReturnType<typeof writingRequestFor>) => ({ input: estimateInputTokens(req), output: req.maxTokens, cacheRead: 0, cacheWrite: 0 });
+  it("Sonnet and Opus calls are priced as an unknown (fallback) model; Haiku, which has no fallback, at its own rate", () => {
+    for (const model of ["claude-sonnet-5-5", "claude-opus-5-5"] as const) {
+      const req = writingRequestFor(model, items[0]);
+      expect(maxCallCostMicroUsd(req)).toBe(costMicroUsd("a-fallback-model", usage(req)));
+    }
+    const haiku = writingRequestFor("claude-haiku-5-5", items[0]);
+    expect(maxCallCostMicroUsd(haiku)).toBe(costMicroUsd("claude-haiku-5-5", usage(haiku)));
+    expect(maxCallCostMicroUsd(writingRequestFor("claude-sonnet-5-5", items[0]))).toBeGreaterThan(costMicroUsd("claude-sonnet-5-5", usage(writingRequestFor("claude-sonnet-5-5", items[0]))));
+  });
+
+  it("the estimate row (the cap) uses the same price as the reservation", () => {
+    const est = estimateRun({ items, models: ["claude-sonnet-5-5"], judgeModel: null, includeJudge: false });
+    expect(est.rows[0].maxCostMicroUsd).toBe(items.reduce((n, i) => n + maxCallCostMicroUsd(writingRequestFor("claude-sonnet-5-5", i)), 0));
+    expect(formatEstimate(est)).toMatch(/highest known rate/);
   });
 });

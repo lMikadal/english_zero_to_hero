@@ -297,3 +297,36 @@ describe("one run at a time (review fix 7)", () => {
     expect(fs.existsSync(path.join(dir, LOCK_FILE))).toBe(false);
   });
 });
+
+describe("second review: judge spend is never lost", () => {
+  const judgeAnswer = { correct: 5, simple: 5, natural: 5, noteTh: "" };
+  const env = { JUDGE: "1", JUDGE_MODEL: "claude-sonnet-5-5" };
+
+  it("a billed but unusable judge try is saved at once with its cost, and resume continues it (no double pay)", async () => {
+    // MAX_CALLS=3: the two checks and one judge try; the retry is blocked by the call cap
+    const first = new FakeClaudePort([ok("w001"), ok("w002"), fakeOk({ nonsense: true }, { model: "claude-sonnet-5-5", usage: USAGE })]);
+    expect(await runEval(deps(first, { ...env, MAX_CALLS: "3" }))).toMatchObject({ status: "stopped", stopReason: "call_cap", calls: 3 });
+    expect(fileOf().judge!.results).toEqual([expect.objectContaining({ itemId: "w001", outcome: "pending", tries: 1, costMicroUsd: 6000 })]);
+
+    const second = new FakeClaudePort([fakeOk(judgeAnswer, { model: "claude-sonnet-5-5", usage: USAGE })]);
+    const r = await runEval(deps(second, env));
+    expect(r).toMatchObject({ status: "done", calls: 1, spentMicroUsd: 600 + 12000 });
+    expect(fileOf().judge!.results).toEqual([expect.objectContaining({ itemId: "w001", outcome: "ok", costMicroUsd: 12000 })]);
+  });
+
+  it("a pending entry that already used both tries is not retried", async () => {
+    const first = new FakeClaudePort([ok("w001"), ok("w002"), fakeOk({ nonsense: true }, { model: "claude-sonnet-5-5", usage: USAGE }), fakeOk({ nonsense: 2 }, { model: "claude-sonnet-5-5", usage: USAGE })]);
+    await runEval(deps(first, env));
+    expect(fileOf().judge!.results).toEqual([expect.objectContaining({ outcome: "invalid", tries: 2, costMicroUsd: 12000 })]);
+  });
+
+  it("changing JUDGE_MODEL keeps the earlier judge's spend in the file and in the cap", async () => {
+    await runEval(deps(new FakeClaudePort([ok("w001"), ok("w002"), fakeOk(judgeAnswer, { model: "claude-sonnet-5-5", usage: USAGE })]), env));
+    const other = new FakeClaudePort([fakeOk(judgeAnswer, { model: "claude-haiku-5-5", usage: USAGE })]);
+    const r = await runEval(deps(other, { JUDGE: "1", JUDGE_MODEL: "claude-haiku-5-5" }));
+    const f = fileOf();
+    expect(f.judge!.model).toBe("claude-haiku-5-5");
+    expect(f.judgePriorSpendMicroUsd).toBe(6000);
+    expect(r).toMatchObject({ spentMicroUsd: 600 + 6000 + 300 });
+  });
+});
