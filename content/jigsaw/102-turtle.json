@@ -36,7 +36,7 @@
     {
       "d": "M 14 240 L 22 214 L 28 238 L 36 206 L 42 238 M 268 236 L 276 210 L 282 236 L 290 216 L 294 236",
       "stroke": "fg",
-      "fill": "accent",
+      "fill": "pic-green",
       "width": 4
     },
     {
@@ -84,7 +84,7 @@
     {
       "d": "M 44 204 C 44 120 96 76 150 76 C 204 76 236 130 236 204 Z",
       "stroke": "fg",
-      "fill": "accent",
+      "fill": "pic-green",
       "width": 7
     },
     {

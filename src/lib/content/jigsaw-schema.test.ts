@@ -125,4 +125,7 @@ describe("PICTURE_TOKENS", () => {
   it("keeps green and red out of pictures (they mean correct and wrong only)", () => {
     expect(PICTURE_TOKENS.some((t) => /^(good|bad)/.test(t))).toBe(false);
   });
+  it("has the picture-only leaf green and tomato red, with soft fills", () => {
+    expect(PICTURE_TOKENS).toEqual(expect.arrayContaining(["pic-green", "pic-green-soft", "pic-red", "pic-red-soft"]));
+  });
 });

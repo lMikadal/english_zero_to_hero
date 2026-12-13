@@ -22,13 +22,13 @@
     {
       "d": "M 122 62 C 100 40 96 20 70 12 C 92 30 96 52 112 70 Z",
       "stroke": "fg",
-      "fill": "accent",
+      "fill": "pic-green",
       "width": 5
     },
     {
       "d": "M 128 62 C 140 36 160 22 168 6 C 170 30 152 52 138 70 Z",
       "stroke": "fg",
-      "fill": "accent",
+      "fill": "pic-green",
       "width": 5
     },
     {
