@@ -1,0 +1,119 @@
+{
+  "n": 95,
+  "word": "tower",
+  "accept": [
+    "towers"
+  ],
+  "meaningTh": "หอคอย",
+  "fromDay": 124,
+  "shapes": [
+    {
+      "d": "M 10 160 Q 6 140 26 140 Q 32 124 50 132 Q 66 122 74 140 Q 90 142 84 160 Z",
+      "stroke": "fg",
+      "fill": "surface",
+      "width": 5
+    },
+    {
+      "d": "M 214 108 Q 210 90 228 90 Q 236 76 252 84 Q 268 74 276 92 Q 292 94 286 108 Z",
+      "stroke": "fg",
+      "fill": "surface",
+      "width": 5
+    },
+    {
+      "d": "M 222 30 Q 230 22 238 30 Q 246 22 254 30 M 256 54 Q 262 48 268 54 Q 274 48 280 54 M 24 40 Q 32 32 40 40 Q 48 32 56 40 M 50 74 Q 56 68 62 74 Q 68 68 74 74",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 4
+    },
+    {
+      "d": "M 0 262 Q 150 226 300 262 L 300 300 L 0 300 Z",
+      "stroke": "fg",
+      "fill": "hint-soft",
+      "width": 6
+    },
+    {
+      "d": "M 30 284 L 36 272 L 42 284 M 252 286 L 258 274 L 264 286",
+      "stroke": "hint",
+      "fill": "none",
+      "width": 4
+    },
+    {
+      "d": "M 104 248 L 112 92 L 188 92 L 196 248 Z",
+      "stroke": "fg",
+      "fill": "surface",
+      "width": 7
+    },
+    {
+      "d": "M 110 128 L 190 128 M 108 168 L 192 168 M 106 208 L 194 208 M 132 92 L 132 128 M 168 92 L 168 128 M 150 128 L 150 168 M 126 168 L 126 208 M 174 168 L 174 208 M 150 208 L 150 222",
+      "stroke": "muted",
+      "fill": "none",
+      "width": 4
+    },
+    {
+      "d": "M 102 84 L 198 84 Q 202 84 202 88 L 202 96 Q 202 100 198 100 L 102 100 Q 98 100 98 96 L 98 88 Q 98 84 102 84 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 6
+    },
+    {
+      "d": "M 92 86 L 150 14 L 208 86 Z",
+      "stroke": "fg",
+      "fill": "accent",
+      "width": 7
+    },
+    {
+      "d": "M 150 14 L 150 4",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 5
+    },
+    {
+      "d": "M 150 4 L 174 10 L 150 18 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 4
+    },
+    {
+      "d": "M 142 66 L 142 56 Q 150 44 158 56 L 158 66 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 4
+    },
+    {
+      "d": "M 140 158 L 140 142 Q 150 130 160 142 L 160 158 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 5
+    },
+    {
+      "d": "M 120 196 L 120 182 Q 128 172 136 182 L 136 196 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 5
+    },
+    {
+      "d": "M 164 120 L 164 106 Q 172 96 180 106 L 180 120 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 5
+    },
+    {
+      "d": "M 132 248 L 132 222 Q 150 200 168 222 L 168 248 Z",
+      "stroke": "fg",
+      "fill": "hint-soft",
+      "width": 6
+    },
+    {
+      "d": "M 150 210 L 150 248",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 3
+    },
+    {
+      "d": "M 140 250 Q 130 272 112 296 M 160 250 Q 172 272 190 296",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 4
+    }
+  ]
+}
