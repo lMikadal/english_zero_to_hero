@@ -1,0 +1,149 @@
+{
+  "n": 94,
+  "word": "fountain",
+  "accept": [
+    "fountains"
+  ],
+  "meaningTh": "น้ำพุ",
+  "fromDay": 124,
+  "shapes": [
+    {
+      "d": "M 4 284 L 296 284",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 6
+    },
+    {
+      "d": "M 150 70 L 150 20",
+      "stroke": "accent",
+      "fill": "none",
+      "width": 10
+    },
+    {
+      "d": "M 150 24 C 116 14 98 40 96 82",
+      "stroke": "accent",
+      "fill": "none",
+      "width": 7
+    },
+    {
+      "d": "M 150 24 C 184 14 202 40 204 82",
+      "stroke": "accent",
+      "fill": "none",
+      "width": 7
+    },
+    {
+      "d": "M 82 132 C 40 126 26 160 26 204",
+      "stroke": "accent",
+      "fill": "none",
+      "width": 7
+    },
+    {
+      "d": "M 218 132 C 260 126 274 160 274 204",
+      "stroke": "accent",
+      "fill": "none",
+      "width": 7
+    },
+    {
+      "d": "M 40 20 Q 48 32 40 36 Q 32 32 40 20 Z",
+      "stroke": "fg",
+      "fill": "accent",
+      "width": 3
+    },
+    {
+      "d": "M 64 50 Q 72 62 64 66 Q 56 62 64 50 Z",
+      "stroke": "fg",
+      "fill": "accent",
+      "width": 3
+    },
+    {
+      "d": "M 258 24 Q 266 36 258 40 Q 250 36 258 24 Z",
+      "stroke": "fg",
+      "fill": "accent",
+      "width": 3
+    },
+    {
+      "d": "M 240 56 Q 248 68 240 72 Q 232 68 240 56 Z",
+      "stroke": "fg",
+      "fill": "accent",
+      "width": 3
+    },
+    {
+      "d": "M 20 118 Q 28 130 20 134 Q 12 130 20 118 Z",
+      "stroke": "fg",
+      "fill": "accent",
+      "width": 3
+    },
+    {
+      "d": "M 284 110 Q 292 122 284 126 Q 276 122 284 110 Z",
+      "stroke": "fg",
+      "fill": "accent",
+      "width": 3
+    },
+    {
+      "d": "M 28 206 L 272 206 L 258 260 Q 254 272 240 272 L 60 272 Q 46 272 42 260 Z",
+      "stroke": "fg",
+      "fill": "hint-soft",
+      "width": 7
+    },
+    {
+      "d": "M 272 206 C 272 213.7 217.4 220 150 220 C 82.6 220 28 213.7 28 206 C 28 198.3 82.6 192 150 192 C 217.4 192 272 198.3 272 206 Z",
+      "stroke": "fg",
+      "fill": "accent",
+      "width": 7
+    },
+    {
+      "d": "M 70 238 L 230 238",
+      "stroke": "hint",
+      "fill": "none",
+      "width": 4
+    },
+    {
+      "d": "M 64 270 L 236 270 Q 240 270 240 274 L 240 280 Q 240 284 236 284 L 64 284 Q 60 284 60 280 L 60 274 Q 60 270 64 270 Z",
+      "stroke": "fg",
+      "fill": "line",
+      "width": 6
+    },
+    {
+      "d": "M 132 206 L 138 140 L 162 140 L 168 206 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 6
+    },
+    {
+      "d": "M 78 128 L 222 128 Q 214 156 150 158 Q 86 156 78 128 Z",
+      "stroke": "fg",
+      "fill": "hint-soft",
+      "width": 7
+    },
+    {
+      "d": "M 222 128 C 222 133.5 189.8 138 150 138 C 110.2 138 78 133.5 78 128 C 78 122.5 110.2 118 150 118 C 189.8 118 222 122.5 222 128 Z",
+      "stroke": "fg",
+      "fill": "accent",
+      "width": 6
+    },
+    {
+      "d": "M 142 128 L 144 86 L 156 86 L 158 128 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 5
+    },
+    {
+      "d": "M 112 78 L 188 78 Q 182 96 150 96 Q 118 96 112 78 Z",
+      "stroke": "fg",
+      "fill": "hint-soft",
+      "width": 6
+    },
+    {
+      "d": "M 188 78 C 188 81.3 171 84 150 84 C 129 84 112 81.3 112 78 C 112 74.7 129 72 150 72 C 171 72 188 74.7 188 78 Z",
+      "stroke": "fg",
+      "fill": "accent",
+      "width": 5
+    },
+    {
+      "d": "M 100 206 Q 112 200 124 206 M 176 206 Q 188 200 200 206",
+      "stroke": "card",
+      "fill": "none",
+      "width": 3
+    }
+  ]
+}

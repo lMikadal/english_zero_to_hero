@@ -1,0 +1,83 @@
+{
+  "n": 61,
+  "word": "mountain",
+  "accept": [
+    "mountains"
+  ],
+  "meaningTh": "ภูเขา",
+  "fromDay": 75,
+  "shapes": [
+    {
+      "d": "M 30 18 L 33.4 26.6 L 42 30 L 33.4 33.4 L 30 42 L 26.6 33.4 L 18 30 L 26.6 26.6 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 3
+    },
+    {
+      "d": "M 272 17 L 274.5 23.5 L 281 26 L 274.5 28.5 L 272 35 L 269.5 28.5 L 263 26 L 269.5 23.5 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 3
+    },
+    {
+      "d": "M 2 262 L 70 84 L 140 230 Z",
+      "stroke": "fg",
+      "fill": "hint-soft",
+      "width": 6
+    },
+    {
+      "d": "M 160 230 L 236 70 L 298 196 L 298 262 Z",
+      "stroke": "fg",
+      "fill": "hint-soft",
+      "width": 6
+    },
+    {
+      "d": "M 70 84 L 58.4 114 L 66 108 L 72 120 L 80 110 L 84.4 114 Z",
+      "stroke": "fg",
+      "fill": "card",
+      "width": 5
+    },
+    {
+      "d": "M 236 70 L 219.4 105 L 228 98 L 236 110 L 246 98 L 253.2 105 Z",
+      "stroke": "fg",
+      "fill": "card",
+      "width": 5
+    },
+    {
+      "d": "M 36 272 L 150 22 L 264 272 Z",
+      "stroke": "fg",
+      "fill": "accent",
+      "width": 7
+    },
+    {
+      "d": "M 150 22 L 113.5 102 L 126 94 L 138 110 L 152 94 L 164 110 L 176 96 L 186.5 102 Z",
+      "stroke": "fg",
+      "fill": "card",
+      "width": 5
+    },
+    {
+      "d": "M 152 110 L 162 150 L 150 186 L 166 230",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 4
+    },
+    {
+      "d": "M 92 214 L 106 184 M 206 200 L 222 232",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 4
+    },
+    {
+      "d": "M 0 262 Q 80 236 150 256 Q 220 276 300 248 L 300 300 L 0 300 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 6
+    },
+    {
+      "d": "M 40 274 L 46 262 M 52 276 L 54 264 M 236 284 L 240 272 M 250 282 L 256 270 M 140 278 L 144 268",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 4
+    }
+  ]
+}

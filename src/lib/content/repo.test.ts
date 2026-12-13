@@ -372,9 +372,14 @@ describe("getJigsawCollection and getJigsawPicture", () => {
 });
 
 describe("the real content/jigsaw/ pictures", () => {
-  it("are three word pictures, 1..3, words taught in days 1-7", () => {
+  it("are word pictures numbered 1..n with no gap, in the order their words are taught", () => {
     const all = getJigsawCollection(realRoot);
-    expect(all.map((p) => p.n)).toEqual([1, 2, 3]);
-    for (const p of all) expect(p.fromDay).toBeLessThanOrEqual(7);
+    expect(all.length).toBeGreaterThanOrEqual(100);
+    expect(all.map((p) => p.n)).toEqual(all.map((_, i) => i + 1));
+    expect(new Set(all.map((p) => p.word)).size).toBe(all.length);
+    for (let i = 1; i < all.length; i++) expect(all[i].fromDay).toBeGreaterThanOrEqual(all[i - 1].fromDay);
+    // the first pictures belong to the first week, so a new learner has something to guess from day 1
+    expect(all[0].fromDay).toBe(1);
+    expect(all[2].fromDay).toBeLessThanOrEqual(7);
   });
 });
