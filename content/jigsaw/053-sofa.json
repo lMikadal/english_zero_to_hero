@@ -2,7 +2,10 @@
   "n": 53,
   "word": "sofa",
   "accept": [
-    "sofas"
+    "sofas",
+    "couch",
+    "couches",
+    "settee"
   ],
   "meaningTh": "โซฟา",
   "fromDay": 60,

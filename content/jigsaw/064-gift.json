@@ -2,7 +2,9 @@
   "n": 64,
   "word": "gift",
   "accept": [
-    "gifts"
+    "gifts",
+    "present",
+    "presents"
   ],
   "meaningTh": "ของขวัญ",
   "fromDay": 79,

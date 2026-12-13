@@ -2,7 +2,9 @@
   "n": 87,
   "word": "fire",
   "accept": [
-    "fires"
+    "fires",
+    "campfire",
+    "bonfire"
   ],
   "meaningTh": "ไฟ",
   "fromDay": 117,

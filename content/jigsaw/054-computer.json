@@ -2,7 +2,9 @@
   "n": 54,
   "word": "computer",
   "accept": [
-    "computers"
+    "computers",
+    "pc",
+    "desktop"
   ],
   "meaningTh": "คอมพิวเตอร์",
   "fromDay": 60,

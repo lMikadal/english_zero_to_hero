@@ -1,6 +1,9 @@
 {
   "n": 50,
   "word": "rain",
+  "accept": [
+    "raindrops"
+  ],
   "meaningTh": "ฝน",
   "fromDay": 58,
   "shapes": [

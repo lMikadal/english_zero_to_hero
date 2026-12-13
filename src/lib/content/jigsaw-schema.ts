@@ -74,7 +74,7 @@ export const jigsawPictureSchema = z
     n: z.number().int().min(1).max(MAX_PICTURES),
     /** The English answer, lower case; also the file name. */
     word,
-    /** Other spellings that are right too (a plural, the UK/US spelling). Never the word itself, no repeats. */
+    /** Other answers that are right too: a plural, the UK/US spelling, or another word for the SAME thing (bicycle for bike; owner, 2026-12-13). Not a broader word (bag for backpack). Never the word itself, no repeats. */
     accept: z
       .array(word)
       .min(1)

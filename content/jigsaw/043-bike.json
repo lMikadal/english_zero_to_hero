@@ -2,7 +2,9 @@
   "n": 43,
   "word": "bike",
   "accept": [
-    "bikes"
+    "bikes",
+    "bicycle",
+    "bicycles"
   ],
   "meaningTh": "จักรยาน",
   "fromDay": 45,

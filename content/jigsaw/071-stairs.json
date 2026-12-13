@@ -2,7 +2,10 @@
   "n": 71,
   "word": "stairs",
   "accept": [
-    "stair"
+    "stair",
+    "steps",
+    "staircase",
+    "stairway"
   ],
   "meaningTh": "บันได",
   "fromDay": 96,
