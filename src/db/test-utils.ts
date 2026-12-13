@@ -22,12 +22,33 @@ export function connectTestDb() {
   return { sql, db: drizzle(sql, { schema }) };
 }
 
-/** Empty every table in `public` (not only the ones reachable from "user"). */
+/**
+ * Empty every table in `public` (not only the ones reachable from "user"), children before parents.
+ * DELETE, not TRUNCATE: this runs before almost every integration test, and each TRUNCATE gives every table, index and
+ * TOAST table a new file, leaving the old one until the next checkpoint. A full run piled up ~50k of them, and the
+ * immediate checkpoint that DROP/CREATE DATABASE waits for (migrate.int.test.ts) then took 11-37 s (test-utils.int.test.ts).
+ */
 export async function cleanDatabase(sql: postgres.Sql) {
-  const tables = await sql`SELECT tablename FROM pg_tables WHERE schemaname = 'public'`;
+  const tables = (await sql`SELECT tablename FROM pg_tables WHERE schemaname = 'public'`).map((t) => t.tablename as string);
   if (tables.length === 0) return;
-  const list = tables.map((t) => `"public"."${t.tablename}"`).join(", ");
-  await sql.unsafe(`TRUNCATE TABLE ${list} CASCADE`);
+  const refs = await sql`
+    SELECT child.relname AS child, parent.relname AS parent
+    FROM pg_constraint f
+    JOIN pg_class child ON child.oid = f.conrelid
+    JOIN pg_class parent ON parent.oid = f.confrelid
+    WHERE f.contype = 'f' AND f.connamespace = 'public'::regnamespace AND f.conrelid <> f.confrelid`;
+  // a table is emptied once no table still to be emptied points at it (a self-reference is fine within one DELETE)
+  const order: string[] = [];
+  let left = tables;
+  while (left.length > 0) {
+    const ready = left.filter((t) => !refs.some((r) => r.parent === t && left.includes(r.child as string)));
+    if (ready.length === 0) throw new Error(`cleanDatabase: foreign keys form a cycle among ${left.join(", ")}`);
+    order.push(...ready);
+    left = left.filter((t) => !ready.includes(t));
+  }
+  await sql.begin(async (tx) => {
+    for (const t of order) await tx.unsafe(`DELETE FROM "public"."${t}"`);
+  });
 }
 
 /** Run a query and return the Postgres error code (23505 unique, 23503 fk, 23514 check, ...). */
