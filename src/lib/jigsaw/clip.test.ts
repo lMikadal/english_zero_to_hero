@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { getJigsawCollection } from "@/lib/content/repo";
 import type { JigsawShape } from "@/lib/content/jigsaw-schema";
 import { CLIP_PAD, clipShapesToPiece, pieceBounds, pointsOf } from "./clip";
-import { parsePath } from "./svg-path";
+import { MAX_PATH_LENGTH, parsePath } from "./svg-path";
 
+/** The cut form: M x,y then L x,y ..., an optional Z, repeated; every number in the viewBox (no content length cap). */
+const cutPathOk = (d: string) => /^(M\d+(\.\d)?,\d+(\.\d)?(L\d+(\.\d)?,\d+(\.\d)?)*Z?)+$/.test(d) && parsePath(d, { maxLength: Infinity }).ok;
 const inside = (b: { x0: number; y0: number; x1: number; y1: number }) => ([x, y]: [number, number]) => x >= b.x0 - 1e-9 && x <= b.x1 + 1e-9 && y >= b.y0 - 1e-9 && y <= b.y1 + 1e-9;
 
 describe("pieceBounds", () => {
@@ -47,7 +49,22 @@ describe("clipShapesToPiece", () => {
   });
 
   it("gives paths in the safe grammar, inside the viewBox", () => {
-    for (const s of clipShapesToPiece([line, square0], 0)) expect(parsePath(s.d).ok, s.d).toBe(true);
+    for (const s of clipShapesToPiece([line, square0], 0)) expect(cutPathOk(s.d), s.d).toBe(true);
+  });
+
+  // A cut path is a flattened polyline (each curve sampled into straight segments), so it can be several times longer than
+  // the 4000-character cap on a hand-written content path (MAX_PATH_LENGTH): the real pictures give up to ~19k. The cap is
+  // for authoring; the cut output only has to be the safe grammar inside the viewBox.
+  it("reads the points of a cut path longer than the content cap (no silent empty list)", () => {
+    const long = `M0,0${Array.from({ length: MAX_PATH_LENGTH / 8 }, (_, i) => `L${(i % 300) / 10 + 1},5`).join("")}Z`;
+    expect(long.length).toBeGreaterThan(MAX_PATH_LENGTH);
+    expect(pointsOf(long)).toHaveLength(MAX_PATH_LENGTH / 8 + 1);
+    expect(cutPathOk(long)).toBe(true);
+  });
+
+  it("throws on a path it cannot read, so a check over its points can never pass on an empty list", () => {
+    expect(() => pointsOf("M 0 0 A 1 1 0 0 0 5 5")).toThrow();
+    expect(() => pointsOf("M 0 0 L 400 0")).toThrow();
   });
 
   it.each(getJigsawCollection().map((p) => [p.n, p] as const))("picture %i: every piece's output stays inside that piece's box", (_n, picture) => {
@@ -55,8 +72,10 @@ describe("clipShapesToPiece", () => {
       const out = clipShapesToPiece(picture.shapes, piece);
       expect(out.length, `piece ${piece} shows some drawing`).toBeGreaterThan(0);
       for (const s of out) {
-        expect(parsePath(s.d).ok, s.d).toBe(true);
-        expect(pointsOf(s.d).every(inside(pieceBounds(piece))), `piece ${piece}: ${s.d}`).toBe(true);
+        expect(cutPathOk(s.d), s.d.slice(0, 200)).toBe(true);
+        const pts = pointsOf(s.d);
+        expect(pts.length).toBeGreaterThan(1);
+        expect(pts.every(inside(pieceBounds(piece))), `piece ${piece}: ${s.d.slice(0, 200)}`).toBe(true);
       }
     }
   });
