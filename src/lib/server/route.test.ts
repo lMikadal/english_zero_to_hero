@@ -100,4 +100,12 @@ describe("runJsonRoute", () => {
     expect(res.status).toBe(500);
     expect(await res.json()).toEqual({ error: "internal" });
   });
+
+  it("adds the handler's extra headers (Retry-After), but Cache-Control is always no-store", async () => {
+    const handler = async () => ({ status: 429 as const, body: { ok: false }, headers: { "Retry-After": "40", "Cache-Control": "max-age=60" } });
+    const res = await runJsonRoute(req('{"ok":1}'), { ...spec, handler }, deps());
+    expect(res.status).toBe(429);
+    expect(res.headers.get("retry-after")).toBe("40");
+    expect(res.headers.get("cache-control")).toBe("no-store");
+  });
 });

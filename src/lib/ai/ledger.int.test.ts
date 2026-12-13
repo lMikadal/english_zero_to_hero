@@ -48,13 +48,13 @@ afterAll(async () => {
 });
 
 describe("ai_calls table", () => {
-  it("stores counts, integer cost and outcome, and no text column at all", async () => {
+  it("stores counts, integer cost, outcome and when it finished (PR 5: the in-flight marker), and no text column at all", async () => {
     await recordCall(db, row({ usage: { input: 10, output: 20, cacheRead: 30, cacheWrite: 40 }, costMicroUsd: 123, outcome: "ai_truncated" }));
     const [r] = await rows();
     expect(Object.keys(r).sort()).toEqual(
-      ["id", "userId", "feature", "model", "inputTokens", "outputTokens", "cacheReadTokens", "cacheWriteTokens", "costMicroUsd", "outcome", "createdAt"].sort(),
+      ["id", "userId", "feature", "model", "inputTokens", "outputTokens", "cacheReadTokens", "cacheWriteTokens", "costMicroUsd", "outcome", "createdAt", "finishedAt"].sort(),
     );
-    expect(r).toMatchObject({ userId, feature: "writing", model: "claude-haiku-5-5", inputTokens: 10, outputTokens: 20, cacheReadTokens: 30, cacheWriteTokens: 40, costMicroUsd: 123, outcome: "ai_truncated", createdAt: NOW });
+    expect(r).toMatchObject({ userId, feature: "writing", model: "claude-haiku-5-5", inputTokens: 10, outputTokens: 20, cacheReadTokens: 30, cacheWriteTokens: 40, costMicroUsd: 123, outcome: "ai_truncated", createdAt: NOW, finishedAt: NOW });
   });
 
   it("checks: feature and outcome value sets, non-negative counts and cost; cascades with the user", async () => {

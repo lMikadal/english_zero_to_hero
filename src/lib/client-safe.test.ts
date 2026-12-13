@@ -71,6 +71,8 @@ const CLIENT_SAFE = [
   "lib/rewards/pictures.ts",
   "lib/rewards/guess.ts",
   "lib/rewards/contract.ts",
+  // the AI writing check: the exercise screens (PR 6) share the request schema and the error codes with the route
+  "lib/writing-feedback/contract.ts",
 ];
 
 const BUILTINS = new Set(builtinModules.filter((m) => !m.startsWith("_")).flatMap((m) => [m, m.replace(/\/.*$/, "")]));
@@ -80,7 +82,7 @@ const FORBIDDEN_PACKAGES = new Set(["next/headers", "next/server", "server-only"
 // (drills.ts -> weakness.ts -> score.ts), which the retest end screen needs for its pass / fail verdict.
 // lib/ai/config.ts reads the API key from the environment and lib/ai/client.ts (later) is the only caller of the Claude API:
 // both stay on the server (docs/plans/ai-plan.md)
-const FORBIDDEN_SRC = [/^lib\/ai\/(config|client|budget|ledger)$/, /^(lib\/)?db(\/|$)/, /^lib\/content\/(loader|repo|validate|cli)$/, /^lib\/server(\/|$)/, /^lib\/progress(\/(?!(dates|config|sources|types|drills|weakness|score)$)|$)/];
+const FORBIDDEN_SRC = [/^lib\/ai\/(config|client|budget|ledger|rate-limit)$/, /^(lib\/)?db(\/|$)/, /^lib\/content\/(loader|repo|validate|cli)$/, /^lib\/server(\/|$)/, /^lib\/progress(\/(?!(dates|config|sources|types|drills|weakness|score)$)|$)/];
 
 /** Runtime import specifiers: static imports, re-exports and dynamic imports. Type-only ones are skipped. */
 function runtimeSpecifiers(code: string): string[] {
