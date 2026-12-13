@@ -1,0 +1,149 @@
+{
+  "n": 93,
+  "word": "bench",
+  "accept": [
+    "benches"
+  ],
+  "meaningTh": "ม้านั่งยาว",
+  "fromDay": 124,
+  "shapes": [
+    {
+      "d": "M 0 262 Q 80 250 150 256 Q 220 262 300 250 L 300 300 L 0 300 Z",
+      "stroke": "none",
+      "fill": "surface",
+      "width": 1
+    },
+    {
+      "d": "M 4 262 Q 80 250 150 256 Q 220 262 296 250",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 6
+    },
+    {
+      "d": "M 28 256 L 32 110 M 30 150 L 52 128",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 12
+    },
+    {
+      "d": "M 28 256 L 32 110 M 30 150 L 52 128",
+      "stroke": "hint",
+      "fill": "none",
+      "width": 4
+    },
+    {
+      "d": "M 10 122 C 0 100 6 76 22 74 C 14 50 34 26 58 34 C 66 12 100 12 106 34 C 126 36 132 62 116 76 C 126 96 104 118 82 110 C 70 128 40 130 28 118 C 20 126 12 126 10 122 Z",
+      "stroke": "fg",
+      "fill": "accent",
+      "width": 6
+    },
+    {
+      "d": "M 40 64 Q 50 54 62 58 M 76 88 Q 88 82 96 88",
+      "stroke": "card",
+      "fill": "none",
+      "width": 4
+    },
+    {
+      "d": "M 262 252 L 262 160 L 262 66",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 12
+    },
+    {
+      "d": "M 262 252 L 262 160 L 262 66",
+      "stroke": "muted",
+      "fill": "none",
+      "width": 5
+    },
+    {
+      "d": "M 244 66 L 280 66 L 272 36 L 252 36 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 6
+    },
+    {
+      "d": "M 248 36 L 262 18 L 276 36 Z",
+      "stroke": "fg",
+      "fill": "line",
+      "width": 5
+    },
+    {
+      "d": "M 252 248 L 272 248",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 9
+    },
+    {
+      "d": "M 226 50 L 214 44 M 298 50 L 288 54 M 230 82 L 218 92",
+      "stroke": "hint",
+      "fill": "none",
+      "width": 4
+    },
+    {
+      "d": "M 66 120 L 66 250 M 234 120 L 234 250",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 12
+    },
+    {
+      "d": "M 66 120 L 66 250 M 234 120 L 234 250",
+      "stroke": "line",
+      "fill": "none",
+      "width": 5
+    },
+    {
+      "d": "M 46 112 L 254 112 Q 260 112 260 118 L 260 128 Q 260 134 254 134 L 46 134 Q 40 134 40 128 L 40 118 Q 40 112 46 112 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 6
+    },
+    {
+      "d": "M 46 142 L 254 142 Q 260 142 260 148 L 260 158 Q 260 164 254 164 L 46 164 Q 40 164 40 158 L 40 148 Q 40 142 46 142 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 6
+    },
+    {
+      "d": "M 46 172 L 254 172 Q 260 172 260 178 L 260 188 Q 260 194 254 194 L 46 194 Q 40 194 40 188 L 40 178 Q 40 172 46 172 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 6
+    },
+    {
+      "d": "M 90 123 L 150 123 L 200 123 M 70 153 L 150 153 L 180 153 M 110 183 L 150 183 L 230 183",
+      "stroke": "hint-soft",
+      "fill": "none",
+      "width": 3
+    },
+    {
+      "d": "M 30 206 L 270 206 L 262 226 L 38 226 Z",
+      "stroke": "fg",
+      "fill": "hint-soft",
+      "width": 6
+    },
+    {
+      "d": "M 50 216 L 250 216",
+      "stroke": "hint",
+      "fill": "none",
+      "width": 3
+    },
+    {
+      "d": "M 52 228 L 46 260 M 248 228 L 254 260",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 10
+    },
+    {
+      "d": "M 20 286 L 26 272 L 30 286 L 36 270 L 40 286 M 120 290 L 126 276 L 132 290 M 196 288 L 202 274 L 208 288",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 4
+    },
+    {
+      "d": "M 140 72 Q 136 54 154 54 Q 160 40 176 48 Q 192 40 198 56 Q 212 58 208 72 Z",
+      "stroke": "fg",
+      "fill": "surface",
+      "width": 5
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "n": 75,
+  "word": "tent",
+  "accept": [
+    "tents"
+  ],
+  "meaningTh": "เต็นท์",
+  "fromDay": 102,
+  "shapes": [
+    {
+      "d": "M 258 22 C 236 26 228 58 248 74 C 262 84 280 80 288 70 C 268 72 252 58 252 42 C 252 34 254 28 258 22 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 5
+    },
+    {
+      "d": "M 36 26 L 36 46 M 26 36 L 46 36 M 196 17 L 196 31 M 189 24 L 203 24 M 90 12 L 90 24 M 84 18 L 96 18",
+      "stroke": "hint",
+      "fill": "none",
+      "width": 4
+    },
+    {
+      "d": "M 22 140 L 40 214 L 4 214 Z M 52 160 L 66 214 L 38 214 Z M 270 146 L 285 206 L 255 206 Z",
+      "stroke": "muted",
+      "fill": "surface",
+      "width": 4
+    },
+    {
+      "d": "M 0 246 C 60 236 110 238 150 240 C 200 242 250 234 300 238 L 300 300 L 0 300 Z",
+      "stroke": "line",
+      "fill": "surface",
+      "width": 4
+    },
+    {
+      "d": "M 4 238 C 60 230 110 232 150 234 C 200 236 250 228 296 232",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 5
+    },
+    {
+      "d": "M 120 82 L 14 268 M 200 66 L 290 262 M 248 160 L 290 262",
+      "stroke": "muted",
+      "fill": "none",
+      "width": 3
+    },
+    {
+      "d": "M 10 262 L 18 276 M 286 256 L 294 270",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 5
+    },
+    {
+      "d": "M 128 60 L 198 52 L 272 222 L 212 244 Z",
+      "stroke": "fg",
+      "fill": "accent",
+      "width": 7
+    },
+    {
+      "d": "M 164 56 L 242 234",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 3
+    },
+    {
+      "d": "M 128 60 L 212 244 L 36 244 Z",
+      "stroke": "fg",
+      "fill": "hint",
+      "width": 7
+    },
+    {
+      "d": "M 128 104 L 164 244 L 96 244 Z",
+      "stroke": "fg",
+      "fill": "card",
+      "width": 5
+    },
+    {
+      "d": "M 128 100 C 112 150 84 200 60 244 L 92 244 C 104 200 120 150 128 100 Z",
+      "stroke": "fg",
+      "fill": "hint-soft",
+      "width": 5
+    },
+    {
+      "d": "M 92 178 L 112 182",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 4
+    },
+    {
+      "d": "M 128 60 L 128 100",
+      "stroke": "fg",
+      "fill": "none",
+      "width": 4
+    },
+    {
+      "d": "M 30 284 L 34 268 L 38 284 M 236 288 L 240 270 L 244 288 M 150 290 L 153 278 L 156 290",
+      "stroke": "muted",
+      "fill": "none",
+      "width": 3
+    }
+  ]
+}
