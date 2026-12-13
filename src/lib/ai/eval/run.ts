@@ -26,7 +26,7 @@ import { costMicroUsd } from "../pricing";
 import { WRITING_EFFORT, WRITING_MAX_TOKENS } from "../writing/prompt";
 import type { EvalItem } from "./dataset";
 import { estimateInputTokens, estimateRun, formatEstimate, parseModels, writingRequestFor } from "./estimate";
-import { JUDGE_MAX_TOKENS, JUDGE_SEED, JUDGE_TRIES, THAI_SAMPLE_SIZE, buildJudgeRequest, judgeScoresSchema, sampleExplanations, samplePasses, type JudgeResult } from "./judge";
+import { JUDGE_SEED, JUDGE_TRIES, THAI_SAMPLE_SIZE, buildJudgeRequest, judgeScoresSchema, sampleExplanations, samplePasses, type JudgeResult } from "./judge";
 import { renderEvalDoc } from "./report";
 import { acquireLock, promptHash, readResultFiles, resultFileName, writeResultFile, type ResultFile } from "./results";
 import type { ItemRun } from "./score";
