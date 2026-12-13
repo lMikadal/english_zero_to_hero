@@ -48,13 +48,13 @@ describe("estimateRun: the maximum cost of a run", () => {
     expect(est.totalMaxCostMicroUsd).toBe(expected);
   });
 
-  it("the judge row: 15 calls per model under test, priced with the judge model, input bounded by a whole answer", () => {
+  it("the judge row: 15 samples per model under test, each at most 2 tries (a failed judge call is retried once), priced with the judge model", () => {
     const est = estimateRun({ items, models: ["claude-haiku-5-5", "claude-sonnet-5-5"], judgeModel: "claude-sonnet-5-5", includeJudge: true });
     const judge = est.rows.find((r) => r.kind === "judge")!;
-    expect(judge).toMatchObject({ model: "claude-sonnet-5-5", calls: 2 * BARS.thaiSampleSize, maxOutputTokens: 2 * BARS.thaiSampleSize * JUDGE_MAX_TOKENS });
+    expect(judge).toMatchObject({ model: "claude-sonnet-5-5", calls: 2 * 2 * BARS.thaiSampleSize, maxOutputTokens: 2 * 2 * BARS.thaiSampleSize * JUDGE_MAX_TOKENS });
     // every judged explanation is at most one whole answer of the model under test
     expect(judge.inputTokens / judge.calls).toBeGreaterThan(WRITING_MAX_TOKENS);
-    expect(est.totalCalls).toBe(4 + 30);
+    expect(est.totalCalls).toBe(4 + 60);
     expect(est.totalMaxCostMicroUsd).toBe(est.rows.reduce((s, r) => s + r.maxCostMicroUsd, 0));
   });
 
