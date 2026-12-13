@@ -52,7 +52,7 @@ export function ActivityHistory({ activity }: { activity: ActivityGrid }) {
           <WeekRange first={first} />
         </div>
       </div>
-      <div aria-hidden="true" className="flex gap-4 text-xs text-muted">
+      <div aria-hidden="true" className="flex gap-4 text-sm text-muted">
         <span className="inline-flex items-center gap-1.5">
           <svg viewBox="0 0 12 12" width={12} height={12}><rect width={12} height={12} rx={3} className="fill-accent" /></svg>
           เรียน

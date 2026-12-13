@@ -22,7 +22,7 @@ const count = (n: number) => n.toLocaleString("en-US");
 function Section({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5">
+    <section aria-labelledby={id} className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-5">
       <div className="flex items-baseline justify-between gap-3">
         <h2 id={id} className="text-base font-semibold">{title}</h2>
         {aside ? <span className="shrink-0 text-sm text-muted">{aside}</span> : null}
@@ -46,7 +46,7 @@ function LevelCard({ cefr }: { cefr: ProgressPageData["cefr"] }) {
   const next = cefr.next;
   const percent = cefr.percentToNext ?? 0;
   return (
-    <section aria-labelledby="progress-level" className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5">
+    <section aria-labelledby="progress-level" className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-5">
       <h2 id="progress-level" className="text-sm font-medium text-muted">ระดับโดยประมาณ</h2>
       <div className="flex items-end justify-between gap-3">
         <p lang="en" className="text-4xl font-bold tracking-tight">{cefrLabel(cefr.level)}</p>
@@ -71,7 +71,7 @@ function LevelCard({ cefr }: { cefr: ProgressPageData["cefr"] }) {
       ) : (
         <p className="text-sm text-muted">ระดับสูงสุดของหลักสูตรนี้</p>
       )}
-      <p className="text-xs text-muted">ประมาณจากผลในแอป ไม่ใช่ผลสอบมาตรฐาน</p>
+      <p className="text-sm text-muted">ประมาณจากผลในแอป ไม่ใช่ผลสอบมาตรฐาน</p>
     </section>
   );
 }
@@ -96,7 +96,7 @@ function PointsLevelCard({ rewards }: { rewards: Pick<RewardsState, "lifetime" |
         {intoLevel > 0 ? <div className="h-full min-w-1.5 rounded-full bg-accent" style={{ width: `${(intoLevel / (nextLevelAt - levelStart)) * 100}%` }} /> : null}
       </div>
       <p className="text-sm leading-[1.6] text-muted">แต้มสะสมทั้งหมด {count(rewards.lifetime)} แต้ม (จากบทเรียนและการเช็คอิน)</p>
-      <Link href="/rewards" className="inline-flex min-h-11 items-center self-start text-base leading-normal font-medium text-accent underline underline-offset-4">ดูแต้มและจิ๊กซอว์</Link>
+      <Link href="/rewards" className="inline-flex min-h-11 min-w-11 items-center self-start text-base leading-normal font-medium text-accent underline underline-offset-4">ดูแต้มและจิ๊กซอว์</Link>
     </section>
   );
 }
@@ -137,7 +137,7 @@ function WordsCard({ words }: { words: ProgressPageData["words"] }) {
       {words.byLevel.length > 0 ? (
         <table className="w-full text-[15px]">
           <thead>
-            <tr className="text-left text-xs text-muted">
+            <tr className="text-left text-sm text-muted">
               <th scope="col" className="py-1 font-medium">ระดับ <span lang="en">Oxford</span></th>
               <th scope="col" className="py-1 text-right font-medium">รู้จริง</th>
               <th scope="col" className="py-1 text-right font-medium">เรียนแล้ว</th>
@@ -154,8 +154,8 @@ function WordsCard({ words }: { words: ProgressPageData["words"] }) {
           </tbody>
         </table>
       ) : null}
-      <p className="text-xs text-muted">รู้จริง = นึกออกทั้งอังกฤษเป็นไทยและไทยเป็นอังกฤษ และระบบคาดว่าจำได้เกิน 3 สัปดาห์</p>
-      <Link href="/words" className="inline-flex min-h-11 items-center self-start text-[15px] font-medium text-accent underline underline-offset-4">ดูคำทั้งหมดในคลังคำ</Link>
+      <p className="text-sm text-muted">รู้จริง = นึกออกทั้งอังกฤษเป็นไทยและไทยเป็นอังกฤษ และระบบคาดว่าจำได้เกิน 3 สัปดาห์</p>
+      <Link href="/words" className="inline-flex min-h-11 min-w-11 items-center self-start text-[15px] font-medium text-accent underline underline-offset-4">ดูคำทั้งหมดในคลังคำ</Link>
     </Section>
   );
 }
@@ -174,7 +174,7 @@ function CheckpointsCard({ checkpoints }: { checkpoints: ProgressPageData["check
                 <span className="block text-sm text-muted">ดีที่สุด {percentShown(c.best)}%{c.sittings > 1 ? ` · ${c.sittings} รอบ` : ""}</span>
               </span>
               <span
-                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${c.passed ? "bg-good-soft text-good-fg" : "bg-surface text-muted"}`}
+                className={`shrink-0 rounded-full px-2.5 py-1 text-sm font-semibold ${c.passed ? "bg-good-soft text-good-fg" : "bg-surface text-muted"}`}
               >
                 {c.passed ? "ผ่าน" : "ยังไม่ผ่าน"}
               </span>
@@ -229,7 +229,7 @@ export default async function ProgressPage() {
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-4 px-4 pb-6 pt-14">
-      <h1 className="text-2xl font-bold tracking-tight">พัฒนาการ</h1>
+      <h1 className="text-2xl leading-[1.4] font-bold tracking-tight">พัฒนาการ</h1>
       <LevelCard cefr={data.cefr} />
       {rewards ? <PointsLevelCard rewards={rewards} /> : null}
       {data.plan ? <PlanCard plan={data.plan} /> : null}
@@ -239,8 +239,8 @@ export default async function ProgressPage() {
             { label: "สตรีคต่อเนื่อง", value: `${data.streak.current} วัน` },
             { label: "สตรีคนานที่สุด", value: `${data.streak.longest} วัน` },
           ].map((s) => (
-            <div key={s.label} className="flex flex-col-reverse gap-1 rounded-2xl border border-line bg-card p-3">
-              <dt className="text-xs text-muted">{s.label}</dt>
+            <div key={s.label} className="flex flex-col-reverse gap-1 rounded-[20px] border border-line bg-card p-3">
+              <dt className="text-sm text-muted">{s.label}</dt>
               <dd className="m-0 text-lg font-bold">{s.value}</dd>
             </div>
           ))}
