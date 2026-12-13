@@ -4,6 +4,7 @@ import { useExerciseAudio } from "@/components/audio/AudioControls";
 import { CHIP } from "@/components/ui/button-styles";
 import { checkSentence, MAX_MODEL_SENTENCES, MAX_SENTENCE_CHARS, MIN_SENTENCE_WORDS } from "@/lib/answers/sentence-check";
 import type { ExerciseProps } from "./types";
+import { AiFeedback } from "./ui/AiFeedback";
 import { AudioCard } from "./ui/AudioCard";
 import { Card } from "./ui/Card";
 import { CheckButton } from "./ui/CheckButton";
@@ -128,6 +129,8 @@ export function UseInSentence({ exercise, vocab, onAnswer, onContinue, result }:
           </Card>
           <p id={ratingHint} className="text-sm text-muted">เทียบกับตัวอย่าง แล้วประเมินประโยคของตัวเอง</p>
           <SelfRating ref={ratingRow} chosen={rating} locked={locked} onRate={rate} labels={WRITING_LABELS} />
+          {/* advice only, after the self-rating (the learner judges against the models first); nothing unless the server's flag is on */}
+          <AiFeedback exerciseId={exercise.id} text={text} ready={locked} />
         </>
       ) : (
         <div ref={bottom} className="flex flex-1 flex-col gap-4">

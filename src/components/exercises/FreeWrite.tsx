@@ -2,12 +2,13 @@
 import { useState } from "react";
 import { countWords } from "@/lib/answers/grade";
 import type { ExerciseProps } from "./types";
+import { AiFeedback } from "./ui/AiFeedback";
 import { CheckButton } from "./ui/CheckButton";
 import { Checklist, noTicks, setTick } from "./ui/Checklist";
 import { ExerciseShell } from "./ui/ExerciseShell";
 import { Instruction, Prompt } from "./ui/Instruction";
 
-// No AI grading yet: never styled right/wrong. The player shows the "saved" status for non-retryable exercises.
+// Never graded and never styled right/wrong; the optional AI advice under it (AiFeedback) does not change that. The player shows the "saved" status for non-retryable exercises.
 export function FreeWrite({ exercise, onAnswer, result }: ExerciseProps<"free_write">) {
   const [text, setText] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -46,6 +47,8 @@ export function FreeWrite({ exercise, onAnswer, result }: ExerciseProps<"free_wr
         <Checklist items={exercise.checklist} ticks={ticks} locked={locked} onTick={(i, v) => setTicks((t) => setTick(t, i, v))} />
       ) : null}
       <CheckButton inPlace hidden={result !== undefined} disabled={locked || !enough} onClick={check} />
+      {/* advice only, after the answer is saved; nothing at all unless the server's flag is on (docs/plans/ai-plan.md D1, D2) */}
+      <AiFeedback exerciseId={exercise.id} text={text} ready={locked} />
     </ExerciseShell>
   );
 }

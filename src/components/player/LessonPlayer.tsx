@@ -11,6 +11,7 @@ import type { ExerciseType, Lesson, Section } from "@/lib/content/schema";
 import type { SyncSink } from "@/lib/offline/sink";
 import { REPLAY_SKILL_LABEL_TH, replaySections } from "@/lib/practice/replay";
 import { canPlay, renderExercise } from "@/components/exercises/registry";
+import { AiWritingContext, liveAiWriting } from "@/components/exercises/ui/AiFeedback";
 import type { VocabLookup } from "@/components/exercises/types";
 import { CompletionScreen, type Completion } from "./CompletionScreen";
 import { LEAVE_LESSON, LEAVE_SET } from "./leave";
@@ -53,9 +54,14 @@ export type LessonPlayerProps = PlayTarget & {
   clock?: () => number;
   /** Called once when the server has answered `done` (the day page uses it to refresh cached pages). */
   onDone?(): void;
+  /**
+   * The server's writingFeedbackAvailable() (docs/plans/ai-plan.md D5), passed down by the page as a boolean. True = the
+   * writing exercises offer "ให้ AI ตรวจ" after their answer is saved. Default false: no button, nothing else changes.
+   */
+  aiWriting?: boolean;
 };
 
-export function LessonPlayer({ lesson, set: setProp, mode: modeProp = "lesson", skill: skillProp = null, vocab, sink, clock = () => performance.now(), onDone, onReplay }: LessonPlayerProps) {
+export function LessonPlayer({ lesson, set: setProp, mode: modeProp = "lesson", skill: skillProp = null, vocab, sink, clock = () => performance.now(), onDone, onReplay, aiWriting = false }: LessonPlayerProps) {
   const [set] = useState(setProp ?? null);
   const [mode] = useState<PlayerMode>(set ? "practice" : modeProp);
   const [skill] = useState(set ? set.skill : mode === "practice" ? skillProp : null);
@@ -70,6 +76,7 @@ export function LessonPlayer({ lesson, set: setProp, mode: modeProp = "lesson", 
   const [completion, setCompletion] = useState<Completion | null>(null);
   const [practiceCompletion, setPracticeCompletion] = useState<PracticeCompletion | null>(null);
   const [answered] = useState(() => new Set<string>()); // step keys already sent: one attempt per presentation
+  const [ai] = useState(() => (aiWriting ? liveAiWriting() : null)); // never through the sink (plan 1 item 4)
   const completing = useRef(false);
   const request = useRef<CompleteLessonRequest | null>(null); // the same request every time, so asking again is idempotent
   const practiceRequest = useRef<CompletePracticeRequest | null>(null);
@@ -271,7 +278,9 @@ export function LessonPlayer({ lesson, set: setProp, mode: modeProp = "lesson", 
     >
       {item.step.supported ? (
         <div key={item.key} className="flex flex-1 flex-col">
-          {renderExercise(exercise, { vocab, onAnswer, onContinue: skip, result: record?.grade })}
+          <AiWritingContext.Provider value={ai}>
+            {renderExercise(exercise, { vocab, onAnswer, onContinue: skip, result: record?.grade })}
+          </AiWritingContext.Provider>
         </div>
       ) : (
         <Card pad="p-4" bg="bg-surface" className="flex flex-col gap-3">
