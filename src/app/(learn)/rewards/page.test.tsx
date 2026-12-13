@@ -2,7 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getJigsawCollection as realCollection } from "@/lib/content/repo";
 import { pieceBounds, pointsOf } from "@/lib/jigsaw/clip";
+import { carriesSecret } from "@/lib/jigsaw/leak-check";
 import type { RewardsState } from "@/lib/rewards/contract";
+import type { RewardsPageData } from "@/lib/rewards/view";
 import { levelProgress } from "@/lib/rewards/level";
 import Page, { dynamic } from "./page";
 
@@ -64,21 +66,35 @@ describe("/rewards page", () => {
         getRewards.mockResolvedValue(state({ picture: { status: "open", n: p.n }, piecesOpen: open, solved }));
         const element = await Page();
         const { container } = render(element);
-        const props = JSON.stringify(element.props);
+        // The gallery shows the pictures solved before with their words and meanings, and a short answer can sit inside one
+        // of those (นม in ขนมปัง, ไฟ in รถไฟ). So: no trace at all in the page and props without the gallery, and in the
+        // gallery, no entry that is this picture or says its word or meaning.
+        const data = (element.props as { data: RewardsPageData }).data;
+        const props = JSON.stringify({ ...element.props, data: { ...data, solved: [] } });
+        const gallery = container.querySelector('section[aria-label="ภาพที่ทายถูกแล้ว"]');
+        expect(gallery === null).toBe(solved.length === 0);
+        const galleryTexts = gallery ? [...gallery.querySelectorAll("*")].map((e) => e.textContent?.trim()) : [];
+        gallery?.remove();
         const html = container.innerHTML;
+        expect(data.solved.map((s) => s.n)).toEqual(solved.map((s) => s.n));
+        for (const answer of [p.word, ...(p.accept ?? []), p.meaningTh]) {
+          expect(data.solved.some((s) => s.word === answer || s.meaningTh === answer), `gallery props: ${answer}`).toBe(false);
+          expect(galleryTexts, `gallery: ${answer}`).not.toContain(answer);
+        }
         // a source shape that lies wholly outside every open piece's box must not be sent in any form
         const inOpen = ([x, y]: [number, number]) => open.some((i) => { const b = pieceBounds(i); return x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1; });
         const hidden = p.shapes.filter((s) => !pointsOf(s.d).some(inOpen)).map((s) => s.d);
         if (open.length === 0) expect(hidden).toHaveLength(p.shapes.length);
-        for (const secret of [p.word, ...(p.accept ?? []), p.meaningTh, ...hidden]) {
-          // the word may be a substring of nothing else on the page; "cup" and "cat" are checked as whole words
-          const re = new RegExp(`\\b${secret.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`);
-          expect(html, `html: ${secret}`).not.toMatch(re);
-          expect(props, `props: ${secret}`).not.toMatch(re);
+        // the gallery draws the pictures solved before whole; a shape drawn identically in one of them (a shared ground
+        // line or sun) is on the page because of that picture and says nothing about this one
+        const shownWhole = new Set(pictures.filter((q) => q.n < p.n).flatMap((q) => q.shapes.map((s) => s.d)));
+        for (const secret of [p.word, ...(p.accept ?? []), p.meaningTh, ...hidden.filter((d) => !shownWhole.has(d))]) {
+          expect(carriesSecret(html, secret), `html: ${secret}`).toBe(false);
+          expect(carriesSecret(props, secret), `props: ${secret}`).toBe(false);
         }
         for (const el of container.querySelectorAll("[aria-label], [title], [alt], [data-testid]")) {
           const text = ["aria-label", "title", "alt", "data-testid"].map((a) => el.getAttribute(a) ?? "").join(" ");
-          expect(text).not.toContain(p.word);
+          expect(carriesSecret(text, p.word), text).toBe(false);
         }
       });
     }

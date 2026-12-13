@@ -1,9 +1,10 @@
 // @vitest-environment node
 // What the rewards page sends to the client (docs/PROGRESS.md section 8): never the answer of an unsolved picture, and never
-// the drawing of a closed piece. Checked on the three real pictures of content/jigsaw/.
+// the drawing of a closed piece. Checked on every real picture of content/jigsaw/ (all of them: the cuts are pure and fast).
 import { describe, expect, it } from "vitest";
 import { getJigsawCollection } from "@/lib/content/repo";
 import { pieceBounds, pointsOf } from "@/lib/jigsaw/clip";
+import { carriesSecret } from "@/lib/jigsaw/leak-check";
 import type { RewardsState } from "@/lib/rewards/contract";
 import { levelProgress } from "@/lib/rewards/level";
 import { buildRewardsPage } from "./rewards-page";
@@ -38,8 +39,9 @@ const coreOf = (piece: number) => {
 const OPENINGS: number[][] = [[], [4], [0, 2, 6, 8], [0, 1, 2, 3, 5, 6, 7, 8], [0, 1, 2, 3, 4, 5, 6, 7]];
 
 describe("buildRewardsPage: no leak before the picture is solved", () => {
-  it("there are three real pictures to check", () => {
-    expect(collection.map((p) => p.n)).toEqual([1, 2, 3]);
+  it("the cases below run over the real pictures: numbered 1..N with no gap", () => {
+    expect(collection.length).toBeGreaterThan(0);
+    expect(collection.map((p) => p.n)).toEqual(collection.map((_, i) => i + 1));
   });
 
   for (const p of collection) {
@@ -49,7 +51,7 @@ describe("buildRewardsPage: no leak before the picture is solved", () => {
         const data = buildRewardsPage(stateWith({ picture: { status: "open", n: p.n }, piecesOpen: open, solved }), collection);
         const board = data.board!;
         const sent = JSON.stringify({ ...data, solved: [] }); // the gallery holds only pictures solved before, checked below
-        for (const secret of secretsOf(p.n, open)) expect(sent, secret).not.toContain(secret);
+        for (const secret of secretsOf(p.n, open)) expect(carriesSecret(sent, secret), secret).toBe(false);
         expect(board.pieces.map((x) => x.piece)).toEqual(open);
         for (const { piece, shapes } of board.pieces) {
           for (const s of shapes) expect(pointsOf(s.d).every(([x, y]) => { const b = pieceBounds(piece); return x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1; })).toBe(true);
@@ -61,7 +63,7 @@ describe("buildRewardsPage: no leak before the picture is solved", () => {
         }
         // the gallery: only pictures solved before, never the current one
         expect(data.solved.map((s) => s.n)).toEqual(solved.map((s) => s.n));
-        expect(JSON.stringify(data.solved)).not.toContain(`"word":"${p.word}"`);
+        expect(data.solved.some((s) => s.word === p.word)).toBe(false);
       });
     }
   }
@@ -78,18 +80,18 @@ describe("buildRewardsPage: the other states", () => {
     expect(buildRewardsPage(stateWith({ picture: { status: "all_solved" } }), collection)).toMatchObject({ picture: { status: "all_solved" }, board: null });
   });
 
+  // a fixture of the first two real pictures, so "a picture that is not in the collection" holds whatever its size
+  const two = collection.slice(0, 2);
+
   it("the gallery: each solved picture whole, with its word and Thai meaning, by n; one that left the collection is skipped", () => {
-    const solved = [1, 2, 9].map((n) => ({ n, piecesOpen: 2, solvedAt: "2026-12-10T01:00:00.000Z" }));
-    const data = buildRewardsPage(stateWith({ picture: { status: "open", n: 3 }, solved }), collection);
-    expect(data.solved.map(({ n, word, meaningTh }) => ({ n, word, meaningTh }))).toEqual([
-      { n: 1, word: "cat", meaningTh: "แมว" },
-      { n: 2, word: "fish", meaningTh: "ปลา" },
-    ]);
-    expect(data.solved[0].shapes).toEqual(collection[0].shapes);
+    const solved = [1, 2, 3].map((n) => ({ n, piecesOpen: 2, solvedAt: "2026-12-10T01:00:00.000Z" }));
+    const data = buildRewardsPage(stateWith({ picture: { status: "all_solved" }, solved }), two);
+    expect(data.solved.map(({ n, word, meaningTh }) => ({ n, word, meaningTh }))).toEqual(two.map(({ n, word, meaningTh }) => ({ n, word, meaningTh })));
+    expect(data.solved[0].shapes).toEqual(two[0].shapes);
     expect(JSON.stringify(data.solved)).not.toContain("accept");
   });
 
   it("a current picture missing from the collection gives no board (nothing invented)", () => {
-    expect(buildRewardsPage(stateWith({ picture: { status: "open", n: 7 } }), collection).board).toBeNull();
+    expect(buildRewardsPage(stateWith({ picture: { status: "open", n: 3 } }), two).board).toBeNull();
   });
 });
