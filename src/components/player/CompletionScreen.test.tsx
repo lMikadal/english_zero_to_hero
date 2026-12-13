@@ -93,6 +93,33 @@ describe("CompletionScreen: the lesson summary", () => {
   });
 });
 
+// docs/PROGRESS.md section 8: 5 points for a finished lesson, counted from the `progress` row that the FIRST completion of the
+// day writes. The server says it was the first completion by sending `summary`; only then is the line shown.
+describe("CompletionScreen: +5 แต้ม", () => {
+  it("the first completion of the day (the answer carries a summary): one line +5 แต้ม", () => {
+    show({ status: "done", response });
+    expect(screen.getByText("+5 แต้ม")).toBeInTheDocument();
+  });
+
+  it("not shown for a day finished before, while saving, queued offline, refused or failed", () => {
+    const { summary: _, ...again } = response;
+    void _;
+    for (const r of [{ status: "done", response: again }, null, { status: "queued" }, { status: "rejected", code: 409 }, { status: "error" }] as (Completion | null)[]) {
+      const { unmount } = show(r);
+      expect(screen.queryByText(/แต้ม/)).toBeNull();
+      unmount();
+    }
+  });
+
+  it("in the ui-v3 head: right under the streak, before the summary, kept on one line", () => {
+    show({ status: "done", response });
+    const line = screen.getByText("+5 แต้ม");
+    expect(before(screen.getByText("นานที่สุด 5 วัน"), line)).toBe(true);
+    expect(before(line, screen.getByRole("heading", { level: 2, name: "สรุปวันนี้" }))).toBe(true);
+    expect(line.className).toMatch(/\bwhitespace-nowrap\b/);
+  });
+});
+
 describe("CompletionScreen: ui-v3 variant B (score ring, design/ui-v3/mockups/complete-b.html)", () => {
   const classesOf = (root: Element) => [root, ...root.querySelectorAll("*")].map((e) => e.getAttribute("class") ?? "").join(" ");
   const STATES: [string, Completion | null, number | null][] = [

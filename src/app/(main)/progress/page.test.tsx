@@ -3,6 +3,7 @@ import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ProgressPageData } from "@/db/queries/progress-page";
 import { buildProgressHistory } from "@/lib/progress/history";
+import { levelProgress } from "@/lib/rewards/level";
 import Page, { dynamic } from "./page";
 
 const query = vi.hoisted(() => ({ result: null as unknown as ProgressPageData | Error }));
@@ -14,6 +15,10 @@ vi.mock("@/db/queries/progress-page", () => ({
     return query.result;
   },
 }));
+
+const getRewards = vi.hoisted(() => vi.fn());
+vi.mock("@/db/queries/rewards", () => ({ getRewards }));
+const rewardsOf = (lifetime: number) => ({ lifetime, balance: lifetime, level: levelProgress(lifetime).level, progress: levelProgress(lifetime) });
 
 const fresh: ProgressPageData = {
   cefr: { level: "preA1", next: { level: "A1", checkpointDay: 60, minKnownWords: 310 }, percentToNext: 0 },
@@ -32,7 +37,37 @@ const para = (text: string) => (_: string, el: Element | null) => el?.tagName ==
 describe("progress page", () => {
   beforeEach(() => {
     query.result = fresh;
+    getRewards.mockReset();
+    getRewards.mockResolvedValue(rewardsOf(40));
     vi.spyOn(console, "error").mockImplementation(() => {});
+  });
+
+  describe("level card (points, docs/PROGRESS.md section 8; not the CEFR estimate)", () => {
+    it("shows the level, the lifetime points and the way to the next level, with a link to the jigsaw", async () => {
+      await show();
+      const s = section("เลเวล 3");
+      expect(s).toHaveTextContent("แต้มสะสมทั้งหมด 40 แต้ม");
+      expect(s).toHaveTextContent("อีก 14 แต้มถึงเลเวล 4");
+      expect(within(s).getByRole("progressbar", { name: "ไปเลเวล 4" })).toHaveAttribute("aria-valuenow", "12");
+      expect(within(s).getByRole("link", { name: "ดูแต้มและจิ๊กซอว์" })).toHaveAttribute("href", "/rewards");
+      expect(getRewards).toHaveBeenCalledWith({}, "local", expect.any(Date), []);
+    });
+
+    it("is a ui-v3 block: card colour, 20px radius, no border, Thai at 14px or more", async () => {
+      await show();
+      const s = section("เลเวล 3");
+      const classes = [s, ...s.querySelectorAll("*")].map((e) => e.getAttribute("class") ?? "").join(" ");
+      expect(s.className).toMatch(/\brounded-\[20px\]/);
+      expect(s.className).not.toMatch(/\bborder\b/);
+      expect(classes).not.toMatch(/\btext-(xs|\[1[0-3]px\])/);
+    });
+
+    it("a failed read leaves the card out; the rest of the page stays", async () => {
+      getRewards.mockRejectedValue(new Error("boom"));
+      await show();
+      expect(screen.queryByText(/แต้ม/)).toBeNull();
+      expect(screen.getByRole("heading", { level: 1, name: "พัฒนาการ" })).toBeInTheDocument();
+    });
   });
 
   it("is rendered per request (learner data, never cached)", () => expect(dynamic).toBe("force-dynamic"));
@@ -262,7 +297,7 @@ describe("progress page", () => {
     await show();
     expect(screen.queryAllByRole("button")).toEqual([]);
     expect(screen.queryAllByRole("textbox")).toEqual([]);
-    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href")).sort()).toEqual(["/progress/summary", "/weak-points", "/words"]);
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href")).sort()).toEqual(["/progress/summary", "/rewards", "/weak-points", "/words"]);
     expect(screen.getByRole("link", { name: "สรุปผลการเรียนทั้งหลักสูตร" })).toHaveAttribute("href", "/progress/summary");
     expect(within(section("จุดอ่อนที่ต้องแก้")).getByRole("link", { name: "ดูทั้งหมดและฝึก" })).toHaveAttribute("href", "/weak-points");
   });
