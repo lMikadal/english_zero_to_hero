@@ -103,7 +103,7 @@ describe("design tokens (src/app/globals.css)", () => {
   // feedback colours good (mint) and bad (pink-red), so a drawn leaf or apple never reads as a right/wrong mark.
   it("uses the decided picture-only values", () => {
     expect(light).toMatchObject({ "pic-green": "#4a8a2a", "pic-green-soft": "#e6f0dc", "pic-red": "#c24a2b", "pic-red-soft": "#fbe5dc" });
-    expect(dark).toMatchObject({ "pic-green": "#8cc265", "pic-green-soft": "#1f2a16", "pic-red": "#ef7a52", "pic-red-soft": "#33201a" });
+    expect(dark).toMatchObject({ "pic-green": "#8cc265", "pic-green-soft": "#1f2a16", "pic-red": "#e85d45", "pic-red-soft": "#33201a" });
   });
 
   for (const [name, palette] of [["light", light], ["dark", dark]] as const) {
