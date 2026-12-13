@@ -84,7 +84,7 @@ describe("parseWritingFeedback: zod plus the server-side consistency rules", () 
     const good = { ...ok, errors: [], verdict: "correct", corrected: "I  like rice. " };
     expect(parseWritingFeedback(good, "I like rice.").ok).toBe(true);
     expect(parseWritingFeedback({ ...good, corrected: "I like the rice." }, "I like rice.")).toMatchObject({ ok: false, issues: [expect.stringMatching(/corrected/)] });
-    expect(parseWritingFeedback({ ...ok, verdict: "correct" }, text)).toMatchObject({ ok: false, issues: [expect.stringMatching(/no errors/)] });
+    expect(parseWritingFeedback({ ...ok, verdict: "correct", corrected: text }, text)).toMatchObject({ ok: false, issues: [expect.stringMatching(/no errors/)] });
   });
 
   it("minor_errors / needs_work need at least one error", () => {

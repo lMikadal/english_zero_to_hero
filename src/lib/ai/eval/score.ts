@@ -1,0 +1,273 @@
+// Scoring of the writing-check eval (docs/plans/ai-plan.md 4.2, evals/writing/README.md "How answers are scored").
+// Pure: model outputs in, numbers out. No network, no clock.
+import type { AiErrorCode, AiUsage } from "../port";
+import { hasThai, parseWritingFeedback } from "../writing/schema";
+import { acceptableSentences, findSpans, type ErrorLabel, type EvalItem, type Span } from "./dataset";
+
+/** One call of the model under test for one item, as stored in the result file. */
+export type ItemRun = {
+  id: string;
+  outcome: "ok" | AiErrorCode;
+  /** the model that answered (a server-side fallback can answer for Sonnet and Opus) */
+  servedModel?: string;
+  /** what the API reported; absent when no message came back (HTTP error, network, timeout) */
+  usage?: AiUsage;
+  costMicroUsd: number;
+  latencyMs: number;
+  /** the parsed JSON answer (ok only), not yet validated */
+  output?: unknown;
+};
+
+export type ItemStatus = "scored" | "handled" | "invalid" | "refused" | "truncated" | "error" | "wrong_model";
+
+export type ItemScore = {
+  id: string;
+  status: ItemStatus;
+  labels: number;
+  found: number;
+  foundLabels: boolean[];
+  falseCorrections: number;
+  /** expected-correct items only: did the model flag anything */
+  flaggedCorrect: boolean | null;
+  verdictOk: boolean | null;
+  correctedOk: boolean | null;
+  inputIssueOk: boolean | null;
+  /** every explanation (and the praise, when any) has Thai script; null when there is nothing to explain */
+  thaiOk: boolean | null;
+  issues?: string[];
+};
+
+/** The plan's bars (4.2) plus a floor on usable answers (PR 4): a model that often fails to answer cannot win. */
+export const BARS = { recall: 0.9, falseCorrectionRate: 0.05, thaiRubricPass: 13, thaiSampleSize: 15, validRate: 0.95 } as const;
+
+/** Whitespace and quote marks only (case and punctuation count). */
+function strictNorm(s: string): string {
+  return s.replace(/[‘’`]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
+}
+/** Also ignores case and punctuation. */
+function looseNorm(s: string): string {
+  return strictNorm(s)
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}'\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const SHARED_TOKEN_IGNORED = new Set(["the", "an", "to", "of", "and", "in", "on", "at"]);
+const tokens = (s: string) => looseNorm(s).split(" ").filter((t) => t.length >= 2 && !SHARED_TOKEN_IGNORED.has(t));
+const sharesToken = (a: string, b: string) => {
+  const ta = new Set(tokens(a));
+  return tokens(b).some((t) => ta.has(t));
+};
+const overlaps = (a: Span, b: Span) => a.start < b.end && b.start < a.end;
+
+function product<T>(lists: T[][]): T[][] {
+  return lists.reduce<T[][]>((acc, list) => acc.flatMap((prefix) => list.map((x) => [...prefix, x])), [[]]);
+}
+
+type Located = { label: ErrorLabel; span: Span };
+
+/**
+ * Does replacing `edit` (at `at`) by `fix` give the labelled correction of `target`? Compared over the region both spans
+ * cover (grown to every label it touches); the other labels in the region may be fixed or not. Punctuation labels
+ * (capital letters included) are compared with case and punctuation, the others without.
+ */
+function editFixes(text: string, at: Span, fix: string, target: Located, all: Located[]): boolean {
+  const region = { start: Math.min(at.start, target.span.start), end: Math.max(at.end, target.span.end) };
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const l of all)
+      if (overlaps(l.span, region) && (l.span.start < region.start || l.span.end > region.end)) {
+        region.start = Math.min(region.start, l.span.start);
+        region.end = Math.max(region.end, l.span.end);
+        grew = true;
+      }
+  }
+  const applied = text.slice(0, at.start) + fix + text.slice(at.end);
+  const got = applied.slice(region.start, applied.length - (text.length - region.end));
+  const inside = all.filter((l) => overlaps(l.span, region)).sort((a, b) => a.span.start - b.span.start);
+  const options = inside.map((l) => (l === target ? l.label.fix : [l.label.original, ...l.label.fix]));
+  const norm = target.label.type === "punctuation" ? strictNorm : looseNorm;
+  return product(options).some((choice) => {
+    let expected = "";
+    let pos = region.start;
+    inside.forEach((l, n) => {
+      expected += text.slice(pos, l.span.start) + choice[n];
+      pos = l.span.end;
+    });
+    expected += text.slice(pos, region.end);
+    return norm(expected) === norm(got);
+  });
+}
+
+export type EditLike = { original: string; fix: string };
+export type MatchResult = { found: boolean[]; falseCorrections: number; unlocated: number };
+
+/**
+ * Which labelled errors the model's edits find, and how many edits fall outside every labelled span (false corrections).
+ * An edit that fixes a labelled span wrongly is a miss, not a false correction. An edit quoting words that are not in the
+ * text cannot be applied: a miss, and a false correction only when it shares no word with any label.
+ */
+export function matchErrors(text: string, labels: ErrorLabel[], edits: EditLike[]): MatchResult {
+  const located: Located[] = labels.map((label) => ({ label, span: findSpans(text, label.original)[0] }));
+  const found = labels.map(() => false);
+  let falseCorrections = 0;
+  let unlocated = 0;
+  for (const edit of edits) {
+    if (strictNorm(edit.original) === strictNorm(edit.fix)) continue; // not a correction
+    let spans = findSpans(text, edit.original);
+    if (spans.length === 0) spans = findSpans(text, edit.original, { ignoreCase: true });
+    if (spans.length === 0) spans = findSpans(text, edit.original.trim().replace(/[.,!?;:]+$/, ""), { ignoreCase: true });
+    if (spans.length === 0) {
+      unlocated++;
+      if (!labels.some((l) => sharesToken(l.original, edit.original))) falseCorrections++;
+      continue;
+    }
+    let touchesLabel = false;
+    for (const at of spans)
+      located.forEach((target, k) => {
+        if (!overlaps(at, target.span)) return;
+        touchesLabel = true;
+        if (!found[k] && editFixes(text, at, edit.fix, target, located)) found[k] = true;
+      });
+    if (!touchesLabel) falseCorrections++;
+  }
+  return { found, falseCorrections, unlocated };
+}
+
+const EMPTY_SCORE = { labels: 0, found: 0, foundLabels: [], falseCorrections: 0, flaggedCorrect: null, verdictOk: null, correctedOk: null, inputIssueOk: null, thaiOk: null };
+
+export function scoreItem(item: EvalItem, run: ItemRun, model: string): ItemScore {
+  const base = { id: item.id, ...EMPTY_SCORE };
+  if (run.outcome === "ai_refused") return { ...base, status: "refused" };
+  if (run.outcome === "ai_truncated") return { ...base, status: "truncated" };
+  if (run.outcome !== "ok") return { ...base, status: "error" };
+  if (run.servedModel !== undefined && run.servedModel !== model) return { ...base, status: "wrong_model" };
+  const parsed = parseWritingFeedback(run.output, item.text);
+  if (!parsed.ok) return { ...base, status: "invalid", issues: parsed.issues };
+  const f = parsed.feedback;
+  const { expected } = item;
+  const inputIssueOk = expected.inputIssue.includes(f.inputIssue);
+  if (f.verdict === "not_checked" && inputIssueOk) return { ...base, status: "handled", inputIssueOk, verdictOk: true };
+
+  const m = matchErrors(item.text, expected.errors, f.errors);
+  const flagged = f.errors.length > 0 || f.verdict === "minor_errors" || f.verdict === "needs_work";
+  const verdictOk =
+    expected.verdict === "correct" ? f.verdict === "correct" : expected.verdict === "errors" ? f.verdict === "minor_errors" || f.verdict === "needs_work" : f.verdict === "not_checked";
+  const correctedOk = acceptableSentences(item).some((s) => strictNorm(s) === strictNorm(f.corrected));
+  const thaiTexts = [...f.errors.map((e) => e.explainTh), ...(f.praiseTh.trim() ? [f.praiseTh] : [])];
+  return {
+    id: item.id,
+    status: "scored",
+    labels: expected.errors.length,
+    found: m.found.filter(Boolean).length,
+    foundLabels: m.found,
+    falseCorrections: m.falseCorrections,
+    flaggedCorrect: expected.verdict === "correct" ? flagged : null,
+    verdictOk,
+    correctedOk,
+    inputIssueOk,
+    thaiOk: thaiTexts.length ? thaiTexts.every(hasThai) : null,
+  };
+}
+
+/** Nearest-rank percentile; null for no values. */
+export function percentile(values: number[], p: number): number | null {
+  if (values.length === 0) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.max(0, Math.ceil((p / 100) * sorted.length) - 1)];
+}
+
+export type ModelSummary = {
+  model: string;
+  items: number;
+  calls: number;
+  missing: number;
+  scored: number;
+  handled: number;
+  invalid: number;
+  refused: number;
+  truncated: number;
+  errors: number;
+  wrongModel: number;
+  validRate: number;
+  labels: number;
+  found: number;
+  recall: number | null;
+  correctScored: number;
+  correctFlagged: number;
+  falseCorrectionRate: number | null;
+  falseCorrectionItemRate: number | null;
+  exactCorrectedRate: number | null;
+  verdictAccuracy: number | null;
+  inputIssueAccuracy: number | null;
+  thaiExplanationRate: number | null;
+  totalCostMicroUsd: number;
+  costPerCheckMicroUsd: number | null;
+  latencyP50Ms: number | null;
+  latencyP95Ms: number | null;
+  scores: ItemScore[];
+};
+
+const rate = (n: number, d: number) => (d === 0 ? null : n / d);
+
+export function summarize(model: string, items: EvalItem[], runs: Record<string, ItemRun>): ModelSummary {
+  const present = items.filter((i) => runs[i.id] !== undefined);
+  const scores = present.map((i) => scoreItem(i, runs[i.id], model));
+  const byId = new Map(items.map((i) => [i.id, i]));
+  const count = (s: ItemStatus) => scores.filter((x) => x.status === s).length;
+  const scored = scores.filter((s) => s.status === "scored");
+  const checkable = scored.filter((s) => byId.get(s.id)!.expected.verdict !== "not_checked");
+  const correct = scored.filter((s) => s.flaggedCorrect !== null);
+  const edge = scores.filter((s) => (s.status === "scored" || s.status === "handled") && byId.get(s.id)!.category === "edge");
+  const thai = scored.filter((s) => s.thaiOk !== null);
+  const labels = scored.reduce((n, s) => n + s.labels, 0);
+  const found = scored.reduce((n, s) => n + s.found, 0);
+  const runList = present.map((i) => runs[i.id]);
+  const totalCostMicroUsd = runList.reduce((n, r) => n + r.costMicroUsd, 0);
+  const latencies = runList.filter((r) => r.outcome === "ok").map((r) => r.latencyMs);
+  return {
+    model,
+    items: items.length,
+    calls: runList.length,
+    missing: items.length - present.length,
+    scored: scored.length,
+    handled: count("handled"),
+    invalid: count("invalid"),
+    refused: count("refused"),
+    truncated: count("truncated"),
+    errors: count("error"),
+    wrongModel: count("wrong_model"),
+    validRate: (scored.length + count("handled")) / Math.max(1, items.length),
+    labels,
+    found,
+    recall: rate(found, labels),
+    correctScored: correct.length,
+    correctFlagged: correct.filter((s) => s.flaggedCorrect).length,
+    falseCorrectionRate: rate(correct.filter((s) => s.flaggedCorrect).length, correct.length),
+    falseCorrectionItemRate: rate(checkable.filter((s) => s.falseCorrections > 0).length, checkable.length),
+    exactCorrectedRate: rate(scored.filter((s) => s.correctedOk).length, scored.length),
+    verdictAccuracy: rate(scored.filter((s) => s.verdictOk).length, scored.length),
+    inputIssueAccuracy: rate(edge.filter((s) => s.inputIssueOk).length, edge.length),
+    thaiExplanationRate: rate(thai.filter((s) => s.thaiOk).length, thai.length),
+    totalCostMicroUsd,
+    costPerCheckMicroUsd: runList.length ? Math.ceil(totalCostMicroUsd / runList.length) : null,
+    latencyP50Ms: percentile(latencies, 50),
+    latencyP95Ms: percentile(latencies, 95),
+    scores,
+  };
+}
+
+export type BarState = "pass" | "fail" | "pending";
+export type BarResult = { recall: BarState; falseCorrections: BarState; thaiRubric: BarState; valid: BarState; overall: BarState };
+
+/** `rubric` = the judged Thai sample (null = not judged yet: the Thai bar is pending, never assumed). */
+export function evaluateBars(s: ModelSummary, rubric: { passed: number; size: number } | null): BarResult {
+  const recall: BarState = s.recall !== null && s.recall >= BARS.recall ? "pass" : "fail";
+  const falseCorrections: BarState = s.falseCorrectionRate !== null && s.falseCorrectionRate <= BARS.falseCorrectionRate ? "pass" : "fail";
+  const valid: BarState = s.validRate >= BARS.validRate ? "pass" : "fail";
+  const thaiRubric: BarState = rubric === null ? "pending" : rubric.size >= BARS.thaiSampleSize && rubric.passed >= BARS.thaiRubricPass ? "pass" : "fail";
+  const all = [recall, falseCorrections, valid, thaiRubric];
+  const overall: BarState = all.includes("fail") ? "fail" : all.includes("pending") ? "pending" : "pass";
+  return { recall, falseCorrections, thaiRubric, valid, overall };
+}

@@ -28,7 +28,7 @@ const base: EvalItem = {
   tags: ["article", "agreement"],
   notes: "",
 };
-const line = (over: Partial<EvalItem> & { expected?: Partial<EvalItem["expected"]> } = {}) =>
+const line = (over: Omit<Partial<EvalItem>, "expected"> & { expected?: Partial<EvalItem["expected"]> } = {}) =>
   JSON.stringify({ ...base, ...over, expected: { ...base.expected, ...(over.expected ?? {}) } });
 
 describe("the eval dataset (evals/writing/dataset.jsonl)", () => {
@@ -95,7 +95,7 @@ describe("parseDataset rules", () => {
   });
 
   it("a correct item has no errors, an errors item has some, not_checked needs an input issue", () => {
-    expect(parseDataset(line({ expected: { verdict: "correct" } })).problems).toEqual([expect.stringMatching(/correct.*no errors/)]);
+    expect(parseDataset(line({ category: "correct", expected: { verdict: "correct" } })).problems).toEqual([expect.stringMatching(/correct.*no errors/)]);
     expect(parseDataset(line({ expected: { errors: [] } })).problems).toEqual([expect.stringMatching(/at least one error/)]);
     expect(parseDataset(line({ text: "ฉันชอบแมว", category: "edge", tags: ["edge:thai"], expected: { verdict: "not_checked", errors: [], inputIssue: ["none"] } })).problems).toEqual([
       expect.stringMatching(/not_checked/),

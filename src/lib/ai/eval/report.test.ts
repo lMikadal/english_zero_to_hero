@@ -2,9 +2,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import type { EvalItem } from "./dataset";
 import { renderEvalDoc } from "./report";
-import { promptHash, type ResultFile } from "./results";
+import { DATASET_PATH, datasetHash, parseDataset, type EvalItem } from "./dataset";
+import { RESULTS_DIR, promptHash, readResultFiles, type ResultFile } from "./results";
 import type { ItemRun } from "./score";
 
 const root = path.resolve(import.meta.dirname, "../../../..");
@@ -33,7 +33,7 @@ function result(model: ResultFile["model"], outputs: Record<string, unknown>, co
   const runs: Record<string, ItemRun> = Object.fromEntries(
     Object.entries(outputs).map(([id, output]) => [id, { id, outcome: "ok", servedModel: model, usage: { input: 1, output: 1, cacheRead: 0, cacheWrite: 0 }, costMicroUsd: cost, latencyMs: 900, output }]),
   );
-  const pass = { correct: 5, simple: 5, natural: 5, noteTh: "" };
+  const pass = { correct: 5 as const, simple: 5 as const, natural: 5 as const, noteTh: "" };
   return {
     format: 1,
     model,
@@ -67,8 +67,10 @@ describe("docs/AI_EVAL.md generator", () => {
 
   it("the committed docs/AI_EVAL.md is the generator's output (regenerate after changing it)", () => {
     const committed = fs.readFileSync(path.join(root, "docs/AI_EVAL.md"), "utf8");
-    expect(committed).toMatch(/make ai-eval-estimate/);
-    expect(committed).toMatch(/owner|เจ้าของ/);
+    const text = fs.readFileSync(path.join(root, DATASET_PATH), "utf8");
+    const expected = renderEvalDoc({ datasetHash: datasetHash(text), items: parseDataset(text).items, results: readResultFiles(path.join(root, RESULTS_DIR)) });
+    // out of date: run `make ai-eval-doc`
+    expect(committed).toBe(expected);
   });
 
   it("a table per model with metrics and pass/fail per bar; the cheapest model that passes all bars wins", () => {

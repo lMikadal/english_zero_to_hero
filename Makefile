@@ -16,7 +16,7 @@ APP_UP = $(shell docker ps -q --filter status=running --filter label=com.docker.
 	--filter "label=com.docker.compose.project.working_dir=$(CURDIR)" 2>/dev/null)
 RUN = $(if $(APP_UP),$(COMPOSE) exec -T app dev-entrypoint.sh,$(COMPOSE) run --rm --no-deps app)
 
-.PHONY: help postgres-up up down logs sh test test-unit e2e e2e-init e2e-down lint typecheck check validate db-generate db-migrate db-studio db-reset clean-cache audio prod prod-init prod-check prod-build prod-up prod-down prod-logs prod-status prod-migrate prod-backup prod-backup-verify prod-backup-auto-install prod-backup-auto-uninstall prod-backup-auto-status prod-backup-auto-run prod-restore prod-update stage-init stage-down
+.PHONY: help postgres-up up down logs sh test test-unit e2e e2e-init e2e-down lint typecheck check validate ai-eval-estimate ai-eval ai-eval-doc db-generate db-migrate db-studio db-reset clean-cache audio prod prod-init prod-check prod-build prod-up prod-down prod-logs prod-status prod-migrate prod-backup prod-backup-verify prod-backup-auto-install prod-backup-auto-uninstall prod-backup-auto-status prod-backup-auto-run prod-restore prod-update stage-init stage-down
 
 help: ## List targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -87,6 +87,18 @@ check: lint typecheck test validate ## lint + typecheck + test + content validat
 # its own anonymous /app/.next volume, so generated types from another checkout cannot break tsc. No database needed.
 worktree-check: ## lint + typecheck + unit tests in a one-off container (use this in git worktrees, not `check`)
 	$(COMPOSE) -p english_zero_to_hero run --rm --no-deps -T -v /app/.next app sh -c "pnpm lint && pnpm typecheck && pnpm test:unit"
+
+# The model-choice eval of the AI writing check (docs/AI_EVAL.md, docs/plans/ai-plan.md 4.2).
+# ai-eval-estimate sends nothing and needs no key. ai-eval SPENDS the owner's money: only after the owner approved the
+# estimate in writing, and it refuses without CONFIRM=spend. Optional: MODELS=a,b JUDGE=1 JUDGE_MODEL=m CONCURRENCY=n MAX_CALLS=n
+ai-eval-estimate: ## Maximum cost of the AI model eval (no network, nothing sent; MODELS=... JUDGE_MODEL=... optional)
+	$(RUN) env MODELS='$(MODELS)' JUDGE_MODEL='$(JUDGE_MODEL)' pnpm ai:eval estimate
+
+ai-eval: ## SPENDS MONEY: run the AI model eval (needs CONFIRM=spend MODELS=...; owner approval first)
+	$(RUN) env CONFIRM='$(CONFIRM)' MODELS='$(MODELS)' JUDGE='$(JUDGE)' JUDGE_MODEL='$(JUDGE_MODEL)' CONCURRENCY='$(CONCURRENCY)' MAX_CALLS='$(MAX_CALLS)' pnpm ai:eval run
+
+ai-eval-doc: ## Regenerate docs/AI_EVAL.md from evals/writing/results (no network)
+	$(RUN) pnpm ai:eval doc
 
 validate: ## Validate everything under content/ (schema + cross-file rules); also writes .content-validate-summary.md for the CI job summary
 	@rm -f .content-validate-summary.md
