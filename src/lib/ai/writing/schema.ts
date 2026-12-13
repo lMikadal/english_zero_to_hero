@@ -83,6 +83,8 @@ export function hasThai(text: string): boolean {
 }
 
 const sameText = (a: string, b: string) => a.replace(/\s+/g, " ").trim() === b.replace(/\s+/g, " ").trim();
+/** whitespace collapsed, case folded: for "does this original occur in the learner's text" */
+const loose = (s: string) => s.replace(/\s+/g, " ").trim().toLowerCase();
 
 export type ParsedFeedback = { ok: true; feedback: WritingFeedback } | { ok: false; issues: string[] };
 
@@ -101,9 +103,16 @@ export function parseWritingFeedback(raw: unknown, learnerText: string): ParsedF
   if (f.verdict === "not_checked") {
     if (!notChecked) issues.push(`verdict not_checked needs inputIssue ${NOT_CHECKED_ISSUES.join(" | ")}`);
     if (f.errors.length > 0) issues.push("verdict not_checked must have no errors");
+    // nothing was checked, so nothing may be rewritten (PR 5 review)
+    if (f.corrected.trim() !== "" && !sameText(f.corrected, learnerText)) issues.push("verdict not_checked must have corrected empty or = the learner's text");
   } else if (notChecked) issues.push(`inputIssue ${f.inputIssue} must have verdict not_checked`);
+  const haystack = loose(learnerText);
   f.errors.forEach((e, n) => {
     if (sameText(e.original, e.fix)) issues.push(`errors.${n}: fix is the same as original`);
+    // an error must point at words the learner wrote (PR 5 review): an invented original is not shown
+    if (!haystack.includes(loose(e.original))) issues.push(`errors.${n}: original is not in the learner's text`);
+    if (!hasThai(e.explainTh)) issues.push(`errors.${n}: explainTh must be Thai`);
   });
+  if (f.praiseTh.trim() !== "" && !hasThai(f.praiseTh)) issues.push("praiseTh must be Thai when not empty");
   return issues.length ? { ok: false, issues } : { ok: true, feedback: f };
 }

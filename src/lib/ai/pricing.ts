@@ -14,7 +14,7 @@
 //   does not say which TTL was written, so every write is priced at 2x (the higher)
 // Not counted: the refused first round of a server-side fallback (`usage.iterations`), which the port does not report.
 import type { AiModel } from "./config";
-import type { AiUsage } from "./port";
+import type { AiUsage, CompleteRequest } from "./port";
 
 export type PriceCard = { input: number; output: number; cacheRead: number; cacheWrite: number };
 export type ModelPrice = { standard: PriceCard; longPrompt?: { aboveTokens: number; card: PriceCard } };
@@ -63,4 +63,37 @@ export function costMicroUsd(model: string, usage: AiUsage): number {
   const c = cardFor(model, input + cacheRead + cacheWrite);
   const nano = input * BigInt(c.input) + output * BigInt(c.output) + cacheRead * BigInt(c.cacheRead) + cacheWrite * BigInt(c.cacheWrite);
   return Number((nano + 999n) / 1000n);
+}
+
+// The most one call can cost, computed without any network (the eval's estimate and reservations, and the writing-feedback
+// route's in-flight row: docs/plans/ai-plan.md 3.9). Input: characters / 3 for everything that is not Thai (English is
+// about 4 characters per token, so this is pessimistic) plus one token per Thai character, rounded up, plus a fixed
+// per-request overhead; the system prompt, the messages and the JSON schema of the format count. Output: the full max_tokens.
+
+/** per request: role markers, block wrappers and the structured-output instructions the API adds */
+export const REQUEST_OVERHEAD_TOKENS = 50;
+const THAI = /[\u0E00-\u0E7F]/g;
+
+export function estimateTokens(text: string): number {
+  const thai = (text.match(THAI) ?? []).length;
+  return thai + Math.ceil((text.length - thai) / 3);
+}
+
+export function estimateInputTokens(req: Pick<CompleteRequest, "system" | "messages" | "format">): number {
+  const messages = req.messages.reduce((n, m) => n + estimateTokens(typeof m.content === "string" ? m.content : JSON.stringify(m.content)), 0);
+  return estimateTokens(req.system) + messages + (req.format ? estimateTokens(JSON.stringify(req.format)) : 0) + REQUEST_OVERHEAD_TOKENS;
+}
+
+/** Sonnet and Opus go out with a server-side fallback (client.ts): another model may answer, at its own price. */
+export const HAS_FALLBACK: ReadonlySet<string> = new Set(["claude-sonnet-5-5", "claude-opus-5-5"]);
+/** Not in the price table: costMicroUsd prices it at the highest known rate of each kind. */
+export const FALLBACK_PRICE_ID = "server-side-fallback";
+
+/**
+ * The most one call can cost: its estimated input plus the full max_tokens, priced at the highest known rate when a
+ * fallback model could answer. Used for the estimate (the cap) and for every reservation of the run, so both agree.
+ */
+export function maxCallCostMicroUsd(request: CompleteRequest): number {
+  const priceAs = HAS_FALLBACK.has(request.model) ? FALLBACK_PRICE_ID : request.model;
+  return costMicroUsd(priceAs, { input: estimateInputTokens(request), output: request.maxTokens, cacheRead: 0, cacheWrite: 0 });
 }

@@ -120,8 +120,8 @@ describe("scoreItem", () => {
     expect(s).toMatchObject({ status: "scored", labels: 1, found: 1, falseCorrections: 0, verdictOk: true, correctedOk: true, thaiOk: true });
   });
 
-  it("an explanation without Thai is not thaiOk", () => {
-    expect(scoreItem(i, run(out("My sister is a teacher.", [{ original: "is teacher", fix: "is a teacher", explainTh: "Use a before jobs." }])), MODEL).thaiOk).toBe(false);
+  it("an explanation without Thai makes the answer unusable (PR 5 review: the route does not show it either)", () => {
+    expect(scoreItem(i, run(out("My sister is a teacher.", [{ original: "is teacher", fix: "is a teacher", explainTh: "Use a before jobs." }])), MODEL)).toMatchObject({ status: "invalid", thaiOk: null });
   });
 
   it("an over-correction on a correct sentence is flagged", () => {

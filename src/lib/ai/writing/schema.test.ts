@@ -104,6 +104,25 @@ describe("parseWritingFeedback: zod plus the server-side consistency rules", () 
   it("an error whose fix is the same as the original is not a correction", () => {
     expect(parseWritingFeedback({ ...ok, errors: [{ ...ok.errors[0], fix: "He go" }] }, text).ok).toBe(false);
   });
+
+  it("every original must occur in the learner's text (whitespace and case aside)", () => {
+    expect(parseWritingFeedback({ ...ok, errors: [{ ...ok.errors[0], original: "he  GO" }] }, text).ok).toBe(true);
+    expect(parseWritingFeedback({ ...ok, errors: [{ ...ok.errors[0], original: "She go" }] }, text)).toMatchObject({ ok: false, issues: [expect.stringMatching(/original/)] });
+    expect(parseWritingFeedback(ok, "He  go\nto school.").ok).toBe(true);
+  });
+
+  it("not_checked: corrected is empty or the learner's text, never a rewrite", () => {
+    const nc = { inputIssue: "not_english", errors: [], corrected: "", verdict: "not_checked", praiseTh: "" };
+    expect(parseWritingFeedback(nc, "ฉันชอบแมว").ok).toBe(true);
+    expect(parseWritingFeedback({ ...nc, corrected: " ฉันชอบแมว " }, "ฉันชอบแมว").ok).toBe(true);
+    expect(parseWritingFeedback({ ...nc, corrected: "I like cats." }, "ฉันชอบแมว")).toMatchObject({ ok: false, issues: [expect.stringMatching(/corrected/)] });
+  });
+
+  it("explainTh and a non-empty praiseTh must be Thai", () => {
+    expect(parseWritingFeedback({ ...ok, errors: [{ ...ok.errors[0], explainTh: "Add -es after he." }] }, text)).toMatchObject({ ok: false, issues: [expect.stringMatching(/explainTh/)] });
+    expect(parseWritingFeedback({ ...ok, praiseTh: "Good job!" }, text)).toMatchObject({ ok: false, issues: [expect.stringMatching(/praiseTh/)] });
+    expect(parseWritingFeedback({ ...ok, praiseTh: "" }, text).ok).toBe(true);
+  });
 });
 
 describe("hasThai", () => {

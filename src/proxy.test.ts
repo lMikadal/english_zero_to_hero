@@ -30,7 +30,7 @@ describe("proxy (the single enforcement point)", () => {
       expect(res.headers.get("x-middleware-next")).toBe("1");
     }
   });
-  it.each(["/", "/day/1", "/api/health", "/api/attempts", "/_next/static/chunks/a.js", "/_next/image?url=%2Ficon.png", "/manifest.webmanifest", "/does/not/exist", "/api/../"])("on: denies %s for a device that is not listed with 403 and the Thai page", async (p) => {
+  it.each(["/", "/day/1", "/api/health", "/api/attempts", "/api/ai/writing-feedback", "/_next/static/chunks/a.js", "/_next/image?url=%2Ficon.png", "/manifest.webmanifest", "/does/not/exist", "/api/../"])("on: denies %s for a device that is not listed with 403 and the Thai page", async (p) => {
     vi.stubEnv("ALLOWED_IPS", "100.101.102.103");
     const res = await proxy(req(p, { "x-ezh-peer": "172.18.0.1", "x-ezh-xff": "100.200.1.1" }));
     expect(res.status).toBe(403);
@@ -44,8 +44,10 @@ describe("proxy (the single enforcement point)", () => {
   it("on: denies every HTTP method, not just GET", async () => {
     vi.stubEnv("ALLOWED_IPS", "100.101.102.103");
     for (const m of ["POST", "PUT", "DELETE", "PATCH"]) {
-      const res = await proxy(req("/api/attempts", { "x-ezh-peer": "203.0.113.9" }, m));
-      expect(res.status).toBe(403);
+      for (const p of ["/api/attempts", "/api/ai/writing-feedback"]) {
+        const res = await proxy(req(p, { "x-ezh-peer": "203.0.113.9" }, m));
+        expect(res.status).toBe(403);
+      }
     }
   });
   it("on: allows the listed device and the host itself", async () => {
