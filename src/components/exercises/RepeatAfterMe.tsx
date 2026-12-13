@@ -25,7 +25,7 @@ export function RepeatAfterMe({ exercise, onAnswer, onContinue, result, reveal =
     <ExerciseShell>
       <Instruction th={exercise.instruction.th} en={exercise.instruction.en} />
       <AudioCard audio={audio} text={exercise.text}>
-        <p lang="en" className="break-words text-[22px] font-bold leading-snug">{exercise.text}</p>
+        <p lang="en" className="break-words text-[22px] font-bold leading-[1.4]">{exercise.text}</p>
         {exercise.ipa && <p lang="en-fonipa" className="break-words text-sm text-muted">{exercise.ipa}</p>}
       </AudioCard>
       <AudioFallback audio={audio} onSkip={onContinue} />

@@ -4,7 +4,7 @@ import { buttonClass } from "@/components/ui/button-styles";
 
 export function WordBankCard() {
   return (
-    <section aria-labelledby="word-bank-card-title" className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4">
+    <section aria-labelledby="word-bank-card-title" className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-4">
       <div className="min-w-0">
         <h2 id="word-bank-card-title" className="text-lg font-semibold">คลังคำ</h2>
         <p className="break-words text-sm text-muted">ดูคำศัพท์ทั้งหมด กรองตามระดับ หมวด และสถานะ และดูความคืบหน้าเทียบกับ <span lang="en">Oxford 3000</span></p>

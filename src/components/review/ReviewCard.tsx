@@ -6,9 +6,10 @@ import { posLabelTh } from "@/lib/content/pos-label";
 import { CARD_FACES, type FaceItem, type FaceItemKind } from "./faces";
 import type { ReviewItem } from "./session-state";
 
-const WORD_SIZE = { lg: "text-[34px]", md: "text-[26px]", sm: "text-[20px]" } as const;
-const TH_SIZE = { lg: "text-[28px]", md: "text-2xl", sm: "text-lg" } as const;
-const IPA_SIZE = { lg: "text-lg", md: "text-[15px]", sm: "text-[13px]" } as const;
+// each entry carries its size and line height together (ui-v3: a big size sets its own leading, ui-scan.test.ts)
+const WORD_SIZE = { lg: "text-[34px] leading-[1.4]", md: "text-[26px] leading-[1.4]", sm: "text-[20px] leading-[1.4]" } as const;
+const TH_SIZE = { lg: "text-[28px] leading-[1.4]", md: "text-2xl leading-[1.4]", sm: "text-lg leading-[1.4]" } as const;
+const IPA_SIZE = { lg: "text-lg", md: "text-[15px]", sm: "text-sm" } as const;
 
 /** Mounted only when the side has audio buttons: `useExerciseAudio` (which asks the source and may play) must not run on a side that hides the word. */
 function AudioRow({ word }: { word: string }) {
@@ -24,18 +25,18 @@ function AudioRow({ word }: { word: string }) {
 const RENDER: Record<FaceItemKind, (item: ReviewItem, size: FaceItem["size"]) => ReactNode> = {
   word: (c, size) => (
     <>
-      <p lang="en" className={`break-words font-bold leading-snug ${WORD_SIZE[size]}`}>{c.word}</p>
+      <p lang="en" className={`break-words font-bold ${WORD_SIZE[size]}`}>{c.word}</p>
       {c.pos && <p className="text-sm text-muted">{posLabelTh(c.pos)}</p>}
     </>
   ),
   ipa: (c, size) => (c.ipa ? <p lang="en-fonipa" className={`text-muted ${IPA_SIZE[size]}`}>{c.ipa}</p> : null),
   audio: (c) => <AudioRow word={c.word} />,
-  th: (c, size) => <p className={`break-words font-bold leading-snug ${TH_SIZE[size]}`}>{c.th}</p>,
+  th: (c, size) => <p className={`break-words font-bold ${TH_SIZE[size]}`}>{c.th}</p>,
   example: (c) =>
     c.example ? (
       <div className="flex flex-col items-center gap-0.5">
         <p lang="en" className="text-sm">{c.example.en}</p>
-        <p className="text-xs text-muted">{c.example.th}</p>
+        <p className="text-sm text-muted">{c.example.th}</p>
       </div>
     ) : null,
   divider: () => <hr className="my-1 w-full border-line" />,

@@ -32,7 +32,7 @@ export function ThemePicker({ initial }: { initial: Theme }) {
   return (
     <div className="min-w-0">
       <p id={labelId} className="mb-2 text-base text-muted">ธีม</p>
-      <div role="radiogroup" aria-labelledby={labelId} className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-surface p-1">
+      <div role="radiogroup" aria-labelledby={labelId} className="grid grid-cols-3 gap-1 rounded-[20px] border border-line bg-surface p-1">
         {THEMES.map((t) => (
           <label
             key={t}

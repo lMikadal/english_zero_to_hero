@@ -15,7 +15,7 @@ import { WORDS_SHELL } from "./WordsHeader";
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-2.5 rounded-2xl border border-line bg-card p-4">
+    <section aria-labelledby={id} className="flex flex-col gap-2.5 rounded-[20px] border border-line bg-card p-4">
       <h2 id={id} className="text-base font-semibold">{title}</h2>
       {children}
     </section>
@@ -39,22 +39,22 @@ export function WordDetailView({ word: w, canOpenDay }: { word: WordDetail; canO
     <main className={WORDS_SHELL}>
       <BackToWords />
       <div className="flex flex-col items-center gap-3 rounded-[20px] border border-line bg-card px-5 py-7 text-center">
-        <h1 lang="en" className="break-words text-[34px] font-bold leading-snug">{w.word}</h1>
+        <h1 lang="en" className="break-words text-[34px] font-bold leading-[1.4]">{w.word}</h1>
         <p className="text-sm text-muted">{posLabelTh(w.pos)}</p>
         <dl className="flex flex-wrap justify-center gap-x-4 gap-y-1">
           {(["us", "uk"] as const).map((accent) => (
             <div key={accent} className="flex items-baseline gap-1.5">
-              <dt className="text-xs font-semibold text-muted">{accent.toUpperCase()}</dt>
+              <dt className="text-sm font-semibold text-muted">{accent.toUpperCase()}</dt>
               <dd lang="en-fonipa" className="m-0 text-lg text-muted">{w.ipa[accent]}</dd>
             </div>
           ))}
         </dl>
         <WordListen word={w.word} />
         <hr className="my-1 w-full border-line" />
-        <p className="break-words text-2xl font-bold leading-snug">{w.th}</p>
+        <p className="break-words text-2xl font-bold leading-[1.4]">{w.th}</p>
       </div>
 
-      <section aria-label="ข้อมูลคำ" className="rounded-2xl border border-line bg-card p-4">
+      <section aria-label="ข้อมูลคำ" className="rounded-[20px] border border-line bg-card p-4">
         <dl className="flex flex-col gap-2">
           <Row label="ระดับ">{w.list === "none" ? `${levelLabel(OUTSIDE_LEVEL)} (หลักสูตรประเมินว่า ${w.level})` : w.level}</Row>
           <Row label="สถานะ"><StatusMark status={w.status} /></Row>
@@ -65,7 +65,7 @@ export function WordDetailView({ word: w, canOpenDay }: { word: WordDetail; canO
           ) : origin.day !== null ? (
             <Row label="สอนใน">
               {canOpenDay ? (
-                <Link href={`/day/${origin.day}`} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">{`บทเรียนวันที่ ${origin.day}`}</Link>
+                <Link href={`/day/${origin.day}`} className="inline-flex min-h-11 min-w-11 items-center text-accent underline underline-offset-4">{`บทเรียนวันที่ ${origin.day}`}</Link>
               ) : (
                 `บทเรียนวันที่ ${origin.day} (ยังไม่ปลดล็อก)`
               )}

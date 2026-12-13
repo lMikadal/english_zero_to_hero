@@ -27,7 +27,7 @@ export function CheckpointResult({
   const rejection = completion.kind === "rejected" ? rejectedMessage(completion.code, completion.error) : null;
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-5 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-14">
-      <h1 className="text-2xl font-bold leading-snug text-fg">ผลแบบทดสอบ <span className="whitespace-nowrap">ครั้งที่ {k}</span></h1>
+      <h1 className="text-2xl font-bold leading-[1.4] text-fg">ผลแบบทดสอบ <span className="whitespace-nowrap">ครั้งที่ {k}</span></h1>
       {shown ? <Shown checkpoint={checkpoint} display={shown} practised={practised} /> : null}
       {completion.kind === "pending" && <p className={TEXT}>กำลังบันทึก…</p>}
       {completion.kind === "queued" && (
@@ -43,7 +43,7 @@ export function CheckpointResult({
       )}
       {completion.kind !== "shown" ? <UnsavedNote /> : null}
       <div className="mt-auto flex flex-col gap-2.5 pt-3">
-        {shown ? <p className="text-center text-[13px] text-muted">สอบอีกครั้งได้ตั้งแต่พรุ่งนี้</p> : null}
+        {shown ? <p className="text-center text-sm text-muted">สอบอีกครั้งได้ตั้งแต่พรุ่งนี้</p> : null}
         {shown && shown.nextDay !== null ? (
           <Link href={`/day/${shown.nextDay}`} className={buttonClass("primary")}>ไปบทเรียนวันที่ {shown.nextDay}</Link>
         ) : null}
@@ -74,8 +74,8 @@ function Shown({ checkpoint, display, practised }: { checkpoint: Checkpoint | Co
           <span aria-hidden="true">{passed ? "✓" : "○"}</span>
           <span>{passed ? "ผ่าน" : "ยังไม่ผ่าน"}</span>
         </p>
-        <p className="text-3xl font-bold leading-snug text-fg">คะแนนรวม {pct(result.score)}%</p>
-        <p className="text-[13px] text-muted">เกณฑ์ผ่าน {pct(CHECKPOINT_PASS_SCORE)}%</p>
+        <p className="text-3xl font-bold leading-[1.4] text-fg">คะแนนรวม {pct(result.score)}%</p>
+        <p className="text-sm text-muted">เกณฑ์ผ่าน {pct(CHECKPOINT_PASS_SCORE)}%</p>
         <p className={TEXT}>
           {passed
             ? "ทำได้ดีมาก ไปบทถัดไปได้เลย"
@@ -84,7 +84,7 @@ function Shown({ checkpoint, display, practised }: { checkpoint: Checkpoint | Co
       </div>
 
       <section aria-labelledby="skills-h" className="flex flex-col gap-2">
-        <h2 id="skills-h" className="text-[13px] font-medium text-muted">คะแนนรายทักษะ</h2>
+        <h2 id="skills-h" className="text-sm font-medium text-muted">คะแนนรายทักษะ</h2>
         <Card pad="px-4 py-1" className="p-0">
           <ul aria-label="คะแนนรายทักษะ" className="divide-y divide-line px-4">
             {result.skills.map((s) => <SkillRow key={s.skill} s={s} />)}
@@ -111,7 +111,7 @@ function Shown({ checkpoint, display, practised }: { checkpoint: Checkpoint | Co
                           <Link
                             href={replayHref(day, s.skill)}
                             aria-label={`${name} · วันที่ ${day}${done ? " ฝึกแล้ว" : ""}`}
-                            className={`inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-medium ${
+                            className={`inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium ${
                               done ? "border-good/40 bg-good-soft text-good-fg" : "border-line bg-surface text-fg"
                             }`}
                           >
@@ -145,7 +145,7 @@ function SkillRow({ s }: { s: CheckpointSkillResult }) {
     return (
       <li className="flex flex-col gap-1 py-3">
         <span className="text-[15px] font-medium text-fg">{name}</span>
-        <span className="text-[13px] text-muted">ประเมินตัวเอง พูดได้ {s.selfOk ?? 0} จาก {s.total} ข้อ · ไม่นับคะแนน</span>
+        <span className="text-sm text-muted">ประเมินตัวเอง พูดได้ {s.selfOk ?? 0} จาก {s.total} ข้อ · ไม่นับคะแนน</span>
       </li>
     );
   }
@@ -154,7 +154,7 @@ function SkillRow({ s }: { s: CheckpointSkillResult }) {
     <li className="flex flex-col gap-1.5 py-3">
       <span className="flex items-baseline justify-between gap-2">
         <span className="text-[15px] font-medium text-fg">{name}</span>
-        <span className="text-[13px] text-muted">{value}% · ตอบ {s.answered} จาก {s.total} ข้อ</span>
+        <span className="text-sm text-muted">{value}% · ตอบ {s.answered} จาก {s.total} ข้อ</span>
       </span>
       <span role="progressbar" aria-label={name} aria-valuemin={0} aria-valuemax={100} aria-valuenow={value} className="block h-1.5 rounded-full bg-line">
         <span className="block h-1.5 rounded-full bg-accent" style={{ width: `${value}%` }} />

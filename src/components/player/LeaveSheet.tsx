@@ -64,7 +64,7 @@ export function LeaveSheet({ ask, onClose }: { ask: LeaveAsk; onClose(): void })
         aria-describedby={`${id}-d`}
         className="leave-sheet-in absolute inset-x-0 bottom-0 mx-auto flex max-w-md flex-col gap-4 rounded-t-[20px] border-t border-line bg-card px-5 pt-6 pb-[max(1.75rem,env(safe-area-inset-bottom))]"
       >
-        <h2 id={`${id}-t`} className="text-[22px] leading-snug font-bold">{ask.title}</h2>
+        <h2 id={`${id}-t`} className="text-[22px] leading-[1.4] font-bold">{ask.title}</h2>
         <p id={`${id}-d`} className="text-base leading-relaxed text-muted">{ask.text}</p>
         <div className="flex flex-col gap-3">
           <button ref={stay} type="button" onClick={onClose} className={buttonClass("primary")}>{ask.stay}</button>

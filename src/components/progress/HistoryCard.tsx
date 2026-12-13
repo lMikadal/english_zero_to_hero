@@ -12,7 +12,7 @@ export { thaiDate };
 export function HistoryCard({ title, description, empty, children }: { title: string; description: string; empty: string | null; children: ReactNode }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5">
+    <section aria-labelledby={id} className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-5">
       <h2 id={id} className="text-base font-semibold">{title}</h2>
       <p className="text-sm text-muted">{description}</p>
       {empty !== null ? <p className="text-[15px] text-muted">{empty}</p> : children}
@@ -23,7 +23,7 @@ export function HistoryCard({ title, description, empty, children }: { title: st
 /** The first and the last week under a chart, in HTML so they stay readable at 360px. */
 export function WeekRange({ first }: { first: string }) {
   return (
-    <div aria-hidden="true" className="flex justify-between gap-3 text-xs text-muted">
+    <div aria-hidden="true" className="flex justify-between gap-3 text-sm text-muted">
       <span>{thaiDate(first)}</span>
       <span>สัปดาห์นี้</span>
     </div>

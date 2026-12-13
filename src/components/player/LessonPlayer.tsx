@@ -242,12 +242,12 @@ export function LessonPlayer({ lesson, set: setProp, mode: modeProp = "lesson", 
       modeLabel={modeLabel}
       badge={
         modeLabel ? (
-          <p aria-hidden className="self-start rounded-full border border-hint/40 bg-hint-soft px-2.5 py-0.5 text-xs font-medium text-hint-fg">
+          <p aria-hidden className="self-start rounded-full border border-hint/40 bg-hint-soft px-2.5 py-0.5 text-sm font-medium text-hint-fg">
             {modeLabel}
           </p>
         ) : null
       }
-      note={isRetryRound(state) ? <p className="text-[13px] font-medium text-hint-fg">ทบทวนข้อที่ตอบผิด</p> : null}
+      note={isRetryRound(state) ? <p className="text-sm font-medium text-hint-fg">ทบทวนข้อที่ตอบผิด</p> : null}
       bar={
         <>
           <Feedback type={exercise.type} grade={record?.grade} lines={isRetryable(exercise.type) ? correctAnswerText(exercise) : []} />

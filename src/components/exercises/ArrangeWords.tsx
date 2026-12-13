@@ -36,7 +36,7 @@ export function ArrangeWords({ exercise, onAnswer, result, reveal = true }: Exer
         aria-label="คำตอบของคุณ"
         data-state={answerTone}
         lang="en"
-        className={`flex min-h-16 flex-wrap gap-2 rounded-[14px] border border-dashed p-3 ${toneClass(answerTone)}`}
+        className={`flex min-h-16 flex-wrap gap-2 rounded-[20px] border border-dashed p-3 ${toneClass(answerTone)}`}
       >
         {placed.map((i, n) => (
           <li key={i}>
@@ -51,7 +51,7 @@ export function ArrangeWords({ exercise, onAnswer, result, reveal = true }: Exer
           </li>
         ) : null}
       </ul>
-      {placed.length === 0 ? <p className="-mt-2 text-xs text-muted">แตะคำด้านล่างเพื่อเรียงประโยค</p> : null}
+      {placed.length === 0 ? <p className="-mt-2 text-sm text-muted">แตะคำด้านล่างเพื่อเรียงประโยค</p> : null}
       <ul aria-label="คำที่เหลือ" lang="en" className="flex min-h-12 flex-wrap gap-2">
         {remaining.map((i) => (
           <li key={i}>

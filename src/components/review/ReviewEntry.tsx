@@ -13,17 +13,17 @@ export function PracticeReviewCard({ summary }: { summary: ReviewNumbers }) {
     : summary.due === 0 ? "วันนี้ไม่มีคำถึงกำหนดทวน"
     : `ถึงกำหนด ${summary.due} ใบ`;
   return (
-    <section aria-labelledby="review-card-title" className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4">
+    <section aria-labelledby="review-card-title" className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-4">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <h2 id="review-card-title" className="text-lg font-semibold">ทวนคำศัพท์</h2>
           <p className="break-words text-sm text-muted">{line}</p>
         </div>
         {summary !== null && summary.due > 0 && (
-          <Link href="/review" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-xl bg-accent px-5 text-[15px] font-medium text-on-accent">เริ่มทวน</Link>
+          <Link href="/review" className="inline-flex min-h-12 min-w-11 shrink-0 items-center justify-center rounded-xl bg-accent px-5 text-[15px] font-medium text-on-accent">เริ่มทวน</Link>
         )}
       </div>
-      <p className="text-xs text-muted">ทวนครบทุกใบที่ถึงกำหนด นับสตรีค</p>
+      <p className="text-sm text-muted">ทวนครบทุกใบที่ถึงกำหนด นับสตรีค</p>
     </section>
   );
 }

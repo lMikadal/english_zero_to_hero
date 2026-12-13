@@ -89,6 +89,10 @@ describe("colour guard self-test: real tokens and non-colour utilities are allow
     'describe("PR #114 review fixes", () => {',
     "// found by the PR #106 review",
     "it(\"keeps issue #123 fixed\", () => {",
+    // SVG presentation attributes named in a file with class names are not colour classes
+    'className="x"; el.getAttribute("stroke-dasharray"); el.getAttribute("stroke-dashoffset")',
+    'className="x"; el.getAttribute("stroke-linecap"); el.getAttribute("stroke-linejoin"); el.getAttribute("stroke-width")',
+    'className="x"; el.getAttribute("fill-rule"); el.getAttribute("fill-opacity"); el.getAttribute("stroke-opacity")',
   ])("allows %s", (line) => {
     expect(scan(line)).toEqual([]);
   });

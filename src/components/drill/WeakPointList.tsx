@@ -30,7 +30,7 @@ function Retests({ retests }: { retests: WeakPointEntry["retests"] }) {
 
 function Pill({ children, tone }: { children: string; tone: "good" | "hint" | "plain" }) {
   const cls = tone === "good" ? "bg-good-soft text-good-fg" : tone === "hint" ? "bg-hint-soft text-hint-fg" : "bg-surface text-muted";
-  return <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${cls}`}>{children}</span>;
+  return <span className={`shrink-0 rounded-full px-2.5 py-1 text-sm font-semibold ${cls}`}>{children}</span>;
 }
 
 function Point({ p }: { p: LabelledEntry }) {
@@ -69,7 +69,7 @@ function Point({ p }: { p: LabelledEntry }) {
 export function WeakPointList({ points, fixed }: { points: LabelledEntry[]; fixed: LabelledFixed[] }) {
   return (
     <>
-      <section aria-labelledby="weak-now" className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5">
+      <section aria-labelledby="weak-now" className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-5">
         <h2 id="weak-now" className="text-base font-semibold">จุดอ่อนตอนนี้</h2>
         {points.length === 0 ? (
           <p className="text-[15px] text-muted">ยังไม่พบจุดอ่อน (นับเมื่อตอบเรื่องเดียวกันอย่างน้อย 5 ข้อใน 14 วันล่าสุด และผิด 30% ขึ้นไป)</p>
@@ -80,7 +80,7 @@ export function WeakPointList({ points, fixed }: { points: LabelledEntry[]; fixe
         )}
       </section>
       {fixed.length > 0 ? (
-        <section aria-labelledby="weak-fixed" className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5">
+        <section aria-labelledby="weak-fixed" className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-5">
           <h2 id="weak-fixed" className="text-base font-semibold">แก้ได้แล้ว</h2>
           <ul className="flex flex-col divide-y divide-line">
             {fixed.map((f) => (
@@ -103,7 +103,7 @@ export function WeakPointList({ points, fixed }: { points: LabelledEntry[]; fixe
 export function WeakPointsPracticeCard({ points }: { points: LabelledEntry[] }) {
   const today = points.filter((p) => p.recommended);
   return (
-    <section aria-labelledby="practice-weak" className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5">
+    <section aria-labelledby="practice-weak" className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-5">
       <h2 id="practice-weak" className="text-base font-semibold">บทพัฒนาจุดอ่อน</h2>
       {points.length === 0 ? (
         <p className="text-[15px] text-muted">ยังไม่พบจุดอ่อน เมื่อพบ บทฝึกและบททดสอบจะอยู่ที่นี่</p>

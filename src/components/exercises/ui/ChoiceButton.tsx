@@ -33,7 +33,7 @@ export function ChoiceButton({
       disabled={disabled}
       onClick={onClick}
       className={`flex min-h-12 w-full items-center gap-2.5 border px-3.5 py-3 text-[15px] font-medium ${
-        center ? "justify-center rounded-[10px] text-center" : "rounded-xl text-left"
+        center ? "justify-center rounded-xl text-center" : "rounded-xl text-left"
       } ${toneClass(tone, center)}`}
     >
       {center ? null : (

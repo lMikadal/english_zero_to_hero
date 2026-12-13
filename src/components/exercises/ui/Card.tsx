@@ -1,7 +1,7 @@
 import type { ElementType, HTMLAttributes, ReactNode, Ref } from "react";
 
 /**
- * The card surface of the exercise screens (design/ui-v2): card background, 1px line border, 14px radius.
+ * The card surface of the exercise screens (design/ui-v2): card background, 1px line border, 20px radius (ui-v3 block).
  * `tone` is also `data-state`; right / wrong only tint the border here (the answer glyph and sr-only text come from <Mark>).
  */
 export type CardTone = "idle" | "right" | "wrong";
@@ -14,7 +14,7 @@ export function Card({
   className?: string; children?: ReactNode; ref?: Ref<HTMLDivElement>;
 } & HTMLAttributes<HTMLDivElement>) {
   return (
-    <div ref={ref} data-state={tone} className={`rounded-[14px] border ${bg} ${BORDER[tone]} ${pad} ${className}`} {...rest}>
+    <div ref={ref} data-state={tone} className={`rounded-[20px] border ${bg} ${BORDER[tone]} ${pad} ${className}`} {...rest}>
       {children}
     </div>
   );
@@ -26,7 +26,7 @@ export function CardList({
 }: { as?: "ul" | "ol"; className?: string; children: ReactNode } & HTMLAttributes<HTMLElement>) {
   const T = Tag as ElementType;
   return (
-    <T className={`divide-y divide-line overflow-hidden rounded-[14px] border border-line bg-card ${className}`} {...rest}>
+    <T className={`divide-y divide-line overflow-hidden rounded-[20px] border border-line bg-card ${className}`} {...rest}>
       {children}
     </T>
   );
