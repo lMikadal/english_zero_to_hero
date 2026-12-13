@@ -21,7 +21,7 @@ export default async function WeakPointsRoute() {
   return (
     <main className="mx-auto flex max-w-md flex-col gap-4 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-14">
       <header className="flex flex-col gap-1.5">
-        <h1 className="text-2xl font-bold tracking-tight">บทพัฒนาจุดอ่อน</h1>
+        <h1 className="text-2xl leading-[1.4] font-bold tracking-tight">บทพัฒนาจุดอ่อน</h1>
         <p className="text-sm text-muted">ฝึก แล้วทำบททดสอบ 8 ข้อ (ผ่านเมื่อถูก 7 ข้อขึ้นไป) ผ่านบททดสอบ 2 ครั้งในคนละวันถือว่าแก้ได้แล้ว · ไม่นับสตรีค · คะแนนบทเรียนไม่เปลี่ยน</p>
       </header>
       <WeakPointList points={page.points} fixed={page.fixed} />

@@ -154,7 +154,7 @@ export function CheckpointPlayer({ checkpoint, vocab, sink, sessionId, skipIds, 
         answered={Boolean(record)}
         // a sitting is resumed from the server's answers: once one was given here, × says so before leaving
         leave={sent.size > 0 ? LEAVE_CHECKPOINT : undefined}
-        badge={<p className="self-start rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-medium text-muted">แบบทดสอบประจำเดือน</p>}
+        badge={<p className="self-start rounded-full border border-line bg-surface px-2.5 py-0.5 text-sm font-medium text-muted">แบบทดสอบประจำเดือน</p>}
         bar={
           <>
             <div id={FEEDBACK_ID} role="status" className="text-sm text-muted">{record ? "บันทึกคำตอบแล้ว" : ""}</div>

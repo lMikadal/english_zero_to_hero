@@ -40,18 +40,18 @@ export function CheckpointIntro({
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-5 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-14">
       <header className="flex flex-col gap-2">
         {/* built from the number, not from title.th: a file title may already carry the day range, which the line below says once */}
-        <h1 className="text-2xl font-bold leading-snug text-fg"><MonthlyTitle k={checkpointNumber(checkpoint.afterDay)} /></h1>
+        <h1 className="text-2xl font-bold leading-[1.4] text-fg"><MonthlyTitle k={checkpointNumber(checkpoint.afterDay)} /></h1>
         <p className="text-[15px] text-muted">บทเรียนวันที่ 1–{checkpoint.afterDay} · {total} ข้อ · ประมาณ {checkpoint.estimatedMinutes} นาที</p>
         <p className="text-pretty text-sm leading-relaxed text-muted">ไม่มีเวลาจำกัด ทำเท่าที่ทำได้ ผลนี้ช่วยให้รู้ว่าควรทบทวนส่วนไหน</p>
         {last ? (
-          <p className="self-start rounded-full border border-line bg-surface px-3 py-1 text-[13px] font-medium text-fg">
+          <p className="self-start rounded-full border border-line bg-surface px-3 py-1 text-sm font-medium text-fg">
             ครั้งล่าสุด {percentShown(last.score)}% · {last.passed ? "ผ่าน" : "ยังไม่ผ่าน"}
           </p>
         ) : null}
       </header>
 
       <Card pad="px-4 py-3.5">
-        <h2 className="mb-2 text-[13px] font-medium text-muted">กติกา</h2>
+        <h2 className="mb-2 text-sm font-medium text-muted">กติกา</h2>
         <ul aria-label="กติกา" className="flex flex-col gap-2.5">
           {RULES.map((r) => (
             <li key={r} className="flex gap-2.5 text-[15px] leading-relaxed text-fg">
@@ -67,7 +67,7 @@ export function CheckpointIntro({
           {checkpoint.sections.map((s) => (
             <li key={s.skill} className="flex items-baseline justify-between gap-2 py-3 text-[15px]">
               <span className="font-medium text-fg">{REPLAY_SKILL_LABEL_TH[s.skill]}</span>
-              <span className="text-[13px] text-muted">{s.exercises.length} ข้อ{s.weight === 0 ? " · ไม่นับคะแนน" : ""}</span>
+              <span className="text-sm text-muted">{s.exercises.length} ข้อ{s.weight === 0 ? " · ไม่นับคะแนน" : ""}</span>
             </li>
           ))}
         </ul>

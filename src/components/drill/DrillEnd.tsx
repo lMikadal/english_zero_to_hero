@@ -107,7 +107,7 @@ export function RetestEnd({
       }
     >
       <p className="text-lg font-semibold text-fg">ตอบถูก {amount(o.right)} จาก {o.graded} ข้อ ({percentShown(o.score)}%)</p>
-      <dl className="flex w-full flex-col gap-1.5 rounded-2xl border border-line bg-card p-4 text-left text-[15px]">
+      <dl className="flex w-full flex-col gap-1.5 rounded-[20px] border border-line bg-card p-4 text-left text-[15px]">
         <div className="flex justify-between gap-3">
           <dt className="text-muted">ก่อนฝึก ตอบถูกในบทเรียนประมาณ</dt>
           <dd className="m-0 font-semibold">{percentShown(1 - before)}%</dd>

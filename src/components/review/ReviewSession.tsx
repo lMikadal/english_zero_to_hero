@@ -140,19 +140,19 @@ export function ReviewSession({ queue, sink, now, serverCards, onContinue }: Rev
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-4 px-5 pt-4">
       <header className="flex flex-col gap-2.5">
-        <div className="flex items-center justify-between text-[13px] text-muted">
-          <h1 ref={heading} tabIndex={-1} className="text-[13px] font-medium outline-none">ทวนคำศัพท์</h1>
+        <div className="flex items-center justify-between text-sm text-muted">
+          <h1 ref={heading} tabIndex={-1} className="text-sm font-medium outline-none">ทวนคำศัพท์</h1>
           <span>{`${x} / ${n}`}</span>
         </div>
         <div className="h-1 rounded-full bg-line" aria-hidden>
           <div className="h-1 rounded-full bg-accent" style={{ width: `${fraction * 100}%` }} />
         </div>
-        <p className="text-xs text-muted">{face.label}</p>
+        <p className="text-sm text-muted">{face.label}</p>
       </header>
 
       <div key={`${cardKey(card)}-${steps}`} className="flex flex-col gap-3.5">
         <ReviewCard item={card} side={state.side} />
-        {!back && <p className="px-2 text-center text-[13px] text-muted">{face.hint}</p>}
+        {!back && <p className="px-2 text-center text-sm text-muted">{face.hint}</p>}
       </div>
 
       {/* One primary action at a time: the reveal button on the front, the four ratings on the back. The status is
@@ -164,7 +164,7 @@ export function ReviewSession({ queue, sink, now, serverCards, onContinue }: Rev
       >
         <div
           role="status"
-          className={state.notice ? "rounded-xl border border-hint/40 bg-hint-soft p-3 text-[13px] text-hint-fg" : "sr-only"}
+          className={state.notice ? "rounded-xl border border-hint/40 bg-hint-soft p-3 text-sm text-hint-fg" : "sr-only"}
         >
           {state.notice ?? (last && `${RATING_LABEL_TH[last.rating]} · ทวนอีกใน ${last.interval}${last.again ? " · ใบนี้จะกลับมาอีกครั้งในรอบนี้" : ""}`)}
         </div>

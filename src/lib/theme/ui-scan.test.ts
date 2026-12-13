@@ -56,7 +56,14 @@ describe("ui-v3 guard self-test: what the README allows passes", () => {
  * Exceptions the README allows, each with its reason: `file`, `rule` and the exact `token` it excuses. Keep it short:
  * a new screen follows the rules instead of adding a line here.
  */
-const ALLOW: { file: string; rule: UiRule; token: string; reason: string }[] = [];
+const ALLOW: { file: string; rule: UiRule; token: string; reason: string }[] = [
+  { file: "src/components/ui/button-styles.ts", rule: "small-text", token: "text-[11px]", reason: "ICON_GLYPH: the aria-hidden ▶ ● ■ glyph in front of a chip label is an icon, not text, never Thai" },
+  { file: "src/components/exercises/VocabMatch.tsx", rule: "small-text", token: "text-[11px]", reason: "the pair number (1, 2, 3 ...) inside the 20px matched-pair circle: numerals only, aria-hidden" },
+  { file: "src/components/exercises/Roleplay.tsx", rule: "radius", token: "rounded-bl-md", reason: "the tail corner of the partner's speech bubble (20px elsewhere): shows who speaks, not a third radius" },
+  { file: "src/components/exercises/Roleplay.tsx", rule: "radius", token: "rounded-br-md", reason: "the tail corner of the learner's speech bubble (20px elsewhere): shows who speaks, not a third radius" },
+  { file: "src/app/(main)/progress/page.tsx", rule: "leading", token: "text-4xl (no leading-*)", reason: "the big level code (Pre-A1, A1 ... C2) in lang=en: Latin letters and digits, a big number in the README's sense" },
+  { file: "src/components/exercises/PhonemeIntro.tsx", rule: "leading", token: "text-5xl (no leading-*)", reason: "one IPA symbol in lang=en-fonipa, never Thai; a short line keeps the sound card compact" },
+];
 
 describe("ui-v3 rules hold in every screen (src/**/*.ts, *.tsx)", () => {
   const SELF = new Set(["src/lib/theme/ui-scan.ts"]);

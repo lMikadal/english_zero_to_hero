@@ -16,7 +16,7 @@ export default function InstallPage() {
       <WordsHeader title={<h1 className="text-xl font-bold">ติดตั้งแอปลงหน้าจอโฮม</h1>} backHref="/settings" backLabel="กลับไปหน้าตั้งค่า" back="arrow" />
       <p className="text-muted">ติดตั้งแล้วแอปจะเปิดเต็มจอเหมือนแอปทั่วไป ไม่มีแถบที่อยู่เว็บ</p>
 
-      <section aria-labelledby="install-ios" className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5">
+      <section aria-labelledby="install-ios" className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-5">
         <h2 id="install-ios" className="font-semibold">
           <MixedText text="iPhone และ iPad" />
         </h2>
@@ -29,7 +29,7 @@ export default function InstallPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="install-note" className="flex flex-col gap-2 rounded-2xl border border-line bg-hint-soft p-5">
+      <section aria-labelledby="install-note" className="flex flex-col gap-2 rounded-[20px] border border-line bg-hint-soft p-5">
         <h2 id="install-note" className="font-semibold">ข้อควรรู้</h2>
         <p>หลังเพิ่มแล้ว ให้เปิดแอปจากไอคอนใหม่อย่างน้อยหนึ่งครั้ง แอปจึงจะทำงานแบบเต็มจอ</p>
         <p>ไอคอนที่เคยเพิ่มไว้ก่อนอัปเดตนี้ยังใช้ได้ตามเดิม ถ้าอยากได้ไอคอนแบบใหม่ ให้เพิ่มอีกครั้งตามขั้นตอนข้างบน ผลการเรียนเก็บไว้ที่เซิร์ฟเวอร์ ไม่หายไปไหน</p>
