@@ -27,12 +27,21 @@ function luminance(hex: string): number {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
+function hue(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+  if (d === 0) return 0;
+  const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return (h * 60 + 360) % 360;
+}
 export function contrast(a: string, b: string): number {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 }
 
 const TOKENS = ["bg", "card", "surface", "line", "fg", "muted", "accent", "on-accent", "good", "bad", "hint", "good-fg", "bad-fg", "hint-fg", "good-soft", "bad-soft", "hint-soft", "ring", "control"];
+/** Colours that exist only inside word pictures (src/lib/content/jigsaw-schema.ts PICTURE_TOKENS): no Tailwind utility. */
+const PICTURE_ONLY = ["pic-green", "pic-green-soft", "pic-red", "pic-red-soft"];
 const SURFACES = ["bg", "card", "surface"];
 // Every text token paired with every background it is actually drawn on.
 const TEXT_PAIRS: [string, string][] = [
@@ -44,8 +53,8 @@ const TEXT_PAIRS: [string, string][] = [
 
 describe("design tokens (src/app/globals.css)", () => {
   it("defines every token in light (:root) and dark ([data-theme=dark])", () => {
-    expect(Object.keys(light).sort()).toEqual([...TOKENS].sort());
-    expect(Object.keys(dark).sort()).toEqual([...TOKENS].sort());
+    expect(Object.keys(light).sort()).toEqual([...TOKENS, ...PICTURE_ONLY].sort());
+    expect(Object.keys(dark).sort()).toEqual([...TOKENS, ...PICTURE_ONLY].sort());
   });
 
   it("uses the approved palette from design/README.md", () => {
@@ -86,6 +95,17 @@ describe("design tokens (src/app/globals.css)", () => {
     for (const t of TOKENS) expect(css, t).toContain(`--color-${t}: var(--${t});`);
   });
 
+  it("does not expose the picture-only colours as Tailwind utilities (no bg-pic-green on a screen)", () => {
+    expect(css).not.toMatch(/--color-pic-/);
+  });
+
+  // Picture-only leaf green and tomato red: a calm family next to accent and hint, and visibly another hue than the
+  // feedback colours good (mint) and bad (pink-red), so a drawn leaf or apple never reads as a right/wrong mark.
+  it("uses the decided picture-only values", () => {
+    expect(light).toMatchObject({ "pic-green": "#4a8a2a", "pic-green-soft": "#e6f0dc", "pic-red": "#c24a2b", "pic-red-soft": "#fbe5dc" });
+    expect(dark).toMatchObject({ "pic-green": "#8cc265", "pic-green-soft": "#1f2a16", "pic-red": "#ef7a52", "pic-red-soft": "#33201a" });
+  });
+
   for (const [name, palette] of [["light", light], ["dark", dark]] as const) {
     describe(`${name}: WCAG AA`, () => {
       for (const [fg, bg] of TEXT_PAIRS) {
@@ -96,6 +116,22 @@ describe("design tokens (src/app/globals.css)", () => {
       for (const nonText of ["accent", "ring", "good", "bad"]) {
         it(`${nonText} against the page background is at least 3:1 (non-text)`, () => {
           expect(contrast(palette[nonText], palette.bg)).toBeGreaterThanOrEqual(3);
+        });
+      }
+      for (const pic of ["pic-green", "pic-red"]) {
+        it(`${pic} against card is at least 3:1 (a graphic colour inside a picture)`, () => {
+          expect(contrast(palette[pic], palette.card)).toBeGreaterThanOrEqual(3);
+        });
+      }
+      for (const [pic, feedback] of [["pic-green", "good"], ["pic-red", "bad"]]) {
+        it(`${pic} is at least 12 degrees of hue away from ${feedback}`, () => {
+          const d = Math.abs(hue(palette[pic]) - hue(palette[feedback]));
+          expect(Math.min(d, 360 - d)).toBeGreaterThanOrEqual(12);
+        });
+      }
+      for (const soft of ["pic-green-soft", "pic-red-soft"]) {
+        it(`${soft} is a quiet fill like hint-soft (under 1.4:1 against card)`, () => {
+          expect(contrast(palette[soft], palette.card)).toBeLessThan(1.4);
         });
       }
       // Borders of text inputs and textareas are the only cue that a field is editable: they need 3:1 on every surface
