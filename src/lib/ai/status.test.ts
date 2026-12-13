@@ -9,7 +9,7 @@ const off = (reason: Extract<AiFeatureState, { on: false }>["reason"]): AiFeatur
 
 describe("aiStatusThai", () => {
   it("no key: not set up yet", () => {
-    expect(aiStatusThai({ hasKey: false, writing: off("no_key"), conversation: off("no_key") })).toBe("ยังไม่ได้ตั้งค่า");
+    expect(aiStatusThai({ hasKey: false, writing: off("no_key"), conversation: off("no_key") })).toBe("ยังไม่ได้ตั้งค่า ตรวจงานเขียนปิดอยู่ ฝึกสนทนาปิดอยู่");
   });
   it("says which of the two features is on", () => {
     expect(aiStatusThai({ hasKey: true, writing: on, conversation: on })).toBe("ตรวจงานเขียนเปิดอยู่ ฝึกสนทนาเปิดอยู่");
@@ -24,6 +24,7 @@ describe("aiStatusThai", () => {
   });
   it("never contains Latin letters (no model id, no key)", () => {
     const reasons = ["no_key", "disabled", "no_model", "unknown_model", "invalid_setting"] as const;
+    expect(aiStatusThai({ hasKey: false, writing: off("no_key"), conversation: off("no_key") })).not.toMatch(/[A-Za-z]/);
     for (const a of reasons) for (const b of reasons) {
       expect(aiStatusThai({ hasKey: true, writing: off(a), conversation: off(b) })).not.toMatch(/[A-Za-z]/);
     }
