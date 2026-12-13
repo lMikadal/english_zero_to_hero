@@ -51,6 +51,7 @@
 - เทสต์ adapter จริงป้อน HTTP response จำลองผ่านตัวเลือก `fetch` ของ `createClaudeClient` (ดู `src/lib/ai/client.test.ts`) ส่วนเทสต์ของ handler ใช้ `FakeClaudePort` (`src/lib/ai/fake-client.ts`) ฉีดผ่าน deps
 - ค่าในเทสต์ต้องไม่หน้าตาเหมือนคีย์ (`sk-ant-...`) `src/lib/ai/secret-scan.test.ts` ตรวจ ถ้าต้องการรูปแบบคีย์ให้ประกอบสตริงตอนรัน
 - มีเพียง `src/lib/ai/client.ts` ที่โหลด `@anthropic-ai/sdk` ตอนรัน (`src/lib/ai/sdk-boundary.test.ts`; `import type` ใช้ที่ไหนก็ได้)
+- **eval เลือกโมเดล (`src/lib/ai/eval/`, `docs/AI_EVAL.md`):** การรันจริง (`make ai-eval CONFIRM=spend`) ใช้เงินของเจ้าของ เทสต์ทุกส่วนใช้ `FakeClaudePort` เท่านั้น (`run.test.ts`: ปฏิเสธเมื่อไม่มี CONFIRM/คีย์/อยู่ใน vitest หรือ CI, เพดานเงินและจำนวนคำขอ, resume, รูปไฟล์ผล, ledger, หยุดเมื่อ billing/คีย์เสีย/error ติดกัน 3 ครั้ง, คำขอไม่มี usage คิดเต็มเพดาน, timeout สองครั้งจบ, judge retry, ไฟล์ล็อก) ตัวรันเองก็ปฏิเสธเมื่อเห็น `VITEST` หรือ `CI` ห้ามรัน `run` กับ client จริงเพื่อ "ลองดู" `make ai-eval-estimate` ไม่ใช้เครือข่ายและไม่ต้องมีคีย์ ชุดข้อมูล `evals/writing/dataset.jsonl` ถูกตรวจทุกบรรทัดโดย `dataset.test.ts` ตัวให้คะแนนถูกตรวจด้วย oracle (ป้ายเอง = ผ่านทุกเกณฑ์) และตัวตรวจว่าง, ตัวเขียนใหม่ทั้งข้อความ, ตัวตอบ `not_checked` ทุกข้อ (ไม่ผ่าน), `prompt.test.ts` ล้มเมื่อ system prompt มีตัวอย่างที่มาจากชุดข้อมูล และ `report.test.ts` ล้มเมื่อ `docs/AI_EVAL.md` ไม่ตรงกับผลปัจจุบัน (แก้ด้วย `make ai-eval-doc`)
 
 ## 4. ใครทำอะไร
 

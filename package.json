@@ -24,7 +24,8 @@
     "content:validate": "tsx scripts/validate-content.ts",
     "vocab:oxford": "tsx scripts/oxford-levels.ts",
     "vocab:bonus-todo": "tsx scripts/bonus-todo.ts",
-    "jigsaw:preview": "tsx scripts/jigsaw-preview.ts"
+    "jigsaw:preview": "tsx scripts/jigsaw-preview.ts",
+    "ai:eval": "tsx scripts/ai-eval.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.19.0",
