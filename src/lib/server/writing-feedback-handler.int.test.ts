@@ -8,8 +8,9 @@ import { aiCalls, progress } from "@/db/schema";
 import { cleanDatabase, connectTestDb } from "@/db/test-utils";
 import { fakeError, fakeOk, FakeClaudePort } from "@/lib/ai/fake-client";
 import { AI_ERROR_CODES, type ClaudePort, type CompleteRequest, type CompleteResult } from "@/lib/ai/port";
-import { costMicroUsd } from "@/lib/ai/pricing";
-import { WRITING_SYSTEM_PROMPT } from "@/lib/ai/writing/prompt";
+import { costMicroUsd, maxCallCostMicroUsd } from "@/lib/ai/pricing";
+import { AI_CALL_DEADLINE_MS, AI_IN_FLIGHT_STALE_MS } from "@/lib/ai/rate-limit";
+import { buildWritingRequest, WRITING_SYSTEM_PROMPT } from "@/lib/ai/writing/prompt";
 import type { Lesson, VocabItem } from "@/lib/content/schema";
 import { writingFeedbackStatus } from "@/lib/writing-feedback/contract";
 import { seedLocal } from "./test-helpers";
@@ -49,6 +50,15 @@ const CONTENT: WritingFeedbackContent = {
   getVocab: (id) => (id === "v-rice" ? ({ id, word: "rice" } as VocabItem) : null),
 };
 
+/** The pessimistic maximum of the default request (pricing.ts): what an unfinished row and a no-usage timeout record. */
+const MAX_COST = maxCallCostMicroUsd(buildWritingRequest({ model: "claude-haiku-5-5", prompt: "Write two sentences about your breakfast.", learnerText: TEXT, level: "A1", targetWords: [] }));
+/** Every table except ai_calls, row by row as text: the advice-only check (plan D2). */
+const snapshot = async () => {
+  const tables = await sql<{ name: string }[]>`SELECT table_name AS name FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE' AND table_name <> 'ai_calls' ORDER BY 1`;
+  const out: Record<string, string[]> = {};
+  for (const { name } of tables) out[name] = (await sql<{ r: string }[]>`SELECT t::text AS r FROM ${sql(name)} t ORDER BY 1`).map((x) => x.r);
+  return out;
+};
 const good = (text = TEXT) => ({ inputIssue: "none", errors: [], corrected: text, verdict: "correct", praiseTh: "เขียนได้ดีมาก" });
 const body = (over: Record<string, unknown> = {}) => ({ day: 1, exerciseId: "d001-write-05", text: TEXT, ...over });
 const check = (b: unknown, port: ClaudePort, env: Record<string, string> = ON, content = CONTENT) =>
@@ -106,17 +116,22 @@ describe("a successful check", () => {
 
   it("writes nothing else: every other table is byte-for-byte unchanged (advice only, plan D2)", async () => {
     await db.insert(progress).values({ userId, day: 1, status: "done", startedAt: ago(60 * MIN), completedAt: ago(30 * MIN) });
-    const snapshot = async () => {
-      const tables = await sql<{ name: string }[]>`SELECT table_name AS name FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE' AND table_name <> 'ai_calls' ORDER BY 1`;
-      const out: Record<string, string[]> = {};
-      for (const { name } of tables) out[name] = (await sql<{ r: string }[]>`SELECT t::text AS r FROM ${sql(name)} t ORDER BY 1`).map((x) => x.r);
-      return out;
-    };
     const before = await snapshot();
     expect(Object.keys(before)).toEqual(expect.arrayContaining(["attempts", "progress", "profiles", "srs_cards", "check_ins", "jigsaw_pieces", "jigsaw_solved"]));
     expect((await check(body(), new FakeClaudePort([fakeOk(good())]))).status).toBe(200);
     expect(await snapshot()).toEqual(before);
     expect(JSON.stringify(await snapshot())).not.toContain(SECRET);
+  });
+
+  it("writes nothing else on a failure (invalid output) or a request refused by the rate limit either", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    await db.insert(progress).values({ userId, day: 1, status: "done", startedAt: ago(60 * MIN), completedAt: ago(30 * MIN) });
+    const before = await snapshot();
+    expect((await check(body(), new FakeClaudePort([fakeOk({ ...good(), verdict: "needs_work" }, { usage: USAGE })]))).status).toBe(502);
+    expect(await snapshot()).toEqual(before);
+    for (let i = 0; i < 20; i++) await seedCall({ createdAt: ago((50 - i) * MIN), finishedAt: ago((50 - i) * MIN) });
+    expect((await check(body(), new FakeClaudePort())).status).toBe(429);
+    expect(await snapshot()).toEqual(before);
   });
 });
 
@@ -165,10 +180,20 @@ describe("failures of the call", () => {
     expect(row).toMatchObject({ outcome: code, costMicroUsd: costMicroUsd("claude-haiku-5-5", USAGE), finishedAt: NOW });
   });
 
-  it("an error without usage (no message came back) is recorded at cost 0", async () => {
+  it("a timeout or network failure without usage may still have been billed: recorded at the call's maximum cost", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     expect((await check(body(), new FakeClaudePort([fakeError("ai_timeout")]))).status).toBe(502);
-    expect((await calls())[0]).toMatchObject({ outcome: "ai_timeout", costMicroUsd: 0, model: "claude-haiku-5-5" });
+    expect((await calls())[0]).toMatchObject({ outcome: "ai_timeout", costMicroUsd: MAX_COST, model: "claude-haiku-5-5" });
+    await db.delete(aiCalls);
+    expect((await check(body(), new FakeClaudePort([fakeError("ai_unavailable")]))).status).toBe(502);
+    expect((await calls())[0]).toMatchObject({ outcome: "ai_unavailable", costMicroUsd: MAX_COST });
+    expect(MAX_COST).toBeGreaterThan(0);
+  });
+
+  it.each(["ai_busy", "ai_billing", "ai_not_configured"] as const)("%s without usage was refused before any work: cost 0", async (code) => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    await check(body(), new FakeClaudePort([fakeError(code)]));
+    expect((await calls())[0]).toMatchObject({ outcome: code, costMicroUsd: 0 });
   });
 
   it("output that fails the schema or the consistency rules: 502 ai_invalid_output, billed and recorded as ai_unavailable, no retry", async () => {
@@ -180,12 +205,12 @@ describe("failures of the call", () => {
     expect((await calls())[0]).toMatchObject({ outcome: "ai_unavailable", costMicroUsd: costMicroUsd("claude-haiku-5-5", USAGE) });
   });
 
-  it("a port that throws: 502 ai_unavailable, recorded at cost 0, logged without the text", async () => {
+  it("a port that throws: 502 ai_unavailable, recorded at the maximum cost (it may have reached the API), logged without the text", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const port: ClaudePort = { complete: async () => { throw new Error(`boom ${SECRET}`); } };
     expect(await check(body(), port)).toEqual({ status: 502, body: { ok: false, code: "ai_unavailable" } });
-    expect((await calls())[0]).toMatchObject({ outcome: "ai_unavailable", costMicroUsd: 0, finishedAt: NOW });
+    expect((await calls())[0]).toMatchObject({ outcome: "ai_unavailable", costMicroUsd: MAX_COST, finishedAt: NOW });
     const logged = JSON.stringify([...warn.mock.calls, ...error.mock.calls]);
     expect(logged).not.toContain(SECRET);
     expect(logged).not.toContain("I like rice");
@@ -239,7 +264,8 @@ describe("rate limit (1 in flight, 20 per hour), kept in ai_calls so it survives
     const first = check(body(), blocking);
     await inCall;
     const [marker] = await db.select().from(aiCalls).where(and(eq(aiCalls.userId, userId), isNull(aiCalls.finishedAt)));
-    expect(marker).toMatchObject({ outcome: "ai_unavailable", costMicroUsd: 0, createdAt: NOW, finishedAt: null });
+    // the unfinished row holds the call's maximum cost, so a crash or a failed final update never under-counts the month
+    expect(marker).toMatchObject({ outcome: "ai_unavailable", costMicroUsd: MAX_COST, createdAt: NOW, finishedAt: null });
     const second = new FakeClaudePort();
     expect(await check(body(), second)).toEqual({ status: 429, body: { ok: false, code: "ai_busy" }, headers: { "Retry-After": "60" } });
     expect(second.calls).toHaveLength(0);
@@ -266,16 +292,53 @@ describe("rate limit (1 in flight, 20 per hour), kept in ai_calls so it survives
     expect((await calls()).map((r) => [r.outcome, r.finishedAt === null])).toEqual([["ai_unavailable", true], ["ok", false]]);
   });
 
-  it("the call is cut by a deadline shorter than the marker's 60 s (the signal it gets aborts it)", async () => {
-    let seen: CompleteRequest | undefined;
-    const port: ClaudePort = { complete: async (r) => ((seen = r), fakeOk(good())) };
-    await check(body(), port);
-    expect(seen?.signal?.aborted).toBe(false);
+  it("the marker is stamped after the lock is held, and the call is aborted at that instant + the deadline, before the marker goes stale", async () => {
+    // clock: 1st reading (inside the transaction, lock held) = T0, a lock wait before it does not matter; the 2nd (just
+    // before the call) is T0 + deadline - 30 ms, as if 49.97 s had passed: the abort must then fire about 30 ms later
+    const T0 = new Date(NOW.getTime() + 45_000); // e.g. after a 45 s wait for the profile lock
+    const readings = [T0, new Date(T0.getTime() + AI_CALL_DEADLINE_MS - 30)];
+    let reads = 0;
+    const clock = () => readings[Math.min(reads++, readings.length - 1)];
+    let abortedAfterMs: number | null = null;
+    const honouring: ClaudePort = {
+      complete: (r) =>
+        new Promise<CompleteResult>((resolve) => {
+          const t = Date.now();
+          const safety = setTimeout(() => resolve(fakeOk(good())), 2_000); // never reached when the deadline works
+          r.signal?.addEventListener("abort", () => {
+            clearTimeout(safety);
+            abortedAfterMs = Date.now() - t;
+            resolve({ kind: "error", code: "ai_timeout" });
+          });
+        }),
+    };
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const r = await handleWritingFeedback(body(), { db, userId, now: NOW, env: ON, port: honouring, content: CONTENT, clock });
+    expect(r).toEqual({ status: 502, body: { ok: false, code: "ai_timeout" } });
+    expect(abortedAfterMs).not.toBeNull();
+    expect(abortedAfterMs!).toBeLessThan(1_000);
+    const [row] = await calls();
+    expect(row.createdAt).toEqual(T0);
+    expect(AI_CALL_DEADLINE_MS).toBeLessThan(AI_IN_FLIGHT_STALE_MS);
   });
 });
 
 describe("monthly cap (AI_MONTHLY_CAP_USD)", () => {
   const CAPPED = { ...ON, AI_MONTHLY_CAP_USD: "0.01" };
+
+  it("an unfinished row of a crashed call (any age) counts at its maximum cost: the month total is never too low", async () => {
+    expect(MAX_COST).toBeGreaterThanOrEqual(10_000); // one Haiku call at full max_tokens is above this test's cap
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    // a request that crashes after the marker: its row stays unfinished at the maximum
+    const crash: ClaudePort = { complete: () => new Promise<CompleteResult>(() => {}) };
+    void check(body(), crash, CAPPED);
+    await expect.poll(async () => (await calls()).length).toBe(1);
+    expect((await calls())[0]).toMatchObject({ finishedAt: null, costMicroUsd: MAX_COST });
+    await db.update(aiCalls).set({ createdAt: ago(2 * 60 * MIN) }); // long stale, still unfinished
+    const port = new FakeClaudePort();
+    expect(await check(body(), port, CAPPED)).toEqual({ status: 429, body: { ok: false, code: "ai_cap_reached" } });
+    expect(port.calls).toHaveLength(0);
+  });
 
   it("spend at the cap: 429 ai_cap_reached, no call, a cost-0 row that counts in the hourly limit", async () => {
     await seedCall({ costMicroUsd: 10_000, createdAt: ago(2 * 60 * MIN), finishedAt: ago(2 * 60 * MIN) });

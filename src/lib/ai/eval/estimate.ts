@@ -9,25 +9,14 @@
 //   answer of the model under test (its max_tokens). Without JUDGE_MODEL it is priced as the most expensive model.
 import { AI_MODELS, type AiModel } from "../config";
 import type { CompleteRequest } from "../port";
-import { costMicroUsd } from "../pricing";
+import { REQUEST_OVERHEAD_TOKENS, costMicroUsd, estimateInputTokens, estimateTokens, maxCallCostMicroUsd } from "../pricing";
 import { WRITING_MAX_TOKENS, buildWritingRequest } from "../writing/prompt";
 import type { EvalItem } from "./dataset";
 import { JUDGE_MAX_TOKENS, JUDGE_SYSTEM_PROMPT, JUDGE_FORMAT, JUDGE_TRIES } from "./judge";
 import { BARS } from "./score";
 
-/** per request: role markers, block wrappers and the structured-output instructions the API adds */
-const REQUEST_OVERHEAD_TOKENS = 50;
-const THAI = /[฀-๿]/g;
-
-export function estimateTokens(text: string): number {
-  const thai = (text.match(THAI) ?? []).length;
-  return thai + Math.ceil((text.length - thai) / 3);
-}
-
-export function estimateInputTokens(req: Pick<CompleteRequest, "system" | "messages" | "format">): number {
-  const messages = req.messages.reduce((n, m) => n + estimateTokens(typeof m.content === "string" ? m.content : JSON.stringify(m.content)), 0);
-  return estimateTokens(req.system) + messages + (req.format ? estimateTokens(JSON.stringify(req.format)) : 0) + REQUEST_OVERHEAD_TOKENS;
-}
+// the estimate itself lives in pricing.ts (the writing-feedback route reserves the same maximum per call)
+export { estimateInputTokens, estimateTokens, maxCallCostMicroUsd };
 
 export function writingRequestFor(model: AiModel, item: EvalItem): CompleteRequest {
   return buildWritingRequest({ model, prompt: item.task, learnerText: item.text, level: item.level, targetWords: item.targetWords });
@@ -44,19 +33,6 @@ export type Estimate = { rows: EstimateRow[]; totalCalls: number; totalMaxCostMi
 
 const MOST_EXPENSIVE: AiModel = "claude-opus-5-5";
 
-/** Sonnet and Opus go out with a server-side fallback (client.ts): another model may answer, at its own price. */
-const HAS_FALLBACK: ReadonlySet<string> = new Set(["claude-sonnet-5-5", "claude-opus-5-5"]);
-/** Not in the price table: pricing.ts prices it at the highest known rate of each kind. */
-const FALLBACK_PRICE_ID = "server-side-fallback";
-
-/**
- * The most one call can cost: its estimated input plus the full max_tokens, priced at the highest known rate when a
- * fallback model could answer. Used for the estimate (the cap) and for every reservation of the run, so both agree.
- */
-export function maxCallCostMicroUsd(request: CompleteRequest): number {
-  const priceAs = HAS_FALLBACK.has(request.model) ? FALLBACK_PRICE_ID : request.model;
-  return costMicroUsd(priceAs, { input: estimateInputTokens(request), output: request.maxTokens, cacheRead: 0, cacheWrite: 0 });
-}
 
 /** The models in price order (cheapest first): AI_MODELS order. */
 export function inPriceOrder(models: readonly AiModel[]): AiModel[] {

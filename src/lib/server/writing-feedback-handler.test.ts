@@ -4,7 +4,8 @@
 import { describe, expect, it } from "vitest";
 import type { Db } from "@/db/types";
 import { FakeClaudePort } from "@/lib/ai/fake-client";
-import { handleWritingFeedback } from "./writing-feedback-handler";
+import { buildWritingRequest } from "@/lib/ai/writing/prompt";
+import { handleWritingFeedback, writingPortFor } from "./writing-feedback-handler";
 
 const NOW = new Date("2026-12-13T05:00:00.000Z");
 // a stand-in, deliberately not shaped like a real key (src/lib/ai/secret-scan.test.ts)
@@ -44,5 +45,34 @@ describe("handleWritingFeedback before the database", () => {
     const { port, result } = run(body, ON);
     expect(await result).toEqual({ status: 400, body: { error: "invalid_body" } });
     expect(port.calls).toHaveLength(0);
+  });
+});
+
+describe("writingPortFor: the route's client", () => {
+  it("never retries inside the SDK: one request = at most one billable API request (so 20 per hour is exactly 20)", async () => {
+    let requests = 0;
+    const fetch = async (): Promise<Response> => {
+      requests++;
+      // the SDK would retry a 529 at once (retry-after-ms 1) if it were allowed to
+      return new Response(JSON.stringify({ type: "error", error: { type: "overloaded_error", message: "x" } }), {
+        status: 529,
+        headers: { "content-type": "application/json", "x-should-retry": "true", "retry-after-ms": "1" },
+      });
+    };
+    const port = writingPortFor(ON, { fetch });
+    expect(port).not.toBeNull();
+    const r = await port!.complete(buildWritingRequest({ model: "claude-haiku-5-5", prompt: "p", learnerText: "I like rice.", level: "A1", targetWords: [] }));
+    expect(r).toEqual({ kind: "error", code: "ai_busy" });
+    expect(requests).toBe(1);
+  });
+
+  it("no key: null; AI_CLIENT=fake: the canned checker, which never uses fetch", async () => {
+    expect(writingPortFor({ ...ON, ANTHROPIC_API_KEY: "" })).toBeNull();
+    const fetch = async (): Promise<Response> => {
+      throw new Error("must not be called");
+    };
+    const port = writingPortFor({ ...ON, AI_CLIENT: "fake" }, { fetch });
+    const r = await port!.complete(buildWritingRequest({ model: "claude-haiku-5-5", prompt: "p", learnerText: "I like rice.", level: "A1", targetWords: [] }));
+    expect(r.kind).toBe("ok");
   });
 });
