@@ -2,7 +2,9 @@
   "n": 3,
   "word": "cup",
   "accept": [
-    "cups"
+    "cups",
+    "mug",
+    "mugs"
   ],
   "meaningTh": "ถ้วย",
   "fromDay": 5,

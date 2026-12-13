@@ -480,13 +480,13 @@ describe("createHttpSink: S4-S6", () => {
 
   it("S6: getState reports pending counts and the status through the whole cycle", async () => {
     const t = setup([{ status: 500 }, okFor(1)]);
-    expect(t.sink.getState()).toEqual({ pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, status: "idle", oldestAt: null });
+    expect(t.sink.getState()).toEqual({ pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, pendingCheckIns: 0, pendingPieces: 0, status: "idle", oldestAt: null });
     const seen: string[] = [];
     t.sink.subscribe(() => seen.push(t.sink.getState().status));
     t.sink.sendAttempt(attempt(1));
     void t.sink.completeLesson(completion);
     await settle();
-    expect(t.sink.getState()).toEqual({ pending: 2, pendingAttempts: 1, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, status: "retrying", oldestAt: 0 });
+    expect(t.sink.getState()).toEqual({ pending: 2, pendingAttempts: 1, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, pendingCheckIns: 0, pendingPieces: 0, status: "retrying", oldestAt: 0 });
     expect(seen).toContain("sending");
     expect(seen).toContain("retrying");
   });
@@ -1031,6 +1031,8 @@ describe("rewards (POST /api/rewards/check-in and /api/rewards/pieces through th
     void t.sink.buyPiece({ ...pieceReq, id: checkInReq.id });
     expect(await p1).toEqual({ status: "queued" });
     expect(t.sink.pendingCount()).toBe(3);
+    // the screens name what waits: one check-in and two pieces
+    expect(t.sink.getState()).toMatchObject({ pendingCheckIns: 1, pendingPieces: 2, pendingBonus: 0 });
     await t.runTimer();
     expect(t.calls.slice(1).map((c) => c.url)).toEqual([API_REWARDS.checkIn, API_REWARDS.pieces, API_REWARDS.pieces]);
   });

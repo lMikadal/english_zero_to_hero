@@ -8,10 +8,16 @@ import { VIEWBOX, parsePath, samplePath } from "@/lib/jigsaw/svg-path";
 
 /**
  * The colours a picture may use: neutral and calm tokens that exist in the light theme and both dark blocks
- * (jigsaw-schema.test.ts checks globals.css). Green and red (good*, bad*) are left out on purpose: in this app they mean
- * correct and wrong only (.claude/skills/ezh-ui). `on-accent`, `ring` and `control` are UI roles, not drawing colours.
+ * (jigsaw-schema.test.ts checks globals.css). Green and red feedback tokens (good*, bad*) stay out on purpose: in this app
+ * they mean correct and wrong only (.claude/skills/ezh-ui). A tree, a frog or an apple still needs green or red, so the
+ * pic-* tokens exist ONLY for pictures (decided 2026-12-13): a leaf green and a tomato red, another hue than the mint
+ * good and the pink-red bad, not Tailwind utilities, named nowhere else in src/ (src/lib/theme/picture-colours.test.ts).
+ * `on-accent`, `ring` and `control` are UI roles, not drawing colours.
  */
-export const PICTURE_TOKENS = ["none", "fg", "muted", "line", "accent", "hint", "hint-soft", "surface", "card"] as const;
+export const PICTURE_TOKENS = [
+  "none", "fg", "muted", "line", "accent", "hint", "hint-soft", "surface", "card",
+  "pic-green", "pic-green-soft", "pic-red", "pic-red-soft",
+] as const;
 export type PictureToken = (typeof PICTURE_TOKENS)[number];
 
 export const JIGSAW_SHAPE_LIMITS = { maxShapes: 120, minWidth: 0.5, maxWidth: 12 } as const;
@@ -74,7 +80,7 @@ export const jigsawPictureSchema = z
     n: z.number().int().min(1).max(MAX_PICTURES),
     /** The English answer, lower case; also the file name. */
     word,
-    /** Other spellings that are right too (a plural, the UK/US spelling). Never the word itself, no repeats. */
+    /** Other answers that are right too: a plural, the UK/US spelling, or another word for the SAME thing (bicycle for bike; owner, 2026-12-13). Not a broader word (bag for backpack). Never the word itself, no repeats. */
     accept: z
       .array(word)
       .min(1)

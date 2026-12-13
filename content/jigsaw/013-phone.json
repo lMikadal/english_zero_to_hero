@@ -2,7 +2,9 @@
   "n": 13,
   "word": "phone",
   "accept": [
-    "phones"
+    "phones",
+    "smartphone",
+    "cellphone"
   ],
   "meaningTh": "โทรศัพท์",
   "fromDay": 23,

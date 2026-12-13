@@ -25,6 +25,8 @@ test("a learner plays day 1 to the end, day 2 opens, day 3 stays locked", async 
   // completion: the server's answer (streak 1), not a local guess
   await expect(done(page)).toBeVisible(SLOW);
   await expect(page.getByText(/สตรีค 1 วัน/)).toBeVisible(SLOW);
+  // the first completion of the day gives 5 points (docs/PROGRESS.md section 8)
+  await expect(page.getByText("+5 แต้ม", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "ไปบทถัดไป" })).toHaveAttribute("href", "/day/2");
   // the short summary: day 1 teaches 5 words, a learner who started today is on plan; the list opens on request and the way
   // on is on screen without scrolling while it is closed

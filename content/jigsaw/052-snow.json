@@ -1,6 +1,10 @@
 {
   "n": 52,
   "word": "snow",
+  "accept": [
+    "snowflake",
+    "snowflakes"
+  ],
   "meaningTh": "หิมะ",
   "fromDay": 58,
   "shapes": [

@@ -2,7 +2,11 @@
   "n": 72,
   "word": "plane",
   "accept": [
-    "planes"
+    "planes",
+    "airplane",
+    "aeroplane",
+    "airplanes",
+    "aeroplanes"
   ],
   "meaningTh": "เครื่องบิน",
   "fromDay": 99,

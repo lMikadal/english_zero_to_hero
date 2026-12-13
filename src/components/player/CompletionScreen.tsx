@@ -3,6 +3,7 @@ import { percentShown } from "@/components/checkpoint/view";
 import Link from "next/link";
 import { buttonClass } from "@/components/ui/button-styles";
 import type { CompleteResult } from "@/lib/offline/sink";
+import { POINTS_PER_LESSON } from "@/lib/rewards/config";
 import { DoneTick, FinishHead, NOTE_BAD, NOTE_HINT, ScoreRing, StreakLine } from "./finish";
 import { LessonSummary, type SummaryWord } from "./LessonSummary";
 import { UnsavedNote } from "./UnsavedNote";
@@ -32,6 +33,9 @@ export function CompletionScreen({
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-10">
       <FinishHead ring={score !== null ? <ScoreRing percent={percentShown(score)} label="คะแนนบทเรียน" /> : <DoneTick />} title="จบบทเรียนแล้ว">
         {result?.status === "done" && <StreakLine current={result.response.streak.current} longest={result.response.streak.longest} />}
+        {/* 5 points come from the progress row the FIRST completion of the day writes; the server marks that answer with
+            `summary` (docs/PROGRESS.md section 8). A day finished before, or an answer not here yet, shows nothing. */}
+        {summary !== null && <p className="text-base leading-[1.6] font-semibold whitespace-nowrap">+{POINTS_PER_LESSON} แต้ม</p>}
       </FinishHead>
       {result === null && <p className="text-center text-sm leading-[1.6] text-muted">กำลังบันทึก…</p>}
       {result?.status === "queued" && <p className={NOTE_HINT}>จะบันทึกเมื่อออนไลน์</p>}

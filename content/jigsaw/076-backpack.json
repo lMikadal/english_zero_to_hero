@@ -2,7 +2,9 @@
   "n": 76,
   "word": "backpack",
   "accept": [
-    "backpacks"
+    "backpacks",
+    "rucksack",
+    "rucksacks"
   ],
   "meaningTh": "เป้สะพายหลัง",
   "fromDay": 102,

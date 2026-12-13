@@ -70,7 +70,7 @@
     {
       "d": "M 0 262 Q 80 236 150 256 Q 220 276 300 248 L 300 300 L 0 300 Z",
       "stroke": "fg",
-      "fill": "hint",
+      "fill": "pic-green",
       "width": 6
     },
     {

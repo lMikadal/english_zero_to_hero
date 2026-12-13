@@ -76,9 +76,12 @@ function tokenize(d: string): { tokens: Token[] } | { error: string } {
   return { tokens };
 }
 
-/** Parses `d`, or says what is wrong with it (grammar, size or a coordinate outside the viewBox). */
-export function parsePath(d: string): { ok: true; commands: PathCommand[] } | { ok: false; error: string } {
-  if (d.length > MAX_PATH_LENGTH) return { ok: false, error: `the path is too long (${d.length} characters, at most ${MAX_PATH_LENGTH})` };
+/**
+ * Parses `d`, or says what is wrong with it (grammar, size or a coordinate outside the viewBox). `maxLength` defaults to the
+ * content cap; only code reading generated paths (the server's cut pieces, src/lib/jigsaw/clip.ts) passes a larger one.
+ */
+export function parsePath(d: string, { maxLength = MAX_PATH_LENGTH }: { maxLength?: number } = {}): { ok: true; commands: PathCommand[] } | { ok: false; error: string } {
+  if (d.length > maxLength) return { ok: false, error: `the path is too long (${d.length} characters, at most ${maxLength})` };
   const t = tokenize(d);
   if ("error" in t) return { ok: false, error: t.error };
   const { tokens } = t;

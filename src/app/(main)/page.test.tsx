@@ -15,8 +15,18 @@ const getWeakPointsSummary = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/server/drill-session", () => ({ getWeakPointsSummary }));
 vi.mock("@/components/pwa/WarmLesson", () => ({ WarmLesson: ({ day }: { day: number }) => <i data-testid="warm">{day}</i> }));
 vi.mock("@/components/player/UnsavedNote", () => ({ UnsavedNote: () => <p>โน้ตคำตอบที่ยังไม่บันทึก</p> }));
+const getRewards = vi.hoisted(() => vi.fn());
+vi.mock("@/db/queries/rewards", () => ({ getRewards }));
+vi.mock("@/components/rewards/CheckInButton", () => ({
+  CheckInButton: ({ checkedInToday }: { checkedInToday: boolean }) => <p data-testid="check-in">{checkedInToday ? "เช็คอินแล้ว (จำลอง)" : "ยังไม่เช็คอิน (จำลอง)"}</p>,
+}));
+const jigsaw = vi.hoisted(() => ({ broken: false }));
 vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
 vi.mock("@/lib/content/repo", () => ({
+  getJigsawCollection: () => {
+    if (jigsaw.broken) throw new Error("content/jigsaw: bad file");
+    return [{ n: 1, fromDay: 1 }, { n: 2, fromDay: 3 }];
+  },
   getLesson: (day: number) => {
     if (lessonFor.missing || day > 7) return null;
     return {
@@ -44,6 +54,14 @@ const fresh: LearnerHome = { currentDay: 1, streak: { current: 0, longest: 0 }, 
 /** day 4 to do: days 1-3 finished on earlier days */
 const onDay4: LearnerHome = { ...fresh, currentDay: 4, streak: { current: 3, longest: 5 } };
 const extras = (over: object = {}) => ({ level: "preA1", latestScore: null, finishedToday: null, ...over });
+const rewards = (over: object = {}) => ({
+  balance: 6, lifetime: 10, level: 2, checkedInToday: false, picture: { status: "open", n: 1 }, piecesOpen: [4], ...over,
+});
+beforeEach(() => {
+  getRewards.mockReset();
+  getRewards.mockResolvedValue(rewards());
+  jigsaw.broken = false;
+});
 const show = async () => render(await Home());
 const block = () => screen.getByRole("region", { name: "บทเรียนวันนี้" });
 const strip = () => screen.getByRole("region", { name: "ตัวเลขของคุณ" });
@@ -247,9 +265,9 @@ describe("Home page: today's lesson to do (ui-v3 home-todo, design A)", () => {
     expect(within(levelLink()).getByText("A2+")).toHaveAttribute("lang", "en");
   });
 
-  it("with nothing else to offer the start button and the level row are the only links", async () => {
+  it("with nothing else to offer the start button, the rewards row and the level row are the only links", async () => {
     await show();
-    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/day/4", "/progress"]);
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/day/4", "/rewards", "/progress"]);
   });
 
   it("a failed extras read only leaves the level row and the score cell out; the block stays a lesson to do", async () => {
@@ -289,9 +307,50 @@ describe("Home page: today's lesson to do (ui-v3 home-todo, design A)", () => {
     error.mockRestore();
   });
 
-  it("leaves no placeholder for the check-in or the points (a later PR adds them)", async () => {
+  it("under the block: today's check-in, then one quiet row of points, level and jigsaw to /rewards", async () => {
+    await show();
+    expect(screen.getByTestId("check-in")).toHaveTextContent("ยังไม่เช็คอิน");
+    const row = screen.getByRole("link", { name: /แต้ม 6.*เลเวล 2.*จิ๊กซอว์ 1\/9/ });
+    expect(row).toHaveAttribute("href", "/rewards");
+    // each number stays with its label at 360px
+    expect(row.querySelectorAll(".whitespace-nowrap")).toHaveLength(3);
+    expect(getRewards).toHaveBeenCalledWith({}, "local", expect.any(Date), [{ n: 1, fromDay: 1 }, { n: 2, fromDay: 3 }]);
+    // right under the block, before the numbers strip
+    const order = [block(), screen.getByTestId("check-in"), row, strip()];
+    for (let i = 1; i < order.length; i++) expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("checked in already: the check-in shows its done state", async () => {
+    getRewards.mockResolvedValue(rewards({ checkedInToday: true }));
+    await show();
+    expect(screen.getByTestId("check-in")).toHaveTextContent("เช็คอินแล้ว");
+  });
+
+  it("no current picture: the row says jigsaw without a count", async () => {
+    getRewards.mockResolvedValue(rewards({ picture: { status: "finish_day", day: 3 }, piecesOpen: [] }));
+    await show();
+    const row = screen.getByRole("link", { name: /แต้ม 6/ });
+    expect(row).toHaveTextContent(/จิ๊กซอว์$/);
+  });
+
+  it("a broken picture collection only leaves the jigsaw count out (points and check-in stay)", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    jigsaw.broken = true;
+    await show();
+    expect(getRewards).toHaveBeenCalledWith({}, "local", expect.any(Date), []);
+    expect(screen.getByRole("link", { name: /แต้ม 6/ })).not.toHaveTextContent(/\d\/9/);
+    expect(screen.getByTestId("check-in")).toBeInTheDocument();
+    error.mockRestore();
+  });
+
+  it("a failed rewards read leaves the check-in and the row out, nothing invented", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    getRewards.mockRejectedValue(new Error("boom"));
     const { container } = await show();
-    expect(container).not.toHaveTextContent(/เช็คอิน|แต้ม/);
+    expect(screen.queryByTestId("check-in")).toBeNull();
+    expect(container).not.toHaveTextContent(/แต้ม/);
+    expect(block()).toBeInTheDocument();
+    error.mockRestore();
   });
 });
 
@@ -393,7 +452,7 @@ describe("Home page: a new learner (ui-v3 home-new)", () => {
 
   it("keeps the level row (the link to /progress) under the streak line", async () => {
     await show();
-    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/day/1", "/progress"]);
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/day/1", "/rewards", "/progress"]);
     expect(levelLink()).toHaveTextContent("Pre-A1");
   });
 
@@ -457,7 +516,7 @@ describe("Home page: vocabulary review entry points (plan 2.6 rule 27, item 7.6)
     expect(link.className).toMatch(/\bmin-h-1[1-9]\b/);
     const start = screen.getByRole("link", { name: "เริ่มบทเรียนวันที่ 2" });
     expect(start.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getAllByRole("link")).toHaveLength(3);
+    expect(screen.getAllByRole("link")).toHaveLength(4); // start, review row, rewards row, level row
   });
 
   it("the review row is in the block on the done day too", async () => {
@@ -523,7 +582,7 @@ describe("Home page: monthly checkpoint (plan PR 6, D10, D15)", () => {
     expect(start.className).toMatch(/bg-accent/);
     expect(screen.queryByRole("link", { name: /เริ่มบทเรียนวันที่/ })).toBeNull();
     expect(screen.queryByRole("heading", { level: 2, name: /วันที่ 31/ })).toBeNull();
-    expect(screen.getAllByRole("link")).toEqual([start, levelLink()]); // not also the quiet row: the blocking one is not repeated
+    expect(screen.getAllByRole("link")).toEqual([start, screen.getByRole("link", { name: /^แต้ม/ }), levelLink()]); // not also the quiet row: the blocking one is not repeated
   });
 
   it("the checkpoint block is a ui-v3 block: card colour, 20px radius, no border", async () => {
@@ -563,7 +622,7 @@ describe("Home page: monthly checkpoint (plan PR 6, D10, D15)", () => {
   it("no checkpoint (no file, a broken file, or passed): no checkpoint text or link at all", async () => {
     query.result = { ...fresh, currentDay: 31, blockingCheckpoint: null, checkpointNote: null };
     const { container } = await show();
-    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/day/31", "/progress"]);
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/day/31", "/rewards", "/progress"]);
     expect(container).not.toHaveTextContent("แบบทดสอบ");
   });
 

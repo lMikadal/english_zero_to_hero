@@ -2,7 +2,9 @@
   "n": 63,
   "word": "boat",
   "accept": [
-    "boats"
+    "boats",
+    "sailboat",
+    "sailboats"
   ],
   "meaningTh": "เรือ",
   "fromDay": 75,
