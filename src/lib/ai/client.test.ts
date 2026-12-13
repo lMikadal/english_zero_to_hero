@@ -274,6 +274,25 @@ describe("the real adapter (scripted fetch, no network)", () => {
     expect(seen).toHaveLength(2);
   });
 
+  it("the eval can turn the SDK retry off (one billable request per call); the default still retries once", async () => {
+    const { fetchImpl, seen } = scriptedFetch([
+      { status: 529, json: body("overloaded_error"), headers: { "x-should-retry": "true", "retry-after-ms": "1" } },
+      { status: 200, json: message() },
+    ]);
+    const result = await createClaudeClient({ apiKey: DUMMY, fetch: fetchImpl, maxRetries: 0 }).complete(request("claude-haiku-5-5"));
+    expect(result).toEqual({ kind: "error", code: "ai_busy" });
+    expect(seen).toHaveLength(1);
+    expect(CLAUDE_MAX_RETRIES).toBe(1);
+    expect(CLAUDE_TIMEOUT_MS).toBe(20_000);
+  });
+
+  it("a timeout option ends a hanging request as ai_timeout", async () => {
+    const hanging = (_input: string | URL | Request, init?: RequestInit) =>
+      new Promise<Response>((_resolve, reject) => init?.signal?.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError"))));
+    const result = await createClaudeClient({ apiKey: DUMMY, fetch: hanging, maxRetries: 0, timeoutMs: 50 }).complete(request("claude-haiku-5-5"));
+    expect(result).toEqual({ kind: "error", code: "ai_timeout" });
+  });
+
   it("an aborted signal comes back as ai_timeout", async () => {
     const { fetchImpl } = scriptedFetch([{ status: 200, json: message() }]);
     const controller = new AbortController();

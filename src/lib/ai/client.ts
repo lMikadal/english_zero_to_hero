@@ -85,16 +85,20 @@ export type ClaudeClientOptions = {
   apiKey: string;
   /** tests only: a scripted fetch (the network guard blocks the real API in every test anyway) */
   fetch?: (input: string | URL | Request, init?: RequestInit) => Promise<Response>;
+  /** the eval only (src/lib/ai/eval/eval-client.ts): no SDK retry, so one call is at most one billable request */
+  maxRetries?: number;
+  /** the eval only: a longer timeout than the app's */
+  timeoutMs?: number;
 };
 
-export function createClaudeClient({ apiKey, fetch }: ClaudeClientOptions): ClaudePort {
+export function createClaudeClient({ apiKey, fetch, maxRetries = CLAUDE_MAX_RETRIES, timeoutMs = CLAUDE_TIMEOUT_MS }: ClaudeClientOptions): ClaudePort {
   // logLevel "off": the SDK's debug log (ANTHROPIC_LOG) prints request bodies, which hold learner text
   const sdk = new Anthropic({
     apiKey,
     baseURL: CLAUDE_BASE_URL,
     logLevel: "off",
-    timeout: CLAUDE_TIMEOUT_MS,
-    maxRetries: CLAUDE_MAX_RETRIES,
+    timeout: timeoutMs,
+    maxRetries,
     ...(fetch ? { fetch } : {}),
   });
   return {
