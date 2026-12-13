@@ -30,8 +30,8 @@ const NON_COLOR: Record<string, RegExp> = {
   "ring-offset": /^\d+$/,
   "inset-ring": /^\d+$/,
   outline: /^(?:\d+|none|hidden|solid|dashed|dotted|double|offset-\d+)$/,
-  fill: /^$/,
-  stroke: /^\d+$/,
+  fill: /^(?:rule|opacity)$/, // fill-rule, fill-opacity: SVG attribute names, not classes
+  stroke: /^(?:\d+|dasharray|dashoffset|linecap|linejoin|miterlimit|opacity|width)$/, // stroke-dasharray ...: SVG attribute names
   from: /^\d+%$/,
   via: /^\d+%$/,
   to: /^\d+%$/,
