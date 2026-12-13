@@ -41,7 +41,7 @@ export function TranslateThEn({ exercise, onAnswer, result, reveal = true }: Exe
         onChange={(e) => setText(e.target.value)}
         className={`${FIELD} ${fieldToneClass(tone)}`}
       />
-      {seen ? <p className="-mt-2 text-[13px] font-medium"><Mark ok={seen.correct} /></p> : null}
+      {seen ? <p className="-mt-2 text-sm font-medium"><Mark ok={seen.correct} /></p> : null}
       <CheckButton type="submit" hidden={result !== undefined} disabled={locked || text.trim() === ""} />
     </ExerciseShell>
   );

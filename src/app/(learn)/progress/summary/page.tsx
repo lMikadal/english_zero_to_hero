@@ -16,8 +16,8 @@ const count = (n: number) => n.toLocaleString("en-US");
 
 function Tile({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col-reverse gap-1 rounded-2xl border border-line bg-card p-3">
-      <dt className="text-xs text-muted">{label}</dt>
+    <div className="flex flex-col-reverse gap-1 rounded-[20px] border border-line bg-card p-3">
+      <dt className="text-sm text-muted">{label}</dt>
       <dd className="m-0 text-lg font-bold">{children}</dd>
     </div>
   );
@@ -34,9 +34,9 @@ export default async function CourseSummaryPage() {
   }
   return (
     <main className="mx-auto flex max-w-md flex-col gap-4 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-14">
-      <h1 className="text-2xl font-bold tracking-tight">สรุปผลการเรียน</h1>
+      <h1 className="text-2xl leading-[1.4] font-bold tracking-tight">สรุปผลการเรียน</h1>
       {s.courseComplete ? (
-        <p className="rounded-2xl border border-good bg-good-soft p-4 text-lg font-semibold text-good-fg">เรียนครบ {s.totalLessons} วันแล้ว ยินดีด้วย!</p>
+        <p className="rounded-[20px] border border-good bg-good-soft p-4 text-lg font-semibold text-good-fg">เรียนครบ {s.totalLessons} วันแล้ว ยินดีด้วย!</p>
       ) : (
         <p className="text-sm text-muted">สรุปถึงวันนี้ เมื่อเรียนครบ {s.totalLessons} วัน หน้านี้จะเป็นสรุปของทั้งหลักสูตร</p>
       )}
@@ -52,7 +52,7 @@ export default async function CourseSummaryPage() {
         <Tile label="เริ่มเรียน">{thaiDate(s.startDate)}</Tile>
         {s.finishedOn ? <Tile label="เรียนจบ">{thaiDate(s.finishedOn)}</Tile> : null}
       </dl>
-      <p className="text-xs text-muted">วันที่เรียน = วันที่นับสตรีค · รู้จริง = นึกออกทั้งสองทิศและระบบคาดว่าจำได้เกิน 3 สัปดาห์ · ระดับประมาณจากผลในแอป ไม่ใช่ผลสอบมาตรฐาน</p>
+      <p className="text-sm text-muted">วันที่เรียน = วันที่นับสตรีค · รู้จริง = นึกออกทั้งสองทิศและระบบคาดว่าจำได้เกิน 3 สัปดาห์ · ระดับประมาณจากผลในแอป ไม่ใช่ผลสอบมาตรฐาน</p>
       <Link href="/progress" className={buttonClass("secondary")}>กลับไปหน้าพัฒนาการ</Link>
     </main>
   );

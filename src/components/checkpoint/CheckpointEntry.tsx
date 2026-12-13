@@ -63,7 +63,7 @@ export function PracticeCheckpointSection({ entries }: { entries: readonly Pract
   return (
     <section className="flex flex-col gap-3">
       <h2 className="text-base font-medium text-muted">แบบทดสอบประจำเดือน</h2>
-      <ul aria-label="แบบทดสอบประจำเดือน" className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+      <ul aria-label="แบบทดสอบประจำเดือน" className="divide-y divide-line overflow-hidden rounded-[20px] border border-line bg-card">
         {entries.map((e) => (
           <li key={e.afterDay}>
             <Link href={`/checkpoint/${e.afterDay}`} className="flex min-h-14 items-center justify-between gap-3 px-4 py-3">

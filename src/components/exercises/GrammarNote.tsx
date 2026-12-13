@@ -21,8 +21,8 @@ export function GrammarNote({ exercise, onContinue }: ExerciseProps<"grammar_not
     <ExerciseShell>
       <Instruction th={exercise.instruction.th} en={exercise.instruction.en} />
       <Card pad="p-4" className="flex flex-col gap-3">
-        <p className="self-start rounded-full border border-accent/40 px-2.5 py-0.5 text-xs font-medium text-accent">{isIdiomNote(exercise) ? "สำนวน" : "ไวยากรณ์"}</p>
-        <h4 className="text-balance break-words text-lg font-bold leading-snug text-fg">{exercise.titleTh}</h4>
+        <p className="self-start rounded-full border border-accent/40 px-2.5 py-0.5 text-sm font-medium text-accent">{isIdiomNote(exercise) ? "สำนวน" : "ไวยากรณ์"}</p>
+        <h4 className="text-balance break-words text-lg font-bold leading-[1.4] text-fg">{exercise.titleTh}</h4>
         <div className="flex flex-col gap-2 text-[15px] leading-relaxed text-fg">
           {paragraphs.map((p, i) => <p key={i} className="break-words"><MixedText text={p} /></p>)}
         </div>
@@ -30,19 +30,19 @@ export function GrammarNote({ exercise, onContinue }: ExerciseProps<"grammar_not
       {head ? (
         <div
           role="region" tabIndex={0} aria-label={`ตาราง ${exercise.titleTh}`}
-          className="overflow-x-auto rounded-[14px] border border-line bg-card"
+          className="overflow-x-auto rounded-[20px] border border-line bg-card"
         >
           <table className="w-full border-collapse text-left text-[15px]">
             <caption className="sr-only">{exercise.titleTh}</caption>
             <thead>
               <tr className="bg-surface">
-                {head.map((cell, c) => <th key={c} scope="col" className="break-words px-3 py-2.5 align-top text-[13px] font-semibold text-muted"><MixedText text={cell} /></th>)}
+                {head.map((cell, c) => <th key={c} scope="col" className="break-words px-3 py-2.5 align-top text-sm font-semibold text-muted"><MixedText text={cell} /></th>)}
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {rows.map((row, r) => (
                 <tr key={r} className="border-t border-line">
-                  {row.map((cell, c) => <td key={c} className="break-words px-3 py-2.5 align-top leading-snug"><MixedText text={cell} /></td>)}
+                  {row.map((cell, c) => <td key={c} className="break-words px-3 py-2.5 align-top leading-[1.4]"><MixedText text={cell} /></td>)}
                 </tr>
               ))}
             </tbody>
@@ -54,8 +54,8 @@ export function GrammarNote({ exercise, onContinue }: ExerciseProps<"grammar_not
         {exercise.examples.map((e, i) => (
           <li key={i} className="flex flex-col items-start gap-2.5 px-4 py-3">
             <span className="min-w-0">
-              <span lang="en" className="block break-words text-[17px] font-medium leading-snug text-fg">{e.en}</span>
-              <span className="mt-0.5 block break-words text-[13px] text-muted">{e.th}</span>
+              <span lang="en" className="block break-words text-[17px] font-medium leading-[1.4] text-fg">{e.en}</span>
+              <span className="mt-0.5 block break-words text-sm text-muted">{e.th}</span>
             </span>
             <PlayButtons audio={audio} text={e.en} named />
           </li>

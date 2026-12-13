@@ -92,7 +92,7 @@ export function BonusLearn({ level, words, sink, now, newId, pendingSave = false
     const done = saved.status === "done" ? saved.response : null;
     return (
       <main className={SHELL}>
-        <h1 className="pt-10 text-2xl font-bold leading-snug">{`เรียนคำใหม่ ${words.length} คำแล้ว`}</h1>
+        <h1 className="pt-10 text-2xl font-bold leading-[1.4]">{`เรียนคำใหม่ ${words.length} คำแล้ว`}</h1>
         {done && <p className="text-[15px]">{`ชุด ${done.level} เรียนแล้ว ${done.learned} / ${done.total} คำ · คำเหล่านี้จะเข้าคิวทวนคำศัพท์ตั้งแต่พรุ่งนี้`}</p>}
         {saved.status === "saving" && <p className="text-sm text-muted">กำลังบันทึก…</p>}
         {saved.status === "queued" && <p className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-sm text-hint-fg">จะบันทึกเมื่อออนไลน์</p>}
@@ -119,12 +119,12 @@ export function BonusLearn({ level, words, sink, now, newId, pendingSave = false
     <main className={SHELL}>
       <Header title={`ชุดคำเสริม ${level}`} step={`คำที่ ${index + 1} / ${words.length}`} />
       <div key={w.vocabId} className="flex flex-col items-center gap-3 rounded-[20px] border border-line bg-card px-5 py-8 text-center">
-        <p lang="en" className="break-words text-[34px] font-bold leading-snug">{w.word}</p>
+        <p lang="en" className="break-words text-[34px] font-bold leading-[1.4]">{w.word}</p>
         {w.pos && <p className="text-sm text-muted">{posLabelTh(w.pos)}</p>}
         {w.ipa && <p lang="en-fonipa" className="text-lg text-muted">{w.ipa}</p>}
         <Listen word={w.word} />
         <hr className="my-1 w-full border-line" />
-        <p className="break-words text-2xl font-bold leading-snug">{w.th}</p>
+        <p className="break-words text-2xl font-bold leading-[1.4]">{w.th}</p>
         {w.example && (
           <div className="flex flex-col items-center gap-0.5">
             <p lang="en" className="text-[15px]">{w.example.en}</p>

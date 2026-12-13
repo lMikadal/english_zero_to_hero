@@ -28,7 +28,7 @@ export function Shadowing({ exercise, onAnswer, onContinue, result, reveal = tru
       <CardList as="ol">
         {exercise.lines.map((line, i) => (
           <li key={i} className="flex flex-wrap items-center gap-x-2.5 gap-y-2 px-4 py-3">
-            <span aria-hidden="true" className="text-xs font-medium text-muted">{i + 1}</span>
+            <span aria-hidden="true" className="text-sm font-medium text-muted">{i + 1}</span>
             <p lang="en" className="min-w-0 flex-1 basis-40 break-words text-base font-medium">{line}</p>
             <PlayButtons audio={audio} text={line} />
           </li>

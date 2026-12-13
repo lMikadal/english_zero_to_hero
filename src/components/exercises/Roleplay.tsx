@@ -11,7 +11,7 @@ import { keepInView } from "./ui/keep-in-view";
 import { TAP_GUARD_MS, tapClock } from "./ui/tap-guard";
 import { FIELD, fieldToneClass } from "./ui/tone";
 
-const SMALL = "text-[12px] font-medium text-muted";
+const SMALL = "text-sm font-medium text-muted";
 
 /**
  * A scripted conversation, no AI: the lesson gives the partner's lines. Each turn: read or hear the line, answer aloud
@@ -70,7 +70,7 @@ export function Roleplay({ exercise, onAnswer, onContinue, result }: ExercisePro
     return (
       <ExerciseShell>
         <Instruction th={exercise.instruction.th} en={exercise.instruction.en} />
-        <div className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-[13px] leading-relaxed text-hint-fg">
+        <div className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-sm leading-relaxed text-hint-fg">
           <p>ข้อนี้ยังเล่นไม่ได้ ข้ามไปก่อนได้</p>
           <div className="mt-2"><button type="button" className={CHIP} onClick={onContinue}>ข้าม</button></div>
         </div>
@@ -102,14 +102,14 @@ export function Roleplay({ exercise, onAnswer, onContinue, result }: ExercisePro
       <Instruction th={exercise.instruction.th} en={exercise.instruction.en} />
       <Card pad="px-4 py-3">
         <p className="text-[15px] leading-relaxed text-fg">{exercise.scenario.th}</p>
-        <p lang="en" className="text-[13px] text-muted">{exercise.scenario.en}</p>
+        <p lang="en" className="text-sm text-muted">{exercise.scenario.en}</p>
       </Card>
       <ol aria-label="บทสนทนา" className="flex flex-col gap-3">
         {turns.slice(0, finished ? turns.length : replies.length + 1).map((turn, i) => (
           <li key={i} className="flex flex-col gap-2">
-            <div className="mr-8 flex flex-col gap-1 rounded-2xl rounded-bl-md border border-line bg-card px-3.5 py-2.5">
+            <div className="mr-8 flex flex-col gap-1 rounded-[20px] rounded-bl-md border border-line bg-card px-3.5 py-2.5">
               <p className={SMALL}>คู่สนทนา</p>
-              <p lang="en" className="break-words text-[17px] leading-snug text-fg">{turn.partner.en}</p>
+              <p lang="en" className="break-words text-[17px] leading-[1.4] text-fg">{turn.partner.en}</p>
               {turn.partner.th ? <p className="text-sm leading-relaxed text-muted">{turn.partner.th}</p> : null}
               {i === replies.length ? <span className="mt-1 self-start"><PlayButtons audio={audio} text={turn.partner.en} named /></span> : null}
             </div>
@@ -117,12 +117,12 @@ export function Roleplay({ exercise, onAnswer, onContinue, result }: ExercisePro
               // outline-none: focus is put here by script only (tabIndex -1), the bubble must look the same as before
               <div
                 ref={i === replies.length - 1 ? lastReply : undefined} role="group" tabIndex={-1} aria-label={`คำตอบของคุณ ตาที่ ${i + 1}`}
-                className="ml-8 flex flex-col gap-1 rounded-2xl rounded-br-md border border-line bg-surface px-3.5 py-2.5 outline-none"
+                className="ml-8 flex flex-col gap-1 rounded-[20px] rounded-br-md border border-line bg-surface px-3.5 py-2.5 outline-none"
               >
                 <p className={SMALL}>คุณ</p>
-                {replies[i] === null ? <p className="text-sm text-muted">(พูดตอบแล้ว)</p> : <p lang="en" className="break-words text-[17px] leading-snug text-fg">{replies[i]}</p>}
+                {replies[i] === null ? <p className="text-sm text-muted">(พูดตอบแล้ว)</p> : <p lang="en" className="break-words text-[17px] leading-[1.4] text-fg">{replies[i]}</p>}
                 <p className={`${SMALL} mt-1`}>ตัวอย่างคำตอบ</p>
-                <p lang="en" className="break-words text-[15px] leading-snug text-fg">{turn.sample.en}</p>
+                <p lang="en" className="break-words text-[15px] leading-[1.4] text-fg">{turn.sample.en}</p>
                 <p className="text-sm leading-relaxed text-muted">{turn.sample.th}</p>
               </div>
             ) : null}
@@ -132,7 +132,7 @@ export function Roleplay({ exercise, onAnswer, onContinue, result }: ExercisePro
       <div ref={tail} className="mt-auto flex flex-col gap-3">
         {!finished ? (
           <>
-            <p className="flex items-baseline justify-between gap-3 text-[13px] text-muted">
+            <p className="flex items-baseline justify-between gap-3 text-sm text-muted">
               <span>{turns[replies.length].hint?.th ?? "ตอบคู่สนทนาเป็นภาษาอังกฤษ"}</span>
               <span className="shrink-0 font-medium">ตาที่ {replies.length + 1} / {turns.length}</span>
             </p>
@@ -147,7 +147,7 @@ export function Roleplay({ exercise, onAnswer, onContinue, result }: ExercisePro
                   <button type="submit" disabled={draft.trim() === ""} className={buttonClass("primary", "px-5")}>ส่ง</button>
                 </form>
                 {/* under the box, at the left: away from "ส่ง", and outside the form so Enter never reaches it */}
-                <button type="button" onClick={back} className="-mt-1 inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg px-1.5 text-[13px] font-medium text-muted">
+                <button type="button" onClick={back} className="-mt-1 inline-flex min-h-11 min-w-11 items-center gap-1.5 self-start rounded-xl px-1.5 text-sm font-medium text-muted">
                   <span aria-hidden="true">←</span>ย้อนกลับ
                 </button>
               </>
@@ -161,8 +161,8 @@ export function Roleplay({ exercise, onAnswer, onContinue, result }: ExercisePro
           </>
         ) : (
           <>
-            <fieldset className="rounded-[14px] border border-line bg-card px-4 py-2">
-              <legend className="px-1 text-[13px] font-medium text-muted">ทำได้ตามเป้าหมายไหม</legend>
+            <fieldset className="rounded-[20px] border border-line bg-card px-4 py-2">
+              <legend className="px-1 text-sm font-medium text-muted">ทำได้ตามเป้าหมายไหม</legend>
               {goals.map((g, i) => (
                 <label key={i} className="flex min-h-11 items-center gap-3 border-t border-line py-2 first-of-type:border-t-0">
                   <input
@@ -170,8 +170,8 @@ export function Roleplay({ exercise, onAnswer, onContinue, result }: ExercisePro
                     className="size-5 shrink-0 accent-accent"
                   />
                   <span className="flex flex-col">
-                    <span className="text-[15px] leading-snug text-fg">{g.th}</span>
-                    <span lang="en" className="text-[13px] text-muted">{g.en}</span>
+                    <span className="text-[15px] leading-[1.4] text-fg">{g.th}</span>
+                    <span lang="en" className="text-sm text-muted">{g.en}</span>
                   </span>
                 </label>
               ))}

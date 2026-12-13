@@ -64,7 +64,7 @@ export function UseInSentence({ exercise, vocab, onAnswer, onContinue, result }:
     return (
       <ExerciseShell>
         <Instruction th={exercise.instruction.th} en={exercise.instruction.en} />
-        <div className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-[13px] leading-relaxed text-hint-fg">
+        <div className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-sm leading-relaxed text-hint-fg">
           <p>ข้อนี้ยังเล่นไม่ได้ ข้ามไปก่อนได้</p>
           <div className="mt-2"><button type="button" className={CHIP} onClick={onContinue}>ข้าม</button></div>
         </div>
@@ -94,7 +94,7 @@ export function UseInSentence({ exercise, vocab, onAnswer, onContinue, result }:
     <ExerciseShell onSubmit={check}>
       <Instruction th={exercise.instruction.th} en={exercise.instruction.en} />
       <AudioCard audio={audio} text={entry.word}>
-        <p lang="en" className="break-words text-2xl font-bold leading-snug">{entry.word}</p>
+        <p lang="en" className="break-words text-2xl font-bold leading-[1.4]">{entry.word}</p>
         <p className="text-[15px] leading-relaxed text-muted">{entry.th}</p>
       </AudioCard>
       <p data-testid="sentence-prompt" className="text-pretty text-[15px] leading-relaxed text-fg"><MixedText text={exercise.prompt} /></p>
@@ -119,19 +119,19 @@ export function UseInSentence({ exercise, vocab, onAnswer, onContinue, result }:
         <>
           {/* outline-none: focus is put here by script only (tabIndex -1), the card must look the same as before */}
           <Card ref={models} pad="px-4 py-3" role="group" tabIndex={-1} aria-labelledby={modelsTitle} aria-describedby={ratingHint} className="outline-none">
-            <p id={modelsTitle} className="text-[13px] text-muted">ตัวอย่างประโยค</p>
+            <p id={modelsTitle} className="text-sm text-muted">ตัวอย่างประโยค</p>
             <ul aria-label="ตัวอย่างประโยค" className="mt-1 flex flex-col gap-2.5">
               {samples.map((s) => (
-                <li key={s.en}><p lang="en" className="break-words text-[17px] leading-snug text-fg">{s.en}</p><p className="text-sm leading-relaxed text-muted">{s.th}</p></li>
+                <li key={s.en}><p lang="en" className="break-words text-[17px] leading-[1.4] text-fg">{s.en}</p><p className="text-sm leading-relaxed text-muted">{s.th}</p></li>
               ))}
             </ul>
           </Card>
-          <p id={ratingHint} className="text-[13px] text-muted">เทียบกับตัวอย่าง แล้วประเมินประโยคของตัวเอง</p>
+          <p id={ratingHint} className="text-sm text-muted">เทียบกับตัวอย่าง แล้วประเมินประโยคของตัวเอง</p>
           <SelfRating ref={ratingRow} chosen={rating} locked={locked} onRate={rate} labels={WRITING_LABELS} />
         </>
       ) : (
         <div ref={bottom} className="flex flex-1 flex-col gap-4">
-          <ul aria-label="สิ่งที่ประโยคต้องมี" className="-mt-1 flex flex-col gap-1 text-[13px] font-medium">
+          <ul aria-label="สิ่งที่ประโยคต้องมี" className="-mt-1 flex flex-col gap-1 text-sm font-medium">
             {need(state.hasWord, "มีคำที่กำหนด (รูปใดก็ได้ของคำนี้)")}
             {need(state.enoughWords, `อย่างน้อย ${MIN_SENTENCE_WORDS} คำ (ตอนนี้ ${state.words})`)}
           </ul>

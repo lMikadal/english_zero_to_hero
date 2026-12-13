@@ -122,7 +122,7 @@ export function DrillPlayer({ mode, items, vocab, sink, meta, label, resume = nu
       // a set left midway is resumed today: once something was answered here, × says so before leaving
       leave={sent.size > 0 ? (retest ? LEAVE_RETEST : LEAVE_DRILL) : undefined}
       badge={
-        <p className="self-start rounded-full border border-hint/40 bg-hint-soft px-2.5 py-0.5 text-xs font-medium text-hint-fg">
+        <p className="self-start rounded-full border border-hint/40 bg-hint-soft px-2.5 py-0.5 text-sm font-medium text-hint-fg">
           {retest ? "บททดสอบ" : "บทฝึก"} · {label}
         </p>
       }

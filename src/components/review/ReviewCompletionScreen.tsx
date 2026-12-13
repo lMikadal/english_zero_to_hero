@@ -21,7 +21,7 @@ export function ReviewCompletionScreen({
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-5 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-16">
       <div className="flex flex-col gap-3">
         <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-full border border-good/40 bg-good-soft text-xl font-bold text-good-fg">✓</span>
-        <h1 className="text-2xl font-bold leading-snug">{leftOver ? "จบรอบนี้แล้ว" : "ทวนครบแล้ว"}</h1>
+        <h1 className="text-2xl font-bold leading-[1.4]">{leftOver ? "จบรอบนี้แล้ว" : "ทวนครบแล้ว"}</h1>
       </div>
       <Card pad="px-4 py-1" className="divide-y divide-line">
         <p className="py-3 text-lg font-bold">{`ทวน ${total} ใบ`}</p>

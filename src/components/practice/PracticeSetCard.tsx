@@ -9,7 +9,7 @@ const ROW = "flex min-h-12 items-center justify-between gap-3 rounded-xl border 
 
 export function PracticeSetCard({ overview }: { overview: PracticeSetOverview }) {
   return (
-    <section aria-labelledby="practice-set-title" className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4">
+    <section aria-labelledby="practice-set-title" className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-4">
       <div className="min-w-0">
         <h2 id="practice-set-title" className="text-lg font-semibold">เลือกฝึกเอง</h2>
         <p className="break-words text-sm text-muted">เลือกทักษะ ฝึกชุดละไม่เกิน {PRACTICE_SET_SIZE} ข้อ คละจากบทที่เรียนจบแล้ว</p>
@@ -36,8 +36,8 @@ export function PracticeSetCard({ overview }: { overview: PracticeSetOverview })
           );
         })}
       </div>
-      {overview.laterToday && <p className="text-xs text-muted">บทที่เรียนจบวันนี้จะเข้าชุดฝึกได้ตั้งแต่พรุ่งนี้</p>}
-      <p className="text-xs text-muted">ชุดเดิมทั้งวัน · ทำจบชุดและตอบอย่างน้อยหนึ่งข้อ นับสตรีค</p>
+      {overview.laterToday && <p className="text-sm text-muted">บทที่เรียนจบวันนี้จะเข้าชุดฝึกได้ตั้งแต่พรุ่งนี้</p>}
+      <p className="text-sm text-muted">ชุดเดิมทั้งวัน · ทำจบชุดและตอบอย่างน้อยหนึ่งข้อ นับสตรีค</p>
     </section>
   );
 }

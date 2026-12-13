@@ -152,7 +152,7 @@ describe("MainNav", () => {
       const classes = ring(container)!.className;
       expect(classes).toMatch(/\babsolute\b/);
       expect(classes).toMatch(/\binset-0\b/);
-      expect(classes).toMatch(/\brounded-3xl\b/);
+      expect(classes).toMatch(/\brounded-full\b/);
       expect(classes).toMatch(/\bpointer-events-none\b/);
     });
 

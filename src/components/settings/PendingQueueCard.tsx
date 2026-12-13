@@ -38,7 +38,7 @@ export function PendingQueueCard({ sink }: { sink?: SinkView }) {
     setConfirming(next);
   };
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5">
+    <section aria-labelledby={headingId} className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-5">
       <h2 id={headingId} className="text-lg font-bold">
         รายการที่รอส่ง
       </h2>

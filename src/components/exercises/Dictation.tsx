@@ -45,7 +45,7 @@ export function Dictation({ exercise, onAnswer, onContinue, result, reveal = tru
         spellCheck={false}
         className={`${FIELD} ${fieldToneClass(tone)}`}
       />
-      {seen ? <p className="text-[13px] font-medium"><Mark ok={seen.correct} /></p> : null}
+      {seen ? <p className="text-sm font-medium"><Mark ok={seen.correct} /></p> : null}
       <CheckButton type="submit" hidden={result !== undefined} disabled={empty || sent} />
     </ExerciseShell>
   );

@@ -16,7 +16,7 @@ export function PhonemeIntro({ exercise, onContinue }: ExerciseProps<"phoneme_in
       <Card pad="px-4 py-6" className="text-center">
         <p lang="en-fonipa" className="text-5xl font-bold">{exercise.ipa}</p>
       </Card>
-      <p className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-[13px] leading-relaxed text-hint-fg"><MixedText text={exercise.tipTh} /></p>
+      <p className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-sm leading-relaxed text-hint-fg"><MixedText text={exercise.tipTh} /></p>
       <AudioFallback audio={audio} />
       <CardList>
         {exercise.examples.map((word) => (

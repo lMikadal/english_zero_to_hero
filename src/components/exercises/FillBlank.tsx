@@ -66,7 +66,7 @@ export function FillBlank({ exercise, onAnswer, result, reveal = true }: Exercis
                   aria-invalid={toneOf(i) === "wrong" || undefined}
                   data-state={toneOf(i)}
                   onChange={(e) => setTexts(texts.map((t, j) => (j === i ? e.target.value : t)))}
-                  className={`mx-1 inline-block min-h-11 w-28 max-w-full rounded-[9px] border px-2 text-center align-middle font-medium ${fieldToneClass(toneOf(i))}`}
+                  className={`mx-1 inline-block min-h-11 w-28 max-w-full rounded-xl border px-2 text-center align-middle font-medium ${fieldToneClass(toneOf(i))}`}
                 />
                 {seen ? <span className="mr-1.5"><Mark ok={toneOf(i) === "right"} /></span> : null}
                 {segments[i + 1].lead}

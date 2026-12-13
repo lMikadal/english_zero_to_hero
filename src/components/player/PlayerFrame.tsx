@@ -79,7 +79,7 @@ export function PlayerFrame({
             <Link ref={exit} href="/" onClick={onExit} aria-label="ออก กลับหน้าแรก" className="-ml-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-xl text-muted">
               <span aria-hidden="true">×</span>
             </Link>
-            <h2 ref={headingRef} tabIndex={-1} className="flex min-w-0 flex-1 items-center justify-between text-[13px] font-normal text-muted outline-none">
+            <h2 ref={headingRef} tabIndex={-1} className="flex min-w-0 flex-1 items-center justify-between text-sm font-normal text-muted outline-none">
               {modeLabel && <span className="sr-only">{modeLabel}, </span>}
               <span className="font-medium">{title}</span>
               <span>ข้อ {x} / {total}</span>

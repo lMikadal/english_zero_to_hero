@@ -16,7 +16,7 @@ export function SegmentedChoice<T extends string>({ label, name, options, value,
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <p id={labelId} className="text-base text-muted">{label}</p>
-      <div role="radiogroup" aria-labelledby={labelId} className="grid gap-1 rounded-2xl border border-line bg-surface p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
+      <div role="radiogroup" aria-labelledby={labelId} className="grid gap-1 rounded-[20px] border border-line bg-surface p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
         {options.map((o) => (
           <label
             key={o.value}

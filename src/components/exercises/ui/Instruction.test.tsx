@@ -16,7 +16,7 @@ describe("Instruction", () => {
 
   it("an instruction without a line break renders exactly as before (one bold heading, MixedText for English runs)", () => {
     const { container } = render(<Instruction th="ฟังแล้วเลือก (เช่น sit กับ seat)" en="Listen and choose" />);
-    expect(container.innerHTML).toMatchInlineSnapshot(`"<header><h3 class="text-[17px] font-bold leading-snug text-fg">ฟังแล้วเลือก (เช่น <span lang="en">sit</span> กับ <span lang="en">seat</span>)</h3><p lang="en" class="mt-0.5 text-[13px] text-muted">Listen and choose</p></header>"`);
+    expect(container.innerHTML).toMatchInlineSnapshot(`"<header><h3 class="text-[17px] font-bold leading-[1.4] text-fg">ฟังแล้วเลือก (เช่น <span lang="en">sit</span> กับ <span lang="en">seat</span>)</h3><p lang="en" class="mt-0.5 text-sm text-muted">Listen and choose</p></header>"`);
   });
 
   describe("an instruction with line breaks", () => {

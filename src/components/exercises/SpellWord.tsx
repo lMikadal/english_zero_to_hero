@@ -36,7 +36,7 @@ export function SpellWord({ exercise, vocab, onAnswer, onContinue, result, revea
     return (
       <ExerciseShell>
         <Instruction th={exercise.instruction.th} en={exercise.instruction.en} />
-        <div className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-[13px] leading-relaxed text-hint-fg">
+        <div className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-sm leading-relaxed text-hint-fg">
           <p>ข้อนี้ยังเล่นไม่ได้ ข้ามไปก่อนได้</p>
           <div className="mt-2"><button type="button" className={CHIP} onClick={onContinue}>ข้าม</button></div>
         </div>
@@ -56,7 +56,7 @@ export function SpellWord({ exercise, vocab, onAnswer, onContinue, result, revea
       <Instruction th={exercise.instruction.th} en={exercise.instruction.en} />
       <AudioCard audio={audio} text={word} />
       {audio.unavailable ? (
-        <div className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-[13px] leading-relaxed text-hint-fg">
+        <div className="rounded-xl border border-hint/40 bg-hint-soft p-3.5 text-sm leading-relaxed text-hint-fg">
           <p>{NO_AUDIO_NOTE}</p>
           <p data-testid="spelling-hint" className="mt-1.5 flex flex-col gap-0.5 text-[15px]">
             <span>คำใบ้ ({hint.letters} ตัวอักษร)</span>
@@ -65,8 +65,8 @@ export function SpellWord({ exercise, vocab, onAnswer, onContinue, result, revea
         </div>
       ) : null}
       <Card pad="px-4 py-3">
-        <p className="text-[13px] text-muted">ความหมาย</p>
-        <p className="text-xl font-medium leading-snug text-fg">{entry.th}</p>
+        <p className="text-sm text-muted">ความหมาย</p>
+        <p className="text-xl font-medium leading-[1.4] text-fg">{entry.th}</p>
       </Card>
       <input
         type="text"
@@ -83,7 +83,7 @@ export function SpellWord({ exercise, vocab, onAnswer, onContinue, result, revea
         spellCheck={false}
         className={`${FIELD} ${fieldToneClass(tone)}`}
       />
-      {seen ? <p className="text-[13px] font-medium"><Mark ok={seen.correct} /></p> : null}
+      {seen ? <p className="text-sm font-medium"><Mark ok={seen.correct} /></p> : null}
       {seen && !seen.correct ? <SpellingDiff typed={text} spellings={entry.spellings ?? [word]} /> : null}
       <CheckButton type="submit" hidden={result !== undefined} disabled={empty || sent} />
     </ExerciseShell>
@@ -96,18 +96,18 @@ function SpellingDiff({ typed, spellings }: { typed: string; spellings: readonly
   return (
     <Card data-testid="spelling-diff" pad="px-4 py-3" className="flex flex-col gap-2">
       <p className="flex items-baseline justify-between gap-3">
-        <span className="text-[13px] text-muted">คำที่ถูก</span>
+        <span className="text-sm text-muted">คำที่ถูก</span>
         <span lang="en" className={LETTERS}>
           {diff.target.map((c, i) => (c.ok ? <span key={i}>{c.ch}</span> : <mark key={i} className="bg-transparent font-bold text-fg underline decoration-2 underline-offset-4">{c.ch}</mark>))}
         </span>
       </p>
       <p className="flex items-baseline justify-between gap-3">
-        <span className="text-[13px] text-muted">ที่พิมพ์</span>
+        <span className="text-sm text-muted">ที่พิมพ์</span>
         <span lang="en" className={LETTERS}>
           {diff.typed.map((c, i) => (c.ok ? <span key={i}>{c.ch}</span> : <del key={i} className="text-muted">{c.ch}</del>))}
         </span>
       </p>
-      <p className="text-[13px] leading-relaxed text-muted">
+      <p className="text-sm leading-relaxed text-muted">
         {diff.fix.length > 0 ? `ดูตัวอักษรที่ ${diff.fix.join(", ")} ของคำที่ถูก (ขีดเส้นใต้)` : "มีตัวอักษรเกินมา (ขีดฆ่า)"}
       </p>
     </Card>

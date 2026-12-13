@@ -85,7 +85,7 @@ export default async function PracticePage() {
   return (
     <main className="mx-auto flex max-w-md flex-col gap-5 px-4 pt-14">
       <header className="flex flex-col gap-1.5">
-        <h1 className="text-2xl font-bold tracking-tight">ฝึกเพิ่ม</h1>
+        <h1 className="text-2xl leading-[1.4] font-bold tracking-tight">ฝึกเพิ่ม</h1>
         <p className="text-sm text-muted">เล่นทั้งบทจนจบและตอบอย่างน้อยหนึ่งข้อ นับสตรีค · เล่นทีละทักษะไม่นับ · คะแนนเดิมของบทไม่เปลี่ยน</p>
       </header>
       <PracticeReviewCard summary={summary} />
@@ -96,12 +96,12 @@ export default async function PracticePage() {
       {sets ? <PracticeSetCard overview={sets} /> : null}
       <h2 className="text-base font-medium text-muted">เล่นบทที่เรียนแล้วซ้ำ</h2>
       {rows.length === 0 ? (
-        <div className="flex flex-col gap-4 rounded-2xl border border-line bg-card p-5">
+        <div className="flex flex-col gap-4 rounded-[20px] border border-line bg-card p-5">
           <p className="text-base">ยังไม่มีบทที่เรียนจบ เรียนบทแรกให้จบก่อน</p>
           <Link href="/today" className={buttonClass("primary")}>ไปบทเรียนวันนี้</Link>
         </div>
       ) : (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+        <ul className="divide-y divide-line overflow-hidden rounded-[20px] border border-line bg-card">
           {rows.map(({ day, score, lesson }) => (
             <li key={day}>
               {lesson ? (
@@ -109,7 +109,7 @@ export default async function PracticePage() {
                   <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
                     <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full border border-good/40 bg-good-soft text-sm font-bold text-good-fg">{day}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-xs text-muted">วันที่ {day}</span>
+                      <span className="block text-sm text-muted">วันที่ {day}</span>
                       <span lang="en" className="block break-words text-base font-semibold">{lesson.title.en}</span>
                       <span className="block break-words text-sm text-muted"><MixedText text={lesson.title.th} /></span>
                     </span>
