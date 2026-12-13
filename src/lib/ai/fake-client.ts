@@ -1,7 +1,7 @@
 // A scriptable ClaudePort for unit, integration and (later) e2e tests: a queue of canned results, and a record of
 // every request it received. Inject it through handler deps (like PictureSource in src/lib/server/rewards-handler.ts)
 // or get it from getClaudePort() with AI_CLIENT=fake (refused in production by config.ts).
-import type { AiErrorCode, AiUsage, ClaudePort, CompleteOk, CompleteRequest, CompleteResult } from "./port";
+import type { AiErrorCode, AiUsage, ClaudePort, CompleteError, CompleteOk, CompleteRequest, CompleteResult } from "./port";
 
 const NO_USAGE: AiUsage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
 
@@ -14,8 +14,9 @@ export function fakeOk(value: unknown, over: Partial<Omit<CompleteOk, "kind">> =
   return { ...base, ...over };
 }
 
-export function fakeError(code: AiErrorCode): CompleteResult {
-  return { kind: "error", code };
+/** An error result; `billed` = the usage and model the API reported with it (a truncated or refused answer). */
+export function fakeError(code: AiErrorCode, billed: Pick<CompleteError, "usage" | "model"> = {}): CompleteResult {
+  return { kind: "error", code, ...billed };
 }
 
 export class FakeClaudePort implements ClaudePort {

@@ -54,4 +54,11 @@ describe("FakeClaudePort", () => {
     expect(fake.remaining).toBe(1);
     expect(fake.calls).toHaveLength(1);
   });
+
+  it("can script an error that carries what the API billed (usage and model)", async () => {
+    const usage = { input: 10, output: 20, cacheRead: 0, cacheWrite: 0 };
+    const fake = new FakeClaudePort([fakeError("ai_truncated", { usage, model: "claude-sonnet-5-5" }), fakeError("ai_busy")]);
+    expect(await fake.complete(req("x"))).toEqual({ kind: "error", code: "ai_truncated", usage, model: "claude-sonnet-5-5" });
+    expect(await fake.complete(req("y"))).toEqual({ kind: "error", code: "ai_busy" });
+  });
 });

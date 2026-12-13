@@ -9,6 +9,7 @@ const scratchUrl = withDatabaseName(testDatabaseUrl(), `${new URL(testDatabaseUr
 
 const EXPECTED_TABLES = [
   "activity_days",
+  "ai_calls",
   "attempts",
   "check_ins",
   "checkpoint_results",
