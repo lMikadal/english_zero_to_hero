@@ -30,14 +30,14 @@ export function SpeakAnswer({ exercise, onAnswer, result, reveal = true }: Exerc
     <ExerciseShell>
       <Instruction th={exercise.instruction.th} en={exercise.instruction.en} />
       <AudioCard audio={audio} text={exercise.prompt}>
-        <p lang="en" className="whitespace-pre-line break-words text-xl font-bold leading-snug">{exercise.prompt}</p>
+        <p lang="en" className="whitespace-pre-line break-words text-xl font-bold leading-[1.4]">{exercise.prompt}</p>
       </AudioCard>
-      <p className="text-[13px] text-muted">ลองพูดตอบออกเสียงแล้วประเมินตัวเอง</p>
+      <p className="text-sm text-muted">ลองพูดตอบออกเสียงแล้วประเมินตัวเอง</p>
       {/* there is no recorded model answer to compare with; hidden when answers are concealed (checkpoint, retest) */}
       {reveal ? <RecordCompare resetKey={exercise.id} compare={false} /> : null}
       {revealed && reveal ? (
         <Card pad="p-3.5">
-          <p className="text-[13px] text-muted">ตัวอย่างคำตอบ</p>
+          <p className="text-sm text-muted">ตัวอย่างคำตอบ</p>
           <p lang="en" className="break-words text-lg text-fg">{exercise.sampleAnswer}</p>
         </Card>
       ) : null}

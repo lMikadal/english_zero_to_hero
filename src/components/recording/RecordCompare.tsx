@@ -6,7 +6,7 @@
 // Layout: one main button whose label follows the state (focus stays on it), a second button only once there is a recording,
 // and a status line that is always there: the block keeps its height while recording, so nothing under it moves.
 import { useEffect, useId, useRef } from "react";
-import { CHIP } from "@/components/ui/button-styles";
+import { CHIP, ICON_GLYPH } from "@/components/ui/button-styles";
 import { useAudio } from "@/lib/audio/context";
 import { usePlaybackScope } from "@/lib/recording/playback-scope";
 import { MAX_RECORDING_SECONDS, canRetry, type RecordFailure, type RecorderState } from "@/lib/recording/state";
@@ -86,11 +86,11 @@ function RecordBlock({ compare }: { compare: boolean }) {
   const seconds = state.phase === "recording" || state.phase === "finishing" ? state.seconds : null;
 
   return (
-    <section aria-labelledby={titleId} className="flex flex-col gap-2 rounded-[14px] border border-line bg-card px-4 py-3">
+    <section aria-labelledby={titleId} className="flex flex-col gap-2 rounded-[20px] border border-line bg-card px-4 py-3">
       <div className="flex items-baseline justify-between gap-3">
         <h2 id={titleId} className="text-[15px] font-semibold text-fg">อัดเสียงของฉัน</h2>
         {seconds !== null ? (
-          <span role="timer" className="shrink-0 text-[13px] font-medium tabular-nums text-bad-fg">
+          <span role="timer" className="shrink-0 text-sm font-medium tabular-nums text-bad-fg">
             <span aria-hidden="true">{"● "}</span>{`${clock(seconds)} / ${clock(MAX_RECORDING_SECONDS)}`}
           </span>
         ) : null}
@@ -99,14 +99,14 @@ function RecordBlock({ compare }: { compare: boolean }) {
         <div className="flex flex-wrap gap-2">
           {/* aria-disabled, not disabled: a disabled button loses the keyboard focus, and it would not come back */}
           <button ref={main} type="button" className={`${mainButton.cls} aria-disabled:opacity-60`} aria-disabled={mainButton.disabled || undefined} onClick={mainButton.disabled ? undefined : mainButton.onClick}>
-            {mainButton.icon ? <span aria-hidden="true" className="text-[11px]">{mainButton.icon}</span> : null}
+            {mainButton.icon ? <span aria-hidden="true" className={ICON_GLYPH}>{mainButton.icon}</span> : null}
             {mainButton.label}
           </button>
           {state.phase === "recorded" ? <button type="button" className={CHIP} onClick={retake}>อัดใหม่</button> : null}
         </div>
       ) : null}
-      <p role="status" className={`min-h-[1.625em] text-[13px] leading-relaxed ${failed ? "text-hint-fg" : "text-muted"}`}>{statusText(state, compare)}</p>
-      <p className="text-xs text-muted">{PRIVACY_NOTE}</p>
+      <p role="status" className={`min-h-[1.625em] text-sm leading-relaxed ${failed ? "text-hint-fg" : "text-muted"}`}>{statusText(state, compare)}</p>
+      <p className="text-sm text-muted">{PRIVACY_NOTE}</p>
     </section>
   );
 }

@@ -8,7 +8,7 @@ import { Mark } from "./ui/Mark";
 import { shuffleSeeded } from "./ui/shuffle";
 import { rightWrong, toneClass, type Tone } from "./ui/tone";
 
-const OPTION = "relative flex min-h-12 w-full items-center justify-between gap-2 rounded-[11px] border px-3 py-3 text-left text-[15px] font-medium";
+const OPTION = "relative flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border px-3 py-3 text-left text-[15px] font-medium";
 
 export function VocabMatch({ exercise, vocab, onAnswer, result, reveal = true }: ExerciseProps<"vocab_match">) {
   const seen = shown(result, reveal);
@@ -75,7 +75,7 @@ export function VocabMatch({ exercise, vocab, onAnswer, result, reveal = true }:
   return (
     <ExerciseShell>
       <Instruction th={exercise.instruction.th} en={exercise.instruction.en} />
-      <p className="text-xs text-muted">แตะคำภาษาอังกฤษ แล้วแตะความหมายภาษาไทย แตะคู่ที่จับแล้วเพื่อยกเลิก</p>
+      <p className="text-sm text-muted">แตะคำภาษาอังกฤษ แล้วแตะความหมายภาษาไทย แตะคู่ที่จับแล้วเพื่อยกเลิก</p>
       <div className="grid grid-cols-2 gap-2.5">
         <div role="group" aria-label="คำภาษาอังกฤษ" className="flex flex-col gap-2">
           {ids.map((id) => {

@@ -11,9 +11,9 @@ export function StatusScreen({ icon, title, children, actions, underNav = false 
     <main className={underNav ? "mx-auto flex max-w-md flex-col px-5 pt-12" : "mx-auto flex min-h-dvh max-w-md flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-12"}>
       <div className={`flex flex-col items-center justify-center gap-4 px-2 pb-10 text-center ${underNav ? "" : "flex-1"}`}>
         {icon ? (
-          <span aria-hidden="true" className="flex size-16 items-center justify-center rounded-full border border-line bg-card text-2xl">{icon}</span>
+          <span aria-hidden="true" className="flex size-16 items-center justify-center rounded-full border border-line bg-card text-2xl leading-[1.4]">{icon}</span>
         ) : null}
-        {title ? <h1 className="text-xl font-bold leading-snug text-fg">{title}</h1> : null}
+        {title ? <h1 className="text-xl font-bold leading-[1.4] text-fg">{title}</h1> : null}
         {children}
       </div>
       <div className="flex flex-col gap-2.5">{actions}</div>

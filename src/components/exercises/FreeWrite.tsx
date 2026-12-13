@@ -39,7 +39,7 @@ export function FreeWrite({ exercise, onAnswer, result }: ExerciseProps<"free_wr
         onChange={(e) => setText(e.target.value)}
         className="min-h-36 w-full rounded-xl border border-control bg-surface p-3.5 text-base leading-normal text-fg read-only:bg-card"
       />
-      <p data-testid="word-count" className={`-mt-2 text-[13px] font-medium ${enough ? "text-good-fg" : "text-muted"}`}>
+      <p data-testid="word-count" className={`-mt-2 text-sm font-medium ${enough ? "text-good-fg" : "text-muted"}`}>
         {words} / {exercise.minWords} คำ
       </p>
       {exercise.checklist ? (

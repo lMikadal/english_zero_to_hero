@@ -45,8 +45,8 @@ export function MainNav() {
   return (
     <nav aria-label="เมนูหลัก" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <div className="nav-track relative mx-auto h-16 max-w-md" style={style}>
-        <div aria-hidden="true" className={`absolute inset-0 rounded-3xl border border-line bg-surface ${active >= 0 ? "nav-notch" : ""}`} />
-        {active >= 0 && <div aria-hidden="true" className="nav-ring pointer-events-none absolute inset-0 rounded-3xl" />}
+        <div aria-hidden="true" className={`absolute inset-0 rounded-full border border-line bg-surface ${active >= 0 ? "nav-notch" : ""}`} />
+        {active >= 0 && <div aria-hidden="true" className="nav-ring pointer-events-none absolute inset-0 rounded-full" />}
         {/* before the links: the current link is drawn over the circle, so its focus ring is not covered */}
         {active >= 0 && (
           <span aria-hidden="true" className="nav-dot pointer-events-none absolute -top-[23px] flex size-[54px] -translate-x-1/2 items-center justify-center rounded-full bg-accent text-on-accent">
@@ -72,7 +72,7 @@ export function MainNav() {
                   ) : (
                     <>
                       <Icon name={item.icon} className="size-5" />
-                      <span className="text-xs font-medium">{item.label}</span>
+                      <span className="text-sm font-medium">{item.label}</span>
                     </>
                   )}
                 </Link>

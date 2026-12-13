@@ -41,9 +41,9 @@ export function MinimalPair({ exercise, onAnswer, onContinue, result, reveal = t
         return (
           <Card key={i} role="group" aria-label={`ข้อ ${i + 1}`} tone={itemTone === "right" || itemTone === "wrong" ? itemTone : "idle"} pad="p-3" className="flex flex-col gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-xs font-medium text-muted">คู่ที่ {i + 1}</p>
+              <p className="text-sm font-medium text-muted">คู่ที่ {i + 1}</p>
               <PlayButtons audio={audio} text={pair[pair.answer]} />
-              {itemOk !== undefined ? <span className={`ml-auto text-xs font-medium ${itemOk ? "text-good-fg" : "text-bad-fg"}`}><Mark ok={itemOk} /></span> : null}
+              {itemOk !== undefined ? <span className={`ml-auto text-sm font-medium ${itemOk ? "text-good-fg" : "text-bad-fg"}`}><Mark ok={itemOk} /></span> : null}
             </div>
             <div role="radiogroup" aria-label={`คู่ที่ ${i + 1}`} data-state={itemTone} onKeyDown={(e) => { if (!locked) radioKeys(e, 2, pickIndex, (n) => choose(i, n === 0 ? "a" : "b")); }} className="grid grid-cols-2 gap-2">
               {(["a", "b"] as const).map((side, si) => {
