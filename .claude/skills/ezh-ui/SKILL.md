@@ -17,7 +17,7 @@ One Thai adult, a beginner in English, studying about 20 minutes a day for 365 d
 ## Rules people must keep
 - Every screen works at 360px wide with no sideways scroll, in light and dark.
 - Touch targets are at least 44px high (`min-h-11`); the main action of a screen sits where a thumb reaches, and the answer bar and "ถัดไป" stay fixed at the bottom of a lesson.
-- Green and red mean correct and wrong only, always with a ✓ or ✗ as well. The accent colour marks the one main action of a screen.
+- Green and red mean correct and wrong only, always with a ✓ or ✗ as well. The `pic-green`/`pic-red` tokens exist only inside word pictures (`content/jigsaw/`), never on a screen (`src/lib/theme/picture-colours.test.ts`). The accent colour marks the one main action of a screen.
 - Fonts: Noto Sans Thai (Thai), Inter (English), Noto Sans (IPA). Changing a typeface is the owner's decision.
 - One component for one job. Look in `src/components/ui/` before making a new one.
 - Motion only answers an action or marks a result, and is switched off under `prefers-reduced-motion`.
