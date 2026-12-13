@@ -51,7 +51,8 @@ describe("picture-only colours", () => {
   it("are not Tailwind colours, so the colour guard rejects them as classes on any screen", () => {
     expect(css).not.toMatch(/--color-pic-/);
     const TOKENS = [...css.matchAll(/--color-([a-z-]+): var\(/g)].map((m) => m[1]);
-    for (const cls of ['className="bg-pic-green"', 'className="text-pic-red"', 'className="fill-pic-green-soft"']) {
+    // built at run time: as literals they would trip the colour guard's own scan of src/ (color-scan.test.ts)
+    for (const cls of [["bg", "pic-green"], ["text", "pic-red"], ["fill", "pic-green-soft"]].map(([p, t]) => `className="${p}-${t}"`)) {
       expect(findColorViolations(cls, TOKENS), cls).not.toEqual([]);
     }
   });

@@ -28,6 +28,11 @@
   --bad-soft: #fbe6e8;
   --hint-soft: #f6eeda;
   --ring: #3557d6;
+  /* Picture-only (word pictures, src/lib/content/jigsaw-schema.ts): a leaf green and a tomato red, never a UI colour. */
+  --pic-green: #4a8a2a;
+  --pic-green-soft: #e6f0dc;
+  --pic-red: #c24a2b;
+  --pic-red-soft: #fbe5dc;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -52,6 +57,10 @@
     --bad-soft: #2e1b1f;
     --hint-soft: #2b2414;
     --ring: #7c9cff;
+    --pic-green: #8cc265;
+    --pic-green-soft: #1f2a16;
+    --pic-red: #ef7a52;
+    --pic-red-soft: #33201a;
   }
 }
 
@@ -76,9 +85,14 @@
   --bad-soft: #2e1b1f;
   --hint-soft: #2b2414;
   --ring: #7c9cff;
+  --pic-green: #8cc265;
+  --pic-green-soft: #1f2a16;
+  --pic-red: #ef7a52;
+  --pic-red-soft: #33201a;
 }
 
-/* Only the semantic colours exist as utilities (bg-card, text-fg, border-line ...): the default palette is removed. */
+/* Only the semantic colours exist as utilities (bg-card, text-fg, border-line ...): the default palette is removed.
+   The picture-only --pic-* colours are deliberately NOT utilities (src/lib/theme/picture-colours.test.ts). */
 @theme inline {
   --color-*: initial;
   --color-bg: var(--bg);
