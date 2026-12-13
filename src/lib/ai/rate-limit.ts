@@ -4,8 +4,9 @@
 //   and every row of the last hour counts. A request refused by this limit writes nothing, so refusals cannot feed it.
 // - In flight = a row with finished_at NULL. The handler inserts it (under the profile row lock, in a short transaction)
 //   before the call and fills it in after. A row left unfinished for AI_IN_FLIGHT_STALE_MS (the server crashed or the
-//   final update failed) no longer blocks; it stays as a cost-0 `ai_unavailable` row. The call itself is aborted at
-//   AI_CALL_DEADLINE_MS, before its marker goes stale, so a live call is never overtaken by a second one.
+//   final update failed) no longer blocks; it stays as an `ai_unavailable` row at the call's maximum cost (ledger.ts
+//   startCall). The call itself is aborted AI_CALL_DEADLINE_MS after the instant the marker was stamped (with the lock
+//   held), before its marker goes stale, so a live call is never overtaken by a second one.
 import { and, eq, gt } from "drizzle-orm";
 import { aiCalls, type AiFeature } from "@/db/schema";
 import type { DbOrTx } from "@/db/types";

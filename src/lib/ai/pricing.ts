@@ -85,9 +85,9 @@ export function estimateInputTokens(req: Pick<CompleteRequest, "system" | "messa
 }
 
 /** Sonnet and Opus go out with a server-side fallback (client.ts): another model may answer, at its own price. */
-const HAS_FALLBACK: ReadonlySet<string> = new Set(["claude-sonnet-5-5", "claude-opus-5-5"]);
+export const HAS_FALLBACK: ReadonlySet<string> = new Set(["claude-sonnet-5-5", "claude-opus-5-5"]);
 /** Not in the price table: costMicroUsd prices it at the highest known rate of each kind. */
-const FALLBACK_PRICE_ID = "server-side-fallback";
+export const FALLBACK_PRICE_ID = "server-side-fallback";
 
 /**
  * The most one call can cost: its estimated input plus the full max_tokens, priced at the highest known rate when a

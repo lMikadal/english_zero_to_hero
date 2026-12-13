@@ -27,7 +27,7 @@ const right: Record<string, unknown> = {
   w001: { inputIssue: "none", errors: [{ type: "missing_word", original: "is teacher", fix: "is a teacher", explainTh: "ต้องมี a" }], corrected: "My sister is a teacher.", verdict: "minor_errors", praiseTh: "ดี" },
   w002: { inputIssue: "none", errors: [], corrected: "I like rice.", verdict: "correct", praiseTh: "ดี" },
 };
-const overCorrects = { inputIssue: "none", errors: [{ type: "word_choice", original: "like", fix: "love", explainTh: "x" }], corrected: "I love rice.", verdict: "minor_errors", praiseTh: "ดี" };
+const overCorrects = { inputIssue: "none", errors: [{ type: "word_choice", original: "like", fix: "love", explainTh: "ใช้ love ดีกว่า" }], corrected: "I love rice.", verdict: "minor_errors", praiseTh: "ดี" };
 
 function result(model: ResultFile["model"], outputs: Record<string, unknown>, cost: number, over: Partial<ResultFile> = {}): ResultFile {
   const runs: Record<string, ItemRun> = Object.fromEntries(

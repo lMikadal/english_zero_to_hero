@@ -13,10 +13,11 @@ import { getCheckpointGate } from "@/db/queries/checkpoints";
 import { getProfile } from "@/db/queries/progress";
 import { withTransactionRetry } from "@/db/queries/tx";
 import { checkBudget, monthSpendMicroUsd } from "@/lib/ai/budget";
-import { getClaudePort } from "@/lib/ai/client";
-import { readAiConfig, type AiConfig, type AiEnv } from "@/lib/ai/config";
+import { createClaudeClient, type ClaudeClientOptions } from "@/lib/ai/client";
+import { aiApiKey, readAiConfig, type AiEnv } from "@/lib/ai/config";
 import { callRecordFor, finishCall, recordCall, startCall } from "@/lib/ai/ledger";
 import type { ClaudePort, CompleteResult } from "@/lib/ai/port";
+import { maxCallCostMicroUsd } from "@/lib/ai/pricing";
 import { AI_CALL_DEADLINE_MS, rateLimitDecision, recentCalls } from "@/lib/ai/rate-limit";
 import { echoWritingPort } from "@/lib/ai/writing/dev-fake";
 import { interpretWritingResult } from "@/lib/ai/writing/outcome";
@@ -43,7 +44,8 @@ export type WritingFeedbackDeps = HandlerDeps & {
   /** default: the real client, or the canned echo checker with AI_CLIENT=fake (never in production) */
   port?: ClaudePort;
   content?: WritingFeedbackContent;
-  /** the wall clock for the finish time and latency (default: Date); `now` is the start */
+  /** the wall clock (default: Date): read once the profile lock is held (the marker's time, the rate limit, the month and
+   *  the call's deadline), then before and after the call; `now` (the request time) is not used for those */
   clock?: () => Date;
 };
 
@@ -54,9 +56,21 @@ export type WritingFeedbackResult =
 const fail = (code: WritingFeedbackErrorCode, headers?: Record<string, string>): WritingFeedbackResult =>
   headers ? { status: writingFeedbackStatus(code), body: { ok: false, code }, headers } : { status: writingFeedbackStatus(code), body: { ok: false, code } };
 
-function defaultPort(env: AiEnv, config: AiConfig): ClaudePort | null {
-  return config.client === "fake" ? echoWritingPort() : getClaudePort(env);
+/**
+ * The route's client: null without a key; the canned echo checker with AI_CLIENT=fake (refused in production by
+ * config.ts); otherwise the real adapter with NO SDK retry, so one request is at most one billable API request and the
+ * hourly limit of 20 is exactly 20 requests (other options are the app defaults). `fetch` is for tests only.
+ */
+export function writingPortFor(env: AiEnv, opts: Pick<ClaudeClientOptions, "fetch"> = {}): ClaudePort | null {
+  const config = readAiConfig(env);
+  const apiKey = aiApiKey(env);
+  if (!config.hasKey || apiKey === undefined) return null;
+  if (config.client === "fake") return echoWritingPort();
+  return createClaudeClient({ apiKey, maxRetries: 0, ...(opts.fetch ? { fetch: opts.fetch } : {}) });
 }
+
+/** Failures without usage that may still have been billed (the request may have reached the API): priced at the maximum. */
+const MAYBE_BILLED = new Set(["ai_timeout", "ai_unavailable"]);
 
 const errorName = (e: unknown) => (e instanceof Error ? e.name : "unknown");
 
@@ -64,12 +78,12 @@ export async function handleWritingFeedback(body: unknown, deps: WritingFeedback
   const parsed = writingFeedbackRequestSchema.safeParse(body);
   if (!parsed.success) return { status: 400, body: { error: "invalid_body" } };
   const { day, exerciseId, text } = parsed.data;
-  const { db, userId, now, content = repoContent, clock = () => new Date() } = deps;
+  const { db, userId, content = repoContent, clock = () => new Date() } = deps;
 
   const env = deps.env ?? process.env;
   const config = readAiConfig(env);
   if (!config.writing.on) return fail("ai_not_configured");
-  const port = deps.port ?? defaultPort(env, config);
+  const port = deps.port ?? writingPortFor(env);
   if (!port) return fail("ai_not_configured");
   const model = config.writing.model;
 
@@ -94,37 +108,48 @@ export async function handleWritingFeedback(body: unknown, deps: WritingFeedback
     }
   }
   const request = buildWritingRequest({ model, prompt: ex.prompt, learnerText: text, level: lesson.cefr, targetWords });
+  // what the in-flight row holds until the call is finished, and what a no-usage timeout records (pessimistic on purpose)
+  const maxCost = maxCallCostMicroUsd(request);
 
   // Short check-and-insert under the profile row lock (the lock order of lesson completion); never held during the call.
-  type Gate = { kind: "locked" } | { kind: "busy"; retryAfterSeconds: number } | { kind: "cap" } | { kind: "go"; id: string };
+  // `startedAt` is read with the lock held (a wait for the lock does not age the marker), and the call's deadline is
+  // counted from that same instant: the marker always outlives the call (AI_CALL_DEADLINE_MS < AI_IN_FLIGHT_STALE_MS).
+  type Gate = { kind: "locked" } | { kind: "busy"; retryAfterSeconds: number } | { kind: "cap" } | { kind: "go"; id: string; startedAt: Date };
   const gate = await withTransactionRetry(db, async (tx): Promise<Gate> => {
     const profile = await getProfile(tx, userId, { lock: "update" });
+    const startedAt = clock();
     const { playableDay } = await getCheckpointGate(tx, userId, profile, content);
     if (!isDayUnlocked(day, playableDay)) return { kind: "locked" };
-    const rate = rateLimitDecision(await recentCalls(tx, userId, "writing", now), now);
+    const rate = rateLimitDecision(await recentCalls(tx, userId, "writing", startedAt), startedAt);
     if (!rate.ok) return { kind: "busy", retryAfterSeconds: rate.retryAfterSeconds };
-    if (config.monthlyCapUsd !== null && checkBudget(config, await monthSpendMicroUsd(tx, userId, now)) === "cap_reached") {
-      await recordCall(tx, callRecordFor({ kind: "error", code: "ai_cap_reached" }, { userId, feature: "writing", request, now }));
+    if (config.monthlyCapUsd !== null && checkBudget(config, await monthSpendMicroUsd(tx, userId, startedAt)) === "cap_reached") {
+      await recordCall(tx, callRecordFor({ kind: "error", code: "ai_cap_reached" }, { userId, feature: "writing", request, now: startedAt }));
       return { kind: "cap" };
     }
-    return { kind: "go", id: await startCall(tx, { userId, feature: "writing", model, createdAt: now }) };
+    return { kind: "go", id: await startCall(tx, { userId, feature: "writing", model, createdAt: startedAt, costMicroUsd: maxCost }), startedAt };
   });
   if (gate.kind === "locked") return fail("locked_day");
   if (gate.kind === "busy") return fail("ai_busy", { "Retry-After": String(gate.retryAfterSeconds) });
   if (gate.kind === "cap") return fail("ai_cap_reached");
 
   const started = clock();
+  const abort = new AbortController();
+  const deadline = setTimeout(() => abort.abort(), Math.max(0, gate.startedAt.getTime() + AI_CALL_DEADLINE_MS - started.getTime()));
   let result: CompleteResult;
   try {
-    result = await port.complete({ ...request, signal: AbortSignal.timeout(AI_CALL_DEADLINE_MS) });
+    result = await port.complete({ ...request, signal: abort.signal });
   } catch (e) {
     // a bug, not an API failure: the learner gets a normal error, the log gets the error's name only
     console.error("[ai writing] the Claude port threw", { error: errorName(e) });
     result = { kind: "error", code: "ai_unavailable" };
+  } finally {
+    clearTimeout(deadline);
   }
   const finished = clock();
   const { reply, ledger } = interpretWritingResult(result, text);
-  const record = callRecordFor(ledger, { userId, feature: "writing", request, now });
+  const record = callRecordFor(ledger, { userId, feature: "writing", request, now: gate.startedAt });
+  // no usage but maybe billed (timeout, network, a throwing port): record the maximum, never too little (plan 3.9)
+  if (ledger.kind === "error" && !ledger.usage && MAYBE_BILLED.has(ledger.code)) record.costMicroUsd = maxCost;
   await finishCall(db, gate.id, record, finished);
 
   if (reply.ok) return { status: 200, body: reply };

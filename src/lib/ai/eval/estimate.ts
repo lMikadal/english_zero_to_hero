@@ -9,7 +9,7 @@
 //   answer of the model under test (its max_tokens). Without JUDGE_MODEL it is priced as the most expensive model.
 import { AI_MODELS, type AiModel } from "../config";
 import type { CompleteRequest } from "../port";
-import { REQUEST_OVERHEAD_TOKENS, costMicroUsd, estimateInputTokens, estimateTokens, maxCallCostMicroUsd } from "../pricing";
+import { FALLBACK_PRICE_ID, HAS_FALLBACK, REQUEST_OVERHEAD_TOKENS, costMicroUsd, estimateInputTokens, estimateTokens, maxCallCostMicroUsd } from "../pricing";
 import { WRITING_MAX_TOKENS, buildWritingRequest } from "../writing/prompt";
 import type { EvalItem } from "./dataset";
 import { JUDGE_MAX_TOKENS, JUDGE_SYSTEM_PROMPT, JUDGE_FORMAT, JUDGE_TRIES } from "./judge";

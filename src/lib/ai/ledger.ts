@@ -52,20 +52,21 @@ export async function recordCall(db: DbOrTx, r: CallRecord): Promise<void> {
 
 /**
  * The in-flight marker of a feature route (src/lib/ai/rate-limit.ts): a row inserted BEFORE the call, unfinished
- * (finished_at NULL), cost 0 and outcome `ai_unavailable`, so a call that never comes back (the server crashed) stays
- * an honest cost-0 failure. finishCall fills it in. Returns the row id.
+ * (finished_at NULL), outcome `ai_unavailable` and the call's MAXIMUM possible cost (pricing.ts maxCallCostMicroUsd), so
+ * a call that never comes back (a crash, a failed final update) over-counts the month on purpose instead of hiding money
+ * that may have been spent. finishCall fills in the real values. Returns the row id.
  */
-export async function startCall(db: DbOrTx, s: { userId: string; feature: AiFeature; model: string; createdAt: Date }): Promise<string> {
+export async function startCall(db: DbOrTx, s: { userId: string; feature: AiFeature; model: string; createdAt: Date; costMicroUsd: number }): Promise<string> {
   const [row] = await db
     .insert(aiCalls)
-    .values({ userId: s.userId, feature: s.feature, model: s.model, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, costMicroUsd: 0, outcome: "ai_unavailable", createdAt: s.createdAt, finishedAt: null })
+    .values({ userId: s.userId, feature: s.feature, model: s.model, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, costMicroUsd: s.costMicroUsd, outcome: "ai_unavailable", createdAt: s.createdAt, finishedAt: null })
     .returning({ id: aiCalls.id });
   return row.id;
 }
 
 /**
  * Fills in the row of startCall with what happened (its created_at stays the start). A failure is logged like a ledger
- * write failure (no text) and swallowed: the learner still gets the answer; the row then stays a cost-0 marker that stops
+ * write failure (no text) and swallowed: the learner still gets the answer; the row then stays a marker at the maximum cost that stops
  * blocking after AI_IN_FLIGHT_STALE_MS.
  */
 export async function finishCall(db: DbOrTx, id: string, r: CallRecord, finishedAt: Date): Promise<void> {

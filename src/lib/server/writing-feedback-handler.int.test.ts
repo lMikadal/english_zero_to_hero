@@ -327,16 +327,17 @@ describe("monthly cap (AI_MONTHLY_CAP_USD)", () => {
   const CAPPED = { ...ON, AI_MONTHLY_CAP_USD: "0.01" };
 
   it("an unfinished row of a crashed call (any age) counts at its maximum cost: the month total is never too low", async () => {
-    expect(MAX_COST).toBeGreaterThanOrEqual(10_000); // one Haiku call at full max_tokens is above this test's cap
+    const TINY = { ...ON, AI_MONTHLY_CAP_USD: "0.001" };
+    expect(MAX_COST).toBeGreaterThanOrEqual(1_000); // one Haiku call at full max_tokens is above this test's cap
     vi.spyOn(console, "warn").mockImplementation(() => {});
     // a request that crashes after the marker: its row stays unfinished at the maximum
     const crash: ClaudePort = { complete: () => new Promise<CompleteResult>(() => {}) };
-    void check(body(), crash, CAPPED);
+    void check(body(), crash, TINY);
     await expect.poll(async () => (await calls()).length).toBe(1);
     expect((await calls())[0]).toMatchObject({ finishedAt: null, costMicroUsd: MAX_COST });
     await db.update(aiCalls).set({ createdAt: ago(2 * 60 * MIN) }); // long stale, still unfinished
     const port = new FakeClaudePort();
-    expect(await check(body(), port, CAPPED)).toEqual({ status: 429, body: { ok: false, code: "ai_cap_reached" } });
+    expect(await check(body(), port, TINY)).toEqual({ status: 429, body: { ok: false, code: "ai_cap_reached" } });
     expect(port.calls).toHaveLength(0);
   });
 
