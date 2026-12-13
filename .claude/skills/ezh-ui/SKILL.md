@@ -11,6 +11,7 @@ One Thai adult, a beginner in English, studying about 20 minutes a day for 365 d
 ## Rules a machine already enforces (do not fight them; `make check` fails)
 - Colours come only from the tokens in `src/app/globals.css` (`bg-card`, `text-fg`, `border-line`, `text-muted`, `bg-accent` ...). No Tailwind palette colours, no hex or rgb in `src/` (`src/lib/theme/color-scan.test.ts`). A new colour is a new token, in the light block and both dark blocks, with contrast of text at least 4.5:1 (`src/lib/theme/tokens.test.ts`).
 - No tight line height on Thai: Thai has marks above and below the line (`src/lib/theme/fonts.test.ts`).
+- ui-v3 system (`src/lib/theme/ui-scan.test.ts`): no text under 14px, radii only `rounded-xl` (12px, tappables), `rounded-[20px]` (blocks) and `rounded-full`, no line height under 1.4 (a `text-2xl`+ or `text-xs` needs a `leading-*` in the same string), buttons and links with a written class list need `min-h-11` and a 44px width or block display. An exception goes in its `ALLOW` list with a reason, not a silent skip.
 - Thai text is never inside `lang="en"`; English shown to the learner is inside `lang="en"`.
 - `src/app/(main)/` holds exactly the four menu pages (วันนี้, ฝึกเพิ่ม, พัฒนาการ, ตั้งค่า); every other screen lives in `(learn)` with no menu bar.
 
