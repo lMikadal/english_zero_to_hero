@@ -41,6 +41,7 @@ describe("player motion in globals.css", () => {
     ["leave-sheet-in", /animation:\s*feedback-bar-in\s+220ms\b/],
     // the jigsaw (src/components/rewards): one small reveal when a piece opens or a picture is solved
     ["jigsaw-reveal", /animation:\s*jigsaw-reveal\s+240ms\b/],
+    ["score-ring-draw", /animation:\s*score-ring-draw\s+700ms\b.*\b150ms\b/],
   ])(".%s moves only when motion is allowed", (selector, declaration) => {
     const body = rule(inside, selector);
     expect(body, `.${selector} inside the media block`).not.toBeNull();
@@ -52,5 +53,9 @@ describe("player motion in globals.css", () => {
   it("the keyframes exist: the bar comes up from below, the ✓ grows into place", () => {
     expect(css).toMatch(/@keyframes\s+feedback-bar-in\s*\{\s*from\s*\{\s*transform:\s*translateY\(24px\)/);
     expect(css).toMatch(/@keyframes\s+feedback-pop\s*\{[^}]*transform:\s*scale\(/);
+  });
+
+  it("the score ring draws itself from empty (the ring's full length) to its final offset", () => {
+    expect(css).toMatch(/@keyframes\s+score-ring-draw\s*\{\s*from\s*\{\s*stroke-dashoffset:\s*var\(--ring-len\)/);
   });
 });
