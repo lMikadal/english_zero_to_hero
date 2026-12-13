@@ -22,3 +22,6 @@ backups-e2e/
 e2e-server.log
 .content-validate-summary.md
 jigsaw-preview/
+
+# a paid eval run in progress (src/lib/ai/eval/results.ts)
+evals/writing/results/.run.lock

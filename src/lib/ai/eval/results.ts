@@ -28,6 +28,8 @@ export type ResultFile = {
   /** the Thai explanations sampled for the rubric (seeded), for the owner to read */
   thaiSample: ThaiSample[];
   judge: { model: AiModel; results: JudgeResult[] } | null;
+  /** why the last run that wrote this file stopped early (absent when it ran to the end) */
+  stopReason?: string;
 };
 
 /** What the model is asked: system prompt, schema, effort and max_tokens. A change starts new result files. */
@@ -68,4 +70,37 @@ export function writeResultFile(dir: string, file: ResultFile): string {
   fs.writeFileSync(tmp, `${JSON.stringify(file, null, 2)}\n`);
   fs.renameSync(tmp, target);
   return target;
+}
+
+/** One paid run at a time: two would both pay for the same items. Created exclusively, removed when the run ends. */
+export const LOCK_FILE = ".run.lock";
+
+export type Lock = { ok: true; release: () => void } | { ok: false; holder: string; path: string };
+
+/** `owner` is written into the lock (e.g. "pid 1234 at <time>"); release() removes it only while it is still ours. */
+export function acquireLock(dir: string, owner: string): Lock {
+  fs.mkdirSync(dir, { recursive: true });
+  const target = path.join(dir, LOCK_FILE);
+  try {
+    fs.writeFileSync(target, `${owner}\n`, { flag: "wx" });
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
+    let holder = "";
+    try {
+      holder = fs.readFileSync(target, "utf8").trim();
+    } catch {
+      // removed in between: still report it as held, the owner runs again
+    }
+    return { ok: false, holder, path: target };
+  }
+  return { ok: true, release: () => releaseLockIfMine(dir, owner) };
+}
+
+export function releaseLockIfMine(dir: string, owner: string): void {
+  const target = path.join(dir, LOCK_FILE);
+  try {
+    if (fs.readFileSync(target, "utf8").trim() === owner) fs.rmSync(target);
+  } catch {
+    // already gone
+  }
 }

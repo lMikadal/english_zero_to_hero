@@ -5,14 +5,14 @@
 //   Counted: the system prompt, the user message and the JSON schema of the format.
 // - output tokens: the full max_tokens of every call (thinking counts against it), the upper bound.
 // - price: pricing.ts (the same table the ledger uses), per call, then summed.
-// - the judge (only with JUDGE=1): 15 calls per model under test; the explanation under review is bounded by one whole
+// - the judge (only with JUDGE=1): 15 samples per model under test, 2 tries each; the explanation under review is bounded by one whole
 //   answer of the model under test (its max_tokens). Without JUDGE_MODEL it is priced as the most expensive model.
 import { AI_MODELS, type AiModel } from "../config";
 import type { CompleteRequest } from "../port";
 import { costMicroUsd } from "../pricing";
 import { WRITING_MAX_TOKENS, buildWritingRequest } from "../writing/prompt";
 import type { EvalItem } from "./dataset";
-import { JUDGE_MAX_TOKENS, JUDGE_SYSTEM_PROMPT, JUDGE_FORMAT } from "./judge";
+import { JUDGE_MAX_TOKENS, JUDGE_SYSTEM_PROMPT, JUDGE_FORMAT, JUDGE_TRIES } from "./judge";
 import { BARS } from "./score";
 
 /** per request: role markers, block wrappers and the structured-output instructions the API adds */
@@ -62,7 +62,8 @@ export function estimateRun(opts: { items: EvalItem[]; models: AiModel[]; judgeM
   });
   if (opts.includeJudge && opts.models.length > 0) {
     const model = opts.judgeModel ?? MOST_EXPENSIVE;
-    const calls = BARS.thaiSampleSize * opts.models.length;
+    // a failed judge call is retried once (run.ts): two tries per sample is the bound
+    const calls = JUDGE_TRIES * BARS.thaiSampleSize * opts.models.length;
     const perCall = judgeInputTokensMax(opts.items);
     rows.push({
       kind: "judge",
@@ -108,9 +109,13 @@ export function formatEstimate(est: Estimate): string {
     "",
     "Method: input tokens = characters / 3 for non-Thai text + 1 token per Thai character, rounded up, + 50 per request",
     `(system prompt, user message and JSON schema counted); output = the full max_tokens of every call (${WRITING_MAX_TOKENS} per check,`,
-    `${JUDGE_MAX_TOKENS} per judge call); prices from src/lib/ai/pricing.ts. Judge input includes one whole answer of the model under test.`,
+    `${JUDGE_MAX_TOKENS} per judge call); prices from src/lib/ai/pricing.ts. Judge input includes one whole answer of the model under test;`,
+    "each of the 15 judge samples per model is counted twice (a failed judge call is retried once).",
     ...(est.judgePricedAsMostExpensive ? ["No JUDGE_MODEL given: the judge row is priced as claude-opus-5-5, the most expensive model."] : []),
     "This is an upper bound; nothing was sent.",
+    "One exception: for Sonnet and Opus a server-side fallback (the API's own retry on another model) bills a refused first",
+    "round that is not in the reported usage (src/lib/ai/pricing.ts header, plan 3.3), so the run cannot see it: if that happens,",
+    "the true bill can exceed this bound. The eval client does no SDK retry, so one call is at most one request.",
   ].join("\n");
 }
 

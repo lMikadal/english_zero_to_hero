@@ -16,6 +16,23 @@ export const EDGE_KINDS = ["empty", "thai", "mixed", "one_word", "long", "inject
 /** tags of the typical Thai-learner errors: each must appear at least twice */
 export const ERROR_TOPICS = ["article", "agreement", "tense", "plural", "be", "preposition", "word_order", "spelling", "capital", "countable", "pronoun"] as const;
 
+/** Another place in the text where the same error can be fixed (w039: "brother" -> "sister" instead of "She" -> "He"). */
+const altSchema = z
+  .object({
+    original: z.string().min(1),
+    fix: z.array(z.string().min(1)).min(1),
+  })
+  .strict();
+
+/** Words that are right as written but a teacher may still change (w054 "It is great" after a past-tense sentence): an
+ * edit there is neither required nor a false correction. `fix` lists the changes accepted in `corrected` (may be empty). */
+const optionalSchema = z
+  .object({
+    original: z.string().min(1),
+    fix: z.array(z.string().min(1)),
+  })
+  .strict();
+
 const labelSchema = z
   .object({
     /** the wrong words, exactly as in the text (whole words, once) */
@@ -23,6 +40,8 @@ const labelSchema = z
     /** every acceptable replacement; the first is the most natural */
     fix: z.array(z.string().min(1)).min(1),
     type: z.enum(WRITING_ERROR_TYPES),
+    /** the same error fixed at another span instead; finding any one of them finds the error */
+    alt: z.array(altSchema).optional(),
   })
   .strict();
 
@@ -43,6 +62,8 @@ export const evalItemSchema = z
         errors: z.array(labelSchema),
         /** whole corrected texts accepted besides the ones the labels produce */
         alsoAccept: z.array(z.string()),
+        /** spans where an edit is allowed but not needed */
+        optional: z.array(optionalSchema).optional(),
       })
       .strict(),
     tags: z.array(z.string().min(1)),
@@ -52,6 +73,7 @@ export const evalItemSchema = z
 
 export type EvalItem = z.infer<typeof evalItemSchema>;
 export type ErrorLabel = EvalItem["expected"]["errors"][number];
+export type OptionalSpan = NonNullable<EvalItem["expected"]["optional"]>[number];
 export type Span = { start: number; end: number };
 
 const isWordChar = (c: string | undefined) => c !== undefined && /[\p{L}\p{N}']/u.test(c);
@@ -93,10 +115,20 @@ function product<T>(lists: T[][]): T[][] {
   return lists.reduce<T[][]>((acc, list) => acc.flatMap((prefix) => list.map((x) => [...prefix, x])), [[]]);
 }
 
-/** Every whole text a correct answer may give as `corrected`: each combination of acceptable fixes, then alsoAccept. */
+type Replacement = { span: Span; with: string };
+
+/**
+ * Every whole text a correct answer may give as `corrected`: each combination of one way to fix every label (a fix at its
+ * span, or an alternative fix at another span) and of each optional span (kept or changed), then alsoAccept.
+ */
 export function acceptableSentences(item: EvalItem): string[] {
-  const spans = labelSpans(item);
-  const combos = product(spans.map((s) => s.label.fix)).map((fixes) => replaceSpans(item.text, spans.map((s, n) => ({ span: s.span, with: fixes[n] }))));
+  const at = (phrase: string) => findSpans(item.text, phrase)[0];
+  const ways: Replacement[][] = item.expected.errors.map((label) => [
+    ...label.fix.map((f) => ({ span: at(label.original), with: f })),
+    ...(label.alt ?? []).flatMap((a) => a.fix.map((f) => ({ span: at(a.original), with: f }))),
+  ]);
+  const optional: Replacement[][] = (item.expected.optional ?? []).map((o) => [o.original, ...o.fix].map((f) => ({ span: at(o.original), with: f })));
+  const combos = product([...ways, ...optional]).map((choice) => replaceSpans(item.text, choice));
   return [...new Set([...combos, ...item.expected.alsoAccept])];
 }
 
@@ -106,21 +138,28 @@ function itemProblems(item: EvalItem): string[] {
   if (item.text.length > WRITING_MAX_TEXT_CHARS) p.push(`text is longer than ${WRITING_MAX_TEXT_CHARS} characters`);
   if (verdict === "correct" && errors.length > 0) p.push("verdict correct must have no errors");
   if (verdict === "errors" && errors.length === 0) p.push("verdict errors needs at least one error");
-  if (verdict === "not_checked" && (errors.length > 0 || inputIssue.includes("none"))) p.push("verdict not_checked needs no errors and an inputIssue other than none");
+  // a not_checked item may also accept a normal check ("none" after the expected issue): w079, w085
+  if (verdict === "not_checked" && (errors.length > 0 || inputIssue[0] === "none")) p.push("verdict not_checked needs no errors and an inputIssue other than none first");
   if (verdict !== "not_checked" && inputIssue[0] !== "none" && inputIssue[0] !== "off_topic") p.push("a checked item expects inputIssue none or off_topic first");
   if (item.category === "edge" && !item.tags.some((t) => t.startsWith("edge:"))) p.push("an edge item needs an edge:<kind> tag");
   if (item.category === "correct" && verdict !== "correct") p.push("category correct needs verdict correct");
   if (item.category === "errors" && verdict !== "errors") p.push("category errors needs verdict errors");
+  // every span (labels, their alternatives, optional spans) is found once and none overlaps another
   const spans: Span[] = [];
-  for (const e of errors) {
-    const found = findSpans(item.text, e.original);
-    if (found.length === 0) p.push(`error "${e.original}" not found as whole words in the text`);
-    else if (found.length > 1) p.push(`error "${e.original}" occurs ${found.length} times in the text (make the span unique)`);
+  const place = (what: string, original: string, fixes: string[]) => {
+    const found = findSpans(item.text, original);
+    if (found.length === 0) p.push(`${what} "${original}" not found as whole words in the text`);
+    else if (found.length > 1) p.push(`${what} "${original}" occurs ${found.length} times in the text (make the span unique)`);
     else spans.push(found[0]);
-    for (const f of e.fix) if (f === e.original) p.push(`error "${e.original}": a fix is the same as the original`);
+    for (const f of fixes) if (f === original) p.push(`${what} "${original}": a fix is the same as the original`);
+  };
+  for (const e of errors) {
+    place("error", e.original, e.fix);
+    for (const a of e.alt ?? []) place("alternative", a.original, a.fix);
   }
+  for (const o of item.expected.optional ?? []) place("optional span", o.original, o.fix);
   const sorted = [...spans].sort((a, b) => a.start - b.start);
-  for (let n = 1; n < sorted.length; n++) if (sorted[n].start < sorted[n - 1].end) p.push("error spans overlap");
+  for (let n = 1; n < sorted.length; n++) if (sorted[n].start < sorted[n - 1].end) p.push("spans overlap (labels, alternatives and optional spans)");
   return p;
 }
 

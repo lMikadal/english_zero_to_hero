@@ -9,7 +9,7 @@ import path from "node:path";
 import { DATASET_PATH, datasetHash, parseDataset } from "../src/lib/ai/eval/dataset";
 import { estimateFromEnv, formatEstimate } from "../src/lib/ai/eval/estimate";
 import { renderEvalDoc } from "../src/lib/ai/eval/report";
-import { RESULTS_DIR, readResultFiles } from "../src/lib/ai/eval/results";
+import { RESULTS_DIR, readResultFiles, releaseLockIfMine } from "../src/lib/ai/eval/results";
 import type { EvalCallRecord } from "../src/lib/ai/eval/run";
 
 const DOC_PATH = "docs/AI_EVAL.md";
@@ -79,10 +79,19 @@ async function main(): Promise<number> {
   const { runEval } = await import("../src/lib/ai/eval/run");
   // the client (and with it the key) is only touched once the cheap refusals have passed
   const mayRun = process.env.CONFIRM === "spend" && !process.env.VITEST && !process.env.CI;
-  const port = mayRun ? (await import("../src/lib/ai/client")).getClaudePort(process.env) : null;
+  // the eval's own client: no SDK retry, 60 s timeout (src/lib/ai/eval/eval-client.ts); the app's client is unchanged
+  const port = mayRun ? (await import("../src/lib/ai/eval/eval-client")).createEvalPort(process.env) : null;
   const ledger = mayRun && port ? await openLedger() : null;
+  // Ctrl-C or kill: remove our lock (only ours) so the next run is not refused as "another run"
+  const lockOwner = `pid ${process.pid} at ${new Date().toISOString()}`;
+  for (const signal of ["SIGINT", "SIGTERM"] as const)
+    process.on(signal, () => {
+      releaseLockIfMine(path.join(root, RESULTS_DIR), lockOwner);
+      process.exit(130);
+    });
   try {
     const outcome = await runEval({
+      lockOwner,
       env: process.env,
       port,
       items,

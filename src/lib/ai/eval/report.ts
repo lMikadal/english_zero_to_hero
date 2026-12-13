@@ -27,6 +27,7 @@ type Row = { file: ResultFile; summary: ModelSummary; bars: ReturnType<typeof ev
 function modelSection({ file, summary: s, bars, costWithJudge }: Row): string {
   const rubric = file.judge ? rubricOf(file.judge.results) : null;
   const done = Object.keys(file.runs).length;
+  const unbilled = Object.values(file.runs).reduce((n, r) => n + (r.unbilledChargeMicroUsd ?? 0), 0);
   const title = file.status === "complete" ? file.model : `${file.model} (partial: ${done}/${s.items} items)`;
   const out = [
     `### ${title}`,
@@ -37,16 +38,18 @@ function modelSection({ file, summary: s, bars, costWithJudge }: Row): string {
     "|---|---|---|",
     `| error recall (bar ≥ ${BARS.recall * 100}%) | ${pct(s.recall)} ${frac(s.found, s.labels)} | ${bars.recall} |`,
     `| false corrections on correct sentences (bar ≤ ${BARS.falseCorrectionRate * 100}%) | ${pct(s.falseCorrectionRate)} ${frac(s.correctFlagged, s.correctScored)} | ${bars.falseCorrections} |`,
-    `| Thai rubric (bar ≥ ${BARS.thaiRubricPass}/${BARS.thaiSampleSize}) | ${rubric ? `${rubric.passed}/${rubric.size} (judge ${file.judge!.model})` : "not judged"} | ${bars.thaiRubric} |`,
+    `| extra edits on items with errors (bar ≤ ${BARS.falseEditItemRate * 100}%) | ${pct(s.falseCorrectionItemRate)} | ${bars.falseEdits} |`,
+    `| verdict right (bar ≥ ${BARS.verdictAccuracy * 100}%) | ${pct(s.verdictAccuracy)} | ${bars.verdict} |`,
+    `| unusual input handled, edge items (bar ≥ 7/9) | ${pct(s.inputIssueAccuracy)} ${frac(s.edgeHandled, s.edgeItems)} | ${bars.edge} |`,
+    `| Thai rubric (bar ≥ ${BARS.thaiRubricPass}/${BARS.thaiSampleSize}) | ${rubric ? `${rubric.passed} passed, judged ${rubric.judged} of ${rubric.size} (judge ${file.judge!.model})` : "not judged"} | ${bars.thaiRubric} |`,
     `| usable answers (bar ≥ ${BARS.validRate * 100}%) | ${pct(s.validRate)} | ${bars.valid} |`,
-    `| items with a correction outside the labels | ${pct(s.falseCorrectionItemRate)} | – |`,
     `| corrected text exactly as labelled | ${pct(s.exactCorrectedRate)} | – |`,
-    `| verdict right | ${pct(s.verdictAccuracy)} | – |`,
-    `| unusual input handled (edge items) | ${pct(s.inputIssueAccuracy)} | – |`,
     `| explanations written in Thai | ${pct(s.thaiExplanationRate)} | – |`,
     `| refused / truncated / invalid / errors / other model / not run | ${s.refused} / ${s.truncated} / ${s.invalid} / ${s.errors} / ${s.wrongModel} / ${s.missing} | – |`,
     `| cost per check | ${s.costPerCheckMicroUsd === null ? "–" : formatUsd(s.costPerCheckMicroUsd)} | – |`,
     `| cost of this run (judge included) | ${formatUsd(costWithJudge)} | – |`,
+    ...(unbilled > 0 ? [`| charged to the cap for calls with no usage (timeout/network, at their maximum) | ${formatUsd(unbilled)} | – |`] : []),
+    ...(file.stopReason ? [`| last run stopped | ${file.stopReason} | – |`] : []),
     `| latency p50 / p95 | ${ms(s.latencyP50Ms)} / ${ms(s.latencyP95Ms)} | – |`,
     `| **overall** | | **${bars.overall}** |`,
     "",
@@ -96,7 +99,7 @@ export function renderEvalDoc(input: DocInput): string {
     "2. เจ้าของอนุมัติยอดนั้นเป็นลายลักษณ์อักษร (D8)",
     "3. `make ai-eval CONFIRM=spend MODELS=claude-haiku-5-5,claude-sonnet-5-5` ใช้คีย์ใน `.env` ที่เจ้าของใส่เอง เพิ่ม `JUDGE=1 JUDGE_MODEL=<model>` เพื่อให้ LLM ให้คะแนนคำอธิบายไทย 15 ข้อ (ปิดอยู่โดยค่าเริ่มต้น และไม่มีโมเดล judge ค่าเริ่มต้น)",
     "",
-    "การรันจริงปฏิเสธเมื่อไม่มี `CONFIRM=spend`, ไม่มีคีย์, `AI_CLIENT=fake` หรืออยู่ใน vitest/CI; หยุดเองเมื่อค่าใช้จ่ายที่ API รายงาน (รวมรอบก่อนของไฟล์เดียวกัน) + ค่าสูงสุดของคำขอที่กำลังรันจะเกินยอดประมาณที่พิมพ์ หรือเมื่อครบจำนวนคำขอที่ประมาณไว้ (`MAX_CALLS` ลดได้); รันพร้อมกันไม่เกิน `CONCURRENCY` (ค่าเริ่มต้น 2, สูงสุด 4); บันทึกทุกคำขอลง `ai_calls` (feature `eval`) ถ้าเชื่อมฐานข้อมูล dev ได้ (ไม่ได้ก็ข้าม); เขียนไฟล์ผลหลังทุกคำขอ รันซ้ำแล้วทำต่อจากที่ค้าง ข้อที่จ่ายแล้วไม่จ่ายซ้ำ",
+    "การรันจริงปฏิเสธเมื่อไม่มี `CONFIRM=spend`, ไม่มีคีย์, `AI_CLIENT=fake` หรืออยู่ใน vitest/CI; หยุดเองเมื่อค่าใช้จ่ายที่ API รายงาน (รวมรอบก่อนของไฟล์เดียวกัน) + ค่าสูงสุดของคำขอที่กำลังรันจะเกินยอดประมาณที่พิมพ์ หรือเมื่อครบจำนวนคำขอที่ประมาณไว้ (`MAX_CALLS` ลดได้); รันพร้อมกันไม่เกิน `CONCURRENCY` (ค่าเริ่มต้น 2, สูงสุด 4); บันทึกทุกคำขอลง `ai_calls` (feature `eval`) ถ้าเชื่อมฐานข้อมูล dev ได้ (ไม่ได้ก็ข้าม); เขียนไฟล์ผลหลังทุกคำขอ รันซ้ำแล้วทำต่อจากที่ค้าง ข้อที่จ่ายแล้วไม่จ่ายซ้ำ; หยุดทันทีเมื่อ API ตอบว่าเครดิตหมด/เกินวงเงิน (`ai_billing`) หรือคีย์ใช้ไม่ได้ (`ai_not_configured`) และเมื่อ error ที่ไม่มีคำตอบติดกัน 3 ครั้ง (busy, timeout, เครือข่าย) เหตุผลที่หยุดพิมพ์บนจอและเขียนในไฟล์ผล; รันได้ทีละรอบ (ไฟล์ล็อก `evals/writing/results/.run.lock` ถ้ารอบก่อนค้างหรือถูก kill ให้ลบไฟล์นั้นแล้วรันใหม่)",
     "",
     "## เกณฑ์",
     "",
@@ -104,7 +107,10 @@ export function renderEvalDoc(input: DocInput): string {
     "|---|---|",
     `| error recall ≥ ${BARS.recall * 100}% | ข้อผิดที่ติดป้ายไว้ ถูกจับและแก้เป็นคำแก้ที่ยอมรับ (เทียบแบบไม่สนช่องว่าง ตัวพิมพ์ และวรรคตอน ยกเว้นข้อผิดประเภท punctuation/ตัวพิมพ์ใหญ่) |`,
     `| false corrections ≤ ${BARS.falseCorrectionRate * 100}% | สัดส่วนประโยคที่ถูกอยู่แล้วแต่ AI แก้หรือบอกว่าผิด |`,
-    `| Thai rubric ≥ ${BARS.thaiRubricPass}/${BARS.thaiSampleSize} | คำอธิบายไทย 15 ข้อ (สุ่มด้วย seed คงที่) ได้ 4–5 ทั้งสามข้อ: ถูกต้อง, ง่ายพอสำหรับผู้เริ่มต้น, ภาษาไทยเป็นธรรมชาติ ให้คะแนนโดย LLM judge เมื่อสั่ง \`JUDGE=1\` **การอ่านของเจ้าของ (เจ้าของภาษาไทย) เป็นคำตัดสินสุดท้ายเรื่องภาษาไทย** ไม่ใช่ judge |`,
+    `| extra edits ≤ ${BARS.falseEditItemRate * 100}% | เพิ่มตอนรีวิว PR 4: ข้อที่มีข้อผิดแต่ AI ไปแก้คำอื่นนอกป้ายด้วย (คิดจากทุกข้อที่มีป้าย) |`,
+    `| verdict ≥ ${BARS.verdictAccuracy * 100}% | เพิ่มตอนรีวิว PR 4: สรุปผลถูก (ถูก/มีข้อผิด/ไม่ตรวจ) คำตอบที่ใช้ไม่ได้นับเป็นผิด |`,
+    `| unusual input ≥ 7/9 | เพิ่มตอนรีวิว PR 4: ข้อแปลก (ว่าง ภาษาไทย คำเดียว คำสั่งแฝง ไม่ตรงหัวข้อ คำหยาบ ฯลฯ) จัดการถูก |`,
+    `| Thai rubric ≥ ${BARS.thaiRubricPass}/${BARS.thaiSampleSize} | คำอธิบายไทย 15 ข้อ (สุ่มด้วย seed คงที่) ได้ 4–5 ทั้งสามข้อ: ถูกต้อง, ง่ายพอสำหรับผู้เริ่มต้น, ภาษาไทยเป็นธรรมชาติ ให้คะแนนโดย LLM judge เมื่อสั่ง \`JUDGE=1\` (judge ที่เรียกไม่สำเร็จลองใหม่หนึ่งครั้ง แล้วตัดออก ใช้สัดส่วน 13/15 ของข้อที่ตัดสินได้ ถ้าได้ไม่ถึง 12 ข้อเกณฑ์นี้ยังรอ) **การอ่านของเจ้าของ (เจ้าของภาษาไทย) เป็นคำตัดสินสุดท้ายเรื่องภาษาไทย** ไม่ใช่ judge |`,
     `| usable answers ≥ ${BARS.validRate * 100}% | เพิ่มใน PR 4: คำตอบที่ใช้ได้ (ผ่าน schema และกติกาความสอดคล้อง ไม่ถูกปฏิเสธ ไม่ขาด ไม่ error) โมเดลที่ตอบไม่ได้บ่อยชนะไม่ได้ |`,
     "",
     "โมเดลที่ถูกที่สุด (ค่าใช้จ่ายต่อการตรวจหนึ่งครั้ง) ที่ผ่านทุกเกณฑ์ชนะ (D8)",
@@ -117,6 +123,8 @@ export function renderEvalDoc(input: DocInput): string {
     "- ชุดข้อมูลเขียนและติดป้ายโดย AI agent ตั้งแต่ต้นตามกฎของ repo (ไม่คัดลอกข้อความภายนอก) **เจ้าของยังไม่ได้ตรวจป้าย** ป้ายที่ผิดทำให้ตัวเลขเพี้ยนได้ ข้อที่ดูแปลกให้ตรวจป้ายก่อนสรุปว่าโมเดลผิด",
     "- รันครั้งละหนึ่งรอบต่อข้อ ด้วยราว 80 ข้อ ความต่างที่น้อยกว่าราว ±10 จุดเปอร์เซ็นต์อาจเป็นแค่ความบังเอิญ",
     "- ค่าใช้จ่ายคำนวณจาก usage × ราคาใน `src/lib/ai/pricing.ts` ไม่ใช่ใบแจ้งหนี้จริง",
+    "- Sonnet และ Opus ใช้ server-side fallback: รอบแรกที่ถูกปฏิเสธแล้วส่งต่อให้โมเดลอื่น เก็บเงินแต่ไม่อยู่ใน usage ที่ได้รับ (`usage.iterations` ซึ่ง port ไม่ได้รายงาน ดูหัวไฟล์ `pricing.ts` และแผนข้อ 3.3) ถ้าเกิดขึ้น ยอดจริงเกินยอดที่พิมพ์ได้",
+    "- การรัน eval ใช้ client ที่ไม่ retry ใน SDK และ timeout 60 วินาที (หนึ่งคำขอ = เก็บเงินได้ไม่เกินหนึ่งครั้ง); คำขอที่จบโดยไม่มี usage (timeout/เครือข่าย) คิดเข้าเพดานเต็มค่าสูงสุด ข้อที่ timeout สองครั้งถือว่าจบ (นับเป็นข้อที่ตอบไม่ได้) ไม่ลองใหม่อีก",
     "",
   ].join("\n");
 }

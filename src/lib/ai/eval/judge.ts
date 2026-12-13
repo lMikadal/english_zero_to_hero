@@ -103,10 +103,24 @@ export function samplePasses(s: JudgeScores): boolean {
   return s.correct >= 4 && s.simple >= 4 && s.natural >= 4;
 }
 
-export type JudgeResult = { itemId: string; outcome: "ok" | "invalid" | AiErrorCode; scores?: JudgeScores; pass: boolean; costMicroUsd: number; usage?: AiUsage };
+/** A judge call that gives no scores is tried again once, then the sample is left out ("judged n of 15"). */
+export const JUDGE_TRIES = 2;
 
-export function rubricOf(results: JudgeResult[]): { passed: number; size: number } {
-  return { passed: results.filter((r) => r.pass).length, size: results.length };
+/** One sample's judgement; costs add up both tries (a failed call is retried once, then stored as failed and left out). */
+export type JudgeResult = {
+  itemId: string;
+  outcome: "ok" | "invalid" | AiErrorCode;
+  scores?: JudgeScores;
+  pass: boolean;
+  costMicroUsd: number;
+  usage?: AiUsage;
+  /** charged to the spend cap for tries with no usage (timeout, network), at their maximum */
+  unbilledChargeMicroUsd?: number;
+};
+
+/** `judged` leaves out judge calls that did not give scores (failed twice): a failed call is not a failed sample. */
+export function rubricOf(results: JudgeResult[]): { passed: number; judged: number; size: number } {
+  return { passed: results.filter((r) => r.outcome === "ok" && r.pass).length, judged: results.filter((r) => r.outcome === "ok").length, size: results.length };
 }
 
 export const THAI_SAMPLE_SIZE = BARS.thaiSampleSize;
