@@ -85,6 +85,10 @@ describe("docs/AI_EVAL.md generator", () => {
     expect(doc).toMatch(/false corrections[^\n]*100\.0%[^\n]*fail/i);
     expect(doc).toMatch(/2026-12-20/);
     expect(doc).toMatch(/cheapest model that passes every bar: \*\*claude-sonnet-5-5\*\*/i);
+    expect(doc).toMatch(/judged 15 of 15/);
+    expect(doc).toMatch(/verdict right \(bar ≥ 90%\)[^\n]*pass/);
+    expect(doc).toMatch(/extra edits[^\n]*\(bar ≤ 10%\)/);
+    expect(doc).toMatch(/unusual input handled[^\n]*\(bar ≥ 7\/9\)/);
     // the Thai sample is shown for the owner to read
     expect(doc).toContain("ต้องมี a");
   });

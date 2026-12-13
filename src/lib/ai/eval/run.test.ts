@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { FakeClaudePort, fakeError, fakeOk } from "../fake-client";
 import type { AiUsage, CompleteResult } from "../port";
 import type { EvalItem } from "./dataset";
-import { promptHash, readResultFiles, resultFileName, type ResultFile } from "./results";
+import { LOCK_FILE, promptHash, readResultFiles, resultFileName, type ResultFile } from "./results";
 import { runEval, type EvalCallRecord, type RunDeps } from "./run";
 
 const KEY = "test-key-not-real";
@@ -160,6 +160,7 @@ describe("a run with the fake port", () => {
     const r = await runEval(deps(second, {}, { now: () => new Date("2026-12-14T03:00:00Z") }));
     expect(second.calls).toHaveLength(1);
     expect(second.calls[0].messages[0].content).toContain("I like rice.");
+    // ai_busy is a rejection before any work (429/529): not charged
     expect(r).toMatchObject({ status: "done", calls: 1, spentMicroUsd: 600 });
     expect(fileOf().status).toBe("complete");
     // continued in the same file, not a new one
@@ -208,5 +209,91 @@ describe("a run with the fake port", () => {
     const again = new FakeClaudePort();
     await runEval(deps(again, { JUDGE: "1", JUDGE_MODEL: "claude-sonnet-5-5" }));
     expect(again.calls).toHaveLength(0);
+  });
+});
+
+const FOUR = [ITEMS[0], ITEMS[1], item("w003", "I like tea."), item("w004", "I like milk.")];
+const okFor = (text: string): CompleteResult => fakeOk({ inputIssue: "none", errors: [], corrected: text, verdict: "correct", praiseTh: "ดี" }, { model: "claude-haiku-5-5", usage: USAGE });
+
+describe("the run stops at once when going on would only waste money (review fix 1)", () => {
+  it.each([
+    ["ai_billing", "billing"],
+    ["ai_not_configured", "not_configured"],
+  ] as const)("%s stops the whole run, every model", async (code, reason) => {
+    const fake = new FakeClaudePort([fakeError(code), ok("w002")]);
+    const r = await runEval(deps(fake, { MODELS: "claude-haiku-5-5,claude-sonnet-5-5" }));
+    expect(r).toMatchObject({ status: "stopped", stopReason: reason, calls: 1 });
+    expect(fake.calls).toHaveLength(1);
+    expect(fileOf().stopReason).toBe(reason);
+    expect(logs.join("\n")).toContain(reason);
+  });
+
+  it("three unbilled errors in a row stop the run; a success in between resets the count", async () => {
+    const fake = new FakeClaudePort([fakeError("ai_busy"), fakeError("ai_timeout"), fakeError("ai_unavailable"), okFor("I like milk.")]);
+    const r = await runEval(deps(fake, {}, { items: FOUR }));
+    expect(r).toMatchObject({ status: "stopped", stopReason: "repeated_errors", calls: 3 });
+    expect(fileOf().stopReason).toBe("repeated_errors");
+
+    fs.rmSync(path.join(dir, resultFileName("2026-12-13", "claude-haiku-5-5")));
+    const mixed = new FakeClaudePort([fakeError("ai_busy"), fakeError("ai_busy"), okFor("I like rice."), fakeError("ai_busy")]);
+    expect(await runEval(deps(mixed, {}, { items: FOUR }))).toMatchObject({ status: "done", calls: 4 });
+  });
+
+  it("the judge pool stops the same way", async () => {
+    const fake = new FakeClaudePort([ok("w001"), ok("w002"), fakeError("ai_billing")]);
+    const r = await runEval(deps(fake, { JUDGE: "1", JUDGE_MODEL: "claude-sonnet-5-5" }));
+    expect(r).toMatchObject({ status: "stopped", stopReason: "billing", calls: 3 });
+  });
+});
+
+describe("cap accounting for calls without usage, and the timeout policy (review fix 2)", () => {
+  it.each(["ai_timeout", "ai_unavailable"] as const)("%s (no usage, may have been billed) is charged to the cap at its full maximum and marked", async (code) => {
+    const fake = new FakeClaudePort([ok("w001"), fakeError(code)]);
+    const r = await runEval(deps(fake, {}));
+    const run = fileOf().runs.w002;
+    expect(run).toMatchObject({ outcome: code, costMicroUsd: 0, timeouts: 1 });
+    expect(run.unbilledChargeMicroUsd).toBeGreaterThan(300);
+    expect((r as { spentMicroUsd: number }).spentMicroUsd).toBe(300 + run.unbilledChargeMicroUsd!);
+  });
+
+  it("an item that timed out twice is final and is not retried by resume", async () => {
+    // four items: the cap (sum of maxima) has room for one retry, as in a real run where answers cost well under their maximum
+    const run = (fake: FakeClaudePort) => runEval(deps(fake, {}, { items: FOUR }));
+    await run(new FakeClaudePort([ok("w001"), fakeError("ai_timeout"), okFor("I like tea."), okFor("I like milk.")]));
+    expect(fileOf().status).toBe("partial");
+    expect(await run(new FakeClaudePort([fakeError("ai_timeout")]))).toMatchObject({ status: "done", calls: 1 });
+    const f = fileOf();
+    expect(f.runs.w002).toMatchObject({ outcome: "ai_timeout", timeouts: 2 });
+    expect(f.status).toBe("complete");
+    const third = new FakeClaudePort();
+    await run(third);
+    expect(third.calls).toHaveLength(0);
+  });
+
+  it("a judge call that fails is retried once, then left out (judged n of the sample)", async () => {
+    const judgeAnswer = { correct: 5, simple: 5, natural: 5, noteTh: "" };
+    const twice = new FakeClaudePort([ok("w001"), ok("w002"), fakeError("ai_busy"), fakeOk(judgeAnswer, { model: "claude-sonnet-5-5", usage: USAGE })]);
+    await runEval(deps(twice, { JUDGE: "1", JUDGE_MODEL: "claude-sonnet-5-5" }));
+    expect(fileOf().judge!.results).toEqual([expect.objectContaining({ itemId: "w001", outcome: "ok", pass: true })]);
+  });
+});
+
+describe("one run at a time (review fix 7)", () => {
+  it("refuses while the lock file exists, and says how to clear a stale one", async () => {
+    fs.writeFileSync(path.join(dir, LOCK_FILE), "pid 1");
+    const fake = new FakeClaudePort([ok("w001"), ok("w002")]);
+    expect(await runEval(deps(fake, {}))).toEqual({ status: "refused", reason: expect.stringMatching(/another run|delete .*\.lock/) });
+    expect(fake.calls).toHaveLength(0);
+  });
+
+  it("takes the lock during the run and removes it after, also when stopped", async () => {
+    let seenLock = false;
+    const fake = new FakeClaudePort([ok("w001"), ok("w002")]);
+    const spy = { complete: async (r: Parameters<FakeClaudePort["complete"]>[0]) => ((seenLock = fs.existsSync(path.join(dir, LOCK_FILE))), fake.complete(r)) };
+    await runEval(deps(null, {}, { port: spy }));
+    expect(seenLock).toBe(true);
+    expect(fs.existsSync(path.join(dir, LOCK_FILE))).toBe(false);
+    await runEval(deps(new FakeClaudePort([fakeError("ai_billing")]), {}, { datasetHash: "111111111111" }));
+    expect(fs.existsSync(path.join(dir, LOCK_FILE))).toBe(false);
   });
 });

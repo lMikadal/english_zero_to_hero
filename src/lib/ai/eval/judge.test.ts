@@ -112,6 +112,6 @@ describe("the rubric", () => {
         { itemId: "a", outcome: "ok", scores: { correct: 5, simple: 5, natural: 5, noteTh: "" }, pass: true, costMicroUsd: 1 },
         { itemId: "b", outcome: "ai_busy", pass: false, costMicroUsd: 0 },
       ]),
-    ).toEqual({ passed: 1, size: 2 });
+    ).toEqual({ passed: 1, judged: 1, size: 2 });
   });
 });

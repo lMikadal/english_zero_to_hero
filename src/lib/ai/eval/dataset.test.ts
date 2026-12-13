@@ -149,3 +149,39 @@ describe("acceptableSentences", () => {
     expect(acceptableSentences(item)).toEqual(["I like rice."]);
   });
 });
+
+describe("per-edit alternatives and optional spans (review)", () => {
+  it("an alternative edit (alt) is validated like a label: found once, no overlap, fix differs", () => {
+    const ok = line({ expected: { errors: [{ original: "is teacher", fix: ["is a teacher"], type: "missing_word", alt: [{ original: "She", fix: ["She's"] }] }, { original: "go", fix: ["goes"], type: "grammar" }] } });
+    expect(parseDataset(ok).problems).toEqual([]);
+    expect(parseDataset(line({ expected: { errors: [{ original: "go", fix: ["goes"], type: "grammar", alt: [{ original: "went", fix: ["goes"] }] }] } })).problems).toEqual([expect.stringMatching(/not found/)]);
+    expect(parseDataset(line({ expected: { errors: [{ original: "go", fix: ["goes"], type: "grammar", alt: [{ original: "He go", fix: ["He goes"] }] }] } })).problems).toEqual([expect.stringMatching(/overlap/)]);
+  });
+
+  it("an optional span is found once, does not overlap a label, and may have no fix", () => {
+    expect(parseDataset(line({ expected: { optional: [{ original: "to work", fix: ["to the office"] }] } })).problems).toEqual([]);
+    expect(parseDataset(line({ expected: { optional: [{ original: "He go", fix: [] }] } })).problems).toEqual([expect.stringMatching(/overlap/)]);
+    expect(parseDataset(line({ expected: { optional: [{ original: "by car", fix: [] }] } })).problems).toEqual([expect.stringMatching(/not found/)]);
+  });
+
+  it("acceptableSentences covers alternatives and optional fixes (applied or not)", () => {
+    const i = JSON.parse(
+      line({
+        text: "My brother is tall. She has short hair.",
+        expected: { errors: [{ original: "She has", fix: ["He has"], type: "word_choice", alt: [{ original: "brother", fix: ["sister"] }] }], optional: [{ original: "short hair", fix: ["short black hair"] }] },
+      }),
+    ) as EvalItem;
+    expect(acceptableSentences(i)).toEqual([
+      "My brother is tall. He has short hair.",
+      "My brother is tall. He has short black hair.",
+      "My sister is tall. She has short hair.",
+      "My sister is tall. She has short black hair.",
+    ]);
+  });
+
+  it("a not_checked item may also accept a normal check (none), as long as the expected issue comes first", () => {
+    const thai = { text: "ฉันชอบ cat มาก", category: "edge" as const, tags: ["edge:mixed"], expected: { verdict: "not_checked" as const, errors: [], inputIssue: ["not_english" as const, "none" as const] } };
+    expect(parseDataset(line(thai)).problems).toEqual([]);
+    expect(parseDataset(line({ ...thai, expected: { ...thai.expected, inputIssue: ["none", "not_english"] } })).problems).toEqual([expect.stringMatching(/not_checked/)]);
+  });
+});

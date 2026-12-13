@@ -74,6 +74,9 @@ describe("formatEstimate", () => {
     expect(text).toMatch(/total without the judge/);
     expect(text).toMatch(/total with the judge/);
     expect(text).toMatch(/this is an upper bound; nothing was sent/i);
+    // the refused first round of a server-side fallback is billed but not in the reported usage (pricing.ts header)
+    expect(text).toMatch(/fallback/);
+    expect(text).toMatch(/can exceed/);
   });
 
   it("formats micro-USD as dollars, rounded up to the cent's hundredth", () => {

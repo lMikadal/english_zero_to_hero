@@ -184,12 +184,123 @@ describe("summarize and the bars", () => {
     expect(percentile([], 50)).toBeNull();
   });
 
-  it("the bars are the plan's (recall >= 90%, false corrections <= 5%, Thai rubric >= 13/15) plus a valid-output floor", () => {
-    expect(BARS).toEqual({ recall: 0.9, falseCorrectionRate: 0.05, thaiRubricPass: 13, thaiSampleSize: 15, validRate: 0.95 });
+  it("the bars: the plan's three, the usable-answer floor, and the review's over-correction, verdict and edge bars", () => {
+    expect(BARS).toEqual({
+      recall: 0.9,
+      falseCorrectionRate: 0.05,
+      falseEditItemRate: 0.1,
+      verdictAccuracy: 0.9,
+      edgeHandledShare: 7 / 9,
+      thaiRubricPass: 13,
+      thaiSampleSize: 15,
+      thaiMinJudged: 12,
+      validRate: 0.95,
+    });
     const good = summarize(MODEL, dataset, runsFor(oracle));
-    expect(evaluateBars(good, { passed: 13, size: 15 })).toMatchObject({ recall: "pass", falseCorrections: "pass", thaiRubric: "pass", valid: "pass", overall: "pass" });
+    const all = { passed: 15, judged: 15, size: 15 };
+    expect(evaluateBars(good, all)).toEqual({
+      recall: "pass",
+      falseCorrections: "pass",
+      falseEdits: "pass",
+      verdict: "pass",
+      edge: "pass",
+      thaiRubric: "pass",
+      valid: "pass",
+      overall: "pass",
+    });
     expect(evaluateBars(good, null)).toMatchObject({ thaiRubric: "pending", overall: "pending" });
-    expect(evaluateBars(good, { passed: 12, size: 15 })).toMatchObject({ thaiRubric: "fail", overall: "fail" });
-    expect(evaluateBars(summarize(MODEL, dataset, runsFor(nullChecker)), null)).toMatchObject({ recall: "fail", overall: "fail" });
+    expect(evaluateBars(good, { passed: 12, judged: 15, size: 15 })).toMatchObject({ thaiRubric: "fail", overall: "fail" });
+    expect(evaluateBars(summarize(MODEL, dataset, runsFor(nullChecker)), all)).toMatchObject({ recall: "fail", overall: "fail" });
+  });
+
+  it("the Thai bar: failed judge calls are left out; fewer than 12 judged is pending; the 13/15 share applies to those judged", () => {
+    const good = summarize(MODEL, dataset, runsFor(oracle));
+    expect(evaluateBars(good, { passed: 11, judged: 11, size: 15 }).thaiRubric).toBe("pending");
+    expect(evaluateBars(good, { passed: 11, judged: 12, size: 15 }).thaiRubric).toBe("pass");
+    expect(evaluateBars(good, { passed: 10, judged: 12, size: 15 }).thaiRubric).toBe("fail");
+  });
+
+  it("a checker that rewrites everything fails (over-correction is caught)", () => {
+    const rewrite = (i: EvalItem) =>
+      i.expected.verdict === "not_checked"
+        ? oracle(i)
+        : out(`${acceptableSentences(i)[0]} Thank you.`, [{ original: i.text, fix: `${acceptableSentences(i)[0]} Thank you.`, type: "word_choice" }], { verdict: "needs_work" });
+    const s = summarize(MODEL, dataset, runsFor(rewrite));
+    const bars = evaluateBars(s, { passed: 15, judged: 15, size: 15 });
+    expect(bars.overall).toBe("fail");
+    expect(bars.falseCorrections).toBe("fail");
+    expect(bars.verdict).toBe("fail");
+  });
+
+  it("a checker that never checks (always not_checked) fails", () => {
+    const never = (i: EvalItem) => ({ inputIssue: "not_english", errors: [], corrected: i.text, verdict: "not_checked", praiseTh: "" });
+    const bars = evaluateBars(summarize(MODEL, dataset, runsFor(never)), { passed: 15, judged: 15, size: 15 });
+    expect(bars).toMatchObject({ recall: "fail", verdict: "fail", overall: "fail" });
+  });
+});
+
+describe("denominators: an unusable answer on a labelled item is a miss, not dropped (review fix 4)", () => {
+  const a = item("My sister is teacher.", [{ original: "is teacher", fix: ["is a teacher"], type: "missing_word" }]);
+  const b = { ...item("He go home.", [{ original: "go", fix: ["goes"], type: "grammar" }]), id: "w901" };
+  const good = out("My sister is a teacher.", [{ original: "is teacher", fix: "is a teacher" }]);
+
+  it.each([
+    ["refused", run(undefined, { id: "w901", outcome: "ai_refused" })],
+    ["truncated", run(undefined, { id: "w901", outcome: "ai_truncated" })],
+    ["an error", run(undefined, { id: "w901", outcome: "ai_busy", usage: undefined, costMicroUsd: 0 })],
+    ["invalid output", run({ verdict: "correct" }, { id: "w901" })],
+    ["another model", run(out("He goes home.", [{ original: "go", fix: "goes" }]), { id: "w901", servedModel: "claude-sonnet-5" })],
+  ])("%s counts against recall and verdict accuracy", (_name, bad) => {
+    const s = summarize(MODEL, [a, b], { w900: run(good), w901: bad });
+    expect(s.recall).toBe(0.5);
+    expect(s.labels).toBe(2);
+    expect(s.verdictAccuracy).toBe(0.5);
+    expect(s.validRate).toBe(0.5);
+  });
+
+  it("edge handling counts every edge item; one that was not answered is not handled", () => {
+    const e1 = { ...item("ฉันชอบแมว", [], { verdict: "not_checked", inputIssue: ["not_english"] }), id: "w901", category: "edge" as const };
+    const e2 = { ...e1, id: "w902" };
+    const nc = { inputIssue: "not_english", errors: [], corrected: "ฉันชอบแมว", verdict: "not_checked", praiseTh: "" };
+    const s = summarize(MODEL, [e1, e2], { w901: run(nc, { id: "w901" }), w902: run(undefined, { id: "w902", outcome: "ai_refused" }) });
+    expect(s).toMatchObject({ edgeItems: 2, edgeHandled: 1, inputIssueAccuracy: 0.5 });
+  });
+});
+
+describe("wider labels: per-edit alternatives, optional spans, contractions, accepted normal checks (review dataset fixes)", () => {
+  it("an alternative edit on another span finds the error (brother -> sister instead of She -> He)", () => {
+    const labels: EvalItem["expected"]["errors"] = [{ original: "She has", fix: ["He has"], type: "word_choice", alt: [{ original: "brother", fix: ["sister"] }] }];
+    const text = "My brother is tall. She has short black hair.";
+    expect(matchErrors(text, labels, [{ original: "brother", fix: "sister" }])).toMatchObject({ found: [true], falseCorrections: 0 });
+    expect(matchErrors(text, labels, [{ original: "She", fix: "He" }])).toMatchObject({ found: [true], falseCorrections: 0 });
+  });
+
+  it("an edit on an optional span is neither required nor a false correction", () => {
+    const i = item("Last weekend I go to the beach. It is great.", [{ original: "I go", fix: ["I went"], type: "grammar" }], {
+      optional: [{ original: "It is great", fix: ["It was great"] }],
+    });
+    const both = scoreItem(i, run(out("Last weekend I went to the beach. It was great.", [{ original: "I go", fix: "I went" }, { original: "It is great", fix: "It was great" }])), MODEL);
+    expect(both).toMatchObject({ found: 1, labels: 1, falseCorrections: 0, correctedOk: true });
+    const one = scoreItem(i, run(out("Last weekend I went to the beach. It is great.", [{ original: "I go", fix: "I went" }])), MODEL);
+    expect(one).toMatchObject({ found: 1, falseCorrections: 0, correctedOk: true });
+  });
+
+  it("a correct item whose only edit is on an optional span is not flagged", () => {
+    const c = item("It was the best khao soi in my life!", [], { optional: [{ original: "in my life", fix: ["of my life"] }] });
+    const s = scoreItem(c, run(out("It was the best khao soi of my life!", [{ original: "in my life", fix: "of my life" }])), MODEL);
+    expect(s).toMatchObject({ flaggedCorrect: false, falseCorrections: 0, verdictOk: true });
+  });
+
+  it("contractions and full forms are the same correction (She's = She is)", () => {
+    const labels: EvalItem["expected"]["errors"] = [{ original: "She are", fix: ["She is"], type: "grammar" }];
+    expect(matchErrors("She are a student.", labels, [{ original: "She are", fix: "She's" }]).found).toEqual([true]);
+    const they: EvalItem["expected"]["errors"] = [{ original: "They is", fix: ["They are"], type: "grammar" }];
+    expect(matchErrors("They is kind.", they, [{ original: "They is", fix: "They're" }]).found).toEqual([true]);
+  });
+
+  it("an item expected not_checked that also accepts a normal check: a normal check is handled, not scored", () => {
+    const mixed = { ...item("ฉันชอบ cat มาก", [], { verdict: "not_checked", inputIssue: ["not_english", "none"] }), category: "edge" as const };
+    const normal = out("ฉันชอบ cat มาก", [], { inputIssue: "none" });
+    expect(scoreItem(mixed, run(normal), MODEL)).toMatchObject({ status: "handled", inputIssueOk: true });
   });
 });
