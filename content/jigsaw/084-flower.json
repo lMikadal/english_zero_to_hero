@@ -27,14 +27,14 @@
     },
     {
       "d": "M 150 150 C 146 200 156 230 150 262",
-      "stroke": "accent",
+      "stroke": "pic-green",
       "fill": "none",
       "width": 5
     },
     {
       "d": "M 150 226 C 120 190 70 190 40 206 C 70 236 120 240 150 226 Z",
       "stroke": "fg",
-      "fill": "accent",
+      "fill": "pic-green",
       "width": 7
     },
     {
@@ -46,7 +46,7 @@
     {
       "d": "M 152 206 C 180 168 228 160 262 172 C 236 206 186 214 152 206 Z",
       "stroke": "fg",
-      "fill": "accent",
+      "fill": "pic-green",
       "width": 7
     },
     {
