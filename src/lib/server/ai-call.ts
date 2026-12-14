@@ -2,8 +2,11 @@
 // the conversation. SERVER ONLY. Everything about money and concurrency lives here once, so both routes behave the same:
 //
 // 1. One short transaction under the profile row lock (the lock order of lesson completion), never held during the call:
-//    the day may be opened -> the rate limit (one call in flight across the features, the feature's hourly count) -> the
-//    monthly cap (a cost-0 `ai_cap_reached` row, no call) -> the in-flight row at the call's MAXIMUM cost.
+//    the day may be opened -> the rate limit (per learner: one call in flight across the features, the feature's hourly
+//    count) -> with a cap set, the household lock (budget.ts lockHouseholdCap, after the profile lock) -> the household's
+//    monthly cap (a cost-0 `ai_cap_reached` row, no call) -> the in-flight row at the call's MAXIMUM cost. The household
+//    lock makes "check, then marker" one step across learners: a second learner's check sees the first one's marker, so
+//    the month can pass the cap by at most ONE call's maximum cost (docs/plans/login-plan.md G).
 //    `startedAt` is read with the lock held (a wait for the lock does not age the marker), and the call's deadline is
 //    counted from that instant: the marker always outlives the call (AI_CALL_DEADLINE_MS < AI_IN_FLIGHT_STALE_MS).
 // 2. The call, aborted at the deadline. A port that throws is a bug: `ai_unavailable`, its error's name logged only.
@@ -15,7 +18,7 @@ import { getCheckpointGate, type CheckpointContent } from "@/db/queries/checkpoi
 import { getProfile } from "@/db/queries/progress";
 import { withTransactionRetry } from "@/db/queries/tx";
 import type { Db } from "@/db/types";
-import { checkBudget, monthSpendMicroUsd } from "@/lib/ai/budget";
+import { checkBudget, lockHouseholdCap, monthSpendMicroUsd } from "@/lib/ai/budget";
 import type { AiConfig, AiModel } from "@/lib/ai/config";
 import { callRecordFor, finishCall, recordCall, startCall } from "@/lib/ai/ledger";
 import type { AiErrorCode, ClaudePort, CompleteRequest, CompleteResult } from "@/lib/ai/port";
@@ -73,9 +76,12 @@ export async function gatedAiCall<R extends { ok: true }>(input: GatedCallInput<
     if (!isDayUnlocked(day, playableDay)) return { kind: "locked" };
     const rate = rateLimitDecision(await recentCalls(tx, userId, feature, startedAt), startedAt, { feature, perHour: AI_HOURLY_LIMITS[feature] });
     if (!rate.ok) return { kind: "busy", retryAfterSeconds: rate.retryAfterSeconds };
-    if (config.monthlyCapUsd !== null && checkBudget(config, await monthSpendMicroUsd(tx, userId, startedAt)) === "cap_reached") {
-      await recordCall(tx, callRecordFor({ kind: "error", code: "ai_cap_reached" }, { userId, feature, request, now: startedAt }));
-      return { kind: "cap" };
+    if (config.monthlyCapUsd !== null) {
+      await lockHouseholdCap(tx);
+      if (checkBudget(config, await monthSpendMicroUsd(tx, startedAt)) === "cap_reached") {
+        await recordCall(tx, callRecordFor({ kind: "error", code: "ai_cap_reached" }, { userId, feature, request, now: startedAt }));
+        return { kind: "cap" };
+      }
     }
     return { kind: "go", id: await startCall(tx, { userId, feature, model, createdAt: startedAt, costMicroUsd: maxCost }), startedAt };
   });

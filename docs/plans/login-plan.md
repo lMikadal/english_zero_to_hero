@@ -1,6 +1,6 @@
 # แผน: เข้าสู่ระบบด้วยชื่อและรหัสผ่าน และผู้เรียนคนที่สอง
 
-สถานะ: แผนของ architect (2026-12-14) แก้ตามการตรวจอิสระรอบแรกวันเดียวกัน **PR 1 ทำแล้ว (merge แล้ว): spike ได้กิ่ง 1 (ข้อ E), ผลและสิ่งที่ตัดสินระหว่างทำอยู่ที่ข้อ L.1 PR 3 ทำแล้วใน branch `feat/login-offline` (2026-12-14, ยังไม่ push): ข้อ L.2** เจ้าของเปิดงาน login ใหม่วันที่ 2026-12-14 (เดิมตัดสินไม่ทำเมื่อ 2026-12-08, `docs/PLAN.md` Milestone 2) และรับข้อเสนอ M1–M4 ตามที่แนะนำ อ่านคู่กับ `docs/ARCHITECTURE.md` (3.0.1 ตัวกรอง IP, 3.2 PWA และ service worker, 5.1 กติกาของคิว offline), `docs/DEPLOYMENT.md` (4.3.1 `ALLOWED_IPS`), `docs/plans/ai-plan.md` (วงเงิน AI) และ `docs/TESTING.md`
+สถานะ: แผนของ architect (2026-12-14) แก้ตามการตรวจอิสระรอบแรกวันเดียวกัน **PR 5 (วงเงิน AI ของบ้าน) ทำแล้วใน branch `feat/login-ai-household`: ข้อ L.5** **PR 1 ทำแล้ว (merge แล้ว): spike ได้กิ่ง 1 (ข้อ E), ผลและสิ่งที่ตัดสินระหว่างทำอยู่ที่ข้อ L.1 PR 3 ทำแล้วใน branch `feat/login-offline` (2026-12-14, ยังไม่ push): ข้อ L.2** เจ้าของเปิดงาน login ใหม่วันที่ 2026-12-14 (เดิมตัดสินไม่ทำเมื่อ 2026-12-08, `docs/PLAN.md` Milestone 2) และรับข้อเสนอ M1–M4 ตามที่แนะนำ อ่านคู่กับ `docs/ARCHITECTURE.md` (3.0.1 ตัวกรอง IP, 3.2 PWA และ service worker, 5.1 กติกาของคิว offline), `docs/DEPLOYMENT.md` (4.3.1 `ALLOWED_IPS`), `docs/plans/ai-plan.md` (วงเงิน AI) และ `docs/TESTING.md`
 
 ## สรุปสำหรับเจ้าของ (ภาษาง่าย)
 
@@ -331,7 +331,7 @@ x-spike-proxy-pid: 89
 | 2 ✅ | คำสั่ง `user-owner`, `user-password`, `user-list` | `scripts/users.ts`, `Makefile`, `Dockerfile` (`users.mjs`), `DEPLOYMENT.md` | int (stdin ปลอม), `tty.test.ts`, `prod-scripts.test.ts` | ตั้งชื่อ/รหัสของตัวเองได้ (`make prod-user-owner`) แอปยังเปิดเหมือนเดิม |
 | 3 ✅ | ผูกคิวกับผู้เรียน + generation ของ worker + `learner-claim` (ยังมีแค่ `local`) | `queue-store.ts`, `idb-store.ts`, `http-sink.ts`, `OfflineQueue.tsx`, `PendingQueueCard.tsx`, `route-client.ts`, `AccentPicker.tsx`, `src/lib/sw/*`, `src/app/layout.tsx`, `route.ts` | unit คิว/worker, `http-sink.persist.test.ts`, `script.test.ts`, ตัวตรวจ `fetch` | ไม่มี |
 | 4 | **บังคับ login**: `/login` + หน้า "ยังไม่ได้ตั้งบัญชี", `/api/auth/login`/`logout`, ด่านใน proxy ตามกิ่งของ spike, `getCurrentUserId()` จาก cookie, helper ของหน้า + ตัวตรวจ, ชื่อ/ออกจากระบบใน `/settings`, smoke, e2e setup + `login.spec.ts` + offline (2) | `src/proxy.ts`, `public-paths.ts`, `current-user.ts`, `route.ts`, `page-errors.ts`, `src/app/**` (catch), `src/app/login/*`, `src/app/api/auth/*`, settings, `smoke.sh`, `playwright.config.ts`, `e2e/*`, `Makefile` (ci/e2e สร้างบัญชีทดสอบ), `FEATURE_MAP.md`, `ARCHITECTURE.md` | `proxy.auth.test.ts`, `page-errors.test.ts`, int, e2e ทั้งชุด, CI `prod-image` | **ต้องเข้าสู่ระบบ** (ถ้ายังไม่ได้ทำ PR 2: หน้าบอกคำสั่ง) ข้อมูลเดิมครบ |
-| 5 | วงเงิน AI ของบ้าน + ยอดต่อคน + `ai_calls` SET NULL (หลัง `feat/ai-spend-view` merge) | `budget.ts`, `ledger.ts`, `spend-summary.ts`, `AiSpendBlock.tsx`, settings, `migrations/0015_*`, `ai-plan.md` | int (สองคน, ลบผู้เรียน), component | ยอด AI ต่อคน (ตอนนี้มีคนเดียว) |
+| 5 ✅ | วงเงิน AI ของบ้าน + ยอดต่อคน + `ai_calls` SET NULL (หลัง `feat/ai-spend-view` merge) | `budget.ts`, `ledger.ts`, `spend-summary.ts`, `AiSpendBlock.tsx`, settings, `migrations/0015_*`, `ai-plan.md` | int (สองคน, ลบผู้เรียน), component | ยอด AI ต่อคน (ตอนนี้มีคนเดียว) |
 | 6 | `user-add`, `user-remove` (profile ตอน login ครั้งแรก) + e2e สองคน + offline (1)(3) + DEPLOYMENT ส่วนเพิ่มผู้เรียน/Tailscale + PLAN | `scripts/users.ts`, `Makefile`, route login, `e2e/two-learners.spec.ts`, `offline.spec.ts`, `due.ts`, `DEPLOYMENT.md`, `PLAN.md` | int, e2e, `prod-scripts.test.ts` | สร้างบัญชีของแฟนได้ |
 
 **ความปลอดภัยของลำดับ:** บังคับ login (4) มาหลังคำสั่งตั้งรหัส (2) และหลังคิว/cache แยกผู้เรียน (3); สร้างคนที่สอง (6) มาหลังทุกอย่างที่แยกข้อมูล (3, 4, 5) จึงไม่มีช่วงที่มีสองคนแต่คิว/cache/วงเงินยังเป็นของคนเดียว
@@ -410,6 +410,20 @@ x-spike-proxy-pid: 89
 15. **เพดาน scrypt (review 2026-12-14, แทนข้อความเดิม "เพดาน 2 ต่อ IP"):** throttle รับการลองที่กำลังทำได้รวมไม่เกิน 9 (= คิว scrypt 1 ทำ + 8 รอ, `MAX_SCRYPT_IN_PROCESS`) ต่อ IP ไม่เกิน 2 และช่องสุดท้ายให้เฉพาะเครื่องที่ยังไม่มีการลองค้างอยู่ คิว scrypt เองจึงไม่ตอบ busy จากการ login และเครื่องอื่นที่ลองอยู่แล้วกินช่องสุดท้ายของเครื่องที่ยังไม่ได้ลองไม่ได้ (ยังเต็มได้ถ้ามีหลายเครื่องที่ต่างกันลองพร้อมกันเกิน 9: ทุกเครื่องอยู่ใน tailnet ของเรา)
 16. **แถว `profiles` (integration review 2026-12-14):** สร้างตอน request แรกที่เข้าสู่ระบบแล้วของผู้เรียนคนนั้น (`ensureProfile` ใน `getCurrentUserId()`: INSERT ... ON CONFLICT DO NOTHING ต่อ request เท่ากับ `ensureLocalUser` เดิม) ทั้งเจ้าของและผู้เรียนคนที่สอง หน้าจึงไม่พังเพราะไม่มีแถว; เทสต์ integration เข้าสู่ระบบผ่าน `testSession()` (`src/lib/server/test-helpers.ts`)
 13. **ยังไม่ได้ตรวจ:** e2e (รันใน CI เท่านั้น ไม่ได้รัน `make e2e` ในเครื่องเพราะเรียก target `prod-*` ภายใน), เบราว์เซอร์จริง, iPhone keychain, อายุ cookie ในแอปจากหน้าจอโฮม, ผ่าน Tailscale https
+
+### L.5 PR 5 ทำแล้ว (branch `feat/login-ai-household`, 2026-12-14)
+
+สิ่งที่มี: วงเงินรวมทั้งบ้าน (`budget.ts` `monthSpendMicroUsd(db, now)` + `householdTimeZone`), ล็อกของบ้านในเส้นทาง AI (`lockHouseholdCap`, `src/lib/server/ai-call.ts`), ขีดจำกัดรายชั่วโมงและการเรียกค้างคงต่อคน, `getAiSpendSummary(db, viewer, ...)` สองมุมมอง, `AiSpendBlock` รายการต่อคน, migration `0015_ai_calls_keep_after_remove` รายละเอียด: `docs/plans/ai-plan.md` 3.14
+
+สิ่งที่ตัดสินระหว่างทำ / ที่แผนเขียนไม่ตรง:
+1. **เดือนของบ้าน = เขตเวลาของ profile เจ้าของ** ตามข้อ G (ไม่มีเจ้าของ = Asia/Bangkok) วันนี้ทุก profile เป็น Asia/Bangkok จึงไม่มีผลต่าง มุมมองของผู้เรียนอื่นก็ใช้เดือนเดียวกัน
+2. **ขอบเขตเมื่อสองคนเรียกพร้อมกัน = ราคาสูงสุดของการเรียกหนึ่งครั้ง ไม่ใช่สอง** (ข้อ G คาดว่าสอง) เพราะเพิ่ม advisory transaction lock ของบ้านรอบ "อ่านยอด → เขียน marker ที่ราคาสูงสุด" (เฉพาะเมื่อตั้งวงเงิน, หลังล็อก profile เสมอ) ถูกและปิดช่องได้ทั้งหมด
+3. **ผู้เรียนที่ไม่ใช่เจ้าของไม่เห็น "วงเงินของบ้านเหลือ $y"** (ข้อ G เขียนไว้) เพราะวงเงินลบที่เหลือคือยอดของบ้าน เห็นแค่ "วงเงินของแอปใช้ร่วมกันทั้งบ้าน" และ "ถึงวงเงินเดือนนี้แล้ว" เมื่อถึง
+4. **ชื่อกลุ่มคือ "ผู้เรียนที่ลบแล้ว"** (ข้อ G เขียน "ผู้ใช้ที่ลบแล้ว") และ eval เป็นบรรทัด "ทดสอบเทียบโมเดล: $X, N ครั้ง" (ไม่ใช่ "ทดสอบโมเดล (eval)") ยอดต่อคนนับเฉพาะตรวจงานเขียนและบทสนทนา ทุกบรรทัดรวมกันเท่ายอดของบ้าน
+5. **บ้านคนเดียว (วันนี้) หน้าตั้งค่าของเจ้าของเหมือนเดิมทุกบรรทัด** รายการต่อคนขึ้นเมื่อมีบัญชีมากกว่าหนึ่ง หรือมีแถวของผู้เรียนที่ลบแล้วในเดือนนี้ (ยอดของบ้านไม่ใช่ของเจ้าของคนเดียวแล้ว)
+6. **ขีดจำกัดรายชั่วโมงต่อคน** จึงขอบบนรายชั่วโมง/30 วันเมื่อไม่ตั้งวงเงิน (`ai-plan.md` 3.10, `docs/AI_SETUP.md` หัวข้อ 7) เป็นต่อคน: บ้านสองคน = สองเท่า `AI_SETUP.md` บอกแล้ว
+7. **`login-migration.int.test.ts`** ตรวจเฉพาะ 0014 แล้ว (เดิมนับ "migration ทั้งหมดหลัง 0013 มีหนึ่งไฟล์")
+8. **ยังไม่ได้ตรวจ:** เบราว์เซอร์ที่ 360px (สองคนต้อง seed เองตาม `docs/FEATURE_MAP.md` จนกว่าจะมี `user-add` ใน PR 6), iPhone; การลบผู้เรียนจริงด้วย `user-remove` (PR 6) ทดสอบแค่ `DELETE FROM "user"` ใน integration test
 
 **ไฟล์ที่ซ้อนกัน (ห้ามทำคู่ขนาน):** 1 และ 5 (schema/migration); 2 และ 6 (`scripts/users.ts`, `Makefile`); 2, 4, 6 (`Makefile`); 3 และ 4 (`route.ts`, `src/app/layout.tsx`); 4 และ 5 (settings); 4 และ 6 (`e2e/*`, route login, `DEPLOYMENT.md`) ทำคู่ขนานได้เฉพาะ 2 กับ 3 (ไม่มีไฟล์ร่วม) หลัง 1 merge
 

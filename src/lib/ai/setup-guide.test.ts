@@ -102,7 +102,7 @@ describe("docs/AI_SETUP.md", () => {
     // a comment is not a screen: Roleplay.tsx names the chat button only in a comment with this phrase
     expect(read("src/components/exercises/Roleplay.tsx")).toContain("appears under the saved answer");
     expect(inUi("appears under the saved answer")).toBe(false);
-    for (const text of ["ใช้ไปเดือนนี้", "ตรวจงานเขียน", "ให้ AI ตรวจ", "ตรวจคำตอบ", "บันทึกผล", "คุยต่อกับ AI", "ถึงวงเงินเดือนนี้แล้ว", "ไม่ได้ตั้งวงเงินของแอป"]) {
+    for (const text of ["ใช้ไปเดือนนี้", "ตรวจงานเขียน", "ให้ AI ตรวจ", "ตรวจคำตอบ", "บันทึกผล", "คุยต่อกับ AI", "ถึงวงเงินเดือนนี้แล้ว", "ไม่ได้ตั้งวงเงินของแอป", "วงเงินของแอปใช้ร่วมกันทั้งบ้าน", "ทั้งบ้านใช้ไปเดือนนี้"]) {
       expect(guide, text).toContain(text);
       expect(inUi(text), text).toBe(true);
     }

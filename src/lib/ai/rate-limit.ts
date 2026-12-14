@@ -1,6 +1,8 @@
 // The app's rate limit of the AI features (docs/plans/ai-plan.md 1 item 8, 3.7, 3.10): per learner, one AI call in
 // flight across the learner-facing features (writing and conversation), and an hourly count per feature (writing 20,
-// conversation 24 = 3 full conversations of 8 turns). SERVER ONLY (reads the database). Kept in ai_calls, so it survives a restart:
+// conversation 24 = 3 full conversations of 8 turns). Per learner also in a household of several (docs/plans/login-plan.md
+// G): one learner's calls never use another's allowance or block another's call; only the monthly cap is shared
+// (budget.ts). SERVER ONLY (reads the database). Kept in ai_calls, so it survives a restart:
 // - Every attempt that reaches the budget check writes a row (calls of every outcome, ai_cap_reached refusals at cost 0),
 //   and every row of the last hour counts. A request refused by this limit writes nothing, so refusals cannot feed it.
 // - In flight = a row with finished_at NULL. The handler inserts it (under the profile row lock, in a short transaction)

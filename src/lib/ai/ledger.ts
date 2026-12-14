@@ -2,10 +2,12 @@
 // through meteredComplete: budget check, the call, one ai_calls row whatever the outcome. Rows hold counts, cost and
 // outcome only: never the request text or the answer.
 //
-// Concurrency guarantee (with AI_MONTHLY_CAP_USD set): a call is refused when the spend RECORDED this month is at or
-// above the cap when its check runs. Calls still in flight are not counted, so calls that start together can all pass and
-// overshoot the cap by at most their own cost (each bounded by its maxTokens). No lock is held during the call (it can
-// take 20 s). The app rate limit of the feature handlers (1 request at a time, PR 5) keeps this to one call.
+// Concurrency guarantee of meteredComplete (with AI_MONTHLY_CAP_USD set): a call is refused when the household's spend
+// RECORDED this month (budget.ts) is at or above the cap when its check runs. Calls still in flight are not counted, so
+// calls that start together can all pass and overshoot the cap by at most their own cost (each bounded by its maxTokens).
+// No lock is held during the call (it can take 20 s). The feature routes do not use it: they go through
+// src/lib/server/ai-call.ts, which writes an in-flight marker at the call's maximum cost under a household-wide lock, so
+// there the month passes the cap by at most one call's maximum cost, whichever learners call at once.
 //
 // Failures: an error that carries usage (truncated, refused, bad JSON: a message came back) is priced like an answer;
 // one without (HTTP error, network, timeout, cap) is recorded at cost 0.
@@ -139,7 +141,7 @@ export type MeteredInput = {
  */
 export async function meteredComplete(db: DbOrTx, port: ClaudePort, input: MeteredInput): Promise<CompleteResult> {
   const { userId, feature, config, request, now } = input;
-  if (config.monthlyCapUsd !== null && checkBudget(config, await monthSpendMicroUsd(db, userId, now)) === "cap_reached") {
+  if (config.monthlyCapUsd !== null && checkBudget(config, await monthSpendMicroUsd(db, now)) === "cap_reached") {
     const refused: CompleteResult = { kind: "error", code: "ai_cap_reached" };
     await recordQuietly(db, callRecordFor(refused, { userId, feature, request, now }));
     return refused;

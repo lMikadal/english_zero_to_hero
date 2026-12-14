@@ -48,8 +48,12 @@ export default async function SettingsPage() {
       rethrowIfSignedOut(e);
       console.error("Cannot read the learner's accent:", e);
     }
+  }
+  // who sees what is decided by the summary from the owner flag of the session's account (docs/plans/login-plan.md G):
+  // without the account row there is no flag, so nothing is read
+  if (learner !== null) {
     try {
-      spend = await getAiSpendSummary(getDb(), userId, new Date(), ai);
+      spend = await getAiSpendSummary(getDb(), { id: learner.id, isOwner: learner.isOwner }, new Date(), ai);
     } catch (e) {
       rethrowIfSignedOut(e);
       console.error("Cannot read this month's AI spend:", e);
