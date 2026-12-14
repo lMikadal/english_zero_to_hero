@@ -216,6 +216,34 @@ describe("another learner's records", () => {
   });
 });
 
+// docs/plans/login-plan.md F.4, last row (PR 6): a removed learner's answers can never be sent again; the owner (and only the
+// owner: the card shows the button to is_owner only) drops them from this device in two steps on /settings.
+describe("discardOthers: the owner drops another learner's waiting records", () => {
+  it("deletes only that learner's records, never sends them, and counts again; this learner's queue is untouched", async () => {
+    const m = memoryStore([of(B, 1), of(A, 2), of(B, 3)]);
+    const t = setup(m.store, A, offline);
+    await settle();
+    expect(t.sink.getState()).toMatchObject({ pending: 1, others: [{ id: "b2", count: 2 }] });
+    t.sink.discardOthers("b2");
+    await settle();
+    expect(m.ops).toContain("clearLearner b2");
+    expect([...m.rows.keys()]).toEqual([`attempt|${uuid(2)}`]);
+    expect(t.sink.getState()).toMatchObject({ pending: 1, others: [] });
+    expect(t.calls.flatMap((c) => c.body.attempts ?? []).map((a) => a.id.slice(-1))).not.toContain("1");
+  });
+
+  it("is never a way to drop this learner's own records (that is discardAll) or everyone's", async () => {
+    const m = memoryStore([of(A, 1), of(B, 2)]);
+    const t = setup(m.store, A, offline);
+    await settle();
+    t.sink.discardOthers("a1");
+    t.sink.discardOthers("");
+    await settle();
+    expect(m.ops.filter((o) => o.startsWith("clearLearner"))).toEqual([]);
+    expect(m.rows.size).toBe(2);
+  });
+});
+
 describe("401 (wrong_learner or signed out): pause, never drop", () => {
   it("keeps every item and its record, sends nothing more until `online`, then sends them", async () => {
     const m = memoryStore();
