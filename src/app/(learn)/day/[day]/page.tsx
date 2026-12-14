@@ -4,6 +4,7 @@ import { buttonClass } from "@/components/ui/button-styles";
 import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { StatusScreen } from "@/components/ui/StatusScreen";
 import { DayPlayer } from "@/components/player/DayPlayer";
+import { writingFeedbackAvailable } from "@/lib/ai/writing/available";
 import { isDayUnlocked } from "@/lib/attempts/unlock";
 import { getLesson, getVocabLookup } from "@/lib/content/repo";
 import type { Lesson } from "@/lib/content/schema";
@@ -113,5 +114,6 @@ export default async function DayPage({ params, searchParams }: { params: Promis
     );
   }
 
-  return <DayPlayer lesson={lesson} vocab={getVocabLookup(vocabIdsFor(lesson))} mode={finished ? "practice" : "lesson"} skill={skill} />;
+  // "ให้ AI ตรวจ": decided here from the server's settings and handed down as a boolean (docs/plans/ai-plan.md D5)
+  return <DayPlayer lesson={lesson} vocab={getVocabLookup(vocabIdsFor(lesson))} mode={finished ? "practice" : "lesson"} skill={skill} aiWriting={writingFeedbackAvailable()} />;
 }

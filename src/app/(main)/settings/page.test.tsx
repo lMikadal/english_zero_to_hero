@@ -39,7 +39,7 @@ describe("Settings page", () => {
   it("one quiet line says the AI features are not set up when there is no key (no button, no key field)", async () => {
     const { container } = render(await SettingsPage());
     const line = screen.getByText(/ยังไม่ได้ตั้งค่า/).closest("p")!;
-    expect(line).toHaveTextContent("AI: ยังไม่ได้ตั้งค่า");
+    expect(line).toHaveTextContent("AI: ยังไม่ได้ตั้งค่า ตรวจงานเขียนปิดอยู่ ฝึกสนทนาปิดอยู่");
     expect(line.querySelector('[lang="en"]')).toHaveTextContent("AI");
     expect(container.querySelectorAll("input:not([type=radio])")).toHaveLength(0);
     expect(screen.queryByRole("button", { name: /AI|คีย์/ })).toBeNull();

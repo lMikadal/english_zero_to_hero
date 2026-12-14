@@ -10,6 +10,7 @@ function state(s: AiFeatureState): string {
 }
 
 export function aiStatusThai(c: Pick<AiConfig, "hasKey" | "writing" | "conversation">): string {
-  if (!c.hasKey) return "ยังไม่ได้ตั้งค่า";
+  // say plainly that both are off: the writing check's button exists only when it is on (docs/plans/ai-plan.md D5)
+  if (!c.hasKey) return "ยังไม่ได้ตั้งค่า ตรวจงานเขียนปิดอยู่ ฝึกสนทนาปิดอยู่";
   return `ตรวจงานเขียน${state(c.writing)} ฝึกสนทนา${state(c.conversation)}`;
 }

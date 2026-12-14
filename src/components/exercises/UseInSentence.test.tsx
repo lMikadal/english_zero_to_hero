@@ -5,6 +5,7 @@ import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
 import { fakeAudio, renderWithAudio } from "@/components/exercises/test-helpers";
 import { smallTargets } from "@/components/exercises/touch-target-check";
 import { UseInSentence } from "./UseInSentence";
+import { AiWritingContext } from "./ui/AiFeedback";
 
 const exercise = { id: "d172-write-06", type: "use_in_sentence" as const, instruction: { th: "แต่งประโยคด้วยคำที่กำหนด" }, vocabId: "v-visit", prompt: "เล่าว่าคุณเคยไปเยี่ยมใคร (ใช้ have visited)" };
 const vocab = {
@@ -224,5 +225,28 @@ describe("UseInSentence", () => {
       rect.mockRestore();
       vi.unstubAllGlobals();
     }
+  });
+});
+
+describe("UseInSentence: ให้ AI ตรวจ (docs/plans/ai-plan.md D1, PR 6)", () => {
+  it("without the server's flag: no button at any step", async () => {
+    renderWithAudio(<UseInSentence {...props()} />, fakeAudio(true));
+    await userEvent.type(box(), "I have visited my aunt.");
+    await userEvent.click(check());
+    await userEvent.click(screen.getByRole("button", { name: "เขียนได้" }));
+    expect(screen.queryByRole("button", { name: "ให้ AI ตรวจ" })).toBeNull();
+  });
+  it("with the flag: only after the self-rating (the learner judges against the models first); the answer is the same", async () => {
+    const p = props();
+    const ai = { send: vi.fn(), online: () => true };
+    renderWithAudio(<AiWritingContext.Provider value={ai}><UseInSentence {...p} /></AiWritingContext.Provider>, fakeAudio(true));
+    await userEvent.type(box(), "I have visited my aunt.");
+    await userEvent.click(check());
+    expect(screen.queryByRole("button", { name: "ให้ AI ตรวจ" })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "เขียนได้" }));
+    expect(screen.getByRole("button", { name: "ให้ AI ตรวจ" })).toBeEnabled();
+    expect(p.onAnswer).toHaveBeenCalledTimes(1);
+    expect(p.onAnswer).toHaveBeenCalledWith({ kind: "self", rating: "ok", text: "I have visited my aunt." });
+    expect(ai.send).not.toHaveBeenCalled();
   });
 });

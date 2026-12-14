@@ -1,6 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { FreeWrite } from "./FreeWrite";
+import { AiWritingContext } from "./ui/AiFeedback";
 import { baseProps, exercise, renderWithAudio } from "./test-helpers";
 
 const ex = exercise("d007-write-01", "free_write");
@@ -51,5 +52,26 @@ describe("FreeWrite", () => {
     expect(box()).not.toHaveAttribute("data-state", "right");
     expect(box()).not.toHaveAttribute("data-state", "wrong");
     expect(screen.queryByText("บันทึกแล้ว")).toBeNull();
+  });
+});
+
+describe("FreeWrite: ให้ AI ตรวจ (docs/plans/ai-plan.md D1, PR 6)", () => {
+  const ai = { send: vi.fn(), online: () => true };
+  it("without the server's flag the screen is unchanged: no button before or after the answer", () => {
+    renderWithAudio(<FreeWrite {...baseProps()} exercise={ex} />);
+    fireEvent.change(box(), { target: { value: words(ex.minWords) } });
+    fireEvent.click(check());
+    expect(screen.queryByRole("button", { name: "ให้ AI ตรวจ" })).toBeNull();
+  });
+  it("with the flag the button comes only after the learner's own answer is saved, and the answer is the same", () => {
+    const props = baseProps();
+    renderWithAudio(<AiWritingContext.Provider value={ai}><FreeWrite {...props} exercise={ex} /></AiWritingContext.Provider>);
+    fireEvent.change(box(), { target: { value: words(ex.minWords) } });
+    expect(screen.queryByRole("button", { name: "ให้ AI ตรวจ" })).toBeNull();
+    fireEvent.click(check());
+    expect(screen.getByRole("button", { name: "ให้ AI ตรวจ" })).toBeEnabled();
+    expect(props.onAnswer).toHaveBeenCalledTimes(1);
+    expect(props.onAnswer).toHaveBeenCalledWith({ kind: "text", text: words(ex.minWords) });
+    expect(ai.send).not.toHaveBeenCalled();
   });
 });

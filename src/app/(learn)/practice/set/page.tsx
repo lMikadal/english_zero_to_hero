@@ -5,6 +5,7 @@ import { buttonClass } from "@/components/ui/button-styles";
 import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { StatusScreen } from "@/components/ui/StatusScreen";
 import { getDb } from "@/db/client";
+import { writingFeedbackAvailable } from "@/lib/ai/writing/available";
 import { getVocabLookup } from "@/lib/content/repo";
 import { PRACTICE_SET_MIN, parseSetN, practiceSetHref, setSections } from "@/lib/practice/set";
 import { REPLAY_SKILL_LABEL_TH, parseReplaySkill } from "@/lib/practice/replay";
@@ -49,5 +50,5 @@ export default async function PracticeSetPage({ searchParams }: { searchParams?:
   // the words of the lessons the set's exercises come from (vocab_match, spell_word, use_in_sentence look them up)
   const days = new Set(items.map((i) => i.day));
   const vocabIds = [...new Set(lessons.filter((l) => days.has(l.day)).flatMap((l) => vocabIdsFor(l.lesson)))];
-  return <PracticeSetPlayer set={{ skill, date, n, sections: setSections(items) }} vocab={getVocabLookup(vocabIds)} />;
+  return <PracticeSetPlayer set={{ skill, date, n, sections: setSections(items) }} vocab={getVocabLookup(vocabIds)} aiWriting={writingFeedbackAvailable()} />;
 }
