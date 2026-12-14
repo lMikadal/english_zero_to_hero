@@ -3,8 +3,8 @@
 // independent scrypt computation, so a silent change of parameters, salt handling or normalisation fails.
 import crypto from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AuthBusyError } from "./errors";
-import { DUMMY_HASH, hashPassword, hashPasswordWith, needsRehash, normalizePassword, SCRYPT, verifyPassword } from "./password";
+import { AuthBusyError, PasswordTooLongError } from "./errors";
+import { checkPassword, DUMMY_HASH, hashPassword, hashPasswordWith, MAX_PASSWORD_CODE_POINTS, needsRehash, normalizePassword, SCRYPT, verifyPassword } from "./password";
 
 const PW = "correct horse battery";
 const FORMAT = /^scrypt\$(\d+)\$(\d+)\$(\d+)\$([A-Za-z0-9+/=]+)\$([A-Za-z0-9+/=]+)$/;
@@ -88,16 +88,65 @@ describe("verifyPassword", () => {
     expect(needsRehash(old)).toBe(true);
     expect(needsRehash(await hashPassword(PW))).toBe(false);
   });
-  it("an unreadable stored value throws an error that repeats neither the value nor the password", async () => {
-    for (const bad of ["plain-text-pw", "scrypt$15$8$1$abc", "bcrypt$10$xx$yy$zz$ww", "scrypt$99$8$1$AAAA$AAAA"]) {
-      const err = await verifyPassword(PW, bad).then(
-        () => null,
-        (e: Error) => e,
-      );
-      expect(err, bad).toBeInstanceOf(Error);
-      expect(err!.message).not.toContain(bad);
-      expect(err!.message).not.toContain(PW);
+  it("a corrupt stored value for a real name: 'wrong' after one scrypt with today's parameters (the dummy), flagged unreadable, never thrown", async () => {
+    const b64 = (n: number) => Buffer.alloc(n, 7).toString("base64");
+    const bad = [
+      "plain-text-pw",
+      "scrypt$15$8$1$abc",
+      "bcrypt$10$xx$yy$zz$ww",
+      `scrypt$99$8$1$${b64(16)}$${b64(32)}`,
+      // above today's parameters: a stored string must not be able to ask for more memory than today's hash
+      `scrypt$18$8$1$${b64(16)}$${b64(32)}`,
+      `scrypt$15$9$1$${b64(16)}$${b64(32)}`,
+      `scrypt$15$8$2$${b64(16)}$${b64(32)}`,
+      `scrypt$15$8$1$${b64(8)}$${b64(32)}`,
+      `scrypt$15$8$1$${b64(16)}$${b64(8)}`,
+      `scrypt$15$8$1$${b64(16)}$${b64(100)}`,
+    ];
+    for (const stored of bad) {
+      const spy = vi.spyOn(crypto, "scrypt");
+      expect(await checkPassword(PW, stored), stored).toEqual({ match: false, unreadable: true });
+      expect(await verifyPassword(PW, stored), stored).toBe(false);
+      expect(spy, stored).toHaveBeenCalledTimes(2);
+      for (const call of spy.mock.calls) expect(call[3], stored).toEqual({ N: 2 ** 15, r: 8, p: 1, maxmem: SCRYPT.maxmem });
+      spy.mockRestore();
+      expect(needsRehash(stored), stored).toBe(true);
     }
+  });
+  it("accepts parameters up to log2 N = 17, r = 8, p = 1 (lower ones still verify)", async () => {
+    expect(await checkPassword(PW, await hashPasswordWith(PW, { logN: 12, r: 8, p: 1 }))).toEqual({ match: true, unreadable: false });
+  });
+  it("checkPassword reports a match and a plain wrong password as readable", async () => {
+    const stored = await hashPassword(PW);
+    expect(await checkPassword(PW, stored)).toEqual({ match: true, unreadable: false });
+    expect(await checkPassword("not it at all", stored)).toEqual({ match: false, unreadable: false });
+    expect(await checkPassword(PW, null)).toEqual({ match: false, unreadable: false });
+  });
+});
+
+describe("password length cap (independent of any route limit)", () => {
+  it("is 1024 code points after NFKC", () => {
+    expect(MAX_PASSWORD_CODE_POINTS).toBe(1024);
+  });
+  it("setting a longer password is a typed error that does not repeat the password; exactly the cap is fine", async () => {
+    const long = "x".repeat(1025);
+    const err = await hashPassword(long).then(
+      () => null,
+      (e: Error) => e,
+    );
+    expect(err).toBeInstanceOf(PasswordTooLongError);
+    expect(err!.message).not.toContain("xxxxxxxxxx");
+    await expect(hashPassword("x".repeat(1024))).resolves.toMatch(/^scrypt\$/);
+    // NFKC can lengthen a password: U+FDFA becomes 18 code points
+    await expect(hashPassword("ﷺ".repeat(100))).rejects.toBeInstanceOf(PasswordTooLongError);
+  });
+  it("checking a longer password is simply 'wrong', after the usual one scrypt (dummy), even if it starts with the right one", async () => {
+    const stored = await hashPassword("x".repeat(1024));
+    const spy = vi.spyOn(crypto, "scrypt");
+    expect(await checkPassword("x".repeat(1025), stored)).toEqual({ match: false, unreadable: false });
+    expect(await verifyPassword("x".repeat(100_000), stored)).toBe(false);
+    expect(spy).toHaveBeenCalledTimes(2);
+    for (const call of spy.mock.calls) expect(String(call[0]).length).toBeLessThanOrEqual(1024);
   });
 });
 

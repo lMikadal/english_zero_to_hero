@@ -19,6 +19,7 @@ describe("no-restricted-imports: userPassword", () => {
     ["src/lib/server/current-user.ts", "@/db/auth-schema"],
     ["src/db/queries/progress.ts", "../schema"],
     ["src/db/queries/rewards.ts", "../auth-schema"],
+    ["src/db/queries/srs.ts", "../auth-schema"],
     ["src/lib/server/practice-set.ts", "@/db/schema"],
     ["src/lib/server/checkpoint-complete-handler.ts", "@/db/schema"],
     ["src/lib/server/review-handler.ts", "@/db/schema"],

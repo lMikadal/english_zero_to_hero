@@ -44,6 +44,25 @@ describe("displayName", () => {
   it.each([["a\u0000b"], ["a\u0007b"], ["a\u007Fb"], ["a​b"], ["a‮b"]])("refuses control and invisible format characters %j", (raw) => {
     expect(() => displayName(raw)).toThrow(InvalidNameError);
   });
+  it.each([
+    ["variation selector", "a️b"],
+    ["variation selector supplement", "a\u{E0100}b"],
+    ["hangul filler U+3164", "aㅤb"],
+    ["halfwidth hangul filler U+FFA0", "aﾠb"],
+    ["hangul choseong filler U+115F", "aᅟb"],
+    ["hangul jungseong filler U+1160", "aᅠb"],
+    ["braille blank U+2800", "a⠀b"],
+    ["zero-width joiner", "a‍b"],
+    ["combining grapheme joiner", "a͏b"],
+    ["only a filler", "ㅤ"],
+  ])("refuses invisible (default-ignorable) characters: %s, in displayName AND loginKey", (_, raw) => {
+    expect(() => displayName(raw)).toThrow(InvalidNameError);
+    expect(() => loginKey(raw)).toThrow(InvalidNameError);
+  });
+  it("loginKey refuses the same control characters as displayName, so the two always agree", () => {
+    for (const raw of ["a\u0000b", "a\u007Fb", "a​b", "a‮b"]) expect(() => loginKey(raw), JSON.stringify(raw)).toThrow(InvalidNameError);
+    expect(loginKey("Ploy นำฝน")).toBe("ploy นําฝน");
+  });
   it("the error says what is wrong in Thai and never repeats the name", () => {
     try {
       displayName("secret\u0000name");

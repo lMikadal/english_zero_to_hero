@@ -11,7 +11,24 @@ function clock(start = Date.parse("2026-12-14T10:00:00Z")) {
 
 describe("login throttle", () => {
   it("rule: 5 failures in 15 minutes, at most 1000 pairs remembered", () => {
-    expect(LOGIN_THROTTLE).toEqual({ maxFailures: 5, windowMs: 15 * MIN, maxEntries: 1000 });
+    expect(LOGIN_THROTTLE).toEqual({ maxFailures: 5, windowMs: 15 * MIN, maxEntries: 1000, maxInFlightPerIp: 2 });
+  });
+
+  it("per-IP in-flight cap: enter() admits 2 per IP at a time, leave() frees a slot, other IPs are independent, idle IPs hold no memory", () => {
+    const t = createLoginThrottle({ now: clock().now });
+    expect(t.enter("A")).toBe(true);
+    expect(t.enter("A")).toBe(true);
+    expect(t.enter("A")).toBe(false);
+    expect(t.enter("B")).toBe(true);
+    expect(t.inFlight("A")).toBe(2);
+    t.leave("A");
+    expect(t.enter("A")).toBe(true);
+    t.leave("A");
+    t.leave("A");
+    t.leave("B");
+    expect([t.inFlight("A"), t.inFlight("B"), t.inFlightIps()]).toEqual([0, 0, 0]);
+    t.leave("A"); // an extra leave never goes negative
+    expect(t.inFlight("A")).toBe(0);
   });
 
   it("allows 5 failures; the 6th try is refused with Retry-After until the first failure is 15 minutes old", () => {

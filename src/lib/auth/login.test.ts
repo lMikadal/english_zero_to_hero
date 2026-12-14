@@ -18,7 +18,7 @@ function deps(over: Partial<LoginDeps> = {}) {
     }),
     verify: vi.fn(async (pw: string, hash: string | null) => {
       calls.push(`verify:${hash}`);
-      return hash === "stored-hash" && pw === PW;
+      return { match: hash === "stored-hash" && pw === PW, unreadable: false };
     }),
     startSession: vi.fn(async (userId: string) => {
       calls.push(`session:${userId}`);
@@ -90,6 +90,51 @@ describe("attemptLogin", () => {
     const { d } = deps({ verify: vi.fn(async () => Promise.reject(new AuthBusyError())) });
     for (let i = 0; i < 6; i++) await expect(attemptLogin(d, { ip: "ip", name: "ploy", password: "x" })).rejects.toBeInstanceOf(AuthBusyError);
     expect(d.throttle.check("ip", "ploy")).toEqual({ ok: true });
+    expect(d.throttle.inFlight("ip")).toBe(0);
+  });
+
+  it("per-IP cap: one device has at most 2 attempts in flight; the 3rd is refused at once (no lookup, no queue slot), other devices go on", async () => {
+    let open!: () => void;
+    const held = new Promise<void>((r) => (open = r));
+    const { d } = deps({
+      verify: vi.fn(async () => {
+        await held;
+        return { match: false, unreadable: false };
+      }),
+    });
+    const a1 = attemptLogin(d, { ip: "A", name: "made-up-1", password: "x" });
+    const a2 = attemptLogin(d, { ip: "A", name: "made-up-2", password: "x" });
+    await expect(attemptLogin(d, { ip: "A", name: "made-up-3", password: "x" })).rejects.toBeInstanceOf(AuthBusyError);
+    expect(d.findLogin).toHaveBeenCalledTimes(2);
+    expect(d.throttle.inFlight("A")).toBe(2);
+    const b = attemptLogin(d, { ip: "B", name: "ploy", password: PW });
+    open();
+    expect(await Promise.all([a1, a2])).toEqual([{ kind: "wrong" }, { kind: "wrong" }]);
+    expect((await b).kind).toBe("wrong"); // verify is the held fake here; what matters is that B was not refused
+    expect(d.throttle.inFlight("A")).toBe(0);
+    expect(d.throttle.inFlight("B")).toBe(0);
+    // the refused 3rd was not counted as a failure: 2 failures for two different names
+    expect(d.throttle.check("A", "made-up-3")).toEqual({ ok: true });
+  });
+
+  it("the in-flight count is released when a lookup or the session fails", async () => {
+    const { d } = deps({ findLogin: vi.fn(async () => Promise.reject(new Error("db down"))) });
+    await expect(attemptLogin(d, { ip: "A", name: "x", password: "y" })).rejects.toThrow("db down");
+    expect(d.throttle.inFlight("A")).toBe(0);
+  });
+
+  it("a corrupt stored hash: 'wrong' like any wrong password, with a flag for the log line (no name, no hash)", async () => {
+    const { d } = deps({ verify: vi.fn(async () => ({ match: false, unreadable: true })) });
+    const r = await attemptLogin(d, { ip: "ip", name: "ploy", password: PW });
+    expect(r).toEqual({ kind: "wrong", storedHashUnreadable: true });
+    expect(JSON.stringify(r)).not.toContain("ploy");
+    expect(JSON.stringify(r)).not.toContain("stored-hash");
+  });
+
+  it("a name with invisible or control characters: no lookup, still one dummy scrypt, 'wrong', counted", async () => {
+    const { d, calls } = deps();
+    expect(await attemptLogin(d, { ip: "ip", name: "ploㅤy", password: PW })).toEqual({ kind: "wrong" });
+    expect(calls).toEqual(["verify:null"]);
   });
 
   it("logs nothing and never returns the password", async () => {

@@ -5,7 +5,7 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { user } from "@/db/schema";
 import { cleanDatabase, connectTestDb, pgErrorCode } from "@/db/test-utils";
 import { findLogin, loginDeps, setLoginName, setPassword } from "./accounts";
-import { AuthStoreError, InvalidNameError, NameTakenError } from "./errors";
+import { AuthStoreError, InvalidNameError, NameTakenError, PasswordTooLongError } from "./errors";
 import { attemptLogin } from "./login";
 import { loginKey } from "./name";
 import { verifyPassword } from "./password";
@@ -77,6 +77,8 @@ describe("only one owner", () => {
 
 describe("setPassword", () => {
   it("stores a scrypt hash (never the password) and signs the learner out everywhere, nobody else", async () => {
+    await setPassword(db, "local", "the first long password", T0);
+    await setPassword(db, "b", "b's long password", T0);
     const mine = [await createSession(db, "local", T0), await createSession(db, "local", T0)];
     const theirs = await createSession(db, "b", T0);
     expect(await setPassword(db, "local", PW, T0)).toBe(2);
@@ -95,6 +97,19 @@ describe("setPassword", () => {
     const r = await sql`SELECT hash FROM user_password WHERE user_id = 'local'`;
     expect(r).toHaveLength(1);
     expect(await verifyPassword("another long password", r[0].hash as string)).toBe(true);
+  });
+
+  it("a password over the length cap is a typed error and nothing is written", async () => {
+    await expect(setPassword(db, "local", "y".repeat(1025), T0)).rejects.toBeInstanceOf(PasswordTooLongError);
+    expect(await sql`SELECT 1 FROM user_password`).toHaveLength(0);
+  });
+
+  it("a corrupt stored hash for a real name: login is 'wrong' with the flag, never a throw", async () => {
+    await setLoginName(db, "local", "Ploy");
+    await setPassword(db, "local", PW, T0);
+    await sql`UPDATE user_password SET hash = 'scrypt$garbage' WHERE user_id = 'local'`;
+    const deps = loginDeps(db, createLoginThrottle({ now: () => T0.getTime() }), () => T0);
+    expect(await attemptLogin(deps, { ip: "ip", name: "ploy", password: PW })).toEqual({ kind: "wrong", storedHashUnreadable: true });
   });
 
   it("the table refuses a value that is not a versioned scrypt hash", async () => {
@@ -142,6 +157,7 @@ describe("attemptLogin with the real store", () => {
   it("a successful login also clears up to 100 expired sessions (there is no cron)", async () => {
     await setLoginName(db, "local", "Ploy");
     await setPassword(db, "local", PW, T0);
+    await setPassword(db, "b", "b's long password", T0);
     for (let i = 0; i < 3; i++) await createSession(db, "b", new Date("2024-01-01T00:00:00Z"));
     const deps = loginDeps(db, createLoginThrottle({ now: () => T0.getTime() }), () => T0);
     expect((await attemptLogin(deps, { ip: "ip", name: "ploy", password: PW })).kind).toBe("ok");

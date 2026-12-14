@@ -1,10 +1,13 @@
 // @vitest-environment node
 // The session store (docs/plans/login-plan.md B, D): only sha256(token) is stored, 365 days from the last use, renewed at
 // most once a day, deleted one at a time or all of a learner's at once. Nothing calls it yet (proxy/route: PR 4).
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import * as schema from "@/db/schema";
 import { user } from "@/db/schema";
-import { cleanDatabase, connectTestDb, pgErrorCode } from "@/db/test-utils";
-import { AuthStoreError } from "./errors";
+import { cleanDatabase, connectTestDb, pgErrorCode, testDatabaseUrl } from "@/db/test-utils";
+import { AuthStoreError, NoPasswordError } from "./errors";
 import { createSession, deleteExpiredSessions, deleteSession, deleteUserSessions, readSession, sessionIdOf } from "./session";
 
 const { sql, db } = connectTestDb();
@@ -19,7 +22,10 @@ beforeEach(async () => {
   await db.insert(user).values([
     { id: "a", name: "A", email: "a@example.com" },
     { id: "b", name: "B", email: "b@example.com" },
+    { id: "nopw", name: "N", email: "n@example.com" },
   ]);
+  // a session is only ever made for a learner with a password (createSession checks it in the same statement)
+  await sql`INSERT INTO user_password (user_id, hash, changed_at) VALUES ('a', 'scrypt$test', now()), ('b', 'scrypt$test', now())`;
 });
 afterAll(async () => {
   await cleanDatabase(sql);
@@ -47,17 +53,25 @@ describe("createSession", () => {
     expect(await pgErrorCode(sql`INSERT INTO sessions (id, user_id, created_at, last_seen_at, expires_at) VALUES (${token}, 'a', now(), now(), now() + interval '1 day')`)).toBe("23514");
   });
 
+  it("refuses a learner without a password (or an unknown id): typed error, no row", async () => {
+    await expect(createSession(db, "nopw", T0)).rejects.toBeInstanceOf(NoPasswordError);
+    await expect(createSession(db, "no-such-user", T0)).rejects.toBeInstanceOf(NoPasswordError);
+    expect(await rows()).toHaveLength(0);
+  });
+
   it("a database failure is reported without the token, its hash or the query parameters", async () => {
-    const err = await createSession(db, "no-such-user", T0).then(
+    // a client whose connection is closed: every query fails, and Drizzle's own error would list the parameters
+    const dead = postgres(testDatabaseUrl(), { max: 1 });
+    await dead.end();
+    const err = await createSession(drizzle(dead, { schema }), "a", T0).then(
       () => null,
       (e: unknown) => e,
     );
     expect(err).toBeInstanceOf(AuthStoreError);
-    expect((err as AuthStoreError).code).toBe("23503");
     const text = `${String(err)} ${JSON.stringify(err)} ${Object.values(err as object).join(" ")}`;
     expect(text).not.toMatch(/[A-Za-z0-9_-]{43}/);
     expect(text).not.toMatch(/[0-9a-f]{64}/);
-    expect(text).not.toContain("no-such-user");
+    expect(text).not.toContain(T0.toISOString());
     expect((err as Error).cause).toBeUndefined();
   });
 });
