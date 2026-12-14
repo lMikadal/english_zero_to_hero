@@ -227,6 +227,25 @@ describe("AiFeedback", () => {
     }
   });
 
+  it("the label is ONE flex item of the button, so the spaces around the lang=en span are kept", () => {
+    const d = deferredSend();
+    renderAi(<AiFeedback exerciseId={ID} text={TEXT} ready />, { send: d.send });
+    // the button is display:flex: bare text nodes and the <span lang="en"> would each be a flex item and "ให้ AI ตรวจ"
+    // was drawn as "ให้AIตรวจ" (seen in a browser, 2026-12-14)
+    expect(button().children).toHaveLength(1);
+    expect(button().firstElementChild).toHaveTextContent("ให้ AI ตรวจ");
+  });
+
+  it("when the focused button goes away with a final error, focus moves to the message, not to <body>", async () => {
+    const d = deferredSend();
+    renderAi(<AiFeedback exerciseId={ID} text={TEXT} ready />, { send: d.send });
+    button().focus();
+    fireEvent.click(button());
+    await answer(d, { kind: "error", code: "ai_cap_reached" });
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(document.activeElement).toBe(screen.getByTestId("ai-error"));
+  });
+
   it("offline: says it needs the internet and sends nothing (never queued)", () => {
     const d = deferredSend();
     renderAi(<AiFeedback exerciseId={ID} text={TEXT} ready />, { send: d.send, online: () => false });
