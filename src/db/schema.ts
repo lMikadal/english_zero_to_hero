@@ -347,7 +347,9 @@ export const aiCalls = pgTable(
   "ai_calls",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    userId: userId(),
+    // NULL = the learner was removed (docs/plans/login-plan.md G): the row stays, so the household's month total (and the
+    // AI_MONTHLY_CAP_USD check) is the same after `user-remove`; the owner's settings page counts it as "ผู้เรียนที่ลบแล้ว"
+    userId: text("user_id").references(() => user.id, { onDelete: "set null" }),
     feature: text("feature").$type<AiFeature>().notNull(),
     model: text("model").notNull(),
     inputTokens: integer("input_tokens").notNull(),
@@ -362,8 +364,10 @@ export const aiCalls = pgTable(
     finishedAt: tstz("finished_at"),
   },
   (t) => [
-    // "sum of cost this month" for one learner
+    // one learner's rows (the hourly limit, the learner's own spend)
     index("ai_calls_user_id_created_at_idx").on(t.userId, t.createdAt),
+    // "sum of cost this month" for the household (the cap)
+    index("ai_calls_created_at_idx").on(t.createdAt),
     check("ai_calls_feature_valid", inList(t.feature, AI_FEATURES)),
     check("ai_calls_outcome_valid", inList(t.outcome, AI_CALL_OUTCOMES)),
     check("ai_calls_model_not_empty", sql`${t.model} <> ''`),

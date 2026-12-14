@@ -1,11 +1,13 @@
-// The optional app cap on Claude spend (docs/plans/ai-plan.md D6, 3.7). SERVER ONLY (reads the database).
-// No AI_MONTHLY_CAP_USD = no app cap: the limit of the owner's Claude Console account is the cap. With a cap, a call is
-// refused when this month's RECORDED spend (ai_calls) is already at or above it. "This month" is the calendar month in
-// the learner's profile zone, the same zone that decides the learner's "today" (src/lib/progress/dates.ts).
-// Every feature counts, `eval` included: it is the same account and the same money. A refused call still writes a
-// cost-0 `ai_cap_reached` row, so the rate limit of the feature routes (plan PR 5) must also bound those rows.
+// The optional app cap on Claude spend (docs/plans/ai-plan.md D6, 3.7; docs/plans/login-plan.md G). SERVER ONLY (reads
+// the database). No AI_MONTHLY_CAP_USD = no app cap: the limit of the owner's Claude Console account is the cap. With a
+// cap, a call is refused when this month's RECORDED spend (ai_calls) of the WHOLE HOUSEHOLD is already at or above it:
+// every learner's rows, the rows of removed learners (user_id NULL) and the eval's. It is one account and one sum of money.
+// "This month" is the calendar month in the OWNER's profile zone (the household month): every profile has the same zone
+// today (Asia/Bangkok, src/lib/server/local-user.ts), and one zone keeps one month for everyone; no owner yet (or no
+// profile) = Asia/Bangkok. A refused call still writes a cost-0 `ai_cap_reached` row, which the per-learner hourly limit
+// of the feature routes bounds (rate-limit.ts).
 import { and, eq, gte, lt, sql } from "drizzle-orm";
-import { aiCalls, profiles } from "@/db/schema";
+import { aiCalls, profiles, user } from "@/db/schema";
 import type { DbOrTx } from "@/db/types";
 import { localDate, localMidnight, resolveTimeZone } from "@/lib/progress/dates";
 import type { AiConfig } from "./config";
@@ -32,18 +34,31 @@ export function monthBounds(now: Date, timeZone: string): { start: Date; end: Da
   return { start: localMidnight(first(y, m), tz), end: localMidnight(next, tz) };
 }
 
-/** The zone that decides this learner's month: their profile zone ("" = the default zone without a profile). */
-export async function learnerTimeZone(db: DbOrTx, userId: string): Promise<string> {
-  const [profile] = await db.select({ timezone: profiles.timezone }).from(profiles).where(eq(profiles.userId, userId));
-  return profile?.timezone ?? "";
+/** The zone of the household month: the owner's profile zone ("" = the default zone: no owner or no profile yet). */
+export async function householdTimeZone(db: DbOrTx): Promise<string> {
+  const [row] = await db.select({ timezone: profiles.timezone }).from(profiles).innerJoin(user, eq(user.id, profiles.userId)).where(eq(user.isOwner, true));
+  return row?.timezone ?? "";
 }
 
-/** Recorded spend of this learner in the calendar month of `now` in their profile zone (default zone without a profile). */
-export async function monthSpendMicroUsd(db: DbOrTx, userId: string, now: Date): Promise<number> {
-  const { start, end } = monthBounds(now, await learnerTimeZone(db, userId));
+/** Recorded spend of the whole household in the household month of `now`: every row, whoever it belonged to. */
+export async function monthSpendMicroUsd(db: DbOrTx, now: Date): Promise<number> {
+  const { start, end } = monthBounds(now, await householdTimeZone(db));
   const [row] = await db
     .select({ total: sql<string>`coalesce(sum(${aiCalls.costMicroUsd}), 0)` })
     .from(aiCalls)
-    .where(and(eq(aiCalls.userId, userId), gte(aiCalls.createdAt, start), lt(aiCalls.createdAt, end)));
+    .where(and(gte(aiCalls.createdAt, start), lt(aiCalls.createdAt, end)));
   return Number(row?.total ?? 0);
+}
+
+/**
+ * The household-wide lock of the cap check (a Postgres advisory TRANSACTION lock: released at commit or rollback, never
+ * held during a call). The feature routes take it, with a cap set, around "check the month sum, then write the in-flight
+ * marker at the call's maximum cost" (src/lib/server/ai-call.ts), so two learners' checks never read the same sum: the
+ * second sees the first one's marker. The per-learner profile lock is taken first and only this lock after it, so the
+ * order is the same everywhere (no deadlock). The key is a fixed number no other code uses.
+ */
+export const AI_CAP_LOCK_KEY = 7_340_215_001;
+
+export async function lockHouseholdCap(tx: DbOrTx): Promise<void> {
+  await tx.execute(sql`SELECT pg_advisory_xact_lock(${AI_CAP_LOCK_KEY}::bigint)`);
 }

@@ -30,8 +30,10 @@ async function call(userId: string | null, feature: "writing" | "conversation", 
   await db.insert(aiCalls).values({ userId, feature, model: "claude-haiku-5-5", inputTokens: 1, outputTokens: 1, cacheReadTokens: 0, cacheWriteTokens: 0, costMicroUsd: cost, outcome: "ok", createdAt: at, finishedAt: at });
 }
 
-async function page(): Promise<string> {
-  return renderToStaticMarkup(createElement("div", null, await SettingsPage()));
+/** The page's HTML, and its text without tags (Latin words sit in their own lang="en" spans). */
+async function page(): Promise<{ html: string; text: string }> {
+  const html = renderToStaticMarkup(createElement("div", null, await SettingsPage()));
+  return { html, text: html.replace(/<[^>]+>/g, "") };
 }
 
 let ownerToken: string;
@@ -60,32 +62,35 @@ afterAll(async () => {
 describe("/settings: the AI spend block per signed-in learner", () => {
   it("the owner: the household total, one line per learner, the cap and what is left", async () => {
     jar.token = ownerToken;
-    const html = await page();
-    expect(html).toContain("ทั้งบ้านใช้ไปเดือนนี้ $0.81");
-    expect(html).toContain("Pimchanok: $0.78, ตรวจงานเขียน 1 ครั้ง, คุยกับ AI 1 รอบ");
-    expect(html).toContain("Ploy: $0.03, ตรวจงานเขียน 0 ครั้ง, คุยกับ AI 1 รอบ");
-    expect(html).toContain("วงเงินของแอป $5.00 เหลือ $4.19");
+    const { text } = await page();
+    expect(text).toContain("ทั้งบ้านใช้ไปเดือนนี้ $0.81");
+    expect(text).toContain("Pimchanok: $0.78, ตรวจงานเขียน 1 ครั้ง, คุยกับ AI 1 รอบ");
+    expect(text).toContain("Ploy: $0.03, ตรวจงานเขียน 0 ครั้ง, คุยกับ AI 1 รอบ");
+    expect(text).toContain("วงเงินของแอป $5.00 เหลือ $4.19");
   });
 
   it("a learner who is not the owner: own figures and the shared-cap line; no name, spend or count of anyone else, no household figure", async () => {
     await call(null, "writing", REMOVED_COST);
     jar.token = ployToken;
-    const html = await page();
-    expect(html).toContain("คุณใช้ไปเดือนนี้ $0.03");
-    expect(html).toContain("คุยกับ AI 1 รอบ");
-    expect(html).toContain("ตรวจงานเขียน 0 ครั้ง");
-    expect(html).toContain("วงเงินของแอปใช้ร่วมกันทั้งบ้าน");
-    for (const leak of ["Pimchanok", "$0.78", "$5.25", "$5.00", "ทั้งบ้านใช้ไป", "ผู้เรียนที่ลบแล้ว", "$4.44", "ตรวจงานเขียน 1 ครั้ง", "เหลือ $"]) expect(html, leak).not.toContain(leak);
+    const { html, text } = await page();
+    expect(text).toContain("คุณใช้ไปเดือนนี้ $0.03");
+    expect(text).toContain("คุยกับ AI 1 รอบ");
+    expect(text).toContain("ตรวจงานเขียน 0 ครั้ง");
+    expect(text).toContain("วงเงินของแอปใช้ร่วมกันทั้งบ้าน");
+    for (const leak of ["Pimchanok", "$0.78", "$0.81", "$5.25", "$5.00", "ทั้งบ้านใช้ไป", "ผู้เรียนที่ลบแล้ว", "$4.44", "ตรวจงานเขียน 1 ครั้ง", "เหลือ $"]) {
+      expect(html, leak).not.toContain(leak);
+      expect(text, leak).not.toContain(leak);
+    }
   });
 
   it("the shared cap reached by the owner's spend: the learner sees the cap-reached text, still without any amount but their own", async () => {
     await call("local", "writing", 5_000_000);
     jar.token = ployToken;
-    const html = await page();
-    expect(html).toContain("ถึงวงเงินเดือนนี้แล้ว");
-    expect(html).toContain("คุณใช้ไปเดือนนี้ $0.03");
+    const { html, text } = await page();
+    expect(text).toContain("ถึงวงเงินเดือนนี้แล้ว");
+    expect(text).toContain("คุณใช้ไปเดือนนี้ $0.03");
     for (const leak of ["Pimchanok", "$5.78", "$5.81", "$5.00"]) expect(html, leak).not.toContain(leak);
     jar.token = ownerToken;
-    expect(await page()).toContain("ถึงวงเงินเดือนนี้แล้ว");
+    expect((await page()).text).toContain("ถึงวงเงินเดือนนี้แล้ว");
   });
 });
