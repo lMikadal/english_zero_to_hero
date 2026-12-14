@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { getGate } from "../(learn)/access";
+import { loadErrorScreen } from "@/lib/server/page-errors";
 
 export const dynamic = "force-dynamic";
 
@@ -11,8 +11,7 @@ export default async function TodayPage() {
   try {
     ({ currentDay: day, blocking } = await getGate());
   } catch (e) {
-    console.error("Cannot read the learner's current day:", e);
-    return <DbErrorScreen retryHref="/today" />;
+    return loadErrorScreen(e, "/today", { log: "Cannot read the learner's current day:" });
   }
   // A monthly checkpoint that holds day A+1 back is today's work (D10); without one this is the current day, as always.
   redirect(blocking !== null ? `/checkpoint/${blocking}` : `/day/${day}`);

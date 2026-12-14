@@ -7,7 +7,7 @@ import { checkpointFixture } from "@/lib/answers/test-content";
 import type { Checkpoint } from "@/lib/content/checkpoint-schema";
 import { getLesson, getTaughtWords } from "@/lib/content/repo";
 import type { ReviewInput } from "@/lib/srs/contract";
-import { ensureLocalUser } from "./current-user";
+import { ensureLocalUser } from "./local-user";
 import type { PictureSource } from "./rewards-handler";
 
 /** A content source with no lessons and no words: pass it as `content` to get "this day has no lesson file" without

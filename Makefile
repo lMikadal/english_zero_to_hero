@@ -51,6 +51,11 @@ test-unit: ## Unit + component tests only (no database needed)
 E2E_BUILD ?= 1
 E2E_LOG ?= e2e-server.log
 E2E_PROD = $(MAKE) --no-print-directory PROD_ENV=.env.e2e PROD_PROJECT=ezh_e2e
+# The throwaway owner of the e2e stack (login PR 4): created with a pipe after prod-up (scripts/prod/users.sh allows a pipe
+# only for the ci and e2e projects, and the program only for a database ending in _e2e); smoke and the Playwright global
+# setup sign in with it (e2e/helpers/auth.ts holds the same two values, e2e/helpers/auth.test.ts keeps them equal).
+E2E_OWNER_NAME = e2e-owner
+E2E_OWNER_PASSWORD = throwaway-e2e-pass-4821
 
 e2e-init: ## Create .env.e2e (own password, database english_zero_to_hero_e2e, port 3196)
 	@$(MAKE) --no-print-directory prod-init PROD_ENV=.env.e2e PROD_PROJECT=ezh_e2e
@@ -66,7 +71,8 @@ e2e: e2e-init ## Playwright E2E at 360px against a production build, in a throwa
 	-@$(MAKE) --no-print-directory e2e-down
 	@if [ '$(E2E_BUILD)' = 1 ]; then $(E2E_PROD) prod-build; fi
 	$(E2E_PROD) prod-up
-	sh scripts/prod/smoke.sh http://127.0.0.1:3196
+	printf '%s\n%s\n%s\n' '$(E2E_OWNER_NAME)' '$(E2E_OWNER_PASSWORD)' '$(E2E_OWNER_PASSWORD)' | $(E2E_PROD) prod-user-owner
+	SMOKE_LOGIN=1 SMOKE_NAME='$(E2E_OWNER_NAME)' SMOKE_PASSWORD='$(E2E_OWNER_PASSWORD)' sh scripts/prod/smoke.sh http://127.0.0.1:3196
 	@status=0; \
 	E2E_BASE_URL=http://127.0.0.1:3196 \
 	E2E_DATABASE_URL="postgres://$$(sh scripts/prod/env-get.sh .env.e2e POSTGRES_USER ezh):$$(sh scripts/prod/env-get.sh .env.e2e POSTGRES_PASSWORD)@127.0.0.1:5439/english_zero_to_hero_e2e" \
@@ -235,7 +241,8 @@ prod-backup-verify: prod-check ## Is a backup restorable? FILE=backups/<file>; t
 
 # The owner's account commands on the real app (docs/DEPLOYMENT.md "บัญชีและรหัสผ่าน"). They run in a one-off container of the
 # `migrate` service next to the running app (scripts/prod/users.sh): owner / password need a terminal (the password is typed
-# hidden there); make ci-user-owner with a pipe is the CI test path and nothing else may use one.
+# hidden there); make ci-user-owner with a pipe (the CI prod-image job) and the e2e stack's owner (make e2e) are the test
+# paths and nothing else may use one.
 prod-user-owner: prod-check ## Set YOUR login name and password (the existing learner, all data kept); run again to rename / change it
 	@$(PROD_SCRIPT_ENV) sh scripts/prod/users.sh owner
 

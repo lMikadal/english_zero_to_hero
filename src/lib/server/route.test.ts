@@ -33,7 +33,7 @@ describe("runJsonRoute", () => {
   });
 
   it("accepts a charset parameter and upper case on the content type", async () => {
-    expect((await runJsonRoute(req('{"ok":1}', { "content-type": "Application/JSON; charset=utf-8" }), spec, deps())).status).toBe(200);
+    expect((await runJsonRoute(req('{"ok":1}', { "content-type": "Application/JSON; charset=utf-8", "learner-claim": "local" }), spec, deps())).status).toBe(200);
   });
 
   it.each([undefined, "text/plain", "application/x-www-form-urlencoded", "multipart/form-data; boundary=x", "application/jsonp"])(

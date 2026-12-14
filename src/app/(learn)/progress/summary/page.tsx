@@ -3,11 +3,11 @@ import type { ReactNode } from "react";
 import { percentShown } from "@/components/checkpoint/view";
 import { thaiDate } from "@/components/player/LessonSummary";
 import { buttonClass } from "@/components/ui/button-styles";
-import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { getDb } from "@/db/client";
 import { getCourseSummary, type CourseSummary } from "@/db/queries/course-summary";
 import { cefrLabel } from "@/lib/progress/labels";
 import { getCurrentUserId } from "@/lib/server/current-user";
+import { loadErrorScreen } from "@/lib/server/page-errors";
 
 // Every number depends on the learner and the clock: never cache.
 export const dynamic = "force-dynamic";
@@ -29,8 +29,7 @@ export default async function CourseSummaryPage() {
   try {
     s = await getCourseSummary(getDb(), await getCurrentUserId(), new Date());
   } catch (e) {
-    console.error("Cannot read the course summary:", e);
-    return <DbErrorScreen retryHref="/progress/summary" />;
+    return loadErrorScreen(e, "/progress/summary", { log: "Cannot read the course summary:" });
   }
   return (
     <main className="mx-auto flex max-w-md flex-col gap-4 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-14">

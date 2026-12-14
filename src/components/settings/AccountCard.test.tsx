@@ -27,6 +27,8 @@ function deps(over: Partial<AccountDeps> = {}) {
 }
 
 const signOut = () => screen.getByRole("button", { name: "ออกจากระบบ" });
+/** the "signed in as" line, whose Latin part sits in its own lang="en" span */
+const accountLine = (container: HTMLElement) => container.querySelector("[data-account-name]")?.textContent;
 
 afterEach(() => {
   Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
@@ -35,8 +37,9 @@ afterEach(() => {
 
 describe("AccountCard", () => {
   it("says who is signed in, with the owner's mark", () => {
-    render(<AccountCard name="Pim" isOwner deps={deps().d} />);
-    expect(screen.getByText("เข้าสู่ระบบในชื่อ Pim")).toBeTruthy();
+    const { container } = render(<AccountCard name="Pim" isOwner deps={deps().d} />);
+    expect(accountLine(container)).toBe("เข้าสู่ระบบในชื่อ Pim");
+    expect(container.querySelector('[lang="en"]')?.textContent).toBe("Pim");
     expect(screen.getByText("เจ้าของ")).toBeTruthy();
   });
   it("no owner's mark for another learner", () => {

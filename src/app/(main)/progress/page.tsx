@@ -4,7 +4,6 @@ import { buttonClass } from "@/components/ui/button-styles";
 import { checkpointNumber, percentShown } from "@/components/checkpoint/view";
 import { thaiDate } from "@/components/player/LessonSummary";
 import { ProgressHistory } from "@/components/progress/ProgressHistory";
-import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { getDb } from "@/db/client";
 import { getProgressPage, type ProgressPageData } from "@/db/queries/progress-page";
 import { getRewards } from "@/db/queries/rewards";
@@ -13,6 +12,7 @@ import { cefrLabel } from "@/lib/progress/labels";
 import { OUTSIDE_OXFORD } from "@/lib/progress/vocab";
 import type { RewardsState } from "@/lib/rewards/contract";
 import { getCurrentUserId } from "@/lib/server/current-user";
+import { loadErrorScreen, rethrowIfSignedOut } from "@/lib/server/page-errors";
 
 // Every number depends on the learner and the clock: never cache.
 export const dynamic = "force-dynamic";
@@ -218,13 +218,13 @@ export default async function ProgressPage() {
       getProgressPage(getDb(), userId, new Date()),
       // the totals only: they never need the pictures; a failed read only leaves the card out
       getRewards(getDb(), userId, new Date(), []).catch((e: unknown) => {
+        rethrowIfSignedOut(e);
         console.error("Cannot read the rewards:", e);
         return null;
       }),
     ]);
   } catch (e) {
-    console.error("Cannot read the learner's progress:", e);
-    return <DbErrorScreen retryHref="/progress" underNav />;
+    return loadErrorScreen(e, "/progress", { underNav: true, log: "Cannot read the learner's progress:" });
   }
 
   return (

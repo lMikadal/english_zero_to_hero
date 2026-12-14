@@ -1,0 +1,10 @@
+// The throwaway owner of the e2e stack (login PR 4). The Makefile's e2e target creates it (E2E_OWNER_NAME /
+// E2E_OWNER_PASSWORD, kept equal by e2e/helpers/auth.test.ts); e2e/global-setup.ts signs in once and saves the cookie to
+// AUTH_STATE, which every spec starts with (playwright.config.ts). login.spec.ts starts signed out instead.
+export const E2E_OWNER = { name: "e2e-owner", password: "throwaway-e2e-pass-4821" } as const;
+
+/** under e2e-artifacts/ (the folder uid 1000 may write, see playwright.config.ts); outside outputDir, which is wiped */
+export const AUTH_STATE = "e2e-artifacts/auth/owner.json";
+
+/** the owner's learner claim: the API refuses a write without it (docs/plans/login-plan.md L.3) */
+export const CLAIM = { "learner-claim": "local" } as const;

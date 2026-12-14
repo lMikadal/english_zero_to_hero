@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { CheckpointApp } from "@/components/checkpoint/CheckpointApp";
 import { practisedKey, type ResultDisplay } from "@/components/checkpoint/view";
 import { buttonClass } from "@/components/ui/button-styles";
-import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { StatusScreen } from "@/components/ui/StatusScreen";
 import { getDb } from "@/db/client";
 import { checkpointSavedAts, findOpenSitting, listCheckpointResults, practisedSince, type StoredCheckpointResult } from "@/db/queries/checkpoints";
@@ -17,6 +16,7 @@ import { getCheckpoint, getLesson, getVocabLookup } from "@/lib/content/repo";
 import { localDate, resolveTimeZone } from "@/lib/progress/dates";
 import { getCurrentUserId } from "@/lib/server/current-user";
 import { getDayStatus, getLearnerProfile } from "../../access";
+import { loadErrorScreen, rethrowIfSignedOut } from "@/lib/server/page-errors";
 
 // What a learner may start depends on who they are and on the time: never cache.
 export const dynamic = "force-dynamic";
@@ -28,6 +28,7 @@ function lessonExerciseIds(day: number, skill: ReplaySkill): string[] {
   try {
     return (getLesson(day)?.sections ?? []).filter((s) => s.skill === skill).flatMap((s) => s.exercises.map((e) => e.id));
   } catch (e) {
+    rethrowIfSignedOut(e);
     console.error(`Cannot load lesson ${day} for the replay ticks:`, e);
     return [];
   }
@@ -64,8 +65,7 @@ export default async function CheckpointPage({ params }: { params: Promise<{ n: 
     savedAts = await checkpointSavedAts(getDb(), userId, afterDay);
     timezone = (await getLearnerProfile()).timezone;
   } catch (e) {
-    console.error(`Cannot read the state of checkpoint ${afterDay}:`, e);
-    return <DbErrorScreen retryHref={retryHref} />;
+    return loadErrorScreen(e, retryHref, { log: `Cannot read the state of checkpoint ${afterDay}:` });
   }
 
   let checkpoint: Checkpoint | null = null;
@@ -75,6 +75,7 @@ export default async function CheckpointPage({ params }: { params: Promise<{ n: 
     checkpoint = getCheckpoint(afterDay);
     if (checkpoint) sent = concealCheckpoint(checkpoint, getVocabLookup(checkpointVocabIds(checkpoint)));
   } catch (e) {
+    rethrowIfSignedOut(e);
     checkpoint = null;
     console.error(`Cannot load checkpoint ${afterDay}:`, e); // an invalid content file must not take the page down
   }
@@ -100,7 +101,8 @@ export default async function CheckpointPage({ params }: { params: Promise<{ n: 
   let nextLesson = false;
   try {
     nextLesson = getLesson(afterDay + 1) !== null;
-  } catch {
+  } catch (e) {
+    rethrowIfSignedOut(e);
     nextLesson = false;
   }
 
@@ -114,8 +116,7 @@ export default async function CheckpointPage({ params }: { params: Promise<{ n: 
       if (completedToday) streak = await getStreak(getDb(), userId, localDate(now, zone));
     }
   } catch (e) {
-    console.error(`Cannot read the sitting of checkpoint ${afterDay}:`, e);
-    return <DbErrorScreen retryHref={retryHref} />;
+    return loadErrorScreen(e, retryHref, { log: `Cannot read the sitting of checkpoint ${afterDay}:` });
   }
 
   const display: ResultDisplay | null = latest

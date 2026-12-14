@@ -97,7 +97,7 @@ describe("gate: public paths", () => {
     expect(passed(await gate(req("/login", { cookie: `ezh_session=${TOKEN}` }), d))).toBe(true);
     expect(d.readSession).not.toHaveBeenCalled();
   });
-  it.each(["/_next/static/../api/attempts", "/_next/static/%2e%2e/api/attempts", "/api/health/../attempts"])("%s does not slip through as public", async (p) => {
+  it.each(["/_next/static/../../api/attempts", "/_next/static/%2e%2e/%2e%2e/api/attempts", "/api/health/../attempts"])("%s does not slip through as public", async (p) => {
     const res = await gate(req(p, { method: "POST" }), deps());
     expect(res.status).toBe(401);
   });

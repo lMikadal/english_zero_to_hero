@@ -1,3 +1,4 @@
+// @vitest-environment node
 // docs/plans/login-plan.md E: a page whose session ended between the proxy and the page (deleted by user-password on
 // another machine, expired that very second) must send the learner to /login, never show "cannot reach the database".
 // Settings, /today and the (learn) layout stand for every page (the source check in page-errors.test.ts covers the rest).

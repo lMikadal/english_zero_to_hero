@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 import { WordDetailView } from "@/components/words/WordDetailView";
-import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { getDb } from "@/db/client";
 import { isDayUnlocked } from "@/lib/attempts/unlock";
 import { getCurrentUserId } from "@/lib/server/current-user";
 import { getWordDetail, type WordDetail } from "@/lib/words/server";
 import { getGate } from "../../access";
+import { loadErrorScreen } from "@/lib/server/page-errors";
 
 // The status and the next review depend on the learner: never cache.
 export const dynamic = "force-dynamic";
@@ -19,8 +19,7 @@ export default async function WordPage({ params }: { params: Promise<{ id: strin
     const userId = await getCurrentUserId();
     [word, { playableDay }] = await Promise.all([getWordDetail(getDb(), userId, id, new Date()), getGate()]);
   } catch (e) {
-    console.error(`Cannot load the word ${id}:`, e);
-    return <DbErrorScreen retryHref={`/words/${encodeURIComponent(id)}`} />;
+    return loadErrorScreen(e, `/words/${encodeURIComponent(id)}`, { log: `Cannot load the word ${id}:` });
   }
   if (!word) notFound();
   // the day page's own rule: a day opens when day <= the highest playable day (a blocking checkpoint holds the next one back)

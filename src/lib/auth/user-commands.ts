@@ -3,7 +3,7 @@
 // plain Thai with the English term; never a password, a hash or a database error's own text (describeError).
 import * as q from "@/db/queries/auth";
 import type { Db } from "@/db/types";
-import { LOCAL_USER_ID, ensureLocalUser } from "@/lib/server/current-user";
+import { LOCAL_USER_ID, ensureLocalUser } from "@/lib/server/local-user";
 import { getAccount, listAccounts, otherOwner, setOwnerAccount, setPassword, type AccountSummary } from "./accounts";
 import { AuthStoreError, InvalidNameError, NameTakenError, OwnerTakenError, PasswordTooLongError } from "./errors";
 import { displayName, loginKey } from "./name";

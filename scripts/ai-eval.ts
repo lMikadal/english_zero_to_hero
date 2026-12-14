@@ -35,7 +35,7 @@ async function openLedger(): Promise<{ record: (r: EvalCallRecord) => Promise<vo
   }
   const { getDb, closeDb } = await import("../src/db/client");
   const { recordCall } = await import("../src/lib/ai/ledger");
-  const { LOCAL_USER_ID } = await import("../src/lib/server/current-user");
+  const { LOCAL_USER_ID } = await import("../src/lib/server/local-user");
   const { user } = await import("../src/db/schema");
   const { eq } = await import("drizzle-orm");
   try {

@@ -23,7 +23,7 @@ vi.mock("@/lib/content/repo", async (importOriginal) => {
     },
   };
 });
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: () => {} }) }));
+vi.mock("next/navigation", async (importOriginal) => ({ ...(await importOriginal<typeof import("next/navigation")>()), useRouter: () => ({ refresh: () => {} }) }));
 vi.mock("@/lib/offline/http-sink", () => ({
   getSyncSink: () => ({
     buyPiece: async () => ({ status: "queued" }),

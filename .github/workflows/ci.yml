@@ -193,8 +193,14 @@ jobs:
           sed -i 's/^ALLOWED_IPS=.*/ALLOWED_IPS=100.101.102.103, 100.64.0.0\/10/' .env.ci
           make ci-up
 
+      # sign-in is enforced (login PR 4): a throwaway owner for this throwaway database (a pipe is allowed only for the ci and
+      # e2e projects, and only on a database ending in _ci/_e2e/_test), then smoke proves the door is closed signed out and
+      # that the pages work signed in
+      - name: Create the throwaway owner
+        run: printf '%s\n%s\n%s\n' ci-owner throwaway-ci-pass-7316 throwaway-ci-pass-7316 | make ci-user-owner
+
       - name: Smoke test
-        run: sh scripts/prod/smoke.sh http://127.0.0.1:3195
+        run: SMOKE_LOGIN=1 SMOKE_NAME=ci-owner SMOKE_PASSWORD=throwaway-ci-pass-7316 sh scripts/prod/smoke.sh http://127.0.0.1:3195
 
       # A Next.js upgrade that silently breaks the peer stamp (src/lib/access/peer-stamp.ts) would either lock everyone out
       # (host request without X-Forwarded-For -> 403) or let forged headers in. Both fail this step, so it is noticed.

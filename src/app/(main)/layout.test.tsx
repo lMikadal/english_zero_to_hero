@@ -10,12 +10,12 @@ import { NAV_ITEMS } from "@/components/nav/items";
 import MainLayout from "./layout";
 
 const route = vi.hoisted(() => ({ path: "/" }));
-vi.mock("next/navigation", () => ({ usePathname: () => route.path }));
+vi.mock("next/navigation", async (importOriginal) => ({ ...(await importOriginal<typeof import("next/navigation")>()), usePathname: () => route.path }));
 // What the pages read (see page.test.tsx files for the cases); fixed values are enough to render them.
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
 vi.mock("@/components/player/UnsavedNote", () => ({ UnsavedNote: () => null }));
 vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
-vi.mock("@/lib/server/current-user", () => ({ getCurrentUserId: async () => "local" }));
+vi.mock("@/lib/server/current-user", () => ({ getCurrentUserId: async () => "local", getSignedInLearner: async () => ({ id: "local", name: "Pim", isOwner: true }) }));
 vi.mock("@/db/queries/home", () => ({
   getLearnerHome: async () => ({ currentDay: 1, streak: { current: 0, longest: 0 }, activeToday: false, courseComplete: false, blockingCheckpoint: null, checkpointNote: null }),
 }));

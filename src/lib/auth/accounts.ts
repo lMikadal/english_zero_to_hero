@@ -116,3 +116,11 @@ export type AccountSummary = Awaited<ReturnType<typeof q.selectAccounts>>[number
 export function listAccounts(db: DbOrTx, now: Date): Promise<AccountSummary[]> {
   return guard("list accounts", () => q.selectAccounts(db, now));
 }
+
+/**
+ * Can anyone sign in yet? False until the owner has run user-owner (a login name and a password): /login then shows the
+ * first-run screen with the command instead of a form (docs/plans/login-plan.md B, I).
+ */
+export function hasAnyLogin(db: DbOrTx): Promise<boolean> {
+  return guard("check for an account", () => q.selectAnyLogin(db));
+}

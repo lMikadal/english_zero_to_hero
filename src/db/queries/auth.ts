@@ -1,6 +1,6 @@
 // Queries of the auth store (docs/plans/login-plan.md B, D). Called only from src/lib/auth/*, which hashes tokens before
 // they get here (a session is found by sha256(token), never by the token) and wraps every error (AuthStoreError).
-import { and, desc, eq, inArray, lt, lte, ne, gt, sql } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, isNotNull, lt, lte, ne, sql } from "drizzle-orm";
 import { sessions, user, userPassword } from "../schema";
 import type { DbOrTx } from "../types";
 
@@ -116,4 +116,15 @@ export async function selectAccounts(db: DbOrTx, now: Date) {
 export async function selectOtherOwner(db: DbOrTx, userId: string): Promise<string | undefined> {
   const [row] = await db.select({ id: user.id }).from(user).where(and(eq(user.isOwner, true), ne(user.id, userId)));
   return row?.id;
+}
+
+/** True when at least one learner can sign in: a login name AND a password (the first-run screen shows until then). */
+export async function selectAnyLogin(db: DbOrTx): Promise<boolean> {
+  const rows = await db
+    .select({ id: user.id })
+    .from(user)
+    .innerJoin(userPassword, eq(userPassword.userId, user.id))
+    .where(isNotNull(user.loginKey))
+    .limit(1);
+  return rows.length === 1;
 }
