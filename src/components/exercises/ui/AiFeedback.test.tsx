@@ -6,7 +6,8 @@ import type { WritingFeedback } from "@/lib/ai/writing/schema";
 import type { FeedbackOutcome, SendWritingFeedback } from "@/lib/writing-feedback/client";
 import { WRITING_FEEDBACK_ERROR_CODES } from "@/lib/writing-feedback/contract";
 import { missingLangEn, thaiUnderEn } from "../a11y-check";
-import { AiFeedback, AiWritingContext, type AiWriting } from "./AiFeedback";
+import { AiFeedback } from "./AiFeedback";
+import { AiContext, type AiWriting } from "./ai-context";
 
 const ID = "d007-write-01";
 const TEXT = "I eats rice every day.";
@@ -27,7 +28,7 @@ function deferredSend() {
 
 function renderAi(ui: ReactElement, ai: Partial<AiWriting> & { send: SendWritingFeedback }) {
   const value: AiWriting = { online: () => true, ...ai };
-  const wrap = (el: ReactElement) => <AiWritingContext.Provider value={value}>{el}</AiWritingContext.Provider>;
+  const wrap = (el: ReactElement) => <AiContext.Provider value={{ writing: value, conversation: null }}>{el}</AiContext.Provider>;
   const out = render(wrap(ui));
   return { ...out, rerender: (el: ReactElement) => out.rerender(wrap(el)) };
 }

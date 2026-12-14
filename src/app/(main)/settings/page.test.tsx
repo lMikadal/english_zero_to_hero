@@ -1,3 +1,4 @@
+import { conversationAvailable } from "@/lib/ai/conversation/available";
 import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -123,6 +124,19 @@ describe("Settings page", () => {
       expect(screen.getByRole("radiogroup", { name: "ธีม" })).toBeInTheDocument();
       error.mockRestore();
     });
+  });
+
+  it.each([
+    ["no key", {}],
+    ["key, switch on, no model", { ANTHROPIC_API_KEY: "test-key-not-real", AI_CONVERSATION_ENABLED: "true" }],
+    ["key, model, switch off", { ANTHROPIC_API_KEY: "test-key-not-real", AI_CONVERSATION_MODEL: "claude-haiku-5-5" }],
+    ["on", { ANTHROPIC_API_KEY: "test-key-not-real", AI_CONVERSATION_ENABLED: "true", AI_CONVERSATION_MODEL: "claude-haiku-5-5" }],
+    ["on but a bad shared setting", { ANTHROPIC_API_KEY: "test-key-not-real", AI_CONVERSATION_ENABLED: "true", AI_CONVERSATION_MODEL: "claude-haiku-5-5", AI_MONTHLY_CAP_USD: "lots" }],
+  ] as const)("the conversation part of the line is exactly what the roleplay screens use (conversationAvailable): %s", async (_name, env) => {
+    for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v);
+    render(await SettingsPage());
+    const line = screen.getByText(/ฝึกสนทนา/).closest("p")!;
+    expect(/ฝึกสนทนาเปิดอยู่/.test(line.textContent ?? "")).toBe(conversationAvailable(process.env));
   });
 
   it("has the accent of the learner's profile and the listening speed of this device", async () => {

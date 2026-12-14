@@ -20,8 +20,8 @@ vi.mock("@/lib/server/practice-set", () => ({
 }));
 vi.mock("@/lib/content/repo", () => ({ getVocabLookup: (ids: string[]) => { vocabIds.last = ids; return {}; } }));
 vi.mock("@/components/player/PracticeSetPlayer", () => ({
-  PracticeSetPlayer: ({ set, aiWriting }: { set: { skill: string; date: string; n: number; sections: { exercises: { id: string }[] }[] }; aiWriting?: boolean }) => (
-    <p>PLAYER {set.skill} {set.date} {set.n} {set.sections.flatMap((s) => s.exercises.map((e) => e.id)).join(",")} ai={String(aiWriting)}</p>
+  PracticeSetPlayer: ({ set, aiWriting, aiConversation }: { set: { skill: string; date: string; n: number; sections: { exercises: { id: string }[] }[] }; aiWriting?: boolean; aiConversation?: boolean }) => (
+    <p>PLAYER {set.skill} {set.date} {set.n} {set.sections.flatMap((s) => s.exercises.map((e) => e.id)).join(",")} ai={String(aiWriting)} chat={String(aiConversation)}</p>
   ),
 }));
 
@@ -60,6 +60,18 @@ describe("practice set page", () => {
     vi.stubEnv("AI_WRITING_MODEL", "claude-haiku-5-5");
     await show({ skill: "writing" });
     expect(screen.getByText(/^PLAYER writing/)).toHaveTextContent("ai=true");
+    vi.unstubAllEnvs();
+  });
+
+  it("hands the player the server's AI conversation flag (conversationAvailable, PR 8): off unless set up", async () => {
+    for (const name of ["ANTHROPIC_API_KEY", "AI_WRITING_ENABLED", "AI_CONVERSATION_ENABLED", "AI_WRITING_MODEL", "AI_CONVERSATION_MODEL", "AI_MONTHLY_CAP_USD", "AI_CLIENT"]) vi.stubEnv(name, "");
+    await show({ skill: "speaking" });
+    expect(screen.getByText(/^PLAYER speaking/)).toHaveTextContent("chat=false");
+    vi.stubEnv("ANTHROPIC_API_KEY", "test-key-not-real");
+    vi.stubEnv("AI_CONVERSATION_ENABLED", "true");
+    vi.stubEnv("AI_CONVERSATION_MODEL", "claude-haiku-5-5");
+    await show({ skill: "speaking", n: "2" });
+    expect(screen.getAllByText(/^PLAYER speaking/).at(-1)).toHaveTextContent("ai=false chat=true");
     vi.unstubAllEnvs();
   });
 

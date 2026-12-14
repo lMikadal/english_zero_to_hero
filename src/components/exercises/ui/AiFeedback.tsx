@@ -2,26 +2,19 @@
 // "ให้ AI ตรวจ" under a writing exercise (docs/plans/ai-plan.md D1, D2, D5, 2, 3.6, 3.9; PR 6). ADVICE ONLY: it never
 // calls onAnswer and never touches the score, weak points, the bar, ถัดไป or the offline queue.
 // - Exists only when the server says the feature is on: the page computes writingFeedbackAvailable() and the player
-//   provides AiWritingContext; no provider = renders nothing (the screen is exactly what it was before PR 6).
+//   provides AiContext (ai-context.ts); no provider or `writing` null = renders nothing (the screen is exactly what it was before PR 6).
 // - Shown after the exercise's own answer is saved (`ready`), so it never replaces the app's own checking.
 // - One request at a time; aborted when the step goes away; offline it sends nothing. Every tap costs the owner money, so
 //   after a result (or an error that trying again cannot fix) the button is gone until the text changes.
 // - Every string from the model is rendered as React text (escaped), never as HTML (plan 3.9).
-import { createContext, useContext, useEffect, useRef, useState, type Ref } from "react";
+import { useContext, useEffect, useRef, useState, type Ref } from "react";
 import { buttonClass } from "@/components/ui/button-styles";
 import type { WritingFeedback, WritingError } from "@/lib/ai/writing/schema";
-import {
-  buildFeedbackRequest, canRetry, postWritingFeedback, problemText, type FeedbackProblem, type SendWritingFeedback,
-} from "@/lib/writing-feedback/client";
+import { buildFeedbackRequest, canRetry, problemText, type FeedbackProblem } from "@/lib/writing-feedback/client";
+import { AiContext } from "./ai-context";
 import { MixedText } from "./MixedText";
 
-export type AiWriting = { send: SendWritingFeedback; online(): boolean };
-
-/** null (the default) = the feature is off: no button. The player provides `liveAiWriting()` when the page's flag is on. */
-export const AiWritingContext = createContext<AiWriting | null>(null);
-
-/** The real thing: fetch to the route, and the browser's idea of being online. */
-export const liveAiWriting = (): AiWriting => ({ send: postWritingFeedback(), online: () => navigator.onLine });
+export type { AiWriting } from "./ai-context";
 
 const NOTE = "คำแนะนำจาก AI อาจผิดได้ ไม่นับคะแนน";
 const NOT_CHECKED_WHY: Record<string, string> = {
@@ -51,7 +44,7 @@ export function verdictLine(f: WritingFeedback): string {
 type Problem = { code: FeedbackProblem; retryAfterSeconds?: number; forText: string };
 
 export function AiFeedback({ exerciseId, text, ready }: { exerciseId: string; text: string; ready: boolean }) {
-  const ai = useContext(AiWritingContext);
+  const ai = useContext(AiContext).writing;
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<{ feedback: WritingFeedback; forText: string } | null>(null);
   const [problem, setProblem] = useState<Problem | null>(null);
