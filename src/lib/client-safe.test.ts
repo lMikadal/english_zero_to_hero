@@ -17,6 +17,10 @@ const CLIENT_SAFE = [
   "lib/attempts/unlock.ts",
   "lib/offline/sink.ts",
   "lib/offline/http-sink.ts",
+  // the learner of the page and the one API fetch (login plan F.2), and the worker purge: all run in the browser
+  "lib/api-client/learner.ts",
+  "lib/api-client/api-fetch.ts",
+  "lib/sw/purge.ts",
   "lib/practice/replay.ts",
   "lib/practice/set.ts",
   "components/player/PracticeSetPlayer.tsx",

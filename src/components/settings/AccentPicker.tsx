@@ -2,6 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { SegmentedChoice } from "@/components/ui/SegmentedChoice";
+import { apiFetch } from "@/lib/api-client/api-fetch";
 import type { Accent } from "@/lib/audio/source";
 
 const SAVE_TIMEOUT_MS = 10_000;
@@ -22,7 +23,7 @@ export function AccentPicker({ initial }: { initial: Accent }) {
     if (state === "saving") return;
     setShown(accent);
     setState("saving");
-    fetch("/api/settings/accent", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ accent }), signal: AbortSignal.timeout(SAVE_TIMEOUT_MS) })
+    apiFetch("/api/settings/accent", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ accent }), signal: AbortSignal.timeout(SAVE_TIMEOUT_MS) })
       .then((res) => {
         if (!res.ok) throw new Error(`status ${res.status}`);
         setSaved(accent);

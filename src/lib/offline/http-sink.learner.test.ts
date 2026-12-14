@@ -70,7 +70,8 @@ function setup(store: QueueStore | undefined, learner: QueueLearner | null | und
 const settle = async (n = 8) => {
   for (let i = 0; i < n; i++) await new Promise<void>((r) => setTimeout(r, 0));
 };
-const sentIds = (calls: Call[]) => calls.flatMap((c) => c.body.attempts?.map((a) => a.id.slice(-1)) ?? [c.url]);
+/** Each request as the last digits of the attempt ids it carried, e.g. "12" (a completion: its URL). */
+const sentIds = (calls: Call[]) => calls.map((c) => c.body.attempts?.map((a) => a.id.slice(-1)).join("") ?? c.url);
 
 afterEach(() => vi.restoreAllMocks());
 

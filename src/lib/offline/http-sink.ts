@@ -15,6 +15,12 @@
 // - two tabs share one store: each restores once and deletes only the records of items it held, so both may send the
 //   same restored item (the server deduplicates) and neither deletes what the other queued later.
 //
+// Learners (docs/plans/login-plan.md F.2): a sink belongs to one learner (`learner`; null = nobody signed in on this page).
+// Every record it writes carries that learner; at start-up it restores only that learner's records (a record with no
+// learner, from a build before this rule, is the local learner's). Another learner's records are never sent, deleted or
+// changed: they are only counted (`getState().others`) so the page can say they wait. Every request claims the sink's
+// learner (`learner-claim`); the server answers 401 to a claim that is not the signed-in learner, and 401 pauses.
+//
 // Scheduling: one request in flight at a time, each with a timeout. Entries are strictly first in, first out.
 // A pass takes the items of one kind (attempts, or vocabulary reviews) at the head of the queue (up to the batch size,
 // 50 at most, never past a completion or an item of the other kind) and sends them as one batch; a completion at the head is posted on its own. A pass keeps going while requests
@@ -66,6 +72,8 @@ import {
   type PieceRequest,
   type PieceResponse,
 } from "@/lib/rewards/contract";
+import { apiFetch } from "@/lib/api-client/api-fetch";
+import { LEARNER_CLAIM_HEADER, LOCAL_LEARNER, pageLearner, onPageLearnerChange, recordOwner, type QueueLearner } from "@/lib/api-client/learner";
 import { createIdbQueueStore } from "./idb-store";
 import type { CompletionKind, QueueRecord, QueueStore, StoredEntry } from "./queue-store";
 import type { CompleteResult, SyncSink } from "./sink";
@@ -94,7 +102,15 @@ export type HttpSinkOptions = {
   store?: QueueStore;
   /** How long the start-up read of the store may take before the sink gives up on the store. Default 5 s. */
   storeTimeoutMs?: number;
+  /**
+   * Whose queue this is (see the top of this file). Default: the local learner, the only one before login. null: nobody is
+   * signed in on this page: nothing is sent or written, every stored record is someone else's.
+   */
+  learner?: QueueLearner | null;
 };
+
+/** Another learner's items waiting on this device (records this sink will never send). */
+export type WaitingLearner = { id: string; name: string; count: number };
 
 export type SinkStatus = "idle" | "sending" | "retrying" | "paused";
 export type SinkState = {
@@ -117,6 +133,11 @@ export type SinkState = {
   durable?: boolean;
   /** When the oldest item still waiting was first queued (ms; a restored item keeps its stored time). Null when empty. */
   oldestAt?: number | null;
+  /**
+   * Other learners' items waiting on this device, per learner in the order found, counted once at start-up (they are not in
+   * `pending` and this sink never sends them). The same array between reads until it changes. Optional: a fake sink may leave it out (= none).
+   */
+  others?: readonly WaitingLearner[];
 };
 
 /** What became of one attempt that left the queue (onAttemptResult). */
@@ -156,7 +177,8 @@ export type HttpSink = SyncSink & {
   onRestoredSent(cb: () => void): () => void;
   /**
    * The learner's way out of a queue that never empties (/settings, after an explicit two-step confirm): drops every
-   * queued item and clears the store (records this version cannot read included). A completion still waiting settles
+   * queued item and deletes every record of THIS learner from the store (records this version cannot read included).
+   * Another learner's records are never touched. A completion still waiting settles
    * `rejected` 400; attempts and reviews are delivered `rejected` / `invalid`. An answer to a request already in flight
    * is ignored. Nothing discarded is ever sent.
    */
@@ -270,8 +292,11 @@ function readRecord(key: string, value: unknown): { at: number; seq: number; ent
   return null;
 }
 
+const NO_OTHERS: readonly WaitingLearner[] = Object.freeze([]);
+
 export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
-  const doFetch: SinkFetch = options.fetch ?? ((url, init) => globalThis.fetch(url, init));
+  const doFetch: SinkFetch = options.fetch ?? ((url, init) => apiFetch(url, init));
+  const learner: QueueLearner | null = options.learner === undefined ? LOCAL_LEARNER : options.learner;
   const timers: Timers = options.timers ?? {
     setTimeout: (fn, ms) => globalThis.setTimeout(fn, ms),
     clearTimeout: (h) => globalThis.clearTimeout(h as ReturnType<typeof setTimeout>),
@@ -351,6 +376,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   let restoredSent = false;
   const restoredListeners = new Set<() => void>();
   let lastDurable = store !== null;
+  let others: readonly WaitingLearner[] = NO_OTHERS;
 
   /** Kept on this device: the store works and every queued item's write has finished. */
   const durable = () => store !== null && storeOk && unsaved.size === 0;
@@ -397,10 +423,10 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   };
   const persist = (e: Entry) => {
     const { at, seq: n } = meta(e);
-    if (store === null) return;
+    if (store === null || learner === null) return; // nobody signed in: nothing is written for anyone
     handled.add(recordId(e));
     const entry: StoredEntry = e.kind === "complete" ? { kind: "complete", completion: e.completion, key: e.key, req: e.req } : e.kind === "attempt" ? { kind: "attempt", item: e.item } : { kind: "review", item: e.item };
-    const record: QueueRecord = { id: recordId(e), at, seq: n, entry };
+    const record: QueueRecord = { id: recordId(e), at, seq: n, learner: { id: learner.id, name: learner.name }, entry };
     unsaved.add(e);
     writing.add(e);
     withStore(
@@ -477,6 +503,9 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
     }
   };
 
+  // the learner every item of this sink was recorded for (only that learner's items are ever sent)
+  const claimHeaders: Record<string, string> = { "content-type": "application/json", ...(learner !== null ? { [LEARNER_CLAIM_HEADER]: learner.id } : {}) };
+
   async function request(url: string, body: unknown): Promise<FetchResponse> {
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     let handle: unknown;
@@ -488,7 +517,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
     });
     try {
       return await Promise.race([
-        doFetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: controller?.signal }),
+        doFetch(url, { method: "POST", headers: claimHeaders, body: JSON.stringify(body), signal: controller?.signal }),
         timeout,
       ]);
     } finally {
@@ -631,6 +660,11 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   }
 
   async function flush(): Promise<void> {
+    if (learner === null) {
+      // nobody signed in on this page: nothing is sent; a completion stops waiting
+      for (const e of queue) if (e.kind === "complete") e.settle({ status: "queued" });
+      return;
+    }
     if (running || disposed || !ready) return;
     running = true;
     touch();
@@ -734,6 +768,21 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       loading = Promise.reject(e);
     }
     loading.then((rows) => {
+      // whose each record is: only this learner's are restored; the others are counted, never touched
+      const mine: unknown[] = [];
+      const counted = new Map<string, WaitingLearner>();
+      const nobodys: string[] = [];
+      for (const row of Array.isArray(rows) ? rows : []) {
+        const owner = isObject(row) ? recordOwner(row.value) : null;
+        if (owner !== null && learner !== null && owner.id === learner.id) mine.push(row);
+        else if (owner !== null) {
+          const w = counted.get(owner.id);
+          counted.set(owner.id, { id: owner.id, name: w?.name ?? owner.name, count: (w?.count ?? 0) + 1 });
+        } else nobodys.push(isObject(row) && typeof row.key === "string" ? row.key : "?");
+      }
+      if (nobodys.length > 0) console.error(`offline queue: skipped ${nobodys.length} record(s) whose learner cannot be read (kept on the device)`, nobodys);
+      others = counted.size > 0 ? Object.freeze([...counted.values()]) : NO_OTHERS;
+      if (others !== NO_OTHERS) notify();
       if (epoch !== loadEpoch) {
         // read before the learner discarded the queue: those items are gone, never bring them back
         finish();
@@ -743,7 +792,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       // answered in time, or late (after giveUp): applied either way, ahead of what this session queued
       const read: { at: number; seq: number; entry: StoredEntry }[] = [];
       const unreadable: string[] = [];
-      for (const row of Array.isArray(rows) ? rows : []) {
+      for (const row of mine) {
         const r = isObject(row) && typeof row.key === "string" ? readRecord(row.key, row.value) : null;
         if (r) read.push(r);
         else unreadable.push(isObject(row) && typeof row.key === "string" ? row.key : "?");
@@ -811,6 +860,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       pendingCheckIns: queue.filter((e) => e.kind === "complete" && e.url === API_REWARDS.checkIn).length,
       pendingPieces: queue.filter((e) => e.kind === "complete" && e.url === API_REWARDS.pieces).length,
       status: status(),
+      others,
       oldestAt: queue.reduce<number | null>((min, e) => {
         const at = queuedAt.get(e)?.at ?? null;
         return at === null ? min : min === null ? at : Math.min(min, at);
@@ -834,7 +884,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       gaveUpKey = null;
       batchSize = configuredBatch;
       failedRemovals.clear();
-      withStore((st) => st.clear());
+      if (learner !== null) withStore((st) => st.clearLearner(learner.id)); // this learner's records only, never another's
       notify();
       for (const e of gone) if (e.kind === "complete") e.settle({ status: "rejected", code: 400 });
       const items = gone.flatMap((e) => (e.kind === "attempt" || e.kind === "review" ? [e] : []));
@@ -877,14 +927,24 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
 }
 
 let shared: HttpSink | null = null;
+let watchingLearner = false;
 
 /**
  * The one queue the whole app shares, so FIFO holds across day pages. Created on first use, so importing this
  * module during SSR touches no `window`. In a browser with IndexedDB it is kept on the device (idb-store.ts); the root
  * layout's OfflineQueue creates it on every page so a queue left by an earlier session is sent whichever page opens first.
+ * It belongs to the page's learner (bound by OfflineQueue before the page renders). Login and logout are full page loads,
+ * so that never changes under a living page; if it did, the old learner's sink is retired and the next call makes a new one.
  */
 export function getSyncSink(): HttpSink {
-  shared ??= createHttpSink({ store: browserStore() });
+  if (!watchingLearner) {
+    watchingLearner = true;
+    onPageLearnerChange(() => {
+      shared?.dispose();
+      shared = null;
+    });
+  }
+  shared ??= createHttpSink({ store: browserStore(), learner: pageLearner() });
   return shared;
 }
 

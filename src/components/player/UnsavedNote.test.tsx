@@ -148,7 +148,7 @@ describe("UnsavedNote with a real sink whose write is still pending", () => {
       load: async () => [],
       put: () => new Promise<void>((resolve) => held.push(resolve)),
       remove: async () => {},
-      clear: async () => {},
+      clearLearner: async () => {},
     };
     const sink = createHttpSink({ store, fetch: () => Promise.reject(new TypeError("offline")), eventTarget: null });
     await act(async () => {});

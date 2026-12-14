@@ -82,7 +82,8 @@ function fakeFactory() {
   return { factory: factory as unknown as IDBFactory, rows, conns, stores, blockNext: () => void (block += 1) };
 }
 
-const rec = (id: string, at = 1): QueueRecord => ({ id, at, seq: 0, entry: { kind: "attempt", item: { id } as never } });
+/** A record as the build before learners were recorded wrote it (no `learner`): the store keeps whatever value it is given. */
+const rec = (id: string, at = 1): QueueRecord => ({ id, at, seq: 0, entry: { kind: "attempt", item: { id } as never } }) as unknown as QueueRecord;
 
 describe("createIdbQueueStore", () => {
   it("writes, reads back, deletes (twice is fine) and clears one learner's records", async () => {

@@ -123,7 +123,7 @@ describe("runJsonRoute: learner-claim", () => {
   });
 
   it("a claim for another learner: 401 { error: 'wrong_learner' }, no-store, the handler never runs", async () => {
-    for (const claim of ["b2c1", "", "LOCAL", " local"]) {
+    for (const claim of ["b2c1", "", "LOCAL", "local2"]) {
       okHandler.mockClear();
       const res = await runJsonRoute(claimed(claim), spec, deps());
       expect(res.status, JSON.stringify(claim)).toBe(401); // 401: every build of the queue pauses on it and never drops (http-sink.ts)

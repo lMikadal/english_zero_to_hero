@@ -29,16 +29,44 @@ export type WorkerScope = {
   registration: { unregister(): Promise<boolean> };
   addEventListener(type: "install" | "activate", fn: (e: Extendable) => void): void;
   addEventListener(type: "fetch", fn: (e: FetchEventLike) => void): void;
-  addEventListener(type: "message", fn: (e: Extendable & { data: unknown }) => void): void;
+  addEventListener(type: "message", fn: (e: Extendable & { data: unknown; ports?: readonly { postMessage(m: unknown): void }[] }) => void): void;
 };
 export type WorkerConfig = { version: string; offlineUrl: string; pageLimit: number; rscLimit: number; softTimeoutMs: number; hardTimeoutMs: number };
 
 export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, origin: string) => Strategy, cfg: WorkerConfig): void {
   const prefix = `ezh-${cfg.version}-`;
   const STATIC = `${prefix}static`;
-  const PAGES = `${prefix}pages`;
-  const RSC = `${prefix}rsc`;
   const OFFLINE = `${prefix}offline`;
+  const META = `${prefix}meta`;
+
+  // The "generation" (docs/plans/login-plan.md F.3): copies of pages and payloads (the learner's data) live in caches named
+  // ezh-<v>-pages-<g> and ezh-<v>-rsc-<g>. A purge (login, logout) moves to g + 1 and deletes every pages-*/rsc-* cache.
+  // Every fetch and warm-up takes g when it starts and stores only while g is still current, so an answer that arrives late
+  // can never land in the next sign-in's cache. Reads use the current g only. g is kept in the meta cache, so it survives
+  // the browser stopping and restarting the worker. The offline page and the build files hold no learner data: not touched.
+  const GENERATION_KEY = new URL("/~ezh-generation", sw.location.origin).href;
+  type Kind = "pages" | "rsc";
+  const cacheName = (kind: Kind, g: number) => `${prefix}${kind}-${g}`;
+  const isCopyCache = (name: string) => name.startsWith(`${prefix}pages`) || name.startsWith(`${prefix}rsc`);
+  let generationNow: number | null = null;
+  let generationRead: Promise<number> | null = null;
+  /** The current generation. Resolves to the value as it was when first read, so a fetch keeps the g it started with. */
+  function generation(): Promise<number> {
+    if (generationNow !== null) return Promise.resolve(generationNow);
+    generationRead ??= (async () => {
+      try {
+        const kept = await (await sw.caches.open(META)).match(GENERATION_KEY);
+        const n = kept ? Number(await kept.text()) : 0;
+        return Number.isSafeInteger(n) && n >= 0 ? n : 0;
+      } catch {
+        return 0;
+      }
+    })().then((n) => {
+      if (generationNow === null) generationNow = n;
+      return n;
+    });
+    return generationRead;
+  }
 
   // Only a plain 200 from this origin is ever stored: never an error, a 403 from the access guard, a redirect or an opaque answer.
   const storable = (res: Response) => res.status === 200 && res.type === "basic" && !res.redirected;
@@ -61,6 +89,31 @@ export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, orig
   }
   async function stored(name: string, key: RequestInfo) {
     return (await sw.caches.open(name)).match(key);
+  }
+  /** The stored copy in the CURRENT generation's cache of this kind. */
+  async function copyOf(kind: Kind, key: RequestInfo) {
+    return stored(cacheName(kind, await generation()), key);
+  }
+  /**
+   * Stores a copy only while `g` (the generation the fetch started in) is still current; if a purge came while it was
+   * being written, that whole cache (no longer current: nothing reads it) is deleted again. Never throws.
+   */
+  async function storeCopy(g: number, kind: Kind, key: RequestInfo, res: Response, max: number) {
+    if (g !== (await generation())) return;
+    await store(cacheName(kind, g), key, res, max);
+    if (g !== (await generation())) await sw.caches.delete(cacheName(kind, g)).catch(() => false);
+  }
+  /** Login or logout: a new generation, and every copy of pages and payloads of this version deleted. */
+  async function purge() {
+    await generation();
+    generationNow = (generationNow ?? 0) + 1;
+    const g = generationNow;
+    for (const name of await sw.caches.keys()) if (isCopyCache(name)) await sw.caches.delete(name);
+    try {
+      await (await sw.caches.open(META)).put(GENERATION_KEY, new Response(String(g)));
+    } catch {
+      // not kept: after a restart the worker starts again from the older number, whose caches were just deleted
+    }
   }
 
   /**
@@ -105,12 +158,13 @@ export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, orig
   // 200 page (a locked day redirects: not stored). An older copy stays when this fails.
   async function warm(path: string) {
     if (!/^\/day\/\d{1,3}$/.test(path)) return;
+    const startedIn = generation(); // the generation when the warm-up began: a purge meanwhile means nothing is stored
     const url = new URL(path, sw.location.origin).href;
     const res = await sw.fetch(url);
     if (!storable(res) || !isType(res, "text/html")) return;
     // the build files first: the page appears in the cache only once what it needs to run is stored
     await keepAssets(await res.clone().text());
-    await store(PAGES, url, res, cfg.pageLimit);
+    await storeCopy(await startedIn, "pages", url, res, cfg.pageLimit);
   }
 
   async function cacheFirst(req: Request) {
@@ -131,12 +185,15 @@ export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, orig
   // an answer within softTimeoutMs always wins. After that a stored copy of this address is served (the late answer is
   // still stored when it comes). With no copy the page waits up to hardTimeoutMs in all, then shows the offline page.
   async function page(event: FetchEventLike, req: Request) {
+    const startedIn = generation();
     const network = fetchAndStore(event, req, async (res) => {
-      if (storable(res) && isType(res, "text/html")) await store(PAGES, req.url, res.clone(), cfg.pageLimit);
+      if (!storable(res) || !isType(res, "text/html")) return;
+      const copy = res.clone(); // before anything awaits: the page reads the body
+      await storeCopy(await startedIn, "pages", req.url, copy, cfg.pageLimit);
     });
     let outcome = await Promise.race([network, later(cfg.softTimeoutMs)]);
     if (outcome === null) {
-      const copy = await stored(PAGES, req.url);
+      const copy = await copyOf("pages", req.url);
       if (copy) return copy;
       outcome = await Promise.race([network, later(cfg.hardTimeoutMs - cfg.softTimeoutMs)]);
       if (outcome === null) {
@@ -148,7 +205,7 @@ export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, orig
     // the server answered: that answer goes to the page whatever it is (a 403 or 500 is not hidden by an older copy)
     if ("res" in outcome) return outcome.res;
     // no network at all: the stored copy of this address, else the offline page, else fail once
-    const fallback = (await stored(PAGES, req.url)) ?? (await stored(OFFLINE, cfg.offlineUrl));
+    const fallback = (await copyOf("pages", req.url)) ?? (await stored(OFFLINE, cfg.offlineUrl));
     if (fallback) return fallback;
     throw networkFailed(outcome.err);
   }
@@ -156,17 +213,20 @@ export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, orig
   // Keyed by the full request (URL with ?_rsc= and the router headers named in Vary): only ever the same request. With no
   // stored copy it waits for the network however long it takes, and a failure makes Next load the whole page (the `page` rule).
   async function rsc(event: FetchEventLike, req: Request) {
+    const startedIn = generation();
     const network = fetchAndStore(event, req, async (res) => {
-      if (storable(res) && isType(res, "text/x-component")) await store(RSC, req, res.clone(), cfg.rscLimit);
+      if (!storable(res) || !isType(res, "text/x-component")) return;
+      const copy = res.clone();
+      await storeCopy(await startedIn, "rsc", req, copy, cfg.rscLimit);
     });
     let outcome = await Promise.race([network, later(cfg.softTimeoutMs)]);
     if (outcome === null) {
-      const copy = await stored(RSC, req);
+      const copy = await copyOf("rsc", req);
       if (copy) return copy;
       outcome = await network;
     }
     if ("res" in outcome) return outcome.res;
-    const copy = await stored(RSC, req);
+    const copy = await copyOf("rsc", req);
     if (copy) return copy;
     throw networkFailed(outcome.err);
   }
@@ -176,7 +236,13 @@ export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, orig
   sw.addEventListener("activate", (event) =>
     event.waitUntil(
       (async () => {
-        for (const name of await sw.caches.keys()) if (!name.startsWith(prefix)) await sw.caches.delete(name);
+        // other versions' caches, and copies of this version that are not the current generation's (left by a purge that
+        // could not finish): nothing reads them
+        const g = await generation();
+        const keep = [cacheName("pages", g), cacheName("rsc", g)];
+        for (const name of await sw.caches.keys()) {
+          if (!name.startsWith(prefix) || (isCopyCache(name) && !keep.includes(name))) await sw.caches.delete(name);
+        }
         await sw.clients.claim();
       })(),
     ),
@@ -184,7 +250,20 @@ export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, orig
 
   sw.addEventListener("message", (event) => {
     const data = event.data as { type?: unknown; url?: unknown } | null;
-    if (!data || typeof data !== "object" || data.type !== "ezh-warm" || typeof data.url !== "string") return;
+    if (!data || typeof data !== "object") return;
+    if (data.type === "ezh-purge") {
+      // the page waits for the answer on the port it sent (src/lib/sw/purge.ts); no port: purge anyway
+      const reply = (m: string) => {
+        try {
+          event.ports?.[0]?.postMessage(m);
+        } catch {
+          // the page went away: nothing to tell
+        }
+      };
+      event.waitUntil(purge().then(() => reply("done"), () => reply("failed")));
+      return;
+    }
+    if (data.type !== "ezh-warm" || typeof data.url !== "string") return;
     event.waitUntil(warm(data.url).catch(() => {}));
   });
 

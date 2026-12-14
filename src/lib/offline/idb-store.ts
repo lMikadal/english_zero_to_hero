@@ -2,10 +2,16 @@
 // No library. Exercised for real by e2e/offline.spec.ts ("offline answers survive closing the page"); the sink's rules are
 // unit-tested with an in-memory fake (http-sink.persist.test.ts). Nothing here runs until a method is called, so importing
 // it during SSR is safe. Every failure is a rejected promise; the sink logs it once and keeps the queue in memory.
+import { recordOwner } from "@/lib/api-client/learner";
 import type { QueueRecord, QueueStore } from "./queue-store";
 
 export const QUEUE_DB = "ezh-offline-queue";
 export const QUEUE_STORE = "queue";
+/**
+ * Stays 1. What a record holds (e.g. its `learner`, login plan PR 3) lives inside the record, not in the schema, so it needs
+ * no upgrade. Raising it would make every page still open from an earlier build fail to open the queue (it asks for a lower
+ * version: VersionError, the queue falls back to memory only) and a revert could never open the database again.
+ */
 const VERSION = 1;
 
 const isInvalidState = (e: unknown) => typeof e === "object" && e !== null && (e as { name?: unknown }).name === "InvalidStateError";
@@ -103,9 +109,16 @@ export function createIdbQueueStore(factory: IDBFactory = indexedDB): QueueStore
         s.delete(key);
         return () => undefined;
       }),
-    clear: () =>
+    clearLearner: (learnerId: string) =>
       run("readwrite", (s) => {
-        s.clear();
+        // one transaction: read each record and delete this learner's (records with no learner are the local learner's)
+        const cursor = s.openCursor();
+        cursor.onsuccess = () => {
+          const c = cursor.result;
+          if (!c) return;
+          if (recordOwner(c.value)?.id === learnerId) c.delete();
+          c.continue();
+        };
         return () => undefined;
       }),
   };
