@@ -61,6 +61,8 @@ export function AiFeedback({ exerciseId, text, ready }: { exerciseId: string; te
   const button = useRef<HTMLButtonElement>(null);
   const block = useRef<HTMLElement>(null);
   const focusResult = useRef(false); // set when the focused button goes away with the result
+  const errorLine = useRef<HTMLParagraphElement>(null);
+  const focusError = useRef(false); // set when the focused button goes away with an error trying again cannot fix
 
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
@@ -68,6 +70,11 @@ export function AiFeedback({ exerciseId, text, ready }: { exerciseId: string; te
     focusResult.current = false;
     block.current?.focus({ preventScroll: true });
   }, [result]);
+  useEffect(() => {
+    if (!focusError.current) return;
+    focusError.current = false;
+    errorLine.current?.focus({ preventScroll: true });
+  }, [problem]);
 
   const trimmed = text.trim();
   if (!ai || !ready || trimmed === "") return null;
@@ -100,6 +107,7 @@ export function AiFeedback({ exerciseId, text, ready }: { exerciseId: string; te
       setLive(verdictLine(outcome.feedback));
       focusResult.current = hadFocus;
     } else {
+      focusError.current = hadFocus && !canRetry(outcome.code);
       fail({ code: outcome.code, retryAfterSeconds: outcome.retryAfterSeconds, forText: trimmed });
     }
   }
@@ -114,13 +122,14 @@ export function AiFeedback({ exerciseId, text, ready }: { exerciseId: string; te
     <div data-testid="ai-feedback" className="flex flex-col gap-3">
       {result && <Result ref={block} feedback={result.feedback} />}
       {shownProblem && (
-        <p data-testid="ai-error" className="text-base leading-relaxed text-fg">
+        <p ref={errorLine} tabIndex={-1} data-testid="ai-error" className="text-base leading-relaxed text-fg focus:outline-none">
           <MixedText text={problemText(shownProblem.code, shownProblem.retryAfterSeconds)} />
         </p>
       )}
       {showButton && (
         <button ref={button} type="button" disabled={loading} onClick={() => void ask()} className={buttonClass("secondary", "disabled:text-muted")}>
-          <MixedText text={label} />
+          {/* one flex item: a flex button would drop the spaces around the lang="en" span ("ให้AIตรวจ") */}
+          <span><MixedText text={label} /></span>
         </button>
       )}
       <p className="text-sm leading-relaxed text-muted"><MixedText text={NOTE} /></p>
