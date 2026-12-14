@@ -96,6 +96,21 @@ describe("gate: public paths", () => {
     expect(passed(signed)).toBe(true);
     expect(forwarded(signed, GATE_HEADER)).toBe("signed-in");
   });
+  it("build files under /_next/ pass with the request untouched (no marker, no rewritten headers)", async () => {
+    // Rewriting the request headers of /_next/ requests sent the dev server's pages into an endless reload (seen in the
+    // browser, 2026-12-14: about five loads a second, so nothing could be typed on /login). Nothing under /_next/ reads
+    // the marker, and a marker sent by a client never gets here (peer-stamp strips every x-ezh-* header).
+    const built = await gate(req("/_next/static/chunks/app.js"), deps());
+    expect(passed(built)).toBe(true);
+    expect(forwarded(built, GATE_HEADER)).toBeNull();
+    expect(built.headers.get("x-middleware-override-headers")).toBeNull();
+    const signed = await gate(req("/_next/image?url=%2Fa.png&w=64&q=75", { cookie: `ezh_session=${TOKEN}` }), deps());
+    expect(passed(signed)).toBe(true);
+    expect(signed.headers.get("x-middleware-override-headers")).toBeNull();
+    // a page still gets its marker
+    expect(forwarded(await gate(req("/login"), deps()), GATE_HEADER)).toBe("public");
+  });
+
   it("public paths still pass even when a session cookie is present (no database read)", async () => {
     const d = deps();
     expect(passed(await gate(req("/login", { cookie: `ezh_session=${TOKEN}` }), d))).toBe(true);
