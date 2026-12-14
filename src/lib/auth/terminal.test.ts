@@ -216,8 +216,8 @@ describe("pipeInputAllowed: a pipe instead of a terminal, for CI only, never aga
 
 describe("installTerminalRestore: echo comes back on every way out", () => {
   function fakeProc() {
-    const p = new EventEmitter() as EventEmitter & { exit: ReturnType<typeof vi.fn> };
-    p.exit = vi.fn();
+    const p = new EventEmitter() as EventEmitter & { exit: ReturnType<typeof vi.fn<(code: number) => void>> };
+    p.exit = vi.fn<(code: number) => void>();
     return p;
   }
   it("on exit and on SIGINT / SIGTERM / SIGHUP (exit 128 + n) raw mode is turned off", () => {

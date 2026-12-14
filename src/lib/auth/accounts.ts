@@ -2,7 +2,7 @@
 // login route (PR 4); nothing calls them yet.
 import * as q from "@/db/queries/auth";
 import type { Db, DbOrTx } from "@/db/types";
-import { NameTakenError } from "./errors";
+import { AuthStoreError, InvalidNameError, NameTakenError, PasswordTooLongError } from "./errors";
 import type { LoginDeps } from "./login";
 import { displayName, loginKey } from "./name";
 import { checkPassword, hashPassword } from "./password";
@@ -65,4 +65,41 @@ export function loginDeps(db: Db, throttle: LoginThrottle, now: () => Date = () 
       return session;
     },
   };
+}
+
+const AUTH_ERRORS = [InvalidNameError, NameTakenError, PasswordTooLongError, AuthStoreError];
+
+/**
+ * user-owner (plan B, C): in ONE transaction sets the login name of `userId`, marks it the owner, sets the password and ends
+ * every session of it. The hash is computed before the transaction. Throws InvalidNameError / NameTakenError (nothing
+ * written) or AuthStoreError.
+ */
+export async function setOwnerAccount(db: Db, userId: string, rawName: string, password: string, now: Date): Promise<{ name: string; sessionsEnded: number }> {
+  const hash = await hashPassword(password);
+  try {
+    return await db.transaction(async (tx) => {
+      const name = await setLoginName(tx, userId, rawName);
+      const sessionsEnded = await guard("set owner", async () => {
+        if ((await q.markOwner(tx, userId)) !== 1) throw new Error("no such learner");
+        await q.upsertPassword(tx, userId, hash, now);
+        return q.deleteSessionsOfUser(tx, userId);
+      });
+      return { name, sessionsEnded };
+    });
+  } catch (e) {
+    if (AUTH_ERRORS.some((E) => e instanceof E)) throw e;
+    throw new AuthStoreError("set owner", pgCode(e));
+  }
+}
+
+/** The login name and owner flag of one learner (undefined: no such learner). */
+export function getAccount(db: DbOrTx, userId: string) {
+  return guard("read account", () => q.selectAccount(db, userId));
+}
+
+export type AccountSummary = Awaited<ReturnType<typeof q.selectAccounts>>[number];
+
+/** Every learner for user-list (no hashes). */
+export function listAccounts(db: DbOrTx, now: Date): Promise<AccountSummary[]> {
+  return guard("list accounts", () => q.selectAccounts(db, now));
 }

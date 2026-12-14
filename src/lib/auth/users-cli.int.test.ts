@@ -24,7 +24,7 @@ afterAll(async () => {
 
 /** A clean environment: no CI unless asked (the container sets CI=true), the test database. */
 function env(extra: Record<string, string> = {}): NodeJS.ProcessEnv {
-  return { PATH: process.env.PATH ?? "", HOME: process.env.HOME ?? "/tmp", DATABASE_URL: testDatabaseUrl(), ...extra } as NodeJS.ProcessEnv;
+  return { PATH: process.env.PATH ?? "", HOME: process.env.HOME ?? "/tmp", DATABASE_URL: testDatabaseUrl(), ...extra } as unknown as NodeJS.ProcessEnv;
 }
 
 /**
@@ -97,7 +97,7 @@ describe("scripts/users.ts on a terminal", () => {
     expect(r.out).toMatch(/ยกเลิก/);
     expect(r.out).not.toContain("half");
     echoRestored(r.out);
-    expect(await owner()).toMatchObject({ login_name: null, is_owner: false, hash: null });
+    expect(await owner()).toBeUndefined();
   });
 
   it("user-list and user-password on a terminal", async () => {

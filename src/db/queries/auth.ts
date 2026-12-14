@@ -1,6 +1,6 @@
 // Queries of the auth store (docs/plans/login-plan.md B, D). Called only from src/lib/auth/*, which hashes tokens before
 // they get here (a session is found by sha256(token), never by the token) and wraps every error (AuthStoreError).
-import { and, eq, inArray, lt, lte, ne, gt, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, lt, lte, ne, gt, sql } from "drizzle-orm";
 import { sessions, user, userPassword } from "../schema";
 import type { DbOrTx } from "../types";
 
@@ -77,4 +77,37 @@ export async function updateLoginName(db: DbOrTx, userId: string, name: string, 
 
 export async function upsertPassword(db: DbOrTx, userId: string, hash: string, changedAt: Date): Promise<void> {
   await db.insert(userPassword).values({ userId, hash, changedAt }).onConflictDoUpdate({ target: userPassword.userId, set: { hash, changedAt } });
+}
+
+/** Makes this learner the owner (the unique index user_one_owner refuses a second one). */
+export async function markOwner(db: DbOrTx, userId: string): Promise<number> {
+  const rows = await db.update(user).set({ isOwner: true, updatedAt: sql`now()` }).where(eq(user.id, userId)).returning({ id: user.id });
+  return rows.length;
+}
+
+/** The login name and owner flag of one learner. */
+export async function selectAccount(db: DbOrTx, userId: string) {
+  const [row] = await db.select({ loginName: user.loginName, isOwner: user.isOwner }).from(user).where(eq(user.id, userId));
+  return row;
+}
+
+/**
+ * Every learner for `user-list`: name, owner flag, whether a password is set (never the hash), sessions alive at `now`, the
+ * newest last_seen_at of their sessions. The owner first, then by creation.
+ */
+export async function selectAccounts(db: DbOrTx, now: Date) {
+  const rows = await db
+    .select({
+      id: user.id,
+      loginName: user.loginName,
+      isOwner: user.isOwner,
+      createdAt: user.createdAt,
+      hasPassword: sql<boolean>`${userPassword.userId} IS NOT NULL`,
+      liveSessions: sql<number>`(SELECT count(*)::int FROM ${sessions} WHERE ${sessions.userId} = ${user.id} AND ${sessions.expiresAt} > ${now.toISOString()}::timestamptz)`,
+      lastSeen: sql<string | null>`(SELECT max(${sessions.lastSeenAt}) FROM ${sessions} WHERE ${sessions.userId} = ${user.id})`,
+    })
+    .from(user)
+    .leftJoin(userPassword, eq(userPassword.userId, user.id))
+    .orderBy(desc(user.isOwner), user.createdAt, user.id);
+  return rows.map((r) => ({ ...r, liveSessions: Number(r.liveSessions), lastSeen: r.lastSeen === null ? null : new Date(r.lastSeen) }));
 }

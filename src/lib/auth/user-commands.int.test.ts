@@ -107,14 +107,14 @@ describe("user-owner", () => {
   });
 
   it("password problems are explained and asked again: mismatch, too short (refused before the second prompt)", async () => {
-    const s = scripted(["Ploy", PW, PW2, "short", PW, PW]);
+    const s = scripted(["Ploy", PW, PW2, "abc12", PW, PW]);
     expect(await ownerCommand(db, s.io, T0)).toBe(0);
     const t = s.text();
     expect(t).toMatch(/ไม่ตรงกัน/);
     expect(t).toMatch(/อย่างน้อย 8/);
     expect(s.left).toEqual([]);
     expect(await verifyPassword(PW, await hashOf())).toBe(true);
-    expectNoSecret(t, PW, PW2, "short");
+    expectNoSecret(t, PW, PW2, "abc12");
   });
 
   it("a very common password is refused", async () => {
@@ -133,7 +133,7 @@ describe("user-owner", () => {
   it("three wrong tries end the command with exit 1 and write nothing", async () => {
     const s = scripted(["Ploy", PW, "x1", PW, "x2", PW, "x3"]);
     expect(await ownerCommand(db, s.io, T0)).toBe(1);
-    expect(await row()).toMatchObject({ login_name: null, is_owner: false, hash: null });
+    expect(await row()).toBeUndefined(); // not even the learner row: nothing is written before the last step
     expect(s.text()).toMatch(/ไม่มีอะไรเปลี่ยน/);
   });
 
@@ -144,7 +144,7 @@ describe("user-owner", () => {
       answers[at] = new PromptCancelled();
       const s = scripted(answers);
       expect(await ownerCommand(db, s.io, T0)).toBe(130);
-      expect(await row()).toMatchObject({ login_name: null, is_owner: false, hash: null });
+      expect(await row()).toBeUndefined(); // not even the learner row: nothing is written before the last step
       expect(s.text()).toMatch(/ยกเลิก/);
     }
   });

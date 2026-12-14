@@ -9,7 +9,7 @@ describe("newPasswordProblem", () => {
   it("accepts a household password with no composition rules (all lower case, Thai, spaces inside)", () => {
     expect(newPasswordProblem("correct horse", "Ploy")).toBeNull();
     expect(newPasswordProblem("แมวสีส้มกินปลา", "Ploy")).toBeNull();
-    expect(newPasswordProblem("abcdefgh", "Ploy")).toBeNull();
+    expect(newPasswordProblem("mangosteen", "Ploy")).toBeNull();
   });
 
   it("minimum is 8 code points after NFKC (Thai counts per code point)", () => {
