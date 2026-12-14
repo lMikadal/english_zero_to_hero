@@ -30,6 +30,10 @@ describe("gate: signed out", () => {
     const res = await gate(req("/day/3"), d);
     expect(res.status).toBe(307);
     expect(res.headers.get("location")).toMatch(/\/login\?next=%2Fday%2F3$/);
+    // Next's proxy runtime parses the Location of a proxy response as an absolute URL and answers 500 ("Invalid URL") for a
+    // bare path: seen in the dev server, 2026-12-14. Same origin as the request, so Next sends it on as a relative path.
+    expect(new URL(res.headers.get("location") ?? "").origin).toBe(req("/day/3").nextUrl.origin);
+    expect(() => new URL(res.headers.get("location") ?? "")).not.toThrow();
     expect(res.headers.get("cache-control")).toBe("no-store");
     expect(d.readSession).not.toHaveBeenCalled();
   });
