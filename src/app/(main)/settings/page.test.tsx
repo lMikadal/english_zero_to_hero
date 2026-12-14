@@ -16,17 +16,17 @@ vi.mock("next/headers", () => ({
 const profile = vi.hoisted(() => ({ accent: "us" as "us" | "uk" | Error }));
 vi.mock("next/navigation", async (importOriginal) => ({ ...(await importOriginal<typeof import("next/navigation")>()), useRouter: () => ({ refresh: () => {} }) }));
 vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
-const learner = vi.hoisted(() => ({ error: null as Error | null, calls: 0 }));
+const learner = vi.hoisted(() => ({ error: null as Error | null, calls: 0, who: { id: "local", name: "Pim", isOwner: true } }));
 vi.mock("@/lib/server/current-user", () => ({
   getCurrentUserId: async () => {
     learner.calls++;
     if (learner.error) throw learner.error;
-    return "local";
+    return learner.who?.id ?? "local";
   },
   // the account card (login PR 4): the same session read, cached per render in the real module
   getSignedInLearner: async () => {
     if (learner.error) throw learner.error;
-    return { id: "local", name: "Pim", isOwner: true };
+    return learner.who;
   },
 }));
 const spend = vi.hoisted(() => ({ result: null as unknown, calls: [] as unknown[][] }));
@@ -39,7 +39,7 @@ vi.mock("@/lib/ai/spend-summary", () => ({
 }));
 const zeroFeature = { costMicroUsd: 0, calls: 0, failedCalls: 0, unfinishedCalls: 0 };
 const zeroMonth = { start: new Date(0), end: new Date(0), totalMicroUsd: 0, calls: 0, failedCalls: 0, unfinishedCalls: 0, writing: zeroFeature, conversation: zeroFeature, eval: zeroFeature };
-const spendSummary = (over: Record<string, unknown> = {}) => ({ thisMonth: zeroMonth, lastMonth: zeroMonth, capMicroUsd: null, leftMicroUsd: null, capReached: false, hasAnyCalls: false, ...over });
+const spendSummary = (over: Record<string, unknown> = {}) => ({ view: "household", learners: [{ kind: "owner", name: "Pim", costMicroUsd: 0, writingCalls: 0, conversationCalls: 0 }], thisMonth: zeroMonth, lastMonth: zeroMonth, capMicroUsd: null, leftMicroUsd: null, capReached: false, hasAnyCalls: false, ...over });
 vi.mock("@/db/queries/progress", () => ({
   getProfile: async () => {
     if (profile.accent instanceof Error) throw profile.accent;
@@ -56,6 +56,7 @@ describe("Settings page", () => {
     spend.calls = [];
     learner.error = null;
     learner.calls = 0;
+    learner.who = { id: "local", name: "Pim", isOwner: true };
     for (const name of ["ANTHROPIC_API_KEY", "AI_WRITING_ENABLED", "AI_CONVERSATION_ENABLED", "AI_WRITING_MODEL", "AI_CONVERSATION_MODEL", "AI_MONTHLY_CAP_USD", "AI_CLIENT"]) {
       vi.stubEnv(name, "");
     }
@@ -114,10 +115,30 @@ describe("Settings page", () => {
       expect(region).toHaveTextContent("วงเงินของแอป $2.00 เหลือ $2.00");
       expect(container.querySelector("main")!.lastElementChild).toBe(region);
       expect(region.previousElementSibling).toHaveTextContent(/^AI: ตรวจงานเขียนเปิดอยู่/);
-      const [, userId, now, config] = spend.calls[0] as [unknown, string, Date, { monthlyCapUsd: number | null }];
-      expect(userId).toBe("local");
+      const [, viewer, now, config] = spend.calls[0] as [unknown, { id: string; isOwner: boolean }, Date, { monthlyCapUsd: number | null }];
+      expect(viewer).toEqual({ id: "local", isOwner: true });
       expect(now.getTime()).toBeGreaterThanOrEqual(before);
       expect(config.monthlyCapUsd).toBe(2);
+    });
+
+    it("the summary is read for the signed-in learner as the server knows them: a learner who is not the owner is asked as such", async () => {
+      writingOn();
+      learner.who = { id: "ploy", name: "Ploy", isOwner: false };
+      spend.result = { view: "learner", thisMonth: zeroMonth, lastMonth: zeroMonth, capSet: false, capReached: false, hasAnyCalls: false };
+      render(await SettingsPage());
+      expect(spend.calls).toHaveLength(1);
+      expect(spend.calls[0][1]).toEqual({ id: "ploy", isOwner: false });
+      expect(screen.getByRole("region", { name: "ค่าใช้จ่าย AI" })).toHaveTextContent("คุณใช้ไปเดือนนี้ $0.00");
+    });
+
+    it("signed in but the account row is gone (no name, no owner flag): the spend is not read", async () => {
+      const error = vi.spyOn(console, "error").mockImplementation(() => {});
+      writingOn();
+      learner.who = null as unknown as typeof learner.who;
+      render(await SettingsPage());
+      expect(spend.calls).toHaveLength(0);
+      expect(screen.getByRole("region", { name: "ค่าใช้จ่าย AI" })).toHaveTextContent("อ่านยอดใช้ AI ไม่ได้ในตอนนี้");
+      error.mockRestore();
     });
 
     it("nothing configured but rows exist (e.g. the eval, or a feature turned off later): the block is shown", async () => {

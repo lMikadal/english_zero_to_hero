@@ -1,6 +1,6 @@
 // @vitest-environment node
 // The usage ledger (docs/plans/ai-plan.md 3.7): one ai_calls row per call whatever the outcome, the month sum in the
-// learner's zone, and meteredComplete with FakeClaudePort. Nothing here reaches the real API (vitest.network-guard.ts).
+// household's zone (login plan G), and meteredComplete with FakeClaudePort. Nothing here reaches the real API (vitest.network-guard.ts).
 import { eq, sql as dsql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { aiCalls, user } from "@/db/schema";
@@ -57,7 +57,7 @@ describe("ai_calls table", () => {
     expect(r).toMatchObject({ userId, feature: "writing", model: "claude-haiku-5-5", inputTokens: 10, outputTokens: 20, cacheReadTokens: 30, cacheWriteTokens: 40, costMicroUsd: 123, outcome: "ai_truncated", createdAt: NOW, finishedAt: NOW });
   });
 
-  it("checks: feature and outcome value sets, non-negative counts and cost; cascades with the user", async () => {
+  it("checks: feature and outcome value sets, non-negative counts and cost; outlives the user (user_id SET NULL, login plan G)", async () => {
     const insert = (over: Partial<typeof aiCalls.$inferInsert>) =>
       db.insert(aiCalls).values({ userId, feature: "writing", model: "m", inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, costMicroUsd: 0, outcome: "ok", ...over } as typeof aiCalls.$inferInsert);
     for (const bad of [
@@ -76,45 +76,66 @@ describe("ai_calls table", () => {
     expect(await pgErrorCode(insert({ inputTokens: 1.5 }))).toBeDefined();
     for (const outcome of ["ok", ...AI_ERROR_CODES] as const) await insert({ outcome });
     for (const feature of ["writing", "conversation", "eval"] as const) await insert({ feature });
+    const before = (await rows()).length;
     await db.delete(user).where(eq(user.id, userId));
-    expect(await rows()).toHaveLength(0);
+    const after = await rows();
+    expect(after).toHaveLength(before);
+    expect(after.every((r) => r.userId === null)).toBe(true);
   });
 
-  it("has an index for the month sum (user, created_at)", async () => {
+  it("has an index for the household month sum (created_at) and one for a learner's rows (user, created_at)", async () => {
     const idx = await db.execute(dsql`SELECT indexdef FROM pg_indexes WHERE tablename = 'ai_calls'`);
-    expect(idx.map((i) => String(i.indexdef))).toEqual(expect.arrayContaining([expect.stringMatching(/\(user_id, created_at\)/)]));
+    expect(idx.map((i) => String(i.indexdef))).toEqual(expect.arrayContaining([expect.stringMatching(/\(user_id, created_at\)/), expect.stringMatching(/\(created_at\)/)]));
   });
 });
 
-describe("monthSpendMicroUsd", () => {
-  it("sums this calendar month in the learner's zone only: the first instant counts, the last one before it does not", async () => {
+describe("monthSpendMicroUsd (the household's month: every learner, removed learners and the eval)", () => {
+  it("sums this calendar month in the household zone only: the first instant counts, the last one before it does not", async () => {
     const decStart = new Date("2026-11-30T17:00:00.000Z"); // 1 Dec 00:00 Bangkok
     await recordCall(db, row({ costMicroUsd: 1_000, createdAt: decStart }));
     await recordCall(db, row({ costMicroUsd: 20, createdAt: NOW }));
     await recordCall(db, row({ costMicroUsd: 0, outcome: "ai_busy", createdAt: NOW }));
     await recordCall(db, row({ costMicroUsd: 500_000, createdAt: new Date(decStart.getTime() - 1) })); // November
     await recordCall(db, row({ costMicroUsd: 700_000, createdAt: new Date("2026-12-31T17:00:00.000Z") })); // January
-    expect(await monthSpendMicroUsd(db, userId, NOW)).toBe(1_020);
-    expect(await monthSpendMicroUsd(db, userId, new Date(decStart.getTime() - 1))).toBe(500_000);
+    expect(await monthSpendMicroUsd(db, NOW)).toBe(1_020);
+    expect(await monthSpendMicroUsd(db, new Date(decStart.getTime() - 1))).toBe(500_000);
   });
 
-  it("is zero with no rows, ignores other learners, and uses the profile's own zone", async () => {
-    expect(await monthSpendMicroUsd(db, userId, NOW)).toBe(0);
+  it("is zero with no rows; counts every learner, the rows of a removed learner (user_id NULL) and the eval", async () => {
+    expect(await monthSpendMicroUsd(db, NOW)).toBe(0);
     await db.insert(user).values({ id: "other", name: "Other", email: "other@example.com" });
     await recordCall(db, row({ userId: "other", costMicroUsd: 99 }));
-    expect(await monthSpendMicroUsd(db, userId, NOW)).toBe(0);
+    await recordCall(db, row({ costMicroUsd: 1 }));
+    await recordCall(db, row({ feature: "eval", costMicroUsd: 1_000 }));
+    await db.insert(user).values({ id: "gone", name: "Gone", email: "gone@example.com" });
+    await recordCall(db, row({ userId: "gone", costMicroUsd: 20_000 }));
+    expect(await monthSpendMicroUsd(db, NOW)).toBe(21_100);
+    await db.delete(user).where(eq(user.id, "gone"));
+    expect(await monthSpendMicroUsd(db, NOW)).toBe(21_100);
+  });
 
+  it("the household month is the owner's profile zone (every profile has the same zone today); no owner = Asia/Bangkok", async () => {
+    // a second learner in another zone does not move the month: only the owner's zone counts
+    await db.insert(user).values({ id: "other", name: "Other", email: "other@example.com" });
+    await db.execute(dsql`INSERT INTO profiles (user_id, start_date, timezone) VALUES ('other', '2026-12-01', 'America/New_York')`);
+    // 1 Dec 03:00 UTC is 30 Nov in New York, 1 Dec in Bangkok
+    await recordCall(db, row({ userId: "other", costMicroUsd: 7, createdAt: new Date("2026-12-01T03:00:00.000Z") }));
+    // local is not the owner yet: Bangkok
+    expect(await monthSpendMicroUsd(db, NOW)).toBe(7);
+    // the owner in New York: that row is November now
+    await db.execute(dsql`UPDATE "user" SET is_owner = true WHERE id = ${userId}`);
     await db.execute(dsql`UPDATE profiles SET timezone = 'America/New_York' WHERE user_id = ${userId}`);
-    // 1 Dec 03:00 UTC is 30 Nov in New York
-    await recordCall(db, row({ costMicroUsd: 7, createdAt: new Date("2026-12-01T03:00:00.000Z") }));
-    expect(await monthSpendMicroUsd(db, userId, new Date("2026-12-01T03:30:00.000Z"))).toBe(7);
-    expect(await monthSpendMicroUsd(db, userId, NOW)).toBe(0);
+    expect(await monthSpendMicroUsd(db, new Date("2026-12-01T03:30:00.000Z"))).toBe(7);
+    expect(await monthSpendMicroUsd(db, NOW)).toBe(0);
+    // the owner's zone, not the other learner's: the owner back in Bangkok makes it December again
+    await db.execute(dsql`UPDATE profiles SET timezone = 'Asia/Bangkok' WHERE user_id = ${userId}`);
+    expect(await monthSpendMicroUsd(db, NOW)).toBe(7);
   });
 
   it("sums above the int4 range without overflow", async () => {
     await recordCall(db, row({ costMicroUsd: 2_000_000_000 }));
     await recordCall(db, row({ costMicroUsd: 2_000_000_000 }));
-    expect(await monthSpendMicroUsd(db, userId, NOW)).toBe(4_000_000_000);
+    expect(await monthSpendMicroUsd(db, NOW)).toBe(4_000_000_000);
   });
 });
 
@@ -162,7 +183,7 @@ describe("meteredComplete", () => {
     await recordCall(db, row({ costMicroUsd: 990_000 }));
     const usage = { input: 0, output: 1_000, cacheRead: 0, cacheWrite: 0 }; // sonnet: 10_000 micro-USD
     await run(new FakeClaudePort([fakeError("ai_truncated", { usage, model: "claude-sonnet-5-5" })]), { config: { monthlyCapUsd: 1 } });
-    expect(await monthSpendMicroUsd(db, userId, NOW)).toBe(1_000_000);
+    expect(await monthSpendMicroUsd(db, NOW)).toBe(1_000_000);
     const next = new FakeClaudePort([fakeOk("never")]);
     expect(await run(next, { config: { monthlyCapUsd: 1 } })).toEqual({ kind: "error", code: "ai_cap_reached" });
     expect(next.calls).toHaveLength(0);
@@ -178,7 +199,7 @@ describe("meteredComplete", () => {
     await recordCall(db, row({ costMicroUsd: 999_999 }));
     const port = new FakeClaudePort([fakeOk("ok", { usage: { input: 10, output: 0, cacheRead: 0, cacheWrite: 0 } })]);
     expect((await run(port, { config: { monthlyCapUsd: 1 } })).kind).toBe("ok"); // haiku 10 input = 1 micro-USD -> exactly at the cap now
-    expect(await monthSpendMicroUsd(db, userId, NOW)).toBe(1_000_000);
+    expect(await monthSpendMicroUsd(db, NOW)).toBe(1_000_000);
 
     const refused = new FakeClaudePort([fakeOk("never")]);
     expect(await run(refused, { config: { monthlyCapUsd: 1 } })).toEqual({ kind: "error", code: "ai_cap_reached" });
@@ -210,7 +231,7 @@ describe("meteredComplete", () => {
     };
     const both = await Promise.all([run(port, { config: { monthlyCapUsd: 1 } }), run(port, { config: { monthlyCapUsd: 1 } })]);
     expect(both.map((r) => r.kind)).toEqual(["ok", "ok"]);
-    expect(await monthSpendMicroUsd(db, userId, NOW)).toBe(1_019_000); // 19_000 over: the two in-flight calls
+    expect(await monthSpendMicroUsd(db, NOW)).toBe(1_019_000); // 19_000 over: the two in-flight calls
 
     const after = new FakeClaudePort([fakeOk("never")]);
     expect(await run(after, { config: { monthlyCapUsd: 1 } })).toEqual({ kind: "error", code: "ai_cap_reached" });

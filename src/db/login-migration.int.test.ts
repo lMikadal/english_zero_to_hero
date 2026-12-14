@@ -30,11 +30,14 @@ function migrationsUpTo(lastTag: string): string {
   return dir;
 }
 
-/** The migration(s) after LAST_BEFORE: the ones this PR adds. */
+const LOGIN = "0014_login";
+
+/** The migration(s) after LAST_BEFORE up to the login migration: the ones the login PR added (later ones have their own tests). */
 function newMigrations(): string[] {
   const journal = JSON.parse(fs.readFileSync(path.join(defaultMigrationsFolder, "meta", "_journal.json"), "utf8")) as { entries: { tag: string }[] };
   const last = journal.entries.findIndex((e) => e.tag === LAST_BEFORE);
-  return journal.entries.slice(last + 1).map((e) => fs.readFileSync(path.join(defaultMigrationsFolder, `${e.tag}.sql`), "utf8"));
+  const login = journal.entries.findIndex((e) => e.tag === LOGIN);
+  return journal.entries.slice(last + 1, login + 1).map((e) => fs.readFileSync(path.join(defaultMigrationsFolder, `${e.tag}.sql`), "utf8"));
 }
 
 /** md5 of every row of every table, over the columns that existed BEFORE the migration, in a stable order. */
@@ -104,7 +107,7 @@ describe("migration: login (user columns, user_password, sessions)", () => {
       const sums = await checksums(sql, before);
       for (const t of empty) expect(sums[t].rows, `${t} has a row for local`).toBe(1);
 
-      expect(await runMigrations(scratchUrl)).toBe(1);
+      expect(await runMigrations(scratchUrl, migrationsUpTo(LOGIN))).toBe(1);
 
       expect(await checksums(sql, before)).toEqual(sums);
       const [local] = await sql`SELECT login_name, login_key, is_owner, email FROM "user" WHERE id = 'local'`;
