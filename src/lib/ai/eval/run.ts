@@ -76,9 +76,17 @@ type Options = { models: AiModel[]; judgeModel: AiModel | null; concurrency: num
 
 const NO_USAGE: AiUsage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
 
+/**
+ * A real CI runner, not just CI=true: the app image sets CI=true at build time so pnpm never prompts (Dockerfile), which
+ * made every `make ai-eval` refuse. GitHub Actions (the only CI of this repo) always sets GITHUB_ACTIONS=true.
+ */
+export function underCiRunner(env: Record<string, string | undefined>): boolean {
+  return env.GITHUB_ACTIONS === "true";
+}
+
 function readOptions(env: RunDeps["env"], port: ClaudePort | null): { ok: true; options: Options } | { ok: false; reason: string } {
   if (env.CONFIRM !== "spend") return { ok: false, reason: "this run spends money on the owner's Claude account: set CONFIRM=spend after the owner approved the estimate (make ai-eval-estimate)" };
-  if (env.VITEST || env.CI) return { ok: false, reason: "refused under vitest or CI: the paid run is only started by hand" };
+  if (env.VITEST || underCiRunner(env)) return { ok: false, reason: "refused under vitest or CI: the paid run is only started by hand" };
   const config = readAiConfig(env);
   if (!config.hasKey) return { ok: false, reason: "no API key configured (ANTHROPIC_API_KEY in .env, set by the owner)" };
   const clientName = (env.AI_CLIENT ?? "").trim();

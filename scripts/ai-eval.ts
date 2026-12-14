@@ -76,9 +76,9 @@ async function main(): Promise<number> {
     console.error(`unknown mode ${mode}: use estimate, run or doc`);
     return 1;
   }
-  const { runEval } = await import("../src/lib/ai/eval/run");
   // the client (and with it the key) is only touched once the cheap refusals have passed
-  const mayRun = process.env.CONFIRM === "spend" && !process.env.VITEST && !process.env.CI;
+  const { runEval, underCiRunner } = await import("../src/lib/ai/eval/run");
+  const mayRun = process.env.CONFIRM === "spend" && !process.env.VITEST && !underCiRunner(process.env);
   // the eval's own client: no SDK retry, 60 s timeout (src/lib/ai/eval/eval-client.ts); the app's client is unchanged
   const port = mayRun ? (await import("../src/lib/ai/eval/eval-client")).createEvalPort(process.env) : null;
   const ledger = mayRun && port ? await openLedger() : null;
