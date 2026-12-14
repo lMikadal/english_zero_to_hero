@@ -191,6 +191,12 @@ export type HttpSink = SyncSink & {
    * is ignored. Nothing discarded is ever sent.
    */
   discardAll(): void;
+  /**
+   * The owner's way out for ANOTHER learner's records on this device (docs/plans/login-plan.md F.4, last row: that learner
+   * was removed, so they can never be sent): deletes that learner's records from the store and counts again. Never this
+   * page's own learner (use discardAll) and never an empty id. Only the owner's /settings card offers it.
+   */
+  discardOthers(learnerId: string): void;
   /** Reads the store again for `others` and `unreadable` (the settings card calls it when it mounts). Never rejects. */
   refreshWaiting(): Promise<void>;
   /** Removes the `online` listener and clears timers. */
@@ -964,6 +970,10 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       const items = gone.flatMap((e) => (e.kind === "attempt" || e.kind === "review" ? [e] : []));
       deliverAttempts(attemptsRejected(items.filter((e) => e.kind === "attempt").map((e) => e.item)));
       deliver(rejectedAll(items.filter((e) => e.kind === "review").map((e) => e.item)));
+    },
+    discardOthers(learnerId) {
+      if (learner === null || learnerId === "" || learnerId === learner.id) return;
+      withStore((st) => st.clearLearner(learnerId), () => void refreshWaiting());
     },
     refreshWaiting,
     onRestoredSent(cb) {

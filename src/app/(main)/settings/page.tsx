@@ -74,8 +74,9 @@ export default async function SettingsPage() {
       <Link href="/install" className={buttonClass("secondary", "mt-2")}>
         วิธีติดตั้งแอปลงหน้าจอโฮม
       </Link>
-      {/* the offline queue on this device: only while something waits (docs/ARCHITECTURE.md 5.1) */}
-      <PendingQueueCard />
+      {/* the offline queue on this device: only while something waits (docs/ARCHITECTURE.md 5.1); the owner may drop a
+          removed learner's answers (docs/plans/login-plan.md F.4) */}
+      <PendingQueueCard isOwner={learner?.isOwner ?? false} />
       <p className="text-sm text-muted">
         <span lang="en">AI</span>: {aiStatusThai(ai)}
       </p>
