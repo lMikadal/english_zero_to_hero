@@ -36,6 +36,14 @@ type Phase = "closed" | "open" | "ended" | "failed";
 type Problem = { code: ChatProblem; retryAfterSeconds?: number };
 type Focus = "field" | "end" | "error" | null;
 
+/** At most the contract's message length, never ending on half of a surrogate pair (an emoji cut in two). */
+function cutAtLimit(text: string): string {
+  if (text.length <= CONVERSATION_MAX_MESSAGE_CHARS) return text;
+  const cut = text.slice(0, CONVERSATION_MAX_MESSAGE_CHARS);
+  const last = cut.charCodeAt(cut.length - 1);
+  return last >= 0xd800 && last <= 0xdbff ? cut.slice(0, -1) : cut;
+}
+
 export function AiChat({ exerciseId, ready }: { exerciseId: string; ready: boolean }) {
   const ai = useContext(AiContext).conversation;
   const [phase, setPhase] = useState<Phase>("closed");
@@ -138,6 +146,7 @@ export function AiChat({ exerciseId, ready }: { exerciseId: string; ready: boole
   const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing || e.keyCode === 229) return; // 229: Safari's IME Enter
     e.preventDefault();
+    if (e.repeat) return; // a held key: every send (a paid call) needs its own key press
     void send();
   };
 
@@ -172,7 +181,7 @@ export function AiChat({ exerciseId, ready }: { exerciseId: string; ready: boole
                   <textarea
                     ref={field} rows={2} lang="en" aria-label="ข้อความถึง AI" value={draft} readOnly={loading} aria-busy={loading}
                     maxLength={CONVERSATION_MAX_MESSAGE_CHARS} enterKeyHint="send" autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false}
-                    onChange={(e) => setDraft(e.target.value.slice(0, CONVERSATION_MAX_MESSAGE_CHARS))} onKeyDown={onKeyDown}
+                    onChange={(e) => setDraft(cutAtLimit(e.target.value))} onKeyDown={onKeyDown}
                     className={`${FIELD} ${fieldToneClass("idle")} resize-none leading-normal`}
                   />
                   <button type="submit" disabled={loading || draft.trim() === ""} className={buttonClass("secondary", "px-5 disabled:text-muted")}>
