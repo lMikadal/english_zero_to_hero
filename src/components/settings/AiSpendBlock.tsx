@@ -30,6 +30,7 @@ export function AiSpendBlock({ summary }: { summary: AiSpendSummary | "unavailab
           <MixedText text={t.capNote.text} />
         </p>
       ) : null}
+      {t.unfinished ? <p>{t.unfinished}</p> : null}
       <p>{t.lastMonth}</p>
       <p>
         <MixedText text={t.note} />

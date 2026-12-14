@@ -28,16 +28,24 @@ export default async function SettingsPage() {
   // the database reads of this page: without them the rest (theme, speed, install, queue) still works
   let accent: Accent | null = null;
   let spend: AiSpendSummary | "unavailable" = "unavailable";
-  const learner = getCurrentUserId();
+  // the learner, asked once; without it neither read runs (and nothing is left as an unhandled rejection)
+  let userId: string | null = null;
   try {
-    accent = (await getProfile(getDb(), await learner)).accent;
+    userId = await getCurrentUserId();
   } catch (e) {
-    console.error("Cannot read the learner's accent:", e);
+    console.error("Cannot identify the learner:", e);
   }
-  try {
-    spend = await getAiSpendSummary(getDb(), await learner, new Date(), ai);
-  } catch (e) {
-    console.error("Cannot read this month's AI spend:", e);
+  if (userId !== null) {
+    try {
+      accent = (await getProfile(getDb(), userId)).accent;
+    } catch (e) {
+      console.error("Cannot read the learner's accent:", e);
+    }
+    try {
+      spend = await getAiSpendSummary(getDb(), userId, new Date(), ai);
+    } catch (e) {
+      console.error("Cannot read this month's AI spend:", e);
+    }
   }
   // the spend block only once AI is in use: a feature on, or any ai_calls row (docs/plans/ai-plan.md 3.13)
   const aiInUse = ai.writing.on || ai.conversation.on;
