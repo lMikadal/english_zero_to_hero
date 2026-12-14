@@ -70,7 +70,9 @@ test("A answers offline and signs out; B on the same phone sees A's answers wait
   await signIn(page, B, "/");
   await expect(page.getByText("วันที่ 1 / 365")).toBeVisible(SLOW);
   await expect(page.getByRole("link", { name: "เริ่มบทเรียนวันที่ 1" })).toBeVisible();
-  await expect(page.getByText("สตรีค", { exact: true }).locator("..")).toContainText("0 วัน");
+  // streak 0 and no points: the home of a learner with no data (what a streak-0 learner sees, src/app/(main)/page.tsx)
+  await expect(page.getByText("เรียนจบบทแรกวันนี้ สตรีคจะเริ่มนับเป็นวันที่ 1")).toBeVisible();
+  await expect(page.getByRole("link", { name: /^แต้ม 0 · เลเวล 1/ })).toBeVisible();
   await expect(page.locator("body")).not.toContainText(E2E_OWNER.name);
   await expect(page.locator("body")).not.toContainText(A.name);
   await expectNoHorizontalScroll(page, "home of the second learner");
