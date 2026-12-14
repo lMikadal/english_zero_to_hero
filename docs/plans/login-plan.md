@@ -389,6 +389,25 @@ x-spike-proxy-pid: 89
 9. **`e2e/offline.spec.ts`** หา cache ด้วย `-pages-<เลข>` แทน `-pages` (ยังไม่ได้รัน e2e)
 10. **ยังไม่ได้ตรวจ:** e2e และเบราว์เซอร์จริง (ไม่ได้เปิด dev server/production build ในงานนี้), iPhone จริง (หน้าเก่าที่ค้างอยู่กับ worker ใหม่, worker ถูกหยุดแล้วเริ่มใหม่ระหว่าง purge)
 
+### L.4 PR 4 ทำแล้ว (branch `feat/login-enforce`, 2026-12-14)
+
+สิ่งที่มี: ด่านใน proxy ตรวจ session กับฐานข้อมูลสำหรับหน้าและ API (spike ทาง 1), path สาธารณะ `src/lib/auth/public-paths.ts`, `next` ผ่าน `safeNextPath`, route `/api/auth/login` และ `/api/auth/logout`, `getCurrentUserId()` จาก cookie (ไม่มีค่าตั้งต้น `local`), หน้า `/login` + หน้าครั้งแรก, การ์ด "บัญชี" ใน `/settings`, ผู้เรียนของ root layout จาก session, ไม่มี claim = 401, smoke/CI/e2e เข้าสู่ระบบด้วยบัญชีทิ้งได้ รายละเอียด: `docs/ARCHITECTURE.md` 4.2, `docs/FEATURE_MAP.md` "เข้าสู่ระบบ", `docs/DEPLOYMENT.md` 5.3
+
+สิ่งที่ตัดสินระหว่างทำ / ที่แผนเขียนไม่ตรง:
+1. **ครั้งแรก = ไม่มีบัญชีไหน (ไม่ใช่เฉพาะเจ้าของ) ที่มีทั้งชื่อและรหัส** (`hasAnyLogin`) กันเจ้าของถูกล็อกนอกถ้าธงเจ้าของหายแต่บัญชียังเข้าได้ หน้าครั้งแรกอยู่ที่ `/login` (proxy ส่งทุกหน้าไปที่นั่น) ไม่มีฟอร์ม
+2. **`/login` ฐานข้อมูลล่ม** = หน้าฐานข้อมูลล่มพร้อม "ลองใหม่" ไป `/login?next=...` ไม่ redirect (ไม่วน)
+3. **ผู้เรียนของ root layout:** proxy ใส่ header `x-ezh-gate` (`public`/`signed-in`, เขียนทับค่าที่ client ส่งมาเสมอ) layout ไม่เรียกฐานข้อมูลบนหน้าสาธารณะ `/~offline` จึงไม่มีชื่อใคร "ยังไม่ผูก" ยังเป็น `local` (ข้อเสนอ L.3.5 ไม่ทำ: root layout ผูกทุกหน้า)
+4. **`/login` ไม่ถูก worker เก็บ** (`strategyFor` → `none`): เปิด `/login` ตอนออฟไลน์ (เปิดใหม่ ไม่ใช่หน้าที่ค้างอยู่) ได้หน้าผิดพลาดของเบราว์เซอร์ หน้าที่เปิดอยู่แล้วบอก "เข้าสู่ระบบต้องต่ออินเทอร์เน็ต"
+5. **เข้าสำเร็จแต่ purge ไม่ได้ (`not-purged`):** เรียก logout ทิ้ง session ใหม่ทันที และบอกผู้เรียน ไม่เข้าแอป
+6. **ออกจากระบบ:** server ก่อน แล้ว purge; purge ไม่ได้ยังไป `/login` (การเข้าครั้งถัดไป purge อีกและไม่ยอมไปต่อถ้าไม่ได้) server ล่ม = 503 คง cookie และบอก "ออกจากระบบไม่สำเร็จ ลองใหม่อีกครั้ง"; 401 = ถือว่าออกแล้ว
+7. **cookie `Secure`** ตัดสินจากผู้เรียก (`clientOf`): เครื่องที่รันแอปเอง (http ล้วน: dev, e2e, CI, `127.0.0.1:3100`) ไม่มี `Secure` ที่เหลือ (Tailscale https) มีเสมอ
+8. **ข้อความลืมรหัส:** "ลืมรหัสผ่าน: เจ้าของแอปตั้งรหัสใหม่ได้ด้วยคำสั่ง make prod-user-password บนเครื่องที่รันแอป"
+9. **ทุก `catch` ในหน้า/layout** เรียก `rethrowIfSignedOut` (ใช้ `unstable_rethrow` ด้วย จึงหยุดกลืน `notFound()`/`redirect()` ใน try ไปพร้อมกัน) หรือ `loadErrorScreen`; ตัวตรวจ `src/app/page-errors.test.ts`
+10. **`ensureLocalUser`** ย้ายไป `src/lib/server/local-user.ts` (ไม่มี import ของ Next: `users.mjs` bundle มัน) ผู้เรียกเหลือ `user-commands.ts` และ `test-helpers.ts` (+ `scripts/ai-eval.ts` ใช้ `LOCAL_USER_ID`)
+11. **pipe ของคำสั่งบัญชี** เปิดให้ project `e2e` ด้วย (นอกจาก `ci`) เพื่อให้ `make e2e` สร้างเจ้าของทิ้งได้ โปรแกรมยังต้องการฐานข้อมูลที่ลงท้าย `_e2e`
+12. **ยังไม่ทำ (ไปกับ PR ถัดไปหรือติดตาม):** แถบ UnsavedNote "หลุดจากระบบ..." (F.4), e2e ฉากออฟไลน์ที่ session หมดแล้วกลับมา (K ข้อ 2), ปุ่มย้อนกลับ/bfcache หลังออกจากระบบ
+13. **ยังไม่ได้ตรวจ:** e2e (รันใน CI เท่านั้น ไม่ได้รัน `make e2e` ในเครื่องเพราะเรียก target `prod-*` ภายใน), เบราว์เซอร์จริง, iPhone keychain, อายุ cookie ในแอปจากหน้าจอโฮม, ผ่าน Tailscale https
+
 **ไฟล์ที่ซ้อนกัน (ห้ามทำคู่ขนาน):** 1 และ 5 (schema/migration); 2 และ 6 (`scripts/users.ts`, `Makefile`); 2, 4, 6 (`Makefile`); 3 และ 4 (`route.ts`, `src/app/layout.tsx`); 4 และ 5 (settings); 4 และ 6 (`e2e/*`, route login, `DEPLOYMENT.md`) ทำคู่ขนานได้เฉพาะ 2 กับ 3 (ไม่มีไฟล์ร่วม) หลัง 1 merge
 
 ## M. คำถามถึงเจ้าของ
