@@ -5,7 +5,14 @@
 // - it is not (no IndexedDB, private mode that refuses it, a store that failed): answers still waiting are lost if the tab
 //   closes, so while something is pending ask the browser to confirm leaving (the standard beforeunload prompt, never
 //   alert/confirm) and the note says not to close the page.
+//
+// The session ended (docs/plans/login-plan.md F.4, I, L.7): the queue heard 401 signed_out (expired, a new password, the
+// learner removed, a sign-out in another tab) or 401 wrong_learner (another learner signed in on this device in another tab).
+// The note then says so instead, with a link to /login?next=<this page>. Nothing else changes: the items stay queued, the page
+// does not reload or leave by itself; after signing in (a full page load) the new queue sends them. Not shown while merely
+// offline (no 401 was heard), nor with nothing waiting.
 import { useEffect, useSyncExternalStore } from "react";
+import { safeNextPath } from "@/lib/auth/next-path";
 import { getSyncSink, type HttpSink } from "@/lib/offline/http-sink";
 
 type SinkView = Pick<HttpSink, "getState" | "subscribe">;
@@ -43,8 +50,16 @@ export function UnsavedGuard({ sink }: { sink?: SinkView }) {
  * is on does not decide the wording: a lesson completion waiting on /review is still a lesson.
  */
 export function UnsavedNote({ sink }: { sink?: SinkView }) {
-  const { pending, attempts, reviews, reviewCompletions, bonus, checkIns, pieces, durable } = usePending(sink ?? getSyncSink());
+  const s = sink ?? getSyncSink();
+  const { pending, attempts, reviews, reviewCompletions, bonus, checkIns, pieces, durable } = usePending(s);
+  const refusal = useSyncExternalStore(
+    s.subscribe,
+    () => (s.getState().signedOut ? "signed_out" : s.getState().wrongLearner ? "wrong_learner" : null),
+    () => null,
+  );
+  const learnerName = useSyncExternalStore(s.subscribe, () => s.getState().learnerName ?? "", () => "");
   if (pending === 0) return null;
+  if (refusal !== null) return <SignedOutNote pending={pending} durable={durable} wrongLearner={refusal === "wrong_learner"} learnerName={learnerName} />;
   // what is waiting (from the counts), then how it waits (kept on this device, or only in this open page)
   const not = durable ? "ยังไม่ได้ส่ง" : "ยังไม่ได้บันทึก";
   const what =
@@ -62,5 +77,33 @@ export function UnsavedNote({ sink }: { sink?: SinkView }) {
     <p role="status" className="rounded-[20px] bg-hint-soft px-4 py-3 text-sm leading-[1.6] text-hint-fg">
       {text}
     </p>
+  );
+}
+
+/** The text of the signed-out bar (exported for docs/FEATURE_MAP.md and the e2e). */
+export function signedOutText({ pending, durable, wrongLearner, learnerName }: { pending: number; durable: boolean; wrongLearner: boolean; learnerName: string }): string {
+  if (!wrongLearner) {
+    return durable
+      ? `หลุดจากระบบแล้ว มี ${pending} รายการยังไม่ได้ส่ง เก็บไว้ในเครื่องนี้แล้ว จะส่งเมื่อเข้าสู่ระบบอีกครั้ง`
+      : `หลุดจากระบบแล้ว มี ${pending} รายการยังไม่ได้บันทึก ถ้าออกจากหน้านี้เพื่อเข้าสู่ระบบ รายการเหล่านี้จะหาย`;
+  }
+  const name = learnerName.trim();
+  const whose = name ? `ของ ${name} ` : "ของหน้านี้";
+  return durable
+    ? `มีผู้เรียนอีกคนเข้าสู่ระบบในเครื่องนี้ มี ${pending} รายการ${whose}ยังไม่ได้ส่ง เก็บไว้ในเครื่องนี้แล้ว จะส่งเมื่อ ${name || "คนที่ตอบ"} เข้าสู่ระบบอีกครั้ง`
+    : `มีผู้เรียนอีกคนเข้าสู่ระบบในเครื่องนี้ มี ${pending} รายการ${whose}ยังไม่ได้บันทึก ถ้าออกจากหน้านี้ รายการเหล่านี้จะหาย`;
+}
+
+/** Rendered only on the client (the server snapshot has nothing pending), so `location` is there. */
+function SignedOutNote(props: { pending: number; durable: boolean; wrongLearner: boolean; learnerName: string }) {
+  const next = safeNextPath(window.location.pathname + window.location.search);
+  return (
+    <div role="status" className="flex flex-col gap-1 rounded-[20px] bg-hint-soft px-4 py-3 text-sm leading-[1.6] text-hint-fg">
+      <p>{signedOutText(props)}</p>
+      {/* a plain link: a full page load to /login, which makes a full load of `next` after signing in */}
+      <a href={`/login?next=${encodeURIComponent(next)}`} className="flex min-h-11 items-center self-start font-semibold underline">
+        เข้าสู่ระบบ
+      </a>
+    </div>
   );
 }

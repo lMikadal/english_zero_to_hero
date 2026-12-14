@@ -4,8 +4,9 @@
 #   make prod-user-password  a new password for a learner; signs that learner out on every device
 #   make prod-user-list      the accounts (names, owner, password set or not, sessions, last seen; never a hash)
 #   make prod-user-add       a second learner (a name and a password; the learner may type the password themself)
-#   make prod-user-remove    a learner and ALL their learning data (cannot be undone): a backup of the whole database is
-#                            taken first (label pre-remove, never pruned), and the command asks for the name typed out
+#   make prod-user-remove    a learner and ALL their learning data (cannot be undone): when there is a learner to remove, a
+#                            backup of the whole database is taken first (label pre-remove, the newest 5 are kept:
+#                            prune-backups.sh), and the command asks for the name typed out
 # Usage: users.sh <owner|password|list|add|remove>   with COMPOSE_CMD (the prod compose command) and MAKE_PREFIX (prod/stage/ci/e2e) set by make.
 #
 # The command runs in a one-off container of the `migrate` service (it has DATABASE_URL and opens no port), next to the
@@ -56,10 +57,18 @@ fi
 
 need_db
 if [ "$cmd" = remove ]; then
-  # removing a learner cannot be undone: a backup of the whole database first (pruning never deletes it). It is taken even
-  # if the owner then cancels; without it, nothing is removed.
+  # nobody the command could remove (only the owner): say so and stop, with no backup. The same rule as removeCommand
+  # (src/lib/auth/user-commands.ts: not the owner, not local, has a name). Read-only; when the count cannot be read (an older
+  # schema, psql missing) the backup is taken anyway and the command decides.
+  removable=$($COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d "$DB_NAME" -tAc "SELECT count(*) FROM \"user\" WHERE NOT is_owner AND id <> 'local' AND login_name IS NOT NULL" < /dev/null 2> /dev/null) || removable=""
+  if [ "$removable" = 0 ]; then
+    echo "ไม่มีผู้เรียนที่ลบได้ (มีแต่บัญชีของเจ้าของ ซึ่งลบไม่ได้) ไม่มีอะไรเปลี่ยน ไม่ได้ทำ backup (nobody to remove, no backup taken)" >&2
+    exit 1
+  fi
+  # removing a learner cannot be undone: a backup of the whole database first (its own window of 5, never the file just
+  # made: prune-backups.sh). It is taken even if the owner then cancels; without it, nothing is removed.
   echo "ทำ backup ของฐานข้อมูลก่อนลบ (a backup first) ..."
-  if ! out=$(LABEL=pre-remove PRUNE=0 sh "$here/backup.sh"); then
+  if ! out=$(LABEL=pre-remove sh "$here/backup.sh"); then
     echo "ERROR: ทำ backup ก่อนลบไม่สำเร็จ จึงไม่ได้ลบอะไร (the backup failed, so nothing was deleted)" >&2
     exit 1
   fi

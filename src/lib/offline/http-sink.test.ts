@@ -480,13 +480,13 @@ describe("createHttpSink: S4-S6", () => {
 
   it("S6: getState reports pending counts and the status through the whole cycle", async () => {
     const t = setup([{ status: 500 }, okFor(1)]);
-    expect(t.sink.getState()).toEqual({ pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, pendingCheckIns: 0, pendingPieces: 0, status: "idle", oldestAt: null, others: [], unreadable: 0, wrongLearner: false });
+    expect(t.sink.getState()).toEqual({ pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, pendingCheckIns: 0, pendingPieces: 0, status: "idle", oldestAt: null, others: [], unreadable: 0, wrongLearner: false, signedOut: false, learnerName: "เจ้าของแอป" });
     const seen: string[] = [];
     t.sink.subscribe(() => seen.push(t.sink.getState().status));
     t.sink.sendAttempt(attempt(1));
     void t.sink.completeLesson(completion);
     await settle();
-    expect(t.sink.getState()).toEqual({ pending: 2, pendingAttempts: 1, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, pendingCheckIns: 0, pendingPieces: 0, status: "retrying", oldestAt: 0, others: [], unreadable: 0, wrongLearner: false });
+    expect(t.sink.getState()).toEqual({ pending: 2, pendingAttempts: 1, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, pendingCheckIns: 0, pendingPieces: 0, status: "retrying", oldestAt: 0, others: [], unreadable: 0, wrongLearner: false, signedOut: false, learnerName: "เจ้าของแอป" });
     expect(seen).toContain("sending");
     expect(seen).toContain("retrying");
   });

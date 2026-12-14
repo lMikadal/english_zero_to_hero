@@ -35,7 +35,8 @@
 //   since the first of that run, so a server restart does not trip it. It then settles rejected 400 and leaves the
 //   queue. Asked again with the same key (the end screen does so once the queue is empty) it is sent once more and
 //   settles rejected 400 at once if the answer is still unusable; a good answer or another completion clears that;
-// - 401 / 403: keep everything and pause (no timer) until an `online` event or a new enqueue;
+// - 401 / 403: keep everything and pause (no timer) until an `online` event or a new enqueue; a 401 says why in getState()
+//   (`wrongLearner`, `signedOut`) until a request is accepted;
 // - 413 on attempts: halve the batch; a single item that is still too large is dropped and logged;
 // - other 4xx on attempts: drop the batch and log; on a completion: settle `rejected` (409 stays 409, others 400).
 import {
@@ -146,6 +147,13 @@ export type SinkState = {
   unreadable?: number;
   /** The server refused this learner's items as another learner's (401 wrong_learner); false again once a request is accepted. */
   wrongLearner?: boolean;
+  /**
+   * The server said this page's session has ended (401 signed_out: expired, a new password, the learner removed, a sign-out
+   * in another tab); false again once a request is accepted. The items stay queued (docs/plans/login-plan.md F.4, L.7).
+   */
+  signedOut?: boolean;
+  /** The name of the learner this sink belongs to ("" when nobody is signed in on this page), for telling whose items wait. */
+  learnerName?: string;
 };
 
 /** What became of one attempt that left the queue (onAttemptResult). */
@@ -395,21 +403,29 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   let others: readonly WaitingLearner[] = NO_OTHERS;
   let unreadableCount = 0;
   let wrongLearner = false;
-  const setWrongLearner = (v: boolean) => {
-    if (wrongLearner === v) return;
-    wrongLearner = v;
+  let signedOut = false;
+  /** Why the server last refused this learner's items with 401 (null: it did not, or it accepted one since). */
+  const setRefusal = (why: "wrong_learner" | "signed_out" | null) => {
+    if (wrongLearner === (why === "wrong_learner") && signedOut === (why === "signed_out")) return;
+    wrongLearner = why === "wrong_learner";
+    signedOut = why === "signed_out";
     notify();
   };
-  /** 401 / 403: pause. A 401 says whether it was a wrong_learner refusal (the body), for the settings card. */
+  const setWrongLearner = (v: boolean) => setRefusal(v ? "wrong_learner" : null);
+  /**
+   * 401 / 403: pause. A 401 says (the body) whether it was a wrong_learner refusal (the settings card) or the session ended
+   * (signed_out: the signed-out bar of UnsavedNote); any other 401 is neither. A 403 (the IP filter) changes neither.
+   */
   const pauseFor = async (res: FetchResponse): Promise<Outcome> => {
     if (res.status === 401) {
       let body: unknown = null;
       try {
         body = await res.json();
       } catch {
-        // no readable body: not a wrong_learner refusal
+        // no readable body: neither refusal
       }
-      setWrongLearner(isObject(body) && body.error === "wrong_learner");
+      const error = isObject(body) ? body.error : undefined;
+      setRefusal(error === "wrong_learner" || error === "signed_out" ? error : null);
     }
     return { next: "pause" };
   };
@@ -939,6 +955,8 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       others,
       unreadable: unreadableCount,
       wrongLearner,
+      signedOut,
+      learnerName: learner?.name ?? "",
       oldestAt: queue.reduce<number | null>((min, e) => {
         const at = queuedAt.get(e)?.at ?? null;
         return at === null ? min : min === null ? at : Math.min(min, at);
