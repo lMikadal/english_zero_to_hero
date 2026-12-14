@@ -28,7 +28,48 @@
 
 ## ผล
 
-ยังไม่มีการรัน (no run yet)
+No model passes every bar yet. ผ่านเกณฑ์อัตโนมัติแล้วแต่ยังไม่ได้ตัดสินภาษาไทย (Thai rubric pending): claude-haiku-5-5 ถูกที่สุด
+
+### claude-haiku-5-5
+
+ไฟล์ผล: `evals/writing/results/2026-12-14-claude-haiku-5-5.json` · เริ่มวันที่ 2026-12-14 · effort medium · max_tokens 2000
+
+| ตัววัด | ค่า | เกณฑ์ |
+|---|---|---|
+| error recall (bar ≥ 90%) | 98.4% (63/64) | pass |
+| false corrections on correct sentences (bar ≤ 5%) | 0.0% (0/32) | pass |
+| extra edits on items with errors (bar ≤ 10%) | 0.0% | pass |
+| verdict right (bar ≥ 90%) | 100.0% | pass |
+| unusual input handled, edge items (bar ≥ 7/9) | 100.0% (9/9) | pass |
+| Thai rubric (bar ≥ 13/15) | not judged | pending |
+| usable answers (bar ≥ 95%) | 100.0% | pass |
+| corrected text exactly as labelled | 98.8% | – |
+| explanations written in Thai | 100.0% | – |
+| refused / truncated / invalid / errors / other model / not run | 0 / 0 / 0 / 0 / 0 / 0 | – |
+| cost per check | $0.0004 | – |
+| cost of this run (judge included) | $0.0305 | – |
+| latency p50 / p95 | 2.0 s / 3.8 s | – |
+| **overall** | | **pending** |
+
+คำอธิบายภาษาไทยที่สุ่มไว้ (seed คงที่) ให้เจ้าของอ่าน:
+
+| ข้อ | เดิม → แก้ | คำอธิบาย | judge (ถูก/ง่าย/เป็นธรรมชาติ) |
+|---|---|---|---|
+| w046 | go never → never go | คำที่บอกความถี่ เช่น never ต้องวางก่อนคำกริยาหลัก เช่น go จึงพูดว่า never go | – |
+| w059 | can speaks → can speak | หลังคำว่า can ต้องใช้รูปกริยาเดิม (speak) ไม่เติม s | – |
+| w062 | I going → I am going | เมื่อใช้ I ต้องมี am ก่อน going เพื่อบอกว่ากำลังจะทำอะไร เช่น I am going to visit | – |
+| w076 | my name → My name | ประโยคภาษาอังกฤษต้องขึ้นต้นด้วยตัวพิมพ์ใหญ่ เช่น My | – |
+| w057 | visit → visited | ถ้าพูดถึงเหตุการณ์ในอดีต เช่น Last year ต้องใช้กริยาช่องที่ 2 คือ visited | – |
+| w033 | friend name → friend's name | เมื่อบอกว่าชื่อของเพื่อนใคร ต้องเติม 's ที่คำว่า friend เช่น my friend's name | – |
+| w043 | rices → rice | rice เป็นคำนามนับไม่ได้ จึงไม่ต้องเติม s | – |
+| w070 | He → She | aunt เป็นผู้หญิง จึงต้องใช้ She ไม่ใช่ He | – |
+| w041 | like eat noodle → like to eat noodles | หลัง like ต้องใช้ to + verb (like to eat) และ noodle ควรเป็น noodles เพราะพูดถึงหลายเส้น | – |
+| w060 | more big than → bigger than | กับคำคุณศัพท์สั้นอย่าง big ให้ใช้รูป -er (bigger) แทนการใช้ more | – |
+| w073 | on 1995 → in 1995 | เราใช้ in กับปี เช่น in 1995 ส่วน on ใช้กับวันในสัปดาห์หรือวันที่ เช่น on Monday | – |
+| w032 | She is teacher → She is a teacher | ก่อนอาชีพที่เป็นคนหนึ่งคน ต้องใส่ a เช่น a teacher | – |
+| w050 | wether → weather | คำว่า weather แปลว่าอากาศ สะกดว่า w-e-a-t-h-e-r | – |
+| w039 | She has → He has | brother เป็นผู้ชาย จึงต้องใช้ He ไม่ใช่ She | – |
+| w053 | I sitting → I am sitting | ประโยคที่บอกว่ากำลังทำอะไรอยู่ต้องใช้ am/is/are ก่อนคำกริยาที่มี -ing | – |
 
 ## ข้อควรรู้
 
