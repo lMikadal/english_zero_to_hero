@@ -76,7 +76,10 @@ describe("run refuses before any call", () => {
     ["CONFIRM is not exactly spend", { CONFIRM: "yes" }, /CONFIRM=spend/],
     ["no key", { ANTHROPIC_API_KEY: undefined }, /key/],
     ["under vitest", { VITEST: "true" }, /vitest|CI/],
-    ["under CI", { CI: "true" }, /vitest|CI/],
+    ["under a CI runner (GitHub Actions)", { GITHUB_ACTIONS: "true" }, /vitest|CI/],
+    // the app image sets CI=true at build time for pnpm (Dockerfile), so CI alone is NOT a CI runner: with it the run
+    // must get past this guard and stop at the next refusal (2026-12-14: `make ai-eval` refused every real run)
+    ["CI=true alone (the app image) passes the CI guard and stops at the missing key", { CI: "true", ANTHROPIC_API_KEY: undefined }, /key/],
     ["the fake client is configured", { AI_CLIENT: "fake" }, /AI_CLIENT/],
     ["no models", { MODELS: "" }, /MODELS/],
     ["an unknown model", { MODELS: "claude-haiku-5-5,gpt-9" }, /gpt-9/],
