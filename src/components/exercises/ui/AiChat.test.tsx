@@ -144,6 +144,14 @@ describe("AiChat: the money rules", () => {
     expect(d.send).toHaveBeenCalledTimes(1);
   });
 
+  it("a draft over the limit is cut at the limit, and never inside an emoji", () => {
+    openChat();
+    type("a".repeat(299) + "😀"); // the emoji is two UTF-16 units: 301 in all
+    expect(field()).toHaveValue("a".repeat(299));
+    type("b".repeat(305));
+    expect(field()).toHaveValue("b".repeat(300));
+  });
+
   it("a held Enter (key auto-repeat) never sends: every send needs its own key press", () => {
     // after a retryable failure the draft stays in the field: a held Enter would otherwise re-send (and pay) on every repeat
     const { d } = openChat();
