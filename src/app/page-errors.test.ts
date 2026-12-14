@@ -43,13 +43,38 @@ export function unguardedCatches(file: string, text: string): string[] {
       const handler = n.arguments[0];
       if (!handler || !calls(handler)) bad.push(`${path.relative(process.cwd(), file)}:${line(n)} .catch(`);
     }
+    // .then(ok, err): the second argument is a catch handler too
+    if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && n.expression.name.text === "then" && n.arguments.length >= 2) {
+      if (!calls(n.arguments[1])) bad.push(`${path.relative(process.cwd(), file)}:${line(n)} .then(, err)`);
+    }
+    // Promise.allSettled turns every rejection into a value: it cannot be guarded per handler, so it is not used here
+    if (ts.isPropertyAccessExpression(n) && n.name.text === "allSettled") bad.push(`${path.relative(process.cwd(), file)}:${line(n)} allSettled`);
     ts.forEachChild(n, visit);
   };
   visit(src);
   return bad;
 }
 
-const files = walk(APP).filter((f) => /\.(ts|tsx)$/.test(f) && !/\.test\.(ts|tsx)$/.test(f));
+const appFiles = walk(APP).filter((f) => /\.(ts|tsx)$/.test(f) && !/\.test\.(ts|tsx)$/.test(f));
+
+/** The server loaders under src/lib/server that server pages and layouts (not API routes) import: their catches run inside a page. */
+export function pageLoaders(): string[] {
+  const out = new Set<string>();
+  for (const f of appFiles) {
+    if (path.basename(f).startsWith("route.")) continue;
+    const text = fs.readFileSync(f, "utf8");
+    if (/^\s*["']use client["']/.test(text)) continue;
+    for (const m of text.matchAll(/from "@\/lib\/server\/([\w-]+)"/g)) {
+      for (const ext of [".ts", ".tsx"]) {
+        const file = path.join(process.cwd(), "src/lib/server", m[1] + ext);
+        if (fs.existsSync(file)) out.add(file);
+      }
+    }
+  }
+  return [...out].sort();
+}
+
+const files = [...appFiles, ...pageLoaders()];
 
 describe("pages and layouts never swallow 'not signed in'", () => {
   it("every catch in server code under src/app calls rethrowIfSignedOut or loadErrorScreen", () => {
@@ -57,8 +82,24 @@ describe("pages and layouts never swallow 'not signed in'", () => {
     expect(bad).toEqual([]);
   });
 
+  it("the server loaders pages import are checked too (review 2026-12-14)", () => {
+    const loaders = pageLoaders().map((f) => path.relative(process.cwd(), f));
+    for (const f of ["src/lib/server/current-user.ts", "src/lib/server/drill-session.ts", "src/lib/server/practice-set.ts", "src/lib/server/rewards-page.ts"]) {
+      expect(loaders).toContain(f);
+    }
+    expect(loaders.some((f) => f.endsWith("-handler.ts"))).toBe(false); // API handlers are behind runJsonRoute, not pages
+  });
+
+  it("the checker also catches .then(ok, err) and Promise.allSettled", () => {
+    const f = path.join(APP, "x/page.tsx");
+    expect(unguardedCatches(f, `const x = p.then((v) => v, (e) => null);`)).toHaveLength(1);
+    expect(unguardedCatches(f, `const x = p.then((v) => v, (e) => { rethrowIfSignedOut(e); return null; });`)).toHaveLength(0);
+    expect(unguardedCatches(f, `const x = p.then((v) => v);`)).toHaveLength(0);
+    expect(unguardedCatches(f, `const r = await Promise.allSettled([a(), b()]);`)).toHaveLength(1);
+  });
+
   it("<DbErrorScreen> is rendered only by the helper (src/lib/server/page-errors.tsx), never by a page itself", () => {
-    const direct = files.filter((f) => /<DbErrorScreen\b/.test(fs.readFileSync(f, "utf8"))).map((f) => path.relative(process.cwd(), f));
+    const direct = appFiles.filter((f) => /<DbErrorScreen\b/.test(fs.readFileSync(f, "utf8"))).map((f) => path.relative(process.cwd(), f));
     expect(direct).toEqual([]);
   });
 

@@ -7,7 +7,10 @@ import { checkpointFixture } from "@/lib/answers/test-content";
 import type { Checkpoint } from "@/lib/content/checkpoint-schema";
 import { getLesson, getTaughtWords } from "@/lib/content/repo";
 import type { ReviewInput } from "@/lib/srs/contract";
-import { ensureLocalUser } from "./local-user";
+import { user } from "@/db/schema";
+import { setLoginName, setOwnerAccount, setPassword } from "@/lib/auth/accounts";
+import { createSession } from "@/lib/auth/session";
+import { ensureLocalUser, ensureProfile } from "./local-user";
 import type { PictureSource } from "./rewards-handler";
 
 /** A content source with no lessons and no words: pass it as `content` to get "this day has no lesson file" without
@@ -32,6 +35,28 @@ export async function seedLocal(db: Db, currentDay = 1, now = NOW): Promise<stri
   const userId = await ensureLocalUser(db, now);
   await db.execute(dsql`UPDATE profiles SET current_day = ${currentDay} WHERE user_id = ${userId}`);
   return userId;
+}
+
+/** A throwaway password for the test database only. */
+export const TEST_PASSWORD = "throwaway-test-pass-7714";
+
+/**
+ * Signs a learner in the way the app does (a user row with a name and a password, then a session) and returns the session
+ * token for the ezh_session cookie. profile: false leaves the profile row out (a learner before their first request).
+ */
+export async function testSession(
+  db: Db,
+  opts: { userId?: string; name?: string; owner?: boolean; profile?: boolean; now?: Date } = {},
+): Promise<string> {
+  const { userId = "local", name = "Pim", owner = true, profile = true, now = new Date() } = opts;
+  await db.insert(user).values({ id: userId, name: "Learner", email: userId === "local" ? "local@local.invalid" : null }).onConflictDoNothing();
+  if (profile) await ensureProfile(db, userId, now);
+  if (owner) await setOwnerAccount(db, userId, name, TEST_PASSWORD, now);
+  else {
+    await setLoginName(db, userId, name);
+    await setPassword(db, userId, TEST_PASSWORD, now);
+  }
+  return (await createSession(db, userId, now)).token;
 }
 
 export function attemptItem(exerciseId: string, answer: AttemptAnswer, over: Partial<AttemptInput> = {}): AttemptInput {

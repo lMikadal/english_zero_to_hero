@@ -88,6 +88,18 @@ describe("sign in and out (real database)", () => {
     expect(await userIdForToken(db, b, NOW)).toBe("local"); // the other device stays signed in
   });
 
+  it("signing in again on the same browser replaces its session: the old token stops working, one row per browser", async () => {
+    await owner();
+    const deps = authRouteDeps(db, createLoginThrottle(), () => NOW);
+    const a = readSessionToken((await handleLogin(post("/api/auth/login", { name: "Pim", password: PASSWORD }), deps)).headers.get("set-cookie")!.split(";")[0])!;
+    const res = await handleLogin(post("/api/auth/login", { name: "Pim", password: PASSWORD }, `ezh_session=${a}`), deps);
+    const b = readSessionToken(res.headers.get("set-cookie")!.split(";")[0])!;
+    expect(await userIdForToken(db, a, NOW)).toBeNull();
+    expect(await userIdForToken(db, b, NOW)).toBe("local");
+    const [{ n }] = await sql`SELECT count(*)::int AS n FROM sessions`;
+    expect(n).toBe(1);
+  });
+
   it("an expired session is not a user, and a learner removed from the database takes its sessions with it", async () => {
     await owner();
     const deps = authRouteDeps(db, createLoginThrottle(), () => NOW);

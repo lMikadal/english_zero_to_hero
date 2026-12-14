@@ -2,6 +2,7 @@
 // the iPhone keychain can fill and save it, and that after a success it purges the worker's copies FIRST and then does a
 // FULL page load (so a paused offline queue starts again), and never goes on when the purge fails.
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PurgeResult } from "@/lib/sw/purge";
 import { LoginForm, LOGIN_TEXT, throttledText, type LoginFormDeps } from "./LoginForm";
@@ -20,7 +21,12 @@ function deps(over: Partial<LoginFormDeps> = {}) {
       return "done";
     }),
     navigate: vi.fn((url: string) => void order.push(`navigate ${url}`)),
-    logout: vi.fn(async () => void order.push("logout")),
+    logout: vi.fn(async () => {
+      order.push("logout");
+      return true;
+    }),
+    purgeFlag: { set: vi.fn(() => void order.push("flag set")), clear: vi.fn(() => void order.push("flag clear")) },
+    insecure: false,
     others: [],
     ...over,
   };
@@ -100,7 +106,7 @@ describe("LoginForm: success", () => {
     await fillAndSend("Pim", "a long secret");
     await waitFor(() => expect(d.navigate).toHaveBeenCalled());
     expect(d.post).toHaveBeenCalledWith({ name: "Pim", password: "a long secret" });
-    expect(order).toEqual(["post", "purge", "navigate /day/3"]);
+    expect(order).toEqual(["post", "purge", "flag clear", "navigate /day/3"]);
   });
 
   it.each<PurgeResult>(["done", "no-worker", "cleared-by-page"])("goes on when the purge answers %s", async (r) => {
@@ -116,7 +122,35 @@ describe("LoginForm: success", () => {
     await fillAndSend();
     await waitFor(() => expect(screen.getByRole("alert").textContent).toBe(LOGIN_TEXT.notPurged));
     expect(d.navigate).not.toHaveBeenCalled();
-    expect(order).toEqual(["post", "logout"]);
+    // the flag first: even if this page dies now, the next page load purges before the app shows anything
+    expect(order).toEqual(["post", "flag set", "logout"]);
+  });
+
+  // review 2026-12-14: the session just made must not outlive a failed purge silently
+  it("the sign-out fails once: tried again, and on success the usual message", async () => {
+    const logout = vi.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+    const { d } = deps({ purge: vi.fn(async (): Promise<PurgeResult> => "not-purged"), logout });
+    render(<LoginForm next="/" deps={d} />);
+    await fillAndSend();
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toBe(LOGIN_TEXT.notPurged));
+    expect(logout).toHaveBeenCalledTimes(2);
+  });
+  it("the sign-out fails twice: stays on the login screen, says so, and the purge flag stays set for the next page load", async () => {
+    const logout = vi.fn(async () => false);
+    const { d } = deps({ purge: vi.fn(async (): Promise<PurgeResult> => "not-purged"), logout });
+    render(<LoginForm next="/" deps={d} />);
+    await fillAndSend();
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toBe(LOGIN_TEXT.notPurgedSignedIn));
+    expect(logout).toHaveBeenCalledTimes(2);
+    expect(d.purgeFlag.set).toHaveBeenCalledTimes(1);
+    expect(d.purgeFlag.clear).not.toHaveBeenCalled();
+    expect(d.navigate).not.toHaveBeenCalled();
+  });
+  it("a next that normalises to another site is never navigated to", async () => {
+    const { d } = deps();
+    render(<LoginForm next="/.//evil.com" deps={d} />);
+    await fillAndSend();
+    await waitFor(() => expect(d.navigate).toHaveBeenCalledWith("/"));
   });
 
   it("shows that it is working and cannot be sent twice", async () => {
@@ -204,5 +238,38 @@ describe("LoginForm: answers another learner left on this device", () => {
     const { d } = deps({ others: [{ id: "local", name: "Pim", count: 3 }] });
     render(<LoginForm next="/" deps={d} />);
     expect(screen.getByText("มีคำตอบของ Pim 3 รายการรอส่งในเครื่องนี้ จะส่งเมื่อ Pim เข้าสู่ระบบในเครื่องนี้")).toBeTruthy();
+  });
+});
+
+// review 2026-12-14: before hydration a native submit would be a GET with the password in the address.
+describe("LoginForm before its script runs", () => {
+  const html = () => renderToString(<LoginForm next="/day/3" deps={deps().d} />);
+  it("the form is a POST whose action has no query, so no field can ever go into a URL", () => {
+    const doc = new DOMParser().parseFromString(html(), "text/html");
+    const form = doc.querySelector("form")!;
+    expect(form.getAttribute("method")).toBe("post");
+    expect(form.getAttribute("action") ?? "").not.toMatch(/\?/);
+  });
+  it("fields and the submit button are disabled until the page is live, with a Thai note for a browser without scripts", () => {
+    const doc = new DOMParser().parseFromString(html(), "text/html");
+    for (const el of doc.querySelectorAll("input, button[type=submit]")) expect(el.hasAttribute("disabled"), el.outerHTML).toBe(true);
+    expect(html()).toContain("<noscript>");
+    expect(html()).toContain(LOGIN_TEXT.noScript);
+  });
+  it("once live they are enabled", () => {
+    render(<LoginForm next="/" deps={deps().d} />);
+    expect(nameField().disabled).toBe(false);
+    expect(passwordField().disabled).toBe(false);
+    expect((submit() as HTMLButtonElement).disabled).toBe(false);
+  });
+});
+
+describe("LoginForm on a plain-http address of another device", () => {
+  it("says to open the https address and cannot be sent", () => {
+    render(<LoginForm next="/" deps={deps({ insecure: true }).d} />);
+    expect(screen.getByText(LOGIN_TEXT.needsHttps)).toBeTruthy();
+    expect((submit() as HTMLButtonElement).disabled).toBe(true);
+    expect(nameField().disabled).toBe(true);
+    expect(passwordField().disabled).toBe(true);
   });
 });

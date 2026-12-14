@@ -5,6 +5,7 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PurgeResult } from "@/lib/sw/purge";
 import { AccountCard, ACCOUNT_TEXT, pendingOnSignOutText, type AccountDeps } from "./AccountCard";
+import { SIGNED_OUT_KEY } from "@/components/pwa/BfcacheGuard";
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
@@ -56,7 +57,9 @@ describe("AccountCard", () => {
     });
     await waitFor(() => expect(d.navigate).toHaveBeenCalledWith("/login"));
     expect(order).toEqual(["logout", "purge", "navigate /login"]);
-    expect(sessionStorage.length).toBe(0);
+    // this tab's search is gone; only the mark for the back-button guard is left (BfcacheGuard)
+    expect(sessionStorage.getItem("words:last-query")).toBeNull();
+    expect(Object.keys(sessionStorage)).toEqual([SIGNED_OUT_KEY]);
   });
 
   it("answers waiting: first says how many stay on the device, signs out only on the second tap, and keeps them", async () => {

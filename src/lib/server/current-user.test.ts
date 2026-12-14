@@ -17,6 +17,7 @@ vi.mock("next/headers", () => ({
 vi.mock("@/db/client", () => ({ getDb: () => ({ fake: true }) }));
 vi.mock("@/lib/auth/session", async (orig) => ({ ...(await orig<typeof import("@/lib/auth/session")>()), readSession }));
 vi.mock("@/lib/auth/accounts", () => ({ getAccount }));
+vi.mock("./local-user", () => ({ ensureProfile: ensure, ensureLocalUser: vi.fn(), LOCAL_USER_ID: "local" }));
 
 const mod = await import("./current-user");
 
@@ -48,6 +49,15 @@ describe("getCurrentUserId", () => {
     state.cookie = TOKEN;
     readSession.mockResolvedValue({ userId: "local", expiresAt: new Date(), renewed: false });
     await expect(mod.getCurrentUserId()).resolves.toBe("local");
+  });
+  // the access.int.test.ts finding (review 2026-12-14): the profile row is made on the learner's first signed-in request
+  it("a live session makes sure the learner has a profile row; a signed-out request never writes", async () => {
+    await expect(mod.getCurrentUserId()).rejects.toBeInstanceOf(NotSignedInError);
+    expect(ensure).not.toHaveBeenCalled();
+    state.cookie = TOKEN;
+    readSession.mockResolvedValue({ userId: "ploy", expiresAt: new Date(), renewed: false });
+    await expect(mod.getCurrentUserId()).resolves.toBe("ploy");
+    expect(ensure).toHaveBeenCalledWith({ fake: true }, "ploy", expect.any(Date));
   });
   it("a database failure is passed on as itself (the page shows 'cannot reach the database', the API 503), never as signed out", async () => {
     state.cookie = TOKEN;

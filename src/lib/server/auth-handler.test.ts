@@ -124,6 +124,39 @@ describe("handleLogin", () => {
   });
 });
 
+// review 2026-12-14: signing in on a browser that still holds a session replaces it (no orphan session per sign-in)
+describe("handleLogin replaces this browser's previous session", () => {
+  const OLD = "o".repeat(43);
+  it("a well-formed old cookie: that session is ended after the new one is made", async () => {
+    const d = deps();
+    const res = await handleLogin(post("/api/auth/login", { name: "Pim", password: SECRET }, { cookie: `ezh_session=${OLD}; theme=dark` }), d);
+    expect(res.status).toBe(200);
+    expect(d.endSession).toHaveBeenCalledWith(OLD);
+    expect(d.attempt.mock.invocationCallOrder[0]).toBeLessThan(d.endSession.mock.invocationCallOrder[0]);
+  });
+  it("no cookie, a malformed cookie, or a failed sign-in: nothing is ended", async () => {
+    for (const [cookie, result] of [
+      [undefined, undefined],
+      ["ezh_session=short", undefined],
+      [`ezh_session=${OLD}`, { kind: "wrong" }],
+      [`ezh_session=${OLD}`, { kind: "throttled", retryAfterSec: 60 }],
+    ] as const) {
+      const d = deps(result as never);
+      await handleLogin(post("/api/auth/login", { name: "Pim", password: SECRET }, cookie ? { cookie } : {}), d);
+      expect(d.endSession, String(cookie)).not.toHaveBeenCalled();
+    }
+  });
+  it("ending the old session fails: the sign-in still succeeds (logged without the token)", async () => {
+    const d = deps();
+    d.endSession.mockRejectedValueOnce(new AuthStoreError("deleteSession", "57P01"));
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    const res = await handleLogin(post("/api/auth/login", { name: "Pim", password: SECRET }, { cookie: `ezh_session=${OLD}` }), d);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("set-cookie")).toContain(TOKEN);
+    expect(JSON.stringify(err.mock.calls)).not.toContain(OLD);
+  });
+});
+
 describe("handleLogout", () => {
   it("ends this device's session and clears the cookie: 200 { ok: true }, no-store", async () => {
     const d = deps();

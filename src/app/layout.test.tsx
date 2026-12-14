@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import RootLayout from "./layout";
 
-const jar = vi.hoisted(() => ({ value: undefined as string | undefined }));
+const jar = vi.hoisted(() => ({ value: undefined as string | undefined, purge: false }));
 const learner = vi.hoisted(() => ({ value: null as { id: string; name: string } | null, calls: 0 }));
 vi.mock("@/lib/server/current-user", () => ({
   layoutLearner: async () => {
@@ -10,7 +10,10 @@ vi.mock("@/lib/server/current-user", () => ({
   },
 }));
 vi.mock("next/headers", () => ({
-  cookies: async () => ({ get: (n: string) => (n === "ezh-theme" && jar.value ? { name: n, value: jar.value } : undefined) }),
+  cookies: async () => ({
+    get: (n: string) =>
+      n === "ezh-theme" && jar.value ? { name: n, value: jar.value } : n === "ezh_purge_required" && jar.purge ? { name: n, value: "1" } : undefined,
+  }),
 }));
 
 const attr = async () => {
@@ -69,7 +72,11 @@ describe("RootLayout offline queue", () => {
     const kids = ([] as unknown[]).concat((html.props.children as El).props.children) as El[];
     const queue = kids.find((k) => k && typeof k === "object" && k.type === OfflineQueue);
     expect(queue).toBeDefined();
-    expect(queue!.props.children).toBe(page);
+    // inside it, the purge gate (review 2026-12-14), and inside that the page
+    const { PurgeGate } = await import("@/components/pwa/PurgeGate");
+    const gate = queue!.props.children as El;
+    expect(gate.type).toBe(PurgeGate);
+    expect(gate.props.children).toBe(page);
   });
 
   // login plan F.2 / PR 4: the page's learner comes from the session (id + name), through layoutLearner(), which is null on
@@ -89,6 +96,31 @@ describe("RootLayout offline queue", () => {
     const html = (await RootLayout({ children: null })) as unknown as El;
     const kids = ([] as unknown[]).concat((html.props.children as El).props.children) as El[];
     expect(kids.find((k) => k && typeof k === "object" && k.type === OfflineQueue)?.props.learner).toBeNull();
+  });
+  // review 2026-12-14: a device whose purge failed shows nothing of the app until a purge succeeds (PurgeGate)
+  it("tells the purge gate whether the flag is set and whether anyone is signed in", async () => {
+    type El = { type: unknown; props: Record<string, unknown> };
+    const { OfflineQueue } = await import("@/components/pwa/OfflineQueue");
+    const gateOf = async () => {
+      const html = (await RootLayout({ children: null })) as unknown as El;
+      const kids = ([] as unknown[]).concat((html.props.children as El).props.children) as El[];
+      return (kids.find((k) => k && typeof k === "object" && k.type === OfflineQueue)!.props.children as El).props;
+    };
+    learner.value = { id: "local", name: "Pim" };
+    jar.purge = true;
+    expect(await gateOf()).toMatchObject({ active: true, required: true });
+    jar.purge = false;
+    expect(await gateOf()).toMatchObject({ active: true, required: false });
+    learner.value = null;
+    expect(await gateOf()).toMatchObject({ active: false });
+  });
+  it("mounts the back-button guard, armed only for a signed-in page", async () => {
+    type El = { type: unknown; props: Record<string, unknown> };
+    const { BfcacheGuard } = await import("@/components/pwa/BfcacheGuard");
+    learner.value = { id: "local", name: "Pim" };
+    const html = (await RootLayout({ children: null })) as unknown as El;
+    const kids = ([] as unknown[]).concat((html.props.children as El).props.children) as El[];
+    expect(kids.find((k) => k && typeof k === "object" && k.type === BfcacheGuard)?.props.signedIn).toBe(true);
   });
   it("no longer hard-codes the local learner", async () => {
     const fs = await import("node:fs");

@@ -11,7 +11,7 @@ function clock(start = Date.parse("2026-12-14T10:00:00Z")) {
 
 describe("login throttle", () => {
   it("rule: 5 failures in 15 minutes, at most 1000 pairs remembered", () => {
-    expect(LOGIN_THROTTLE).toEqual({ maxFailures: 5, windowMs: 15 * MIN, maxEntries: 1000, maxInFlightPerIp: 2 });
+    expect(LOGIN_THROTTLE).toEqual({ maxFailures: 5, windowMs: 15 * MIN, maxEntries: 1000, maxInFlightPerIp: 2, maxInFlightTotal: 9 });
   });
 
   it("per-IP in-flight cap: enter() admits 2 per IP at a time, leave() frees a slot, other IPs are independent, idle IPs hold no memory", () => {
@@ -29,6 +29,34 @@ describe("login throttle", () => {
     expect([t.inFlight("A"), t.inFlight("B"), t.inFlightIps()]).toEqual([0, 0, 0]);
     t.leave("A"); // an extra leave never goes negative
     expect(t.inFlight("A")).toBe(0);
+  });
+
+  // review 2026-12-14: the scrypt queue (1 running + 8 waiting, src/lib/auth/password.ts) is shared by every device, so the
+  // throttle admits no more than the queue holds, and its LAST slot only to a device that has nothing in flight: other
+  // devices together can never make a device with no try going answer "busy" while a slot remains.
+  it("the total in flight never exceeds the scrypt queue, so the queue itself is never the one that says busy", async () => {
+    const { MAX_SCRYPT_IN_PROCESS } = await import("./password");
+    expect(LOGIN_THROTTLE.maxInFlightTotal).toBe(MAX_SCRYPT_IN_PROCESS);
+    const t = createLoginThrottle({ now: clock().now });
+    for (const ip of ["A", "B", "C", "D"]) {
+      expect(t.enter(ip)).toBe(true);
+      expect(t.enter(ip)).toBe(true);
+    }
+    expect(t.enter("E")).toBe(true); // the 9th slot: E had nothing going
+    expect(t.enter("F")).toBe(false); // full
+    t.leave("E");
+    expect(t.enter("F")).toBe(true);
+  });
+  it("the last slot is kept for a device with no try in flight", () => {
+    const t = createLoginThrottle({ now: clock().now });
+    for (const ip of ["A", "B", "C", "D", "E", "F", "G", "H"]) expect(t.enter(ip)).toBe(true); // 8 devices, one each
+    expect(t.enter("A")).toBe(false); // A already has one going: the last slot is not for it
+    expect(t.enter("owner")).toBe(true); // a device with nothing going gets it
+  });
+  it("one device alone holds at most its cap, so others always find room", () => {
+    const t = createLoginThrottle({ now: clock().now });
+    expect([t.enter("A"), t.enter("A"), t.enter("A")]).toEqual([true, true, false]);
+    for (let i = 0; i < 7; i++) expect(t.enter(`other${i}`)).toBe(true);
   });
 
   it("allows 5 failures; the 6th try is refused with Retry-After until the first failure is 15 minutes old", () => {

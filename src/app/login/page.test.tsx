@@ -61,3 +61,31 @@ describe("FirstRunScreen", () => {
     expect(screen.getByRole("link", { name: "ลองใหม่" }).getAttribute("href")).toBe("/login");
   });
 });
+
+// review 2026-12-14: before the form's script runs, a native GET submit would put the fields in the address (history, logs,
+// the Tailscale proxy). The form cannot do that any more (LoginForm.test.tsx), and if such an address ever arrives anyway
+// the page answers with a redirect to a clean /login that keeps only a safe next.
+describe("/login with the fields in the query", () => {
+  const redirectOf = async (q: Record<string, string>) => {
+    try {
+      await LoginPage({ searchParams: Promise.resolve(q) });
+    } catch (e) {
+      return (e as { digest?: string }).digest ?? String(e);
+    }
+    return "rendered";
+  };
+  it.each([
+    [{ username: "Pim", password: "a long secret" }, "/login"],
+    [{ password: "a long secret" }, "/login"],
+    [{ username: "Pim" }, "/login"],
+    [{ username: "Pim", password: "x", next: "/day/3" }, "/login?next=%2Fday%2F3"],
+    [{ password: "x", next: "//evil.example" }, "/login"],
+  ])("%j -> redirect to %s", async (q, to) => {
+    const digest = await redirectOf(q);
+    expect(digest.startsWith(`NEXT_REDIRECT;replace;${to};`), digest).toBe(true);
+    expect(digest).not.toContain("secret");
+  });
+  it("a plain next is not redirected", async () => {
+    expect(await redirectOf({ next: "/day/3" })).toBe("rendered");
+  });
+});
