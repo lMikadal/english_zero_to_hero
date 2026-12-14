@@ -31,6 +31,9 @@ export type GateDeps = {
 const NO_STORE = "no-store";
 
 function pass(request: NextRequest, mark: "public" | "signed-in"): NextResponse {
+  // Next's own files (build chunks, images, the dev server's hot-reload channel): passed on untouched. Rewriting their
+  // request headers made every page of the dev server reload without end, and nothing under /_next/ reads the marker.
+  if (request.nextUrl.pathname.startsWith("/_next/")) return NextResponse.next();
   const headers = new Headers(request.headers);
   headers.set(GATE_HEADER, mark);
   return NextResponse.next({ request: { headers } });
