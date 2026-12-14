@@ -4,7 +4,6 @@
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import * as schema from "@/db/schema";
 import { user } from "@/db/schema";
 import { cleanDatabase, connectTestDb, pgErrorCode, testDatabaseUrl } from "@/db/test-utils";
 import { AuthStoreError, NoPasswordError } from "./errors";
@@ -63,7 +62,7 @@ describe("createSession", () => {
     // a client whose connection is closed: every query fails, and Drizzle's own error would list the parameters
     const dead = postgres(testDatabaseUrl(), { max: 1 });
     await dead.end();
-    const err = await createSession(drizzle(dead, { schema }), "a", T0).then(
+    const err = await createSession(drizzle(dead) as never, "a", T0).then(
       () => null,
       (e: unknown) => e,
     );
