@@ -320,7 +320,7 @@ export function removeCommand(db: Db, io: AccountIO, now: Date = new Date()): Pr
     for (const r of done.footprint.filter((f) => f.effect === "kept" && f.rows > 0)) {
       io.say(
         r.table === "ai_calls"
-          ? `การใช้ AI ของ ${done.name} ${r.rows} ครั้งยังนับในยอดของบ้าน แสดงเป็น "ผู้ใช้ที่ลบแล้ว" (AI spend kept without the name)`
+          ? `การใช้ AI ของ ${done.name} ${r.rows} ครั้งยังนับในยอดของบ้าน แสดงเป็น "ผู้เรียนที่ลบแล้ว" (AI spend kept without the name)`
           : `${TABLE_LABELS[r.table] ?? r.table} ${r.rows} แถวยังเก็บไว้ โดยไม่มีชื่อผู้เรียน (kept without the learner)`,
       );
     }
