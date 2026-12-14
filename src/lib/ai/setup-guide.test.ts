@@ -33,8 +33,8 @@ const usd4 = (micro: number) => `$${(micro / 1_000_000).toFixed(4)}`;
 const usd2 = (micro: number) => `$${(Math.ceil(micro / 10_000) / 100).toFixed(2)}`;
 
 describe("docs/AI_SETUP.md", () => {
-  it("names only variables the app reads (config.ts) or the example files list", () => {
-    const names = new Set(guide.match(/\b(?:ANTHROPIC|AI)_[A-Z_]*[A-Z]\b/g) ?? []);
+  it("names only variables the app reads (config.ts) or the example files list (file names such as AI_EVAL.md aside)", () => {
+    const names = new Set(guide.match(/\b(?:ANTHROPIC|AI)_[A-Z_]*[A-Z]\b(?!\.md)/g) ?? []);
     expect(names.size).toBeGreaterThan(0);
     for (const name of names) {
       const known = configSrc.includes(`"${name}"`) || new RegExp(`^${name}=`, "m").test(prodExample);
