@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { AccentPicker } from "@/components/settings/AccentPicker";
+import { AiSpendBlock } from "@/components/settings/AiSpendBlock";
 import { PendingQueueCard } from "@/components/settings/PendingQueueCard";
 import { buttonClass } from "@/components/ui/button-styles";
 import { SpeedPicker } from "@/components/settings/SpeedPicker";
@@ -8,6 +9,7 @@ import { ThemePicker } from "@/components/ui/ThemePicker";
 import { getDb } from "@/db/client";
 import { getProfile } from "@/db/queries/progress";
 import { readAiConfig } from "@/lib/ai/config";
+import { getAiSpendSummary, type AiSpendSummary } from "@/lib/ai/spend-summary";
 import { aiStatusThai } from "@/lib/ai/status";
 import type { Accent } from "@/lib/audio/source";
 import { SPEED_COOKIE, parseSpeed } from "@/lib/audio/speed";
@@ -21,15 +23,33 @@ export default async function SettingsPage() {
   const jar = await cookies();
   const theme = parseTheme(jar.get(THEME_COOKIE)?.value);
   const speed = parseSpeed(jar.get(SPEED_COOKIE)?.value);
-  // the only database read of this page: without it the rest (theme, speed, install, queue) still works
-  let accent: Accent | null = null;
-  try {
-    accent = (await getProfile(getDb(), await getCurrentUserId())).accent;
-  } catch (e) {
-    console.error("Cannot read the learner's accent:", e);
-  }
   // server-side only: the page gets booleans and reasons, never the key (docs/plans/ai-plan.md)
   const ai = readAiConfig(process.env);
+  // the database reads of this page: without them the rest (theme, speed, install, queue) still works
+  let accent: Accent | null = null;
+  let spend: AiSpendSummary | "unavailable" = "unavailable";
+  // the learner, asked once; without it neither read runs (and nothing is left as an unhandled rejection)
+  let userId: string | null = null;
+  try {
+    userId = await getCurrentUserId();
+  } catch (e) {
+    console.error("Cannot identify the learner:", e);
+  }
+  if (userId !== null) {
+    try {
+      accent = (await getProfile(getDb(), userId)).accent;
+    } catch (e) {
+      console.error("Cannot read the learner's accent:", e);
+    }
+    try {
+      spend = await getAiSpendSummary(getDb(), userId, new Date(), ai);
+    } catch (e) {
+      console.error("Cannot read this month's AI spend:", e);
+    }
+  }
+  // the spend block only once AI is in use: a feature on, or any ai_calls row (docs/plans/ai-plan.md 3.13)
+  const aiInUse = ai.writing.on || ai.conversation.on;
+  const showSpend = spend === "unavailable" ? aiInUse : aiInUse || spend.hasAnyCalls;
   return (
     <main className="mx-auto flex max-w-md flex-col gap-4 px-4 pt-10">
       <h1 className="text-2xl leading-[1.4] font-bold">ตั้งค่า</h1>
@@ -45,6 +65,7 @@ export default async function SettingsPage() {
       <p className="text-sm text-muted">
         <span lang="en">AI</span>: {aiStatusThai(ai)}
       </p>
+      {showSpend ? <AiSpendBlock summary={spend} /> : null}
     </main>
   );
 }

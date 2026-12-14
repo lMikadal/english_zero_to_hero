@@ -1,6 +1,6 @@
 import { conversationAvailable } from "@/lib/ai/conversation/available";
 import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import SettingsPage, { dynamic } from "./page";
 
@@ -16,7 +16,25 @@ vi.mock("next/headers", () => ({
 const profile = vi.hoisted(() => ({ accent: "us" as "us" | "uk" | Error }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: () => {} }) }));
 vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
-vi.mock("@/lib/server/current-user", () => ({ getCurrentUserId: async () => "local" }));
+const learner = vi.hoisted(() => ({ error: null as Error | null, calls: 0 }));
+vi.mock("@/lib/server/current-user", () => ({
+  getCurrentUserId: async () => {
+    learner.calls++;
+    if (learner.error) throw learner.error;
+    return "local";
+  },
+}));
+const spend = vi.hoisted(() => ({ result: null as unknown, calls: [] as unknown[][] }));
+vi.mock("@/lib/ai/spend-summary", () => ({
+  getAiSpendSummary: async (...args: unknown[]) => {
+    spend.calls.push(args);
+    if (spend.result instanceof Error) throw spend.result;
+    return spend.result;
+  },
+}));
+const zeroFeature = { costMicroUsd: 0, calls: 0, failedCalls: 0, unfinishedCalls: 0 };
+const zeroMonth = { start: new Date(0), end: new Date(0), totalMicroUsd: 0, calls: 0, failedCalls: 0, unfinishedCalls: 0, writing: zeroFeature, conversation: zeroFeature, eval: zeroFeature };
+const spendSummary = (over: Record<string, unknown> = {}) => ({ thisMonth: zeroMonth, lastMonth: zeroMonth, capMicroUsd: null, leftMicroUsd: null, capReached: false, hasAnyCalls: false, ...over });
 vi.mock("@/db/queries/progress", () => ({
   getProfile: async () => {
     if (profile.accent instanceof Error) throw profile.accent;
@@ -29,6 +47,10 @@ describe("Settings page", () => {
     jar.value = undefined;
     jar.speed = undefined;
     profile.accent = "us";
+    spend.result = spendSummary();
+    spend.calls = [];
+    learner.error = null;
+    learner.calls = 0;
     for (const name of ["ANTHROPIC_API_KEY", "AI_WRITING_ENABLED", "AI_CONVERSATION_ENABLED", "AI_WRITING_MODEL", "AI_CONVERSATION_MODEL", "AI_MONTHLY_CAP_USD", "AI_CLIENT"]) {
       vi.stubEnv(name, "");
     }
@@ -54,6 +76,88 @@ describe("Settings page", () => {
     expect(screen.getByText(/ตรวจงานเขียนเปิดอยู่/).closest("p")).toHaveTextContent("AI: ตรวจงานเขียนเปิดอยู่ ฝึกสนทนาปิดอยู่");
     expect(container.textContent).not.toContain("test-key-not-real");
     expect(container.textContent).not.toContain("claude-haiku");
+  });
+
+  describe("this month's AI spend (docs/plans/ai-plan.md 3.13)", () => {
+    const writingOn = () => {
+      vi.stubEnv("ANTHROPIC_API_KEY", "test-key-not-real");
+      vi.stubEnv("AI_WRITING_ENABLED", "true");
+      vi.stubEnv("AI_WRITING_MODEL", "claude-haiku-5-5");
+    };
+
+    it("nothing configured and no ai_calls row: the page is exactly as before (the AI status line is the last thing)", async () => {
+      const { container } = render(await SettingsPage());
+      expect(screen.queryByRole("region", { name: "ค่าใช้จ่าย AI" })).toBeNull();
+      expect(container.textContent).not.toContain("ใช้ไปเดือนนี้");
+      expect(container.querySelector("main")!.lastElementChild).toHaveTextContent(/^AI: ยังไม่ได้ตั้งค่า/);
+    });
+
+    it("a key without any feature on and no rows: still hidden", async () => {
+      vi.stubEnv("ANTHROPIC_API_KEY", "test-key-not-real");
+      render(await SettingsPage());
+      expect(screen.queryByRole("region", { name: "ค่าใช้จ่าย AI" })).toBeNull();
+    });
+
+    it("a feature on: the block sits right under the status line, read for this learner now, with the app cap of the environment", async () => {
+      writingOn();
+      vi.stubEnv("AI_MONTHLY_CAP_USD", "2");
+      spend.result = spendSummary({ capMicroUsd: 2_000_000, leftMicroUsd: 2_000_000 });
+      const before = Date.now();
+      const { container } = render(await SettingsPage());
+      const region = screen.getByRole("region", { name: "ค่าใช้จ่าย AI" });
+      expect(region).toHaveTextContent("ใช้ไปเดือนนี้ $0.00");
+      expect(region).toHaveTextContent("วงเงินของแอป $2.00 เหลือ $2.00");
+      expect(container.querySelector("main")!.lastElementChild).toBe(region);
+      expect(region.previousElementSibling).toHaveTextContent(/^AI: ตรวจงานเขียนเปิดอยู่/);
+      const [, userId, now, config] = spend.calls[0] as [unknown, string, Date, { monthlyCapUsd: number | null }];
+      expect(userId).toBe("local");
+      expect(now.getTime()).toBeGreaterThanOrEqual(before);
+      expect(config.monthlyCapUsd).toBe(2);
+    });
+
+    it("nothing configured but rows exist (e.g. the eval, or a feature turned off later): the block is shown", async () => {
+      spend.result = spendSummary({ hasAnyCalls: true });
+      render(await SettingsPage());
+      expect(screen.getByRole("region", { name: "ค่าใช้จ่าย AI" })).toHaveTextContent("ใช้ไปเดือนนี้");
+    });
+
+    it("asks for the learner once; when that fails, neither read runs, nothing is left unhandled and the page still renders", async () => {
+      const error = vi.spyOn(console, "error").mockImplementation(() => {});
+      const unhandled = vi.fn();
+      process.on("unhandledRejection", unhandled);
+      try {
+        writingOn();
+        render(await SettingsPage());
+        expect(learner.calls).toBe(1);
+        cleanup();
+        learner.error = new Error("db down");
+        learner.calls = 0;
+        spend.calls = [];
+        render(await SettingsPage());
+        await new Promise((r) => setTimeout(r, 0));
+        expect(learner.calls).toBe(1);
+        expect(spend.calls).toHaveLength(0);
+        expect(screen.getByText(/อ่านค่าสำเนียงไม่ได้/)).toBeInTheDocument();
+        expect(screen.getByRole("region", { name: "ค่าใช้จ่าย AI" })).toHaveTextContent("อ่านยอดใช้ AI ไม่ได้ในตอนนี้");
+        expect(unhandled).not.toHaveBeenCalled();
+      } finally {
+        process.off("unhandledRejection", unhandled);
+        error.mockRestore();
+      }
+    });
+
+    it("the ledger cannot be read: one line when a feature is on, nothing when none is; the rest of the page still works", async () => {
+      const error = vi.spyOn(console, "error").mockImplementation(() => {});
+      spend.result = new Error("db down");
+      const first = render(await SettingsPage());
+      expect(screen.queryByRole("region", { name: "ค่าใช้จ่าย AI" })).toBeNull();
+      first.unmount();
+      writingOn();
+      render(await SettingsPage());
+      expect(screen.getByRole("region", { name: "ค่าใช้จ่าย AI" })).toHaveTextContent("อ่านยอดใช้ AI ไม่ได้ในตอนนี้");
+      expect(screen.getByRole("radiogroup", { name: "ธีม" })).toBeInTheDocument();
+      error.mockRestore();
+    });
   });
 
   it.each([
