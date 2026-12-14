@@ -5,7 +5,7 @@
 # Optional: ALLOW_OTHER_DB=1 (dump of another database), ALLOW_NEWER=1 (dump newer than this code).
 #
 # Order: check everything (nothing is touched) -> copy the dump aside -> stop the app -> safety backup (never pruning)
-#        -> ONE transaction: drop the app schemas, load the dump -> run the normal `up` (migrations, app).
+#        -> ONE transaction: drop the app schemas, load the dump, delete every session -> run the normal `up` (migrations, app).
 # If anything fails the data is unchanged (the transaction is rolled back) and the app is started again.
 set -eu
 umask 077
@@ -27,6 +27,8 @@ case "$(basename "$file")" in
   "ezh-$DB_NAME-"*) ;;
   *) [ "${ALLOW_OTHER_DB:-}" = 1 ] || fail "$file is not named like a backup of \"$DB_NAME\" (ezh-$DB_NAME-...). ไฟล์นี้ไม่ใช่ backup ของฐานข้อมูล $DB_NAME. If you are sure, add ALLOW_OTHER_DB=1" ;;
 esac
+
+[ -s "$here/restore-clear-sessions.sql" ] || fail "$here/restore-clear-sessions.sql is missing (the restore would leave devices signed in). Nothing was touched."
 
 # shellcheck disable=SC2086
 $COMPOSE_CMD exec -T postgres pg_isready -U "$DB_USER" < /dev/null > /dev/null 2>&1 \
@@ -91,10 +93,11 @@ echo "Restoring $file into $DB_NAME ..."
 $COMPOSE_CMD exec -T postgres pg_restore --no-owner -f - --no-acl < "$work/in.dump" > "$work/body.sql" \
   || fail "pg_restore could not read the dump. The data is unchanged. Safety backup: $safety (ข้อมูลเดิมไม่เปลี่ยน)"
 
-# DROP + CREATE + the dump in ONE transaction: objects that only a newer migration made cannot survive an older dump,
-# and a failure anywhere rolls everything back
+# DROP + CREATE + the dump + clearing the sessions in ONE transaction: objects that only a newer migration made cannot
+# survive an older dump, every device signs in again after a restore (restore-clear-sessions.sql), and a failure anywhere
+# rolls everything back
 # shellcheck disable=SC2086
-{ printf 'DROP SCHEMA IF EXISTS public CASCADE;\nDROP SCHEMA IF EXISTS drizzle CASCADE;\nCREATE SCHEMA public;\n'; cat "$work/body.sql"; } \
+{ printf 'DROP SCHEMA IF EXISTS public CASCADE;\nDROP SCHEMA IF EXISTS drizzle CASCADE;\nCREATE SCHEMA public;\n'; cat "$work/body.sql"; cat "$here/restore-clear-sessions.sql"; } \
   | $COMPOSE_CMD exec -T postgres psql -U "$DB_USER" -d "$DB_NAME" --single-transaction -v ON_ERROR_STOP=1 -q > /dev/null \
   || fail "the restore failed and was rolled back: the data is unchanged (ข้อมูลเดิมไม่เปลี่ยน). Safety backup: $safety"
 

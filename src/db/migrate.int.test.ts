@@ -20,10 +20,12 @@ const EXPECTED_TABLES = [
   "push_subscriptions",
   "recordings",
   "reminder_settings",
+  "sessions",
   "srs_cards",
   "srs_reviews",
   "streaks",
   "user",
+  "user_password",
 ];
 
 async function listTables(url: string) {

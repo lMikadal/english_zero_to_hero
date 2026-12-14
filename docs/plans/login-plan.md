@@ -1,6 +1,6 @@
 # แผน: เข้าสู่ระบบด้วยชื่อและรหัสผ่าน และผู้เรียนคนที่สอง
 
-สถานะ: แผนของ architect (2026-12-14) แก้ตามการตรวจอิสระรอบแรกวันเดียวกัน ยังไม่มีโค้ด เจ้าของเปิดงาน login ใหม่วันที่ 2026-12-14 (เดิมตัดสินไม่ทำเมื่อ 2026-12-08, `docs/PLAN.md` Milestone 2) และรับข้อเสนอ M1–M4 ตามที่แนะนำ อ่านคู่กับ `docs/ARCHITECTURE.md` (3.0.1 ตัวกรอง IP, 3.2 PWA และ service worker, 5.1 กติกาของคิว offline), `docs/DEPLOYMENT.md` (4.3.1 `ALLOWED_IPS`), `docs/plans/ai-plan.md` (วงเงิน AI) และ `docs/TESTING.md`
+สถานะ: แผนของ architect (2026-12-14) แก้ตามการตรวจอิสระรอบแรกวันเดียวกัน **PR 1 ทำแล้วใน branch `feat/login-core` (2026-12-14, ยังไม่ merge): spike ได้กิ่ง 1 (ข้อ E), ผลและสิ่งที่ตัดสินระหว่างทำอยู่ที่ข้อ L.1** เจ้าของเปิดงาน login ใหม่วันที่ 2026-12-14 (เดิมตัดสินไม่ทำเมื่อ 2026-12-08, `docs/PLAN.md` Milestone 2) และรับข้อเสนอ M1–M4 ตามที่แนะนำ อ่านคู่กับ `docs/ARCHITECTURE.md` (3.0.1 ตัวกรอง IP, 3.2 PWA และ service worker, 5.1 กติกาของคิว offline), `docs/DEPLOYMENT.md` (4.3.1 `ALLOWED_IPS`), `docs/plans/ai-plan.md` (วงเงิน AI) และ `docs/TESTING.md`
 
 ## สรุปสำหรับเจ้าของ (ภาษาง่าย)
 
@@ -137,7 +137,7 @@ sessions          id text PK (= sha256 ของ token, hex), user_id FK→user 
 - **iOS:** (1) แอปที่ติดตั้งลงหน้าจอโฮมน่าจะมีที่เก็บ cookie แยกจาก Safari (2) ITP จำกัดอายุ cookie ที่ **script เขียน** (`document.cookie`) ไว้ 7 วัน ซึ่งเกิดกับ cookie ธีม/ความเร็วเสียงอยู่แล้ว (`src/lib/theme/theme.ts:10-16`, `src/lib/audio/speed.ts:16`) cookie ที่ server ตั้งแบบ HttpOnly จาก origin เดียวกันไม่อยู่ในข้อจำกัดนั้นเท่าที่ทราบจากเอกสารของ WebKit (3) Safari ที่ไม่ได้ติดตั้งลบที่เก็บของเว็บหลังไม่ใช้ ~7 วัน (`ARCHITECTURE.md:447`) **ทุกข้อต้องตรวจบน iPhone จริง** (ข้อ K)
 - **ออกจากระบบ:** ปุ่มเดียว "ออกจากระบบ" (เครื่องนี้) = ลบแถว session + cookie หมดอายุ + ล้าง cache หน้า (ข้อ F) ไม่มีปุ่ม "ทุกเครื่อง": `user-password` ลบทุก session ของคนนั้นอยู่แล้ว
 - **CSRF:** `SameSite=Lax` (ไม่ส่ง cookie ไปกับ POST ข้ามเว็บ) + `runJsonRoute` รับเฉพาะ `application/json` (`route.ts:52-53`, ฟอร์มข้ามเว็บส่งไม่ได้โดยไม่ผ่าน CORS preflight ซึ่ง server ไม่อนุญาต) route login/logout ผ่าน wrapper เดียวกัน ไม่ตรวจ Origin/`Sec-Fetch-Site` (พฤติกรรมหลัง `tailscale serve` ยังไม่ได้ตรวจ และจะทำให้ `curl` ของ smoke กับคิวที่ส่งซ้ำล้ม)
-- **จำกัดการเดารหัส (กฎเดียว, ใน route login ก่อน scrypt):** ต่อคู่ (IP ที่ `resolveClient` ให้, `login_key`): ผิดครบ 5 ครั้งภายใน 15 นาที → ตอบ 429 + `Retry-After` จนกว่าครั้งผิดแรกในหน้าต่างจะพ้น 15 นาที ตรวจ**ก่อน**เข้าคิว scrypt จึงไม่เสีย CPU กับคำขอที่ถูกปฏิเสธ ในหน่วยความจำ (process เดียว; รีสตาร์ท = ล้าง; ทุกคำขอผ่าน Tailscale + ตัวกรอง IP มาก่อน) ไม่ล็อกบัญชี ไม่กระทบชื่ออื่นหรือเครื่องอื่น (คำสั่งใน container อื่นล้างตัวนับไม่ได้ ข้อ C)
+- **จำกัดการเดารหัส (กฎเดียว, ใน route login ก่อน scrypt):** ต่อคู่ (IP ที่ `resolveClient` ให้, `login_key`): ผิดครบ 5 ครั้งภายใน 15 นาที → ตอบ 429 + `Retry-After` จนกว่าครั้งผิดแรกในหน้าต่างจะพ้น 15 นาที ตรวจ**ก่อน**เข้าคิว scrypt จึงไม่เสีย CPU กับคำขอที่ถูกปฏิเสธ ในหน่วยความจำ (process เดียว; รีสตาร์ท = ล้าง; ทุกคำขอผ่าน Tailscale + ตัวกรอง IP มาก่อน) ไม่ล็อกบัญชี และตัวนับของคู่หนึ่งไม่กระทบชื่ออื่นหรือเครื่องอื่น (คำสั่งใน container อื่นล้างตัวนับไม่ได้ ข้อ C) **สิ่งที่ยังเกิดได้:** คิว scrypt มีที่ 1 + 8 แต่ละเครื่องได้ไม่เกิน 2 (PR 1, ข้อ L.1) เครื่องที่อยู่ใน `ALLOWED_IPS` (หรือทุกเครื่องใน tailnet ถ้า `ALLOWED_IPS` ว่าง) ตั้งแต่ 5 เครื่องขึ้นไปที่ส่งพร้อมกันยังทำให้คิวเต็มได้ คนอื่นที่เข้าสู่ระบบตอนนั้นได้ 503 "ลองใหม่อีกครั้ง" ไม่กี่วินาที (ไม่ใช่การล็อก: หายเองเมื่อหยุดส่ง)
 - **เวลาและการเดาชื่อ:** ชื่อที่ไม่มีอยู่ก็รัน scrypt กับ hash หลอก ข้อความเดียว "ชื่อหรือรหัสผ่านไม่ถูกต้อง" ตัวนับนับชื่อที่ไม่มีอยู่ด้วย
 
 ## E. ด่านและผู้ใช้ปัจจุบัน
@@ -178,6 +178,35 @@ sessions          id text PK (= sha256 ของ token, hex), user_id FK→user 
 - **กิ่ง 1 (a และ c ผ่าน):** proxy ตรวจ session จริงในฐานข้อมูล (SELECT ด้วยคีย์หลัก) session หมด/ถูกลบ = redirect/401 ก่อนหน้าเริ่ม และ proxy เป็นที่ต่ออายุ (`UPDATE` + `Set-Cookie` บน response ของ proxy) `getCurrentUserId()` ยังตรวจซ้ำ (ชั้นที่สอง, query ครั้งเดียวต่อหน้าด้วย `cache()`) ฐานข้อมูลล่ม: proxy ตอบหน้าไทย "เชื่อมต่อฐานข้อมูลไม่ได้" + "ลองใหม่" สำหรับหน้า และ 503 JSON สำหรับ API (คิวส่งซ้ำ)
 - **กิ่ง 2 (a หรือ c ไม่ผ่าน):** proxy ตรวจแค่ว่ามี cookie `ezh_session` ที่รูปถูก (43 ตัว base64url) ไม่มี = redirect/401 เหมือนกิ่ง 1; การตรวจจริงอยู่ที่ `getCurrentUserId()` เท่านั้น (cookie ปลอม/หมดอายุ → `NotSignedInError` → helper ของหน้า redirect, `runJsonRoute` 401) ต่ออายุทำได้เฉพาะใน route handler (server component ตั้ง cookie ไม่ได้): `runJsonRoute` และ route login แนบ `Set-Cookie` เมื่อถึงรอบต่ออายุ (ผู้เรียนส่งคำตอบทุกวันที่ใช้ จึงต่ออายุได้ทัน) ไม่มี DB ใน proxy เลย
 - ทั้งสองกิ่ง: เทสต์ตัวตรวจ route/page, helper ของหน้า, และ e2e เหมือนกัน
+
+**ผล spike (2026-12-14, PR 1) — ใช้กิ่ง 1**
+
+วิธี: แก้ชั่วคราวใน branch แล้ว revert (ไม่อยู่ใน diff สุดท้าย): `src/proxy.ts` เมื่อ path เป็น `/api/spike` เรียก `getDb()` + `select pg_backend_pid()` เก็บ object ของ db ไว้บน `globalThis` ใส่ request header `spike-proxy-mark` ด้วย `NextResponse.next({ request: { headers } })` และ response header `x-spike-proxy-runtime`; route ชั่วคราว `src/app/api/spike/route.ts` ตอบว่า pool มีอยู่ก่อน route เรียก `getDb()` หรือไม่, object เดียวกับของ proxy หรือไม่, header ที่ได้, pid ของ connection และจำนวน connection ของฐานข้อมูล build แบบ job `prod-image` ของ CI (`target: prod`):
+
+```
+docker build --target prod -t ezh-spike-app:latest .        # log: "ƒ Proxy (Middleware)"
+docker network create ezh-spike-net
+docker run -d --name ezh-spike-pg --network ezh-spike-net -e POSTGRES_USER=ezh -e POSTGRES_PASSWORD=<สุ่ม> -e POSTGRES_DB=ezh_spike postgres:17-alpine
+docker run --rm --network ezh-spike-net -e DATABASE_URL=... ezh-spike-app:latest node migrate.mjs      # applied 14 migration(s)
+docker run -d --name ezh-spike-app --network ezh-spike-net -e DATABASE_URL=... -p 127.0.0.1:3198:3000 ezh-spike-app:latest
+curl -s -D - http://127.0.0.1:3198/api/spike        (3 ครั้ง ผลเหมือนกัน)
+```
+
+ผลที่เห็น (ครั้งแรก):
+
+```
+x-spike-proxy-runtime: nodejs
+x-spike-proxy-node: 26.13.1
+x-spike-proxy-pid: 89
+{"routeRuntime":"nodejs","routeMark":"5b8ba83c-…","poolExistedBeforeRouteCall":true,"sameDbObjectAsProxy":true,
+ "headerFromProxy":"5b8ba83c-…","proxyPidHeader":"89","routePid":89,"clientConnectionsSeenByRoute":1}
+```
+
+- **(a) ผ่าน:** proxy ใน standalone build รันบน Node (`NEXT_RUNTIME=nodejs`; `.next/server/functions-config-manifest.json` ใน image: `"/_middleware": { "runtime": "nodejs", matcher "^.*$" }`) และ query Postgres ด้วย `getDb()` ได้ (อ่าน `DATABASE_URL` ได้, `postgres` อยู่ใน bundle)
+- **(b) ผ่าน (บันทึกเท่านั้น):** header ที่ proxy ใส่ถึง `headers()` ของ route (`headerFromProxy` = ค่าของ proxy)
+- **(c) ผ่าน:** proxy กับ route ใช้ `globalThis` และ pool เดียวกัน (`sameDbObjectAsProxy: true`, pool มีอยู่ก่อน route เรียก, route ได้ connection เดียวกับ proxy pid 89, มี 1 connection) หลังเปิด `/settings` และ `/` แล้ว connection ของแอปรวม 10 = `max` ของ pool เดียว (`max_connections` ของ postgres 100) `docker stop` ของแอปจบใน 0.2 วินาที (exit 143 = SIGTERM เหมือนวันนี้)
+- ลบทุกอย่างที่เริ่มแล้ว (container, network, image `ezh-spike-app`) และ revert การแก้ชั่วคราว ไม่ได้ใช้ project `ezh_prod`, `.env.prod` หรือฐานข้อมูล `english_zero_to_hero`
+- **ยังไม่ได้ตรวจใน spike:** proxy ตอนฐานข้อมูลล่ม (กิ่ง 1 ต้องตอบหน้าไทย/503 เอง: ทำและเทสต์ใน PR 4), พฤติกรรมเมื่อคำขอพร้อมกันมากจน pool เต็ม (proxy กับหน้าแย่ง 10 connection เดียวกัน; ตรวจใน PR 4 ด้วย e2e)
 
 ## F. ออฟไลน์และตัวเครื่อง
 
@@ -298,7 +327,7 @@ sessions          id text PK (= sha256 ของ token, hex), user_id FK→user 
 
 | PR | ขอบเขต | ไฟล์หลัก | เทสต์ | เจ้าของเห็นอะไรหลัง merge |
 |---|---|---|---|---|
-| 1 | **spike** (ข้อ E, ทำก่อนและบันทึกผล) + schema/migration (ข้อ B) + แกน auth ที่ยังไม่มีใครเรียก (password, name, session store, throttle, คิว scrypt, `NotSignedInError`) + peer-stamp ลบ `x-ezh-*` + `restore.sh` ล้าง `sessions` | `src/db/auth-schema.ts`, `schema.ts`, `migrations/0014_*`, `src/lib/auth/*`, `src/db/queries/auth.ts`, `peer-stamp.ts`, `restore.sh`, ESLint rule | migration int, unit/int ของ auth, `peer-stamp.test.ts`, `prod-scripts.test.ts` (restore) | ไม่มีอะไรเปลี่ยน |
+| 1 ✅ | **spike** (ข้อ E, ทำก่อนและบันทึกผล; ผล: กิ่ง 1) + schema/migration (ข้อ B) + แกน auth ที่ยังไม่มีใครเรียก (password, name, session store, throttle, คิว scrypt, `NotSignedInError`) + peer-stamp ลบ `x-ezh-*` + `restore.sh` ล้าง `sessions` | `src/db/auth-schema.ts`, `schema.ts`, `migrations/0014_login.sql`, `src/lib/auth/*`, `src/db/queries/auth.ts`, `peer-stamp.ts`, `restore.sh`, ESLint rule | migration int, unit/int ของ auth, `peer-stamp.test.ts`, `prod-scripts.test.ts` (restore) | ไม่มีอะไรเปลี่ยน |
 | 2 | คำสั่ง `user-owner`, `user-password`, `user-list` | `scripts/users.ts`, `Makefile`, `Dockerfile` (`users.mjs`), `DEPLOYMENT.md` | int (stdin ปลอม), `tty.test.ts`, `prod-scripts.test.ts` | ตั้งชื่อ/รหัสของตัวเองได้ (`make prod-user-owner`) แอปยังเปิดเหมือนเดิม |
 | 3 | ผูกคิวกับผู้เรียน + generation ของ worker + `learner-claim` (ยังมีแค่ `local`) | `queue-store.ts`, `idb-store.ts`, `http-sink.ts`, `OfflineQueue.tsx`, `PendingQueueCard.tsx`, `route-client.ts`, `AccentPicker.tsx`, `src/lib/sw/*`, `src/app/layout.tsx`, `route.ts` | unit คิว/worker, `http-sink.persist.test.ts`, `script.test.ts`, ตัวตรวจ `fetch` | ไม่มี |
 | 4 | **บังคับ login**: `/login` + หน้า "ยังไม่ได้ตั้งบัญชี", `/api/auth/login`/`logout`, ด่านใน proxy ตามกิ่งของ spike, `getCurrentUserId()` จาก cookie, helper ของหน้า + ตัวตรวจ, ชื่อ/ออกจากระบบใน `/settings`, smoke, e2e setup + `login.spec.ts` + offline (2) | `src/proxy.ts`, `public-paths.ts`, `current-user.ts`, `route.ts`, `page-errors.ts`, `src/app/**` (catch), `src/app/login/*`, `src/app/api/auth/*`, settings, `smoke.sh`, `playwright.config.ts`, `e2e/*`, `Makefile` (ci/e2e สร้างบัญชีทดสอบ), `FEATURE_MAP.md`, `ARCHITECTURE.md` | `proxy.auth.test.ts`, `page-errors.test.ts`, int, e2e ทั้งชุด, CI `prod-image` | **ต้องเข้าสู่ระบบ** (ถ้ายังไม่ได้ทำ PR 2: หน้าบอกคำสั่ง) ข้อมูลเดิมครบ |
@@ -308,6 +337,25 @@ sessions          id text PK (= sha256 ของ token, hex), user_id FK→user 
 **ความปลอดภัยของลำดับ:** บังคับ login (4) มาหลังคำสั่งตั้งรหัส (2) และหลังคิว/cache แยกผู้เรียน (3); สร้างคนที่สอง (6) มาหลังทุกอย่างที่แยกข้อมูล (3, 4, 5) จึงไม่มีช่วงที่มีสองคนแต่คิว/cache/วงเงินยังเป็นของคนเดียว
 
 **ถอยกลับ (พูดตรงๆ):** ก่อน PR 6 (มีผู้เรียนคนเดียว) revert PR 4 ได้ แอปกลับเป็นแบบไม่มี login ข้อมูลไม่เปลี่ยน **หลังมีบัญชีที่สองแล้ว revert การบังคับ login ไม่ปลอดภัย:** `getCurrentUserId()` เดิมคืน `local` ให้ทุกคน แฟนจะเห็นและเขียนข้อมูลของเจ้าของ และคิวของแฟนจะถูกบันทึกเป็นของเจ้าของ ทางที่ปลอดภัยคือแก้ต่อไปข้างหน้า หรือกู้ backup ที่ `make prod-update` ทำก่อนอัปเดต (`make prod-restore`, ย้อนข้อมูลของทุกคนไปเวลานั้น) และระหว่างนั้นปิดการเข้าถึงของแฟนด้วยการเอาเลขของเขาออกจาก `ALLOWED_IPS`
+
+### L.1 PR 1 ทำแล้ว (branch `feat/login-core`, 2026-12-14)
+
+สิ่งที่มี: spike (ข้างบน, กิ่ง 1), migration `0014_login.sql`, `src/lib/auth/*` + `src/db/queries/auth.ts` (ยังไม่มีใครเรียก), ESLint ห้าม import `userPassword`, `peer-stamp.ts` ลบทุก `x-ezh-*`, `restore.sh` ลบทุก session (`scripts/prod/restore-clear-sessions.sql`) รายละเอียดของแกน: `docs/ARCHITECTURE.md` หัวข้อ 4.1
+
+สิ่งที่ตัดสินระหว่างทำ (ไม่ได้อยู่ในแผนเดิม):
+1. **constraint เพิ่มในฐานข้อมูล** (ให้เครื่องกันความผิดพลาด): `sessions.id ~ '^[0-9a-f]{64}$'` (token ดิบเก็บผิดที่ไม่ได้), `user_password.hash LIKE 'scrypt$%'`, `login_name` กับ `login_key` NULL พร้อมกันหรือมีค่าพร้อมกัน
+2. **`attemptLogin` (`src/lib/auth/login.ts`)** ลำดับ throttle → หาชื่อ → scrypt หนึ่งครั้ง → session มีใน PR 1 เพื่อพิสูจน์ด้วยเทสต์ว่า throttle มาก่อน scrypt และชื่อที่ไม่มีรัน dummy; การสร้าง profile ตอน login ครั้งแรกยังไม่ทำ (PR 6) `AuthBusyError` จากคิวไม่นับเป็นการพิมพ์ผิด
+3. **throttle:** **ต่อ IP มีการลองที่กำลังทำอยู่ (ผ่าน throttle แล้ว ยังไม่ได้คำตอบ) ได้ไม่เกิน 2** (`maxInFlightPerIp`, ตรวจก่อนหาชื่อและก่อนเข้าคิว ครั้งที่ 3 ได้ `AuthBusyError` ทันที ไม่ใช้ที่ในคิวของเครื่องอื่น และไม่นับเป็นการพิมพ์ผิด) เครื่องเดียวจึงทำให้คิว scrypt (1 + 8) เต็มเองไม่ได้ ที่ยังเกิดได้: ≥ 5 เครื่องที่ผ่านตัวกรอง IP พร้อมกัน (ข้อ D) **การตรวจกับการนับไม่ได้เป็นขั้นเดียว** (check แล้วค่อย fail หลัง scrypt) จึงเดาได้มากสุด 5 + 2 − 1 = **6 ครั้งต่อคู่ต่อหน้าต่าง 15 นาที** ไม่ใช่ 5 (ขอบเขตนี้มาจากเพดาน 2 ต่อ IP); login สำเร็จล้างตัวนับของคู่ (IP, key) นั้น; เต็ม 1000 คู่: ทิ้งคู่ที่หมดอายุก่อน แล้วคู่ที่ไม่ถูกบล็อกที่เก่าที่สุด คู่ที่ถูกบล็อกถูกทิ้งเมื่อทุกคู่ถูกบล็อกเท่านั้น (ผู้โจมตีที่อยากล้างตัวนับของตัวเองต้องสร้าง ~1000 คู่ที่ถูกบล็อก ซึ่งแต่ละครั้งผ่านคิว scrypt)
+4. **error ของฐานข้อมูล:** error ของ Drizzle ใส่ parameter ของ query ในข้อความ (session id, hash) แกน auth จึงแปลงทุก error เป็น `AuthStoreError` (ป้าย + รหัส Postgres, ไม่มี `cause`)
+5. **ชื่อ:** ปฏิเสธอักขระ `Cf` (เช่น zero-width space, ตัวกลับทิศ) ด้วย นอกจาก `Cc` เพื่อไม่ให้มีสองชื่อที่ตาเห็นเหมือนกันแต่ key ต่างกัน
+6. **`DUMMY_HASH` เป็นค่าคงที่ในโค้ด** (สร้างครั้งเดียวจาก 32 byte สุ่มที่ทิ้งไปแล้ว) ไม่คำนวณตอนเริ่ม จึงไม่มีครั้งแรกที่ช้ากว่าปกติ
+7. **ESLint:** `src/db/queries/srs.ts` มี block ของตัวเอง (import ตาราง srs ได้ แต่ห้าม `userPassword`) และ `src/lib/srs/eslint-rules.test.ts` ตรึงทั้งสองรายการยกเว้น **lint ไม่ครอบคลุม:** การเข้าถึงผ่าน `db.query.userPassword` (relational query ของ Drizzle ที่ `getDb()` ได้จาก `import * as schema`) และ SQL ดิบ ที่เขียนชื่อตาราง `user_password` เอง ไม่ต้อง import ตาราง จึงไม่ถูกจับ ต้องอาศัย review
+10. **รหัสผ่านยาวสุด 1024 code point (หลัง NFKC)** ใน `hashPassword`/`checkPassword` เอง ไม่ขึ้นกับ route: ตั้งรหัสยาวกว่า = `PasswordTooLongError`; ตรวจรหัสยาวกว่า = ผิด หลัง scrypt หนึ่งครั้งกับ dummy (input เกิน 4096 หน่วย UTF-16 ถือว่ายาวเกินโดยไม่ทำ NFKC)
+11. **hash ที่เก็บ:** รับเฉพาะพารามิเตอร์ไม่เกินของวันนี้ (log2 N 10–17, r 1–8, p = 1, salt/hash 16–64 byte) ค่าที่เก็บจึงขอหน่วยความจำได้ไม่เกิน 256 MiB ต่อครั้ง hash ที่อ่านไม่ได้ของชื่อที่มีจริง = ผิด หลัง scrypt หนึ่งครั้งกับ dummy (เวลาเท่ากัน) ไม่ throw และ `attemptLogin` คืน `storedHashUnreadable: true` ให้ route (PR 4) log หนึ่งบรรทัด "stored hash unreadable" โดยไม่มีชื่อ เจ้าของแก้ด้วย `user-password`
+12. **`createSession` สร้าง session ให้เฉพาะผู้เรียนที่มีแถว `user_password`** (ตรวจใน INSERT ... SELECT เดียวกัน) ไม่มี = `NoPasswordError` ไม่เขียนอะไร
+13. **ชื่อ:** `displayName` และ `loginKey` ปฏิเสธอักขระชุดเดียวกัน: `Cc`, `Cf`, `\p{Default_Ignorable_Code_Point}` (variation selector, U+115F/U+1160/U+3164/U+FFA0 ...) และ U+2800 (ช่องว่างจะถูกรวมเป็นหนึ่ง ไม่ถูกปฏิเสธ) ชื่อแบบนี้ที่หน้า login = ผิด หลัง scrypt dummy โดยไม่อ่านฐานข้อมูล
+8. **ไม่อยู่ใน PR 1:** กติการหัส (ข้อ C: ≥ 8, ไม่เท่าชื่อ, รายการรหัสที่พบบ่อย) ไปอยู่กับคำสั่งใน PR 2
+9. **DEPLOYMENT.md ไม่แก้:** restore ลบ session แต่ยังไม่มี session จนถึง PR 4 เจ้าของจึงไม่เห็นอะไรต่าง เขียนพร้อม PR 4 ("หลัง restore ทุกเครื่องต้องเข้าสู่ระบบใหม่")
 
 **ไฟล์ที่ซ้อนกัน (ห้ามทำคู่ขนาน):** 1 และ 5 (schema/migration); 2 และ 6 (`scripts/users.ts`, `Makefile`); 2, 4, 6 (`Makefile`); 3 และ 4 (`route.ts`, `src/app/layout.tsx`); 4 และ 5 (settings); 4 และ 6 (`e2e/*`, route login, `DEPLOYMENT.md`) ทำคู่ขนานได้เฉพาะ 2 กับ 3 (ไม่มีไฟล์ร่วม) หลัง 1 merge
 
@@ -319,7 +367,7 @@ sessions          id text PK (= sha256 ของ token, hex), user_id FK→user 
 
 1. **คำตอบของคนหนึ่งถูกบันทึกให้อีกคนหรือหาย** (ข้อ F) ลดด้วย record ผูกผู้เรียน, server ตรวจ `learner-claim`, 401 ที่ทุก build พักไว้, e2e สลับผู้ใช้ ความเสี่ยงที่เหลือ: แท็บของ build ก่อน PR 3 ที่ค้างเปิดข้าม deploy แล้วมีคนที่สองตอบในแท็บนั้น (record ไม่มีผู้เรียน = ถือเป็นของเจ้าของ) โอกาสต่ำมากเพราะคนที่สองมาหลัง PR 6 และ deploy ทุกครั้งเปลี่ยน worker
 2. **ถอยกลับหลังมีคนที่สอง** ไม่ปลอดภัย (ข้อ L) ทางออกคือแก้ไปข้างหน้าหรือกู้ backup
-3. **เจ้าของถูกล็อก:** ลดด้วยลำดับ PR (2 ก่อน 4), หน้าบอกคำสั่ง, `user-password` ตั้งใหม่ได้เสมอ, throttle ไม่ล็อกถาวร
+3. **เจ้าของถูกล็อก:** ลดด้วยลำดับ PR (2 ก่อน 4), หน้าบอกคำสั่ง, `user-password` ตั้งใหม่ได้เสมอ, throttle ไม่ล็อกถาวร; ที่ยังเกิดได้: หลายเครื่องที่ผ่านตัวกรอง IP ส่งพร้อมกันจนคิว scrypt เต็ม = 503 ชั่วคราว (ข้อ D)
 4. **iOS ต่างจากที่คาด** (cookie หลุดเร็ว, ต้องเข้าสองที่, bfcache) ตรวจได้บน iPhone เท่านั้น
 5. **คนถือมือถือของอีกคนตอนออฟไลน์** เปิดหน้าที่เก็บไว้ได้ (ยอมรับ, บอกเจ้าของแล้ว)
 6. **ผล spike เป็นกิ่ง 2** (proxy ไม่มี DB): session ที่ถูกลบแต่ cookie ยังอยู่ ไปถึงหน้าได้ก่อนถูก redirect จาก `getCurrentUserId()`; ปลอดภัยเพราะทุกหน้าที่อ่านข้อมูลผ่าน `getCurrentUserId()` และตัวตรวจ `catch` บังคับให้ redirect ไม่กลืน

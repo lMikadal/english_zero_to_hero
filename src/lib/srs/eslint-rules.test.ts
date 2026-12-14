@@ -138,21 +138,29 @@ describe("the table-access ban cannot be dropped silently by a later config bloc
     patternsOf(b).some(
       (p) => p.group?.some((g) => g.endsWith("db/schema")) && (p.importNames === undefined || names.every((n) => p.importNames!.includes(n))),
     );
-  /** The ONLY blocks allowed to set no-restricted-imports without the table ban (they are the files that may touch the tables). */
-  const EXEMPT_FILES = ["src/db/queries/srs.ts", "src/db/schema.ts", "src/db/client.ts", "src/db/test-utils.ts", "src/**/*.int.test.ts"];
-  const unprotected = (blocks: Block[]) =>
-    blocks.filter((b) => b.rules && "no-restricted-imports" in b.rules && !bansTables(b) && JSON.stringify(b.files) !== JSON.stringify(EXEMPT_FILES));
+  /**
+   * The ONLY blocks allowed to set no-restricted-imports without the table ban (they are the files that may touch the tables).
+   * The srs query module has a block of its own so that it keeps the password-hash ban (docs/plans/login-plan.md B).
+   */
+  const SRS_QUERY_FILES = ["src/db/queries/srs.ts"];
+  const EXEMPT_FILES = ["src/db/schema.ts", "src/db/client.ts", "src/db/test-utils.ts", "src/**/*.int.test.ts"];
+  const isExempt = (b: Block) => [SRS_QUERY_FILES, EXEMPT_FILES].some((f) => JSON.stringify(b.files) === JSON.stringify(f));
+  const unprotected = (blocks: Block[]) => blocks.filter((b) => b.rules && "no-restricted-imports" in b.rules && !bansTables(b) && !isExempt(b));
 
   it("every block of the real config that sets no-restricted-imports bans the tables, or is the exempt block with the listed files", async () => {
     const config = (await import(path.join(root, "eslint.config.mjs"))).default as Block[];
     expect(unprotected(config)).toEqual([]);
     expect(config.some((b) => JSON.stringify(b.files) === JSON.stringify(EXEMPT_FILES))).toBe(true); // the exemption exists and is exactly the list
+    expect(config.some((b) => JSON.stringify(b.files) === JSON.stringify(SRS_QUERY_FILES))).toBe(true);
   });
   it("the exempt list is exactly these files (adding a file to it is a deliberate edit of this test)", async () => {
     const config = (await import(path.join(root, "eslint.config.mjs"))).default as Block[];
     const exempt = config.find((b) => JSON.stringify(b.files) === JSON.stringify(EXEMPT_FILES));
     expect(exempt?.files).toEqual(EXEMPT_FILES);
     expect(patternsOf(exempt!).some((p) => p.importNames?.includes("srsCards"))).toBe(false);
+    const srs = config.find((b) => JSON.stringify(b.files) === JSON.stringify(SRS_QUERY_FILES));
+    expect(patternsOf(srs!).some((p) => p.importNames?.includes("srsCards"))).toBe(false);
+    expect(patternsOf(srs!).some((p) => p.importNames?.includes("userPassword"))).toBe(true);
   });
   it("the check notices a new block that sets the rule without the ban", () => {
     const good: Block = { files: ["a"], rules: { "no-restricted-imports": ["error", { patterns: [{ group: ["@/db/schema"], importNames: names }] }] } };
