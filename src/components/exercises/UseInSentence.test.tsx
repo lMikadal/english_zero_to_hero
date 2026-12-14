@@ -5,7 +5,7 @@ import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
 import { fakeAudio, renderWithAudio } from "@/components/exercises/test-helpers";
 import { smallTargets } from "@/components/exercises/touch-target-check";
 import { UseInSentence } from "./UseInSentence";
-import { AiWritingContext } from "./ui/AiFeedback";
+import { AiContext } from "./ui/ai-context";
 
 const exercise = { id: "d172-write-06", type: "use_in_sentence" as const, instruction: { th: "แต่งประโยคด้วยคำที่กำหนด" }, vocabId: "v-visit", prompt: "เล่าว่าคุณเคยไปเยี่ยมใคร (ใช้ have visited)" };
 const vocab = {
@@ -239,7 +239,7 @@ describe("UseInSentence: ให้ AI ตรวจ (docs/plans/ai-plan.md D1, PR
   it("with the flag: only after the self-rating (the learner judges against the models first); the answer is the same", async () => {
     const p = props();
     const ai = { send: vi.fn(), online: () => true };
-    renderWithAudio(<AiWritingContext.Provider value={ai}><UseInSentence {...p} /></AiWritingContext.Provider>, fakeAudio(true));
+    renderWithAudio(<AiContext.Provider value={{ writing: ai, conversation: null }}><UseInSentence {...p} /></AiContext.Provider>, fakeAudio(true));
     await userEvent.type(box(), "I have visited my aunt.");
     await userEvent.click(check());
     expect(screen.queryByRole("button", { name: "ให้ AI ตรวจ" })).toBeNull();
