@@ -16,7 +16,7 @@ APP_UP = $(shell docker ps -q --filter status=running --filter label=com.docker.
 	--filter "label=com.docker.compose.project.working_dir=$(CURDIR)" 2>/dev/null)
 RUN = $(if $(APP_UP),$(COMPOSE) exec -T app dev-entrypoint.sh,$(COMPOSE) run --rm --no-deps app)
 
-.PHONY: help postgres-up up down logs sh test test-unit e2e e2e-init e2e-down lint typecheck check validate ai-eval-estimate ai-eval ai-eval-doc db-generate db-migrate db-studio db-reset clean-cache audio prod prod-init prod-check prod-build prod-up prod-down prod-logs prod-status prod-migrate prod-backup prod-backup-verify prod-backup-auto-install prod-backup-auto-uninstall prod-backup-auto-status prod-backup-auto-run prod-restore prod-update stage-init stage-down
+.PHONY: help postgres-up up down logs sh test test-unit e2e e2e-init e2e-down lint typecheck check validate ai-eval-estimate ai-eval ai-eval-doc db-generate db-migrate db-studio db-reset clean-cache audio prod prod-init prod-check prod-build prod-up prod-down prod-logs prod-status prod-migrate prod-backup prod-backup-verify prod-backup-auto-install prod-backup-auto-uninstall prod-backup-auto-status prod-backup-auto-run prod-restore prod-update stage-init stage-down user-owner user-password user-list prod-user-owner prod-user-password prod-user-list
 
 help: ## List targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -123,6 +123,18 @@ db-reset: ## DEV ONLY: drop + recreate the *_dev database, then migrate (needs C
 	@$(MAKE) --no-print-directory postgres-up
 	$(RUN) env CONFIRM='$(CONFIRM)' pnpm db:reset
 
+# The owner's account commands (docs/plans/login-plan.md C, docs/DEPLOYMENT.md). A throwaway app container that gets THIS
+# terminal (no -T, and not $(RUN), which is `exec -T` when the app is up): the password is typed hidden on the terminal and
+# never passed as an argument, an environment variable or a file. Production: prod-user-* below.
+user-owner: postgres-up ## Dev: set the owner's login name and password (asks on the terminal; run again to rename / change it)
+	$(COMPOSE) run --rm --no-deps app pnpm tsx scripts/users.ts owner
+
+user-password: postgres-up ## Dev: a new password for a learner (asks on the terminal); signs them out everywhere
+	$(COMPOSE) run --rm --no-deps app pnpm tsx scripts/users.ts password
+
+user-list: postgres-up ## Dev: list the accounts (names, owner, password set, sessions, last seen; never a hash)
+	$(COMPOSE) run --rm --no-deps app pnpm tsx scripts/users.ts list
+
 # Not implemented yet: fail loudly instead of faking success.
 audio:       ; @echo "make $@: not implemented yet (PR 7: audio-tts)" >&2; exit 1
 
@@ -220,6 +232,18 @@ prod-restore: prod-check ## Restore backups/<file> (needs FILE=... CONFIRM=<data
 
 prod-backup-verify: prod-check ## Is a backup restorable? FILE=backups/<file>; tries it in a scratch database, real data untouched
 	@$(PROD_SCRIPT_ENV) sh scripts/prod/verify.sh '$(FILE)'
+
+# The owner's account commands on the real app (docs/DEPLOYMENT.md "บัญชีและรหัสผ่าน"). They run in a one-off container of the
+# `migrate` service next to the running app (scripts/prod/users.sh): owner / password need a terminal (the password is typed
+# hidden there); make ci-user-owner with a pipe is the CI test path and nothing else may use one.
+prod-user-owner: prod-check ## Set YOUR login name and password (the existing learner, all data kept); run again to rename / change it
+	@$(PROD_SCRIPT_ENV) sh scripts/prod/users.sh owner
+
+prod-user-password: prod-check ## Set a new password for a learner (forgotten / lost phone); signs them out on every device
+	@$(PROD_SCRIPT_ENV) sh scripts/prod/users.sh password
+
+prod-user-list: prod-check ## List the accounts: names, owner, password set, sessions, last seen (never a password or hash)
+	@$(PROD_SCRIPT_ENV) sh scripts/prod/users.sh list
 
 # Automatic daily backup: a systemd USER timer (no sudo) runs `make prod-backup-auto-run`; prod-up / prod-down add a backup when the
 # newest one is old. Only the real project gets a timer; `make stage-backup-auto-run` runs the same script against the stage stack.

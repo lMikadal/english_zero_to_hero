@@ -1453,3 +1453,60 @@ esac
     expect(up.indexOf("pre-update.sh")).toBeLessThan(up.indexOf("up -d"));
   });
 });
+
+// ---- the owner's account commands (docs/plans/login-plan.md C, PR 2) ---------------------------------------------------
+describe("Makefile, Dockerfile, compose: the account commands user-owner / user-password / user-list", () => {
+  const makefile = fs.readFileSync(path.join(repoRoot, "Makefile"), "utf8");
+  const dockerfile = fs.readFileSync(path.join(repoRoot, "Dockerfile"), "utf8");
+  const recipe = (target: string) => {
+    const m = makefile.match(new RegExp(`^${target}:([^\\n]*)\\n((?:\\t[^\\n]*\\n)+)`, "m"));
+    expect(m, target).not.toBeNull();
+    return { deps: m![1], body: m![2] };
+  };
+  const CMDS = ["owner", "password", "list"];
+
+  it.each(CMDS)("dev user-%s: a throwaway app container with the terminal (no -T, not $(RUN), which is exec -T when the app is up)", (cmd) => {
+    const { deps, body } = recipe(`user-${cmd}`);
+    expect(deps).toContain("postgres-up");
+    expect(body).toContain(`$(COMPOSE) run --rm --no-deps app pnpm tsx scripts/users.ts ${cmd}`);
+    expect(body).not.toMatch(/-T\b|\$\(RUN\)/);
+  });
+
+  it.each(CMDS)("prod-user-%s: checks the env file, then scripts/prod/users.sh with the prod script env (works while the app runs)", (cmd) => {
+    const { deps, body } = recipe(`prod-user-${cmd}`);
+    expect(deps).toContain("prod-check");
+    expect(body).toMatch(new RegExp(`^\\t@\\$\\(PROD_SCRIPT_ENV\\) sh scripts/prod/users\\.sh ${cmd}$`, "m"));
+    expect(body).not.toMatch(/CI=|-T\b/);
+  });
+
+  it("the prod script env carries no secret value and names the project (users.sh lets only ci use a pipe)", () => {
+    const env = makefile.match(/^PROD_SCRIPT_ENV = (.*)$/m)![1];
+    expect(env).not.toMatch(/PASSWORD/);
+    expect(env).toContain("MAKE_PREFIX='$(patsubst ezh_%,%,$(PROD_PROJECT))'");
+  });
+
+  it("user-add / user-remove are not there yet (PR 6)", () => {
+    expect(makefile).not.toMatch(/^(prod-)?user-(add|remove):/m);
+  });
+
+  it("all six targets are .PHONY and listed by make help", () => {
+    const phony = makefile.match(/^\.PHONY:(.*)$/m)![1].split(/\s+/);
+    for (const c of CMDS) {
+      expect(phony).toContain(`user-${c}`);
+      expect(phony).toContain(`prod-user-${c}`);
+      expect(makefile).toMatch(new RegExp(`^(prod-)?user-${c}:.*## `, "m"));
+    }
+  });
+
+  it("the production image bundles scripts/users.ts as users.mjs next to migrate.mjs (no tsx, no pnpm there)", () => {
+    expect(dockerfile).toMatch(/esbuild scripts\/users\.ts --bundle --platform=node --format=esm --target=node26[^\n]*\n?[^\n]*--outfile=\/app\/migrate\/users\.mjs/);
+    expect(dockerfile).toMatch(/^COPY --from=build --chown=node:node \/app\/migrate\/users\.mjs \.\/users\.mjs$/m);
+  });
+
+  it("the migrate service the commands run in has the database and no CI switch", () => {
+    const compose = fs.readFileSync(path.join(repoRoot, "docker-compose.prod.yml"), "utf8");
+    const migrate = compose.slice(compose.indexOf("  migrate:"), compose.indexOf("  app:"));
+    expect(migrate).toContain("DATABASE_URL");
+    expect(compose).not.toMatch(/^\s+CI:/m);
+  });
+});
