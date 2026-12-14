@@ -29,7 +29,8 @@ test("a wrong password says so in one message and keeps the name", async ({ page
   await page.getByLabel("ชื่อ").fill(E2E_OWNER.name);
   await page.getByLabel("รหัสผ่าน").fill("not-the-password-123");
   await page.getByRole("button", { name: "เข้าสู่ระบบ", exact: true }).click();
-  await expect(page.getByRole("alert")).toHaveText("ชื่อหรือรหัสผ่านไม่ถูกต้อง", SLOW);
+  // inside the form: Next adds its own role="alert" route announcer to every page
+  await expect(page.locator("form").getByRole("alert")).toHaveText("ชื่อหรือรหัสผ่านไม่ถูกต้อง", SLOW);
   await expect(page.getByLabel("รหัสผ่าน")).toHaveValue("");
   await expect(page.getByLabel("ชื่อ")).toHaveValue(E2E_OWNER.name);
   await expect(page).toHaveURL(/\/login$/);
