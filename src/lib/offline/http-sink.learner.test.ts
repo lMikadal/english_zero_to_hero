@@ -293,6 +293,70 @@ describe("a 401 wrong_learner is visible", () => {
   });
 });
 
+// The signed-out bar (docs/plans/login-plan.md F.4 "กลับมาออนไลน์แล้ว session หมด", L.7): the page learns from a 401
+// signed_out that its session ended. The records stay; only an accepted request clears the flag.
+describe("a 401 signed_out is visible", () => {
+  it("getState().signedOut is true after a signed_out refusal; nothing is dropped; false again once a request is accepted", async () => {
+    const m = memoryStore();
+    const t = setup(m.store, A, () => ({ status: 401, body: { error: "signed_out" } }));
+    await settle();
+    expect(t.sink.getState().signedOut).toBe(false);
+    t.sink.sendAttempt(attempt(1));
+    const done = t.sink.completeLesson(lessonReq);
+    await settle();
+    expect(await done).toEqual({ status: "queued" });
+    expect(t.sink.getState()).toMatchObject({ status: "paused", signedOut: true, wrongLearner: false, pending: 2 });
+    expect(m.rows.size).toBe(2);
+    t.reply(allOk);
+    t.online();
+    await settle();
+    expect(t.sink.getState()).toMatchObject({ signedOut: false, pending: 0 });
+    expect(m.rows.size).toBe(0);
+  });
+
+  it("being offline never sets it, and an offline spell after a signed_out keeps it (still signed out)", async () => {
+    const t = setup(memoryStore().store, A, offline);
+    await settle();
+    t.sink.sendAttempt(attempt(1));
+    await settle();
+    expect(t.sink.getState().signedOut).toBe(false);
+    t.reply(() => ({ status: 401, body: { error: "signed_out" } }));
+    t.online();
+    await settle();
+    expect(t.sink.getState().signedOut).toBe(true);
+    t.reply(offline);
+    t.sink.sendAttempt(attempt(2));
+    await settle();
+    expect(t.sink.getState()).toMatchObject({ signedOut: true, pending: 2 });
+  });
+
+  it("signed_out and wrong_learner replace each other: the last refusal tells which; a 401 with no readable body sets neither; 403 changes nothing", async () => {
+    const t = setup(memoryStore().store, A, () => ({ status: 401, body: { error: "wrong_learner" } }));
+    await settle();
+    t.sink.sendAttempt(attempt(1));
+    await settle();
+    expect(t.sink.getState()).toMatchObject({ wrongLearner: true, signedOut: false });
+    t.reply(() => ({ status: 401, body: { error: "signed_out" } }));
+    t.online();
+    await settle();
+    expect(t.sink.getState()).toMatchObject({ wrongLearner: false, signedOut: true });
+    t.reply(() => ({ status: 403, body: { error: "forbidden" } }));
+    t.online();
+    await settle();
+    expect(t.sink.getState()).toMatchObject({ wrongLearner: false, signedOut: true, status: "paused" });
+    t.reply(() => ({ status: 401 }));
+    t.online();
+    await settle();
+    expect(t.sink.getState()).toMatchObject({ wrongLearner: false, signedOut: false, pending: 1 });
+  });
+
+  it("getState().learnerName is the sink's learner (the bar names whose answers wait)", async () => {
+    const t = setup(memoryStore().store, A);
+    await settle();
+    expect(t.sink.getState().learnerName).toBe("เอ");
+  });
+});
+
 describe("dedupe ids keep working", () => {
   it("an item retried after a failure is sent again with the same id; answered `duplicate` it leaves the queue and the store", async () => {
     const m = memoryStore();

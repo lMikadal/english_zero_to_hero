@@ -62,6 +62,9 @@ E2E_LEARNER_A_NAME = e2e-learner-a
 E2E_LEARNER_A_PASSWORD = throwaway-e2e-a-5307
 E2E_LEARNER_B_NAME = e2e-learner-b
 E2E_LEARNER_B_PASSWORD = throwaway-e2e-b-6618
+# A third, whose session the specs end server-side (offline.spec.ts scene (2), signed-out.spec.ts: the signed-out bar).
+E2E_LEARNER_C_NAME = e2e-learner-c
+E2E_LEARNER_C_PASSWORD = throwaway-e2e-c-7742
 
 e2e-init: ## Create .env.e2e (own password, database english_zero_to_hero_e2e, port 3196)
 	@$(MAKE) --no-print-directory prod-init PROD_ENV=.env.e2e PROD_PROJECT=ezh_e2e
@@ -80,6 +83,7 @@ e2e: e2e-init ## Playwright E2E at 360px against a production build, in a throwa
 	printf '%s\n%s\n%s\n' '$(E2E_OWNER_NAME)' '$(E2E_OWNER_PASSWORD)' '$(E2E_OWNER_PASSWORD)' | $(E2E_PROD) prod-user-owner
 	printf '%s\n%s\n%s\n' '$(E2E_LEARNER_A_NAME)' '$(E2E_LEARNER_A_PASSWORD)' '$(E2E_LEARNER_A_PASSWORD)' | $(E2E_PROD) prod-user-add
 	printf '%s\n%s\n%s\n' '$(E2E_LEARNER_B_NAME)' '$(E2E_LEARNER_B_PASSWORD)' '$(E2E_LEARNER_B_PASSWORD)' | $(E2E_PROD) prod-user-add
+	printf '%s\n%s\n%s\n' '$(E2E_LEARNER_C_NAME)' '$(E2E_LEARNER_C_PASSWORD)' '$(E2E_LEARNER_C_PASSWORD)' | $(E2E_PROD) prod-user-add
 	SMOKE_LOGIN=1 SMOKE_NAME='$(E2E_OWNER_NAME)' SMOKE_PASSWORD='$(E2E_OWNER_PASSWORD)' sh scripts/prod/smoke.sh http://127.0.0.1:3196
 	@status=0; \
 	E2E_BASE_URL=http://127.0.0.1:3196 \

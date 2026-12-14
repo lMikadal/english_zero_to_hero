@@ -41,9 +41,9 @@ describe("e2e owner", () => {
   });
 });
 
-describe("e2e learners (two people on one phone, login PR 6)", () => {
+describe("e2e learners (two people on one phone, login PR 6; a third whose session is ended)", () => {
   const mk = read("Makefile");
-  it("the Makefile adds exactly these two with a pipe through prod-user-add, after the owner and before Playwright", () => {
+  it("the Makefile adds exactly these learners with a pipe through prod-user-add, after the owner and before Playwright", () => {
     const e2e = mk.slice(mk.indexOf("\ne2e: "), mk.indexOf("\nlint:"));
     for (const [key, who] of Object.entries(E2E_LEARNERS)) {
       const K = key.toUpperCase();

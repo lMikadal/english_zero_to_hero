@@ -65,3 +65,9 @@ export const attemptOwners = (ids: readonly string[]) =>
 
 /** The learner id of a login name (the e2e learners get random ids from user-add). */
 export const learnerId = (name: string) => withDb(async (sql) => (await sql`SELECT id FROM "user" WHERE login_name = ${name}`)[0]?.id as string | undefined);
+
+/**
+ * Ends every session of a learner on the server, the way an expired session, `prod-user-password` or a sign-out on another
+ * device does (the sessions row is gone; the browser still holds its cookie). Returns how many rows went.
+ */
+export const endSessions = (id: string) => withDb(async (sql) => (await sql`DELETE FROM sessions WHERE user_id = ${id}`).count);

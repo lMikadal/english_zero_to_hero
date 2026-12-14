@@ -478,6 +478,10 @@ if [ "$1" = ps ]; then
 fi
 if [ "$1" = exec ]; then
   echo "ARGS $*" >> "${path.join(tmp, "calls.log")}"
+  case "$*" in *psql*)
+    [ -z "\${FAKE_COUNT_FAIL:-}" ] || { echo "fake psql failure" >&2; exit 1; }
+    echo "\${FAKE_LEARNERS:-1}"; exit 0 ;;
+  esac
   [ -z "\${FAKE_DUMP_FAIL:-}" ] || { echo "fake dump failure" >&2; exit 1; }
   case "$*" in *pg_dump*) printf 'PGDMP-fake-dump-bytes' ;; esac
   exit 0
@@ -558,7 +562,7 @@ exit 0
   });
 
   // login plan C: "prod-user-remove ทำ prod-backup ก่อนลบ"
-  it("remove: a backup of the database first (label pre-remove, never pruned), then the command with the terminal", () => {
+  it("remove: a backup of the database first (label pre-remove, its own window of 5), then the command with the terminal", () => {
     const r = onTerminal(`${sh("users.sh", "remove")}; echo rc=$?`, usersEnv("prod"));
     expect(r.out, r.out).toContain("rc=0");
     const c = calls();
@@ -569,6 +573,33 @@ exit 0
     expect(backups()).toEqual([expect.stringMatching(new RegExp(`^ezh-${DB}-\\d{8}-\\d{6}-pre-remove\\.dump$`))]);
     expect(r.out).toMatch(/backup/);
     expect(r.out).toMatch(/pre-remove\.dump/);
+  });
+
+  // the backup is taken only when there is a learner to remove: a run with nobody to remove used to leave a dump anyway
+  it("remove: counts the removable learners first (read-only, no terminal), before the backup", () => {
+    const r = onTerminal(`${sh("users.sh", "remove")}; echo rc=$?`, usersEnv("prod"));
+    expect(r.out, r.out).toContain("rc=0");
+    const c = calls();
+    const count = c.indexOf("ARGS exec -T postgres psql");
+    expect(count, c).toBeGreaterThan(-1);
+    expect(count).toBeLessThan(c.indexOf("ARGS exec -T postgres pg_dump"));
+    expect(c).toMatch(/psql[^\n]*NOT is_owner/);
+  });
+
+  it("remove with nobody to remove: no backup, the command never runs, says so (Thai + English), exit 1", () => {
+    const r = onTerminal(`${sh("users.sh", "remove")}; echo rc=$?`, { ...usersEnv("prod"), FAKE_LEARNERS: "0" });
+    expect(r.out, r.out).toContain("rc=1");
+    expect(calls()).not.toMatch(/pg_dump|ARGS run/);
+    expect(backups()).toEqual([]);
+    expect(r.out).toMatch(/ไม่มีผู้เรียนที่ลบได้/);
+    expect(r.out).toMatch(/nobody to remove/);
+  });
+
+  it("remove when the count cannot be read: the backup is still taken and the command decides (never less safe)", () => {
+    const r = onTerminal(`${sh("users.sh", "remove")}; echo rc=$?`, { ...usersEnv("prod"), FAKE_COUNT_FAIL: "1" });
+    expect(r.out, r.out).toContain("rc=0");
+    expect(backups()).toHaveLength(1);
+    expect(calls()).toContain("ARGS run --rm --no-deps migrate node users.mjs remove");
   });
 
   it("remove: the backup fails = refused, the command never runs, nothing deleted (Thai + English)", () => {

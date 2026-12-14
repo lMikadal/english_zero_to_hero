@@ -1,7 +1,7 @@
 #!/bin/sh
 # Write a compressed pg_dump of the production database to $BACKUP_DIR (folder 700, file 600: it holds all the learner's data).
 # Environment (set by the Makefile): COMPOSE_CMD (the docker compose command for the prod stack), DB_NAME, DB_USER,
-# BACKUP_DIR (default backups), KEEP (default 14, whole number >= 1), LABEL (optional: pre-restore, pre-update, auto),
+# BACKUP_DIR (default backups), KEEP (default 14, whole number >= 1), LABEL (optional: pre-restore, pre-update, pre-remove, auto),
 # PRUNE=0 to delete nothing (restore uses it: the safety backup must never remove the file being restored),
 # HOLD_EXT (optional, e.g. ".unverified"): added to the finished file's name, so that it is not a `*.dump` yet. The automatic
 # backup uses it and renames the file only after verifying it (auto-backup.sh).
