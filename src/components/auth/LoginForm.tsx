@@ -10,8 +10,10 @@ import { othersText } from "@/components/settings/PendingQueueCard";
 import { buttonClass } from "@/components/ui/button-styles";
 import { useOnline } from "@/components/ui/use-online";
 import { apiFetch } from "@/lib/api-client/api-fetch";
+import { needsHttpsForLogin, safeNextPath, sameOriginHref } from "@/lib/auth/next-path";
 import { getSyncSink, type WaitingLearner } from "@/lib/offline/http-sink";
 import { purgePageCaches, type PurgeResult } from "@/lib/sw/purge";
+import { browserPurgeFlag, type PurgeFlag } from "@/lib/sw/purge-flag";
 
 export const LOGIN_TEXT = {
   wrong: "ชื่อหรือรหัสผ่านไม่ถูกต้อง",
@@ -22,6 +24,10 @@ export const LOGIN_TEXT = {
   unreachable: "ติดต่อแอปไม่ได้ ตรวจการเชื่อมต่อแล้วลองใหม่",
   offline: "เข้าสู่ระบบต้องต่ออินเทอร์เน็ต",
   notPurged: "ล้างข้อมูลเก่าในเครื่องนี้ไม่สำเร็จ จึงยังไม่เปิดแอป ปิดแอปแล้วเปิดใหม่ แล้วเข้าสู่ระบบอีกครั้ง",
+  // the purge failed AND the new session could not be ended: the next page load purges before showing the app (PurgeGate)
+  notPurgedSignedIn: "ล้างข้อมูลเก่าในเครื่องนี้ไม่สำเร็จ ปิดแอปแล้วเปิดใหม่ แอปจะล้างข้อมูลเก่าให้ก่อนเปิดทุกครั้งจนกว่าจะสำเร็จ",
+  needsHttps: "ที่อยู่นี้ (http) เข้าสู่ระบบไม่ได้ เปิดแอปผ่านที่อยู่ https ของเครื่องที่รันแอป (ชื่อ Tailscale ที่ลงท้ายด้วย .ts.net)",
+  noScript: "ต้องเปิด JavaScript ในเบราว์เซอร์ก่อน จึงจะเข้าสู่ระบบได้",
   forgot: "ลืมรหัสผ่าน: เจ้าของแอปตั้งรหัสใหม่ได้ด้วยคำสั่ง make prod-user-password บนเครื่องที่รันแอป",
 } as const;
 
@@ -33,8 +39,12 @@ export type LoginFormDeps = {
   purge(): Promise<PurgeResult>;
   /** a full page load */
   navigate(url: string): void;
-  /** ends the session just made (when the purge failed); errors ignored */
-  logout(): Promise<unknown>;
+  /** ends the session just made (when the purge failed): true = ended (or already gone), false = could not */
+  logout(): Promise<boolean>;
+  /** the "purge before the app shows anything" flag (src/lib/sw/purge-flag.ts) */
+  purgeFlag: Pick<PurgeFlag, "set" | "clear">;
+  /** this page was opened over plain http from another device (default: read from location) */
+  insecure?: boolean;
   /** another learner's answers waiting on this device (default: the offline queue's count) */
   others?: readonly WaitingLearner[];
 };
@@ -44,9 +54,19 @@ const jsonPost = (url: string, body: unknown) => apiFetch(url, { method: "POST",
 const browserDeps: LoginFormDeps = {
   post: (body) => jsonPost("/api/auth/login", body),
   purge: () => purgePageCaches(),
-  navigate: (url) => window.location.replace(url),
-  logout: () => jsonPost("/api/auth/logout", {}).catch(() => undefined),
+  // never anything but an address of this very origin (sameOriginHref checks `next` again and builds it against the origin)
+  navigate: (url) => window.location.replace(sameOriginHref(url, window.location.origin)),
+  logout: () =>
+    jsonPost("/api/auth/logout", {}).then(
+      (res) => res.ok || res.status === 401,
+      () => false,
+    ),
+  purgeFlag: browserPurgeFlag,
 };
+
+const live = () => true;
+const notLive = () => false;
+const insecureHere = () => needsHttpsForLogin(window.location.protocol, window.location.hostname);
 
 const NONE: readonly WaitingLearner[] = [];
 const noSubscribe = () => () => {};
@@ -92,6 +112,12 @@ export function LoginForm({ next, deps = browserDeps }: { next: string; deps?: L
   const focusAfter = useRef<"password" | "alert" | null>(null);
   const online = useOnline();
   const others = useOthers(deps.others);
+  // false in the server's HTML and until React runs: a native submit before then could only be a POST of an empty form,
+  // and the fields cannot even be typed into (review 2026-12-14: no password may ever end up in an address)
+  const hydrated = useSyncExternalStore(noSubscribe, live, notLive);
+  const detectedInsecure = useSyncExternalStore(noSubscribe, insecureHere, notLive);
+  const insecure = deps.insecure ?? detectedInsecure;
+  const closed = !hydrated || insecure;
 
   // move focus once the message is on screen: back to the password after a wrong one, else to the message itself
   useEffect(() => {
@@ -109,7 +135,7 @@ export function LoginForm({ next, deps = browserDeps }: { next: string; deps?: L
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (sending || blocked || !online) return;
+    if (sending || blocked || !online || closed) return;
     if (name.trim() === "" || password === "") return fail(LOGIN_TEXT.empty);
     setSending(true);
     setError(null);
@@ -133,10 +159,13 @@ export function LoginForm({ next, deps = browserDeps }: { next: string; deps?: L
     }
     const purged = await deps.purge();
     if (purged === "not-purged") {
-      await deps.logout();
-      return fail(LOGIN_TEXT.notPurged);
+      // the flag first: whatever happens next, a page load of this device purges before it shows the app
+      deps.purgeFlag.set();
+      const ended = (await deps.logout()) || (await deps.logout()); // one retry
+      return fail(ended ? LOGIN_TEXT.notPurged : LOGIN_TEXT.notPurgedSignedIn);
     }
-    deps.navigate(next); // the page goes away; the button stays "กำลังเข้าสู่ระบบ…" until it does
+    deps.purgeFlag.clear();
+    deps.navigate(safeNextPath(next)); // the page goes away; the button stays "กำลังเข้าสู่ระบบ…" until it does
   };
 
   return (
@@ -147,7 +176,16 @@ export function LoginForm({ next, deps = browserDeps }: { next: string; deps?: L
           English Zero to Hero
         </p>
       </header>
-      <form className="flex flex-col gap-4" onSubmit={submit} noValidate>
+      {insecure ? (
+        <p role="alert" className="rounded-xl border border-bad/40 bg-bad-soft p-3.5 text-[15px] text-bad-fg">
+          {LOGIN_TEXT.needsHttps}
+        </p>
+      ) : null}
+      <noscript>
+        <p className="text-base text-fg">{LOGIN_TEXT.noScript}</p>
+      </noscript>
+      {/* POST to this page, never GET: even a submit the script did not catch cannot put the fields in an address */}
+      <form method="post" action="/login" className="flex flex-col gap-4" onSubmit={submit} noValidate>
         <div className="flex flex-col gap-1.5">
           <label htmlFor={nameId} className="text-base font-medium">
             ชื่อ
@@ -163,6 +201,7 @@ export function LoginForm({ next, deps = browserDeps }: { next: string; deps?: L
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="next"
+            disabled={closed}
             className={FIELD}
           />
         </div>
@@ -183,6 +222,7 @@ export function LoginForm({ next, deps = browserDeps }: { next: string; deps?: L
               autoCorrect="off"
               spellCheck={false}
               enterKeyHint="go"
+              disabled={closed}
               className={`${FIELD} min-w-0 flex-1`}
             />
             <button
@@ -206,7 +246,7 @@ export function LoginForm({ next, deps = browserDeps }: { next: string; deps?: L
             {LOGIN_TEXT.offline}
           </p>
         ) : null}
-        <button type="submit" disabled={sending || blocked || !online} className={buttonClass("primary")}>
+        <button type="submit" disabled={sending || blocked || !online || closed} className={buttonClass("primary")}>
           {sending ? "กำลังเข้าสู่ระบบ…" : "เข้าสู่ระบบ"}
         </button>
       </form>

@@ -2,7 +2,8 @@
 // the database (sessions, by the token's hash). Nothing else, no header. No cookie or no live session = NotSignedInError:
 // pages redirect to /login (src/lib/server/page-errors.tsx), API routes answer 401 (src/lib/server/route.ts). The proxy
 // (src/proxy.ts) has already checked the same session before any page or route runs; this is the second layer, for a
-// session that ends in between. Nothing here creates a learner any more.
+// session that ends in between. Nothing here creates a learner any more; it creates the signed-in learner's profile row
+// on their first request.
 import { headers as requestHeaders, cookies } from "next/headers";
 import { cache } from "react";
 import { getDb } from "@/db/client";
@@ -12,6 +13,8 @@ import { getAccount } from "@/lib/auth/accounts";
 import { NotSignedInError } from "@/lib/auth/errors";
 import { GATE_HEADER } from "@/lib/auth/gate";
 import { isWellFormedToken, readSession, SESSION_COOKIE } from "@/lib/auth/session";
+import { ensureProfile } from "./local-user";
+import { rethrowIfSignedOut } from "./signed-out";
 
 // The owner's id and the command-only creation of that learner live in ./local-user (no Next.js imports: the account
 // commands bundle it into users.mjs); re-exported here for the callers that always imported them from this file.
@@ -42,7 +45,13 @@ async function requestToken(): Promise<string | null> {
 /** One session read per render of a page (the layout and the page share it). */
 const currentUserId = cache(async (): Promise<string | null> => {
   const token = await requestToken();
-  return token === null ? null : userIdForToken(getDb(), token, new Date());
+  if (token === null) return null;
+  const now = new Date();
+  const id = await userIdForToken(getDb(), token, now);
+  // the learner's profile row starts at their first signed-in request (plan B; one INSERT ... ON CONFLICT DO NOTHING per
+  // request): a signed-in learner without one never reaches a page or route that reads it
+  if (id !== null) await ensureProfile(getDb(), id, now);
+  return id;
 });
 
 /** The signed-in learner's id. Throws NotSignedInError without a live session; a database failure is thrown as itself. */
@@ -73,6 +82,7 @@ export async function layoutLearner(): Promise<QueueLearner | null> {
     const l = await getSignedInLearner();
     return l === null ? null : { id: l.id, name: l.name };
   } catch (e) {
+    rethrowIfSignedOut(e);
     console.error("Cannot read the signed-in learner for this page:", e);
     return null;
   }

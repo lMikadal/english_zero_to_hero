@@ -14,7 +14,10 @@ export const MAX_PASSWORD_CODE_POINTS = 1024;
 type Params = { logN: number; r: number; p: number };
 
 // One scrypt at a time in this process, at most 8 waiting (more = AuthBusyError -> 503).
-const queue = createSerialQueue({ maxWaiting: 8 });
+const MAX_SCRYPT_WAITING = 8;
+/** scrypt calls this process holds at once (1 running + the waiting line); the login throttle admits no more than this */
+export const MAX_SCRYPT_IN_PROCESS = 1 + MAX_SCRYPT_WAITING;
+const queue = createSerialQueue({ maxWaiting: MAX_SCRYPT_WAITING });
 
 /** Passwords are compared after NFKC only (no trimming, no case folding): the same keys typed on any keyboard match. */
 export function normalizePassword(password: string): string {

@@ -9,6 +9,7 @@
 //   - offline: the button is off ("ออกจากระบบต้องต่ออินเทอร์เน็ต").
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { MixedText } from "@/components/exercises/ui/MixedText";
+import { SIGNED_OUT_KEY } from "@/components/pwa/BfcacheGuard";
 import { buttonClass } from "@/components/ui/button-styles";
 import { useOnline } from "@/components/ui/use-online";
 import { apiFetch } from "@/lib/api-client/api-fetch";
@@ -86,6 +87,8 @@ export function AccountCard({ name, isOwner, deps = browserDeps }: { name: strin
     await deps.purge();
     try {
       sessionStorage.clear();
+      // the back-button guard: a signed-in page of this tab restored from the back/forward cache loads again (BfcacheGuard)
+      sessionStorage.setItem(SIGNED_OUT_KEY, "1");
     } catch {
       // storage unavailable: nothing to clear
     }

@@ -338,6 +338,7 @@ query อยู่ที่ `src/db/queries/auth.ts` (รับ session id ท�
 - **root layout:** `layoutLearner()` อ่านผู้เรียน (id + ชื่อ) จาก session ให้ `<OfflineQueue>`; หน้าสาธารณะ (proxy ใส่ header `x-ezh-gate: public` ที่ client ปลอมไม่ได้เพราะ proxy เขียนทับ) ได้ `null` โดยไม่เรียกฐานข้อมูล `/~offline` ที่ worker เก็บจึงไม่มีชื่อใคร
 - **ครั้งแรก:** ยังไม่มีบัญชีไหนมีทั้งชื่อและรหัส (`hasAnyLogin`) → ทุกหน้าไป `/login` ซึ่งแสดง "ยังไม่ได้ตั้งบัญชี" + `make prod-user-owner` ไม่มีฟอร์ม
 - **หน้า `/login`:** worker ไม่เก็บ (`strategyFor` → `none`) เข้าสำเร็จ → `purgePageCaches()` แล้วโหลดหน้าใหม่ทั้งหน้าไป `next`; purge ไม่ได้ (`not-purged`) → ออกจาก session ที่เพิ่งได้และบอกผู้เรียน ไม่เข้าแอป
+- **review 2026-12-14:** `safeNextPath` ตรวจผลหลัง normalise (ไม่มี `//` ต้น path), หน้าใช้ `sameOriginHref` ก่อน `location.replace`; ฟอร์ม `method="post"` ปิดจนกว่า hydrate, `/login?password=` redirect ไป `/login`; เข้าสู่ระบบแทน session เดิมของเบราว์เซอร์; http จากเครื่องอื่น = ฟอร์มปิด (`needsHttpsForLogin`); purge ไม่ได้ = ธง cookie `ezh_purge_required` + `PurgeGate` ใน root layout; `BfcacheGuard` โหลดหน้าที่คืนจาก back/forward cache ใหม่หลังออกจากระบบในแท็บนั้น; throttle: รวมไม่เกิน 9 (= คิว scrypt) ต่อ IP 2 ช่องสุดท้ายสำหรับเครื่องที่ยังไม่มีการลองค้าง; แถว `profiles` สร้างใน request แรกที่เข้าสู่ระบบแล้ว (`ensureProfile`)
 
 ## 5. Flow ของ Lesson Player
 

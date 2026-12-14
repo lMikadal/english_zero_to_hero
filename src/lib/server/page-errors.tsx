@@ -5,17 +5,11 @@
 // - NotSignedInError (the session ended between the proxy and the page) becomes a redirect to /login, not "cannot reach
 //   the database";
 // - anything else is the page's own business (rethrowIfSignedOut returns) or the database screen (loadErrorScreen).
-import { redirect, unstable_rethrow } from "next/navigation";
 import type { ReactElement } from "react";
 import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
-import { NotSignedInError } from "@/lib/auth/errors";
-import { loginPathFor } from "@/lib/auth/next-path";
+import { rethrowIfSignedOut } from "./signed-out";
 
-/** Throws Next's signals on, and a redirect to /login (next = `here`, the page's own path) for NotSignedInError. */
-export function rethrowIfSignedOut(e: unknown, here?: string): void {
-  unstable_rethrow(e);
-  if (e instanceof NotSignedInError) redirect(here ? loginPathFor(new URL(here, "http://ezh.invalid")) : "/login");
-}
+export { rethrowIfSignedOut };
 
 /** rethrowIfSignedOut first; otherwise logs the error and returns the database error screen with a retry of `retryHref`. */
 export function loadErrorScreen(e: unknown, retryHref: string, opts: { underNav?: boolean; log?: string } = {}): ReactElement<{ retryHref: string; underNav?: boolean }> {

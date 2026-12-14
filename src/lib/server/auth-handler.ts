@@ -3,7 +3,7 @@
 // signed in on the login page, and an old page must always be able to sign out, so neither needs a session or a
 // learner-claim (the proxy still lets only /api/auth/login through without a session).
 // Answers:
-//   login  200 { ok: true } + the session cookie | 401 wrong_credentials (unknown name = wrong password, the same answer)
+//   login  200 { ok: true } + the session cookie (this browser's previous session, if any, is ended) | 401 wrong_credentials (unknown name = wrong password, the same answer)
 //          | 429 throttled { retryAfterSec } + Retry-After | 503 busy + Retry-After: 2 | 503 database_unavailable | 500
 //   logout 200 { ok: true } + the cookie cleared | 503 database_unavailable (cookie kept: still signed in, try again)
 // Nothing typed, no token and no hash is ever logged or echoed.
@@ -81,6 +81,16 @@ export async function handleLogin(req: Request, deps?: AuthRouteDeps): Promise<R
       // for the owner (fix: make prod-user-password); no name, no value
       if (result.storedHashUnreadable) console.warn("[auth] sign-in refused: stored hash unreadable (set a new password with user-password)");
       return json({ error: "wrong_credentials" }, 401);
+    }
+    // this browser's previous session (a valid old cookie) is replaced, not left behind (review 2026-12-14). A failure here
+    // does not undo the sign-in: the old row expires or is swept like any other
+    const old = readSessionToken(req.headers.get("cookie"));
+    if (old !== null && old !== result.token) {
+      try {
+        await d.endSession(old);
+      } catch (err) {
+        console.error("[auth] ending the previous session at sign-in failed:", err instanceof AuthStoreError ? err.message : err instanceof Error ? err.name : typeof err);
+      }
     }
     const res = json({ ok: true }, 200);
     res.headers.append("set-cookie", sessionCookie(result.token, result.expiresAt, d.now(), cookieSecure(req.headers, d.env)));

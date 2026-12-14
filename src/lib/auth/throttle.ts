@@ -7,7 +7,10 @@
 // fill the scrypt queue (1 running + 8 waiting) on its own. check() and fail() are not one atomic step, so with this cap
 // a pair can get at most maxFailures + maxInFlightPerIp - 1 = 6 wrong guesses into one window, not 5.
 
-export const LOGIN_THROTTLE = { maxFailures: 5, windowMs: 15 * 60_000, maxEntries: 1000, maxInFlightPerIp: 2 } as const;
+// maxInFlightTotal = the scrypt queue's size (MAX_SCRYPT_IN_PROCESS in ./password, kept equal by throttle.test.ts), and its
+// last slot only goes to a device with nothing in flight (review 2026-12-14): one device holds at most 2, and the devices
+// that are trying already can never take the slot a device with no try going needs.
+export const LOGIN_THROTTLE = { maxFailures: 5, windowMs: 15 * 60_000, maxEntries: 1000, maxInFlightPerIp: 2, maxInFlightTotal: 9 } as const;
 
 export type ThrottleCheck = { ok: true } | { ok: false; retryAfterSec: number };
 
@@ -17,7 +20,8 @@ export type LoginThrottle = {
   succeed(ip: string, key: string): void;
   size(): number;
   failuresHeld(ip: string, key: string): number;
-  /** Take an in-flight slot for this IP; false = this device already has maxInFlightPerIp attempts going (answer busy). */
+  /** Take an in-flight slot for this IP; false = busy (this device has maxInFlightPerIp going, or the queue is full, or only the
+   * reserved last slot is left and this device already has one going). */
   enter(ip: string): boolean;
   /** Give the slot back (always, in a finally). */
   leave(ip: string): void;
@@ -75,6 +79,10 @@ export function createLoginThrottle(opts: { now?: () => number; maxEntries?: num
     enter(ip) {
       const n = inFlight.get(ip) ?? 0;
       if (n >= LOGIN_THROTTLE.maxInFlightPerIp) return false;
+      let total = 0;
+      for (const k of inFlight.values()) total += k;
+      if (total >= LOGIN_THROTTLE.maxInFlightTotal) return false;
+      if (total === LOGIN_THROTTLE.maxInFlightTotal - 1 && n > 0) return false; // the last slot: only for a device with none going
       inFlight.set(ip, n + 1);
       return true;
     },
