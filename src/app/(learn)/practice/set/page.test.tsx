@@ -20,8 +20,8 @@ vi.mock("@/lib/server/practice-set", () => ({
 }));
 vi.mock("@/lib/content/repo", () => ({ getVocabLookup: (ids: string[]) => { vocabIds.last = ids; return {}; } }));
 vi.mock("@/components/player/PracticeSetPlayer", () => ({
-  PracticeSetPlayer: ({ set }: { set: { skill: string; date: string; n: number; sections: { exercises: { id: string }[] }[] } }) => (
-    <p>PLAYER {set.skill} {set.date} {set.n} {set.sections.flatMap((s) => s.exercises.map((e) => e.id)).join(",")}</p>
+  PracticeSetPlayer: ({ set, aiWriting }: { set: { skill: string; date: string; n: number; sections: { exercises: { id: string }[] }[] }; aiWriting?: boolean }) => (
+    <p>PLAYER {set.skill} {set.date} {set.n} {set.sections.flatMap((s) => s.exercises.map((e) => e.id)).join(",")} ai={String(aiWriting)}</p>
   ),
 }));
 
@@ -49,6 +49,18 @@ describe("practice set page", () => {
     for (const id of ["d001-read-01", "d002-read-01", "d003-read-01"]) expect(player).toHaveTextContent(id);
     await show({ skill: "listening", n: "4" });
     expect(load.calls[1].slice(1, 4)).toEqual(["local", "listening", 4]);
+  });
+
+  it("hands the player the server's AI writing flag (docs/plans/ai-plan.md D5): off unless set up", async () => {
+    for (const name of ["ANTHROPIC_API_KEY", "AI_WRITING_ENABLED", "AI_WRITING_MODEL", "AI_MONTHLY_CAP_USD", "AI_CLIENT"]) vi.stubEnv(name, "");
+    await show({ skill: "reading" });
+    expect(screen.getByText(/^PLAYER reading/)).toHaveTextContent("ai=false");
+    vi.stubEnv("ANTHROPIC_API_KEY", "test-key-not-real");
+    vi.stubEnv("AI_WRITING_ENABLED", "true");
+    vi.stubEnv("AI_WRITING_MODEL", "claude-haiku-5-5");
+    await show({ skill: "writing" });
+    expect(screen.getByText(/^PLAYER writing/)).toHaveTextContent("ai=true");
+    vi.unstubAllEnvs();
   });
 
   it("looks up the words of the set's lessons only", async () => {
