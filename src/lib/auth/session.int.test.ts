@@ -8,6 +8,8 @@ import { AuthStoreError } from "./errors";
 import { createSession, deleteExpiredSessions, deleteSession, deleteUserSessions, readSession, sessionIdOf } from "./session";
 
 const { sql, db } = connectTestDb();
+// the test client shares drizzle's parsers, which return timestamps as strings
+const iso = (v: unknown) => new Date(v as string).toISOString();
 const DAY = 24 * 60 * 60 * 1000;
 const T0 = new Date("2026-12-14T10:00:00Z");
 const at = (ms: number) => new Date(T0.getTime() + ms);
@@ -32,10 +34,10 @@ describe("createSession", () => {
     const [r] = await rows();
     expect(r.id).toBe(sessionIdOf(token));
     expect(r.user_id).toBe("a");
-    expect((r.created_at as Date).toISOString()).toBe(T0.toISOString());
-    expect((r.last_seen_at as Date).toISOString()).toBe(T0.toISOString());
+    expect(iso(r.created_at)).toBe(T0.toISOString());
+    expect(iso(r.last_seen_at)).toBe(T0.toISOString());
     expect(expiresAt.toISOString()).toBe(at(365 * DAY).toISOString());
-    expect((r.expires_at as Date).toISOString()).toBe(expiresAt.toISOString());
+    expect(iso(r.expires_at)).toBe(expiresAt.toISOString());
     const dump = await sql`SELECT row_to_json(s)::text AS j FROM sessions s`;
     expect(dump[0].j).not.toContain(token);
   });
@@ -84,14 +86,14 @@ describe("readSession", () => {
     const { token } = await createSession(db, "a", T0);
     expect(await readSession(db, token, at(DAY))).toMatchObject({ renewed: false, expiresAt: at(365 * DAY) });
     const [before] = await rows();
-    expect((before.last_seen_at as Date).toISOString()).toBe(T0.toISOString());
+    expect(iso(before.last_seen_at)).toBe(T0.toISOString());
 
     const later = at(DAY + 1);
     expect(await readSession(db, token, later)).toEqual({ userId: "a", renewed: true, expiresAt: new Date(later.getTime() + 365 * DAY) });
     const [after] = await rows();
-    expect((after.last_seen_at as Date).toISOString()).toBe(later.toISOString());
-    expect((after.expires_at as Date).toISOString()).toBe(new Date(later.getTime() + 365 * DAY).toISOString());
-    expect((after.created_at as Date).toISOString()).toBe(T0.toISOString());
+    expect(iso(after.last_seen_at)).toBe(later.toISOString());
+    expect(iso(after.expires_at)).toBe(new Date(later.getTime() + 365 * DAY).toISOString());
+    expect(iso(after.created_at)).toBe(T0.toISOString());
     // once renewed, not again the same day
     expect((await readSession(db, token, at(DAY + 2)))?.renewed).toBe(false);
   });

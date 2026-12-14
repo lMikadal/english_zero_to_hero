@@ -27,7 +27,8 @@ describe("restore-clear-sessions.sql", () => {
         await sql`INSERT INTO sessions (id, user_id, created_at, last_seen_at, expires_at) VALUES (${String(i).repeat(64)}, ${u}, now(), now(), now() + interval '1 day')`;
       }
       await sql.begin(async (tx) => {
-        await tx.unsafe("SELECT pg_catalog.set_config('search_path', '', false)");
+        // pg_restore's script sets it for the whole session; `true` = only this transaction, so the checks below still work
+        await tx.unsafe("SELECT pg_catalog.set_config('search_path', '', true)");
         await tx.unsafe(clearSql);
       });
       expect(await sql`SELECT * FROM sessions`).toHaveLength(0);

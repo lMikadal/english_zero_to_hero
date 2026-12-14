@@ -13,6 +13,8 @@ import { createSession, readSession } from "./session";
 import { createLoginThrottle } from "./throttle";
 
 const { sql, db } = connectTestDb();
+// the test client shares drizzle's parsers, which return timestamps as strings
+const iso = (v: unknown) => new Date(v as string).toISOString();
 const T0 = new Date("2026-12-14T10:00:00Z");
 const PW = "a long test password";
 
@@ -81,7 +83,7 @@ describe("setPassword", () => {
     const [r] = await sql`SELECT hash, changed_at FROM user_password WHERE user_id = 'local'`;
     expect(r.hash).toMatch(/^scrypt\$15\$8\$1\$/);
     expect(r.hash).not.toContain(PW);
-    expect((r.changed_at as Date).toISOString()).toBe(T0.toISOString());
+    expect(iso(r.changed_at)).toBe(T0.toISOString());
     expect(await verifyPassword(PW, r.hash as string)).toBe(true);
     for (const s of mine) expect(await readSession(db, s.token, T0)).toBeNull();
     expect(await readSession(db, theirs.token, T0)).not.toBeNull();
