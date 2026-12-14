@@ -15,18 +15,34 @@ const SRS_TABLES_ONLY_IN_QUERIES = {
   message: "Use the functions in src/db/queries/srs.ts; only that module imports srsCards / srsReviews as values.",
 };
 
+// Password hashes are reached through the auth module only (docs/plans/login-plan.md B): only src/lib/auth/**,
+// src/db/queries/auth.ts and scripts/users.ts import the userPassword table as a value. Tested by
+// src/lib/auth/password-table-imports.test.ts.
+const USER_PASSWORD_ONLY_IN_AUTH = {
+  group: ["@/db/schema", "**/db/schema", "./schema", "../schema", "@/db/auth-schema", "**/db/auth-schema", "./auth-schema", "../auth-schema"],
+  importNames: ["userPassword"],
+  allowTypeImports: true,
+  message: "Only src/lib/auth/**, src/db/queries/auth.ts and scripts/users.ts touch password hashes; use src/lib/auth/accounts.ts.",
+};
+
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
   {
     files: ["**/*.{js,jsx,cjs,mjs,ts,tsx,mts,cts}"],
     ignores: ["src/lib/srs/scheduler.ts", "src/lib/srs/scheduler.*.test.ts", "src/lib/srs/scheduler.test.ts", "scripts/srs-golden.mjs"],
-    rules: { "no-restricted-imports": ["error", { patterns: [TS_FSRS_ONLY_IN_ADAPTER, SRS_TABLES_ONLY_IN_QUERIES] }] },
+    rules: { "no-restricted-imports": ["error", { patterns: [TS_FSRS_ONLY_IN_ADAPTER, SRS_TABLES_ONLY_IN_QUERIES, USER_PASSWORD_ONLY_IN_AUTH] }] },
   },
   {
     // the query module itself, the schema, the Drizzle wiring (namespace import) and integration tests that inspect rows may import the tables (the ts-fsrs ban stays)
+    // (this file list is pinned by src/lib/srs/eslint-rules.test.ts)
     files: ["src/db/queries/srs.ts", "src/db/schema.ts", "src/db/client.ts", "src/db/test-utils.ts", "src/**/*.int.test.ts"],
     rules: { "no-restricted-imports": ["error", { patterns: [TS_FSRS_ONLY_IN_ADAPTER] }] },
+  },
+  {
+    // the auth module may import userPassword (the ts-fsrs and review-table bans stay)
+    files: ["src/lib/auth/**", "src/db/queries/auth.ts", "scripts/users.ts"],
+    rules: { "no-restricted-imports": ["error", { patterns: [TS_FSRS_ONLY_IN_ADAPTER, SRS_TABLES_ONLY_IN_QUERIES] }] },
   },
   {
     // The review's arithmetic is pure: time is a parameter, never read from the clock (docs/plans/vocab-review-plan.md 4.2).
@@ -49,6 +65,7 @@ export default defineConfig([
         {
           patterns: [
             TS_FSRS_ONLY_IN_ADAPTER, // this block replaces the general no-restricted-imports rule for these files, so repeat it
+            USER_PASSWORD_ONLY_IN_AUTH,
             // tables come only through query functions; types may come from the schema
             { group: ["@/db/schema", "**/db/schema"], allowTypeImports: true, message: "A practice handler reads tables through @/db/queries/practice only." },
             // namespace imports are rejected whenever allowImportNames is used
@@ -70,6 +87,7 @@ export default defineConfig([
         {
           patterns: [
             TS_FSRS_ONLY_IN_ADAPTER, // this block replaces the general no-restricted-imports rule for these files, so repeat it
+            USER_PASSWORD_ONLY_IN_AUTH,
             { group: ["@/db/schema", "**/db/schema"], allowTypeImports: true, message: "A checkpoint handler reads and writes tables through @/db/queries/checkpoints (and the read-only practice/progress queries) only." },
             // namespace imports are rejected whenever allowImportNames is used
             { group: ["@/db/queries/progress", "**/db/queries/progress"], allowImportNames: ["getProfile", "getStreak", "touchStreak"], message: "A checkpoint handler must not write progress or profiles." },
@@ -91,6 +109,7 @@ export default defineConfig([
         {
           patterns: [
             TS_FSRS_ONLY_IN_ADAPTER, // this block replaces the general no-restricted-imports rule for these files, so repeat it
+            USER_PASSWORD_ONLY_IN_AUTH,
             // tables come only through query functions (the review tables only through queries/srs); types may come from the schema
             { group: ["@/db/schema", "**/db/schema"], allowTypeImports: true, message: "A review handler reads tables through @/db/queries/srs (and the read-only practice/progress queries) only." },
             // namespace imports are rejected whenever allowImportNames is used
@@ -108,7 +127,7 @@ export default defineConfig([
     // This block replaces the general no-restricted-imports for these files, so the existing bans are repeated.
     files: ["src/components/review/**/*.{ts,tsx}", "src/app/(learn)/review/**/*.{ts,tsx}"],
     rules: {
-      "no-restricted-imports": ["error", { patterns: [TS_FSRS_ONLY_IN_ADAPTER, SRS_TABLES_ONLY_IN_QUERIES] }],
+      "no-restricted-imports": ["error", { patterns: [TS_FSRS_ONLY_IN_ADAPTER, SRS_TABLES_ONLY_IN_QUERIES, USER_PASSWORD_ONLY_IN_AUTH] }],
       "no-restricted-syntax": [
         "error",
         { selector: "CallExpression[callee.property.name='resolvedOptions']", message: "The review UI takes the time zone from ReviewQueue.timeZone only; never read the device's zone (resolvedOptions)." },
