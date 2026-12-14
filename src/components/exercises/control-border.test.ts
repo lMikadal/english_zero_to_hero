@@ -19,8 +19,8 @@ describe("text field borders use the control token", () => {
     expect(files).toContain(path.join("ui", "Checklist.tsx"));
   });
 
-  it("finds the seven text fields (FillBlank, Dictation, TranslateThEn, FreeWrite, SpellWord, UseInSentence, Roleplay)", () => {
-    expect(new Set(fields.map((x) => x.file))).toEqual(new Set(["FillBlank.tsx", "Dictation.tsx", "TranslateThEn.tsx", "FreeWrite.tsx", "SpellWord.tsx", "UseInSentence.tsx", "Roleplay.tsx"]));
+  it("finds the eight text fields (FillBlank, Dictation, TranslateThEn, FreeWrite, SpellWord, UseInSentence, Roleplay, AiChat)", () => {
+    expect(new Set(fields.map((x) => x.file))).toEqual(new Set(["FillBlank.tsx", "Dictation.tsx", "TranslateThEn.tsx", "FreeWrite.tsx", "SpellWord.tsx", "UseInSentence.tsx", "Roleplay.tsx", path.join("ui", "AiChat.tsx")]));
   });
 
   it.each(fields.map((x) => [x.file, x.tag] as const))("%s: field has border-control and no border-line", (_file, tag) => {

@@ -4,6 +4,7 @@ import { PlayButtons, useExerciseAudio } from "@/components/audio/AudioControls"
 import { buttonClass, CHIP } from "@/components/ui/button-styles";
 import { MAX_ROLEPLAY_REPLY_CHARS } from "@/lib/answers/roleplay";
 import type { ExerciseProps } from "./types";
+import { AiChat } from "./ui/AiChat";
 import { Card } from "./ui/Card";
 import { ExerciseShell } from "./ui/ExerciseShell";
 import { Instruction } from "./ui/Instruction";
@@ -24,6 +25,7 @@ const SMALL = "text-sm font-medium text-muted";
  * nothing and throws the draft away.
  * The text box keeps the learner's OWN writing (autocorrect, spellcheck and automatic capitals off); what was typed is
  * rendered as text, never as markup.
+ * With the server's flag on, "คุยต่อกับ AI" (AiChat) appears under the saved answer: practice only, it changes nothing here.
  */
 export function Roleplay({ exercise, onAnswer, onContinue, result }: ExerciseProps<"roleplay">) {
   const turns = exercise.turns ?? [];
@@ -177,6 +179,8 @@ export function Roleplay({ exercise, onAnswer, onContinue, result }: ExercisePro
               ))}
             </fieldset>
             {result === undefined ? <button type="button" disabled={sent} onClick={finish} className={buttonClass("primary")}>บันทึกผล</button> : null}
+            {/* optional practice with AI after the answer is saved (renders nothing unless the server's flag is on) */}
+            <AiChat exerciseId={exercise.id} ready={result !== undefined} />
           </>
         )}
       </div>

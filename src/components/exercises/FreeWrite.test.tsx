@@ -1,7 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { FreeWrite } from "./FreeWrite";
-import { AiWritingContext } from "./ui/AiFeedback";
+import { AiContext } from "./ui/ai-context";
 import { baseProps, exercise, renderWithAudio } from "./test-helpers";
 
 const ex = exercise("d007-write-01", "free_write");
@@ -65,7 +65,7 @@ describe("FreeWrite: ให้ AI ตรวจ (docs/plans/ai-plan.md D1, PR 6)"
   });
   it("with the flag the button comes only after the learner's own answer is saved, and the answer is the same", () => {
     const props = baseProps();
-    renderWithAudio(<AiWritingContext.Provider value={ai}><FreeWrite {...props} exercise={ex} /></AiWritingContext.Provider>);
+    renderWithAudio(<AiContext.Provider value={{ writing: ai, conversation: null }}><FreeWrite {...props} exercise={ex} /></AiContext.Provider>);
     fireEvent.change(box(), { target: { value: words(ex.minWords) } });
     expect(screen.queryByRole("button", { name: "ให้ AI ตรวจ" })).toBeNull();
     fireEvent.click(check());
