@@ -1,6 +1,6 @@
 # แผน: AI ตรวจงานเขียน และฝึกสนทนากับ AI (Claude)
 
-สถานะ: PR 1 (แผนนี้ + การตั้งค่า, branch `feat/ai-config`, 2026-12-10), PR 2 (บันทึกการใช้ ราคา วงเงิน, branch `feat/ai-ledger`, 2026-12-11) PR 3 (Claude port, adapter จริง, fake, ตัวกันเครือข่ายของเทสต์, branch `feat/ai-client`, 2026-12-11) PR 4 (schema/prompt ของการตรวจงานเขียน, ชุดข้อมูลและตัวรัน eval, branch `feat/ai-eval`, 2026-12-13) และ PR 5 (API ตรวจงานเขียน `POST /api/ai/writing-feedback` ไม่มีหน้าจอ, branch `feat/ai-writing-api`, 2026-12-13, หัวข้อ 3.9) ฟีเจอร์ยังปิดอยู่ทั้งหมดและยังไม่มีการเรียก API ใดๆ (eval รันจริงได้เมื่อเจ้าของสั่งเท่านั้น ยังไม่เคยรัน) แผนของ architect (2026-12-10) ปรับตามการตัดสินใจของเจ้าของวันที่ 2026-12-10 อ่านคู่กับ `docs/ARCHITECTURE.md` (Claude เรียกจาก server route เท่านั้น, โฟลเดอร์ `src/lib/ai/`), `docs/PROGRESS.md` §1, `docs/TESTING.md` และ `docs/DEPLOYMENT.md` หัวข้อ 5.1
+สถานะ: PR 1 (แผนนี้ + การตั้งค่า, branch `feat/ai-config`, 2026-12-10), PR 2 (บันทึกการใช้ ราคา วงเงิน, branch `feat/ai-ledger`, 2026-12-11) PR 3 (Claude port, adapter จริง, fake, ตัวกันเครือข่ายของเทสต์, branch `feat/ai-client`, 2026-12-11) PR 4 (schema/prompt ของการตรวจงานเขียน, ชุดข้อมูลและตัวรัน eval, branch `feat/ai-eval`, 2026-12-13) PR 5 (API ตรวจงานเขียน `POST /api/ai/writing-feedback` ไม่มีหน้าจอ, branch `feat/ai-writing-api`, 2026-12-13, หัวข้อ 3.9) และ PR 7 (API บทสนทนา `POST /api/ai/conversation` ไม่มีหน้าจอ, branch `feat/ai-conversation-api`, 2026-12-14, หัวข้อ 3.10) ฟีเจอร์ยังปิดอยู่ทั้งหมดและยังไม่มีการเรียก API ใดๆ (eval รันจริงได้เมื่อเจ้าของสั่งเท่านั้น ยังไม่เคยรัน) แผนของ architect (2026-12-10) ปรับตามการตัดสินใจของเจ้าของวันที่ 2026-12-10 อ่านคู่กับ `docs/ARCHITECTURE.md` (Claude เรียกจาก server route เท่านั้น, โฟลเดอร์ `src/lib/ai/`), `docs/PROGRESS.md` §1, `docs/TESTING.md` และ `docs/DEPLOYMENT.md` หัวข้อ 5.1
 
 ทั้งสองฟีเจอร์มีค่าใช้จ่ายจริงต่อการใช้งาน (เรียก Claude API ด้วยบัญชีของเจ้าของ) จึงเคยอยู่ในรายการ "ไม่สร้างจนกว่าจะสั่ง" ของ `docs/PLAN.md` เจ้าของสั่งแล้ว (2026-12-10)
 
@@ -53,8 +53,9 @@
 - `src/lib/ai/writing/` (PR 4): `schema.ts` (schema ของคำตอบ: zod + JSON schema ที่ส่งเป็น `format`, กติกาความสอดคล้อง) และ `prompt.ts` (`buildWritingRequest`) ใช้ร่วมกันระหว่าง eval กับ handler ของ PR 5 เพื่อให้ eval วัดสิ่งที่ใช้จริง (ย้ายมาจาก `src/lib/writing-feedback/prompt.ts`, `schema.ts` ของแผนเดิม)
 - `src/lib/ai/eval/` (PR 4): ชุดข้อมูล, ตัวให้คะแนน, ประมาณค่าใช้จ่าย, judge, ตัวรัน, ตัวสร้าง `docs/AI_EVAL.md`
 - `src/lib/writing-feedback/`: `contract.ts` (PR 5)
-- `src/lib/conversation/`: `contract.ts`, `prompt.ts`
-- Handler: `src/lib/server/writing-feedback-handler.ts`, `conversation-handler.ts`
+- `src/lib/conversation/`: `contract.ts` (PR 7; prompt อยู่ที่ `src/lib/ai/conversation/prompt.ts` แบบเดียวกับงานเขียน)
+- `src/lib/ai/conversation/` (PR 7): `schema.ts`, `prompt.ts`, `outcome.ts`, `available.ts`, `dev-fake.ts`, `cost.ts`
+- Handler: `src/lib/server/writing-feedback-handler.ts`, `conversation-handler.ts` ใช้ `src/lib/server/ai-call.ts` ร่วมกัน (PR 7: ล็อก ตัวกัน แถว in-flight การเรียก ledger)
 - Route: `src/app/api/ai/writing-feedback/route.ts`, `src/app/api/ai/conversation/route.ts`
 
 ### 3.2 การตั้งค่า (ทำแล้วใน PR 1)
@@ -94,6 +95,7 @@ client ไม่เคยเห็นคีย์: ได้แค่ boolean �
 ### 3.5 บทสนทนา
 - คำขอ: `{id, conversationId, exerciseId, history, message}` server ตรวจ history ซ้ำ (ไม่เกิน 16 ข้อความ, ข้อความละ 300 ตัวอักษร) และนับรอบต่อ `conversationId` จากบันทึกการใช้ จึงข้ามขีด 8 รอบไม่ได้
 - คำตอบเป็นข้อความ 1–2 ประโยคตามระดับบท `max_tokens` 600 ไม่ใช้ streaming หน้าจอแสดง "กำลังพิมพ์…" และยกเลิกที่ 25 วินาที
+- **PR 7 สร้างต่างจากร่างข้างบน (ดู 3.10):** ไม่มี `id`/`conversationId` และไม่นับรอบจาก ledger (ไม่มี migration) เพราะ server ไม่เก็บข้อความ (3.8) client ส่ง history มา server จำกัดและไม่เชื่อ history นั้นเอง
 
 ### 3.6 ข้อผิดพลาด และเมื่อบัญชีหมดเครดิต/ถึงวงเงิน (ออกแบบไว้ ยังไม่สร้าง)
 | สถานการณ์ | code ของแอป | HTTP | ข้อความถึงผู้เรียน (ร่าง ให้เจ้าของเลือกถ้อยคำ) |
@@ -120,7 +122,7 @@ client ไม่เคยเห็นคีย์: ได้แค่ boolean �
 - **เขียน ledger ไม่สำเร็จ (PR 2):** ผู้เรียนยังได้คำตอบ (เงินจ่ายไปแล้ว ซ่อนคำตอบมีแต่ทำให้จ่ายซ้ำ) และ `console.error` หนึ่งบรรทัด `ai ledger write failed` พร้อม feature, model, outcome, cost และ code ของ error ไม่มีข้อความของคำขอหรือคำตอบ ยอดเดือนจะขาดการเรียกนั้น
 - `ai_results` (`callId`, `result` jsonb) เก็บผลตรวจและบทสนทนา (D7) และใช้ตอบคำขอซ้ำโดยไม่เรียก API อีก
 - **ถ้าตั้ง `AI_MONTHLY_CAP_USD`:** ก่อนเรียก เทียบยอดเดือนนี้กับวงเงิน (ดูข้อ "การเรียกพร้อมกัน" ด้านบน) **ถ้าไม่ตั้ง:** ไม่เทียบ แต่ยังบันทึกทุกครั้งเพื่อแสดงยอดในหน้าตั้งค่า (PR 9)
-- rate limit: 1 คำขอพร้อมกัน และ 20 ครั้งต่อชั่วโมง
+- rate limit: 1 คำขอพร้อมกัน และ 20 ครั้งต่อชั่วโมง (PR 7: 1 การเรียกพร้อมกันรวมทุกฟีเจอร์ของผู้เรียน, ต่อชั่วโมงแยกตามฟีเจอร์: งานเขียน 20 บทสนทนา 24)
 
 ### 3.8 ความเป็นส่วนตัวและ log
 - ส่งให้ Claude เฉพาะข้อความของผู้เรียน + โจทย์ ระดับ คำเป้าหมาย ไม่มีชื่อ user id IP หรือประวัติ
@@ -145,6 +147,21 @@ client ไม่เคยเห็นคีย์: ได้แค่ boolean �
 - **ปุ่มมีหรือไม่ (PR 6):** `writingFeedbackAvailable(env)` (`src/lib/ai/writing/available.ts`, server เท่านั้น) = มีคีย์ + เปิด + โมเดลที่รู้จัก + ค่าตั้งร่วมไม่ผิด
 - **ลองบน dev server ไม่เสียเงิน:** `AI_CLIENT=fake` (ห้ามใน production) ทำให้ route ใช้ `echoWritingPort` (`src/lib/ai/writing/dev-fake.ts`) ตอบ "correct" ทวนข้อความเดิม usage 0 วิธีใช้อยู่ใน `docs/FEATURE_MAP.md`
 - **ยังไม่ได้ทดสอบกับ API จริง (ต้องใช้เงิน):** ทุกอย่างของ 4.2 ข้อสุดท้าย, เวลาตอบจริงเทียบกับ deadline 50 วินาที, ข้อความ error ของบัญชีที่หมดเครดิตจริง
+
+### 3.10 สิ่งที่ PR 7 สร้างและตัดสิน (branch `feat/ai-conversation-api`, 2026-12-14)
+- **Route:** `POST /api/ai/conversation` (`runJsonRoute` → `handleConversation` ใน `src/lib/server/conversation-handler.ts`) สัญญาใน `src/lib/conversation/contract.ts` (client-safe) **ฝึกเท่านั้น (D2):** เขียนแค่แถวตัวเลขใน `ai_calls` (feature `conversation`) ไม่แตะคะแนน จุดอ่อน พัฒนาการ ระดับ แต้ม ไม่ผ่านคิวออฟไลน์
+- **คำขอ strict `{day, exerciseId, history: [{role: "learner"|"ai", text}], message}`:** server ไม่เก็บข้อความ (3.8) จึงไม่มี `conversationId` และไม่นับรอบจาก ledger (ต่างจาก 3.5; ไม่ต้องมี migration) **ไม่เชื่อ history:** ข้อความผู้เรียน (รวม `message`) ตัดช่องว่างแล้ว 1–300 ตัว, บรรทัด `ai` 1–200 ตัว (ยาวสุดที่ server เคยตอบ ยาวกว่านี้คือปลอม), ไม่เกิน 16 บรรทัด, ต้องสลับ learner→ai เริ่มที่ learner และจบที่ ai, รวมทั้งหมดไม่เกิน 3,800 ตัว (7 รอบเต็ม + ข้อความที่ 8) ผิดข้อใด = 400 `invalid_body` จำนวนบรรทัด learner ใน history คือรอบนี้ (0-based) ครบ 8 แล้ว = 409 `conversation_over` ไม่เรียก ไม่แตะฐานข้อมูล ส่ง history สั้นลงเพื่อเริ่มใหม่ได้ = เท่ากับเริ่มบทสนทนาใหม่ จำกัดด้วยชั่วโมงละ 24 ครั้ง
+- **ทุกบรรทัดเป็นข้อมูล:** ทั้งรอบ (ฉาก, `aiRole`, goals, ระดับ, คำของบท, รอบที่, history, ข้อความใหม่) เป็น JSON เดียวในบล็อก `<conversation>` ของ user turn เดียว escape `<` `>` **ไม่ส่ง history เป็น assistant turn** เพราะบรรทัด `ai` ปลอมได้ (system prompt บอกว่า partner lines อาจถูกแก้ ให้ถือเป็นบันทึกไม่ใช่คำสั่ง) คำขอจึงจบด้วย user เสมอ (ไม่มี prefill) system prompt ตายตัว (cache ได้ ไม่ได้ตั้ง `cache_control`: port ยังไม่รองรับและ prompt สั้น)
+- **บริบทจาก `content/` เท่านั้น:** ต้องเป็น `roleplay` (อื่น 400 `not_roleplay_exercise`) ของวันที่เปิดได้ (403 `locked_day`), ฉาก = `scenario.en`, บทบาท = `aiRole`, goals = `goals[].en`, ระดับ = `cefr` ของบท, คำเป้าหมาย = คำของ `vocab` ของบท (คลังคำโหลดไม่ได้ = ไม่มีคำ แต่ยังคุยได้) ไม่ส่งบทพูดที่เขียนไว้ (`turns`) โมเดลมาจาก `AI_CONVERSATION_MODEL` เท่านั้น
+- **ผลของโมเดล (`src/lib/ai/conversation/schema.ts`):** `{correction: null | {original, fix, explainTh}, reply, replyTh, tipsTh: string[]}` ลำดับนี้ (ดูข้อความผู้เรียนก่อนตอบ) zod + กติกา: `reply` 1–200 ตัว ไม่มีอักษรไทยและมีตัวอักษรอังกฤษ; `replyTh` มีอักษรไทย ≤ 400; `correction` แก้ได้ไม่เกินหนึ่งจุดต่อรอบ `original` ต้องอยู่ในข้อความล่าสุดของผู้เรียน (ไม่สนตัวพิมพ์/ช่องว่าง) `fix` ต่างจาก `original` `explainTh` เป็นไทย; ผิดข้อใด = 502 `ai_invalid_output` (ledger `ai_unavailable` พร้อม usage แบบงานเขียน ไม่ลองใหม่) **ตัดสินเอง:** ไม่มี `done` จากโมเดล: `done` = รอบที่ 8 และ `turnsLeft` เป็นของ server เท่านั้น; **สรุปไทยตาม D4** = `tipsTh` 1–3 ข้อในรอบสุดท้าย (ไทย ≤ 200 ตัว; ไม่มีเลยก็ยอม เพื่อไม่ทิ้งคำตอบปิดท้ายเพราะสรุปขาด) รอบอื่นทิ้งโดยไม่ตรวจ
+- **คำขอ:** `max_tokens` 600 (3.5), **`effort: "low"`** (ตัดสินเอง: คำตอบสั้น เร็ว และ thinking ไม่กิน 600 token จนขาด; ยังไม่ได้วัดกับ API จริง) ไม่มี sampling param ไม่มี thinking ไม่มี prefill; client `maxRetries: 0` (`conversationPortFor`) หนึ่งรอบ = API ไม่เกินหนึ่งครั้ง
+- **prompt:** อยู่ในบทบาทและฉากตลอด ไม่ออกจากบทบาท ไม่คุยเรื่องอื่น 1–2 ประโยคตามระดับ ใช้คำของบทเมื่อเข้ากัน ถามคำถามง่ายๆ หนึ่งข้อจนก่อนรอบสุดท้าย รอบสุดท้ายปิดอย่างสุภาพ ผู้เรียนพิมพ์ไทยหรือนอกเรื่อง = ตอบสั้นๆ ในบทบาทแล้วพากลับ ห้ามเนื้อหาไม่ปลอดภัย/ทางเพศ ห้ามคำแนะนำทางการแพทย์ กฎหมาย การเงินจริง (ฉากหมอ วัน 297 มีจริง: พูดแค่ระดับบทเรียน) แก้เฉพาะข้อผิดจริง ไม่แก้สำนวน เทสต์กันไม่ให้ prompt มีวลี 5 คำติดกันจากบท roleplay ใดใน `content/`
+- **Rate limit (ตัดสินเอง):** ต่อชั่วโมงแยกตามฟีเจอร์ บทสนทนา **24** (3 บทสนทนาเต็ม; ใช้ร่วมกับงานเขียน 20 จะทำให้บทสนทนาเดียวกินงบตรวจงานเขียนเกือบครึ่ง) และ **1 การเรียกพร้อมกันรวมทั้งสองฟีเจอร์** (marker ที่ยังไม่จบของฟีเจอร์ใดก็กัน; การเปลี่ยนเดียวที่ route งานเขียนเห็น: ถูก `ai_busy` ระหว่างที่บทสนทนากำลังเรียก) วงเงินเดือนรวมทุกฟีเจอร์เหมือนเดิม ส่วนที่เหลือเหมือน 3.9 ทุกอย่าง (marker ราคาสูงสุด, deadline 50 วินาที, timeout ไม่มี usage = ราคาสูงสุด) เพราะใช้โค้ดเดียวกันใน `src/lib/server/ai-call.ts` (ย้ายออกจาก handler งานเขียน เทสต์เดิมผ่านทั้งหมด)
+- **ค่าใช้จ่ายสูงสุดของหนึ่งบทสนทนาเต็ม 8 รอบ** (`worstCaseConversationCostMicroUsd`, `src/lib/ai/conversation/cost.ts`: ผลรวมของ `maxCallCostMicroUsd` แต่ละรอบ ทุกบรรทัดยาวสุดและใช้ตัวอักษรที่แพงที่สุดในการประมาณ, output เต็ม 600 ทุกรอบ, บริบทยาวกว่า roleplay ใดในเนื้อหา): **Haiku 5.5 $0.0076, Sonnet 5.5 $0.3044, Opus 5.5 $0.3044** (Sonnet คิดราคาสูงสุดเท่า Opus เพราะ fallback อาจให้โมเดลอื่นตอบ แบบเดียวกับ 3.9) เพดานต่อชั่วโมง (24 รอบ) จึงประมาณ 3 เท่าของนี้ ค่าจริงน่าจะต่ำกว่ามาก
+- **ความเป็นส่วนตัว:** ไม่เก็บข้อความของผู้เรียนหรือของโมเดล log ล้มเหลวหนึ่งบรรทัด `ai conversation turn failed` (feature, model, outcome, turn, token เข้า/ออก, latency) `Cache-Control: no-store` เทสต์ยืนยันว่าข้อความลับของผู้เรียนและของโมเดลไม่อยู่ใน `ai_calls`, ตารางอื่น หรือ log และทุกตารางอื่นไม่เปลี่ยนหลังสำเร็จ คำตอบผิดรูปแบบ ถูก rate limit และ `conversation_over`
+- **สำหรับ PR 8:** `conversationAvailable(env)` (`src/lib/ai/conversation/available.ts`) บอกว่าแสดงขั้นนี้ไหม; ผู้เรียนพูดก่อนเสมอ (history ว่างในรอบแรก; หน้าจอแสดงฉากและ goals ให้เริ่ม) client ส่ง `reply` กลับเป็นบรรทัด `ai`; **ทุกข้อความ (`reply`, `replyTh`, `correction.*`, `tipsTh`) แสดงเป็นข้อความล้วน ห้าม render เป็น HTML/markdown**
+- **ลองบน dev server ไม่เสียเงิน:** `AI_CLIENT=fake` → `cannedPartnerPort` (`src/lib/ai/conversation/dev-fake.ts`) ตอบประโยคตายตัวตามรอบ รอบ 8 ปิดและมี tip usage 0 วิธีใช้ใน `docs/FEATURE_MAP.md`
+- **ยังไม่ได้ทดสอบกับ API จริง (ต้องใช้เงิน):** คุณภาพการเล่นบทบาทและความปลอดภัย, การต้าน injection จริง, `anyOf` + null ของ `correction` ผ่าน structured outputs จริงไหม (รวม beta endpoint ที่มี fallback), 600 token กับ effort low พอไหม, เวลาตอบจริงเทียบกับ 25 วินาทีของหน้าจอ, ความแม่นของการประมาณ token
 
 ## 4. การตรวจสอบ
 
@@ -187,7 +204,7 @@ client ไม่เคยเห็นคีย์: ได้แค่ boolean �
 | 4 | eval harness และชุดข้อมูล **ทำแล้ว (branch `feat/ai-eval`) ยังไม่รันจริง** | `scripts/ai-eval.ts`, `evals/`, `Makefile` | scorer unit กับ fake | ประมาณค่าใช้จ่าย แล้วถูกถามว่าอนุมัติไหม |
 | 5 | API ตรวจงานเขียน **ทำแล้ว (branch `feat/ai-writing-api`) ยังไม่เคยเรียก API จริง** | `src/lib/writing-feedback/contract.ts`, `src/lib/server/writing-feedback-handler.ts`, `src/app/api/ai/writing-feedback/route.ts`, `src/lib/ai/rate-limit.ts`, `src/lib/ai/writing/{outcome,available,dev-fake}.ts`, migration 0013 | unit + integration (หัวข้อ 3.9) | ไม่มี |
 | 6 | หน้าจอตรวจงานเขียน (feedback เป็นข้อความล้วน ไม่ใช่ HTML: 3.9) | `FreeWrite.tsx`, `UseInSentence.tsx`, `ui/AiFeedback.tsx` | component, e2e | ภาพหน้าจอ 360px |
-| 7 | API บทสนทนา | `src/lib/conversation/*`, handler, route | integration | ไม่มี |
+| 7 | API บทสนทนา **ทำแล้ว (branch `feat/ai-conversation-api`) ยังไม่เคยเรียก API จริง** | `src/lib/conversation/contract.ts`, `src/lib/ai/conversation/*`, `src/lib/server/{conversation-handler,ai-call}.ts`, `src/app/api/ai/conversation/route.ts`, `src/lib/ai/rate-limit.ts` | unit + integration (หัวข้อ 3.10) | ไม่มี |
 | 8 | หน้าจอบทสนทนา | `Roleplay.tsx`, `AiChat.tsx` | component, e2e | ภาพหน้าจอ |
 | 9 | ยอดใช้เดือนนี้, เอกสารเปิดใช้, ติ๊ก `PLAN.md`, `FEATURE_MAP.md` | หน้าตั้งค่า, docs | integration | ยอดใช้เดือนนี้ |
 
