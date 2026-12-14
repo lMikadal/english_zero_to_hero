@@ -1,7 +1,8 @@
 // The maximum cost of an eval run (`make ai-eval-estimate`), computed without any network: not even the token-counting
 // endpoint. Method (printed with the table):
-// - input tokens: characters / 3 for everything that is not Thai (English is about 4 characters per token, so this is
-//   pessimistic), plus one token per Thai character (pessimistic too), rounded up, plus a fixed per-request overhead.
+// - input tokens (pricing.ts estimateTokens): ASCII characters / 3 rounded up (English is about 4 characters per token,
+//   so this is pessimistic), 1 token per Thai character, 3 tokens per other character (CJK, emoji, dashes ...), plus a
+//   fixed per-request overhead.
 //   Counted: the system prompt, the user message and the JSON schema of the format.
 // - output tokens: the full max_tokens of every call (thinking counts against it), the upper bound.
 // - price: pricing.ts (the same table the ledger uses), per call, then summed.
@@ -97,7 +98,7 @@ export function formatEstimate(est: Estimate): string {
     `total without the judge: ${num(checkCalls)} calls, at most ${formatUsd(withoutJudge)}`,
     `total with the judge:    ${num(est.totalCalls)} calls, at most ${formatUsd(est.totalMaxCostMicroUsd)}`,
     "",
-    "Method: input tokens = characters / 3 for non-Thai text + 1 token per Thai character, rounded up, + 50 per request",
+    "Method: input tokens = ASCII characters / 3 (rounded up) + 1 per Thai character + 3 per other character, + 50 per request",
     `(system prompt, user message and JSON schema counted); output = the full max_tokens of every call (${WRITING_MAX_TOKENS} per check,`,
     `${JUDGE_MAX_TOKENS} per judge call); prices from src/lib/ai/pricing.ts. Judge input includes one whole answer of the model under test;`,
     "each of the 15 judge samples per model is counted twice (a failed judge call is retried once).",

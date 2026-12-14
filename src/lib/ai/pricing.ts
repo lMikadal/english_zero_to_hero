@@ -65,18 +65,32 @@ export function costMicroUsd(model: string, usage: AiUsage): number {
   return Number((nano + 999n) / 1000n);
 }
 
-// The most one call can cost, computed without any network (the eval's estimate and reservations, and the writing-feedback
-// route's in-flight row: docs/plans/ai-plan.md 3.9). Input: characters / 3 for everything that is not Thai (English is
-// about 4 characters per token, so this is pessimistic) plus one token per Thai character, rounded up, plus a fixed
-// per-request overhead; the system prompt, the messages and the JSON schema of the format count. Output: the full max_tokens.
+// The most one call can cost, computed without any network (the eval's estimate and reservations, and the AI routes'
+// in-flight rows: docs/plans/ai-plan.md 3.9, 3.10). Input tokens, pessimistic for every kind of character, counted by
+// code point:
+// - ASCII (U+0000 to U+007F): characters / 3, rounded up (English is about 4 characters per token)
+// - Thai (U+0E00 to U+0E7F): 1 token per character
+// - every other character (CJK, emoji, accented letters, dashes, curly quotes ...): 3 tokens each (one character can be
+//   split into several byte-level tokens)
+// plus a fixed per-request overhead; the system prompt, the messages and the JSON schema of the format count.
+// Output: the full max_tokens.
 
 /** per request: role markers, block wrappers and the structured-output instructions the API adds */
 export const REQUEST_OVERHEAD_TOKENS = 50;
-const THAI = /[\u0E00-\u0E7F]/g;
+/** tokens per character that is neither ASCII nor Thai */
+export const OTHER_CHAR_TOKENS = 3;
 
 export function estimateTokens(text: string): number {
-  const thai = (text.match(THAI) ?? []).length;
-  return thai + Math.ceil((text.length - thai) / 3);
+  let ascii = 0;
+  let thai = 0;
+  let other = 0;
+  for (const ch of text) {
+    const cp = ch.codePointAt(0)!;
+    if (cp < 0x80) ascii++;
+    else if (cp >= 0x0e00 && cp <= 0x0e7f) thai++;
+    else other++;
+  }
+  return Math.ceil(ascii / 3) + thai + OTHER_CHAR_TOKENS * other;
 }
 
 export function estimateInputTokens(req: Pick<CompleteRequest, "system" | "messages" | "format">): number {
