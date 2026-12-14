@@ -304,7 +304,9 @@ describe("static guard: no docker call in scripts/prod reads the terminal by acc
     const bare = scripts.flatMap((f) =>
       logicalLines(fs.readFileSync(script(f), "utf8")).filter((l) => READS_STDIN.test(l) && !FED.test(l)).map((l) => `${f}: ${l}`),
     );
-    expect(bare).toEqual([]);
+    // the ONE exception: users.sh gives the terminal to the account commands on purpose (a hidden password prompt); it runs
+    // in the foreground and refuses without a terminal (describe "users.sh" below)
+    expect(bare).toEqual(['users.sh: exec $COMPOSE_CMD run --rm $pipe_env migrate node users.mjs "$cmd"']);
   });
 
   it("every bare `docker` / `$docker_cmd` call is given its stdin too", () => {
@@ -455,5 +457,76 @@ describe("an automatic backup that was never verified is not a backup", () => {
   it("the throwaway stacks remove these files with their backups (stage-down, ci-down, e2e-down)", () => {
     const mk = fs.readFileSync(path.join(repoRoot, "Makefile"), "utf8");
     for (const d of ["backups-stage", "backups-ci", "backups-e2e"]) expect(mk).toMatch(new RegExp(`rm -f ${d}/\\*\\.dump ${d}/\\*\\.partial ${d}/\\*\\.unverified ${d}/\\*\\.verify-failed`));
+  });
+});
+
+// The owner's account commands (docs/plans/login-plan.md C, PR 2): `make prod-user-owner` / `prod-user-password` run
+// scripts/prod/users.sh, which hands the TERMINAL to `docker compose run` (no -T: compose then gives the container a TTY,
+// and the program reads the password in raw mode there). It must run in the terminal's foreground group (a background
+// group cannot read the terminal: the defect above), and without a terminal it refuses, except for the ci project.
+describe("users.sh: the account commands get the terminal", () => {
+  /** a fake compose that records its arguments, whether stdin is a terminal, and whether it is in the foreground group */
+  function fakeUsersCompose(): string {
+    const bin = path.join(tmp, "fake-users-compose");
+    fs.writeFileSync(
+      bin,
+      `#!/bin/sh
+{
+  echo "ARGS $*"
+  if [ -t 0 ]; then echo "stdin=terminal"; else echo "stdin=other"; fi
+  set -- $(cat /proc/$$/stat | sed 's/.*) //')
+  # after the command name: state ppid pgrp session tty_nr tpgid
+  [ "$3" = "$6" ] && echo "group=foreground" || echo "group=background"
+} >> "${path.join(tmp, "calls.log")}"
+exit 0
+`,
+      { mode: 0o755 },
+    );
+    return bin;
+  }
+  const calls = () => read(path.join(tmp, "calls.log"));
+  const usersEnv = (prefix: string) => ({ PATH: process.env.PATH ?? "", COMPOSE_CMD: fakeUsersCompose(), MAKE_PREFIX: prefix });
+
+  it.each(["owner", "password"])("%s on a terminal: compose run in the foreground with the terminal, no -T, no CI", (cmd) => {
+    const r = onTerminal(`${sh("users.sh", cmd)}; echo rc=$?`, usersEnv("prod"));
+    expect(r.out, r.out).toContain("rc=0");
+    const c = calls();
+    expect(c).toContain(`ARGS run --rm migrate node users.mjs ${cmd}`);
+    expect(c).toContain("stdin=terminal");
+    expect(c).toContain("group=foreground");
+    expect(c).not.toMatch(/ -T\b|CI=/);
+  });
+
+  it.each(["prod", "stage", ""])("owner / password without a terminal (%j): refused before compose, Thai + English", (prefix) => {
+    for (const cmd of ["owner", "password"]) {
+      const r = spawnSync("sh", [script("users.sh"), cmd], { env: usersEnv(prefix) as unknown as NodeJS.ProcessEnv, input: "Ploy\nsecret-pw\nsecret-pw\n", encoding: "utf8" });
+      expect(r.status, `${prefix} ${cmd}`).not.toBe(0);
+      expect(r.stderr).toMatch(/terminal/);
+      expect(r.stderr).toMatch(/ต้องพิมพ์/);
+      expect(calls()).toBe("");
+    }
+  });
+
+  it("the ci project with a pipe (the CI test path): compose gets the pipe and CI=true, nothing else does", () => {
+    const r = spawnSync("sh", [script("users.sh"), "owner"], { env: usersEnv("ci") as unknown as NodeJS.ProcessEnv, input: "Ploy\nx\nx\n", encoding: "utf8" });
+    expect(r.status, r.stderr).toBe(0);
+    expect(calls()).toMatch(/ARGS run --rm -T -e CI=true migrate node users\.mjs owner/);
+    // on a terminal the ci project is like any other: no CI=true
+    fs.rmSync(path.join(tmp, "calls.log"));
+    onTerminal(`${sh("users.sh", "owner")}`, usersEnv("ci"));
+    expect(calls()).not.toContain("CI=true");
+  });
+
+  it("list needs no terminal: -T and no stdin, on a terminal or not", () => {
+    const r = onTerminal(`${sh("users.sh", "list")}; echo rc=$?`, usersEnv("prod"));
+    expect(r.out, r.out).toContain("rc=0");
+    expect(calls()).toContain("ARGS run --rm -T migrate node users.mjs list");
+    expect(calls()).toContain("stdin=other");
+  });
+
+  it.each([["add"], ["remove"], [""], ["owner extra"]])("refuses %j (exit 2, compose never called)", (args) => {
+    const r = onTerminal(`${sh("users.sh", args)}; echo rc=$?`, usersEnv("prod"));
+    expect(r.out, r.out).toContain("rc=2");
+    expect(calls()).toBe("");
   });
 });
