@@ -73,9 +73,9 @@ const offline: Net = () => {
 const OFFLINE_HTML = `<!DOCTYPE html><html><head><link rel="stylesheet" href="/_next/static/css/app.css"/><script src="/_next/static/chunks/main.js" async=""></script></head><body>ออฟไลน์<script>self.__next_f.push([1,"HL[\\"/_next/static/media/font.woff2\\",\\"font\\"]"])</script></body></html>`;
 
 /** Loads the served script into a fresh fake worker global. `net` answers every network request the worker makes. */
-function boot(script: string, net: Net) {
+/** `caches` lets a test start a worker on the storage an earlier one left (the browser stopping and restarting the worker). */
+function boot(script: string, net: Net, caches = new FakeCaches()) {
   const listeners: Record<string, (e: unknown) => void> = {};
-  const caches = new FakeCaches();
   const state = { net };
   const fetch = vi.fn(async (r: Key) => state.net(typeof r === "string" ? abs(r) : r.url, r));
   const self = {
@@ -115,9 +115,9 @@ function boot(script: string, net: Net) {
   }
   const page = (path: string) => request(path, { mode: "navigate" });
   /** Fires a message event (a page's postMessage) and waits for everything the worker asked to wait for. */
-  async function message(data: unknown) {
+  async function message(data: unknown, ports: { postMessage(m: unknown): void }[] = []) {
     const waits: Promise<unknown>[] = [];
-    listeners.message?.({ data, waitUntil: (p: Promise<unknown>) => waits.push(p) });
+    listeners.message?.({ data, ports, waitUntil: (p: Promise<unknown>) => waits.push(p) });
     await Promise.all(waits);
   }
   return { self, caches, fetch, fire, listeners, message, install: () => extendable("install"), activate: () => extendable("activate"), request, page, setNet: (n: Net) => (state.net = n) };
@@ -259,7 +259,7 @@ describe("pages (navigations): network first", () => {
   it(`keeps only the newest ${PAGE_LIMIT} pages`, async () => {
     const w = await installed();
     for (let i = 0; i < PAGE_LIMIT + 5; i++) await w.page(`/p/${i}`);
-    const pages = [...w.caches.map.entries()].find(([n]) => n.endsWith("-pages"))![1];
+    const pages = [...w.caches.map.entries()].find(([n]) => /-pages-\d+$/.test(n))![1];
     expect(pages.entries).toHaveLength(PAGE_LIMIT);
     expect(pages.entries.some((e) => e.url.endsWith("/p/0"))).toBe(false);
     expect(pages.entries.some((e) => e.url.endsWith(`/p/${PAGE_LIMIT + 4}`))).toBe(true);
@@ -294,7 +294,7 @@ describe("client-side navigation payloads (RSC): network first, only ever the sa
   it(`keeps only the newest ${RSC_LIMIT} payloads`, async () => {
     const w = await installed("b1", (url) => flight(`flight ${url}`));
     for (let i = 0; i < RSC_LIMIT + 3; i++) await w.request(`/p/${i}?_rsc=x`, { headers: rscHeaders("t") });
-    const rsc = [...w.caches.map.entries()].find(([n]) => n.endsWith("-rsc"))![1];
+    const rsc = [...w.caches.map.entries()].find(([n]) => /-rsc-\d+$/.test(n))![1];
     expect(rsc.entries).toHaveLength(RSC_LIMIT);
   });
 });
@@ -530,5 +530,216 @@ describe("warming a lesson (the home page asks for today's lesson to be stored b
 
   it("the kill-switch worker has no message handler", () => {
     expect(boot(serviceWorkerScript({ version: "x", enabled: false }), server).listeners.message).toBeUndefined();
+  });
+});
+
+// docs/plans/login-plan.md F.3: ONE mechanism, the "generation". Copies of pages and payloads live in caches named
+// ezh-<v>-pages-<g> / ezh-<v>-rsc-<g>; g is kept in ezh-<v>-meta (it survives the worker being stopped). Every fetch and
+// warm-up remembers g when it starts and stores only if g is still current, so an answer that arrives late can never be
+// written into the cache of the next sign-in. A page asks for { type: "ezh-purge" } with a MessageChannel port: the worker
+// moves to g + 1, deletes every pages-* / rsc-* cache of its version and answers "done".
+describe("generation: a late answer never lands in the next sign-in's cache", () => {
+  const purge = async (w: { message: (d: unknown, p?: { postMessage(m: unknown): void }[]) => Promise<void> }) => {
+    const replies: unknown[] = [];
+    await w.message({ type: "ezh-purge" }, [{ postMessage: (m) => replies.push(m) }]);
+    return replies;
+  };
+  const bodies = async (w: Awaited<ReturnType<typeof installed>>) =>
+    (await Promise.all([...w.caches.map.values()].flatMap((c) => c.entries.map((e) => e.res.clone().text())))).join("\n");
+  const rscHeaders = { RSC: "1", "Next-Router-State-Tree": "t" };
+
+  it("copies are kept under the current generation's names; no cache name or key carries anything but the version and URLs", async () => {
+    const w = await installed("b1", (url, req) => (new URL(url).searchParams.has("_rsc") ? flight("payload") : server(url, req)));
+    await w.page("/day/2");
+    await w.request("/day/2?_rsc=a", { headers: rscHeaders });
+    const names = await w.caches.keys();
+    expect(names).toEqual(expect.arrayContaining(["ezh-b1-pages-0", "ezh-b1-rsc-0"]));
+    for (const n of names) expect(n).toMatch(/^ezh-b1-(static|offline|meta|pages-\d+|rsc-\d+)$/);
+    for (const c of w.caches.map.values()) for (const e of c.entries) expect(e.url.startsWith(`${ORIGIN}/`)).toBe(true);
+  });
+
+  it("purge answers done, deletes every stored page and payload, keeps the offline page and the build files", async () => {
+    const w = await installed("b1", (url, req) => (new URL(url).searchParams.has("_rsc") ? flight("payload") : server(url, req)));
+    await w.page("/day/2");
+    await w.request("/day/2?_rsc=a", { headers: rscHeaders });
+    await w.request("/_next/static/chunks/day.js");
+    expect(await purge(w)).toEqual(["done"]);
+    expect((await w.caches.keys()).some((n) => /-(pages|rsc)-0$/.test(n))).toBe(false);
+    w.setNet(offline);
+    expect(await text(await w.page("/day/2"))).toBe(OFFLINE_HTML); // the earlier learner's page is gone
+    await expect(w.request("/day/2?_rsc=a", { headers: rscHeaders })).rejects.toThrow();
+    expect(await text(await w.request("/_next/static/chunks/day.js"))).toBe("asset /_next/static/chunks/day.js");
+    expect(await text(await w.request("/_next/static/css/app.css"))).toBe("asset /_next/static/css/app.css");
+  });
+
+  it("after a purge new pages are stored and served offline as before (the next generation works)", async () => {
+    const w = await installed();
+    await purge(w);
+    await w.page("/settings");
+    w.setNet(offline);
+    expect(await text(await w.page("/settings"))).toBe("page /settings");
+    expect(await w.caches.keys()).toContain("ezh-b1-pages-1");
+  });
+
+  it("a page answer that arrives after a purge is passed to its page but never stored", async () => {
+    const w = await installed();
+    const late = deferred();
+    w.setNet(() => late.promise);
+    const f = w.fire("/day/2", { mode: "navigate" });
+    expect(await purge(w)).toEqual(["done"]);
+    late.resolve(html("A's late page"));
+    expect(await (await f.response!).text()).toBe("A's late page");
+    await f.background();
+    expect(await bodies(w)).not.toContain("A's late page");
+    w.setNet(offline);
+    expect(await text(await w.page("/day/2"))).toBe(OFFLINE_HTML);
+  });
+
+  it("the same for a late answer after the soft timeout served an old copy (the waitUntil store)", async () => {
+    const w = await installed();
+    await w.page("/day/2");
+    vi.useFakeTimers();
+    try {
+      const late = deferred();
+      w.setNet(() => late.promise);
+      const f = w.fire("/day/2", { mode: "navigate" });
+      await vi.advanceTimersByTimeAsync(SOFT_TIMEOUT_MS);
+      expect(await (await f.response!).text()).toBe("page /day/2");
+      await purge(w);
+      late.resolve(html("A's late page"));
+      await f.background();
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(await bodies(w)).not.toContain("A's late page");
+    w.setNet(offline);
+    expect(await text(await w.page("/day/2"))).toBe(OFFLINE_HTML);
+  });
+
+  it("a payload (RSC) answer that arrives after a purge is never stored", async () => {
+    const w = await installed();
+    const late = deferred();
+    w.setNet(() => late.promise);
+    const f = w.fire("/day/2?_rsc=a", { headers: rscHeaders });
+    await purge(w);
+    late.resolve(flight("A's late payload"));
+    await f.response;
+    await f.background();
+    expect(await bodies(w)).not.toContain("A's late payload");
+  });
+
+  it("a warm-up that was under way when the purge came stores nothing", async () => {
+    const w = await installed();
+    const late = deferred();
+    w.setNet((url, req) => (new URL(url).pathname === "/day/7" ? late.promise : server(url, req)));
+    const warming = w.message({ type: "ezh-warm", url: "/day/7" });
+    await purge(w);
+    late.resolve(html("<html><body>A's lesson 7</body></html>"));
+    await warming;
+    expect(await bodies(w)).not.toContain("A's lesson 7");
+  });
+
+  it("a write racing the purge (generation checked, then the purge, then the write) leaves no copy behind", async () => {
+    const w = await installed();
+    const open = w.caches.open.bind(w.caches);
+    let raced = false;
+    w.caches.open = async (n: string) => {
+      if (n === "ezh-b1-pages-0" && !raced) {
+        raced = true;
+        await purge(w); // lands between the store's generation check and its write
+      }
+      return open(n);
+    };
+    await w.page("/day/2");
+    expect(raced).toBe(true);
+    expect(await w.caches.keys()).not.toContain("ezh-b1-pages-0");
+    w.caches.open = open;
+    w.setNet(offline);
+    expect(await text(await w.page("/day/2"))).toBe(OFFLINE_HTML);
+  });
+
+  it("the generation survives the worker being stopped and started again (iOS stops idle workers)", async () => {
+    const w = await installed();
+    await w.page("/day/2");
+    await purge(w);
+    await purge(w);
+    const again = boot(serviceWorkerScript({ version: "b1", enabled: true }), server, w.caches); // same storage, fresh worker
+    await again.page("/settings");
+    expect(await again.caches.keys()).toContain("ezh-b1-pages-2");
+    const third = boot(serviceWorkerScript({ version: "b1", enabled: true }), offline, w.caches);
+    expect(await text(await third.page("/settings"))).toBe("page /settings");
+    expect(await text(await third.page("/day/2"))).toBe(OFFLINE_HTML);
+  });
+
+  it("activate deletes other versions' caches and page copies of any generation but the current one; keeps its own", async () => {
+    const w = await installed("b2");
+    await w.page("/a");
+    await purge(w);
+    await w.page("/b");
+    for (const leftover of ["ezh-b1-pages", "ezh-b1-meta", "ezh-b2-pages", "ezh-b2-rsc", "ezh-b2-pages-0", "ezh-b2-rsc-0"]) await w.caches.open(leftover);
+    await w.activate();
+    expect((await w.caches.keys()).sort()).toEqual(["ezh-b2-meta", "ezh-b2-offline", "ezh-b2-pages-1", "ezh-b2-static"]);
+    expect(w.self.clients.claim).toHaveBeenCalled();
+    w.setNet(offline);
+    expect(await text(await w.page("/b"))).toBe("page /b");
+  });
+
+  it("a purge without a reply port (or with a port that throws) still purges; other messages are ignored as before", async () => {
+    const w = await installed();
+    await w.page("/day/2");
+    await w.message({ type: "ezh-purge" });
+    expect((await w.caches.keys()).some((n) => /-pages-0$/.test(n))).toBe(false);
+    await w.page("/day/3");
+    await w.message({ type: "ezh-purge" }, [{ postMessage: () => { throw new Error("port closed"); } }]);
+    expect((await w.caches.keys()).some((n) => /-pages-1$/.test(n))).toBe(false);
+    w.fetch.mockClear();
+    for (const data of [{ type: "ezh-purge-all" }, { type: "EZH-PURGE" }, "ezh-purge"]) await w.message(data);
+    expect(w.fetch).not.toHaveBeenCalled();
+    expect(await w.caches.keys()).toContain("ezh-b1-meta");
+  });
+
+  it("purge keeps the new generation BEFORE deleting: a worker killed mid-purge never serves a surviving old copy after restart", async () => {
+    const w = await installed("b1", (url, req) => (new URL(url).searchParams.has("_rsc") ? flight("A's payload") : server(url, req)));
+    await w.page("/day/2");
+    await w.request("/day/2?_rsc=a", { headers: rscHeaders });
+    const del = w.caches.delete.bind(w.caches);
+    let copiesDeleted = 0;
+    // the worker is killed after deleting the first copy cache: every later delete never finishes
+    w.caches.delete = async (n: string) => (/-(pages|rsc)-/.test(n) && copiesDeleted++ >= 1 ? new Promise<boolean>(() => {}) : del(n));
+    void w.message({ type: "ezh-purge" }, [{ postMessage: () => {} }]);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(copiesDeleted).toBe(2); // one deleted, the second "killed"
+    w.caches.delete = del;
+    const survivors = (await w.caches.keys()).filter((n) => /-(pages|rsc)-0$/.test(n));
+    expect(survivors).toHaveLength(1);
+    const again = boot(serviceWorkerScript({ version: "b1", enabled: true }), offline, w.caches); // restarted, no activate
+    expect(await text(await again.page("/day/2"))).toBe(OFFLINE_HTML);
+    await expect(again.request("/day/2?_rsc=a", { headers: rscHeaders })).rejects.toThrow();
+    // and the first use after the restart deletes what the killed purge left
+    expect((await again.caches.keys()).filter((n) => /-(pages|rsc)-0$/.test(n))).toEqual([]);
+  });
+
+  it("a generation that cannot be kept fails the purge: replies failed, deletes nothing, stays on the same generation", async () => {
+    const w = await installed();
+    await w.page("/day/2");
+    const open = w.caches.open.bind(w.caches);
+    w.caches.open = async (n: string) => {
+      const c = await open(n);
+      if (n !== "ezh-b1-meta") return c;
+      return Object.assign(Object.create(Object.getPrototypeOf(c)), c, { put: async () => { throw new Error("quota"); } });
+    };
+    expect(await purge(w)).toEqual(["failed"]);
+    w.caches.open = open;
+    expect(await w.caches.keys()).toContain("ezh-b1-pages-0");
+    await w.page("/day/3");
+    expect(await w.caches.keys()).not.toContain("ezh-b1-pages-1");
+  });
+
+  it("an old page's warm-up message still works with this worker (iPhones keep old pages open across an update)", async () => {
+    const lesson = `<!DOCTYPE html><html><body>lesson 7</body></html>`;
+    const w = await installed("b1", (url, req) => (new URL(url).pathname === "/day/7" ? html(lesson) : server(url, req)));
+    await w.message({ type: "ezh-warm", url: "/day/7" });
+    w.setNet(offline);
+    expect(await text(await w.page("/day/7"))).toContain("lesson 7");
   });
 });

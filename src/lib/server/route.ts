@@ -4,6 +4,7 @@
 import { getDb } from "@/db/client";
 import { isUnreachable } from "@/db/queries/tx";
 import type { Db } from "@/db/types";
+import { LEARNER_CLAIM_HEADER } from "@/lib/api-client/learner";
 import { getCurrentUserId } from "./current-user";
 import type { HandlerResult } from "./attempts-handler";
 
@@ -47,6 +48,23 @@ async function readCapped(req: Request): Promise<string | null> {
   return Buffer.concat(chunks).toString("utf8");
 }
 
+/**
+ * THE one comparison of the page's `learner-claim` header with the current user (docs/plans/login-plan.md F.2).
+ *
+ * The claim is NOT authentication and never decides who the request is for: that is getCurrentUserId() alone. A claim can
+ * only make the server REFUSE: a queued item recorded for learner A must not be stored for B because B is signed in now.
+ * Refused with 401 (not 409/400) because every build of the offline queue pauses on 401 and keeps the item, while it drops
+ * a batch on other 4xx (src/lib/offline/http-sink.ts).
+ *
+ * No claim at all is accepted while only one learner can exist (PR 3 of the plan): pages of a build from before the claim
+ * (iPhones keep pages open across an update), e2e and curl send none, and they can only be the one learner's. Before a
+ * login is enforced (PR 4, decided in the plan L.3) a missing claim becomes a 401 too:
+ * an old page's queue pauses on it and keeps its items.
+ */
+export function claimRefused(claim: string | null, userId: string): boolean {
+  return claim !== null && claim !== userId;
+}
+
 export async function runJsonRoute<T>(req: Request, spec: RouteSpec<T>, deps: RouteDeps = defaultDeps): Promise<Response> {
   try {
     const type = (req.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
@@ -62,6 +80,7 @@ export async function runJsonRoute<T>(req: Request, spec: RouteSpec<T>, deps: Ro
     if (!spec.validate(body)) return json({ error: "invalid_body" }, 400);
 
     const userId = await deps.getUserId();
+    if (claimRefused(req.headers.get(LEARNER_CLAIM_HEADER), userId)) return json({ error: "wrong_learner" }, 401);
     const result = await spec.handler(body, { db: deps.getDb(), userId, now: deps.now() });
     return json(result.body, result.status, "headers" in result ? result.headers : undefined);
   } catch (err) {

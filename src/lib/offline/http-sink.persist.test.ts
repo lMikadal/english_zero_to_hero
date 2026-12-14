@@ -7,6 +7,7 @@ import { API_SRS, type ReviewInput } from "@/lib/srs/contract";
 import { API_BONUS, type LearnBonusRequest, type LearnBonusResponse } from "@/lib/bonus/contract";
 import { API_REWARDS, type CheckInRequest, type CheckInResponse, type PieceRequest, type PieceResponse } from "@/lib/rewards/contract";
 import { createHttpSink } from "./http-sink";
+import { recordOwner } from "@/lib/api-client/learner";
 import type { QueueRecord, QueueStore } from "./queue-store";
 
 type Reply = { status: number; body?: unknown } | Error;
@@ -84,9 +85,9 @@ function memoryStore(opts: { fail?: boolean; sync?: boolean; hangLoad?: boolean;
       }
       return guard() ?? Promise.resolve(void rows.delete(key));
     },
-    clear: () => {
-      ops.push("clear");
-      return guard() ?? Promise.resolve(void rows.clear());
+    clearLearner: (learnerId: string) => {
+      ops.push(`clearLearner ${learnerId}`);
+      return guard() ?? Promise.resolve(void [...rows.keys()].forEach((k) => recordOwner(rows.get(k))?.id === learnerId && rows.delete(k)));
     },
   };
   return {

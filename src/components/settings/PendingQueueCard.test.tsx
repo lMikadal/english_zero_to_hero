@@ -12,12 +12,14 @@ function fakeSink(initial: Partial<SinkState> = {}) {
     listeners.forEach((cb) => cb());
   };
   const discardAll = vi.fn(() => set({ pending: 0, pendingAttempts: 0, oldestAt: null }));
+  const refreshWaiting = vi.fn(async () => {});
   const sink = {
     getState: () => state,
     subscribe: (cb: () => void) => (listeners.add(cb), () => void listeners.delete(cb)),
     discardAll,
-  } as Pick<HttpSink, "getState" | "subscribe" | "discardAll">;
-  return { sink, set, discardAll };
+    refreshWaiting,
+  } as Pick<HttpSink, "getState" | "subscribe" | "discardAll" | "refreshWaiting">;
+  return { sink, set, discardAll, refreshWaiting };
 }
 
 const at = Date.UTC(2026, 11, 5, 3, 30); // 5 Dec 2026 10:30 in Bangkok
@@ -76,6 +78,54 @@ describe("PendingQueueCard", () => {
     fireEvent.click(screen.getByRole("button", { name: "ทิ้งรายการที่ค้างส่ง" }));
     expect(missingLangEn(container)).toEqual([]);
     expect(thaiUnderEn(container)).toEqual([]);
+  });
+
+  // docs/plans/login-plan.md F.4 (PR 3): another learner's answers waiting on this device are told, never discarded here.
+  it("another learner's waiting answers: says whose and how many, with no discard button for them", () => {
+    render(<PendingQueueCard sink={fakeSink({ others: [{ id: "b2", name: "บี", count: 2 }] }).sink} />);
+    const card = screen.getByRole("region", { name: "รายการที่รอส่ง" });
+    expect(card).toHaveTextContent("มีคำตอบของ บี 2 รายการรอส่งในเครื่องนี้ จะส่งเมื่อ บี เข้าสู่ระบบในเครื่องนี้");
+    expect(card).not.toHaveTextContent("ยังไม่ได้ส่งขึ้นเซิร์ฟเวอร์");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("own and others' together: the discard names only the learner's own count and leaves the others' notice", () => {
+    const f = fakeSink({ pending: 3, pendingAttempts: 3, oldestAt: at, others: [{ id: "b2", name: "บี", count: 2 }, { id: "c3", name: "ซี", count: 1 }] });
+    render(<PendingQueueCard sink={f.sink} />);
+    expect(screen.getByText(/มีคำตอบของ ซี 1 รายการ/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "ทิ้งรายการที่ค้างส่ง" }));
+    fireEvent.click(screen.getByRole("button", { name: "ยืนยัน ทิ้ง 3 รายการ" }));
+    expect(f.discardAll).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("region", { name: "รายการที่รอส่ง" })).toHaveTextContent("มีคำตอบของ บี 2 รายการรอส่งในเครื่องนี้");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("reads the waiting counts again when it mounts (another tab may have changed them)", () => {
+    const f = fakeSink();
+    render(<PendingQueueCard sink={f.sink} />);
+    expect(f.refreshWaiting).toHaveBeenCalledTimes(1);
+  });
+
+  it("another learner with no name: a generic label", () => {
+    render(<PendingQueueCard sink={fakeSink({ others: [{ id: "b2", name: "", count: 1 }] }).sink} />);
+    expect(screen.getByRole("region", { name: "รายการที่รอส่ง" })).toHaveTextContent(
+      "มีคำตอบของ ผู้เรียนอีกคน 1 รายการรอส่งในเครื่องนี้ จะส่งเมื่อ ผู้เรียนอีกคน เข้าสู่ระบบในเครื่องนี้",
+    );
+  });
+
+  it("records nobody can read are never invisible: one quiet line, kept and not sent, no discard for them alone", () => {
+    render(<PendingQueueCard sink={fakeSink({ unreadable: 2 }).sink} />);
+    const line = screen.getByText(/อ่านไม่ได้/);
+    expect(line).toHaveTextContent("มี 2 รายการที่อ่านไม่ได้ในเครื่องนี้ เก็บไว้ในเครื่องนี้ และจะไม่ถูกส่ง");
+    expect(line).toHaveClass("text-muted");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("the server refused the answers as another learner's (401 wrong_learner): says they are kept and will be sent to the right person", () => {
+    render(<PendingQueueCard sink={fakeSink({ pending: 2, pendingAttempts: 2, oldestAt: at, wrongLearner: true }).sink} />);
+    expect(screen.getByRole("region", { name: "รายการที่รอส่ง" })).toHaveTextContent(
+      "คำตอบที่รอส่งเป็นของผู้เรียนอีกคน เก็บไว้ในเครื่องนี้ และจะส่งเมื่อคนนั้นเข้าสู่ระบบในเครื่องนี้",
+    );
   });
 
   it("writes the time in Thai (Buddhist year)", () => {

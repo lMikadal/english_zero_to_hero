@@ -104,7 +104,8 @@ test("today's lesson is stored from the home page and opens offline without havi
     .poll(
       () =>
         page.evaluate(async () => {
-          for (const name of await caches.keys()) if (name.endsWith("-pages") && (await (await caches.open(name)).match("/day/2"))) return true;
+          // page copies live in ezh-<version>-pages-<generation> (src/lib/sw/worker.ts, login plan F.3)
+          for (const name of await caches.keys()) if (/-pages-\d+$/.test(name) && (await (await caches.open(name)).match("/day/2"))) return true;
           return false;
         }),
       SLOW,

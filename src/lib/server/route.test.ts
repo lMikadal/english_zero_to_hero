@@ -109,3 +109,47 @@ describe("runJsonRoute", () => {
     expect(res.headers.get("cache-control")).toBe("no-store");
   });
 });
+
+// docs/plans/login-plan.md F.2: the page sends `learner-claim: <id>` (src/lib/api-client/api-fetch.ts) and THIS wrapper is
+// the one place that compares it with getCurrentUserId(). The claim is not authentication: who the request is for always
+// comes from getCurrentUserId(); a claim can only make the server refuse (never accept, never change the user).
+describe("runJsonRoute: learner-claim", () => {
+  const claimed = (claim: string) => req('{"ok":1}', { "content-type": "application/json", "learner-claim": claim });
+
+  it("a claim equal to the current user passes; the handler gets the user from getCurrentUserId, not from the claim", async () => {
+    const res = await runJsonRoute(claimed("local"), spec, deps());
+    expect(res.status).toBe(200);
+    expect(okHandler).toHaveBeenCalledWith({ ok: 1 }, expect.objectContaining({ userId: "local" }));
+  });
+
+  it("a claim for another learner: 401 { error: 'wrong_learner' }, no-store, the handler never runs", async () => {
+    for (const claim of ["b2c1", "", "LOCAL", "local2"]) {
+      okHandler.mockClear();
+      const res = await runJsonRoute(claimed(claim), spec, deps());
+      expect(res.status, JSON.stringify(claim)).toBe(401); // 401: every build of the queue pauses on it and never drops (http-sink.ts)
+      expect(await res.json()).toEqual({ error: "wrong_learner" });
+      expect(res.headers.get("cache-control")).toBe("no-store");
+      expect(okHandler).not.toHaveBeenCalled();
+    }
+  });
+
+  it("no claim (a page of a build before the claim existed, curl, e2e): accepted while only one learner can exist", async () => {
+    const res = await runJsonRoute(req('{"ok":1}'), spec, deps());
+    expect(res.status).toBe(200);
+    expect(okHandler).toHaveBeenCalledTimes(1);
+  });
+
+  it("the claim cannot pick the user: a claim naming someone else never reaches a handler as that user", async () => {
+    const d = deps({ getUserId: vi.fn(async () => "a1") });
+    expect((await runJsonRoute(claimed("b2c1"), spec, d)).status).toBe(401);
+    expect((await runJsonRoute(claimed("a1"), spec, d)).status).toBe(200);
+    expect(okHandler).toHaveBeenLastCalledWith({ ok: 1 }, expect.objectContaining({ userId: "a1" }));
+  });
+
+  it("is compared after the body is validated (a bad body is still a 400 without touching the database)", async () => {
+    const d = deps();
+    const res = await runJsonRoute(req("{}", { "content-type": "application/json", "learner-claim": "b2c1" }), spec, d);
+    expect(res.status).toBe(400);
+    expect(d.getUserId).not.toHaveBeenCalled();
+  });
+});

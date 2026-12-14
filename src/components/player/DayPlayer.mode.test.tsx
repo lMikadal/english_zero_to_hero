@@ -31,6 +31,7 @@ function makeSink() {
     subscribe: () => () => {},
     getState: () => ({ pending: 0, pendingAttempts: 0, pendingReviews: 0, pendingReviewCompletions: 0, pendingBonus: 0, status: "idle" as const }),
     dispose: () => {},
+    refreshWaiting: async () => {},
     onReviewResult: () => () => {},
     onAttemptResult: () => () => {},
     onRestoredSent: () => () => {},

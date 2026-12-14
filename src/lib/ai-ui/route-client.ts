@@ -1,13 +1,15 @@
 // What the browser sides of the AI routes share (docs/plans/ai-plan.md 3.6; PR 6 writing, PR 8 conversation). Client-safe.
 // Neither goes through the offline queue (plan 1 item 4, D5): an AI answer that waits in a queue is no use, and sending it
 // again later costs money again.
+import { apiFetch } from "@/lib/api-client/api-fetch";
 
 export type FetchLike = (
   url: string,
   init: { method: "POST"; headers: Record<string, string>; body: string; signal?: AbortSignal },
 ) => Promise<{ status: number; ok: boolean; headers: { get(name: string): string | null }; json(): Promise<unknown> }>;
 
-export const browserFetch: FetchLike = (url, init) => fetch(url, init);
+/** Through apiFetch: adds the learner-claim header (docs/plans/login-plan.md F.2). */
+export const browserFetch: FetchLike = (url, init) => apiFetch(url, init);
 
 export const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
 

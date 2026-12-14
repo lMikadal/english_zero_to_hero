@@ -1,5 +1,6 @@
 // POST /api/rewards/guess from the rewards page. Never through the offline queue (the learner needs the answer now); the
 // caller keeps the same request id when it sends the same guess again after a network failure.
+import { apiFetch } from "@/lib/api-client/api-fetch";
 import { API_REWARDS, type GuessRequest, type GuessResponse } from "@/lib/rewards/contract";
 
 /** `ok`: the server judged it; `refused`: a 4xx with its code; `network`: nothing usable came back (safe to resend). */
@@ -16,7 +17,7 @@ function isGuessResponse(v: unknown): v is GuessResponse {
     (v.nextPicture === null || typeof v.nextPicture === "number") && isTotals(v.rewards);
 }
 
-export function postGuess(fetchImpl: FetchLike = (url, init) => fetch(url, init)) {
+export function postGuess(fetchImpl: FetchLike = (url, init) => apiFetch(url, init)) {
   return async (r: GuessRequest): Promise<GuessOutcome> => {
     try {
       const res = await fetchImpl(API_REWARDS.guess, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(r) });
