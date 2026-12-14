@@ -1,6 +1,7 @@
-// Terminal input of the account commands (docs/plans/login-plan.md C). The password is read on a terminal in raw mode,
-// written by hand: nothing is echoed (no asterisks either), raw mode is switched on BEFORE the prompt is written (so no key
-// typed after the prompt can be echoed by the terminal) and off again on every way out. A pipe instead of a terminal is
+// Terminal input of the account commands (docs/plans/login-plan.md C). Every answer is read on a terminal in raw mode by one
+// hand-written line editor: the password is not echoed (no asterisks either), a name is echoed by the editor; raw mode is
+// switched on BEFORE the prompt is written (so no key typed after the prompt can be echoed by the terminal) and off again
+// on every way out. A pipe instead of a terminal is
 // accepted only on the CI test path (pipeInputAllowed). Nothing here reads process.env, argv or a file.
 import { StringDecoder } from "node:string_decoder";
 import { MAX_PASSWORD_CODE_POINTS } from "./password";
@@ -24,9 +25,6 @@ export class PromptCancelled extends Error {
   }
 }
 
-/** Longest answer kept: one code point over the password cap, so the rules still say "too long" for a huge paste. */
-const KEEP = MAX_PASSWORD_CODE_POINTS + 1;
-
 function listen(input: TtyInput, onData: (s: string) => void, onEnd: () => void): () => void {
   const decoder = new StringDecoder("utf8");
   const data = (chunk: Buffer | string) => onData(typeof chunk === "string" ? chunk : decoder.write(chunk));
@@ -40,72 +38,129 @@ function listen(input: TtyInput, onData: (s: string) => void, onEnd: () => void)
   };
 }
 
-/** Reads a hidden line (a password) from a terminal in raw mode. Rejects with PromptCancelled on Ctrl-C / Ctrl-D / end. */
-export function readHidden(input: TtyInput, output: Output, label: string): Promise<string> {
-  if (!input.isTTY) return Promise.reject(new Error("a hidden prompt needs a terminal"));
+/**
+ * An answer the line editor refuses at Enter: it had a character that is not stored (Tab, a control or arrow key ...) or
+ * was over the length cap. Refused instead of silently dropped or truncated, so what is stored is always exactly what the
+ * owner believes they typed. The message is Thai + English and never repeats the input; the command asks again.
+ */
+export class InputRefused extends Error {
+  override name = "InputRefused";
+}
+
+/** Longest visible answer (a name is at most 40, a choice a few digits). */
+export const VISIBLE_MAX_CODE_POINTS = 200;
+
+type EditorOptions = { echo: boolean; max: number; unprintable: string; tooLong: string };
+
+// Backspace removes the last grapheme cluster (Thai base + tone mark + vowel together). Intl.Segmenter is in Node's full
+// ICU (Node 26, the dev and production images); without it backspace removes one code point.
+const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+function dropLastGrapheme(text: string): string {
+  if (text === "") return text;
+  if (!segmenter) return [...text].slice(0, -1).join("");
+  let last = 0;
+  for (const seg of segmenter.segment(text)) last = seg.index;
+  return text.slice(0, last);
+}
+
+/**
+ * The one line editor of the commands, in raw mode (so it does not depend on the pty's IUTF8 or line discipline). Raw mode
+ * is switched on BEFORE the label is written and off on every way out. `echo: false` writes nothing of what is typed (no
+ * asterisks); `echo: true` writes each character and redraws the line after an edit.
+ * Enter (\r or \n) ends the line, also inside an escape sequence; Ctrl-C (also inside one) cancels; Ctrl-D cancels on an
+ * empty line; Backspace (DEL, ^H) removes a grapheme; Ctrl-U empties the line (and forgets refused keys). Any other control
+ * character, an escape sequence (arrow keys ...), Ctrl-D after text or input past `max` code points makes Enter refuse the
+ * line (InputRefused). Text after Enter in the same chunk is dropped.
+ */
+function readEdited(input: TtyInput, output: Output, label: string, o: EditorOptions): Promise<string> {
+  if (!input.isTTY) return Promise.reject(new Error("this prompt needs a terminal"));
   return new Promise((resolve, reject) => {
-    let chars: string[] = [];
+    let text = "";
+    let count = 0;
+    let unprintable = false;
+    let tooLong = false;
     let escape: "none" | "esc" | "csi" = "none";
     let stop = () => {};
-    const finish = (result: string | null) => {
+    const redraw = () => {
+      if (o.echo) output.write(`\r\x1b[2K${label}${text}`);
+    };
+    const finish = (result: string | Error) => {
       stop();
       try {
         input.setRawMode(false);
       } finally {
         output.write("\n");
-        if (result === null) reject(new PromptCancelled());
-        else resolve(result);
+        if (typeof result === "string") resolve(result);
+        else reject(result);
       }
     };
     const onData = (s: string) => {
       for (const ch of s) {
         const code = ch.codePointAt(0)!;
-        // escape sequences (arrow keys ...): ESC [ params final-byte, or ESC + one character
-        if (escape === "esc") {
-          escape = ch === "[" || ch === "O" ? "csi" : "none";
+        const enter = ch === "\r" || ch === "\n";
+        if (escape !== "none" && !enter && ch !== "\x03") {
+          // inside ESC [ params final-byte, ESC O x, or ESC + one character: nothing of it is stored
+          if (escape === "esc") escape = ch === "[" || ch === "O" ? "csi" : "none";
+          else if (code >= 0x40 && code <= 0x7e) escape = "none";
           continue;
         }
-        if (escape === "csi") {
-          if (code >= 0x40 && code <= 0x7e) escape = "none";
-          continue;
+        escape = "none";
+        if (enter) {
+          if (unprintable) return finish(new InputRefused(o.unprintable));
+          if (tooLong) return finish(new InputRefused(o.tooLong));
+          return finish(text);
         }
-        if (ch === "\r" || ch === "\n") return finish(chars.join(""));
-        if (ch === "\x03") return finish(null); // Ctrl-C
+        if (ch === "\x03") return finish(new PromptCancelled());
         if (ch === "\x04") {
-          if (chars.length === 0) return finish(null); // Ctrl-D on an empty line
-          continue;
+          if (text === "" && !unprintable && !tooLong) return finish(new PromptCancelled());
+          unprintable = true;
+        } else if (ch === "\x7f" || ch === "\b") {
+          text = dropLastGrapheme(text);
+          count = [...text].length;
+          redraw();
+        } else if (ch === "\x15") {
+          text = "";
+          count = 0;
+          unprintable = false;
+          tooLong = false;
+          redraw();
+        } else if (ch === "\x1b") {
+          escape = "esc";
+          unprintable = true;
+        } else if (code < 0x20 || (code >= 0x80 && code < 0xa0)) {
+          unprintable = true;
+        } else if (count >= o.max) {
+          tooLong = true; // nothing past the cap is kept, and Enter refuses: never a silent truncation
+        } else {
+          text += ch;
+          count++;
+          if (o.echo) output.write(ch);
         }
-        if (ch === "\x7f" || ch === "\b") chars.pop();
-        else if (ch === "\x15") chars = []; // Ctrl-U
-        else if (ch === "\x1b") escape = "esc";
-        else if (code >= 0x20 && code !== 0x7f && !(code >= 0x80 && code < 0xa0) && chars.length < KEEP) chars.push(ch);
       }
     };
     input.setRawMode(true);
     output.write(label);
-    stop = listen(input, onData, () => finish(null));
+    stop = listen(input, onData, () => finish(new PromptCancelled()));
   });
 }
 
-/** Reads one visible line (a name, a number) in the terminal's normal mode: the terminal echoes and edits it. */
+/** Reads a hidden line (a password) on a terminal: nothing is echoed. Rejects with PromptCancelled or InputRefused. */
+export function readHidden(input: TtyInput, output: Output, label: string): Promise<string> {
+  return readEdited(input, output, label, {
+    echo: false,
+    max: MAX_PASSWORD_CODE_POINTS,
+    unprintable: "รหัสผ่านมีอักขระที่พิมพ์ไม่ได้ ลองใหม่ (Tab ปุ่มลูกศร และปุ่มควบคุมใช้ไม่ได้ / unprintable character, type it again)",
+    tooLong: `รหัสผ่านยาวเกิน ${MAX_PASSWORD_CODE_POINTS} ตัวอักษร ลองใหม่ (password too long)`,
+  });
+}
+
+/** Reads a visible line (a name, a number) on a terminal, echoed by the editor. Rejects with PromptCancelled or InputRefused. */
 export function readVisibleLine(input: TtyInput, output: Output, label: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    let line = "";
-    output.write(label);
-    const stop = listen(
-      input,
-      (s) => {
-        line += s;
-        const nl = line.indexOf("\n");
-        if (nl < 0) return;
-        stop();
-        resolve(line.slice(0, nl).replace(/\r$/, ""));
-      },
-      () => {
-        stop();
-        reject(new PromptCancelled());
-      },
-    );
+  return readEdited(input, output, label, {
+    echo: true,
+    max: VISIBLE_MAX_CODE_POINTS,
+    unprintable: "คำตอบมีอักขระที่พิมพ์ไม่ได้ ลองใหม่ (Tab ปุ่มลูกศร และปุ่มควบคุมใช้ไม่ได้ / unprintable character, type it again)",
+    tooLong: `ยาวเกิน ${VISIBLE_MAX_CODE_POINTS} ตัวอักษร ลองใหม่ (too long)`,
   });
 }
 

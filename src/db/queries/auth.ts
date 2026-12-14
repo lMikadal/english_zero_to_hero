@@ -111,3 +111,9 @@ export async function selectAccounts(db: DbOrTx, now: Date) {
     .orderBy(desc(user.isOwner), user.createdAt, user.id);
   return rows.map((r) => ({ ...r, liveSessions: Number(r.liveSessions), lastSeen: r.lastSeen === null ? null : new Date(r.lastSeen) }));
 }
+
+/** The owner, if it is someone other than `userId`. */
+export async function selectOtherOwner(db: DbOrTx, userId: string): Promise<string | undefined> {
+  const [row] = await db.select({ id: user.id }).from(user).where(and(eq(user.isOwner, true), ne(user.id, userId)));
+  return row?.id;
+}

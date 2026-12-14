@@ -2,7 +2,7 @@
 // login route (PR 4); nothing calls them yet.
 import * as q from "@/db/queries/auth";
 import type { Db, DbOrTx } from "@/db/types";
-import { AuthStoreError, InvalidNameError, NameTakenError, PasswordTooLongError } from "./errors";
+import { AuthStoreError, InvalidNameError, NameTakenError, OwnerTakenError, PasswordTooLongError } from "./errors";
 import type { LoginDeps } from "./login";
 import { displayName, loginKey } from "./name";
 import { checkPassword, hashPassword } from "./password";
@@ -67,7 +67,7 @@ export function loginDeps(db: Db, throttle: LoginThrottle, now: () => Date = () 
   };
 }
 
-const AUTH_ERRORS = [InvalidNameError, NameTakenError, PasswordTooLongError, AuthStoreError];
+const AUTH_ERRORS = [InvalidNameError, NameTakenError, OwnerTakenError, PasswordTooLongError, AuthStoreError];
 
 /**
  * user-owner (plan B, C): in ONE transaction sets the login name of `userId`, marks it the owner, sets the password and ends
@@ -79,8 +79,16 @@ export async function setOwnerAccount(db: Db, userId: string, rawName: string, p
   try {
     return await db.transaction(async (tx) => {
       const name = await setLoginName(tx, userId, rawName);
+      let marked: number;
+      try {
+        marked = await q.markOwner(tx, userId);
+      } catch (e) {
+        // the login_key collision was caught by setLoginName, so a unique violation here is the one-owner index
+        if (pgCode(e) === "23505") throw new OwnerTakenError();
+        throw new AuthStoreError("set owner", pgCode(e));
+      }
+      if (marked !== 1) throw new AuthStoreError("set owner: no such learner", undefined);
       const sessionsEnded = await guard("set owner", async () => {
-        if ((await q.markOwner(tx, userId)) !== 1) throw new Error("no such learner");
         await q.upsertPassword(tx, userId, hash, now);
         return q.deleteSessionsOfUser(tx, userId);
       });
@@ -90,6 +98,11 @@ export async function setOwnerAccount(db: Db, userId: string, rawName: string, p
     if (AUTH_ERRORS.some((E) => e instanceof E)) throw e;
     throw new AuthStoreError("set owner", pgCode(e));
   }
+}
+
+/** The id of the owner if it is not `userId` (user-owner refuses before asking anything). */
+export async function otherOwner(db: DbOrTx, userId: string): Promise<string | undefined> {
+  return guard("find owner", () => q.selectOtherOwner(db, userId));
 }
 
 /** The login name and owner flag of one learner (undefined: no such learner). */

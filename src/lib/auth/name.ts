@@ -15,6 +15,8 @@ const collapse = (s: string) => s.trim().replace(/\s+/gu, " ");
 function refuseInvisible(...forms: string[]): void {
   // white space (tab, newline, ideographic space ...) is not refused: it is collapsed to one space
   if (forms.some((f) => INVISIBLE.test(f.replace(/\s/gu, "")))) throw new InvalidNameError("ชื่อมีอักขระควบคุมหรืออักขระที่มองไม่เห็น");
+  // U+FFFD = bytes that could not be decoded (a terminal in the wrong encoding): the name would not be what was typed
+  if (forms.some((f) => f.includes("\uFFFD"))) throw new InvalidNameError("ชื่อมีตัวอักษรที่อ่านไม่ออก (U+FFFD) พิมพ์ใหม่");
 }
 
 /**

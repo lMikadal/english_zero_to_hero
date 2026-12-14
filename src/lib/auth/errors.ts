@@ -60,3 +60,11 @@ export class AuthStoreError extends Error {
     super(`auth store: ${label} failed (${code ?? "unknown"})`);
   }
 }
+
+/** Another learner is already the owner (the unique index user_one_owner): user-owner refuses, nothing written. */
+export class OwnerTakenError extends Error {
+  override name = "OwnerTakenError";
+  constructor() {
+    super("มีเจ้าของอีกคนอยู่แล้ว บัญชีเจ้าของมีได้คนเดียว ไม่มีอะไรเปลี่ยน (another learner is already the owner) ส่งข้อความนี้ให้ผู้ช่วย");
+  }
+}

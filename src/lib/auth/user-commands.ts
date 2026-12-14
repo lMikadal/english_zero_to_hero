@@ -4,12 +4,12 @@
 import * as q from "@/db/queries/auth";
 import type { Db } from "@/db/types";
 import { LOCAL_USER_ID, ensureLocalUser } from "@/lib/server/current-user";
-import { getAccount, listAccounts, setOwnerAccount, setPassword, type AccountSummary } from "./accounts";
-import { AuthStoreError, InvalidNameError, NameTakenError, PasswordTooLongError } from "./errors";
+import { getAccount, listAccounts, otherOwner, setOwnerAccount, setPassword, type AccountSummary } from "./accounts";
+import { AuthStoreError, InvalidNameError, NameTakenError, OwnerTakenError, PasswordTooLongError } from "./errors";
 import { displayName, loginKey } from "./name";
 import { newPasswordProblem } from "./password-rules";
 import { guard, pgCode } from "./store-guard";
-import { PromptCancelled } from "./terminal";
+import { InputRefused, PromptCancelled } from "./terminal";
 
 export interface AccountIO {
   /** a visible answer (a name, a number) */
@@ -27,13 +27,28 @@ const CANCELLED = 130;
 
 class GaveUp extends Error {}
 
+const MIGRATE = "สั่ง make prod-update (dev: make db-migrate) แล้วลองคำสั่งนี้ใหม่";
+
+/** Postgres codes the owner can act on: what happened and what to do, in Thai. */
+const PG_MESSAGES: Record<string, string> = {
+  "42P01": `ฐานข้อมูลยังไม่ได้อัปเดตเป็นรุ่นที่มีบัญชี (database not migrated: 42P01) ${MIGRATE}`,
+  "42703": `ฐานข้อมูลยังไม่ได้อัปเดตเป็นรุ่นที่มีบัญชี (database not migrated: 42703) ${MIGRATE}`,
+  "23505": `ข้อมูลซ้ำกับที่มีอยู่ (duplicate: 23505) ${NOTHING_CHANGED}`,
+  "23503": `ไม่พบผู้เรียนคนนี้แล้ว อาจถูกลบระหว่างนั้น (no such learner: 23503) ${NOTHING_CHANGED}`,
+  "23514": `ข้อมูลไม่ผ่านกติกาของฐานข้อมูล (check constraint: 23514) ${NOTHING_CHANGED} ส่งข้อความนี้ให้ผู้ช่วย`,
+  "40001": `ฐานข้อมูลไม่ว่างชั่วคราว ลองใหม่อีกครั้ง (serialization failure: 40001) ${NOTHING_CHANGED}`,
+  "40P01": `ฐานข้อมูลไม่ว่างชั่วคราว ลองใหม่อีกครั้ง (deadlock: 40P01) ${NOTHING_CHANGED}`,
+};
+
 /** A short message for the owner. Never the error's own text, except our auth errors (Thai, no secret by construction). */
 export function describeError(e: unknown): string {
-  if (e instanceof InvalidNameError || e instanceof NameTakenError || e instanceof PasswordTooLongError) return e.message;
+  if (e instanceof InvalidNameError || e instanceof NameTakenError || e instanceof PasswordTooLongError || e instanceof OwnerTakenError || e instanceof InputRefused) return e.message;
   const code = pgCode(e);
-  if (code !== undefined && /^(ECONNREFUSED|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|ECONNRESET|CONNECT_TIMEOUT|CONNECTION_[A-Z_]+|28P01|3D000)$/.test(code)) {
-    return `เชื่อมต่อฐานข้อมูลไม่ได้ (cannot reach the database: ${code}) ตรวจว่าแอปเปิดอยู่: make prod-status`;
+  if (code !== undefined && /^(ECONNREFUSED|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|ECONNRESET|CONNECT_TIMEOUT|CONNECTION_[A-Z_]+|57P01|57P03)$/.test(code)) {
+    return `เชื่อมต่อฐานข้อมูลไม่ได้ (cannot reach the database: ${code}) เปิดแอปก่อนด้วย make prod-up แล้วลองใหม่ (dev: make up)`;
   }
+  if (code === "28P01" || code === "3D000") return `ฐานข้อมูลไม่ยอมรับการเชื่อมต่อ (database refused: ${code}) ตรวจ .env.prod แล้วส่งข้อความนี้ให้ผู้ช่วย`;
+  if (code !== undefined && PG_MESSAGES[code]) return PG_MESSAGES[code];
   if (e instanceof AuthStoreError) return `ฐานข้อมูลทำงานไม่สำเร็จ (database error ${e.code ?? "unknown"}) ${NOTHING_CHANGED}`;
   const name = e instanceof Error ? e.name : typeof e;
   return `เกิดข้อผิดพลาดที่ไม่คาดไว้ (unexpected error: ${name})`;
@@ -41,7 +56,14 @@ export function describeError(e: unknown): string {
 
 async function askName(io: AccountIO, current: string | null, ownerId: string, db: Db): Promise<string> {
   for (let i = 0; i < TRIES; i++) {
-    const raw = await io.ask("ชื่อที่ใช้เข้าสู่ระบบ (login name): ");
+    let raw: string;
+    try {
+      raw = await io.ask("ชื่อที่ใช้เข้าสู่ระบบ (login name): ");
+    } catch (e) {
+      if (!(e instanceof InputRefused)) throw e;
+      io.say(e.message);
+      continue;
+    }
     if (raw.trim() === "" && current !== null) return current;
     try {
       const name = displayName(raw);
@@ -58,13 +80,21 @@ async function askName(io: AccountIO, current: string | null, ownerId: string, d
 
 async function askNewPassword(io: AccountIO, loginName: string): Promise<string> {
   for (let i = 0; i < TRIES; i++) {
-    const first = await io.askHidden("รหัสผ่านใหม่ (new password, ตัวอักษรไม่แสดงบนจอ): ");
-    const problem = newPasswordProblem(first, loginName);
-    if (problem) {
-      io.say(problem);
+    let first: string;
+    let again: string;
+    try {
+      first = await io.askHidden("รหัสผ่านใหม่ (new password, ตัวอักษรไม่แสดงบนจอ): ");
+      const problem = newPasswordProblem(first, loginName);
+      if (problem) {
+        io.say(problem);
+        continue;
+      }
+      again = await io.askHidden("พิมพ์รหัสผ่านอีกครั้ง (again): ");
+    } catch (e) {
+      if (!(e instanceof InputRefused)) throw e;
+      io.say(e.message);
       continue;
     }
-    const again = await io.askHidden("พิมพ์รหัสผ่านอีกครั้ง (again): ");
     if (again === first) return first;
     io.say("รหัสผ่านสองครั้งไม่ตรงกัน ลองใหม่ (passwords do not match)");
   }
@@ -95,6 +125,8 @@ const sessionsLine = (name: string, n: number) =>
 /** user-owner: name + password + owner flag on the existing learner `local` (created with its profile if missing). */
 export function ownerCommand(db: Db, io: AccountIO, now: Date = new Date()): Promise<number> {
   return guarded(io, async () => {
+    // only one owner: refused before any question (the unique index catches a race: OwnerTakenError from setOwnerAccount)
+    if (await otherOwner(db, LOCAL_USER_ID)) throw new OwnerTakenError();
     const current = (await getAccount(db, LOCAL_USER_ID))?.loginName ?? null;
     if (current !== null) io.say(`ชื่อเจ้าของตอนนี้: ${current} (กด Enter เพื่อใช้ชื่อเดิม / Enter keeps it)`);
     const name = await askName(io, current, LOCAL_USER_ID, db);
@@ -133,7 +165,15 @@ export function passwordCommand(db: Db, io: AccountIO, now: Date = new Date()): 
     named.forEach((a, i) => io.say(`${i + 1}. ${a.loginName}${a.isOwner ? " (เจ้าของ owner)" : ""}`));
     let chosen: AccountSummary | undefined;
     for (let i = 0; i < TRIES && !chosen; i++) {
-      chosen = pick(named, await io.ask("พิมพ์ชื่อ หรือหมายเลขในรายการ (name or number): "));
+      let answer: string;
+      try {
+        answer = await io.ask("พิมพ์ชื่อ หรือหมายเลขในรายการ (name or number): ");
+      } catch (e) {
+        if (!(e instanceof InputRefused)) throw e;
+        io.say(e.message);
+        continue;
+      }
+      chosen = pick(named, answer);
       if (!chosen) io.say("ไม่พบชื่อนี้ในรายการ (no such name)");
     }
     if (!chosen) throw new GaveUp();

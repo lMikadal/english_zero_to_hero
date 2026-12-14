@@ -6,7 +6,8 @@
 # Usage: users.sh <owner|password|list>   with COMPOSE_CMD (the prod compose command) and MAKE_PREFIX (prod/stage/ci) set by make.
 #
 # The command runs in a one-off container of the `migrate` service (it has DATABASE_URL and opens no port), next to the
-# running app. owner / password get THIS terminal: no -T, so `docker compose run` gives the container a TTY and the program
+# running app. --no-deps, like the other prod scripts: it never starts the database as a side effect; when the stack is
+# down it says to start the app first (make prod-up) and does nothing. owner / password get THIS terminal: no -T, so `docker compose run` gives the container a TTY and the program
 # reads the password there in raw mode (nothing on screen, nothing in argv, env, history or logs). `exec` keeps it in the
 # terminal's foreground process group (a background group cannot read the terminal: scripts/prod/tty.test.ts).
 # Without a terminal they refuse, except for the ci project (make ci-user-owner with a pipe, the CI test path): only there
@@ -17,11 +18,25 @@ set -eu
 cmd="$1"
 case "$cmd" in
   owner|password) ;;
-  list)
-    # nothing to type: no terminal needed
-    exec $COMPOSE_CMD run --rm -T migrate node users.mjs list < /dev/null ;;
+  list) ;;
   *) echo "unknown command '$cmd': owner, password or list (คำสั่งที่มี: owner, password, list)" >&2; exit 2 ;;
 esac
+
+db_running() {
+  [ -n "$($COMPOSE_CMD ps --status running -q postgres < /dev/null 2> /dev/null)" ]
+}
+need_db() {
+  db_running && return 0
+  prefix="${MAKE_PREFIX:-prod}"
+  echo "ERROR: แอปไม่ได้เปิดอยู่ (ฐานข้อมูลยังไม่ทำงาน) เปิดแอปก่อนด้วย make $prefix-up แล้วลองใหม่ ไม่มีอะไรเปลี่ยน (the app is not running: start it with make $prefix-up first)" >&2
+  exit 1
+}
+
+if [ "$cmd" = list ]; then
+  need_db
+  # nothing to type: no terminal needed
+  exec $COMPOSE_CMD run --rm --no-deps -T migrate node users.mjs list < /dev/null
+fi
 
 pipe_env=""
 if [ ! -t 0 ]; then
@@ -33,4 +48,5 @@ if [ ! -t 0 ]; then
   fi
 fi
 
-exec $COMPOSE_CMD run --rm $pipe_env migrate node users.mjs "$cmd"
+need_db
+exec $COMPOSE_CMD run --rm --no-deps $pipe_env migrate node users.mjs "$cmd"
