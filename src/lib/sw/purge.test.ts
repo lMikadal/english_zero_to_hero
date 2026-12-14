@@ -3,7 +3,7 @@
 // before going on. It must never hang the page: no worker = nothing to clear; a worker that does not answer (an older build
 // that does not know "ezh-purge": iPhones keep old workers and pages alive) or answers "failed" = the page clears what it
 // can itself (unregisters the worker, deletes every ezh-* cache). Only when that fails too is the result "not-purged", and
-// PR 4 must then NOT go on to show the next learner anything (the plan, L.2).
+// PR 4 must then NOT go on to show the next learner anything (the plan, L.3).
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PURGE_TIMEOUT_MS, purgePageCaches } from "./purge";
 

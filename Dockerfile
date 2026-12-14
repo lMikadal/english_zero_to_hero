@@ -42,9 +42,12 @@ RUN pnpm build \
     # the migrate step runs without node_modules or tsx: bundle scripts/db-migrate.ts (drizzle + postgres inside) into one file
     && pnpm exec esbuild scripts/db-migrate.ts --bundle --platform=node --format=esm --target=node26 \
          --outfile=/app/migrate/migrate.mjs --banner:js="import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);" \
-    && cp -r src/db/migrations /app/migrate/migrations
+    && cp -r src/db/migrations /app/migrate/migrations \
+    # the owner's account commands (scripts/users.ts, docs/plans/login-plan.md C): same bundling, run by scripts/prod/users.sh
+    && pnpm exec esbuild scripts/users.ts --bundle --platform=node --format=esm --target=node26 \
+         --outfile=/app/migrate/users.mjs --banner:js="import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);"
 
-# Runtime image: Next standalone server + lessons (content/) + migrate bundle. No pnpm, no dev dependencies.
+# Runtime image: Next standalone server + lessons (content/) + migrate and account-command bundles. No pnpm, no dev dependencies.
 FROM node:${NODE_VERSION}-slim AS prod
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0 \
     MIGRATIONS_DIR=/app/migrations
@@ -55,6 +58,7 @@ COPY --from=build --chown=node:node /app/public ./public
 # lessons and vocabulary are read from disk at runtime (src/lib/content/repo.ts: <cwd>/content); server.js runs with cwd=/app
 COPY --from=build --chown=node:node /app/content ./content
 COPY --from=build --chown=node:node /app/migrate/migrate.mjs ./migrate.mjs
+COPY --from=build --chown=node:node /app/migrate/users.mjs ./users.mjs
 COPY --from=build --chown=node:node /app/migrate/migrations ./migrations
 USER node
 EXPOSE 3000

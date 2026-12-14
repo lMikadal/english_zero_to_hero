@@ -59,6 +59,13 @@ describe("displayName", () => {
     expect(() => displayName(raw)).toThrow(InvalidNameError);
     expect(() => loginKey(raw)).toThrow(InvalidNameError);
   });
+  it("refuses U+FFFD (a byte sequence the terminal could not decode) in displayName AND loginKey", () => {
+    for (const raw of ["Pl\uFFFDoy", "\uFFFD"]) {
+      expect(() => displayName(raw)).toThrow(InvalidNameError);
+      expect(() => loginKey(raw)).toThrow(InvalidNameError);
+    }
+    expect(() => displayName("Pl\uFFFDoy")).toThrow(/อ่านไม่ออก/);
+  });
   it("loginKey refuses the same control characters as displayName, so the two always agree", () => {
     for (const raw of ["a\u0000b", "a\u007Fb", "a​b", "a‮b"]) expect(() => loginKey(raw), JSON.stringify(raw)).toThrow(InvalidNameError);
     expect(loginKey("Ploy นำฝน")).toBe("ploy นําฝน");

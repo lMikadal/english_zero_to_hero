@@ -226,6 +226,20 @@ make stage-down     # เมื่อเสร็จ: ลบชุดทดล�
 
 เทสต์: `scripts/prod/prod-scripts.test.ts` (ตรวจรหัสผ่าน, backup/restore/prune/verify/pre-update, ต้องมี `CONFIRM`, ห้าม `-v` กับ prod), `src/db/migration-safety.test.ts` (migration ที่ลบข้อมูลต้องมี `-- destructive: reviewed`), job `prod-image` ใน CI
 
+## คำสั่งบัญชี (`make user-*`, `make prod-user-*`)
+
+`user-owner` (ชื่อ + รหัส + ธงเจ้าของบนแถว `local`), `user-password` (รหัสใหม่ + ลบทุก session ของคนนั้น), `user-list` (ไม่แสดง hash) ไม่มีหน้าจอ แอปยังไม่ถามรหัส (PR 4) โค้ด: `scripts/users.ts`, `src/lib/auth/user-commands.ts`, `terminal.ts`, `password-rules.ts`; prod: `scripts/prod/users.sh` ใน service `migrate` (`users.mjs` ใน image)
+
+| สิ่งที่ตรวจ | วิธี | ควรเห็น |
+|---|---|---|
+| ตั้งเจ้าของ (dev) | `make user-owner` ใน terminal (ฐานข้อมูล dev ต้องมี migration 0014: `make db-migrate`) | ชื่อแสดงตอนพิมพ์ รหัสไม่แสดงเลย; `ตั้งชื่อและรหัสผ่านของเจ้าของแล้ว: <ชื่อ>`; หลังจบ terminal พิมพ์แล้วเห็นตัวอักษรตามปกติ |
+| รหัสใหม่ | `make user-password` | รายการชื่อมีหมายเลข; `ตั้งรหัสผ่านใหม่ของ <ชื่อ> แล้ว`, `ออกจากระบบทุกเครื่องของ <ชื่อ> แล้ว` |
+| รายการ | `make user-list` | `- <ชื่อ> [เจ้าของ owner] \| รหัสผ่าน: ตั้งแล้ว \| เข้าสู่ระบบอยู่ N เครื่อง \| ใช้ล่าสุด ...` |
+| ไม่มี terminal | `echo x \| make user-owner` | ปฏิเสธ `ต้องพิมพ์รหัสผ่านในหน้าต่าง terminal โดยตรง ... (a terminal is required ...)` exit 1 (pipe ใช้ได้เฉพาะ `CI=true` + ฐานข้อมูล `_ci`/`_e2e`/`_test`) |
+| ใน image จริง | `docker run --rm -e DATABASE_URL=<ฐานข้อมูลทดลอง> <image> node users.mjs list` | รายการบัญชี (bundle ทำงานโดยไม่มี tsx) |
+
+ล้างหลังลองกับ dev: `UPDATE "user" SET login_name = NULL, login_key = NULL, is_owner = false WHERE id = 'local'; DELETE FROM user_password WHERE user_id = 'local'; DELETE FROM sessions WHERE user_id = 'local';` เทสต์: `src/lib/auth/user-commands.int.test.ts`, `users-cli.int.test.ts` (โปรแกรมจริงใต้ pseudo-terminal), `terminal.test.ts`, `password-rules.test.ts`, `scripts/users.test.ts`, `scripts/prod/tty.test.ts` (users.sh), `prod-scripts.test.ts`
+
 ## Backup อัตโนมัติรายวัน (`make prod-backup-auto-*`)
 
 ตรวจกับ stack ทดลอง: `make stage-up`, แล้ว `make stage-backup-auto-run` (สคริปต์เดียวกับที่ systemd timer รัน), ล้างด้วย `make stage-down`

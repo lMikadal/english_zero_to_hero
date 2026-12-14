@@ -58,7 +58,7 @@ async function readCapped(req: Request): Promise<string | null> {
  *
  * No claim at all is accepted while only one learner can exist (PR 3 of the plan): pages of a build from before the claim
  * (iPhones keep pages open across an update), e2e and curl send none, and they can only be the one learner's. Before a
- * login is enforced (PR 4, decided in the plan L.2) a missing claim becomes a 401 too:
+ * login is enforced (PR 4, decided in the plan L.3) a missing claim becomes a 401 too:
  * an old page's queue pauses on it and keeps its items.
  */
 export function claimRefused(claim: string | null, userId: string): boolean {
