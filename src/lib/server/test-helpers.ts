@@ -19,8 +19,6 @@ import {
   pushSubscriptions,
   recordings,
   reminderSettings,
-  srsCards,
-  srsReviews,
   streaks,
   user,
 } from "@/db/schema";
@@ -89,8 +87,9 @@ export async function seedEveryLearnerTable(db: Db, userId: string, now = NOW): 
     { userId, exerciseId: "d001-write-01", day: 1, skill: "writing", exerciseType: "arrange", correct: false, createdAt: now },
   ]);
   await db.insert(checkpointResults).values({ id: randomUUID(), userId, afterDay: 30, score: 0.5, skills: [], startedAt: now, completedAt: now });
-  await db.insert(srsCards).values({ userId, vocabId: "v-cat", direction: "en_th" });
-  await db.insert(srsReviews).values({ userId, vocabId: "v-cat", direction: "en_th", rating: 3, reviewedAt: now, stateAfter: {} });
+  // the review tables are imported only by src/db/queries/srs.ts (ESLint): plain SQL here
+  await db.execute(dsql`INSERT INTO srs_cards (user_id, vocab_id, direction) VALUES (${userId}, 'v-cat', 'en_th')`);
+  await db.execute(dsql`INSERT INTO srs_reviews (user_id, vocab_id, direction, rating, reviewed_at, state_after) VALUES (${userId}, 'v-cat', 'en_th', 3, ${now.toISOString()}::timestamptz, '{}'::jsonb)`);
   await db.insert(recordings).values({ userId, exerciseId: "d001-speak-01", objectKey: `test/${userId}` });
   await db.insert(streaks).values({ userId, current: 1, longest: 1, lastActiveDate: day });
   await db.insert(activityDays).values({ userId, localDate: day });

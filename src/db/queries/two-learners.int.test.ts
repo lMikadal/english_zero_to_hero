@@ -227,7 +227,7 @@ describe("two learners side by side", () => {
     expect(home).toMatchObject({ currentDay: 1 });
     expect(await getStreak(db, B, "2026-11-25")).toMatchObject({ current: 0 });
     expect(await getRewards(db, B, NOW, TEST_PICTURES.list())).toMatchObject({ balance: 0, lifetime: 0 });
-    expect((await loadReviewQueue(db, B, NOW)).items ?? []).toEqual([]);
+    expect((await loadReviewQueue(db, B, NOW)).cards).toEqual([]);
     expect(await listDoneDays(db, B)).toEqual([]);
   });
 

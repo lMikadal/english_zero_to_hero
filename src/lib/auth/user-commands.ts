@@ -1,11 +1,13 @@
-// The owner's account commands (docs/plans/login-plan.md C, PR 2): user-owner, user-password, user-list. Prompts go through
+// The owner's account commands (docs/plans/login-plan.md C): user-owner, user-password, user-list (PR 2), user-add,
+// user-remove (PR 6). Prompts go through
 // AccountIO (a terminal in scripts/users.ts, scripted answers in the tests). What is printed: names and results only, in
 // plain Thai with the English term; never a password, a hash or a database error's own text (describeError).
 import * as q from "@/db/queries/auth";
 import type { Db } from "@/db/types";
 import { LOCAL_USER_ID, ensureLocalUser } from "@/lib/server/local-user";
 import { getAccount, listAccounts, otherOwner, setOwnerAccount, setPassword, type AccountSummary } from "./accounts";
-import { AuthStoreError, InvalidNameError, NameTakenError, OwnerTakenError, PasswordTooLongError } from "./errors";
+import { AuthStoreError, CannotRemoveError, InvalidNameError, NameTakenError, NoOwnerError, OwnerTakenError, PasswordTooLongError } from "./errors";
+import { addLearner, blockedMessage, learnerFootprint, newLearnerId, removeLearner, TABLE_LABELS, type FootprintRow } from "./learners";
 import { displayName, loginKey } from "./name";
 import { newPasswordProblem } from "./password-rules";
 import { guard, pgCode } from "./store-guard";
@@ -42,7 +44,16 @@ const PG_MESSAGES: Record<string, string> = {
 
 /** A short message for the owner. Never the error's own text, except our auth errors (Thai, no secret by construction). */
 export function describeError(e: unknown): string {
-  if (e instanceof InvalidNameError || e instanceof NameTakenError || e instanceof PasswordTooLongError || e instanceof OwnerTakenError || e instanceof InputRefused) return e.message;
+  if (
+    e instanceof InvalidNameError ||
+    e instanceof NameTakenError ||
+    e instanceof PasswordTooLongError ||
+    e instanceof OwnerTakenError ||
+    e instanceof NoOwnerError ||
+    e instanceof CannotRemoveError ||
+    e instanceof InputRefused
+  )
+    return e.message;
   const code = pgCode(e);
   if (code !== undefined && /^(ECONNREFUSED|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|ECONNRESET|CONNECT_TIMEOUT|CONNECTION_[A-Z_]+|57P01|57P03)$/.test(code)) {
     return `เชื่อมต่อฐานข้อมูลไม่ได้ (cannot reach the database: ${code}) เปิดแอปก่อนด้วย make prod-up แล้วลองใหม่ (dev: make up)`;
@@ -54,11 +65,11 @@ export function describeError(e: unknown): string {
   return `เกิดข้อผิดพลาดที่ไม่คาดไว้ (unexpected error: ${name})`;
 }
 
-async function askName(io: AccountIO, current: string | null, ownerId: string, db: Db): Promise<string> {
+async function askName(io: AccountIO, current: string | null, ownerId: string, db: Db, label = "ชื่อที่ใช้เข้าสู่ระบบ (login name): "): Promise<string> {
   for (let i = 0; i < TRIES; i++) {
     let raw: string;
     try {
-      raw = await io.ask("ชื่อที่ใช้เข้าสู่ระบบ (login name): ");
+      raw = await io.ask(label);
     } catch (e) {
       if (!(e instanceof InputRefused)) throw e;
       io.say(e.message);
@@ -214,5 +225,109 @@ export function listCommand(db: Db, io: AccountIO, now: Date = new Date()): Prom
   });
 }
 
-export const COMMANDS = { owner: ownerCommand, password: passwordCommand, list: listCommand } as const;
+/** user-add (plan B, C, M2): a second learner with a fresh id, a name and a password; nothing else until their first sign-in. */
+export function addCommand(db: Db, io: AccountIO, now: Date = new Date()): Promise<number> {
+  return guarded(io, async () => {
+    // refused before any question while there is no owner (plan B.3: the owner's account comes first)
+    if ((await getOwnerId(db)) === undefined) throw new NoOwnerError();
+    io.say("เพิ่มผู้เรียนคนใหม่ (add a learner): ตั้งชื่อและรหัสผ่านที่เขาจะใช้เข้าสู่ระบบในแอป");
+    const id = newLearnerId();
+    const name = await askName(io, null, id, db, "ชื่อของผู้เรียนใหม่ที่ใช้เข้าสู่ระบบ (new learner's login name): ");
+    io.say(
+      `ต่อไปเป็นรหัสผ่านของ ${name}: ให้ ${name} พิมพ์รหัสผ่านเองได้เลยที่เครื่องนี้ ตัวอักษรไม่แสดงบนจอ และคุณไม่ต้องรู้รหัสนี้ ` +
+        "(the new learner may type their own password here)",
+    );
+    const password = await askNewPassword(io, name);
+    const done = await addLearner(db, id, name, password, now);
+    io.say(`สร้างบัญชีของ ${done.name} แล้ว (learner added)`);
+    io.say(`วันที่ 1 ของ ${done.name} เริ่มในวันที่เข้าสู่ระบบครั้งแรก ก่อนหน้านั้นยังไม่มีข้อมูลเรียน (day 1 starts at the first sign-in)`);
+    io.say(`ให้ ${done.name} เปิดแอปบนมือถือของตัวเอง แล้วเข้าสู่ระบบด้วยชื่อ ${done.name} และรหัสที่เพิ่งพิมพ์ (มือถือต้องเข้าถึงแอปผ่าน Tailscale ได้ก่อน ดู docs/DEPLOYMENT.md)`);
+    io.say(`${done.name} ไม่เห็นข้อมูลเรียนของคุณ และคุณไม่เห็นของ ${done.name}`);
+    return 0;
+  });
+}
+
+const getOwnerId = (db: Db) => guard("find owner", () => q.selectOwnerId(db));
+
+function footprintLine(r: FootprintRow): string {
+  const label = TABLE_LABELS[r.table] ?? r.table;
+  const what = r.effect === "kept" ? " เก็บไว้โดยไม่มีชื่อผู้เรียน (kept without the learner)" : r.effect === "blocks" ? " ลบตามไม่ได้ (would block)" : "";
+  return `- ${label} (${r.table}): ${r.rows} แถว${what}`;
+}
+
+/**
+ * user-remove (plan C): pick a learner (never the owner), see how many rows of each table go, read that it cannot be undone,
+ * type the learner's name to confirm; then the learner and every row of theirs are deleted in one transaction.
+ */
+export function removeCommand(db: Db, io: AccountIO, now: Date = new Date()): Promise<number> {
+  return guarded(io, async () => {
+    const all = await listAccounts(db, now);
+    const owners = all.filter((a) => a.isOwner || a.id === LOCAL_USER_ID);
+    const learners = all.filter((a) => !a.isOwner && a.id !== LOCAL_USER_ID && a.loginName !== null);
+    const ownerNames = owners.map((a) => a.loginName).filter((n): n is string => n !== null);
+    if (learners.length === 0) {
+      io.say("ไม่มีผู้เรียนที่ลบได้ (มีแต่บัญชีของเจ้าของ ซึ่งลบไม่ได้) ไม่มีอะไรเปลี่ยน (nobody to remove)");
+      return 1;
+    }
+    io.say("ผู้เรียนที่ลบได้ (learners that can be removed):");
+    learners.forEach((a, i) => io.say(`${i + 1}. ${a.loginName}`));
+    if (ownerNames.length > 0) io.say(`บัญชีของเจ้าของ (${ownerNames.join(", ")}) ลบไม่ได้`);
+    let chosen: AccountSummary | undefined;
+    for (let i = 0; i < TRIES && !chosen; i++) {
+      let answer: string;
+      try {
+        answer = await io.ask("พิมพ์ชื่อ หรือหมายเลขในรายการ ของผู้เรียนที่จะลบ (name or number): ");
+      } catch (e) {
+        if (!(e instanceof InputRefused)) throw e;
+        io.say(e.message);
+        continue;
+      }
+      chosen = pick(learners, answer);
+      if (!chosen) io.say(!/^\s*\d+\s*$/.test(answer) && pick(owners, answer) ? "บัญชีของเจ้าของลบไม่ได้ เลือกผู้เรียนในรายการ (the owner cannot be removed)" : "ไม่พบชื่อนี้ในรายการ (no such name)");
+    }
+    if (!chosen) throw new GaveUp();
+    const name = chosen.loginName!;
+    const footprint = await learnerFootprint(db, chosen.id);
+    io.say(`จะลบบัญชี ${name} และข้อมูลทั้งหมดของ ${name} (will delete):`);
+    const shown = footprint.filter((r) => r.rows > 0);
+    for (const r of shown) io.say(footprintLine(r));
+    if (shown.length === 0) io.say("- ไม่มีข้อมูลในตารางใด (no rows)");
+    const refused = blockedMessage(footprint);
+    if (refused) {
+      io.say(refused);
+      return 1;
+    }
+    io.say(
+      `คำเตือน: การลบนี้ย้อนกลับไม่ได้ (irreversible) ข้อมูลเรียนทั้งหมดของ ${name} จะหายถาวร ` +
+        "กู้คืนได้จาก backup ทั้งฐานข้อมูลเท่านั้น ซึ่งย้อนข้อมูลของทุกคนกลับไปพร้อมกัน",
+    );
+    const typed = await io.ask(`พิมพ์ชื่อ ${name} ให้ตรงทั้งชื่อเพื่อยืนยันการลบ หรือกด Enter เพื่อยกเลิก (type the name to confirm): `);
+    let same = false;
+    try {
+      same = displayName(typed) === name;
+    } catch {
+      same = false;
+    }
+    if (!same) {
+      io.say("ชื่อไม่ตรง ยกเลิกแล้ว ไม่ได้ลบอะไร (the name did not match: nothing was deleted)");
+      return 1;
+    }
+    const done = await removeLearner(db, chosen.id);
+    const rows = done.footprint.filter((r) => r.effect === "deleted").reduce((n, r) => n + r.rows, 0);
+    io.say(`ลบบัญชี ${done.name} และข้อมูลทั้งหมดแล้ว: ${rows} แถว (learner removed)`);
+    const sessions = done.footprint.find((r) => r.table === "sessions")?.rows ?? 0;
+    io.say(sessions > 0 ? `ออกจากระบบทุกเครื่องของ ${done.name} แล้ว: ${sessions} เครื่อง (sessions ended)` : sessionsLine(done.name, 0));
+    for (const r of done.footprint.filter((f) => f.effect === "kept" && f.rows > 0)) {
+      io.say(
+        r.table === "ai_calls"
+          ? `การใช้ AI ของ ${done.name} ${r.rows} ครั้งยังนับในยอดของบ้าน แสดงเป็น "ผู้ใช้ที่ลบแล้ว" (AI spend kept without the name)`
+          : `${TABLE_LABELS[r.table] ?? r.table} ${r.rows} แถวยังเก็บไว้ โดยไม่มีชื่อผู้เรียน (kept without the learner)`,
+      );
+    }
+    io.say(`ถ้ามือถือของ ${done.name} ยังมีคำตอบที่ยังไม่ได้ส่งค้างอยู่ คำตอบนั้นจะส่งไม่ได้อีก (answers still waiting on their phone can no longer be sent)`);
+    return 0;
+  });
+}
+
+export const COMMANDS = { owner: ownerCommand, password: passwordCommand, list: listCommand, add: addCommand, remove: removeCommand } as const;
 export type CommandName = keyof typeof COMMANDS;

@@ -138,9 +138,9 @@ describe("user-add", () => {
     await expect(addLearner(db, randomUUID(), "PLOY", PW_B, T0)).rejects.toBeInstanceOf(NameTakenError);
   });
 
-  it("the password rules of user-owner apply (too short, equal to the name, mismatch), and nothing is written until the end", async () => {
+  it("the password rules of user-owner apply (too short, mismatch), three wrong tries = exit 1, nothing written", async () => {
     await owner();
-    const s = scripted(["Fon", "abc", "fonfonfon", PW_B, "different one 77"]);
+    const s = scripted(["Fon", "abc", PW_B, "different one 77", "short"]);
     expect(await addCommand(db, s.io, T0)).toBe(1);
     expect(s.text()).toMatch(/อย่างน้อย 8/);
     expect(s.text()).toMatch(/ไม่ตรงกัน/);

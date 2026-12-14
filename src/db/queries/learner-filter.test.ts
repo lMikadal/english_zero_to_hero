@@ -10,17 +10,23 @@
 // The query-level isolation tests with two learners: src/db/queries/two-learners.int.test.ts.
 import fs from "node:fs";
 import path from "node:path";
-import { getTableColumns, getTableName, is, Table } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import * as schema from "@/db/schema";
 
 const repo = path.resolve(import.meta.dirname, "../../..");
 
-/** export name -> table name, for every table with a user_id column (the per-learner tables). */
+/**
+ * export name -> table name, for every table with a user_id column (the per-learner tables), read from the schema files'
+ * text (this file may not import the tables: ESLint keeps the review and password tables to their modules).
+ */
 const PER_LEARNER = new Map(
-  Object.entries(schema)
-    .filter(([, v]) => is(v, Table) && Object.values(getTableColumns(v as Table)).some((c) => c.name === "user_id"))
-    .map(([k, v]) => [k, getTableName(v as Table)]),
+  ["src/db/schema.ts", "src/db/auth-schema.ts"].flatMap((f) => {
+    const text = fs.readFileSync(path.join(repo, f), "utf8");
+    const starts = [...text.matchAll(/export const (\w+) = pgTable\(\s*"(\w+)"/g)];
+    return starts
+      .map((m, i) => ({ name: m[1], table: m[2], body: text.slice(m.index ?? 0, starts[i + 1]?.index ?? text.length) }))
+      .filter((t) => /"user_id"|\buserId: userId\(\)/.test(t.body))
+      .map((t): [string, string] => [t.name, t.table]);
+  }),
 );
 
 /** Tables whose queries are not "one learner's rows", by design. */

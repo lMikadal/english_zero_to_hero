@@ -1,4 +1,4 @@
-// The owner's account commands (docs/plans/login-plan.md C, PR 2): `node users.mjs <owner|password|list>` in the production
+// The owner's account commands (docs/plans/login-plan.md C, PR 2 and 6): `node users.mjs <owner|password|list|add|remove>` in the production
 // image (bundled by the Dockerfile, run by scripts/prod/users.sh), `pnpm tsx scripts/users.ts <command>` in dev.
 // The ONLY argument is the command name. The password is typed on the terminal (hidden, raw mode, src/lib/auth/terminal.ts);
 // it is never taken from an argument, an environment variable or a file. Without a terminal the program refuses, except on
@@ -9,8 +9,8 @@ import { installTerminalRestore, pipeInputAllowed, PromptCancelled, readHidden, 
 import { COMMANDS, describeError, type AccountIO, type CommandName } from "../src/lib/auth/user-commands";
 
 const USAGE =
-  "ใช้: users <owner|password|list> ไม่รับค่าอื่น รหัสผ่านพิมพ์ใน terminal เท่านั้น " +
-  "(usage: users <owner|password|list>, nothing else: the password is typed on the terminal only)";
+  "ใช้: users <owner|password|list|add|remove> ไม่รับค่าอื่น รหัสผ่านพิมพ์ใน terminal เท่านั้น " +
+  "(usage: users <owner|password|list|add|remove>, nothing else: the password is typed on the terminal only)";
 
 function say(line: string) {
   process.stdout.write(`${line}\n`);
