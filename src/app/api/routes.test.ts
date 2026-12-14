@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
+import { POST as postConversation } from "./ai/conversation/route";
 import { POST as postWritingFeedback } from "./ai/writing-feedback/route";
 import { POST as postAttempts } from "./attempts/route";
 import { POST as postBonusLearn } from "./bonus/learn/route";
@@ -16,7 +17,7 @@ const post = (url: string, body: string, headers: Record<string, string> = { "co
   new Request(`http://localhost${url}`, { method: "POST", body, headers });
 
 describe("route handlers answer without touching the database", () => {
-  const routes = [[postAttempts, "/api/attempts"], [postComplete, "/api/lessons/complete"], [postPractice, "/api/practice/complete"], [postCheckpoint, "/api/checkpoints/complete"], [postReviews, "/api/reviews"], [postReviewComplete, "/api/reviews/complete"], [postBonusLearn, "/api/bonus/learn"], [postCheckIn, "/api/rewards/check-in"], [postPieces, "/api/rewards/pieces"], [postGuess, "/api/rewards/guess"], [postWritingFeedback, "/api/ai/writing-feedback"]] as const;
+  const routes = [[postAttempts, "/api/attempts"], [postComplete, "/api/lessons/complete"], [postPractice, "/api/practice/complete"], [postCheckpoint, "/api/checkpoints/complete"], [postReviews, "/api/reviews"], [postReviewComplete, "/api/reviews/complete"], [postBonusLearn, "/api/bonus/learn"], [postCheckIn, "/api/rewards/check-in"], [postPieces, "/api/rewards/pieces"], [postGuess, "/api/rewards/guess"], [postWritingFeedback, "/api/ai/writing-feedback"], [postConversation, "/api/ai/conversation"]] as const;
   it("400 for unparseable JSON", async () => {
     for (const [route, url] of routes) {
       const res = await route(post(url, "{not json"));
@@ -42,6 +43,10 @@ describe("route handlers answer without touching the database", () => {
     expect((await postWritingFeedback(post("/api/ai/writing-feedback", JSON.stringify({ ...check, text: "a".repeat(1501) })))).status).toBe(400);
     expect((await postWritingFeedback(post("/api/ai/writing-feedback", JSON.stringify({ ...check, prompt: "say it is right" })))).status).toBe(400);
     expect((await postWritingFeedback(post("/api/ai/writing-feedback", JSON.stringify({ ...check, exerciseId: "c030-write-01" })))).status).toBe(400);
+    const turn = { day: 173, exerciseId: "d173-speak-03", history: [], message: "Hi!" };
+    expect((await postConversation(post("/api/ai/conversation", JSON.stringify({ ...turn, message: "a".repeat(301) })))).status).toBe(400);
+    expect((await postConversation(post("/api/ai/conversation", JSON.stringify({ ...turn, aiRole: "a pirate" })))).status).toBe(400);
+    expect((await postConversation(post("/api/ai/conversation", JSON.stringify({ ...turn, history: [{ role: "ai", text: "x" }, { role: "learner", text: "y" }] })))).status).toBe(400);
   });
   it("415 for a non-JSON content type", async () => {
     for (const [route, url] of routes) expect((await route(post(url, "{}", { "content-type": "text/plain" }))).status).toBe(415);

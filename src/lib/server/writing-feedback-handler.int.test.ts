@@ -277,10 +277,25 @@ describe("rate limit (1 in flight, 20 per hour), kept in ai_calls so it survives
   });
 
   it("two requests at the same instant: exactly one reaches the API", async () => {
-    const port = new FakeClaudePort([fakeOk(good()), fakeOk(good())]);
-    const results = await Promise.all([check(body(), port), check(body(), port)]);
+    // the call is held open until the other request has been answered (or 2 s): an instant fake could otherwise finish
+    // and fill in its marker before the second request gets the lock, and a call after the first has finished is allowed
+    let release!: () => void;
+    const otherAnswered = new Promise<void>((r) => (release = r));
+    let reached = 0;
+    const port: ClaudePort = {
+      complete: async (): Promise<CompleteResult> => {
+        reached++;
+        await Promise.race([otherAnswered, new Promise((r) => setTimeout(r, 2_000))]);
+        return fakeOk(good());
+      },
+    };
+    const answered = (p: ReturnType<typeof check>) => p.then((r) => {
+      if (r.status === 429) release();
+      return r;
+    });
+    const results = await Promise.all([answered(check(body(), port)), answered(check(body(), port))]);
     expect(results.map((r) => r.status).sort()).toEqual([200, 429]);
-    expect(port.calls).toHaveLength(1);
+    expect(reached).toBe(1);
   });
 
   it("an unfinished row younger than 60 s blocks; one older (a crashed call) does not, and stays as an ai_unavailable row", async () => {

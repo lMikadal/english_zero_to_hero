@@ -29,6 +29,21 @@ describe("token estimate (no network: never the token-counting endpoint)", () =>
     expect(estimateTokens("hi สวัสดี")).toBe(7);
   });
 
+  it("every other non-ASCII character: 3 tokens each, counted by code point (CJK, emoji, accents, dashes)", () => {
+    expect(estimateTokens("中")).toBe(3);
+    expect(estimateTokens("中文")).toBe(6);
+    expect(estimateTokens("😀")).toBe(3); // one code point, two UTF-16 units
+    expect(estimateTokens("👍🏽")).toBe(6); // two code points
+    expect(estimateTokens("é")).toBe(3);
+    expect(estimateTokens("a–b")).toBe(1 + 3); // 2 ASCII -> 1, the en dash -> 3
+    expect(estimateTokens("hi สวัสดี 中")).toBe(2 + 6 + 3); // 4 ASCII (h, i, two spaces) -> 2
+  });
+
+  it("no character costs less than the rule says: ASCII never above 1/3 per char, the rest never below 1", () => {
+    for (const c of ["a", "<", " ", "\n"]) expect(estimateTokens(c.repeat(300))).toBe(100);
+    for (const c of ["ก", "中", "😀", "é", "–", "€"]) expect(estimateTokens(c.repeat(300))).toBeGreaterThanOrEqual(300);
+  });
+
   it("a request's input = system + messages + the JSON schema + a fixed overhead", () => {
     const req = buildWritingRequest({ model: "claude-haiku-5-5", prompt: "t", learnerText: "I like rice.", level: "preA1", targetWords: [] });
     const parts = estimateTokens(req.system) + estimateTokens(req.messages[0].content as string) + estimateTokens(JSON.stringify(req.format));

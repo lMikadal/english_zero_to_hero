@@ -73,6 +73,8 @@ const CLIENT_SAFE = [
   "lib/rewards/contract.ts",
   // the AI writing check: the exercise screens (PR 6) share the request schema and the error codes with the route
   "lib/writing-feedback/contract.ts",
+  // the AI conversation (PR 8's chat step shares the request schema, the bounds and the error codes with the route)
+  "lib/conversation/contract.ts",
 ];
 
 const BUILTINS = new Set(builtinModules.filter((m) => !m.startsWith("_")).flatMap((m) => [m, m.replace(/\/.*$/, "")]));
