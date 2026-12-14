@@ -430,7 +430,7 @@ describe("AiChat: ฟัง, the device voice reads each AI reply (2026-12-14, o
     fireEvent.click(listenSlow("Nice to meet you. Where are you from?"));
     await act(async () => {});
     expect(audio.played).toEqual(["Nice to meet you. Where are you from?", "Nice to meet you. Where are you from?"]);
-    expect(audio.play.mock.calls[1][1]).toMatchObject({ rate: 0.75 });
+    expect((audio.play.mock.calls[1] as unknown[])[1]).toMatchObject({ rate: 0.75 });
     // the learner's own line has no listen button
     const items = within(screen.getByRole("list", { name: "คุยกับ AI" })).getAllByRole("listitem");
     expect(within(items[0]).queryAllByRole("button")).toHaveLength(0);
