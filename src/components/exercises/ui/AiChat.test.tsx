@@ -5,7 +5,9 @@ import type { ReactElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ChatOutcome, SendConversationTurn } from "@/lib/conversation/client";
 import { CONVERSATION_ERROR_CODES, conversationRequestSchema, type ConversationTurn } from "@/lib/conversation/contract";
+import { AudioProvider } from "@/lib/audio/context";
 import { missingLangEn, thaiUnderEn } from "../a11y-check";
+import { fakeAudio } from "../test-helpers";
 import { AiChat } from "./AiChat";
 import { AiContext, type AiConversation } from "./ai-context";
 import { keepInView } from "./keep-in-view";
@@ -399,5 +401,104 @@ describe("AiChat: the conversation on screen", () => {
     expect(field().value).toHaveLength(300);
     expect(screen.getByTestId("ai-chat-count")).toHaveTextContent("300/300");
     expect(field()).toHaveAttribute("maxlength", "300");
+  });
+});
+
+describe("AiChat: ฟัง, the device voice reads each AI reply (2026-12-14, owner delegated; no paid TTS)", () => {
+  /** The chat inside an audio provider with `audio`, opened; the canPlay check has answered. */
+  async function openWithAudio(audio: ReturnType<typeof fakeAudio>) {
+    const d = deferredSend();
+    const value: AiConversation = { send: d.send, online: () => true };
+    const r = render(
+      <AudioProvider source={audio}><AiContext.Provider value={{ writing: null, conversation: value }}><AiChat exerciseId={ID} ready /></AiContext.Provider></AudioProvider>,
+    );
+    fireEvent.click(entry());
+    await act(async () => {});
+    return { d, ...r };
+  }
+  const listen = (text: string) => screen.getByRole("button", { name: `ฟัง ${text}` });
+  const listenSlow = (text: string) => screen.getByRole("button", { name: `ฟังช้า 0.75× ${text}` });
+
+  it("each AI reply has ฟัง and ฟังช้า (named, 44px chips) that speak exactly the English reply, never the gloss, correction or tips", async () => {
+    const audio = fakeAudio(true);
+    const { d } = await openWithAudio(audio);
+    await say(d, "I am go home.", aiTurn({ correction: { original: "I am go", fix: "I go", explainTh: "ไม่ต้องมี am" } }));
+    expect(audio.played).toEqual([]); // never plays by itself
+    expect(listen("Nice to meet you. Where are you from?")).toBeEnabled();
+    expect(listen("Nice to meet you. Where are you from?").className).toContain("min-h-11");
+    fireEvent.click(listen("Nice to meet you. Where are you from?"));
+    fireEvent.click(listenSlow("Nice to meet you. Where are you from?"));
+    await act(async () => {});
+    expect(audio.played).toEqual(["Nice to meet you. Where are you from?", "Nice to meet you. Where are you from?"]);
+    expect((audio.play.mock.calls[1] as unknown[])[1]).toMatchObject({ rate: 0.75 });
+    // the learner's own line has no listen button
+    const items = within(screen.getByRole("list", { name: "คุยกับ AI" })).getAllByRole("listitem");
+    expect(within(items[0]).queryAllByRole("button")).toHaveLength(0);
+    expect(within(items[1]).getAllByRole("button")).toHaveLength(2);
+  });
+
+  it("playing sends nothing and does not move focus", async () => {
+    const audio = fakeAudio(true);
+    const { d } = await openWithAudio(audio);
+    await say(d, "Hi!");
+    field().focus();
+    listen("Nice to meet you. Where are you from?").click(); // a click that does not focus the button
+    await act(async () => {});
+    expect(audio.played).toHaveLength(1);
+    expect(d.send).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).toBe(field());
+  });
+
+  it("canPlay is checked once for the whole chat, however many replies; a new reply does not remount or stop earlier ones", async () => {
+    const audio = fakeAudio(true);
+    const { d } = await openWithAudio(audio);
+    await say(d, "Hi!", aiTurn({ reply: "Hello! How are you?" }));
+    const first = within(screen.getByRole("list", { name: "คุยกับ AI" })).getAllByRole("listitem")[1];
+    fireEvent.click(listen("Hello! How are you?"));
+    await say(d, "Fine.", aiTurn({ reply: "Great. What do you do?", turnsLeft: 6 }));
+    await say(d, "I cook.", aiTurn({ reply: "Nice! What do you cook?", turnsLeft: 5 }));
+    expect(audio.canPlay).toHaveBeenCalledTimes(1);
+    expect(within(screen.getByRole("list", { name: "คุยกับ AI" })).getAllByRole("listitem")[1]).toBe(first);
+    expect(audio.stop).not.toHaveBeenCalled();
+    fireEvent.click(listen("Nice! What do you cook?"));
+    await act(async () => {});
+    expect(audio.played).toEqual(["Hello! How are you?", "Nice! What do you cook?"]);
+  });
+
+  it("the voice stops when the step is left (unmount)", async () => {
+    const audio = fakeAudio(true);
+    const { d, unmount } = await openWithAudio(audio);
+    await say(d, "Hi!");
+    fireEvent.click(listen("Nice to meet you. Where are you from?"));
+    unmount();
+    expect(audio.stop).toHaveBeenCalled();
+  });
+
+  it("no English voice: no listen buttons and no gap: the bubble is exactly the one drawn without any audio provider", async () => {
+    const audio = fakeAudio(false);
+    const { d, container, unmount } = await openWithAudio(audio);
+    await say(d, "Hi!");
+    expect(screen.queryByRole("button", { name: /^ฟัง/ })).toBeNull();
+    const withSilent = within(container).getAllByRole("listitem")[1].outerHTML;
+    unmount();
+    // no provider in the tree: the default source is the silent one (canPlay false), so the same
+    const { d: d2 } = openChat();
+    await act(async () => {});
+    await say(d2, "Hi!");
+    expect(screen.queryByRole("button", { name: /^ฟัง/ })).toBeNull();
+    expect(within(screen.getByRole("list", { name: "คุยกับ AI" })).getAllByRole("listitem")[1].outerHTML).toBe(withSilent);
+  });
+
+  it("the voice is not checked while the chat is closed (nothing happens before the learner opens it)", () => {
+    const audio = fakeAudio(true);
+    render(<AudioProvider source={audio}><AiContext.Provider value={{ writing: null, conversation: { send: vi.fn(), online: () => true } }}><AiChat exerciseId={ID} ready /></AiContext.Provider></AudioProvider>);
+    expect(audio.canPlay).not.toHaveBeenCalled();
+  });
+
+  it("with audio the chat stays accessible (lang, no Thai in English)", async () => {
+    const { d, container } = await openWithAudio(fakeAudio(true));
+    await say(d, "Hi!");
+    expect(missingLangEn(container)).toEqual([]);
+    expect(thaiUnderEn(container)).toEqual([]);
   });
 });

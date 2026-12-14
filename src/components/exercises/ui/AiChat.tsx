@@ -10,6 +10,7 @@
 // - The transcript lives in this component's state only (the server stores nothing): leaving the step throws it away.
 // - Every string from the model is rendered as React text (escaped), never as HTML or markdown (plan 3.10).
 import { useContext, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { PlayButtons, useExerciseAudio, type ExerciseAudio } from "@/components/audio/AudioControls";
 import { buttonClass } from "@/components/ui/button-styles";
 import { buildConversationRequest, chatCanRetry, chatProblemText, type ChatProblem } from "@/lib/conversation/client";
 import {
@@ -162,11 +163,7 @@ export function AiChat({ exerciseId, ready }: { exerciseId: string; ready: boole
       ) : (
         <>
           {entries.length === 0 && phase === "open" ? <p className="text-sm leading-relaxed text-muted"><MixedText text={START} /></p> : null}
-          {entries.length > 0 ? (
-            <ol aria-label="คุยกับ AI" className="flex min-w-0 flex-col gap-3 break-words">
-              {entries.map((e, i) => (e.role === "learner" ? <LearnerLine key={i} text={e.text} /> : <AiLine key={i} entry={e} />))}
-            </ol>
-          ) : null}
+          <Transcript entries={entries} />
           <div ref={tail} className="flex flex-col gap-3">
             {loading ? <p className="text-sm leading-relaxed text-muted"><MixedText text={TYPING} /></p> : null}
             {problem ? (
@@ -220,6 +217,24 @@ export function AiChat({ exerciseId, ready }: { exerciseId: string; ready: boole
   );
 }
 
+/** What the device voice is checked with, once per chat (a fixed line: the replies are not known yet). */
+const VOICE_SAMPLE = "Hello.";
+
+/**
+ * The transcript. Mounted when the chat opens, so the device voice (the free one, never paid TTS) is checked once then,
+ * not before (a closed chat does nothing) and not once per bubble. The list only grows, so index keys keep every earlier
+ * bubble (and a voice it is playing) mounted when a reply arrives. Unmounting (leaving the step) stops the voice.
+ */
+function Transcript({ entries }: { entries: Entry[] }) {
+  const audio = useExerciseAudio(VOICE_SAMPLE);
+  if (entries.length === 0) return null;
+  return (
+    <ol aria-label="คุยกับ AI" className="flex min-w-0 flex-col gap-3 break-words">
+      {entries.map((e, i) => (e.role === "learner" ? <LearnerLine key={i} text={e.text} /> : <AiLine key={i} entry={e} audio={audio} />))}
+    </ol>
+  );
+}
+
 function LearnerLine({ text }: { text: string }) {
   return (
     <li className="ml-8 flex flex-col gap-1 rounded-[20px] bg-surface px-4 py-3">
@@ -229,13 +244,15 @@ function LearnerLine({ text }: { text: string }) {
   );
 }
 
-/** The AI's line: English, its Thai gloss, and at most one gentle correction of the learner's last line (advice, not a mark). */
-function AiLine({ entry }: { entry: Extract<Entry, { role: "ai" }> }) {
+/** The AI's line: English (with ฟัง/ฟังช้า from the device voice), its Thai gloss, and at most one gentle correction of the learner's last line (advice, not a mark). */
+function AiLine({ entry, audio }: { entry: Extract<Entry, { role: "ai" }>; audio: ExerciseAudio }) {
   const c = entry.correction;
   return (
     <li className="mr-8 flex flex-col gap-1 rounded-[20px] bg-card px-4 py-3">
       <p className="text-sm font-medium text-muted"><span lang="en">AI</span></p>
       <p lang="en" className="text-[17px] leading-[1.4] text-fg">{entry.text}</p>
+      {/* the English reply only, on a tap only (never auto-played); no wrapper at all without a voice, so no gap */}
+      {audio.unavailable ? null : <span className="mt-1 self-start"><PlayButtons audio={audio} text={entry.text} named /></span>}
       {entry.th.trim() !== "" ? <p className="text-sm leading-relaxed text-muted"><MixedText text={entry.th} /></p> : null}
       {c ? (
         <div data-testid="ai-chat-correction" className="mt-2 flex flex-col gap-1">
