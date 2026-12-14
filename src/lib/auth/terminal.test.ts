@@ -5,7 +5,7 @@
 import { EventEmitter } from "node:events";
 import { describe, expect, it, vi } from "vitest";
 import { MAX_PASSWORD_CODE_POINTS } from "./password";
-import { installTerminalRestore, pipeInputAllowed, PromptCancelled, readHidden, readPipeLines, readVisibleLine } from "./terminal";
+import { InputRefused, installTerminalRestore, pipeInputAllowed, PromptCancelled, readHidden, readPipeLines, readVisibleLine, VISIBLE_MAX_CODE_POINTS } from "./terminal";
 
 class FakeTty extends EventEmitter {
   isTTY = true;
@@ -71,12 +71,12 @@ describe("readHidden", () => {
     expect(tty.listenerCount("data")).toBe(0);
   });
 
-  it("backspace (DEL and ^H) removes the last code point, Ctrl-U the whole line", async () => {
+  it("backspace (DEL and ^H) removes a whole grapheme cluster (Thai base + tone mark + vowel), Ctrl-U the whole line", async () => {
     const tty = new FakeTty();
     const p = readHidden(tty, fakeOut(), "");
     await flush();
-    tty.type("abcx\x7f", "y\b", "d", "\x15", "น้ำ", "\x7f", "x\r");
-    expect(await p).toBe("น้x");
+    tty.type("abcx\x7f", "y\b", "d", "\x15", "กน\u0e49\u0e33", "\x7f", "x\r");
+    expect(await p).toBe("กx");
   });
 
   it("a Thai character split across two chunks is decoded whole", async () => {
@@ -88,12 +88,45 @@ describe("readHidden", () => {
     expect(await p).toBe("รหัสลับมาก");
   });
 
-  it("arrow keys and other escape sequences, tabs and control characters are ignored", async () => {
+  it.each([
+    ["Tab", "\t"],
+    ["Ctrl-A", "\x01"],
+    ["an arrow key", "\x1b[A"],
+    ["Ctrl+arrow", "\x1b[1;5C"],
+    ["SS3 arrow", "\x1bOB"],
+    ["a C1 control", "\u0085"],
+    ["Ctrl-D after text", "\x04"],
+  ])("%s is not silently dropped: the entry is refused at Enter (InputRefused), raw mode off", async (_n, key) => {
     const tty = new FakeTty();
     const p = readHidden(tty, fakeOut(), "");
     await flush();
-    tty.type("ab", "\x1b[A", "\x1b[1;5C", "\x1bOB", "\t", "\x01", "cd\r");
-    expect(await p).toBe("abcd");
+    tty.type("ab", key, "cdefgh\r");
+    const e = await p.then(() => null, (x: unknown) => x);
+    expect(e).toBeInstanceOf(InputRefused);
+    expect((e as Error).message).toContain("รหัสผ่านมีอักขระที่พิมพ์ไม่ได้ ลองใหม่");
+    expect((e as Error).message).not.toMatch(/abcd/);
+    expect(tty.isRaw).toBe(false);
+  });
+
+  it("a lone ESC does not swallow the Enter that follows (the entry ends, refused)", async () => {
+    const tty = new FakeTty();
+    const p = readHidden(tty, fakeOut(), "");
+    await flush();
+    tty.type("abcdefgh", "\x1b", "\r");
+    await expect(p).rejects.toBeInstanceOf(InputRefused);
+    const t2 = new FakeTty();
+    const p2 = readHidden(t2, fakeOut(), "");
+    await flush();
+    t2.type("abc", "\x1b[", "\r");
+    await expect(p2).rejects.toBeInstanceOf(InputRefused);
+  });
+
+  it("Ctrl-C cancels even inside an escape sequence", async () => {
+    const tty = new FakeTty();
+    const p = readHidden(tty, fakeOut(), "");
+    await flush();
+    tty.type("ab\x1b", "\x03");
+    await expect(p).rejects.toBeInstanceOf(PromptCancelled);
   });
 
   it("Ctrl-C cancels: rejects with PromptCancelled, raw mode off, listener gone", async () => {
@@ -106,19 +139,13 @@ describe("readHidden", () => {
     expect(tty.listenerCount("data")).toBe(0);
   });
 
-  it("Ctrl-D cancels on an empty line and is ignored after text; the end of input cancels", async () => {
+  it("Ctrl-D cancels on an empty line; the end of input cancels", async () => {
     const a = new FakeTty();
     const pa = readHidden(a, fakeOut(), "");
     await flush();
     a.type("\x04");
     await expect(pa).rejects.toBeInstanceOf(PromptCancelled);
     expect(a.isRaw).toBe(false);
-
-    const b = new FakeTty();
-    const pb = readHidden(b, fakeOut(), "");
-    await flush();
-    b.type("abc\x04def\r");
-    expect(await pb).toBe("abcdef");
 
     const c = new FakeTty();
     const pc = readHidden(c, fakeOut(), "");
@@ -137,12 +164,19 @@ describe("readHidden", () => {
     expect(await p).toBe("first-one");
   });
 
-  it("a huge paste is kept only up to one code point over the cap (the rule then says too long)", async () => {
+  it("over-long input is refused at Enter, never truncated (and not kept in memory past the cap)", async () => {
     const tty = new FakeTty();
     const p = readHidden(tty, fakeOut(), "");
     await flush();
-    tty.type("a".repeat(MAX_PASSWORD_CODE_POINTS * 3), "\r");
-    expect([...(await p)].length).toBe(MAX_PASSWORD_CODE_POINTS + 1);
+    tty.type("a".repeat(MAX_PASSWORD_CODE_POINTS + 1), "\r");
+    const e = await p.then(() => null, (x: unknown) => x);
+    expect(e).toBeInstanceOf(InputRefused);
+    expect((e as Error).message).toContain(String(MAX_PASSWORD_CODE_POINTS));
+    const t2 = new FakeTty();
+    const p2 = readHidden(t2, fakeOut(), "");
+    await flush();
+    t2.type("a".repeat(MAX_PASSWORD_CODE_POINTS), "\r");
+    expect([...(await p2)].length).toBe(MAX_PASSWORD_CODE_POINTS);
   });
 
   it("refuses a stream that is not a terminal (no hidden prompt without raw mode)", async () => {
@@ -152,25 +186,57 @@ describe("readHidden", () => {
   });
 });
 
-describe("readVisibleLine (a name, a number: the terminal echoes it in its normal mode)", () => {
-  it("returns the line without the line end and never touches raw mode", async () => {
+describe("readVisibleLine (a name, a number): the same line editor in raw mode, echoing (no dependence on the pty's IUTF8)", () => {
+  it("echoes what is typed, returns the line on Enter, raw on before the prompt and off after", async () => {
+    const tty = new FakeTty();
+    const out = fakeOut(tty);
+    const p = readVisibleLine(tty, out, "ชื่อ: ");
+    await flush();
+    tty.type("Ploy Chan\r");
+    expect(await p).toBe("Ploy Chan");
+    expect(tty.log.indexOf("raw:true")).toBeLessThan(tty.log.findIndex((l) => l.startsWith("write:ชื่อ")));
+    expect(tty.isRaw).toBe(false);
+    expect(out.text()).toContain("Ploy Chan");
+    expect(out.text().endsWith("\n")).toBe(true);
+    expect(tty.listenerCount("data")).toBe(0);
+  });
+
+  it("backspace removes a whole Thai grapheme and redraws the line (no half character left on screen)", async () => {
     const tty = new FakeTty();
     const out = fakeOut();
     const p = readVisibleLine(tty, out, "ชื่อ: ");
     await flush();
-    tty.type("Ploy Chan\r\n");
-    expect(await p).toBe("Ploy Chan");
-    expect(tty.log.filter((l) => l.startsWith("raw"))).toEqual([]);
-    expect(out.text()).toBe("ชื่อ: ");
-    expect(tty.listenerCount("data")).toBe(0);
+    tty.type("พลอยน\u0e49\u0e33", "\x7f", "\r");
+    expect(await p).toBe("พลอย");
+    // the redraw: carriage return, clear the line, the prompt and the text again
+    expect(out.text()).toContain("\r\x1b[2Kชื่อ: พลอย");
   });
 
-  it("the end of input (Ctrl-D) cancels", async () => {
+  it("a control character or escape sequence refuses the entry at Enter (Thai message); over-long is refused", async () => {
+    const tty = new FakeTty();
+    const p = readVisibleLine(tty, fakeOut(), "");
+    await flush();
+    tty.type("Pl\toy\r");
+    await expect(p).rejects.toBeInstanceOf(InputRefused);
+    const t2 = new FakeTty();
+    const p2 = readVisibleLine(t2, fakeOut(), "");
+    await flush();
+    t2.type("x".repeat(VISIBLE_MAX_CODE_POINTS + 1), "\r");
+    await expect(p2).rejects.toBeInstanceOf(InputRefused);
+  });
+
+  it("Ctrl-C and the end of input cancel", async () => {
     const tty = new FakeTty();
     const p = readVisibleLine(tty, fakeOut(), "");
     await flush();
     tty.emit("end");
     await expect(p).rejects.toBeInstanceOf(PromptCancelled);
+    const t2 = new FakeTty();
+    const p2 = readVisibleLine(t2, fakeOut(), "");
+    await flush();
+    t2.type("Pl\x03");
+    await expect(p2).rejects.toBeInstanceOf(PromptCancelled);
+    expect(t2.isRaw).toBe(false);
   });
 });
 

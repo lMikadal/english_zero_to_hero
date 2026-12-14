@@ -306,7 +306,7 @@ describe("static guard: no docker call in scripts/prod reads the terminal by acc
     );
     // the ONE exception: users.sh gives the terminal to the account commands on purpose (a hidden password prompt); it runs
     // in the foreground and refuses without a terminal (describe "users.sh" below)
-    expect(bare).toEqual(['users.sh: exec $COMPOSE_CMD run --rm $pipe_env migrate node users.mjs "$cmd"']);
+    expect(bare).toEqual(['users.sh: exec $COMPOSE_CMD run --rm --no-deps $pipe_env migrate node users.mjs "$cmd"']);
   });
 
   it("every bare `docker` / `$docker_cmd` call is given its stdin too", () => {
@@ -471,6 +471,11 @@ describe("users.sh: the account commands get the terminal", () => {
     fs.writeFileSync(
       bin,
       `#!/bin/sh
+if [ "$1" = ps ]; then
+  echo "ARGS $*" >> "${path.join(tmp, "calls.log")}"
+  [ -n "\${FAKE_DB_DOWN:-}" ] || echo abc123
+  exit 0
+fi
 {
   echo "ARGS $*"
   if [ -t 0 ]; then echo "stdin=terminal"; else echo "stdin=other"; fi
@@ -491,7 +496,7 @@ exit 0
     const r = onTerminal(`${sh("users.sh", cmd)}; echo rc=$?`, usersEnv("prod"));
     expect(r.out, r.out).toContain("rc=0");
     const c = calls();
-    expect(c).toContain(`ARGS run --rm migrate node users.mjs ${cmd}`);
+    expect(c).toContain(`ARGS run --rm --no-deps migrate node users.mjs ${cmd}`);
     expect(c).toContain("stdin=terminal");
     expect(c).toContain("group=foreground");
     expect(c).not.toMatch(/ -T\b|CI=/);
@@ -510,7 +515,7 @@ exit 0
   it("the ci project with a pipe (the CI test path): compose gets the pipe and CI=true, nothing else does", () => {
     const r = spawnSync("sh", [script("users.sh"), "owner"], { env: usersEnv("ci") as unknown as NodeJS.ProcessEnv, input: "Ploy\nx\nx\n", encoding: "utf8" });
     expect(r.status, r.stderr).toBe(0);
-    expect(calls()).toMatch(/ARGS run --rm -T -e CI=true migrate node users\.mjs owner/);
+    expect(calls()).toMatch(/ARGS run --rm --no-deps -T -e CI=true migrate node users\.mjs owner/);
     // on a terminal the ci project is like any other: no CI=true
     fs.rmSync(path.join(tmp, "calls.log"));
     onTerminal(`${sh("users.sh", "owner")}`, usersEnv("ci"));
@@ -520,8 +525,17 @@ exit 0
   it("list needs no terminal: -T and no stdin, on a terminal or not", () => {
     const r = onTerminal(`${sh("users.sh", "list")}; echo rc=$?`, usersEnv("prod"));
     expect(r.out, r.out).toContain("rc=0");
-    expect(calls()).toContain("ARGS run --rm -T migrate node users.mjs list");
+    expect(calls()).toContain("ARGS run --rm --no-deps -T migrate node users.mjs list");
     expect(calls()).toContain("stdin=other");
+  });
+
+  it.each(["owner", "password", "list"])("%s with the database not running: never starts it (--no-deps), says to start the app first", (cmd) => {
+    const r = onTerminal(`${sh("users.sh", cmd)}; echo rc=$?`, { ...usersEnv("prod"), FAKE_DB_DOWN: "1" });
+    expect(r.out, r.out).toContain("rc=1");
+    expect(r.out).toContain("make prod-up");
+    expect(r.out).toMatch(/แอปไม่ได้เปิดอยู่/);
+    expect(calls()).toMatch(/ARGS ps --status running -q postgres/);
+    expect(calls()).not.toMatch(/ARGS (run|up|start)/);
   });
 
   it.each([["add"], ["remove"], [""], ["owner extra"]])("refuses %j (exit 2, compose never called)", (args) => {

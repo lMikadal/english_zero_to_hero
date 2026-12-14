@@ -3,6 +3,7 @@
 // (docs/plans/login-plan.md C, PR 2). Keys are written only after the prompt has appeared, as a person types: anything the
 // terminal echoed would be in the transcript. After every run `stty -a` shows the terminal was put back (echo, icanon).
 import { spawn, spawnSync } from "node:child_process";
+import fs from "node:fs";
 import path from "node:path";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanDatabase, connectTestDb, testDatabaseUrl } from "@/db/test-utils";
@@ -31,14 +32,18 @@ function env(extra: Record<string, string> = {}): NodeJS.ProcessEnv {
  * Runs `command` on a pseudo-terminal. `keys`: [text that must have appeared, keys to type then]. Resolves with the whole
  * transcript (\r removed) and the exit code of `script` (= the command's).
  */
-function onTerminal(command: string, keys: [RegExp, string][], e = env()): Promise<{ out: string; code: number | null }> {
+function onTerminal(command: string, keys: [RegExp, string][], e = env(), after?: (out: string) => boolean): Promise<{ out: string; code: number | null }> {
   return new Promise((resolve, reject) => {
     const child = spawn("script", ["-qec", command, "/dev/null"], { env: e, stdio: ["pipe", "pipe", "pipe"] });
     let out = "";
     let seen = 0; // how much of the transcript earlier prompts have used up
+    let afterDone = false;
     const step = () => {
       const next = keys[0];
-      if (!next) return;
+      if (!next) {
+        if (after && !afterDone) afterDone = after(out.slice(seen));
+        return;
+      }
       const rest = out.slice(seen);
       const m = rest.match(next[0]);
       if (!m) return;
@@ -96,6 +101,32 @@ describe("scripts/users.ts on a terminal", () => {
     expect(r.out, r.out).toContain("rc=130");
     expect(r.out).toMatch(/ยกเลิก/);
     expect(r.out).not.toContain("half");
+    echoRestored(r.out);
+    expect(await owner()).toBeUndefined();
+  });
+
+  it("SIGTERM while the hidden prompt is open (raw mode on): terminal restored, nothing written, exit 143", async () => {
+    const killer = (out: string) => {
+      if (!/อีกครั้ง.*: $/m.test(out)) return false;
+      // every process of this program (tsx and its node child), as a stop from outside would
+      for (const pid of fs.readdirSync("/proc").filter((d) => /^\d+$/.test(d))) {
+        let cmd = "";
+        try {
+          cmd = fs.readFileSync(`/proc/${pid}/cmdline`, "utf8");
+        } catch {
+          continue;
+        }
+        if (cmd.includes(program) && cmd.includes("owner") && !cmd.includes("stty")) process.kill(Number(pid), "SIGTERM");
+      }
+      return true;
+    };
+    const r = await onTerminal(run("owner"), [
+      [/login name\)?: $/m, "Ploy\r"],
+      [/รหัสผ่าน.*: $/m, `${PW}\r`],
+    ], env(), killer);
+    expect(r.out, r.out).toMatch(/rc=143/);
+    expect(r.out).toMatch(/ยกเลิก/);
+    expect(r.out).not.toContain(PW.slice(0, 7));
     echoRestored(r.out);
     expect(await owner()).toBeUndefined();
   });

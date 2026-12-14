@@ -6,10 +6,10 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { profiles, user } from "@/db/schema";
 import { cleanDatabase, connectTestDb } from "@/db/test-utils";
 import { setLoginName, setPassword } from "./accounts";
-import { AuthStoreError } from "./errors";
+import { AuthStoreError, OwnerTakenError } from "./errors";
 import { verifyPassword } from "./password";
 import { createSession } from "./session";
-import { PromptCancelled } from "./terminal";
+import { InputRefused, PromptCancelled } from "./terminal";
 import { describeError, listCommand, ownerCommand, passwordCommand, type AccountIO } from "./user-commands";
 
 const { sql, db } = connectTestDb();
@@ -150,6 +150,25 @@ describe("user-owner", () => {
   });
 });
 
+describe("user-owner: refusals the review asked for", () => {
+  it("another learner is already the owner: refused before any question, clear Thai message, nothing written", async () => {
+    await db.insert(user).values({ id: "b", name: "B", email: "b@example.com", isOwner: true });
+    const s = scripted(["Ploy", PW, PW]);
+    expect(await ownerCommand(db, s.io, T0)).toBe(1);
+    expect(s.prompts).toEqual([]);
+    expect(s.text()).toMatch(/มีเจ้าของอีกคนอยู่แล้ว/);
+    expect(await row()).toBeUndefined();
+  });
+
+  it("an entry the line editor refused (unprintable character, too long) is explained and asked again", async () => {
+    const s = scripted([new InputRefused("ชื่อมีอักขระที่พิมพ์ไม่ได้ ลองใหม่"), "Ploy", new InputRefused("รหัสผ่านมีอักขระที่พิมพ์ไม่ได้ ลองใหม่"), PW, PW]);
+    expect(await ownerCommand(db, s.io, T0)).toBe(0);
+    expect(s.text()).toContain("ชื่อมีอักขระที่พิมพ์ไม่ได้ ลองใหม่");
+    expect(s.text()).toContain("รหัสผ่านมีอักขระที่พิมพ์ไม่ได้ ลองใหม่");
+    expect(await verifyPassword(PW, await hashOf())).toBe(true);
+  });
+});
+
 describe("user-password", () => {
   async function twoLearners() {
     await ownerCommand(db, scripted(["Ploy", PW, PW]).io, T0);
@@ -226,6 +245,25 @@ describe("user-list", () => {
   });
 });
 
+describe("describeError: what the owner can do about it", () => {
+  it.each(["42P01", "42703"])("%s (a table or column is missing): the database is not updated yet, run make prod-update (dev: make db-migrate)", (code) => {
+    const m = describeError(new AuthStoreError("list accounts", code));
+    expect(m).toMatch(/ฐานข้อมูลยังไม่ได้อัปเดต/);
+    expect(m).toContain("make prod-update");
+    expect(m).toContain("make db-migrate");
+  });
+  it("the one-owner conflict and the other known constraints get Thai messages, not a bare code", () => {
+    expect(describeError(new OwnerTakenError())).toMatch(/มีเจ้าของอีกคนอยู่แล้ว/);
+    expect(describeError(new AuthStoreError("x", "23505"))).toMatch(/ซ้ำ/);
+    expect(describeError(new AuthStoreError("x", "23503"))).toMatch(/ไม่พบ/);
+    expect(describeError(new AuthStoreError("x", "23514"))).toMatch(/ไม่ผ่านกติกา/);
+    expect(describeError(new AuthStoreError("x", "40001"))).toMatch(/ลองใหม่/);
+  });
+  it("cannot connect: start the app first (make prod-up)", () => {
+    expect(describeError(Object.assign(new Error("x"), { code: "ENOTFOUND" }))).toMatch(/make prod-up/);
+  });
+});
+
 describe("describeError: short messages only, never the database's own text", () => {
   it("database errors keep the label and code, connection errors name the cause, anything else only its class", () => {
     expect(describeError(new AuthStoreError("set password", "23505"))).toMatch(/23505/);
@@ -235,5 +273,16 @@ describe("describeError: short messages only, never the database's own text", ()
     const odd = new TypeError("params: scrypt$15$8$1$abc$def tomato soup 42");
     expect(describeError(odd)).toContain("TypeError");
     expect(describeError(odd)).not.toMatch(/scrypt|tomato/);
+  });
+});
+
+describe("setOwnerAccount: the one-owner index (a race the early check missed)", () => {
+  it("another owner appearing between the check and the write: OwnerTakenError, nothing of local changed", async () => {
+    const { ensureLocalUser } = await import("@/lib/server/current-user");
+    const { setOwnerAccount } = await import("./accounts");
+    await ensureLocalUser(db, T0);
+    await db.insert(user).values({ id: "b", name: "B", email: "b@example.com", isOwner: true });
+    await expect(setOwnerAccount(db, "local", "Ploy", PW, T0)).rejects.toBeInstanceOf(OwnerTakenError);
+    expect(await row()).toMatchObject({ login_name: null, is_owner: false, hash: null });
   });
 });
