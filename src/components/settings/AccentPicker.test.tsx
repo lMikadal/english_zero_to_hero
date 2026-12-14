@@ -34,6 +34,7 @@ describe("AccentPicker", () => {
     expect(init.method).toBe("POST");
     expect(JSON.parse(init.body as string)).toEqual({ accent: "uk" });
     expect(new Headers(init.headers).get("content-type")).toBe("application/json");
+    expect(new Headers(init.headers).get("learner-claim")).toBe("local"); // through apiFetch (login plan F.2)
     expect(refresh).toHaveBeenCalledTimes(1);
   });
 

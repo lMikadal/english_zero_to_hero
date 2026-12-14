@@ -78,6 +78,26 @@ describe("PendingQueueCard", () => {
     expect(thaiUnderEn(container)).toEqual([]);
   });
 
+  // docs/plans/login-plan.md F.4 (PR 3): another learner's answers waiting on this device are told, never discarded here.
+  it("another learner's waiting answers: says whose and how many, with no discard button for them", () => {
+    render(<PendingQueueCard sink={fakeSink({ others: [{ id: "b2", name: "บี", count: 2 }] }).sink} />);
+    const card = screen.getByRole("region", { name: "รายการที่รอส่ง" });
+    expect(card).toHaveTextContent("มีคำตอบของ บี 2 รายการรอส่งในเครื่องนี้ จะส่งเมื่อ บี เข้าสู่ระบบในเครื่องนี้");
+    expect(card).not.toHaveTextContent("ยังไม่ได้ส่งขึ้นเซิร์ฟเวอร์");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("own and others' together: the discard names only the learner's own count and leaves the others' notice", () => {
+    const f = fakeSink({ pending: 3, pendingAttempts: 3, oldestAt: at, others: [{ id: "b2", name: "บี", count: 2 }, { id: "c3", name: "ซี", count: 1 }] });
+    render(<PendingQueueCard sink={f.sink} />);
+    expect(screen.getByText(/มีคำตอบของ ซี 1 รายการ/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "ทิ้งรายการที่ค้างส่ง" }));
+    fireEvent.click(screen.getByRole("button", { name: "ยืนยัน ทิ้ง 3 รายการ" }));
+    expect(f.discardAll).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("region", { name: "รายการที่รอส่ง" })).toHaveTextContent("มีคำตอบของ บี 2 รายการรอส่งในเครื่องนี้");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
   it("writes the time in Thai (Buddhist year)", () => {
     expect(sinceText(at)).toMatch(/ธ\.ค\. 2569/);
   });

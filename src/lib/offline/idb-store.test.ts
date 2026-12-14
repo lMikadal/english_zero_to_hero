@@ -36,6 +36,19 @@ class FakeConn {
         put: (r: QueueRecord) => void rows.set(r.id, r),
         delete: (k: string) => void rows.delete(k),
         clear: () => void rows.clear(),
+        // a cursor over a snapshot of the keys, in key order; each step runs before the transaction completes (as in IndexedDB)
+        openCursor: () => {
+          const keys = [...rows.keys()].sort();
+          const r = { result: null as unknown, onsuccess: null as Handler };
+          let i = 0;
+          const step = () => {
+            const key = keys[i++];
+            r.result = key === undefined ? null : { key, value: rows.get(key), delete: () => void rows.delete(key), continue: () => queueMicrotask(step) };
+            r.onsuccess?.();
+          };
+          queueMicrotask(step);
+          return r;
+        },
       }),
     };
     later(() => tx.oncomplete?.());
@@ -66,13 +79,13 @@ function fakeFactory() {
       return r;
     },
   };
-  return { factory: factory as unknown as IDBFactory, rows, conns, blockNext: () => void (block += 1) };
+  return { factory: factory as unknown as IDBFactory, rows, conns, stores, blockNext: () => void (block += 1) };
 }
 
 const rec = (id: string, at = 1): QueueRecord => ({ id, at, seq: 0, entry: { kind: "attempt", item: { id } as never } });
 
 describe("createIdbQueueStore", () => {
-  it("writes, reads back, deletes (twice is fine) and clears", async () => {
+  it("writes, reads back, deletes (twice is fine) and clears one learner's records", async () => {
     const f = fakeFactory();
     const s = createIdbQueueStore(f.factory);
     await s.put(rec("b"));
@@ -81,9 +94,45 @@ describe("createIdbQueueStore", () => {
     await s.remove("a");
     await s.remove("a");
     expect((await s.load()).map((r) => r.key)).toEqual(["b"]);
-    await s.clear();
+    await s.clearLearner("local");
     expect(await s.load()).toEqual([]);
     expect(f.conns).toHaveLength(1); // one connection reused
+  });
+
+  // docs/plans/login-plan.md F.2 (PR 3): records carry their learner; there is no "clear everything" any more.
+  it("clearLearner deletes only that learner's records (records with no learner are the local learner's) in one transaction", async () => {
+    const f = fakeFactory();
+    const s = createIdbQueueStore(f.factory);
+    const b = { ...rec("b"), learner: { id: "b2", name: "บี" } };
+    const l = { ...rec("l"), learner: { id: "local", name: "x" } };
+    const broken = { ...rec("x"), learner: { id: 7 } } as unknown as QueueRecord;
+    for (const r of [rec("old"), b, l, broken]) await s.put(r);
+    await s.clearLearner("b2");
+    expect((await s.load()).map((r) => r.key)).toEqual(["l", "old", "x"]);
+    await s.clearLearner("local");
+    expect((await s.load()).map((r) => r.key)).toEqual(["x"]); // nobody's: kept
+    expect("clear" in s).toBe(false);
+  });
+
+  it("opens the SAME database version as the build before learners were recorded: no upgrade, so nothing can be lost to one", async () => {
+    // The learner lives inside each record, not in the schema. Raising the version would make every page still open from
+    // the previous build fail to open the queue (VersionError: it asks for 1) and a revert of this PR could never open it again.
+    const f = fakeFactory();
+    const versions: unknown[] = [];
+    const open = f.factory.open.bind(f.factory);
+    (f.factory as unknown as { open: (n: string, v: number) => unknown }).open = (n: string, v: number) => (versions.push(v), open(n, v));
+    const s = createIdbQueueStore(f.factory);
+    await s.load();
+    expect(versions).toEqual([1]);
+  });
+
+  it("an existing queue written by the previous build (records without a learner) is read back unchanged", async () => {
+    const f = fakeFactory();
+    const before = [rec("a", 1), rec("b", 2)];
+    for (const r of before) f.rows.set(r.id, structuredClone(r));
+    f.stores.add("queue"); // the database already exists
+    const s = createIdbQueueStore(f.factory);
+    expect(await s.load()).toEqual(before.map((r) => ({ key: r.id, value: r })));
   });
 
   it("reopens after the system closed the connection (onclose)", async () => {

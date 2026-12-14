@@ -54,12 +54,26 @@ describe("RootLayout service worker", () => {
 // The offline queue (docs/ARCHITECTURE.md 5.1): every page mounts it, so a queue an earlier session left is restored and
 // sent whichever page the learner opens first.
 describe("RootLayout offline queue", () => {
-  it("mounts OfflineQueue in the body of every page", async () => {
-    type El = { type: unknown; props: { children?: unknown } };
+  it("mounts OfflineQueue in the body of every page, wrapping the page so the learner is bound before the page renders", async () => {
+    type El = { type: unknown; props: { children?: unknown; learner?: unknown } };
     const { OfflineQueue } = await import("@/components/pwa/OfflineQueue");
+    const page = { type: "main", props: {} };
+    const html = (await RootLayout({ children: page as never })) as unknown as El;
+    const kids = ([] as unknown[]).concat((html.props.children as El).props.children) as El[];
+    const queue = kids.find((k) => k && typeof k === "object" && k.type === OfflineQueue);
+    expect(queue).toBeDefined();
+    expect(queue!.props.children).toBe(page);
+  });
+
+  // login plan F.2 / PR 3: before login exists the page always belongs to the local learner, and the layout must not touch
+  // the database for it (the offline page /~offline renders in this layout too).
+  it("passes the local learner (no database call)", async () => {
+    type El = { type: unknown; props: { children?: unknown; learner?: unknown } };
+    const { OfflineQueue } = await import("@/components/pwa/OfflineQueue");
+    const { LOCAL_LEARNER } = await import("@/lib/api-client/learner");
     const html = (await RootLayout({ children: null })) as unknown as El;
     const kids = ([] as unknown[]).concat((html.props.children as El).props.children) as El[];
-    expect(kids.some((k) => k && typeof k === "object" && k.type === OfflineQueue)).toBe(true);
+    expect(kids.find((k) => k && typeof k === "object" && k.type === OfflineQueue)?.props.learner).toEqual(LOCAL_LEARNER);
   });
 });
 
