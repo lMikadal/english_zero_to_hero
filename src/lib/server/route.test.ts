@@ -1,8 +1,11 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { MAX_BODY_BYTES, runJsonRoute } from "./route";
+import { NotSignedInError } from "@/lib/auth/errors";
+import { MAX_BODY_BYTES, readJsonBody, runJsonRoute } from "./route";
 
-const req = (body: BodyInit, headers: Record<string, string> = { "content-type": "application/json" }) =>
+// every request from a page carries the page's learner (src/lib/api-client/api-fetch.ts); since login is enforced a request
+// without one is refused (plan L.3), so the default here is a page's request
+const req = (body: BodyInit, headers: Record<string, string> = { "content-type": "application/json", "learner-claim": "local" }) =>
   new Request("http://localhost/api/x", { method: "POST", body, headers });
 
 const okHandler = vi.fn(async (body: unknown) => ({ status: 200 as const, body: { echo: body } }));
@@ -133,10 +136,12 @@ describe("runJsonRoute: learner-claim", () => {
     }
   });
 
-  it("no claim (a page of a build before the claim existed, curl, e2e): accepted while only one learner can exist", async () => {
-    const res = await runJsonRoute(req('{"ok":1}'), spec, deps());
-    expect(res.status).toBe(200);
-    expect(okHandler).toHaveBeenCalledTimes(1);
+  it("no claim (a page of a build before the claim existed, curl): 401 wrong_learner since login is enforced (plan L.3)", async () => {
+    // 401, not 400: the queue of an old page pauses and keeps its items; they go out with a claim once the page reloads
+    const res = await runJsonRoute(req('{"ok":1}', { "content-type": "application/json" }), spec, deps());
+    expect(res.status).toBe(401);
+    expect(await res.json()).toEqual({ error: "wrong_learner" });
+    expect(okHandler).not.toHaveBeenCalled();
   });
 
   it("the claim cannot pick the user: a claim naming someone else never reaches a handler as that user", async () => {
@@ -151,5 +156,37 @@ describe("runJsonRoute: learner-claim", () => {
     const res = await runJsonRoute(req("{}", { "content-type": "application/json", "learner-claim": "b2c1" }), spec, d);
     expect(res.status).toBe(400);
     expect(d.getUserId).not.toHaveBeenCalled();
+  });
+});
+
+// docs/plans/login-plan.md E: getCurrentUserId() throws NotSignedInError when the cookie has no live session (the proxy already
+// answers 401 before a route runs; this is the second layer, e.g. a session deleted between the proxy and the handler).
+describe("runJsonRoute: not signed in", () => {
+  it("NotSignedInError is 401 { error: 'signed_out' }, no-store, not logged as a failure, handler never runs", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const res = await runJsonRoute(req('{"ok":1}'), spec, deps({ getUserId: async () => { throw new NotSignedInError(); } }));
+    expect(res.status).toBe(401);
+    expect(await res.json()).toEqual({ error: "signed_out" });
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(okHandler).not.toHaveBeenCalled();
+    expect(log).not.toHaveBeenCalled();
+  });
+  it("is checked before the claim: a signed-out request with no claim is signed_out", async () => {
+    const res = await runJsonRoute(req('{"ok":1}', { "content-type": "application/json" }), spec, deps({ getUserId: async () => { throw new NotSignedInError(); } }));
+    expect(await res.json()).toEqual({ error: "signed_out" });
+  });
+});
+
+describe("readJsonBody (shared by runJsonRoute and the sign-in routes)", () => {
+  it("returns the parsed body, or the same 415 / 413 / 400 answers", async () => {
+    const ok = await readJsonBody(req('{"a":1}'), () => true);
+    expect(ok).toEqual({ ok: true, body: { a: 1 } });
+    const bad = await readJsonBody(req("{x"), () => true);
+    expect(bad.ok).toBe(false);
+    if (!bad.ok) expect(bad.response.status).toBe(400);
+    const type = await readJsonBody(req("{}", { "content-type": "text/plain" }), () => true);
+    if (!type.ok) expect(type.response.status).toBe(415);
+    const invalid = await readJsonBody(req("{}"), () => false);
+    if (!invalid.ok) expect(await invalid.response.json()).toEqual({ error: "invalid_body" });
   });
 });

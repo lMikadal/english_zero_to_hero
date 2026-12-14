@@ -22,9 +22,10 @@ describe("proxy (the single enforcement point)", () => {
     expect(existsSync(path.join(__dirname, "..", "middleware.ts"))).toBe(false);
     expect(existsSync(path.join(__dirname, "..", "proxy.ts"))).toBe(false);
   });
-  it("feature off: passes every path through", async () => {
+  it("feature off: the device filter lets every path through (public ones pass; the rest then meet the sign-in gate, not a 403)", async () => {
     vi.stubEnv("ALLOWED_IPS", "");
-    for (const p of ["/", "/api/health", "/_next/static/chunks/a.js", "/sw.js"]) {
+    for (const p of ["/", "/day/1", "/api/attempts"]) expect((await proxy(req(p, { "x-ezh-peer": "203.0.113.9" }))).status).not.toBe(403);
+    for (const p of ["/login", "/api/health", "/_next/static/chunks/a.js", "/sw.js"]) {
       const res = await proxy(req(p, { "x-ezh-peer": "203.0.113.9" }));
       expect(res.status).toBe(200);
       expect(res.headers.get("x-middleware-next")).toBe("1");
@@ -52,11 +53,12 @@ describe("proxy (the single enforcement point)", () => {
   });
   it("on: allows the listed device and the host itself", async () => {
     vi.stubEnv("ALLOWED_IPS", "100.101.102.103");
-    expect((await proxy(req("/", { "x-ezh-peer": "172.18.0.1", "x-ezh-xff": "100.101.102.103" }))).status).toBe(200);
+    // a page without a session goes on to the sign-in gate (307), not the device page (403)
+    expect((await proxy(req("/", { "x-ezh-peer": "172.18.0.1", "x-ezh-xff": "100.101.102.103" }))).status).toBe(307);
     expect((await proxy(req("/api/health", { "x-ezh-peer": "172.18.0.1" }))).status).toBe(200);
     expect((await proxy(req("/api/health", { "x-ezh-peer": "127.0.0.1" }))).status).toBe(200);
   });
-  it.each(["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/apple-icon", "/icon", "/install"])(
+  it.each(["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/apple-icon", "/icon"])(
     "on: the listed device gets %s (PWA files pass like any page; iOS fetches the icon from the same device)",
     async (p) => {
       vi.stubEnv("ALLOWED_IPS", "100.101.102.103");

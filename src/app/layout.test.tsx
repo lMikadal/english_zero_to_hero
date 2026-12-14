@@ -2,6 +2,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import RootLayout from "./layout";
 
 const jar = vi.hoisted(() => ({ value: undefined as string | undefined }));
+const learner = vi.hoisted(() => ({ value: null as { id: string; name: string } | null, calls: 0 }));
+vi.mock("@/lib/server/current-user", () => ({
+  layoutLearner: async () => {
+    learner.calls++;
+    return learner.value;
+  },
+}));
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: (n: string) => (n === "ezh-theme" && jar.value ? { name: n, value: jar.value } : undefined) }),
 }));
@@ -65,15 +72,27 @@ describe("RootLayout offline queue", () => {
     expect(queue!.props.children).toBe(page);
   });
 
-  // login plan F.2 / PR 3: before login exists the page always belongs to the local learner, and the layout must not touch
-  // the database for it (the offline page /~offline renders in this layout too).
-  it("passes the local learner (no database call)", async () => {
+  // login plan F.2 / PR 4: the page's learner comes from the session (id + name), through layoutLearner(), which is null on
+  // the public pages (/login, /~offline) without asking the database (src/lib/server/current-user.test.ts)
+  it("passes the signed-in learner from the session", async () => {
     type El = { type: unknown; props: { children?: unknown; learner?: unknown } };
     const { OfflineQueue } = await import("@/components/pwa/OfflineQueue");
-    const { LOCAL_LEARNER } = await import("@/lib/api-client/learner");
+    learner.value = { id: "local", name: "Pim" };
     const html = (await RootLayout({ children: null })) as unknown as El;
     const kids = ([] as unknown[]).concat((html.props.children as El).props.children) as El[];
-    expect(kids.find((k) => k && typeof k === "object" && k.type === OfflineQueue)?.props.learner).toEqual(LOCAL_LEARNER);
+    expect(kids.find((k) => k && typeof k === "object" && k.type === OfflineQueue)?.props.learner).toEqual({ id: "local", name: "Pim" });
+  });
+  it("passes null (nobody signed in: the queue sends nothing) on a public page", async () => {
+    type El = { type: unknown; props: { children?: unknown; learner?: unknown } };
+    const { OfflineQueue } = await import("@/components/pwa/OfflineQueue");
+    learner.value = null;
+    const html = (await RootLayout({ children: null })) as unknown as El;
+    const kids = ([] as unknown[]).concat((html.props.children as El).props.children) as El[];
+    expect(kids.find((k) => k && typeof k === "object" && k.type === OfflineQueue)?.props.learner).toBeNull();
+  });
+  it("no longer hard-codes the local learner", async () => {
+    const fs = await import("node:fs");
+    expect(fs.readFileSync("src/app/layout.tsx", "utf8")).not.toMatch(/LOCAL_LEARNER/);
   });
 });
 

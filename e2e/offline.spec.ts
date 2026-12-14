@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { expect, request, test, type Page } from "@playwright/test";
 import { SLOW, ensureDayOneFinished, expectNoHorizontalScroll, playStep, stepLabel } from "./helpers/day1";
+import { CLAIM } from "./helpers/auth";
 
 test.use({ serviceWorkers: "allow" });
 
@@ -181,7 +182,7 @@ test("offline answers survive closing the page and are sent from the home page o
   await refreshed;
   expect(sent).toEqual(expect.arrayContaining(attempts.map((a) => a.id)));
 
-  const again = await api.post("/api/attempts", { data: { attempts } });
+  const again = await api.post("/api/attempts", { headers: CLAIM, data: { attempts } });
   expect(again.status()).toBe(200);
   const results = ((await again.json()) as { results: { id: string; status: string }[] }).results;
   expect(results.map((r) => r.status)).toEqual(attempts.map(() => "duplicate"));
