@@ -14,7 +14,7 @@ vi.mock("next/headers", () => ({
   }),
 }));
 const profile = vi.hoisted(() => ({ accent: "us" as "us" | "uk" | Error }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: () => {} }) }));
+vi.mock("next/navigation", async (importOriginal) => ({ ...(await importOriginal<typeof import("next/navigation")>()), useRouter: () => ({ refresh: () => {} }) }));
 vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
 const learner = vi.hoisted(() => ({ error: null as Error | null, calls: 0 }));
 vi.mock("@/lib/server/current-user", () => ({
@@ -22,6 +22,11 @@ vi.mock("@/lib/server/current-user", () => ({
     learner.calls++;
     if (learner.error) throw learner.error;
     return "local";
+  },
+  // the account card (login PR 4): the same session read, cached per render in the real module
+  getSignedInLearner: async () => {
+    if (learner.error) throw learner.error;
+    return { id: "local", name: "Pim", isOwner: true };
   },
 }));
 const spend = vi.hoisted(() => ({ result: null as unknown, calls: [] as unknown[][] }));

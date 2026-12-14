@@ -2,7 +2,7 @@
 
 แผนที่สำหรับตรวจการเปลี่ยนแปลงด้วยการรันแอปจริง: แต่ละแถวบอกว่าไปถึงได้อย่างไร, อะไรพิสูจน์ว่าทำงาน และเทสต์ไหนครอบคลุม อัปเดตไฟล์นี้เมื่อเพิ่มหรือเปลี่ยนหน้าจอ/API
 
-เตรียมแอป: `make up` แล้ว `make db-migrate` (ฐานข้อมูล dev ใหม่: `make db-reset CONFIRM=english_zero_to_hero_dev`) เปิด http://localhost:3000 ที่ความกว้าง 360px จบด้วย `make down` ผู้เรียนมีคนเดียว (id `local`) ถูกสร้างเมื่อเปิดหน้าที่อ่านโปรไฟล์ครั้งแรก
+เตรียมแอป: `make up` แล้ว `make db-migrate` (ฐานข้อมูล dev ใหม่: `make db-reset CONFIRM=english_zero_to_hero_dev`) เปิด http://localhost:3000 ที่ความกว้าง 360px จบด้วย `make down` ผู้เรียนมีคนเดียว (id `local`) **ทุกหน้าต้องเข้าสู่ระบบก่อน (login PR 4):** ตั้งบัญชีใน dev ครั้งเดียวด้วย `make user-owner` (พิมพ์ชื่อและรหัสใน terminal) แล้วเข้าที่ `/login` (ดูหัวข้อ "เข้าสู่ระบบ") curl ที่ต้องการ session: เข้าสู่ระบบด้วย `curl -c jar -H 'content-type: application/json' --data-binary @- localhost:3000/api/auth/login` (ส่ง `{"name":...,"password":...}` ทาง stdin) แล้วใช้ `-b jar` และ API ที่เขียนต้องมี header `learner-claim: local`
 ตรวจ DB: `docker compose exec -T postgres psql -U ezh -d english_zero_to_hero_dev -c '...'` (ตาราง `attempts`, `progress`, `streaks`, `activity_days`, `profiles`)
 
 ## หน้าจอ
@@ -121,6 +121,9 @@
 
 | API | เรียกอย่างไร | พิสูจน์ว่าทำงาน | เทสต์ |
 |---|---|---|---|
+| `POST /api/auth/login` | `{"name":"<ชื่อ>","password":"<รหัส>"}` (คีย์สองตัวนี้เท่านั้น) | 200 `{ok:true}` + `Set-Cookie: ezh_session=...; HttpOnly; SameSite=Lax` (+`Secure` เมื่อไม่ใช่เครื่องที่รันแอป); 401 `wrong_credentials` (ชื่อผิดกับรหัสผิดเหมือนกัน); 429 `throttled` + `retryAfterSec` + `Retry-After` (ผิด 5 ครั้งใน 15 นาที); 503 `busy`/`database_unavailable`; 400/415 body ผิด; สาธารณะ | `src/lib/server/auth-handler.test.ts`, `auth-handler.int.test.ts`, `e2e/login.spec.ts` |
+| `POST /api/auth/logout` | ต้องมี session | 200 + cookie ถูกล้าง แถว `sessions` ของเครื่องนี้หาย; ไม่มี session = 401 `signed_out` (จาก proxy); DB ล่ม = 503 และ cookie คงอยู่ | `auth-handler.test.ts`, `auth-handler.int.test.ts`, `e2e/login.spec.ts` |
+| ทุก API อื่น (ยกเว้น `/api/health`) ไม่มี session | `curl -s -X POST localhost:3000/api/attempts` | 401 `{"error":"signed_out"}`; มี session แต่ไม่มี header `learner-claim` = 401 `wrong_learner` | `src/lib/auth/gate.test.ts`, `src/proxy.auth.test.ts`, `src/lib/server/route.test.ts` |
 | `GET /api/health` | `curl -s localhost:3000/api/health` | `{"ok":true}` HTTP 200; ไม่แตะ DB (`select count(*) from "user"` ยังเป็น 0 ถ้ายังไม่เปิดหน้าใด) | `src/app/api/health/route.test.ts` |
 | `POST /api/attempts` | body `{"attempts":[AttemptInput...]}` (ดู `src/lib/attempts/contract.ts`) | 200 `{results:[{status:"created"|"duplicate"|"rejected"...}]}`; แถวใน `attempts` ตาม id (ซ้ำ id = แถวเดียว); 400 body ผิด, 415 ไม่ใช่ JSON | `src/lib/server/attempts-handler.int.test.ts`, `src/app/api/routes.test.ts` (`source:"practice"`: วันที่ done → `created`; ยังไม่ done → `rejected` `not_finished`; ไม่แตะ `progress`), `src/lib/server/attempts-handler.checkpoint.int.test.ts` (ผลของ `c030-…` เป็นแค่ `{id,status}` ไม่มี `correct`/`score`; ข้อเดิมรอบเดิมครั้งที่สอง → `rejected` `already_answered`; `c030-…` ต้องมา `source:"checkpoint"`/`"checkpoint_retake"` และ `attemptNo:1` ไม่งั้น `invalid`; `d…` ใช้สอง source นี้ไม่ได้; วัน 30 done → `created` ไม่ done → `not_finished`; ตอบข้อเดิมครั้งที่สอง → แถว `checkpoint_retake`; `d031-…` ขณะกั้น → `locked_day`; ไม่แตะ `progress`) |
 | `POST /api/lessons/complete` | `{"day":1,"sessionId":"<uuid>","completedAt":"<ISO>"}` | 200 `{progress, streak, currentDay, pendingCheckpoint}` (`pendingCheckpoint` = A ของแบบทดสอบประจำเดือนที่กั้นวัน A+1 อยู่ ไม่งั้น `null`; จบวัน 30 โดยมีไฟล์ `content/checkpoints/checkpoint-030.json` → `30`); เรียกซ้ำได้ผลเดิม; 409 `locked_day` เมื่อวันถูกล็อก (รวมจบวัน 31 ก่อนสอบ); แถว `progress` = done | `src/lib/server/complete-handler.int.test.ts`, `src/lib/server/complete-handler.checkpoint.int.test.ts` |
@@ -226,16 +229,35 @@ make stage-down     # เมื่อเสร็จ: ลบชุดทดล�
 
 เทสต์: `scripts/prod/prod-scripts.test.ts` (ตรวจรหัสผ่าน, backup/restore/prune/verify/pre-update, ต้องมี `CONFIRM`, ห้าม `-v` กับ prod), `src/db/migration-safety.test.ts` (migration ที่ลบข้อมูลต้องมี `-- destructive: reviewed`), job `prod-image` ใน CI
 
+## เข้าสู่ระบบ (login PR 4)
+
+ด่านอยู่ที่ `src/proxy.ts` → `src/lib/auth/gate.ts` path สาธารณะ: `src/lib/auth/public-paths.ts` (รายละเอียด `docs/ARCHITECTURE.md` 4.2)
+
+| หน้าจอ / เหตุการณ์ | ไปถึงอย่างไร | พิสูจน์ว่าทำงาน | เทสต์ |
+|---|---|---|---|
+| ยังไม่เข้าสู่ระบบ | เปิดหน้าใดก็ได้ เช่น `/day/3?x=1` ในหน้าต่างส่วนตัว | 307 ไป `/login?next=%2Fday%2F3%3Fx%3D1`; `/api/...` ได้ 401 `signed_out`; `/api/health`, `/sw.js`, `/~offline`, ไอคอน, manifest, `/_next/static/*` เปิดได้ | `src/lib/auth/gate.test.ts`, `src/proxy.auth.test.ts`, `src/lib/auth/next-path.test.ts`, `e2e/login.spec.ts` |
+| ครั้งแรก (ยังไม่มีบัญชีที่ตั้งรหัส) | ฐานข้อมูลที่ยังไม่เคย `make user-owner` แล้วเปิด `/` | h1 "ยังไม่ได้ตั้งบัญชี", "เจ้าของแอปพิมพ์คำสั่งนี้บนเครื่องที่รันแอป แล้วตั้งชื่อและรหัสผ่าน:", `<code>make prod-user-owner</code>`, "(แอปที่ใช้พัฒนา: make user-owner)", "ข้อมูลเดิมทั้งหมดอยู่ในบัญชีนี้ ตั้งเสร็จแล้วแตะ “ลองใหม่”", ปุ่ม "ลองใหม่" → `/login`; ไม่มีฟอร์ม ไม่มีเมนู | `src/app/login/page.test.tsx` |
+| หน้า `/login` | หลัง `make user-owner` เปิด `/` | h1 "เข้าสู่ระบบ"; ช่อง "ชื่อ" (`autocomplete=username`, ไม่ขึ้นตัวใหญ่เอง) และ "รหัสผ่าน" (`current-password`) + ปุ่ม "แสดงรหัส"/"ซ่อนรหัส"; ปุ่ม "เข้าสู่ระบบ" (ระหว่างส่ง "กำลังเข้าสู่ระบบ…"); "ลืมรหัสผ่าน: เจ้าของแอปตั้งรหัสใหม่ได้ด้วยคำสั่ง make prod-user-password บนเครื่องที่รันแอป"; ไม่มีแถบเมนู; 360px ไม่มี scroll แนวนอน | `src/components/auth/LoginForm.test.tsx`, `e2e/login.spec.ts` |
+| รหัสผิด / ชื่อไม่มี | พิมพ์ผิด | `role=alert` "ชื่อหรือรหัสผ่านไม่ถูกต้อง" (สองกรณีเหมือนกัน), ช่องรหัสว่างและได้ focus ชื่อคงอยู่ | `LoginForm.test.tsx`, `e2e/login.spec.ts` |
+| ผิดหลายครั้ง | ผิด 5 ครั้งใน 15 นาที | "พิมพ์ผิดหลายครั้ง ลองใหม่ได้ในอีก N นาที" ปุ่มกดไม่ได้จนครบเวลา | `LoginForm.test.tsx`, `auth-handler.int.test.ts` |
+| ข้อความอื่น | — | ช่องว่าง: "พิมพ์ชื่อและรหัสผ่านก่อน"; 503 busy: "ระบบไม่ว่างชั่วคราว ลองใหม่อีกครั้งในไม่กี่วินาที"; DB ล่ม: "เชื่อมต่อฐานข้อมูลไม่ได้ ลองใหม่อีกครั้ง"; ติดต่อไม่ได้: "ติดต่อแอปไม่ได้ ตรวจการเชื่อมต่อแล้วลองใหม่"; ออฟไลน์: "เข้าสู่ระบบต้องต่ออินเทอร์เน็ต" (ปุ่มปิด); ล้าง cache ไม่ได้: "ล้างข้อมูลเก่าในเครื่องนี้ไม่สำเร็จ จึงยังไม่เปิดแอป ปิดแอปแล้วเปิดใหม่ แล้วเข้าสู่ระบบอีกครั้ง" | `LoginForm.test.tsx` |
+| เข้าสำเร็จ | ชื่อ+รหัสถูก | โหลดหน้าใหม่ทั้งหน้าไปที่ `next` (ไม่มี = `/`); cookie `ezh_session` HttpOnly, SameSite=Lax (localhost ไม่มี Secure) | `LoginForm.test.tsx`, `e2e/login.spec.ts` |
+| บัญชี / ออกจากระบบ | `/settings` บนสุด | การ์ด "บัญชี": "เข้าสู่ระบบในชื่อ <ชื่อ>" + ป้าย "เจ้าของ", ปุ่ม "ออกจากระบบ" → `/login` (cookie เดิมใช้ไม่ได้อีก); มีคำตอบรอส่ง N: แตะแล้วขึ้น "มี N รายการยังไม่ได้ส่ง จะส่งเมื่อคุณเข้าสู่ระบบอีกครั้งในเครื่องนี้" + "ออกจากระบบเลย" / "ยกเลิก" (รายการเก็บไว้ในเครื่อง); ไม่สำเร็จ: "ออกจากระบบไม่สำเร็จ ลองใหม่อีกครั้ง"; ออฟไลน์: "ออกจากระบบต้องต่ออินเทอร์เน็ต" | `src/components/settings/AccountCard.test.tsx`, `e2e/login.spec.ts` |
+| session หายระหว่างใช้ | `make user-password` ระหว่างที่หน้าเปิดอยู่ แล้วไปหน้าอื่น | ไป `/login?next=...` ไม่ใช่หน้า "ฐานข้อมูลล่ม"; คำตอบที่ส่งไม่ได้พักในคิว (401) ส่งหลังเข้าสู่ระบบใหม่ | `src/app/signed-out-pages.test.tsx`, `src/app/page-errors.test.ts` |
+| DB ล่มขณะตรวจ session | `docker compose stop postgres` แล้วเปิดหน้า | 503 หน้าเดียว "เชื่อมต่อฐานข้อมูลไม่ได้ ลองใหม่อีกครั้ง" + "ลองใหม่" (path เดิม) ไม่เปิดให้ผ่าน ไม่วน redirect | `gate.test.ts` |
+
+ล้างบัญชี dev หลังลอง: ดูท้ายหัวข้อ "คำสั่งบัญชี" smoke: `SMOKE_LOGIN=1 SMOKE_NAME=... SMOKE_PASSWORD=... sh scripts/prod/smoke.sh <url>` (ไม่ตั้ง = ตรวจแค่ว่าประตูปิด)
+
 ## คำสั่งบัญชี (`make user-*`, `make prod-user-*`)
 
-`user-owner` (ชื่อ + รหัส + ธงเจ้าของบนแถว `local`), `user-password` (รหัสใหม่ + ลบทุก session ของคนนั้น), `user-list` (ไม่แสดง hash) ไม่มีหน้าจอ แอปยังไม่ถามรหัส (PR 4) โค้ด: `scripts/users.ts`, `src/lib/auth/user-commands.ts`, `terminal.ts`, `password-rules.ts`; prod: `scripts/prod/users.sh` ใน service `migrate` (`users.mjs` ใน image)
+`user-owner` (ชื่อ + รหัส + ธงเจ้าของบนแถว `local`), `user-password` (รหัสใหม่ + ลบทุก session ของคนนั้น), `user-list` (ไม่แสดง hash) หน้าจอเข้าสู่ระบบ: หัวข้อ "เข้าสู่ระบบ" โค้ด: `scripts/users.ts`, `src/lib/auth/user-commands.ts`, `terminal.ts`, `password-rules.ts`; prod: `scripts/prod/users.sh` ใน service `migrate` (`users.mjs` ใน image)
 
 | สิ่งที่ตรวจ | วิธี | ควรเห็น |
 |---|---|---|
 | ตั้งเจ้าของ (dev) | `make user-owner` ใน terminal (ฐานข้อมูล dev ต้องมี migration 0014: `make db-migrate`) | ชื่อแสดงตอนพิมพ์ รหัสไม่แสดงเลย; `ตั้งชื่อและรหัสผ่านของเจ้าของแล้ว: <ชื่อ>`; หลังจบ terminal พิมพ์แล้วเห็นตัวอักษรตามปกติ |
 | รหัสใหม่ | `make user-password` | รายการชื่อมีหมายเลข; `ตั้งรหัสผ่านใหม่ของ <ชื่อ> แล้ว`, `ออกจากระบบทุกเครื่องของ <ชื่อ> แล้ว` |
 | รายการ | `make user-list` | `- <ชื่อ> [เจ้าของ owner] \| รหัสผ่าน: ตั้งแล้ว \| เข้าสู่ระบบอยู่ N เครื่อง \| ใช้ล่าสุด ...` |
-| ไม่มี terminal | `echo x \| make user-owner` | ปฏิเสธ `ต้องพิมพ์รหัสผ่านในหน้าต่าง terminal โดยตรง ... (a terminal is required ...)` exit 1 (pipe ใช้ได้เฉพาะ `CI=true` + ฐานข้อมูล `_ci`/`_e2e`/`_test`) |
+| ไม่มี terminal | `echo x \| make user-owner` | ปฏิเสธ `ต้องพิมพ์รหัสผ่านในหน้าต่าง terminal โดยตรง ... (a terminal is required ...)` exit 1 (pipe ใช้ได้เฉพาะ `make ci-user-owner` และ stack ของ `make e2e` + `CI=true` + ฐานข้อมูล `_ci`/`_e2e`/`_test`) |
 | ใน image จริง | `docker run --rm -e DATABASE_URL=<ฐานข้อมูลทดลอง> <image> node users.mjs list` | รายการบัญชี (bundle ทำงานโดยไม่มี tsx) |
 
 ล้างหลังลองกับ dev: `UPDATE "user" SET login_name = NULL, login_key = NULL, is_owner = false WHERE id = 'local'; DELETE FROM user_password WHERE user_id = 'local'; DELETE FROM sessions WHERE user_id = 'local';` เทสต์: `src/lib/auth/user-commands.int.test.ts`, `users-cli.int.test.ts` (โปรแกรมจริงใต้ pseudo-terminal), `terminal.test.ts`, `password-rules.test.ts`, `scripts/users.test.ts`, `scripts/prod/tty.test.ts` (users.sh), `prod-scripts.test.ts`

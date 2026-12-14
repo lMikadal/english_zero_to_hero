@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PracticeSetPlayer } from "@/components/player/PracticeSetPlayer";
 import { buttonClass } from "@/components/ui/button-styles";
-import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { StatusScreen } from "@/components/ui/StatusScreen";
 import { getDb } from "@/db/client";
 import { writingFeedbackAvailable } from "@/lib/ai/writing/available";
@@ -13,6 +12,7 @@ import { REPLAY_SKILL_LABEL_TH, parseReplaySkill } from "@/lib/practice/replay";
 import { getCurrentUserId } from "@/lib/server/current-user";
 import { loadPracticeSet } from "@/lib/server/practice-set";
 import { vocabIdsFor } from "../../day/[day]/vocab-ids";
+import { loadErrorScreen } from "@/lib/server/page-errors";
 
 // Built from the learner's finished lessons and today's date: never cache.
 export const dynamic = "force-dynamic";
@@ -30,8 +30,7 @@ export default async function PracticeSetPage({ searchParams }: { searchParams?:
   try {
     loaded = await loadPracticeSet(getDb(), await getCurrentUserId(), skill, n, new Date());
   } catch (e) {
-    console.error(`Cannot build the practice set ${skill} ${n}:`, e);
-    return <DbErrorScreen retryHref={practiceSetHref(skill, n)} />;
+    return loadErrorScreen(e, practiceSetHref(skill, n), { log: `Cannot build the practice set ${skill} ${n}:` });
   }
   const { date, items, lessons } = loaded;
 

@@ -2,7 +2,7 @@
 // Who the page belongs to, as the browser knows it (docs/plans/login-plan.md F.2). Not authentication: identity on the
 // server comes only from getCurrentUserId(); this value only labels queued items and the learner-claim header.
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { LOCAL_USER_ID } from "@/lib/server/current-user";
+import { LOCAL_USER_ID } from "@/lib/server/local-user";
 import {
   LEARNER_CLAIM_HEADER, LOCAL_LEARNER, bindPageLearner, isQueueLearner, onPageLearnerChange, pageLearner, recordOwner, resetPageLearnerForTests,
 } from "./learner";

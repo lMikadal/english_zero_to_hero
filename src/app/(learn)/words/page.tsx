@@ -1,11 +1,11 @@
 import { WordBankList } from "@/components/words/WordBankList";
 import { WordSummaryCard } from "@/components/words/WordSummaryCard";
 import { WORDS_SHELL, WordsHeader } from "@/components/words/WordsHeader";
-import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { getDb } from "@/db/client";
 import { getCurrentUserId } from "@/lib/server/current-user";
 import { filtersQuery, parseWordFilters } from "@/lib/words/filters";
 import { getWordBank, type WordBankData } from "@/lib/words/server";
+import { loadErrorScreen } from "@/lib/server/page-errors";
 
 // Every status depends on the learner's cards: never cache.
 export const dynamic = "force-dynamic";
@@ -19,8 +19,7 @@ export default async function WordsPage({ searchParams }: { searchParams?: Searc
   try {
     data = await getWordBank(getDb(), await getCurrentUserId());
   } catch (e) {
-    console.error("Cannot load the word bank:", e);
-    return <DbErrorScreen retryHref={`/words${filtersQuery(initial)}`} />;
+    return loadErrorScreen(e, `/words${filtersQuery(initial)}`, { log: "Cannot load the word bank:" });
   }
   return (
     <main className={WORDS_SHELL}>

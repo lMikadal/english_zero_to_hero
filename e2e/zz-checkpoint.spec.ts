@@ -21,6 +21,7 @@ import path from "node:path";
 import { expect, request, test, type APIRequestContext, type Page } from "@playwright/test";
 import { counter, exercisesOf, expectStored, loadCheckpoint, playSitting, resultHeading, resumeNumber, watchAttempts } from "./helpers/checkpoint";
 import { SLOW, expectNoHorizontalScroll, playStep, stepLabel, ROLEPLAY_TAP_GAP_MS } from "./helpers/day1";
+import { CLAIM } from "./helpers/auth";
 
 const baseURL = process.env.BASE_URL ?? "http://localhost:3000";
 const API_TIMEOUT = 90_000;
@@ -63,7 +64,7 @@ test.beforeAll(async () => {
     // Finish days 1-30 through the API the app uses (idempotent: a finished day answers with its stored state).
     let pending: number | null = null;
     for (let day = 1; day <= AFTER_DAY; day++) {
-      const res = await api.post("/api/lessons/complete", { data: { day, sessionId: crypto.randomUUID(), completedAt: new Date().toISOString() }, timeout: API_TIMEOUT });
+      const res = await api.post("/api/lessons/complete", { headers: CLAIM, data: { day, sessionId: crypto.randomUUID(), completedAt: new Date().toISOString() }, timeout: API_TIMEOUT });
       expect(res.status(), `POST /api/lessons/complete day ${day}`).toBe(200);
       pending = ((await res.json()) as { pendingCheckpoint: number | null }).pendingCheckpoint;
     }
@@ -101,7 +102,7 @@ test("a learner who finished day 30 is held at the checkpoint: home, /today, /da
   await expect(page.getByRole("link", { name: "ไปทำแบบทดสอบ" })).toHaveAttribute("href", `/checkpoint/${AFTER_DAY}`);
 
   // the server holds day 31 back too, not only the pages
-  const locked = await api.post("/api/lessons/complete", { data: { day: NEXT_DAY, sessionId: crypto.randomUUID(), completedAt: new Date().toISOString() } });
+  const locked = await api.post("/api/lessons/complete", { headers: CLAIM, data: { day: NEXT_DAY, sessionId: crypto.randomUUID(), completedAt: new Date().toISOString() } });
   expect(locked.status(), "POST /api/lessons/complete day 31 before the checkpoint").toBe(409);
   expect(await locked.json()).toEqual({ error: "locked_day" });
 
@@ -265,10 +266,10 @@ test("after the sitting: day 31 is today's lesson, the result is kept, a second 
     answer: { kind: "choices", selected: (reading.questions as { answer: number }[]).map((q) => q.answer) },
     createdAt: new Date().toISOString(),
   };
-  const sent = await api.post("/api/attempts", { data: { attempts: [attempt] } });
+  const sent = await api.post("/api/attempts", { headers: CLAIM, data: { attempts: [attempt] } });
   expect(sent.status(), "POST /api/attempts for a second sitting").toBe(200);
   expect(((await sent.json()) as { results: { status: string }[] }).results.map((r) => r.status), "the answer of the second sitting is stored").toEqual(["created"]);
-  const again = await api.post("/api/checkpoints/complete", { data: { afterDay: AFTER_DAY, sessionId, completedAt: new Date().toISOString() } });
+  const again = await api.post("/api/checkpoints/complete", { headers: CLAIM, data: { afterDay: AFTER_DAY, sessionId, completedAt: new Date().toISOString() } });
   expect(again.status(), "POST /api/checkpoints/complete for a second sitting the same day").toBe(409);
   expect(await again.json()).toEqual({ error: "retake_tomorrow" });
 
@@ -293,9 +294,9 @@ async function sitCheckpointByApi(api: APIRequestContext, afterDay: number) {
     id: crypto.randomUUID(), exerciseId: reading.id, sessionId, source: "checkpoint", attemptNo: 1,
     answer: { kind: "choices", selected: (reading.questions as { answer: number }[]).map((q) => q.answer) }, createdAt: new Date().toISOString(),
   };
-  const sent = await api.post("/api/attempts", { data: { attempts: [attempt] }, timeout: API_TIMEOUT });
+  const sent = await api.post("/api/attempts", { headers: CLAIM, data: { attempts: [attempt] }, timeout: API_TIMEOUT });
   expect(sent.status(), `POST /api/attempts for checkpoint ${afterDay}`).toBe(200);
-  const sat = await api.post("/api/checkpoints/complete", { data: { afterDay, sessionId, completedAt: new Date().toISOString() }, timeout: API_TIMEOUT });
+  const sat = await api.post("/api/checkpoints/complete", { headers: CLAIM, data: { afterDay, sessionId, completedAt: new Date().toISOString() }, timeout: API_TIMEOUT });
   expect(sat.status(), `POST /api/checkpoints/complete for checkpoint ${afterDay}`).toBe(200);
 }
 
@@ -317,7 +318,7 @@ test("spell_word in a phase-3 lesson: a wrong spelling shows where it differs, c
 
   // finish days 31..161 (the sitting above opened day 31); a checkpoint that blocks the next day is sat through the API
   for (let day = NEXT_DAY; day <= SPELL_DAY; day++) {
-    const res = await api.post("/api/lessons/complete", { data: { day, sessionId: crypto.randomUUID(), completedAt: new Date().toISOString() }, timeout: API_TIMEOUT });
+    const res = await api.post("/api/lessons/complete", { headers: CLAIM, data: { day, sessionId: crypto.randomUUID(), completedAt: new Date().toISOString() }, timeout: API_TIMEOUT });
     expect(res.status(), `POST /api/lessons/complete day ${day}`).toBe(200);
     const pending = ((await res.json()) as { pendingCheckpoint: number | null }).pendingCheckpoint;
     if (pending !== null) await sitCheckpointByApi(api, pending);
@@ -395,7 +396,7 @@ test("use_in_sentence in a phase-3 lesson: the requirements gate the check, the 
   const { word, th } = entry!;
 
   for (let day = SPELL_DAY + 1; day <= SENTENCE_DAY; day++) {
-    const res = await api.post("/api/lessons/complete", { data: { day, sessionId: crypto.randomUUID(), completedAt: new Date().toISOString() }, timeout: API_TIMEOUT });
+    const res = await api.post("/api/lessons/complete", { headers: CLAIM, data: { day, sessionId: crypto.randomUUID(), completedAt: new Date().toISOString() }, timeout: API_TIMEOUT });
     expect(res.status(), `POST /api/lessons/complete day ${day}`).toBe(200);
     const pending = ((await res.json()) as { pendingCheckpoint: number | null }).pendingCheckpoint;
     if (pending !== null) await sitCheckpointByApi(api, pending);
@@ -511,7 +512,7 @@ test("roleplay in a phase-3 lesson: a scripted conversation on one page, a sampl
   expect(goals.length).toBe(3);
 
   for (let day = SENTENCE_DAY + 1; day <= ROLEPLAY_DAY; day++) {
-    const res = await api.post("/api/lessons/complete", { data: { day, sessionId: crypto.randomUUID(), completedAt: new Date().toISOString() }, timeout: API_TIMEOUT });
+    const res = await api.post("/api/lessons/complete", { headers: CLAIM, data: { day, sessionId: crypto.randomUUID(), completedAt: new Date().toISOString() }, timeout: API_TIMEOUT });
     expect(res.status(), `POST /api/lessons/complete day ${day}`).toBe(200);
     const pending = ((await res.json()) as { pendingCheckpoint: number | null }).pendingCheckpoint;
     if (pending !== null) await sitCheckpointByApi(api, pending);

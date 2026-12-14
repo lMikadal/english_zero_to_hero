@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buttonClass } from "@/components/ui/button-styles";
-import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { StatusScreen } from "@/components/ui/StatusScreen";
 import { DayPlayer } from "@/components/player/DayPlayer";
 import { writingFeedbackAvailable } from "@/lib/ai/writing/available";
@@ -12,6 +11,7 @@ import type { Lesson } from "@/lib/content/schema";
 import { REPLAY_SKILL_LABEL_TH, parseReplaySkill, replayHref, replaySkills } from "@/lib/practice/replay";
 import { getDayStatus, getGate } from "../../access";
 import { vocabIdsFor } from "./vocab-ids";
+import { loadErrorScreen, rethrowIfSignedOut } from "@/lib/server/page-errors";
 
 // The lock depends on the learner, so this page must never be cached.
 export const dynamic = "force-dynamic";
@@ -35,8 +35,7 @@ export default async function DayPage({ params, searchParams }: { params: Promis
   try {
     ({ currentDay, blocking, playableDay } = await getGate());
   } catch (e) {
-    console.error("Cannot read the learner's current day:", e);
-    return <DbErrorScreen retryHref={replayHref(day, skill)} />;
+    return loadErrorScreen(e, replayHref(day, skill), { log: "Cannot read the learner's current day:" });
   }
   // A monthly checkpoint holds the next day back: say so and give the way in (the one primary action).
   if (blocking !== null && day === currentDay) {
@@ -71,6 +70,7 @@ export default async function DayPage({ params, searchParams }: { params: Promis
   try {
     lesson = getLesson(day);
   } catch (e) {
+    rethrowIfSignedOut(e);
     console.error(`Cannot load lesson for day ${day}:`, e); // an invalid content file must not take the page down
   }
   if (!lesson) {
@@ -89,8 +89,7 @@ export default async function DayPage({ params, searchParams }: { params: Promis
   try {
     finished = (await getDayStatus(day)) === "done";
   } catch (e) {
-    console.error(`Cannot read the status of day ${day}:`, e);
-    return <DbErrorScreen retryHref={replayHref(day, skill)} />;
+    return loadErrorScreen(e, replayHref(day, skill), { log: `Cannot read the status of day ${day}:` });
   }
 
   if (skill !== null && !finished) {

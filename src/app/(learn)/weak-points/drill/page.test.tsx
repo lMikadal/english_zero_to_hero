@@ -6,7 +6,7 @@ import RetestPage from "../retest/page";
 
 const query = vi.hoisted(() => ({ result: null as unknown as DrillPageData | Error, calls: [] as unknown[][] }));
 const notFound = vi.hoisted(() => vi.fn(() => { throw new Error("NEXT_NOT_FOUND"); }));
-vi.mock("next/navigation", () => ({ notFound, useRouter: () => ({ refresh: () => {} }) }));
+vi.mock("next/navigation", async (importOriginal) => ({ ...(await importOriginal<typeof import("next/navigation")>()), notFound, useRouter: () => ({ refresh: () => {} }) }));
 vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
 vi.mock("@/lib/server/current-user", () => ({ getCurrentUserId: async () => "local" }));
 vi.mock("@/lib/server/drill-session", () => ({

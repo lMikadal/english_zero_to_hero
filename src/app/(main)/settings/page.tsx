@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { AccentPicker } from "@/components/settings/AccentPicker";
+import { AccountCard } from "@/components/settings/AccountCard";
 import { AiSpendBlock } from "@/components/settings/AiSpendBlock";
 import { PendingQueueCard } from "@/components/settings/PendingQueueCard";
 import { buttonClass } from "@/components/ui/button-styles";
@@ -13,8 +14,9 @@ import { getAiSpendSummary, type AiSpendSummary } from "@/lib/ai/spend-summary";
 import { aiStatusThai } from "@/lib/ai/status";
 import type { Accent } from "@/lib/audio/source";
 import { SPEED_COOKIE, parseSpeed } from "@/lib/audio/speed";
-import { getCurrentUserId } from "@/lib/server/current-user";
+import { getCurrentUserId, getSignedInLearner, type SignedInLearner } from "@/lib/server/current-user";
 import { THEME_COOKIE, parseTheme } from "@/lib/theme/theme";
+import { rethrowIfSignedOut } from "@/lib/server/page-errors";
 
 // The AI status line reads the server's environment: render per request, never bake it in at build time.
 export const dynamic = "force-dynamic";
@@ -30,20 +32,26 @@ export default async function SettingsPage() {
   let spend: AiSpendSummary | "unavailable" = "unavailable";
   // the learner, asked once; without it neither read runs (and nothing is left as an unhandled rejection)
   let userId: string | null = null;
+  // who is signed in (the card "บัญชี"): the same session read as getCurrentUserId (cached per render)
+  let learner: SignedInLearner | null = null;
   try {
     userId = await getCurrentUserId();
+    learner = await getSignedInLearner();
   } catch (e) {
+    rethrowIfSignedOut(e, "/settings");
     console.error("Cannot identify the learner:", e);
   }
   if (userId !== null) {
     try {
       accent = (await getProfile(getDb(), userId)).accent;
     } catch (e) {
+      rethrowIfSignedOut(e);
       console.error("Cannot read the learner's accent:", e);
     }
     try {
       spend = await getAiSpendSummary(getDb(), userId, new Date(), ai);
     } catch (e) {
+      rethrowIfSignedOut(e);
       console.error("Cannot read this month's AI spend:", e);
     }
   }
@@ -53,6 +61,8 @@ export default async function SettingsPage() {
   return (
     <main className="mx-auto flex max-w-md flex-col gap-4 px-4 pt-10">
       <h1 className="text-2xl leading-[1.4] font-bold">ตั้งค่า</h1>
+      {/* docs/plans/login-plan.md I: on top, who is signed in and signing out of this device */}
+      {learner ? <AccountCard name={learner.name} isOwner={learner.isOwner} /> : null}
       <ThemePicker initial={theme} />
       <p className="text-sm text-muted">ธีมจำไว้ในอุปกรณ์นี้ แต่ละเครื่องตั้งต่างกันได้ ตามเครื่อง: เปลี่ยนสว่างหรือมืดตามการตั้งค่าของมือถือหรือคอมโดยอัตโนมัติ</p>
       {accent ? <AccentPicker initial={accent} /> : <p className="text-sm text-muted">อ่านค่าสำเนียงไม่ได้ในตอนนี้ ลองเปิดหน้านี้ใหม่</p>}

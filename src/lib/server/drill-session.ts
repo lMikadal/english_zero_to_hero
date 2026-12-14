@@ -16,6 +16,7 @@ import { localDate, resolveTimeZone } from "@/lib/progress/dates";
 import { evaluateWeakness, weakPoints } from "@/lib/progress/drills";
 import { weakPointLabel, type WeakPointLabel, type WeakPointLookups } from "@/lib/progress/labels";
 import { weaknessTag, type Angle, type Weakness } from "@/lib/progress/weakness";
+import { rethrowIfSignedOut } from "./signed-out";
 
 /** Where lessons, words and sound drill files come from: the content files by default (the attempts handler passes its own seam). */
 export type DrillSessionContent = {
@@ -39,6 +40,7 @@ export function drillContent(content: DrillSessionContent): DrillContent {
         try {
           drills.set(code, { drill: readDrill(code) });
         } catch (error) {
+          rethrowIfSignedOut(error);
           drills.set(code, { error });
         }
       }
@@ -53,7 +55,8 @@ export function drillContent(content: DrillSessionContent): DrillContent {
     word: (id) => {
       try {
         return read(id)?.word ?? null;
-      } catch {
+      } catch (e) {
+        rethrowIfSignedOut(e);
         return null; // a bank that fails to load = no word
       }
     },

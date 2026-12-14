@@ -43,6 +43,15 @@ describe("strategyFor", () => {
     expect(strategyFor(req("/~offline", { mode: "navigate" }), ORIGIN)).toBe("page");
   });
 
+  // docs/plans/login-plan.md I: the sign-in page is never stored (a stored copy could show the first-run screen or an old
+  // form after the account exists, and the next page load after sign-in must come from the server)
+  it("never handles the sign-in page, as a navigation or as a payload", () => {
+    expect(strategyFor(req("/login", { mode: "navigate" }), ORIGIN)).toBe("none");
+    expect(strategyFor(req("/login?next=%2Fday%2F2", { mode: "navigate" }), ORIGIN)).toBe("none");
+    expect(strategyFor(req("/login?_rsc=a", { headers: { RSC: "1" } }), ORIGIN)).toBe("none");
+    expect(strategyFor(req("/loginx", { mode: "navigate" }), ORIGIN)).toBe("page");
+  });
+
   it("recognises Next's client-side navigation payloads by the RSC header or the _rsc query", () => {
     expect(strategyFor(req("/day/2?_rsc=abc12", { headers: { RSC: "1", "Next-Router-State-Tree": "x" } }), ORIGIN)).toBe("rsc");
     expect(strategyFor(req("/practice", { headers: { rsc: "1" } }), ORIGIN)).toBe("rsc");

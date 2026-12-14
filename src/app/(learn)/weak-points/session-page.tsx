@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { DrillApp } from "@/components/drill/DrillApp";
 import { drillHref, NOTE_TH, WEAK_POINTS_PATH } from "@/components/drill/view";
 import { buttonClass } from "@/components/ui/button-styles";
-import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { StatusScreen } from "@/components/ui/StatusScreen";
 import { getDb } from "@/db/client";
 import { getVocabLookup } from "@/lib/content/repo";
@@ -12,6 +11,7 @@ import type { DrillMode } from "@/lib/drills/types";
 import { parseWeaknessTag } from "@/lib/progress/weakness";
 import { getCurrentUserId } from "@/lib/server/current-user";
 import { getDrillPage, type DrillPageData } from "@/lib/server/drill-session";
+import { loadErrorScreen } from "@/lib/server/page-errors";
 
 export type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -35,8 +35,7 @@ export async function sessionPage(mode: DrillMode, searchParams: SearchParams | 
   try {
     page = await getDrillPage(getDb(), await getCurrentUserId(), new Date(), w, mode);
   } catch (e) {
-    console.error(`Cannot build the ${mode} of ${raw}:`, e);
-    return <DbErrorScreen retryHref={drillHref(raw, mode)} />;
+    return loadErrorScreen(e, drillHref(raw, mode), { log: `Cannot build the ${mode} of ${raw}:` });
   }
   if (page.kind === "blocked") {
     const t = BLOCKED_TH[page.reason];

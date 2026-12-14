@@ -1,5 +1,4 @@
 import { BonusLearnApp } from "@/components/bonus/BonusLearnApp";
-import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { getDb } from "@/db/client";
 import type { BonusLevel } from "@/lib/bonus/config";
 import type { BonusLearnWord } from "@/lib/bonus/contract";
@@ -7,6 +6,7 @@ import { getBonusOverview } from "@/lib/bonus/server";
 import { vocabCardReader } from "@/lib/content/repo";
 import { getCurrentUserId } from "@/lib/server/current-user";
 import { getAccent } from "../access";
+import { loadErrorScreen } from "@/lib/server/page-errors";
 
 // The batch depends on the learner's cards: never cache.
 export const dynamic = "force-dynamic";
@@ -27,8 +27,7 @@ export default async function BonusPage() {
       });
     }
   } catch (e) {
-    console.error("Cannot load the bonus words:", e);
-    return <DbErrorScreen retryHref="/bonus" />;
+    return loadErrorScreen(e, "/bonus", { log: "Cannot load the bonus words:" });
   }
   return <BonusLearnApp level={level} words={words} />;
 }

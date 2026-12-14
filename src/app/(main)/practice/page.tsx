@@ -7,7 +7,6 @@ import { getDb } from "@/db/client";
 import { getCheckpointOverview, type CheckpointOverviewEntry } from "@/db/queries/checkpoints";
 import { listDoneDays } from "@/db/queries/practice";
 import { buttonClass } from "@/components/ui/button-styles";
-import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { getCheckpoint, getLesson } from "@/lib/content/repo";
 import type { Lesson } from "@/lib/content/schema";
 import { REPLAY_SKILL_LABEL_TH, replayHref, replaySkills } from "@/lib/practice/replay";
@@ -21,6 +20,7 @@ import { MixedText } from "@/components/exercises/ui/MixedText";
 import { PracticeSetCard } from "@/components/practice/PracticeSetCard";
 import type { PracticeSetOverview } from "@/lib/practice/set";
 import { getPracticeSetOverview } from "@/lib/server/practice-set";
+import { loadErrorScreen, rethrowIfSignedOut } from "@/lib/server/page-errors";
 
 // Which days are finished depends on the learner: never cache.
 export const dynamic = "force-dynamic";
@@ -41,22 +41,26 @@ export default async function PracticePage() {
       // The server's clock decides "today" (in the learner's zone, inside getReviewSummary); the same definition as /review.
       summary = await getReviewSummary(getDb(), userId, new Date());
     } catch (e) {
+      rethrowIfSignedOut(e);
       console.error("Cannot read the review summary:", e); // the lessons below still work; the card says it could not count
     }
     try {
       // The server's clock only decides `completedToday`, which this page does not use. A failure leaves the section out.
       checkpoints = await getCheckpointOverview(getDb(), userId, { getCheckpoint }, new Date());
     } catch (e) {
+      rethrowIfSignedOut(e);
       console.error("Cannot read the monthly checkpoints:", e);
     }
     try {
       bonus = await getBonusOverview(getDb(), userId);
     } catch (e) {
+      rethrowIfSignedOut(e);
       console.error("Cannot read the bonus word decks:", e); // the card is left out
     }
     try {
       weak = await getWeakPointsSummary(getDb(), userId, new Date());
     } catch (e) {
+      rethrowIfSignedOut(e);
       console.error("Cannot read the weak points:", e); // the card is left out
     }
     if (days.length > 0) {
@@ -64,12 +68,12 @@ export default async function PracticePage() {
         // the server's clock decides "today" in the learner's zone: the sets draw from lessons finished before it began
         sets = await getPracticeSetOverview(getDb(), userId, new Date());
       } catch (e) {
+        rethrowIfSignedOut(e);
         console.error("Cannot read the practice sets:", e); // the card is left out
       }
     }
   } catch (e) {
-    console.error("Cannot read the finished days:", e);
-    return <DbErrorScreen retryHref="/practice" underNav />;
+    return loadErrorScreen(e, "/practice", { underNav: true, log: "Cannot read the finished days:" });
   }
 
   const rows = days.map((d) => {
@@ -77,6 +81,7 @@ export default async function PracticePage() {
     try {
       lesson = getLesson(d.day);
     } catch (e) {
+      rethrowIfSignedOut(e);
       console.error(`Cannot load lesson for day ${d.day}:`, e); // a missing or invalid file hides that row's content only
     }
     return { ...d, lesson };

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { WeakPointList } from "@/components/drill/WeakPointList";
 import { buttonClass } from "@/components/ui/button-styles";
-import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { getDb } from "@/db/client";
 import { getCurrentUserId } from "@/lib/server/current-user";
 import { getWeakPointsPage, type WeakPointsPage } from "@/lib/server/drill-session";
+import { loadErrorScreen } from "@/lib/server/page-errors";
 
 // Every point depends on the learner and the clock: never cache.
 export const dynamic = "force-dynamic";
@@ -15,8 +15,7 @@ export default async function WeakPointsRoute() {
   try {
     page = await getWeakPointsPage(getDb(), await getCurrentUserId(), new Date());
   } catch (e) {
-    console.error("Cannot read the weak points:", e);
-    return <DbErrorScreen retryHref="/weak-points" />;
+    return loadErrorScreen(e, "/weak-points", { log: "Cannot read the weak points:" });
   }
   return (
     <main className="mx-auto flex max-w-md flex-col gap-4 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-14">

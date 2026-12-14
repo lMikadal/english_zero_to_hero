@@ -12,6 +12,8 @@ export function strategyFor(req: RequestLike, origin: string): Strategy {
   // the API: the app's own queue (src/lib/offline/http-sink.ts) retries answers; a stored answer would be a lie
   if (p === "/api" || p.startsWith("/api/")) return "none";
   if (p === "/sw.js") return "none";
+  // the sign-in page is never stored: a copy could show the first-run screen or an old form, and it holds nothing for offline
+  if (p === "/login") return "none";
   // hashed, immutable build files (JS, CSS, fonts) and the manifest/icons, which only change with a build (= a new worker)
   if (p.startsWith("/_next/static/")) return "cache-first";
   if (p === "/manifest.webmanifest" || p === "/icon" || p === "/apple-icon" || p.startsWith("/icons/")) return "cache-first";

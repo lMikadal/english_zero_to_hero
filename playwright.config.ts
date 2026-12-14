@@ -1,4 +1,5 @@
 import { defineConfig } from "@playwright/test";
+import { AUTH_STATE } from "./e2e/helpers/auth";
 
 // `make e2e` starts a production build of the app (project ezh_e2e) and runs this in the `e2e` compose service,
 // which reaches it at BASE_URL=http://127.0.0.1:3196 (set by the Makefile).
@@ -16,7 +17,10 @@ export default defineConfig({
   timeout: 60_000,
   // One worker: the specs share one learner (and one database), and lesson.spec.ts must run before replay.spec.ts.
   workers: 1,
+  // Sign-in is enforced (login PR 4): the e2e owner signs in once here and every spec starts with that cookie.
+  globalSetup: "./e2e/global-setup.ts",
   use: {
+    storageState: AUTH_STATE,
     baseURL: process.env.BASE_URL ?? "http://localhost:3000",
     trace: "retain-on-failure",
     // A service worker answering from its cache could hide a regression from every spec, so workers are blocked here.

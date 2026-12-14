@@ -1,5 +1,5 @@
 import { AllowListError, createAllowList, type AllowList } from "./allowlist";
-import { DEFAULT_TRUSTED_PROXIES, FORWARDED_HEADER, PEER_HEADER, PROXY_HEADER, resolveClient } from "./client-ip";
+import { DEFAULT_TRUSTED_PROXIES, FORWARDED_HEADER, PEER_HEADER, PROXY_HEADER, resolveClient, type Client } from "./client-ip";
 
 export type AccessEnv = Readonly<Record<string, string | undefined>>;
 export type Decision = { allowed: true } | { allowed: false; ip: string | null };
@@ -27,12 +27,22 @@ export function validateAccessEnv(env: AccessEnv): string[] {
   return warnings;
 }
 
-export function checkAccess(headers: { get(name: string): string | null }, env: AccessEnv): Decision {
-  const allow = list(env.ALLOWED_IPS ?? "");
+type HeaderGet = { get(name: string): string | null };
+
+/**
+ * Who sent the request, as the allow-list judges it (whether or not ALLOWED_IPS is set): "local" = this machine straight to
+ * the port, an address = a device (through tailscale serve), "unknown" = cannot be told. The sign-in code uses it for the
+ * cookie's Secure flag and the login throttle (src/lib/auth/cookie.ts).
+ */
+export function clientOf(headers: HeaderGet, env: AccessEnv): Client {
   const trustedRaw = env.TRUSTED_PROXIES?.trim() ? env.TRUSTED_PROXIES : DEFAULT_TRUSTED_PROXIES;
-  const trusted = list(trustedRaw);
+  return resolveClient({ peer: headers.get(PEER_HEADER), forwardedFor: headers.get(FORWARDED_HEADER), proxyHeaders: (headers.get(PROXY_HEADER) ?? "") !== "", trusted: list(trustedRaw) });
+}
+
+export function checkAccess(headers: HeaderGet, env: AccessEnv): Decision {
+  const allow = list(env.ALLOWED_IPS ?? "");
   if (!allow.enabled) return { allowed: true };
-  const client = resolveClient({ peer: headers.get(PEER_HEADER), forwardedFor: headers.get(FORWARDED_HEADER), proxyHeaders: (headers.get(PROXY_HEADER) ?? "") !== "", trusted });
+  const client = clientOf(headers, env);
   if (client.kind === "local") return { allowed: true };
   if (client.kind === "unknown") return { allowed: false, ip: null };
   return allow.isAllowed(client.ip) ? { allowed: true } : { allowed: false, ip: client.ip };

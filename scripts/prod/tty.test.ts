@@ -502,7 +502,7 @@ exit 0
     expect(c).not.toMatch(/ -T\b|CI=/);
   });
 
-  it.each(["prod", "stage", ""])("owner / password without a terminal (%j): refused before compose, Thai + English", (prefix) => {
+  it.each(["prod", "stage", "", "e2ex", "xci"])("owner / password without a terminal (%j): refused before compose, Thai + English", (prefix) => {
     for (const cmd of ["owner", "password"]) {
       const r = spawnSync("sh", [script("users.sh"), cmd], { env: usersEnv(prefix) as unknown as NodeJS.ProcessEnv, input: "Ploy\nsecret-pw\nsecret-pw\n", encoding: "utf8" });
       expect(r.status, `${prefix} ${cmd}`).not.toBe(0);
@@ -512,13 +512,14 @@ exit 0
     }
   });
 
-  it("the ci project with a pipe (the CI test path): compose gets the pipe and CI=true, nothing else does", () => {
-    const r = spawnSync("sh", [script("users.sh"), "owner"], { env: usersEnv("ci") as unknown as NodeJS.ProcessEnv, input: "Ploy\nx\nx\n", encoding: "utf8" });
+  // ci: the prod-image CI job (make ci-user-owner); e2e: the throwaway e2e stack (make e2e creates its test owner, login PR 4)
+  it.each(["ci", "e2e"])("the %s project with a pipe (the CI test path): compose gets the pipe and CI=true, nothing else does", (prefix) => {
+    const r = spawnSync("sh", [script("users.sh"), "owner"], { env: usersEnv(prefix) as unknown as NodeJS.ProcessEnv, input: "Ploy\nx\nx\n", encoding: "utf8" });
     expect(r.status, r.stderr).toBe(0);
     expect(calls()).toMatch(/ARGS run --rm --no-deps -T -e CI=true migrate node users\.mjs owner/);
-    // on a terminal the ci project is like any other: no CI=true
+    // on a terminal the project is like any other: no CI=true
     fs.rmSync(path.join(tmp, "calls.log"));
-    onTerminal(`${sh("users.sh", "owner")}`, usersEnv("ci"));
+    onTerminal(`${sh("users.sh", "owner")}`, usersEnv(prefix));
     expect(calls()).not.toContain("CI=true");
   });
 

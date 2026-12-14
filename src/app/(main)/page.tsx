@@ -12,7 +12,6 @@ import { UnsavedNote } from "@/components/player/UnsavedNote";
 import { CheckInButton } from "@/components/rewards/CheckInButton";
 import { WarmLesson } from "@/components/pwa/WarmLesson";
 import { HomeReviewLink, type ReviewNumbers } from "@/components/review/ReviewEntry";
-import { DbErrorScreen } from "@/components/ui/DbErrorScreen";
 import { getCurrentUserId } from "@/lib/server/current-user";
 import { getJigsawCollection, getLesson } from "@/lib/content/repo";
 import type { Lesson } from "@/lib/content/schema";
@@ -23,6 +22,7 @@ import type { RewardsState } from "@/lib/rewards/contract";
 import type { PictureMeta } from "@/lib/rewards/pictures";
 import { getWeakPointsSummary } from "@/lib/server/drill-session";
 import { getReviewSummary } from "@/lib/srs/cards";
+import { loadErrorScreen, rethrowIfSignedOut } from "@/lib/server/page-errors";
 
 // Today's day and streak depend on the learner and the clock: never cache.
 export const dynamic = "force-dynamic";
@@ -32,6 +32,7 @@ function lessonOf(day: number): Lesson | null {
   try {
     return getLesson(day);
   } catch (e) {
+    rethrowIfSignedOut(e);
     console.error(`Cannot load lesson for day ${day}:`, e);
     return null;
   }
@@ -42,6 +43,7 @@ function pictureMetas(): { metas: readonly PictureMeta[]; ok: boolean } {
   try {
     return { metas: getJigsawCollection().map(({ n, fromDay }) => ({ n, fromDay })), ok: true };
   } catch (e) {
+    rethrowIfSignedOut(e);
     console.error("Cannot load the jigsaw pictures:", e);
     return { metas: [], ok: false };
   }
@@ -78,11 +80,13 @@ export default async function Home() {
       // The server's clock decides "today" (in the learner's zone, inside getReviewSummary); the same definition as /review.
       review = await getReviewSummary(getDb(), userId, new Date());
     } catch (e) {
+      rethrowIfSignedOut(e);
       console.error("Cannot read the review summary:", e); // the cell and the row are left out, nothing is invented
     }
     // independent reads, side by side; each one fails alone and only leaves its own row or cell out
     [extras, weakToday, rewards] = await Promise.all([
       getHomeExtras(getDb(), userId, new Date()).catch((e: unknown) => {
+        rethrowIfSignedOut(e);
         console.error("Cannot read the level and the latest score:", e);
         return null;
       }),
@@ -90,18 +94,19 @@ export default async function Home() {
       getWeakPointsSummary(getDb(), userId, new Date())
         .then((w) => w.points.filter((p) => p.recommended).length)
         .catch((e: unknown) => {
+          rethrowIfSignedOut(e);
           console.error("Cannot read the weak points:", e);
           return 0;
         }),
       // points, level, today's check-in and the current picture (docs/PROGRESS.md section 8)
       getRewards(getDb(), userId, new Date(), pictures.metas).catch((e: unknown) => {
+        rethrowIfSignedOut(e);
         console.error("Cannot read the rewards:", e);
         return null;
       }),
     ]);
   } catch (e) {
-    console.error("Cannot read the learner's home data:", e);
-    return <DbErrorScreen retryHref="/" underNav />;
+    return loadErrorScreen(e, "/", { underNav: true, log: "Cannot read the learner's home data:" });
   }
 
   const blocked = !home.courseComplete && home.blockingCheckpoint !== null;

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { expect, test, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 import { classifyAudio, formatDiagnostics, type AudioMode } from "./diagnostics";
+import { CLAIM } from "./auth";
 
 type Ex = {
   id: string;
@@ -236,8 +237,8 @@ export async function ensureDayOneFinished(api: APIRequestContext, timeout: numb
     answer: { kind: "choices", selected: [1] }, // "Ann", the right answer in content/lessons/day-001.json
     createdAt: new Date().toISOString(),
   };
-  const a = await api.post("/api/attempts", { data: { attempts: [attempt] }, timeout });
+  const a = await api.post("/api/attempts", { headers: CLAIM, data: { attempts: [attempt] }, timeout });
   expect(a.status(), "POST /api/attempts").toBe(200);
-  const c = await api.post("/api/lessons/complete", { data: { day: 1, sessionId, completedAt: new Date().toISOString() }, timeout });
+  const c = await api.post("/api/lessons/complete", { headers: CLAIM, data: { day: 1, sessionId, completedAt: new Date().toISOString() }, timeout });
   expect(c.status(), "POST /api/lessons/complete").toBe(200);
 }
