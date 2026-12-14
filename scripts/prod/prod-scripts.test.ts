@@ -1455,7 +1455,7 @@ esac
 });
 
 // ---- the owner's account commands (docs/plans/login-plan.md C, PR 2) ---------------------------------------------------
-describe("Makefile, Dockerfile, compose: the account commands user-owner / user-password / user-list", () => {
+describe("Makefile, Dockerfile, compose: the account commands user-owner / user-password / user-list / user-add / user-remove", () => {
   const makefile = fs.readFileSync(path.join(repoRoot, "Makefile"), "utf8");
   const dockerfile = fs.readFileSync(path.join(repoRoot, "Dockerfile"), "utf8");
   const recipe = (target: string) => {
@@ -1463,7 +1463,7 @@ describe("Makefile, Dockerfile, compose: the account commands user-owner / user-
     expect(m, target).not.toBeNull();
     return { deps: m![1], body: m![2] };
   };
-  const CMDS = ["owner", "password", "list"];
+  const CMDS = ["owner", "password", "list", "add", "remove"];
 
   it.each(CMDS)("dev user-%s: a throwaway app container with the terminal (no -T, not $(RUN), which is exec -T when the app is up)", (cmd) => {
     const { deps, body } = recipe(`user-${cmd}`);
@@ -1485,11 +1485,20 @@ describe("Makefile, Dockerfile, compose: the account commands user-owner / user-
     expect(env).toContain("MAKE_PREFIX='$(patsubst ezh_%,%,$(PROD_PROJECT))'");
   });
 
-  it("user-add / user-remove are not there yet (PR 6)", () => {
-    expect(makefile).not.toMatch(/^(prod-)?user-(add|remove):/m);
+  it("prod-user-remove has no backup step of its own: users.sh takes it after checking the database runs (tty.test.ts)", () => {
+    expect(recipe("prod-user-remove").body).not.toMatch(/backup/);
+    expect(fs.readFileSync(path.join(repoRoot, "scripts/prod/users.sh"), "utf8")).toMatch(/LABEL=pre-remove PRUNE=0 sh "\$here\/backup\.sh"/);
   });
 
-  it("all six targets are .PHONY and listed by make help", () => {
+  it("make e2e adds its two throwaway learners with a pipe through prod-user-add, after the owner (e2e/helpers/auth.ts)", () => {
+    const e2e = makefile.slice(makefile.indexOf("\ne2e: "), makefile.indexOf("\nlint:"));
+    const ownerAt = e2e.indexOf("prod-user-owner");
+    const adds = [...e2e.matchAll(/\| \$\(E2E_PROD\) prod-user-add/g)];
+    expect(adds).toHaveLength(2);
+    for (const a of adds) expect(a.index).toBeGreaterThan(ownerAt);
+  });
+
+  it("all ten targets are .PHONY and listed by make help", () => {
     const phony = makefile.match(/^\.PHONY:(.*)$/m)![1].split(/\s+/);
     for (const c of CMDS) {
       expect(phony).toContain(`user-${c}`);

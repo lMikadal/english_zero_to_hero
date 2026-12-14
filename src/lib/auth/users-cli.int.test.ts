@@ -153,6 +153,37 @@ describe("scripts/users.ts on a terminal", () => {
     expect(await verifyPassword(NEW, (await owner()).hash)).toBe(true);
   });
 
+  it("user-add then user-remove on a terminal: the new learner's password is hidden; remove needs the name typed out", async () => {
+    await onTerminal(run("owner"), [
+      [/login name\)?: $/m, "Ploy\r"],
+      [/รหัสผ่าน.*: $/m, `${PW}\r`],
+      [/อีกครั้ง.*: $/m, `${PW}\r`],
+    ]);
+    const FON = "fon types this 55";
+    const add = await onTerminal(run("add"), [
+      [/login name\)?: $/m, "Fon\r"],
+      [/รหัสผ่าน.*: $/m, `${FON}\r`],
+      [/อีกครั้ง.*: $/m, `${FON}\r`],
+    ]);
+    expect(add.out, add.out).toContain("rc=0");
+    expect(add.out).toMatch(/พิมพ์รหัสผ่านเองได้/);
+    expect(add.out).toContain("สร้างบัญชีของ Fon แล้ว");
+    expect(add.out).not.toContain(FON.slice(0, 8));
+    echoRestored(add.out);
+    const [fon] = await sql`SELECT u.id, p.hash FROM "user" u JOIN user_password p ON p.user_id = u.id WHERE u.login_name = 'Fon'`;
+    expect(await verifyPassword(FON, fon.hash)).toBe(true);
+
+    const rm = await onTerminal(run("remove"), [
+      [/หมายเลข.*: $/m, "1\r"],
+      [/พิมพ์ชื่อ Fon.*: $/m, "Fon\r"],
+    ]);
+    expect(rm.out, rm.out).toContain("rc=0");
+    expect(rm.out).toMatch(/ย้อนกลับไม่ได้/);
+    expect(rm.out).toContain("ลบบัญชี Fon และข้อมูลทั้งหมดแล้ว");
+    echoRestored(rm.out);
+    expect(await sql`SELECT id FROM "user" WHERE id = ${fon.id}`).toEqual([]);
+  });
+
   it("a database that cannot be reached: a short message without the connection string, exit 1, echo is back", async () => {
     const r = await onTerminal(run("owner"), [], env({ DATABASE_URL: "postgres://ezh:SECRETDBPW@127.0.0.1:1/english_zero_to_hero_test" }));
     expect(r.out, r.out).toContain("rc=1");
@@ -197,7 +228,7 @@ describe("scripts/users.ts without a terminal", () => {
   });
 
   it("takes nothing but the command name: an extra argument or an unknown command is refused (exit 2), nothing read or written", async () => {
-    for (const args of [["owner", PW], ["owner", "--password", PW], ["password", "Ploy"], ["add"], []]) {
+    for (const args of [["owner", PW], ["owner", "--password", PW], ["password", "Ploy"], ["add", "Fon"], ["remove", "Fon"], ["delete"], []]) {
       const r = piped(args, `Ploy\n${PW}\n${PW}\n`, env({ CI: "true" }));
       expect(r.status, args.join(" ")).toBe(2);
       expect(r.stderr).toMatch(/owner|password|list/);
