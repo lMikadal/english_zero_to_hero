@@ -39,7 +39,9 @@ function pass(request: NextRequest, mark: "public" | "signed-in"): NextResponse 
 function signedOut(request: NextRequest, staleCookie: boolean, secure: boolean): NextResponse {
   const res = isApiPath(request.nextUrl.pathname)
     ? NextResponse.json({ error: "signed_out" }, { status: 401 })
-    : new NextResponse(null, { status: 307, headers: { location: loginPathFor(request.nextUrl) } });
+    : // absolute, same origin: Next's proxy runtime parses this header as a URL (a bare path is a 500 "Invalid URL") and sends a
+      // same-host target on to the browser as a relative path
+      new NextResponse(null, { status: 307, headers: { location: new URL(loginPathFor(request.nextUrl), request.nextUrl).toString() } });
   res.headers.set("cache-control", NO_STORE);
   if (staleCookie) res.headers.append("set-cookie", clearedSessionCookie(secure));
   return res;
