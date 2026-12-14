@@ -55,19 +55,20 @@ describe("getAiSpendSummary", () => {
     expect(s).toMatchObject({ capMicroUsd: null, leftMicroUsd: null, capReached: false });
   });
 
-  it("splits this month by feature: cost, calls, failed calls (finished, not ok); eval kept apart", async () => {
+  it("splits this month by feature: cost, calls, failed calls (finished, not ok: refusals such as ai_busy and ai_cap_reached included); eval kept apart", async () => {
     await insert({ feature: "writing", cost: 400, at: new Date("2026-12-02T03:00:00Z") });
     await insert({ feature: "writing", cost: 300, at: new Date("2026-12-03T03:00:00Z") });
     await insert({ feature: "writing", outcome: "ai_refused", cost: 250, at: new Date("2026-12-04T03:00:00Z") });
     await insert({ feature: "conversation", cost: 900, at: new Date("2026-12-05T03:00:00Z") });
     await insert({ feature: "conversation", outcome: "ai_cap_reached", cost: 0, at: new Date("2026-12-06T03:00:00Z") });
+    await insert({ feature: "conversation", outcome: "ai_busy", cost: 0, at: new Date("2026-12-06T04:00:00Z") });
     await insert({ feature: "eval", cost: 30_500, at: new Date("2026-12-07T03:00:00Z") });
     const s = await getAiSpendSummary(db, userId, NOW, NO_CAP);
     expect(s.hasAnyCalls).toBe(true);
     expect(s.thisMonth.writing).toEqual({ costMicroUsd: 950, calls: 3, failedCalls: 1, unfinishedCalls: 0 });
-    expect(s.thisMonth.conversation).toEqual({ costMicroUsd: 900, calls: 2, failedCalls: 1, unfinishedCalls: 0 });
+    expect(s.thisMonth.conversation).toEqual({ costMicroUsd: 900, calls: 3, failedCalls: 2, unfinishedCalls: 0 });
     expect(s.thisMonth.eval).toEqual({ costMicroUsd: 30_500, calls: 1, failedCalls: 0, unfinishedCalls: 0 });
-    expect(s.thisMonth).toMatchObject({ totalMicroUsd: 32_350, calls: 6, failedCalls: 2, unfinishedCalls: 0 });
+    expect(s.thisMonth).toMatchObject({ totalMicroUsd: 32_350, calls: 7, failedCalls: 3, unfinishedCalls: 0 });
     expect(s.lastMonth.totalMicroUsd).toBe(0);
   });
 

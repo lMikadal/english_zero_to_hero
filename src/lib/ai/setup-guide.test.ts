@@ -4,7 +4,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import ts from "typescript";
+import { CONVERSATION_MAX_TURNS } from "@/lib/conversation/contract";
 import { AI_MODELS } from "./config";
+import { PRICES } from "./pricing";
+import { AI_HOURLY_LIMITS } from "./rate-limit";
 import { spendBounds } from "./spend-bounds";
 
 const root = path.resolve(__dirname, "../../..");
@@ -15,18 +19,28 @@ const prodExample = read(".env.prod.example");
 const devExample = read(".env.example");
 const checkEnv = read("scripts/prod/check-env.sh");
 
-/** every file under src/ (the texts the guide quotes must be on a screen) */
-function srcText(): string {
+/**
+ * The UI strings of src/ (non-test .ts/.tsx): string literals, template pieces and JSX text, read with the TypeScript
+ * parser, so a comment that happens to contain a text does not count as the text being on a screen.
+ */
+function uiStrings(): string[] {
   const out: string[] = [];
+  const visit = (node: ts.Node) => {
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) out.push(node.text);
+    else if (ts.isJsxText(node)) out.push(node.text.trim());
+    ts.forEachChild(node, visit);
+  };
   const walk = (dir: string) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) walk(p);
-      else if (/\.tsx?$/.test(e.name) && !/\.test\.tsx?$/.test(e.name)) out.push(fs.readFileSync(p, "utf8"));
+      else if (/\.tsx?$/.test(e.name) && !/\.test\.tsx?$/.test(e.name)) {
+        visit(ts.createSourceFile(p, fs.readFileSync(p, "utf8"), ts.ScriptTarget.Latest, true, e.name.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS));
+      }
     }
   };
   walk(path.join(root, "src"));
-  return out.join("\n");
+  return out;
 }
 
 const usd4 = (micro: number) => `$${(micro / 1_000_000).toFixed(4)}`;
@@ -82,12 +96,36 @@ describe("docs/AI_SETUP.md", () => {
     }
   });
 
-  it("the screen texts it tells the owner to look for exist in the app", () => {
-    const src = srcText();
-    for (const text of ["ใช้ไปเดือนนี้", "ตรวจงานเขียน", "ให้ AI ตรวจ", "ตรวจคำตอบ", "บันทึกผล", "ถึงวงเงินเดือนนี้แล้ว", "ไม่ได้ตั้งวงเงินของแอป"]) {
+  it("the screen texts it tells the owner to look for are UI strings of the app (not comments)", () => {
+    const strings = uiStrings();
+    const inUi = (text: string) => strings.some((s) => s.includes(text));
+    // a comment is not a screen: Roleplay.tsx names the chat button only in a comment with this phrase
+    expect(read("src/components/exercises/Roleplay.tsx")).toContain("appears under the saved answer");
+    expect(inUi("appears under the saved answer")).toBe(false);
+    for (const text of ["ใช้ไปเดือนนี้", "ตรวจงานเขียน", "ให้ AI ตรวจ", "ตรวจคำตอบ", "บันทึกผล", "คุยต่อกับ AI", "ถึงวงเงินเดือนนี้แล้ว", "ไม่ได้ตั้งวงเงินของแอป"]) {
       expect(guide, text).toContain(text);
-      expect(src, text).toContain(text);
+      expect(inUi(text), text).toBe(true);
     }
+    // the chat counts down from the turn limit of the contract
+    expect(strings.some((s) => s.startsWith("เหลืออีก "))).toBe(true);
+    expect(guide).toContain(`เหลืออีก ${CONVERSATION_MAX_TURNS} รอบ`);
+  });
+
+  it("states the limits of the code: turns per conversation and calls per hour", () => {
+    expect(guide).toContain(`${CONVERSATION_MAX_TURNS} รอบ`);
+    expect(guide).toContain(`ตรวจงานเขียน ${AI_HOURLY_LIMITS.writing} ครั้งต่อชั่วโมง`);
+    expect(guide).toContain(`คุย ${AI_HOURLY_LIMITS.conversation} รอบต่อชั่วโมง`);
+  });
+
+  it("compares other models with Haiku only by the price ratios of pricing.ts", () => {
+    const haiku = PRICES["claude-haiku-5-5"].standard;
+    for (const model of ["claude-sonnet-5-5", "claude-opus-5-5"] as const) {
+      const c = PRICES[model].standard;
+      const ratio = c.input / haiku.input;
+      expect(c.output / haiku.output, model).toBe(ratio);
+      expect(guide, model).toContain(`${model}\` ราคาต่อ token ${ratio} เท่า`);
+    }
+    expect(guide).not.toMatch(/20\s*[–-]\s*40/);
   });
 
   it("is linked from the deployment guide and the production example file", () => {

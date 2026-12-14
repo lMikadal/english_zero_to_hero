@@ -1,6 +1,6 @@
 import { conversationAvailable } from "@/lib/ai/conversation/available";
 import { missingLangEn, thaiUnderEn } from "@/components/exercises/a11y-check";
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import SettingsPage, { dynamic } from "./page";
 
@@ -16,7 +16,14 @@ vi.mock("next/headers", () => ({
 const profile = vi.hoisted(() => ({ accent: "us" as "us" | "uk" | Error }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: () => {} }) }));
 vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
-vi.mock("@/lib/server/current-user", () => ({ getCurrentUserId: async () => "local" }));
+const learner = vi.hoisted(() => ({ error: null as Error | null, calls: 0 }));
+vi.mock("@/lib/server/current-user", () => ({
+  getCurrentUserId: async () => {
+    learner.calls++;
+    if (learner.error) throw learner.error;
+    return "local";
+  },
+}));
 const spend = vi.hoisted(() => ({ result: null as unknown, calls: [] as unknown[][] }));
 vi.mock("@/lib/ai/spend-summary", () => ({
   getAiSpendSummary: async (...args: unknown[]) => {
@@ -42,6 +49,8 @@ describe("Settings page", () => {
     profile.accent = "us";
     spend.result = spendSummary();
     spend.calls = [];
+    learner.error = null;
+    learner.calls = 0;
     for (const name of ["ANTHROPIC_API_KEY", "AI_WRITING_ENABLED", "AI_CONVERSATION_ENABLED", "AI_WRITING_MODEL", "AI_CONVERSATION_MODEL", "AI_MONTHLY_CAP_USD", "AI_CLIENT"]) {
       vi.stubEnv(name, "");
     }
@@ -110,6 +119,31 @@ describe("Settings page", () => {
       spend.result = spendSummary({ hasAnyCalls: true });
       render(await SettingsPage());
       expect(screen.getByRole("region", { name: "ค่าใช้จ่าย AI" })).toHaveTextContent("ใช้ไปเดือนนี้");
+    });
+
+    it("asks for the learner once; when that fails, neither read runs, nothing is left unhandled and the page still renders", async () => {
+      const error = vi.spyOn(console, "error").mockImplementation(() => {});
+      const unhandled = vi.fn();
+      process.on("unhandledRejection", unhandled);
+      try {
+        writingOn();
+        render(await SettingsPage());
+        expect(learner.calls).toBe(1);
+        cleanup();
+        learner.error = new Error("db down");
+        learner.calls = 0;
+        spend.calls = [];
+        render(await SettingsPage());
+        await new Promise((r) => setTimeout(r, 0));
+        expect(learner.calls).toBe(1);
+        expect(spend.calls).toHaveLength(0);
+        expect(screen.getByText(/อ่านค่าสำเนียงไม่ได้/)).toBeInTheDocument();
+        expect(screen.getByRole("region", { name: "ค่าใช้จ่าย AI" })).toHaveTextContent("อ่านยอดใช้ AI ไม่ได้ในตอนนี้");
+        expect(unhandled).not.toHaveBeenCalled();
+      } finally {
+        process.off("unhandledRejection", unhandled);
+        error.mockRestore();
+      }
     });
 
     it("the ledger cannot be read: one line when a feature is on, nothing when none is; the rest of the page still works", async () => {

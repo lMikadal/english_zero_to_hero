@@ -91,4 +91,22 @@ describe("aiSpendText", () => {
     expect(t.cap).toBe("วงเงินของแอป $2.00 เหลือ $1.99");
     expect(JSON.stringify(t)).not.toMatch(/micro|µ|350/);
   });
+
+  it("the cap is shown rounded down to the cent, like what is left", () => {
+    const t = aiSpendText(summary({ capMicroUsd: 2_009_999, leftMicroUsd: 2_009_999 }));
+    expect(t.cap).toBe("วงเงินของแอป $2.00 เหลือ $2.00");
+    const reached = aiSpendText(summary({ thisMonth: month({ totalMicroUsd: 2_009_999 }), capMicroUsd: 2_009_999, leftMicroUsd: 0, capReached: true }));
+    expect(reached.cap).toBe("วงเงินของแอป $2.00");
+  });
+
+  it("less than a cent left (but not reached): เหลือไม่ถึง $0.01", () => {
+    const t = aiSpendText(summary({ thisMonth: month({ totalMicroUsd: 1_995_001 }), capMicroUsd: 2_000_000, leftMicroUsd: 4_999 }));
+    expect(t.cap).toBe("วงเงินของแอป $2.00 เหลือไม่ถึง $0.01");
+  });
+
+  it("unfinished calls get one quiet line; none = no line", () => {
+    expect(aiSpendText(summary()).unfinished).toBeNull();
+    const t = aiSpendText(summary({ thisMonth: month({ unfinishedCalls: 2, conversation: feature({ calls: 2, unfinishedCalls: 2 }) }) }));
+    expect(t.unfinished).toBe("ยังไม่รู้ผล 2 ครั้ง (นับที่ราคาสูงสุด)");
+  });
 });

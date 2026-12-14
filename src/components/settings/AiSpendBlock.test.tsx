@@ -55,6 +55,12 @@ describe("AiSpendBlock", () => {
     expect(container.innerHTML).not.toMatch(/-bad/);
   });
 
+  it("unfinished calls: one quiet line, no colour", () => {
+    render(<AiSpendBlock summary={summary({ thisMonth: month({ unfinishedCalls: 1, writing: feature({ calls: 1, unfinishedCalls: 1 }) }) })} />);
+    const line = screen.getByText("ยังไม่รู้ผล 1 ครั้ง (นับที่ราคาสูงสุด)");
+    expect(line.className).not.toMatch(/hint|bad|good/);
+  });
+
   it("the database could not be read: one line, nothing else", () => {
     render(<AiSpendBlock summary="unavailable" />);
     const region = screen.getByRole("region", { name: "ค่าใช้จ่าย AI" });
