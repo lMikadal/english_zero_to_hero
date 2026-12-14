@@ -62,7 +62,7 @@ async function chatOnce() {
   await userEvent.click(entry()!);
   await userEvent.type(screen.getByRole("textbox", { name: "ข้อความถึง AI" }), "Hi! I am Nok.");
   await userEvent.click(screen.getByRole("button", { name: "ส่ง" }));
-  await screen.findByText("Nice to meet you. Where are you from?");
+  await screen.findByRole("list", { name: "คุยกับ AI" });
 }
 
 /** The roleplay, the chat if asked, ถัดไป, the speak_answer, ถัดไป, the end; returns the bar's text after the roleplay. */

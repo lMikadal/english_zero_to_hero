@@ -11,6 +11,12 @@ import { AiContext, type AiConversation } from "./ai-context";
 import { keepInView } from "./keep-in-view";
 
 vi.mock("./keep-in-view", () => ({ keepInView: vi.fn() }));
+// the client's own bound check is tested in client.test.ts (a forged or oversized transcript); here only that the chat obeys it
+const forceOver = vi.hoisted(() => ({ on: false }));
+vi.mock("@/lib/conversation/client", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/conversation/client")>();
+  return { ...real, buildConversationRequest: (...a: Parameters<typeof real.buildConversationRequest>) => (forceOver.on ? { ok: false as const, code: "conversation_over" as const } : real.buildConversationRequest(...a)) };
+});
 
 const ID = "d173-speak-03";
 const NOTE = "ฝึกคุยกับ AI เท่านั้น AI อาจผิดได้ ไม่นับคะแนน";
@@ -54,7 +60,7 @@ function openChat(d = deferredSend(), extra: Partial<AiConversation> = {}) {
   return { d, ...r };
 }
 
-beforeEach(() => { vi.mocked(keepInView).mockClear(); });
+beforeEach(() => { vi.mocked(keepInView).mockClear(); forceOver.on = false; });
 
 describe("AiChat: when it exists", () => {
   it("renders nothing without the server's flag (no provider, or the conversation off) or before the roleplay's answer is saved", () => {
@@ -124,7 +130,7 @@ describe("AiChat: the money rules", () => {
     expect(d.calls[0].req).toEqual({ day: 173, exerciseId: ID, history: [], message: "Hi! I am Nok." });
     expect(sendButton()).toBeDisabled();
     expect(field()).toHaveAttribute("readonly");
-    expect(screen.getByText("AI กำลังพิมพ์…")).toBeInTheDocument();
+    expect(screen.getByText(/กำลังพิมพ์…/)).toHaveTextContent("AI กำลังพิมพ์…");
     expect(live()).toHaveTextContent("AI กำลังพิมพ์");
   });
 
@@ -186,7 +192,7 @@ describe("AiChat: the money rules", () => {
     const end = screen.getByTestId("ai-chat-end");
     expect(end).toHaveTextContent(CLOSING);
     expect(document.activeElement).toBe(end);
-    expect(screen.getByText("Thank you for the chat. Goodbye!")).toHaveAttribute("lang", "en");
+    expect(within(screen.getByRole("list", { name: "คุยกับ AI" })).getByText("Thank you for the chat. Goodbye!")).toHaveAttribute("lang", "en");
     expect(d.send).toHaveBeenCalledTimes(1);
   });
 
@@ -212,13 +218,21 @@ describe("AiChat: the money rules", () => {
     expect(screen.queryByRole("textbox")).toBeNull();
   });
 
-  it("a conversation that would pass 3,800 characters in all ends gracefully instead of being sent", async () => {
+  it("a conversation at every bound (300-character messages, 200-character replies) stays within the contract: 8 valid requests", async () => {
     const { d } = openChat();
-    // replies longer than the route ever sends (only a fake can): the total bound is the client's last guard
-    for (let i = 0; i < 5; i++) await say(d, "m".repeat(300), aiTurn({ reply: "r".repeat(401), turnsLeft: 7 - i }));
-    type("m".repeat(300));
+    for (let i = 1; i <= 8; i++) await say(d, "m".repeat(300), aiTurn({ reply: "r".repeat(200), turnsLeft: 8 - i, done: i === 8 }));
+    expect(d.send).toHaveBeenCalledTimes(8);
+    for (const c of d.calls) expect(conversationRequestSchema.safeParse(c.req).success).toBe(true);
+    expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
+  it("when the next request would pass the contract's bounds (conversation_over from the client) the chat ends instead of sending", async () => {
+    const { d } = openChat();
+    await say(d, "Hi!");
+    forceOver.on = true;
+    type("Hello again");
     fireEvent.click(sendButton());
-    expect(d.send).toHaveBeenCalledTimes(5);
+    expect(d.send).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("textbox")).toBeNull();
     expect(screen.getByTestId("ai-chat-end")).toHaveTextContent(CLOSING);
   });

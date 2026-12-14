@@ -10,8 +10,11 @@ import { LessonPlayer, type PlayerMode } from "./LessonPlayer";
 import { UnsavedGuard } from "./UnsavedNote";
 
 export function DayPlayer({
-  lesson, vocab, mode = "lesson", skill = null, aiWriting = false,
-}: { lesson: Lesson; vocab: VocabLookup; mode?: PlayerMode; skill?: ReplaySkill | null; /** the server's flag (LessonPlayer) */ aiWriting?: boolean }) {
+  lesson, vocab, mode = "lesson", skill = null, aiWriting = false, aiConversation = false,
+}: {
+  lesson: Lesson; vocab: VocabLookup; mode?: PlayerMode; skill?: ReplaySkill | null;
+  /** the server's flags (LessonPlayer) */ aiWriting?: boolean; aiConversation?: boolean;
+}) {
   // "เล่นอีกครั้ง" remounts the player (new session). The mode is deliberately NOT in the key: see LessonPlayer's `mode`.
   const [round, setRound] = useState(0);
   const replay = useCallback(() => setRound((r) => r + 1), []);
@@ -24,7 +27,7 @@ export function DayPlayer({
     <>
       <UnsavedGuard />
       <LessonPlayer
-        key={`${lesson.day}-${skill ?? "all"}-${round}`} lesson={lesson} mode={mode} skill={skill} vocab={vocab} sink={sink} onDone={refresh} onReplay={replay} aiWriting={aiWriting}
+        key={`${lesson.day}-${skill ?? "all"}-${round}`} lesson={lesson} mode={mode} skill={skill} vocab={vocab} sink={sink} onDone={refresh} onReplay={replay} aiWriting={aiWriting} aiConversation={aiConversation}
       />
     </>
   );
