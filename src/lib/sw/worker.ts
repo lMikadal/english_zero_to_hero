@@ -50,17 +50,33 @@ export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, orig
   const isCopyCache = (name: string) => name.startsWith(`${prefix}pages`) || name.startsWith(`${prefix}rsc`);
   let generationNow: number | null = null;
   let generationRead: Promise<number> | null = null;
-  /** The current generation. Resolves to the value as it was when first read, so a fetch keeps the g it started with. */
+  /** Deletes every copy cache of this version that is not generation `g`'s (nothing reads them). Never throws. */
+  async function dropOtherGenerations(g: number) {
+    try {
+      const keep = [cacheName("pages", g), cacheName("rsc", g)];
+      for (const name of await sw.caches.keys()) if (isCopyCache(name) && !keep.includes(name)) await sw.caches.delete(name);
+    } catch {
+      // tried again on the next start or activate
+    }
+  }
+  /**
+   * The current generation. Resolves to the value as it was when first read, so a fetch keeps the g it started with. The
+   * first read after the worker starts also deletes copies of other generations: a purge killed half way (the browser
+   * stopped the worker) has already kept its new number, so what it did not delete is never read and goes here.
+   */
   function generation(): Promise<number> {
     if (generationNow !== null) return Promise.resolve(generationNow);
     generationRead ??= (async () => {
+      let n = 0;
       try {
         const kept = await (await sw.caches.open(META)).match(GENERATION_KEY);
-        const n = kept ? Number(await kept.text()) : 0;
-        return Number.isSafeInteger(n) && n >= 0 ? n : 0;
+        const read = kept ? Number(await kept.text()) : 0;
+        n = Number.isSafeInteger(read) && read >= 0 ? read : 0;
       } catch {
-        return 0;
+        n = 0;
       }
+      await dropOtherGenerations(n);
+      return n;
     })().then((n) => {
       if (generationNow === null) generationNow = n;
       return n;
@@ -103,17 +119,17 @@ export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, orig
     await store(cacheName(kind, g), key, res, max);
     if (g !== (await generation())) await sw.caches.delete(cacheName(kind, g)).catch(() => false);
   }
-  /** Login or logout: a new generation, and every copy of pages and payloads of this version deleted. */
+  /**
+   * Login or logout: a new generation, and every copy of pages and payloads of this version deleted. The new number is
+   * KEPT FIRST: if the worker is stopped half way through the deletes, the restarted worker reads the new number and never
+   * serves what is left (and deletes it on first use). If it cannot be kept, the purge fails and nothing changes: the
+   * page is told "failed" and clears things itself (src/lib/sw/purge.ts).
+   */
   async function purge() {
-    await generation();
-    generationNow = (generationNow ?? 0) + 1;
-    const g = generationNow;
+    const g = (await generation()) + 1;
+    await (await sw.caches.open(META)).put(GENERATION_KEY, new Response(String(g)));
+    generationNow = Math.max(generationNow ?? 0, g);
     for (const name of await sw.caches.keys()) if (isCopyCache(name)) await sw.caches.delete(name);
-    try {
-      await (await sw.caches.open(META)).put(GENERATION_KEY, new Response(String(g)));
-    } catch {
-      // not kept: after a restart the worker starts again from the older number, whose caches were just deleted
-    }
   }
 
   /**
@@ -238,11 +254,8 @@ export function workerMain(sw: WorkerScope, strategyFor: (req: RequestLike, orig
       (async () => {
         // other versions' caches, and copies of this version that are not the current generation's (left by a purge that
         // could not finish): nothing reads them
-        const g = await generation();
-        const keep = [cacheName("pages", g), cacheName("rsc", g)];
-        for (const name of await sw.caches.keys()) {
-          if (!name.startsWith(prefix) || (isCopyCache(name) && !keep.includes(name))) await sw.caches.delete(name);
-        }
+        for (const name of await sw.caches.keys()) if (!name.startsWith(prefix)) await sw.caches.delete(name);
+        await dropOtherGenerations(await generation());
         await sw.clients.claim();
       })(),
     ),

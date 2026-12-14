@@ -134,10 +134,18 @@ export type SinkState = {
   /** When the oldest item still waiting was first queued (ms; a restored item keeps its stored time). Null when empty. */
   oldestAt?: number | null;
   /**
-   * Other learners' items waiting on this device, per learner in the order found, counted once at start-up (they are not in
-   * `pending` and this sink never sends them). The same array between reads until it changes. Optional: a fake sink may leave it out (= none).
+   * Other learners' items waiting on this device, per learner in the order found (they are not in `pending` and this sink
+   * never sends them). Counted at start-up, after each drain and on refreshWaiting(). The same array between reads until
+   * it changes. Optional: a fake sink may leave it out (= none).
    */
   others?: readonly WaitingLearner[];
+  /**
+   * Records on this device that nobody will send: their learner cannot be read, or they are this learner's but this build
+   * cannot read them. Kept (another build may read them), counted so a queue that never drains is never invisible.
+   */
+  unreadable?: number;
+  /** The server refused this learner's items as another learner's (401 wrong_learner); false again once a request is accepted. */
+  wrongLearner?: boolean;
 };
 
 /** What became of one attempt that left the queue (onAttemptResult). */
@@ -183,6 +191,8 @@ export type HttpSink = SyncSink & {
    * is ignored. Nothing discarded is ever sent.
    */
   discardAll(): void;
+  /** Reads the store again for `others` and `unreadable` (the settings card calls it when it mounts). Never rejects. */
+  refreshWaiting(): Promise<void>;
   /** Removes the `online` listener and clears timers. */
   dispose(): void;
 };
@@ -377,6 +387,79 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
   const restoredListeners = new Set<() => void>();
   let lastDurable = store !== null;
   let others: readonly WaitingLearner[] = NO_OTHERS;
+  let unreadableCount = 0;
+  let wrongLearner = false;
+  const setWrongLearner = (v: boolean) => {
+    if (wrongLearner === v) return;
+    wrongLearner = v;
+    notify();
+  };
+  /** 401 / 403: pause. A 401 says whether it was a wrong_learner refusal (the body), for the settings card. */
+  const pauseFor = async (res: FetchResponse): Promise<Outcome> => {
+    if (res.status === 401) {
+      let body: unknown = null;
+      try {
+        body = await res.json();
+      } catch {
+        // no readable body: not a wrong_learner refusal
+      }
+      setWrongLearner(isObject(body) && body.error === "wrong_learner");
+    }
+    return { next: "pause" };
+  };
+
+  /**
+   * Splits what the store holds: this learner's rows (to restore), other learners' (counted per learner) and rows nobody
+   * will send (learner unreadable, or this learner's but unreadable by this build). Sets `others` and `unreadable`.
+   */
+  const tally = (rows: unknown): { mine: { key: string; value: unknown }[]; nobodys: string[]; unreadableMine: string[] } => {
+    const mine: { key: string; value: unknown }[] = [];
+    const counted = new Map<string, WaitingLearner>();
+    const nobodys: string[] = [];
+    const unreadableMine: string[] = [];
+    for (const row of Array.isArray(rows) ? (rows as unknown[]) : []) {
+      const key = isObject(row) && typeof row.key === "string" ? row.key : null;
+      const owner = isObject(row) ? recordOwner(row.value) : null;
+      if (owner !== null && learner !== null && owner.id === learner.id) {
+        if (key !== null && readRecord(key, (row as { value: unknown }).value)) mine.push({ key, value: (row as { value: unknown }).value });
+        else unreadableMine.push(key ?? "?");
+      } else if (owner !== null) {
+        const w = counted.get(owner.id);
+        counted.set(owner.id, { id: owner.id, name: w?.name || owner.name, count: (w?.count ?? 0) + 1 });
+      } else nobodys.push(key ?? "?");
+    }
+    const nextOthers = counted.size > 0 ? Object.freeze([...counted.values()]) : NO_OTHERS;
+    const nextUnreadable = nobodys.length + unreadableMine.length;
+    if (JSON.stringify(nextOthers) !== JSON.stringify(others) || nextUnreadable !== unreadableCount) {
+      others = JSON.stringify(nextOthers) === JSON.stringify(others) ? others : nextOthers;
+      unreadableCount = nextUnreadable;
+      notify();
+    }
+    return { mine, nobodys, unreadableMine };
+  };
+  let refreshing: Promise<void> | null = null;
+  let refreshAgain = false;
+  /** Reads the store again for the counts only (never restores, never touches a record). Never rejects. */
+  const refreshWaiting = (): Promise<void> => {
+    if (store === null) return Promise.resolve();
+    if (refreshing) {
+      refreshAgain = true;
+      return refreshing;
+    }
+    refreshing = (async () => {
+      do {
+        refreshAgain = false;
+        try {
+          tally(await store.load());
+        } catch {
+          // the store is not working: the counts stay as they were
+        }
+      } while (refreshAgain && !disposed);
+    })().finally(() => {
+      refreshing = null;
+    });
+    return refreshing;
+  };
 
   /** Kept on this device: the store works and every queued item's write has finished. */
   const durable = () => store !== null && storeOk && unsaved.size === 0;
@@ -562,6 +645,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       const res = await request(head.url, head.req);
       if (gen !== epoch) return stale;
       if (res.status === 200) {
+        setWrongLearner(false);
         const response = await res.json();
         if (gen !== epoch) return stale;
         if (!head.isResponse(response)) {
@@ -583,7 +667,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
         head.settle({ status: "done", response: response as never });
         return { next: "continue" };
       }
-      if (res.status === 401 || res.status === 403) return { next: "pause" };
+      if (res.status === 401 || res.status === 403) return pauseFor(res);
       if (res.status === 408 || res.status === 429 || res.status >= 500) return { next: "retry", afterMs: retryAfterMs(res) };
       if (res.status >= 400 && res.status < 500) {
         let error: string | undefined;
@@ -612,6 +696,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
     if (gen !== epoch) return stale;
 
     if (res.status === 200) {
+      setWrongLearner(false);
       const body = await res.json();
       if (gen !== epoch) return stale;
       const results = isObject(body) ? body.results : undefined;
@@ -636,7 +721,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       else deliverAttempts(settledAttempts(results as { status?: unknown; score?: unknown; reason?: unknown }[], batch));
       return kept.length === 0 ? { next: "continue" } : { next: "retry" };
     }
-    if (res.status === 401 || res.status === 403) return { next: "pause" };
+    if (res.status === 401 || res.status === 403) return pauseFor(res);
     if (res.status === 413) {
       if (batch.length > 1) {
         batchSize = Math.max(1, Math.floor(batch.length / 2));
@@ -667,6 +752,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
     }
     if (running || disposed || !ready) return;
     running = true;
+    let answered = false;
     touch();
     try {
       while (!disposed) {
@@ -683,6 +769,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
         if (!(outcome.next === "retry" && outcome.badShape)) badRun = null;
         if (outcome.next === "continue") {
           failures = 0;
+          answered = true;
           continue;
         }
         if (outcome.next === "pause") paused = true;
@@ -696,6 +783,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       for (const e of queue) if (e.kind === "complete") e.settle({ status: "queued" });
       touch();
       checkRestored();
+      if (answered && queue.length === 0) void refreshWaiting(); // drained: another tab may have added or sent some meanwhile
     }
   }
 
@@ -769,20 +857,12 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
     }
     loading.then((rows) => {
       // whose each record is: only this learner's are restored; the others are counted, never touched
-      const mine: unknown[] = [];
-      const counted = new Map<string, WaitingLearner>();
-      const nobodys: string[] = [];
-      for (const row of Array.isArray(rows) ? rows : []) {
-        const owner = isObject(row) ? recordOwner(row.value) : null;
-        if (owner !== null && learner !== null && owner.id === learner.id) mine.push(row);
-        else if (owner !== null) {
-          const w = counted.get(owner.id);
-          counted.set(owner.id, { id: owner.id, name: w?.name ?? owner.name, count: (w?.count ?? 0) + 1 });
-        } else nobodys.push(isObject(row) && typeof row.key === "string" ? row.key : "?");
-      }
+      const { mine, nobodys, unreadableMine } = tally(rows);
       if (nobodys.length > 0) console.error(`offline queue: skipped ${nobodys.length} record(s) whose learner cannot be read (kept on the device)`, nobodys);
-      others = counted.size > 0 ? Object.freeze([...counted.values()]) : NO_OTHERS;
-      if (others !== NO_OTHERS) notify();
+      if (unreadableMine.length > 0) {
+        // NOT deleted: a newer (or older) build may read them; only discardAll clears them
+        console.error(`offline queue: skipped ${unreadableMine.length} record(s) this version cannot read (kept on the device)`, unreadableMine);
+      }
       if (epoch !== loadEpoch) {
         // read before the learner discarded the queue: those items are gone, never bring them back
         finish();
@@ -790,17 +870,7 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
         return;
       }
       // answered in time, or late (after giveUp): applied either way, ahead of what this session queued
-      const read: { at: number; seq: number; entry: StoredEntry }[] = [];
-      const unreadable: string[] = [];
-      for (const row of mine) {
-        const r = isObject(row) && typeof row.key === "string" ? readRecord(row.key, row.value) : null;
-        if (r) read.push(r);
-        else unreadable.push(isObject(row) && typeof row.key === "string" ? row.key : "?");
-      }
-      if (unreadable.length > 0) {
-        // NOT deleted: a newer (or older) build may read them; only discardAll clears them
-        console.error(`offline queue: skipped ${unreadable.length} record(s) this version cannot read (kept on the device)`, unreadable);
-      }
+      const read = mine.flatMap((row) => readRecord(row.key, row.value) ?? []);
       read.sort((a, b) => a.at - b.at || a.seq - b.seq);
       const entries = read.map(({ at, seq: n, entry }) => {
         const e: Entry = entry.kind === "complete" ? completeEntry(entry.completion, entry.req) : entry;
@@ -861,6 +931,8 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       pendingPieces: queue.filter((e) => e.kind === "complete" && e.url === API_REWARDS.pieces).length,
       status: status(),
       others,
+      unreadable: unreadableCount,
+      wrongLearner,
       oldestAt: queue.reduce<number | null>((min, e) => {
         const at = queuedAt.get(e)?.at ?? null;
         return at === null ? min : min === null ? at : Math.min(min, at);
@@ -884,13 +956,16 @@ export function createHttpSink(options: HttpSinkOptions = {}): HttpSink {
       gaveUpKey = null;
       batchSize = configuredBatch;
       failedRemovals.clear();
-      if (learner !== null) withStore((st) => st.clearLearner(learner.id)); // this learner's records only, never another's
+      // this learner's records only, never another's; then the counts (this learner's unreadable ones are gone)
+      if (learner !== null) withStore((st) => st.clearLearner(learner.id), () => void refreshWaiting());
+      setWrongLearner(false);
       notify();
       for (const e of gone) if (e.kind === "complete") e.settle({ status: "rejected", code: 400 });
       const items = gone.flatMap((e) => (e.kind === "attempt" || e.kind === "review" ? [e] : []));
       deliverAttempts(attemptsRejected(items.filter((e) => e.kind === "attempt").map((e) => e.item)));
       deliver(rejectedAll(items.filter((e) => e.kind === "review").map((e) => e.item)));
     },
+    refreshWaiting,
     onRestoredSent(cb) {
       restoredListeners.add(cb);
       if (restoredSent) {

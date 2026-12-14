@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import { buttonClass } from "@/components/ui/button-styles";
 import { getSyncSink, type HttpSink, type WaitingLearner } from "@/lib/offline/http-sink";
 
-type SinkView = Pick<HttpSink, "getState" | "subscribe" | "discardAll">;
+type SinkView = Pick<HttpSink, "getState" | "subscribe" | "discardAll"> & Partial<Pick<HttpSink, "refreshWaiting">>;
 
 /** "5 ธ.ค. 2569 10:30" in the device's time zone. */
 export function sinceText(at: number): string {
@@ -13,10 +13,20 @@ export function sinceText(at: number): string {
 
 const NONE: readonly WaitingLearner[] = [];
 
+/** Who another learner is when their records carry no name. */
+export const OTHER_LEARNER = "ผู้เรียนอีกคน";
+
 /** Another learner's answers waiting on this device (docs/plans/login-plan.md F.4). */
 export function othersText(w: WaitingLearner): string {
-  return `มีคำตอบของ ${w.name} ${w.count} รายการรอส่งในเครื่องนี้ จะส่งเมื่อ ${w.name} เข้าสู่ระบบในเครื่องนี้`;
+  const name = w.name.trim() || OTHER_LEARNER;
+  return `มีคำตอบของ ${name} ${w.count} รายการรอส่งในเครื่องนี้ จะส่งเมื่อ ${name} เข้าสู่ระบบในเครื่องนี้`;
 }
+
+/** Records nobody will send (learner unreadable, or unreadable by this build): never invisible. */
+export const unreadableText = (n: number) => `มี ${n} รายการที่อ่านไม่ได้ในเครื่องนี้ เก็บไว้ในเครื่องนี้ และจะไม่ถูกส่ง`;
+
+/** The server refused the waiting answers as another learner's (401 wrong_learner). */
+export const WRONG_LEARNER_TEXT = `คำตอบที่รอส่งเป็นของ${OTHER_LEARNER} เก็บไว้ในเครื่องนี้ และจะส่งเมื่อคนนั้นเข้าสู่ระบบในเครื่องนี้`;
 
 /**
  * /settings: what is still waiting in the offline queue on this device, and the way out when it never empties (an item
@@ -30,6 +40,10 @@ export function PendingQueueCard({ sink }: { sink?: SinkView }) {
   const pending = useSyncExternalStore(s.subscribe, () => s.getState().pending, () => 0);
   const oldestAt = useSyncExternalStore(s.subscribe, () => s.getState().oldestAt ?? null, () => null);
   const others = useSyncExternalStore(s.subscribe, () => s.getState().others ?? NONE, () => NONE);
+  const unreadable = useSyncExternalStore(s.subscribe, () => s.getState().unreadable ?? 0, () => 0);
+  const wrongLearner = useSyncExternalStore(s.subscribe, () => s.getState().wrongLearner ?? false, () => false);
+  // another tab may have added or sent items since the sink last counted
+  useEffect(() => void s.refreshWaiting?.(), [s]);
   const [confirming, setConfirming] = useState(false);
   const headingId = useId();
   const warningRef = useRef<HTMLParagraphElement>(null);
@@ -42,7 +56,7 @@ export function PendingQueueCard({ sink }: { sink?: SinkView }) {
     else discardRef.current?.focus();
   }, [confirming]);
 
-  if (pending === 0 && others.length === 0) return null;
+  if (pending === 0 && others.length === 0 && unreadable === 0) return null;
   const step = (next: boolean) => {
     moved.current = true;
     setConfirming(next);
@@ -57,6 +71,7 @@ export function PendingQueueCard({ sink }: { sink?: SinkView }) {
           {othersText(w)}
         </p>
       ))}
+      {pending > 0 && wrongLearner && <p className="text-sm text-fg">{WRONG_LEARNER_TEXT}</p>}
       {pending > 0 && (
         <>
           <p className="text-sm text-fg">
@@ -67,6 +82,7 @@ export function PendingQueueCard({ sink }: { sink?: SinkView }) {
           </p>
         </>
       )}
+      {unreadable > 0 && <p className="text-sm text-muted">{unreadableText(unreadable)}</p>}
       {pending === 0 ? null : confirming ? (
         <>
           <p ref={warningRef} tabIndex={-1} className="rounded-xl border border-bad/40 bg-bad-soft p-3.5 text-sm text-bad-fg">

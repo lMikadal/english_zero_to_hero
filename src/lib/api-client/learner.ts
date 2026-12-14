@@ -24,13 +24,16 @@ export function isQueueLearner(v: unknown): v is QueueLearner {
 }
 
 /**
- * Whose a stored queue record is: its `learner`; a record with no `learner` at all (written before PR 3 of the login plan,
- * when there was one learner) is the local learner's; a record whose `learner` cannot be read is nobody's (null: never sent,
- * never deleted, never counted). The one rule, used by the sink and by the IndexedDB store's clearLearner.
+ * Whose a stored queue record is, decided by `learner.id` alone (any non-empty string; a missing or non-string name is "").
+ * A record with no `learner` at all (written before PR 3 of the login plan, when there was one learner) is the local
+ * learner's. A record whose learner id cannot be read is nobody's (null: never sent, never deleted; counted as unreadable
+ * so it is never invisible). The one rule, used by the sink and by the IndexedDB store's clearLearner.
  */
 export function recordOwner(value: unknown): QueueLearner | null {
   if (!isObject(value) || !("learner" in value)) return LOCAL_LEARNER;
-  return isQueueLearner(value.learner) ? { id: value.learner.id, name: value.learner.name } : null;
+  const l = value.learner;
+  if (!isObject(l) || typeof l.id !== "string" || l.id.length === 0) return null;
+  return { id: l.id, name: typeof l.name === "string" ? l.name : "" };
 }
 
 // undefined: not bound yet = the local learner (the only one until login; the root layout always binds it).
