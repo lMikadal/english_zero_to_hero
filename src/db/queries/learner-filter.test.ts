@@ -5,7 +5,10 @@
 // `.leftJoin(T` of a per-learner table T (a table with a user_id column, read from the schema itself) must have `T.userId`
 // in the same statement (a where, a join condition). A read that forgot the learner would return everyone's rows and still
 // pass every one-learner test; this fails it as soon as it is written. The exceptions are listed below with the reason.
-// What it does not see: raw SQL that spells a table name in a string (there is none outside src/db/queries/auth.ts, which is
+// It is a text check, not a proof: `T.userId` anywhere in the statement satisfies it (a projection or an orderBy too, not only
+// a where), and it does not look at `.insert(` or the relational API (`db.query.T`). It catches the common mistake, a read
+// with no mention of the learner at all; the two-learner integration tests below are what shows rows do not cross.
+// What it also does not see: raw SQL that spells a table name in a string (there is none outside src/db/queries/auth.ts, which is
 // exempt), and a filter built in a helper outside the statement (write the condition in the statement instead).
 // The query-level isolation tests with two learners: src/db/queries/two-learners.int.test.ts.
 import fs from "node:fs";
