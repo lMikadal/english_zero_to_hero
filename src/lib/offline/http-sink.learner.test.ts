@@ -159,15 +159,48 @@ describe("another learner's records", () => {
     expect(first).toEqual([{ id: "b2", name: "บี", count: 2 }, { id: "local", name: LOCAL_LEARNER.name, count: 1 }]);
   });
 
-  it("a record whose learner cannot be read is nobody's: never sent, never deleted, never counted", async () => {
+  it("a record whose learner cannot be read is nobody's: never sent, never deleted, but counted as unreadable", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     const m = memoryStore([{ ...legacy(1), learner: { id: 7 } }]);
     const t = setup(m.store, LOCAL_LEARNER);
     await settle();
+    expect(t.sink.getState()).toMatchObject({ others: [], unreadable: 1 });
     t.sink.discardAll();
     await settle();
     expect(t.calls).toEqual([]);
     expect(m.rows.size).toBe(1);
+    expect(t.sink.getState()).toMatchObject({ others: [], unreadable: 1 });
+  });
+
+  it("this learner's records that this build cannot read are counted as unreadable too (kept, never sent)", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const m = memoryStore([{ ...legacy(1), entry: { kind: "voice_note" } }, legacy(2)]);
+    const t = setup(m.store, LOCAL_LEARNER);
+    await settle();
+    expect(sentIds(t.calls)).toEqual(["2"]);
+    expect(t.sink.getState()).toMatchObject({ pending: 0, unreadable: 1 });
+  });
+
+  it("a learner with no name is still that learner's (by id); the name is empty", async () => {
+    const m = memoryStore([{ ...legacy(1), learner: { id: "b2" } }]);
+    const t = setup(m.store, A);
+    await settle();
+    expect(t.calls).toEqual([]);
+    expect(t.sink.getState().others).toEqual([{ id: "b2", name: "", count: 1 }]);
+  });
+
+  it("the count is read again after each drain (another tab may have added or sent some) and on refreshWaiting()", async () => {
+    const m = memoryStore([of(B, 1)]);
+    const t = setup(m.store, A);
+    await settle();
+    expect(t.sink.getState().others).toEqual([{ id: "b2", name: "บี", count: 1 }]);
+    m.rows.set(`attempt|${uuid(2)}`, of(B, 2)); // another tab of B wrote one
+    t.sink.sendAttempt(attempt(3));
+    await settle();
+    expect(sentIds(t.calls)).toEqual(["3"]);
+    expect(t.sink.getState().others).toEqual([{ id: "b2", name: "บี", count: 2 }]);
+    m.rows.clear(); // B signed in elsewhere on this device and sent them
+    await t.sink.refreshWaiting();
     expect(t.sink.getState().others).toEqual([]);
   });
 
@@ -202,6 +235,33 @@ describe("401 (wrong_learner or signed out): pause, never drop", () => {
     await settle();
     expect(t.sink.getState().pending).toBe(0);
     expect(m.rows.size).toBe(0);
+  });
+});
+
+describe("a 401 wrong_learner is visible", () => {
+  it("getState().wrongLearner is true after the server refused the claim, false again once a request is accepted", async () => {
+    const t = setup(memoryStore().store, A, () => ({ status: 401, body: { error: "wrong_learner" } }));
+    await settle();
+    expect(t.sink.getState().wrongLearner).toBe(false);
+    t.sink.sendAttempt(attempt(1));
+    await settle();
+    expect(t.sink.getState()).toMatchObject({ status: "paused", wrongLearner: true, pending: 1 });
+    t.reply(allOk);
+    t.online();
+    await settle();
+    expect(t.sink.getState()).toMatchObject({ wrongLearner: false, pending: 0 });
+  });
+
+  it("a completion refused the same way sets it too; a 401 for another reason (signed out) does not", async () => {
+    const t = setup(memoryStore().store, A, () => ({ status: 401, body: { error: "wrong_learner" } }));
+    await settle();
+    await t.sink.completeLesson(lessonReq);
+    expect(t.sink.getState().wrongLearner).toBe(true);
+    const u = setup(memoryStore().store, A, () => ({ status: 401, body: { error: "signed_out" } }));
+    await settle();
+    u.sink.sendAttempt(attempt(1));
+    await settle();
+    expect(u.sink.getState()).toMatchObject({ status: "paused", wrongLearner: false });
   });
 });
 

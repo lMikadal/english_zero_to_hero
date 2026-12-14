@@ -698,6 +698,43 @@ describe("generation: a late answer never lands in the next sign-in's cache", ()
     expect(await w.caches.keys()).toContain("ezh-b1-meta");
   });
 
+  it("purge keeps the new generation BEFORE deleting: a worker killed mid-purge never serves a surviving old copy after restart", async () => {
+    const w = await installed("b1", (url, req) => (new URL(url).searchParams.has("_rsc") ? flight("A's payload") : server(url, req)));
+    await w.page("/day/2");
+    await w.request("/day/2?_rsc=a", { headers: rscHeaders });
+    const del = w.caches.delete.bind(w.caches);
+    let copiesDeleted = 0;
+    // the worker is killed after deleting the first copy cache: every later delete never finishes
+    w.caches.delete = async (n: string) => (/-(pages|rsc)-/.test(n) && copiesDeleted++ >= 1 ? new Promise<boolean>(() => {}) : del(n));
+    void w.message({ type: "ezh-purge" }, [{ postMessage: () => {} }]);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(copiesDeleted).toBe(2); // one deleted, the second "killed"
+    w.caches.delete = del;
+    const survivors = (await w.caches.keys()).filter((n) => /-(pages|rsc)-0$/.test(n));
+    expect(survivors).toHaveLength(1);
+    const again = boot(serviceWorkerScript({ version: "b1", enabled: true }), offline, w.caches); // restarted, no activate
+    expect(await text(await again.page("/day/2"))).toBe(OFFLINE_HTML);
+    await expect(again.request("/day/2?_rsc=a", { headers: rscHeaders })).rejects.toThrow();
+    // and the first use after the restart deletes what the killed purge left
+    expect((await again.caches.keys()).filter((n) => /-(pages|rsc)-0$/.test(n))).toEqual([]);
+  });
+
+  it("a generation that cannot be kept fails the purge: replies failed, deletes nothing, stays on the same generation", async () => {
+    const w = await installed();
+    await w.page("/day/2");
+    const open = w.caches.open.bind(w.caches);
+    w.caches.open = async (n: string) => {
+      const c = await open(n);
+      if (n !== "ezh-b1-meta") return c;
+      return Object.assign(Object.create(Object.getPrototypeOf(c)), c, { put: async () => { throw new Error("quota"); } });
+    };
+    expect(await purge(w)).toEqual(["failed"]);
+    w.caches.open = open;
+    expect(await w.caches.keys()).toContain("ezh-b1-pages-0");
+    await w.page("/day/3");
+    expect(await w.caches.keys()).not.toContain("ezh-b1-pages-1");
+  });
+
   it("an old page's warm-up message still works with this worker (iPhones keep old pages open across an update)", async () => {
     const lesson = `<!DOCTYPE html><html><body>lesson 7</body></html>`;
     const w = await installed("b1", (url, req) => (new URL(url).pathname === "/day/7" ? html(lesson) : server(url, req)));

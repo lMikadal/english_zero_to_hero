@@ -44,9 +44,15 @@ describe("recordOwner: whose a stored queue record is", () => {
     expect(recordOwner(42)).toEqual(LOCAL_LEARNER); // not even a record: whatever an old build left is the old single learner's
   });
 
-  it("a record whose learner is unreadable belongs to nobody (never sent, never deleted, never counted)", () => {
+  it("the owner is decided by learner.id alone; a missing or non-string name is \"\"", () => {
+    expect(recordOwner({ id: "attempt|1", learner: { id: "b2" } })).toEqual({ id: "b2", name: "" });
+    expect(recordOwner({ id: "attempt|1", learner: { id: "b2", name: 5 } })).toEqual({ id: "b2", name: "" });
+  });
+
+  it("a record whose learner id is unreadable belongs to nobody (never sent or deleted; counted as unreadable)", () => {
     expect(recordOwner({ id: "attempt|1", learner: null })).toBeNull();
     expect(recordOwner({ id: "attempt|1", learner: { id: 7 } })).toBeNull();
+    expect(recordOwner({ id: "attempt|1", learner: { id: "" } })).toBeNull();
     expect(recordOwner({ id: "attempt|1", learner: "local" })).toBeNull();
   });
 });
