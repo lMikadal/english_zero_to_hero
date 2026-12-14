@@ -144,6 +144,18 @@ describe("AiChat: the money rules", () => {
     expect(d.send).toHaveBeenCalledTimes(1);
   });
 
+  it("a held Enter (key auto-repeat) never sends: every send needs its own key press", () => {
+    // after a retryable failure the draft stays in the field: a held Enter would otherwise re-send (and pay) on every repeat
+    const { d } = openChat();
+    type("Hello");
+    fireEvent.keyDown(field(), { key: "Enter", repeat: true });
+    fireEvent.keyDown(field(), { key: "Enter", repeat: true });
+    expect(d.send).not.toHaveBeenCalled();
+    expect(field()).toHaveValue("Hello"); // and no newline was added
+    fireEvent.keyDown(field(), { key: "Enter" });
+    expect(d.send).toHaveBeenCalledTimes(1);
+  });
+
   it("the history sent is exactly the local transcript: learner first, alternating, ending on ai, each request valid", async () => {
     const { d } = openChat();
     await say(d, "Hi! I am Nok.", aiTurn({ reply: "Hello Nok! Where are you from?", turnsLeft: 7 }));
