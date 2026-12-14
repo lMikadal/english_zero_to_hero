@@ -4,6 +4,7 @@
 import crypto from "node:crypto";
 import * as q from "@/db/queries/auth";
 import type { DbOrTx } from "@/db/types";
+import { NoPasswordError } from "./errors";
 import { guard } from "./store-guard";
 
 export const SESSION_COOKIE = "ezh_session";
@@ -34,10 +35,12 @@ export function dueForRenewal(lastSeenAt: Date, now: Date): boolean {
   return now.getTime() - lastSeenAt.getTime() > RENEW_AFTER_MS;
 }
 
+/** A new session. Refused (NoPasswordError, nothing written) when the learner has no password row: checked in the INSERT itself. */
 export async function createSession(db: DbOrTx, userId: string, now: Date): Promise<{ token: string; expiresAt: Date }> {
   const token = newSessionToken();
   const expiresAt = new Date(now.getTime() + SESSION_TTL_MS);
-  await guard("create session", () => q.insertSession(db, { id: sessionIdOf(token), userId, createdAt: now, lastSeenAt: now, expiresAt }));
+  const written = await guard("create session", () => q.insertSessionIfPassword(db, { id: sessionIdOf(token), userId, createdAt: now, lastSeenAt: now, expiresAt }));
+  if (!written) throw new NoPasswordError();
   return { token, expiresAt };
 }
 

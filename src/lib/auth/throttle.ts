@@ -3,8 +3,11 @@
 // In memory of this one process (a restart clears it); never locks an account, another name or another device.
 // Bounded: at most maxEntries pairs, at most maxFailures timestamps per pair. When full, pairs whose failures have all left
 // the window go first, then the oldest pairs that are not blocked, and a blocked pair only when every pair is blocked.
+// Per IP, at most maxInFlightPerIp attempts may be between the check and their answer (enter/leave): one device cannot
+// fill the scrypt queue (1 running + 8 waiting) on its own. check() and fail() are not one atomic step, so with this cap
+// a pair can get at most maxFailures + maxInFlightPerIp - 1 = 6 wrong guesses into one window, not 5.
 
-export const LOGIN_THROTTLE = { maxFailures: 5, windowMs: 15 * 60_000, maxEntries: 1000 } as const;
+export const LOGIN_THROTTLE = { maxFailures: 5, windowMs: 15 * 60_000, maxEntries: 1000, maxInFlightPerIp: 2 } as const;
 
 export type ThrottleCheck = { ok: true } | { ok: false; retryAfterSec: number };
 
@@ -14,6 +17,13 @@ export type LoginThrottle = {
   succeed(ip: string, key: string): void;
   size(): number;
   failuresHeld(ip: string, key: string): number;
+  /** Take an in-flight slot for this IP; false = this device already has maxInFlightPerIp attempts going (answer busy). */
+  enter(ip: string): boolean;
+  /** Give the slot back (always, in a finally). */
+  leave(ip: string): void;
+  inFlight(ip: string): number;
+  /** IPs that hold a slot now (idle IPs hold no memory) */
+  inFlightIps(): number;
 };
 
 export function createLoginThrottle(opts: { now?: () => number; maxEntries?: number } = {}): LoginThrottle {
@@ -26,6 +36,7 @@ export function createLoginThrottle(opts: { now?: () => number; maxEntries?: num
   const pairKey = (ip: string, key: string) => JSON.stringify([ip, key]);
   const live = (times: number[], t: number) => times.filter((x) => t - x < windowMs);
   const blocked = (times: number[]) => times.length >= maxFailures;
+  const inFlight = new Map<string, number>();
 
   function makeRoom(t: number) {
     if (failures.size < maxEntries) return;
@@ -61,6 +72,19 @@ export function createLoginThrottle(opts: { now?: () => number; maxEntries?: num
       failures.delete(pairKey(ip, key));
     },
     size: () => failures.size,
+    enter(ip) {
+      const n = inFlight.get(ip) ?? 0;
+      if (n >= LOGIN_THROTTLE.maxInFlightPerIp) return false;
+      inFlight.set(ip, n + 1);
+      return true;
+    },
+    leave(ip) {
+      const n = (inFlight.get(ip) ?? 0) - 1;
+      if (n > 0) inFlight.set(ip, n);
+      else inFlight.delete(ip);
+    },
+    inFlight: (ip) => inFlight.get(ip) ?? 0,
+    inFlightIps: () => inFlight.size,
     failuresHeld: (ip, key) => failures.get(pairKey(ip, key))?.length ?? 0,
   };
 }

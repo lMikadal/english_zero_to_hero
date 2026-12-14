@@ -5,7 +5,7 @@ import type { Db, DbOrTx } from "@/db/types";
 import { NameTakenError } from "./errors";
 import type { LoginDeps } from "./login";
 import { displayName, loginKey } from "./name";
-import { hashPassword, verifyPassword } from "./password";
+import { checkPassword, hashPassword } from "./password";
 import { createSession, deleteExpiredSessions } from "./session";
 import { guard, pgCode } from "./store-guard";
 import type { LoginThrottle } from "./throttle";
@@ -49,12 +49,15 @@ export async function setPassword(db: Db, userId: string, password: string, now:
   );
 }
 
-/** The real dependencies of attemptLogin: this database, scrypt (dummy hash for unknown names), sessions from `now()`. */
+/**
+ * The real dependencies of attemptLogin: this database, scrypt (dummy hash for unknown names), sessions from `now()`.
+ * Make ONE throttle per process and pass it to every call: the per-IP in-flight cap lives in it.
+ */
 export function loginDeps(db: Db, throttle: LoginThrottle, now: () => Date = () => new Date()): LoginDeps {
   return {
     throttle,
     findLogin: (key) => findLogin(db, key),
-    verify: verifyPassword,
+    verify: checkPassword,
     startSession: async (userId) => {
       const t = now();
       const session = await createSession(db, userId, t);

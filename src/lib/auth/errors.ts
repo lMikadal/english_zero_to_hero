@@ -31,6 +31,22 @@ export class NameTakenError extends Error {
   }
 }
 
+/** A new password longer than the cap (src/lib/auth/password.ts). Never repeats the password. */
+export class PasswordTooLongError extends Error {
+  override name = "PasswordTooLongError";
+  constructor(max: number) {
+    super(`รหัสผ่านยาวเกิน ${max} ตัวอักษร`);
+  }
+}
+
+/** A session was asked for a learner who has no password (or does not exist): refused, no row written. */
+export class NoPasswordError extends Error {
+  override name = "NoPasswordError";
+  constructor() {
+    super("no session for a learner without a password");
+  }
+}
+
 /**
  * A database error inside the auth store, stripped to a label and the Postgres error code. Drizzle's own error repeats the
  * query parameters (a session id, a password hash), so it is never kept as `cause` or logged.

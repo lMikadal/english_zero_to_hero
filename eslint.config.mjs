@@ -34,10 +34,15 @@ export default defineConfig([
     rules: { "no-restricted-imports": ["error", { patterns: [TS_FSRS_ONLY_IN_ADAPTER, SRS_TABLES_ONLY_IN_QUERIES, USER_PASSWORD_ONLY_IN_AUTH] }] },
   },
   {
-    // the query module itself, the schema, the Drizzle wiring (namespace import) and integration tests that inspect rows may import the tables (the ts-fsrs ban stays)
-    // (this file list is pinned by src/lib/srs/eslint-rules.test.ts)
-    files: ["src/db/queries/srs.ts", "src/db/schema.ts", "src/db/client.ts", "src/db/test-utils.ts", "src/**/*.int.test.ts"],
+    // the schema, the Drizzle wiring (namespace import) and integration tests that inspect rows may import every table (the ts-fsrs ban stays)
+    // (both exempt file lists are pinned by src/lib/srs/eslint-rules.test.ts)
+    files: ["src/db/schema.ts", "src/db/client.ts", "src/db/test-utils.ts", "src/**/*.int.test.ts"],
     rules: { "no-restricted-imports": ["error", { patterns: [TS_FSRS_ONLY_IN_ADAPTER] }] },
+  },
+  {
+    // the srs query module may import the review tables, but not the password hashes
+    files: ["src/db/queries/srs.ts"],
+    rules: { "no-restricted-imports": ["error", { patterns: [TS_FSRS_ONLY_IN_ADAPTER, USER_PASSWORD_ONLY_IN_AUTH] }] },
   },
   {
     // the auth module may import userPassword (the ts-fsrs and review-table bans stay)

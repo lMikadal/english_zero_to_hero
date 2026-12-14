@@ -6,8 +6,14 @@ import type { DbOrTx } from "../types";
 
 export type SessionRow = typeof sessions.$inferInsert;
 
-export async function insertSession(db: DbOrTx, row: SessionRow): Promise<void> {
-  await db.insert(sessions).values(row);
+/** Inserts the session only if the learner has a password, in ONE statement (no window between check and insert). True when written. */
+export async function insertSessionIfPassword(db: DbOrTx, row: Required<SessionRow>): Promise<boolean> {
+  const rows = await db.execute(sql`
+    INSERT INTO ${sessions} (id, user_id, created_at, last_seen_at, expires_at)
+    SELECT ${row.id}, ${userPassword.userId}, ${row.createdAt.toISOString()}::timestamptz, ${row.lastSeenAt.toISOString()}::timestamptz, ${row.expiresAt.toISOString()}::timestamptz
+    FROM ${userPassword} WHERE ${userPassword.userId} = ${row.userId}
+    RETURNING id`);
+  return rows.length === 1;
 }
 
 /** The session with this id if it has not expired at `now`. */
