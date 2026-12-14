@@ -32,10 +32,15 @@ export function monthBounds(now: Date, timeZone: string): { start: Date; end: Da
   return { start: localMidnight(first(y, m), tz), end: localMidnight(next, tz) };
 }
 
+/** The zone that decides this learner's month: their profile zone ("" = the default zone without a profile). */
+export async function learnerTimeZone(db: DbOrTx, userId: string): Promise<string> {
+  const [profile] = await db.select({ timezone: profiles.timezone }).from(profiles).where(eq(profiles.userId, userId));
+  return profile?.timezone ?? "";
+}
+
 /** Recorded spend of this learner in the calendar month of `now` in their profile zone (default zone without a profile). */
 export async function monthSpendMicroUsd(db: DbOrTx, userId: string, now: Date): Promise<number> {
-  const [profile] = await db.select({ timezone: profiles.timezone }).from(profiles).where(eq(profiles.userId, userId));
-  const { start, end } = monthBounds(now, profile?.timezone ?? "");
+  const { start, end } = monthBounds(now, await learnerTimeZone(db, userId));
   const [row] = await db
     .select({ total: sql<string>`coalesce(sum(${aiCalls.costMicroUsd}), 0)` })
     .from(aiCalls)
