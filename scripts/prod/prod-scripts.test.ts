@@ -488,6 +488,19 @@ describe("restore.sh", () => {
     expect(sql.indexOf("DROP SCHEMA")).toBeLessThan(sql.indexOf("SELECT 1;"));
   });
 
+  it("login plan H: signs every device out — clears the sessions table AFTER the dump is loaded, in the same transaction", () => {
+    const { cmd } = fakeCompose();
+    const sent = path.join(tmp, "psql-stdin");
+    const wrap = path.join(tmp, "wrap");
+    fs.writeFileSync(wrap, `#!/bin/sh\ncase "$*" in *--single-transaction*) cat > "${sent}" ;; esac\nexec "${cmd}" "$@"\n`, { mode: 0o755 });
+    expect(run("restore.sh", [dump(), DB], base(wrap)).code).toBe(0);
+    const sql = fs.readFileSync(sent, "utf8");
+    const clear = fs.readFileSync(path.join(repoRoot, "scripts/prod/restore-clear-sessions.sql"), "utf8");
+    expect(clear).toMatch(/DELETE FROM public\.sessions/);
+    expect(sql).toContain(clear);
+    expect(sql.indexOf(clear)).toBeGreaterThan(sql.indexOf("SELECT 1;"));
+  });
+
   it("A1: restoring the OLDEST backup of KEEP files works and the file survives", () => {
     const { cmd } = fakeCompose();
     const oldest = dump("20200101-000000");

@@ -1,0 +1,56 @@
+// Login names (docs/plans/login-plan.md B): what is shown (displayName) and what is compared (loginKey).
+import { describe, expect, it } from "vitest";
+import { InvalidNameError } from "./errors";
+import { displayName, loginKey, NAME_MAX_CODE_POINTS } from "./name";
+
+const SARA_AM = "ำ"; // ำ typed as one character
+const NIKHAHIT_SARA_AA = "ํา"; // ํ + า, the same vowel typed as two
+
+describe("loginKey", () => {
+  it("both spellings of sara am give the same key (NFKC splits U+0E33; NFC would not)", () => {
+    expect(loginKey(`น${SARA_AM}ฝน`)).toBe(loginKey(`น${NIKHAHIT_SARA_AA}ฝน`));
+    expect(`น${SARA_AM}ฝน`.normalize("NFC")).not.toBe(`น${NIKHAHIT_SARA_AA}ฝน`.normalize("NFC"));
+  });
+  it("ignores upper/lower case", () => {
+    expect(loginKey("Ploy")).toBe(loginKey("pLOY"));
+    expect(loginKey("Ploy")).toBe("ploy");
+  });
+  it("trims and collapses any run of white space to one space", () => {
+    expect(loginKey("  Mali \t  Chan\n")).toBe("mali chan");
+    expect(loginKey("mali　chan")).toBe("mali chan"); // ideographic space: NFKC makes it a plain space
+  });
+  it("folds compatibility forms (full-width letters and digits)", () => {
+    expect(loginKey("ＰＬＯＹ１")).toBe("ploy1");
+  });
+  it("is stable: the key of a key is itself", () => {
+    for (const n of ["Ploy", `น${SARA_AM}ฝน`, "  A  b "]) expect(loginKey(loginKey(n))).toBe(loginKey(n));
+  });
+});
+
+describe("displayName", () => {
+  it("NFC, trimmed, inner white space collapsed; case is kept", () => {
+    expect(displayName("  Ploy   Chan ")).toBe("Ploy Chan");
+    expect(displayName("é")).toBe("é");
+  });
+  it(`accepts 1..${NAME_MAX_CODE_POINTS} code points (Thai combining marks count as code points)`, () => {
+    expect(NAME_MAX_CODE_POINTS).toBe(40);
+    expect(displayName("ก".repeat(40))).toHaveLength(40);
+    expect(() => displayName("ก".repeat(41))).toThrow(InvalidNameError);
+    expect(displayName("😀".repeat(40))).toBe("😀".repeat(40)); // 40 code points, 80 UTF-16 units
+  });
+  it.each([[""], ["   "], ["\t\n"]])("refuses an empty name %j", (raw) => {
+    expect(() => displayName(raw)).toThrow(InvalidNameError);
+  });
+  it.each([["a\u0000b"], ["a\u0007b"], ["a\u007Fb"], ["a​b"], ["a‮b"]])("refuses control and invisible format characters %j", (raw) => {
+    expect(() => displayName(raw)).toThrow(InvalidNameError);
+  });
+  it("the error says what is wrong in Thai and never repeats the name", () => {
+    try {
+      displayName("secret\u0000name");
+      expect.unreachable();
+    } catch (e) {
+      expect((e as Error).message).toMatch(/[ก-๙]/);
+      expect((e as Error).message).not.toContain("secret");
+    }
+  });
+});
